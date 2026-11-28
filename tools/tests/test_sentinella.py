@@ -62,7 +62,7 @@ class SentinelTests(unittest.TestCase):
         self.assertEqual(sentinel.publish(text, "o/r", gh), "aperta")
         self.assertIn("`prova` · release · v1.0.0 → v1.1.0 · https://github.com/example/prova/releases/tag/v1.1.0",
                       gh.issues[0]["body"])
-        self.assertEqual(gh.verbs(), ["api repos/o/r/issues?labels=aggiornamenti-app&state=all&per_page=30", "label create", "issue create"])
+        self.assertEqual(gh.verbs(), ["api repos/o/r/issues?labels=aggiornamenti-app&state=all&per_page=100", "label create", "issue create"])
 
     def test_nothing_changed_means_no_issue_and_no_call_to_github(self):
         report = self.run_watch("v1.0.0")
@@ -267,6 +267,8 @@ class DocumentationTests(unittest.TestCase):
             updater.page_hash(b"<a>t" * 40_000, "text/html")
         with self.assertRaises(ValueError):
             updater.page_hash(b"<div>" * 5_000, "text/html")
+        text = updater.page_hash(("<body>" + "<li>item " * 600 + "<p>" + "Readable documentation. " * 20).encode(), "text/html")
+        self.assertEqual(len(text), 64)
         docs = "Real documentation text. " * 30
         page = f"<body><div>{docs}</div><article>Related post</article></body>".encode()
         other = f"<body><div>{docs} changed</div><article>Related post</article></body>".encode()

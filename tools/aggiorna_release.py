@@ -435,7 +435,9 @@ class VisibleText(HTMLParser):
             "form", "iframe", "button", "select", "dialog"}
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
     MAIN = {"main", "article"}
-    MAX_DEPTH = 200
+    # HTML5 lets these omit the closing tag: a sibling of the same kind ends the previous one.
+    SELF_CLOSING = {"p", "li", "td", "th", "tr", "option", "dt", "dd"}
+    MAX_DEPTH = 500
 
     def __init__(self):
         super().__init__()
@@ -449,6 +451,8 @@ class VisibleText(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in self.VOID:
             return
+        if tag in self.SELF_CLOSING and self.stack and self.stack[-1] == tag:
+            self.mark_closed(self.stack.pop())
         if len(self.stack) >= self.MAX_DEPTH:
             raise ValueError("Pagina con annidamento eccessivo")
         self.stack.append(tag)

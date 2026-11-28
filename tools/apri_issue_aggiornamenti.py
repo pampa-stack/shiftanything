@@ -114,7 +114,7 @@ def publish(text, repo, run=gh, author=TRUSTED_AUTHOR):
     Only issues written by `author` count: someone else putting the label on their own issue
     must not take over the list the Manager trusts."""
     digest = MARKER.search(text)[1]
-    found = json.loads(run(["api", f"repos/{repo}/issues?labels={LABEL}&state=all&per_page=30"], repo) or "[]")
+    found = json.loads(run(["api", f"repos/{repo}/issues?labels={LABEL}&state=all&per_page=100"], repo) or "[]")
     listing = [issue for issue in found if "pull_request" not in issue
                and (issue.get("user") or {}).get("login") == author]
     opened = sorted((issue for issue in listing if issue["state"] == "open"), key=lambda issue: issue["number"])

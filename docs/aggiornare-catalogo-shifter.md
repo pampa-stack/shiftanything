@@ -44,19 +44,25 @@ Limiti noti: le pagine con data o contatori dentro `main` possono dare falsi cam
 
 ### Esecuzione ogni giorno su VPS1
 
-Le GitHub Actions sono spente su `pampa-stack/shiftanything`, quindi il giro gira con un timer systemd utente su VPS1, con il login `gh` già presente sulla macchina: nessun token nuovo e nessun segreto su GitHub. Servono Python 3.11 o successivo, `gh` con login e la copia di lavoro del repo aggiornata (le baseline `tools/doc-hashes.json` e il catalogo si leggono da lì).
+Le GitHub Actions sono spente su `pampa-stack/shiftanything`, quindi il giro gira con un timer systemd utente su VPS1, con il login `gh` già presente sulla macchina: nessun token nuovo e nessun segreto su GitHub. Serve Python 3.11 o successivo e `gh` con login.
 
-Il comando unico legge release e pagine, poi apre o aggiorna la issue. Si prova a mano, per una sola app, senza cambiare altro:
+Il giro usa una **copia dedicata** del repo, `/mnt/dati/lavori/shiftanything-sentinella`, diversa da quella dei worktree di Orca. Si crea una volta sola:
 
 ```sh
-deploy/sentinella-giornaliera.sh --app meetily
+gh repo clone pampa-stack/shiftanything /mnt/dati/lavori/shiftanything-sentinella
 ```
 
-Esce con 0 anche quando alcune pagine o app vengono saltate (stanno nel report e nel journal). Esce con un codice diverso da 0 solo per errori veri: `gh` senza login o GitHub irraggiungibile, nessuna release letta, issue non scritta. `GITHUB_REPOSITORY` (proprietario/nome) è facoltativa. Gli argomenti extra vanno a `tools/aggiorna_release.py`.
+Il comando unico, prima di tutto, fa `git fetch` e `git checkout --detach` del ramo principale (`f/pro-371-next-verification`) in quella copia, così catalogo e `tools/doc-hashes.json` sono sempre quelli del ramo. Poi legge release e pagine e apre o aggiorna la issue. Se la copia manca esce con codice 2 e dice come crearla. Si prova a mano, per una sola app:
+
+```sh
+/mnt/dati/lavori/shiftanything-sentinella/deploy/sentinella-giornaliera.sh --app meetily
+```
+
+Esce con 0 anche quando alcune pagine o app vengono saltate (stanno nel report e nel journal). Esce con un codice diverso da 0 solo per errori veri: copia mancante o non aggiornabile, `gh` senza login o GitHub irraggiungibile, nessuna release letta, issue non scritta. Variabili facoltative (solo nomi): `GITHUB_REPOSITORY` (proprietario/nome), `SENTINELLA_COPIA` (percorso della copia), `SENTINELLA_RAMO` (ramo da leggere). Gli argomenti extra vanno a `tools/aggiorna_release.py`.
 
 I due file in `deploy/` si installano come unità utente (`~/.config/systemd/user/`, poi `systemctl --user daemon-reload` e `systemctl --user enable --now shiftanything-sentinella.timer`):
 
-- `shiftanything-sentinella.service`: esegue il comando una volta, tempo massimo 20 minuti. Il percorso `/mnt/dati/lavori/shiftanything` va adattato se la copia sta altrove.
+- `shiftanything-sentinella.service`: esegue il comando una volta, tempo massimo 20 minuti.
 - `shiftanything-sentinella.timer`: ogni giorno alle 05:23 (ora della macchina), con `Persistent=true` per recuperare un giro perso a macchina spenta.
 
 L'esito si legge con `journalctl --user -u shiftanything-sentinella.service`.

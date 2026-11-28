@@ -3,8 +3,8 @@ Description=Sentinella degli aggiornamenti delle app di Sh*ftAnything
 
 [Service]
 Type=oneshot
-# Percorso della copia di lavoro del repo su VPS1: la regia lo adatta se è altrove.
-ExecStart=/mnt/dati/lavori/shiftanything/deploy/sentinella-giornaliera.sh
+# Copia dedicata del repo su VPS1 (non quella dei worktree di Orca): il comando la porta al ramo principale prima di ogni giro.
+ExecStart=/mnt/dati/lavori/shiftanything-sentinella/deploy/sentinella-giornaliera.sh
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONDONTWRITEBYTECODE=1
 TimeoutStartSec=20min

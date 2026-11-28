@@ -55,17 +55,39 @@ def _paths(error):
     return "/".join(str(part) for part in error.absolute_path) or "agent"
 
 
+_DEFS = {"none": "none", "api": "access", "cli": "access", "mcp": "mcp"}
+
+
+def _entry_validators():
+    """One validator per kind of entry, so a refusal names the field that is wrong or missing."""
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    from jsonschema import Draft202012Validator
+
+    return {kind: Draft202012Validator({"$ref": f"#/$defs/{name}", "$defs": schema["$defs"]}) for kind, name in _DEFS.items()}
+
+
+def entry_problems(index, entry, validators):
+    if not isinstance(entry, dict) or entry.get("kind") not in validators:
+        return [f"entry {index}: kind must be one of {', '.join(_DEFS)}"]
+    return [
+        f"entry {index} ({entry['kind']}): {'/'.join(str(p) for p in error.absolute_path) or 'entry'}: {error.message[:140]}"
+        for error in sorted(validators[entry["kind"]].iter_errors(entry), key=lambda e: list(e.absolute_path))
+    ]
+
+
 def validate_agent(entries, today=None, validator=None):
     """Every problem with one app's `agent` value, as short strings; empty when valid."""
     validator = validator or load_validator()
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     if not isinstance(entries, list):
         return ["agent must be a list"]
-    problems = []
-    for error in sorted(validator.iter_errors(entries), key=lambda e: list(e.absolute_path)):
-        # `oneOf` hides the cause; the first failing sub-schema branch names it.
-        causes = [_leaf(sub) for sub in error.context] if error.context else []
-        problems.append(f"{_paths(error)}: {error.message[:160]}" + (f" ({'; '.join(causes[:2])})" if causes else ""))
+    validators = _entry_validators()
+    problems = [line for index, entry in enumerate(entries) for line in entry_problems(index, entry, validators)]
+    if not problems and any(True for _ in validator.iter_errors(entries)):
+        # The whole-list rules: one entry of `none` alone, at most eight entries.
+        problems = [f"{_paths(error)}: {error.message[:120]}" for error in validator.iter_errors(entries)]
+        if len(entries) > 1 and any(entry["kind"] == "none" for entry in entries):
+            problems = ["a `none` entry must be the only entry"]
     if problems:
         return problems
     seen = set()
@@ -82,12 +104,6 @@ def validate_agent(entries, today=None, validator=None):
         if when > today:
             problems.append(f"{index}: verified_at {entry['verified_at']} is after today ({today})")
     return problems
-
-
-def _leaf(error):
-    while error.context:
-        error = error.context[0]
-    return f"{_paths(error)}: {error.message[:100]}"
 
 
 def validate_catalog(apps, today=None):

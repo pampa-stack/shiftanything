@@ -84,7 +84,8 @@ class MergeTests(unittest.TestCase):
     def test_an_entry_without_source_or_date_is_refused(self):
         for field in ("source", "verified_at"):
             with self.subTest(field=field):
-                self.refused({"app-0": [{k: v for k, v in entry().items() if k != field}]}, "REJECTED lotto-01.json/app-0")
+                self.refused({"app-0": [{k: v for k, v in entry().items() if k != field}]}, f"'{field}' is a required property")
+                (self.dir / "lotto-01.json").unlink()
         self.refused({"app-0": [{k: v for k, v in NONE.items() if k != "source"}]}, "REJECTED")
         self.refused({"app-0": [{**entry(), "source": None}]}, "REJECTED")
         self.refused({"app-0": [{**entry(), "verified_at": ""}]}, "REJECTED")

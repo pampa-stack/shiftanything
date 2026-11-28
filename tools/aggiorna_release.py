@@ -1,6 +1,7 @@
 """Controlla i rilasci stabili e raccoglie proposte SH*FTER dai changelog ufficiali."""
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -9,7 +10,7 @@ from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +42,8 @@ FEATURE = re.compile(
     r"supports?\b|new\b|remove(?:s|d)?\b|deprecat(?:e|es|ed)\b)", re.I
 )
 MAX_FLATHUB_BYTES = 4 * 1024 * 1024
+MAX_PAGE_BYTES = 3 * 1024 * 1024
+MIN_PAGE_TEXT = 200
 EVIDENCE_STATES = {"supported", "partial", "unsupported", "unverified"}
 
 
@@ -75,6 +78,16 @@ def github(repo, *, tag=None):
         if "(HTTP 404)" in result.stderr:
             return None
         raise ValueError(f"GitHub API non disponibile per {repo}: {result.stderr.strip()}")
+    return json.loads(result.stdout)
+
+
+def github_api(endpoint):
+    result = subprocess.run(
+        ["gh", "api", "--hostname", "github.com", "-X", "GET", endpoint],
+        check=False, capture_output=True, text=True, timeout=30,
+    )
+    if result.returncode:
+        raise ValueError(f"GitHub API non disponibile per {endpoint.split('?')[0]}")
     return json.loads(result.stdout)
 
 
@@ -414,6 +427,131 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
     return report, proposals, {"schema": 1, "apps": notes}
 
 
+class VisibleText(HTMLParser):
+    """Text a reader sees in the page body, without scripts, styles, menus or banners."""
+
+    SKIP = {"script", "style", "noscript", "template", "svg", "head", "nav", "header", "footer", "aside",
+            "form", "iframe", "button", "select", "dialog"}
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.main_text = []
+        self.all_text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        # Close up to the matching tag, so a missing </p> inside a footer cannot hide the rest of the page.
+        if tag in self.stack:
+            while self.stack.pop() != tag:
+                pass
+
+    def handle_data(self, data):
+        if not self.SKIP.intersection(self.stack):
+            self.all_text.append(data)
+            if {"main", "article"}.intersection(self.stack):
+                self.main_text.append(data)
+
+    def text(self):
+        return " ".join("".join(self.main_text or self.all_text).split())
+
+
+def page_hash(payload, content_type):
+    """SHA-256 of the visible text of an HTML page, or of the raw bytes of a plain-text or Markdown file."""
+    kind = content_type.split(";")[0].strip().lower()
+    if kind in {"text/html", "application/xhtml+xml"}:
+        parser = VisibleText()
+        parser.feed(payload.decode("utf-8", errors="replace"))
+        parser.close()
+        text = parser.text()
+        if len(text) < MIN_PAGE_TEXT:
+            raise ValueError("Pagina senza testo leggibile (forse costruita da JavaScript)")
+        payload = text.encode("utf-8")
+    elif not kind.startswith("text/"):
+        raise ValueError(f"Tipo di pagina non ammesso: {kind or 'sconosciuto'}")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def fetch_page(url):
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if parts.scheme != "https" or not host or host == "localhost" or ":" in host or re.fullmatch(r"[\d.]+", host):
+        raise ValueError("Pagina non ammessa")
+    request = Request(url, headers={"Accept": "text/html,text/plain,*/*;q=0.5", "User-Agent": "ShiftAnything-Catalog/1.0"})
+    with build_opener(SameOriginRedirect()).open(request, timeout=20) as res:
+        payload = res.read(MAX_PAGE_BYTES + 1)
+        if len(payload) > MAX_PAGE_BYTES:
+            raise ValueError(f"Pagina troppo grande: {url}")
+        return page_hash(payload, res.headers.get("Content-Type") or "")
+
+
+def github_page_hash(parts):
+    """Git object id of a documentation file, folder or README: stable until its content changes."""
+    segments = [unquote(part) for part in parts.path.strip("/").split("/")]
+    if len(segments) < 2:
+        raise ValueError("Pagina GitHub non valida")
+    repo = "/".join(segments[:2])
+    if len(segments) >= 5 and segments[2] in {"blob", "tree"}:
+        endpoint = f"repos/{repo}/contents/{quote('/'.join(segments[4:]))}?ref={quote(segments[3], safe='')}"
+    elif len(segments) == 2:
+        endpoint = f"repos/{repo}/readme"
+    else:
+        raise ValueError("Pagina GitHub non supportata")
+    data = github_api(endpoint)
+    if isinstance(data, dict) and isinstance(data.get("sha"), str):
+        return data["sha"]
+    if isinstance(data, list):
+        entries = sorted(f"{item['name']}:{item['sha']}" for item in data)
+        return hashlib.sha256("\n".join(entries).encode("utf-8")).hexdigest()
+    raise ValueError("Risposta GitHub non valida")
+
+
+def doc_hash(url):
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc == "github.com":
+        return github_page_hash(parts)
+    return fetch_page(url)
+
+
+def check_docs(catalog, baseline, selected):
+    """Compare each agent documentation page with the committed hash; a new page or source is only recorded."""
+    previous = baseline.get("apps") or {}
+    pages, changes, skipped = {}, [], []
+    for app in catalog:
+        app_id = app["id"]
+        if selected and app_id not in selected:
+            continue
+        sources = [entry.get("source") for entry in app.get("agent") or [] if entry.get("source")]
+        if not sources:
+            continue
+        url = sources[0]
+        try:
+            digest = doc_hash(url)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+            skipped.append({"id": app_id, "reason": "doc_source_error"})
+            if app_id in previous:
+                pages[app_id] = previous[app_id]
+            continue
+        pages[app_id] = {"source": url, "hash": digest}
+        before = previous.get(app_id)
+        if before and before.get("source") == url and before.get("hash") != digest:
+            changes.append({"id": app_id, "source": url, "before": before["hash"], "after": digest})
+    return {"doc_checked": sorted(pages), "doc_changes": changes, "doc_skipped": skipped}, {"schema": 1, "apps": pages}
+
+
+def docs_baseline(document):
+    if not isinstance(document, dict) or document.get("schema") != 1 or not isinstance(document.get("apps"), dict):
+        raise ValueError("Baseline delle pagine non valida")
+    for entry in document["apps"].values():
+        if not isinstance(entry, dict) or not isinstance(entry.get("source"), str) or not isinstance(entry.get("hash"), str):
+            raise ValueError("Riga della baseline delle pagine non valida")
+    return document
+
+
 def publish(output, files):
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"Destinazione già presente: {output}")
@@ -439,6 +577,8 @@ def main(argv=None):
     parser.add_argument("--approved", type=Path, default=Path(__file__).with_name("release-evidence.json"),
                         help="Regole con versione, fonte e testo del changelog approvati")
     parser.add_argument("--baseline", type=Path, help="release-notes.json di un controllo precedente")
+    parser.add_argument("--docs-baseline", type=Path,
+                        help="doc-hashes.json con gli hash delle pagine di documentazione; attiva il controllo delle pagine")
     parser.add_argument("--app", action="append", default=[], help="Limita il controllo a un ID ripetibile")
     parser.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(UTC).date(),
                         help="Data della verifica delle dimensioni Flathub (AAAA-MM-GG, predefinito UTC)")
@@ -453,9 +593,14 @@ def main(argv=None):
         if not isinstance(rules, list):
             raise ValueError("Le regole approvate devono essere un elenco")
         report, proposals, notes = refresh(catalog, shifter, baseline, set(args.app), args.as_of.isoformat(), rules)
+        files = {"curated.json": catalog, "shifter.json": shifter, "shifter-proposals.json": proposals,
+                 "release-notes.json": notes}
+        if args.docs_baseline:
+            docs_report, files["doc-hashes.json"] = check_docs(
+                catalog, docs_baseline(json_file(args.docs_baseline)), set(args.app))
+            report.update(docs_report)
         if args.output:
-            publish(args.output, {"curated.json": catalog, "shifter.json": shifter, "shifter-proposals.json": proposals,
-                                  "release-notes.json": notes, "release-report.json": report})
+            publish(args.output, {**files, "release-report.json": report})
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"Snapshot interrotto: {error}\n")
     print(json.dumps({"catalog": report, "shifter_proposals": proposals}, ensure_ascii=False, indent=2))

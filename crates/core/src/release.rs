@@ -1014,7 +1014,7 @@ pub fn qualified_linux_appimage_asset(app: &crate::CraftApp, release: &Release, 
     let name = match app.id {
         id if id == OPENCODE.id => "opencode-desktop-linux-x86_64.AppImage",
         id if id == ORCA.id => "orca-linux.AppImage",
-        id if id == TERMIX.id => return crate::pending::termix_appimage_asset(release, asset),
+        id if id == TERMIX.id => "termix_linux_x64_appimage.AppImage",
         _ => {
             return reviewed_assets(app.repo, &release.tag).any(|reviewed| reviewed.name.ends_with(".AppImage") && &reviewed == asset);
         }

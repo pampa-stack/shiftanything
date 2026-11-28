@@ -1720,6 +1720,48 @@ pub const ZULIP: crate::CraftApp = crate::CraftApp {
     mac_team: Some("66KHCWMEYB"),
 };
 
+pub const NORMCAP: crate::CraftApp = crate::CraftApp {
+    id: "normcap",
+    name: "NormCap",
+    tagline: "Copy text from a screen region with local OCR",
+    repo: "dynobo/normcap",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 120, 200],
+    ink_light: [36, 74, 140],
+    ink_dark: [150, 190, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "dynobo",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://dynobo.github.io/normcap/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const LOCALLY_UNCENSORED: crate::CraftApp = crate::CraftApp {
+    id: "locally-uncensored",
+    name: "Locally Uncensored",
+    tagline: "Generate images and video on your own computer",
+    repo: "PurpleDoubleD/locally-uncensored",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [132, 72, 200],
+    ink_light: [86, 40, 140],
+    ink_dark: [200, 160, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "PurpleDoubleD and contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://locallyuncensored.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -3866,6 +3908,8 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     QALCULATE,
     PDFARRANGER,
     SCREENTOGIF,
+    NORMCAP,
+    LOCALLY_UNCENSORED,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

@@ -1772,6 +1772,8 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         },
         "openpencil" => publisher(c::OPEN_PENCIL.repo, &["dannote"]),
         "screentogif" => publisher(c::SCREENTOGIF.repo, &["Nicke Manarin"]),
+        "normcap" => WindowsMsiRecipe { exes: &["NormCap.exe"], ..publisher(c::NORMCAP.repo, &["dynobo"]) },
+        "locally-uncensored" => WindowsMsiRecipe { exes: &["locally-uncensored.exe"], ..publisher(c::LOCALLY_UNCENSORED.repo, &["PurpleDoubleD"]) },
         _ => return None,
     })
 }
@@ -2863,6 +2865,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("storytold/anicraft", "v0.3.0") => &[("anicraft-0.3.0-windows-x64.msi", 29_470_720, "b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb")],
         ("storytold/anicraft", "v0.2.1") => &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")],
+        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => &[("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df")],
+        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")],
+        ("dynobo/normcap", "v0.6.0") => &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")],
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

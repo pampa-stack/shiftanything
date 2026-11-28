@@ -2,10 +2,11 @@
 
 import argparse
 import hashlib
+import http.client
 import json
 import re
 import subprocess
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -433,31 +434,51 @@ class VisibleText(HTMLParser):
     SKIP = {"script", "style", "noscript", "template", "svg", "head", "nav", "header", "footer", "aside",
             "form", "iframe", "button", "select", "dialog"}
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    MAIN = {"main", "article"}
+    MAX_DEPTH = 200
 
     def __init__(self):
         super().__init__()
         self.stack = []
+        self.open = Counter()
+        self.skipped = 0
+        self.main = 0
         self.main_text = []
         self.all_text = []
 
     def handle_starttag(self, tag, attrs):
-        if tag not in self.VOID:
-            self.stack.append(tag)
+        if tag in self.VOID:
+            return
+        if len(self.stack) >= self.MAX_DEPTH:
+            raise ValueError("Pagina con annidamento eccessivo")
+        self.stack.append(tag)
+        self.open[tag] += 1
+        self.skipped += tag in self.SKIP
+        self.main += tag in self.MAIN
 
     def handle_endtag(self, tag):
         # Close up to the matching tag, so a missing </p> inside a footer cannot hide the rest of the page.
-        if tag in self.stack:
-            while self.stack.pop() != tag:
-                pass
+        if self.open[tag] > 0:
+            while (closed := self.stack.pop()) != tag:
+                self.mark_closed(closed)
+            self.mark_closed(tag)
+
+    def mark_closed(self, tag):
+        self.open[tag] -= 1
+        self.skipped -= tag in self.SKIP
+        self.main -= tag in self.MAIN
 
     def handle_data(self, data):
-        if not self.SKIP.intersection(self.stack):
+        if not self.skipped:
             self.all_text.append(data)
-            if {"main", "article"}.intersection(self.stack):
+            if self.main:
                 self.main_text.append(data)
 
     def text(self):
-        return " ".join("".join(self.main_text or self.all_text).split())
+        everything = " ".join("".join(self.all_text).split())
+        content = " ".join("".join(self.main_text).split())
+        # A side <article> (related post) must not stand in for the whole page.
+        return content if len(content) * 2 >= len(everything) else everything
 
 
 def page_hash(payload, content_type):
@@ -520,7 +541,9 @@ def doc_hash(url):
 def check_docs(catalog, baseline, selected):
     """Compare each agent documentation page with the committed hash; a new page or source is only recorded."""
     previous = baseline.get("apps") or {}
-    pages, changes, skipped = {}, [], []
+    known = {app["id"] for app in catalog}
+    checked = set()
+    pages, changes, skipped = {app_id: entry for app_id, entry in previous.items() if app_id in known}, [], []
     for app in catalog:
         app_id = app["id"]
         if selected and app_id not in selected:
@@ -531,16 +554,15 @@ def check_docs(catalog, baseline, selected):
         url = sources[0]
         try:
             digest = doc_hash(url)
-        except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
             skipped.append({"id": app_id, "reason": "doc_source_error"})
-            if app_id in previous:
-                pages[app_id] = previous[app_id]
             continue
+        checked.add(app_id)
         pages[app_id] = {"source": url, "hash": digest}
         before = previous.get(app_id)
         if before and before.get("source") == url and before.get("hash") != digest:
             changes.append({"id": app_id, "source": url, "before": before["hash"], "after": digest})
-    return {"doc_checked": sorted(pages), "doc_changes": changes, "doc_skipped": skipped}, {"schema": 1, "apps": pages}
+    return {"doc_checked": sorted(checked), "doc_changes": changes, "doc_skipped": skipped}, {"schema": 1, "apps": pages}
 
 
 def docs_baseline(document):

@@ -1,3 +1,5 @@
+#[cfg(target_os = "linux")]
+use super::deb;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -195,19 +197,20 @@ fn installed_version(version: &str) -> Result<bool, &'static str> {
 }
 
 #[cfg(target_os = "linux")]
-fn apply(_exe: &Path, version: &str, bytes: &[u8]) -> Result<(), &'static str> {
+fn apply(exe: &Path, version: &str, bytes: &[u8]) -> Result<(), &'static str> {
     let staging = tempfile::tempdir().map_err(|_| "installation_failed")?;
     let path = staging.path().join("shiftanything.deb");
     std::fs::write(&path, bytes).map_err(|_| "installation_failed")?;
-    for (field, expected) in [("Package", "shiftanything"), ("Architecture", "amd64"), ("Version", version)] {
-        let result = Command::new("/usr/bin/dpkg-deb").arg("-f").arg(&path).arg(field).output().map_err(|_| "release_invalid")?;
-        if !result.status.success() || String::from_utf8_lossy(&result.stdout).trim() != expected {
-            return Err("release_invalid");
-        }
-    }
+    // Fails before the password prompt when the signed package isn't this release. Root checks again on its own copy.
+    deb::describes_this_release(Path::new(deb::DPKG_DEB), &path, version)?;
+    // The file above can be rewritten by any process of this user while the prompt is open. Root installs a copy
+    // of it that matches the SHA-256 of the bytes verified here, never the file itself (see `deb`).
     let result = Command::new("/usr/bin/pkexec")
-        .args(["/usr/bin/apt-get", "-y", "--no-remove", "--only-upgrade", "install", "--"])
-        .arg(path)
+        .arg(exe)
+        .arg("--install-update-deb")
+        .arg(&path)
+        .arg(deb::sha256_hex(bytes))
+        .arg(version)
         .stdin(std::process::Stdio::null())
         .status()
         .map_err(|_| "installation_failed")?;

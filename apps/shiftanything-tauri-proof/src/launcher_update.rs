@@ -1,4 +1,6 @@
 //! Publisher-signed updates of the launcher itself. Catalog app updates are separate.
+#[cfg(target_os = "linux")]
+mod deb;
 #[cfg(any(target_os = "macos", target_os = "linux"))]
 mod signed;
 
@@ -15,6 +17,12 @@ pub(crate) fn check_packaged_channel() -> Result<(), &'static str> {
     return signed::check_packaged_channel();
     #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     Err("installation_unsupported")
+}
+
+/// The root half of a Linux update, run by `pkexec` as `shiftanything --install-update-deb <package> <sha256> <version>`.
+#[cfg(target_os = "linux")]
+pub(crate) fn install_update_deb(source: &std::path::Path, sha256: &str, version: &str) -> Result<(), &'static str> {
+    deb::run_elevated(source, sha256, version)
 }
 
 #[derive(Clone, Serialize)]

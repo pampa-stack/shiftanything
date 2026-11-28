@@ -27,6 +27,16 @@ pub(crate) fn start(args: Vec<OsString>) -> Result<Option<Launch>, StartupError>
         crate::launcher_update::check_packaged_channel()?;
         return Ok(None);
     }
+    #[cfg(target_os = "linux")]
+    if args.first().is_some_and(|flag| flag == "--install-update-deb") {
+        // The elevated half of an update, run by pkexec before any window exists.
+        let [_, package, sha256, version] = args.as_slice() else { return Err("Expected --install-update-deb <package> <sha256> <version>".into()) };
+        let (Some(sha256), Some(version)) = (sha256.to_str(), version.to_str()) else {
+            return Err("--install-update-deb takes UTF-8 arguments".into());
+        };
+        crate::launcher_update::install_update_deb(Path::new(package), sha256, version)?;
+        return Ok(None);
+    }
     #[cfg(windows)]
     if !args.is_empty() {
         return windows_arguments(&args);

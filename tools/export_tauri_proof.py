@@ -29,6 +29,11 @@ build = importlib.import_module('doop_build')
 # Render the catalog bundled by Rust. Regia supplies the design and may have
 # a separate catalog in progress.
 design.APPS = json.loads((root / 'crates/core/curated.json').read_text())
+# The page generator reads agent as {kind, source}; the catalog now keeps a list of entries.
+sys.path.append(str(root / 'tools'))
+import agente_schema
+for app in design.APPS:
+    app['agent'] = agente_schema.legacy_view(app['agent'])
 design.BY_ID = {app['id']: app for app in design.APPS}
 manifest = []
 for name in ['Archivo', 'Inter', 'GeistMono']:

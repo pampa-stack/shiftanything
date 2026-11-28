@@ -5948,6 +5948,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-updater",
  "tempfile",
+ "winreg 0.55.0",
 ]
 
 [[package]]

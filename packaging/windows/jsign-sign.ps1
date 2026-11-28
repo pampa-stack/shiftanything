@@ -38,6 +38,8 @@ try {
     [IO.File]::WriteAllText($path, $secrets[$kind], [Text.UTF8Encoding]::new($false))
     $arguments += @("--$kind", "file:$path")
   }
+  # Windows PowerShell 5.1 turns native stderr into errors when Tauri captures it; the exit code decides instead.
+  $ErrorActionPreference = 'Continue'
   & java.exe @arguments $File
   if ($LASTEXITCODE -ne 0) { throw "jsign failed for $File (exit $LASTEXITCODE)." }
 } finally {

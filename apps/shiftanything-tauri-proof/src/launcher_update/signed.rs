@@ -1,5 +1,6 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use std::path::{Path, PathBuf};
+#[cfg(not(windows))]
 use std::process::Command;
 use std::time::Duration;
 use tauri::{AppHandle, Context, Url, Wry};
@@ -277,7 +278,7 @@ fn apply(_exe: &Path, version: &str, bytes: &[u8]) -> Result<(), &'static str> {
 }
 
 #[cfg(windows)]
-const UNINSTALL_KEY: &str = concat!(r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\", env!("SHIFT_WINDOWS_PRODUCT"));
+const UNINSTALL_KEY: &str = concat!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\", env!("SHIFT_WINDOWS_PRODUCT"));
 
 /// Only the per-user NSIS installation registered for this exact executable and version can update itself.
 #[cfg(windows)]
@@ -286,15 +287,9 @@ fn installed_path() -> Result<PathBuf, &'static str> {
         return Err("installation_unsupported");
     }
     let exe = std::env::current_exe().and_then(std::fs::canonicalize).map_err(|_| "installation_unsupported")?;
-    let value = |name: &str| -> Result<String, &'static str> {
-        let reg = Path::new(&std::env::var_os("SystemRoot").ok_or("installation_unsupported")?).join(r"System32\reg.exe");
-        let reg = reg.to_str().ok_or("installation_unsupported")?.to_owned();
-        let output = Command::new(reg).args(["query", UNINSTALL_KEY, "/v", name]).output().map_err(|_| "installation_unsupported")?;
-        if !output.status.success() {
-            return Err("installation_unsupported");
-        }
-        registry_value(&String::from_utf8_lossy(&output.stdout), name).ok_or("installation_unsupported")
-    };
+    // Read through the registry API: the values stay UTF-16, so paths with any characters compare exactly, and no console opens.
+    let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(UNINSTALL_KEY).map_err(|_| "installation_unsupported")?;
+    let value = |name: &str| key.get_value::<String, _>(name).map_err(|_| "installation_unsupported");
     let folder = PathBuf::from(value("InstallLocation")?.trim_matches('"'));
     let registered = std::fs::canonicalize(folder.join(value("MainBinaryName")?)).map_err(|_| "installation_unsupported")?;
     let uninstaller = folder.join("uninstall.exe");
@@ -304,20 +299,9 @@ fn installed_path() -> Result<PathBuf, &'static str> {
     Ok(exe)
 }
 
-/// Reads one REG_SZ value from `reg query` output.
-#[cfg(any(windows, test))]
-fn registry_value(output: &str, name: &str) -> Option<String> {
-    output.lines().find_map(|line| {
-        let rest = line.trim_start().strip_prefix(name)?;
-        let rest = rest.strip_prefix(|c: char| c.is_whitespace())?.trim_start().strip_prefix("REG_SZ")?;
-        let value = rest.strip_prefix(|c: char| c.is_whitespace())?.trim();
-        (!value.is_empty()).then(|| value.to_owned())
-    })
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{channel, nsis_setup, plugin_config, registry_value, trusted_download, trusted_url};
+    use super::{channel, nsis_setup, plugin_config, trusted_download, trusted_url};
 
     #[test]
     fn the_plugin_reads_the_signed_version_requirement() {
@@ -373,13 +357,5 @@ mod tests {
         setup.extend_from_slice(b"\xEF\xBE\xAD\xDENullsoftInst");
         assert!(nsis_setup(&setup));
         assert!(!nsis_setup(&setup[2..]));
-    }
-
-    #[test]
-    fn registry_values_are_read_by_exact_name() {
-        let output = "\r\nHKEY_CURRENT_USER\\Software\\X\r\n    InstallLocation    REG_SZ    \"C:\\Users\\a b\\ShiftAnything\"\r\n    InstallLocationOld    REG_SZ    D:\\x\r\n";
-        assert_eq!(registry_value(output, "InstallLocation").as_deref(), Some("\"C:\\Users\\a b\\ShiftAnything\""));
-        assert_eq!(registry_value(output, "Install"), None);
-        assert_eq!(registry_value(output, "DisplayVersion"), None);
     }
 }

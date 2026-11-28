@@ -38,7 +38,17 @@ async def main():
             office = next(app for app in flathub["apps"] if app["id"] == "libreoffice")
             assert office["popularity"]["kind"] == "flathub_installs" and office["popularity"]["page"].startswith("https://flathub.org/apps/")
             meetily = (await session.call_tool("get_app", {"app_id": "meetily"})).structuredContent["app"]
-            assert meetily["agent"]["kind"] != "mcp"
+            assert isinstance(meetily["agent"], list)
+            photocraft = (await session.call_tool("get_app", {"app_id": "photocraft"})).structuredContent["app"]
+            assert any(entry["kind"] == "mcp" and entry["source"].startswith("https://") and entry["verified_at"] for entry in photocraft["agent"])
+            counts = filters["agent_control"]
+            for control in ["mcp", "cli", "api", "none", "unchecked", "unknown"]:
+                found = (await session.call_tool("search_apps", {"control": control, "limit": 30})).structuredContent
+                assert found["total"] == counts["unchecked" if control == "unknown" else control], control
+                for app in found["apps"]:
+                    entries = app["agent"]
+                    assert all(entry["source"].startswith("https://") and entry["verified_at"] for entry in entries), app["id"]
+                    assert (not entries) if control in ("unchecked", "unknown") else any(entry["kind"] == control for entry in entries), (control, app["id"])
             tenacity = (await session.call_tool("get_app", {"app_id": "tenacity"})).structuredContent["app"]
             assert tenacity["platform_support"]["windows"] and tenacity["distribution"][0]["download_size"] > 0
             profiles = (await session.call_tool("comparison_profiles", {"query": "PHÓTOSHÓP®"})).structuredContent

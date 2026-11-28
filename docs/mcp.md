@@ -8,6 +8,8 @@ Il client avvia il server con trasporto stdio e con `--automation-read-root`, `-
 uv run tools/mcp_catalogo.py --automation-read-root "$PWD" --automation-write-root "$PWD"
 ```
 
+Nel catalogo, `agent` di ogni app è un elenco: voci `api`, `cli`, `mcp` con fonte, data del controllo e tipo di accesso. Un elenco vuoto significa «non ancora controllato», mai «non esiste»; una sola voce `none` significa «controllato, niente trovato». `search_apps` filtra con `control`: `mcp`, `cli`, `api`, `none`, `unchecked` (`unknown` resta come sinonimo di `unchecked`). La forma di `agent` è cambiata rispetto a `{kind, source}`; formato e regole in [agent-control](agent-control/README.md).
+
 Senza `--bridge-root` sono disponibili soltanto `catalog_filters`, `search_apps` e `get_app`. Il server rifiuta l'avvio senza entrambe le root. Non espone shell, script, argomenti di avvio, percorsi o URL forniti dall'agente.
 
 ## Comandi reali del protocollo

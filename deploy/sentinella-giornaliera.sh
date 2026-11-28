@@ -4,8 +4,9 @@
 # Usa il login di `gh` già presente sulla macchina: nessun token nuovo.
 # Esce con codice diverso da 0 solo per errori veri: copia dedicata mancante o non aggiornabile, `gh` senza
 # login o GitHub irraggiungibile, nessuna release letta (rete giù), issue non scritta. Pagine o app saltate
-# stanno nel report e non sono errori.
-# Argomenti extra vanno a aggiorna_release.py (per esempio --app meetily per una prova).
+# sono elencate nell'uscita (journal) e non sono errori.
+# Argomenti extra vanno a aggiorna_release.py. Con --app (per esempio --app meetily) l'elenco è parziale:
+# è una prova e la issue non viene toccata, si stampa solo il testo che avrebbe.
 # Variabili d'ambiente, tutte facoltative:
 #   GITHUB_REPOSITORY  proprietario/nome (predefinita: pampa-stack/shiftanything)
 #   SENTINELLA_COPIA   copia dedicata (predefinita: /mnt/dati/lavori/shiftanything-sentinella)
@@ -25,9 +26,32 @@ main() {
     echo "Copia dedicata mancante: $copy. Si crea con: gh repo clone $repo $copy" >&2
     exit 2
   fi
+  # Un solo giro alla volta: il timer e una prova a mano non si pestano.
+  exec 9> "$(git -C "$copy" rev-parse --absolute-git-dir)/sentinella.lock"
+  if ! flock -n 9; then
+    echo "Un altro giro è già in corso su $copy" >&2
+    exit 3
+  fi
+  if [ -n "$(git -C "$copy" status --porcelain --untracked-files=no)" ]; then
+    echo "La copia dedicata $copy ha modifiche a mano: ripulirla prima del giro" >&2
+    exit 5
+  fi
   # Catalogo e baseline sono quelli del ramo principale, mai di una copia a metà lavoro.
   git -C "$copy" fetch --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch"
   git -C "$copy" checkout --quiet --detach "origin/$branch"
+  for file in tools/aggiorna_release.py tools/apri_issue_aggiornamenti.py tools/doc-hashes.json; do
+    if [ ! -f "$copy/$file" ]; then
+      echo "Nel ramo $branch manca $file: il timer si abilita solo dopo l'unione della PR della sentinella" >&2
+      exit 4
+    fi
+  done
+  local issue_flags=()
+  local argument
+  for argument in "$@"; do
+    if [ "$argument" = "--app" ] || [[ "$argument" == --app=* ]]; then
+      issue_flags=(--dry-run)
+    fi
+  done
 
   local author
   author="$(gh api user --jq .login)"
@@ -44,9 +68,14 @@ if not report["checked"]:
     sys.exit("Nessuna release letta: rete o GitHub non raggiungibili")
 print(f"Release lette: {len(report['checked'])}, app saltate: {len(report['skipped'])}, "
       f"pagine cambiate: {len(report.get('doc_changes', []))}, pagine saltate: {len(report.get('doc_skipped', []))}")
+reasons = {}
+for item in report["skipped"] + report.get("doc_skipped", []):
+    reasons.setdefault(item["reason"], []).append(item["id"])
+for reason, ids in sorted(reasons.items()):
+    print(f"  saltate per {reason}: {' '.join(sorted(ids))}")
 PY
   python3 "$copy/tools/apri_issue_aggiornamenti.py" --report "$work/snapshot/release-report.json" \
-    --repo "$repo" --author "$author"
+    --repo "$repo" --author "$author" "${issue_flags[@]}"
 }
 
 # Il checkout può riscrivere questo stesso file mentre gira: bash legge prima tutta la funzione,

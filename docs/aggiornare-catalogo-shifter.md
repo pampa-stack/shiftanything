@@ -44,7 +44,7 @@ Limiti noti: le pagine con data o contatori dentro `main` possono dare falsi cam
 
 ### Esecuzione ogni giorno su VPS1
 
-Le GitHub Actions sono spente su `pampa-stack/shiftanything`, quindi il giro gira con un timer systemd utente su VPS1, con il login `gh` già presente sulla macchina: nessun token nuovo e nessun segreto su GitHub. Serve Python 3.11 o successivo e `gh` con login.
+Le GitHub Actions sono spente su `pampa-stack/shiftanything`, quindi il giro gira con un timer systemd utente su VPS1, con il login `gh` già presente sulla macchina: nessun token nuovo e nessun segreto su GitHub. Serve Python 3.11 o successivo, `gh` con login e `git` che riesca a leggere il repo (la copia clonata con `gh repo clone` usa SSH; con HTTPS serve `gh auth setup-git`).
 
 Il giro usa una **copia dedicata** del repo, `/mnt/dati/lavori/shiftanything-sentinella`, diversa da quella dei worktree di Orca. Si crea una volta sola:
 
@@ -52,18 +52,29 @@ Il giro usa una **copia dedicata** del repo, `/mnt/dati/lavori/shiftanything-sen
 gh repo clone pampa-stack/shiftanything /mnt/dati/lavori/shiftanything-sentinella
 ```
 
-Il comando unico, prima di tutto, fa `git fetch` e `git checkout --detach` del ramo principale (`f/pro-371-next-verification`) in quella copia, così catalogo e `tools/doc-hashes.json` sono sempre quelli del ramo. Poi legge release e pagine e apre o aggiorna la issue. Se la copia manca esce con codice 2 e dice come crearla. Si prova a mano, per una sola app:
+Il comando unico, prima di tutto, prende un blocco (un solo giro alla volta), poi fa `git fetch` e `git checkout --detach` del ramo principale (`f/pro-371-next-verification`) in quella copia, così catalogo e `tools/doc-hashes.json` sono sempre quelli del ramo. Poi legge release e pagine e apre o aggiorna la issue. Il timer si abilita **dopo** l'unione della PR della sentinella: finché il ramo non contiene `deploy/`, `tools/apri_issue_aggiornamenti.py` e `tools/doc-hashes.json` il comando si ferma con un errore chiaro.
+
+Con `--app` l'elenco è parziale, quindi è una **prova** e non tocca la issue: stampa il testo che avrebbe scritto.
 
 ```sh
 /mnt/dati/lavori/shiftanything-sentinella/deploy/sentinella-giornaliera.sh --app meetily
 ```
 
-Esce con 0 anche quando alcune pagine o app vengono saltate (stanno nel report e nel journal). Esce con un codice diverso da 0 solo per errori veri: copia mancante o non aggiornabile, `gh` senza login o GitHub irraggiungibile, nessuna release letta, issue non scritta. Variabili facoltative (solo nomi): `GITHUB_REPOSITORY` (proprietario/nome), `SENTINELLA_COPIA` (percorso della copia), `SENTINELLA_RAMO` (ramo da leggere). Gli argomenti extra vanno a `tools/aggiorna_release.py`.
+Uscite diverse da 0, solo per errori veri: 2 copia mancante, 3 un altro giro in corso, 4 file della sentinella assenti nel ramo, 5 copia con modifiche a mano; poi gli errori di `git` (fetch non riuscito), `gh` senza login o GitHub irraggiungibile, nessuna release letta, issue non scritta. Pagine e app saltate non sono errori: l'uscita le elenca per motivo e restano nel journal. Variabili facoltative (solo nomi): `GITHUB_REPOSITORY` (proprietario/nome), `SENTINELLA_COPIA` (percorso della copia, solo per prove), `SENTINELLA_RAMO` (ramo da leggere). Gli argomenti extra vanno a `tools/aggiorna_release.py`.
 
-I due file in `deploy/` si installano come unità utente (`~/.config/systemd/user/`, poi `systemctl --user daemon-reload` e `systemctl --user enable --now shiftanything-sentinella.timer`):
+La issue la scrive il login di `gh` della macchina, non il bot dei workflow: il Manager deve fidarsi di quel login.
 
-- `shiftanything-sentinella.service`: esegue il comando una volta, tempo massimo 20 minuti.
-- `shiftanything-sentinella.timer`: ogni giorno alle 05:23 (ora della macchina), con `Persistent=true` per recuperare un giro perso a macchina spenta.
+I due file in `deploy/` si installano come unità utente. Il 28 novembre 2026 un giro intero (529 release e 162 pagine) è durato 3 minuti e 48 secondi, il service ammette 20 minuti e, se la rete non è ancora su dopo un riavvio, ritenta dopo 10 minuti fino a 3 volte in 2 ore.
+
+```sh
+systemctl --user link /mnt/dati/lavori/shiftanything-sentinella/deploy/shiftanything-sentinella.service \
+  /mnt/dati/lavori/shiftanything-sentinella/deploy/shiftanything-sentinella.timer
+systemctl --user enable --now shiftanything-sentinella.timer
+loginctl enable-linger "$USER"
+```
+
+- `shiftanything-sentinella.timer`: ogni giorno alle 05:23 (ora della macchina), con `Persistent=true` per recuperare un giro perso a macchina spenta. `enable-linger` serve perché il timer parta anche senza una sessione aperta.
+- `shiftanything-sentinella.service`: esegue il comando una volta.
 
 L'esito si legge con `journalctl --user -u shiftanything-sentinella.service`.
 

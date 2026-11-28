@@ -1,5 +1,7 @@
 [Unit]
 Description=Sentinella degli aggiornamenti delle app di Sh*ftAnything
+StartLimitIntervalSec=2h
+StartLimitBurst=3
 
 [Service]
 Type=oneshot
@@ -8,3 +10,6 @@ ExecStart=/mnt/dati/lavori/shiftanything-sentinella/deploy/sentinella-giornalier
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONDONTWRITEBYTECODE=1
 TimeoutStartSec=20min
+# Rete non ancora su dopo un riavvio: ritenta dopo 10 minuti, al massimo 3 volte in 2 ore.
+Restart=on-failure
+RestartSec=10min

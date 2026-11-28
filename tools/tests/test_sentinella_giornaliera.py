@@ -55,18 +55,18 @@ class DailyCommandTests(unittest.TestCase):
     def git(self, folder, *args):
         return subprocess.run([*GIT, "-C", str(folder), *args], check=True, capture_output=True, text=True).stdout.strip()
 
-    def run_command(self, before, **flags):
+    def run_command(self, before, extra=(), **flags):
         catalog = [{"id": "meetily", "repo": REPO, "release": before},
                    {"id": "senza-release", "repo": "https://github.com/example/missing"}]
         for name, data in (("catalog.json", catalog), ("shifter.json", {"profiles": []}), ("rules.json", [])):
             (self.root / name).write_text(json.dumps(data), encoding="utf-8")
-        env = {**os.environ, "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}", "PYTHONDONTWRITEBYTECODE": "1",
-               "FAKE_LOG": str(self.root / "gh.log"), "FAKE_RELEASE": str(FIXTURE),
+        inherited = {key: value for key, value in os.environ.items() if key != "PYTHONDONTWRITEBYTECODE"}
+        env = {**inherited, "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}", "FAKE_LOG": str(self.root / "gh.log"), "FAKE_RELEASE": str(FIXTURE),
                "FAKE_BODY": str(self.root / "body.md"), "SENTINELLA_COPIA": str(self.copy),
                "SENTINELLA_RAMO": BRANCH, **flags}
         result = subprocess.run(
             [str(COMMAND), "--catalog", str(self.root / "catalog.json"), "--shifter", str(self.root / "shifter.json"),
-             "--approved", str(self.root / "rules.json")],
+             "--approved", str(self.root / "rules.json"), *extra],
             cwd=self.root, env=env, capture_output=True, text=True, timeout=60, check=False)
         log = (self.root / "gh.log").read_text(encoding="utf-8") if (self.root / "gh.log").exists() else ""
         return result, log
@@ -102,11 +102,53 @@ class DailyCommandTests(unittest.TestCase):
         self.assertIn("gh repo clone", result.stderr)
         self.assertNotIn("issue create", log)
 
+    def test_a_run_limited_with_app_is_a_trial_and_leaves_the_issue_alone(self):
+        result, log = self.run_command({**self.observed, "version": "v0.4.0"}, extra=["--app", "meetily"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("`meetily` · release · v0.4.0 → v0.5.0", result.stdout)
+        self.assertNotIn("issue create", log)
+        self.assertNotIn("label create", log)
+
+    def test_the_skipped_apps_are_listed_in_the_output(self):
+        result, _ = self.run_command(self.observed)
+        self.assertIn("saltate per no_stable_supported_source: senza-release", result.stdout)
+
+    def test_a_second_run_at_the_same_time_stops_with_a_clear_message(self):
+        lock = Path(self.git(self.copy, "rev-parse", "--absolute-git-dir")) / "sentinella.lock"
+        with lock.open("w") as held:
+            subprocess.run(["flock", "-n", str(held.fileno())], pass_fds=[held.fileno()], check=True)
+            result, log = self.run_command(self.observed)
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("già in corso", result.stderr)
+        self.assertNotIn("issue create", log)
+
+    def test_a_copy_edited_by_hand_is_refused_not_silently_used(self):
+        (self.copy / "tools" / "aggiorna_release.py").write_text("sbagliato\n", encoding="utf-8")
+        result, log = self.run_command(self.observed)
+        self.assertEqual(result.returncode, 5)
+        self.assertIn("modifiche a mano", result.stderr)
+        self.assertNotIn("issue create", log)
+
+    def test_a_branch_without_the_sentinel_files_stops_before_enabling_anything(self):
+        self.git(self.seed, "rm", "-q", "tools/doc-hashes.json")
+        self.git(self.seed, "commit", "-q", "-m", "senza baseline")
+        result, log = self.run_command(self.observed)
+        self.assertEqual(result.returncode, 4)
+        self.assertIn("manca tools/doc-hashes.json", result.stderr)
+        self.assertNotIn("issue create", log)
+
+    def test_a_branch_that_does_not_exist_is_an_error(self):
+        result, log = self.run_command(self.observed, SENTINELLA_RAMO="f/non-esiste")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("non-esiste", result.stderr)
+        self.assertNotIn("issue create", log)
+
     def test_real_errors_exit_nonzero_and_write_nothing(self):
-        for flags in ({"FAKE_DOWN": "1"}, {"FAKE_NO_LOGIN": "1"}):
+        for flags, message in (({"FAKE_DOWN": "1"}, "Nessuna release letta"), ({"FAKE_NO_LOGIN": "1"}, "")):
             with self.subTest(flags=flags):
                 result, log = self.run_command({**self.observed, "version": "v0.4.0"}, **flags)
                 self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
                 self.assertNotIn("issue create", log)
                 (self.root / "gh.log").unlink(missing_ok=True)
 

@@ -90,6 +90,12 @@ impl Profile {
         let query = normalize(query);
         !query.is_empty() && std::iter::once(&self.name).chain(&self.aliases).any(|name| normalize(name).contains(&query))
     }
+    /// True when the app has confirmed support for at least one documented feature.
+    pub fn confirms(&self, app_id: &str) -> bool {
+        self.candidates
+            .iter()
+            .any(|candidate| candidate.app_id == app_id && candidate.evidence.values().any(|evidence| evidence.state == State::Supported))
+    }
     pub fn evidence(&self, app_id: &str, feature: &str) -> Option<&Evidence> {
         self.candidates.iter().find(|candidate| candidate.app_id == app_id)?.evidence.get(feature)
     }
@@ -162,6 +168,35 @@ impl Dataset {
                 query.is_empty() || normalize(software.name).contains(&query) || software.profile.is_some_and(|profile| profile.matches(&query))
             })
             .collect()
+    }
+
+    /// Exact product match on a name or alias, for links from curated lists such as the work kits.
+    pub fn profile_named(&self, name: &str) -> Option<&Profile> {
+        let name = normalize(name);
+        self.profiles.iter().find(|profile| std::iter::once(&profile.name).chain(&profile.aliases).any(|known| normalize(known) == name))
+    }
+
+    /// One row per profile: the catalog apps with at least one confirmed feature, most first.
+    /// It counts documented alternatives; it does not measure popularity or quality.
+    pub fn confirmed_alternatives(&self) -> Vec<(&Profile, Vec<&str>)> {
+        let catalog = catalog_sort_names();
+        let mut rows: Vec<_> = self
+            .profiles
+            .iter()
+            .map(|profile| {
+                let apps = profile
+                    .candidates
+                    .iter()
+                    .map(|candidate| candidate.app_id.as_str())
+                    .filter(|app_id| catalog.contains_key(app_id) && profile.confirms(app_id))
+                    .collect::<BTreeSet<_>>();
+                let mut apps: Vec<_> = apps.into_iter().collect();
+                apps.sort_by_key(|app_id| (catalog.get(app_id).map(String::as_str), *app_id));
+                (profile, apps)
+            })
+            .collect();
+        rows.sort_by_cached_key(|(profile, apps)| (std::cmp::Reverse(apps.len()), normalize(&profile.name)));
+        rows
     }
 
     /// Explicit qualified IDs reuse evidence; free labels never acquire evidence by name.
@@ -303,6 +338,19 @@ mod tests {
         }
     }
     #[test]
+    fn profiles_never_list_the_same_feature_twice() {
+        for profile in &data().unwrap().profiles {
+            let mut ids = BTreeSet::new();
+            let mut names = BTreeSet::new();
+            for feature in &profile.features {
+                assert!(ids.insert(feature.id.as_str()), "{}: feature id {} repeats", profile.id, feature.id);
+                for (language, name) in [("it", &feature.name.it), ("en", &feature.name.en)] {
+                    assert!(names.insert((language, normalize(name))), "{}: feature {name:?} repeats", profile.id);
+                }
+            }
+        }
+    }
+    #[test]
     fn product_search_accepts_accents_case_and_trademark_signs_without_selecting_free_text() {
         let profiles = &data().unwrap().profiles;
         assert!(profiles.iter().any(|profile| profile.matches("PHÓTOSHÓP®")));
@@ -326,7 +374,7 @@ mod tests {
 
         let kits = crate::kits::data().unwrap();
         let step = kits.kits.iter().flat_map(|kit| &kit.steps).find(|step| step.paid.iter().any(|name| name == "Figma")).unwrap();
-        assert_eq!(step.compare.as_deref(), Some(comparison.id.as_str()));
+        assert!(step.paid.iter().any(|paid| data().unwrap().profile_named(paid).is_some_and(|profile| profile.id == comparison.id)));
         assert_eq!(step.options.iter().map(|option| option.app.as_str()).collect::<BTreeSet<_>>(), candidates);
         for entry in kits.rankings.iter().flat_map(|ranking| &ranking.entries).filter(|entry| entry.paid == "Figma") {
             assert_eq!(entry.compare.as_deref(), Some(comparison.id.as_str()));

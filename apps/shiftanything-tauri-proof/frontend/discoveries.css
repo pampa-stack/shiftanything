@@ -95,6 +95,8 @@
 .kit-app-actions a { text-decoration:none; }
 .kit-rank-apps { flex-wrap:wrap; gap:10px; }
 .kit-metric { font-variant-numeric:tabular-nums; }
+.kit-paid + .kit-paid { margin-top:12px; }
+.kit-paid > .btn { display:block; margin-top:6px; }
 @media (max-width:1100px) {
   .kit-app { grid-template-columns:1fr; }
   .kit-app-actions { justify-content:flex-start; }

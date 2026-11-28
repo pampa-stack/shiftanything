@@ -1,0 +1,12 @@
+PR tip: fed24070d575ef281bb4d7fddd68620357e243df (A, B); control C: b1da35207d95ee8bd969d1d34448cc84694fa65a (merge base, no PR)
+Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25); tauri-cli tauri-cli 2.13.0
+Guest: Ubuntu 24.04.5 LTS, pkexec 124-2ubuntu1.24.04.4, agent policykit-1-gnome 0.105-7ubuntu5
+5ea00234804d6a5cc5f17eeab574b970665d20255e65445289de79a45c135c02  shiftanything_0.21.1_amd64-local.deb
+6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5  shiftanything_0.21.2_amd64-local.deb
+9751104e3050e17b642dc9cf7b18db91cd82228a61d5ac89d6d194a9a29b603f  shiftanything_0.21.0_amd64-local.deb
+Served on AX42 (tailnet only, 2026-11-28 23:18:17Z -> 23:24:27Z):
+6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5  ShiftAnything-0.21.2-linux-amd64.deb
+90697f758bc973b01c69c6ad5bc580806927d1fddd1dd89ba62e5a98e364c8ce  latest.json
+latest.json (signature shortened):
+{"version": "0.21.2", "platforms": {"linux-x86_64-deb": {"signature": "dW50cnVzdGVkIGNvbW1lbnQ6...", "url": "https://ax42.tail680f56.ts.net:8443/ShiftAnything-0.21.2-linux-amd64.deb"}}}
+Test key ID FD9E263BE1A918C2 (throwaway, made in the guest, deleted with it; release key is 2507AFA05790C9FB)

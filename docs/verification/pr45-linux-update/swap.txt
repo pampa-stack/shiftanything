@@ -1,0 +1,37 @@
+## swap 2026-11-28T23:20:35Z (separate ssh session of qa, dialog open)
+/tmp/.tmppk0SUG/shiftanything.deb
+dpkg-deb: building package 'shiftanything' in '/tmp/scambiato.deb'.
+0f672df144809f2a22146afbe60ea71ed139c962add59f08e52cd75a8b94dd3c  /tmp/.tmppk0SUG/shiftanything.deb
+6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5  /tmp/originale.deb
+Description: SCAMBIATO
+ Browse, compare, install and update supported applications from Sh*ftAnything.
+Version: 0.21.2
+--- NON VALIDO: primo tentativo, la password digitata con `xdotool type --window` non è arrivata alla finestra (GTK ignora gli eventi sintetici); pkexec era ancora in attesa. Lo stato qui sotto è prima dell'autenticazione.
+--- after password 2026-11-28T23:22:18Z
+installed: shiftanything	0.21.1
+description: Desktop launcher for open-source apps
+ Browse, compare, install and update supported applications from Sh*ftAnything.
+0
+ls: cannot access '/run/shiftanything-update-*': No such file or directory
+Nov 28 23:18:32 shift-launcher-qa pkexec[27890]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:18:32 shift-launcher-qa pkexec[27890]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/true]
+Nov 28 23:19:22 shift-launcher-qa pkexec[28837]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:19:22 shift-launcher-qa pkexec[28837]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmpyP7VsJ/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+--- apt history entries since 23:20:
+--- launcher stderr:
+Native catalog requested
+--- after password 2026-11-28T23:22:42Z (pkexec ended after 2s)
+installed: shiftanything	0.21.1
+description: Desktop launcher for open-source apps
+SCAMBIATO count in installed description: 0
+ls: cannot access '/run/shiftanything-update-*': No such file or directory
+Nov 28 23:18:32 shift-launcher-qa pkexec[27890]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:18:32 shift-launcher-qa pkexec[27890]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/true]
+Nov 28 23:19:22 shift-launcher-qa pkexec[28837]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:19:22 shift-launcher-qa pkexec[28837]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmpyP7VsJ/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+Nov 28 23:22:38 shift-launcher-qa pkexec[30039]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:22:38 shift-launcher-qa pkexec[30039]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmppk0SUG/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+--- apt history entries since 23:20:
+--- launcher stderr:
+Native catalog requested
+Error: "package_changed"

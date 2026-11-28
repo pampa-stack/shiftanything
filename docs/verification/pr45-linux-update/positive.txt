@@ -1,0 +1,47 @@
+## positive 2026-11-28T23:19:50Z
+shiftanything	0.21.2
+/run: no shiftanything-update-*
+running launcher: 28998 /usr/bin/shiftanything
+Nov 28 23:18:32 shift-launcher-qa pkexec[27890]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:18:32 shift-launcher-qa pkexec[27890]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/true]
+Nov 28 23:19:22 shift-launcher-qa pkexec[28837]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:19:22 shift-launcher-qa pkexec[28837]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmpyP7VsJ/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+--- apt term.log notes about _apt/sandbox:
+0
+--- apt history (last):
+Start-Date: 2026-11-28  23:19:22
+Commandline: /usr/bin/apt-get -y --no-remove --only-upgrade install -- /run/shiftanything-update-61lra5/shiftanything.deb
+Requested-By: qa (1000)
+Upgrade: shiftanything:amd64 (0.21.1, 0.21.2)
+End-Date: 2026-11-28  23:19:26
+--- launcher stderr:
+Native catalog requested
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ qa @ session #60: bash[28060], shiftanything[28195]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.

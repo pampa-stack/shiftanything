@@ -1,0 +1,26 @@
+## control swap on 0.21.0 without PR 2026-11-28T23:23:54Z
+31623 /usr/bin/pkexec /usr/bin/apt-get -y --no-remove --only-upgrade install -- /tmp/.tmprr0CN6/shiftanything.deb
+/tmp/.tmprr0CN6/shiftanything.deb
+dpkg-deb: building package 'shiftanything' in '/tmp/scambiato.deb'.
+b710a8350d83c5e036b8d7e8060a6def6996af3251cb67efc04e577f05952b17  /tmp/.tmprr0CN6/shiftanything.deb
+6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5  /tmp/originale.deb
+--- after password 2026-11-28T23:24:09Z (pkexec ended after 2s)
+installed: shiftanything	0.21.2
+description: SCAMBIATO
+Nov 28 23:22:38 shift-launcher-qa pkexec[30039]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:22:38 shift-launcher-qa pkexec[30039]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmppk0SUG/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+Nov 28 23:23:08 shift-launcher-qa pkexec[30937]: qa: Error executing command as another user: Request dismissed [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmpeOxgNc/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+Nov 28 23:24:04 shift-launcher-qa pkexec[31623]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:24:04 shift-launcher-qa pkexec[31623]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/apt-get -y --no-remove --only-upgrade install -- /tmp/.tmprr0CN6/shiftanything.deb]
+--- apt history:
+Start-Date: 2026-11-28  23:24:05
+Commandline: /usr/bin/apt-get -y --no-remove --only-upgrade install -- /tmp/.tmprr0CN6/shiftanything.deb
+Requested-By: qa (1000)
+Upgrade: shiftanything:amd64 (0.21.0, 0.21.2)
+End-Date: 2026-11-28  23:24:06
+--- launcher stderr (apt output tail):
+
+User sessions running outdated binaries:
+ qa @ session #60: bash[28060]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.

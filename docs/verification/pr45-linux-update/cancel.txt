@@ -1,0 +1,12 @@
+## cancel 2026-11-28T23:23:12Z
+installed: shiftanything	0.21.1
+ls: cannot access '/run/shiftanything-update-*': No such file or directory
+Nov 28 23:22:38 shift-launcher-qa pkexec[30039]: pam_unix(polkit-1:session): session opened for user root(uid=0) by qa(uid=1000)
+Nov 28 23:22:38 shift-launcher-qa pkexec[30039]: qa: Executing command [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmppk0SUG/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+Nov 28 23:23:08 shift-launcher-qa pkexec[30937]: qa: Error executing command as another user: Request dismissed [USER=root] [TTY=unknown] [CWD=/home/qa] [COMMAND=/usr/bin/shiftanything --install-update-deb /tmp/.tmpeOxgNc/shiftanything.deb 6319fdec754c689e912308e1e53d587a0c2740399a8bf98643c7d6914b1d4de5 0.21.2]
+Nov 28 23:22:38 shift-launcher-qa polkitd[6611]: Operator of unix-session:60 successfully authenticated as unix-user:qa to gain ONE-SHOT authorization for action org.freedesktop.policykit.exec for unix-process:29641:92441 [/usr/bin/shiftanything] (owned by unix-user:qa)
+Nov 28 23:23:08 shift-launcher-qa polkitd[6611]: Operator of unix-session:60 FAILED to authenticate to gain authorization for action org.freedesktop.policykit.exec for unix-process:29641:92441 [/usr/bin/shiftanything] (owned by unix-user:qa)
+--- launcher stderr:
+Native catalog requested
+Error: "package_changed"
+Error executing command as another user: Request dismissed

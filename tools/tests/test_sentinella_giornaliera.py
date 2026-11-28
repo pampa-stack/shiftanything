@@ -124,7 +124,10 @@ class DailyCommandTests(unittest.TestCase):
 
     def test_a_copy_edited_by_hand_is_refused_not_silently_used(self):
         (self.copy / "tools" / "aggiorna_release.py").write_text("sbagliato\n", encoding="utf-8")
+        before = self.git(self.copy, "rev-parse", "HEAD")
+        self.git(self.seed, "commit", "-q", "--allow-empty", "-m", "avanza")
         result, log = self.run_command(self.observed)
+        self.assertEqual(self.git(self.copy, "rev-parse", "HEAD"), before)
         self.assertEqual(result.returncode, 5)
         self.assertIn("modifiche a mano", result.stderr)
         self.assertNotIn("issue create", log)
@@ -144,11 +147,15 @@ class DailyCommandTests(unittest.TestCase):
         self.assertNotIn("issue create", log)
 
     def test_real_errors_exit_nonzero_and_write_nothing(self):
-        for flags, message in (({"FAKE_DOWN": "1"}, "Nessuna release letta"), ({"FAKE_NO_LOGIN": "1"}, "")):
+        for flags, message in (({"FAKE_DOWN": "1"}, "Nessuna release letta"), ({"FAKE_NO_LOGIN": "1"}, None)):
             with self.subTest(flags=flags):
                 result, log = self.run_command({**self.observed, "version": "v0.4.0"}, **flags)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn(message, result.stderr)
+                if message:
+                    self.assertIn(message, result.stderr)
+                else:
+                    # Without a login nothing else is asked of GitHub.
+                    self.assertEqual(log.strip(), "api user --jq .login")
                 self.assertNotIn("issue create", log)
                 (self.root / "gh.log").unlink(missing_ok=True)
 

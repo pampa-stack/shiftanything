@@ -10,6 +10,8 @@ ExecStart=/mnt/dati/lavori/shiftanything-sentinella/deploy/sentinella-giornalier
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONDONTWRITEBYTECODE=1
 TimeoutStartSec=20min
-# Rete non ancora su dopo un riavvio: ritenta dopo 10 minuti, al massimo 3 volte in 2 ore.
+# Rete non ancora su dopo un riavvio: ritenta dopo 10 minuti, 3 avvii in tutto in 2 ore.
+# Copia mancante (2), file assenti nel ramo (4) o copia modificata a mano (5) non passano aspettando.
 Restart=on-failure
 RestartSec=10min
+RestartPreventExitStatus=2 4 5

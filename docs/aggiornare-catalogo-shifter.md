@@ -64,7 +64,7 @@ Uscite diverse da 0, solo per errori veri: 2 copia mancante, 3 un altro giro in 
 
 La issue la scrive il login di `gh` della macchina, non il bot dei workflow: il Manager deve fidarsi di quel login.
 
-I due file in `deploy/` si installano come unità utente. Il 28 novembre 2026 un giro intero (529 release e 162 pagine) è durato 3 minuti e 48 secondi, il service ammette 20 minuti e, se la rete non è ancora su dopo un riavvio, ritenta dopo 10 minuti fino a 3 volte in 2 ore.
+I due file in `deploy/` si installano come unità utente. Il 28 novembre 2026 un giro intero (529 release e 162 pagine) è durato 3 minuti e 48 secondi, il service ammette 20 minuti e, se la rete non è ancora su dopo un riavvio, ritenta dopo 10 minuti, per 3 avvii in tutto in 2 ore (non ritenta copia mancante, file assenti nel ramo o copia modificata a mano).
 
 ```sh
 systemctl --user link /mnt/dati/lavori/shiftanything-sentinella/deploy/shiftanything-sentinella.service \
@@ -75,6 +75,8 @@ loginctl enable-linger "$USER"
 
 - `shiftanything-sentinella.timer`: ogni giorno alle 05:23 (ora della macchina), con `Persistent=true` per recuperare un giro perso a macchina spenta. `enable-linger` serve perché il timer parta anche senza una sessione aperta.
 - `shiftanything-sentinella.service`: esegue il comando una volta.
+
+Le unità collegate puntano ai file della copia, che il giro giornaliero può cambiare: una modifica a `deploy/` vale dopo `systemctl --user daemon-reload` e dal giro successivo a quello in cui arriva. `--catalog`, `--shifter`, `--baseline` e `--approved` servono solo per prove: con un file parziale la issue vera verrebbe riscritta.
 
 L'esito si legge con `journalctl --user -u shiftanything-sentinella.service`.
 

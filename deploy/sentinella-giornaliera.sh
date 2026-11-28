@@ -37,8 +37,9 @@ main() {
     exit 5
   fi
   # Catalogo e baseline sono quelli del ramo principale, mai di una copia a metà lavoro.
-  git -C "$copy" fetch --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch"
-  git -C "$copy" checkout --quiet --detach "origin/$branch"
+  # Il blocco (descrittore 9) non passa ai programmi lanciati: un git gc staccato non lo tiene aperto.
+  git -C "$copy" fetch --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch" 9>&-
+  git -C "$copy" checkout --quiet --detach "origin/$branch" 9>&-
   for file in tools/aggiorna_release.py tools/apri_issue_aggiornamenti.py tools/doc-hashes.json; do
     if [ ! -f "$copy/$file" ]; then
       echo "Nel ramo $branch manca $file: il timer si abilita solo dopo l'unione della PR della sentinella" >&2
@@ -54,12 +55,12 @@ main() {
   done
 
   local author
-  author="$(gh api user --jq .login)"
+  author="$(gh api user --jq .login 9>&-)"
   work="$(mktemp -d)"
 
   python3 "$copy/tools/aggiorna_release.py" --docs-baseline "$copy/tools/doc-hashes.json" \
-    --output "$work/snapshot" "$@" > "$work/release-watch.log"
-  python3 - "$work/snapshot/release-report.json" <<'PY'
+    --output "$work/snapshot" "$@" > "$work/release-watch.log" 9>&-
+  python3 - "$work/snapshot/release-report.json" 9>&- <<'PY'
 import json
 import sys
 
@@ -75,7 +76,7 @@ for reason, ids in sorted(reasons.items()):
     print(f"  saltate per {reason}: {' '.join(sorted(ids))}")
 PY
   python3 "$copy/tools/apri_issue_aggiornamenti.py" --report "$work/snapshot/release-report.json" \
-    --repo "$repo" --author "$author" "${issue_flags[@]}"
+    --repo "$repo" --author "$author" "${issue_flags[@]}" 9>&-
 }
 
 # Il checkout può riscrivere questo stesso file mentre gira: bash legge prima tutta la funzione,

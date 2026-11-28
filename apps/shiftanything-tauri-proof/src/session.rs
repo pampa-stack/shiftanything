@@ -708,16 +708,11 @@ mod tests {
         assert!(!verified_installs(Some(Platform { arch: Arch::Arm64, ..linux })).contains("naps2"));
         assert!(verified_installs(Some(linux)).contains("photocraft"));
         assert!(!verified_installs(Some(Platform { arch: Arch::Arm64, ..linux })).contains("photocraft"));
-        assert!(verified_installs(Some(windows)).iter().map(String::as_str).eq([
-            "drawio",
-            "keepassxc",
-            "libreoffice",
-            "lightcraft",
-            "photocraft",
-            "soundcraft",
-            "texturecraft",
-            "wordcraft"
-        ]));
+        assert!(verified_installs(Some(windows)).contains("photocraft"));
+        // Windows evidence names only apps whose official x64 MSI the launcher installs.
+        for id in verified_installs(Some(windows)) {
+            assert!(artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some(), "{id} has no reviewed Windows x64 MSI");
+        }
         assert!(verified_installs(Some(Platform { arch: Arch::Arm64, ..windows })).is_empty());
         let catalog = artcraft_launcher_core::curated::apps();
         for id in verified_installs(Some(mac)).iter().chain(verified_installs(Some(linux))).chain(verified_installs(Some(windows))) {

@@ -995,6 +995,13 @@ fn destination(
                 .filter(|dir| dir.file_name().is_some_and(|name| name.eq_ignore_ascii_case("program")))
                 .and_then(Path::parent)
                 .map(Path::to_path_buf),
+            // A package whose folder property or executable path the launcher doesn't own keeps
+            // the folder Windows Installer recorded for it.
+            PackageKind::Msi
+                if artcraft_launcher_core::release::windows_msi_recipe(app.id).is_some_and(|r| !r.exes.is_empty() || !r.folders.is_empty()) =>
+            {
+                None
+            }
             PackageKind::Msi => exe.parent().filter(|_| exe.is_absolute()).map(Path::to_path_buf),
             _ => None,
         });

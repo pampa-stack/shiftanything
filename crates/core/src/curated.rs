@@ -1698,6 +1698,48 @@ pub const ZULIP: crate::CraftApp = crate::CraftApp {
     mac_team: Some("66KHCWMEYB"),
 };
 
+pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
+    id: "atomic-chat",
+    name: "Atomic Chat",
+    tagline: "Local AI models in a desktop chat",
+    repo: "AtomicBot-ai/Atomic-Chat",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [62, 122, 238],
+    ink_light: [30, 76, 168],
+    ink_dark: [150, 186, 255],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Atomic Chat",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://atomic.chat"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const PDFSAM_BASIC: crate::CraftApp = crate::CraftApp {
+    id: "pdfsam-basic",
+    name: "PDFsam Basic",
+    tagline: "Merge, split and rotate PDF pages",
+    repo: "torakiki/pdfsam",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [208, 52, 44],
+    ink_light: [150, 30, 24],
+    ink_dark: [255, 156, 148],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Andrea Vacondio",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://pdfsam.org/pdfsam-basic/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const AIDER_DESK: crate::CraftApp = crate::CraftApp {
     id: "aiderdesk",
     name: "AiderDesk",
@@ -3646,6 +3688,8 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     VORSSAINT,
     ONIONSHARE,
     ZULIP,
+    ATOMIC_CHAT,
+    PDFSAM_BASIC,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

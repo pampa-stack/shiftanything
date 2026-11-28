@@ -9,6 +9,12 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+function Invoke-Native([string] $Exe, [string[]] $Arguments) {
+  # Windows PowerShell 5.1 turns native stderr into errors when output is captured; the exit code decides instead.
+  $ErrorActionPreference = 'Continue'
+  & $Exe @Arguments
+}
+
 function Write-Utf8([string] $Path, [string] $Text) {
   # Windows PowerShell 5.1 writes a BOM with -Encoding utf8, which JSON readers reject.
   [IO.File]::WriteAllText($Path, $Text, [Text.UTF8Encoding]::new($false))
@@ -19,7 +25,13 @@ $app = Join-Path $root 'apps\shiftanything-tauri-proof'
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new output directory.' }
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Build on Windows x64.' }
 
-$metadata = & cargo.exe metadata --no-deps --format-version 1 --manifest-path (Join-Path $root 'Cargo.toml') | ConvertFrom-Json
+# The receipt names the commit, so the build must come from exactly that clean checkout.
+$head = Invoke-Native git.exe @('-C', $root, 'rev-parse', 'HEAD')
+if ($LASTEXITCODE -ne 0 -or $head -ne $SourceCommit) { throw "The checkout is at $head, not $SourceCommit." }
+$dirty = Invoke-Native git.exe @('-C', $root, 'status', '--porcelain')
+if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'The checkout has local changes.' }
+
+$metadata = Invoke-Native cargo.exe @('metadata', '--no-deps', '--format-version', '1', '--manifest-path', (Join-Path $root 'Cargo.toml')) | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw 'cargo metadata failed.' }
 $cargoVersion = @($metadata.packages | Where-Object { $_.name -eq 'shiftanything-tauri-proof' })[0].version
 $tauriVersion = (Get-Content -LiteralPath (Join-Path $app 'tauri.conf.json') -Raw | ConvertFrom-Json).version
@@ -68,7 +80,7 @@ $bundleArgs += @('--', '--locked')
 
 Push-Location $app
 try {
-  & cargo.exe @bundleArgs
+  Invoke-Native cargo.exe $bundleArgs
   if ($LASTEXITCODE -ne 0) { throw "Tauri build failed (exit $LASTEXITCODE)." }
 } finally { Pop-Location }
 

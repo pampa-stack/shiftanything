@@ -73,6 +73,9 @@ pub enum PackageKind {
     Flatpak,
     /// Linux or FreeBSD tarball (`bin/<app>`, `share/…`).
     TarGz,
+    /// Linux xz-compressed tarball holding one self-contained app folder. No recipe selects it
+    /// yet: see [`crate::pending`].
+    TarXz,
 }
 
 impl PackageKind {
@@ -91,6 +94,7 @@ impl PackageKind {
             Self::ArchPkg => "Arch package (.pkg.tar.zst)",
             Self::Flatpak => "Flatpak bundle",
             Self::TarGz => "Tarball (.tar.gz)",
+            Self::TarXz => "Tarball (.tar.xz)",
         }
     }
 
@@ -107,6 +111,7 @@ impl PackageKind {
             Self::ArchPkg => ".pkg.tar.zst",
             Self::Flatpak => ".flatpak",
             Self::MacTarGz | Self::TarGz => ".tar.gz",
+            Self::TarXz => ".tar.xz",
             Self::MacTarXz => ".txz",
         }
     }
@@ -745,7 +750,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if crate::release::qualified_linux_appimage_recipe(stems).is_some() {
         return platform == linux_x64
             || (platform == mac_arm64
-                && ([crate::curated::DYAD.id, NEOVIDE.id, crate::curated::OPENSCREEN.id].iter().any(|id| stems.contains(id))
+                && ([crate::curated::DYAD.id, NEOVIDE.id, crate::curated::OPENSCREEN.id, crate::curated::TERMIX.id]
+                    .iter()
+                    .any(|id| stems.contains(id))
                     || crate::release::qualified_mac_dmg_recipe(stems).is_some()));
     }
     if [

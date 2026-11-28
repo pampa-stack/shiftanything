@@ -4102,8 +4102,8 @@
         {
           "id": "power-query",
           "name": {
-            "it": "Pulire e trasformare i dati con Power Query",
-            "en": "Clean and transform data with Power Query"
+            "it": "Pulire e trasformare tabelle di dati (Power Query)",
+            "en": "Clean and transform data tables (Power Query)"
           },
           "source": "https://support.microsoft.com/en-us/office/about-power-query-in-excel-7104fbee-9e62-4cb9-a02e-5bfb1a6c536a"
         }
@@ -4830,7 +4830,7 @@
           "evidence": {
             "analytics": {
               "state": "supported",
-              "source": "https://matomo.org/faq/log-analytics-tool/is-matomo-truly-free-to-use-what-are-the-costs-or-requirements/",
+              "source": "https://matomo.org/features/",
               "note": {
                 "it": "Raccogli statistiche e usa rapporti sulle visite sul tuo server.",
                 "en": "Collect statistics and use visitor reports on your own server."
@@ -6030,13 +6030,13 @@
         {
           "id": "notes",
           "name": {
-            "it": "Mantenere la documentazione",
-            "en": "Maintain documentation"
+            "it": "Tenere note e documentazione",
+            "en": "Keep notes and documentation"
           },
           "source": "https://evernote.com/"
         },
         {
-          "id": "notes-training-documentation",
+          "id": "materials",
           "name": {
             "it": "Raccogliere note e materiali",
             "en": "Collect notes and materials"
@@ -6056,7 +6056,7 @@
                 "en": "Organize notes, attachments and checklists in notebooks."
               }
             },
-            "notes-training-documentation": {
+            "materials": {
               "state": "supported",
               "source": "https://joplinapp.org/help/",
               "note": {
@@ -6069,7 +6069,7 @@
         {
           "app_id": "trilium",
           "evidence": {
-            "notes-training-documentation": {
+            "materials": {
               "state": "supported",
               "source": "https://triliumnotes.org/",
               "note": {
@@ -6350,7 +6350,7 @@
           "evidence": {
             "editor": {
               "state": "supported",
-              "source": "https://zed.dev/terms/zed",
+              "source": "https://zed.dev/docs/configuring-languages",
               "note": {
                 "it": "Lavora sul codice con editor e integrazione linguistica.",
                 "en": "Work on code with an editor and language integration."

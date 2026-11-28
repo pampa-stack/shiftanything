@@ -1,5 +1,6 @@
 //! Role kits reuse curated details, comparison evidence and the guarded native bulk installer.
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::OnceLock;
 
 use artcraft_launcher_core::{
     automation::{Operation, Request},
@@ -229,11 +230,10 @@ impl LauncherUi {
     }
 
     fn kit_confirmed_ranking(&mut self, ui: &mut Ui) {
-        let Ok(data) = shifter::data() else {
+        let (Ok(data), Some(rows)) = (shifter::data(), confirmed_rows()) else {
             ui.label(tl!("Comparison data unavailable"));
             return;
         };
-        let rows = data.confirmed_alternatives();
         ui.heading(tl!("Confirmed open source alternatives"));
         ui.label(tl!(
             "One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality."
@@ -263,7 +263,12 @@ impl LauncherUi {
                         self.compare_button(ui, &profile.name, Some(&profile.id));
                     });
                     row.col(|ui| {
-                        ui.label(apps.len().to_string());
+                        ui.label(apps.len().to_string()).accessible_name(format!(
+                            "{} · {}: {}",
+                            profile.name,
+                            tl!("Confirmed alternatives"),
+                            apps.len()
+                        ));
                     });
                     row.col(|ui| {
                         ui.push_id(&profile.id, |ui| {
@@ -305,7 +310,22 @@ impl LauncherUi {
     }
 }
 fn shifter_profile(paid: &str) -> Option<&'static str> {
-    shifter::data().ok()?.profile_named(paid).map(|profile| profile.id.as_str())
+    static NAMES: OnceLock<BTreeMap<String, &'static str>> = OnceLock::new();
+    let names = NAMES.get_or_init(|| {
+        let Ok(data) = shifter::data() else { return BTreeMap::new() };
+        data.profiles
+            .iter()
+            .flat_map(|profile| {
+                std::iter::once(&profile.name).chain(&profile.aliases).map(move |name| (shifter::normalize(name), profile.id.as_str()))
+            })
+            .collect()
+    });
+    names.get(&shifter::normalize(paid)).copied()
+}
+type RankedRows = Vec<(&'static shifter::Profile, Vec<&'static str>)>;
+fn confirmed_rows() -> Option<&'static RankedRows> {
+    static ROWS: OnceLock<Option<RankedRows>> = OnceLock::new();
+    ROWS.get_or_init(|| shifter::data().ok().map(shifter::Dataset::confirmed_alternatives)).as_ref()
 }
 fn compact_count(count: u64) -> String {
     if count >= 1_000_000 {

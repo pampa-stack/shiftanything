@@ -190,7 +190,9 @@ impl Dataset {
                     .map(|candidate| candidate.app_id.as_str())
                     .filter(|app_id| catalog.contains_key(app_id) && profile.confirms(app_id))
                     .collect::<BTreeSet<_>>();
-                (profile, apps.into_iter().collect::<Vec<_>>())
+                let mut apps: Vec<_> = apps.into_iter().collect();
+                apps.sort_by_key(|app_id| (catalog.get(app_id).map(String::as_str), *app_id));
+                (profile, apps)
             })
             .collect();
         rows.sort_by_cached_key(|(profile, apps)| (std::cmp::Reverse(apps.len()), normalize(&profile.name)));
@@ -359,7 +361,7 @@ mod tests {
 
         let kits = crate::kits::data().unwrap();
         let step = kits.kits.iter().flat_map(|kit| &kit.steps).find(|step| step.paid.iter().any(|name| name == "Figma")).unwrap();
-        assert_eq!(step.compare.as_deref(), Some(comparison.id.as_str()));
+        assert!(step.paid.iter().any(|paid| data().unwrap().profile_named(paid).is_some_and(|profile| profile.id == comparison.id)));
         assert_eq!(step.options.iter().map(|option| option.app.as_str()).collect::<BTreeSet<_>>(), candidates);
         for entry in kits.rankings.iter().flat_map(|ranking| &ranking.entries).filter(|entry| entry.paid == "Figma") {
             assert_eq!(entry.compare.as_deref(), Some(comparison.id.as_str()));

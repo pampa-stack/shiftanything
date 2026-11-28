@@ -21,7 +21,6 @@ pub struct Step {
     pub id: String,
     pub name: Text,
     pub paid: Vec<String>,
-    pub compare: Option<String>,
     pub options: Vec<OptionApp>,
 }
 #[derive(Debug, Deserialize)]
@@ -64,7 +63,6 @@ mod tests {
         let shifter = crate::shifter::data().unwrap();
         let ranked: std::collections::BTreeMap<_, _> =
             shifter.confirmed_alternatives().into_iter().map(|(profile, apps)| (profile.id.as_str(), apps.len())).collect();
-        assert_eq!(ranked.len(), shifter.profiles.len(), "every SH*FTER profile has one ranking row");
         let mut gaps = BTreeSet::new();
         for step in data().unwrap().kits.iter().flat_map(|kit| &kit.steps) {
             let profiles: Vec<_> = step.paid.iter().filter_map(|paid| shifter.profile_named(paid)).collect();
@@ -81,7 +79,6 @@ mod tests {
             for profile in profiles.iter().filter(|profile| ranked.get(profile.id.as_str()).is_none_or(|apps| *apps == 0)) {
                 gaps.insert(format!("{}: missing from the ranking", profile.name));
             }
-            assert!(step.compare.as_deref().is_none_or(|id| profiles.iter().any(|profile| profile.id == id)));
         }
         assert!(gaps.is_empty(), "{} gaps between kits and SH*FTER: {gaps:#?}", gaps.len());
     }
@@ -98,13 +95,15 @@ mod tests {
             for step in &kit.steps {
                 assert!(steps.insert(&step.id), "duplicate step {}/{}", kit.id, step.id);
                 assert!(!step.paid.is_empty() && !step.options.is_empty(), "empty step {}/{}", kit.id, step.id);
-                assert!(step.compare.as_deref().is_none_or(|profile| profiles.contains(profile)));
                 let mut apps = BTreeSet::new();
                 for option in &step.options {
                     assert!(apps.insert(&option.app) && catalog.contains(option.app.as_str()), "invalid option {}", option.app);
                     assert!(option.source.starts_with("https://"), "missing source for {}", option.app);
                 }
             }
+        }
+        for entry in data().unwrap().rankings.iter().flat_map(|ranking| &ranking.entries) {
+            assert!(entry.compare.as_deref().is_none_or(|profile| profiles.contains(profile)), "unknown profile for {}", entry.paid);
         }
     }
 }

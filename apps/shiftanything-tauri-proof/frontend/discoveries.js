@@ -247,6 +247,8 @@
     const paidHeading = it ? 'Software con piani a pagamento' : 'Software with paid plans';
     const freeHeading = it ? 'Alternative open source' : 'Open-source alternatives';
     const rankingHeading = it ? 'Classifica' : 'Rankings';
+    const confirmedTitle = it ? 'Alternative libere confermate' : 'Confirmed open source alternatives';
+    const confirmedMetric = it ? 'Alternative confermate' : 'Confirmed alternatives';
     const compact = new Intl.NumberFormat(language, {notation:'compact', maximumFractionDigits:1});
     const percentage = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:1});
     const detailLabel = it ? 'Scheda' : 'App details';
@@ -258,7 +260,11 @@
     feedback.setAttribute('role', 'status');
     const picked = node('span');
     picked.setAttribute('aria-live', 'polite');
-    const compare = id => button(it?'Confronta in SH*FTER':'Compare in SH*FTER', () => window.dispatchEvent(new CustomEvent('shiftanything:compare', {detail:id})));
+    const compare = (id, paid) => {
+      const result = button(it?'Confronta in SH*FTER':'Compare in SH*FTER', () => window.dispatchEvent(new CustomEvent('shiftanything:compare', {detail:id})));
+      result.setAttribute('aria-label', `${result.textContent} · ${paid}`);
+      return result;
+    };
     let choices = [];
     let currentKit;
     let requesting = false;
@@ -370,8 +376,13 @@
       const rows = kit.steps.map(step => {
         const phase = node('th', label(step.name));
         phase.scope = 'row';
-        const paid = node('td', step.paid.join(' · '));
-        if (step.compare) paid.append(compare(step.compare));
+        const paid = node('td');
+        for (const link of step.paid_links) {
+          const item = node('div', '', 'kit-paid');
+          item.append(node('span', link.paid));
+          if (link.compare) item.append(compare(link.compare, link.paid));
+          paid.append(item);
+        }
         const alternatives = node('td');
         const options = node('div', '', 'kit-apps');
         for (const option of step.options) {
@@ -385,27 +396,37 @@
       updateSelection();
       steps.dispatchEvent(new CustomEvent('kit-logos-rendered', {bubbles:true}));
     }
+    function rankingRow(entry, metric) {
+      const paid = node('th', entry.paid);
+      paid.scope = 'row';
+      if (entry.compare) paid.append(compare(entry.compare, entry.paid));
+      const value = node('td', metric, 'kit-metric');
+      const alternatives = node('td');
+      const options = node('div', '', 'kit-rank-apps');
+      for (const id of entry.apps) {
+        const app = catalog.get(id);
+        if (!app) continue;
+        const item = node('span');
+        item.append(summary(app), appDetails(app));
+        options.append(item);
+      }
+      alternatives.append(options);
+      return [paid, value, alternatives];
+    }
     function renderRanking(sample) {
       const intro = node('p', label(sample.scope), 'kit-intro');
       intro.append(' ', source(sample.publisher, 'survey:'+sample.id, sample.source));
-      const rows = sample.entries.map(entry => {
-        const paid = node('th', entry.paid);
-        paid.scope = 'row';
-        if (entry.compare) paid.append(compare(entry.compare));
-        const value = node('td', percentage.format(entry.value / 100), 'kit-metric');
-        const alternatives = node('td');
-        const options = node('div', '', 'kit-rank-apps');
-        for (const id of entry.apps) {
-          const app = catalog.get(id);
-          if (!app) continue;
-          const item = node('span');
-          item.append(summary(app), appDetails(app));
-          options.append(item);
-        }
-        alternatives.append(options);
-        return [paid, value, alternatives];
-      });
+      const rows = sample.entries.map(entry => rankingRow(entry, percentage.format(entry.value / 100)));
       rankingTable.replaceChildren(intro, table([paidHeading, label(sample.metric), freeHeading], rows));
+      rankingTable.dispatchEvent(new CustomEvent('kit-logos-rendered', {bubbles:true}));
+    }
+    // Generated from the SH*FTER profiles: it counts documented alternatives, not popularity or quality.
+    function renderConfirmed() {
+      const intro = node('p', it
+        ? `Una riga per ogni software a pagamento dello SH*FTER. Conta le app del catalogo con almeno una funzione confermata da una fonte: non misura popolarità né qualità. Fonti controllate il ${work.confirmed.checked_on}.`
+        : `One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality. Evidence checked on ${work.confirmed.checked_on}.`, 'kit-intro');
+      const rows = work.confirmed.rows.map(entry => rankingRow(entry, String(entry.apps.length)));
+      rankingTable.replaceChildren(intro, table([paidHeading, confirmedMetric, freeHeading], rows));
       rankingTable.dispatchEvent(new CustomEvent('kit-logos-rendered', {bubbles:true}));
     }
     function addTab(group, name, activate) {
@@ -428,6 +449,7 @@
       return {tab, fields:searchable.map(value => ' ' + normalize(value))};
     });
     addTab(roles, rankingHeading, () => { rolePanel.hidden = true; rankings.hidden = false; });
+    addTab(studies, confirmedTitle, renderConfirmed);
     for (const sample of work.rankings) addTab(studies, label(sample.name), () => renderRanking(sample));
     const kitSearch = node('input');
     kitSearch.type = 'search';

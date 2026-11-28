@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.18.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\figcraft-v0.18.0.json
+OFFICIAL https://github.com/storytold/figcraft/releases/download/v0.18.0/figcraft-0.18.0-windows-x64.msi bytes=81408000 sha256=2cace2cd43a4a0eba989525045a4dfe6077faebfa354dce235a7c0a461993053
+AFTER version=0.18.0 source=Msi location=C:\Program Files\ArtCraft\FigCraft\figcraft.exe package={69B2A17E-9FBD-4C92-BBE0-C30C43459B90}
+VERIFIED figcraft-0.18.0-windows-x64.msi v0.18.0 bytes=81408000 sha256=2cace2cd43a4a0eba989525045a4dfe6077faebfa354dce235a7c0a461993053
+PASS install 3.3s: FigCraft installed: 0.18.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\figcraft.txt
+### launch old
+BEFORE version=0.18.0 source=Msi location=C:\Program Files\ArtCraft\FigCraft\figcraft.exe package={69B2A17E-9FBD-4C92-BBE0-C30C43459B90}
+PASS launch 1.2s: Launch request accepted
+EXIT=0
+### kill old
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+figcraft 5180 FigCraft        0.18.0     
+
+
+
+KILLED 1
+### update v0.18.1
+BEFORE version=0.18.0 source=Msi location=C:\Program Files\ArtCraft\FigCraft\figcraft.exe package={69B2A17E-9FBD-4C92-BBE0-C30C43459B90}
+RELEASE_JSON C:/sq/w50/releases\figcraft-v0.18.1.json
+OFFICIAL https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-windows-x64.msi bytes=81408000 sha256=ac443eae9751cb129e030f2d5ee1bf5cc1fbd8c0da1650bbfe590a928a01971e
+AFTER version=0.18.1 source=Msi location=C:\Program Files\ArtCraft\FigCraft\figcraft.exe package={7F2D0A80-42AA-4E92-887C-BB1A7CC79B52}
+VERIFIED figcraft-0.18.1-windows-x64.msi v0.18.1 bytes=81408000 sha256=ac443eae9751cb129e030f2d5ee1bf5cc1fbd8c0da1650bbfe590a928a01971e
+PASS update 4.8s: FigCraft updated to 0.18.1
+EXIT=0
+### launch new
+BEFORE version=0.18.1 source=Msi location=C:\Program Files\ArtCraft\FigCraft\figcraft.exe package={7F2D0A80-42AA-4E92-887C-BB1A7CC79B52}
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+### kill new
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+figcraft 4444 FigCraft        0.18.1     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.18.1 source=Msi location=C:\Program Files\ArtCraft\FigCraft\figcraft.exe package={7F2D0A80-42AA-4E92-887C-BB1A7CC79B52}
+AFTER none
+PASS uninstall 1.2s: FigCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\figcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

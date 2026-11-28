@@ -453,13 +453,23 @@
   },
   "windows": {
     "x64": [
+      "cadcraft",
+      "craft-anything",
+      "deckcraft",
+      "designcraft",
       "drawio",
+      "figcraft",
+      "filmcraft",
+      "gridcraft",
       "keepassxc",
       "libreoffice",
       "lightcraft",
+      "pdfcraft",
       "photocraft",
+      "solidcraft",
       "soundcraft",
       "texturecraft",
+      "vectorcraft",
       "wordcraft"
     ]
   }

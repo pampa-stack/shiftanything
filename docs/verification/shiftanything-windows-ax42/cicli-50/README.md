@@ -21,6 +21,9 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 - Deskreen CE ha aperto la richiesta di Windows Firewall «Do you want to allow public and private networks to access this app?». La finestra di Windows è rimasta aperta dopo la rimozione di Deskreen e si vede sopra le catture di SimpleX, Whispering, Meetily e VSCodium; l'app è dietro e il processo con la sua finestra è nel log. Da quel punto il passo di chiusura chiude anche questa richiesta.
 - Flameshot non apre una finestra: parte nell'area di notifica di Windows. Le sue catture mostrano solo il desktop con il collegamento Flameshot; la prova che l'app gira è il processo `flameshot.exe` con `FileVersion` 14.0.0 e poi 15.0.0 nel log.
 - Da QOwnNotes in poi si vede dietro le app la prima schermata di Microsoft Edge, aperta da Windows durante il lotto. Non copre le finestre delle app, che sono davanti; il ciclo di Flameshot è stato rifatto con Edge chiuso.
+- Le prime catture di ScreenToGif e AniCraft erano nere perché lo schermo del guest era andato in standby. Lo standby è stato spento e i due cicli rifatti da capo. Per svegliare lo schermo il runner premeva Maiusc, e Windows ha aperto il dialogo «Sticky Keys» davanti ad AniCraft, Locally Uncensored e NormCap; le app sono dietro, aperte, e il processo con la sua `FileVersion` è nel log.
+- NormCap ha una sola release con MSI Windows x64 (v0.6.0): il suo ciclo è installazione, apertura e rimozione, senza aggiornamento. Il log lo dice nella riga `NO_UPDATE`.
+- Licenze: Locally Uncensored è AGPL-3.0 e NormCap GPL-3.0-or-later. Il launcher scarica e installa i loro MSI ufficiali; il loro codice sorgente non è stato letto.
 
 ## Risultati
 
@@ -64,6 +67,10 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 | nomacs | 3.22.4 → 3.22.5 | `nomacs-setup-x64.msi` 48.074.752 byte | non firmato | `C:\Program Files\nomacs\bin` | 3.22.4 / 3.22.5 | [prima](nomacs/open-old.png) · [dopo](nomacs/open-new.png) · [log](nomacs/cycle.log) |
 | Qalculate! (GTK) | v5.11.0 → v5.12.0 | `qalculate-5.12.0-x64.msi` 70.448.128 byte | non firmato | `C:\Program Files\Qalculate` | versione dal registro | [prima](qalculate/open-old.png) · [dopo](qalculate/open-new.png) · [log](qalculate/cycle.log) |
 | PDF Arranger | 1.13.0 → 1.14.0 | `pdfarranger-1.14.0-windows-installer.msi` 63.311.360 byte | non firmato | `C:\Program Files\PDF Arranger` | 1.13.0.0 / 1.14.0.0 | [prima](pdfarranger/open-old.png) · [dopo](pdfarranger/open-new.png) · [log](pdfarranger/cycle.log) |
+| ScreenToGif | 2.43.1 → 2.43.2 | `ScreenToGif.2.43.2.Setup.x64.msi` 75.137.024 byte | N-Tech | `C:\Program Files\ScreenToGif` | 2.43.1 / 2.43.2 | [prima](screentogif/open-old.png) · [dopo](screentogif/open-new.png) · [log](screentogif/cycle.log) |
+| AniCraft | v0.2.1 → v0.3.0 | `anicraft-0.3.0-windows-x64.msi` 29.470.720 byte | Learning Machines Inc | `C:\Program Files\ArtCraft\AniCraft` | 0.2.1 / 0.3.0 | [prima](anicraft/open-old.png) · [dopo](anicraft/open-new.png) · [log](anicraft/cycle.log) |
+| Locally Uncensored | v3.1.2 → v3.1.3 | `Locally.Uncensored_3.1.3_x64_en-US.msi` 44.494.848 byte | non firmato | `C:\Program Files\Locally Uncensored` | 3.1.2 / 3.1.3 | [prima](locally-uncensored/open-old.png) · [dopo](locally-uncensored/open-new.png) · [log](locally-uncensored/cycle.log) |
+| NormCap | v0.6.0 | `NormCap-0.6.0-x86_64-Windows.msi` 118.881.634 byte | non firmato | `C:\Program Files\NormCap` | 0.6.0 | [aperta](normcap/open.png) · [log](normcap/cycle.log) |
 
 ## App escluse
 

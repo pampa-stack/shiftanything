@@ -460,6 +460,7 @@
   },
   "windows": {
     "x64": [
+      "anicraft",
       "anki",
       "atomic-chat",
       "audacity",
@@ -482,10 +483,12 @@
       "keepassxc",
       "libreoffice",
       "lightcraft",
+      "locally-uncensored",
       "meetily",
       "musescore",
       "naps2",
       "nomacs",
+      "normcap",
       "onionshare",
       "onlyoffice",
       "openpencil",
@@ -497,6 +500,7 @@
       "qownnotes",
       "rapidraw",
       "rustdesk",
+      "screentogif",
       "simplex-chat",
       "solidcraft",
       "soundcraft",

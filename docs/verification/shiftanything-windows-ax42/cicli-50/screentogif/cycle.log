@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install 2.43.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\screentogif-2.43.1.json
+OFFICIAL https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.1/ScreenToGif.2.43.1.Setup.x64.msi bytes=75161600 sha256=3af267374782a40dde9b9b4537e743bdc70e89dde104addcc9c15500c90abe4b
+AFTER version=2.43.1 source=Msi location=C:\Program Files\ScreenToGif\screentogif.exe package={3649487A-A7E6-49A7-A890-BB9B861835B3}
+VERIFIED ScreenToGif.2.43.1.Setup.x64.msi 2.43.1 bytes=75161600 sha256=3af267374782a40dde9b9b4537e743bdc70e89dde104addcc9c15500c90abe4b
+PASS install 5.0s: ScreenToGif installed: 2.43.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\screentogif.txt
+### launch old
+BEFORE version=2.43.1 source=Msi location=C:\Program Files\ScreenToGif\screentogif.exe package={3649487A-A7E6-49A7-A890-BB9B861835B3}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name          Id MainWindowTitle       FileVersion
+----          -- ---------------       -----------
+ScreenToGif 3980 ScreenToGif - StartUp 2.43.1     
+
+
+
+KILLED 1
+### update 2.43.2
+BEFORE version=2.43.1 source=Msi location=C:\Program Files\ScreenToGif\screentogif.exe package={3649487A-A7E6-49A7-A890-BB9B861835B3}
+RELEASE_JSON C:/sq/w50/releases\screentogif-2.43.2.json
+OFFICIAL https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.2/ScreenToGif.2.43.2.Setup.x64.msi bytes=75137024 sha256=b494e929ac250d0e09cf2803cd172cc5580d9c35df179b022b451304a06df4a7
+AFTER version=2.43.2 source=Msi location=C:\Program Files\ScreenToGif\screentogif.exe package={AEBE3C44-9A8C-4F39-85CE-64F23EFDA103}
+VERIFIED ScreenToGif.2.43.2.Setup.x64.msi 2.43.2 bytes=75137024 sha256=b494e929ac250d0e09cf2803cd172cc5580d9c35df179b022b451304a06df4a7
+PASS update 5.7s: ScreenToGif updated to 2.43.2
+EXIT=0
+### launch new
+BEFORE version=2.43.2 source=Msi location=C:\Program Files\ScreenToGif\screentogif.exe package={AEBE3C44-9A8C-4F39-85CE-64F23EFDA103}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name          Id MainWindowTitle       FileVersion
+----          -- ---------------       -----------
+ScreenToGif 2600 ScreenToGif - StartUp 2.43.2     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=2.43.2 source=Msi location=C:\Program Files\ScreenToGif\screentogif.exe package={AEBE3C44-9A8C-4F39-85CE-64F23EFDA103}
+AFTER none
+PASS uninstall 2.0s: ScreenToGif was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\screentogif.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

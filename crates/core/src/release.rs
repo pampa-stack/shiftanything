@@ -966,8 +966,8 @@ pub fn opencode_desktop_release(bytes: &[u8]) -> Option<Release> {
 /// Desktop recipes that require an exact upstream x86_64 AppImage.
 pub fn qualified_linux_appimage_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     use crate::curated::{
-        DESKREEN, DUST3D, DYAD, INVOKE_COMMUNITY, LOGSEQ_DB, MISTER_DOWNLOAD_MANAGER, NEOVIDE, OPEN_PENCIL, OPENCHAMBER, OPENCODE, OPENSCREEN,
-        OPENWORK_DESKTOP, ORCA, PASEO, RAWTHERAPEE, RECORDLY, SNIFFNET, T3_CODE, ULTIMAKER_CURA, VOICE_STUDIO,
+        DESKREEN, DUST3D, DYAD, INVOKE_COMMUNITY, LOGSEQ_DB, MISTER_DOWNLOAD_MANAGER, NEOVIDE, OPEN_PENCIL, OPEN_WHISPR, OPENCHAMBER, OPENCODE,
+        OPENSCREEN, OPENWORK_DESKTOP, ORCA, PASEO, RAWTHERAPEE, RECORDLY, SNIFFNET, T3_CODE, TERMIX, ULTIMAKER_CURA, VOICE_STUDIO,
     };
 
     const RECIPES: &[crate::CraftApp] = &[
@@ -979,6 +979,7 @@ pub fn qualified_linux_appimage_recipe(stems: &[&str]) -> Option<&'static crate:
         MISTER_DOWNLOAD_MANAGER,
         NEOVIDE,
         OPEN_PENCIL,
+        OPEN_WHISPR,
         OPENCHAMBER,
         OPENCODE,
         OPENSCREEN,
@@ -989,6 +990,7 @@ pub fn qualified_linux_appimage_recipe(stems: &[&str]) -> Option<&'static crate:
         RECORDLY,
         SNIFFNET,
         T3_CODE,
+        TERMIX,
         ULTIMAKER_CURA,
         VOICE_STUDIO,
     ];
@@ -996,7 +998,7 @@ pub fn qualified_linux_appimage_recipe(stems: &[&str]) -> Option<&'static crate:
 }
 
 pub fn qualified_linux_appimage_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
-    use crate::curated::{OPENCODE, ORCA};
+    use crate::curated::{OPENCODE, ORCA, TERMIX};
 
     let Some(version) = release.version.as_ref() else {
         return false;
@@ -1012,6 +1014,7 @@ pub fn qualified_linux_appimage_asset(app: &crate::CraftApp, release: &Release, 
     let name = match app.id {
         id if id == OPENCODE.id => "opencode-desktop-linux-x86_64.AppImage",
         id if id == ORCA.id => "orca-linux.AppImage",
+        id if id == TERMIX.id => return crate::pending::termix_appimage_asset(release, asset),
         _ => {
             return reviewed_assets(app.repo, &release.tag).any(|reviewed| reviewed.name.ends_with(".AppImage") && &reviewed == asset);
         }
@@ -2473,12 +2476,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("OpenPencil_0.17.0_aarch64.dmg", 19_490_106, "72c1332fe713ed97b52cc5f45811f55dc350ec4bd02dbdd8e8db4d54196018ba"),
             ("OpenPencil_0.17.0_x64_en-US.msi", 19_308_544, "e465f835cedff4c91e6b3a95ec017c7e1d9280703a2f96e0f6c39f46083a3ce2"),
         ],
-        ("OpenWhispr/openwhispr", "v1.12.1") => {
-            &[("OpenWhispr-1.12.1-arm64.dmg", 362_841_873, "e2484ac2823707732d011fb0a5eee1c592bb1d455b744283676846024c4d2c13")]
-        }
-        ("OpenWhispr/openwhispr", "v1.12.2") => {
-            &[("OpenWhispr-1.12.2-arm64.dmg", 362_952_454, "324f3b071dc21325701a6b25f0672b29c5829f191e850d2eb09516d8bb1179ea")]
-        }
+        ("OpenWhispr/openwhispr", "v1.12.1") => &[
+            ("OpenWhispr-1.12.1-arm64.dmg", 362_841_873, "e2484ac2823707732d011fb0a5eee1c592bb1d455b744283676846024c4d2c13"),
+            ("OpenWhispr-1.12.1-linux-x86_64.AppImage", 562_510_821, "718808eb5114511dcf71118917008ee64648c3266dacf301a7e6f4e66a87138e"),
+        ],
+        ("OpenWhispr/openwhispr", "v1.12.2") => &[
+            ("OpenWhispr-1.12.2-arm64.dmg", 362_952_454, "324f3b071dc21325701a6b25f0672b29c5829f191e850d2eb09516d8bb1179ea"),
+            ("OpenWhispr-1.12.2-linux-x86_64.AppImage", 562_555_582, "9be930e031d09cec4f9d5d418235299f34e22b17172d40a7d1c251191bb991a8"),
+        ],
         ("Ultimaker/Cura", "5.13.0") => {
             &[("UltiMaker-Cura-5.13.0-linux-X64.AppImage", 334_154_232, "100f068127b2598167f00ba4db0e0699ded45adf97bbab2d22ff171a1e1ecc40")]
         }

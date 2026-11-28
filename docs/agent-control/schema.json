@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pampa-stack/shiftanything/docs/agent-control/schema.json",
   "title": "agent: how an app can be controlled by an AI agent",
-  "description": "The value of `agent` on one app in crates/core/curated.json, and of each app in a docs/agent-control/lotto-NN.json file. [] means not checked yet. A single `none` entry means checked and nothing found. Only closed values, URLs, dates and a short licence are allowed, so no text from a third-party page can enter the file. Two rules a schema cannot state (no two entries with the same kind and source; verified_at not after today) are checked by tools/agente_schema.py and crates/core/src/curated.rs.",
+  "description": "The value of `agent` on one app in crates/core/curated.json, and of each app in a docs/agent-control/lotto-NN.json file. [] means not checked yet. A single `none` entry means checked and nothing found. Only closed values, URLs, dates and a short licence written as one word without spaces (MIT, Apache-2.0, MIT/Apache-2.0) are allowed, so no sentence from a third-party page can enter the file. Two rules a schema cannot state (no two entries with the same kind and source; verified_at not after today) are checked by tools/agente_schema.py and crates/core/src/agent_control.rs.",
   "type": "array",
   "oneOf": [
     { "maxItems": 0 },
@@ -16,7 +16,7 @@
       "maxLength": 300
     },
     "date": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
-    "license": { "type": "string", "pattern": "^[A-Za-z0-9.+()/ -]{1,32}$" },
+    "license": { "type": "string", "pattern": "^[A-Za-z0-9.+()/-]{1,32}$" },
     "none": {
       "description": "Checked at `source` on `verified_at`: no API, CLI or MCP found.",
       "type": "object",
@@ -60,9 +60,13 @@
       "allOf": [
         { "$ref": "#/$defs/migrated-rule" },
         {
-          "description": "A community MCP server names its repository, stars and licence. An official one, or one carried over from the old format, does not.",
+          "description": "A community MCP server names its repository, stars and licence. An official one, or one carried over from the old format, has none of the three.",
           "if": { "properties": { "official": { "const": false } }, "required": ["official"] },
-          "then": { "if": { "required": ["migrated"] }, "else": { "required": ["repo", "stars", "license"] } },
+          "then": {
+            "if": { "required": ["migrated"] },
+            "then": { "properties": { "repo": false, "stars": false, "license": false } },
+            "else": { "required": ["repo", "stars", "license"] }
+          },
           "else": { "properties": { "repo": false, "stars": false, "license": false } }
         }
       ]

@@ -476,6 +476,10 @@ fn agent_kind_label(kind: &str, short_mcp: bool) -> &'static str {
 /// One line per entry for the hover text: what it is, when it was checked, and the repository of a community MCP.
 fn agent_entry_line(entry: &AgentEntry) -> String {
     let mut line = format!("{} · {}", agent_kind_label(entry.kind(), false), entry.verified_at());
+    if entry.is_community() {
+        line.push_str(" · ");
+        line.push_str(tl!("Community server"));
+    }
     if let Some(repo) = entry.repo() {
         line.push_str(" · ");
         line.push_str(repo);

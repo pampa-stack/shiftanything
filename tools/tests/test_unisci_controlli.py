@@ -129,6 +129,27 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("WARNING", out)
 
+    def test_a_lot_without_apps_is_refused_by_next_lot_too(self):
+        (self.dir / "lotto-01.json").write_text(json.dumps({"lot": 1}), encoding="utf-8")
+        code, out = self.run_merge("--next-lot")
+        self.assertEqual(code, 1)
+        self.assertIn("REJECTED lotto-01.json", out)
+
+    def test_a_catalog_not_in_its_canonical_format_is_not_rewritten(self):
+        self.catalog.write_text(json.dumps(catalog()), encoding="utf-8")
+        before = self.catalog.read_bytes()
+        self.lot(1, {"app-0": [entry()]})
+        code, out = self.run_merge()
+        self.assertEqual(code, 1)
+        self.assertIn("canonical", out)
+        self.assertEqual(self.catalog.read_bytes(), before)
+
+    def test_the_catalog_keeps_its_permissions(self):
+        self.catalog.chmod(0o644)
+        self.lot(1, {"app-0": [entry()]})
+        self.assertEqual(self.run_merge()[0], 0)
+        self.assertEqual(self.catalog.stat().st_mode & 0o777, 0o644)
+
     def test_next_lot_lists_unchecked_apps_not_already_in_a_lot(self):
         self.lot(1, {"app-0": [entry()]})
         code, out = self.run_merge("--next-lot")

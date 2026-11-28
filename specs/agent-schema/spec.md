@@ -18,7 +18,7 @@ Ticket: pampa-stack/shiftanything#13, prima parte. Il resto (421 controlli a lot
 
 Voce `api`, `cli`, `mcp`: `kind`, `official` (bool), `source` (https, documentazione), `verified_at`, `auth` (`none`, `key`, `oauth`). Un MCP con `official: false` ha anche `repo` (https), `stars` (intero), `license` (testo corto).
 
-Regole di coerenza, uguali in schema, script di unione e Rust: `none` è l'unica voce dell'app; due voci non hanno lo stesso `kind` e la stessa `source`; `source` e `repo` sono URL https ASCII di al massimo 300 caratteri, senza spazi né virgolette; `license` al massimo 32 caratteri tra lettere, cifre e `.+()/ -`.
+Regole di coerenza, uguali in schema, script di unione e Rust: `none` è l'unica voce dell'app; due voci non hanno lo stesso `kind` e la stessa `source`; `source` e `repo` sono URL https ASCII di al massimo 300 caratteri, senza spazi né virgolette; `license` al massimo 32 caratteri tra lettere, cifre e `.+()/-`, senza spazi (`MIT`, `Apache-2.0`, `MIT/Apache-2.0`).
 
 Voce migrata dal formato vecchio: in più `migrated: true`, e `auth: "unknown"` (il vecchio formato non lo registrava). `verified_at` è la `review.date` della scheda. `official` è `true` se la fonte sta nel repo, nell'organizzazione GitHub o nel sito dell'app (stesso dominio o sottodominio), altrimenti `false`: è una regola sugli URL, non una verifica, e per questo le voci migrate sono esenti da `repo`, `stars`, `license`. Un lotto non può scrivere `auth: "unknown"` né `migrated`.
 

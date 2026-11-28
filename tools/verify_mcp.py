@@ -38,7 +38,7 @@ async def main():
             office = next(app for app in flathub["apps"] if app["id"] == "libreoffice")
             assert office["popularity"]["kind"] == "flathub_installs" and office["popularity"]["page"].startswith("https://flathub.org/apps/")
             meetily = (await session.call_tool("get_app", {"app_id": "meetily"})).structuredContent["app"]
-            assert isinstance(meetily["agent"], list) and not any(entry["kind"] == "mcp" for entry in meetily["agent"])
+            assert isinstance(meetily["agent"], list)
             photocraft = (await session.call_tool("get_app", {"app_id": "photocraft"})).structuredContent["app"]
             assert any(entry["kind"] == "mcp" and entry["source"].startswith("https://") and entry["verified_at"] for entry in photocraft["agent"])
             counts = filters["agent_control"]

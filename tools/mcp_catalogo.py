@@ -129,13 +129,6 @@ def catalog():
     return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
 
-def agent_state(entries) -> str:
-    """`unchecked` ([]), `none` (checked, nothing found) or `found`."""
-    if not entries:
-        return "unchecked"
-    return "none" if entries[0]["kind"] == "none" else "found"
-
-
 def has_control(entries, control: str) -> bool:
     """mcp/cli/api: any entry of that kind; none: checked and nothing found; unchecked (or the old `unknown`): not checked yet."""
     if control in ("unchecked", "unknown"):

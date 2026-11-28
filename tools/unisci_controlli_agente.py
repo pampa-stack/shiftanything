@@ -131,6 +131,11 @@ def main(argv=None):
     apps = json.loads(text)
     lots = read_lots(args.lots)
     if args.next_lot:
+        broken = [f"{path.name}: {line}" for path, _n, _d, found in lots for line in found]
+        for line in broken:
+            print("REJECTED", line)
+        if broken:
+            return 1
         print(json.dumps(next_lot(apps, lots), indent=2, ensure_ascii=False))
         return 0
     new, merged, skipped, problems, warnings = plan(apps, lots, today)
@@ -142,6 +147,8 @@ def main(argv=None):
             problems.extend(f"{app_id}: {line}" for line in found)
         if any({k: v for k, v in a.items() if k != "agent"} != {k: v for k, v in b.items() if k != "agent"} for a, b in zip(apps, new)):
             problems.append("something other than agent would change")
+        if merged and schema.dump(apps) != text:
+            problems.append("curated.json is not in its canonical format (two-space JSON, UTF-8, final newline): merging would reformat it")
     for line in problems:
         print("REJECTED", line)
     print(json.dumps({"lots": len(lots), "merged": len(merged), "already_merged": len(skipped), "problems": len(problems), **schema.counts(new)}))

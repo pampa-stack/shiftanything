@@ -17,7 +17,24 @@ Revisore: MiniMax M3 (`opencode run --model minimax/MiniMax-M3`), sola lettura, 
 | 11 | Riscrittura del file | Accolto: solo `agent` cambia, verificato. |
 | 12 | Vista vecchia nel generatore | Accolto. |
 | 13 | Scrittura atomica, conteggi, rivalidazione | Accolto. |
-| 14 | `official` mai usato nella UI | Accolto: tutte le voci nel testo al passaggio del mouse, con «community». |
+| 14 | `official` mai usato nella UI | Accolto: tutte le voci nel testo al passaggio del mouse; un MCP della community è segnato «Community server». |
 | 15 | `serde(default)` su `agent` | Non accolto: un `agent` mancante deve essere un errore. |
 | 16-19 | `verify_mcp.py`, pagine HTML, data nel futuro, lettori Python | Accolti. |
 | 20 | Licenza GPL/AGPL | Accolto: elenco a parte dallo script. |
+
+## Revisione del codice (fase 7)
+
+Revisore: MiniMax M3, sola lettura, sul ramo `f/schema-api-cli-mcp` (commit 4cfb874c). 10 punti, 0 gravi, 1 medio-alto. Tutti corretti:
+
+| # | Punto | Correzione |
+|---|---|---|
+| 1 | `license` accettava una frase di 26 caratteri con spazi | Niente spazi: `MIT`, `Apache-2.0`, `MIT/Apache-2.0`; test con la frase |
+| 2 | Rust accettava `"migrated": false`, lo schema no | `migrated` in Rust accetta solo `true` |
+| 3 | Una voce migrata con repo/stars/license: lo schema sì, Rust no | Schema allineato: le voci migrate non li hanno |
+| 4 | `official` falso per `vibe-kanban` e altri 5 | La regola guarda anche se l'host contiene il nome del progetto: 6 delle 7 voci passano a `true`, resta `false` solo la wikibook di OpenSCAD |
+| 5 | `official()` e `migrated()` mai usati | `migrated()` tolto; `official()` usato dall'etichetta «Community server» |
+| 6 | La riscrittura portava `curated.json` da 0644 a 0600 e senza `fsync` | Permessi copiati, `fsync` del file e della cartella |
+| 7 | `--next-lot` con un lotto senza `apps` dava KeyError | Rifiuta con il motivo |
+| 8 | Il merge riscriveva un file non canonico | Rifiuta se il file non è nel formato canonico |
+| 9 | Asserzione vuota su `meetily` in `verify_mcp.py` | Tolta; il ciclo sui filtri controlla ogni voce |
+| 10 | `agent_state` mai chiamato | Tolto |

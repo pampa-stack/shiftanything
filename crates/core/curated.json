@@ -15005,7 +15005,7 @@
     "agent": [
       {
         "kind": "cli",
-        "official": false,
+        "official": true,
         "source": "https://natron.readthedocs.io/en/rb-2.5/devel/natronexecution.html",
         "verified_at": "2026-11-26",
         "auth": "unknown",
@@ -15627,7 +15627,7 @@
     "agent": [
       {
         "kind": "cli",
-        "official": false,
+        "official": true,
         "source": "https://copyq.readthedocs.io/en/latest/command-line.html",
         "verified_at": "2026-11-26",
         "auth": "unknown",
@@ -16244,7 +16244,7 @@
     "agent": [
       {
         "kind": "api",
-        "official": false,
+        "official": true,
         "source": "https://docs.docsgpt.cloud/API/agent-keys",
         "verified_at": "2026-11-26",
         "auth": "unknown",
@@ -16481,7 +16481,7 @@
     "agent": [
       {
         "kind": "mcp",
-        "official": false,
+        "official": true,
         "source": "https://vibekanban.com/docs/integrations/vibe-kanban-mcp-server",
         "verified_at": "2026-11-27",
         "auth": "unknown",
@@ -22928,7 +22928,7 @@
     "agent": [
       {
         "kind": "cli",
-        "official": false,
+        "official": true,
         "source": "https://fontforge.org/docs/scripting/python.html",
         "verified_at": "2026-11-27",
         "auth": "unknown",
@@ -31008,7 +31008,7 @@
     "agent": [
       {
         "kind": "api",
-        "official": false,
+        "official": true,
         "source": "https://docs.opencti.io/latest/reference/api/",
         "verified_at": "2026-11-27",
         "auth": "unknown",

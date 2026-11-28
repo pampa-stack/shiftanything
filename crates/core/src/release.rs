@@ -1753,7 +1753,6 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         }
         "atomic-chat" => WindowsMsiRecipe { exes: &["Atomic-Chat.exe"], ..publisher(c::ATOMIC_CHAT.repo, &["Atomic Mail Systems"]) },
         "qownnotes" => publisher(c::QOWNNOTES.repo, &["Patrizio Bekerle"]),
-        "deskflow" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::DESKFLOW.repo, &["Deskflow Devs"]) },
         "drawpile" => publisher(c::DRAWPILE.repo, &["Drawpile contributors"]),
         "flameshot" => WindowsMsiRecipe { exes: &["bin\\flameshot.exe"], ..publisher(c::FLAMESHOT.repo, &["flameshot-org"]) },
         "nomacs" => {
@@ -2854,12 +2853,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("flameshot-org/flameshot", "v14.0.0") => {
             &[("Flameshot-14.0.0-win64.msi", 19_030_016, "b3c38680c792410812e787d48ac1825c771fb044380d45789719b9e8373327ea")]
-        }
-        ("deskflow/deskflow", "v1.27.0") => {
-            &[("deskflow-1.27.0-win-x64.msi", 15_953_799, "0ca5668c4731f5477d0b189bdb11196a2ca51281985d9d8c0757bf7f3b782d64")]
-        }
-        ("deskflow/deskflow", "v1.26.0") => {
-            &[("deskflow-1.26.0-win-x64.msi", 15_784_425, "25525334fb33c7b6479884a9ef343212c1edafe57c6f39001a435afbb1ea9b02")]
         }
         ("NickeManarin/ScreenToGif", "2.43.2") => {
             &[("ScreenToGif.2.43.2.Setup.x64.msi", 75_137_024, "b494e929ac250d0e09cf2803cd172cc5580d9c35df179b022b451304a06df4a7")]

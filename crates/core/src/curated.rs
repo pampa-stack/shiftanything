@@ -1783,27 +1783,6 @@ pub const QOWNNOTES: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
-pub const DESKFLOW: crate::CraftApp = crate::CraftApp {
-    id: "deskflow",
-    name: "Deskflow",
-    tagline: "One keyboard and mouse for several computers",
-    repo: "deskflow/deskflow",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [48, 140, 110],
-    ink_light: [24, 90, 70],
-    ink_dark: [130, 215, 185],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "Deskflow contributors",
-    msi_publisher: None,
-    bundle: None,
-    site: Some("https://deskflow.org/"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const DRAWPILE: crate::CraftApp = crate::CraftApp {
     id: "drawpile",
     name: "Drawpile",
@@ -3881,7 +3860,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     ATOMIC_CHAT,
     PDFSAM_BASIC,
     QOWNNOTES,
-    DESKFLOW,
     DRAWPILE,
     FLAMESHOT,
     NOMACS,

@@ -13,9 +13,7 @@ access type and no official flag, so a migrated entry gets the app's `review.dat
 
 import argparse
 import json
-import os
 import sys
-import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -97,21 +95,6 @@ def verify(old, new):
     return problems
 
 
-def dump(apps):
-    return json.dumps(apps, indent=2, ensure_ascii=False) + "\n"
-
-
-def write_atomic(path, text):
-    handle, name = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix=".tmp")
-    try:
-        with os.fdopen(handle, "w", encoding="utf-8") as out:
-            out.write(text)
-        os.replace(name, path)
-    except BaseException:
-        os.unlink(name)
-        raise
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--catalog", type=Path, default=CATALOG)
@@ -134,7 +117,7 @@ def main(argv=None):
     if problems:
         return 1
     if args.write:
-        write_atomic(args.catalog, dump(new))
+        schema.write_atomic(args.catalog, schema.dump(new))
         print(f"wrote {args.catalog}")
     return 0
 

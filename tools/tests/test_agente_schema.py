@@ -141,7 +141,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_the_file_keeps_its_formatting(self):
-        self.assertEqual(CATALOG.read_text(encoding="utf-8"), migration.dump(self.apps))
+        self.assertEqual(CATALOG.read_text(encoding="utf-8"), schema.dump(self.apps))
 
 
 if __name__ == "__main__":

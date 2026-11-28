@@ -7,6 +7,8 @@ licence can be stored.
 
 import datetime
 import json
+import os
+import tempfile
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -112,3 +114,20 @@ def counts(apps):
                 by_kind[entry["kind"]] += 1
             result["migrated_entries"] += bool(entry.get("migrated"))
     return {**result, "by_kind": by_kind}
+
+
+def dump(apps):
+    """The catalog exactly as the file is kept: two-space indent, real UTF-8, final newline."""
+    return json.dumps(apps, indent=2, ensure_ascii=False) + "\n"
+
+
+def write_atomic(path, text):
+    """Write to a temporary file in the same folder, then rename it over `path`."""
+    handle, name = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as out:
+            out.write(text)
+        os.replace(name, path)
+    except BaseException:
+        os.unlink(name)
+        raise

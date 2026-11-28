@@ -32,8 +32,9 @@ class FakeIssues:
 
     def __call__(self, args, repo, stdin=None):
         self.calls.append((args, stdin))
-        if args[:2] == ["issue", "list"]:
-            return json.dumps([{"state": "OPEN", **issue} for issue in self.issues])
+        if args[0] == "api":
+            return json.dumps([{"state": "open", "user": {"login": sentinel.TRUSTED_AUTHOR}, **issue}
+                               for issue in self.issues])
         if args[:2] == ["issue", "create"]:
             self.issues.append({"number": 7, "body": stdin})
         if args[:2] == ["issue", "edit"]:
@@ -61,7 +62,7 @@ class SentinelTests(unittest.TestCase):
         self.assertEqual(sentinel.publish(text, "o/r", gh), "aperta")
         self.assertIn("`prova` · release · v1.0.0 → v1.1.0 · https://github.com/example/prova/releases/tag/v1.1.0",
                       gh.issues[0]["body"])
-        self.assertEqual(gh.verbs(), ["issue list", "label create", "issue create"])
+        self.assertEqual(gh.verbs(), ["api repos/o/r/issues?labels=aggiornamenti-app&state=all&per_page=100", "label create", "issue create"])
 
     def test_nothing_changed_means_no_issue_and_no_call_to_github(self):
         report = self.run_watch("v1.0.0")
@@ -101,17 +102,58 @@ class SentinelTests(unittest.TestCase):
         self.assertEqual(sentinel.publish(first, "o/r", gh), "aperta")
         gh.calls.clear()
         self.assertEqual(sentinel.publish(first, "o/r", gh), "invariata")
-        self.assertEqual(gh.verbs(), ["issue list"])
+        self.assertEqual(len(gh.verbs()), 1)
         self.assertEqual(sentinel.publish(sentinel.body(self.run_watch("v1.2.0")), "o/r", gh), "aggiornata #7")
         self.assertEqual(len(gh.issues), 1)
         self.assertIn("v1.2.0", gh.issues[0]["body"])
 
     def test_a_list_closed_by_hand_is_not_reopened_but_a_new_list_opens_a_new_issue(self):
         text = sentinel.body(self.run_watch("v1.1.0"))
-        gh = FakeIssues([{"number": 3, "state": "CLOSED", "body": text}])
+        gh = FakeIssues([{"number": 3, "state": "closed", "body": text}])
         self.assertEqual(sentinel.publish(text, "o/r", gh), "già chiusa")
-        self.assertEqual(gh.verbs(), ["issue list"])
+        self.assertEqual(len(gh.verbs()), 1)
         self.assertEqual(sentinel.publish(sentinel.body(self.run_watch("v1.2.0")), "o/r", gh), "aperta")
+
+    def test_versions_with_odd_characters_stay_readable_and_each_new_one_is_a_change(self):
+        def report(before, after):
+            return {"changes": [{"id": "nuclear", "kind": "release", "before": {"version": before},
+                                 "release": {"version": after, "source": "https://github.com/x/y/releases/tag/t"}}]}
+
+        first = sentinel.body(report("player@1.56.4", "player@1.57.0"))
+        second = sentinel.body(report("player@1.57.0", "player@1.58.0"))
+        self.assertIn("player_1.56.4 → player_1.57.0", first)
+        self.assertNotEqual(sentinel.MARKER.search(first)[1], sentinel.MARKER.search(second)[1])
+
+    def test_payloads_without_spaces_cannot_notify_link_or_inject(self):
+        payloads = ["@victim", "<img src=x>", "[a](https://evil.example)", "&#64;victim", "x)[y](https://e.example",
+                    "`code`", "a|b", "\u202etxt"]
+        report = {"changes": [], "doc_changes": []}
+        for payload in payloads:
+            report["changes"].append({"id": "prova", "kind": "release", "before": {"version": payload},
+                                      "release": {"version": payload, "source": f"https://docs.example/{payload}"}})
+            report["doc_changes"].append({"id": "prova", "source": f"https://docs.example/{payload}",
+                                          "before": payload, "after": payload})
+            text = sentinel.body(report)
+            shown = "\n".join(text.splitlines()[3:])
+            for character in "@<>[]|&;\u202e\"'":
+                self.assertNotIn(character, shown, payload)
+            report["changes"].clear()
+            report["doc_changes"].clear()
+
+    def test_an_issue_with_the_label_from_someone_else_is_ignored(self):
+        text = sentinel.body(self.run_watch("v1.1.0"))
+        gh = FakeIssues()
+        original = gh.__call__
+
+        def stranger(args, repo, stdin=None):
+            if args[0] == "api":
+                gh.calls.append((args, stdin))
+                return json.dumps([{"number": 1, "state": "open", "body": "x", "user": {"login": "someone"}},
+                                   {"number": 2, "state": "open", "body": "y", "user": {"login": "someone"},
+                                    "pull_request": {}}])
+            return original(args, repo, stdin)
+
+        self.assertEqual(sentinel.publish(text, "o/r", stranger), "aperta")
 
     def test_with_two_open_issues_only_the_oldest_is_edited(self):
         old = sentinel.body(self.run_watch("v1.1.0"))
@@ -205,6 +247,32 @@ class DocumentationTests(unittest.TestCase):
             self.assertEqual(updater.doc_hash("https://github.com/example/due/blob/main/docs/api.md"), "c" * 40)
             self.assertEqual(updater.doc_hash("https://github.com/example/due#readme"), "c" * 40)
         self.assertEqual(calls, ["repos/example/due/contents/docs/api.md?ref=main", "repos/example/due/readme"])
+
+    def test_a_run_on_one_app_keeps_the_other_rows_of_the_baseline(self):
+        baseline = {"apps": {"due": {"source": "https://github.com/example/due/blob/main/docs/api.md", "hash": HASH_A},
+                             "gone": {"source": "https://docs.example/gone", "hash": HASH_A}}}
+        with patch.object(updater, "doc_hash", return_value=HASH_B):
+            _, pages = updater.check_docs(self.catalog, baseline, {"uno"})
+        self.assertEqual(sorted(pages["apps"]), ["due", "uno"])
+        self.assertEqual(pages["apps"]["due"]["hash"], HASH_A)
+
+    def test_a_truncated_response_skips_the_page_instead_of_stopping_the_run(self):
+        error = updater.http.client.IncompleteRead(b"")
+        report, _ = self.check({"https://docs.example/uno": error,
+                                "https://github.com/example/due/blob/main/docs/api.md": HASH_B}, {})
+        self.assertEqual(report["doc_skipped"], [{"id": "uno", "reason": "doc_source_error"}])
+
+    def test_hostile_markup_is_refused_quickly_and_a_side_article_does_not_stand_for_the_page(self):
+        with self.assertRaises(ValueError):
+            updater.page_hash(b"<a>t" * 40_000, "text/html")
+        with self.assertRaises(ValueError):
+            updater.page_hash(b"<div>" * 5_000, "text/html")
+        text = updater.page_hash(("<body>" + "<li>item " * 600 + "<p>" + "Readable documentation. " * 20).encode(), "text/html")
+        self.assertEqual(len(text), 64)
+        docs = "Real documentation text. " * 30
+        page = f"<body><div>{docs}</div><article>Related post</article></body>".encode()
+        other = f"<body><div>{docs} changed</div><article>Related post</article></body>".encode()
+        self.assertNotEqual(updater.page_hash(page, "text/html"), updater.page_hash(other, "text/html"))
 
     def test_empty_or_binary_pages_are_refused(self):
         with self.assertRaises(ValueError):

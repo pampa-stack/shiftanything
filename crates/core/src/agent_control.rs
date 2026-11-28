@@ -145,7 +145,7 @@ fn valid_license(license: &str) -> bool {
 }
 
 fn valid_date(date: &str) -> bool {
-    date.len() == 10 && date.parse::<jiff::civil::Date>().is_ok()
+    date.len() == 10 && date.starts_with("20") && date.parse::<jiff::civil::Date>().is_ok()
 }
 
 /// The rules of `docs/agent-control/schema.json`, plus the two it cannot state: no two entries with the
@@ -231,6 +231,7 @@ mod tests {
         }
         assert!(checked(&format!("[{}]", API.replace("https://example.org/api", ""))).is_err());
         assert!(checked(&format!("[{}]", API.replace("2026-11-28", "2026-02-30"))).is_err());
+        assert!(checked(&format!("[{}]", API.replace("2026-11-28", "1999-01-01"))).is_err());
     }
 
     #[test]

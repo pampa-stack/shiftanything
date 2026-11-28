@@ -146,10 +146,10 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(self.catalog.read_bytes(), before)
 
     def test_the_catalog_keeps_its_permissions(self):
-        self.catalog.chmod(0o644)
+        self.catalog.chmod(0o640)
         self.lot(1, {"app-0": [entry()]})
         self.assertEqual(self.run_merge()[0], 0)
-        self.assertEqual(self.catalog.stat().st_mode & 0o777, 0o644)
+        self.assertEqual(self.catalog.stat().st_mode & 0o777, 0o640)
 
     def test_next_lot_lists_unchecked_apps_not_already_in_a_lot(self):
         self.lot(1, {"app-0": [entry()]})

@@ -67,8 +67,10 @@ def _entry_validators():
 
 
 def entry_problems(index, entry, validators):
-    if not isinstance(entry, dict) or entry.get("kind") not in validators:
+    if not isinstance(entry, dict) or not isinstance(entry.get("kind"), str) or entry["kind"] not in validators:
         return [f"entry {index}: kind must be one of {', '.join(_DEFS)}"]
+    if "stars" in entry and type(entry["stars"]) is not int:
+        return [f"entry {index} ({entry['kind']}): stars must be a whole number"]
     return [
         f"entry {index} ({entry['kind']}): {'/'.join(str(p) for p in error.absolute_path) or 'entry'}: {error.message[:140]}"
         for error in sorted(validators[entry["kind"]].iter_errors(entry), key=lambda e: list(e.absolute_path))

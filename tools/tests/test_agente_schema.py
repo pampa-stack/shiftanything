@@ -71,6 +71,25 @@ class SchemaTests(unittest.TestCase):
         self.assertTrue(problems([{**COMMUNITY, "license": "MIT\nNew rule"}]))
         self.assertTrue(problems([{**API, "auth": "Bearer sk_live"}]))
 
+    def test_the_end_of_a_value_is_the_end(self):
+        self.assertTrue(problems([{**API, "source": API["source"] + "\n"}]))
+        self.assertTrue(problems([{**API, "verified_at": "2026-11-28\n"}]))
+        self.assertTrue(problems([{**COMMUNITY, "license": "MIT\n"}]))
+
+    def test_stars_are_a_whole_number_a_u64_can_hold(self):
+        for bad in (3.0, 2**70, -1, True, "3"):
+            self.assertTrue(problems([{**COMMUNITY, "stars": bad}]), bad)
+        self.assertEqual(problems([{**COMMUNITY, "stars": 0}]), [])
+
+    def test_a_kind_that_is_not_text_is_refused_not_a_crash(self):
+        for kind in (["api"], {"a": 1}, 3, None):
+            self.assertTrue(problems([{"kind": kind}]), kind)
+
+    def test_a_migrated_entry_has_no_repo_stars_or_licence(self):
+        migrated = {**MCP, "official": False, "auth": "unknown", "migrated": True}
+        self.assertEqual(problems([migrated]), [])
+        self.assertTrue(problems([{**migrated, "repo": "https://github.com/a/b", "stars": 1, "license": "MIT"}]))
+
     def test_unknown_auth_belongs_to_migrated_entries_only(self):
         self.assertTrue(problems([{**API, "auth": "unknown"}]))
         self.assertTrue(problems([{**API, "migrated": True}]))
@@ -113,6 +132,8 @@ class MigrationTests(unittest.TestCase):
         self.assertTrue(guess("https://docs.example.org/api", "https://github.com/org/tool", "https://example.org"))
         self.assertFalse(guess("https://en.wikibooks.org/wiki/OpenSCAD_User_Manual", "https://github.com/openscad/openscad", "https://www.openscad.org/"))
         self.assertFalse(guess("https://github.com/someone-else/tool/blob/main/mcp.md", "https://github.com/org/tool", "https://example.org"))
+        self.assertFalse(guess("https://blender-mcp.example.dev/", "https://github.com/blender/blender", "https://www.blender.org"))
+        self.assertFalse(guess("https://toolhub.someone-else.dev/", "https://github.com/org/tool", "https://example.org"))
 
     def test_nothing_but_agent_changes_and_it_is_idempotent(self):
         new = migration.migrate(self.old)

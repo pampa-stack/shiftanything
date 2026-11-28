@@ -34,7 +34,7 @@ def org(url):
 
 
 def official_guess(source, repo, website):
-    """True when the source is in the app's repository or organisation, on its own site, or on a host named after the project."""
+    """True when the source is in the app's repository or organisation, on its own site, or on a host with a label equal to the project name (copyq.readthedocs.io)."""
     source_host, repo_host, site_host = host(source), host(repo), host(website)
     if repo and source.lower().startswith(repo.lower().rstrip("/") + "/"):
         return True
@@ -45,7 +45,7 @@ def official_guess(source, repo, website):
             return True
     # The documentation of a project often lives on a host named after it (copyq.readthedocs.io).
     name = "".join(c for c in (urlparse(repo or "").path.rstrip("/").rsplit("/", 1)[-1]).lower() if c.isalnum())
-    return len(name) >= 4 and name in source_host.replace(".", "").replace("-", "")
+    return len(name) >= 4 and any(label.replace("-", "") == name for label in source_host.split("."))
 
 
 def migrate_app(app):

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pampa-stack/shiftanything/docs/agent-control/schema.json",
   "title": "agent: how an app can be controlled by an AI agent",
-  "description": "The value of `agent` on one app in crates/core/curated.json, and of each app in a docs/agent-control/lotto-NN.json file. [] means not checked yet. A single `none` entry means checked and nothing found. Only closed values, URLs, dates and a short licence written as one word without spaces (MIT, Apache-2.0, MIT/Apache-2.0) are allowed, so no sentence from a third-party page can enter the file. Two rules a schema cannot state (no two entries with the same kind and source; verified_at not after today) are checked by tools/agente_schema.py and crates/core/src/agent_control.rs.",
+  "description": "The value of `agent` on one app in crates/core/curated.json, and of each app in a docs/agent-control/lotto-NN.json file. [] means not checked yet. A single `none` entry means checked and nothing found. Only closed values, URLs, dates and a short licence written as one word without spaces (MIT, Apache-2.0, MIT/Apache-2.0) are allowed, so no sentence from a third-party page can enter the file. Rules a schema cannot state (no two entries with the same kind and source; verified_at a real date and not after today; stars a whole number) are checked by tools/agente_schema.py; crates/core/src/agent_control.rs checks the same rules except the date being after today.",
   "type": "array",
   "oneOf": [
     { "maxItems": 0 },
@@ -12,11 +12,11 @@
   "$defs": {
     "url": {
       "type": "string",
-      "pattern": "^https://[A-Za-z0-9._~:/?#\\[\\]@!$&()*+,;=%-]{4,293}$",
+      "pattern": "^https://[A-Za-z0-9._~:/?#\\[\\]@!$&()*+,;=%-]{4,293}(?![\\s\\S])",
       "maxLength": 300
     },
-    "date": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
-    "license": { "type": "string", "pattern": "^[A-Za-z0-9.+()/-]{1,32}$" },
+    "date": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(?![\\s\\S])" },
+    "license": { "type": "string", "pattern": "^[A-Za-z0-9.+()/-]{1,32}(?![\\s\\S])" },
     "none": {
       "description": "Checked at `source` on `verified_at`: no API, CLI or MCP found.",
       "type": "object",
@@ -54,7 +54,7 @@
         "auth": { "enum": ["none", "key", "oauth", "unknown"] },
         "migrated": { "const": true },
         "repo": { "$ref": "#/$defs/url" },
-        "stars": { "type": "integer", "minimum": 0 },
+        "stars": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
         "license": { "$ref": "#/$defs/license" }
       },
       "allOf": [

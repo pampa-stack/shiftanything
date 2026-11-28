@@ -38,3 +38,16 @@ Revisore: MiniMax M3, sola lettura, sul ramo `f/schema-api-cli-mcp` (commit 4cfb
 | 8 | Il merge riscriveva un file non canonico | Rifiuta se il file non è nel formato canonico |
 | 9 | Asserzione vuota su `meetily` in `verify_mcp.py` | Tolta; il ciclo sui filtri controlla ogni voce |
 | 10 | `agent_state` mai chiamato | Tolto |
+
+## Seconda revisione delle correzioni (fase 7, di nuovo)
+
+MiniMax M3 aveva finito la quota. Vale l'eccezione di Pampa del 23 novembre: Claude Opus in una sessione nuova, senza il contesto di chi ha scritto il codice, in sola lettura, sui due commit di correzione (`c2ab127a`, `da87b501`). 6 punti, 0 gravi, tutti corretti:
+
+| # | Punto | Correzione |
+|---|---|---|
+| 1 | Python accettava un a capo finale in URL, data e licenza, Rust no | Fine del valore forzata nei pattern, con test |
+| 2 | `stars` 3.0 o 2^70 passavano in Python, Rust no | Solo interi fino a 2^53-1, con test |
+| 3 | `"kind": ["api"]` faceva andare in errore lo script invece di rifiutare | `kind` deve essere testo, con test |
+| 4 | `official` vero per `blender-mcp.example.dev` | La regola chiede un'etichetta dell'host uguale al nome del progetto; resta `false` solo OpenSCAD |
+| 5 | Rust accettava anni prima del 2000 | Allineato allo schema; descrizione dello schema corretta |
+| 6 | Il test dei permessi usava il valore di riserva | Usa 0640; test aggiunto per voce migrata con repo |

@@ -1774,6 +1774,11 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "screentogif" => publisher(c::SCREENTOGIF.repo, &["Nicke Manarin"]),
         "normcap" => WindowsMsiRecipe { exes: &["NormCap.exe"], ..publisher(c::NORMCAP.repo, &["dynobo"]) },
         "locally-uncensored" => WindowsMsiRecipe { exes: &["locally-uncensored.exe"], ..publisher(c::LOCALLY_UNCENSORED.repo, &["PurpleDoubleD"]) },
+        "jasp" => WindowsMsiRecipe {
+            display_names: &["JASP Statistical Software"],
+            exes: &["JASPDesktop.exe"],
+            ..publisher(c::JASP.repo, &["JASP Services B.V."])
+        },
         _ => return None,
     })
 }
@@ -2863,11 +2868,27 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("NickeManarin/ScreenToGif", "2.43.1") => {
             &[("ScreenToGif.2.43.1.Setup.x64.msi", 75_161_600, "3af267374782a40dde9b9b4537e743bdc70e89dde104addcc9c15500c90abe4b")]
         }
-        ("storytold/anicraft", "v0.3.0") => &[("anicraft-0.3.0-windows-x64.msi", 29_470_720, "b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb")],
-        ("storytold/anicraft", "v0.2.1") => &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")],
-        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => &[("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df")],
-        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")],
-        ("dynobo/normcap", "v0.6.0") => &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")],
+        ("storytold/anicraft", "v0.3.0") => {
+            &[("anicraft-0.3.0-windows-x64.msi", 29_470_720, "b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb")]
+        }
+        ("storytold/anicraft", "v0.2.1") => {
+            &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")]
+        }
+        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => {
+            &[("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df")]
+        }
+        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => {
+            &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")]
+        }
+        ("dynobo/normcap", "v0.6.0") => {
+            &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")]
+        }
+        ("jasp-stats/jasp-desktop", "v0.99.0") => {
+            &[("JASP-0.99.0-Community.msi", 1_281_368_064, "5c5d6d0edac993bfb759aeff4b8be7f5a3b65bcdd7b280a66786791d249d800c")]
+        }
+        ("jasp-stats/jasp-desktop", "v0.98.8") => {
+            &[("JASP-0.98.8-Community.msi", 1_368_403_968, "0eb7c1a4088cb948fa2ce87a9bafcc4ec7dbc77e7952e7ec3b4dfe12acd420bf")]
+        }
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

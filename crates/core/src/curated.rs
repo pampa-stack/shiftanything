@@ -1762,6 +1762,27 @@ pub const LOCALLY_UNCENSORED: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const JASP: crate::CraftApp = crate::CraftApp {
+    id: "jasp",
+    name: "JASP",
+    tagline: "Classical and Bayesian statistics",
+    repo: "jasp-stats/jasp-desktop",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [20, 120, 160],
+    ink_light: [10, 80, 110],
+    ink_dark: [120, 200, 230],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "University of Amsterdam",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.jasp-stats.org"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -3910,6 +3931,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     SCREENTOGIF,
     NORMCAP,
     LOCALLY_UNCENSORED,
+    JASP,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

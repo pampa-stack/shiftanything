@@ -27,7 +27,7 @@ Nessun sorgente GPL, LGPL o AGPL è stato letto.
 - Non guarda il campo `website` (591 pagine di prodotto, quasi tutte rumore): solo le 170 pagine di documentazione degli agent.
 - Non aggiorna il catalogo e non apre PR: lo fa il lavoro lanciato dal Manager, che nella sua PR aggiorna anche `tools/doc-hashes.json` con l'hash indicato nella issue.
 - Non guarda repo senza release (restano in `skipped`).
-- Non modifica `.github/workflows/`: PR a parte (regola 17).
+- Non modifica `.github/workflows/`. Le Actions sono spente su questa repo: il giro gira con un timer systemd su VPS1 (`deploy/`), deciso dalla regia il 28 novembre 2026.
 
 ## Criteri di finito
 

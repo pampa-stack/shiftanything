@@ -139,7 +139,7 @@ def main(argv=None, run=gh):
     parser.add_argument("--report", type=Path, required=True, help="release-report.json dello snapshot")
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"), help="proprietario/nome")
     parser.add_argument("--author", default=TRUSTED_AUTHOR,
-                        help="login che ha scritto la issue di cui ci si fida (predefinito: il bot dei workflow)")
+                        help="login che ha scritto la issue di cui ci si fida (predefinito: il bot dei workflow; il timer passa il login di gh)")
     parser.add_argument("--dry-run", action="store_true", help="stampa il testo senza toccare GitHub")
     args = parser.parse_args(argv)
     try:

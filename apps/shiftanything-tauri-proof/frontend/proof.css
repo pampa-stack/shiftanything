@@ -100,3 +100,5 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .native-apps .more-actions {align-items:center;justify-content:flex-end;flex-wrap:wrap;}
 .native-apps .more-actions .source-link {padding:5px 8px;border:1px solid var(--bd2);border-radius:3px;}
 .native-app-result {overflow-wrap:anywhere;font-size:12px;}
+/* A community MCP badge carries stars and licence: tighter, so the platform icons stay on the one badge row (400px cell, 19px row). */
+.cell .bdg[data-agent-label="community_mcp"] { letter-spacing:.03em; padding:2px 4px; }

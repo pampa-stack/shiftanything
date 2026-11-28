@@ -103,6 +103,13 @@ impl AgentEntry {
     pub fn is_community(&self) -> bool {
         matches!(self, Self::Mcp(access) if !access.official && access.repo.is_some())
     }
+    /// The licence a community MCP server names, as the catalog wrote it.
+    pub fn license(&self) -> Option<&str> {
+        match self {
+            Self::Mcp(access) => access.license.as_deref(),
+            _ => None,
+        }
+    }
     /// The repository of a community MCP server.
     pub fn repo(&self) -> Option<&str> {
         match self {
@@ -128,9 +135,56 @@ pub fn control(entries: &[AgentEntry]) -> AgentControl<'_> {
     }
 }
 
-/// The entry a label and link use: MCP, then CLI, then API.
-pub fn best_entry(entries: &[AgentEntry]) -> Option<&AgentEntry> {
-    ["mcp", "cli", "api"].iter().find_map(|kind| entries.iter().find(|entry| entry.kind() == *kind))
+/// A community MCP server gets a label from this many stars. Below it the entry stays in the catalog and gives none.
+pub const MIN_COMMUNITY_STARS: u64 = 5;
+
+/// GitHub answers `NOASSERTION` when it could not name a licence; to a reader that is "not stated".
+fn named(license: &str) -> bool {
+    !license.is_empty() && !license.eq_ignore_ascii_case("NOASSERTION")
+}
+
+/// What an entry says about itself on a card. Not every entry has one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Label<'a> {
+    /// An MCP server from the app's own project or company.
+    Mcp,
+    /// An MCP server from someone else, with at least [`MIN_COMMUNITY_STARS`] stars. A missing, empty or
+    /// `NOASSERTION` licence is `None`, and the card says so.
+    CommunityMcp {
+        stars: u64,
+        license: Option<&'a str>,
+    },
+    Cli,
+    Api,
+}
+
+impl AgentEntry {
+    /// The label this entry earns: `None` for a `none` entry, and for a community MCP with fewer than
+    /// [`MIN_COMMUNITY_STARS`] stars or with no star count (an entry carried over from the old format).
+    pub fn label(&self) -> Option<Label<'_>> {
+        match self {
+            Self::NoneFound(_) => None,
+            Self::Api(_) => Some(Label::Api),
+            Self::Cli(_) => Some(Label::Cli),
+            Self::Mcp(access) if access.official => Some(Label::Mcp),
+            Self::Mcp(access) => access
+                .stars
+                .filter(|stars| *stars >= MIN_COMMUNITY_STARS)
+                .map(|stars| Label::CommunityMcp { stars, license: access.license.as_deref().filter(|license| named(license)) }),
+        }
+    }
+}
+
+/// The entry and label a card uses: an official MCP, else the community MCP with most stars (the first one
+/// listed when stars are equal, as in `tools/etichette_agente.py`), else CLI, else API.
+pub fn best_label(entries: &[AgentEntry]) -> Option<(&AgentEntry, Label<'_>)> {
+    let shown = || entries.iter().filter_map(|entry| entry.label().map(|label| (entry, label)));
+    let stars = |label: &Label<'_>| if let Label::CommunityMcp { stars, .. } = label { *stars } else { 0 };
+    shown()
+        .find(|(_, label)| *label == Label::Mcp)
+        .or_else(|| shown().filter(|(_, label)| matches!(label, Label::CommunityMcp { .. })).reduce(|best, next| if stars(&next.1) > stars(&best.1) { next } else { best }))
+        .or_else(|| shown().find(|(_, label)| *label == Label::Cli))
+        .or_else(|| shown().find(|(_, label)| *label == Label::Api))
 }
 
 fn valid_url(url: &str) -> bool {
@@ -282,13 +336,97 @@ mod tests {
         assert_eq!(checked(&format!("[{}]", API.replace("key", "unknown").replace('}', r#","migrated":true}"#))), Ok(()));
     }
 
+    /// A community MCP entry with its own source, so two of them are not "the same entry twice".
+    fn community_at(source: &str, stars: u64, license: &str) -> String {
+        COMMUNITY.replace("example.org/mcp", source).replace("\"stars\":3", &format!("\"stars\":{stars}")).replace("MIT", license)
+    }
+    fn community(stars: u64, license: &str) -> String {
+        community_at("example.org/mcp", stars, license)
+    }
+    const OFFICIAL_MCP: &str = r#"{"kind":"mcp","official":true,"source":"https://example.org/mcp","verified_at":"2026-11-28","auth":"key"}"#;
+
+    const OFFICIAL_MCP_AT_OTHER_SOURCE: &str =
+        r#"{"kind":"mcp","official":true,"source":"https://example.org/official-mcp","verified_at":"2026-11-28","auth":"key"}"#;
+
+    /// What a card shows for these entries, as text: `none`, `mcp`, `community 120 GPL-3.0`, `community 120 -`, `cli` or `api`.
+    fn shown(entries: &[&str]) -> String {
+        let parsed = parse(&format!("[{}]", entries.join(","))).unwrap();
+        match best_label(&parsed).map(|(_, label)| label) {
+            None => "none".into(),
+            Some(Label::Mcp) => "mcp".into(),
+            Some(Label::Cli) => "cli".into(),
+            Some(Label::Api) => "api".into(),
+            Some(Label::CommunityMcp { stars, license }) => format!("community {stars} {}", license.unwrap_or("-")),
+        }
+    }
+
     #[test]
-    fn the_label_follows_mcp_then_cli_then_api() {
-        let entries = parse(&format!("[{API},{CLI}]")).unwrap();
-        assert_eq!(best_entry(&entries).map(AgentEntry::kind), Some("cli"));
-        assert!(best_entry(&[]).is_none());
-        let none = parse(&format!("[{NONE}]")).unwrap();
-        assert!(best_entry(&none).is_none());
+    fn the_label_follows_official_mcp_then_community_mcp_then_cli_then_api() {
+        assert_eq!(shown(&[API, CLI]), "cli");
+        assert_eq!(shown(&[API]), "api");
+        assert_eq!(shown(&[NONE]), "none");
+        assert!(best_label(&[]).is_none());
+        assert_eq!(shown(&[API, &community(7, "MIT"), OFFICIAL_MCP_AT_OTHER_SOURCE]), "mcp");
+        assert_eq!(shown(&[API, CLI, &community(5, "MIT")]), "community 5 MIT");
+        assert_eq!(shown(&[&community_at("example.org/a", 9, "MIT"), &community_at("example.org/b", 40, "GPL-3.0")]), "community 40 GPL-3.0");
+    }
+
+    #[test]
+    fn with_equal_stars_the_first_community_mcp_listed_wins() {
+        let (first, second) = (community_at("example.org/a", 5, "MIT"), community_at("example.org/b", 5, "GPL-3.0"));
+        assert_eq!(shown(&[&first, &second]), "community 5 MIT");
+        assert_eq!(shown(&[&second, &first]), "community 5 GPL-3.0");
+        let parsed = parse(&format!("[{first},{second}]")).unwrap();
+        assert_eq!(best_label(&parsed).map(|(entry, _)| entry.source()), Some("https://example.org/a"));
+    }
+
+    #[test]
+    fn a_community_mcp_below_five_stars_gives_no_label_and_leaves_the_next_one() {
+        assert_eq!(shown(&[&community(4, "MIT")]), "none");
+        assert_eq!(shown(&[&community(0, "MIT")]), "none");
+        assert_eq!(shown(&[&community(5, "MIT")]), "community 5 MIT");
+        assert_eq!(shown(&[&community(4, "MIT"), CLI]), "cli");
+        // The entry stays in the catalog: only the label is missing.
+        let entries = parse(&format!("[{}]", community(4, "MIT"))).unwrap();
+        assert!(entries[0].is_community() && entries[0].label().is_none());
+        // An official MCP never needs stars.
+        assert_eq!(shown(&[OFFICIAL_MCP]), "mcp");
+        // An old-format MCP that is not official has no star count, so it gives no label.
+        let migrated =
+            r#"{"kind":"mcp","official":false,"source":"https://example.org/mcp","verified_at":"2026-11-28","auth":"unknown","migrated":true}"#;
+        assert_eq!(shown(&[migrated]), "none");
+    }
+
+    #[test]
+    fn every_community_mcp_with_a_label_shows_its_licence_or_says_it_has_none() {
+        for license in ["GPL-2.0", "GPL-3.0", "AGPL-3.0", "MIT"] {
+            assert_eq!(shown(&[&community(120, license)]), format!("community 120 {license}"));
+        }
+        let without = community(120, "MIT").replace(r#","license":"MIT""#, "");
+        assert_eq!(shown(&[&without]), "community 120 -");
+        let empty = community(120, "MIT").replace(r#""license":"MIT""#, r#""license":"""#);
+        assert_eq!(shown(&[&empty]), "community 120 -");
+        assert_eq!(shown(&[&community(120, "NOASSERTION")]), "community 120 -");
+    }
+
+    #[test]
+    fn in_the_real_catalog_every_community_mcp_with_a_label_shows_its_licence() {
+        let (mut labelled, mut hidden) = (0, 0);
+        for app in crate::curated::apps() {
+            for entry in app.agent.iter().filter(|entry| entry.is_community()) {
+                match entry.label() {
+                    Some(Label::CommunityMcp { stars, license }) => {
+                        labelled += 1;
+                        assert!(stars >= MIN_COMMUNITY_STARS, "{}", app.id);
+                        // A licence the catalog names is shown; one it does not name (or GitHub could not read) is said so.
+                        assert_eq!(license.is_some(), entry.license().is_some_and(named), "{}", app.id);
+                    }
+                    Some(other) => panic!("{}: a community MCP labelled {other:?}", app.id),
+                    None => hidden += 1,
+                }
+            }
+        }
+        assert!(labelled > 0 && hidden > 0, "labelled {labelled}, hidden {hidden}");
     }
 
     #[test]

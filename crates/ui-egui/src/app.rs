@@ -2037,7 +2037,9 @@ mod tests {
     fn assert_catalog_control_badges(h: &Harness<'_, Option<LauncherUi>>, language: &str) {
         use egui_kittest::kittest::Queryable;
         assert!(h.query_all_by_label(if language == "it" { "Controllo CLI" } else { "CLI control" }).next().is_some());
-        assert!(h.query_all_by_label(if language == "it" { "Controllo non verificato" } else { "Control unverified" }).next().is_some());
+        // Every app is checked now: "not verified" is gone, and "nothing found" is the answer for the ones with no control.
+        assert!(h.query_all_by_label(if language == "it" { "Controllo non verificato" } else { "Control unverified" }).next().is_none());
+        assert!(h.query_all_by_label(if language == "it" { "Nessuna API, CLI o MCP trovata" } else { "No API, CLI or MCP found" }).next().is_some());
         let platform_rects: Vec<_> = ["macOS", "Windows", "Linux"].iter().map(|label| h.query_all_by_label(label).next().unwrap().rect()).collect();
         assert!(platform_rects.windows(2).all(|pair| pair[0].right() <= pair[1].left()), "platforms read macOS, Windows, Linux from left to right");
     }

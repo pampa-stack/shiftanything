@@ -1,6 +1,6 @@
 //! Curated discovery delegates every managed action to the existing native UI flow.
 use crate::LauncherUi;
-use artcraft_launcher_core::agent_control::{AgentControl, AgentEntry, best_entry};
+use artcraft_launcher_core::agent_control::{AgentControl, AgentEntry, Label, best_label};
 use artcraft_launcher_core::curated;
 
 #[derive(Default)]
@@ -463,32 +463,33 @@ const CATEGORIES: &[(&str, &str)] = &[
     ("didattica", "Education and science"),
 ];
 
-fn agent_kind_label(kind: &str, short_mcp: bool) -> &'static str {
-    match kind {
-        "mcp" if short_mcp => "MCP",
-        "mcp" => tl!("MCP available"),
-        "cli" => tl!("CLI control"),
-        "api" => tl!("API control"),
-        _ => tl!("Control unverified"),
+/// The words on a card for one label. A community MCP names its stars and its licence, so a company
+/// sees GPL or AGPL before it installs anything.
+fn agent_label_text(label: Label<'_>, short_mcp: bool) -> String {
+    match label {
+        Label::Mcp if short_mcp => "MCP".to_owned(),
+        Label::Mcp => tl!("MCP available").to_owned(),
+        Label::CommunityMcp { stars, license } => {
+            format!("{} · ★ {stars} · {}", tl!("Community MCP"), license.unwrap_or(tl!("License not stated")))
+        }
+        Label::Cli => tl!("CLI control").to_owned(),
+        Label::Api => tl!("API control").to_owned(),
     }
 }
 
-/// One line per entry for the hover text: what it is, when it was checked, and the repository of a community MCP.
-fn agent_entry_line(entry: &AgentEntry) -> String {
-    let mut line = format!("{} · {}", agent_kind_label(entry.kind(), false), entry.verified_at());
-    if entry.is_community() {
-        line.push_str(" · ");
-        line.push_str(tl!("Community server"));
-    }
+/// One line per entry that has a label, for the hover text: what it is, when it was checked, and the
+/// repository of a community MCP. A community MCP below the star threshold is in the catalog but not here.
+fn agent_entry_line(entry: &AgentEntry) -> Option<String> {
+    let mut line = format!("{} · {}", agent_label_text(entry.label()?, false), entry.verified_at());
     if let Some(repo) = entry.repo() {
         line.push_str(" · ");
         line.push_str(repo);
     }
-    line
+    Some(line)
 }
 
 /// How an AI agent can control the app. Not checked and nothing found read differently; the label
-/// and link come from the best entry (MCP, then CLI, then API) and every entry is in the hover text.
+/// and link come from the best entry (official MCP, community MCP from 5 stars, CLI, API) and every entry with a label is in the hover text.
 fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
     match app.agent_control() {
         AgentControl::Unchecked => {
@@ -498,10 +499,36 @@ fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
             ui.hyperlink_to(tl!("No API, CLI or MCP found"), &found.source).on_hover_text(&found.verified_at);
         }
         AgentControl::Found(entries) => {
-            if let Some(best) = best_entry(entries) {
-                let hover = entries.iter().map(agent_entry_line).collect::<Vec<_>>().join("\n");
-                ui.hyperlink_to(agent_kind_label(best.kind(), short_mcp), best.source()).on_hover_text(hover);
+            if let Some((best, label)) = best_label(entries) {
+                let hover = entries.iter().filter_map(agent_entry_line).collect::<Vec<_>>().join("\n");
+                ui.hyperlink_to(agent_label_text(label, short_mcp), best.source()).on_hover_text(hover);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A card shows the licence of every community MCP it labels, and says so when it has none. The test compares
+    /// with the same translated strings, so it holds in every language.
+    #[test]
+    fn a_community_mcp_label_shows_stars_and_licence() {
+        for license in ["GPL-2.0", "GPL-3.0", "AGPL-3.0", "MIT"] {
+            for short in [false, true] {
+                let text = agent_label_text(Label::CommunityMcp { stars: 120, license: Some(license) }, short);
+                assert_eq!(text, format!("{} · ★ 120 · {license}", tl!("Community MCP")));
+            }
+        }
+        let text = agent_label_text(Label::CommunityMcp { stars: 120, license: None }, false);
+        assert!(text.ends_with(tl!("License not stated")), "{text}");
+        assert_ne!(tl!("Community MCP"), tl!("MCP available"));
+    }
+
+    #[test]
+    fn an_official_mcp_keeps_its_plain_label() {
+        assert_eq!(agent_label_text(Label::Mcp, false), tl!("MCP available"));
+        assert_eq!(agent_label_text(Label::Mcp, true), "MCP");
     }
 }

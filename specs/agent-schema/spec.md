@@ -40,3 +40,14 @@ Un file per lotto: `docs/agent-control/lotto-NN.json`, `{"lot": N, "apps": {"<id
 ## Fuori da questo lavoro
 
 I 421 controlli. Rigenerare le pagine HTML di `apps/shiftanything-tauri-proof/frontend` (le produce `doop_catalogo` di Regia, non nel repo): `tools/export_tauri_proof.py` passa a quel generatore la vista vecchia `{kind, source}`, così continua a funzionare.
+
+## Aggiunta del 28 novembre: unione dei 421 controlli e come si mostrano gli MCP
+
+Decisioni di Pampa, scritte nella chat `SHIFTANYTHING - MAIN`:
+
+1. I 9 lotti `docs/agent-control/lotto-01..09.json` sono uniti in `crates/core/curated.json`: nessuna app resta con `agent: []`.
+2. Un MCP ufficiale mostra «MCP disponibile». Un MCP della community mostra «MCP della community · ★ 120 · GPL-3.0» solo se ha almeno 5 stelle; sotto 5 stelle la voce resta nel catalogo e non dà etichetta. Stessa regola nell'interfaccia egui, nel frontend Tauri e nel server MCP (`agent_label`).
+3. Ogni MCP della community con etichetta mostra la sua licenza, così chi lo usa in azienda vede GPL-2.0, GPL-3.0 o AGPL-3.0 prima di installarlo; senza licenza nota mostra «licenza non indicata» (anche per `NOASSERTION` di GitHub). I 20 MCP GPL/AGPL (su 19 app; il messaggio ne contava 17) restano nel catalogo come link: 13 hanno almeno 5 stelle e mostrano etichetta e licenza, 7 sono sotto 5 stelle e non danno etichetta.
+4. Una scheda Tauri compatta scrive «MCP community» invece di «MCP della community», perché con tre icone di piattaforma la licenza non starebbe nella riga da 19 px; la pagina di dettaglio e il suggerimento al passaggio del mouse hanno il testo intero.
+
+Prove: `tools/tests/test_etichette_agente.py` (nessuna app senza controllo, regola delle 5 stelle, licenza in ogni etichetta, le tre viste delle pagine Tauri), i test `agent_control` in `crates/core` e `curated` in `crates/ui-egui`, `tools/verify_agent_labels.py` (Rust e Python danno la stessa etichetta a tutte le app) e `tools/verify_mcp.py`.

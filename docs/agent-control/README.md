@@ -10,6 +10,18 @@
 
 Le voci con `"migrated": true` e `"auth": "unknown"` vengono dal formato vecchio: la fonte è quella di prima, `official` è una regola sugli URL e non una verifica. Un lotto non le tocca.
 
+## Cosa mostra la scheda
+
+| Cosa c'è in `agent` | Etichetta |
+|---|---|
+| un MCP ufficiale | «MCP disponibile» |
+| un MCP della community con almeno 5 stelle | «MCP della community · ★ 120 · GPL-3.0», sempre con la licenza; senza licenza «licenza non indicata» |
+| un MCP della community con meno di 5 stelle | nessuna: la voce resta nel catalogo, la scheda passa alla CLI o all'API se ci sono |
+| solo CLI o API | «Controllo CLI», «Controllo API» |
+| una sola voce `none` | «Nessuna API, CLI o MCP trovata» |
+
+Ordine: MCP ufficiale, MCP della community (quello con più stelle), CLI, API. La regola è scritta una volta per ognuno dei tre posti che la usano: `crates/core/src/agent_control.rs` (interfaccia egui), `tools/etichette_agente.py` (server MCP `tools/mcp_catalogo.py` e pagine Tauri). `tools/etichette_tauri.py` mette il badge in ogni scheda delle pagine Tauri; `tools/verify_agent_labels.py` confronta Rust e Python su tutte le app.
+
 ## Lanciare un lotto
 
 ```bash

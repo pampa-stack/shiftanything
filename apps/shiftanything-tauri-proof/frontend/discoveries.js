@@ -437,6 +437,15 @@
       return tab;
     }
     const roles = node('div', '', 'kit-tabs');
+    const ranking = command(rankingHeading, 'ranking', () => {
+      for (const item of roles.children) item.setAttribute('aria-pressed', 'false');
+      ranking.setAttribute('aria-pressed', 'true');
+      rolePanel.hidden = true;
+      rankings.hidden = false;
+    });
+    ranking.setAttribute('aria-pressed', 'false');
+    rankings.id = 'kit-rankings';
+    ranking.setAttribute('aria-controls', rankings.id);
     const roleTabs = work.kits.map(kit => {
       const tab = addTab(roles, label(kit.name), () => {
         ranking.setAttribute('aria-pressed', 'false');
@@ -447,13 +456,6 @@
       const searchable = [kit.name, kit.description, ...kit.steps.map(step => step.name)].flatMap(value => [value.it, value.en]);
       return {tab, fields:searchable.map(value => ' ' + normalize(value))};
     });
-    const ranking = command(rankingHeading, 'ranking', () => {
-      for (const item of roles.children) item.setAttribute('aria-pressed', 'false');
-      ranking.setAttribute('aria-pressed', 'true');
-      rolePanel.hidden = true;
-      rankings.hidden = false;
-    });
-    ranking.setAttribute('aria-pressed', 'false');
     for (const sample of work.rankings) addTab(studies, label(sample.name), () => renderRanking(sample));
     const kitSearch = node('input');
     kitSearch.type = 'search';

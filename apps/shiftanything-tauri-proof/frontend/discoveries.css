@@ -115,5 +115,6 @@
 .kit-controls.discovery-controls { grid-template-columns:minmax(0, 34rem) auto; max-width:none; align-items:end; justify-content:start; }
 .kit-controls .btn-command { min-height:40px; padding-inline:14px; }
 @media (max-width:640px) {
-  .kit-controls.discovery-controls { grid-template-columns:minmax(0, 1fr) auto; }
+  .kit-controls.discovery-controls { grid-template-columns:minmax(0, 1fr); justify-items:start; }
+  .kit-controls.discovery-controls label { justify-self:stretch; }
 }

@@ -1,7 +1,7 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use std::path::PathBuf;
 #[cfg(not(windows))]
 use std::path::Path;
+use std::path::PathBuf;
 #[cfg(not(windows))]
 use std::process::Command;
 use std::time::Duration;

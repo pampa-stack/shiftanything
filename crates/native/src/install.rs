@@ -5609,24 +5609,30 @@ mod tests {
     }
 
     #[test]
-    fn termix_binds_only_its_reviewed_linux_appimages() {
+    fn termix_binds_its_linux_appimage_only_to_the_same_file_of_a_stable_release() {
         let app = &artcraft_launcher_core::curated::TERMIX;
-        for receipt in &artcraft_launcher_core::pending::TERMIX_APPIMAGES {
+        let name = "termix_linux_x64_appimage.AppImage";
+        let make = |tag: &str, asset_name: &str, url_tag: &str| {
             let asset = Asset {
-                name: receipt.name.into(),
-                size: receipt.size,
-                url: format!("{}{}/{}", release::download_prefix(app.repo), receipt.tag, receipt.name),
-                sha256: Some(receipt.sha256.into()),
+                name: asset_name.into(),
+                size: 270_000_000,
+                url: format!("{}{url_tag}/{asset_name}", release::download_prefix(app.repo)),
+                sha256: Some("c".repeat(64)),
             };
-            let release = Release {
-                tag: receipt.tag.into(),
-                version: release::release_tag_version(app.repo, receipt.tag),
-                assets: vec![asset.clone()],
-                ..Release::default()
-            };
-            assert!(bind_artifact_version(app, &release, &asset).is_ok(), "{}", receipt.tag);
-            let altered = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
-            assert!(bind_artifact_version(app, &release, &altered).is_err(), "{}", receipt.tag);
+            let release =
+                Release { tag: tag.into(), version: release::release_tag_version(app.repo, tag), assets: vec![asset.clone()], ..Release::default() };
+            (release, asset)
+        };
+        for tag in ["v26.11.2", "v26.11.3", "v26.11.4"] {
+            let (release, asset) = make(tag, name, tag);
+            assert!(bind_artifact_version(app, &release, &asset).is_ok(), "{tag}");
+        }
+        for (label, (release, asset)) in [
+            ("another file", make("v26.11.4", "termix_linux_arm64_appimage.AppImage", "v26.11.4")),
+            ("a file of another release", make("v26.11.4", name, "v26.11.3")),
+            ("a pre-release", make("v26.11.4-rc1", name, "v26.11.4-rc1")),
+        ] {
+            assert!(bind_artifact_version(app, &release, &asset).is_err(), "{label}");
         }
     }
 

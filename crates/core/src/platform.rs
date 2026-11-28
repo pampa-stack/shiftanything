@@ -1396,6 +1396,7 @@ mod tests {
         for (app, version, filename) in [
             (crate::curated::OPENCODE, "2.4.2", "opencode-desktop-linux-x86_64.AppImage"),
             (crate::curated::ORCA, "1.4.280", "orca-linux.AppImage"),
+            (crate::curated::TERMIX, "26.11.4", "termix_linux_x64_appimage.AppImage"),
             (PENCIL2D, "0.7.2", "pencil2d-linux-amd64-v0.7.2.AppImage"),
             (OPENSHOT, "4.1.1", "OpenShot-v4.1.1-x86_64.AppImage"),
             (MUSESCORE, "4.7.7", "MuseScore-Studio-4.7.7.261109195-x86_64.AppImage"),
@@ -1429,6 +1430,49 @@ mod tests {
             release.assets[0].sha256 = None;
             assert!(!select(&release, linux));
         }
+    }
+
+    #[test]
+    fn a_new_termix_release_is_offered_only_with_the_same_asset() {
+        let termix = &crate::curated::TERMIX;
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let name = "termix_linux_x64_appimage.AppImage";
+        let release = |tag: &str, asset_name: &str, url_tag: &str, sha256: Option<&str>| Release {
+            tag: tag.into(),
+            version: crate::release::release_tag_version(termix.repo, tag),
+            assets: vec![Asset {
+                name: asset_name.into(),
+                size: 270_000_000,
+                url: format!("{}{url_tag}/{asset_name}", crate::release::download_prefix(termix.repo)),
+                sha256: sha256.map(Into::into),
+            }],
+            ..Release::default()
+        };
+        let digest = "b".repeat(64);
+        let offered = |release: &Release| pick_asset(release, &[termix.id], linux, &[PackageKind::AppImage]).map(|(asset, _)| asset.name.clone());
+        // Releases published after the two the lifecycle proof ran on.
+        for tag in ["v26.11.4", "v26.12.0"] {
+            assert_eq!(offered(&release(tag, name, tag, Some(&digest))).as_deref(), Some(name), "{tag}");
+        }
+        // Anything that is not the same file of the same stable release stays out.
+        for (label, candidate) in [
+            ("another file", release("v26.11.4", "termix_linux_arm64_appimage.AppImage", "v26.11.4", Some(&digest))),
+            ("a signature file", release("v26.11.4", "termix_linux_x64_appimage.AppImage.sig", "v26.11.4", Some(&digest))),
+            ("a file of another release", release("v26.11.4", name, "v26.11.3", Some(&digest))),
+            ("no digest", release("v26.11.4", name, "v26.11.4", None)),
+            ("a malformed digest", release("v26.11.4", name, "v26.11.4", Some("not-a-digest"))),
+            ("a pre-release tag", release("v26.11.4-rc1", name, "v26.11.4-rc1", Some(&digest))),
+            ("a tag without the v", release("26.11.4", name, "26.11.4", Some(&digest))),
+            ("a tag that isn't a version", release("nightly", name, "nightly", Some(&digest))),
+        ] {
+            assert_eq!(offered(&candidate), None, "{label}");
+        }
+        let mut flagged = release("v26.11.4", name, "v26.11.4", Some(&digest));
+        flagged.prerelease = true;
+        assert_eq!(offered(&flagged), None);
+        let mut other_repo = release("v26.11.4", name, "v26.11.4", Some(&digest));
+        other_repo.assets[0].url = other_repo.assets[0].url.replace(termix.repo, "someone-else/fork");
+        assert_eq!(offered(&other_repo), None);
     }
 
     #[test]

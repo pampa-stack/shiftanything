@@ -1,9 +1,14 @@
 //! Recipes written but switched off, for the beta 0.21 lot (`docs/verification/pro-371-beta-021-lot`).
 //!
-//! Nothing here reaches the installer: no table below is read by release selection, by
-//! [`crate::flathub::supported`] or by the verified Linux AppImage list. An entry moves into the
-//! live tables in the same commit that adds its lifecycle proof (install, open, update, reopen,
-//! remove, synthetic data kept) to `verified-platforms.json`, and not before.
+//! Nothing in the Flathub and Umi-OCR tables below reaches the installer: release selection,
+//! [`crate::flathub::supported`] and the verified Linux AppImage list do not read them. An entry
+//! moves into the live tables in the same commit that adds its lifecycle proof (install, open,
+//! update, reopen, remove, synthetic data kept) to `verified-platforms.json`, and not before.
+//!
+//! Termix is already live: its Linux AppImage is checked by the generic gate in
+//! [`crate::release::qualified_linux_appimage_asset`], so a new stable release with the same file
+//! is offered without a new receipt. [`TERMIX_APPIMAGES`] only records the two files the
+//! lifecycle proof ran on.
 use crate::release::{Asset, Release, download_prefix, is_hex64, release_tag_version};
 
 /// A Flathub package that is catalogued but has no lifecycle proof yet.
@@ -50,7 +55,8 @@ pub const UMI_OCR_ARCHIVES: [Receipt; 2] = [
     },
 ];
 
-/// Termix 26.11.2 and 26.11.3 AppImages for Linux x64, with the digests GitHub reports.
+/// The Termix 26.11.2 and 26.11.3 AppImages for Linux x64 the lifecycle proof ran on, with the
+/// digests GitHub reports. Records of that proof: no gate reads them.
 pub const TERMIX_APPIMAGES: [Receipt; 2] = [
     Receipt {
         tag: "v26.11.2",
@@ -108,11 +114,6 @@ fn reviewed(app: &crate::CraftApp, receipts: &'static [Receipt], release: &Relea
 /// Whether `asset` is the reviewed Umi-OCR Linux archive of `release`.
 pub fn umi_ocr_asset(release: &Release, asset: &Asset) -> bool {
     reviewed(&crate::curated::UMI_OCR, &UMI_OCR_ARCHIVES, release, asset)
-}
-
-/// Whether `asset` is the reviewed Termix Linux x64 AppImage of `release`.
-pub fn termix_appimage_asset(release: &Release, asset: &Asset) -> bool {
-    reviewed(&crate::curated::TERMIX, &TERMIX_APPIMAGES, release, asset)
 }
 
 #[cfg(test)]
@@ -197,11 +198,8 @@ mod tests {
     }
 
     #[test]
-    fn only_the_exact_reviewed_files_pass_the_asset_gates() {
-        for (app, receipts, gate) in [
-            (&crate::curated::UMI_OCR, &UMI_OCR_ARCHIVES, umi_ocr_asset as fn(&Release, &Asset) -> bool),
-            (&crate::curated::TERMIX, &TERMIX_APPIMAGES, termix_appimage_asset),
-        ] {
+    fn only_the_exact_reviewed_umi_ocr_files_pass_the_asset_gate() {
+        for (app, receipts, gate) in [(&crate::curated::UMI_OCR, &UMI_OCR_ARCHIVES, umi_ocr_asset as fn(&Release, &Asset) -> bool)] {
             for receipt in receipts {
                 let (release, asset) = release(app, receipt);
                 assert!(gate(&release, &asset), "{} should pass", receipt.name);
@@ -223,6 +221,15 @@ mod tests {
             unknown.tag = "v0.0.1".into();
             unknown.version = release_tag_version(app.repo, "v0.0.1");
             assert!(!gate(&unknown, &asset));
+        }
+    }
+
+    #[test]
+    fn the_termix_proof_files_pass_the_live_gate() {
+        let termix = &crate::curated::TERMIX;
+        for receipt in &TERMIX_APPIMAGES {
+            let (release, asset) = release(termix, receipt);
+            assert!(crate::release::qualified_linux_appimage_asset(termix, &release, &asset), "{}", receipt.tag);
         }
     }
 

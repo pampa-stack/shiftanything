@@ -8,38 +8,43 @@ on:
     paths:
       - '.github/workflows/catalog-release-watch.yml'
       - 'tools/aggiorna_release.py'
+      - 'tools/apri_issue_aggiornamenti.py'
+      - 'tools/doc-hashes.json'
       - 'tools/release-evidence.json'
       - 'tools/tests/**'
 
 permissions:
   contents: read
 
-concurrency:
-  group: catalog-release-watch-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   refresh:
+    # Reads third-party pages and releases. It has no write permission: it only produces the snapshot.
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    concurrency:
+      group: catalog-release-watch-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Replay official release fixtures
-        run: python3 -m unittest discover -s tools/tests -p 'test_aggiorna_release.py'
-      - name: Read current releases and changelogs
+      - name: Replay official release fixtures and sentinel tests
+        run: python3 -m unittest discover -s tools/tests -p 'test_*.py'
+      - name: Read current releases, changelogs and documentation pages
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           snapshot="$RUNNER_TEMP/catalog-release-watch"
-          python3 tools/aggiorna_release.py --output "$snapshot" > "$RUNNER_TEMP/release-watch.log"
+          python3 tools/aggiorna_release.py --docs-baseline tools/doc-hashes.json --output "$snapshot" > "$RUNNER_TEMP/release-watch.log"
           jq -r '
             "Catalog releases checked: \(.checked | length)",
             "Metadata changes: \(.changes | length)",
             "Skipped sources: \(.skipped | length)",
-            "Approved SH*FTER changes: \(.shifter_updates | length)"
+            "Approved SH*FTER changes: \(.shifter_updates | length)",
+            "Documentation pages checked: \(.doc_checked | length)",
+            "Documentation pages changed: \(.doc_changes | length)",
+            "Documentation pages skipped: \(.doc_skipped | length)"
           ' "$snapshot/release-report.json" >> "$GITHUB_STEP_SUMMARY"
           jq -r '"New changelog items to review: \(length)"' "$snapshot/shifter-proposals.json" >> "$GITHUB_STEP_SUMMARY"
           jq -e '.checked | length > 0' "$snapshot/release-report.json"
@@ -50,3 +55,29 @@ jobs:
           path: ${{ runner.temp }}/catalog-release-watch/
           if-no-files-found: error
           retention-days: 7
+
+  update-issue:
+    # Writes the single `aggiornamenti-app` issue from the report only. It never reads a third-party page:
+    # the script copies just ids, versions, URLs and hashes that pass its allowlist.
+    needs: refresh
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: catalog-release-watch-issue
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: catalog-release-watch
+          path: ${{ runner.temp }}/catalog-release-watch
+      - name: Open or update the update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/apri_issue_aggiornamenti.py --report "$RUNNER_TEMP/catalog-release-watch/release-report.json" --repo "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"

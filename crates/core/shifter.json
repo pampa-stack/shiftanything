@@ -4862,23 +4862,7 @@
           "id": "layout",
           "name": {
             "it": "Impaginazione",
-            "en": "Publishing"
-          },
-          "source": "https://www.adobe.com/products/indesign.html"
-        },
-        {
-          "id": "presentation",
-          "name": {
-            "it": "Tavole di presentazione",
-            "en": "Presentation boards"
-          },
-          "source": "https://www.adobe.com/products/indesign.html"
-        },
-        {
-          "id": "print",
-          "name": {
-            "it": "Impaginare un portfolio",
-            "en": "Lay out a portfolio"
+            "en": "Page layout"
           },
           "source": "https://www.adobe.com/products/indesign.html"
         }
@@ -4893,22 +4877,6 @@
               "note": {
                 "it": "Documenti multipagina e PDF/X per la stampa.",
                 "en": "Multipage documents and print-ready PDF/X."
-              }
-            },
-            "presentation": {
-              "state": "supported",
-              "source": "https://flathub.org/apps/net.scribus.Scribus",
-              "note": {
-                "it": "Impagina schemi, sezioni, foto e didascalie in un PDF.",
-                "en": "Lay out diagrams, sections, photos and captions in a PDF."
-              }
-            },
-            "print": {
-              "state": "supported",
-              "source": "https://flathub.org/apps/net.scribus.Scribus",
-              "note": {
-                "it": "Impagina fotografie e didascalie ed esporta PDF.",
-                "en": "Lay out photographs and captions and export PDFs."
               }
             }
           }
@@ -5099,16 +5067,8 @@
         {
           "id": "maps",
           "name": {
-            "it": "Analisi del sito e mappe",
-            "en": "Site analysis and maps"
-          },
-          "source": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
-        },
-        {
-          "id": "geography",
-          "name": {
-            "it": "Analizzare dati su una mappa",
-            "en": "Analyze geographic data"
+            "it": "Analizzare dati geografici e fare mappe",
+            "en": "Analyze geographic data and make maps"
           },
           "source": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
         }
@@ -5123,14 +5083,6 @@
               "note": {
                 "it": "Dati geografici, mappe e tavole.",
                 "en": "Geographic data, maps and layouts."
-              }
-            },
-            "geography": {
-              "state": "supported",
-              "source": "https://docs.qgis.org/3.44/en/docs/user_manual/introduction/qgis_gui.html",
-              "note": {
-                "it": "Carica strati geografici e visualizza i risultati dell’analisi sulla mappa.",
-                "en": "Load geographic layers and display analysis results on a map."
               }
             }
           }
@@ -5295,14 +5247,6 @@
             "en": "2D drafting"
           },
           "source": "https://www.autodesk.com/products/autocad/overview"
-        },
-        {
-          "id": "sketch",
-          "name": {
-            "it": "Disegnare pezzi in 2D",
-            "en": "Sketch 2D parts"
-          },
-          "source": "https://www.autodesk.com/products/autocad/overview"
         }
       ],
       "candidates": [
@@ -5315,14 +5259,6 @@
               "note": {
                 "it": "Piante quotate e disegni 2D. Controlla gli scambi DWG.",
                 "en": "Dimensioned plans and 2D drawings. Check DWG interchange."
-              }
-            },
-            "sketch": {
-              "state": "supported",
-              "source": "https://flathub.org/apps/org.librecad.librecad",
-              "note": {
-                "it": "Disegna con quote e livelli prima di passare al modello.",
-                "en": "Sketch with dimensions and layers before modeling."
               }
             }
           }
@@ -5851,16 +5787,8 @@
         {
           "id": "database",
           "name": {
-            "it": "Consultare i database",
-            "en": "Inspect databases"
-          },
-          "source": "https://www.jetbrains.com/datagrip/"
-        },
-        {
-          "id": "query",
-          "name": {
-            "it": "Interrogare database e file SQLite",
-            "en": "Query databases and SQLite files"
+            "it": "Consultare e interrogare i database",
+            "en": "Inspect and query databases"
           },
           "source": "https://www.jetbrains.com/datagrip/"
         }
@@ -5876,21 +5804,13 @@
                 "it": "Gestisci connessioni, modifica query ed esplora gli schemi.",
                 "en": "Manage connections, edit queries and browse schemas."
               }
-            },
-            "query": {
-              "state": "supported",
-              "source": "https://dbeaver.com/docs/dbeaver/SQL-Editor/",
-              "note": {
-                "it": "Scrivi query SQL, controlla il risultato e riusa gli script salvati.",
-                "en": "Write SQL queries, inspect their results, and reuse saved scripts."
-              }
             }
           }
         },
         {
           "app_id": "db-browser-for-sqlite",
           "evidence": {
-            "query": {
+            "database": {
               "state": "supported",
               "source": "https://sqlitebrowser.org/",
               "note": {
@@ -6030,16 +5950,8 @@
         {
           "id": "notes",
           "name": {
-            "it": "Tenere note e documentazione",
-            "en": "Keep notes and documentation"
-          },
-          "source": "https://evernote.com/"
-        },
-        {
-          "id": "materials",
-          "name": {
-            "it": "Raccogliere note e materiali",
-            "en": "Collect notes and materials"
+            "it": "Raccogliere note e documentazione",
+            "en": "Collect notes and documentation"
           },
           "source": "https://evernote.com/"
         }
@@ -6055,21 +5967,13 @@
                 "it": "Organizza note, allegati e checklist in taccuini.",
                 "en": "Organize notes, attachments and checklists in notebooks."
               }
-            },
-            "materials": {
-              "state": "supported",
-              "source": "https://joplinapp.org/help/",
-              "note": {
-                "it": "Organizza gli appunti scritti offline in taccuini con tag e allegati.",
-                "en": "Organize offline notes into notebooks with tags and attachments."
-              }
             }
           }
         },
         {
           "app_id": "trilium",
           "evidence": {
-            "materials": {
+            "notes": {
               "state": "supported",
               "source": "https://triliumnotes.org/",
               "note": {
@@ -6471,16 +6375,8 @@
         {
           "id": "diagrams",
           "name": {
-            "it": "Flussi e mappe visuali",
-            "en": "Flows and visual maps"
-          },
-          "source": "https://lucid.co/lucidchart"
-        },
-        {
-          "id": "diagrams-project-management",
-          "name": {
-            "it": "Mappare i processi",
-            "en": "Map processes"
+            "it": "Diagrammi e mappe dei processi",
+            "en": "Diagrams and process maps"
           },
           "source": "https://lucid.co/lucidchart"
         }
@@ -6496,14 +6392,6 @@
                 "it": "Disegna diagrammi con forme, frecce e connettori.",
                 "en": "Build diagrams with shapes, arrows and connectors."
               }
-            },
-            "diagrams-project-management": {
-              "state": "supported",
-              "source": "https://github.com/jgraph/drawio-desktop/blob/dev/README.md",
-              "note": {
-                "it": "Crea diagrammi di flusso con forme e connettori.",
-                "en": "Draw flowcharts with shapes and connectors."
-              }
             }
           }
         },
@@ -6516,14 +6404,6 @@
               "note": {
                 "it": "Butta giù un percorso utente in una lavagna vettoriale.",
                 "en": "Sketch a user journey on a vector whiteboard."
-              }
-            },
-            "diagrams-project-management": {
-              "state": "supported",
-              "source": "https://github.com/excalidraw/excalidraw#readme",
-              "note": {
-                "it": "Abbozza un processo su lavagna e salvalo come file.",
-                "en": "Sketch a process on a whiteboard and save it as a file."
               }
             }
           }
@@ -6744,14 +6624,6 @@
         {
           "id": "planning",
           "name": {
-            "it": "Pianificazione delle consegne",
-            "en": "Delivery planning"
-          },
-          "source": "https://www.microsoft.com/en-us/microsoft-365/project/project-management-software"
-        },
-        {
-          "id": "roadmap",
-          "name": {
             "it": "Pianificare fasi e scadenze",
             "en": "Plan schedules and milestones"
           },
@@ -6769,21 +6641,13 @@
                 "it": "Imposta dipendenze, scadenze e fasi nel diagramma di Gantt.",
                 "en": "Plan dependencies, milestones and stages in a Gantt chart."
               }
-            },
-            "roadmap": {
-              "state": "supported",
-              "source": "https://www.ganttproject.biz/free-gantt-chart-software",
-              "note": {
-                "it": "Definisci fasi, carico e dipendenze su una timeline locale.",
-                "en": "Define phases, workload and dependencies on a local timeline."
-              }
             }
           }
         },
         {
           "app_id": "openproject",
           "evidence": {
-            "roadmap": {
+            "planning": {
               "state": "supported",
               "source": "https://www.openproject.org/docs/user-guide/",
               "note": {

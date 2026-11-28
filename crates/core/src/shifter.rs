@@ -338,6 +338,19 @@ mod tests {
         }
     }
     #[test]
+    fn profiles_never_list_the_same_feature_twice() {
+        for profile in &data().unwrap().profiles {
+            let mut ids = BTreeSet::new();
+            let mut names = BTreeSet::new();
+            for feature in &profile.features {
+                assert!(ids.insert(feature.id.as_str()), "{}: feature id {} repeats", profile.id, feature.id);
+                for (language, name) in [("it", &feature.name.it), ("en", &feature.name.en)] {
+                    assert!(names.insert((language, normalize(name))), "{}: feature {name:?} repeats", profile.id);
+                }
+            }
+        }
+    }
+    #[test]
     fn product_search_accepts_accents_case_and_trademark_signs_without_selecting_free_text() {
         let profiles = &data().unwrap().profiles;
         assert!(profiles.iter().any(|profile| profile.matches("PHÓTOSHÓP®")));

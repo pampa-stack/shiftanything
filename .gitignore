@@ -9,3 +9,7 @@ builds/
 /temp
 /craft-fonts
 result
+
+# Python bytecode
+__pycache__/
+*.pyc

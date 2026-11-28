@@ -49,3 +49,14 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 | Whispering | v7.9.0 → v7.11.0 | `Whispering_7.11.0_x64_en-US.msi` 23.764.992 byte | non firmato | `C:\Program Files\Whispering` | 7.9.0 / 7.11.0 | [prima](epicenter-whispering/open-old.png) · [dopo](epicenter-whispering/open-new.png) · [log](epicenter-whispering/cycle.log) |
 | Meetily | v0.4.1 → v0.5.0 | `meetily_0.5.0_x64_en-US.msi` 68.816.896 byte | Zackriya Solutions Private Limited | `C:\Program Files\meetily` | 0.4.1 / 0.5.0 | [prima](meetily/open-old.png) · [dopo](meetily/open-new.png) · [log](meetily/cycle.log) |
 | VSCodium | 1.143.17183 → 1.143.17232 | `VSCodium-x64-1.143.17232.msi` 186.118.144 byte | SignPath Foundation | `C:\Program Files\VSCodium` | 1.143.17183 / 1.143.17232 | [prima](vscodium/open-old.png) · [dopo](vscodium/open-new.png) · [log](vscodium/cycle.log) |
+| Handy | v0.10.1 → v0.10.2 | `Handy_0.10.2_x64_en-US.msi` 32.935.936 byte | YNYNG LLC | `C:\Program Files\Handy` | 0.10.1 / 0.10.2 | [prima](handy/open-old.png) · [dopo](handy/open-new.png) · [log](handy/cycle.log) |
+| Anki | 26.09.3 → 26.09.4 | `anki-26.09.4-win-x64.msi` 201.621.504 byte | Anki Software LLC | `C:\Program Files\Anki` | 26.9.3 / 26.9.4 | [prima](anki/open-old.png) · [dopo](anki/open-new.png) · [log](anki/cycle.log) |
+| Audacity 4 | Audacity-4.0.1 → Audacity-4.0.2 | `audacity-win-4.0.2-x86_64.msi` 49.823.744 byte | MUSECY SM LTD | `C:\Program Files\Audacity 4\bin` | 4.0.1 / 4.0.2 | [prima](audacity/open-old.png) · [dopo](audacity/open-new.png) · [log](audacity/cycle.log) |
+| MuseScore Studio | v4.7.6 → v4.7.7 | `MuseScore-Studio-4.7.7.261109195-x86_64.msi` 135.069.696 byte | MUSECY SM LTD | `C:\Program Files\MuseScore 4\bin` | versione dal registro | [prima](musescore/open-old.png) · [dopo](musescore/open-new.png) · [log](musescore/cycle.log) |
+| OpenPencil | v0.16.0 → v0.17.0 | `OpenPencil_0.17.0_x64_en-US.msi` 19.308.544 byte | non firmato | `C:\Program Files\OpenPencil` | 0.16.0 / 0.17.0 | [prima](openpencil/open-old.png) · [dopo](openpencil/open-new.png) · [log](openpencil/cycle.log) |
+| PDFsam Basic | v6.0.10 → v6.0.11 | `pdfsam-basic-6.0.11-windows-x64.msi` 96.948.224 byte | Sober Lemur S.r.l. | `C:\Program Files\PDFsam Basic` | 6.0.10 / 6.0.11 | [prima](pdfsam-basic/open-old.png) · [dopo](pdfsam-basic/open-new.png) · [log](pdfsam-basic/cycle.log) |
+| Atomic Chat | v2.4.7 → v2.5.2 | `Atomic.Chat_2.5.2_x64_en-US.msi` 257.912.832 byte | AtomicMail Systems OU | `C:\Program Files\Atomic Chat` | 2.4.7 / 2.5.2 | [prima](atomic-chat/open-old.png) · [dopo](atomic-chat/open-new.png) · [log](atomic-chat/cycle.log) |
+
+## App escluse
+
+- **Sniffnet** 1.5.1 → 1.6.0: installazione, aggiornamento e rimozione dal motore sono riuscite, ma dopo `Launch` nessun processo Sniffnet era in esecuzione e nessuna finestra si è aperta, in nessuna delle due versioni. Non entra nel manifest. [Log](sniffnet-escluso.log)

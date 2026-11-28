@@ -1771,6 +1771,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             ..publisher(c::PDFARRANGER.repo, &["The PDF Arranger team"])
         },
         "openpencil" => publisher(c::OPEN_PENCIL.repo, &["dannote"]),
+        "screentogif" => publisher(c::SCREENTOGIF.repo, &["Nicke Manarin"]),
         _ => return None,
     })
 }
@@ -2859,6 +2860,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("deskflow/deskflow", "v1.26.0") => {
             &[("deskflow-1.26.0-win-x64.msi", 15_784_425, "25525334fb33c7b6479884a9ef343212c1edafe57c6f39001a435afbb1ea9b02")]
+        }
+        ("NickeManarin/ScreenToGif", "2.43.2") => {
+            &[("ScreenToGif.2.43.2.Setup.x64.msi", 75_137_024, "b494e929ac250d0e09cf2803cd172cc5580d9c35df179b022b451304a06df4a7")]
+        }
+        ("NickeManarin/ScreenToGif", "2.43.1") => {
+            &[("ScreenToGif.2.43.1.Setup.x64.msi", 75_161_600, "3af267374782a40dde9b9b4537e743bdc70e89dde104addcc9c15500c90abe4b")]
         }
         _ => &[],
     };

@@ -1909,6 +1909,27 @@ pub const PDFARRANGER: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const SCREENTOGIF: crate::CraftApp = crate::CraftApp {
+    id: "screentogif",
+    name: "ScreenToGif",
+    tagline: "Record the screen and edit GIF frames",
+    repo: "NickeManarin/ScreenToGif",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [200, 60, 60],
+    ink_light: [140, 30, 30],
+    ink_dark: [250, 160, 160],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Nicke Manarin",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/NickeManarin/ScreenToGif"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const AIDER_DESK: crate::CraftApp = crate::CraftApp {
     id: "aiderdesk",
     name: "AiderDesk",
@@ -3866,6 +3887,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     NOMACS,
     QALCULATE,
     PDFARRANGER,
+    SCREENTOGIF,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

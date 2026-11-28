@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install 26.09.3
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\anki-26.09.3.json
+OFFICIAL https://github.com/ankitects/anki/releases/download/26.09.3/anki-26.09.3-win-x64.msi bytes=201261056 sha256=8a45823d1c31017cebb7d3af4493d69b6ae3c185345fcb2390ede4af01e0a950
+AFTER version=26.9.3 source=Msi location=C:\Program Files\Anki\anki.exe package={7AD362E6-020E-4F25-AD49-94A408DC5CA5}
+VERIFIED anki-26.09.3-win-x64.msi 26.09.3 bytes=201261056 sha256=8a45823d1c31017cebb7d3af4493d69b6ae3c185345fcb2390ede4af01e0a950
+PASS install 56.9s: Anki installed: 26.9.3
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\anki.txt
+### launch old
+BEFORE version=26.9.3 source=Msi location=C:\Program Files\Anki\anki.exe package={7AD362E6-020E-4F25-AD49-94A408DC5CA5}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill old
+
+Name  Id MainWindowTitle FileVersion
+----  -- --------------- -----------
+Anki 728 Anki            26.9.3     
+
+
+
+KILLED 1
+### update 26.09.4
+BEFORE version=26.9.3 source=Msi location=C:\Program Files\Anki\anki.exe package={7AD362E6-020E-4F25-AD49-94A408DC5CA5}
+RELEASE_JSON C:/sq/w50/releases\anki-26.09.4.json
+OFFICIAL https://github.com/ankitects/anki/releases/download/26.09.4/anki-26.09.4-win-x64.msi bytes=201621504 sha256=c35e7b90acf2929a71d70ac755a3dd0685f9fbe1a89d2f9edabb6fe7c0d91cba
+AFTER version=26.9.4 source=Msi location=C:\Program Files\Anki\anki.exe package={2814AA46-8475-4B5A-B9EB-47359B66EA3E}
+VERIFIED anki-26.09.4-win-x64.msi 26.09.4 bytes=201621504 sha256=c35e7b90acf2929a71d70ac755a3dd0685f9fbe1a89d2f9edabb6fe7c0d91cba
+PASS update 94.1s: Anki updated to 26.9.4
+EXIT=0
+### launch new
+BEFORE version=26.9.4 source=Msi location=C:\Program Files\Anki\anki.exe package={2814AA46-8475-4B5A-B9EB-47359B66EA3E}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name   Id MainWindowTitle FileVersion
+----   -- --------------- -----------
+Anki 2224 Anki            26.9.4     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=26.9.4 source=Msi location=C:\Program Files\Anki\anki.exe package={2814AA46-8475-4B5A-B9EB-47359B66EA3E}
+AFTER none
+PASS uninstall 39.4s: Anki was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\anki.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

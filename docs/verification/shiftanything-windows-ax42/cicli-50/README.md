@@ -19,6 +19,8 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 - L'indirizzo IP dell'AX42 ha esaurito la quota anonima dell'API GitHub. La risposta JSON di ogni tag viene presa sul Mac con `gh api repos/<repo>/releases/tags/<tag>` e passata al runner (`SHIFT_WINDOWS_MSI_RELEASES`); l'MSI viene comunque scaricato dal suo URL ufficiale e confrontato con la ricevuta.
 - Le due catture di una stessa app possono sembrare uguali: la versione aperta si legge nella colonna `FileVersion` del processo e nel registro.
 - Deskreen CE ha aperto la richiesta di Windows Firewall «Do you want to allow public and private networks to access this app?». La finestra di Windows è rimasta aperta dopo la rimozione di Deskreen e si vede sopra le catture di SimpleX, Whispering, Meetily e VSCodium; l'app è dietro e il processo con la sua finestra è nel log. Da quel punto il passo di chiusura chiude anche questa richiesta.
+- Flameshot non apre una finestra: parte nell'area di notifica di Windows. Le sue catture mostrano solo il desktop con il collegamento Flameshot; la prova che l'app gira è il processo `flameshot.exe` con `FileVersion` 14.0.0 e poi 15.0.0 nel log.
+- Da QOwnNotes in poi si vede dietro le app la prima schermata di Microsoft Edge, aperta da Windows durante il lotto. Non copre le finestre delle app, che sono davanti; il ciclo di Flameshot è stato rifatto con Edge chiuso.
 
 ## Risultati
 
@@ -56,7 +58,14 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 | OpenPencil | v0.16.0 → v0.17.0 | `OpenPencil_0.17.0_x64_en-US.msi` 19.308.544 byte | non firmato | `C:\Program Files\OpenPencil` | 0.16.0 / 0.17.0 | [prima](openpencil/open-old.png) · [dopo](openpencil/open-new.png) · [log](openpencil/cycle.log) |
 | PDFsam Basic | v6.0.10 → v6.0.11 | `pdfsam-basic-6.0.11-windows-x64.msi` 96.948.224 byte | Sober Lemur S.r.l. | `C:\Program Files\PDFsam Basic` | 6.0.10 / 6.0.11 | [prima](pdfsam-basic/open-old.png) · [dopo](pdfsam-basic/open-new.png) · [log](pdfsam-basic/cycle.log) |
 | Atomic Chat | v2.4.7 → v2.5.2 | `Atomic.Chat_2.5.2_x64_en-US.msi` 257.912.832 byte | AtomicMail Systems OU | `C:\Program Files\Atomic Chat` | 2.4.7 / 2.5.2 | [prima](atomic-chat/open-old.png) · [dopo](atomic-chat/open-new.png) · [log](atomic-chat/cycle.log) |
+| QOwnNotes | v26.11.15 → v26.11.16 | `QOwnNotes.msi` 39.235.584 byte | non firmato | `C:\Program Files\QOwnNotes` | versione dal registro | [prima](qownnotes/open-old.png) · [dopo](qownnotes/open-new.png) · [log](qownnotes/cycle.log) |
+| Drawpile | 2.3.0 → 2.3.1 | `Drawpile-2.3.1-x86_64.msi` 25.268.224 byte | SignPath Foundation | `C:\Program Files\Drawpile` | 2.3.0.99 / 2.3.1.99 | [prima](drawpile/open-old.png) · [dopo](drawpile/open-new.png) · [log](drawpile/cycle.log) |
+| Flameshot | v14.0.0 → v15.0.0 | `Flameshot-15.0.0-win64.msi` 19.062.784 byte | SignPath Foundation | `C:\Program Files\Flameshot\bin` | 14.0.0 / 15.0.0 | [prima](flameshot/open-old.png) · [dopo](flameshot/open-new.png) · [log](flameshot/cycle.log) |
+| nomacs | 3.22.4 → 3.22.5 | `nomacs-setup-x64.msi` 48.074.752 byte | non firmato | `C:\Program Files\nomacs\bin` | 3.22.4 / 3.22.5 | [prima](nomacs/open-old.png) · [dopo](nomacs/open-new.png) · [log](nomacs/cycle.log) |
+| Qalculate! (GTK) | v5.11.0 → v5.12.0 | `qalculate-5.12.0-x64.msi` 70.448.128 byte | non firmato | `C:\Program Files\Qalculate` | versione dal registro | [prima](qalculate/open-old.png) · [dopo](qalculate/open-new.png) · [log](qalculate/cycle.log) |
+| PDF Arranger | 1.13.0 → 1.14.0 | `pdfarranger-1.14.0-windows-installer.msi` 63.311.360 byte | non firmato | `C:\Program Files\PDF Arranger` | 1.13.0.0 / 1.14.0.0 | [prima](pdfarranger/open-old.png) · [dopo](pdfarranger/open-new.png) · [log](pdfarranger/cycle.log) |
 
 ## App escluse
 
 - **Sniffnet** 1.5.1 → 1.6.0: installazione, aggiornamento e rimozione dal motore sono riuscite, ma dopo `Launch` nessun processo Sniffnet era in esecuzione e nessuna finestra si è aperta, in nessuna delle due versioni. Non entra nel manifest. [Log](sniffnet-escluso.log)
+- **Deskflow** 1.26.0: il suo MSI si ferma con l'errore 1603 perché richiede Microsoft Visual C++ Redistributable 14.50 già installato («Microsoft Visual C++ Redistributable v14.50 or later is required»). Un Windows appena installato non lo ha e il launcher non lo installa. Ricetta e ricevute tolte. [Log](deskflow-escluso.log)

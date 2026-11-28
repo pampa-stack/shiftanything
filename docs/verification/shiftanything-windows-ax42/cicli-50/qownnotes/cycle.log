@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v26.11.15
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\qownnotes-v26.11.15.json
+OFFICIAL https://github.com/pbek/QOwnNotes/releases/download/v26.11.15/QOwnNotes.msi bytes=39239680 sha256=377299779f558f0b197db9d7f2bacb2042e35b9fd99a6d43781b76fd279a0f1b
+AFTER version=26.11.15 source=Msi location=C:\Program Files\QOwnNotes\qownnotes.exe package={EC45F951-ACE1-42EA-AE8D-22B1F9922CFC}
+VERIFIED QOwnNotes.msi v26.11.15 bytes=39239680 sha256=377299779f558f0b197db9d7f2bacb2042e35b9fd99a6d43781b76fd279a0f1b
+PASS install 3.7s: QOwnNotes installed: 26.11.15
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\qownnotes.txt
+### launch old
+BEFORE version=26.11.15 source=Msi location=C:\Program Files\QOwnNotes\qownnotes.exe package={EC45F951-ACE1-42EA-AE8D-22B1F9922CFC}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name         Id MainWindowTitle      FileVersion
+----         -- ---------------      -----------
+QOwnNotes 10152 Welcome to QOwnNotes            
+
+
+
+KILLED 1
+### update v26.11.16
+BEFORE version=26.11.15 source=Msi location=C:\Program Files\QOwnNotes\qownnotes.exe package={EC45F951-ACE1-42EA-AE8D-22B1F9922CFC}
+RELEASE_JSON C:/sq/w50/releases\qownnotes-v26.11.16.json
+OFFICIAL https://github.com/pbek/QOwnNotes/releases/download/v26.11.16/QOwnNotes.msi bytes=39235584 sha256=76f0868bbe8a2ea21b42c164d0b8cff6cb9b91397d0284523c9dcb2b167dcab7
+AFTER version=26.11.16 source=Msi location=C:\Program Files\QOwnNotes\qownnotes.exe package={2FB26D9F-2AFC-4FC3-BEB6-054FEB6D9863}
+VERIFIED QOwnNotes.msi v26.11.16 bytes=39235584 sha256=76f0868bbe8a2ea21b42c164d0b8cff6cb9b91397d0284523c9dcb2b167dcab7
+PASS update 7.4s: QOwnNotes updated to 26.11.16
+EXIT=0
+### launch new
+BEFORE version=26.11.16 source=Msi location=C:\Program Files\QOwnNotes\qownnotes.exe package={2FB26D9F-2AFC-4FC3-BEB6-054FEB6D9863}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name         Id MainWindowTitle      FileVersion
+----         -- ---------------      -----------
+QOwnNotes 10760 Welcome to QOwnNotes            
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=26.11.16 source=Msi location=C:\Program Files\QOwnNotes\qownnotes.exe package={2FB26D9F-2AFC-4FC3-BEB6-054FEB6D9863}
+AFTER none
+PASS uninstall 2.5s: QOwnNotes was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\qownnotes.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

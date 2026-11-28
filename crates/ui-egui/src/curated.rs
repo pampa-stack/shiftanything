@@ -1,5 +1,6 @@
 //! Curated discovery delegates every managed action to the existing native UI flow.
 use crate::LauncherUi;
+use artcraft_launcher_core::agent_control::{AgentControl, AgentEntry, best_entry};
 use artcraft_launcher_core::curated;
 
 #[derive(Default)]
@@ -150,17 +151,7 @@ impl LauncherUi {
                                 }
                             });
                             ui.label(&app.author);
-                            let control = match app.agent.kind.as_str() {
-                                "mcp" => tl!("MCP available"),
-                                "cli" => tl!("CLI control"),
-                                "api" => tl!("API control"),
-                                _ => tl!("Control unverified"),
-                            };
-                            if let Some(source) = &app.agent.source {
-                                ui.hyperlink_to(control, source);
-                            } else {
-                                ui.label(control);
-                            }
+                            agent_control(ui, app, false);
                             ui.hyperlink_to(&app.license, &app.license_url);
                             ui.horizontal(|ui| {
                                 if let Some(stars) = &app.stars {
@@ -286,17 +277,7 @@ impl LauncherUi {
                 _ => tl!("Desktop app"),
             });
             ui.hyperlink_to(&app.license, &app.license_url);
-            let control = match app.agent.kind.as_str() {
-                "mcp" => "MCP",
-                "cli" => tl!("CLI control"),
-                "api" => tl!("API control"),
-                _ => tl!("Control unverified"),
-            };
-            if let Some(source) = &app.agent.source {
-                ui.hyperlink_to(control, source);
-            } else {
-                ui.label(control);
-            }
+            agent_control(ui, app, true);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 for (platform, label, image) in [
                     // This layout places the first item at the right edge.
@@ -481,3 +462,42 @@ const CATEGORIES: &[(&str, &str)] = &[
     ("accessibilita", "Accessibility and reading"),
     ("didattica", "Education and science"),
 ];
+
+fn agent_kind_label(kind: &str, short_mcp: bool) -> &'static str {
+    match kind {
+        "mcp" if short_mcp => "MCP",
+        "mcp" => tl!("MCP available"),
+        "cli" => tl!("CLI control"),
+        "api" => tl!("API control"),
+        _ => tl!("Control unverified"),
+    }
+}
+
+/// One line per entry for the hover text: what it is, when it was checked, and the repository of a community MCP.
+fn agent_entry_line(entry: &AgentEntry) -> String {
+    let mut line = format!("{} · {}", agent_kind_label(entry.kind(), false), entry.verified_at());
+    if let Some(repo) = entry.repo() {
+        line.push_str(" · ");
+        line.push_str(repo);
+    }
+    line
+}
+
+/// How an AI agent can control the app. Not checked and nothing found read differently; the label
+/// and link come from the best entry (MCP, then CLI, then API) and every entry is in the hover text.
+fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
+    match app.agent_control() {
+        AgentControl::Unchecked => {
+            ui.label(tl!("Control unverified"));
+        }
+        AgentControl::NoneFound(found) => {
+            ui.hyperlink_to(tl!("No API, CLI or MCP found"), &found.source).on_hover_text(&found.verified_at);
+        }
+        AgentControl::Found(entries) => {
+            if let Some(best) = best_entry(entries) {
+                let hover = entries.iter().map(agent_entry_line).collect::<Vec<_>>().join("\n");
+                ui.hyperlink_to(agent_kind_label(best.kind(), short_mcp), best.source()).on_hover_text(hover);
+            }
+        }
+    }
+}

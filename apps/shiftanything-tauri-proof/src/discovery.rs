@@ -61,8 +61,12 @@ mod tests {
     fn kits_link_every_paid_product_and_rank_every_profile() -> Result<(), String> {
         let data = super::data()?;
         let steps = data["work"]["kits"].as_array().ok_or("kits")?.iter().filter_map(|kit| kit["steps"].as_array()).flatten();
-        for link in steps.filter_map(|step| step["paid_links"].as_array()).flatten() {
-            assert!(link["compare"].is_string(), "no SH*FTER link for {}", link["paid"]);
+        for step in steps {
+            let links = step["paid_links"].as_array().ok_or("a kit step has no paid_links")?;
+            assert_eq!(links.len(), step["paid"].as_array().map_or(0, Vec::len));
+            for link in links {
+                assert!(link["compare"].is_string(), "no SH*FTER link for {}", link["paid"]);
+            }
         }
         let rows = data["work"]["confirmed"]["rows"].as_array().ok_or("rows")?;
         assert_eq!(rows.len(), artcraft_launcher_core::shifter::data()?.profiles.len());

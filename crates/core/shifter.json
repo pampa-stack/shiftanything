@@ -11,7 +11,6 @@
     "Asana",
     "AutoCAD",
     "Autodesk Inventor",
-    "Avid Pro Tools",
     "Backblaze Computer Backup",
     "Capture One",
     "Cinema 4D",
@@ -4762,8 +4761,8 @@
         {
           "id": "composite",
           "name": {
-            "it": "Compositing a nodi",
-            "en": "Node-based compositing"
+            "it": "Compositing",
+            "en": "Compositing"
           },
           "source": "https://www.adobe.com/products/aftereffects.html"
         }
@@ -6199,8 +6198,16 @@
         {
           "id": "system",
           "name": {
-            "it": "Controllare risorse e processi",
-            "en": "Monitor resources and processes"
+            "it": "Controllare CPU, memoria e rete",
+            "en": "Monitor CPU, memory and network"
+          },
+          "source": "https://bjango.com/mac/istatmenus/"
+        },
+        {
+          "id": "processes",
+          "name": {
+            "it": "Controllare i processi in esecuzione",
+            "en": "Inspect running processes"
           },
           "source": "https://bjango.com/mac/istatmenus/"
         }
@@ -6222,12 +6229,20 @@
         {
           "app_id": "sloth",
           "evidence": {
-            "system": {
+            "processes": {
               "state": "supported",
               "source": "https://github.com/sveinbjornt/Sloth#readme",
               "note": {
                 "it": "Consulta dal Mac file e socket aperti dai processi.",
                 "en": "Inspect files and sockets opened by Mac processes."
+              }
+            },
+            "system": {
+              "state": "partial",
+              "source": "https://github.com/sveinbjornt/Sloth#readme",
+              "note": {
+                "it": "Mostra file e socket aperti dai processi, non l’uso di CPU, memoria e rete.",
+                "en": "Shows files and sockets opened by processes, not CPU, memory or network use."
               }
             }
           }
@@ -6740,8 +6755,8 @@
         {
           "id": "films",
           "name": {
-            "it": "Catalogare e riprodurre film",
-            "en": "Catalog and play films"
+            "it": "Riprodurre film in locale o in streaming",
+            "en": "Play films locally or as a stream"
           },
           "source": "https://www.plex.tv/plex-pass/"
         }

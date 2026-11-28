@@ -1683,6 +1683,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
     Some(match id {
         "lightcraft" => recipe("storytold/lightcraft"),
         "photocraft" => recipe("storytold/photocraft"),
+        "anicraft" => recipe("storytold/anicraft"),
         "soundcraft" => recipe("storytold/soundcraft"),
         "texturecraft" => recipe("storytold/texturecraft"),
         "wordcraft" => recipe("storytold/wordcraft"),
@@ -2860,6 +2861,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("NickeManarin/ScreenToGif", "2.43.1") => {
             &[("ScreenToGif.2.43.1.Setup.x64.msi", 75_161_600, "3af267374782a40dde9b9b4537e743bdc70e89dde104addcc9c15500c90abe4b")]
         }
+        ("storytold/anicraft", "v0.3.0") => &[("anicraft-0.3.0-windows-x64.msi", 29_470_720, "b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb")],
+        ("storytold/anicraft", "v0.2.1") => &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")],
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

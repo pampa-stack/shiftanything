@@ -1749,6 +1749,25 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             WindowsMsiRecipe { exes: &["pdfsam.exe"], four_part_version: true, ..publisher(c::PDFSAM_BASIC.repo, &["Sober Lemur S.r.l."]) }
         }
         "atomic-chat" => WindowsMsiRecipe { exes: &["Atomic-Chat.exe"], ..publisher(c::ATOMIC_CHAT.repo, &["Atomic Mail Systems"]) },
+        "qownnotes" => publisher(c::QOWNNOTES.repo, &["Patrizio Bekerle"]),
+        "deskflow" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::DESKFLOW.repo, &["Deskflow Devs"]) },
+        "drawpile" => publisher(c::DRAWPILE.repo, &["Drawpile contributors"]),
+        "flameshot" => WindowsMsiRecipe { exes: &["bin\\flameshot.exe"], ..publisher(c::FLAMESHOT.repo, &["flameshot-org"]) },
+        "nomacs" => {
+            WindowsMsiRecipe { display_names: &["nomacs - Image Lounge"], exes: &["bin\\nomacs.exe"], ..publisher(c::NOMACS.repo, &["TU Wien"]) }
+        }
+        "qalculate" => WindowsMsiRecipe {
+            display_names: &["Qalculate!"],
+            folders: &["Qalculate"],
+            exes: &["qalculate.exe"],
+            ..publisher(c::QALCULATE.repo, &["Hanna Knutsson"])
+        },
+        "pdfarranger" => WindowsMsiRecipe {
+            folders: &["PDF Arranger", "pdfarranger"],
+            exes: &["pdfarranger.exe"],
+            ..publisher(c::PDFARRANGER.repo, &["The PDF Arranger team"])
+        },
+        "openpencil" => publisher(c::OPEN_PENCIL.repo, &["dannote"]),
         _ => return None,
     })
 }
@@ -2447,10 +2466,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("open-pencil/open-pencil", "v0.16.0") => &[
             ("OpenPencil_0.16.0_amd64.AppImage", 96_438_776, "a7d893ac35367c8ea000b00890136ce5861a13bf2574b44760f77849cfdf77a2"),
             ("OpenPencil_0.16.0_aarch64.dmg", 16_213_804, "000976fa54233d324f38842203d87976331733f5de68480c66d7fbcf0a877d09"),
+            ("OpenPencil_0.16.0_x64_en-US.msi", 16_080_896, "ae728c37173bec562affd433b797621094cbbdcc4bb0335f9a727e6863801162"),
         ],
         ("open-pencil/open-pencil", "v0.17.0") => &[
             ("OpenPencil_0.17.0_amd64.AppImage", 99_834_360, "43da3dbd7a223a103692dd2d9193a86f8ddcb3db7577bd373949aae8455e94fc"),
             ("OpenPencil_0.17.0_aarch64.dmg", 19_490_106, "72c1332fe713ed97b52cc5f45811f55dc350ec4bd02dbdd8e8db4d54196018ba"),
+            ("OpenPencil_0.17.0_x64_en-US.msi", 19_308_544, "e465f835cedff4c91e6b3a95ec017c7e1d9280703a2f96e0f6c39f46083a3ce2"),
         ],
         ("OpenWhispr/openwhispr", "v1.12.1") => {
             &[("OpenWhispr-1.12.1-arm64.dmg", 362_841_873, "e2484ac2823707732d011fb0a5eee1c592bb1d455b744283676846024c4d2c13")]
@@ -2517,9 +2538,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("kovidgoyal/calibre", "v9.18.0") => {
             &[("calibre-9.18.0.dmg", 406_181_327, "b4b8000433b6e4d0fdfb3bd0283cd76b7525c65daf5af027ec4dc1e629ef3d0c")]
         }
-        ("kovidgoyal/calibre", "v9.19.0") => {
-            &[("calibre-9.19.0.dmg", 408_549_188, "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f")]
-        }
+        ("kovidgoyal/calibre", "v9.19.0") => &[
+            ("calibre-9.19.0.dmg", 408_549_188, "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f"),
+            ("calibre-64bit-9.19.0.msi", 291_713_024, "241193d5045bdcbc3e7ec000c22ede0b5da1fd2e91e83fa0b17f0e1f67174480"),
+        ],
         ("ankitects/anki", "26.09.3") => &[
             ("anki-26.09.3-mac-apple.dmg", 226_530_103, "b36fe8f6c015a602feaf3ef38f5967c27c8964ee30a5c74ca2532225cf602345"),
             ("anki-26.09.3-win-x64.msi", 201_261_056, "8a45823d1c31017cebb7d3af4493d69b6ae3c185345fcb2390ede4af01e0a950"),
@@ -2798,6 +2820,40 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("AtomicBot-ai/Atomic-Chat", "v2.4.7") => {
             &[("Atomic.Chat_2.4.7_x64_en-US.msi", 257_335_296, "05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d")]
+        }
+        ("pdfarranger/pdfarranger", "1.14.0") => {
+            &[("pdfarranger-1.14.0-windows-installer.msi", 63_311_360, "33ba1c3028cc81eb364b8eed288389fc8a4869c015ce817b9408a3d31e0e90b0")]
+        }
+        ("pdfarranger/pdfarranger", "1.13.0") => {
+            &[("pdfarranger-1.13.0-windows-installer.msi", 62_694_912, "743ad5fc43b9eddaa4bd1c98678c06cf1d3576905751d1570d1a38ef9a9fcc0e")]
+        }
+        ("Qalculate/qalculate-gtk", "v5.12.0") => {
+            &[("qalculate-5.12.0-x64.msi", 70_448_128, "f677d8c3c63c7757e6efc7bee7d4ccded725437194dce94485fc3fb713692e25")]
+        }
+        ("Qalculate/qalculate-gtk", "v5.11.0") => {
+            &[("qalculate-5.11.0-x64.msi", 70_387_712, "419f9c0e75cad0fd08ac0314294345aadf2358287a08879c5710ce6393de593e")]
+        }
+        ("pbek/QOwnNotes", "v26.11.16") => &[("QOwnNotes.msi", 39_235_584, "76f0868bbe8a2ea21b42c164d0b8cff6cb9b91397d0284523c9dcb2b167dcab7")],
+        ("pbek/QOwnNotes", "v26.11.15") => &[("QOwnNotes.msi", 39_239_680, "377299779f558f0b197db9d7f2bacb2042e35b9fd99a6d43781b76fd279a0f1b")],
+        ("nomacs/nomacs", "3.22.5") => &[("nomacs-setup-x64.msi", 48_074_752, "3ba0af4ca851de8497bc096df835b262653346db4c836c605f344f778d95ccf2")],
+        ("nomacs/nomacs", "3.22.4") => &[("nomacs-setup-x64.msi", 47_542_272, "a6645a9cc94c40e2b5a612580cb3f4038c6b02bd69f6907b7cc6d52293a95504")],
+        ("drawpile/Drawpile", "2.3.1") => {
+            &[("Drawpile-2.3.1-x86_64.msi", 25_268_224, "7c3744692c0d21055b752fa959839830c009f8251271560d382b525a760912eb")]
+        }
+        ("drawpile/Drawpile", "2.3.0") => {
+            &[("Drawpile-2.3.0-x86_64.msi", 23_859_200, "cc3555d0af30ec2081f80af1ee6fc1dab49129cb20e750320c56e1d7a1e29639")]
+        }
+        ("flameshot-org/flameshot", "v15.0.0") => {
+            &[("Flameshot-15.0.0-win64.msi", 19_062_784, "69b8245ab4cb060e70716f493a7b2319e0421649d3e1b194a1b81503f3199a2d")]
+        }
+        ("flameshot-org/flameshot", "v14.0.0") => {
+            &[("Flameshot-14.0.0-win64.msi", 19_030_016, "b3c38680c792410812e787d48ac1825c771fb044380d45789719b9e8373327ea")]
+        }
+        ("deskflow/deskflow", "v1.27.0") => {
+            &[("deskflow-1.27.0-win-x64.msi", 15_953_799, "0ca5668c4731f5477d0b189bdb11196a2ca51281985d9d8c0757bf7f3b782d64")]
+        }
+        ("deskflow/deskflow", "v1.26.0") => {
+            &[("deskflow-1.26.0-win-x64.msi", 15_784_425, "25525334fb33c7b6479884a9ef343212c1edafe57c6f39001a435afbb1ea9b02")]
         }
         _ => &[],
     };

@@ -1,0 +1,138 @@
+### detect
+BEFORE none
+EXIT=0
+### install v26.11.2
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\termix-v26.11.2.json
+OFFICIAL https://github.com/Termix-SSH/Termix/releases/download/v26.11.2/termix_windows_x64_msi.msi bytes=231743488 sha256=6dbf40f28ce4320a2cd9dca0bb2d79c4a1dbd85ed1c4b4e77653d43784543e76
+AFTER version=26.11.2 source=Msi location=C:\Program Files\Termix\termix.exe package={15575540-9812-4A36-BA08-847B3A2ADEC5}
+VERIFIED termix_windows_x64_msi.msi v26.11.2 bytes=231743488 sha256=6dbf40f28ce4320a2cd9dca0bb2d79c4a1dbd85ed1c4b4e77653d43784543e76
+PASS install 67.1s: Termix installed: 26.11.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\termix.txt
+### launch old
+BEFORE version=26.11.2 source=Msi location=C:\Program Files\Termix\termix.exe package={15575540-9812-4A36-BA08-847B3A2ADEC5}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name                 Id MainWindowTitle FileVersion
+----                 -- --------------- -----------
+node               1732                 26.13.1    
+node               1808                 26.13.1    
+node               2604                 26.13.1    
+node               2888                 26.13.1    
+node               3416                 26.13.1    
+node               3832                 26.13.1    
+node               5160                 26.13.1    
+node               5532                 26.13.1    
+node               5680                 26.13.1    
+node               5776                 26.13.1    
+node               6208                 26.13.1    
+node               6596                 26.13.1    
+node               7136                 26.13.1    
+node               7224                 26.13.1    
+node               7408                 26.13.1    
+node               7640                 26.13.1    
+node               8260                 26.13.1    
+node               8292                 26.13.1    
+Termix             1476                 26.11.2    
+Termix             1744                 26.11.2    
+Termix             4664                 26.11.2    
+Termix             4820 Termix          26.11.2    
+Termix             6200                 26.11.2    
+Termix             6248                 26.11.2    
+termix-plugin-jail 1452                            
+termix-plugin-jail 1992                            
+termix-plugin-jail 2128                            
+termix-plugin-jail 2768                            
+termix-plugin-jail 3108                            
+termix-plugin-jail 3124                            
+termix-plugin-jail 3972                            
+termix-plugin-jail 4888                            
+termix-plugin-jail 4916                            
+termix-plugin-jail 5408                            
+termix-plugin-jail 5868                            
+termix-plugin-jail 5940                            
+termix-plugin-jail 6380                            
+termix-plugin-jail 6492                            
+termix-plugin-jail 7240                            
+termix-plugin-jail 7620                            
+termix-plugin-jail 8524                            
+termix-plugin-jail 9196                            
+
+
+
+KILLED 42
+### update v26.11.3
+BEFORE version=26.11.2 source=Msi location=C:\Program Files\Termix\termix.exe package={15575540-9812-4A36-BA08-847B3A2ADEC5}
+RELEASE_JSON C:/sq/w50/releases\termix-v26.11.3.json
+OFFICIAL https://github.com/Termix-SSH/Termix/releases/download/v26.11.3/termix_windows_x64_msi.msi bytes=237563904 sha256=b90174cae24c3936a0066c7f922865e979fd921a0a6d37ffc6982341418981a5
+AFTER version=26.11.3 source=Msi location=C:\Program Files\Termix\termix.exe package={B05A29DB-F2C5-40F3-8E3D-F6EBB328A706}
+VERIFIED termix_windows_x64_msi.msi v26.11.3 bytes=237563904 sha256=b90174cae24c3936a0066c7f922865e979fd921a0a6d37ffc6982341418981a5
+PASS update 200.5s: Termix updated to 26.11.3
+EXIT=0
+### launch new
+BEFORE version=26.11.3 source=Msi location=C:\Program Files\Termix\termix.exe package={B05A29DB-F2C5-40F3-8E3D-F6EBB328A706}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name                  Id MainWindowTitle FileVersion
+----                  -- --------------- -----------
+node                2036                 26.13.1    
+node                2236                 26.13.1    
+node                2656                 26.13.1    
+node                2668                 26.13.1    
+node                2832                 26.13.1    
+node                3292                 26.13.1    
+node                3344                 26.13.1    
+node                5748                 26.13.1    
+node                6060                 26.13.1    
+node                7924                 26.13.1    
+node                8420                 26.13.1    
+node                8492                 26.13.1    
+node                9092                 26.13.1    
+node                9324                 26.13.1    
+node                9428                 26.13.1    
+node                9704                 26.13.1    
+node                9796                 26.13.1    
+node               10016                 26.13.1    
+Termix              1484                 26.11.3    
+Termix              5900 Termix          26.11.3    
+Termix              6004                 26.11.3    
+Termix              6260                 26.11.3    
+Termix              9640                 26.11.3    
+Termix             10040                 26.11.3    
+termix-plugin-jail   968                            
+termix-plugin-jail  2328                            
+termix-plugin-jail  3068                            
+termix-plugin-jail  3488                            
+termix-plugin-jail  3912                            
+termix-plugin-jail  5168                            
+termix-plugin-jail  5596                            
+termix-plugin-jail  5740                            
+termix-plugin-jail  6220                            
+termix-plugin-jail  6304                            
+termix-plugin-jail  6720                            
+termix-plugin-jail  7640                            
+termix-plugin-jail  8380                            
+termix-plugin-jail  9296                            
+termix-plugin-jail  9408                            
+termix-plugin-jail  9588                            
+termix-plugin-jail  9848                            
+termix-plugin-jail  9952                            
+
+
+
+KILLED 42
+### uninstall
+BEFORE version=26.11.3 source=Msi location=C:\Program Files\Termix\termix.exe package={B05A29DB-F2C5-40F3-8E3D-F6EBB328A706}
+AFTER none
+PASS uninstall 98.8s: Termix was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\termix.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

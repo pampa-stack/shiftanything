@@ -5637,7 +5637,8 @@ mod tests {
                 assets: vec![asset.clone()],
                 ..Release::default()
             };
-            assert!(bind_artifact_version(app, &release, &asset).is_ok(), "{}", receipt.tag);
+            // On Windows Termix installs only its reviewed x64 MSI.
+            assert_eq!(bind_artifact_version(app, &release, &asset).is_ok(), !cfg!(windows), "{}", receipt.tag);
             let altered = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
             assert!(bind_artifact_version(app, &release, &altered).is_err(), "{}", receipt.tag);
         }

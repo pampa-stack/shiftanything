@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.7.2
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\onionshare-v2.7.2.json
+OFFICIAL https://github.com/onionshare/onionshare/releases/download/v2.7.2/OnionShare-win64-2.7.2.msi bytes=145768448 sha256=4844b23ab16e7f78954f185b3fd164aed6c53b81574e05206d6e7278f2acd54d
+AFTER version=2.7.2 source=Msi location=C:\Program Files\OnionShare\onionshare.exe package={1B9665FA-8B2F-4489-85CA-2ED5B88E0445}
+VERIFIED OnionShare-win64-2.7.2.msi v2.7.2 bytes=145768448 sha256=4844b23ab16e7f78954f185b3fd164aed6c53b81574e05206d6e7278f2acd54d
+PASS install 20.4s: OnionShare installed: 2.7.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\onionshare.txt
+### launch old
+BEFORE version=2.7.2 source=Msi location=C:\Program Files\OnionShare\onionshare.exe package={1B9665FA-8B2F-4489-85CA-2ED5B88E0445}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+onionshare 5740 OnionShare      2.7.2.0    
+
+
+
+KILLED 1
+### update v2.7.3
+BEFORE version=2.7.2 source=Msi location=C:\Program Files\OnionShare\onionshare.exe package={1B9665FA-8B2F-4489-85CA-2ED5B88E0445}
+RELEASE_JSON C:/sq/w50/releases\onionshare-v2.7.3.json
+OFFICIAL https://github.com/onionshare/onionshare/releases/download/v2.7.3/OnionShare-win64-2.7.3.msi bytes=146554880 sha256=0a0d3d60511b699ea6a091aef0698331c9d019a51fe69bd65486b46f6ef9fb6e
+AFTER version=2.7.3 source=Msi location=C:\Program Files\OnionShare\onionshare.exe package={0133D3AD-DFA8-4041-A799-84E12D9581C4}
+VERIFIED OnionShare-win64-2.7.3.msi v2.7.3 bytes=146554880 sha256=0a0d3d60511b699ea6a091aef0698331c9d019a51fe69bd65486b46f6ef9fb6e
+PASS update 44.2s: OnionShare updated to 2.7.3
+EXIT=0
+### launch new
+BEFORE version=2.7.3 source=Msi location=C:\Program Files\OnionShare\onionshare.exe package={0133D3AD-DFA8-4041-A799-84E12D9581C4}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+onionshare 7668 OnionShare      2.7.3.0    
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=2.7.3 source=Msi location=C:\Program Files\OnionShare\onionshare.exe package={0133D3AD-DFA8-4041-A799-84E12D9581C4}
+AFTER none
+PASS uninstall 23.0s: OnionShare was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\onionshare.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

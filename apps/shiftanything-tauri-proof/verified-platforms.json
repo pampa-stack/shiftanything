@@ -460,24 +460,39 @@
   },
   "windows": {
     "x64": [
+      "bruno",
       "cadcraft",
       "craft-anything",
+      "cryptomator",
       "deckcraft",
       "designcraft",
+      "deskreen",
       "drawio",
+      "effectcraft",
+      "epicenter-whispering",
       "figcraft",
       "filmcraft",
       "gridcraft",
       "keepassxc",
       "libreoffice",
       "lightcraft",
+      "meetily",
+      "naps2",
+      "onionshare",
+      "onlyoffice",
       "pdfcraft",
       "photocraft",
+      "rapidraw",
+      "rustdesk",
+      "simplex-chat",
       "solidcraft",
       "soundcraft",
+      "termix",
       "texturecraft",
       "vectorcraft",
-      "wordcraft"
+      "vscodium",
+      "wordcraft",
+      "zulip"
     ]
   }
 }

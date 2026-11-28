@@ -13,7 +13,7 @@
   <a href="README.md">English</a>
 </p>
 
-<!-- Screenshots captured from the published Sh*ftAnything 0.20.9 Linux desktop package. -->
+<!-- Screenshots captured from the published Sh*ftAnything 0.21.0 macOS app. -->
 ![Catalogo di Sh*ftAnything con anteprime, filtri e pulsanti di installazione](docs/screenshots/shiftanything-catalog-it.webp)
 
 ## Scarica
@@ -45,7 +45,7 @@ Scarica il pacchetto dalla [landing di Sh*ftAnything](https://promptica.it/shift
 
 ### Descrivi quello che vuoi fare
 
-![Trova app suggerisce programmi di dettatura per Linux](docs/screenshots/shiftanything-find-apps-it.webp)
+![Trova app suggerisce programmi di dettatura per macOS](docs/screenshots/shiftanything-find-apps-it.webp)
 
 ### Parti da un Kit di lavoro
 

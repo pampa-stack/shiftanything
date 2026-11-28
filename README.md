@@ -13,7 +13,7 @@
   <a href="README.it.md">Italiano</a>
 </p>
 
-<!-- Screenshots captured from the published Sh*ftAnything 0.20.9 Linux desktop package. -->
+<!-- Screenshots captured from the published Sh*ftAnything 0.21.0 macOS app. -->
 ![Sh*ftAnything catalog with app previews, filters and install buttons](docs/screenshots/shiftanything-catalog.webp)
 
 ## Download
@@ -45,7 +45,7 @@ Get the packages from the [download page](https://promptica.it/shiftanything) or
 
 ### Find an app by describing what you need
 
-![Find Apps recommends voice dictation apps for Linux](docs/screenshots/shiftanything-find-apps.webp)
+![Find Apps recommends voice dictation apps for macOS](docs/screenshots/shiftanything-find-apps.webp)
 
 ### Start with a Workflow Kit
 

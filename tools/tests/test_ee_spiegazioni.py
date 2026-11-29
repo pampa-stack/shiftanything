@@ -1,0 +1,543 @@
+"""Spiegazioni EE (#120): citazioni vere, release nuova = da rifare, firma, modello a parametro.
+
+Nessuna rete: un repo git finto in una cartella temporanea (con tag annotato, symlink, file binario,
+cartella con licenza GPL) e un comando-modello finto.
+"""
+
+import base64
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import catalogo_remoto as cr
+import ee_spiegazioni as ee
+
+try:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption, PrivateFormat, PublicFormat
+except ImportError:  # pragma: no cover
+    Ed25519PrivateKey = None
+
+MAIN_RS = "\n".join(
+    ["// Programma d'esempio"] + [f"fn passo_{i}() {{ calcola_prezzo({i}); }}" for i in range(1, 30)] + ["fn main() { avvia_server(); }"]
+) + "\n"
+README = "# Alfa\nAlfa è un piccolo programma che serve a contare le mele nel cestino della frutta di casa.\n"
+GPL_TEXT = "GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007\n"
+GIT_ENV = {
+    "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.org",
+    "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
+}
+
+
+def git(cwd, *args):
+    env = {**os.environ, **GIT_ENV}
+    return subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+def make_origin(root):
+    """Repo finto con due release: v1.0.0 (tag annotato) e v1.1.0 (aggiunge src/nuovo.rs)."""
+    repo = Path(root) / "origin"
+    (repo / "src").mkdir(parents=True)
+    (repo / "vendor" / "cosa").mkdir(parents=True)
+    (repo / "README.md").write_text(README)
+    (repo / "src" / "main.rs").write_text(MAIN_RS)
+    (repo / "src" / "tema.css").write_text(":root {\n  --colore-primario: #336699;\n}\n")
+    (repo / "src" / "dati.bin").write_bytes(b"\x00\x01\x02binario-dati")
+    (repo / "vendor" / "cosa" / "LICENSE").write_text(GPL_TEXT)
+    (repo / "vendor" / "cosa" / "x.c").write_text("int x(void) { return 1; }\n")
+    git(root, "init", "-q", "origin")
+    os.symlink("/etc/passwd/etc-passwd", repo / "src" / "link.txt")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "uno")
+    git(repo, "tag", "-a", "v1.0.0", "-m", "release 1.0.0")
+    first = git(repo, "rev-parse", "HEAD")
+    (repo / "src" / "nuovo.rs").write_text("fn solo_nella_1_1() {}\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "due")
+    git(repo, "tag", "v1.1.0")
+    return repo, first, git(repo, "rev-parse", "HEAD")
+
+
+def claim(path="src/main.rs", lines="2-3", quote="fn passo_1() { calcola_prezzo(1); }", it="Calcola il prezzo.", en="It computes the price."):
+    return {"text": {"it": it, "en": en}, "cites": [{"path": path, "lines": lines, "quote": quote}]}
+
+
+def good_sections():
+    one = [claim()]
+    level = {"base": one, "advanced": [claim(it="La funzione `calcola_prezzo` è chiamata da ogni passo.", en="Each step calls `calcola_prezzo`.")]}
+    return {"logic": copy.deepcopy(level), "code": copy.deepcopy(level), "design": {"base": [claim("src/tema.css", "1-3", "--colore-primario: #336699;", "Il colore principale è blu.", "The main colour is blue.")], "advanced": [claim("src/tema.css", "1-3", "--colore-primario: #336699;", "Il tema usa una variabile CSS per il colore.", "The theme uses a CSS variable for the colour.")]}}
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.root = Path(self.dir.name)
+        self.origin, self.first, self.second = make_origin(self.root)
+        self.clone = self.root / "clone"
+        ee.fetch_commit(str(self.origin), self.first, self.clone, protocols=("file",))
+        self.data = self.root / "data"
+        self.edition = self.root / "edizione.json"
+        for name, value in (("DATA_DIR", self.data), ("EDITION", self.edition)):
+            patch = mock.patch.object(ee, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.card = {"id": "alfa", "repo": "https://github.com/esempio/alfa", "license": "MIT", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}, "stars": {"count": 10}}
+
+    def entry(self, sections=None, **over):
+        base = {
+            "id": "alfa", "repo": self.card["repo"], "release": "v1.0.0", "tag": "v1.0.0", "commit": self.first,
+            "generated_at": "2026-11-29", "model": "modello-finto", "sections": sections or good_sections(),
+        }
+        base.update(over)
+        return base
+
+    def filled(self, entry=None):
+        """La voce come la scrive `importa`: blob e sigillo compresi."""
+        entry = entry or self.entry()
+        ee.fill_blobs(entry, self.clone)
+        ee.check_entry(entry, self.clone, readme=README)
+        ee.seal(entry)
+        return entry
+
+
+class CitazioniTests(Fixture):
+    def test_voce_vera_passa(self):
+        entry = self.filled()
+        self.assertEqual(entry["checked"]["commit"], self.first)
+
+    def test_citazione_falsa_rifiutata(self):
+        sections = good_sections()
+        sections["logic"]["base"].append(claim(path="src/non_esiste.rs", lines="1-2", quote="fn niente() {}"))
+        with self.assertRaises(cr.Refused) as why:
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+        self.assertIn("non_esiste.rs", str(why.exception))
+
+    def test_file_che_esiste_solo_in_una_release_dopo_rifiutato(self):
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(path="src/nuovo.rs", lines="1", quote="fn solo_nella_1_1() {}")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_righe_oltre_la_fine_rifiutate(self):
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(lines="25-40")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_intervallo_troppo_largo_rifiutato(self):
+        big = "\n".join(f"riga {i}" for i in range(1, 301)) + "\n"
+        (self.origin / "src" / "grande.txt").write_text(big)
+        git(self.origin, "add", "-A")
+        git(self.origin, "commit", "-q", "-m", "grande")
+        commit = git(self.origin, "rev-parse", "HEAD")
+        other = self.root / "clone2"
+        ee.fetch_commit(str(self.origin), commit, other, protocols=("file",))
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(path="src/grande.txt", lines="1-300", quote="riga 5")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections, commit=commit), other, readme=README)
+
+    def test_citazione_non_letterale_rifiutata(self):
+        sections = good_sections()
+        sections["logic"]["base"] = [claim(quote="questa frase non sta nel file")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_identificatore_in_apici_non_citato_rifiutato(self):
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(it="Usa `inventata_dal_modello` per tutto.", en="It uses `inventata_dal_modello` for everything.")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_symlink_non_si_segue(self):
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(path="src/link.txt", lines="1", quote="/etc/passwd/etc-passwd")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_percorsi_pericolosi_rifiutati(self):
+        for path in ("../etc/passwd", "/etc/passwd", "src/../src/main.rs", "src//main.rs", "./src/main.rs", ".git/config", "src\\main.rs", "src/main.rs\x00", "src"):
+            sections = good_sections()
+            sections["code"]["advanced"] = [claim(path=path)]
+            with self.subTest(path=path), self.assertRaises(cr.Refused):
+                ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_file_binario_rifiutato(self):
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(path="src/dati.bin", lines="1", quote="binario-dati")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_cartella_con_licenza_gpl_esclusa(self):
+        self.assertEqual(ee.excluded_dirs(self.clone, self.first), ["vendor/cosa"])
+        sections = good_sections()
+        sections["code"]["advanced"] = [claim(path="vendor/cosa/x.c", lines="1", quote="int x(void) { return 1; }")]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_il_checkout_non_contiene_la_cartella_gpl(self):
+        ee.remove_excluded(self.clone, ee.excluded_dirs(self.clone, self.first))
+        self.assertFalse((self.clone / "vendor" / "cosa").exists())
+        self.assertTrue((self.clone / "src" / "main.rs").exists())
+
+    def test_commit_sbagliato_rifiutato(self):
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(commit=self.second), self.clone, readme=README)
+
+    def test_il_clone_non_esegue_niente_e_non_segue_i_link(self):
+        link = self.clone / "src" / "link.txt"
+        self.assertFalse(link.is_symlink())
+
+
+class TestoTests(Fixture):
+    def check_text(self, it="Va bene.", en="Fine."):
+        sections = good_sections()
+        sections["logic"]["base"] = [claim(it=it, en=en)]
+        ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_testo_normale_passa(self):
+        self.check_text()
+
+    def test_testi_pericolosi_rifiutati(self):
+        bad = [
+            "Vedi https://esempio.org", "Vedi www.esempio.org", "javascript:alert(1)", "<b>grassetto</b>", "a > b",
+            "testo‮bidi", "zero​width", "riga\u0007controllo", "/home/ubuntu/.ssh", "-----BEGIN PRIVATE KEY-----", "sk-abcdefghijklmnopqrstuvwxyz", "x" * 601, "",
+        ]
+        for text in bad:
+            with self.subTest(text=text[:30]), self.assertRaises(cr.Refused):
+                self.check_text(it=text)
+                self.check_text(en=text)
+
+    def test_testo_copiato_dal_readme_rifiutato(self):
+        copied = "Alfa è un piccolo programma che serve a contare le mele nel cestino della frutta di casa"
+        with self.assertRaises(cr.Refused):
+            self.check_text(en=copied)
+
+    def test_manca_una_lingua(self):
+        sections = good_sections()
+        sections["logic"]["base"] = [{"text": {"it": "Solo italiano."}, "cites": claim()["cites"]}]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+    def test_design_vuoto_chiede_il_motivo(self):
+        sections = good_sections()
+        sections["design"] = {"base": [], "advanced": []}
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+        entry = self.entry(sections, design_none={"it": "Nessuna interfaccia.", "en": "No interface."})
+        ee.check_entry(entry, self.clone, readme=README)
+
+    def test_oltre_8_affermazioni_per_livello_rifiutato(self):
+        sections = good_sections()
+        sections["logic"]["base"] = [claim() for _ in range(9)]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(sections), self.clone, readme=README)
+
+
+class SentinellaTests(Fixture):
+    def entries(self):
+        return {"alfa": self.filled()}
+
+    def test_release_uguale_e_aggiornata(self):
+        self.assertEqual(ee.rifare([self.card], self.entries())["da_rifare"], [])
+
+    def test_release_nuova_segna_da_rifare(self):
+        card = copy.deepcopy(self.card)
+        card["release"] = {"version": "v1.1.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.1.0"}
+        report = ee.rifare([card], self.entries())
+        self.assertEqual([r["id"] for r in report["da_rifare"]], ["alfa"])
+        self.assertEqual((report["da_rifare"][0]["prima"], report["da_rifare"][0]["dopo"]), ("v1.0.0", "v1.1.0"))
+
+    def test_scheda_sparita_e_scheda_senza_release(self):
+        self.assertEqual(ee.rifare([], self.entries())["senza_scheda"], ["alfa"])
+        card = {**self.card, "release": None}
+        self.assertEqual(ee.rifare([card], self.entries())["senza_release"], ["alfa"])
+
+    def test_tag_spostato_si_vede_solo_con_la_rete(self):
+        moved = lambda url, tag: "f" * 40
+        self.assertEqual(ee.rifare([self.card], self.entries())["da_rifare"], [])
+        report = ee.rifare([self.card], self.entries(), resolver=moved)
+        self.assertEqual([r["id"] for r in report["da_rifare"]], ["alfa"])
+
+    def test_cli_esce_con_1_se_c_e_da_rifare(self):
+        card = {**self.card, "release": {"version": "v9", "source": "https://github.com/esempio/alfa/releases/tag/v9"}}
+        entry = self.filled()
+        self.data.mkdir()
+        (self.data / "alfa.json").write_text(json.dumps(entry))
+        cards = self.root / "cards.json"
+        cards.write_text(json.dumps([card]))
+        with mock.patch.object(ee, "CARDS", cards):
+            self.assertEqual(ee.main(["rifare"]), 1)
+        cards.write_text(json.dumps([self.card]))
+        with mock.patch.object(ee, "CARDS", cards):
+            self.assertEqual(ee.main(["rifare"]), 0)
+
+
+class CloneTests(Fixture):
+    def test_tag_annotato_risolve_il_commit(self):
+        commit = ee.resolve_commit(str(self.origin), "v1.0.0", protocols=("file",))
+        self.assertEqual(commit, self.first)
+        self.assertNotEqual(commit, git(self.origin, "rev-parse", "v1.0.0"))
+        self.assertEqual(ee.resolve_commit(str(self.origin), "v1.1.0", protocols=("file",)), self.second)
+
+    def test_commit_diverso_da_quello_chiesto_rifiutato(self):
+        real = ee.run_git
+
+        def lying(args, *more, **kw):
+            out = real(args, *more, **kw)
+            return b"1" * 40 + b"\n" if args[0] == "rev-parse" else out
+
+        with mock.patch.object(ee, "run_git", lying), self.assertRaises(cr.Refused):
+            ee.fetch_commit(str(self.origin), self.first, self.root / "y", protocols=("file",))
+
+    def test_tag_inesistente_rifiutato(self):
+        with self.assertRaises(cr.Refused):
+            ee.resolve_commit(str(self.origin), "v9", protocols=("file",))
+
+    def test_commit_sbagliato_non_si_clona(self):
+        with self.assertRaises(cr.Refused):
+            ee.fetch_commit(str(self.origin), "0" * 40, self.root / "x", protocols=("file",))
+
+    def test_candidati_del_tag(self):
+        card = {"release": {"version": "1.2", "source": "https://github.com/a/b/releases/tag/rel%2F1.2"}}
+        self.assertEqual(ee.tag_candidates(card)[0], "rel/1.2")
+        card = {"release": {"version": "1.2", "source": "https://flathub.org/x"}}
+        self.assertEqual(ee.tag_candidates(card), ["1.2", "v1.2"])
+
+    def test_solo_github_https(self):
+        self.assertEqual(ee.repo_parts("https://github.com/esempio/alfa"), ("esempio", "alfa"))
+        for url in ("http://github.com/a/b", "git@github.com:a/b", "https://gitlab.com/a/b", "https://github.com/a/b/c", "https://u:p@github.com/a/b", "https://github.com/a/b?x=1", "https://github.com/../b", "/tmp/x", "file:///tmp/x"):
+            with self.subTest(url=url), self.assertRaises(cr.Refused):
+                ee.repo_parts(url)
+
+    def test_id_che_esce_dalla_cartella_rifiutato(self):
+        for bad in ("..", "../x", "a/b", ".nascosto", "", "A", "a" * 81):
+            with self.subTest(bad=bad), self.assertRaises(cr.Refused):
+                ee.check_id(bad)
+        ee.check_id("clash-verge-rev")
+        ee.check_id("a.b_c-d")
+
+
+class ModelloTests(Fixture):
+    def runner(self):
+        script = self.root / "finto.py"
+        script.write_text(textwrap.dedent('''
+            import json, sys
+            sys.stdin.read()
+            open(sys.argv[2], "w").write(sys.argv[1])
+            print("Ecco la spiegazione richiesta:")
+            print(json.dumps({"sections": json.loads(open(sys.argv[3]).read())}))
+            print("Fine.")
+        '''))
+        return script
+
+    def lavoro(self):
+        work = self.root / "lavoro" / "alfa"
+        work.mkdir(parents=True)
+        (work / "prompt.md").write_text("compito")
+        return work
+
+    def test_il_modello_e_un_parametro_e_finisce_nella_voce(self):
+        script, work = self.runner(), self.lavoro()
+        sections = self.root / "sezioni.json"
+        sections.write_text(json.dumps(good_sections()))
+        seen = self.root / "visto.txt"
+        command = f"{sys.executable} {script} {{modello}} {seen} {sections}"
+        raw = ee.run_model(command, "glm-5.1", work)
+        self.assertEqual(seen.read_text(), "glm-5.1")
+        entry = ee.entry_from_response(raw, card=self.card, meta={"tag": "v1.0.0", "commit": self.first}, model="glm-5.1", today="2026-11-29")
+        self.assertEqual(entry["model"], "glm-5.1")
+        self.assertEqual(entry["commit"], self.first)
+        self.assertEqual(entry["release"], "v1.0.0")
+
+    def test_metacaratteri_non_passano_dalla_shell(self):
+        work = self.lavoro()
+        marker = self.root / "pwn"
+        with self.assertRaises(cr.Refused):
+            ee.run_model(f"{sys.executable} -c pass; touch {marker}", "m", work)
+        self.assertFalse(marker.exists())
+
+    def test_nome_del_modello_non_valido_rifiutato(self):
+        for bad in ("m; rm -rf /", "$(x)", "", "a b", "x" * 65):
+            with self.subTest(bad=bad), self.assertRaises(cr.Refused):
+                ee.check_model(bad)
+        ee.check_model("claude-haiku-5-5")
+        ee.check_model("glm-5.1")
+
+    def test_risposta_senza_json_rifiutata(self):
+        with self.assertRaises(cr.Refused):
+            ee.extract_json("niente di utile qui")
+        self.assertEqual(ee.extract_json('prima {"sections": {"a": 1}} dopo {"x": 2}'), {"sections": {"a": 1}})
+
+    def test_importa_non_scrive_se_una_citazione_e_falsa(self):
+        sections = good_sections()
+        sections["logic"]["base"].append(claim(path="src/falsa.rs", lines="1", quote="fn falsa() {}"))
+        work = self.root / "lavoro" / "alfa"
+        work.mkdir(parents=True)
+        (work / "meta.json").write_text(json.dumps({"tag": "v1.0.0", "commit": self.first, "repo": str(self.clone)}))
+        with self.assertRaises(cr.Refused):
+            ee.importa(self.card, json.dumps({"sections": sections}), "m-finto", work, clone=self.clone, readme=README, today="2026-11-29")
+        self.assertFalse((self.data / "alfa.json").exists())
+
+    def test_importa_scrive_e_sigilla_se_tutto_torna(self):
+        work = self.root / "lavoro" / "alfa"
+        work.mkdir(parents=True)
+        (work / "meta.json").write_text(json.dumps({"tag": "v1.0.0", "commit": self.first}))
+        entry = ee.importa(self.card, json.dumps({"sections": good_sections()}), "m-finto", work, clone=self.clone, readme=README, today="2026-11-29")
+        stored = json.loads((self.data / "alfa.json").read_text())
+        self.assertEqual(stored, entry)
+        self.assertEqual(stored["checked"]["content_sha256"], ee.content_sha256(stored))
+        self.assertEqual(stored["sections"]["logic"]["base"][0]["cites"][0]["blob"], git(self.origin, "rev-parse", f"{self.first}:src/main.rs"))
+
+
+class ScegliTests(unittest.TestCase):
+    def card(self, id, stars, license="MIT", repo=None, release=True):
+        return {
+            "id": id, "repo": repo or f"https://github.com/x/{id}", "license": license, "stars": {"count": stars},
+            "release": {"version": "v1", "source": f"https://github.com/x/{id}/releases/tag/v1"} if release else None,
+        }
+
+    def test_ordine_per_stelle_e_filtri(self):
+        cards = [
+            self.card("piccola", 10), self.card("grande", 500), self.card("gpl", 900, "GPL-3.0"), self.card("agpl", 800, "AGPL-3.0"),
+            self.card("doppia", 400, "MIT OR Apache-2.0"), self.card("mista", 300, "GPL-2.0 / AGPL-3.0"), self.card("mista2", 299, "GPL-2.0-or-later AND Apache-2.0"),
+            self.card("gitlab", 700, repo="https://gitlab.com/x/gitlab"), self.card("senzarelease", 600, release=False), self.card("mpl", 200, "MPL-2.0"),
+        ]
+        self.assertEqual([c["id"] for c in ee.scegli(cards, 10)], ["grande", "doppia", "mpl", "piccola"])
+        self.assertEqual([c["id"] for c in ee.scegli(cards, 2)], ["grande", "doppia"])
+
+    def test_dimensione_oltre_il_tetto_salta_la_scheda(self):
+        cards = [self.card("enorme", 900), self.card("normale", 800)]
+        sizes = {"enorme": 3_000_000, "normale": 1000}
+        self.assertEqual([c["id"] for c in ee.scegli(cards, 5, size_kb=lambda c: sizes[c["id"]])], ["normale"])
+
+
+@unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography")
+class FirmaTests(Fixture):
+    def setUp(self):
+        super().setUp()
+        self.key = Ed25519PrivateKey.generate()
+        self.public = self.key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+        self.pem = self.key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()).decode()
+        self.data.mkdir(exist_ok=True)
+        entry = self.filled()
+        (self.data / "alfa.json").write_text(json.dumps(entry))
+        cards = self.root / "cards.json"
+        cards.write_text(json.dumps([self.card]))
+        patch = mock.patch.object(ee, "CARDS", cards)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.out = self.root / "out"
+
+    def built(self):
+        ee.build(self.out, today=None)
+        return (self.out / "shift-explanations-v1.json").read_bytes()
+
+    def signed(self):
+        return ee.sign(self.built(), self.key, self.public)
+
+    def test_firma_e_verifica(self):
+        signed = self.signed()
+        ee.verify(signed, self.public)
+        line, _, body = signed.partition(b"\n")
+        self.assertEqual(json.loads(body)["kind"], "shift-explanations")
+        self.assertLessEqual(len(line), cr.MAX_SIGNATURE_BYTES)
+
+    def test_un_byte_cambiato_o_un_altra_chiave_rifiutati(self):
+        signed = self.signed()
+        with self.assertRaises(Exception):
+            ee.verify(signed.replace(b"modello-finto", b"modello-fintx"), self.public)
+        other = Ed25519PrivateKey.generate().public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+        with self.assertRaises(Exception):
+            ee.verify(signed, other)
+        with self.assertRaises(cr.Refused):
+            ee.verify(b"senza riga di firma", self.public)
+
+    def test_un_file_del_catalogo_non_passa_come_spiegazioni(self):
+        document = json.loads(self.built())
+        data = (json.dumps({**document, "kind": "shift-catalog"}, sort_keys=True) + "\n").encode()
+        signed = base64.b64encode(self.key.sign(data)) + b"\n" + data
+        with self.assertRaises(cr.Refused) as why:
+            ee.verify(signed, self.public)
+        self.assertIn("kind", str(why.exception))
+        ee.verify(base64.b64encode(self.key.sign(self.built())) + b"\n" + self.built(), self.public)
+
+    def test_id_doppi_nel_file_rifiutati(self):
+        document = json.loads(self.built())
+        document["entries"] = document["entries"] * 2
+        with self.assertRaises(cr.Refused):
+            ee.check_document((json.dumps(document, sort_keys=True) + "\n").encode())
+
+    def test_la_sequenza_cresce_solo_se_i_dati_cambiano(self):
+        first = json.loads(self.built())["sequence"]
+        self.assertEqual(json.loads(self.built())["sequence"], first)
+        entry = json.loads((self.data / "alfa.json").read_text())
+        entry["generated_at"] = "2026-11-30"
+        ee.seal(entry)
+        (self.data / "alfa.json").write_text(json.dumps(entry))
+        self.assertEqual(json.loads(self.built())["sequence"], first + 1)
+
+    def test_voce_senza_sigillo_o_modificata_dopo_il_controllo_rifiutata(self):
+        entry = json.loads((self.data / "alfa.json").read_text())
+        entry["model"] = "un-altro"
+        (self.data / "alfa.json").write_text(json.dumps(entry))
+        with self.assertRaises(cr.Refused):
+            ee.build(self.out)
+        del entry["checked"]
+        (self.data / "alfa.json").write_text(json.dumps(entry))
+        with self.assertRaises(cr.Refused):
+            ee.build(self.out)
+
+    def test_oltre_il_tetto_rifiutato(self):
+        with mock.patch.object(ee, "MAX_BYTES", 500), self.assertRaises(cr.Refused):
+            self.built()
+        with mock.patch.object(ee, "MAX_ENTRIES", 0), self.assertRaises(cr.Refused):
+            self.built()
+
+    def test_la_chiave_sbagliata_non_firma(self):
+        stranger = Ed25519PrivateKey.generate()
+        with self.assertRaises(cr.Refused):
+            ee.sign(self.built(), stranger, self.public)
+
+    def test_la_chiave_di_prova_non_puo_essere_quella_di_produzione(self):
+        production = self.root / "produzione.pem"
+        production.write_bytes(self.public)
+        with mock.patch.object(ee, "PUBLIC_KEY", production), self.assertRaises(cr.Refused):
+            ee.check_test_key(self.key)
+        with mock.patch.object(ee, "PUBLIC_KEY", self.root / "assente.pem"):
+            ee.check_test_key(self.key)
+
+    def test_il_comando_di_prova_rifiuta_la_chiave_di_produzione(self):
+        production = self.root / "produzione.pem"
+        production.write_bytes(self.public)
+        self.built()
+        built = self.out / "shift-explanations-v1.json"
+        args = ["sign", "--prova", "--public-key", str(production), "--in", str(built), "--out", str(self.out / "p.signed")]
+        with mock.patch.dict(os.environ, {"SHIFT_EXPLANATIONS_TEST_KEY": self.pem}), mock.patch.object(ee, "PUBLIC_KEY", production):
+            self.assertEqual(ee.main(args), 1)
+            self.assertFalse((self.out / "p.signed").exists())
+        with mock.patch.dict(os.environ, {"SHIFT_EXPLANATIONS_TEST_KEY": self.pem}), mock.patch.object(ee, "PUBLIC_KEY", self.root / "assente.pem"):
+            self.assertEqual(ee.main(args), 0)
+            ee.verify((self.out / "p.signed").read_bytes(), self.public)
+
+    def test_il_comando_firma_di_produzione_non_legge_la_variabile_di_prova(self):
+        env = {"SHIFT_EXPLANATIONS_TEST_KEY": self.pem}
+        built = self.out / "shift-explanations-v1.json"
+        self.built()
+        with mock.patch.dict(os.environ, env, clear=False):
+            os.environ.pop("SHIFT_EXPLANATIONS_SIGNING_KEY", None)
+            self.assertEqual(ee.main(["sign", "--in", str(built), "--out", str(self.out / "x.signed")]), 1)
+            self.assertFalse((self.out / "x.signed").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

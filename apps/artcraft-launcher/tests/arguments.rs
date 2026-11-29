@@ -16,8 +16,8 @@ fn launcher() -> Command {
 }
 
 /// The product name, not the crate name: `--version` prints `shiftanything <version>` here and in
-/// the Tauri app, and `packaging/macos/local-app.sh` and `check-bundle.sh` compare against exactly
-/// that line.
+/// the Tauri app, and `packaging/macos/local-app.sh`, `packaging/macos/check-bundle.sh` and
+/// `packaging/linux/local-deb.sh` compare against exactly that line.
 const VERSION_LINE: &str = concat!("shiftanything ", env!("CARGO_PKG_VERSION"), "\n");
 
 #[test]

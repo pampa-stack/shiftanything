@@ -1,0 +1,70 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.10.0
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\ksnip-v1.10.0.json
+OFFICIAL https://github.com/ksnip/ksnip/releases/download/v1.10.0/ksnip-1.10.0.msi bytes=15704064 sha256=8e23535f7fbebd3f2a63add6490524bc76d4774284938de8f83a3ed084d6aaca
+Error: "pinned release v1.10.0 never arrived: timed out waiting for a backend event"
+EXIT=1
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\ksnip.txt
+### launch
+BEFORE none
+Error: "nothing installed"
+EXIT=1
+### open old
+
+### window
+NO_WINDOW
+### close
+
+CLOSED 0
+### update v1.10.1
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\ksnip-v1.10.1.json
+OFFICIAL https://github.com/ksnip/ksnip/releases/download/v1.10.1/ksnip-1.10.1.msi bytes=15753216 sha256=bc7b586f3094b5d762a92f8f36cf267f38d99be5ccf65c3a0dcc221b26cfb110
+AFTER version=1.10.1 source=Msi location=C:\Program Files\ksnip\ksnip.exe package={289B35B5-DB15-4A51-AD2D-628A8B6C5284}
+VERIFIED ksnip-1.10.1.msi v1.10.1 bytes=15753216 sha256=bc7b586f3094b5d762a92f8f36cf267f38d99be5ccf65c3a0dcc221b26cfb110
+PASS update 3.8s: Ksnip installed: 1.10.1
+EXIT=0
+### signature
+
+Path   : C:\Program Files\ksnip\ksnip.exe
+Status : NotSigned
+Signer : 
+
+### launch
+BEFORE version=1.10.1 source=Msi location=C:\Program Files\ksnip\ksnip.exe package={289B35B5-DB15-4A51-AD2D-628A8B6C5284}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name     Id MainWindowTitle FileVersion Path                            
+----     -- --------------- ----------- ----                            
+ksnip 14268 ksnip                       C:\Program Files\ksnip\ksnip.exe
+
+### window
+WINDOW 200 200 722 287 ksnip
+### close
+
+Name     Id MainWindowTitle FileVersion Path                            
+----     -- --------------- ----------- ----                            
+ksnip 14268 ksnip                       C:\Program Files\ksnip\ksnip.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=1.10.1 source=Msi location=C:\Program Files\ksnip\ksnip.exe package={289B35B5-DB15-4A51-AD2D-628A8B6C5284}
+AFTER none
+PASS uninstall 2.6s: Ksnip was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\ksnip.txt
+EXE_PRESENT C:\Program Files\ksnip\ksnip.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:28:02Z
+NO_WINDOW: no capture
+### capture open-new.png 2026-11-29T15:28:41Z
+{'return': {}}
+SCREEN 1280x800 CROP 200 200 722 287 PNG 522x87 /var/tmp/shift-103-hashes.ph88Al/run/evidence/ksnip/open-new.png

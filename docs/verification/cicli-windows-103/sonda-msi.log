@@ -1,0 +1,357 @@
+### lapce v0.4.5
+FILE Lapce-windows.msi bytes=20660224 sha256=c7ef946790da78656669433e2e99b259e42d67cbb190133f9b84b40dda02fbf0
+PROP UpgradeCode={9C09A374-1135-4782-959F-2DEC376A1DFA}
+PROP ALLUSERS=1
+PROP Manufacturer=Lapce
+PROP ProductCode={8A99BADB-A840-4151-81DC-0DBC9E80C620}
+PROP ProductName=Lapce
+PROP ProductVersion=0.4.5
+### lapce v0.4.6
+CURL_EXIT=0
+FILE Lapce-windows.msi bytes=20393984 sha256=1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b
+PROP UpgradeCode={9C09A374-1135-4782-959F-2DEC376A1DFA}
+PROP ALLUSERS=1
+PROP Manufacturer=Lapce
+PROP ProductCode={9B72D873-96FA-43C5-A2BE-EE364BA4B896}
+PROP ProductName=Lapce
+PROP ProductVersion=0.4.6
+MSIEXEC_INSTALL_EXIT=0
+REG {9B72D873-96FA-43C5-A2BE-EE364BA4B896} | DisplayName=Lapce | Publisher=Lapce | DisplayVersion=0.4.6 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Lapce
+EXE lapce.exe FileVersion= Signed=NotSigned
+LNK Lapce.lnk -> C:\Program Files\Lapce\lapce.exe
+MSIEXEC_REMOVE {9B72D873-96FA-43C5-A2BE-EE364BA4B896} EXIT=0
+LEFT 0 uninstall records
+
+### transmission 4.1.3
+FILE transmission-4.1.3-x64.msi bytes=23326720 sha256=c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8
+PROP UpgradeCode={1FB3C295-9BD4-4248-8C8B-B85CD11FE7C4}
+PROP ALLUSERS=1
+PROP Manufacturer=Transmission Project
+PROP ProductCode={6F8D6CC5-B77E-4803-8EFA-34509F53360F}
+PROP ProductName=Transmission 4.1.3 (838877323f) (x64)
+PROP ProductVersion=4.1.3
+### transmission 4.1.4
+CURL_EXIT=0
+FILE transmission-4.1.4-x64.msi bytes=23457792 sha256=cf51e5772f39a3ead3c8f763b689399b9b4b8b016a4c0ca68ab5d6c634be2e1c
+PROP UpgradeCode={1FB3C295-9BD4-4248-8C8B-B85CD11FE7C4}
+PROP ALLUSERS=1
+PROP Manufacturer=Transmission Project
+PROP ProductCode={2E2CAC73-C12A-4807-9524-2640DCD21328}
+PROP ProductName=Transmission 4.1.4 (a6d907d9ea) (x64)
+PROP ProductVersion=4.1.4
+MSIEXEC_INSTALL_EXIT=0
+REG {2E2CAC73-C12A-4807-9524-2640DCD21328} | DisplayName=Transmission 4.1.4 (a6d907d9ea) (x64) | Publisher=Transmission Project | DisplayVersion=4.1.4 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Transmission
+EXE transmission-qt.exe FileVersion=4.1.4 (a6d907d9ea) Signed=Valid
+LNK Transmission Qt Client.lnk -> C:\WINDOWS\Installer\{2E2CAC73-C12A-4807-9524-2640DCD21328}\Tr.ico
+LNK Transmission Qt Client.lnk -> C:\WINDOWS\Installer\{2E2CAC73-C12A-4807-9524-2640DCD21328}\Tr.ico
+MSIEXEC_REMOVE {2E2CAC73-C12A-4807-9524-2640DCD21328} EXIT=0
+LEFT 0 uninstall records
+
+### neovide 0.17.4
+FILE neovide.msi bytes=13053952 sha256=ed0f84226a911e3bd4d73613a549554b8576672f31a6e20cd83ed2545ad7735d
+PROP UpgradeCode={22816C0C-92F8-46F9-BA8D-B2F5F8C8C743}
+PROP ALLUSERS=1
+PROP Manufacturer=Neovide
+PROP ProductCode={E713B2F1-AD99-4682-B347-7400D5108BED}
+PROP ProductName=Neovide
+PROP ProductVersion=0.17.4
+### neovide 0.17.5
+CURL_EXIT=0
+FILE neovide.msi bytes=13066240 sha256=5a96379380603a3a72c9115189f84498e10356056f280b9aa5ec7eb527296533
+PROP UpgradeCode={22816C0C-92F8-46F9-BA8D-B2F5F8C8C743}
+PROP ALLUSERS=1
+PROP Manufacturer=Neovide
+PROP ProductCode={3C55D0C5-6E40-45A0-8C43-B560F6A8AE66}
+PROP ProductName=Neovide
+PROP ProductVersion=0.17.5
+MSIEXEC_INSTALL_EXIT=0
+REG {3C55D0C5-6E40-45A0-8C43-B560F6A8AE66} | DisplayName=Neovide | Publisher=Neovide | DisplayVersion=0.17.5 | InstallLocation=C:\Program Files\Neovide\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Neovide
+EXE neovide.exe FileVersion=0.17.5 Signed=NotSigned
+LNK Neovide.lnk -> C:\WINDOWS\Installer\{3C55D0C5-6E40-45A0-8C43-B560F6A8AE66}\neovide.ico
+LNK Neovide.lnk -> C:\WINDOWS\Installer\{3C55D0C5-6E40-45A0-8C43-B560F6A8AE66}\neovide.ico
+MSIEXEC_REMOVE {3C55D0C5-6E40-45A0-8C43-B560F6A8AE66} EXIT=0
+LEFT 0 uninstall records
+
+### ultimaker-cura 5.13.0
+FILE UltiMaker-Cura-5.13.0-win64-X64.msi bytes=179818496 sha256=d049b1e9bd80adb2defbb76fcd8e5bfc395e297bd0141b4f2894e37d09d1c33c
+PROP UpgradeCode={92FF35CC-B2BF-50F1-BE06-AFEFF6318B65}
+PROP ALLUSERS=1
+PROP Manufacturer=UltiMaker
+PROP ProductCode={4CA5C253-9D8B-4DCE-9715-6DC6C7DA3613}
+PROP ProductName=UltiMaker Cura
+PROP ProductVersion=5.13.0
+### ultimaker-cura 5.14.0
+CURL_EXIT=0
+FILE UltiMaker-Cura-5.14.0-win64-X64.msi bytes=193908736 sha256=5e80c3590b1c706afce3fe8bcaf6d8b4fbfacd5bacfe5011a6ad994157866de8
+PROP UpgradeCode={92FF35CC-B2BF-50F1-BE06-AFEFF6318B65}
+PROP ALLUSERS=1
+PROP Manufacturer=UltiMaker
+PROP ProductCode={86C4340E-38B5-46BE-B4E1-EB6BC5C65343}
+PROP ProductName=UltiMaker Cura
+PROP ProductVersion=5.14.0
+MSIEXEC_INSTALL_EXIT=0
+REG {86C4340E-38B5-46BE-B4E1-EB6BC5C65343} | DisplayName=UltiMaker Cura | Publisher=UltiMaker | DisplayVersion=5.14.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\UltiMaker Cura 5.14.0
+EXE CuraEngine.exe FileVersion=1.0 Signed=Valid
+EXE UltiMaker-Cura.exe FileVersion= Signed=Valid
+EXE share\windows\arduino\dpinst-amd64.exe FileVersion=2.1 Signed=Valid
+EXE share\windows\arduino\dpinst-x86.exe FileVersion=2.1 Signed=Valid
+LNK UltiMaker Cura.lnk -> C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe
+LNK Uninstall UltiMaker Cura.lnk -> C:\Windows\System32\msiexec.exe
+MSIEXEC_REMOVE {86C4340E-38B5-46BE-B4E1-EB6BC5C65343} EXIT=0
+LEFT 0 uninstall records
+
+### frescobaldi v4.0.6
+FILE Frescobaldi-4.0.6.msi bytes=208830656 sha256=173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917
+PROP ALLUSERS=2
+PROP MSIINSTALLPERUSER=1
+PROP Manufacturer=Wilbert Berendsen
+PROP ProductCode={1FCDD611-D57F-4D44-85C8-E220F5B6A3F6}
+PROP ProductName=Frescobaldi
+PROP ProductVersion=4.0.6
+PROP UpgradeCode={24C92A73-E443-55A0-B4F0-01C29DDE6D64}
+### frescobaldi v4.0.7
+CURL_EXIT=0
+FILE Frescobaldi-4.0.7.msi bytes=208878135 sha256=600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889
+PROP ALLUSERS=2
+PROP MSIINSTALLPERUSER=1
+PROP Manufacturer=Wilbert Berendsen
+PROP ProductCode={FE787EE7-EC1E-46C3-BCD1-A4B429F026B7}
+PROP ProductName=Frescobaldi
+PROP ProductVersion=4.0.7
+PROP UpgradeCode={24C92A73-E443-55A0-B4F0-01C29DDE6D64}
+MSIEXEC_INSTALL_EXIT=0
+REG {FE787EE7-EC1E-46C3-BCD1-A4B429F026B7} | DisplayName=Frescobaldi | Publisher=Wilbert Berendsen | DisplayVersion=4.0.7 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Frescobaldi
+EXE Frescobaldi.exe FileVersion=4.0.7 Signed=NotSigned
+EXE app_packages\bin\ly-server.exe FileVersion= Signed=NotSigned
+EXE app_packages\bin\ly.exe FileVersion= Signed=NotSigned
+EXE app_packages\bin\pylupdate6.exe FileVersion= Signed=NotSigned
+EXE app_packages\bin\pyuic6.exe FileVersion= Signed=NotSigned
+EXE app_packages\PyQt6\Qt6\bin\QtWebEngineProcess.exe FileVersion=6.11.0.0 Signed=Valid
+LNK Frescobaldi.lnk -> C:\Program Files\Frescobaldi\Frescobaldi.exe
+MSIEXEC_REMOVE {FE787EE7-EC1E-46C3-BCD1-A4B429F026B7} EXIT=0
+LEFT 0 uninstall records
+
+### sunshine v2026.906.222525
+FILE Sunshine-Windows-AMD64-installer.msi bytes=33595392 sha256=59ed473a5bd77c6886f74674d9424336e829bae40494c76f9d69b3d5bd2bc89d
+PROP ALLUSERS=1
+PROP Manufacturer=LizardByte
+PROP ProductCode={CF727414-4CA1-4E43-8248-86D42E51A8C3}
+PROP ProductName=Sunshine
+PROP ProductVersion=2026.906.222525
+PROP UpgradeCode={512A3D1B-BE16-401B-A0D1-59BBA3942FB8}
+### sunshine v2026.914.233613
+CURL_EXIT=0
+FILE Sunshine-Windows-AMD64-installer.msi bytes=33710080 sha256=1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf
+PROP ALLUSERS=1
+PROP Manufacturer=LizardByte
+PROP ProductCode={F4B3C08C-F867-4367-9465-6DAB091E5FB6}
+PROP ProductName=Sunshine
+PROP ProductVersion=2026.914.233613
+PROP UpgradeCode={512A3D1B-BE16-401B-A0D1-59BBA3942FB8}
+MSIEXEC_INSTALL_EXIT=0
+REG {F4B3C08C-F867-4367-9465-6DAB091E5FB6} | DisplayName=Sunshine | Publisher=LizardByte | DisplayVersion=2026.914.233613 | InstallLocation=C:\Program Files\Sunshine\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Sunshine
+EXE sunshine.exe FileVersion=2026.914.233613 Signed=NotSigned
+EXE tools\audio-info.exe FileVersion= Signed=NotSigned
+EXE tools\dxgi-info.exe FileVersion= Signed=NotSigned
+EXE tools\sunshinesvc.exe FileVersion= Signed=NotSigned
+LNK Sunshine.lnk -> C:\Program Files\Sunshine\sunshine.exe
+LNK Sunshine.lnk -> C:\Program Files\Sunshine\sunshine.exe
+MSIEXEC_REMOVE {F4B3C08C-F867-4367-9465-6DAB091E5FB6} EXIT=0
+LEFT 0 uninstall records
+
+### db-browser-for-sqlite v3.13.0
+FILE DB.Browser.for.SQLite-v3.13.0-win64.msi bytes=19783680 sha256=4fd5a308481fa8ff3008bcbd069da03944698f1397b509f22a43bfda93dfccd3
+PROP UpgradeCode={124623D9-35D6-4D2E-9474-2ADACC8BABBB}
+PROP ALLUSERS=1
+PROP Manufacturer=DB Browser for SQLite Team
+PROP ProductCode={84FA58C5-3D4A-4BDB-8901-467DD1B78E60}
+PROP ProductName=DB Browser for SQLite
+PROP ProductVersion=3.13.99
+### db-browser-for-sqlite v3.13.1
+CURL_EXIT=0
+FILE DB.Browser.for.SQLite-v3.13.1-win64.msi bytes=19857408 sha256=d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688
+PROP UpgradeCode={124623D9-35D6-4D2E-9474-2ADACC8BABBB}
+PROP ALLUSERS=1
+PROP Manufacturer=DB Browser for SQLite Team
+PROP ProductCode={541AE182-7C1D-426C-8155-4867303B75A4}
+PROP ProductName=DB Browser for SQLite
+PROP ProductVersion=3.13.1
+MSIEXEC_INSTALL_EXIT=0
+REG {541AE182-7C1D-426C-8155-4867303B75A4} | DisplayName=DB Browser for SQLite | Publisher=DB Browser for SQLite Team | DisplayVersion=3.13.1 | InstallLocation=C:\Program Files\DB Browser for SQLite\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\DB Browser for SQLite
+EXE DB Browser for SQLCipher.exe FileVersion=3.13.1. Signed=Valid
+EXE DB Browser for SQLite.exe FileVersion=3.13.1. Signed=Valid
+LNK DB Browser (SQLCipher).lnk -> C:\Program Files\DB Browser for SQLite\DB Browser for SQLCipher.exe
+LNK DB Browser (SQLite).lnk -> C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe
+MSIEXEC_REMOVE {541AE182-7C1D-426C-8155-4867303B75A4} EXIT=0
+LEFT 0 uninstall records
+
+### ksnip v1.10.0
+FILE ksnip-1.10.0.msi bytes=15704064 sha256=8e23535f7fbebd3f2a63add6490524bc76d4774284938de8f83a3ed084d6aaca
+PROP UpgradeCode={4C7ED545-C0DD-4D45-BF69-C29C7998F668}
+PROP Manufacturer=ksnip
+PROP ProductCode={58A754AF-A0CF-4158-8C38-3165B2519B44}
+PROP ProductName=ksnip
+PROP ProductVersion=1.10.0
+### ksnip v1.10.1
+CURL_EXIT=0
+FILE ksnip-1.10.1.msi bytes=15753216 sha256=bc7b586f3094b5d762a92f8f36cf267f38d99be5ccf65c3a0dcc221b26cfb110
+PROP UpgradeCode={4C7ED545-C0DD-4D45-BF69-C29C7998F668}
+PROP Manufacturer=ksnip
+PROP ProductCode={289B35B5-DB15-4A51-AD2D-628A8B6C5284}
+PROP ProductName=ksnip
+PROP ProductVersion=1.10.1
+MSIEXEC_INSTALL_EXIT=0
+REG {289B35B5-DB15-4A51-AD2D-628A8B6C5284} | DisplayName=ksnip | Publisher=ksnip | DisplayVersion=1.10.1 | InstallLocation=C:\Program Files\ksnip\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\ksnip
+EXE ksnip.exe FileVersion= Signed=NotSigned
+LNK ksnip Screenshot Tool.lnk -> C:\Program Files\ksnip\ksnip.exe
+LNK Uninstall ksnip.lnk -> C:\Windows\SysWOW64\msiexec.exe
+MSIEXEC_REMOVE {289B35B5-DB15-4A51-AD2D-628A8B6C5284} EXIT=0
+LEFT 0 uninstall records
+
+### bespoke-synth v1.2.1
+FILE Bespoke-Windows-1_2_1.msi bytes=74723542 sha256=83bd99538fbd35ab4ab7fce56e9504590a5184e76dce25ce4fa18291619422b1
+PROP UpgradeCode={BA790D99-4D2C-4E33-A92D-219970637FCA}
+PROP Manufacturer=Ryan Challinor
+PROP ProductCode={8045B790-0D25-4EB7-B93E-6A292EEB64AB}
+PROP ProductName=Bespoke Synth
+PROP ProductVersion=1.2.1
+### bespoke-synth v1.3.0
+CURL_EXIT=0
+FILE BespokeSynth-Windows-1_3_0.msi bytes=71011202 sha256=796655e0ed70999782015fb5d94d167c691eec706d676b89b01bf02722d2741a
+PROP UpgradeCode={BA790D99-4D2C-4E33-A92D-219970637FCA}
+PROP Manufacturer=Ryan Challinor
+PROP ProductCode={A0D895AC-FFC6-4F5F-98C8-B8A5646BBD09}
+PROP ProductName=Bespoke Synth
+PROP ProductVersion=1.3.0
+MSIEXEC_INSTALL_EXIT=0
+REG {A0D895AC-FFC6-4F5F-98C8-B8A5646BBD09} | DisplayName=Bespoke Synth | Publisher=Ryan Challinor | DisplayVersion=1.3.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\BespokeSynth
+EXE BespokeSynth.exe FileVersion=1.3.0 Signed=NotSigned
+EXE python\python-3.12.8-amd64.exe FileVersion=3.12.8150.0 Signed=UnknownError
+EXE python\python.exe FileVersion=3.12.8 Signed=UnknownError
+EXE python\python3.exe FileVersion=3.12.8 Signed=UnknownError
+EXE python\pythonw.exe FileVersion=3.12.8 Signed=UnknownError
+EXE python\Lib\site-packages\pip\_vendor\distlib\t32.exe FileVersion= Signed=NotSigned
+EXE python\Lib\site-packages\pip\_vendor\distlib\t64-arm.exe FileVersion= Signed=NotSigned
+EXE python\Lib\site-packages\pip\_vendor\distlib\t64.exe FileVersion= Signed=NotSigned
+EXE python\Lib\site-packages\pip\_vendor\distlib\w32.exe FileVersion= Signed=NotSigned
+EXE python\Lib\site-packages\pip\_vendor\distlib\w64-arm.exe FileVersion= Signed=NotSigned
+EXE python\Lib\site-packages\pip\_vendor\distlib\w64.exe FileVersion= Signed=NotSigned
+EXE python\Scripts\pip3.12.exe FileVersion= Signed=NotSigned
+LNK Bespoke Synth.lnk -> C:\Program Files\BespokeSynth\BespokeSynth.exe
+MSIEXEC_REMOVE {A0D895AC-FFC6-4F5F-98C8-B8A5646BBD09} EXIT=0
+LEFT 0 uninstall records
+
+### pdf4qt v1.7.0.0
+FILE JakubMelka.PDF4QT_1.7.0.0.msi bytes=54239232 sha256=30503892c8a83b0e4841488d18e697f70830f02ec33bd2d0e9e18b475b4390da
+PROP UpgradeCode={26336D8A-B2E7-44FC-9A73-68AA99900C7A}
+PROP ALLUSERS=1
+PROP Manufacturer=Jakub Melka
+PROP ProductCode={5D3E87CD-2648-4751-9EE9-76F7E4BE2238}
+PROP ProductName=PDF4QT
+PROP ProductVersion=1.7.0.0
+### pdf4qt v1.7.1.0
+CURL_EXIT=0
+FILE JakubMelka.PDF4QT_1.7.1.0.msi bytes=54390784 sha256=8d2fe1b0fe7d8eda1023fcf1aaa8a59ba69469aaf0420557ba5ede6847364ef8
+PROP UpgradeCode={26336D8A-B2E7-44FC-9A73-68AA99900C7A}
+PROP ALLUSERS=1
+PROP Manufacturer=Jakub Melka
+PROP ProductCode={79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}
+PROP ProductName=PDF4QT
+PROP ProductVersion=1.7.1.0
+MSIEXEC_INSTALL_EXIT=0
+REG {79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7} | DisplayName=PDF4QT | Publisher=Jakub Melka | DisplayVersion=1.7.1.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files (x86)\PDF4QT
+EXE Pdf4QtDiff.exe FileVersion= Signed=NotSigned
+EXE Pdf4QtEditor.exe FileVersion= Signed=NotSigned
+EXE Pdf4QtPageMaster.exe FileVersion= Signed=NotSigned
+EXE Pdf4QtViewer.exe FileVersion= Signed=NotSigned
+EXE PdfTool.exe FileVersion= Signed=NotSigned
+LNK PDF4QT Diff.lnk -> C:\WINDOWS\Installer\{79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}\PDF4QT_DD_Icon.exe
+LNK PDF4QT Editor.lnk -> C:\WINDOWS\Installer\{79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}\PDF4QT_VP_Icon.exe
+LNK PDF4QT PageMaster.lnk -> C:\WINDOWS\Installer\{79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}\PDF4QT_DPO_Icon.exe
+LNK PDF4QT Viewer.lnk -> C:\WINDOWS\Installer\{79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}\PDF4QT_VL_Icon.exe
+MSIEXEC_REMOVE {79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7} EXIT=0
+LEFT 0 uninstall records
+
+### sonic-visualiser sv_v5.2
+FILE sonic-visualiser-5.2-win64.msi bytes=22614016 sha256=6bd8158a658e275abce5648050bf40ee0534734f6e698ecc828b0bd4d85b469b
+PROP UpgradeCode={D476941E-65F3-4962-9E72-B40FAAE5DBD0}
+PROP Manufacturer=sonicvisualiser.org
+PROP ProductCode={9681FAE0-F073-4D99-8263-F8AE2FA41C32}
+PROP ProductName=Sonic Visualiser
+PROP ProductVersion=5.2
+### sonic-visualiser sv_v5.2.1
+CURL_EXIT=0
+FILE sonic-visualiser-5.2.1-win64.msi bytes=22614016 sha256=fb421363db474de2161ef5e73d5a5a1f548d2df0624d811ad0713e76bdae43b1
+PROP UpgradeCode={D476941E-65F3-4962-9E72-B40FAAE5DBD0}
+PROP Manufacturer=sonicvisualiser.org
+PROP ProductCode={769687F7-150C-4A38-B39C-2187315D1186}
+PROP ProductName=Sonic Visualiser
+PROP ProductVersion=5.2.1
+MSIEXEC_INSTALL_EXIT=0
+REG {769687F7-150C-4A38-B39C-2187315D1186} | DisplayName=Sonic Visualiser | Publisher=sonicvisualiser.org | DisplayVersion=5.2.1 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Sonic Visualiser
+EXE Sonic Visualiser.exe FileVersion= Signed=Valid
+EXE helpers\piper-convert.exe FileVersion= Signed=Valid
+EXE helpers\piper-vamp-simple-server-32.exe FileVersion= Signed=Valid
+EXE helpers\piper-vamp-simple-server.exe FileVersion= Signed=Valid
+EXE helpers\vamp-plugin-load-checker-32.exe FileVersion= Signed=Valid
+EXE helpers\vamp-plugin-load-checker.exe FileVersion= Signed=Valid
+NEWDIR C:\Program Files\Vamp Plugins
+NEWDIR C:\Program Files (x86)\Vamp Plugins
+LNK Sonic Visualiser.lnk -> C:\WINDOWS\Installer\{769687F7-150C-4A38-B39C-2187315D1186}\winicon.ico
+LNK Sonic Visualiser.lnk -> C:\WINDOWS\Installer\{769687F7-150C-4A38-B39C-2187315D1186}\winicon.ico
+MSIEXEC_REMOVE {769687F7-150C-4A38-B39C-2187315D1186} EXIT=0
+LEFT 0 uninstall records
+
+### nuclear player@1.56.0
+FILE Nuclear_1.56.0_x64_en-US.msi bytes=21315584 sha256=d16711a330b238b9f907ecd653675bb13e540914f26a5f648577d000139ccf2b
+PROP UpgradeCode={2E96984B-876A-5F5B-A817-F0A642402481}
+PROP ALLUSERS=1
+PROP Manufacturer=nuclearplayer
+PROP ProductCode={D1E6E27C-C1A5-4152-A838-E0843B1D584B}
+PROP ProductName=Nuclear
+PROP ProductVersion=1.56.0
+### nuclear player@1.56.4
+CURL_EXIT=0
+FILE Nuclear_1.56.4_x64_en-US.msi bytes=21393408 sha256=3b12171b609fa68a7b9e820e61ebb307fbc0e980a20179d1ca93a24e15ac44ce
+PROP UpgradeCode={2E96984B-876A-5F5B-A817-F0A642402481}
+PROP ALLUSERS=1
+PROP Manufacturer=nuclearplayer
+PROP ProductCode={DD679BC3-15B0-4749-9678-CD555FB370A8}
+PROP ProductName=Nuclear
+PROP ProductVersion=1.56.4
+MSIEXEC_INSTALL_EXIT=0
+REG {DD679BC3-15B0-4749-9678-CD555FB370A8} | DisplayName=Nuclear | Publisher=nuclearplayer | DisplayVersion=1.56.4 | InstallLocation=C:\Program Files\Nuclear\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Nuclear
+EXE nuclear-music-player.exe FileVersion=1.56.4 Signed=NotSigned
+LNK Nuclear.lnk -> C:\Program Files\Nuclear\nuclear-music-player.exe
+LNK Nuclear.lnk -> C:\Program Files\Nuclear\nuclear-music-player.exe
+MSIEXEC_REMOVE {DD679BC3-15B0-4749-9678-CD555FB370A8} EXIT=0
+LEFT 0 uninstall records
+
+### db-browser-for-sqlite v3.12.2
+CURL_EXIT=0
+FILE DB.Browser.for.SQLite-3.12.2-win64.msi bytes=18038784 sha256=723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae
+PROP ALLUSERS=1
+PROP Manufacturer=DB Browser for SQLite Team
+PROP ProductCode={5211034D-495B-4A5E-9B8D-8961BBB2B9E2}
+PROP ProductName=DB Browser for SQLite
+PROP ProductVersion=3.12.2
+PROP UpgradeCode={124623D9-35D6-4D2E-9474-2ADACC8BABBB}
+MSIEXEC_INSTALL_EXIT=0
+REG {5211034D-495B-4A5E-9B8D-8961BBB2B9E2} | DisplayName=DB Browser for SQLite | Publisher=DB Browser for SQLite Team | DisplayVersion=3.12.2 | InstallLocation=C:\Program Files\DB Browser for SQLite\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\DB Browser for SQLite
+EXE DB Browser for SQLCipher.exe FileVersion=3.12.2.20210502 Signed=Valid
+EXE DB Browser for SQLite.exe FileVersion=3.12.2.20210502 Signed=Valid
+MSIEXEC_REMOVE {5211034D-495B-4A5E-9B8D-8961BBB2B9E2} EXIT=0
+LEFT 0 uninstall records

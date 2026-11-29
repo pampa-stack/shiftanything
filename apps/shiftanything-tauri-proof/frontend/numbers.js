@@ -84,7 +84,29 @@
     return parts.join(' · ');
   }
 
-  window.shiftFormat = {count, author, localizeCatalog, catalogLine};
+  // The footer line about the launcher's own update check (#91). A failed check used to be hidden, so nobody could tell it from
+  // a check that found nothing. The text carries no time, so the live region speaks again only when the result changes (the check
+  // runs every hour); the time of the check is the tooltip. The codes come from the native app.
+  const updateCheckTexts = {
+    it: {failed: 'Controllo aggiornamenti non riuscito', worked: 'Aggiornamenti controllati · nessuna novità', when: 'Ultimo controllo',
+      reasons: {network: 'rete non raggiungibile', server: 'risposta di GitHub non valida', release: 'pacchetto non valido'}},
+    en: {failed: 'Update check failed', worked: 'Checked for updates · nothing new', when: 'Last check',
+      reasons: {network: 'network unreachable', server: 'invalid response from GitHub', release: 'invalid package'}},
+  };
+  function updateCheckLine(update, language = document.documentElement.lang, timeZone) {
+    const check = update?.last_check;
+    if (!check || (check.outcome !== 'failed' && check.outcome !== 'up_to_date')) return {text: '', title: ''};
+    const key = /^it\b/i.test(language) ? 'it' : 'en';
+    const words = updateCheckTexts[key];
+    const reason = check.outcome === 'failed' && Object.hasOwn(words.reasons, check.reason) ? words.reasons[check.reason] : '';
+    const text = check.outcome === 'failed' ? words.failed + (reason ? ` · ${reason}` : '') : words.worked;
+    const moment = new Date(Number(check.at) * 1000);
+    const title = Number.isFinite(moment.getTime()) && check.at > 0
+      ? `${words.when}: ${new Intl.DateTimeFormat(key === 'it' ? 'it-IT' : 'en-GB', {dateStyle: 'medium', timeStyle: 'short', timeZone}).format(moment)}` : '';
+    return {text, title};
+  }
+
+  window.shiftFormat = {count, author, localizeCatalog, catalogLine, updateCheckLine};
   if (typeof document.querySelectorAll === 'function') {
     localizeCatalog(document);
     // App detail pages are cloned from templates when they open.

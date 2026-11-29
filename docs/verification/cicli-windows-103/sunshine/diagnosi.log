@@ -1,0 +1,66 @@
+## stato e aggiornamento
+### processes
+
+Name           Id SessionId MainWindowTitle Path                                           
+----           -- --------- --------------- ----                                           
+sunshine    15008         1                 C:\Program Files\Sunshine\Sunshine.exe         
+sunshinesvc  3852         0                 C:\Program Files\Sunshine\tools\sunshinesvc.exe
+
+### services
+
+Name             Status StartType DisplayName     
+----             ------ --------- -----------     
+SunshineService Running Automatic Sunshine Service
+
+### listening
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+0.0.0.0          48010         15008
+0.0.0.0          47990         15008
+0.0.0.0          47989         15008
+0.0.0.0          47984         15008
+
+### update
+BEFORE version=2026.906.222525 source=Msi location=C:\Program Files\Sunshine\sunshine.exe package={CF727414-4CA1-4E43-8248-86D42E51A8C3}
+RELEASE_JSON C:\sq\w103\releases\sunshine-v2026.914.233613.json
+OFFICIAL https://github.com/SunshineStream/Sunshine/releases/download/v2026.914.233613/Sunshine-Windows-AMD64-installer.msi bytes=33710080 sha256=1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf
+Error: "update failed after 0.3s: Sunshine is running. Quit it, then try again."
+EXIT=1
+### processes after
+
+Name           Id SessionId Path                                           
+----           -- --------- ----                                           
+sunshine    15008         1 C:\Program Files\Sunshine\Sunshine.exe         
+sunshinesvc  3852         0 C:\Program Files\Sunshine\tools\sunshinesvc.exe
+
+## rimozione rifiutata
+### sunshine uninstall
+BEFORE version=2026.906.222525 source=Msi location=C:\Program Files\Sunshine\sunshine.exe package={CF727414-4CA1-4E43-8248-86D42E51A8C3}
+Error: "uninstall failed after 0.3s: Sunshine is running. Quit it, then try again."
+EXIT=1
+### sunshine left
+
+Name           Id
+----           --
+sunshine    15008
+sunshinesvc  3852
+
+Name             Status
+----             ------
+SunshineService Running
+
+SUNSHINE_EXE_PRESENT=True
+SUNSHINE_ENTRIES=1
+
+## rimozione dopo aver fermato il servizio
+### stop the Sunshine service and app, as a user would have to
+LEFT_RUNNING=0
+### sunshine uninstall
+BEFORE version=2026.906.222525 source=Msi location=C:\Program Files\Sunshine\sunshine.exe package={CF727414-4CA1-4E43-8248-86D42E51A8C3}
+AFTER none
+PASS uninstall 10.4s: Sunshine was removed
+EXIT=0
+SUNSHINE_EXE_PRESENT=False
+SUNSHINE_ENTRIES=0
+SUNSHINE_SERVICE=False

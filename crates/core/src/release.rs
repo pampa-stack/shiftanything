@@ -33,6 +33,11 @@ pub struct Release {
     pub notes: String,
     pub prerelease: bool,
     pub assets: Vec<Asset>,
+    /// The newer stable release this one stands in for, by its version label: that one has no
+    /// package the launcher takes on this system, so this is the newest one that has (#105).
+    /// Set only by the launcher's check, never by a source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub newer_without_package: Option<Box<str>>,
 }
 
 impl Release {
@@ -747,6 +752,29 @@ pub fn ordinary_release_allowed(release: &Release) -> bool {
     !separate_channel_nightly(release)
 }
 
+/// The release to offer in place of `latest` when `latest` has no package the launcher takes on
+/// this system (#105): the newest of `releases` that is no newer than `latest`, on the stable track
+/// (a beta or RC only with `prereleases`), and for which `has_package` holds. It is marked with
+/// `latest`'s label, so the window can say why an older release is offered. `None` when no
+/// release in the list has a package here.
+pub fn stand_in_with_package(latest: &Release, releases: &[Release], prereleases: bool, has_package: impl Fn(&Release) -> bool) -> Option<Release> {
+    let newest = latest.version.as_ref()?;
+    releases
+        .iter()
+        .filter(|release| {
+            release.tag != latest.tag
+                && ordinary_release_allowed(release)
+                && (prereleases || (!release.prerelease && release.version.as_ref().is_some_and(version::is_stable)))
+                && release.version.as_ref().is_some_and(|candidate| !version::is_newer(candidate, newest))
+        })
+        .filter(|release| has_package(release))
+        .reduce(|best, release| match (release.version.as_ref(), best.version.as_ref()) {
+            (Some(candidate), Some(kept)) if version::is_newer(candidate, kept) => release,
+            _ => best,
+        })
+        .map(|release| Release { newer_without_package: Some(latest.version_label().into()), ..release.clone() })
+}
+
 /// Ordinary source callers keep main's Nightly selection for apps without their own channel.
 pub fn choose_version_for(releases: &[Release], track: &crate::protocol::VersionTrack, separate_nightly: bool) -> Option<Release> {
     let policy = if separate_nightly { NightlySelection::Canonical } else { NightlySelection::Published };
@@ -851,6 +879,7 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         notes: v["body"].as_str().map(|b| truncate(b, MAX_NOTES)).unwrap_or_default(),
         prerelease: v["prerelease"].as_bool().unwrap_or(false),
         assets,
+        newer_without_package: None,
     })
 }
 
@@ -1874,6 +1903,27 @@ pub fn reviewed_windows_msi_asset(repo: &str, release: &Release, asset: &Asset) 
         && release.version.is_some()
         && release_tag_version(repo, &release.tag) == release.version
         && asset.name.ends_with(".msi")
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// The repository of an app that, on macOS, installs only a release with a receipt for its disk
+/// image (#104). The rule for apps checked with `SHA256SUMS.txt` is in docs/install-sources.md:
+/// a version counts as verified on a system only once its cycle there (install, open, update,
+/// remove) has passed, and the receipt (name, size, SHA-256) is added in the change that records
+/// that cycle. Until then the check offers the newest release that has one (#105).
+pub fn mac_receipt_repo(id: &str) -> Option<&'static str> {
+    match id {
+        "gridcraft" => Some("storytold/gridcraft"),
+        _ => None,
+    }
+}
+
+/// Admit only the exact disk image of `release` whose cycle on macOS has a receipt.
+pub fn reviewed_mac_receipt_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".dmg")
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
@@ -2939,12 +2989,15 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("storytold/cadcraft", "v0.20.0") => {
             &[("cadcraft-0.20.0-windows-x64.msi", 59_482_112, "14101fe317298afda535bab21cbfbf8e4e62a73f0a75af20f5aebf29bca1b1ea")]
         }
-        ("storytold/gridcraft", "v0.20.0") => {
-            &[("gridcraft-0.20.0-windows-x64.msi", 50_204_672, "1c257edf62fad88e4bf0a737e22a635230b9181cb4452725c0aeb69c4e7e388d")]
-        }
-        ("storytold/gridcraft", "v0.19.1") => {
-            &[("gridcraft-0.19.1-windows-x64.msi", 41_926_656, "a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c")]
-        }
+        // The macOS images: receipts of the cycles in docs/verification/nuovo-ciclo-89 (#104).
+        ("storytold/gridcraft", "v0.20.0") => &[
+            ("gridcraft-0.20.0-windows-x64.msi", 50_204_672, "1c257edf62fad88e4bf0a737e22a635230b9181cb4452725c0aeb69c4e7e388d"),
+            ("gridcraft-0.20.0-macos-universal.dmg", 104_461_070, "219bb77ca8dcd1a32d05db241c3ffef5dcfa263740c53dbdd44a235e4c59a098"),
+        ],
+        ("storytold/gridcraft", "v0.19.1") => &[
+            ("gridcraft-0.19.1-windows-x64.msi", 41_926_656, "a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c"),
+            ("gridcraft-0.19.1-macos-universal.dmg", 86_664_178, "d50165e78b8e35abbe68aa7c6f36c290023dec650d8aa797ac2347a930f6c197"),
+        ],
         ("storytold/gridcraft", "v0.19.0") => {
             &[("gridcraft-0.19.0-windows-x64.msi", 41_930_752, "cdd95bbf515c0477644038d769ecab5adc8b615d2d46307c6514c459e28fa8c9")]
         }
@@ -3101,6 +3154,7 @@ pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Re
         notes: String::new(),
         prerelease: false,
         assets,
+        newer_without_package: None,
     }
 }
 
@@ -3161,6 +3215,20 @@ pub(crate) fn truncate(s: &str, max: usize) -> String {
 mod tests {
     use super::*;
 
+    /// #105: the stand-in for a release without a package here is the newest older stable release
+    /// that has one, never a newer one or a beta, and it names the release it stands in for.
+    #[test]
+    fn a_stand_in_is_the_newest_older_stable_release_with_a_package() {
+        let release = |tag: &str| Release { tag: tag.into(), version: version::parse(tag), prerelease: tag.contains('-'), ..Default::default() };
+        let latest = release("v2026.11.12");
+        let list = [release("v2026.11.13"), latest.clone(), release("v2026.11.12-beta.1"), release("v2026.11.10"), release("v2026.11.11")];
+        let all = stand_in_with_package(&latest, &list, false, |_| true).unwrap();
+        assert_eq!((all.tag.as_str(), all.newer_without_package.as_deref()), ("v2026.11.11", Some("2026.11.12")));
+        let older = stand_in_with_package(&latest, &list, false, |r| r.tag != "v2026.11.11").unwrap();
+        assert_eq!(older.tag, "v2026.11.10");
+        assert_eq!(stand_in_with_package(&latest, &list, true, |r| r.prerelease).unwrap().tag, "v2026.11.12-beta.1");
+        assert!(stand_in_with_package(&latest, &list, false, |r| r.tag == "v2026.11.13").is_none());
+    }
     #[test]
     fn pika_uses_only_the_reviewed_apple_silicon_disk_images() {
         use crate::{Arch, Os, PackageKind, Platform, curated::PIKA_COLOR};

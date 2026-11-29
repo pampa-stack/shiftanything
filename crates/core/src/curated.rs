@@ -1804,27 +1804,6 @@ pub const FRESCOBALDI: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
-pub const BESPOKE_SYNTH: crate::CraftApp = crate::CraftApp {
-    id: "bespoke-synth",
-    name: "Bespoke Synth",
-    tagline: "Patch a modular software synthesizer",
-    repo: "BespokeSynth/BespokeSynth",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [230, 140, 40],
-    ink_light: [130, 72, 10],
-    ink_dark: [245, 200, 140],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "Bespoke Synth contributors",
-    msi_publisher: None,
-    bundle: None,
-    site: Some("https://www.bespokesynth.com/"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const PDF4QT: crate::CraftApp = crate::CraftApp {
     id: "pdf4qt",
     name: "PDF4QT",
@@ -4019,7 +3998,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     JASP,
     KSNIP,
     FRESCOBALDI,
-    BESPOKE_SYNTH,
     PDF4QT,
     SONIC_VISUALISER,
     AIDER_DESK,

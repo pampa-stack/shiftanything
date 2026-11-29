@@ -1838,6 +1838,10 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["JASPDesktop.exe"],
             ..publisher(c::JASP.repo, &["JASP Services B.V."])
         },
+        // The 3.13.0 package registers itself as 3.13.99, newer than 3.13.1: it has no receipt.
+        "db-browser-for-sqlite" => {
+            WindowsMsiRecipe { exes: &["DB Browser for SQLite.exe"], ..publisher(c::DB_BROWSER_SQLITE.repo, &["DB Browser for SQLite Team"]) }
+        }
         "lapce" => publisher(c::LAPCE.repo, &["Lapce"]),
         "transmission" => WindowsMsiRecipe {
             display_prefix: Some("Transmission "),
@@ -1847,19 +1851,9 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "neovide" => publisher(c::NEOVIDE.repo, &["Neovide"]),
         "frescobaldi" => WindowsMsiRecipe { exes: &["Frescobaldi.exe"], ..publisher(c::FRESCOBALDI.repo, &["Wilbert Berendsen"]) },
         "ksnip" => WindowsMsiRecipe { display_names: &["ksnip"], folders: &["ksnip"], ..publisher(c::KSNIP.repo, &["ksnip"]) },
-        "bespoke-synth" => {
-            WindowsMsiRecipe { folders: &["BespokeSynth"], exes: &["BespokeSynth.exe"], ..publisher(c::BESPOKE_SYNTH.repo, &["Ryan Challinor"]) }
-        }
-        "sunshine" => publisher(c::SUNSHINE.repo, &["LizardByte"]),
         // The x64 package installs below Program Files (x86) and registers 1.7.1.0 for v1.7.1.0.
         "pdf4qt" => WindowsMsiRecipe { exes: &["Pdf4QtEditor.exe"], four_part_version: true, ..publisher(c::PDF4QT.repo, &["Jakub Melka"]) },
         "sonic-visualiser" => WindowsMsiRecipe { exes: &["Sonic Visualiser.exe"], ..publisher(c::SONIC_VISUALISER.repo, &["sonicvisualiser.org"]) },
-        // Each release installs to a folder named after its version.
-        "ultimaker-cura" => WindowsMsiRecipe {
-            folders: &["UltiMaker Cura 5.14.0", "UltiMaker Cura 5.13.0"],
-            exes: &["UltiMaker-Cura.exe"],
-            ..publisher(c::ULTIMAKER_CURA.repo, &["UltiMaker"])
-        },
         _ => return None,
     })
 }
@@ -2225,10 +2219,16 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         // These older release assets do not carry an API digest: https://download.sqlitebrowser.org/SHA256SUMS.txt
         ("sqlitebrowser/sqlitebrowser", "v3.12.2") => {
-            &[(DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8")]
+            &[
+                (DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8"),
+                ("DB.Browser.for.SQLite-3.12.2-win64.msi", 18_038_784, "723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae"),
+            ]
         }
         ("sqlitebrowser/sqlitebrowser", "v3.13.1") => {
-            &[("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e")]
+            &[
+                ("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"),
+                ("DB.Browser.for.SQLite-v3.13.1-win64.msi", 19_857_408, "d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688"),
+            ]
         }
         ("storytold/craft-anything", "v0.6.0") => &[
             ("craft-anything-0.6.0-macos-universal.dmg", 133_747_537, "c88b5b128eb2e827d232a910c026c7b23bb4c7002cf0e2d32fff48fbb675d8b5"),
@@ -2556,14 +2556,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("Ranchero-Software/NetNewsWire", "mac-7.3.1") => {
             &[("NetNewsWire7.3.1.zip", 10_473_901, "280ffd15e2df86a39146410d362f2bafca2c559f33cab78cd538669e96245ab9")]
         }
-        ("SunshineStream/Sunshine", "v2026.906.222525") => &[
-            ("Sunshine-macOS-arm64.dmg", 40_287_527, "b630d35a184d8eaff39c5104f3c6a0c40e91ddc447ccf7a0c5b24706465fab6a"),
-            ("Sunshine-Windows-AMD64-installer.msi", 33_595_392, "59ed473a5bd77c6886f74674d9424336e829bae40494c76f9d69b3d5bd2bc89d"),
-        ],
-        ("SunshineStream/Sunshine", "v2026.914.233613") => &[
-            ("Sunshine-macOS-arm64.dmg", 40_375_035, "795f03a389c5726f9a7b15f501dc1ddf204b442cae565859ac83aae027a9e07c"),
-            ("Sunshine-Windows-AMD64-installer.msi", 33_710_080, "1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf"),
-        ],
+        ("SunshineStream/Sunshine", "v2026.906.222525") => {
+            &[("Sunshine-macOS-arm64.dmg", 40_287_527, "b630d35a184d8eaff39c5104f3c6a0c40e91ddc447ccf7a0c5b24706465fab6a")]
+        }
+        ("SunshineStream/Sunshine", "v2026.914.233613") => {
+            &[("Sunshine-macOS-arm64.dmg", 40_375_035, "795f03a389c5726f9a7b15f501dc1ddf204b442cae565859ac83aae027a9e07c")]
+        }
         ("ThinkInAIXYZ/deepchat", "v1.1.3") => {
             &[("DeepChat-1.1.3-mac-arm64.dmg", 425_447_652, "1a65b868af90992b5af0268115253c25bbee0dc689607a229db9648db686056f")]
         }
@@ -2600,14 +2598,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("OpenWhispr-1.12.2-arm64.dmg", 362_952_454, "324f3b071dc21325701a6b25f0672b29c5829f191e850d2eb09516d8bb1179ea"),
             ("OpenWhispr-1.12.2-linux-x86_64.AppImage", 562_555_582, "9be930e031d09cec4f9d5d418235299f34e22b17172d40a7d1c251191bb991a8"),
         ],
-        ("Ultimaker/Cura", "5.13.0") => &[
-            ("UltiMaker-Cura-5.13.0-linux-X64.AppImage", 334_154_232, "100f068127b2598167f00ba4db0e0699ded45adf97bbab2d22ff171a1e1ecc40"),
-            ("UltiMaker-Cura-5.13.0-win64-X64.msi", 179_818_496, "d049b1e9bd80adb2defbb76fcd8e5bfc395e297bd0141b4f2894e37d09d1c33c"),
-        ],
-        ("Ultimaker/Cura", "5.14.0") => &[
-            ("UltiMaker-Cura-5.14.0-linux-X64.AppImage", 370_960_888, "988a2a67cce7ee7b9b9a843aad65ec4754d2ceb0a72e70eeaf884b995b75990f"),
-            ("UltiMaker-Cura-5.14.0-win64-X64.msi", 193_908_736, "5e80c3590b1c706afce3fe8bcaf6d8b4fbfacd5bacfe5011a6ad994157866de8"),
-        ],
+        ("Ultimaker/Cura", "5.13.0") => {
+            &[("UltiMaker-Cura-5.13.0-linux-X64.AppImage", 334_154_232, "100f068127b2598167f00ba4db0e0699ded45adf97bbab2d22ff171a1e1ecc40")]
+        }
+        ("Ultimaker/Cura", "5.14.0") => {
+            &[("UltiMaker-Cura-5.14.0-linux-X64.AppImage", 370_960_888, "988a2a67cce7ee7b9b9a843aad65ec4754d2ceb0a72e70eeaf884b995b75990f")]
+        }
         ("getpaseo/paseo", "v0.17.6") => {
             &[("Paseo-0.17.6-arm64.dmg", 190_151_170, "3807556e33e6680a982138c534033b1e2101a6fc5a1c84ceb53d3614be6dfce5")]
         }
@@ -3030,12 +3026,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("ksnip/ksnip", "v1.10.1") => &[("ksnip-1.10.1.msi", 15_753_216, "bc7b586f3094b5d762a92f8f36cf267f38d99be5ccf65c3a0dcc221b26cfb110")],
         ("ksnip/ksnip", "v1.10.0") => &[("ksnip-1.10.0.msi", 15_704_064, "8e23535f7fbebd3f2a63add6490524bc76d4774284938de8f83a3ed084d6aaca")],
-        ("BespokeSynth/BespokeSynth", "v1.3.0") => {
-            &[("BespokeSynth-Windows-1_3_0.msi", 71_011_202, "796655e0ed70999782015fb5d94d167c691eec706d676b89b01bf02722d2741a")]
-        }
-        ("BespokeSynth/BespokeSynth", "v1.2.1") => {
-            &[("Bespoke-Windows-1_2_1.msi", 74_723_542, "83bd99538fbd35ab4ab7fce56e9504590a5184e76dce25ce4fa18291619422b1")]
-        }
         ("JakubMelka/PDF4QT", "v1.7.1.0") => {
             &[("JakubMelka.PDF4QT_1.7.1.0.msi", 54_390_784, "8d2fe1b0fe7d8eda1023fcf1aaa8a59ba69469aaf0420557ba5ede6847364ef8")]
         }

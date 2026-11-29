@@ -564,6 +564,25 @@ mod tests {
         assert!(verify(crlf.as_bytes(), &key, &none()).is_err());
     }
 
+    /// The v2 file the Python tool writes is the file the Rust reader accepts, and its cards go through the merge:
+    /// one changed (Handy), one dropped for a changed name (LocalSend), one new. The throwaway private key was never saved.
+    #[test]
+    fn a_v2_file_signed_by_the_python_tool_is_accepted_and_its_cards_are_merged() {
+        let key = key_from_pem(include_str!("../tests/fixtures/shift-catalog-test-public-key-v2.pem")).unwrap();
+        let good = include_bytes!("../tests/fixtures/shift-catalog-v2.python-signed");
+        let catalog = verify_v2(good, &key, &none(), Some(jiff::civil::date(2026, 11, 30))).unwrap();
+        assert_eq!((catalog.sequence, catalog.date.as_str(), catalog.cards.len()), (2026112950, "2026-11-29", 3));
+        let merged = crate::shift_cards::merge(&crate::curated::bundled_values(), &catalog.cards, &crate::shift_cards::Context::runtime(None));
+        assert_eq!((merged.changed.len(), merged.new.len()), (1, 1));
+        assert_eq!(
+            merged.discarded.iter().map(|d| (d.id.as_str(), d.code, d.field.as_str())).collect::<Vec<_>>(),
+            [("localsend", "locked_field", "name")]
+        );
+        assert_eq!(merged.changed[0]["stars"]["count"], 99999);
+        assert_eq!(verify_v2(include_bytes!("../tests/fixtures/shift-catalog-v2.python-wrong-key"), &key, &none(), None), Err(Reject::BadSignature));
+        assert_eq!(verify(good, &key, &none()), Err(Reject::UnsupportedFormat), "0.22.0 reads the v1 reader only and refuses this file");
+    }
+
     #[test]
     fn too_many_architectures_in_one_system_are_rejected() {
         let archs: Vec<_> = (0..=MAX_ARCHITECTURES).map(|n| format!("\"a{n}\":[]")).collect();

@@ -62,7 +62,9 @@ fn an_editable_field_changes_and_only_that_field_goes_to_the_page() {
     assert_eq!(result.discarded, vec![]);
     assert_eq!(result.changed[0]["description"]["it"], text);
     assert_eq!(result.changed[0]["description"]["en"], card("handy")["description"]["en"]);
-    assert_eq!(result.patches[0].as_object().map(|patch| patch.len()), Some(2), "{}", result.patches[0]);
+    // The patch holds the id, the changed group and the text the page searches in; nothing else.
+    assert_eq!(result.patches[0].as_object().map(|patch| patch.len()), Some(3), "{}", result.patches[0]);
+    assert!(result.patches[0]["search"].as_str().is_some_and(|search| search.starts_with("Handy CJ Pais") && search.contains(text)));
     assert_eq!(result.patches[0]["description"]["it"], text);
     // What is not editable is the built-in value, untouched.
     assert_eq!(result.changed[0]["website"], card("handy")["website"]);

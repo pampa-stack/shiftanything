@@ -1,11 +1,14 @@
-"""File di prova per vedere l'elenco scaricato in una vera finestra (#10), senza la chiave vera.
+"""File di prova per vedere l'elenco e le schede scaricati in una vera finestra (#10, #81), senza la chiave vera.
 
-Crea una coppia di chiavi di prova che esiste solo in questa esecuzione (la privata non viene salvata),
-un file buono (sequenza e data più nuove, 10 app in meno per Linux, così il conteggio cambia) e un
-file con firma rotta. Con `--serve` li serve su 127.0.0.1.
+Crea una coppia di chiavi di prova che esiste solo in questa esecuzione (la privata non viene salvata) e due file v2:
+uno buono e uno con firma rotta. Il buono ha la sequenza e la data di oggi, 10 app in meno per Linux (così il
+conteggio cambia), tutte le schede vere e in più: una cambiata (testo e stelle di Handy), una con un campo di
+identità cambiato (da scartare: LocalSend rinominata), una nuova e una nuova con testo ostile. Con `--serve` li
+serve su 127.0.0.1.
 
     python3 tools/catalogo_prova_locale.py --out DIR                  # scrive DIR/prova.pub.pem, DIR/buono/ e DIR/rotto/
     python3 tools/catalogo_prova_locale.py --out DIR --serve buono    # e serve DIR/buono su http://127.0.0.1:8099/
+    python3 tools/catalogo_prova_locale.py --out DIR --stress         # il file cambia le stelle di tutte le schede
 
 Poi, con l'app costruita con `--features catalog-test-endpoint` (build di debug):
     SHIFT_CATALOG_TEST_BASE=http://127.0.0.1:8099/ SHIFT_CATALOG_TEST_PUBLIC_KEY_FILE=DIR/prova.pub.pem <app>

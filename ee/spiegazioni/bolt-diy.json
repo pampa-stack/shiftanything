@@ -1,0 +1,497 @@
+{
+ "checked": {
+  "commit": "55801025819399b5616056474fb4190df555f128",
+  "content_sha256": "da88e74c0b842c5146de72081427f8fe5570772f637d8d6c2945059076def89e"
+ },
+ "commit": "55801025819399b5616056474fb4190df555f128",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for building websites and web apps by asking for changes in chat, and seeing the result right away in the browser, with a built-in editor and terminal.",
+    "it": "Serve a creare siti e app web chiedendo le modifiche in chat, e a vedere subito il risultato nel browser, con un editor e un terminale integrati."
+   },
+   "cites": [
+    {
+     "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "Build full-stack web applications in the browser"
+    },
+    {
+     "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+     "lines": "113",
+     "path": "README.md",
+     "quote": "Integrated code editor, terminal, visual diff viewer, and real-time live preview"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Provider keys stay in the browser cookies, and the server uses them only for the request you are sending.",
+    "it": "Le chiavi dei fornitori restano nei cookie del browser, e il server le usa solo per la richiesta che stai inviando."
+   },
+   "cites": [
+    {
+     "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+     "lines": "91",
+     "path": "README.md",
+     "quote": "Keys are validated in real time and stored securely in your browser cookies."
+    },
+    {
+     "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+     "lines": "88",
+     "path": "app/routes/api.chat.ts",
+     "quote": "const apiKeys = getApiKeysFromCookie(cookieHeader);"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "To run it on your computer you need Node.js and pnpm; for the model you need a key from a provider or a model installed locally.",
+    "it": "Per farla girare sul tuo computer servono Node.js e pnpm; per il modello serve una chiave di un fornitore oppure un modello installato in locale."
+   },
+   "cites": [
+    {
+     "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+     "lines": "32",
+     "path": "README.md",
+     "quote": "**Node.js** >= 22.12.0"
+    },
+    {
+     "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+     "lines": "33",
+     "path": "README.md",
+     "quote": "**pnpm** >= 9.15.9"
+    },
+    {
+     "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+     "lines": "91",
+     "path": "README.md",
+     "quote": "Enter your API keys or configure local endpoints"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "bolt-diy",
+ "model": "claude-haiku-5-5",
+ "release": "v1.0.3",
+ "repo": "https://github.com/stackblitz-labs/bolt.diy",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b2a4946fc4be50b3e6a9b3eeebf446e67d6fafe9",
+       "lines": "22",
+       "path": "app/routes.ts",
+       "quote": "{ file: 'routes/api.chat.ts', path: '/api/chat' },"
+      },
+      {
+       "blob": "b2a4946fc4be50b3e6a9b3eeebf446e67d6fafe9",
+       "lines": "39",
+       "path": "app/routes.ts",
+       "quote": "{ file: 'routes/api.models.ts', path: '/api/models' },"
+      }
+     ],
+     "text": {
+      "en": "Routes are a list of objects with `file` and `path`, and each API handler has its own file inside the routes folder.",
+      "it": "Le rotte sono una lista di oggetti con `file` e `path`, e ogni gestore API ha un suo file dentro la cartella routes."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8295bcc466b6acceffbf68232f1390ac6d8dcbd2",
+       "lines": "15",
+       "path": "app/lib/stores/theme.ts",
+       "quote": "export const themeStore = atom<Theme>(initStore());"
+      },
+      {
+       "blob": "8295bcc466b6acceffbf68232f1390ac6d8dcbd2",
+       "lines": "23",
+       "path": "app/lib/stores/theme.ts",
+       "quote": "const storedTheme = localStorage.getItem(kTheme);"
+      }
+     ],
+     "text": {
+      "en": "The `themeStore` store is built with `atom` and at startup reads the saved theme from the browser localStorage.",
+      "it": "Lo store `themeStore` è costruito con `atom` e all'avvio legge il tema salvato nel localStorage del browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "387",
+       "path": "app/routes/api.chat.ts",
+       "quote": "timeout: recoveringAgent ? { stepMs: 660_000, totalMs: 900_000 } : { chunkMs: 45_000 },"
+      }
+     ],
+     "text": {
+      "en": "If the model stops sending data, the call is interrupted after the time set in `chunkMs`.",
+      "it": "Se il modello smette di inviare dati, dopo il tempo indicato in `chunkMs` la chiamata viene interrotta."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b2a4946fc4be50b3e6a9b3eeebf446e67d6fafe9",
+       "lines": "13",
+       "path": "app/routes.ts",
+       "quote": "{ file: 'routes/chat-home.tsx', index: true },"
+      },
+      {
+       "blob": "b2a4946fc4be50b3e6a9b3eeebf446e67d6fafe9",
+       "lines": "17",
+       "path": "app/routes.ts",
+       "quote": "{ file: 'routes/git.tsx', path: '/git' },"
+      }
+     ],
+     "text": {
+      "en": "The project is split into pages, such as the chat or the Git page, and server services, each in its own file.",
+      "it": "Il progetto è diviso in pagine, come la chat o la pagina Git, e in servizi del server, ognuno nel suo file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b2a4946fc4be50b3e6a9b3eeebf446e67d6fafe9",
+       "lines": "39",
+       "path": "app/routes.ts",
+       "quote": "{ file: 'routes/api.models.ts', path: '/api/models' },"
+      },
+      {
+       "blob": "b2a4946fc4be50b3e6a9b3eeebf446e67d6fafe9",
+       "lines": "53",
+       "path": "app/routes.ts",
+       "quote": "] satisfies RouteConfig;"
+      }
+     ],
+     "text": {
+      "en": "One single file lists all the addresses of the app and says which file handles each of them, so it is easy to find where a function lives.",
+      "it": "Un solo file elenca tutti gli indirizzi dell'app e dice quale file li gestisce, così è facile trovare dove sta una funzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "988049337f5df0ae36a12430864fd691288d8391",
+       "lines": "15",
+       "path": "package.json",
+       "quote": "\"build\": \"react-router build\","
+      }
+     ],
+     "text": {
+      "en": "The build command that prepares the app for publishing is listed in the package.json file.",
+      "it": "Il comando di build che prepara l'app per la pubblicazione è elencato nel file package.json."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "12",
+       "path": "app/styles/variables.scss",
+       "quote": "--bolt-elements-textPrimary: theme('colors.gray.950');"
+      },
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "120",
+       "path": "app/styles/variables.scss",
+       "quote": "--bolt-elements-textPrimary: theme('colors.white');"
+      }
+     ],
+     "text": {
+      "en": "The tokens `--bolt-elements-textPrimary` and --bolt-elements-bg-depth-1 are defined on :root for the light theme and redefined for the dark one.",
+      "it": "I token `--bolt-elements-textPrimary` e --bolt-elements-bg-depth-1 sono definiti in :root per il tema chiaro e ridefiniti per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8295bcc466b6acceffbf68232f1390ac6d8dcbd2",
+       "lines": "59",
+       "path": "app/lib/stores/theme.ts",
+       "quote": "root?.setAttribute('data-color-theme', newTheme === 'dark' ? 'dark-dracula' : newTheme);"
+      },
+      {
+       "blob": "8295bcc466b6acceffbf68232f1390ac6d8dcbd2",
+       "lines": "58",
+       "path": "app/lib/stores/theme.ts",
+       "quote": "root?.setAttribute('data-theme', getThemeMode(newTheme));"
+      }
+     ],
+     "text": {
+      "en": "The color theme is written to the `data-color-theme` attribute of the html element, set by setTheme together with `data-theme`.",
+      "it": "Il tema colorato è scritto nell'attributo `data-color-theme` dell'elemento html, impostato da setTheme insieme a `data-theme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "593",
+       "path": "app/styles/variables.scss",
+       "quote": "--palette-accent: #bd93f9;"
+      },
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "587",
+       "path": "app/styles/variables.scss",
+       "quote": "--palette-bg-1: #282a36;"
+      }
+     ],
+     "text": {
+      "en": "Each palette defines a few base colors, such as `--palette-accent` and `--palette-bg-1`, and the interface tokens reuse them.",
+      "it": "Ogni palette definisce pochi colori base, come `--palette-accent` e `--palette-bg-1`, e i token dell'interfaccia li riusano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "afa85da7e380331b4687fadc59f45aa458f7315f",
+       "lines": "5",
+       "path": "app/components/ui/Button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "afa85da7e380331b4687fadc59f45aa458f7315f",
+       "lines": "40",
+       "path": "app/components/ui/Button.tsx",
+       "quote": "className={classNames(buttonVariants({ variant, size }), className)}"
+      }
+     ],
+     "text": {
+      "en": "Base components use `cva` for button variants and `classNames` to merge classes.",
+      "it": "I componenti di base usano `cva` per le varianti del pulsante e `classNames` per unire le classi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "1",
+       "path": "app/styles/variables.scss",
+       "quote": "/* Color Tokens Light Theme */"
+      },
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "217",
+       "path": "app/styles/variables.scss",
+       "quote": "/* User-selectable color palettes */"
+      }
+     ],
+     "text": {
+      "en": "You can choose between a light theme and many dark or colored themes, each with its own palette.",
+      "it": "Puoi scegliere tra un tema chiaro e molti temi scuri o colorati, ognuno con la sua palette."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8295bcc466b6acceffbf68232f1390ac6d8dcbd2",
+       "lines": "13",
+       "path": "app/lib/stores/theme.ts",
+       "quote": "export const DEFAULT_THEME = 'light';"
+      },
+      {
+       "blob": "8295bcc466b6acceffbf68232f1390ac6d8dcbd2",
+       "lines": "53",
+       "path": "app/lib/stores/theme.ts",
+       "quote": "localStorage.setItem(kTheme, newTheme);"
+      }
+     ],
+     "text": {
+      "en": "If you choose nothing, the app starts with the light theme, and your choice is remembered in the browser.",
+      "it": "Se non scegli nulla, l'app parte con il tema chiaro, e la scelta viene ricordata nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "12",
+       "path": "app/styles/variables.scss",
+       "quote": "--bolt-elements-textPrimary: theme('colors.gray.950');"
+      },
+      {
+       "blob": "39af78a18befe0781f27af55ff0258a35c26e3db",
+       "lines": "7",
+       "path": "app/styles/variables.scss",
+       "quote": "--bolt-elements-bg-depth-1: theme('colors.white');"
+      }
+     ],
+     "text": {
+      "en": "Text and background colors are variables with clear names, so they change together when you switch theme.",
+      "it": "I colori di testi e sfondi sono variabili con nomi chiari, così cambiano insieme quando cambi tema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "47",
+       "path": "app/routes/api.chat.ts",
+       "quote": "export const action = withSecurity(chatAction, {"
+      }
+     ],
+     "text": {
+      "en": "The chat handler is exported as `action` and wrapped by `withSecurity`, which accepts only the POST method; the inner function is named `chatAction`.",
+      "it": "Il gestore della chat è esportato come `action` ed è avvolto da `withSecurity`, che accetta solo il metodo POST; la funzione interna si chiama `chatAction`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "59",
+       "path": "app/routes/api.chat.ts",
+       "quote": "const rawBody = await readJsonBody(request, { maxBytes: REQUEST_LIMITS.MAX_CHAT_BODY_BYTES });"
+      },
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "64",
+       "path": "app/routes/api.chat.ts",
+       "quote": "body = parseBody(chatRequestSchema, rawBody, 'chat');"
+      }
+     ],
+     "text": {
+      "en": "The request body is read with `readJsonBody` under a byte limit, then validated against the `chatRequestSchema` schema before any model call.",
+      "it": "Il corpo della richiesta viene letto con `readJsonBody` sotto un limite di byte, poi validato con lo schema `chatRequestSchema` prima di ogni chiamata al modello."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "609",
+       "path": "app/routes/api.chat.ts",
+       "quote": "return createUIMessageStreamResponse({"
+      },
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "29",
+       "path": "app/routes/api.chat.ts",
+       "quote": "import { streamText, type StreamingOptions } from '~/lib/.server/llm/stream-text';"
+      }
+     ],
+     "text": {
+      "en": "The response goes back to the browser as an event stream through `createUIMessageStreamResponse`, while the model is called with `streamText`.",
+      "it": "La risposta torna al browser come flusso di eventi tramite `createUIMessageStreamResponse`, mentre il modello viene chiamato con `streamText`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "479",
+       "path": "app/routes/api.chat.ts",
+       "quote": "if (responseSegments >= MAX_RESPONSE_SEGMENTS) {"
+      },
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "480",
+       "path": "app/routes/api.chat.ts",
+       "quote": "throw Error('Cannot continue message: Maximum segments reached');"
+      }
+     ],
+     "text": {
+      "en": "The number of continuation responses is capped by `MAX_RESPONSE_SEGMENTS`: when the cap is reached, the stream throws an error.",
+      "it": "Il numero di risposte in continuazione è limitato da `MAX_RESPONSE_SEGMENTS`: quando il limite è raggiunto, il flusso lancia un errore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Build full-stack web applications in the browser"
+      }
+     ],
+     "text": {
+      "en": "bolt.diy is a workspace that runs in the browser: you describe in words what you want to build, and an artificial intelligence model writes the code for a website or an app.",
+      "it": "bolt.diy è un ambiente di lavoro che gira nel browser: descrivi a parole cosa vuoi costruire e un modello di intelligenza artificiale scrive il codice di un sito o di un'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "the open-source AI developer workspace that lets you select your preferred LLM for every prompt"
+      }
+     ],
+     "text": {
+      "en": "For every message you can choose which model to use, among many different providers.",
+      "it": "Per ogni messaggio puoi scegliere quale modello usare, tra molti fornitori diversi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f59055960b45c27e0503681b5bdb95d13743cd44",
+       "lines": "91",
+       "path": "README.md",
+       "quote": "Keys are validated in real time and stored securely in your browser cookies."
+      },
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "88",
+       "path": "app/routes/api.chat.ts",
+       "quote": "const apiKeys = getApiKeysFromCookie(cookieHeader);"
+      }
+     ],
+     "text": {
+      "en": "The keys you enter stay in the browser cookies, and the server reads them when you send a message.",
+      "it": "Le chiavi che inserisci restano nei cookie del browser, e il server le legge quando invii un messaggio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b970875afc52df919a5ae84d15d6336f17c12f3e",
+       "lines": "226",
+       "path": "app/routes/api.chat.ts",
+       "quote": "filteredFiles = await selectContext({"
+      }
+     ],
+     "text": {
+      "en": "When the optimization option is on, before answering the app chooses which project files to send to the model, so it does not send everything.",
+      "it": "Se l'opzione di ottimizzazione è attiva, prima di rispondere l'app sceglie quali file del progetto mandare al modello, così non invia tutto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.0.3"
+}

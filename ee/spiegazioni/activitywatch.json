@@ -1,0 +1,421 @@
+{
+ "checked": {
+  "commit": "b1dbd358ef6e284baa33aa075a885716538f1e1a",
+  "content_sha256": "2bf4dfddc885abe4d15e354878267c59e8edb06725dc2126d422b257af3284b9"
+ },
+ "commit": "b1dbd358ef6e284baa33aa075a885716538f1e1a",
+ "design_none": {
+  "en": "This copy contains no interface files: the web UI lives in a submodule (aw-server-rust/aw-webui) that is not included here, so colors and components cannot be described.",
+  "it": "In questa copia non ci sono i file dell'interfaccia grafica: la web UI sta dentro una submodule (aw-server-rust/aw-webui) non inclusa qui, quindi non posso descrivere colori o componenti."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It records how you use your computer, so you can see how you spend your time.",
+    "it": "Registra come usi il computer, così puoi vedere come passi il tempo."
+   },
+   "cites": [
+    {
+     "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+     "lines": "4",
+     "path": "README.md",
+     "quote": "Records what you do"
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The data stays in storage on your own computer, and you decide what to record.",
+    "it": "Restano in archiviazione sul tuo computer, e sei tu a decidere cosa registrare."
+   },
+   "cites": [
+    {
+     "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+     "lines": "99",
+     "path": "README.md",
+     "quote": "safe storage of the data on the user's local machine"
+    },
+    {
+     "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+     "lines": "6",
+     "path": "README.md",
+     "quote": "All in a secure way where"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Download the package from the releases page; on Linux the AppImage is self-contained: put it in a folder and start it.",
+    "it": "Scarichi il pacchetto dalla pagina delle release; su Linux l'AppImage è autonomo: basta metterlo in una cartella e avviarlo."
+   },
+   "cites": [
+    {
+     "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+     "lines": "142",
+     "path": "README.md",
+     "quote": "Downloads are available on the"
+    },
+    {
+     "blob": "4d41a36bed07733560cc3f216784b871034dca00",
+     "lines": "6",
+     "path": "scripts/package/README.txt",
+     "quote": "Put it wherever you like"
+    },
+    {
+     "blob": "4d41a36bed07733560cc3f216784b871034dca00",
+     "lines": "3",
+     "path": "scripts/package/README.txt",
+     "quote": "is self-contained: the window and AFK watcher"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "activitywatch",
+ "model": "claude-haiku-5-5",
+ "release": "v0.14.3",
+ "repo": "https://github.com/ActivityWatch/activitywatch",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5c26aecce7172172f98fbd762f44675311f7efe6",
+       "lines": "14",
+       "path": "aw.spec",
+       "quote": "def build_analysis(name, location, binaries=[], datas=[], hiddenimports=[]):"
+      },
+      {
+       "blob": "5c26aecce7172172f98fbd762f44675311f7efe6",
+       "lines": "117",
+       "path": "aw.spec",
+       "quote": "aw_server_a = build_analysis("
+      },
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "261",
+       "path": "Makefile",
+       "quote": "pyinstaller --clean --noconfirm aw.spec"
+      }
+     ],
+     "text": {
+      "en": "The `build_analysis` function in aw.spec prepares an analysis for each program, with its data files and hidden imports, and then PyInstaller builds the package.",
+      "it": "La funzione `build_analysis` in aw.spec prepara un'analisi per ogni programma, con i suoi dati e gli import nascosti, poi PyInstaller crea il pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "35",
+       "path": "Makefile",
+       "quote": "ifeq ($(SKIP_SERVER_RUST),true)"
+      },
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "42",
+       "path": "Makefile",
+       "quote": "ifeq ($(AW_EXTRAS),true)"
+      }
+     ],
+     "text": {
+      "en": "The SUBMODULES list in the Makefile changes through `ifeq` checks on TAURI_BUILD, `SKIP_SERVER_RUST` and `AW_EXTRAS`.",
+      "it": "La lista SUBMODULES del Makefile cambia con `ifeq` sulle variabili TAURI_BUILD, `SKIP_SERVER_RUST` e `AW_EXTRAS`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "011d48c35f30449e010ae378ef914524d0b3193e",
+       "lines": "41",
+       "path": "scripts/check_tauri_server.py",
+       "quote": "def read_locked_server(cargo_lock: Path)"
+      },
+      {
+       "blob": "011d48c35f30449e010ae378ef914524d0b3193e",
+       "lines": "2",
+       "path": "scripts/check_tauri_server.py",
+       "quote": "Verify that Qt and Tauri bundle the same aw-server-rust revision"
+      }
+     ],
+     "text": {
+      "en": "The `read_locked_server` function in scripts/check_tauri_server.py reads the Cargo lock file and extracts the aw-server-rust revision.",
+      "it": "La funzione `read_locked_server` in scripts/check_tauri_server.py legge il file di lock di Cargo e ricava la revisione di aw-server-rust."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "48d11e8caaa41506f0191ec04818f6df876d3f22",
+       "lines": "66",
+       "path": "scripts/screenshots.py",
+       "quote": "FORBIDDEN_PORTS = {5600, 5666}"
+      },
+      {
+       "blob": "48d11e8caaa41506f0191ec04818f6df876d3f22",
+       "lines": "16",
+       "path": "scripts/screenshots.py",
+       "quote": "Your own ActivityWatch (port 5600/5666) is never touched"
+      }
+     ],
+     "text": {
+      "en": "The `FORBIDDEN_PORTS` constant in scripts/screenshots.py lists ports 5600 and 5666, which the script must never use.",
+      "it": "La costante `FORBIDDEN_PORTS` in scripts/screenshots.py elenca le porte 5600 e 5666, che lo script non deve mai usare."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "18d96893b347fbb08a090614e5737c4d0edaf9e8",
+       "lines": "2",
+       "path": ".gitmodules",
+       "quote": "path = aw-core"
+      },
+      {
+       "blob": "18d96893b347fbb08a090614e5737c4d0edaf9e8",
+       "lines": "20",
+       "path": ".gitmodules",
+       "quote": "path = aw-server-rust"
+      }
+     ],
+     "text": {
+      "en": "The main project does not hold the code of each program: those parts sit in separate folders linked as Git submodules.",
+      "it": "Il progetto principale non contiene il codice dei singoli programmi: quelle parti stanno in cartelle separate, collegate come submodule Git."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "83",
+       "path": "Makefile",
+       "quote": "Installs all the Python modules"
+      },
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "84",
+       "path": "Makefile",
+       "quote": "Builds the web UI and bundles it with aw-server"
+      }
+     ],
+     "text": {
+      "en": "One command builds everything: it installs the Python modules and builds the web interface together with the server.",
+      "it": "Per costruire tutto basta un comando che installa i moduli Python e compila l'interfaccia web insieme al server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d41a36bed07733560cc3f216784b871034dca00",
+       "lines": "3",
+       "path": "scripts/package/README.txt",
+       "quote": "is self-contained: the window and AFK watcher"
+      },
+      {
+       "blob": "4d41a36bed07733560cc3f216784b871034dca00",
+       "lines": "4",
+       "path": "scripts/package/README.txt",
+       "quote": "works on Wayland and X11"
+      }
+     ],
+     "text": {
+      "en": "There is also a Linux version in which the main program and the watchers are already packed into a single file.",
+      "it": "Esiste anche una versione per Linux in cui il programma principale e gli osservatori sono già racchiusi in un unico file."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5c26aecce7172172f98fbd762f44675311f7efe6",
+       "lines": "187",
+       "path": "aw.spec",
+       "quote": "merge_args = ["
+      },
+      {
+       "blob": "5c26aecce7172172f98fbd762f44675311f7efe6",
+       "lines": "197",
+       "path": "aw.spec",
+       "quote": "MERGE(*merge_args)"
+      }
+     ],
+     "text": {
+      "en": "The bundle joins several programs into one set through `MERGE` in the aw.spec file: server, interface and watchers.",
+      "it": "Il pacchetto unisce più programmi in un unico insieme tramite `MERGE` nel file aw.spec: server, interfaccia e osservatori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "85",
+       "path": "Makefile",
+       "quote": "build: aw-core/.git"
+      },
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "129",
+       "path": "Makefile",
+       "quote": "Building $$module"
+      },
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "137",
+       "path": "Makefile",
+       "quote": "make --directory=aw-client build"
+      }
+     ],
+     "text": {
+      "en": "The `build` target of the Makefile loops over SUBMODULES and calls `make` in each subfolder, then builds `aw-core` and `aw-client`.",
+      "it": "Il target `build` del Makefile scorre la variabile SUBMODULES e richiama `make` in ogni sottocartella, poi compila `aw-core` e `aw-client`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "218",
+       "path": "Makefile",
+       "quote": "Compares query results of aw-server (Python) and aw-server-rust on identical"
+      },
+      {
+       "blob": "a2fb2d1a476bb1883eebd1cf7a976f4866633ba0",
+       "lines": "221",
+       "path": "Makefile",
+       "quote": "python3 -m pytest scripts/tests/query_parity"
+      }
+     ],
+     "text": {
+      "en": "The parity test compares query answers from `aw-server` in Python with those of `aw-server-rust` on the same events.",
+      "it": "Il test di parità confronta le risposte delle query di `aw-server` in Python con quelle di `aw-server-rust` sugli stessi eventi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c075a561a0f473e61bbd9242d4824cd76a01fce6",
+       "lines": "10",
+       "path": "scripts/package/UPDATER.md",
+       "quote": "The standard build keeps its checked-in updater endpoint"
+      },
+      {
+       "blob": "c075a561a0f473e61bbd9242d4824cd76a01fce6",
+       "lines": "11",
+       "path": "scripts/package/UPDATER.md",
+       "quote": "Research builds use only:"
+      }
+     ],
+     "text": {
+      "en": "Research builds use only a dedicated update endpoint, which differs from the one of the standard build.",
+      "it": "Le build di ricerca usano solo un endpoint di aggiornamento dedicato, diverso da quello della build standard."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+       "lines": "4",
+       "path": "README.md",
+       "quote": "Records what you do"
+      }
+     ],
+     "text": {
+      "en": "ActivityWatch records what you do on your computer so you can see how you spent your time.",
+      "it": "ActivityWatch registra che cosa fai sul computer, così puoi capire come hai speso il tempo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+       "lines": "101",
+       "path": "README.md",
+       "quote": "Currently active application and the title of its window"
+      },
+      {
+       "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+       "lines": "102",
+       "path": "README.md",
+       "quote": "Currently active browser tab and its title and URL"
+      },
+      {
+       "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+       "lines": "103",
+       "path": "README.md",
+       "quote": "Keyboard and mouse activity, to detect if you are AFK"
+      }
+     ],
+     "text": {
+      "en": "It tracks the active program and window, the browser tabs with their addresses, and it notices when you are away from the computer because you are not using the keyboard or mouse.",
+      "it": "Tiene traccia del programma e della finestra attivi, delle schede del browser con il loro indirizzo, e capisce quando sei lontano dal computer perché non usi tastiera o mouse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+       "lines": "99",
+       "path": "README.md",
+       "quote": "safe storage of the data on the user's local machine"
+      },
+      {
+       "blob": "ee65ad678338942a5462078c490ffde1b6f4a837",
+       "lines": "105",
+       "path": "README.md",
+       "quote": "It is up to you as user to collect as much as you want"
+      }
+     ],
+     "text": {
+      "en": "Data is kept on your own computer, and you decide how much to record.",
+      "it": "I dati restano archiviati sul tuo computer, e sei tu a decidere quanto registrare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d41a36bed07733560cc3f216784b871034dca00",
+       "lines": "13",
+       "path": "scripts/package/README.txt",
+       "quote": "The other folders here are optional extra modules"
+      },
+      {
+       "blob": "4d41a36bed07733560cc3f216784b871034dca00",
+       "lines": "18",
+       "path": "scripts/package/README.txt",
+       "quote": "start with aw- and have no extension"
+      }
+     ],
+     "text": {
+      "en": "The program is made of several separate parts, and some are optional: an extra watcher is added by copying its folder.",
+      "it": "Il programma è composto da più parti separate, e alcune sono facoltative: un osservatore in più si aggiunge copiando la sua cartella."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.14.3"
+}

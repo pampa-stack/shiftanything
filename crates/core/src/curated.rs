@@ -3829,6 +3829,27 @@ pub const GEANY: crate::CraftApp = crate::CraftApp {
     mac_team: Some("SJQ2ZZ5SLU"),
 };
 
+pub const FREAC: crate::CraftApp = crate::CraftApp {
+    id: "freac",
+    name: "fre:ac",
+    tagline: "Audio converter and CD ripper",
+    repo: "enzo1982/freac",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 200],
+    ink_light: [30, 80, 150],
+    ink_dark: [150, 190, 240],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Robert Kausch",
+    msi_publisher: None,
+    bundle: Some("org.freac.freac"),
+    site: Some("https://www.freac.org"),
+    mac_bundle_name: Some("freac"),
+    mac_team: Some("EY3MGX8Y96"),
+};
+
 pub const OPENMTP: crate::CraftApp = crate::CraftApp {
     id: "openmtp",
     name: "OpenMTP",
@@ -4208,6 +4229,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     PIKA_COLOR,
     LOGSEQ_DB,
     GEANY,
+    FREAC,
     OPENMTP,
     INVOKE_COMMUNITY,
     MIST,

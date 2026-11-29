@@ -1405,6 +1405,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::PIKA_COLOR,
         crate::curated::LOGSEQ_DB,
         crate::curated::GEANY,
+        crate::curated::FREAC,
         crate::curated::OPENMTP,
         crate::curated::INVOKE_COMMUNITY,
         crate::curated::MIST,
@@ -2415,6 +2416,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
+        ("enzo1982/freac", "v1.1.6") => {
+            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
+        }
+        ("enzo1982/freac", "v1.1.7") => {
+            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
+        }
         ("superhighfives/pika", "2.0.3") => &[("Pika-2.0.3.dmg", 8_613_124, "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f")],
         ("Sigil-Ebook/Sigil", "2.8.1") => {
             &[("Sigil.app-2.8.1-Mac-arm64.txz", 129_467_312, "285addb9abee1d69c913d6a6b504240946b5274fd2193942ed59697536279afe")]
@@ -3239,7 +3246,7 @@ mod tests {
         use crate::{Arch, Os, PackageKind, Platform, curated};
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        for (app, tags, next) in [(curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0")] {
+        for (app, tags, next) in [(curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"), (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8")] {
             let select = |release: &Release, platform: Platform| {
                 crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(_, kind)| kind)
             };

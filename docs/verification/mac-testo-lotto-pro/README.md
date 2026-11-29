@@ -19,6 +19,7 @@ Il ciclo per ogni app: lista delle versioni (le due release ufficiali messe nell
 | App | Passi | Firma | Esito |
 |---|---|---|---|
 | Geany | 2.0.0 → controllo normale → 2.1.0 | Developer ID `SJQ2ZZ5SLU` (Jiri Techet), notarizzata, arm64 | DMG di 28.263.619 e 29.839.998 byte con SHA-256 uguali alle ricevute; finestra «senza_nome - Geany» aperta in 2.1; rimossa. [Log](geany/cycle.log) |
+| fre:ac | 1.1.6 → controllo normale → 1.1.7 | Developer ID `EY3MGX8Y96` (Robert Kausch), notarizzata, universale (arm64 e x86_64) | DMG `macos11` di 30.477.632 e 30.827.211 byte con SHA-256 uguali alle ricevute; finestre «fre:ac - free audio converter v1.1.7» e «Suggerimenti» aperte; rimossa. [Log](freac/cycle.log) |
 
 ## Candidati scartati
 

@@ -10,11 +10,10 @@ esista, non che sia tradotta.
 ## Criteri di finito
 1. Ogni riga `""`, `column`, `@plural`, `@msg` o con contesto di un catalogo completo è diversa
    dall'inglese, oppure è in `KEPT_IN_ENGLISH` con lingua, frase e motivo.
-2. Un test fallisce con l'elenco di tutte le righe uguali fuori dall'elenco, e fallisce anche per
-   una voce dell'elenco che non corrisponde più a una riga uguale (l'elenco resta onesto).
+2. Un test elenca come avviso (lingua e chiave) ogni riga ancora uguale all'inglese; con `SHIFT_REQUIRE_TRANSLATIONS=1` fallisce con l'elenco completo (decisione della regia: la regola 16 di AGENTS.md vale, una traduzione mancante non blocca una PR). Fallisce anche per una voce dell'elenco che non corrisponde più a una riga uguale, ma solo in quella modalità. Il comando da lanciare prima di una release è in `crates/ui-egui/src/i18n/README.md`.
 3. Segnaposto `{x}` e `…` finale restano come nell'inglese (già controllati dal parser/test).
 4. Tono e termini di ogni lingua restano quelli già usati nello stesso file.
-5. Catture lette di Kit e SHIFTER in francese (latina), russo (cirillica) e giapponese (CJK).
+5. Catture lette di Kit e SHIFTER in francese (latina), russo (cirillica) e cinese semplificato (CJK; il giapponese non si disegna su vps-builder, manca il font).
 6. fmt, clippy `-D warnings`, tutti i test di ui-egui e `cargo xtask wasm` verdi.
 
 ## Fuori scope

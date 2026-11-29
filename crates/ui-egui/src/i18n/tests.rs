@@ -2,6 +2,7 @@
 //! lookups.
 
 use std::collections::{BTreeSet, HashSet};
+use std::io::Write;
 
 use super::catalog::{Catalog, unescape};
 use super::lang::{name_sort_key, plural_bosnian, plural_czech, plural_east_slavic, plural_polish};
@@ -311,13 +312,28 @@ fn copies_english(context: &str, source: &str, translation: &str) -> bool {
     }
 }
 
-#[test]
-fn complete_catalogs_translate_every_row_unless_kept_in_english() {
-    let complete: Vec<&LangInfo> = LANGUAGES.iter().filter(|l| l.complete_menus).collect();
-    let mut copied = Vec::new();
-    let mut wrong_script = Vec::new();
+/// What the scan of the complete catalogs found, for the report below.
+#[derive(Default)]
+struct Findings {
+    /// Rows that are still the English text and aren't in `KEPT_IN_ENGLISH`.
+    copied: Vec<String>,
+    /// Rows with words, none of them in the language's own script.
+    wrong_script: Vec<String>,
+    /// `KEPT_IN_ENGLISH` entries that no longer match a row identical to English.
+    stale: Vec<String>,
+}
+
+impl Findings {
+    fn count(&self) -> usize {
+        self.copied.len() + self.wrong_script.len() + self.stale.len()
+    }
+}
+
+/// Scan every complete catalog for rows left in English.
+fn scan(complete: &[&LangInfo]) -> Findings {
+    let mut found = Findings::default();
     let mut seen = HashSet::new();
-    for lang in &complete {
+    for lang in complete {
         for (line, context, source, translation) in rows(lang) {
             if context == "@id" {
                 continue;
@@ -331,29 +347,80 @@ fn complete_catalogs_translate_every_row_unless_kept_in_english() {
                     Some(entry) => {
                         seen.insert((entry, lang.code));
                     }
-                    None => copied.push(format!("{} line {line}: {context:?} {source:?}", lang.code)),
+                    None => found.copied.push(format!("{}: {context:?} {source:?} (line {line})", lang.code)),
                 }
             } else if kept.is_none() && !LATIN_BY_NAME.contains(&source.as_str()) && written_in_another_script(lang.code, &translation) {
-                wrong_script.push(format!("{} line {line}: {translation:?}", lang.code));
+                found.wrong_script.push(format!("{}: {translation:?} is not in the language's own script (line {line})", lang.code));
             }
         }
     }
-    assert!(copied.is_empty(), "{} rows are still the English text; translate them or list them in KEPT_IN_ENGLISH: {copied:#?}", copied.len());
-    assert!(wrong_script.is_empty(), "{} rows aren't written in the language's own script: {wrong_script:#?}", wrong_script.len());
-    // The list stays honest: every entry must still match a row that is identical to English.
-    let mut stale = Vec::new();
-    for (entry, (langs, context, source, why)) in KEPT_IN_ENGLISH.iter().enumerate() {
-        assert!(!why.is_empty(), "{source:?} needs a reason");
-        for lang in &complete {
+    for (entry, (langs, context, source, _)) in KEPT_IN_ENGLISH.iter().enumerate() {
+        for lang in complete {
             if (*langs == "*" || langs.split(',').any(|code| code == lang.code)) && !seen.contains(&(entry, lang.code)) {
-                stale.push(format!("{}: {context:?} {source:?}", lang.code));
+                found.stale.push(format!("{}: KEPT_IN_ENGLISH {context:?} {source:?} matches no row identical to English", lang.code));
             }
         }
+    }
+    found
+}
+
+/// Rows left in English are a warning, not a failure: a feature PR adds English only and the
+/// translations follow (AGENTS.md rule 16). With `strict` they fail, for the check before a release.
+fn gate(found: &Findings, strict: bool) -> Result<(), String> {
+    if found.count() == 0 {
+        return Ok(());
+    }
+    const SHOWN: usize = 60;
+    let all: Vec<&String> = found.copied.iter().chain(&found.wrong_script).chain(&found.stale).collect();
+    let mut message = format!("{} catalog rows are not translated (list them in KEPT_IN_ENGLISH if English is right):\n", all.len());
+    for row in all.iter().take(SHOWN) {
+        message.push_str(&format!("  {row}\n"));
+    }
+    if all.len() > SHOWN {
+        message.push_str(&format!("  ... and {} more; run with SHIFT_REQUIRE_TRANSLATIONS=1 for the whole list\n", all.len() - SHOWN));
+    }
+    if strict {
+        return Err(message);
+    }
+    // Straight to stderr: the test harness would hide a `eprintln!` from a passing test.
+    let _ = writeln!(std::io::stderr().lock(), "warning: {message}");
+    Ok(())
+}
+
+/// Before a release: `SHIFT_REQUIRE_TRANSLATIONS=1 cargo test -p artcraft-launcher-ui-egui --lib
+/// i18n::tests::complete_catalogs_translate_every_row_unless_kept_in_english` (see `README.md`).
+#[test]
+fn complete_catalogs_translate_every_row_unless_kept_in_english() {
+    let complete: Vec<&LangInfo> = LANGUAGES.iter().filter(|l| l.complete_menus).collect();
+    for (langs, _, source, why) in KEPT_IN_ENGLISH {
+        assert!(!why.is_empty(), "{source:?} needs a reason");
         for code in langs.split(',').filter(|code| *code != "*") {
             assert!(complete.iter().any(|l| l.code == code), "KEPT_IN_ENGLISH names {code}, which is not a complete catalog");
         }
     }
-    assert!(stale.is_empty(), "KEPT_IN_ENGLISH entries with no identical row: {stale:#?}");
+    let strict = std::env::var("SHIFT_REQUIRE_TRANSLATIONS").is_ok_and(|v| v == "1");
+    if let Err(message) = gate(&scan(&complete), strict) {
+        panic!("{message}");
+    }
+}
+
+#[test]
+fn rows_left_in_english_warn_by_default_and_fail_when_translations_are_required() {
+    let none = Findings::default();
+    assert!(gate(&none, false).is_ok() && gate(&none, true).is_ok(), "nothing to report passes either way");
+    for found in [
+        Findings { copied: vec!["fr: \"\" \"Search\" (line 1)".into()], ..Findings::default() },
+        Findings { wrong_script: vec!["ru: \"Settings\" (line 2)".into()], ..Findings::default() },
+        Findings { stale: vec!["de: KEPT_IN_ENGLISH \"\" \"Name\"".into()], ..Findings::default() },
+    ] {
+        assert!(gate(&found, false).is_ok(), "a missing translation never blocks a PR");
+        let message = gate(&found, true).expect_err("required translations fail");
+        assert!(message.contains("1 catalog rows"), "{message}");
+    }
+    // The whole list is only cut off in the warning's text, never in what is counted.
+    let many = Findings { copied: (0..100).map(|i| format!("fr: row {i}")).collect(), ..Findings::default() };
+    let message = gate(&many, true).expect_err("required translations fail");
+    assert!(message.starts_with("100 catalog rows") && message.contains("and 40 more"), "{message}");
 }
 
 #[test]

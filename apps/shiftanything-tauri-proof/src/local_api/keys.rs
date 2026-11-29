@@ -146,6 +146,8 @@ impl Keys {
     /// Reads every listed key from the keyring once, when the API is switched on, so that no
     /// request ever waits on the keyring (or on a prompt the system shows for it).
     pub fn load(&self) -> Result<(), String> {
+        // Held while reading: a key created meanwhile is listed and cached after this, not lost.
+        let _guard = self.lock.lock().unwrap_or_else(PoisonError::into_inner);
         let mut loaded = HashMap::new();
         for key in self.list() {
             if let Some(value) = self.store.get(&key.id)?
@@ -262,6 +264,29 @@ pub(crate) mod tests {
         store.0.lock().unwrap().clear();
         restarted.load().unwrap();
         assert!(restarted.authorize(&format!("Bearer {key}")).is_none());
+    }
+
+    #[test]
+    fn a_key_dropped_from_the_listing_is_refused_even_while_cached() {
+        let (_dir, keys, _store) = keys();
+        let (_info, key) = keys.create("agent", BTreeSet::from([Permission::Read])).unwrap();
+        keys.save(&[]).unwrap();
+        assert!(keys.authorize(&format!("Bearer {key}")).is_none());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn revoking_stops_a_key_even_when_the_listing_cannot_be_written() {
+        use std::os::unix::fs::PermissionsExt;
+        let (dir, keys, _store) = keys();
+        let (info, key) = keys.create("agent", BTreeSet::from([Permission::Read])).unwrap();
+        std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o500)).unwrap();
+        let probe = std::fs::File::create(dir.path().join(".probe")).is_ok();
+        assert!(!probe, "mode 0500 did not deny writes; run this test as an unprivileged user");
+        assert!(keys.revoke(&info.id).is_err());
+        std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+        assert!(keys.list().iter().any(|listed| listed.id == info.id), "the failed write left the listing as it was");
+        assert!(keys.authorize(&format!("Bearer {key}")).is_none());
     }
 
     #[test]

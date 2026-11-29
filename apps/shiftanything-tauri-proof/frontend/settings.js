@@ -166,7 +166,7 @@
         <pre class="mcp-config api-key" data-api-key tabindex="0" aria-label="${t('Chiave API', 'API key')}"></pre>
         <button type="button" class="btn" data-api-copy>${t('Copia chiave', 'Copy key')}</button>
       </div>
-      <h4>${t('Chiavi', 'Keys')}</h4><ul class="api-list" data-api-keys></ul>
+      <h4 tabindex="-1" data-api-keys-heading>${t('Chiavi', 'Keys')}</h4><ul class="api-list" data-api-keys></ul>
       <h4>${t('Ultime azioni', 'Recent actions')}</h4><ol class="api-list" data-api-recent></ol>
     </section>`);
   const links = settings.querySelector('.promptica-links');
@@ -234,6 +234,7 @@
       revoke.type = 'button';
       revoke.className = 'btn';
       revoke.dataset.apiRevoke = key.id;
+      revoke.dataset.apiName = key.name;
       revoke.textContent = t('Revoca', 'Revoke');
       revoke.setAttribute('aria-label', `${t('Revoca', 'Revoke')} ${key.name}`);
       const allowed = key.permissions.map(id => permissions.find(([value]) => value === id)?.[1] || id).join(', ');
@@ -264,7 +265,15 @@
     if (button.hasAttribute('data-api-toggle')) await apiCall('local_api_set_enabled', {enabled: !apiEnabled});
     if (button.dataset.apiRevoke) {
       created.hidden = true;
-      await apiCall('local_api_revoke_key', {id: button.dataset.apiRevoke});
+      const name = button.dataset.apiName;
+      try {
+        renderApi(await invoke('local_api_revoke_key', {id: button.dataset.apiRevoke}));
+        apiStatus.textContent = `${t('Chiave revocata', 'Key revoked')}: ${name}`;
+      } catch (error) {
+        apiStatus.textContent = String(error);
+      }
+      // The button is gone with the list it was in: keep keyboard focus in the section.
+      api.querySelector('[data-api-keys-heading]').focus();
     }
     if (button.hasAttribute('data-api-create')) {
       const name = api.querySelector('[data-api-name]').value;

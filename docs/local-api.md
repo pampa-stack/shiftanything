@@ -9,7 +9,7 @@ Sh*ftAnything can be driven by any local agent or script through an HTTP API on 
 3. Press **Create key** and copy the key. It is shown once; afterwards it lives only in the system keyring (macOS Keychain, Windows Credential Manager, the Secret Service on Linux), under the service `ShiftAnything local API`.
 4. **Revoke** removes a key at once. Requests with it are refused from the next one.
 
-Send keys only while Sh*ftAnything is running with the API on: whatever listens on the port receives the key.
+Send keys only while Sh*ftAnything is running and Settings shows **On at http://127.0.0.1:47615**: whatever listens on the port receives the key. If Settings says the port is busy, another program holds it; do not send the key until it is gone.
 
 ## Use it
 

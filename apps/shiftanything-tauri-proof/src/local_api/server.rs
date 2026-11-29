@@ -18,6 +18,9 @@ use std::time::Duration;
 const MAX_BODY: usize = 8192;
 const STALE_AFTER: u64 = 10;
 const MAX_CONNECTIONS: usize = 32;
+// A peer that trickles bytes must not hold one of the connection slots for long.
+const BODY_TIMEOUT: Duration = Duration::from_secs(10);
+const CONNECTION_TIMEOUT: Duration = Duration::from_secs(60);
 
 /// Everything a request may touch: keys, the action log and the launcher bridge folder.
 pub struct Context {
@@ -87,11 +90,11 @@ async fn serve(listener: std::net::TcpListener, port: u16, context: Arc<Context>
         tokio::spawn(async move {
             let _slot = slot;
             let service = hyper::service::service_fn(move |request| handle(request, port, context.clone()));
-            let _ = hyper::server::conn::http1::Builder::new()
+            let connection = hyper::server::conn::http1::Builder::new()
                 .timer(hyper_util::rt::TokioTimer::new())
                 .header_read_timeout(Duration::from_secs(10))
-                .serve_connection(hyper_util::rt::TokioIo::new(stream), service)
-                .await;
+                .serve_connection(hyper_util::rt::TokioIo::new(stream), service);
+            let _ = tokio::time::timeout(CONNECTION_TIMEOUT, connection).await;
         });
     }
 }
@@ -102,16 +105,26 @@ async fn handle(
     context: Arc<Context>,
 ) -> Result<hyper::Response<Full<Bytes>>, std::convert::Infallible> {
     let (parts, body) = request.into_parts();
-    let reply = match Limited::new(body, MAX_BODY).collect().await {
-        Ok(body) => {
-            let body = body.to_bytes();
-            let context = context.clone();
-            let parts = parts.clone();
-            tokio::task::spawn_blocking(move || respond(&context, port, &parts.method, &parts.uri, &parts.headers, &body))
-                .await
-                .unwrap_or_else(|_| Reply::error(StatusCode::INTERNAL_SERVER_ERROR, "internal_error"))
+    // Headers decide first: without a valid key nothing waits for, or reads, the body.
+    let reply = match gate(&context, port, &parts.uri, &parts.headers) {
+        Err(reply) => reply,
+        Ok(granted) => {
+            let id = granted.id.clone();
+            let mut reply = match tokio::time::timeout(BODY_TIMEOUT, Limited::new(body, MAX_BODY).collect()).await {
+                Err(_) => Reply::error(StatusCode::REQUEST_TIMEOUT, "body_timeout"),
+                Ok(Err(_)) => Reply::error(StatusCode::PAYLOAD_TOO_LARGE, "body_too_large"),
+                Ok(Ok(body)) => {
+                    let body = body.to_bytes();
+                    let context = context.clone();
+                    let parts = parts.clone();
+                    tokio::task::spawn_blocking(move || route(&context, &granted, &parts.method, &parts.uri, &parts.headers, &body))
+                        .await
+                        .unwrap_or_else(|_| Reply::error(StatusCode::INTERNAL_SERVER_ERROR, "internal_error"))
+                }
+            };
+            reply.key = Some(id);
+            reply
         }
-        Err(_) => Reply::error(StatusCode::PAYLOAD_TOO_LARGE, "body_too_large"),
     };
     context.audit.record(&Entry {
         at: artcraft_launcher_native::now(),
@@ -153,28 +166,27 @@ impl Reply {
     }
 }
 
-/// The whole decision for one request, without the network: easy to test, easy to audit.
-pub(crate) fn respond(context: &Context, port: u16, method: &Method, uri: &hyper::Uri, headers: &HeaderMap, body: &[u8]) -> Reply {
+/// Host, browser origin and key, from the headers alone.
+fn gate(context: &Context, port: u16, uri: &hyper::Uri, headers: &HeaderMap) -> Result<Granted, Reply> {
     // 1. DNS rebinding: a page on another name that resolves here still sends its own Host.
     let allowed = [format!("127.0.0.1:{port}"), format!("localhost:{port}")];
     let hosts: Vec<_> = headers.get_all(HOST).iter().collect();
     let host_ok = hosts.len() == 1 && hosts[0].to_str().is_ok_and(|host| allowed.iter().any(|allowed| allowed.eq_ignore_ascii_case(host)));
     let authority_ok = uri.authority().is_none_or(|authority| allowed.iter().any(|allowed| allowed.eq_ignore_ascii_case(authority.as_str())));
     if !host_ok || !authority_ok {
-        return Reply::error(StatusCode::MISDIRECTED_REQUEST, "host_not_allowed");
+        return Err(Reply::error(StatusCode::MISDIRECTED_REQUEST, "host_not_allowed"));
     }
     // 2. Browsers announce web pages; agents and scripts do not. No CORS headers are ever sent.
     let fetch_site = headers.get("sec-fetch-site");
     if headers.contains_key(ORIGIN) || fetch_site.is_some_and(|site| site != "none") {
-        return Reply::error(StatusCode::FORBIDDEN, "browser_origin_refused");
+        return Err(Reply::error(StatusCode::FORBIDDEN, "browser_origin_refused"));
     }
     // 3. Key.
-    let Some(granted) = headers.get(AUTHORIZATION).and_then(|value| value.to_str().ok()).and_then(|value| context.keys.authorize(value)) else {
-        return Reply::error(StatusCode::UNAUTHORIZED, "invalid_key");
-    };
-    let mut reply = route(context, &granted, method, uri, headers, body);
-    reply.key = Some(granted.id);
-    reply
+    headers
+        .get(AUTHORIZATION)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| context.keys.authorize(value))
+        .ok_or_else(|| Reply::error(StatusCode::UNAUTHORIZED, "invalid_key"))
 }
 
 fn route(context: &Context, granted: &Granted, method: &Method, uri: &hyper::Uri, headers: &HeaderMap, body: &[u8]) -> Reply {
@@ -430,6 +442,20 @@ mod tests {
         }
         assert_eq!(fixture.get("/v1/catalog", Some(&fixture.read), &[("Sec-Fetch-Site", "none")]).0, 200);
         assert_eq!(fixture.send("OPTIONS", "/v1/requests", &fixture.host(), None, &[("Origin", "https://evil.example")], "").0, 403);
+        assert_eq!(fixture.send("OPTIONS", "/v1/requests", &fixture.host(), Some(&fixture.read), &[], "").0, 405);
+    }
+
+    #[test]
+    fn without_a_key_the_body_is_never_awaited() {
+        let fixture = Fixture::new();
+        // Announce a body and never send it: the refusal must not wait for it.
+        let request = format!("POST /v1/requests HTTP/1.1\r\nHost: {}\r\nContent-Length: 8000\r\n\r\n", fixture.host());
+        let mut stream = std::net::TcpStream::connect(fixture.server.address()).unwrap();
+        stream.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+        stream.write_all(request.as_bytes()).unwrap();
+        let mut response = [0u8; 12];
+        stream.read_exact(&mut response).unwrap();
+        assert_eq!(&response, b"HTTP/1.1 401");
     }
 
     #[test]

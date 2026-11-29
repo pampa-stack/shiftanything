@@ -832,19 +832,7 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     if release::qualified_linux_appimage_recipe(&[app.id]).is_some() && asset.name.ends_with(".AppImage") {
         return release::qualified_linux_appimage_asset(app, release, asset).then_some(()).ok_or_else(mismatch);
     }
-    if let Some(recipe) = release::qualified_mac_dmg_recipe(&[app.id])
-        && (![
-            "craft-anything",
-            artcraft_launcher_core::curated::LOSSLESSCUT.id,
-            artcraft_launcher_core::curated::ONLYOFFICE.id,
-            artcraft_launcher_core::curated::GHOST_DOWNLOADER.id,
-            artcraft_launcher_core::curated::ZETTLR.id,
-            artcraft_launcher_core::curated::MUSESCORE.id,
-            artcraft_launcher_core::curated::ORCA_SLICER.id,
-        ]
-        .contains(&app.id)
-            || asset.name.ends_with(".dmg"))
-    {
+    if let Some(recipe) = mac_dmg_gate(app, asset) {
         return (app.repo == recipe.repo && release::qualified_mac_dmg_asset(recipe, release, asset)).then_some(()).ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::NAPS2.id {
@@ -944,6 +932,12 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         }
     }
     Ok(())
+}
+
+/// The reviewed macOS DMG recipe that binds `asset`. It judges only DMGs: the same app's Linux and
+/// Windows packages are bound by their own platform checks, and a DMG gate would refuse them all.
+fn mac_dmg_gate(app: &CraftApp, asset: &Asset) -> Option<&'static CraftApp> {
+    asset.name.ends_with(".dmg").then(|| release::qualified_mac_dmg_recipe(&[app.id])).flatten()
 }
 
 /// What a new install would write over: something already at its destination that the launcher
@@ -4121,6 +4115,20 @@ mod tests {
                 let no_checksum = Asset { sha256: None, ..mac.clone() };
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }
+        }
+    }
+
+    #[test]
+    fn the_mac_dmg_gate_judges_only_dmgs_across_the_catalog() {
+        let apps = artcraft_launcher_core::hosted_catalog::apps();
+        let gated = apps.iter().filter(|app| release::qualified_mac_dmg_recipe(&[app.id]).is_some()).count();
+        assert!(gated > 1);
+        for app in apps {
+            let package = |name: &str| Asset { name: format!("{}-1.2.3{name}", app.id), ..Asset::default() };
+            for other in ["-x86_64.AppImage", "-x64.msi", "-portable.zip", "_amd64.deb", "-mac.zip", ".pkg", ".tar.xz"] {
+                assert!(mac_dmg_gate(app, &package(other)).is_none(), "{} {other}", app.id);
+            }
+            assert_eq!(mac_dmg_gate(app, &package(".dmg")).is_some(), release::qualified_mac_dmg_recipe(&[app.id]).is_some(), "{}", app.id);
         }
     }
 

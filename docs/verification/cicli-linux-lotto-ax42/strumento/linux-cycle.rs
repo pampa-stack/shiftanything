@@ -6,8 +6,8 @@
 //! Copy of `origin/f/cicli-linux-lotto-29nov:…/strumento/lotto-appimage.rs` with: the package kind
 //! chosen per app (`.deb` or AppImage), the system backend, and the three digest sources compared
 //! (the launcher's, `sha256sum` of a separate download, GitHub's own `digest`). Release JSON of the
-//! two versions sits next to the profile as `<id>-old.json`, `<id>-new.json`, with `old.sha256`,
-//! `new.sha256` (`<id>-` prefixed too). Build it as `crates/native/src/bin/linux-cycle.rs`.
+//! two versions sits next to the profile as `<id>-old.json`, `<id>-new.json`, with `<id>-old.sha256`,
+//! `<id>-new.sha256`. Build it as `crates/native/src/bin/linux-cycle.rs`.
 use std::path::Path;
 use std::time::{Duration, Instant};
 
@@ -31,7 +31,7 @@ fn release(app: &CraftApp, root: &Path, which: &str) -> Result<(Release, String,
         return Err(format!("{} is a pre-release", release.tag));
     }
     let sha = asset.sha256.clone().ok_or("the launcher has no digest for this file")?;
-    let measured = std::fs::read_to_string(root.join(format!("{which}.sha256"))).map_err(|err| err.to_string())?;
+    let measured = std::fs::read_to_string(root.join(format!("{}-{which}.sha256", app.id))).map_err(|err| err.to_string())?;
     let measured = measured.split_whitespace().next().unwrap_or_default().to_ascii_lowercase();
     if measured != sha {
         return Err(format!("launcher digest {sha} differs from sha256sum of the downloaded file {measured}"));

@@ -70,6 +70,8 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
         "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
+        "deepchat" => ("Network;Chat;", Some("deepchat")),
+        // LOT-DESKTOP-END
         _ => ("Graphics;", None),
     }
 }

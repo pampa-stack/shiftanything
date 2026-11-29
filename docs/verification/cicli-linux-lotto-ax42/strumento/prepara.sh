@@ -13,8 +13,8 @@ gh api "repos/$repo/releases/tags/$new" > "$id-new.json"
 for which in old new; do
     tag=${!which}; name=${which}name; name=${!name}
     curl -sSL --fail -o "$name" "https://github.com/$repo/releases/download/$tag/$name"
-    sha256sum "$name" > "$which.sha256"
+    sha256sum "$name" > "$id-$which.sha256"
     printf '%s %s %s bytes sha256 %s\n' "$which" "$tag" "$name" "$(stat -c %s "$name")"
-    cut -c1-64 "$which.sha256"
+    cut -c1-64 "$id-$which.sha256"
 done
-cp "$id-old.json" "$id-new.json" old.sha256 new.sha256 "$SHIFT_LOT_PROOF/"
+cp "$id-old.json" "$id-new.json" "$id-old.sha256" "$id-new.sha256" "$SHIFT_LOT_PROOF/"

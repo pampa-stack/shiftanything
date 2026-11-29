@@ -4579,7 +4579,9 @@ mod recipe_tests {
             assert!(!super::verified_linux_appimage(&app, arm));
             assert!(!super::verified_linux_appimage(&CraftApp { repo: "unrelated/repository", ..app }, linux));
         }
-        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 59);
+        // The 59 before the AX42 lot, plus the AppImage recipes of `linux_lot`.
+        let lot = crate::linux_lot::RECIPES.iter().filter(|recipe| recipe.kind == crate::PackageKind::AppImage).count();
+        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 59 + lot);
     }
 
     #[test]

@@ -22,7 +22,16 @@ data() { (cd "$HOME" && sha256sum synthetic.txt .config/shift-synthetic/settings
 data > "$out/user-data-before.txt"
 probe=$here/linux-cycle
 run() { timeout 1500 "$probe" "$id" "$1"; }
-show() { OUT=$out PROBE=$probe timeout 1500 dbus-run-session -- bash "$here/mostra.sh" "$id" "$1" "$settle" "$pattern"; }
+# An opening has the loopback only: some apps update themselves in place (DeepChat replaced its own AppImage with
+# the newer one when it had the network), which would change the version under the test. The launcher's own
+# steps (install, update, remove) keep the network.
+show() {
+    local status=0
+    sudo iptables -I OUTPUT 1 -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT
+    OUT=$out PROBE=$probe timeout 1500 dbus-run-session -- bash "$here/mostra.sh" "$id" "$1" "$settle" "$pattern" || status=$?
+    sudo iptables -D OUTPUT -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT
+    return "$status"
+}
 run install
 if [[ $pkg != - ]]; then
     dpkg -L "$pkg" | sort > "$out/package-files.txt"

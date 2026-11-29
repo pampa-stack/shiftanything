@@ -705,7 +705,7 @@ class Checker:
             return Run("ok", seconds, log=shown)
         fixed = NO_COMPARE.findall(clean_text(text)) if step.key in NO_COMPARE_STEPS else []
         if fixed:  # il passo dice da solo cosa è rotto e che non si confronta col ramo base
-            return Run("fail", seconds, reason="; ".join(item.strip() for item in fixed)[:100], log=shown)
+            return Run("fail", seconds, reason=", ".join(item.strip() for item in fixed)[:100], log=shown)
         return Run("fail", seconds, keys=extract_keys(step.kind, text), log=shown)
 
     def purge_sources(self) -> None:

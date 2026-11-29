@@ -578,10 +578,11 @@ class CycleTests(unittest.TestCase):
     def test_a_red_edition_on_the_merge_blocks_the_pull_request_even_if_the_branch_alone_is_green(self):
         self.advance_base()
         out = "catalogo_remoto.py check: edizione diversa dai dati\nSENZA-CONFRONTO: catalogo_remoto.py check\n"
-        self.scenario({"head:edizione": {"exit": 1, "out": out}, "base:edizione": {"exit": 1, "out": out}})
+        self.scenario({"head:edizione": {"exit": 1, "out": out + "SENZA-CONFRONTO: cargo test shift_catalog\n"}, "base:edizione": {"exit": 1, "out": out}})
         self.run_cycle()
         self.assertEqual(self.final("vps/edizione")["state"], "failure")
         self.assertIn("catalogo_remoto.py check", self.final("vps/edizione")["description"])
+        self.assertNotIn("?", self.final("vps/edizione")["description"], "più motivi si separano con una virgola: il punto e virgola diventa un punto interrogativo")
         self.assertEqual(self.final(checks.SUMMARY)["state"], "failure")
         self.assertIn("falliti: edizione", self.final(checks.SUMMARY)["description"])
         self.assertEqual([entry for entry in self.runs() if entry["key"] == "base:edizione"], [], "non si confronta col ramo base: un ramo base rosso non si unisce")

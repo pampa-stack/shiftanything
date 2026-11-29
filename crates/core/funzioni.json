@@ -1,0 +1,6781 @@
+{
+  "shifter": {
+    "schema_version": 1,
+    "checked_on": "2026-11-28",
+    "suggested_software": [
+      "Adobe After Effects",
+      "Adobe Audition",
+      "Adobe InDesign",
+      "Adobe Media Encoder",
+      "Affinity Publisher",
+      "ArcGIS Pro",
+      "Asana",
+      "AutoCAD",
+      "Autodesk Inventor",
+      "Backblaze Computer Backup",
+      "Capture One",
+      "Cinema 4D",
+      "Claude Code",
+      "ClickUp",
+      "Confluence",
+      "Cursor",
+      "DEVONthink",
+      "Evernote",
+      "Figma",
+      "Fireflies.ai",
+      "FL Studio",
+      "FreshBooks",
+      "Goodnotes",
+      "Google Antigravity",
+      "HubSpot CRM",
+      "Jira",
+      "Microsoft 365",
+      "Microsoft Excel",
+      "Microsoft OneNote",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Microsoft Project",
+      "Microsoft Teams",
+      "Microsoft Visio",
+      "Microsoft Word",
+      "Notion",
+      "Obsidian",
+      "Otter.ai",
+      "QuickBooks",
+      "Revit",
+      "Salesforce",
+      "Shopify",
+      "Sketch",
+      "SketchUp",
+      "Slack",
+      "SolidWorks",
+      "Todoist",
+      "Trello",
+      "Zoom"
+    ],
+    "profiles": [
+      {
+        "id": "photoshop",
+        "name": "Adobe Photoshop",
+        "aliases": [
+          "Photoshop",
+          "PS"
+        ],
+        "features": [
+          {
+            "id": "layers",
+            "name": {
+              "it": "Livelli e maschere",
+              "en": "Layers and masks"
+            },
+            "source": "https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/add-layer-masks.html"
+          },
+          {
+            "id": "reversible",
+            "name": {
+              "it": "Regolazioni non distruttive",
+              "en": "Non-destructive adjustments"
+            },
+            "source": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/color-adjustment-fill-layers/work-with-adjustment-and-fill-layers.html"
+          },
+          {
+            "id": "psd",
+            "name": {
+              "it": "Aprire e salvare PSD con livelli",
+              "en": "Open and save layered PSD"
+            },
+            "source": "https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/photoshop-file-formats-overview.html"
+          },
+          {
+            "id": "genfill",
+            "name": {
+              "it": "Riempimento generativo integrato",
+              "en": "Built-in Generative Fill"
+            },
+            "source": "https://helpx.adobe.com/photoshop/desktop/create-open-import-images/create-images/edit-images-with-generative-fill.html"
+          }
+        ]
+      },
+      {
+        "id": "premiere",
+        "name": "Adobe Premiere Pro",
+        "aliases": [
+          "Premiere",
+          "Premiere Pro",
+          "Adobe Premiere"
+        ],
+        "features": [
+          {
+            "id": "timeline",
+            "name": {
+              "it": "Timeline multitraccia",
+              "en": "Multitrack timeline"
+            },
+            "source": "https://helpx.adobe.com/content/dam/help/en/pdf/premiere_pro_reference.pdf"
+          },
+          {
+            "id": "proxy",
+            "name": {
+              "it": "Creare e usare proxy",
+              "en": "Create and use proxies"
+            },
+            "source": "https://helpx.adobe.com/premiere/desktop/organize-media/ingest-proxy-workflow/create-proxies.html"
+          },
+          {
+            "id": "captions",
+            "name": {
+              "it": "Importare ed esportare sottotitoli SRT",
+              "en": "Import and export SRT captions"
+            },
+            "source": "https://helpx.adobe.com/content/dam/help/en/pdf/premiere_pro_reference.pdf"
+          },
+          {
+            "id": "avc",
+            "name": {
+              "it": "Esportare MP4 H.264",
+              "en": "Export H.264 MP4"
+            },
+            "source": "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/overview-of-export-settings.html"
+          }
+        ]
+      },
+      {
+        "id": "audition",
+        "name": "Adobe Audition",
+        "aliases": [
+          "Audition",
+          "Adobe Audition CC"
+        ],
+        "features": [
+          {
+            "id": "audio_multitrack",
+            "name": {
+              "it": "Montare audio su più tracce",
+              "en": "Edit audio on multiple tracks"
+            },
+            "source": "https://helpx.adobe.com/audition/desktop/workspace-and-setup/viewing-zooming-navigating-audio.html"
+          },
+          {
+            "id": "audio_spectrogram",
+            "name": {
+              "it": "Visualizzare lo spettrogramma",
+              "en": "View a spectrogram"
+            },
+            "source": "https://helpx.adobe.com/audition/desktop/editing-audio-files/displaying-audio-waveform-editor.html"
+          },
+          {
+            "id": "audio_noise_profile",
+            "name": {
+              "it": "Ridurre il rumore da un campione",
+              "en": "Reduce noise using a noise profile"
+            },
+            "source": "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html"
+          },
+          {
+            "id": "audio_batch_effects",
+            "name": {
+              "it": "Applicare la stessa catena di effetti a più file",
+              "en": "Apply the same effects chain to multiple files"
+            },
+            "source": "https://helpx.adobe.com/audition/desktop/introduction/fixed-issues.html"
+          },
+          {
+            "id": "audio_mixdown",
+            "name": {
+              "it": "Esportare il mix in un file audio",
+              "en": "Export a mix to an audio file"
+            },
+            "source": "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html"
+          }
+        ]
+      },
+      {
+        "id": "loom",
+        "name": "Loom",
+        "aliases": [
+          "Atlassian Loom",
+          "Loom Business"
+        ],
+        "features": [
+          {
+            "id": "screen_voice",
+            "name": {
+              "it": "Registrare schermo e voce",
+              "en": "Record screen and microphone"
+            },
+            "source": "https://www.loom.com/community/how-to-record-your-first-video"
+          },
+          {
+            "id": "webcam_overlay",
+            "name": {
+              "it": "Mostrare anche la webcam",
+              "en": "Show the webcam alongside the screen"
+            },
+            "source": "https://www.loom.com/community/how-to-record-your-first-video"
+          },
+          {
+            "id": "trim_recording",
+            "name": {
+              "it": "Tagliare parti del video",
+              "en": "Trim parts of the recording"
+            },
+            "source": "https://support.atlassian.com/loom/docs/edit-your-loom-video/"
+          },
+          {
+            "id": "auto_captions",
+            "name": {
+              "it": "Generare sottotitoli automatici",
+              "en": "Generate automatic captions"
+            },
+            "source": "https://support.atlassian.com/loom/docs/loom-video-transcription-and-closed-captions/"
+          },
+          {
+            "id": "video_mp4",
+            "name": {
+              "it": "Salvare un file MP4",
+              "en": "Save an MP4 file"
+            },
+            "source": "https://support.atlassian.com/loom/docs/download-your-loom-video/"
+          },
+          {
+            "id": "share_browser_link",
+            "name": {
+              "it": "Condividere un link di riproduzione",
+              "en": "Share a browser playback link"
+            },
+            "source": "https://support.atlassian.com/loom/docs/share-your-recording/"
+          }
+        ]
+      },
+      {
+        "id": "granola",
+        "name": "Granola",
+        "aliases": [
+          "Granola AI"
+        ],
+        "features": [
+          {
+            "id": "transcript",
+            "name": {
+              "it": "Trascrivere una riunione",
+              "en": "Transcribe a meeting"
+            },
+            "source": "https://docs.granola.ai/help-center/getting-started/granola-101"
+          },
+          {
+            "id": "summary",
+            "name": {
+              "it": "Generare un riepilogo",
+              "en": "Generate a summary"
+            },
+            "source": "https://docs.granola.ai/help-center/getting-started/granola-101"
+          },
+          {
+            "id": "templates",
+            "name": {
+              "it": "Personalizzare i modelli di riepilogo",
+              "en": "Customize summary templates"
+            },
+            "source": "https://docs.granola.ai/help-center/getting-started/granola-101"
+          },
+          {
+            "id": "ask_notes",
+            "name": {
+              "it": "Fare domande su più riunioni",
+              "en": "Ask questions across meetings"
+            },
+            "source": "https://docs.granola.ai/help-center/getting-started/granola-101"
+          }
+        ]
+      },
+      {
+        "id": "linear",
+        "name": "Linear",
+        "aliases": [
+          "Linear.app"
+        ],
+        "features": [
+          {
+            "id": "issues",
+            "name": {
+              "it": "Gestire e assegnare attività",
+              "en": "Manage and assign issues"
+            },
+            "source": "https://linear.app/docs/creating-issues"
+          },
+          {
+            "id": "cycles",
+            "name": {
+              "it": "Pianificare sprint o cicli",
+              "en": "Plan sprints or cycles"
+            },
+            "source": "https://linear.app/docs/use-cycles"
+          },
+          {
+            "id": "board",
+            "name": {
+              "it": "Lavorare su una bacheca Kanban",
+              "en": "Work from a Kanban board"
+            },
+            "source": "https://linear.app/docs/creating-issues"
+          },
+          {
+            "id": "github_sync",
+            "name": {
+              "it": "Collegare issue e pull request GitHub",
+              "en": "Link GitHub issues and pull requests"
+            },
+            "source": "https://linear.app/docs/github"
+          }
+        ]
+      },
+      {
+        "id": "illustrator",
+        "name": "Adobe Illustrator",
+        "aliases": [
+          "Illustrator"
+        ],
+        "features": [
+          {
+            "id": "bezier",
+            "name": {
+              "it": "Disegnare tracciati Bézier",
+              "en": "Draw Bézier paths"
+            },
+            "source": "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html"
+          },
+          {
+            "id": "svg",
+            "name": {
+              "it": "Aprire ed esportare SVG",
+              "en": "Open and export SVG"
+            },
+            "source": "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-file-format-options-in-illustrator.html"
+          },
+          {
+            "id": "vector_pdf",
+            "name": {
+              "it": "Esportare in PDF vettoriale",
+              "en": "Export vector PDF"
+            },
+            "source": "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-file-format-options-in-illustrator.html"
+          },
+          {
+            "id": "illustrator_file",
+            "name": {
+              "it": "Aprire e salvare file .ai",
+              "en": "Open and save .ai files"
+            },
+            "source": "https://helpx.adobe.com/illustrator/using/saving-artwork.html"
+          }
+        ]
+      },
+      {
+        "id": "lightroom",
+        "name": "Adobe Lightroom Classic",
+        "aliases": [
+          "Adobe Lightroom",
+          "Lightroom",
+          "Lightroom Classic"
+        ],
+        "features": [
+          {
+            "id": "raw_edit",
+            "name": {
+              "it": "Sviluppare foto RAW senza alterare gli originali",
+              "en": "Develop RAW photos without changing originals"
+            },
+            "source": "https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/faq.html"
+          },
+          {
+            "id": "batch_photo",
+            "name": {
+              "it": "Esportare più foto in gruppo",
+              "en": "Batch-export photos"
+            },
+            "source": "https://helpx.adobe.com/lightroom-classic/help/exporting-photos-basic-workflow.html"
+          },
+          {
+            "id": "photo_masks",
+            "name": {
+              "it": "Applicare regolazioni locali con maschere",
+              "en": "Make local adjustments using masks"
+            },
+            "source": "https://helpx.adobe.com/lightroom-classic/help/masking.html"
+          },
+          {
+            "id": "color_labels",
+            "name": {
+              "it": "Organizzare foto con etichette colore",
+              "en": "Organize photos with color labels"
+            },
+            "source": "https://helpx.adobe.com/uk/lightroom-classic/desktop/kb/lightroom-feature-comparison.html"
+          },
+          {
+            "id": "lens_profiles",
+            "name": {
+              "it": "Correggere distorsione e vignettatura con profili obiettivo",
+              "en": "Correct distortion and vignetting with lens profiles"
+            },
+            "source": "https://helpx.adobe.com/uk/lightroom-classic/desktop/kb/lightroom-feature-comparison.html"
+          },
+          {
+            "id": "tethered_capture",
+            "name": {
+              "it": "Importare direttamente durante lo scatto collegato",
+              "en": "Import directly during tethered shooting"
+            },
+            "source": "https://helpx.adobe.com/lightroom-classic/desktop/import-photos/import-photos-tethered-camera.html"
+          },
+          {
+            "id": "icc_soft_proof",
+            "name": {
+              "it": "Simulare la stampa con un profilo ICC",
+              "en": "Soft-proof print output using an ICC profile"
+            },
+            "source": "https://helpx.adobe.com/lightroom-classic/desktop/technical-support/technical-issues/miscellaneous-issues/color-faq.html"
+          },
+          {
+            "id": "face_groups",
+            "name": {
+              "it": "Raggruppare le foto riconoscendo i volti",
+              "en": "Group photos using face recognition"
+            },
+            "source": "https://helpx.adobe.com/lightroom-classic/help/face-recognition.html"
+          }
+        ]
+      },
+      {
+        "id": "acrobat",
+        "name": "Adobe Acrobat Pro",
+        "aliases": [
+          "Adobe Acrobat",
+          "Acrobat",
+          "Acrobat Pro"
+        ],
+        "features": [
+          {
+            "id": "merge_pdf",
+            "name": {
+              "it": "Unire più PDF",
+              "en": "Merge PDFs"
+            },
+            "source": "https://helpx.adobe.com/acrobat/desktop/edit-documents/combine-files/combine-files.html"
+          },
+          {
+            "id": "split_pdf",
+            "name": {
+              "it": "Dividere un PDF in più file",
+              "en": "Split a PDF into files"
+            },
+            "source": "https://helpx.adobe.com/ca/acrobat/desktop/edit-documents/organize-pages/split-pdfs.html"
+          },
+          {
+            "id": "ocr_pdf",
+            "name": {
+              "it": "Rendere ricercabile una scansione con OCR",
+              "en": "Make a scanned document searchable with OCR"
+            },
+            "source": "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/edit-scans.html"
+          },
+          {
+            "id": "pdf_existing_text",
+            "name": {
+              "it": "Modificare testo esistente nel PDF",
+              "en": "Edit existing PDF text"
+            },
+            "source": "https://helpx.adobe.com/acrobat/desktop/edit-documents/edit-text-in-pdfs/modify-text.html"
+          },
+          {
+            "id": "annotate",
+            "name": {
+              "it": "Annotare e commentare i PDF",
+              "en": "Annotate and comment on PDFs"
+            },
+            "source": "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/add-comments.html"
+          }
+        ]
+      },
+      {
+        "id": "arq",
+        "name": "Arq Backup",
+        "aliases": [
+          "Arq",
+          "Arq 7",
+          "Arq Premium"
+        ],
+        "features": [
+          {
+            "id": "backup_local",
+            "name": {
+              "it": "Backup su disco locale",
+              "en": "Back up to a local drive"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/storageLocations.html"
+          },
+          {
+            "id": "backup_encrypt",
+            "name": {
+              "it": "Cifrare il backup prima dell’invio",
+              "en": "Encrypt backups before upload"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/createBackupPlan.html"
+          },
+          {
+            "id": "backup_restore_file",
+            "name": {
+              "it": "Ripristinare un singolo file",
+              "en": "Restore a single file"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/restore.html"
+          },
+          {
+            "id": "backup_schedule_ui",
+            "name": {
+              "it": "Programmare i backup dall’interfaccia",
+              "en": "Schedule backups in the app"
+            },
+            "source": "https://www.arqbackup.com/wasabi-backup.html"
+          },
+          {
+            "id": "backup_retention",
+            "name": {
+              "it": "Impostare la conservazione delle versioni",
+              "en": "Set version retention rules"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/createBackupPlan.html"
+          },
+          {
+            "id": "backup_s3",
+            "name": {
+              "it": "Salvare su storage compatibile con S3",
+              "en": "Back up to S3-compatible storage"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/storageLocations.html"
+          },
+          {
+            "id": "backup_sftp",
+            "name": {
+              "it": "Salvare su un server SFTP",
+              "en": "Back up to an SFTP server"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/storageLocations.html"
+          },
+          {
+            "id": "backup_s3_lock",
+            "name": {
+              "it": "Proteggere gli oggetti S3 dalla rimozione",
+              "en": "Protect S3 objects from deletion"
+            },
+            "source": "https://www.arqbackup.com/documentation/arq7/English.lproj/objectLock.html"
+          }
+        ]
+      },
+      {
+        "id": "figma",
+        "name": "Figma",
+        "aliases": [
+          "Figma Design"
+        ],
+        "features": [
+          {
+            "id": "canvas",
+            "name": {
+              "it": "Canvas, livelli e forme",
+              "en": "Canvas, layers and shapes"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma-Design"
+          },
+          {
+            "id": "auto_layout",
+            "name": {
+              "it": "Layout automatico",
+              "en": "Automatic layout"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/5731482952599-Toggle-on-auto-layout-in-designs"
+          },
+          {
+            "id": "components",
+            "name": {
+              "it": "Componenti, istanze e varianti",
+              "en": "Components, instances and variants"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/39636737843735-Components-collection-Variants-and-component-set-fundamentals"
+          },
+          {
+            "id": "tokens",
+            "name": {
+              "it": "Variabili e temi",
+              "en": "Variables and themes"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma"
+          },
+          {
+            "id": "prototypes",
+            "name": {
+              "it": "Prototipi interattivi",
+              "en": "Interactive prototypes"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma"
+          },
+          {
+            "id": "collaboration",
+            "name": {
+              "it": "Collaborazione in team",
+              "en": "Team collaboration"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/1500007609322-Guide-to-sharing-and-permissions"
+          },
+          {
+            "id": "handoff",
+            "name": {
+              "it": "Specifiche e codice per lo sviluppo",
+              "en": "Developer specifications and code"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma"
+          },
+          {
+            "id": "migration",
+            "name": {
+              "it": "Migrazione dei file Figma",
+              "en": "Migration of existing Figma files"
+            },
+            "source": "https://help.figma.com/hc/en-us/articles/8403626871063-Save-a-local-copy-of-files"
+          }
+        ]
+      },
+      {
+        "id": "wispr-flow",
+        "name": "Wispr Flow",
+        "aliases": [
+          "WisprFlow",
+          "Wispr",
+          "Dettatura",
+          "Voice dictation"
+        ],
+        "features": [
+          {
+            "id": "insert_at_cursor",
+            "name": {
+              "it": "Dettare nel campo di testo attivo",
+              "en": "Dictate into the active text field"
+            },
+            "source": "https://docs.wisprflow.ai/articles/6409258247-starting-your-first-dictation"
+          },
+          {
+            "id": "languages",
+            "name": {
+              "it": "Dettare in più lingue",
+              "en": "Dictate in multiple languages"
+            },
+            "source": "https://docs.wisprflow.ai/articles/3191899797-use-flow-with-multiple-languages"
+          },
+          {
+            "id": "dictionary",
+            "name": {
+              "it": "Aggiungere parole al dizionario personale",
+              "en": "Add words to a personal dictionary"
+            },
+            "source": "https://docs.wisprflow.ai/articles/9639977157-view-shared-dictionary-words-and-snippets-in-the-admin-portal"
+          },
+          {
+            "id": "history",
+            "name": {
+              "it": "Consultare lo storico delle dettature",
+              "en": "Review dictation history"
+            },
+            "source": "https://docs.wisprflow.ai/articles/5096240724-navigating-the-wispr-flow-app-desktop-ios-and-android"
+          }
+        ]
+      },
+      {
+        "id": "little-snitch",
+        "name": "Little Snitch",
+        "aliases": [
+          "Little Snitch 7",
+          "Little Snitch for Mac",
+          "Little Snitch macOS"
+        ],
+        "features": [
+          {
+            "id": "outbound_alert",
+            "name": {
+              "it": "Avvisi sulle connessioni in uscita",
+              "en": "Outbound connection prompts"
+            },
+            "source": "https://help.obdev.at/littlesnitch7/alert-overview"
+          },
+          {
+            "id": "per_app_rules",
+            "name": {
+              "it": "Regole per applicazione",
+              "en": "Per-application rules"
+            },
+            "source": "https://help.obdev.at/littlesnitch7/concepts-rules"
+          },
+          {
+            "id": "connection_monitor",
+            "name": {
+              "it": "Monitor delle connessioni per app",
+              "en": "Per-app connection monitor"
+            },
+            "source": "https://help.obdev.at/littlesnitch7/monitor-connection-list"
+          },
+          {
+            "id": "remote_blocklists",
+            "name": {
+              "it": "Liste di blocco da URL con aggiornamenti",
+              "en": "Remote blocklists with updates"
+            },
+            "source": "https://help.obdev.at/littlesnitch7/rules-blocklists"
+          }
+        ]
+      },
+      {
+        "id": "1password",
+        "name": "1Password",
+        "aliases": [
+          "1 Password",
+          "OnePassword",
+          "One Password"
+        ],
+        "features": [
+          {
+            "id": "vault",
+            "name": {
+              "it": "Archivio cifrato delle credenziali",
+              "en": "Encrypted credential vault"
+            },
+            "source": "https://1password.com/features"
+          },
+          {
+            "id": "autofill",
+            "name": {
+              "it": "Compilazione automatica nel browser",
+              "en": "Browser autofill"
+            },
+            "source": "https://support.1password.com/save-fill-passwords/"
+          },
+          {
+            "id": "passkeys",
+            "name": {
+              "it": "Salvare e usare passkey nel browser",
+              "en": "Save and use passkeys in the browser"
+            },
+            "source": "https://support.1password.com/save-use-passkeys/"
+          },
+          {
+            "id": "shared-vault",
+            "name": {
+              "it": "Archivi condivisi per famiglie o team",
+              "en": "Shared vaults for families or teams"
+            },
+            "source": "https://support.1password.com/create-share-vaults/"
+          }
+        ]
+      },
+      {
+        "id": "bartender",
+        "name": "Bartender",
+        "aliases": [
+          "Bartender 7",
+          "Bartender for Mac"
+        ],
+        "features": [
+          {
+            "id": "hide",
+            "name": {
+              "it": "Nascondere e mostrare icone",
+              "en": "Hide and reveal icons"
+            },
+            "source": "https://www.macbartender.com/Bartender7/release_notes/"
+          },
+          {
+            "id": "search",
+            "name": {
+              "it": "Cercare nella barra dei menu",
+              "en": "Search menu bar items"
+            },
+            "source": "https://www.macbartender.com/Bartender7/release_notes/"
+          },
+          {
+            "id": "shortcuts",
+            "name": {
+              "it": "Scorciatoie per mostrare le icone",
+              "en": "Keyboard shortcuts to reveal icons"
+            },
+            "source": "https://www.macbartender.com/Bartender7/release_notes/"
+          },
+          {
+            "id": "profiles",
+            "name": {
+              "it": "Profili attivati da eventi",
+              "en": "Event-triggered layout profiles"
+            },
+            "source": "https://www.macbartender.com/Bartender7/release_notes/"
+          }
+        ]
+      },
+      {
+        "id": "cleanshot",
+        "name": "CleanShot X",
+        "aliases": [
+          "CleanShot",
+          "CleanShotX"
+        ],
+        "features": [
+          {
+            "id": "crop",
+            "name": {
+              "it": "Cattura di un’area dello schermo",
+              "en": "Capture a screen region"
+            },
+            "source": "https://cleanshot.com/features"
+          },
+          {
+            "id": "annotate",
+            "name": {
+              "it": "Aggiunta di frecce, testo e sfocature",
+              "en": "Add arrows, text and blur"
+            },
+            "source": "https://cleanshot.com/features"
+          },
+          {
+            "id": "scroll",
+            "name": {
+              "it": "Cattura con scorrimento",
+              "en": "Scrolling capture"
+            },
+            "source": "https://cleanshot.com/features"
+          },
+          {
+            "id": "ocr",
+            "name": {
+              "it": "Copia del testo da una cattura",
+              "en": "Copy text from a capture"
+            },
+            "source": "https://cleanshot.com/features"
+          },
+          {
+            "id": "record",
+            "name": {
+              "it": "Registrazione MP4 o GIF",
+              "en": "Record to MP4 or GIF"
+            },
+            "source": "https://cleanshot.com/features"
+          }
+        ]
+      },
+      {
+        "id": "moom",
+        "name": "Moom",
+        "aliases": [
+          "Moom 4"
+        ],
+        "features": [
+          {
+            "id": "tile",
+            "name": {
+              "it": "Ridimensionare le finestre con scorciatoie",
+              "en": "Resize windows with shortcuts"
+            },
+            "source": "https://manytricks.com/moom/help/index.html"
+          },
+          {
+            "id": "edges",
+            "name": {
+              "it": "Agganciare ai bordi e agli angoli",
+              "en": "Snap to edges and corners"
+            },
+            "source": "https://manytricks.com/moom/help/index.html"
+          },
+          {
+            "id": "layouts",
+            "name": {
+              "it": "Salvare e riaprire layout di più app",
+              "en": "Save and recall multi-app layouts"
+            },
+            "source": "https://manytricks.com/moom/help/index.html"
+          }
+        ]
+      },
+      {
+        "id": "parallels",
+        "name": "Parallels Desktop",
+        "aliases": [
+          "Parallels",
+          "Parallels Desktop for Mac"
+        ],
+        "features": [
+          {
+            "id": "windows",
+            "name": {
+              "it": "Eseguire Windows 11 su Apple Silicon",
+              "en": "Run Windows 11 on Apple Silicon"
+            },
+            "source": "https://www.parallels.com/products/desktop/"
+          },
+          {
+            "id": "linux",
+            "name": {
+              "it": "Eseguire Linux su Apple Silicon",
+              "en": "Run Linux on Apple Silicon"
+            },
+            "source": "https://www.parallels.com/products/desktop/"
+          },
+          {
+            "id": "folders",
+            "name": {
+              "it": "Cartelle condivise tra macOS e Windows",
+              "en": "Share folders between macOS and Windows"
+            },
+            "source": "https://www.parallels.com/products/desktop/"
+          },
+          {
+            "id": "coherence",
+            "name": {
+              "it": "Finestre Windows integrate nella scrivania Mac",
+              "en": "Windows apps on the Mac desktop in Coherence mode"
+            },
+            "source": "https://www.parallels.com/products/desktop/"
+          },
+          {
+            "id": "vm",
+            "name": {
+              "it": "Creare e avviare macchine virtuali",
+              "en": "Create and run virtual machines"
+            },
+            "source": "https://www.parallels.com/products/desktop/"
+          }
+        ]
+      },
+      {
+        "id": "paste",
+        "name": "Paste",
+        "aliases": [
+          "Paste.app",
+          "Paste for Mac",
+          "Paste Clipboard Manager"
+        ],
+        "features": [
+          {
+            "id": "history",
+            "name": {
+              "it": "Cronologia degli appunti",
+              "en": "Clipboard history"
+            },
+            "source": "https://pasteapp.io/"
+          },
+          {
+            "id": "search",
+            "name": {
+              "it": "Ricerca nella cronologia",
+              "en": "Search clipboard history"
+            },
+            "source": "https://pasteapp.io/"
+          },
+          {
+            "id": "pin",
+            "name": {
+              "it": "Contenuti fissati e raccolte",
+              "en": "Pinned items and collections"
+            },
+            "source": "https://pasteapp.io/"
+          },
+          {
+            "id": "sync",
+            "name": {
+              "it": "Sincronizzazione Mac, iPhone e iPad",
+              "en": "Sync across Mac, iPhone and iPad"
+            },
+            "source": "https://pasteapp.io/"
+          }
+        ]
+      },
+      {
+        "id": "power-bi",
+        "name": "Power BI",
+        "aliases": [
+          "Microsoft Power BI",
+          "Power BI Desktop",
+          "PowerBI"
+        ],
+        "features": [
+          {
+            "id": "sql",
+            "name": {
+              "it": "Collegamento a un database SQL",
+              "en": "Connect to a SQL database"
+            },
+            "source": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+          },
+          {
+            "id": "visualizations",
+            "name": {
+              "it": "Grafici e indicatori",
+              "en": "Charts and indicators"
+            },
+            "source": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+          },
+          {
+            "id": "dashboard",
+            "name": {
+              "it": "Dashboard condivisibili",
+              "en": "Shareable dashboards"
+            },
+            "source": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+          },
+          {
+            "id": "filters",
+            "name": {
+              "it": "Filtri interattivi sui grafici",
+              "en": "Interactive chart filters"
+            },
+            "source": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+          },
+          {
+            "id": "dax",
+            "name": {
+              "it": "Misure DAX",
+              "en": "DAX measures"
+            },
+            "source": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+          }
+        ]
+      },
+      {
+        "id": "site24x7",
+        "name": "Site24x7",
+        "aliases": [
+          "Site 24x7",
+          "Site24x7 Website Monitoring"
+        ],
+        "features": [
+          {
+            "id": "uptime",
+            "name": {
+              "it": "Controlli di disponibilità HTTP",
+              "en": "HTTP availability checks"
+            },
+            "source": "https://www.site24x7.com/website-monitoring.html"
+          },
+          {
+            "id": "metrics",
+            "name": {
+              "it": "Metriche e storico dei server",
+              "en": "Server metrics and history"
+            },
+            "source": "https://www.site24x7.com/server-monitoring.html"
+          },
+          {
+            "id": "cron",
+            "name": {
+              "it": "Avvisi per job pianificati assenti",
+              "en": "Missed scheduled job alerts"
+            },
+            "source": "https://www.site24x7.com/cron-monitoring.html"
+          },
+          {
+            "id": "transactions",
+            "name": {
+              "it": "Test sintetici di transazioni web multistep",
+              "en": "Multi-step synthetic web transaction monitoring"
+            },
+            "source": "https://www.site24x7.com/website-monitoring.html"
+          }
+        ]
+      },
+      {
+        "id": "microsoft-word",
+        "name": "Microsoft Word",
+        "aliases": [
+          "Word",
+          "MS Word",
+          "Word 365"
+        ],
+        "features": [
+          {
+            "id": "docx",
+            "name": {
+              "it": "Aprire e modificare documenti DOCX",
+              "en": "Open and edit DOCX documents"
+            },
+            "source": "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop"
+          },
+          {
+            "id": "track-changes",
+            "name": {
+              "it": "Revisioni con accetta e rifiuta",
+              "en": "Track changes with accept and reject"
+            },
+            "source": "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop"
+          },
+          {
+            "id": "pdf-export",
+            "name": {
+              "it": "Esportare un documento in PDF",
+              "en": "Export a document to PDF"
+            },
+            "source": "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop"
+          },
+          {
+            "id": "table-of-contents",
+            "name": {
+              "it": "Creare un sommario dai titoli",
+              "en": "Build a table of contents from headings"
+            },
+            "source": "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop"
+          }
+        ]
+      },
+      {
+        "id": "microsoft-excel",
+        "name": "Microsoft Excel",
+        "aliases": [
+          "Excel",
+          "Excel 365",
+          "Microsoft 365 Excel",
+          "MS Excel",
+          "Microsoft Excel con Power Query"
+        ],
+        "features": [
+          {
+            "id": "xlsx",
+            "name": {
+              "it": "Aprire, modificare e salvare XLSX",
+              "en": "Open, edit and save XLSX"
+            },
+            "source": "https://support.microsoft.com/en-us/excel/change-the-default-file-format-for-saving-workbooks"
+          },
+          {
+            "id": "csv",
+            "name": {
+              "it": "Importare ed esportare CSV",
+              "en": "Import and export CSV"
+            },
+            "source": "https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files"
+          },
+          {
+            "id": "pivot",
+            "name": {
+              "it": "Creare tabelle pivot da un intervallo",
+              "en": "Create pivot tables from a cell range"
+            },
+            "source": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+          },
+          {
+            "id": "charts",
+            "name": {
+              "it": "Creare grafici a colonne, linee e torta",
+              "en": "Create column, line and pie charts"
+            },
+            "source": "https://support.microsoft.com/en-us/excel/get-started/create-a-chart-from-start-to-finish"
+          },
+          {
+            "id": "vba",
+            "name": {
+              "it": "Eseguire macro VBA esistenti",
+              "en": "Run existing VBA macros"
+            },
+            "source": "https://support.microsoft.com/en-us/excel/edit-a-macro"
+          },
+          {
+            "id": "power-query",
+            "name": {
+              "it": "Pulire e trasformare tabelle di dati (Power Query)",
+              "en": "Clean and transform data tables (Power Query)"
+            },
+            "source": "https://support.microsoft.com/en-us/office/about-power-query-in-excel-7104fbee-9e62-4cb9-a02e-5bfb1a6c536a"
+          }
+        ]
+      },
+      {
+        "id": "zoom",
+        "name": "Zoom",
+        "aliases": [
+          "Zoom Meetings",
+          "Zoom Workplace"
+        ],
+        "features": [
+          {
+            "id": "group-video",
+            "name": {
+              "it": "Videochiamate di gruppo",
+              "en": "Group video calls"
+            },
+            "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065566"
+          },
+          {
+            "id": "screenshare",
+            "name": {
+              "it": "Condividere lo schermo",
+              "en": "Share your screen"
+            },
+            "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060596"
+          },
+          {
+            "id": "meeting-chat",
+            "name": {
+              "it": "Chat durante la riunione",
+              "en": "In-meeting chat"
+            },
+            "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061300"
+          },
+          {
+            "id": "breakout",
+            "name": {
+              "it": "Dividere la riunione in sottogruppi",
+              "en": "Split a call into breakout rooms"
+            },
+            "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061583"
+          }
+        ]
+      },
+      {
+        "id": "notion",
+        "name": "Notion",
+        "aliases": [
+          "Notion Workspace",
+          "Notion.so"
+        ],
+        "features": [
+          {
+            "id": "rich-text",
+            "name": {
+              "it": "Pagine con testo formattato, titoli e liste",
+              "en": "Pages with formatted text, headings and lists"
+            },
+            "source": "https://www.notion.com/help/writing-and-editing-basics"
+          },
+          {
+            "id": "structured-table",
+            "name": {
+              "it": "Database con campi e righe",
+              "en": "Databases with fields and rows"
+            },
+            "source": "https://www.notion.com/help/create-a-database"
+          },
+          {
+            "id": "board",
+            "name": {
+              "it": "Vista Kanban per stato",
+              "en": "Kanban view by status"
+            },
+            "source": "https://www.notion.com/help/boards"
+          },
+          {
+            "id": "calendar",
+            "name": {
+              "it": "Vista calendario dei dati",
+              "en": "Calendar view of records"
+            },
+            "source": "https://www.notion.com/help/calendars"
+          },
+          {
+            "id": "backlinks",
+            "name": {
+              "it": "Collegamenti tra pagine e backlink",
+              "en": "Links between pages and backlinks"
+            },
+            "source": "https://www.notion.com/help/create-links-and-backlinks"
+          }
+        ]
+      },
+      {
+        "id": "teamviewer",
+        "name": "TeamViewer",
+        "aliases": [
+          "TeamViewer Remote",
+          "TeamViewer Classic"
+        ],
+        "features": [
+          {
+            "id": "remote-desktop",
+            "name": {
+              "it": "Vedere e controllare un desktop remoto",
+              "en": "View and control a remote desktop"
+            },
+            "source": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/remote-session-toolbar/"
+          },
+          {
+            "id": "file-transfer",
+            "name": {
+              "it": "Trasferire file tra i due computer",
+              "en": "Transfer files between computers"
+            },
+            "source": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/remote-session-toolbar/"
+          },
+          {
+            "id": "text-clipboard",
+            "name": {
+              "it": "Copiare e incollare testo tra i computer",
+              "en": "Copy and paste text between computers"
+            },
+            "source": "https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/remote-control/control-clipboard-sync-during-remote-support-sessions/"
+          },
+          {
+            "id": "browser-client",
+            "name": {
+              "it": "Controllare un computer dal browser",
+              "en": "Control a computer from your browser"
+            },
+            "source": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/get-started/get-started-with-teamviewer-remote/"
+          }
+        ]
+      },
+      {
+        "id": "abbyy-finereader-pdf",
+        "name": "ABBYY FineReader PDF",
+        "aliases": [],
+        "features": [
+          {
+            "id": "ocr",
+            "name": {
+              "it": "Estrarre testo dalle immagini",
+              "en": "Extract text from images"
+            },
+            "source": "https://pdf.abbyy.com/finereader-pdf/"
+          }
+        ]
+      },
+      {
+        "id": "ableton-live",
+        "name": "Ableton Live",
+        "aliases": [],
+        "features": [
+          {
+            "id": "midi",
+            "name": {
+              "it": "Comporre con MIDI",
+              "en": "Compose with MIDI"
+            },
+            "source": "https://www.ableton.com/en/live/"
+          }
+        ]
+      },
+      {
+        "id": "adobe-after-effects",
+        "name": "Adobe After Effects",
+        "aliases": [],
+        "features": [
+          {
+            "id": "motion",
+            "name": {
+              "it": "Motion graphics",
+              "en": "Motion graphics"
+            },
+            "source": "https://www.adobe.com/products/aftereffects.html"
+          },
+          {
+            "id": "composite",
+            "name": {
+              "it": "Compositing",
+              "en": "Compositing"
+            },
+            "source": "https://www.adobe.com/products/aftereffects.html"
+          }
+        ]
+      },
+      {
+        "id": "adobe-analytics",
+        "name": "Adobe Analytics",
+        "aliases": [],
+        "features": [
+          {
+            "id": "analytics",
+            "name": {
+              "it": "Misurare il traffico del sito",
+              "en": "Measure website traffic"
+            },
+            "source": "https://business.adobe.com/products/adobe-analytics.html"
+          }
+        ]
+      },
+      {
+        "id": "adobe-indesign",
+        "name": "Adobe InDesign",
+        "aliases": [],
+        "features": [
+          {
+            "id": "layout",
+            "name": {
+              "it": "Impaginazione",
+              "en": "Page layout"
+            },
+            "source": "https://www.adobe.com/products/indesign.html"
+          }
+        ]
+      },
+      {
+        "id": "adobe-media-encoder",
+        "name": "Adobe Media Encoder",
+        "aliases": [],
+        "features": [
+          {
+            "id": "convert",
+            "name": {
+              "it": "Convertire più video in coda",
+              "en": "Convert multiple videos in a queue"
+            },
+            "source": "https://www.adobe.com/products/media-encoder.html"
+          }
+        ]
+      },
+      {
+        "id": "airdroid-personal",
+        "name": "AirDroid Personal",
+        "aliases": [],
+        "features": [
+          {
+            "id": "transfer",
+            "name": {
+              "it": "Trasferire file nella rete locale",
+              "en": "Transfer files over a local network"
+            },
+            "source": "https://www.airdroid.com/personal/"
+          }
+        ]
+      },
+      {
+        "id": "altium-designer",
+        "name": "Altium Designer",
+        "aliases": [],
+        "features": [
+          {
+            "id": "board",
+            "name": {
+              "it": "Progettare una scheda elettronica",
+              "en": "Design a circuit board"
+            },
+            "source": "https://www.altium.com/altium-designer"
+          }
+        ]
+      },
+      {
+        "id": "anydesk",
+        "name": "AnyDesk",
+        "aliases": [],
+        "features": [
+          {
+            "id": "remote",
+            "name": {
+              "it": "Fornire assistenza da remoto",
+              "en": "Provide remote assistance"
+            },
+            "source": "https://anydesk.com/en"
+          }
+        ]
+      },
+      {
+        "id": "apple-compressor",
+        "name": "Apple Compressor",
+        "aliases": [],
+        "features": [
+          {
+            "id": "encoding",
+            "name": {
+              "it": "Esportazione e compressione",
+              "en": "Export and compression"
+            },
+            "source": "https://www.apple.com/final-cut-pro/compressor/"
+          }
+        ]
+      },
+      {
+        "id": "arcgis-pro",
+        "name": "ArcGIS Pro",
+        "aliases": [],
+        "features": [
+          {
+            "id": "maps",
+            "name": {
+              "it": "Analizzare dati geografici e fare mappe",
+              "en": "Analyze geographic data and make maps"
+            },
+            "source": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
+          }
+        ]
+      },
+      {
+        "id": "archicad",
+        "name": "Archicad",
+        "aliases": [],
+        "features": [
+          {
+            "id": "bim",
+            "name": {
+              "it": "Modello BIM",
+              "en": "BIM model"
+            },
+            "source": "https://graphisoft.com/solutions/archicad"
+          }
+        ]
+      },
+      {
+        "id": "asana",
+        "name": "Asana",
+        "aliases": [],
+        "features": [
+          {
+            "id": "board",
+            "name": {
+              "it": "Tenere una bacheca operativa",
+              "en": "Run a work board"
+            },
+            "source": "https://asana.com/product"
+          }
+        ]
+      },
+      {
+        "id": "aseprite",
+        "name": "Aseprite",
+        "aliases": [],
+        "features": [
+          {
+            "id": "pixel",
+            "name": {
+              "it": "Disegnare sprite e animarli",
+              "en": "Draw and animate sprites"
+            },
+            "source": "https://www.aseprite.org/"
+          }
+        ]
+      },
+      {
+        "id": "audirvana-origin",
+        "name": "Audirvāna Origin",
+        "aliases": [],
+        "features": [
+          {
+            "id": "music",
+            "name": {
+              "it": "Ascoltare la propria raccolta musicale",
+              "en": "Play your music collection"
+            },
+            "source": "https://audirvana.com/"
+          }
+        ]
+      },
+      {
+        "id": "autocad",
+        "name": "AutoCAD",
+        "aliases": [],
+        "features": [
+          {
+            "id": "draft",
+            "name": {
+              "it": "Disegno 2D",
+              "en": "2D drafting"
+            },
+            "source": "https://www.autodesk.com/products/autocad/overview"
+          }
+        ]
+      },
+      {
+        "id": "autodesk-fusion",
+        "name": "Autodesk Fusion",
+        "aliases": [],
+        "features": [
+          {
+            "id": "parametric",
+            "name": {
+              "it": "Modellazione parametrica",
+              "en": "Parametric modeling"
+            },
+            "source": "https://www.autodesk.com/products/fusion-360/overview"
+          },
+          {
+            "id": "mechanism-motion",
+            "name": {
+              "it": "Verificare il movimento di un meccanismo",
+              "en": "Check how a mechanism moves"
+            },
+            "source": "https://www.autodesk.com/products/fusion-360/overview"
+          },
+          {
+            "id": "mesh",
+            "name": {
+              "it": "Controllare le mesh",
+              "en": "Inspect meshes"
+            },
+            "source": "https://www.autodesk.com/products/fusion-360/overview"
+          }
+        ]
+      },
+      {
+        "id": "autodesk-maya",
+        "name": "Autodesk Maya",
+        "aliases": [],
+        "features": [
+          {
+            "id": "model",
+            "name": {
+              "it": "Modellare e animare in 3D",
+              "en": "Model and animate in 3D"
+            },
+            "source": "https://www.autodesk.com/products/maya/overview"
+          }
+        ]
+      },
+      {
+        "id": "autodesk-recap-pro",
+        "name": "Autodesk ReCap Pro",
+        "aliases": [],
+        "features": [
+          {
+            "id": "mesh",
+            "name": {
+              "it": "Pulizia di rilievi 3D",
+              "en": "Clean 3D survey meshes"
+            },
+            "source": "https://www.autodesk.com/products/recap/overview"
+          }
+        ]
+      },
+      {
+        "id": "backblaze-computer-backup",
+        "name": "Backblaze Computer Backup",
+        "aliases": [],
+        "features": [
+          {
+            "id": "backup",
+            "name": {
+              "it": "Fare il backup di file e cartelle",
+              "en": "Back up files and folders"
+            },
+            "source": "https://www.backblaze.com/cloud-backup/personal"
+          }
+        ]
+      },
+      {
+        "id": "bettertouchtool",
+        "name": "BetterTouchTool",
+        "aliases": [],
+        "features": [
+          {
+            "id": "input",
+            "name": {
+              "it": "Rimappare tastiera e mouse",
+              "en": "Remap keyboard and mouse"
+            },
+            "source": "https://folivora.ai/"
+          }
+        ]
+      },
+      {
+        "id": "bluebeam-revu",
+        "name": "Bluebeam Revu",
+        "aliases": [],
+        "features": [
+          {
+            "id": "markups",
+            "name": {
+              "it": "Annotare piante e tavole",
+              "en": "Review and mark up drawings"
+            },
+            "source": "https://www.bluebeam.com/"
+          }
+        ]
+      },
+      {
+        "id": "bookfusion-advanced",
+        "name": "BookFusion Advanced",
+        "aliases": [],
+        "features": [
+          {
+            "id": "ebooks",
+            "name": {
+              "it": "Organizzare gli ebook",
+              "en": "Organize ebooks"
+            },
+            "source": "https://www.bookfusion.com/"
+          }
+        ]
+      },
+      {
+        "id": "buffer",
+        "name": "Buffer",
+        "aliases": [],
+        "features": [
+          {
+            "id": "calendar",
+            "name": {
+              "it": "Pianificare i post social",
+              "en": "Schedule social posts"
+            },
+            "source": "https://buffer.com/"
+          }
+        ]
+      },
+      {
+        "id": "camtasia",
+        "name": "Camtasia",
+        "aliases": [],
+        "features": [
+          {
+            "id": "captions",
+            "name": {
+              "it": "Correggere e sincronizzare i sottotitoli",
+              "en": "Correct and sync captions"
+            },
+            "source": "https://www.techsmith.com/camtasia/"
+          }
+        ]
+      },
+      {
+        "id": "chief-architect",
+        "name": "Chief Architect",
+        "aliases": [],
+        "features": [
+          {
+            "id": "bim",
+            "name": {
+              "it": "Modello BIM",
+              "en": "BIM model"
+            },
+            "source": "https://www.chiefarchitect.com/"
+          }
+        ]
+      },
+      {
+        "id": "cloudflare-application-services",
+        "name": "Cloudflare Application Services",
+        "aliases": [],
+        "features": [
+          {
+            "id": "https",
+            "name": {
+              "it": "Configurare domini e HTTPS",
+              "en": "Set up domains and HTTPS"
+            },
+            "source": "https://www.cloudflare.com/application-services/"
+          }
+        ]
+      },
+      {
+        "id": "cronitor",
+        "name": "Cronitor",
+        "aliases": [],
+        "features": [
+          {
+            "id": "scheduled-jobs",
+            "name": {
+              "it": "Controllare i job pianificati",
+              "en": "Monitor scheduled jobs"
+            },
+            "source": "https://cronitor.io/cron-job-monitoring"
+          }
+        ]
+      },
+      {
+        "id": "daisydisk",
+        "name": "DaisyDisk",
+        "aliases": [],
+        "features": [
+          {
+            "id": "storage",
+            "name": {
+              "it": "Capire dove finisce lo spazio",
+              "en": "Find what uses disk space"
+            },
+            "source": "https://daisydiskapp.com/"
+          }
+        ]
+      },
+      {
+        "id": "datadog",
+        "name": "Datadog",
+        "aliases": [],
+        "features": [
+          {
+            "id": "server-metrics",
+            "name": {
+              "it": "Osservare risorse e avvisi",
+              "en": "Track resource usage and alerts"
+            },
+            "source": "https://www.datadoghq.com/product/infrastructure-monitoring/"
+          }
+        ]
+      },
+      {
+        "id": "datagrip",
+        "name": "DataGrip",
+        "aliases": [],
+        "features": [
+          {
+            "id": "database",
+            "name": {
+              "it": "Consultare e interrogare i database",
+              "en": "Inspect and query databases"
+            },
+            "source": "https://www.jetbrains.com/datagrip/"
+          }
+        ]
+      },
+      {
+        "id": "descript",
+        "name": "Descript",
+        "aliases": [],
+        "features": [
+          {
+            "id": "clip",
+            "name": {
+              "it": "Preparare clip e sottotitoli",
+              "en": "Produce clips and captions"
+            },
+            "source": "https://www.descript.com/"
+          }
+        ]
+      },
+      {
+        "id": "dropbox-business",
+        "name": "Dropbox Business",
+        "aliases": [],
+        "features": [
+          {
+            "id": "storage",
+            "name": {
+              "it": "Condividere cartelle di lavoro",
+              "en": "Share work folders"
+            },
+            "source": "https://www.dropbox.com/business"
+          }
+        ]
+      },
+      {
+        "id": "endnote",
+        "name": "EndNote",
+        "aliases": [],
+        "features": [
+          {
+            "id": "sources",
+            "name": {
+              "it": "Catalogare articoli e fonti",
+              "en": "Catalog research sources"
+            },
+            "source": "https://endnote.com/"
+          }
+        ]
+      },
+      {
+        "id": "enscape",
+        "name": "Enscape",
+        "aliases": [],
+        "features": [
+          {
+            "id": "render",
+            "name": {
+              "it": "Rendering",
+              "en": "Rendering"
+            },
+            "source": "https://www.chaos.com/enscape"
+          }
+        ]
+      },
+      {
+        "id": "evernote",
+        "name": "Evernote",
+        "aliases": [],
+        "features": [
+          {
+            "id": "notes",
+            "name": {
+              "it": "Raccogliere note e documentazione",
+              "en": "Collect notes and documentation"
+            },
+            "source": "https://evernote.com/"
+          }
+        ]
+      },
+      {
+        "id": "eztitles",
+        "name": "EZTitles",
+        "aliases": [],
+        "features": [
+          {
+            "id": "subtitles",
+            "name": {
+              "it": "Correggere i sottotitoli",
+              "en": "Fix subtitles"
+            },
+            "source": "https://www.eztitles.com/"
+          }
+        ]
+      },
+      {
+        "id": "final-cut-pro",
+        "name": "Final Cut Pro",
+        "aliases": [],
+        "features": [
+          {
+            "id": "editing",
+            "name": {
+              "it": "Montaggio video",
+              "en": "Video editing"
+            },
+            "source": "https://www.apple.com/final-cut-pro/"
+          }
+        ]
+      },
+      {
+        "id": "fl-studio",
+        "name": "FL Studio",
+        "aliases": [],
+        "features": [
+          {
+            "id": "rhythm",
+            "name": {
+              "it": "Programmare la batteria",
+              "en": "Program drums"
+            },
+            "source": "https://www.image-line.com/fl-studio/"
+          }
+        ]
+      },
+      {
+        "id": "freshbooks",
+        "name": "FreshBooks",
+        "aliases": [],
+        "features": [
+          {
+            "id": "invoice",
+            "name": {
+              "it": "Preparare e seguire fatture",
+              "en": "Prepare and track invoices"
+            },
+            "source": "https://www.freshbooks.com/invoice"
+          }
+        ]
+      },
+      {
+        "id": "hootsuite",
+        "name": "Hootsuite",
+        "aliases": [],
+        "features": [
+          {
+            "id": "calendar",
+            "name": {
+              "it": "Pianificare i post social",
+              "en": "Schedule social posts"
+            },
+            "source": "https://www.hootsuite.com/"
+          }
+        ]
+      },
+      {
+        "id": "hubspot-marketing-hub",
+        "name": "HubSpot Marketing Hub",
+        "aliases": [],
+        "features": [
+          {
+            "id": "campaigns",
+            "name": {
+              "it": "Gestire i flussi di campagne",
+              "en": "Manage campaign flows"
+            },
+            "source": "https://www.hubspot.com/products/marketing"
+          }
+        ]
+      },
+      {
+        "id": "istat-menus",
+        "name": "iStat Menus",
+        "aliases": [],
+        "features": [
+          {
+            "id": "system",
+            "name": {
+              "it": "Controllare CPU, memoria e rete",
+              "en": "Monitor CPU, memory and network"
+            },
+            "source": "https://bjango.com/mac/istatmenus/"
+          },
+          {
+            "id": "processes",
+            "name": {
+              "it": "Controllare i processi in esecuzione",
+              "en": "Inspect running processes"
+            },
+            "source": "https://bjango.com/mac/istatmenus/"
+          }
+        ]
+      },
+      {
+        "id": "jetbrains-ides",
+        "name": "JetBrains IDEs",
+        "aliases": [],
+        "features": [
+          {
+            "id": "editor",
+            "name": {
+              "it": "Modificare il codice",
+              "en": "Edit code"
+            },
+            "source": "https://www.jetbrains.com/ides/"
+          }
+        ]
+      },
+      {
+        "id": "jira",
+        "name": "Jira",
+        "aliases": [],
+        "features": [
+          {
+            "id": "issues",
+            "name": {
+              "it": "Organizzare issue e cicli",
+              "en": "Organize issues and cycles"
+            },
+            "source": "https://www.atlassian.com/software/jira"
+          }
+        ]
+      },
+      {
+        "id": "keyshot",
+        "name": "KeyShot",
+        "aliases": [],
+        "features": [
+          {
+            "id": "presentation",
+            "name": {
+              "it": "Presentare il prodotto con render",
+              "en": "Render product presentations"
+            },
+            "source": "https://www.keyshot.com/"
+          }
+        ]
+      },
+      {
+        "id": "logic-pro",
+        "name": "Logic Pro",
+        "aliases": [],
+        "features": [
+          {
+            "id": "mix",
+            "name": {
+              "it": "Mixare e automatizzare",
+              "en": "Mix and automate"
+            },
+            "source": "https://www.apple.com/logic-pro/"
+          }
+        ]
+      },
+      {
+        "id": "lucidchart",
+        "name": "Lucidchart",
+        "aliases": [],
+        "features": [
+          {
+            "id": "diagrams",
+            "name": {
+              "it": "Diagrammi e mappe dei processi",
+              "en": "Diagrams and process maps"
+            },
+            "source": "https://lucid.co/lucidchart"
+          }
+        ]
+      },
+      {
+        "id": "lumion",
+        "name": "Lumion",
+        "aliases": [],
+        "features": [
+          {
+            "id": "render",
+            "name": {
+              "it": "Rendering",
+              "en": "Rendering"
+            },
+            "source": "https://lumion.com/"
+          }
+        ]
+      },
+      {
+        "id": "lunar-pro",
+        "name": "Lunar Pro",
+        "aliases": [],
+        "features": [
+          {
+            "id": "monitor",
+            "name": {
+              "it": "Regolare un monitor esterno",
+              "en": "Adjust an external monitor"
+            },
+            "source": "https://lunar.fyi/"
+          }
+        ]
+      },
+      {
+        "id": "magnet",
+        "name": "Magnet",
+        "aliases": [],
+        "features": [
+          {
+            "id": "windows",
+            "name": {
+              "it": "Affiancare le finestre",
+              "en": "Arrange windows"
+            },
+            "source": "https://magnet.crowdcafe.com/"
+          }
+        ]
+      },
+      {
+        "id": "mailchimp",
+        "name": "Mailchimp",
+        "aliases": [],
+        "features": [
+          {
+            "id": "email",
+            "name": {
+              "it": "Gestire la newsletter",
+              "en": "Run a newsletter"
+            },
+            "source": "https://mailchimp.com/"
+          }
+        ]
+      },
+      {
+        "id": "microsoft-onedrive-for-business",
+        "name": "Microsoft OneDrive for Business",
+        "aliases": [],
+        "features": [
+          {
+            "id": "storage",
+            "name": {
+              "it": "Condividere cartelle di lavoro",
+              "en": "Share work folders"
+            },
+            "source": "https://www.microsoft.com/en-us/microsoft-365/onedrive/onedrive-for-business"
+          }
+        ]
+      },
+      {
+        "id": "microsoft-powerpoint",
+        "name": "Microsoft PowerPoint",
+        "aliases": [],
+        "features": [
+          {
+            "id": "slides",
+            "name": {
+              "it": "Creare presentazioni a slide",
+              "en": "Build slide presentations"
+            },
+            "source": "https://www.microsoft.com/en-us/microsoft-365/powerpoint"
+          }
+        ]
+      },
+      {
+        "id": "microsoft-project",
+        "name": "Microsoft Project",
+        "aliases": [],
+        "features": [
+          {
+            "id": "planning",
+            "name": {
+              "it": "Pianificare fasi e scadenze",
+              "en": "Plan schedules and milestones"
+            },
+            "source": "https://www.microsoft.com/en-us/microsoft-365/project/project-management-software"
+          }
+        ]
+      },
+      {
+        "id": "miro",
+        "name": "Miro",
+        "aliases": [],
+        "features": [
+          {
+            "id": "diagrams",
+            "name": {
+              "it": "Mappare i processi",
+              "en": "Map processes"
+            },
+            "source": "https://miro.com/"
+          }
+        ]
+      },
+      {
+        "id": "otter-ai",
+        "name": "Otter.ai",
+        "aliases": [],
+        "features": [
+          {
+            "id": "transcribe",
+            "name": {
+              "it": "Trascrivere una conversazione",
+              "en": "Transcribe a conversation"
+            },
+            "source": "https://otter.ai/"
+          }
+        ]
+      },
+      {
+        "id": "plex-pass",
+        "name": "Plex Pass",
+        "aliases": [],
+        "features": [
+          {
+            "id": "films",
+            "name": {
+              "it": "Riprodurre film in locale o in streaming",
+              "en": "Play films locally or as a stream"
+            },
+            "source": "https://www.plex.tv/plex-pass/"
+          }
+        ]
+      },
+      {
+        "id": "portainer-business-edition",
+        "name": "Portainer Business Edition",
+        "aliases": [],
+        "features": [
+          {
+            "id": "docker-stacks",
+            "name": {
+              "it": "Gestire gli stack Docker",
+              "en": "Manage Docker stacks"
+            },
+            "source": "https://www.portainer.io/pricing"
+          },
+          {
+            "id": "kubernetes",
+            "name": {
+              "it": "Esplorare le risorse Kubernetes",
+              "en": "Inspect Kubernetes resources"
+            },
+            "source": "https://www.portainer.io/pricing"
+          }
+        ]
+      },
+      {
+        "id": "postman",
+        "name": "Postman",
+        "aliases": [],
+        "features": [
+          {
+            "id": "api",
+            "name": {
+              "it": "Provare richieste API",
+              "en": "Test API requests"
+            },
+            "source": "https://www.postman.com/product/what-is-postman/"
+          }
+        ]
+      },
+      {
+        "id": "procreate",
+        "name": "Procreate",
+        "aliases": [],
+        "features": [
+          {
+            "id": "illustration",
+            "name": {
+              "it": "Illustrazione digitale",
+              "en": "Digital illustration"
+            },
+            "source": "https://procreate.com/procreate"
+          }
+        ]
+      },
+      {
+        "id": "pro-tools",
+        "name": "Pro Tools",
+        "aliases": [
+          "Avid Pro Tools"
+        ],
+        "features": [
+          {
+            "id": "record",
+            "name": {
+              "it": "Registrare strumenti",
+              "en": "Record instruments"
+            },
+            "source": "https://www.avid.com/pro-tools"
+          }
+        ]
+      },
+      {
+        "id": "quizlet-plus",
+        "name": "Quizlet Plus",
+        "aliases": [],
+        "features": [
+          {
+            "id": "revision",
+            "name": {
+              "it": "Fare ripasso programmato",
+              "en": "Schedule revision"
+            },
+            "source": "https://quizlet.com/upgrade"
+          }
+        ]
+      },
+      {
+        "id": "resilio-sync-home",
+        "name": "Resilio Sync Home",
+        "aliases": [],
+        "features": [
+          {
+            "id": "sync",
+            "name": {
+              "it": "Sincronizzare cartelle",
+              "en": "Synchronize folders"
+            },
+            "source": "https://www.resilio.com/sync/"
+          }
+        ]
+      },
+      {
+        "id": "revit",
+        "name": "Revit",
+        "aliases": [],
+        "features": [
+          {
+            "id": "bim",
+            "name": {
+              "it": "Modello BIM",
+              "en": "BIM model"
+            },
+            "source": "https://www.autodesk.com/products/revit/overview"
+          }
+        ]
+      },
+      {
+        "id": "riverside",
+        "name": "Riverside",
+        "aliases": [],
+        "features": [
+          {
+            "id": "record",
+            "name": {
+              "it": "Registrare voce e ospiti",
+              "en": "Record voices and guests"
+            },
+            "source": "https://riverside.fm/"
+          }
+        ]
+      },
+      {
+        "id": "serum",
+        "name": "Serum",
+        "aliases": [],
+        "features": [
+          {
+            "id": "design",
+            "name": {
+              "it": "Creare suoni",
+              "en": "Design sounds"
+            },
+            "source": "https://xferrecords.com/products/serum-2"
+          }
+        ]
+      },
+      {
+        "id": "simplify3d",
+        "name": "Simplify3D",
+        "aliases": [],
+        "features": [
+          {
+            "id": "slice",
+            "name": {
+              "it": "Preparare il G-code",
+              "en": "Prepare G-code"
+            },
+            "source": "https://www.simplify3d.com/"
+          }
+        ]
+      },
+      {
+        "id": "sip",
+        "name": "Sip",
+        "aliases": [],
+        "features": [
+          {
+            "id": "color",
+            "name": {
+              "it": "Campionare i colori",
+              "en": "Sample colors"
+            },
+            "source": "https://sipapp.io/"
+          }
+        ]
+      },
+      {
+        "id": "softplan",
+        "name": "SoftPlan",
+        "aliases": [],
+        "features": [
+          {
+            "id": "bim",
+            "name": {
+              "it": "Modello BIM",
+              "en": "BIM model"
+            },
+            "source": "https://www.softplan.com/"
+          }
+        ]
+      },
+      {
+        "id": "tableau",
+        "name": "Tableau",
+        "aliases": [],
+        "features": [
+          {
+            "id": "dashboard",
+            "name": {
+              "it": "Pubblicare dashboard interattive",
+              "en": "Publish interactive dashboards"
+            },
+            "source": "https://www.tableau.com/"
+          }
+        ]
+      },
+      {
+        "id": "trello",
+        "name": "Trello",
+        "aliases": [],
+        "features": [
+          {
+            "id": "board",
+            "name": {
+              "it": "Tenere una bacheca operativa",
+              "en": "Run a work board"
+            },
+            "source": "https://trello.com/"
+          }
+        ]
+      },
+      {
+        "id": "typeform",
+        "name": "Typeform",
+        "aliases": [],
+        "features": [
+          {
+            "id": "feedback",
+            "name": {
+              "it": "Raccogliere feedback",
+              "en": "Collect feedback"
+            },
+            "source": "https://www.typeform.com/"
+          }
+        ]
+      },
+      {
+        "id": "unity",
+        "name": "Unity",
+        "aliases": [],
+        "features": [
+          {
+            "id": "prototype",
+            "name": {
+              "it": "Creare scene e prototipi",
+              "en": "Build scenes and prototypes"
+            },
+            "source": "https://unity.com/"
+          },
+          {
+            "id": "delivery",
+            "name": {
+              "it": "Esportare e provare una build",
+              "en": "Export and test a build"
+            },
+            "source": "https://unity.com/"
+          }
+        ]
+      },
+      {
+        "id": "unreal-engine",
+        "name": "Unreal Engine",
+        "aliases": [],
+        "features": [
+          {
+            "id": "prototype",
+            "name": {
+              "it": "Creare scene e prototipi",
+              "en": "Build scenes and prototypes"
+            },
+            "source": "https://www.unrealengine.com/"
+          }
+        ]
+      },
+      {
+        "id": "warp",
+        "name": "Warp",
+        "aliases": [],
+        "features": [
+          {
+            "id": "terminal",
+            "name": {
+              "it": "Gestire sessioni del terminale",
+              "en": "Manage terminal sessions"
+            },
+            "source": "https://www.warp.dev/"
+          }
+        ]
+      },
+      {
+        "id": "witch",
+        "name": "Witch",
+        "aliases": [],
+        "features": [
+          {
+            "id": "switch",
+            "name": {
+              "it": "Passare da una finestra all’altra",
+              "en": "Switch between windows"
+            },
+            "source": "https://manytricks.com/witch/"
+          }
+        ]
+      }
+    ]
+  },
+  "kits": {
+    "checked_on": "2026-11-28",
+    "kits": [
+      {
+        "id": "designer",
+        "name": {
+          "it": "Designer",
+          "en": "Designer"
+        },
+        "description": {
+          "it": "Fotoritocco, grafica vettoriale, impaginazione e prototipi.",
+          "en": "Image editing, vector design, publishing and prototyping."
+        },
+        "steps": [
+          {
+            "id": "photo",
+            "name": {
+              "it": "Fotoritocco",
+              "en": "Image editing"
+            },
+            "paid": [
+              "Adobe Photoshop"
+            ],
+            "phase": {
+              "photoshop": [
+                "layers",
+                "reversible"
+              ]
+            }
+          },
+          {
+            "id": "vector",
+            "name": {
+              "it": "Grafica vettoriale",
+              "en": "Vector design"
+            },
+            "paid": [
+              "Adobe Illustrator"
+            ],
+            "phase": {
+              "illustrator": [
+                "bezier",
+                "svg"
+              ]
+            }
+          },
+          {
+            "id": "layout",
+            "name": {
+              "it": "Impaginazione",
+              "en": "Publishing"
+            },
+            "paid": [
+              "Adobe InDesign"
+            ]
+          },
+          {
+            "id": "prototype",
+            "name": {
+              "it": "Prototipi di interfacce",
+              "en": "Interface prototyping"
+            },
+            "paid": [
+              "Figma"
+            ],
+            "phase": {
+              "figma": [
+                "canvas",
+                "auto_layout",
+                "components",
+                "tokens",
+                "prototypes"
+              ]
+            }
+          },
+          {
+            "id": "color",
+            "name": {
+              "it": "Campionare i colori",
+              "en": "Sample colors"
+            },
+            "paid": [
+              "Sip"
+            ]
+          },
+          {
+            "id": "illustration",
+            "name": {
+              "it": "Illustrazione digitale",
+              "en": "Digital illustration"
+            },
+            "paid": [
+              "Procreate"
+            ]
+          },
+          {
+            "id": "diagrams",
+            "name": {
+              "it": "Flussi e mappe visuali",
+              "en": "Flows and visual maps"
+            },
+            "paid": [
+              "Lucidchart"
+            ]
+          },
+          {
+            "id": "review",
+            "name": {
+              "it": "Consegna e revisione PDF",
+              "en": "PDF handoff and review"
+            },
+            "paid": [
+              "Adobe Acrobat Pro"
+            ],
+            "phase": {
+              "acrobat": [
+                "annotate"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "architect",
+        "name": {
+          "it": "Architetto",
+          "en": "Architect"
+        },
+        "description": {
+          "it": "Piante 2D, modello BIM, rendering e mappe del sito.",
+          "en": "2D plans, BIM models, rendering and site maps."
+        },
+        "steps": [
+          {
+            "id": "draft",
+            "name": {
+              "it": "Disegno 2D",
+              "en": "2D drafting"
+            },
+            "paid": [
+              "AutoCAD"
+            ]
+          },
+          {
+            "id": "bim",
+            "name": {
+              "it": "Modello BIM",
+              "en": "BIM model"
+            },
+            "paid": [
+              "Revit",
+              "Archicad",
+              "Chief Architect",
+              "SoftPlan"
+            ]
+          },
+          {
+            "id": "render",
+            "name": {
+              "it": "Rendering",
+              "en": "Rendering"
+            },
+            "paid": [
+              "Enscape",
+              "Lumion"
+            ]
+          },
+          {
+            "id": "maps",
+            "name": {
+              "it": "Analisi del sito e mappe",
+              "en": "Site analysis and maps"
+            },
+            "paid": [
+              "ArcGIS Pro"
+            ]
+          },
+          {
+            "id": "planning",
+            "name": {
+              "it": "Pianificazione delle consegne",
+              "en": "Delivery planning"
+            },
+            "paid": [
+              "Microsoft Project"
+            ]
+          },
+          {
+            "id": "mesh",
+            "name": {
+              "it": "Pulizia di rilievi 3D",
+              "en": "Clean 3D survey meshes"
+            },
+            "paid": [
+              "Autodesk ReCap Pro"
+            ]
+          },
+          {
+            "id": "presentation",
+            "name": {
+              "it": "Tavole di presentazione",
+              "en": "Presentation boards"
+            },
+            "paid": [
+              "Adobe InDesign"
+            ]
+          },
+          {
+            "id": "markups",
+            "name": {
+              "it": "Annotare piante e tavole",
+              "en": "Review and mark up drawings"
+            },
+            "paid": [
+              "Bluebeam Revu"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-production",
+        "name": {
+          "it": "Produzione video",
+          "en": "Video production"
+        },
+        "description": {
+          "it": "Dalla registrazione di un tutorial al montaggio, ai sottotitoli e al file pronto da condividere.",
+          "en": "Record a tutorial, edit it, add subtitles and export a file ready to share."
+        },
+        "steps": [
+          {
+            "id": "capture",
+            "name": {
+              "it": "Registrazione schermo",
+              "en": "Screen recording"
+            },
+            "paid": [
+              "Loom"
+            ],
+            "phase": {
+              "loom": [
+                "screen_voice"
+              ]
+            }
+          },
+          {
+            "id": "dialogue",
+            "name": {
+              "it": "Montaggio audio",
+              "en": "Audio editing"
+            },
+            "paid": [
+              "Adobe Audition"
+            ],
+            "phase": {
+              "audition": [
+                "audio_multitrack",
+                "audio_mixdown"
+              ]
+            }
+          },
+          {
+            "id": "editing",
+            "name": {
+              "it": "Montaggio video",
+              "en": "Video editing"
+            },
+            "paid": [
+              "Adobe Premiere Pro",
+              "Final Cut Pro"
+            ],
+            "phase": {
+              "premiere": [
+                "timeline",
+                "avc"
+              ]
+            }
+          },
+          {
+            "id": "captions",
+            "name": {
+              "it": "Sottotitoli",
+              "en": "Subtitles"
+            },
+            "paid": [
+              "Adobe Premiere Pro"
+            ],
+            "phase": {
+              "premiere": [
+                "captions"
+              ]
+            }
+          },
+          {
+            "id": "encoding",
+            "name": {
+              "it": "Esportazione e compressione",
+              "en": "Export and compression"
+            },
+            "paid": [
+              "Apple Compressor"
+            ]
+          },
+          {
+            "id": "motion",
+            "name": {
+              "it": "Motion graphics",
+              "en": "Motion graphics"
+            },
+            "paid": [
+              "Adobe After Effects"
+            ],
+            "phase": {
+              "adobe-after-effects": [
+                "motion"
+              ]
+            }
+          },
+          {
+            "id": "composite",
+            "name": {
+              "it": "Compositing a nodi",
+              "en": "Node-based compositing"
+            },
+            "paid": [
+              "Adobe After Effects"
+            ],
+            "phase": {
+              "adobe-after-effects": [
+                "composite"
+              ]
+            }
+          },
+          {
+            "id": "proxy",
+            "name": {
+              "it": "Montaggio con proxy",
+              "en": "Proxy editing"
+            },
+            "paid": [
+              "Adobe Premiere Pro"
+            ],
+            "phase": {
+              "premiere": [
+                "proxy"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "photography",
+        "name": {
+          "it": "Fotografo",
+          "en": "Photographer"
+        },
+        "description": {
+          "it": "Dal RAW all’archivio e alla consegna.",
+          "en": "From RAW files to archive and delivery."
+        },
+        "steps": [
+          {
+            "id": "ingest",
+            "name": {
+              "it": "Importare e catalogare",
+              "en": "Import and organize"
+            },
+            "paid": [
+              "Adobe Lightroom Classic"
+            ],
+            "phase": {
+              "lightroom": [
+                "color_labels",
+                "face_groups",
+                "tethered_capture"
+              ]
+            }
+          },
+          {
+            "id": "raw",
+            "name": {
+              "it": "Sviluppare i RAW",
+              "en": "Develop RAW photos"
+            },
+            "paid": [
+              "Adobe Lightroom Classic"
+            ],
+            "phase": {
+              "lightroom": [
+                "raw_edit",
+                "lens_profiles"
+              ]
+            }
+          },
+          {
+            "id": "retouch",
+            "name": {
+              "it": "Ritoccare e comporre",
+              "en": "Retouch and composite"
+            },
+            "paid": [
+              "Adobe Photoshop"
+            ],
+            "phase": {
+              "photoshop": [
+                "layers",
+                "reversible"
+              ]
+            }
+          },
+          {
+            "id": "batch",
+            "name": {
+              "it": "Preparare più foto",
+              "en": "Process photos in batches"
+            },
+            "paid": [
+              "Adobe Lightroom Classic"
+            ],
+            "phase": {
+              "lightroom": [
+                "batch_photo"
+              ]
+            }
+          },
+          {
+            "id": "print",
+            "name": {
+              "it": "Impaginare un portfolio",
+              "en": "Lay out a portfolio"
+            },
+            "paid": [
+              "Adobe InDesign"
+            ]
+          },
+          {
+            "id": "backup",
+            "name": {
+              "it": "Archiviare gli originali",
+              "en": "Archive originals"
+            },
+            "paid": [
+              "Arq Backup"
+            ],
+            "phase": {
+              "arq": [
+                "backup_local",
+                "backup_restore_file",
+                "backup_retention"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "podcasting",
+        "name": {
+          "it": "Podcast e interviste",
+          "en": "Podcasting and interviews"
+        },
+        "description": {
+          "it": "Dalla registrazione alle trascrizioni e alle clip.",
+          "en": "From recording to transcripts and clips."
+        },
+        "steps": [
+          {
+            "id": "record",
+            "name": {
+              "it": "Registrare voce e ospiti",
+              "en": "Record voices and guests"
+            },
+            "paid": [
+              "Riverside"
+            ]
+          },
+          {
+            "id": "transcribe",
+            "name": {
+              "it": "Trascrivere una conversazione",
+              "en": "Transcribe a conversation"
+            },
+            "paid": [
+              "Granola",
+              "Otter.ai"
+            ],
+            "phase": {
+              "granola": [
+                "transcript"
+              ]
+            }
+          },
+          {
+            "id": "edit",
+            "name": {
+              "it": "Tagliare e pulire la voce",
+              "en": "Edit and clean up dialogue"
+            },
+            "paid": [
+              "Adobe Audition"
+            ],
+            "phase": {
+              "audition": [
+                "audio_multitrack",
+                "audio_noise_profile"
+              ]
+            }
+          },
+          {
+            "id": "mix",
+            "name": {
+              "it": "Mixare più tracce",
+              "en": "Mix multiple tracks"
+            },
+            "paid": [
+              "Adobe Audition"
+            ],
+            "phase": {
+              "audition": [
+                "audio_multitrack",
+                "audio_mixdown"
+              ]
+            }
+          },
+          {
+            "id": "clip",
+            "name": {
+              "it": "Preparare clip e sottotitoli",
+              "en": "Produce clips and captions"
+            },
+            "paid": [
+              "Descript"
+            ]
+          },
+          {
+            "id": "archive",
+            "name": {
+              "it": "Conservare progetto e sorgenti",
+              "en": "Archive project and sources"
+            },
+            "paid": [
+              "Arq Backup"
+            ],
+            "phase": {
+              "arq": [
+                "backup_local",
+                "backup_retention"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "music-production",
+        "name": {
+          "it": "Produzione musicale",
+          "en": "Music production"
+        },
+        "description": {
+          "it": "Composizione, registrazione, missaggio e preparazione del master.",
+          "en": "Compose, record, mix and prepare a master."
+        },
+        "steps": [
+          {
+            "id": "rhythm",
+            "name": {
+              "it": "Programmare la batteria",
+              "en": "Program drums"
+            },
+            "paid": [
+              "FL Studio"
+            ]
+          },
+          {
+            "id": "midi",
+            "name": {
+              "it": "Comporre con MIDI",
+              "en": "Compose with MIDI"
+            },
+            "paid": [
+              "Ableton Live"
+            ]
+          },
+          {
+            "id": "record",
+            "name": {
+              "it": "Registrare strumenti",
+              "en": "Record instruments"
+            },
+            "paid": [
+              "Pro Tools"
+            ]
+          },
+          {
+            "id": "design",
+            "name": {
+              "it": "Creare suoni",
+              "en": "Design sounds"
+            },
+            "paid": [
+              "Serum"
+            ]
+          },
+          {
+            "id": "mix",
+            "name": {
+              "it": "Mixare e automatizzare",
+              "en": "Mix and automate"
+            },
+            "paid": [
+              "Logic Pro"
+            ]
+          },
+          {
+            "id": "master",
+            "name": {
+              "it": "Controllare ed esportare l’audio",
+              "en": "Check and export audio"
+            },
+            "paid": [
+              "Adobe Audition"
+            ],
+            "phase": {
+              "audition": [
+                "audio_spectrogram",
+                "audio_mixdown"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "game-creation",
+        "name": {
+          "it": "Sviluppo videogiochi",
+          "en": "Game development"
+        },
+        "description": {
+          "it": "Dal prototipo alla grafica, ai suoni e alla prima build.",
+          "en": "From prototype to graphics, sound and the first build."
+        },
+        "steps": [
+          {
+            "id": "prototype",
+            "name": {
+              "it": "Creare scene e prototipi",
+              "en": "Build scenes and prototypes"
+            },
+            "paid": [
+              "Unity",
+              "Unreal Engine"
+            ],
+            "phase": {
+              "unity": [
+                "prototype"
+              ]
+            }
+          },
+          {
+            "id": "pixel",
+            "name": {
+              "it": "Disegnare sprite e animarli",
+              "en": "Draw and animate sprites"
+            },
+            "paid": [
+              "Aseprite"
+            ]
+          },
+          {
+            "id": "model",
+            "name": {
+              "it": "Modellare e animare in 3D",
+              "en": "Model and animate in 3D"
+            },
+            "paid": [
+              "Autodesk Maya"
+            ]
+          },
+          {
+            "id": "textures",
+            "name": {
+              "it": "Dipingere texture e concept",
+              "en": "Paint textures and concept art"
+            },
+            "paid": [
+              "Adobe Photoshop"
+            ],
+            "phase": {
+              "photoshop": [
+                "layers",
+                "reversible"
+              ]
+            }
+          },
+          {
+            "id": "audio",
+            "name": {
+              "it": "Registrare ed elaborare i suoni",
+              "en": "Record and edit sound"
+            },
+            "paid": [
+              "Adobe Audition"
+            ],
+            "phase": {
+              "audition": [
+                "audio_multitrack",
+                "audio_noise_profile"
+              ]
+            }
+          },
+          {
+            "id": "delivery",
+            "name": {
+              "it": "Esportare e provare una build",
+              "en": "Export and test a build"
+            },
+            "paid": [
+              "Unity"
+            ],
+            "phase": {
+              "unity": [
+                "delivery"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "development",
+        "name": {
+          "it": "Sviluppo software",
+          "en": "Software development"
+        },
+        "description": {
+          "it": "Dal codice alle API, al database e al rilascio.",
+          "en": "From code to APIs, databases and release."
+        },
+        "steps": [
+          {
+            "id": "editor",
+            "name": {
+              "it": "Modificare il codice",
+              "en": "Edit code"
+            },
+            "paid": [
+              "JetBrains IDEs"
+            ]
+          },
+          {
+            "id": "terminal",
+            "name": {
+              "it": "Gestire sessioni di lavoro",
+              "en": "Manage terminal sessions"
+            },
+            "paid": [
+              "Warp"
+            ]
+          },
+          {
+            "id": "api",
+            "name": {
+              "it": "Provare richieste API",
+              "en": "Test API requests"
+            },
+            "paid": [
+              "Postman"
+            ]
+          },
+          {
+            "id": "database",
+            "name": {
+              "it": "Consultare il database",
+              "en": "Inspect databases"
+            },
+            "paid": [
+              "DataGrip"
+            ]
+          },
+          {
+            "id": "virtual",
+            "name": {
+              "it": "Provare ambienti separati",
+              "en": "Test in separate environments"
+            },
+            "paid": [
+              "Parallels Desktop"
+            ],
+            "phase": {
+              "parallels": [
+                "vm",
+                "windows",
+                "linux"
+              ]
+            }
+          },
+          {
+            "id": "tracking",
+            "name": {
+              "it": "Seguire bug e rilasci",
+              "en": "Track bugs and releases"
+            },
+            "paid": [
+              "Linear"
+            ],
+            "phase": {
+              "linear": [
+                "issues",
+                "cycles",
+                "board"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "marketing",
+        "name": {
+          "it": "Marketing digitale",
+          "en": "Digital marketing"
+        },
+        "description": {
+          "it": "Pianifica social e campagne, raccogli feedback e misura il traffico.",
+          "en": "Plan social and email campaigns, gather feedback and measure traffic."
+        },
+        "steps": [
+          {
+            "id": "assets",
+            "name": {
+              "it": "Preparare immagini e grafiche",
+              "en": "Create graphics"
+            },
+            "paid": [
+              "Adobe Photoshop",
+              "Adobe Illustrator"
+            ],
+            "phase": {
+              "photoshop": [
+                "layers",
+                "psd"
+              ],
+              "illustrator": [
+                "svg",
+                "vector_pdf"
+              ]
+            }
+          },
+          {
+            "id": "calendar",
+            "name": {
+              "it": "Pianificare i post social",
+              "en": "Schedule social posts"
+            },
+            "paid": [
+              "Buffer",
+              "Hootsuite"
+            ]
+          },
+          {
+            "id": "email",
+            "name": {
+              "it": "Gestire la newsletter",
+              "en": "Run a newsletter"
+            },
+            "paid": [
+              "Mailchimp"
+            ]
+          },
+          {
+            "id": "campaigns",
+            "name": {
+              "it": "Gestire i flussi di campagne",
+              "en": "Manage campaign flows"
+            },
+            "paid": [
+              "HubSpot Marketing Hub"
+            ]
+          },
+          {
+            "id": "feedback",
+            "name": {
+              "it": "Raccogliere feedback",
+              "en": "Collect feedback"
+            },
+            "paid": [
+              "Typeform"
+            ]
+          },
+          {
+            "id": "analytics",
+            "name": {
+              "it": "Misurare il traffico del sito",
+              "en": "Measure website traffic"
+            },
+            "paid": [
+              "Adobe Analytics"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "business-office",
+        "name": {
+          "it": "Ufficio e amministrazione",
+          "en": "Office and administration"
+        },
+        "description": {
+          "it": "Documenti, conti, fatture e condivisione dei file.",
+          "en": "Documents, spreadsheets, invoices and file sharing."
+        },
+        "steps": [
+          {
+            "id": "write",
+            "name": {
+              "it": "Scrivere documenti",
+              "en": "Write documents"
+            },
+            "paid": [
+              "Microsoft Word"
+            ],
+            "phase": {
+              "microsoft-word": [
+                "docx",
+                "track-changes"
+              ]
+            }
+          },
+          {
+            "id": "sheets",
+            "name": {
+              "it": "Elaborare un foglio di calcolo",
+              "en": "Work with spreadsheets"
+            },
+            "paid": [
+              "Microsoft Excel"
+            ],
+            "phase": {
+              "microsoft-excel": [
+                "xlsx",
+                "csv",
+                "pivot",
+                "charts"
+              ]
+            }
+          },
+          {
+            "id": "invoice",
+            "name": {
+              "it": "Preparare e seguire fatture",
+              "en": "Prepare and track invoices"
+            },
+            "paid": [
+              "FreshBooks"
+            ]
+          },
+          {
+            "id": "pdf",
+            "name": {
+              "it": "Assemblare PDF",
+              "en": "Assemble PDFs"
+            },
+            "paid": [
+              "Adobe Acrobat Pro"
+            ],
+            "phase": {
+              "acrobat": [
+                "merge_pdf",
+                "split_pdf"
+              ]
+            }
+          },
+          {
+            "id": "storage",
+            "name": {
+              "it": "Condividere cartelle di lavoro",
+              "en": "Share work folders"
+            },
+            "paid": [
+              "Dropbox Business",
+              "Microsoft OneDrive for Business"
+            ]
+          },
+          {
+            "id": "backup",
+            "name": {
+              "it": "Proteggere i file dell’ufficio",
+              "en": "Back up office files"
+            },
+            "paid": [
+              "Arq Backup"
+            ],
+            "phase": {
+              "arq": [
+                "backup_local",
+                "backup_schedule_ui",
+                "backup_restore_file"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "project-management",
+        "name": {
+          "it": "Gestione progetti",
+          "en": "Project management"
+        },
+        "description": {
+          "it": "Pianifica consegne, assegna attività e documenta le decisioni.",
+          "en": "Plan deliveries, assign tasks and document decisions."
+        },
+        "steps": [
+          {
+            "id": "roadmap",
+            "name": {
+              "it": "Pianificare fasi e scadenze",
+              "en": "Plan schedules and milestones"
+            },
+            "paid": [
+              "Microsoft Project"
+            ]
+          },
+          {
+            "id": "board",
+            "name": {
+              "it": "Tenere una bacheca operativa",
+              "en": "Run a work board"
+            },
+            "paid": [
+              "Asana",
+              "Trello"
+            ]
+          },
+          {
+            "id": "issues",
+            "name": {
+              "it": "Organizzare issue e cicli",
+              "en": "Organize issues and cycles"
+            },
+            "paid": [
+              "Linear",
+              "Jira"
+            ],
+            "phase": {
+              "linear": [
+                "issues",
+                "cycles"
+              ]
+            }
+          },
+          {
+            "id": "diagrams",
+            "name": {
+              "it": "Mappare i processi",
+              "en": "Map processes"
+            },
+            "paid": [
+              "Lucidchart",
+              "Miro"
+            ]
+          },
+          {
+            "id": "meeting",
+            "name": {
+              "it": "Registrare decisioni di riunione",
+              "en": "Capture meeting decisions"
+            },
+            "paid": [
+              "Granola"
+            ],
+            "phase": {
+              "granola": [
+                "transcript",
+                "summary"
+              ]
+            }
+          },
+          {
+            "id": "notes",
+            "name": {
+              "it": "Mantenere la documentazione",
+              "en": "Maintain documentation"
+            },
+            "paid": [
+              "Notion",
+              "Evernote"
+            ],
+            "phase": {
+              "notion": [
+                "rich-text",
+                "structured-table",
+                "backlinks"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "research-study",
+        "name": {
+          "it": "Studio e ricerca",
+          "en": "Study and research"
+        },
+        "description": {
+          "it": "Dalle fonti alle annotazioni, alla bibliografia e al ripasso.",
+          "en": "From sources to annotations, bibliography and revision."
+        },
+        "steps": [
+          {
+            "id": "sources",
+            "name": {
+              "it": "Catalogare articoli e fonti",
+              "en": "Catalog research sources"
+            },
+            "paid": [
+              "EndNote"
+            ]
+          },
+          {
+            "id": "read",
+            "name": {
+              "it": "Leggere e annotare PDF",
+              "en": "Read and annotate PDFs"
+            },
+            "paid": [
+              "Adobe Acrobat Pro"
+            ],
+            "phase": {
+              "acrobat": [
+                "annotate"
+              ]
+            }
+          },
+          {
+            "id": "ocr",
+            "name": {
+              "it": "Estrarre testo dalle immagini",
+              "en": "Extract text from images"
+            },
+            "paid": [
+              "ABBYY FineReader PDF"
+            ]
+          },
+          {
+            "id": "notes",
+            "name": {
+              "it": "Collegare appunti e idee",
+              "en": "Connect notes and ideas"
+            },
+            "paid": [
+              "Notion"
+            ],
+            "phase": {
+              "notion": [
+                "rich-text",
+                "backlinks"
+              ]
+            }
+          },
+          {
+            "id": "revision",
+            "name": {
+              "it": "Fare ripasso programmato",
+              "en": "Schedule revision"
+            },
+            "paid": [
+              "Quizlet Plus"
+            ]
+          },
+          {
+            "id": "write",
+            "name": {
+              "it": "Comporre il documento finale",
+              "en": "Write the final document"
+            },
+            "paid": [
+              "Microsoft Word"
+            ],
+            "phase": {
+              "microsoft-word": [
+                "docx",
+                "pdf-export",
+                "table-of-contents"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "fabrication",
+        "name": {
+          "it": "Prototipazione e stampa 3D",
+          "en": "Prototyping and 3D printing"
+        },
+        "description": {
+          "it": "Dal modello parametrico alle impostazioni di stampa.",
+          "en": "From parametric modeling to print settings."
+        },
+        "steps": [
+          {
+            "id": "sketch",
+            "name": {
+              "it": "Disegnare il pezzo 2D",
+              "en": "Sketch a 2D part"
+            },
+            "paid": [
+              "AutoCAD"
+            ]
+          },
+          {
+            "id": "parametric",
+            "name": {
+              "it": "Creare il modello parametrico",
+              "en": "Build a parametric model"
+            },
+            "paid": [
+              "Autodesk Fusion"
+            ],
+            "phase": {
+              "autodesk-fusion": [
+                "parametric"
+              ]
+            }
+          },
+          {
+            "id": "mechanism-motion",
+            "name": {
+              "it": "Verificare il movimento di un meccanismo",
+              "en": "Check how a mechanism moves"
+            },
+            "paid": [
+              "Autodesk Fusion"
+            ],
+            "phase": {
+              "autodesk-fusion": [
+                "mechanism-motion"
+              ]
+            }
+          },
+          {
+            "id": "board",
+            "name": {
+              "it": "Progettare una scheda elettronica",
+              "en": "Design a circuit board"
+            },
+            "paid": [
+              "Altium Designer"
+            ]
+          },
+          {
+            "id": "mesh",
+            "name": {
+              "it": "Controllare la mesh",
+              "en": "Inspect the mesh"
+            },
+            "paid": [
+              "Autodesk Fusion"
+            ],
+            "phase": {
+              "autodesk-fusion": [
+                "mesh"
+              ]
+            }
+          },
+          {
+            "id": "slice",
+            "name": {
+              "it": "Preparare il G-code",
+              "en": "Prepare G-code"
+            },
+            "paid": [
+              "Simplify3D"
+            ]
+          },
+          {
+            "id": "presentation",
+            "name": {
+              "it": "Mostrare il prototipo",
+              "en": "Present the prototype"
+            },
+            "paid": [
+              "KeyShot"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "computer-support",
+        "name": {
+          "it": "Assistenza informatica",
+          "en": "IT support"
+        },
+        "description": {
+          "it": "Accesso remoto, monitoraggio, diagnostica e backup.",
+          "en": "Remote access, monitoring, diagnostics and backup."
+        },
+        "steps": [
+          {
+            "id": "remote",
+            "name": {
+              "it": "Fornire assistenza da remoto",
+              "en": "Provide remote assistance"
+            },
+            "paid": [
+              "TeamViewer",
+              "AnyDesk"
+            ],
+            "phase": {
+              "teamviewer": [
+                "remote-desktop",
+                "file-transfer"
+              ]
+            }
+          },
+          {
+            "id": "storage",
+            "name": {
+              "it": "Capire dove finisce lo spazio",
+              "en": "Find what uses disk space"
+            },
+            "paid": [
+              "DaisyDisk"
+            ]
+          },
+          {
+            "id": "system",
+            "name": {
+              "it": "Controllare risorse e processi",
+              "en": "Monitor resources and processes"
+            },
+            "paid": [
+              "iStat Menus"
+            ],
+            "phase": {
+              "istat-menus": [
+                "system",
+                "processes"
+              ]
+            }
+          },
+          {
+            "id": "transfer",
+            "name": {
+              "it": "Trasferire file nella rete locale",
+              "en": "Transfer files over a local network"
+            },
+            "paid": [
+              "AirDroid Personal"
+            ]
+          },
+          {
+            "id": "sync",
+            "name": {
+              "it": "Sincronizzare cartelle",
+              "en": "Synchronize folders"
+            },
+            "paid": [
+              "Resilio Sync Home"
+            ]
+          },
+          {
+            "id": "backup",
+            "name": {
+              "it": "Pianificare e provare un ripristino",
+              "en": "Schedule and test a restore"
+            },
+            "paid": [
+              "Arq Backup"
+            ],
+            "phase": {
+              "arq": [
+                "backup_restore_file",
+                "backup_schedule_ui"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "mac-setup",
+        "name": {
+          "it": "Organizzazione del Mac",
+          "en": "Mac workspace"
+        },
+        "description": {
+          "it": "Finestre, barra dei menu, appunti e scorciatoie per lavorare ogni giorno.",
+          "en": "Windows, menu bar, clipboard and shortcuts for daily work."
+        },
+        "steps": [
+          {
+            "id": "windows",
+            "name": {
+              "it": "Affiancare le finestre",
+              "en": "Arrange windows"
+            },
+            "paid": [
+              "Magnet"
+            ]
+          },
+          {
+            "id": "switch",
+            "name": {
+              "it": "Passare a una finestra",
+              "en": "Switch between windows"
+            },
+            "paid": [
+              "Witch"
+            ]
+          },
+          {
+            "id": "menu",
+            "name": {
+              "it": "Riordinare la barra dei menu",
+              "en": "Organize menu bar icons"
+            },
+            "paid": [
+              "Bartender"
+            ],
+            "phase": {
+              "bartender": [
+                "hide",
+                "shortcuts"
+              ]
+            }
+          },
+          {
+            "id": "clipboard",
+            "name": {
+              "it": "Recuperare testi copiati",
+              "en": "Retrieve copied text"
+            },
+            "paid": [
+              "Paste"
+            ],
+            "phase": {
+              "paste": [
+                "history",
+                "search"
+              ]
+            }
+          },
+          {
+            "id": "monitor",
+            "name": {
+              "it": "Regolare un monitor esterno",
+              "en": "Adjust an external monitor"
+            },
+            "paid": [
+              "Lunar Pro"
+            ]
+          },
+          {
+            "id": "input",
+            "name": {
+              "it": "Rimappare tastiera e mouse",
+              "en": "Remap keyboard and mouse"
+            },
+            "paid": [
+              "BetterTouchTool"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "server-operations",
+        "name": {
+          "it": "Gestione server",
+          "en": "Server operations"
+        },
+        "description": {
+          "it": "Gestisci container, controlla la disponibilità dei servizi e verifica i backup.",
+          "en": "Manage containers, monitor service availability, and verify backups."
+        },
+        "steps": [
+          {
+            "id": "docker-stacks",
+            "name": {
+              "it": "Gestire gli stack Docker",
+              "en": "Manage Docker stacks"
+            },
+            "paid": [
+              "Portainer Business Edition"
+            ],
+            "phase": {
+              "portainer-business-edition": [
+                "docker-stacks"
+              ]
+            }
+          },
+          {
+            "id": "kubernetes",
+            "name": {
+              "it": "Esplorare le risorse Kubernetes",
+              "en": "Inspect Kubernetes resources"
+            },
+            "paid": [
+              "Portainer Business Edition"
+            ],
+            "phase": {
+              "portainer-business-edition": [
+                "kubernetes"
+              ]
+            }
+          },
+          {
+            "id": "availability",
+            "name": {
+              "it": "Controllare siti e API",
+              "en": "Monitor websites and APIs"
+            },
+            "paid": [
+              "Site24x7"
+            ],
+            "phase": {
+              "site24x7": [
+                "uptime"
+              ]
+            }
+          },
+          {
+            "id": "server-metrics",
+            "name": {
+              "it": "Osservare risorse e avvisi",
+              "en": "Track resource usage and alerts"
+            },
+            "paid": [
+              "Datadog",
+              "Site24x7"
+            ],
+            "phase": {
+              "site24x7": [
+                "metrics"
+              ]
+            }
+          },
+          {
+            "id": "scheduled-jobs",
+            "name": {
+              "it": "Controllare i job pianificati",
+              "en": "Monitor scheduled jobs"
+            },
+            "paid": [
+              "Cronitor",
+              "Site24x7"
+            ],
+            "phase": {
+              "site24x7": [
+                "cron"
+              ]
+            }
+          },
+          {
+            "id": "https",
+            "name": {
+              "it": "Configurare domini e HTTPS",
+              "en": "Set up domains and HTTPS"
+            },
+            "paid": [
+              "Cloudflare Application Services"
+            ]
+          },
+          {
+            "id": "restore",
+            "name": {
+              "it": "Provare un ripristino",
+              "en": "Test a restore"
+            },
+            "paid": [
+              "Arq Premium"
+            ],
+            "phase": {
+              "arq": [
+                "backup_restore_file"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "data-analysis",
+        "name": {
+          "it": "Analisi dati",
+          "en": "Data analysis"
+        },
+        "description": {
+          "it": "Pulisci i dati, interroga le fonti e condividi i risultati con grafici e dashboard.",
+          "en": "Clean data, query sources, and share results with charts and dashboards."
+        },
+        "steps": [
+          {
+            "id": "clean",
+            "name": {
+              "it": "Pulire i dati di partenza",
+              "en": "Clean the source data"
+            },
+            "paid": [
+              "Microsoft Excel con Power Query"
+            ],
+            "phase": {
+              "microsoft-excel": [
+                "power-query"
+              ]
+            }
+          },
+          {
+            "id": "query",
+            "name": {
+              "it": "Interrogare database e file SQLite",
+              "en": "Query databases and SQLite files"
+            },
+            "paid": [
+              "DataGrip"
+            ]
+          },
+          {
+            "id": "charts",
+            "name": {
+              "it": "Creare grafici da un foglio",
+              "en": "Create spreadsheet charts"
+            },
+            "paid": [
+              "Microsoft Excel"
+            ],
+            "phase": {
+              "microsoft-excel": [
+                "charts"
+              ]
+            }
+          },
+          {
+            "id": "dashboard",
+            "name": {
+              "it": "Pubblicare dashboard interattive",
+              "en": "Publish interactive dashboards"
+            },
+            "paid": [
+              "Power BI",
+              "Tableau"
+            ],
+            "phase": {
+              "power-bi": [
+                "dashboard",
+                "visualizations",
+                "filters"
+              ]
+            }
+          },
+          {
+            "id": "geography",
+            "name": {
+              "it": "Analizzare dati su una mappa",
+              "en": "Analyze geographic data"
+            },
+            "paid": [
+              "ArcGIS Pro"
+            ]
+          },
+          {
+            "id": "report",
+            "name": {
+              "it": "Preparare un report con tabelle e grafici",
+              "en": "Prepare a report with tables and charts"
+            },
+            "paid": [
+              "Microsoft Word"
+            ],
+            "phase": {
+              "microsoft-word": [
+                "docx",
+                "pdf-export"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "training-documentation",
+        "name": {
+          "it": "Formazione e documentazione",
+          "en": "Training and documentation"
+        },
+        "description": {
+          "it": "Prepara materiali didattici e procedure, poi registrali e rendili consultabili.",
+          "en": "Prepare training materials and procedures, then record and share them."
+        },
+        "steps": [
+          {
+            "id": "notes",
+            "name": {
+              "it": "Raccogliere i materiali",
+              "en": "Collect materials"
+            },
+            "paid": [
+              "Evernote",
+              "Notion"
+            ],
+            "phase": {
+              "notion": [
+                "rich-text",
+                "structured-table"
+              ]
+            }
+          },
+          {
+            "id": "annotate",
+            "name": {
+              "it": "Commentare le dispense",
+              "en": "Annotate handouts"
+            },
+            "paid": [
+              "Adobe Acrobat Pro"
+            ],
+            "phase": {
+              "acrobat": [
+                "annotate"
+              ]
+            }
+          },
+          {
+            "id": "slides",
+            "name": {
+              "it": "Comporre la lezione",
+              "en": "Build the lesson slides"
+            },
+            "paid": [
+              "Microsoft PowerPoint"
+            ]
+          },
+          {
+            "id": "record",
+            "name": {
+              "it": "Registrare una dimostrazione",
+              "en": "Record a demonstration"
+            },
+            "paid": [
+              "Loom"
+            ],
+            "phase": {
+              "loom": [
+                "screen_voice",
+                "video_mp4"
+              ]
+            }
+          },
+          {
+            "id": "captions",
+            "name": {
+              "it": "Correggere e sincronizzare i sottotitoli",
+              "en": "Correct and sync captions"
+            },
+            "paid": [
+              "Camtasia"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "digital-media-library",
+        "name": {
+          "it": "Biblioteca digitale",
+          "en": "Digital media library"
+        },
+        "description": {
+          "it": "Organizza film, musica ed ebook, prepara i file per i tuoi dispositivi e conserva una copia di sicurezza.",
+          "en": "Organize films, music and ebooks, prepare files for your devices and keep a backup."
+        },
+        "steps": [
+          {
+            "id": "films",
+            "name": {
+              "it": "Catalogare e riprodurre film",
+              "en": "Catalog and play films"
+            },
+            "paid": [
+              "Plex Pass"
+            ]
+          },
+          {
+            "id": "music",
+            "name": {
+              "it": "Ascoltare la propria musica",
+              "en": "Stream your music collection"
+            },
+            "paid": [
+              "Audirvāna Origin"
+            ]
+          },
+          {
+            "id": "convert",
+            "name": {
+              "it": "Convertire più video in coda",
+              "en": "Convert multiple videos in a queue"
+            },
+            "paid": [
+              "Adobe Media Encoder"
+            ]
+          },
+          {
+            "id": "subtitles",
+            "name": {
+              "it": "Correggere i sottotitoli",
+              "en": "Fix subtitles"
+            },
+            "paid": [
+              "EZTitles"
+            ]
+          },
+          {
+            "id": "ebooks",
+            "name": {
+              "it": "Organizzare gli ebook",
+              "en": "Organize ebooks"
+            },
+            "paid": [
+              "BookFusion Advanced"
+            ]
+          },
+          {
+            "id": "backup",
+            "name": {
+              "it": "Creare una copia di sicurezza",
+              "en": "Back up the collection"
+            },
+            "paid": [
+              "Backblaze Computer Backup"
+            ]
+          }
+        ]
+      }
+    ],
+    "rankings": [
+      {
+        "id": "design-it",
+        "name": {
+          "it": "Design · Italia",
+          "en": "Design · Italy"
+        },
+        "metric": {
+          "it": "Uso dichiarato",
+          "en": "Reported use"
+        },
+        "scope": {
+          "it": "529 partecipanti al sondaggio aperto 2026. Estratto per le app del kit.",
+          "en": "529 participants in the 2026 open survey. Extract for apps in the kit."
+        },
+        "source": "https://xdapolidesign.com/wp-content/uploads/2026/09/Stato-UX-Italia-2026-Experience-Design-Academy.pdf#page=39",
+        "publisher": "POLI.design · Experience Design Academy",
+        "entries": [
+          {
+            "paid": "Figma",
+            "value": 91,
+            "apps": [
+              "figcraft",
+              "doop",
+              "openpencil",
+              "penpot"
+            ],
+            "compare": "figma"
+          },
+          {
+            "paid": "Adobe Illustrator",
+            "value": 29,
+            "apps": [
+              "inks",
+              "vectorcraft"
+            ],
+            "compare": "illustrator"
+          },
+          {
+            "paid": "Adobe Photoshop",
+            "value": 25,
+            "apps": [
+              "gimp",
+              "photocraft",
+              "krita"
+            ],
+            "compare": "photoshop"
+          },
+          {
+            "paid": "Adobe InDesign",
+            "value": 6,
+            "apps": [
+              "scribus",
+              "designcraft"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "architecture-aibd",
+        "name": {
+          "it": "Architettura · AIBD",
+          "en": "Architecture · AIBD"
+        },
+        "metric": {
+          "it": "Software principale",
+          "en": "Primary software"
+        },
+        "scope": {
+          "it": "165 risposte da progettisti di edilizia residenziale, 2026. Estratto per le app del kit.",
+          "en": "165 responses from residential building designers, 2026. Extract for apps in the kit."
+        },
+        "source": "https://american-institute-of-building-design-aibd.kit.com/posts/2026-architectural-software-survey-results-are-in",
+        "publisher": "American Institute of Building Design",
+        "entries": [
+          {
+            "paid": "Chief Architect",
+            "value": 33.9,
+            "apps": [
+              "free"
+            ]
+          },
+          {
+            "paid": "SoftPlan",
+            "value": 19.4,
+            "apps": [
+              "free"
+            ]
+          },
+          {
+            "paid": "Revit",
+            "value": 12.1,
+            "apps": [
+              "free"
+            ]
+          },
+          {
+            "paid": "AutoCAD",
+            "value": 10.9,
+            "apps": [
+              "librecad",
+              "free"
+            ]
+          },
+          {
+            "paid": "Archicad",
+            "value": 6.1,
+            "apps": [
+              "free"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "companies-moss",
+        "name": {
+          "it": "Aziende · spesa rilevata",
+          "en": "Companies · recorded spending"
+        },
+        "metric": {
+          "it": "Aziende con acquisti",
+          "en": "Companies with purchases"
+        },
+        "scope": {
+          "it": "Aziende europee della categoria Design nel campione Moss. Dati di pagamento fino a maggio 2026. Estratto di due fornitori.",
+          "en": "European companies in the Design category in the Moss sample. Payment data through May 2026. Two vendors shown."
+        },
+        "source": "https://www.getmoss.com/vendor-market-spend/design-tools",
+        "publisher": "Moss",
+        "entries": [
+          {
+            "paid": "Adobe · suite",
+            "value": 68.4,
+            "apps": [
+              "gimp",
+              "photocraft",
+              "inks",
+              "vectorcraft",
+              "scribus",
+              "designcraft"
+            ]
+          },
+          {
+            "paid": "Figma",
+            "value": 35.7,
+            "apps": [
+              "figcraft",
+              "doop",
+              "openpencil",
+              "penpot"
+            ],
+            "compare": "figma"
+          }
+        ]
+      }
+    ]
+  },
+  "find": {
+    "schema_version": 1,
+    "intents": [
+      {
+        "id": "dictation",
+        "example": {
+          "it": "Vorrei scrivere in tutte le app dettando",
+          "en": "I want to type in any app by speaking"
+        },
+        "match": [
+          [
+            "dettatur"
+          ],
+          [
+            "dettand"
+          ],
+          [
+            "dettar"
+          ],
+          [
+            "dictat"
+          ],
+          [
+            "speech to text"
+          ],
+          [
+            "scriv",
+            "voce"
+          ],
+          [
+            "scriv",
+            "parland"
+          ],
+          [
+            "type",
+            "speak"
+          ],
+          [
+            "voice",
+            "typing"
+          ]
+        ],
+        "exclude": [
+          "riunion",
+          "meeting",
+          "audio di sistema",
+          "system audio",
+          "live caption",
+          "sottotitol"
+        ]
+      },
+      {
+        "id": "password-management",
+        "example": {
+          "it": "Cerco un gestore di password open source",
+          "en": "I need an open-source password manager"
+        },
+        "match": [
+          [
+            "1password"
+          ],
+          [
+            "1 password"
+          ],
+          [
+            "onepassword"
+          ],
+          [
+            "one password"
+          ],
+          [
+            "gestor",
+            "password"
+          ],
+          [
+            "password",
+            "manager"
+          ],
+          [
+            "password",
+            "vault"
+          ],
+          [
+            "password",
+            "cassaforte"
+          ],
+          [
+            "salv",
+            "password"
+          ],
+          [
+            "condivid",
+            "password"
+          ],
+          [
+            "store",
+            "password"
+          ],
+          [
+            "manag",
+            "password"
+          ],
+          [
+            "shar",
+            "password"
+          ],
+          [
+            "vaultwarden"
+          ]
+        ]
+      },
+      {
+        "id": "meeting-notes",
+        "example": {
+          "it": "Voglio la trascrizione e il riepilogo di una riunione",
+          "en": "Transcribe and summarize a meeting"
+        },
+        "match": [
+          [
+            "riunion",
+            "trascriv"
+          ],
+          [
+            "riunion",
+            "trascriz"
+          ],
+          [
+            "riunion",
+            "riassum"
+          ],
+          [
+            "riunion",
+            "riepilog"
+          ],
+          [
+            "meeting",
+            "transcrib"
+          ],
+          [
+            "meeting",
+            "summar"
+          ],
+          [
+            "meeting",
+            "notes"
+          ],
+          [
+            "verbale",
+            "riunion"
+          ]
+        ]
+      },
+      {
+        "id": "screen-ocr",
+        "example": {
+          "it": "Copia il testo che vedo sullo schermo",
+          "en": "Copy text from a region of my screen"
+        },
+        "match": [
+          [
+            "scherm",
+            "testo"
+          ],
+          [
+            "screenshot",
+            "testo"
+          ],
+          [
+            "scherm",
+            "ocr"
+          ],
+          [
+            "screen",
+            "text"
+          ],
+          [
+            "screen",
+            "ocr"
+          ],
+          [
+            "screenshot",
+            "text"
+          ]
+        ]
+      },
+      {
+        "id": "pdf-ocr",
+        "example": {
+          "it": "Rendi ricercabile un PDF scansionato",
+          "en": "Make a scanned PDF searchable"
+        },
+        "match": [
+          [
+            "pdf",
+            "scans"
+          ],
+          [
+            "pdf",
+            "scanned"
+          ],
+          [
+            "pdf",
+            "ricerc"
+          ],
+          [
+            "pdf",
+            "searchab"
+          ],
+          [
+            "pdf",
+            "ocr"
+          ],
+          [
+            "pdf",
+            "testo",
+            "estr"
+          ]
+        ]
+      },
+      {
+        "id": "encrypted-backup",
+        "example": {
+          "it": "Fai un backup cifrato dei miei file",
+          "en": "Back up and encrypt my files"
+        },
+        "match": [
+          [
+            "backup",
+            "cifr"
+          ],
+          [
+            "backup",
+            "cript"
+          ],
+          [
+            "back up",
+            "encrypt"
+          ],
+          [
+            "backup",
+            "encrypt"
+          ],
+          [
+            "copi",
+            "sicurezz",
+            "file"
+          ],
+          [
+            "ripristin",
+            "file"
+          ],
+          [
+            "restor",
+            "file"
+          ]
+        ]
+      },
+      {
+        "id": "system-snapshot",
+        "example": {
+          "it": "Ripristina Linux dopo un aggiornamento",
+          "en": "Restore Linux after a system update"
+        },
+        "match": [
+          [
+            "linux",
+            "ripristin",
+            "aggiorn"
+          ],
+          [
+            "linux",
+            "restor",
+            "updat"
+          ],
+          [
+            "snapshot",
+            "sistem"
+          ],
+          [
+            "system snapshot"
+          ]
+        ]
+      },
+      {
+        "id": "local-files",
+        "example": {
+          "it": "Passa file dal telefono al computer senza cloud",
+          "en": "Send files from my phone to my computer without the cloud"
+        },
+        "match": [
+          [
+            "file",
+            "telefon"
+          ],
+          [
+            "file",
+            "phone"
+          ],
+          [
+            "file",
+            "senza cloud"
+          ],
+          [
+            "file",
+            "without the cloud"
+          ],
+          [
+            "file",
+            "rete locale"
+          ],
+          [
+            "file",
+            "local network"
+          ]
+        ]
+      },
+      {
+        "id": "schedule-social",
+        "example": {
+          "it": "Programma i post dei social da un calendario",
+          "en": "Schedule social posts from a calendar"
+        },
+        "match": [
+          [
+            "programm",
+            "social"
+          ],
+          [
+            "post",
+            "social",
+            "calendar"
+          ],
+          [
+            "schedul",
+            "social"
+          ],
+          [
+            "post",
+            "mastodon",
+            "programm"
+          ]
+        ]
+      },
+      {
+        "id": "email-campaigns",
+        "example": {
+          "it": "Voglio inviare una newsletter agli iscritti",
+          "en": "Send an email newsletter to subscribers"
+        },
+        "match": [
+          [
+            "newsletter"
+          ],
+          [
+            "campagn",
+            "email"
+          ],
+          [
+            "campagn",
+            "mail"
+          ],
+          [
+            "mailing",
+            "list"
+          ],
+          [
+            "email",
+            "campaign"
+          ]
+        ]
+      },
+      {
+        "id": "lead-forms",
+        "example": {
+          "it": "Raccogli i contatti dal mio sito con un modulo",
+          "en": "Collect leads from my website with a form"
+        },
+        "match": [
+          [
+            "contatt",
+            "modul"
+          ],
+          [
+            "lead",
+            "form"
+          ],
+          [
+            "contatt",
+            "form"
+          ],
+          [
+            "collec",
+            "contact",
+            "form"
+          ],
+          [
+            "modul",
+            "lead"
+          ]
+        ]
+      },
+      {
+        "id": "private-vpn",
+        "example": {
+          "it": "Collega i dispositivi dell’ufficio in una VPN privata",
+          "en": "Connect my office devices to a private VPN"
+        },
+        "match": [
+          [
+            "vpn",
+            "privat"
+          ],
+          [
+            "vpn",
+            "wireguard"
+          ],
+          [
+            "vpn",
+            "dispositiv"
+          ],
+          [
+            "vpn",
+            "device"
+          ],
+          [
+            "wireguard",
+            "pannell"
+          ],
+          [
+            "wireguard",
+            "dashboard"
+          ]
+        ]
+      },
+      {
+        "id": "screen-recording",
+        "example": {
+          "it": "Registra lo schermo e il microfono",
+          "en": "Record my screen and microphone"
+        },
+        "match": [
+          [
+            "regist",
+            "scherm"
+          ],
+          [
+            "record",
+            "screen"
+          ],
+          [
+            "cattur",
+            "scherm",
+            "video"
+          ]
+        ],
+        "exclude": [
+          "webcam",
+          "fotocamera",
+          "camera overlay",
+          "facecam",
+          "screenshot"
+        ]
+      },
+      {
+        "id": "screen-and-camera",
+        "example": {
+          "it": "Registra lo schermo con la webcam in un angolo",
+          "en": "Record my screen with a webcam overlay"
+        },
+        "match": [
+          [
+            "scherm",
+            "webcam"
+          ],
+          [
+            "scherm",
+            "fotocamera"
+          ],
+          [
+            "screen",
+            "webcam"
+          ],
+          [
+            "screen",
+            "camera overlay"
+          ],
+          [
+            "screen",
+            "facecam"
+          ]
+        ]
+      },
+      {
+        "id": "video-editing",
+        "exclude": [
+          "proxy",
+          "proxies"
+        ],
+        "example": {
+          "it": "Monta più clip video e aggiungi transizioni",
+          "en": "Edit multiple video clips and add transitions"
+        },
+        "match": [
+          [
+            "monta",
+            "clip"
+          ],
+          [
+            "montar",
+            "video"
+          ],
+          [
+            "montagg",
+            "video"
+          ],
+          [
+            "edit",
+            "video",
+            "clip"
+          ],
+          [
+            "edit",
+            "video",
+            "transition"
+          ],
+          [
+            "video",
+            "timeline"
+          ]
+        ]
+      },
+      {
+        "id": "lossless-video-trim",
+        "example": {
+          "it": "Taglia un video senza ricodificarlo",
+          "en": "Trim a video without re-encoding it"
+        },
+        "match": [
+          [
+            "tagli",
+            "video",
+            "ricodific"
+          ],
+          [
+            "tagli",
+            "video",
+            "senza perdere qualita"
+          ],
+          [
+            "trim",
+            "video",
+            "without re encod"
+          ],
+          [
+            "cut",
+            "video",
+            "without re encod"
+          ],
+          [
+            "lossless",
+            "video",
+            "cut"
+          ]
+        ]
+      },
+      {
+        "id": "video-subtitles",
+        "example": {
+          "it": "Crea e sincronizza i sottotitoli di un video",
+          "en": "Create and sync subtitles for a video"
+        },
+        "match": [
+          [
+            "sottotitol",
+            "video"
+          ],
+          [
+            "crea",
+            "sottotitol"
+          ],
+          [
+            "edit",
+            "subtitle"
+          ],
+          [
+            "creat",
+            "subtitle"
+          ],
+          [
+            "caption",
+            "video"
+          ]
+        ]
+      },
+      {
+        "id": "video-compression",
+        "example": {
+          "it": "Comprimi un video per inviarlo",
+          "en": "Compress a video so I can send it"
+        },
+        "match": [
+          [
+            "comprim",
+            "video"
+          ],
+          [
+            "ridurr",
+            "pes",
+            "video"
+          ],
+          [
+            "compress",
+            "video"
+          ],
+          [
+            "video",
+            "smaller"
+          ],
+          [
+            "video",
+            "less space"
+          ]
+        ]
+      },
+      {
+        "id": "ai-video",
+        "example": {
+          "it": "Genera video con AI sul mio computer",
+          "en": "Generate AI video on my own computer"
+        },
+        "match": [
+          [
+            "gener",
+            "video",
+            "ai"
+          ],
+          [
+            "gener",
+            "video",
+            "locale"
+          ],
+          [
+            "higgsfield"
+          ],
+          [
+            "video",
+            "generat",
+            "local"
+          ]
+        ]
+      },
+      {
+        "id": "game-development",
+        "example": {
+          "it": "Crea il prototipo di un videogioco",
+          "en": "Build a video game prototype"
+        },
+        "match": [
+          [
+            "crea",
+            "videogioc"
+          ],
+          [
+            "svilupp",
+            "videogioc"
+          ],
+          [
+            "prototip",
+            "videogioc"
+          ],
+          [
+            "build",
+            "video game"
+          ],
+          [
+            "creat",
+            "video game"
+          ],
+          [
+            "make",
+            "a game"
+          ],
+          [
+            "game development"
+          ],
+          [
+            "game prototype"
+          ]
+        ],
+        "exclude": [
+          "game trailer",
+          "trailer del videogioco"
+        ]
+      },
+      {
+        "id": "remote-desktop",
+        "example": {
+          "it": "Vorrei controllare un computer da remoto",
+          "en": "I want to control a computer remotely"
+        },
+        "match": [
+          [
+            "desktop remoto"
+          ],
+          [
+            "accesso remoto"
+          ],
+          [
+            "controll",
+            "remoto"
+          ],
+          [
+            "assistenza remota"
+          ],
+          [
+            "remote desktop"
+          ],
+          [
+            "control",
+            "remot"
+          ],
+          [
+            "remote support"
+          ],
+          [
+            "vnc"
+          ]
+        ]
+      },
+      {
+        "id": "screen-sharing",
+        "example": {
+          "it": "Vorrei condividere lo schermo con un altro dispositivo",
+          "en": "I want to share my screen with another device"
+        },
+        "match": [
+          [
+            "condivid",
+            "schermo"
+          ],
+          [
+            "condivision",
+            "schermo"
+          ],
+          [
+            "mostr",
+            "schermo"
+          ],
+          [
+            "share",
+            "screen"
+          ],
+          [
+            "screen sharing"
+          ],
+          [
+            "screen mirror"
+          ]
+        ]
+      },
+      {
+        "id": "window-tiling",
+        "example": {
+          "it": "Vorrei affiancare le finestre con la tastiera",
+          "en": "I want to tile windows with keyboard shortcuts"
+        },
+        "match": [
+          [
+            "affianc",
+            "finestr"
+          ],
+          [
+            "finestr",
+            "griglia"
+          ],
+          [
+            "tile",
+            "window"
+          ],
+          [
+            "snap",
+            "window"
+          ],
+          [
+            "organizz",
+            "finestr"
+          ]
+        ]
+      },
+      {
+        "id": "window-switching",
+        "example": {
+          "it": "Mostrami le anteprime quando cambio finestra",
+          "en": "Show window previews when I switch apps"
+        },
+        "match": [
+          [
+            "anteprim",
+            "finestr"
+          ],
+          [
+            "camb",
+            "finestr"
+          ],
+          [
+            "window",
+            "preview"
+          ],
+          [
+            "switch",
+            "window"
+          ],
+          [
+            "alt tab"
+          ]
+        ]
+      },
+      {
+        "id": "menu-bar",
+        "example": {
+          "it": "Voglio nascondere le icone della barra dei menu del Mac",
+          "en": "I want to hide icons in my Mac menu bar"
+        },
+        "match": [
+          [
+            "nascond",
+            "barra",
+            "menu"
+          ],
+          [
+            "riordin",
+            "barra",
+            "menu"
+          ],
+          [
+            "hide",
+            "menu bar"
+          ],
+          [
+            "organiz",
+            "menu bar"
+          ],
+          [
+            "bartender"
+          ]
+        ]
+      },
+      {
+        "id": "clipboard-history",
+        "example": {
+          "it": "Voglio recuperare un testo che avevo copiato prima",
+          "en": "I want to find text I copied earlier"
+        },
+        "match": [
+          [
+            "cronologia",
+            "appunti"
+          ],
+          [
+            "recuper",
+            "copiat"
+          ],
+          [
+            "clipboard",
+            "history"
+          ],
+          [
+            "find",
+            "copied"
+          ],
+          [
+            "previously",
+            "copied"
+          ]
+        ]
+      },
+      {
+        "id": "monitor-brightness",
+        "example": {
+          "it": "Vorrei regolare la luminosità di un monitor esterno dal Mac",
+          "en": "I want to control the brightness of an external display"
+        },
+        "match": [
+          [
+            "luminosit",
+            "monitor"
+          ],
+          [
+            "brightness",
+            "display"
+          ],
+          [
+            "brightness",
+            "monitor"
+          ],
+          [
+            "volume",
+            "monitor"
+          ]
+        ]
+      },
+      {
+        "id": "remap-input",
+        "example": {
+          "it": "Mi serve rimappare i tasti della tastiera o del mouse",
+          "en": "I need to remap keyboard keys or mouse buttons"
+        },
+        "match": [
+          [
+            "rimapp",
+            "tast"
+          ],
+          [
+            "rimapp",
+            "mouse"
+          ],
+          [
+            "remap",
+            "key"
+          ],
+          [
+            "remap",
+            "mouse"
+          ],
+          [
+            "mouse",
+            "scorriment"
+          ]
+        ]
+      },
+      {
+        "id": "color-picker",
+        "example": {
+          "it": "Voglio prendere un colore dallo schermo",
+          "en": "I want to pick a color from my screen"
+        },
+        "match": [
+          [
+            "prend",
+            "color",
+            "schermo"
+          ],
+          [
+            "campion",
+            "color"
+          ],
+          [
+            "color",
+            "picker"
+          ],
+          [
+            "pick",
+            "color",
+            "screen"
+          ]
+        ]
+      },
+      {
+        "id": "visual-diagrams",
+        "example": {
+          "it": "Mi serve disegnare un diagramma di flusso",
+          "en": "I need to draw a flowchart"
+        },
+        "match": [
+          [
+            "diagramma",
+            "fluss"
+          ],
+          [
+            "disegn",
+            "diagramm"
+          ],
+          [
+            "draw",
+            "flowchart"
+          ],
+          [
+            "create",
+            "flowchart"
+          ],
+          [
+            "lucidchart"
+          ]
+        ]
+      },
+      {
+        "id": "page-layout",
+        "example": {
+          "it": "Voglio impaginare un portfolio con testi e fotografie",
+          "en": "I want to lay out a photo portfolio"
+        },
+        "match": [
+          [
+            "impagin",
+            "portfolio"
+          ],
+          [
+            "impagin",
+            "brochure"
+          ],
+          [
+            "foto",
+            "impagin"
+          ],
+          [
+            "lay out",
+            "portfolio"
+          ],
+          [
+            "indesign"
+          ]
+        ]
+      },
+      {
+        "id": "raw-development",
+        "example": {
+          "it": "Voglio modificare esposizione e colori dei miei RAW",
+          "en": "I want to develop RAW photos"
+        },
+        "match": [
+          [
+            "raw",
+            "modific"
+          ],
+          [
+            "raw",
+            "svilupp"
+          ],
+          [
+            "raw",
+            "color"
+          ],
+          [
+            "develop",
+            "raw"
+          ],
+          [
+            "raw",
+            "photos"
+          ],
+          [
+            "lightroom"
+          ]
+        ]
+      },
+      {
+        "id": "photo-library",
+        "example": {
+          "it": "Mi serve organizzare migliaia di foto con tag e album",
+          "en": "I need to organize photos with tags and albums"
+        },
+        "match": [
+          [
+            "organiz",
+            "foto",
+            "tag"
+          ],
+          [
+            "foto",
+            "album"
+          ],
+          [
+            "organiz",
+            "photo",
+            "tag"
+          ],
+          [
+            "photo",
+            "library",
+            "album"
+          ],
+          [
+            "digikam"
+          ]
+        ]
+      },
+      {
+        "id": "design-composite",
+        "example": {
+          "it": "Voglio fare compositing video con i nodi",
+          "en": "I want node-based video compositing"
+        },
+        "match": [
+          [
+            "composit",
+            "nodi"
+          ],
+          [
+            "composit",
+            "video"
+          ],
+          [
+            "node based",
+            "composit"
+          ],
+          [
+            "node",
+            "composit"
+          ]
+        ]
+      },
+      {
+        "id": "proxy-editing",
+        "example": {
+          "it": "Voglio montare un video 4K usando clip proxy",
+          "en": "I want to edit 4K footage with proxies"
+        },
+        "match": [
+          [
+            "mont",
+            "proxy"
+          ],
+          [
+            "video",
+            "proxy"
+          ],
+          [
+            "edit",
+            "prox"
+          ],
+          [
+            "footage",
+            "prox"
+          ]
+        ]
+      },
+      {
+        "id": "motion-graphics",
+        "example": {
+          "it": "Mi serve animare forme ed elementi grafici per un video",
+          "en": "I need to animate vector graphics for a video"
+        },
+        "match": [
+          [
+            "anim",
+            "forme"
+          ],
+          [
+            "anim",
+            "grafic",
+            "video"
+          ],
+          [
+            "motion graphics"
+          ],
+          [
+            "anim",
+            "vector",
+            "video"
+          ],
+          [
+            "after effects"
+          ]
+        ]
+      },
+      {
+        "id": "voice-cleanup",
+        "example": {
+          "it": "Voglio togliere il rumore di fondo da una registrazione vocale",
+          "en": "I want to remove background noise from a voice recording"
+        },
+        "match": [
+          [
+            "rumore",
+            "fondo",
+            "voc"
+          ],
+          [
+            "rumore",
+            "fondo",
+            "registr"
+          ],
+          [
+            "noise",
+            "voic",
+            "record"
+          ],
+          [
+            "clean",
+            "dialogue"
+          ],
+          [
+            "riduzione",
+            "rumore",
+            "audio"
+          ]
+        ]
+      },
+      {
+        "id": "audio-mixing",
+        "example": {
+          "it": "Vorrei mixare più tracce audio e regolare i livelli",
+          "en": "I want to mix multiple audio tracks"
+        },
+        "match": [
+          [
+            "mix",
+            "tracc"
+          ],
+          [
+            "mix",
+            "audio",
+            "tracks"
+          ],
+          [
+            "missagg",
+            "tracc"
+          ],
+          [
+            "mix",
+            "tracks"
+          ],
+          [
+            "multitraccia",
+            "mix"
+          ]
+        ]
+      },
+      {
+        "id": "beat-making",
+        "example": {
+          "it": "Voglio creare un beat di batteria con pattern",
+          "en": "I want to program drum beats from patterns"
+        },
+        "match": [
+          [
+            "beat",
+            "batter"
+          ],
+          [
+            "batter",
+            "pattern"
+          ],
+          [
+            "drum",
+            "pattern"
+          ],
+          [
+            "program",
+            "drum"
+          ]
+        ]
+      },
+      {
+        "id": "midi-composition",
+        "example": {
+          "it": "Voglio scrivere note MIDI in un piano roll",
+          "en": "I want to compose MIDI in a piano roll"
+        },
+        "match": [
+          [
+            "scriv",
+            "midi"
+          ],
+          [
+            "compon",
+            "midi"
+          ],
+          [
+            "compos",
+            "midi"
+          ],
+          [
+            "piano roll"
+          ]
+        ]
+      },
+      {
+        "id": "pixel-art",
+        "example": {
+          "it": "Vorrei disegnare sprite e animazioni pixel art",
+          "en": "I want to draw pixel art sprites and animations"
+        },
+        "match": [
+          [
+            "pixel art"
+          ],
+          [
+            "disegn",
+            "sprite"
+          ],
+          [
+            "draw",
+            "sprite"
+          ],
+          [
+            "sprite",
+            "anim"
+          ],
+          [
+            "aseprite"
+          ]
+        ]
+      },
+      {
+        "id": "cad-modeling",
+        "example": {
+          "it": "Voglio disegnare un pezzo 3D parametrico",
+          "en": "I want to design a parametric 3D part"
+        },
+        "match": [
+          [
+            "modell",
+            "parametric"
+          ],
+          [
+            "pezz",
+            "3d",
+            "parametric"
+          ],
+          [
+            "parametric",
+            "model"
+          ],
+          [
+            "parametric",
+            "3d",
+            "part"
+          ],
+          [
+            "autodesk fusion"
+          ]
+        ]
+      },
+      {
+        "id": "printed-parts",
+        "example": {
+          "it": "Voglio preparare il G-code per la stampante 3D",
+          "en": "I want to slice a model for 3D printing"
+        },
+        "match": [
+          [
+            "g code",
+            "stamp"
+          ],
+          [
+            "stamp",
+            "3d",
+            "slic"
+          ],
+          [
+            "slice",
+            "3d",
+            "print"
+          ],
+          [
+            "simplify3d"
+          ]
+        ]
+      },
+      {
+        "id": "electronic-board-design",
+        "example": {
+          "it": "Voglio disegnare lo schema di una scheda elettronica",
+          "en": "I want to design a circuit board schematic"
+        },
+        "match": [
+          [
+            "scheda",
+            "elettron"
+          ],
+          [
+            "progett",
+            "pcb"
+          ],
+          [
+            "circuit board"
+          ],
+          [
+            "pcb",
+            "design"
+          ],
+          [
+            "altium"
+          ]
+        ]
+      },
+      {
+        "id": "api-testing",
+        "example": {
+          "it": "Voglio provare le API con collezioni di richieste",
+          "en": "I want to test API requests in collections"
+        },
+        "match": [
+          [
+            "prov",
+            "api"
+          ],
+          [
+            "test",
+            "api"
+          ],
+          [
+            "api",
+            "richiest"
+          ],
+          [
+            "api",
+            "request"
+          ],
+          [
+            "postman"
+          ]
+        ]
+      },
+      {
+        "id": "database-gui",
+        "example": {
+          "it": "Cerco un programma per esplorare il database con SQL",
+          "en": "I need a GUI to browse a SQL database"
+        },
+        "match": [
+          [
+            "esplor",
+            "database"
+          ],
+          [
+            "consult",
+            "database"
+          ],
+          [
+            "gui",
+            "database"
+          ],
+          [
+            "browse",
+            "database"
+          ],
+          [
+            "datagrip"
+          ]
+        ]
+      },
+      {
+        "id": "virtual-machines",
+        "example": {
+          "it": "Voglio provare un altro sistema in una macchina virtuale",
+          "en": "I want to test another OS in a virtual machine"
+        },
+        "match": [
+          [
+            "macchin",
+            "virtual"
+          ],
+          [
+            "virtual machine"
+          ],
+          [
+            "parallels"
+          ],
+          [
+            "emul",
+            "sistema"
+          ]
+        ]
+      },
+      {
+        "id": "project-timeline",
+        "example": {
+          "it": "Voglio pianificare un progetto con un diagramma di Gantt",
+          "en": "I want to plan a project on a Gantt chart"
+        },
+        "match": [
+          [
+            "gantt"
+          ],
+          [
+            "pianific",
+            "progett",
+            "scad"
+          ],
+          [
+            "project",
+            "milestone"
+          ]
+        ]
+      },
+      {
+        "id": "office-documents",
+        "example": {
+          "it": "Voglio modificare documenti Word senza Microsoft Office",
+          "en": "I want to edit Word documents without Microsoft Office"
+        },
+        "match": [
+          [
+            "modific",
+            "document",
+            "word"
+          ],
+          [
+            "edit",
+            "word",
+            "document"
+          ],
+          [
+            "crea",
+            "document",
+            "word"
+          ]
+        ]
+      },
+      {
+        "id": "office-spreadsheets",
+        "example": {
+          "it": "Voglio creare un foglio di calcolo con tabelle pivot",
+          "en": "I want a spreadsheet with pivot tables"
+        },
+        "match": [
+          [
+            "foglio",
+            "calcolo"
+          ],
+          [
+            "pivot",
+            "tabell"
+          ],
+          [
+            "spreadsheet"
+          ],
+          [
+            "pivot",
+            "table"
+          ]
+        ]
+      },
+      {
+        "id": "pdf-organize",
+        "example": {
+          "it": "Voglio unire e dividere le pagine di un PDF",
+          "en": "I want to merge and split PDF pages"
+        },
+        "match": [
+          [
+            "unir",
+            "pdf"
+          ],
+          [
+            "divid",
+            "pdf"
+          ],
+          [
+            "split",
+            "pdf"
+          ],
+          [
+            "merge",
+            "pdf"
+          ]
+        ]
+      },
+      {
+        "id": "research-library",
+        "example": {
+          "it": "Mi serve organizzare la bibliografia di una tesi",
+          "en": "I need to organize research citations and bibliography"
+        },
+        "match": [
+          [
+            "bibliograf"
+          ],
+          [
+            "bibliograph"
+          ],
+          [
+            "organizz",
+            "citaz"
+          ],
+          [
+            "manage",
+            "citation"
+          ],
+          [
+            "reference",
+            "manager"
+          ],
+          [
+            "endnote"
+          ]
+        ]
+      },
+      {
+        "id": "spaced-repetition",
+        "example": {
+          "it": "Vorrei ripassare con schede a ripetizione dilazionata",
+          "en": "I want to study using spaced repetition flashcards"
+        },
+        "match": [
+          [
+            "ripetizion",
+            "dilazion"
+          ],
+          [
+            "spaced repetition"
+          ],
+          [
+            "study",
+            "flashcard"
+          ],
+          [
+            "ripass",
+            "sched"
+          ]
+        ]
+      },
+      {
+        "id": "website-analytics",
+        "example": {
+          "it": "Vorrei misurare il traffico del sito sul mio server",
+          "en": "I want self-hosted website traffic analytics"
+        },
+        "match": [
+          [
+            "traffico",
+            "sito"
+          ],
+          [
+            "misur",
+            "visite",
+            "sito"
+          ],
+          [
+            "website",
+            "traffic"
+          ],
+          [
+            "website",
+            "analytic"
+          ],
+          [
+            "adobe analytics"
+          ]
+        ]
+      },
+      {
+        "id": "customer-surveys",
+        "example": {
+          "it": "Voglio creare un sondaggio per raccogliere il feedback dei clienti",
+          "en": "I want to run a survey to collect customer feedback"
+        },
+        "match": [
+          [
+            "sondagg",
+            "feedback"
+          ],
+          [
+            "sondagg",
+            "client"
+          ],
+          [
+            "survey",
+            "feedback"
+          ],
+          [
+            "collect",
+            "feedback"
+          ],
+          [
+            "typeform"
+          ]
+        ]
+      },
+      {
+        "id": "invoice-management",
+        "example": {
+          "it": "Devo preparare preventivi e fatture per i clienti",
+          "en": "I need to prepare invoices and quotes for clients"
+        },
+        "match": [
+          [
+            "preventiv",
+            "fattur"
+          ],
+          [
+            "prepar",
+            "fattur"
+          ],
+          [
+            "prepar",
+            "invoice"
+          ],
+          [
+            "track",
+            "invoice"
+          ],
+          [
+            "freshbooks"
+          ]
+        ]
+      },
+      {
+        "id": "disk-usage",
+        "example": {
+          "it": "Voglio capire quali cartelle mi occupano tutto il disco",
+          "en": "I want to see which folders take up disk space"
+        },
+        "match": [
+          [
+            "cartell",
+            "disco"
+          ],
+          [
+            "spazio",
+            "disco"
+          ],
+          [
+            "folder",
+            "disk space"
+          ],
+          [
+            "disk",
+            "usage"
+          ],
+          [
+            "daisydisk"
+          ]
+        ]
+      },
+      {
+        "id": "folder-sync",
+        "example": {
+          "it": "Voglio sincronizzare una cartella tra due computer",
+          "en": "I want to synchronize a folder between two computers"
+        },
+        "match": [
+          [
+            "sincron",
+            "cartell"
+          ],
+          [
+            "synchroniz",
+            "folder"
+          ],
+          [
+            "sync",
+            "folder"
+          ],
+          [
+            "resilio sync"
+          ]
+        ]
+      },
+      {
+        "id": "system-monitoring",
+        "example": {
+          "it": "Cerco un modo per vedere CPU e memoria dalla barra",
+          "en": "I want to monitor CPU and memory from the menu bar"
+        },
+        "match": [
+          [
+            "veder",
+            "cpu",
+            "memoria"
+          ],
+          [
+            "monitor",
+            "cpu",
+            "memory"
+          ],
+          [
+            "cpu",
+            "memory",
+            "menu bar"
+          ],
+          [
+            "istat menus"
+          ]
+        ]
+      },
+      {
+        "id": "container-management",
+        "example": {
+          "it": "Voglio gestire gli stack Docker da una dashboard",
+          "en": "I want to manage Docker stacks from a dashboard"
+        },
+        "match": [
+          [
+            "docker",
+            "stack"
+          ],
+          [
+            "pannello docker"
+          ],
+          [
+            "docker dashboard"
+          ],
+          [
+            "docker compose",
+            "interfaccia"
+          ]
+        ]
+      },
+      {
+        "id": "kubernetes-dashboard",
+        "example": {
+          "it": "Mi serve una dashboard per esplorare un cluster Kubernetes",
+          "en": "I need to browse a Kubernetes cluster in a dashboard"
+        },
+        "match": [
+          [
+            "kubernetes",
+            "dashboard"
+          ],
+          [
+            "kubernetes",
+            "kubeconfig"
+          ],
+          [
+            "kubernetes",
+            "risorse"
+          ],
+          [
+            "kubernetes",
+            "resources"
+          ]
+        ]
+      },
+      {
+        "id": "service-availability",
+        "example": {
+          "it": "Avvisami se il mio sito è irraggiungibile",
+          "en": "Notify me when my website is down"
+        },
+        "match": [
+          [
+            "sito",
+            "irraggiungib"
+          ],
+          [
+            "sito",
+            "offline"
+          ],
+          [
+            "website",
+            "down"
+          ],
+          [
+            "uptime monitor"
+          ],
+          [
+            "controll",
+            "disponibil",
+            "api"
+          ],
+          [
+            "monitor",
+            "api",
+            "availability"
+          ]
+        ]
+      },
+      {
+        "id": "scheduled-job-monitor",
+        "example": {
+          "it": "Voglio sapere se un job cron non parte",
+          "en": "I want an alert if a cron job is missed"
+        },
+        "match": [
+          [
+            "job cron"
+          ],
+          [
+            "cron job"
+          ],
+          [
+            "cron",
+            "avvis"
+          ],
+          [
+            "scheduled job",
+            "miss"
+          ]
+        ]
+      },
+      {
+        "id": "reverse-proxy-gui",
+        "example": {
+          "it": "Voglio gestire il reverse proxy da una dashboard",
+          "en": "I need a dashboard to manage a reverse proxy"
+        },
+        "match": [
+          [
+            "reverse proxy"
+          ],
+          [
+            "proxy inverso"
+          ],
+          [
+            "gestir",
+            "certificat",
+            "https"
+          ]
+        ]
+      },
+      {
+        "id": "clean-tabular-data",
+        "example": {
+          "it": "Voglio pulire un CSV prima di analizzarlo",
+          "en": "I need to clean a CSV before analyzing it"
+        },
+        "match": [
+          [
+            "pulir",
+            "csv"
+          ],
+          [
+            "pulisci",
+            "csv"
+          ],
+          [
+            "clean",
+            "csv"
+          ],
+          [
+            "normalizz",
+            "csv"
+          ],
+          [
+            "standardiz",
+            "csv"
+          ]
+        ]
+      },
+      {
+        "id": "business-dashboards",
+        "example": {
+          "it": "Voglio creare una dashboard da una fonte SQL",
+          "en": "Build a dashboard from a SQL data source"
+        },
+        "match": [
+          [
+            "dashboard",
+            "sql"
+          ],
+          [
+            "dashboard",
+            "bi"
+          ],
+          [
+            "power bi"
+          ],
+          [
+            "tabell",
+            "dashboard",
+            "dati"
+          ],
+          [
+            "business intelligence"
+          ]
+        ]
+      },
+      {
+        "id": "geospatial-analysis",
+        "example": {
+          "it": "Voglio analizzare dati geografici su una mappa",
+          "en": "I want to analyze geographic data on a map"
+        },
+        "match": [
+          [
+            "dati geografic"
+          ],
+          [
+            "geographic data"
+          ],
+          [
+            "geospatial"
+          ],
+          [
+            "arcgis"
+          ],
+          [
+            "strati",
+            "mappa"
+          ]
+        ]
+      },
+      {
+        "id": "offline-notes",
+        "example": {
+          "it": "Organizza i miei appunti senza internet",
+          "en": "Organize my notes offline"
+        },
+        "match": [
+          [
+            "appunt",
+            "offline"
+          ],
+          [
+            "appunt",
+            "senza internet"
+          ],
+          [
+            "organizz",
+            "appunt"
+          ],
+          [
+            "colleg",
+            "appunt"
+          ],
+          [
+            "taccuin",
+            "local"
+          ],
+          [
+            "notes",
+            "offline"
+          ],
+          [
+            "organiz",
+            "notes"
+          ],
+          [
+            "link",
+            "notes"
+          ],
+          [
+            "evernote"
+          ],
+          [
+            "onenote"
+          ]
+        ],
+        "exclude": [
+          "riunion",
+          "meeting"
+        ]
+      },
+      {
+        "id": "annotate-pdf",
+        "example": {
+          "it": "Annota ed evidenzia un PDF",
+          "en": "Annotate and highlight a PDF"
+        },
+        "match": [
+          [
+            "pdf",
+            "annot"
+          ],
+          [
+            "pdf",
+            "evidenz"
+          ],
+          [
+            "pdf",
+            "highlight"
+          ],
+          [
+            "pdf",
+            "comment"
+          ],
+          [
+            "pdf",
+            "a mano"
+          ],
+          [
+            "pdf",
+            "stylus"
+          ]
+        ]
+      },
+      {
+        "id": "slides",
+        "example": {
+          "it": "Prepara una presentazione con diapositive",
+          "en": "Create a slide presentation"
+        },
+        "match": [
+          [
+            "powerpoint"
+          ],
+          [
+            "pptx"
+          ],
+          [
+            "crea",
+            "presentazion"
+          ],
+          [
+            "prepar",
+            "presentazion"
+          ],
+          [
+            "modifi",
+            "diapositiv"
+          ],
+          [
+            "diapositiv"
+          ],
+          [
+            "slide",
+            "presentation"
+          ],
+          [
+            "creat",
+            "slides"
+          ],
+          [
+            "present",
+            "slides"
+          ]
+        ]
+      },
+      {
+        "id": "rss-reading",
+        "example": {
+          "it": "Segui blog e giornali da un lettore RSS",
+          "en": "Follow blogs and news in an RSS reader"
+        },
+        "match": [
+          [
+            "rss"
+          ],
+          [
+            "feed",
+            "atom"
+          ],
+          [
+            "feedly"
+          ],
+          [
+            "inoreader"
+          ]
+        ]
+      },
+      {
+        "id": "ebook-library",
+        "example": {
+          "it": "Organizza i miei ebook e converti un EPUB",
+          "en": "Organize my ebooks and convert an EPUB"
+        },
+        "match": [
+          [
+            "epub"
+          ],
+          [
+            "ebook"
+          ],
+          [
+            "e book"
+          ],
+          [
+            "libri digital"
+          ],
+          [
+            "libreria",
+            "kindle"
+          ],
+          [
+            "libreria",
+            "kobo"
+          ]
+        ]
+      },
+      {
+        "id": "desktop-calendar",
+        "example": {
+          "it": "Organizza gli appuntamenti in un calendario",
+          "en": "Organize my appointments in a calendar"
+        },
+        "match": [
+          [
+            "calendar",
+            "appunt"
+          ],
+          [
+            "calendar",
+            "appointment"
+          ],
+          [
+            "calendar",
+            "desktop"
+          ],
+          [
+            "calendario",
+            "computer"
+          ],
+          [
+            "calendar",
+            "offline"
+          ],
+          [
+            "caldav"
+          ]
+        ]
+      },
+      {
+        "id": "mind-map",
+        "example": {
+          "it": "Creare una mappa mentale",
+          "en": "Draw a mind map"
+        },
+        "match": [
+          [
+            "mapp",
+            "mental"
+          ],
+          [
+            "mind map"
+          ],
+          [
+            "mindmap"
+          ]
+        ]
+      },
+      {
+        "id": "share-keyboard-mouse",
+        "example": {
+          "it": "Condividere tastiera e mouse tra due computer",
+          "en": "Share my keyboard and mouse between computers"
+        },
+        "match": [
+          [
+            "condivid",
+            "tastier",
+            "mouse"
+          ],
+          [
+            "tastier",
+            "mouse",
+            "computer"
+          ],
+          [
+            "share",
+            "keyboard",
+            "mouse"
+          ],
+          [
+            "keyboard",
+            "mouse",
+            "comput"
+          ]
+        ]
+      },
+      {
+        "id": "usb-android-transfer",
+        "example": {
+          "it": "Trasferire file da Android al Mac via USB",
+          "en": "Transfer files from Android to Mac over USB"
+        },
+        "match": [
+          [
+            "android",
+            "usb",
+            "file"
+          ],
+          [
+            "android",
+            "mac",
+            "mtp"
+          ],
+          [
+            "android",
+            "mac",
+            "trasfer"
+          ],
+          [
+            "android",
+            "mac",
+            "transfer"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -197,6 +197,14 @@ class SourceTests(unittest.TestCase):
             self.assertNotIn(forbidden, code, forbidden)
         self.assertNotIn("style:", code)  # nothing from the file reaches a style
 
+    def test_the_main_button_of_a_card_from_the_file_never_goes_to_its_website(self):
+        code = (FRONTEND / "native.js").read_text()
+        for guide in ("projectGuide = entry =>", "function manualDownload", "entry?.delivery === 'web'"):
+            self.assertIn(guide, code)
+        self.assertIn("entry?.remote ? undefined : entry?.website", code)
+        self.assertEqual(code.count("entry?.remote ? undefined : entry?.website"), 2)
+        self.assertIn("entry?.delivery === 'web' && !entry.remote", code)
+
     def test_the_pages_load_cards_before_the_catalog_script(self):
         for name in ("it", "en", "index"):
             page = (FRONTEND / f"{name}.html").read_text()

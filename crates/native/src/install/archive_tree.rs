@@ -924,18 +924,23 @@ mod tests {
         let layout = &UMI_OCR_LAYOUT;
         assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len());
         // The start of an ELF header: 64-bit, little-endian, x86-64 (or 32-bit x86 with `class` 1).
-        let elf = |class: u8, machine: u16| {
-            let mut header = vec![0x7f, b'E', b'L', b'F', class, 1];
+        let elf = |class: u8, data: u8, machine: u16| {
+            let mut header = vec![0x7f, b'E', b'L', b'F', class, data];
             header.resize(18, 0);
             header.extend(machine.to_le_bytes());
             header
         };
-        for library in layout.libraries {
-            std::fs::write(libs.join(library.file), elf(1, 0x03)).unwrap();
+        // Each field alone: 32-bit, big-endian, another machine (aarch64), and too short to read.
+        for (wrong, header) in
+            [("32-bit", elf(1, 1, 0x3e)), ("big-endian", elf(2, 2, 0x3e)), ("aarch64", elf(2, 1, 0xb7)), ("short", elf(2, 1, 0x3e)[..19].to_vec())]
+        {
+            for library in layout.libraries {
+                std::fs::write(libs.join(library.file), &header).unwrap();
+            }
+            assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len(), "a {wrong} file can't be loaded");
         }
-        assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len(), "32-bit libraries can't be loaded");
         for library in layout.libraries {
-            std::fs::write(libs.join(library.file), elf(2, 0x3e)).unwrap();
+            std::fs::write(libs.join(library.file), elf(2, 1, 0x3e)).unwrap();
         }
         assert!(missing_libraries(layout, &dirs).is_empty());
         std::fs::remove_file(libs.join(layout.libraries[0].file)).unwrap();

@@ -2231,6 +2231,27 @@ pub const CAPPTIVO: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const GAME_SAVE_MANAGER: crate::CraftApp = crate::CraftApp {
+    id: "game-save-manager",
+    name: "Game Save Manager",
+    tagline: "Back up and restore your game saves",
+    repo: "mcthesw/game-save-manager",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [236, 98, 140],
+    ink_light: [118, 49, 70],
+    ink_dark: [247, 192, 209],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Game Save Manager project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://help.sworld.club"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4443,6 +4464,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     WASABI_WALLET,
     DASHBEAM,
     CAPPTIVO,
+    GAME_SAVE_MANAGER,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

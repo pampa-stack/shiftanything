@@ -822,6 +822,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::WASABI_WALLET.id,
         crate::curated::DASHBEAM.id,
         crate::curated::CAPPTIVO.id,
+        crate::curated::GAME_SAVE_MANAGER.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1007,6 +1008,7 @@ mod tests {
             "wasabi-wallet",
             "dashbeam",
             "capptivo",
+            "game-save-manager",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1098,6 +1100,7 @@ mod tests {
             ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
             ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
             ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
+            ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

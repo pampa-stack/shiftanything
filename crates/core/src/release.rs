@@ -1947,6 +1947,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         }
         "dashbeam" => WindowsMsiRecipe { ..publisher(c::DASHBEAM.repo, &["dashbeam"]) },
         "capptivo" => WindowsMsiRecipe { exes: &["desktop.exe"], ..publisher(c::CAPPTIVO.repo, &["capptivo"]) },
+        "game-save-manager" => WindowsMsiRecipe {
+            display_names: &["RGSM"],
+            folders: &["RGSM"],
+            exes: &["rgsm.exe"],
+            ..publisher(c::GAME_SAVE_MANAGER.repo, &["game-save-manager"])
+        },
         _ => return None,
     })
 }
@@ -3286,6 +3292,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("SECHAK-AG/capptivo", "v1.0.4") => {
             &[("Capptivo_1.0.4_x64_en-US.msi", 82_460_672, "bba18d4d6739c9e8fb29757c7f3343d79fee4a4f445e597fd7f5364a4d11575f")]
+        }
+        ("mcthesw/game-save-manager", "v1.6.0") => {
+            &[("RGSM_1.6.0_x64_en-US.msi", 8_261_632, "acc248d239f7912ec267fd03df97d23cadaf38819e9779dc638c7262cb5de7e5")]
+        }
+        ("mcthesw/game-save-manager", "v1.8.0") => {
+            &[("RGSM_1.8.0_x64_en-US.msi", 12_746_752, "55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449")]
         }
         _ => &[],
     };

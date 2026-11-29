@@ -52523,5 +52523,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "game-save-manager",
+    "name": "Game Save Manager",
+    "repo": "https://github.com/mcthesw/game-save-manager",
+    "author": "Game Save Manager project",
+    "level": "base",
+    "category": "backup",
+    "description": {
+      "it": "Salva, descrivi e ripristina i file di salvataggio dei tuoi giochi, anche con copie programmate e su cloud",
+      "en": "Save, label and restore the save files of your games, also on a schedule and to the cloud"
+    },
+    "alternatives": [
+      "GameSave Manager"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/mcthesw/game-save-manager/blob/dev/LICENSE",
+    "website": "https://help.sworld.club",
+    "releases": "https://github.com/mcthesw/game-save-manager/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mcthesw/game-save-manager#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/mcthesw/game-save-manager/dev/apps/rgsm-gui/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/mcthesw/game-save-manager/blob/dev/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/mcthesw/game-save-manager/blob/dev/README.md"
+    },
+    "stars": {
+      "count": 1161,
+      "source": "https://github.com/mcthesw/game-save-manager/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v1.8.0",
+      "date": "2026-03-08",
+      "source": "https://github.com/mcthesw/game-save-manager/releases/tag/v1.8.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 12746752,
+          "size_max": 12746752
+        }
+      ]
+    }
   }
 ]

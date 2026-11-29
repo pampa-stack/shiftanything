@@ -4522,6 +4522,18 @@ mod tests {
     }
 
     #[test]
+    fn an_app_folder_ignores_the_install_folder_chosen_for_appimages() {
+        // The folder the person chose is for AppImages and the like; an app that only comes as a folder from a
+        // `.tar.gz` goes to the launcher's own apps folder and must not be refused because of it.
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let locations = InstallLocations { root: Some(dir.path().display().to_string()), ..Default::default() };
+        assert_eq!(destination(app, PackageKind::TarGzFolder, None, None, &locations).unwrap(), None);
+        // The `bin/<app>` tarball keeps refusing a custom folder.
+        assert!(destination(app, PackageKind::TarGz, None, None, &locations).unwrap_err().contains("aren't supported"));
+    }
+
+    #[test]
     fn updates_stay_beside_the_launchers_copy_and_new_installs_use_the_chosen_folder() {
         let dir = tempfile::tempdir().unwrap();
         let app = CraftApp::by_id("photocraft").unwrap();

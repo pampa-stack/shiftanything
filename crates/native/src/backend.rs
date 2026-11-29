@@ -3597,6 +3597,40 @@ mod tests {
 
     use crate::source::Answer;
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_chosen_install_folder_does_not_stop_an_app_that_only_comes_as_a_folder() {
+        use artcraft_launcher_core::archivi_linux::RECIPES;
+        use artcraft_launcher_core::protocol::InstallLocations;
+        use artcraft_launcher_core::release::{Asset, Release, download_prefix, release_tag_version};
+        use artcraft_launcher_core::{Arch, Os, PackageKind, Platform};
+        let recipe = &RECIPES[0];
+        let receipt = &recipe.receipts[1];
+        let app = CraftApp::by_id(recipe.id).unwrap();
+        let asset = Asset {
+            name: receipt.name.into(),
+            size: receipt.size,
+            url: format!("{}{}/{}", download_prefix(recipe.repo), receipt.tag, receipt.name),
+            sha256: Some(receipt.sha256.into()),
+        };
+        let release = Release {
+            tag: receipt.tag.into(),
+            version: release_tag_version(recipe.repo, receipt.tag),
+            assets: vec![asset.clone()],
+            ..Release::default()
+        };
+        // The person chose a folder for their AppImages: it is the default of the whole profile in a test profile too.
+        let options = BackendOptions {
+            install_locations: InstallLocations { root: Some("/somewhere/Applications".into()), ..Default::default() },
+            ..Default::default()
+        };
+        let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+        let planned = planned_asset_on(app, &release, platform, &options, (None, None), None);
+        assert_eq!(planned.map(|(planned, kind)| (planned.name, kind)), Some((asset.name, PackageKind::TarGzFolder)));
+        let plan = install_plan(app, Some(release), Some(platform), &options, (None, None), Asking::Install);
+        assert!(plan.is_ok_and(|plan| plan.kind == PackageKind::TarGzFolder));
+    }
+
     #[test]
     fn startup_checks_the_launcher_and_first_visible_catalog_apps_first() {
         let photocraft = CraftApp::by_id("photocraft").unwrap();

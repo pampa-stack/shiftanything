@@ -28,6 +28,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SUMMARY = "vps/controlli"
+EDITION = "edizione"
+EDITION_CONTEXT = f"vps/{EDITION}"
 IMAGE = "shiftanything-controlli-pr"
 LABEL = "controlli-pr"
 MAX_ATTEMPTS = 3
@@ -41,6 +43,7 @@ MAX_DESCRIPTION = 140
 IMAGE_MAX_AGE = 7 * 24 * 3600
 SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
 SAFE_SHA = re.compile(r"^[0-9a-f]{40}$")
+NO_COMPARE = re.compile(r"^SENZA-CONFRONTO: (.+)$", re.M)
 SAFE_PIN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*==[A-Za-z0-9][A-Za-z0-9_.!+-]*$")
 SAFE_MIRROR = re.compile(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/[A-Za-z0-9._/-]*)?$")
 SAFE_PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
@@ -65,6 +68,7 @@ class Step:
     kind: str
     script: str
     needs: tuple[str, ...] = ()
+    merged: bool = False  # gira sul risultato dell'unione con il ramo base, non sulla testa della PR
 
     @property
     def context(self) -> str:
@@ -73,10 +77,46 @@ class Step:
 
 CLIPPY = "cargo clippy --workspace --all-targets --locked --message-format=short -- -D warnings"
 WINDOWS = "--features windows-lifecycle --target x86_64-pc-windows-gnu --locked"
+
+# Una riga `SENZA-CONFRONTO: ...` nell'uscita di un passo che fallisce dice cosa è rotto e dice che il passo non si confronta col ramo
+# base: un controllo che deve essere sempre verde (il ponte MCP, l'edizione dell'elenco) non diventa verde perché era rotto anche prima.
+# Il Python del venv è un parametro per poter provare lo spezzone fuori da Docker (tools/tests/test_controlli_pr_passi.py).
+PONTE_TESTS = """
+if [ -f tools/tests/test_verify_mcp_ponte.py ]; then
+{python} - <<'PY' || exit 1
+import sys, unittest
+suite = unittest.defaultTestLoader.discover("tools/tests", pattern="test_verify_mcp_ponte.py")
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+if result.skipped or result.testsRun == 0:
+    print("SENZA-CONFRONTO: test_verify_mcp_ponte saltati o assenti (nel venv c'e' mcp: non devono saltare)")
+    sys.exit(1)
+if not result.wasSuccessful():
+    print("SENZA-CONFRONTO: test_verify_mcp_ponte falliti")
+    sys.exit(1)
+PY
+fi
+"""
+VERIFICA_MCP = ('python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --no-index --find-links /wheels --quiet $CONTROLLI_PINS'
+                " && /tmp/venv/bin/python tools/verify_mcp.py || exit 1\n" + PONTE_TESTS.format(python="/tmp/venv/bin/python"))
+# I tre controlli dell'edizione dell'elenco (#96). Ognuno gira solo se il suo file c'è nell'albero unito (un ramo base vecchio non li ha).
+# Il filtro di cargo che non trova nessun test uscirebbe 0: si chiede almeno una riga `test result: ok. N passed` con N > 0.
+EDITION_SCRIPT = """rc=0
+if [ -f tools/catalogo_remoto.py ]; then
+  python3 tools/catalogo_remoto.py check || { echo 'SENZA-CONFRONTO: catalogo_remoto.py check'; rc=1; }
+fi
+if [ -f tools/tests/test_catalogo_remoto.py ]; then
+  python3 -m unittest discover -s tools/tests -p test_catalogo_remoto.py || { echo 'SENZA-CONFRONTO: test_catalogo_remoto.py'; rc=1; }
+fi
+if [ -f crates/core/src/shift_catalog.rs ]; then
+  cargo test -p artcraft-launcher-core --locked --message-format=short shift_catalog > /tmp/edizione-rust.log 2>&1; code=$?
+  cat /tmp/edizione-rust.log
+  if [ $code -ne 0 ]; then echo 'SENZA-CONFRONTO: cargo test shift_catalog'; rc=1
+  elif ! grep -Eq 'test result: ok\\. [1-9][0-9]* passed' /tmp/edizione-rust.log; then echo 'SENZA-CONFRONTO: cargo test shift_catalog non ha eseguito nessun test'; rc=1; fi
+fi
+exit $rc"""
 STEPS = (
     Step("test-python", "unittest", "python3 -m unittest discover -s tools/tests -p 'test_*.py'"),
-    Step("verifica-mcp", "plain", 'python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --no-index --find-links /wheels --quiet $CONTROLLI_PINS'
-         " && /tmp/venv/bin/python tools/verify_mcp.py", ("wheels",)),
+    Step("verifica-mcp", "plain", VERIFICA_MCP, ("wheels",)),
     Step("rust-fmt", "fmt", "cargo fmt --all --check", ("cargo",)),
     Step("rust-clippy", "cargo", CLIPPY, ("cargo",)),
     Step("rust-test", "cargo", "cargo test --workspace --locked --no-fail-fast --message-format=short", ("cargo",)),
@@ -86,6 +126,7 @@ STEPS = (
          f"cargo test -p shiftanything-tauri-proof --no-run {WINDOWS} --message-format=short || rc=1; exit $rc", ("cargo",)),
     Step("windows-clippy", "cargo", "cargo clippy --workspace --all-targets --target x86_64-pc-windows-gnu --locked --message-format=short -- -D warnings",
          ("cargo",)),
+    Step(EDITION, "plain", EDITION_SCRIPT, ("cargo",), merged=True),
 )
 
 
@@ -186,6 +227,29 @@ def judge(head: Run, base: Run | None) -> tuple[str, str]:
         return "success", f"già rotto sul ramo base: {sum(head.keys.values())}"
     first = sorted(new)[0]
     return "failure", f"{sum(new.values())} nuovi, per esempio: {first}"
+
+
+def merge_verdict(verdict: tuple[str, str], tip: str) -> tuple[str, str]:
+    """Lo status del passo sull'unione dice con quale punta del ramo base è stato fatto: quando il ramo si muove si sa che va rifatto."""
+    return verdict[0], f"{merge_marker(tip)} {verdict[1]}"
+
+
+def merge_marker(tip: str) -> str:
+    return f"unione con {tip[:12]}:"
+
+
+def edition_due(statuses: list[dict], tip: str) -> bool:
+    """Lo status dell'edizione va rifatto se manca, se è stato scritto con un'altra punta del ramo base, o se è un `error`
+    con la punta di adesso e i tentativi non sono finiti (al massimo MAX_ATTEMPTS per punta)."""
+    entries = [item for item in statuses if item.get("context") == EDITION_CONTEXT]
+    if not entries:
+        return True
+    marker = merge_marker(tip)
+    if not str(entries[0].get("description", "")).startswith(marker):
+        return True
+    if entries[0].get("state") == "error":
+        return sum(1 for item in entries if item.get("state") == "error" and str(item.get("description", "")).startswith(marker)) < MAX_ATTEMPTS
+    return entries[0].get("state") == "pending"
 
 
 def summarize(results: dict[str, tuple[str, str]]) -> tuple[str, str]:
@@ -420,6 +484,7 @@ class Checker:
         self.logs = cfg.state / "log"
         self.image_id = ""
         self.counter = 0
+        self.tips: dict[str, str] = {}
 
     # --- preparazione dell'ambiente
     def say(self, text: str) -> None:
@@ -487,9 +552,9 @@ class Checker:
         except RuntimeError as error:
             self.say(f"Status non scritto ({context}): {error}")
 
-    def upload_log(self, number: int, sha: str, text: str) -> str:
+    def upload_log(self, number: int, sha: str, text: str, name: str = "") -> str:
         self.logs.mkdir(parents=True, exist_ok=True)
-        path = self.logs / f"pr-{number}-{sha[:7]}.log"
+        path = self.logs / f"pr-{number}-{sha[:7]}{name}.log"
         path.write_text(text, encoding="utf-8")
         for old in sorted(self.logs.glob("pr-*.log"), key=lambda item: item.stat().st_mtime)[:-30]:
             old.unlink()
@@ -636,6 +701,9 @@ class Checker:
             return Run("fail", seconds, keys=Counter({"nessun test eseguito": 1}), log=shown)
         if code == 0:
             return Run("ok", seconds, log=shown)
+        fixed = NO_COMPARE.findall(clean_text(text))
+        if fixed:  # il passo dice da solo cosa è rotto e che non si confronta col ramo base
+            return Run("fail", seconds, reason="; ".join(item.strip() for item in fixed)[:100], log=shown)
         return Run("fail", seconds, keys=extract_keys(step.kind, text), log=shown)
 
     def purge_sources(self) -> None:
@@ -666,11 +734,39 @@ class Checker:
         git(self.cfg.copy, "fetch", "--quiet", "origin", f"+refs/pull/{number}/head:refs/controlli/pr/{number}")
         return git(self.cfg.copy, "rev-parse", f"refs/controlli/pr/{number}").stdout.strip() == sha
 
-    def merge_base(self, number: int, sha: str, base_ref: str) -> str:
+    def base_tip(self, number: int, base_ref: str) -> str:
+        """La punta del ramo base adesso. Si legge una volta sola per PR: è la stessa che si unisce, che si scrive nello status e da cui parte il confronto."""
         git(self.cfg.copy, "fetch", "--quiet", "origin", f"+refs/heads/{base_ref}:refs/controlli/base/{number}")
         tip = git(self.cfg.copy, "rev-parse", f"refs/controlli/base/{number}").stdout.strip()
+        if not SAFE_SHA.match(tip):
+            raise RuntimeError("punta del ramo base illeggibile")
+        return tip
+
+    def merge_base(self, sha: str, tip: str) -> str:
         found = git(self.cfg.copy, "merge-base", sha, tip, check=False)
         return found.stdout.strip() if found.returncode == 0 and SAFE_SHA.match(found.stdout.strip()) else tip
+
+    def remote_tip(self, base_ref: str) -> str:
+        """La punta del ramo base su GitHub, senza scaricare niente: una chiamata per ramo e per giro."""
+        if base_ref not in self.tips:
+            found = git(self.cfg.copy, "ls-remote", "origin", f"refs/heads/{base_ref}", check=False)
+            first = found.stdout.split()[:1]
+            self.tips[base_ref] = first[0] if found.returncode == 0 and first and SAFE_SHA.match(first[0]) else ""
+        return self.tips[base_ref]
+
+    def merge_run(self, number: int, sha: str, tip: str, pr_deadline: float) -> Run:
+        """Il passo dell'edizione sul risultato dell'unione della testa con la punta del ramo base (#96)."""
+        found = git(self.cfg.copy, "merge-tree", "--write-tree", "--name-only", "--no-messages", tip, sha, check=False)
+        lines = [line.strip() for line in found.stdout.split("\n")]
+        tree = lines[0] if lines else ""
+        if found.returncode == 1 and SAFE_SHA.match(tree):
+            names = [re.sub(r"[^\w ./+-]", "?", line)[:80] for line in lines[1:] if line][:5]
+            return Run("fail", reason="conflitto con il ramo base: " + " ".join(names))
+        if found.returncode != 0 or not SAFE_SHA.match(tree):
+            return Run("error", reason="unione non calcolabile: " + found.stderr.strip()[:80].replace("\n", " "))
+        merge_dir = self.work / f"unione-{number}"
+        self.extract(tree, merge_dir / "src")
+        return self.run_steps("head", merge_dir, [step for step in STEPS if step.merged], pr_deadline)[EDITION]
 
     # --- cache dei risultati del ramo base
     def cache_path(self, base_sha: str, step: Step) -> Path:
@@ -712,12 +808,15 @@ class Checker:
                 self.post(sha, step.context, "pending", "in corso")
             self.post(sha, SUMMARY, "pending", "in corso")
             self.extract(sha, head_dir / "src")
-            runs = self.head_runs(head_dir, pr_deadline)
+            runs = self.run_steps("head", head_dir, [step for step in STEPS if not step.merged], pr_deadline)
+            self.purge_sources()
+            tip = self.base_tip(number, info["base_ref"])
+            runs[EDITION] = self.merge_run(number, sha, tip, pr_deadline)
             self.purge_sources()
             failing = [step for step in STEPS if runs[step.key].status == "fail" and not runs[step.key].reason]
-            bases = self.base_runs(info, failing, pr_deadline) if failing else {}
+            bases = self.base_runs(info, failing, pr_deadline, tip) if failing else {}
             self.purge_sources()
-            return self.publish(number, sha, runs, bases, started)
+            return self.publish(number, sha, runs, bases, started, tip)
         except Exception as error:  # un guasto di una PR non ferma le altre
             self.say(f"PR {number}: errore interno: {error}")
             for step in STEPS:
@@ -725,11 +824,54 @@ class Checker:
             self.post(sha, SUMMARY, "error", f"errore interno del giro: {type(error).__name__}")
             return "interno"
         finally:
-            for leftover in (head_dir, self.work / f"base-{number}"):
+            for leftover in (head_dir, self.work / f"base-{number}", self.work / f"unione-{number}"):
                 try:
                     remove_tree(leftover)
                 except OSError as error:
                     self.say(f"Cartella non cancellata ({leftover.name}): {error}")
+
+    def refresh_edition(self, info: dict, statuses: list[dict]) -> str:
+        """Il ramo base si è mosso dopo l'esito della PR: si rifà solo il passo dell'edizione sulla nuova unione, si riscrive il suo status e si
+        ricalcola il riassunto con gli esiti degli altri passi già scritti. Mai `pending` sul riassunto: se il giro muore, resta l'esito di prima."""
+        number, sha = info["number"], info["sha"]
+        started = time.monotonic()
+        try:
+            if not self.fetch_head(number, sha):
+                self.say(f"PR {number}: la testa è cambiata durante il giro, si salta")
+                return "saltata"
+            tip = self.base_tip(number, info["base_ref"])
+            if not edition_due(statuses, tip):
+                return "invariata"
+            self.say(f"PR {number} ({sha[:7]}): il ramo base è a {tip[:7]}, si rifà l'edizione")
+            run = self.merge_run(number, sha, tip, started + self.cfg.pr_timeout)
+            self.purge_sources()
+            state, text = merge_verdict(judge(run, None), tip)
+            log = f"Edizione della PR {number}: testa {sha}, unita con la punta {tip} del ramo base\n\n===== {EDITION_CONTEXT}: {state} · {text} =====\n{trim_log(clean_text(run.log))}"
+            url = self.upload_log(number, sha, log, "-edizione")
+            self.post(sha, EDITION_CONTEXT, state, text, url)
+            latest: dict[str, dict] = {}
+            for item in statuses:
+                latest.setdefault(str(item.get("context")), item)
+            results: dict[str, tuple[str, str]] = {EDITION: (state, text)}
+            for step in STEPS:
+                item = latest.get(step.context)
+                if step.key != EDITION and (not item or item.get("state") not in ("success", "failure")):
+                    return state  # gli altri passi non sono finiti: si scrive solo l'edizione
+                if step.key != EDITION and item:
+                    results[step.key] = (str(item["state"]), str(item.get("description", "")))
+            if state in ("success", "failure"):
+                summary_state, summary_text = summarize({step.key: results[step.key] for step in STEPS})
+                old_url = str((latest.get(SUMMARY) or {}).get("target_url") or "")
+                self.post(sha, SUMMARY, summary_state, summary_text + " (edizione rifatta)", old_url)
+            return state
+        except Exception as error:  # un guasto di una PR non ferma le altre
+            self.say(f"PR {number}: errore nel ricontrollo dell'edizione: {error}")
+            return "interno"
+        finally:
+            try:
+                remove_tree(self.work / f"unione-{number}")
+            except OSError as error:
+                self.say(f"Cartella non cancellata (unione-{number}): {error}")
 
     def inspect_tree(self, source: Path) -> tuple[dict[str, str], list[str]]:
         """Regole sull'albero estratto, prima di scaricare qualunque cosa: sorgenti ammesse in `Cargo.lock`, ruote Python fissate bene.
@@ -746,22 +888,25 @@ class Checker:
             policy["wheels"] = str(error)
         return policy, pins
 
-    def head_runs(self, head_dir: Path, pr_deadline: float) -> dict[str, Run]:
-        policy, pins = self.inspect_tree(head_dir / "src")
+    def run_steps(self, role: str, work_dir: Path, steps: list[Step], pr_deadline: float) -> dict[str, Run]:
+        """Prepara le dipendenze che servono ai passi (solo quelle) e li lancia sull'albero estratto in `work_dir/src`."""
+        policy, pins = self.inspect_tree(work_dir / "src")
+        wheels = any("wheels" in step.needs for step in steps)
+        cargo = any("cargo" in step.needs for step in steps)
         prepared: dict[str, str] = {}
-        reason = self.prepare("head", head_dir, [] if "wheels" in policy else pins, pr_deadline, fetch_cargo="cargo" not in policy)
+        reason = self.prepare(role, work_dir, pins if wheels and "wheels" not in policy else [], pr_deadline, fetch_cargo=cargo and "cargo" not in policy)
         if reason:
             prepared = {"cargo": reason, "wheels": reason}
         runs: dict[str, Run] = {}
-        for step in STEPS:
+        for step in steps:
             refused = next((policy[need] for need in step.needs if need in policy), "")
-            runs[step.key] = Run("fail", reason=refused) if refused else self.run_step("head", step, head_dir, pins, pr_deadline, prepared)
+            runs[step.key] = Run("fail", reason=refused) if refused else self.run_step(role, step, work_dir, pins, pr_deadline, prepared)
             self.say(f"  {step.key}: {runs[step.key].status} {format_seconds(runs[step.key].seconds)}")
         return runs
 
-    def base_runs(self, info: dict, failing: list[Step], pr_deadline: float) -> dict[str, Run]:
+    def base_runs(self, info: dict, failing: list[Step], pr_deadline: float, tip: str) -> dict[str, Run]:
         number = info["number"]
-        base_sha = self.merge_base(number, info["sha"], info["base_ref"])
+        base_sha = self.merge_base(info["sha"], tip)
         results: dict[str, Run] = {}
         missing = []
         for step in failing:
@@ -783,8 +928,9 @@ class Checker:
                 self.say(f"  base {step.key}: {results[step.key].status}")
         return results
 
-    def publish(self, number: int, sha: str, runs: dict[str, Run], bases: dict[str, Run], started: float) -> str:
+    def publish(self, number: int, sha: str, runs: dict[str, Run], bases: dict[str, Run], started: float, tip: str) -> str:
         verdicts = {step.key: judge(runs[step.key], bases.get(step.key)) for step in STEPS}
+        verdicts[EDITION] = merge_verdict(verdicts[EDITION], tip)
         state, text = summarize(verdicts)
         parts = [f"Controlli della PR {number} sulla testa {sha}\n"]
         for step in STEPS:
@@ -818,16 +964,22 @@ class Checker:
         self.ensure_image()
         self.remove_orphans()
         remove_tree(self.work)
-        todo = []
+        todo, again = [], []
         for info in self.list_prs():
             if self.cfg.only is not None and info["number"] != self.cfg.only:
                 continue
-            verdict = "fare" if self.cfg.force else decide(self.statuses(info["sha"]))
+            statuses = [] if self.cfg.force else self.statuses(info["sha"])
+            verdict = "fare" if self.cfg.force else decide(statuses)
             if verdict == "troppi":
                 self.post(info["sha"], SUMMARY, "error", f"troppi tentativi ({MAX_ATTEMPTS}) senza un esito: serve un nuovo commit")
             elif verdict == "fare":
                 todo.append(info)
-        self.say(f"PR da controllare: {len(todo)} (se ne fanno al massimo {self.cfg.max_prs})")
+            else:
+                summary = next((item for item in statuses if item.get("context") == SUMMARY), {})
+                tip = self.remote_tip(info["base_ref"])
+                if summary.get("state") in ("success", "failure") and tip and edition_due(statuses, tip):
+                    again.append((info, statuses))
+        self.say(f"PR da controllare: {len(todo)} (se ne fanno al massimo {self.cfg.max_prs}); edizione da rifare per il ramo base mosso: {len(again)}")
         hostile = False
         for info in todo[:self.cfg.max_prs]:
             if time.monotonic() - self.started > self.cfg.cycle_timeout:
@@ -839,6 +991,17 @@ class Checker:
                 self.say(stop.message)
                 return stop.code
             hostile = self.check_pr(info) == "interno"
+            self.enforce_caps(hostile)
+        for info, statuses in again[:max(0, self.cfg.max_prs - len(todo))]:  # prima le PR nuove, poi i ricontrolli
+            if time.monotonic() - self.started > self.cfg.cycle_timeout:
+                self.say("Tempo del giro finito: gli altri ricontrolli al prossimo giro")
+                break
+            try:
+                self.guard_disk()
+            except Stop as stop:
+                self.say(stop.message)
+                return stop.code
+            hostile = self.refresh_edition(info, statuses) == "interno"
             self.enforce_caps(hostile)
         return 0
 

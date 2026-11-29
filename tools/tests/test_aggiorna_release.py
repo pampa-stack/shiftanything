@@ -46,7 +46,7 @@ class ReleaseWatchTests(unittest.TestCase):
         self.addCleanup(github.stop)
         self.addCleanup(flathub.stop)
 
-    def fixture_github(self, repo):
+    def fixture_github(self, repo, *, tag=None):
         self.assertEqual(repo, "Zackriya-Solutions/meetily")
         return self.github
 
@@ -112,6 +112,39 @@ class ReleaseWatchTests(unittest.TestCase):
             self.assertEqual(current["version"], tag)
             self.assertEqual(current["packages"], [{"platform": "linux", "size_min": 63248888, "size_max": 63248888}])
             self.assertIsNone(updater.release_for({**app, "id": "other"}))
+
+    def tag_report(self, source, published, *, down=False):
+        """Report of a card whose code repo differs from the repo of its release (invoke-community, #136)."""
+        calls = []
+
+        def github(repo, *, tag=None):
+            calls.append((repo, tag))
+            if down:
+                raise ValueError("GitHub non raggiungibile")
+            return {"tag_name": tag} if (repo, tag) in published else None
+
+        card = {"id": "invoke-community", "repo": "https://github.com/invoke-ai/InvokeAI",
+                "release": {"version": "v1.8.5", "source": source}}
+        with patch.object(updater, "github", side_effect=github):
+            report, _, _ = updater.refresh([card], self.shifter, {}, set(), AS_OF)
+        return report, calls
+
+    def test_card_whose_tag_is_missing_from_the_repo_of_its_release_is_reported(self):
+        launcher = "https://github.com/invoke-ai/launcher/releases/tag/"
+        exists = {("invoke-ai/launcher", "v1.8.5")}
+        report, calls = self.tag_report(launcher + "v1.8.5", exists)
+        self.assertEqual((report["tag_inesistente"], calls), ([], [("invoke-ai/launcher", "v1.8.5")]))
+        # The tag is looked up where the source publishes it, never in the card's code repo.
+        report, calls = self.tag_report("https://github.com/invoke-ai/InvokeAI/releases/tag/v1.8.5", exists)
+        self.assertEqual(report["tag_inesistente"], [{"id": "invoke-community", "repo": "invoke-ai/InvokeAI", "tag": "v1.8.5"}])
+        report, _ = self.tag_report(launcher + "v1.8.99", exists)
+        self.assertEqual(report["tag_inesistente"], [{"id": "invoke-community", "repo": "invoke-ai/launcher", "tag": "v1.8.99"}])
+
+    def test_tag_check_needs_a_github_release_source_and_a_clear_answer(self):
+        report, calls = self.tag_report("https://flathub.org/apps/org.example.App", set())
+        self.assertEqual((report["tag_inesistente"], report["tag_non_controllati"], calls), ([], [], []))
+        report, _ = self.tag_report("https://github.com/invoke-ai/launcher/releases/tag/v1.8.5", set(), down=True)
+        self.assertEqual((report["tag_inesistente"], report["tag_non_controllati"]), ([], ["invoke-community"]))
 
     def test_opencode_watches_the_desktop_channel_not_github_latest(self):
         repo = "anomalyco/opencode"

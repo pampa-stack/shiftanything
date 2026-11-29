@@ -87,6 +87,10 @@ for item in report["skipped"] + report.get("doc_skipped", []):
     reasons.setdefault(item["reason"], []).append(item["id"])
 for reason, ids in sorted(reasons.items()):
     print(f"  saltate per {reason}: {' '.join(sorted(ids))}")
+for item in report.get("tag_inesistente", []):
+    print(f"  TAG CHE NON ESISTE: {item['id']} indica {item['tag']} in {item['repo']}")
+if report.get("tag_non_controllati"):
+    print(f"  tag non controllati (GitHub non ha risposto): {' '.join(sorted(report['tag_non_controllati']))}")
 PY
   python3 "$copy/tools/apri_issue_aggiornamenti.py" --report "$work/snapshot/release-report.json" \
     --repo "$repo" --author "$author" ${issue_flags[@]+"${issue_flags[@]}"} 9>&-

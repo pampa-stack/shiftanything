@@ -15,6 +15,8 @@ import json
 import time
 import urllib.request
 
+OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # la chiave del motore non deve passare da un proxy
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -38,7 +40,7 @@ def main() -> None:
     )
     t0 = time.time()
     first, parts = None, []
-    with urllib.request.urlopen(req, timeout=7200) as r:
+    with OPENER.open(req, timeout=7200) as r:
         status = r.status
         while True:
             chunk = r.read(256)

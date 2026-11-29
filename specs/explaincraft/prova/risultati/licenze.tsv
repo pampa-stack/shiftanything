@@ -11,18 +11,18 @@ aiohttp	3.14.5	Apache-2.0 AND MIT	7113400	ok
 openai	2.52.0	Apache-2.0	6429031	ok
 pydantic_core	2.46.4	MIT	5093450	ok
 Pygments	2.20.0	BSD-2-Clause	4520117	ok
-tiktoken	0.13.0	MIT License	3497031	DA VERIFICARE
+tiktoken	0.13.0	MIT License	3497031	ok
 anthropic	0.117.1	MIT	3272040	ok
 regex	2026.7.19	Apache-2.0 AND CNRI-Python	3033067	DA VERIFICARE
 PyYAML	6.0.3	MIT	2903798	ok
-langid	1.1.6	BSD-3-Clause	2625670	ok
+langid	1.1.6	BSD (generico: 2 o 3 clausole? da verificare)	2625670	DA VERIFICARE
 pydantic	2.13.4	MIT	1892871	ok
 httptools	0.8.0	MIT	1799086	ok
 adalflow	1.1.3	MIT	1535419	ok
 pytest	9.1.1	MIT	1364466	ok
-protobuf	5.29.6	3-Clause BSD License	1301479	DA VERIFICARE
+protobuf	5.29.6	3-Clause BSD License	1301479	ok
 watchfiles	1.2.0	MIT	1190473	ok
-multidict	6.9.1	Apache License 2.0	1189721	DA VERIFICARE
+multidict	6.9.1	Apache License 2.0	1189721	ok
 boto3	1.43.62	Apache-2.0	990956	ok
 google-auth	2.56.2	Apache-2.0	916775	ok
 jiter	0.16.0	MIT	887263	ok
@@ -32,17 +32,17 @@ websockets	17.0.1	BSD-3-Clause	809449	ok
 GitPython	3.2.1	BSD-3-Clause	785933	ok
 googleapis-common-protos	1.75.0	Apache-2.0	769349	ok
 cffi	2.1.0	MIT-0	735675	DA VERIFICARE
-pyasn1_modules	0.4.2	BSD-3-Clause	734983	ok
+pyasn1_modules	0.4.2	BSD (generico: 2 o 3 clausole? da verificare)	734983	DA VERIFICARE
 charset-normalizer	3.4.9	MIT	713841	ok
 azure-core	1.41.0	MIT	713442	ok
 azure-identity	1.25.3	MIT	611152	ok
 google-api-core	2.33.0	Apache-2.0	563878	ok
 google-generativeai	0.8.6	Apache-2.0	533669	ok
 anyio	4.14.2	MIT	512582	ok
-Jinja2	3.1.6	BSD-3-Clause	497066	ok
+Jinja2	3.1.6	BSD (generico: 2 o 3 clausole? da verificare)	497066	DA VERIFICARE
 pyparsing	3.3.2	MIT	464187	ok
 urllib3	2.8.0	MIT	450637	ok
-python-dateutil	2.9.0.post0	Apache-2.0 / BSD-3-Clause	441783	ok
+python-dateutil	2.9.0.post0	Apache-2.0 / BSD (generico: 2 o 3 clausole? da verificare)	441783	DA VERIFICARE
 click	8.4.2	BSD-3-Clause	428667	ok
 msal	1.37.0	MIT	406754	ok
 pyasn1	0.6.4	BSD-2-Clause	384025	ok
@@ -50,7 +50,7 @@ packaging	26.2	Apache-2.0 OR BSD-2-Clause	382152	ok
 yarl	1.25.1	Apache-2.0	365011	ok
 s3transfer	0.19.2	Apache-2.0	341560	ok
 idna	3.18	BSD-3-Clause	326743	ok
-httpx	0.28.1	BSD-3-Clause	295874	ok
+httpx	0.28.1	BSD (generico: 2 o 3 clausole? da verificare)	295874	DA VERIFICARE
 httpcore	1.0.9	BSD-3-Clause	288194	ok
 uvicorn	0.52.1	BSD-3-Clause	267849	ok
 starlette	1.3.1	BSD-3-Clause	257402	ok
@@ -63,16 +63,16 @@ pycparser	3.0	BSD-3-Clause	203921	ok
 diskcache	5.6.3	Apache-2.0	193848	ok
 propcache	0.5.2	Apache-2.0	193639	ok
 typing_extensions	4.16.0	PSF-2.0	182965	DA VERIFICARE
-gitdb	4.0.12	BSD-3-Clause	181222	ok
+gitdb	4.0.12	BSD (generico: 2 o 3 clausole? da verificare)	181222	DA VERIFICARE
 asyncstdlib	3.14.0	MIT	147141	ok
 proto-plus	1.28.2	Apache-2.0	136173	ok
 PyJWT	2.15.1	MIT	122344	ok
 h11	0.16.0	MIT	104105	ok
-colorama	0.4.6	BSD-3-Clause	77847	ok
+colorama	0.4.6	BSD (generico: 2 o 3 clausole? da verificare)	77847	DA VERIFICARE
 docstring_parser	0.18.0	MIT	73626	ok
 jmespath	1.1.0	MIT	70432	ok
 distro	1.9.0	Apache-2.0	70081	ok
-smmap	5.0.3	BSD-3-Clause	69597	ok
+smmap	5.0.3	BSD (generico: 2 o 3 clausole? da verificare)	69597	DA VERIFICARE
 ollama	0.6.2	MIT	68926	ok
 MarkupSafe	3.0.3	BSD-3-Clause	67359	ok
 pluggy	1.6.0	MIT	65997	ok
@@ -85,13 +85,13 @@ aiohappyeyeballs	2.7.1	PSF-2.0	40200	DA VERIFICARE
 grpcio-status	1.71.2	Apache-2.0	38319	ok
 six	1.17.0	MIT	38145	ok
 annotated-types	0.8.0	MIT	36539	ok
-uritemplate	4.2.0	BSD 3-Clause OR Apache-2.0	33561	DA VERIFICARE
+uritemplate	4.2.0	BSD 3-Clause OR Apache-2.0	33561	ok
 google-auth-httplib2	0.4.0	Apache-2.0	25322	ok
-jsonlines	4.0.0	BSD-3-Clause	24172	ok
+jsonlines	4.0.0	BSD (generico: 2 o 3 clausole? da verificare)	24172	DA VERIFICARE
 sniffio	1.3.1	Apache-2.0 / MIT	23097	ok
 iniconfig	2.3.0	MIT	18515	ok
 aiosignal	1.4.0	Apache-2.0	17368	ok
-nest-asyncio	1.6.0	BSD-3-Clause	12398	ok
+nest-asyncio	1.6.0	BSD (generico: 2 o 3 clausole? da verificare)	12398	DA VERIFICARE
 annotated-doc	0.0.5	MIT	9703	ok
 
 # librerie native dentro le ruote (cartelle *.libs):

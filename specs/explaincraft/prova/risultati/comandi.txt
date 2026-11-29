@@ -9,7 +9,10 @@ uv venv --python 3.12 $P/venv ; uv pip install --python $P/venv/bin/python --req
 ollama pull nomic-embed-text ; ollama pull qwen3:1.7b
 printf 'FROM qwen3:1.7b\nPARAMETER num_thread 2\n' > $P/Modelfile.2t ; ollama create qwen3-2t -f $P/Modelfile.2t
 
-# prova 1 / 1b: motore di upstream com'è (avvia_motore.sh on), repo da GitHub con type=github, configurazione di upstream
+# prova 1 / 1b: motore di upstream (avvia_motore.sh on), repo da GitHub con type=github. NOTA: lo script di oggi scrive sempre
+#   il nome «nomic-embed-text:latest» nella configurazione: la prova 1 (che falliva per quel nome) si riproduce
+#   togliendo quella riga da avvia_motore.sh. Le prove 1-3 furono fatte con una versione dello script senza la cartella di tiktoken:
+#   tiktoken scrisse in /tmp/data-gym-cache (fuori dalla cartella della prova).
 # prova 2 (interrotta): lo stesso, dopo aver messo nomic-embed-text:latest nella configurazione
 $S/avvia_motore.sh $P on
 python3 -I $S/genera_e_misura.py --engine http://127.0.0.1:18001 --root-pid <motore> --root-pid <ollama> \
@@ -31,3 +34,14 @@ python3 -I $S/chiedi_al_motore.py ... --language en --prompt-file $S/domande/des
 # altre
 $P/venv/bin/python -I $S/test_guardia.py -v ; $P/venv/bin/python -I $S/mutazioni.py ; $P/venv/bin/python -I $S/prova_uvloop.py
 $S/upstream_esposto.sh $P ; python3 -I $S/ruote_per_piattaforma.py poetry.lock cp312 ; $P/venv/bin/python -I $S/licenze_pacchetti.py
+
+# prova 5 e prove della revisione
+python3 -I $S/tiktoken_offline.py /tmp/data-gym-cache/9b5ad71b2ce5302211f9c61530b329a4922fc6a4 $P/tiktoken-prova   # a cache vuota vietato; con il file, senza rete
+TIKTOKEN_CACHE=$P/tiktoken-prova $S/avvia_motore.sh $P guardia leggera
+$S/guardia_dal_vivo.sh $P
+python3 -I $S/chiedi_al_motore.py ... --prompt-file $S/domande/logica-base-it.txt --out prova5-logica-base-it.json
+# misure di Ollama con lo stesso prompt: 15.000 caratteri di README.md + src/lib.rs di hexyl + «Summarize in two sentences…» (~3.800 token),
+# e il lungo: 54.000 caratteri di README.md + lib.rs + main.rs + la stessa frase (~13.500 token)
+python3 -I $S/misura_ollama.py --ollama http://127.0.0.1:11555 --model qwen3:1.7b --prompt-file prompt-4k.txt --out misura-ollama-ABC.json
+python3 -I $S/misura_ollama.py ... --long-prompt-file prompt-13k.txt --solo D --out misura-ollama-D.json
+# avvio a cache vuota: TIKTOKEN_CACHE=$P/tiktoken-vuoto $S/avvia_motore.sh $P guardia leggera  -> non parte, vedi avvio-a-cache-vuota.log

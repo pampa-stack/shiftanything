@@ -5,7 +5,11 @@
 #   guardia   il motore dentro guardia_motore.py: chiave, Host/Origin, solo type=local sotto <cartella>/ee-src,
 #             rete solo loopback, ambiente ripulito, PATH vuoto (senza git). La chiave è in <cartella>/chiave
 #             (solo per la prova: in uso vero arriva sullo standard input e non tocca il disco).
-#   leggera   configurazione con retriever.top_k=6 e num_ctx=8192 (di base: 20 e 32000)
+#   leggera   (terzo argomento, si somma a on o guardia) retriever.top_k=6 e num_ctx=8192 (di base: 20 e 32000)
+#   off       ferma i processi
+# Variabile: TIKTOKEN_CACHE=<cartella> dove sta il vocabolario di tiktoken (di base <cartella-prova>/tiktoken-cache).
+# ATTENZIONE: «on» avvia il motore di upstream senza chiave e con CORS aperto, su 127.0.0.1, per tutto il tempo
+# che resta acceso: su una macchina con altri programmi o altri utenti usa «guardia».
 #   la cartella contiene: ollama/ (binario estratto), models/, venv/, src/deepwiki-open/, home/
 #   "off" ferma i due processi, riconosciuti dal percorso completo che hanno in questa cartella.
 #   Scrive logs/engine.pid e logs/ollama.pid con i pid dei processi veri (non di strace).
@@ -62,6 +66,15 @@ json.dump({"supported_languages": {"en": "English", "it": "Italian (Italiano)"},
           open(sys.argv[2].replace("embedder.json", "lang.json"), "w", encoding="utf-8"), indent=2)
 PY
 
+# tiktoken scrive in /tmp/data-gym-cache se non gli si dice altro: fuori dalla cartella della prova.
+# Qui il vocabolario sta in $TIKTOKEN_CACHE (di base $P/tiktoken-cache). In «on» il motore lo scarica da solo
+# la prima volta; in «guardia» la rete è chiusa e la cartella va riempita prima (prova/tiktoken_offline.py): se è vuota il motore non parte.
+TIKTOKEN_CACHE=${TIKTOKEN_CACHE:-$P/tiktoken-cache}
+mkdir -p "$TIKTOKEN_CACHE"
+export TIKTOKEN_CACHE_DIR="$TIKTOKEN_CACHE"
+if [ "$ACTION" = guardia ] && [ -z "$(ls -A "$TIKTOKEN_CACHE")" ]; then
+  echo "attenzione: $TIKTOKEN_CACHE è vuota: con la guardia il motore non può scaricare il vocabolario e non parte (rischio 16)" >&2
+fi
 export DEEPWIKI_CONFIG_DIR="$P/config"
 export DEEPWIKI_EMBEDDER_TYPE=ollama NODE_ENV=production LOG_LEVEL=INFO LOG_FILE_PATH="$P/logs/engine-app.log"
 export OLLAMA_HOST=http://127.0.0.1:11555
@@ -75,7 +88,8 @@ if [ "$ACTION" = guardia ]; then
     setsid nohup /usr/bin/env PATH="$P/vuoto" /usr/bin/strace -f --seccomp-bpf -e trace=connect -o logs/engine.strace \
     "$P/venv/bin/python" "$HERE/guardia_motore.py" --app-dir "$P/src/deepwiki-open" --port 18001 \
     --read-root "$P/ee-src" --workdir "$P/lavoro" --allow-model qwen3-2t --allow-model qwen3:1.7b \
-    --ollama-host http://127.0.0.1:11555 \
+    --ollama-host http://127.0.0.1:11555 --config-dir "$P/config" \
+    --tiktoken-cache "$TIKTOKEN_CACHE" \
     >logs/engine.log 2>&1 &
 else
   setsid nohup strace -f --seccomp-bpf -e trace=connect -o logs/engine.strace \

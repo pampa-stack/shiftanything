@@ -23,6 +23,8 @@ import time
 import urllib.error
 import urllib.request
 
+OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # la chiave del motore non deve passare da un proxy
+
 TICK = os.sysconf("SC_CLK_TCK")
 AUTH = {}  # intestazione Authorization, se il motore sta dietro la guardia
 
@@ -110,7 +112,7 @@ class Pinger(threading.Thread):
         while not self.stop.is_set():
             t = time.time()
             try:
-                urllib.request.urlopen(urllib.request.Request(f"{self.base}/health", headers=AUTH), timeout=5).read()
+                OPENER.open(urllib.request.Request(f"{self.base}/health", headers=AUTH), timeout=5).read()
                 self.worst_ms = max(self.worst_ms, int((time.time() - t) * 1000))
             except Exception:  # noqa: BLE001 - qualsiasi errore conta come non raggiungibile
                 self.timeouts += 1
@@ -121,7 +123,7 @@ class Pinger(threading.Thread):
 def call(method, url, body=None, timeout=60):
     data = None if body is None else json.dumps(body).encode()
     req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json", **AUTH})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with OPENER.open(req, timeout=timeout) as r:
         return json.loads(r.read() or "null")
 
 

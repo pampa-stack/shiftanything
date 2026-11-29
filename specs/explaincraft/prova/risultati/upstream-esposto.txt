@@ -1,5 +1,6 @@
-## Su che indirizzo ascolta (ss -ltn)
-LISTEN 0      2048                                  0.0.0.0:18002      0.0.0.0:*          
+## Su che indirizzo ascolta il motore di upstream quando lo si avvia come dicono loro (api/main.py)
+112:        host="0.0.0.0",
+(qui, per sicurezza, lo si prova su 127.0.0.1: 127.0.0.1:18002)
 
 ## Un sito qualunque (Origin: https://evil.example) può leggere la risposta?
 HTTP/1.1 200 OK

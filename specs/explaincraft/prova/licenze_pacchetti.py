@@ -19,9 +19,14 @@ ALLOWED = {
     "LicenseRef-Public-Domain", "MPL-2.0",  # MPL-2.0 solo per dipendenze usate senza modifiche
 }
 
+NORMALIZE = {
+    "MIT License": "MIT", "Apache License 2.0": "Apache-2.0", "Apache Software License": "Apache-2.0",
+    "3-Clause BSD License": "BSD-3-Clause", "BSD 3-Clause": "BSD-3-Clause", "BSD-3": "BSD-3-Clause",
+}
+
 CLASSIFIER_TO_SPDX = {
     "License :: OSI Approved :: MIT License": "MIT",
-    "License :: OSI Approved :: BSD License": "BSD-3-Clause",  # generico: da verificare a mano
+    "License :: OSI Approved :: BSD License": "BSD (generico: 2 o 3 clausole? da verificare)",
     "License :: OSI Approved :: Apache Software License": "Apache-2.0",
     "License :: OSI Approved :: ISC License (ISCL)": "ISC",
     "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)": "MPL-2.0",
@@ -60,7 +65,7 @@ def main() -> int:
     for dist in md.distributions():
         name = dist.metadata["Name"]
         lic = license_of(dist)
-        parts = [p.strip() for p in re.split(r"\s+(?:AND|OR|/)\s+|\s*;\s*", lic)]
+        parts = [NORMALIZE.get(p.strip(), p.strip()) for p in re.split(r"\s+(?:AND|OR|/)\s+|\s*;\s*", lic)]
         ok = all(p in ALLOWED for p in parts if p)
         rows.append((name, dist.version, lic, size_of(dist), "ok" if ok else "DA VERIFICARE"))
     rows.sort(key=lambda r: -r[3])

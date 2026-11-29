@@ -1039,12 +1039,14 @@ mod tests {
     }
 
     #[test]
-    fn jasp_is_offered_only_where_it_has_a_recipe_and_a_proof() {
-        for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
-            for arch in [Arch::X64, Arch::Arm64] {
+    fn jasp_is_offered_only_where_the_catalog_verified_it() {
+        // The relation: the GitHub recipe gate says yes exactly on the systems whose verified list names JASP.
+        let list: serde_json::Value = serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap();
+        let verified = |os: &str, arch: &str| list[os][arch].as_array().is_some_and(|ids| ids.iter().any(|id| id == "jasp"));
+        for (os, name) in [(Os::Windows, "windows"), (Os::MacOs, "macos"), (Os::Linux, "linux"), (Os::FreeBsd, "freebsd")] {
+            for (arch, arch_name) in [(Arch::X64, "x64"), (Arch::Arm64, "arm64")] {
                 let platform = Platform { os, arch };
-                let proven = arch == Arch::X64 && matches!(os, Os::Windows | Os::Linux);
-                assert_eq!(recipe_platform_verified(&["jasp"], platform), proven, "jasp on {platform:?}");
+                assert_eq!(recipe_platform_verified(&["jasp"], platform), verified(name, arch_name), "jasp on {platform:?}");
             }
         }
     }

@@ -1,0 +1,18 @@
+{
+  "source": "assets/shiftanything/icon.png",
+  "source_sha256": "22922eaf64e82a9206de2ef27fcdd8717022657da2ae44a19c3c0f76b1241b71",
+  "files": {
+    "assets/app-icon/artcraft-launcher-1024.png": "a0ee1688c38517e71adc11dccf3df25d1c4992c5de8d7c67ccd05d1a31a7bf52",
+    "assets/app-icon/artcraft-launcher.icns": "d87a7256c7107cea2969e21500ef9789b5dae15ebcb838571cf16278dc1b981a",
+    "assets/app-icon/artcraft-launcher.ico": "a1fed130ba743190c68f7e342fb9f20c6ff153fe35296317ee2caf96290696c1",
+    "assets/app-icon/hicolor/128x128/apps/ai.storyteller.artcraft-launcher.png": "bfaa66b78b2cfe30e152d8d77035d13b947ba5e022913fefe7f7c5b7067df046",
+    "assets/app-icon/hicolor/16x16/apps/ai.storyteller.artcraft-launcher.png": "2fa448eb7f22ff0e70230e101c087c06f9e5a440c04dc4198805e505b9ac807d",
+    "assets/app-icon/hicolor/24x24/apps/ai.storyteller.artcraft-launcher.png": "d9d91f18b9e9918c70e74a62d394c3ebf7bed93212b0dbe98cc581195757ff9e",
+    "assets/app-icon/hicolor/256x256/apps/ai.storyteller.artcraft-launcher.png": "de6d99d24b5bf638500a405e434c8e5925a3b8a92b4fb0edb4b222989674f56e",
+    "assets/app-icon/hicolor/32x32/apps/ai.storyteller.artcraft-launcher.png": "086cfdb8a8f389f4a7c50f21b01df89c8911e16e2350f1094be478e6f13715f3",
+    "assets/app-icon/hicolor/48x48/apps/ai.storyteller.artcraft-launcher.png": "10ee0ddde5e5ef757e1cec5cd391c2bbb4bdb4ffac7eba8866c72bed959a46ac",
+    "assets/app-icon/hicolor/512x512/apps/ai.storyteller.artcraft-launcher.png": "799ff546037dbac6c07f6d67866c79af82412687850419ab4f511aa55a04e984",
+    "assets/app-icon/hicolor/64x64/apps/ai.storyteller.artcraft-launcher.png": "e8df07ca133bbbac5adc64c786c60ae20e4f3c5ce17e9571f248d12555ac0360",
+    "assets/app-icon/hicolor/scalable/apps/ai.storyteller.artcraft-launcher.svg": "04cb49bbfc27138d3eb968afb7c75c787300e8cd52be98a62a482e0241d0a06c"
+  }
+}

@@ -38,7 +38,7 @@ async def main():
     support.mkdir(exist_ok=True)
     assert not support.is_symlink()
     repo = Path(__file__).resolve().parents[1]
-    for source in [repo / "tools/mcp_catalogo.py", repo / "tools/shifter.py", repo / "tools/etichette_agente.py", repo / "crates/core/curated.json", repo / "crates/core/shifter.json"]:
+    for source in [repo / "tools/mcp_catalogo.py", repo / "tools/shifter.py", repo / "tools/etichette_agente.py", repo / "crates/core/curated.json", repo / "crates/core/shifter.json", repo / "crates/core/classifica.json"]:
         destination = support / source.name
         assert not destination.is_symlink()
         shutil.copyfile(source, destination)

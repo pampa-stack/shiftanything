@@ -1,8 +1,7 @@
 # Prove per le coppie e le funzioni nuove di SH*FTER (#85)
 
 Partenza (commit `0701ff25`, ramo base `f/pro-371-next-verification`, dopo la #97): 118 profili SH*FTER, 489 funzioni,
-371 coppie profilo+app, 1.587 celle (coppia × funzione del profilo). Hanno una prova 518 celle (515 `supported`,
-`partial` o `unsupported`, più 3 `unverified` con pagina). **Mancano 1.072 celle in 246 app e 117 profili**; 133 coppie
+371 coppie profilo+app, 1.587 celle (coppia × funzione del profilo). Hanno una prova 515 celle (`supported`, `partial` o `unsupported`; le 3 `unverified` con nota restano tra quelle da coprire). **Mancano 1.072 celle in 246 app e 117 profili**; 133 coppie
 non hanno nessuna prova e 277 funzioni su 489 non hanno prova per nessuna app (restano «non verificate» per tutte).
 I numeri si ricalcolano con `tools/prove_coppie.py conta` (vedi piano), non a mano.
 

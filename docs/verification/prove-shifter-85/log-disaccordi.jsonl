@@ -107,3 +107,4 @@
 {"app": "joplin", "cella": "evernote/web-clipper: partial | supported"}
 {"app": "kdenlive", "cella": "descript/captions: scartata | supported"}
 {"app": "zed", "cella": "jetbrains-ides/git: supported | scartata"}
+{"app": "abiword", "cella": "microsoft-word/pdf-export: unverified | supported"}

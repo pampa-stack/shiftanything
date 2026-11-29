@@ -199,6 +199,163 @@ class Pagine(unittest.TestCase):
         self.assertFalse(pc.leggibile({"text": None}))
 
 
+class RegoleDopoLaRevisione(unittest.TestCase):
+    """Le correzioni dopo la revisione indipendente (#85)."""
+
+    def scheda(self, **kw):
+        return {"id": "acme", "repo": "https://gitlab.com/acme/editor", "website": "https://acme.co.uk/", "functions": {"compare": [], "kit": [], "find": []},
+                "agent": [], **kw}
+
+    def test_un_agente_di_terzi_non_porta_pagine_ufficiali(self):
+        scheda = self.scheda(agent=[{"kind": "mcp", "official": False, "source": "https://github.com/terzo/acme-mcp"},
+                                    {"kind": "cli", "official": True, "source": "https://acme.co.uk/cli"}])
+        urls = pc.pagine_app(scheda)
+        self.assertNotIn("https://github.com/terzo/acme-mcp", urls)
+        self.assertIn("https://acme.co.uk/cli", urls)
+
+    def test_il_proprietario_di_una_repo_gitlab_non_vale_su_github(self):
+        scheda = self.scheda()
+        self.assertFalse(pc.ufficiale("https://github.com/acme/altro", scheda))
+
+    def test_la_fonte_di_una_non_trovata_non_torna_come_pagina_citata(self):
+        scheda = self.scheda(functions={"compare": [{"profile": "p", "evidence": {
+            "f": {"state": "unverified", "source": "https://acme.co.uk/letta"}, "g": {"state": "supported", "source": "https://acme.co.uk/dice"}}}], "kit": [], "find": []})
+        citate = pc.urls_citati(scheda)
+        self.assertIn("https://acme.co.uk/dice", citate)
+        self.assertNotIn("https://acme.co.uk/letta", citate)
+
+    def test_un_dominio_co_uk_non_rende_ufficiale_ogni_altro_co_uk(self):
+        scheda = self.scheda()
+        self.assertTrue(pc.ufficiale("https://docs.acme.co.uk/a", scheda))
+        self.assertFalse(pc.ufficiale("https://altro.co.uk/a", scheda))
+
+    def test_su_gitlab_conta_il_proprietario_non_tutto_il_sito(self):
+        scheda = self.scheda()
+        self.assertTrue(pc.ufficiale("https://gitlab.com/acme/editor/-/raw/HEAD/README.md", scheda))
+        self.assertFalse(pc.ufficiale("https://gitlab.com/altro/progetto/-/raw/HEAD/README.md", scheda))
+
+    def test_la_parola_della_funzione_apre_una_parola_della_frase(self):
+        dossier = dossier_di(celle=[{"profile": "photoshop", "feature": "layers", "radici": ["install"]}])
+        frase = "Acme Editor supports layers and masks with blending modes for every image."
+        riga = {"profile": "photoshop", "feature": "layers", "state": "supported", "source": URL, "quote": frase, "note_it": "x", "note_en": "x"}
+        # «install» non apre nessuna parola della frase (e «reinstall» o «uninstall» a metà parola non contano)
+        self.assertEqual(pc.valida_risposta("acme", {"rows": [riga]}, dossier, PAGINE, "2026-11-29", "1.0")[0], [])
+
+    def test_le_pagine_di_terzi_escono_dalle_righe_non_trovata(self):
+        scheda = self.scheda(agent=[{"kind": "mcp", "official": False, "source": "https://github.com/terzo/acme-mcp"}])
+        riga = {"profile": "p", "app_id": "acme", "feature": "f", "state": "unverified", "source": "https://github.com/terzo/acme-mcp", "quote": "",
+                "pages_read": ["https://github.com/terzo/acme-mcp", "https://acme.co.uk/"], "page_sha256": {"https://github.com/terzo/acme-mcp": "a", "https://acme.co.uk/": "b"}}
+        righe, cambiate, senza = pc.togli_pagine_non_ufficiali([riga], {"acme": scheda})
+        self.assertEqual((cambiate, senza, righe[0]["pages_read"], righe[0]["source"]), (1, [], ["https://acme.co.uk/"], "https://acme.co.uk/"))
+        solo_terzi = {**riga, "pages_read": ["https://github.com/terzo/acme-mcp"], "page_sha256": {"https://github.com/terzo/acme-mcp": "a"}}
+        righe, _, senza = pc.togli_pagine_non_ufficiali([solo_terzi], {"acme": scheda})
+        self.assertEqual((righe, len(senza)), ([], 1), "senza pagine ufficiali la cella torna scoperta")
+
+
+class TerzoLettore(unittest.TestCase):
+    def riga(self, stato="supported"):
+        return {"profile": "p", "app_id": "a", "feature": "f", "state": stato, "source": "https://x.example/", "quote": "frase abbastanza lunga per la prova",
+                "note_it": "nota", "note_en": "note", "page_sha256": {"https://x.example/": "h"}, "version": "1", "checked": "2026-11-29", "read_by": "haiku+sonnet"}
+
+    def test_una_prova_che_non_regge_diventa_non_trovata_e_ricorda_cosa_era(self):
+        righe, ritirate, note, senza = pc.applica_verifica([self.riga()], [{"id": "p/a/f", "regge": False, "nota_ok": True}], "2026-11-29")
+        self.assertEqual((righe[0]["state"], righe[0]["quote"], len(ritirate), senza), ("unverified", "", 1, []))
+        self.assertEqual(righe[0]["ritirata"]["stato"], "supported")
+        self.assertTrue(righe[0]["pages_read"])
+
+    def test_una_prova_che_regge_resta_e_una_nota_non_ok_diventa_la_frase(self):
+        righe, ritirate, note, _ = pc.applica_verifica([self.riga()], [{"id": "p/a/f", "regge": True, "nota_ok": False}], "2026-11-29")
+        self.assertEqual((righe[0]["state"], ritirate, note), ("supported", [], 1))
+        self.assertIn("frase abbastanza lunga", righe[0]["note_en"])
+
+    def test_senza_verdetto_la_prova_non_passa_in_silenzio(self):
+        righe, ritirate, note, senza = pc.applica_verifica([self.riga()], [], "2026-11-29")
+        self.assertEqual((len(senza), ritirate), (1, []))
+
+    def test_un_verdetto_non_booleano_non_conta(self):
+        _, _, _, senza = pc.applica_verifica([self.riga()], [{"id": "p/a/f", "regge": "sì"}], "2026-11-29")
+        self.assertEqual(len(senza), 1)
+
+    def test_dopo_un_ritiro_la_scheda_si_aggiorna_solo_con_sostituisci(self):
+        dati = shifter([{"app_id": "a", "evidence": {"layers": {**evidenza("supported"), "source": "https://x.example/"}}}])
+        dati["profiles"][0]["id"] = "p"
+        ritirata = {"profile": "p", "app_id": "a", "feature": "layers", "state": "unverified", "source": "https://x.example/", "quote": "", "pages_read": ["https://x.example/"],
+                    "checked": "2026-11-29", "ritirata": {"stato": "supported", "frase": "x"}}
+        self.assertEqual(pc.da_applicare([ritirata], dati), [])
+        self.assertEqual(len(pc.da_applicare([ritirata], dati, sostituisci=True)), 1)
+
+    def test_sostituisci_non_tocca_una_prova_che_non_e_quella_ritirata(self):
+        # la scheda ha una prova di un'altra fonte (per esempio arrivata dalla base dopo un'unione): non si sovrascrive
+        dati = shifter([{"app_id": "a", "evidence": {"layers": {**evidenza("supported"), "source": "https://altra.example/"}}}])
+        dati["profiles"][0]["id"] = "p"
+        ritirata = {"profile": "p", "app_id": "a", "feature": "layers", "state": "unverified", "source": "https://x.example/", "quote": "", "pages_read": ["https://x.example/"],
+                    "checked": "2026-11-29", "ritirata": {"stato": "supported", "frase": "x"}}
+        self.assertEqual(pc.da_applicare([ritirata], dati, sostituisci=True), [])
+        senza_ritirata = {k: v for k, v in ritirata.items() if k != "ritirata"}
+        self.assertEqual(pc.da_applicare([senza_ritirata], dati, sostituisci=True), [])
+
+    def test_una_non_trovata_di_questo_lavoro_si_aggiorna_quella_della_base_no(self):
+        mia = {"state": "unverified", "source": "https://vecchia.example/", "note": {"it": "Pagina ufficiale letta il 2026-11-29: ...", "en": "x"}}
+        base = {"state": "unverified", "source": "https://vecchia.example/", "note": {"it": "La guida documenta repository remoti.", "en": "x"}}
+        dati = shifter([{"app_id": "a", "evidence": {"layers": mia, "smart": base}}])
+        dati["profiles"][0]["id"] = "p"
+        nuova = lambda f: {"profile": "p", "app_id": "a", "feature": f, "state": "unverified", "source": "https://nuova.example/", "quote": "", "pages_read": ["https://nuova.example/"], "checked": "2026-11-29"}
+        self.assertEqual([r["feature"] for r in pc.da_applicare([nuova("layers"), nuova("smart")], dati)], ["layers"])
+
+
+class ProposteSenzaAccordo(unittest.TestCase):
+    """Le «non trovata» uscite da un disaccordo si recuperano solo se la proposta è valida e il terzo lettore la conferma."""
+
+    def setUp(self):
+        import tempfile
+        cartella = tempfile.TemporaryDirectory()
+        self.addCleanup(cartella.cleanup)
+        self.cartella = Path(cartella.name)
+        self.dati = shifter([{"app_id": "acme", "evidence": {}}])
+        self.dati["profiles"][0]["id"] = "p"
+        self.frase = "Acme Editor supports layers and masks with blending modes for every image."
+        self.riga_nt = {"profile": "p", "app_id": "acme", "feature": "layers", "state": "unverified", "source": URL, "quote": "", "pages_read": [URL],
+                        "page_sha256": {URL: "abc"}, "read_by": "doppio-lettore", "version": "1", "checked": "2026-11-29"}
+
+    def scrivi(self, nome, rows):
+        (self.cartella / "acme.json").write_text(__import__("json").dumps({"rows": rows}), encoding="utf-8")
+
+    def proposta(self, **kw):
+        return {"profile": "p", "feature": "layers", "state": "supported", "source": URL, "quote": self.frase, "note_it": "Livelli.", "note_en": "Layers.", **kw}
+
+    def raccogli(self):
+        return pc.candidati_da_risposte([self.riga_nt], self.dati, [self.cartella], pagina_di=lambda url: {**PAGINE[url], "text": PAGINE[url]["text"] * 1})
+
+    def test_una_proposta_valida_diventa_candidata(self):
+        self.scrivi("acme", [self.proposta()])
+        self.assertEqual(list(self.raccogli()), [("p", "acme", "layers")])
+
+    def test_una_proposta_con_frase_falsa_o_senza_parola_della_funzione_non_lo_diventa(self):
+        for riga in (self.proposta(quote="Acme Editor supports layers, masks and many other things for everyone."), self.proposta(quote="Acme Editor documentation pages and menus of filler text."),
+                     self.proposta(state="unverified")):
+            self.scrivi("acme", [riga])
+            self.assertEqual(self.raccogli(), {})
+
+    def test_tra_stati_diversi_vince_il_piu_prudente(self):
+        self.scrivi("acme", [self.proposta(), self.proposta(state="partial")])
+        self.assertEqual(self.raccogli()[("p", "acme", "layers")]["state"], "partial")
+
+    def test_si_promuove_solo_con_il_si_del_terzo_lettore(self):
+        proposte = {("p", "acme", "layers"): self.proposta()}
+        pagina_di = lambda url: PAGINE[url]
+        righe, promosse = pc.applica_promozioni([self.riga_nt], proposte, [{"id": "p/acme/layers", "regge": False}], {"acme": "1"}, "2026-11-29", pagina_di)
+        self.assertEqual((righe[0]["state"], promosse), ("unverified", []))
+        righe, promosse = pc.applica_promozioni([self.riga_nt], proposte, [{"id": "p/acme/layers", "regge": True, "nota_ok": True}], {"acme": "1"}, "2026-11-29", pagina_di)
+        self.assertEqual((righe[0]["state"], righe[0]["read_by"], righe[0]["page_sha256"], len(promosse)), ("supported", "proposta-di-un-lettore+verifica", {URL: "abc"}, 1))
+
+    def test_una_cella_senza_prefiltro_o_gia_provata_non_ha_candidate(self):
+        self.scrivi("acme", [self.proposta()])
+        gia = {**self.riga_nt, "state": "supported", "quote": self.frase}
+        self.assertEqual(pc.candidati_da_risposte([gia], self.dati, [self.cartella], pagina_di=lambda url: PAGINE[url]), {})
+        pre = {**self.riga_nt, "read_by": "script-prefiltro"}
+        self.assertEqual(pc.candidati_da_risposte([pre], self.dati, [self.cartella], pagina_di=lambda url: PAGINE[url]), {})
+
+
 class PrefiltroEPassaggi(unittest.TestCase):
     def test_parole_chiave_poche_e_specifiche(self):
         radici = pc.parole_chiave(funzione("psd", "Aprire e salvare PSD con livelli", "Open and save layered PSD"))

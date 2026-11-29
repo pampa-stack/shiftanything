@@ -158,6 +158,33 @@
         },
         {
           "position": 10,
+          "paid": "QuickTime Player",
+          "value": 6,
+          "apps": [
+            "celluloid",
+            "iina",
+            "losslesscut",
+            "quickrecorder",
+            "showtime",
+            "vlc"
+          ],
+          "compare_profile": "quicktime-player"
+        },
+        {
+          "position": 11,
+          "paid": "Adobe After Effects",
+          "value": 5,
+          "apps": [
+            "blender",
+            "effectcraft",
+            "friction",
+            "glaxnimate",
+            "natron"
+          ],
+          "compare_profile": "adobe-after-effects"
+        },
+        {
+          "position": 12,
           "paid": "Adobe Audition",
           "value": 5,
           "apps": [
@@ -170,7 +197,7 @@
           "compare_profile": "audition"
         },
         {
-          "position": 11,
+          "position": 13,
           "paid": "Adobe Lightroom Classic",
           "value": 5,
           "apps": [
@@ -183,7 +210,7 @@
           "compare_profile": "lightroom"
         },
         {
-          "position": 12,
+          "position": 14,
           "paid": "CleanShot X",
           "value": 5,
           "apps": [
@@ -196,7 +223,7 @@
           "compare_profile": "cleanshot"
         },
         {
-          "position": 13,
+          "position": 15,
           "paid": "Figma",
           "value": 5,
           "apps": [
@@ -207,32 +234,6 @@
             "penpot"
           ],
           "compare_profile": "figma"
-        },
-        {
-          "position": 14,
-          "paid": "Okta",
-          "value": 5,
-          "apps": [
-            "authelia",
-            "authentik-community",
-            "casdoor",
-            "pocket-id",
-            "zitadel"
-          ],
-          "compare_profile": "okta"
-        },
-        {
-          "position": 15,
-          "paid": "QuickTime Player",
-          "value": 5,
-          "apps": [
-            "celluloid",
-            "iina",
-            "losslesscut",
-            "quickrecorder",
-            "showtime"
-          ],
-          "compare_profile": "quicktime-player"
         },
         {
           "position": 16,
@@ -248,18 +249,6 @@
         },
         {
           "position": 17,
-          "paid": "Adobe After Effects",
-          "value": 4,
-          "apps": [
-            "blender",
-            "effectcraft",
-            "friction",
-            "natron"
-          ],
-          "compare_profile": "adobe-after-effects"
-        },
-        {
-          "position": 18,
           "paid": "Adobe Photoshop",
           "value": 4,
           "apps": [
@@ -271,7 +260,7 @@
           "compare_profile": "photoshop"
         },
         {
-          "position": 19,
+          "position": 18,
           "paid": "AnyDesk",
           "value": 4,
           "apps": [
@@ -283,7 +272,7 @@
           "compare_profile": "anydesk"
         },
         {
-          "position": 20,
+          "position": 19,
           "paid": "Autodesk Fusion",
           "value": 4,
           "apps": [
@@ -295,7 +284,7 @@
           "compare_profile": "autodesk-fusion"
         },
         {
-          "position": 21,
+          "position": 20,
           "paid": "ChatGPT",
           "value": 4,
           "apps": [
@@ -307,7 +296,7 @@
           "compare_profile": "chatgpt"
         },
         {
-          "position": 22,
+          "position": 21,
           "paid": "Loom",
           "value": 4,
           "apps": [
@@ -319,7 +308,7 @@
           "compare_profile": "loom"
         },
         {
-          "position": 23,
+          "position": 22,
           "paid": "Microsoft Excel",
           "value": 4,
           "apps": [
@@ -331,7 +320,31 @@
           "compare_profile": "microsoft-excel"
         },
         {
+          "position": 23,
+          "paid": "NotebookLM",
+          "value": 4,
+          "apps": [
+            "anythingllm",
+            "docsgpt",
+            "open-notebook",
+            "ragflow"
+          ],
+          "compare_profile": "notebooklm"
+        },
+        {
           "position": 24,
+          "paid": "Okta",
+          "value": 4,
+          "apps": [
+            "authelia",
+            "casdoor",
+            "pocket-id",
+            "zitadel"
+          ],
+          "compare_profile": "okta"
+        },
+        {
+          "position": 25,
           "paid": "Site24x7",
           "value": 4,
           "apps": [
@@ -343,7 +356,7 @@
           "compare_profile": "site24x7"
         },
         {
-          "position": 25,
+          "position": 26,
           "paid": "TeamViewer",
           "value": 4,
           "apps": [
@@ -355,7 +368,7 @@
           "compare_profile": "teamviewer"
         },
         {
-          "position": 26,
+          "position": 27,
           "paid": "Trello",
           "value": 4,
           "apps": [
@@ -367,7 +380,7 @@
           "compare_profile": "trello"
         },
         {
-          "position": 27,
+          "position": 28,
           "paid": "Adobe Illustrator",
           "value": 3,
           "apps": [
@@ -378,7 +391,7 @@
           "compare_profile": "illustrator"
         },
         {
-          "position": 28,
+          "position": 29,
           "paid": "AutoCAD",
           "value": 3,
           "apps": [
@@ -389,7 +402,7 @@
           "compare_profile": "autocad"
         },
         {
-          "position": 29,
+          "position": 30,
           "paid": "Bartender",
           "value": 3,
           "apps": [
@@ -400,7 +413,7 @@
           "compare_profile": "bartender"
         },
         {
-          "position": 30,
+          "position": 31,
           "paid": "BetterTouchTool",
           "value": 3,
           "apps": [
@@ -411,7 +424,7 @@
           "compare_profile": "bettertouchtool"
         },
         {
-          "position": 31,
+          "position": 32,
           "paid": "Datadog",
           "value": 3,
           "apps": [
@@ -422,7 +435,7 @@
           "compare_profile": "datadog"
         },
         {
-          "position": 32,
+          "position": 33,
           "paid": "Evernote",
           "value": 3,
           "apps": [
@@ -433,7 +446,7 @@
           "compare_profile": "evernote"
         },
         {
-          "position": 33,
+          "position": 34,
           "paid": "Final Cut Pro",
           "value": 3,
           "apps": [
@@ -444,7 +457,7 @@
           "compare_profile": "final-cut-pro"
         },
         {
-          "position": 34,
+          "position": 35,
           "paid": "HubSpot CRM",
           "value": 3,
           "apps": [
@@ -455,7 +468,7 @@
           "compare_profile": "hubspot-crm"
         },
         {
-          "position": 35,
+          "position": 36,
           "paid": "Little Snitch",
           "value": 3,
           "apps": [
@@ -466,7 +479,7 @@
           "compare_profile": "little-snitch"
         },
         {
-          "position": 36,
+          "position": 37,
           "paid": "Magnet",
           "value": 3,
           "apps": [
@@ -477,7 +490,7 @@
           "compare_profile": "magnet"
         },
         {
-          "position": 37,
+          "position": 38,
           "paid": "Mailchimp",
           "value": 3,
           "apps": [
@@ -488,7 +501,7 @@
           "compare_profile": "mailchimp"
         },
         {
-          "position": 38,
+          "position": 39,
           "paid": "Microsoft PowerPoint",
           "value": 3,
           "apps": [
@@ -499,7 +512,7 @@
           "compare_profile": "microsoft-powerpoint"
         },
         {
-          "position": 39,
+          "position": 40,
           "paid": "Microsoft Word",
           "value": 3,
           "apps": [
@@ -510,7 +523,7 @@
           "compare_profile": "microsoft-word"
         },
         {
-          "position": 40,
+          "position": 41,
           "paid": "Moom",
           "value": 3,
           "apps": [
@@ -519,17 +532,6 @@
             "rectangle"
           ],
           "compare_profile": "moom"
-        },
-        {
-          "position": 41,
-          "paid": "NotebookLM",
-          "value": 3,
-          "apps": [
-            "anythingllm",
-            "docsgpt",
-            "ragflow"
-          ],
-          "compare_profile": "notebooklm"
         },
         {
           "position": 42,
@@ -620,16 +622,6 @@
         },
         {
           "position": 50,
-          "paid": "Adobe Acrobat Reader",
-          "value": 2,
-          "apps": [
-            "papers",
-            "sumatrapdf"
-          ],
-          "compare_profile": "adobe-acrobat-reader"
-        },
-        {
-          "position": 51,
           "paid": "Adobe Analytics",
           "value": 2,
           "apps": [
@@ -639,7 +631,7 @@
           "compare_profile": "adobe-analytics"
         },
         {
-          "position": 52,
+          "position": 51,
           "paid": "Adobe InDesign",
           "value": 2,
           "apps": [
@@ -649,7 +641,7 @@
           "compare_profile": "adobe-indesign"
         },
         {
-          "position": 53,
+          "position": 52,
           "paid": "Adobe Media Encoder",
           "value": 2,
           "apps": [
@@ -659,7 +651,7 @@
           "compare_profile": "adobe-media-encoder"
         },
         {
-          "position": 54,
+          "position": 53,
           "paid": "Altium Designer",
           "value": 2,
           "apps": [
@@ -669,7 +661,7 @@
           "compare_profile": "altium-designer"
         },
         {
-          "position": 55,
+          "position": 54,
           "paid": "Apple Compressor",
           "value": 2,
           "apps": [
@@ -679,7 +671,7 @@
           "compare_profile": "apple-compressor"
         },
         {
-          "position": 56,
+          "position": 55,
           "paid": "ArcGIS Pro",
           "value": 2,
           "apps": [
@@ -689,7 +681,7 @@
           "compare_profile": "arcgis-pro"
         },
         {
-          "position": 57,
+          "position": 56,
           "paid": "Aseprite",
           "value": 2,
           "apps": [
@@ -699,7 +691,7 @@
           "compare_profile": "aseprite"
         },
         {
-          "position": 58,
+          "position": 57,
           "paid": "Autodesk Maya",
           "value": 2,
           "apps": [
@@ -709,7 +701,7 @@
           "compare_profile": "autodesk-maya"
         },
         {
-          "position": 59,
+          "position": 58,
           "paid": "Buffer",
           "value": 2,
           "apps": [
@@ -719,7 +711,7 @@
           "compare_profile": "buffer"
         },
         {
-          "position": 60,
+          "position": 59,
           "paid": "DataGrip",
           "value": 2,
           "apps": [
@@ -729,7 +721,7 @@
           "compare_profile": "datagrip"
         },
         {
-          "position": 61,
+          "position": 60,
           "paid": "FL Studio",
           "value": 2,
           "apps": [
@@ -739,7 +731,7 @@
           "compare_profile": "fl-studio"
         },
         {
-          "position": 62,
+          "position": 61,
           "paid": "FreshBooks",
           "value": 2,
           "apps": [
@@ -749,7 +741,7 @@
           "compare_profile": "freshbooks"
         },
         {
-          "position": 63,
+          "position": 62,
           "paid": "Granola",
           "value": 2,
           "apps": [
@@ -759,7 +751,7 @@
           "compare_profile": "granola"
         },
         {
-          "position": 64,
+          "position": 63,
           "paid": "iStat Menus",
           "value": 2,
           "apps": [
@@ -769,7 +761,7 @@
           "compare_profile": "istat-menus"
         },
         {
-          "position": 65,
+          "position": 64,
           "paid": "JetBrains IDEs",
           "value": 2,
           "apps": [
@@ -779,7 +771,7 @@
           "compare_profile": "jetbrains-ides"
         },
         {
-          "position": 66,
+          "position": 65,
           "paid": "Jira",
           "value": 2,
           "apps": [
@@ -789,7 +781,7 @@
           "compare_profile": "jira"
         },
         {
-          "position": 67,
+          "position": 66,
           "paid": "Lucidchart",
           "value": 2,
           "apps": [
@@ -799,7 +791,7 @@
           "compare_profile": "lucidchart"
         },
         {
-          "position": 68,
+          "position": 67,
           "paid": "Microsoft Project",
           "value": 2,
           "apps": [
@@ -809,7 +801,7 @@
           "compare_profile": "microsoft-project"
         },
         {
-          "position": 69,
+          "position": 68,
           "paid": "Miro",
           "value": 2,
           "apps": [
@@ -819,7 +811,7 @@
           "compare_profile": "miro"
         },
         {
-          "position": 70,
+          "position": 69,
           "paid": "OpenVPN Connect",
           "value": 2,
           "apps": [
@@ -829,7 +821,7 @@
           "compare_profile": "openvpn-connect"
         },
         {
-          "position": 71,
+          "position": 70,
           "paid": "Otter.ai",
           "value": 2,
           "apps": [
@@ -839,7 +831,7 @@
           "compare_profile": "otter-ai"
         },
         {
-          "position": 72,
+          "position": 71,
           "paid": "Plex Pass",
           "value": 2,
           "apps": [
@@ -849,7 +841,7 @@
           "compare_profile": "plex-pass"
         },
         {
-          "position": 73,
+          "position": 72,
           "paid": "Portainer Business Edition",
           "value": 2,
           "apps": [
@@ -859,7 +851,7 @@
           "compare_profile": "portainer-business-edition"
         },
         {
-          "position": 74,
+          "position": 73,
           "paid": "Pro Tools",
           "value": 2,
           "apps": [
@@ -869,7 +861,7 @@
           "compare_profile": "pro-tools"
         },
         {
-          "position": 75,
+          "position": 74,
           "paid": "Simplify3D",
           "value": 2,
           "apps": [
@@ -879,17 +871,7 @@
           "compare_profile": "simplify3d"
         },
         {
-          "position": 76,
-          "paid": "Sublime Text",
-          "value": 2,
-          "apps": [
-            "geany",
-            "kate"
-          ],
-          "compare_profile": "sublime-text"
-        },
-        {
-          "position": 77,
+          "position": 75,
           "paid": "Tableau",
           "value": 2,
           "apps": [
@@ -899,7 +881,7 @@
           "compare_profile": "tableau"
         },
         {
-          "position": 78,
+          "position": 76,
           "paid": "Tailscale",
           "value": 2,
           "apps": [
@@ -909,7 +891,17 @@
           "compare_profile": "tailscale"
         },
         {
-          "position": 79,
+          "position": 77,
+          "paid": "TextSniper",
+          "value": 2,
+          "apps": [
+            "normcap",
+            "text-grab"
+          ],
+          "compare_profile": "textsniper"
+        },
+        {
+          "position": 78,
           "paid": "Witch",
           "value": 2,
           "apps": [
@@ -919,13 +911,22 @@
           "compare_profile": "witch"
         },
         {
-          "position": 80,
+          "position": 79,
           "paid": "ABBYY FineReader PDF",
           "value": 1,
           "apps": [
             "normcap"
           ],
           "compare_profile": "abbyy-finereader-pdf"
+        },
+        {
+          "position": 80,
+          "paid": "Adobe Acrobat Reader",
+          "value": 1,
+          "apps": [
+            "sumatrapdf"
+          ],
+          "compare_profile": "adobe-acrobat-reader"
         },
         {
           "position": 81,
@@ -1235,12 +1236,12 @@
         },
         {
           "position": 115,
-          "paid": "TextSniper",
+          "paid": "Sublime Text",
           "value": 1,
           "apps": [
-            "normcap"
+            "kate"
           ],
-          "compare_profile": "textsniper"
+          "compare_profile": "sublime-text"
         },
         {
           "position": 116,

@@ -16435,26 +16435,10 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v1.37.9",
-      "date": "2026-11-16",
-      "source": "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.9",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 98915108,
-          "size_max": 98915108
-        },
-        {
-          "platform": "macos",
-          "size_min": 119304369,
-          "size_max": 119304369
-        },
-        {
-          "platform": "windows",
-          "size_min": 109836460,
-          "size_max": 109836460
-        }
-      ]
+      "version": "v1.37.11",
+      "date": "2026-11-27",
+      "source": "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.11",
+      "packages": []
     },
     "edition": "Self-hosted"
   },
@@ -34142,16 +34126,10 @@
     },
     "platform_scope_complete": true,
     "release": {
-      "version": "v2.23.0",
-      "date": "2023-08-23",
-      "source": "https://github.com/sindresorhus/Gifski/releases/tag/v2.23.0",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 3375904,
-          "size_max": 3375904
-        }
-      ]
+      "version": "v3.0.6",
+      "date": "2026-09-11",
+      "source": "https://github.com/sindresorhus/Gifski/releases/tag/v3.0.6",
+      "packages": []
     },
     "media_source": "https://sindresorhus.com/gifski"
   },

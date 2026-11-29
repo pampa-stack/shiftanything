@@ -2189,6 +2189,27 @@ pub const WASABI_WALLET: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const DASHBEAM: crate::CraftApp = crate::CraftApp {
+    id: "dashbeam",
+    name: "DashBeam",
+    tagline: "Send files directly to nearby or remote devices",
+    repo: "tonyantony300/dashbeam",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [255, 122, 48],
+    ink_light: [128, 61, 24],
+    ink_dark: [255, 202, 172],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "DashBeam project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://dashbeam.net"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4399,6 +4420,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     BEEKEEPER_STUDIO,
     CLYPRA,
     WASABI_WALLET,
+    DASHBEAM,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

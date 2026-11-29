@@ -820,6 +820,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::BEEKEEPER_STUDIO.id,
         crate::curated::CLYPRA.id,
         crate::curated::WASABI_WALLET.id,
+        crate::curated::DASHBEAM.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1003,6 +1004,7 @@ mod tests {
             "beekeeper-studio",
             "clypra",
             "wasabi-wallet",
+            "dashbeam",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1092,6 +1094,7 @@ mod tests {
             ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
             ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
             ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
+            ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

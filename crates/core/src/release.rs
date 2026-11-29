@@ -1945,6 +1945,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "wasabi-wallet" => {
             WindowsMsiRecipe { folders: &["WasabiWallet"], exes: &["wassabee.exe"], ..publisher(c::WASABI_WALLET.repo, &["zkSNACKs"]) }
         }
+        "dashbeam" => WindowsMsiRecipe { ..publisher(c::DASHBEAM.repo, &["dashbeam"]) },
         _ => return None,
     })
 }
@@ -3272,6 +3273,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("WalletWasabi/WalletWasabi", "v2.8.5") => {
             &[("Wasabi-2.8.5.msi", 98_742_272, "6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9")]
+        }
+        ("tonyantony300/dashbeam", "v0.7.1") => {
+            &[("DashBeam_0.7.1_x64_en-US.msi", 15_818_752, "624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4")]
+        }
+        ("tonyantony300/dashbeam", "v0.7.2") => {
+            &[("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac")]
         }
         _ => &[],
     };

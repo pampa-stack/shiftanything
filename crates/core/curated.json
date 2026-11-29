@@ -52409,5 +52409,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "dashbeam",
+    "name": "DashBeam",
+    "repo": "https://github.com/tonyantony300/dashbeam",
+    "author": "DashBeam project",
+    "level": "base",
+    "category": "rete",
+    "description": {
+      "it": "Invia file e cartelle da dispositivo a dispositivo, in rete locale o a distanza, senza passare da un cloud né da un account",
+      "en": "Send files and folders from device to device, on your network or remotely, without a cloud service or an account"
+    },
+    "alternatives": [
+      "WeTransfer"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/tonyantony300/dashbeam/blob/main/LICENSE",
+    "website": "https://dashbeam.net",
+    "releases": "https://github.com/tonyantony300/dashbeam/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tonyantony300/dashbeam#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/tonyantony300/dashbeam/main/frontend/public/favicon-96x96.png",
+    "screenshots": [],
+    "media_source": "https://github.com/tonyantony300/dashbeam/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/tonyantony300/dashbeam/blob/main/README.md"
+    },
+    "stars": {
+      "count": 10418,
+      "source": "https://github.com/tonyantony300/dashbeam/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v0.7.2",
+      "date": "2026-10-14",
+      "source": "https://github.com/tonyantony300/dashbeam/releases/tag/v0.7.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 15388672,
+          "size_max": 15388672
+        }
+      ]
+    }
   }
 ]

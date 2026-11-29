@@ -233,12 +233,11 @@
     renderFind = () => {
       const phrase = normalize(query.value);
       for (const example of chips) example.chip.setAttribute('aria-pressed', String(phrase === example.phrase));
-      const matched = window.shiftFind.questions(phrase, intents);
-      const named = matched.length || !phrase ? {found: [], total: 0} : window.shiftFind.byName(phrase, [...catalog.values()]);
+      const found = window.shiftFind.search(phrase, intents, [...catalog.values()]);
       const seen = new Set();
       const rows = [];
       const browserRows = [];
-      for (const result of matched.length ? matched.flatMap(intent => intent.apps) : named.found) {
+      for (const result of found.results) {
         const app = catalog.get(result.id);
         const os = system.value;
         if (!app || seen.has(app.id)) continue;
@@ -253,9 +252,9 @@
       for (const group of [results, browserResults]) group.dispatchEvent(new Event('find-logos-rendered', {bubbles:true}));
       const count = rows.length + browserRows.length;
       const resultLabel = count === 1 ? (it ? 'risultato' : 'result') : (it ? 'risultati' : 'results');
-      const capped = named.total > named.found.length
-        ? (it ? ` · primi ${named.found.length} di ${named.total}: scrivi di più per restringere` : ` · first ${named.found.length} of ${named.total}: type more to narrow down`) : '';
-      feedback.textContent = !phrase ? '' : count ? `${count} ${resultLabel}${capped}` : matched.length || named.total
+      const capped = found.total > found.named
+        ? (it ? ` · primi ${found.named} di ${found.total}: scrivi di più per restringere` : ` · first ${found.named} of ${found.total}: type more to narrow down`) : '';
+      feedback.textContent = !phrase ? '' : count ? `${count} ${resultLabel}${capped}` : found.matched || found.total
         ? (it?'Nessun risultato documentato per questo sistema.':'No documented result for this system.')
         : (it?'Nessuna corrispondenza. Prova con un problema più specifico.':'No matches. Try a more specific problem.');
     };

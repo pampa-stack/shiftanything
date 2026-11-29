@@ -95,6 +95,10 @@ impl Funzioni {
     }
 }
 
+fn keys(value: &Value) -> BTreeSet<&str> {
+    value.as_object().map(|map| map.keys().map(String::as_str).collect()).unwrap_or_default()
+}
+
 fn file(name: &str) -> Value {
     let raw = match name {
         "shifter" => include_str!("../shifter.json"),
@@ -157,11 +161,13 @@ fn every_app_is_in_every_shifter_profile_its_rule_puts_it_in() {
             expected_pairs += 1;
         }
     }
+    assert_eq!(keys(&generated), BTreeSet::from(["schema_version", "checked_on", "suggested_software", "profiles"]));
     let profiles = list(&generated["profiles"]);
     assert_eq!(profiles.len(), funzioni.profiles().len());
     let mut found_pairs = 0;
     for (profile, definition) in profiles.iter().zip(funzioni.profiles()) {
         let id = text(&definition["id"]);
+        assert_eq!(keys(profile), BTreeSet::from(["id", "name", "aliases", "features", "candidates"]), "{id}: campi del profilo");
         for key in ["id", "name", "aliases", "features"] {
             assert_eq!(profile[key], definition[key], "{id}: {key} del profilo diverso dalla definizione");
         }
@@ -169,6 +175,7 @@ fn every_app_is_in_every_shifter_profile_its_rule_puts_it_in() {
         let expected_apps: Vec<_> = by_profile.get(id).into_iter().flatten().map(|card| text(&card["id"])).collect();
         assert_eq!(generated_apps, expected_apps, "{id}: candidati diversi da quelli che la regola mette");
         for candidate in list(&profile["candidates"]) {
+            assert_eq!(keys(candidate), BTreeSet::from(["app_id", "evidence"]), "{id}: campi del candidato");
             let app = text(&candidate["app_id"]);
             let expected = funzioni.evidence_of(app, id).cloned().unwrap_or_else(|| serde_json::json!({}));
             assert_eq!(candidate["evidence"], expected, "{id}/{app}: evidenze diverse dalla scheda");
@@ -187,14 +194,18 @@ fn every_app_with_a_kit_label_is_in_its_step_when_confirmed_on_the_phase_and_onl
     let generated = file("kits");
     assert_eq!(generated["checked_on"], funzioni.defs["kits"]["checked_on"]);
     assert_eq!(generated["rankings"], funzioni.defs["kits"]["rankings"]);
+    assert_eq!(keys(&generated), BTreeSet::from(["checked_on", "kits", "rankings"]));
     let kits = list(&generated["kits"]);
     assert_eq!(kits.len(), list(&funzioni.defs["kits"]["kits"]).len());
     let mut left_out = Vec::new();
     for (kit, definition) in kits.iter().zip(list(&funzioni.defs["kits"]["kits"])) {
+        assert_eq!(keys(kit), BTreeSet::from(["id", "name", "description", "steps"]));
         for key in ["id", "name", "description"] {
             assert_eq!(kit[key], definition[key]);
         }
+        assert_eq!(list(&kit["steps"]).len(), list(&definition["steps"]).len(), "{}: fasi diverse dalla definizione", kit["id"]);
         for (step, step_definition) in list(&kit["steps"]).iter().zip(list(&definition["steps"])) {
+            assert_eq!(keys(step), BTreeSet::from(["id", "name", "paid", "options"]), "{}/{}", kit["id"], step["id"]);
             for key in ["id", "name", "paid"] {
                 assert_eq!(step[key], step_definition[key], "{}/{}", kit["id"], step["id"]);
             }
@@ -217,6 +228,7 @@ fn every_app_with_a_kit_label_is_in_its_step_when_confirmed_on_the_phase_and_onl
 fn every_app_is_in_every_find_question_its_card_names() {
     let funzioni = load();
     let generated = file("find");
+    assert_eq!(keys(&generated), BTreeSet::from(["schema_version", "intents"]));
     assert_eq!(generated["schema_version"], funzioni.defs["find"]["schema_version"]);
     let intents = list(&generated["intents"]);
     assert_eq!(intents.len(), list(&funzioni.defs["find"]["intents"]).len());

@@ -96,7 +96,7 @@ class FunzioniTests(unittest.TestCase):
             self.assertEqual({k: v for k, v in after.items() if k != "functions"}, before)
             self.assertEqual(list(after).index("functions"), list(after).index("agent") + 1)
         workspace.catalog.write_text(fc.dump(copy.deepcopy(CARDS)))
-        workspace.run("migra", "--from-dir", str(workspace.old))
+        workspace.run("migra", "--from-dir", str(workspace.old), "--force")
         self.assertEqual(workspace.catalog.read_text(), first)
 
     def test_verifica_fails_when_a_generated_file_drifts_from_the_catalog(self):
@@ -139,6 +139,34 @@ class FunzioniTests(unittest.TestCase):
         report = json.loads(out.getvalue())
         self.assertEqual(report["prodotti"], [{"product": "Unknown Tool", "apps": ["gamma"]}])
         self.assertEqual((report["apps_con_alternative"], report["apps_solo_prodotti_senza_profilo"]), (3, 0))
+
+    def test_migra_refuses_to_overwrite_what_the_catalog_already_has(self):
+        workspace = self.migrated()
+        card = fc.read(workspace.catalog)[0]
+        card["functions"]["find"].append({"intent": "q1", "rank": 9, "reason": T("x"), "source": SOURCE})  # a later edit
+        catalog = fc.read(workspace.catalog)
+        catalog[0] = card
+        workspace.catalog.write_text(fc.dump(catalog))
+        before = workspace.catalog.read_text()
+        self.assertEqual(workspace.run("migra", "--from-dir", str(workspace.old)), 2)
+        self.assertEqual(workspace.catalog.read_text(), before)
+
+    def test_assorbi_copies_new_evidence_into_the_cards_and_genera_shows_it(self):
+        workspace = self.migrated()
+        snapshot = copy.deepcopy(OLD["shifter"])
+        snapshot["profiles"][0]["candidates"].append({"app_id": "delta", "evidence": {"draw": evidence("supported")}})
+        snapshot["profiles"][0]["candidates"][1]["evidence"] = {"draw": evidence("supported")}  # beta: partial -> supported
+        path = Path(workspace.dir.name) / "snapshot-shifter.json"
+        path.write_text(fc.dump(snapshot))
+        self.assertEqual(workspace.run("assorbi", str(path)), 0)
+        generated = fc.genera(fc.read(workspace.catalog), fc.read(workspace.defs))
+        paint = generated["shifter"]["profiles"][0]["candidates"]
+        self.assertEqual({c["app_id"]: c["evidence"].get("draw", {}).get("state") for c in paint}, {"alfa": "supported", "beta": "supported", "delta": "supported"})
+        self.assertEqual([o["app"] for o in generated["kits"]["kits"][0]["steps"][0]["options"]], ["beta", "alfa"])  # beta is confirmed on the stage now
+        snapshot["profiles"][0]["candidates"].append({"app_id": "nobody", "evidence": {}})
+        path.write_text(fc.dump(snapshot))
+        with self.assertRaises(ValueError):
+            workspace.run("assorbi", str(path))
 
     def test_the_real_catalog_matches_its_generated_files_and_every_card_has_functions(self):
         self.assertEqual(fc.main(["verifica"]), 0)

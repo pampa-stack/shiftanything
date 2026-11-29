@@ -7,7 +7,8 @@ loro funzioni e fonti, kit e fasi, domande di Trova app, classifiche). I tre fil
 
     python3 tools/funzioni_catalogo.py genera            # riscrive i tre file
     python3 tools/funzioni_catalogo.py verifica          # esce 1 se un file non coincide col catalogo
-    python3 tools/funzioni_catalogo.py migra --from-git REV   # una volta: porta i tre file di REV nelle schede
+    python3 tools/funzioni_catalogo.py migra --from-git REV   # una volta: porta i tre file di REV nelle schede (rifiuta se ci sono già)
+    python3 tools/funzioni_catalogo.py assorbi SHIFTER   # porta nelle schede le evidenze di uno shifter.json (snapshot di aggiorna_release.py)
     python3 tools/funzioni_catalogo.py confronta REV     # prima/dopo: cosa cambia rispetto ai file di REV
     python3 tools/funzioni_catalogo.py senza-profilo     # prodotti in `alternatives` senza profilo SHIFTER
 
@@ -242,6 +243,10 @@ def old_files(args):
 def cmd_migra(args):
     old = old_files(args)
     cards = read(args.catalog)
+    if not args.force and (args.defs.exists() or any("functions" in card for card in cards)):
+        print("migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. "
+              "Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.", file=sys.stderr)
+        return 2
     index = {card["id"]: card for card in cards}
     functions = {card["id"]: {"compare": [], "kit": [], "find": []} for card in cards}
 
@@ -304,6 +309,35 @@ def cmd_migra(args):
     return 0
 
 
+def cmd_assorbi(args):
+    """Copia nelle schede le evidenze di un `shifter.json` (profili e funzioni già nelle definizioni) che differiscono da quelle del catalogo."""
+    cards = read(args.catalog)
+    index = {card["id"]: card for card in cards}
+    defs = read(args.defs)
+    profiles = {profile["id"]: {feature["id"] for feature in profile["features"]} for profile in defs["shifter"]["profiles"]}
+    changed = []
+    for profile in read(args.shifter)["profiles"]:
+        if profile["id"] not in profiles:
+            raise ValueError(f"profilo sconosciuto {profile['id']}: va prima in funzioni.json")
+        for candidate in profile["candidates"]:
+            if candidate["app_id"] not in index:
+                raise ValueError(f"l'app {candidate['app_id']} non è nel catalogo")
+            unknown = set(candidate["evidence"]) - profiles[profile["id"]]
+            if unknown:
+                raise ValueError(f"{profile['id']}/{candidate['app_id']}: funzioni sconosciute {sorted(unknown)}")
+            entries = index[candidate["app_id"]]["functions"]["compare"]
+            entry = next((item for item in entries if item["profile"] == profile["id"]), None)
+            if entry is None and candidate["evidence"]:
+                entries.append({"profile": profile["id"], "evidence": candidate["evidence"]})
+                changed.append((profile["id"], candidate["app_id"]))
+            elif entry is not None and entry["evidence"] != candidate["evidence"]:
+                entry["evidence"] = candidate["evidence"]
+                changed.append((profile["id"], candidate["app_id"]))
+    args.catalog.write_text(dump(cards), encoding="utf-8")
+    print(f"evidenze portate nelle schede: {len(changed)}", *[f"  {profile}/{app}" for profile, app in changed], sep="\n")
+    return 0
+
+
 def pairs_of(files):
     shifter = {(profile["id"], candidate["app_id"]): candidate["evidence"] for profile in files["shifter"]["profiles"] for candidate in profile["candidates"]}
     kits = {(kit["id"], step["id"], option["app"]): option for kit in files["kits"]["kits"] for step in kit["steps"] for option in step["options"]}
@@ -350,7 +384,7 @@ def cmd_confronta(args):
 def cmd_senza_profilo(args):
     """I prodotti in `alternatives` senza profilo SHIFTER, con le app che li nominano: da qui parte chi scrive i profili nuovi."""
     cards = read(args.catalog)
-    rules = Rules([{**card, "functions": card["functions"]} for card in cards], read(args.defs))
+    rules = Rules(cards, read(args.defs))
     products = {}
     for card in cards:
         for alternative in card["alternatives"]:
@@ -376,7 +410,11 @@ def main(argv=None):
     where = migra.add_mutually_exclusive_group(required=True)
     where.add_argument("--from-git")
     where.add_argument("--from-dir", type=Path)
+    migra.add_argument("--force", action="store_true")
     migra.set_defaults(run=cmd_migra)
+    assorbi = sub.add_parser("assorbi", help="porta nelle schede le evidenze di uno shifter.json (per esempio quello di una snapshot di aggiorna_release.py)")
+    assorbi.add_argument("shifter", type=Path)
+    assorbi.set_defaults(run=cmd_assorbi)
     sub.add_parser("senza-profilo").set_defaults(run=cmd_senza_profilo)
     confronta = sub.add_parser("confronta")
     confronta.add_argument("rev")

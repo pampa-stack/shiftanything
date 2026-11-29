@@ -26,7 +26,7 @@ Le pagine vere `it.html` e `en.html` dell'app Tauri (cartella `frontend/` di cia
 
 ### Il calo di copertura e la correzione
 
-Con tutte e 4 le funzioni di AutoCAD selezionate, la copertura di FreeCAD e LibreCAD scende da 100 % a 25 % (1 su 4): le 3 funzioni nuove sono «non verificate» per quelle app e la copertura divide per tutte le funzioni scelte. Nell'app desktop (egui) il confronto si apriva con tutte le funzioni spuntate, quindi chi apriva AutoCAD vedeva 25 % invece di 100 %. Correzione (commit successivo a `84320afe`): `Profile::default_selection()` in `crates/core/src/shifter.rs` preseleziona solo le funzioni per cui almeno un'app ha una prova; le altre restano nell'elenco, non spuntate, e si possono spuntare (allora la copertura scende in modo onesto). Nell'app Tauri non cambia niente: il confronto si apre già senza funzioni spuntate.
+Con tutte e 4 le funzioni di AutoCAD selezionate, la copertura di FreeCAD e LibreCAD scende da 100 % a 25 % (1 su 4): le 3 funzioni nuove sono «non verificate» per quelle app e la copertura divide per tutte le funzioni scelte. Nell'app desktop (egui) il confronto si apriva con tutte le funzioni spuntate, quindi chi apriva AutoCAD vedeva 25 % invece di 100 %. Correzione (commit successivo a `84320afe`): `Profile::default_selection()` in `crates/core/src/shifter.rs` preseleziona solo le funzioni per cui almeno un'app ha una prova (`supported`, `partial` o `unsupported`); le altre restano nell'elenco, non spuntate, e si possono spuntare (allora la copertura scende in modo onesto). Per AutoCAD le coperture restano quelle di prima. Per qualche profilo con una funzione già esistente senza prova (Loom, Granola) la copertura mostrata sale (Loom: openscreen da 83 % a 100 %), perché quella funzione ora parte non spuntata; per Acrobat Pro scende, per la funzione `annotate` aggiunta con prove. Solo l'app desktop applica la regola: nell'app Tauri il confronto si apre già senza funzioni spuntate, e il server MCP non la conosce (un agente che passa tutte le funzioni di AutoCAD vede ancora il 25 %).
 
 Catture dell'app desktop vera (egui, test `work_kits_surveys_details_and_comparison_work_in_both_languages` con `ARTCRAFT_LAUNCHER_SNAPSHOTS`), in `catture-egui/`:
 
@@ -39,5 +39,5 @@ Il test `a_comparison_opens_with_the_features_that_have_evidence_so_todays_cover
 ## Cosa non è provato dal vivo
 
 - La finestra Tauri vera (WebKitGTK) e le catture su macOS e Windows.
-- Letti i 16 PNG `confronto` e 2 PNG `digitato` del Tauri simulato e i 4 PNG `shifter-autocad` dell'app egui (after-it-cursor, before-en-cursor); gli altri 14 `digitato` sono prodotti dallo stesso script e non aperti.
+- Letti 16 PNG `confronto` e 2 PNG `digitato` del Tauri simulato (after-it-cursor, before-en-cursor) e i 4 PNG `shifter-autocad` dell'app egui; gli altri 14 `digitato` sono prodotti dallo stesso script e non aperti.
 - Trova app e Kit non cambiano (confronto dei file generati: 133 coppie e 167 opzioni, identici), quindi non sono ricatturati.

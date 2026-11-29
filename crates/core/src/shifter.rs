@@ -292,33 +292,59 @@ mod tests {
     }
 
     #[test]
-    fn a_comparison_opens_with_the_features_that_have_evidence_so_todays_coverage_does_not_drop() {
+    fn a_comparison_opens_with_the_features_that_have_evidence_so_unproven_ones_do_not_lower_every_coverage() {
+        // One feature of each kind: proven (supported), proven only as partial, proven only as unsupported, an explicit
+        // "unverified" entry, and one with no entry at all. The last two start unchecked.
+        let profile: Profile = serde_json::from_value(serde_json::json!({
+            "id":"fixture", "name":"Fixture", "aliases":[],
+            "features":[
+                {"id":"yes","name":{"it":"sì","en":"yes"},"source":"https://example.org"},
+                {"id":"some","name":{"it":"parte","en":"some"},"source":"https://example.org"},
+                {"id":"no","name":{"it":"no","en":"no"},"source":"https://example.org"},
+                {"id":"unverified","name":{"it":"boh","en":"unverified"},"source":"https://example.org"},
+                {"id":"nothing","name":{"it":"niente","en":"nothing"},"source":"https://example.org"}
+            ],
+            "candidates":[{"app_id":"one","evidence":{
+                "yes":{"state":"supported","source":"https://example.org","note":{"it":"sì","en":"yes"}},
+                "some":{"state":"partial","source":"https://example.org","note":{"it":"parte","en":"some"}},
+                "unverified":{"state":"unverified","source":"https://example.org","note":{"it":"boh","en":"unverified"}}
+            }},{"app_id":"two","evidence":{
+                "no":{"state":"unsupported","source":"https://example.org","note":{"it":"no","en":"no"}}
+            }}]
+        }))
+        .unwrap();
+        assert_eq!(profile.default_selection(), ["yes", "some", "no"]);
+        // Relation: opening with the default selection never gives a lower coverage than ticking everything.
+        let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
+        let default = profile.default_selection();
+        let coverage = |selected: &[String], app: &str| profile.score(app, selected, &[]).coverage.unwrap_or(0);
+        assert!(coverage(&default, "one") > coverage(&all, "one"));
+        // With nothing proven anywhere the selection is empty (a new profile whose evidence is not written yet).
+        let empty: Profile = serde_json::from_value(serde_json::json!({
+            "id":"empty", "name":"Empty", "aliases":[],
+            "features":[{"id":"a","name":{"it":"a","en":"a"},"source":"https://example.org"}],
+            "candidates":[{"app_id":"one","evidence":{}}]
+        }))
+        .unwrap();
+        assert!(empty.default_selection().is_empty());
+    }
+
+    #[test]
+    fn the_catalog_opens_every_profile_with_only_proven_features_and_ticking_the_rest_can_only_lower_coverage() {
         let data = data().unwrap();
-        let mut some_unchecked = false;
         for profile in &data.profiles {
-            let selected = profile.default_selection();
-            for feature in &profile.features {
-                let has_evidence = profile
-                    .candidates
-                    .iter()
-                    .any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified));
-                assert_eq!(selected.contains(&feature.id), has_evidence, "{}/{}", profile.id, feature.id);
-                some_unchecked |= !has_evidence;
+            let default = profile.default_selection();
+            let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
+            if default.is_empty() || default.len() == all.len() {
+                continue;
+            }
+            let with_default = profile.compare(&default, &[]).unwrap();
+            let with_all = profile.compare(&all, &[]).unwrap();
+            for score in &with_default {
+                let other = with_all.iter().find(|other| other.app_id == score.app_id).unwrap();
+                assert!(score.coverage >= other.coverage, "{}/{}", profile.id, score.app_id);
             }
         }
-        assert!(some_unchecked, "the rule is only tested if some feature has no evidence");
-        // AutoCAD gained three features with no evidence for any app: opened with its default selection, FreeCAD and LibreCAD
-        // keep the full coverage they had with the single feature they were proven on.
-        let autocad = data.profile_named("AutoCAD").unwrap();
-        assert!(autocad.features.len() >= 3 && autocad.default_selection().len() < autocad.features.len());
-        let scores = autocad.compare(&autocad.default_selection(), &[]).unwrap();
-        for app in ["free", "librecad"] {
-            assert_eq!(scores.iter().find(|score| score.app_id == app).and_then(|score| score.coverage), Some(100), "{app}");
-        }
-        // Ticking everything is still possible and honest: the unproven features count as not verified.
-        let all: Vec<_> = autocad.features.iter().map(|feature| feature.id.clone()).collect();
-        let scores = autocad.compare(&all, &[]).unwrap();
-        assert!(scores.iter().find(|score| score.app_id == "free").and_then(|score| score.coverage).is_some_and(|coverage| coverage < 100));
     }
 
     #[test]

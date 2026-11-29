@@ -81,3 +81,77 @@ Funzioni di marketing o fatturazione: nessuna funzione di fatturazione o prezzi 
 11. **Specifica incoerente.** `specs/funzioni-schede-brevi-21/spec.md:35` dice «nessuna evidenza di app cambia (456 prima e dopo)», mentre il punto 4 (riga 22) e i dati portano a 518. La riga 35 va allineata.
 12. **AGENTS.md regola 30.** Il test Rust nuovo è dentro `crates/core/src/funzioni.rs` e non in `tests/it/main.rs`. Il modulo esistente segue già questo schema, quindi è uno scostamento ereditato e non nuovo; va detto nella PR.
 13. **AGENTS.md regola 33.** La PR deve dire che `cargo fmt`, `clippy` e `cargo test` di core non sono stati eseguiti in questa revisione. Va verificato che il builder li abbia davvero eseguiti: la specifica, criterio 2, li richiede. Io non li ho lanciati, per ordine ricevuto.
+
+
+---
+
+# Seconda revisione: preselezione delle funzioni con prova (diff 26f611a4..bb5e0522)
+
+Claude, sessione nuova (Opus), sola lettura, senza compilare. **Verdetto: nessun problema grave.** 3 rilievi medi e 6 bassi. Testo del revisore qui sotto; esito di cosa ho fatto dopo la sezione.
+
+# Revisione: preselezione delle funzioni con prova (26f611a4..bb5e0522)
+
+Verdetto: **nessun problema grave**. La regola è implementata come decisa; restano 3 rilievi medi (affermazioni sulle coperture non vere per tutti i profili, parità con l'automazione, test legato ai dati di oggi) e alcuni bassi.
+
+Misure fatte in sola lettura con uno script Python su `crates/core/shifter.json` (HEAD) e sulla stessa sorgente al merge-base `11cedf5b` (base di `f/pro-371-next-verification`), applicando la stessa formula di `score_evidence`. Niente cargo.
+
+## Rilievi
+
+### Media 1. «Le coperture di oggi restano uguali» non vale per tutti i profili: per loom e granola salgono
+- `docs/aggiornare-catalogo-shifter.md:127` («le coperture note non cambiano finché le prove non ci sono»), README `docs/verification/funzioni-schede-brevi-21/README.md:29`, titolo del commit bb5e0522.
+- La regola tocca anche funzioni che esistevano già prima del #21 e non hanno mai avuto prove. Al merge-base, loom aveva 6 funzioni tutte spuntate e `share_browser_link` senza prove; granola 4 funzioni con `ask_notes` senza prove. Ora quelle funzioni partono non spuntate e le coperture visibili salgono: loom openscreen da 83 % a 100 %, recordly da 67 % a 80 %, obs da 50 % a 60 %, kooha da 33 % a 40 %; granola meetily e vibe-transcribe da 50 % a 67 %.
+- Effetto (regola 15 di AGENTS.md): openscreen si vede «100 %» su Loom anche se una funzione di Loom nota e documentata non è confrontata. La selezione non spuntata è visibile nell'elenco, ma niente dice all'utente perché è non spuntata (`crates/ui-egui/src/shifter.rs:216-241`: nessuna etichetta «nessuna prova» accanto alla casella).
+- Coperture che scendono comunque: acrobat (funzione `annotate` nuova, con prova per okular/xournal) passa per pdf4qt da 75 % a 60 % e per gli altri da 50 % a 40 %. Questo non dipende dalla preselezione ma smentisce il titolo del commit «le coperture di oggi non scendono» preso in generale.
+- Da fare: correggere le frasi (la regola mantiene le coperture solo dove le funzioni nuove sono tutte senza prova, come AutoCAD; altrove possono salire o scendere) e decidere con la regia se le funzioni senza prova già presenti prima del #21 (loom, granola) devono restare spuntate. In più: un suggerimento o un'etichetta tradotta sulla casella non spuntata.
+
+### Media 2. La preselezione esiste solo nella GUI egui: l'automazione non la conosce (regola 14)
+- `crates/core/src/shifter.rs:105-118` (nuova `default_selection`), usata solo da `crates/ui-egui/src/shifter.rs:35`.
+- Il server MCP (`tools/mcp_catalogo.py:65-72`, `comparison_profiles`) restituisce le funzioni di ogni profilo senza dire quali hanno prove, e `compare_apps` (`tools/mcp_catalogo.py:76-123`) richiede `selected_features` dal chiamante. Un agente che passa tutte le funzioni di AutoCAD ottiene ancora FreeCAD e LibreCAD 25 %, mentre la GUI mostra 100 %. Stessa domanda, due risposte diverse a seconda dell'interfaccia.
+- L'app Tauri (`apps/shiftanything-tauri-proof/frontend/shifter.js:303`) parte con `selected: false`: confermato. Ma il pulsante «tutte» (`shifter.js:703-710`) spunta anche le funzioni senza prova, e `compare_shifter` (`apps/shiftanything-tauri-proof/src/shifter.rs:34`) non ha un equivalente di `default_selection`.
+- Da fare: esporre il dato nell'automazione, per esempio un campo `default_selected` o `has_evidence` per funzione in `comparison_profiles` (e in `tools/shifter.py`), con un test di parità. `crates/core/examples/shifter_contract.rs` enumera tutti i sottoinsiemi e non dipende dalla selezione iniziale: va bene così.
+
+### Media 3. Il test core è in parte tautologico e si romperà quando arriveranno le prove (regole 27-28)
+- `crates/core/src/shifter.rs:295-305`: il ciclo ricalcola, parola per parola, la stessa condizione del codice (`candidates.iter().any(... state != State::Unverified)`) e la confronta con `default_selection`. Se la condizione fosse sbagliata (per esempio se dovesse escludere anche `Partial`), test e codice sbaglierebbero insieme. Questa parte non protegge nessun comportamento.
+- `:308` `assert!(some_unchecked, ...)`: fallisce proprio quando il ticket #85 avrà scritto tutte le prove, cioè quando i dati migliorano. Lo stesso per `:313` (`default_selection().len() < features.len()` su AutoCAD) e `:316` (`Some(100)` per `free` e `librecad`): basta una prova `partial` per LibreCAD su `layers` per farlo fallire, anche se la regola è giusta. Sono valori dei dati di oggi, non relazioni.
+- La parte utile c'è (`:314-321`: con la selezione di default la copertura non è minore di quella con tutte le funzioni). Proposta: un profilo fixture costruito con `serde_json::json!` (come `evidence_gaps_and_partial_support_never_become_confirmed_support`, `:324`), con una funzione `supported`, una solo `partial`, una solo `unsupported`, una con `unverified` esplicito e una senza nessuna voce; asserire le relazioni (le prime tre dentro, le ultime due fuori; copertura di default maggiore o uguale a quella con tutte). Così il test non dipende dal catalogo e cade se si sbaglia la regola.
+- Il test fallirebbe senza la correzione? Sì solo in quanto la funzione non esisterebbe; il comportamento della UI senza la correzione è coperto dal test egui (rilievo 4), non da questo.
+
+### Bassa 4. Asserzioni egui: reggono in IT e EN, ma non provano quello che dice il commento
+- `crates/ui-egui/tests/ui.rs:5469-5472`. «1/1» e «1/4» sono numeri, uguali nelle due lingue: ok. Falsi positivi: l'unica altra etichetta «n/m» della pagina è il conteggio delle righe (`crates/ui-egui/src/shifter.rs:464`), che qui vale «2/2»; se un giorno resta una sola alternativa con copertura positiva diventerebbe «1/1» e conterebbe nel `>= 2`. Oggi non succede.
+- `query_by_label("1/4").is_none()` è vacuo se la tabella non viene disegnata; lo copre il `>= 2` sopra, va bene.
+- Il commento dice «the functions without proof are listed but unchecked», ma nessuna asserzione legge lo stato delle caselle (`Toggled` nell'albero di accessibilità) per «Disegno 2D» e per le altre tre. Proposta: asserire spuntata/non spuntata sulle caselle per nome.
+- Anche qui `1/1` è legato ai dati di AutoCAD di oggi (stesso problema del rilievo 3, in misura minore).
+
+### Bassa 5. 12 profili aprono con selezione vuota e un messaggio poco preciso
+- Profili nuovi senza nessuna prova: conductor, sublime-text, notebooklm, okta, adobe-acrobat-reader, snagit, textsniper, quicktime-player, hubspot-crm, obsidian, openvpn-connect, tailscale. `selected.is_empty()` è gestito (`crates/ui-egui/src/shifter.rs:264-267`, nessuna percentuale, nessun panic).
+- Il messaggio «Select at least one feature. No percentage is calculated.» invita a spuntare, ma spuntando qualsiasi funzione la risposta sarà comunque «No alternatives have documented full support…» (`:451`). Prima della correzione si arrivava a questo secondo messaggio, più vicino al vero. Meglio, per questi profili, dire che non ci sono ancora prove (regola 15). Serve una stringa nuova con le righe nei cataloghi `complete_menus`.
+
+### Bassa 6. Il commento della funzione dice «catalog app», il codice guarda i candidati
+- `crates/core/src/shifter.rs:105` dice «some catalog app has evidence», ma `:111-113` scorre `self.candidates`, mentre `compare` (`:129`) dà i punteggi a `curated::apps()`. Se un candidato con prova non fosse nel catalogo, la funzione sarebbe spuntata senza che nessuna riga lo mostri. Oggi i 269 id dei candidati non sono stati confrontati uno per uno con `curated.json` in questa revisione: da verificare, oppure filtrare sui candidati che stanno nel catalogo.
+
+### Bassa 7. Regola della prova: corretta, da dichiarare
+- `State::Unverified` esplicito conta come «nessuna prova» (`:113`, `!= State::Unverified`); una voce assente conta allo stesso modo (`is_some_and`). Due casi reali: `arq/backup_s3` e `arq/backup_s3_lock`, che hanno comunque altre prove e restano spuntate.
+- `Partial` e `Unsupported` contano come prova e la funzione parte spuntata: giusto, perché sono fatti documentati. 8 funzioni sono in questo caso, per esempio `photoshop/genfill` (solo partial), `audition/audio_batch_effects`, `granola/templates`, `moom/layouts` (solo unsupported). Queste abbassano la copertura per scelta, e la doc a `docs/aggiornare-catalogo-shifter.md:127` («nessuna app ha ancora una prova») non lo dice. Basta una frase.
+
+### Bassa 8. Regole 13 e 33
+- Regola 13: `default_selection` non fa panic né usa `unwrap`; gli `unwrap()` stanno solo nel test (`:296`, `:312`, `:314`, `:320`). Nessun `allow` aggiunto.
+- Regola 33: nel diff e nel README non è scritto quali controlli sono girati (`cargo fmt --all --check`, `cargo clippy -p artcraft-launcher-core -p artcraft-launcher-ui-egui --all-targets -- -D warnings`, `cargo test` dei due crate, `cargo xtask wasm`: `core` e `ui-egui` sono toccati). Va scritto nella PR, e chi non li ha fatti girare non deve dichiararli verdi. In questa revisione non sono stati lanciati.
+
+### Bassa 9. Fuori dal perimetro dichiarato ma nel diff
+- `apps/shiftanything-tauri-proof/src/discovery.rs:73-77` cambia un test esistente: da «ogni riga ha almeno un'app» a «righe ordinate e la prima non vuota». È un indebolimento di un test (regola 31): giustificato dai 12 profili nuovi senza prove, ma va detto nella PR. La parte «righe ordinate» dipende dall'ordinamento di `confirmed_alternatives` (`crates/core/src/shifter.rs:196-198`, «most first»): coerente.
+- Il README (`:40`) mette «(after-it-cursor, before-en-cursor)» dopo i PNG egui: la parentesi si riferisce ai 2 PNG `digitato` del Tauri, ora è nel punto sbagliato della frase.
+
+
+## Esito: cosa è stato corretto e cosa no (commit successivo a bb5e0522)
+
+| Rilievo | Esito |
+| --- | --- |
+| Media 1: «le coperture non cambiano» non vale per Loom e Granola (salgono) né per Acrobat (scende) | Frasi corrette in `docs/aggiornare-catalogo-shifter.md` e nel README: la regola mantiene le coperture dove le funzioni nuove sono tutte senza prova (AutoCAD); dove una funzione già esistente era senza prova (Loom: openscreen da 83 % a 100 %; Granola) ora parte non spuntata e la copertura mostrata sale. **Da decidere** (regia): se quelle funzioni già esistenti devono restare spuntate. |
+| Media 2: MCP e Tauri non conoscono la preselezione (regola 14) | **Non corretto**, scritto nella PR (regola 14 è SHOULD): il server MCP e l'app Tauri non applicano la regola; un agente che passa tutte le funzioni di AutoCAD vede ancora 25 %. Proposta di soluzione: campo `default_selected` per funzione in `comparison_profiles`, con test di parità. |
+| Media 3: test core tautologico e legato ai dati di oggi | **Corretto**: ora un profilo di prova costruito nel test (funzione `supported`, `partial`, `unsupported`, `unverified` esplicito, nessuna voce) con le relazioni attese, un profilo senza prove (selezione vuota), e un test sul catalogo che asserisce solo la relazione «copertura con la selezione di default ≥ copertura con tutte». Tolte le asserzioni su AutoCAD che si sarebbero rotte con le prove del #85. 217 test di core verdi, clippy ok. |
+| Bassa 4: le asserzioni egui non leggono lo stato delle caselle | Non corretto (le asserzioni `1/1` ≥ 2 e nessun `1/4` restano, più le catture lette). |
+| Bassa 5: 12 profili aprono con selezione vuota e un messaggio poco preciso | Non corretto: serve una stringa nuova nei cataloghi di lingua. Scritto nella PR. |
+| Bassa 6: «catalog app» nel commento | Nessun problema: il test esistente `imported_evidence_is_scoped_to_catalog_apps_and_declared_features` richiede che ogni candidato sia nel catalogo. |
+| Bassa 7: dichiarare che `partial` e `unsupported` contano come prova | Corretto nei docs e nel README. |
+| Bassa 8: regola 13 e 33 | Nessun `unwrap` fuori dai test; comandi eseguiti scritti nella PR. |
+| Bassa 9: test cambiato in tauri-proof e parentesi sbagliata nel README | Già detto nella PR; parentesi corretta. |

@@ -44,7 +44,11 @@ impl Audit {
         }
         let Ok(mut line) = serde_json::to_vec(entry) else { return };
         line.push(b'\n');
-        let written = std::fs::OpenOptions::new().create(true).append(true).open(path).and_then(|mut file| file.write_all(&line));
+        let mut options = std::fs::OpenOptions::new();
+        options.create(true).append(true);
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+        let written = options.open(path).and_then(|mut file| file.write_all(&line));
         if let Err(error) = written {
             eprintln!("Local API audit log unavailable: {error}");
         }

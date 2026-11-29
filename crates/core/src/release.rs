@@ -3668,6 +3668,18 @@ mod tests {
             // LOT-TABLE-END
         ] {
             assert!(linux_lot_appimage(&[app.id]) && recipe_platform_verified(&[app.id], linux));
+            // bolt.diy and OpenHands got their identity with the lot: no other system counts them as verified.
+            if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].contains(&app.id) {
+                for other in [
+                    Platform { os: Os::MacOs, arch: Arch::Arm64 },
+                    Platform { os: Os::MacOs, arch: Arch::X64 },
+                    Platform { os: Os::Windows, arch: Arch::Arm64 },
+                    Platform { os: Os::Windows, arch: Arch::X64 },
+                    Platform { os: Os::Linux, arch: Arch::Arm64 },
+                ] {
+                    assert!(!recipe_platform_verified(&[app.id], other), "{} on {other:?}", app.id);
+                }
+            }
             let pick =
                 |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::AppImage]).map(|(asset, _)| asset.clone());
             for tag in tags {
@@ -3703,6 +3715,161 @@ mod tests {
                 assert_eq!(pick(&release, linux), None, "{tag}");
             }
             assert_eq!(pick(&release_from_sums(app.repo, next, &[]), linux), None, "{next} has no receipt");
+        }
+    }
+
+    /// The lot added AppImage receipts to arms that already held macOS and Windows receipts: every one of
+    /// the older receipts of its eleven repositories is still there, with the same size and hash.
+    #[test]
+    fn the_lot_kept_the_macos_and_windows_receipts_of_the_arms_it_shares() {
+        for (repo, tag, name, size, sha256) in [
+            (
+                "magiksoft/aider-desk",
+                "v0.92.0",
+                "aider-desk-0.92.0-macos-arm64.dmg",
+                339_492_455,
+                "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6",
+            ),
+            (
+                "magiksoft/aider-desk",
+                "v0.93.0",
+                "aider-desk-0.93.0-macos-arm64.dmg",
+                338_687_954,
+                "b166d37fc423172df8f38e6b2af44baa216d470f82241b0fe8cb4af6c47b25a8",
+            ),
+            (
+                "KaringX/karing",
+                "v1.2.26.2932",
+                "karing_1.2.26.2932_macos_universal.dmg",
+                116_879_271,
+                "3631628da559b802aebb8435431f2f0aa01da132cb2a87985abc636fcb4369fc",
+            ),
+            (
+                "KaringX/karing",
+                "v1.2.26.2934",
+                "karing_1.2.26.2934_macos_universal.dmg",
+                116_908_954,
+                "eade8421f83695ce440709fb07a477995fa64ff0608e6180d6e4cca1bf7bc79e",
+            ),
+            (
+                "Rizzo-AI-Academy/rizzo-pii",
+                "v2.1.0",
+                "Rizzo-PII-2.1.0-macOS-arm64.dmg",
+                132_561_673,
+                "f94fd21db84e9e355b9bd873c50686ead334e38bebed39ae6daf7f54c336dfe7",
+            ),
+            (
+                "Rizzo-AI-Academy/rizzo-pii",
+                "v2.2.0",
+                "Rizzo-PII-2.2.0-macOS-arm64.dmg",
+                197_183_674,
+                "eb732c316dc5a60c84afe5a921162c7abb52575b3fb6e0aaf0c7902642c0e808",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.9.0",
+                "Whispering_7.9.0_aarch64.dmg",
+                15_206_641,
+                "6a0e45d47ecdb2ada6afa8309914dd73c03db896fd153272e0891976867851c7",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.9.0",
+                "Whispering_7.9.0_x64_en-US.msi",
+                24_821_760,
+                "1c3dca5caf1de50fc476aaab5b1303a971e7d99da856503ca1e86bcc673ab1ab",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.11.0",
+                "Whispering_7.11.0_aarch64.dmg",
+                15_606_745,
+                "7c15883a5562e594633e2636db5abbc8197b8ae93c4714711bf802b531eaf2d0",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.11.0",
+                "Whispering_7.11.0_x64_en-US.msi",
+                23_764_992,
+                "e6d56e8503334b5efe8451ccbde31f90505fbe657aa53f36736367e152cc6f9c",
+            ),
+            (
+                "openclaw/openclaw",
+                "v2026.11.9",
+                "OpenClaw-2026.11.9-arm64.dmg",
+                256_294_306,
+                "b8583ed29e820ff9482839a73744d433c0530ba54019440c7faa6ff733f4f56f",
+            ),
+            (
+                "openclaw/openclaw",
+                "v2026.11.10",
+                "OpenClaw-2026.11.10-arm64.dmg",
+                248_813_181,
+                "e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a",
+            ),
+            (
+                "openclaw/openclaw",
+                "v2026.11.11",
+                "OpenClaw-2026.11.11-arm64.dmg",
+                249_192_004,
+                "7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574",
+            ),
+            ("mudler/LocalAI", "v5.0.0", "LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62"),
+            ("mudler/LocalAI", "v5.0.1", "LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85"),
+            ("mudler/LocalAI", "v5.1.0", "LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0"),
+            (
+                "milind-soni/OpenMausBot",
+                "v0.1.182",
+                "OpenMausBot-0.1.182-arm64.dmg",
+                329_009_773,
+                "6bd04ed658c9e56d840106947ba5dea4af60f538ec60a9661f236c52ffce46cd",
+            ),
+            (
+                "milind-soni/OpenMausBot",
+                "v0.1.184",
+                "OpenMausBot-0.1.184-arm64.dmg",
+                329_203_649,
+                "6382b1cb17860aae80fd71a2da1643ecff13266dad406d1aecbf61e950271a44",
+            ),
+            (
+                "milind-soni/OpenMausBot",
+                "v0.1.186",
+                "OpenMausBot-0.1.186-arm64.dmg",
+                329_025_867,
+                "e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3",
+            ),
+            (
+                "AtomicBot-ai/Atomic-Chat",
+                "v2.5.2",
+                "Atomic.Chat_2.5.2_x64_en-US.msi",
+                257_912_832,
+                "050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539",
+            ),
+            (
+                "AtomicBot-ai/Atomic-Chat",
+                "v2.4.7",
+                "Atomic.Chat_2.4.7_x64_en-US.msi",
+                257_335_296,
+                "05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d",
+            ),
+            (
+                "PurpleDoubleD/locally-uncensored",
+                "v3.1.3",
+                "Locally.Uncensored_3.1.3_x64_en-US.msi",
+                44_494_848,
+                "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df",
+            ),
+            (
+                "PurpleDoubleD/locally-uncensored",
+                "v3.1.2",
+                "Locally.Uncensored_3.1.2_x64_en-US.msi",
+                42_520_576,
+                "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd",
+            ),
+        ] {
+            let found = reviewed_assets(repo, tag).find(|asset| asset.name == name);
+            let found = found.unwrap_or_else(|| panic!("{repo} {tag} lost {name}"));
+            assert_eq!((found.size, found.sha256.as_deref()), (size, Some(sha256)), "{repo} {tag} {name}");
         }
     }
 

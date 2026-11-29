@@ -1,4 +1,4 @@
-//! Scratch (not committed): recipe_platform_verified for every catalog app on every platform.
+//! Copy it into crates/core/examples/ to run it, and remove it after (it is not part of the build): recipe_platform_verified for every catalog app on every platform.
 fn main() {
     use artcraft_launcher_core::{Arch, Os, Platform, curated, platform};
     for app in curated::apps() {

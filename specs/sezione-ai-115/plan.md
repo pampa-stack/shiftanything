@@ -1,4 +1,4 @@
-# Piano: sezione AI, passo 1 (#115)
+# Piano: sezione AI, passo 1 (#115) · versione 2 dopo la critica
 
 Spec: `spec.md` (stessa cartella). Base: `f/pro-371-next-verification` (ebacb4ac). Ramo `f/sezione-ai-catalogo-115`.
 
@@ -40,9 +40,8 @@ Spec: `spec.md` (stessa cartella). Base: `f/pro-371-next-verification` (ebacb4ac
 5. `crates/core/src/ai_catalog.rs`: struct tipizzate (`serde`), `entries()` con `OnceLock`, `entry(id)`,
    controlli di forma all'avvio nei test (stesse regole di `ai_catalogo.py check`, scritte di nuovo in
    Rust perché il file lo legge anche l'app; il test del core confronta i due esiti sul file vero).
-6. `ai_catalog::ranking_by_stars()`: classifica «Più seguite» calcolata dal core. **Non** entra in
-   `classifica.rs`/`classifica.json`: lì la finestra egui, il tool MCP `kit_rankings` e i loro test
-   leggono `Unit` e le righe «software a pagamento»; toccarli porta stringhe in tutti i `*.tsv`.
+6. (tolto: nessuna Classifica AI in questo passo.) `ai_catalog::entries()` restituisce `Result`; `build.rs`
+   ferma la compilazione se `ai.json` non passa i controlli di forma.
 
 **C. App Tauri (Rust).**
 7. `favorites::known`, `catalog_links::allowed`, `record_visual_metrics`: accettano anche gli id AI;
@@ -51,25 +50,25 @@ Spec: `spec.md` (stessa cartella). Base: `f/pro-371-next-verification` (ebacb4ac
 8. `build.rs`: controllo di coincidenza esteso agli id AI (card, riga, modello); le app contano come
    prima.
 
-**D. Pagine e script del frontend (servono i file di Doop).**
+**D. Pagine e script del frontend (servono i file di Doop). Cancello: i tre file con gli hash di
+`media-provenance.json`; se mancano o differiscono si ferma e si chiede alla regia.**
 9. `tools/ai_scheda.py`: porta una voce AI nella forma di app che Doop già disegna (`id`, `name`,
    `author`, `level`, `category`, `description{it,en}`, `license`, `repo`, `stars`, `agent`, ...) e
-   mette `data-section="ai"` su card, riga, voce della barra laterale. `export_tauri_proof.py` unisce
+   mette `data-section="ai"` su card, riga, voce della barra laterale e opzioni dei filtri. `export_tauri_proof.py` unisce
    `curated.json` e le voci AI in `design.APPS`; `design.action` per un id AI scrive il tasto
-   Installa disattivato con «in arrivo» / «coming soon».
+   Installa disattivato con «in arrivo» / «coming soon», senza `data-native-app`.
 10. `tools/sezioni_tauri.py` (stile `etichette_tauri.py`, ha anche `--check`): aggiunge i tre pulsanti
     di sezione (App · AI, Creator assente), i due select nuovi (stelle, programma) nella barra dei
     filtri esistente, i testi IT/EN. Nessuna regola CSS nuova: solo classi che ci sono (`seg`, `inp`,
     `btn`, `<label><select>` dei filtri).
-11. `native_catalog_script`: una quarta correzione, asserita come le altre: `matchesScope` considera
+11. `native_catalog_script` (4 correzioni oggi; questa è la quinta, anche nel ramo `--catalog-only`), asserita come le altre: `matchesScope` considera
     `data-section`, soglia di stelle e programma; le categorie e i conteggi si calcolano nella
-    sezione attiva. `native.js`: confronto con `catalog_snapshot` + `ai_snapshot`.
+    sezione attiva. `native.js`: confronto con `catalog_snapshot` + `ai_snapshot`; `updateCatalogReleases` salta i nodi AI.
 12. Dettaglio di una voce AI: due blocchi di testo (principiante / esperto) nello stesso modello di
     scheda; `app-details.js` non cambia (è per le app).
-13. Classifica: `ai_snapshot` porta anche la classifica; `discoveries.js` la mostra con la
-    `rankingRow` e la tabella esistenti (nome, stelle, link alla scheda).
+13. (tolto, vedi 6.)
 
-**E. Sentinella e documenti.**
+**E. Sentinella e documenti.** La scoperta completa una volta a settimana (data nell'ultima baseline, `tools/ai-baseline.json`), il rinfresco delle voci ogni notte.
 14. `aggiorna_release.py`: chiama `ai_catalogo.aggiorna(sola lettura)` e mette in `release-report.json`
     la sezione `ai`; `apri_issue_aggiornamenti.py`: righe AI con campi filtrati. `deploy/` non cambia
     (stesso timer).
@@ -102,3 +101,9 @@ criterio 11), prova dal vivo su Xvfb, PR con le catture e le due revisioni.
 ## Misura di fattibilità (29 nov, 15:00 UTC, fuori dalla repo)
 
 Vedi `misura.md` (stessa cartella): 242 voci passano il filtro, prime 150 sopra le 3.009 stelle, 21 copyleft.
+
+## Stime (ore di lavoro di un agente, prima della revisione)
+
+A 4 · B 2 · C 2 · D 6 (dopo il cancello) · E 3 · testi: 150 voci × 4 stringhe, scritte a lotti di 25 e
+controllate dal test delle 8 parole, 5 · revisione a campione 1 · chiusura e prova dal vivo 3. Totale
+circa 26 ore, di cui 6 ferme finché non ci sono i file di Doop.

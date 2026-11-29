@@ -1,4 +1,4 @@
-# Sezione AI, passo 1: catalogo e schede (#115, madre #114)
+# Sezione AI, passo 1: catalogo e schede (#115, madre #114) · versione 2 dopo la critica (vedi `critica.md`)
 
 Mandato di Pampa del 29 nov 2026. Questo passo fa **solo** catalogo e schede: niente installazione
 (passi 2-4 della #114). Pipeline a 9 fasi, lavoro grande.
@@ -31,21 +31,22 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
 1. **Tre sezioni in alto**: `App` · `AI` · `Creator`. `Creator` è nell'elenco delle sezioni ma con
    `visible = false`: non c'è nella pagina (nessun testo «Creator» nei due HTML, controllato da un
    test). `App` resta com'è, pixel per pixel: la sezione è un filtro, non un'altra pagina.
-2. **Voci AI nello stesso catalogo** (`crates/core`): nuovo file `ai.json`, letto da un modulo
+2. **Voci AI nello stesso catalogo** (crates/core, file separato) (`crates/core`): nuovo file `ai.json`, letto da un modulo
    `ai_catalog` tipizzato. Non finisce in `curated.json`: quel file ha 591 schede su cui ogni
    generatore (funzioni, SH*FTER, Trova app, release, ricette) conta una per una; mescolarle li
-   rompe tutti. Gli id AI sono `ai-<proprietario>-<repo>`, unici anche rispetto alle app.
+   rompe tutti. Gli id AI sono `ai-` + proprietario e repo normalizzati in `[a-z0-9-]`, lunghi al massimo 64 caratteri, unici anche rispetto alle app (regola in `critica.md` 8). Un repo già presente in `curated.json` (confronto per URL) non entra nella sezione AI.
 3. **Campi di una voce**: tipo (`repo`, `mcp`, `skill`); fonte (le liste da cui viene); stelle con
    data; data dell'ultimo commit del ramo principale; licenza (identificativo SPDX) e `copyleft`
    (vero per GPL, LGPL, AGPL); autore; categoria per funzione o abilità; livello (`base` o
    `avanz`); programmi supportati; testi `principiante` e `esperto`, ciascuno in italiano e inglese.
-4. **Programmi supportati** (`ai-programmi.json`): un programma compare solo se la sua
+4. **Compatibile con** (programmi; `ai-programmi.json`, etichetta «Compatibile con» / «Works with»): un programma compare solo se la sua
    documentazione ufficiale dice che supporta quella cosa, con l'indirizzo della pagina e la data
    di verifica. Verificati il 29 nov 2026: Claude Code (MCP e skill), Codex (MCP e skill), Cursor
    (MCP e skill), VS Code (MCP e skill), Zed (MCP e skill), JetBrains (MCP in AI Assistant; skill
-   in Junie). **Windsurf escluso**: la sua documentazione è passata a Devin Desktop e le pagine MCP
+   in Junie), OpenCode (solo MCP, pagina già nella repo). **Windsurf escluso**: la sua documentazione è passata a Devin Desktop e le pagine MCP
    e skill raggiunte parlano di Devin, non di Cascade; si riprova alla prossima revisione.
-   «Programma supportato» vuol dire: la documentazione ufficiale del programma dice che supporta quel
+   Il tipo di ogni voce lo decide la revisione editoriale. Il filtro per programma equivale al filtro
+   per tipo finché il passo 2 non porta il trasporto: la scheda lo dice. «Compatibile» vuol dire: la documentazione ufficiale del programma dice che supporta quel
    tipo di voce (MCP o skill nel formato `SKILL.md`). Non vuol dire «provato con questa voce»: la
    scheda lo scrive. Una voce `mcp` ha i programmi con MCP documentato; una voce `skill` (cartelle
    con `SKILL.md`, verificato dal nome del file nella repo) ha i programmi con skill documentate; una
@@ -73,14 +74,16 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
    - Le schede AI sono prodotte da `tools/export_tauri_proof.py` con il generatore Doop, passando le
      voci AI nella forma che Doop già conosce; nessun HTML a mano.
    - Barra: filtri **categoria** (stessa barra laterale), **autore** (stesso filtro «provider»),
-     **livello** (stessi tasti Tutti / Base / Avanzato), **stelle** (soglie 1k, 5k, 10k, 50k) e
+     **livello** (stessi tasti Tutti / Base / Avanzato), **stelle** (soglie 5k, 10k, 50k, 100k) e
      **programma supportato**; ordinamento, ricerca, vista a card e a tabella, Preferiti, scheda
      di dettaglio: i componenti che ci sono.
-   - **Classifica**: la stessa pagina e lo stesso componente tabella, con una classifica
-     «Più seguite» calcolata dal core sulle stelle delle voci AI. Non entra in `classifica.json` né
-     nel tool MCP `kit_rankings` (che restano com'erano, insieme alla finestra egui).
+   - **Classifica**: non in questo passo (vedi «Decisioni»).
    - **Installa**: presente e disattivato, con scritto «in arrivo» / «coming soon» (regola 15 di
-     AGENTS.md). Nessun comando nativo di installazione per gli id AI.
+     AGENTS.md). Il tasto non porta `data-native-app`: `native.js` riscrive ogni secondo i tasti che lo
+     portano, e per un id sconosciuto scriverebbe «Download non disponibile». Nessun comando nativo
+     di installazione per gli id AI.
+   - **Per sezione**: le opzioni del filtro autore e delle categorie, la barra laterale e i
+     conteggi mostrano solo le voci della sezione attiva; la sezione App ha le stesse opzioni di prima.
    - I Preferiti accettano gli id AI; i link delle schede AI si aprono solo se sono quelli della
      voce (stessa regola `catalog_links`).
 9. **Stringhe e accessibilità** (regola 21): ogni testo nuovo in IT ed EN nelle pagine Tauri e, dove
@@ -94,6 +97,9 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
 - Non copia frasi di terzi: né dalle liste né dai README.
 - Non cambia `curated.json`, né i file delle funzioni, di SH*FTER o dei kit.
 - Non offre Creator.
+- Non mette le voci AI nel tool MCP `search_apps` (`tools/mcp_catalogo.py`) né nel catalogo firmato
+  remoto: due ticket da aprire. Fino ad allora le stelle arrivano agli utenti con la release.
+- Non ha la Classifica AI.
 - Nessuna immagine fatta sui Mac nel repo.
 
 ## Criteri di finito (ognuno ha una prova che fallisce senza il controllo)
@@ -107,21 +113,29 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
    vecchio di 6 mesi rispetto a `checked_on` del file; ogni voce ha 4 testi non vuoti, nessun id
    doppio, nessun id uguale a una app; ogni voce `copyleft` ha licenza GPL, LGPL o AGPL e il
    rapporto la elenca; ogni programma dichiarato ha l'indirizzo della sua pagina ufficiale.
-4. Test Rust (`core`): il modulo legge `ai.json`; stesse regole del punto 3; l'id di una voce AI
-   non esiste in `curated::apps()`.
-5. Test (`build.rs` e test dell'app): per ogni voce AI le due pagine contengono la card, la riga di
-   tabella e il modello della scheda di dettaglio, e nient'altro; per ogni app lo stesso di prima.
-6. Test: nelle pagine ogni tasto Installa di una voce AI è `disabled` e dice «in arrivo» / «coming
-   soon»; nessun id AI arriva a un comando nativo di installazione.
-7. Test: nessun «Creator» nelle pagine; la sezione App ha le stesse schede, nello stesso ordine, di
-   prima del lavoro.
+4. Test Rust (`core`) e Python leggono la stessa cartella `tools/tests/fixtures/ai-cattivi/` (un file
+   sbagliato per ogni regola: stelle, data, licenza, testo mancante, id doppio, id uguale a una app,
+   repo già nelle app, programma senza pagina, copyleft non segnalato): ciascuno è rifiutato da
+   tutti e due, con la stessa regola nel messaggio. `ai.json` rotto ferma la compilazione (`build.rs`).
+5. Test (`build.rs` e nodo): l'insieme degli id nelle pagine è uguale ad app ∪ voci AI (card, riga
+   di tabella, modello di dettaglio: due, due, uno), niente di più; `native.js` e `catalog_snapshot` +
+   `ai_snapshot` concordano.
+6. Test nodo: il ciclo che riscrive i tasti (`native.js`) non tocca nessun tasto AI; in IT ed EN ogni
+   tasto Installa AI è `disabled`, dice «in arrivo» / «coming soon» e non ha `data-native-app`. Prova
+   dal vivo: la cattura Xvfb dopo 3 secondi mostra ancora «in arrivo».
+7. Test di relazione: nelle pagine, le card della sezione App sono le stesse di `curated.json` e
+   nello stesso ordine «in evidenza»; le opzioni di autore e categoria della sezione App sono quelle
+   ricavate da `curated.json`; nessun «Creator» nelle pagine; le voci di navigazione sono al più 8.
 8. Test (nodo): ricerca, ordinamento, filtro per programma, per stelle, per livello e per autore
-   danno lo stesso risultato di un calcolo diretto sui dati; i Preferiti restano dopo il riavvio.
+   danno lo stesso risultato di un calcolo diretto sui dati, in ciascuna sezione; il cambio di
+   sezione è annunciato in una regione viva; il tetto di 150 voci vale; un Preferito con id AI
+   resta dopo il riavvio (test esistente esteso).
 9. Sentinella: un caso di prova con una voce che scende sotto le 1.000 stelle e un'altra con licenza
-   passata a AGPL produce una sezione nella issue; testo ostile in una descrizione non compare; nessun
-   cambio → nessuna issue nuova e nessuna scrittura.
+   passata a AGPL produce una sezione nella issue; testo ostile in una descrizione non compare; id e
+   campi passano le liste di caratteri; nessun cambio → nessuna issue nuova e nessuna scrittura. La
+   scoperta completa gira una volta a settimana, il rinfresco delle voci ogni notte.
 10. Prova dal vivo: app Tauri su Xvfb (Linux, VPS2) in IT e EN, sezione AI, tabella e card, scheda
-    di dettaglio, Classifica; catture lette e allegate alla PR. Nessuna cattura dei Mac.
+    di dettaglio, filtri; catture lette e allegate alla PR. Nessuna cattura dei Mac.
 11. Tutto verde: `cargo fmt --all --check`, `cargo clippy -D warnings`, `cargo test --no-fail-fast`
     (`core`, `native`, `ui-egui`, app Tauri), `cargo xtask wasm`, test Python e nodo,
     `tools/verify_mcp.py`, e rigenerati `export_tauri_proof`, `funzioni_catalogo`, `classifica`,
@@ -129,9 +143,10 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
 
 ## Decisioni prese e da confermare
 
-- **«Classifica» per le voci AI** non esiste ancora: la Classifica attuale conta le alternative libere
-  confermate per ogni software a pagamento. Scelta provvisoria: «Più seguite», per stelle, nello
-  stesso componente. Se Pampa vuole un'altra misura, cambia solo il calcolo nel core.
+- **«Classifica» per le voci AI**: la Classifica attuale conta le alternative libere confermate per
+  ogni software a pagamento (tabella a 3 colonne, dati SH*FTER); «Più seguite» sarebbe uguale
+  all'ordinamento per stelle. **Fuori dal passo 1**, in attesa di Pampa: la misura candidata è «alternative libere ai software AI a pagamento»
+  (richiede profili SH*FTER per l'AI). Domanda alla regia.
 - **Livello**: `base` / `avanz` indica a chi serve la voce (stesso significato che ha per le app), i
   due testi sono sempre presenti. La scheda mostra il testo da principiante; il dettaglio mostra
   entrambi.

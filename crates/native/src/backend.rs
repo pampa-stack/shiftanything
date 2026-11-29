@@ -1475,11 +1475,7 @@ impl NativeBackend {
             let app = app.to_owned();
             let job = JobGuard { shared: shared.clone(), app_id: app.clone() };
             (self.spawn)(Box::new(move || {
-                let _operation = shared.flatpak_operation.lock().unwrap_or_else(PoisonError::into_inner);
                 let result = run_flathub(&shared, &paths, &app, work, &stop);
-                if let Ok(flatpak) = flathub_client(&shared.host) {
-                    refresh_flathub_app(&shared, &flatpak, &app, None);
-                }
                 drop(job);
                 shared.emit(Event::JobFinished { app, result });
             }));
@@ -1550,21 +1546,27 @@ fn refresh_flathub_app(shared: &Shared, flatpak: &crate::flatpak::UserFlatpak, a
 #[cfg(target_os = "linux")]
 fn run_flathub(shared: &Shared, paths: &Paths, app: &str, work: FlatpakWork, stop: &Stop) -> Result<String, String> {
     use crate::flatpak::Action;
-    let flatpak = flathub_client(&shared.host)?;
-    let record = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).flathub.get(app).cloned();
     let (action, phase, message) = match &work {
-        FlatpakWork::InstallOrUpdate(false) => (Action::Install, Some(JobPhase::Installing), "Flathub app installed"),
-        FlatpakWork::InstallOrUpdate(true) => (Action::Update, Some(JobPhase::Installing), "Flathub app is up to date"),
-        FlatpakWork::Remove => (Action::Remove, Some(JobPhase::Removing), "Flathub app removed"),
-        FlatpakWork::Open(args) => (Action::Open(args), None, "Launch request accepted"),
+        FlatpakWork::InstallOrUpdate(false) => (Action::Install, JobPhase::Installing, "Flathub app installed"),
+        FlatpakWork::InstallOrUpdate(true) => (Action::Update, JobPhase::Installing, "Flathub app is up to date"),
+        FlatpakWork::Remove => (Action::Remove, JobPhase::Removing, "Flathub app removed"),
+        FlatpakWork::Open(args) => {
+            // Checked under the Flatpak lock, then watched without it: an app's first seconds
+            // don't hold up other Flatpak work.
+            let command = with_flathub(shared, app, |flatpak| {
+                stop.check()?;
+                flatpak.open_command(app, args)
+            })?;
+            crate::process::check_desktop_start(command, crate::process::DESKTOP_START_GRACE, Some(&paths.launch_log(app)))?;
+            return Ok("Launch request accepted".into());
+        }
     };
-    if let Some(phase) = phase {
+    with_flathub(shared, app, |flatpak| {
+        let record = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).flathub.get(app).cloned();
         shared.emit(Event::Progress { app: app.into(), phase });
-    }
-    let result = flatpak.execute(app, record.as_ref(), action, stop)?;
-    let message =
-        if matches!(work, FlatpakWork::InstallOrUpdate(true)) && result.as_ref() != record.as_ref() { "Flathub app updated" } else { message };
-    if !matches!(work, FlatpakWork::Open(_)) {
+        let result = flatpak.execute(app, record.as_ref(), action, stop)?;
+        let message =
+            if matches!(work, FlatpakWork::InstallOrUpdate(true)) && result.as_ref() != record.as_ref() { "Flathub app updated" } else { message };
         let mut manifest = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner);
         let mut next = manifest.clone();
         if let Some(record) = result {
@@ -1574,8 +1576,19 @@ fn run_flathub(shared: &Shared, paths: &Paths, app: &str, work: FlatpakWork, sto
         }
         next.save(&paths.manifest())?;
         *manifest = next;
-    }
-    Ok(message.into())
+        Ok(message.into())
+    })
+}
+
+/// Runs `operation` under the lock that serializes the launcher's Flatpak work, then refreshes
+/// the app's Flathub state whatever it returned.
+#[cfg(target_os = "linux")]
+fn with_flathub<T>(shared: &Shared, app: &str, operation: impl FnOnce(&crate::flatpak::UserFlatpak) -> Result<T, String>) -> Result<T, String> {
+    let _operation = shared.flatpak_operation.lock().unwrap_or_else(PoisonError::into_inner);
+    let flatpak = flathub_client(&shared.host)?;
+    let result = operation(&flatpak);
+    refresh_flathub_app(shared, &flatpak, app, None);
+    result
 }
 
 #[derive(Clone, PartialEq, Eq)]
@@ -3285,11 +3298,17 @@ impl Backend for NativeBackend {
                 let Some(def) = CraftApp::by_id(&app) else {
                     return;
                 };
-                let result = match self.installed(&app) {
-                    Some(inst) => install::launch(def, &inst, &self.paths, &args),
-                    None => Err(format!("{} isn't installed", def.name)),
+                let Some(inst) = self.installed(&app) else {
+                    self.shared.emit(Event::JobFinished { app, result: Err(format!("{} isn't installed", def.name)) });
+                    return;
                 };
-                self.shared.emit(Event::JobFinished { app, result: result.map(|()| "Launch request accepted".into()) });
+                // On Linux the launch watches the app's first seconds for a failed start; this
+                // runs on the caller's (UI) thread, so the watching happens on a thread of its own.
+                let (shared, paths) = (self.shared.clone(), self.paths.clone());
+                std::thread::spawn(move || {
+                    let result = install::launch(def, &inst, &paths, &args);
+                    shared.emit(Event::JobFinished { app, result: result.map(|()| "Launch request accepted".into()) });
+                });
             }
             Command::Reveal { app } => {
                 if let Some(inst) = self.installed(&app) {
@@ -3883,6 +3902,61 @@ mod tests {
             origin: None,
             installation: None,
         }
+    }
+
+    /// An installed copy of [`APP`] whose program is this shell script.
+    #[cfg(target_os = "linux")]
+    fn program_copy(dir: &std::path::Path, script: &str) -> Installed {
+        use std::os::unix::fs::PermissionsExt;
+        let program = dir.join("deckcraft");
+        std::fs::write(&program, format!("#!/bin/sh\n{script}\n")).unwrap();
+        std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+        Installed { source: InstallSource::Binary, location: program.display().to_string(), ..msi_copy("0.4.0") }
+    }
+
+    /// Polls until the launch of [`APP`] reports its result.
+    #[cfg(target_os = "linux")]
+    fn launch_result(backend: &mut NativeBackend) -> Result<String, String> {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+        while std::time::Instant::now() < deadline {
+            for event in backend.poll() {
+                if let Event::JobFinished { app, result } = event
+                    && app == APP
+                {
+                    return result;
+                }
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        panic!("no launch result");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_app_that_closes_at_startup_is_a_failed_launch_with_its_own_words() {
+        let root = tempfile::tempdir().unwrap();
+        let mut backend = backend(root.path(), Platform { os: Os::Linux, arch: Arch::X64 }, None);
+        let copy = program_copy(root.path(), "echo 'Error: missing host OpenGL runtime library libOpenGL.so.0.' >&2\nexit 1");
+        backend.shared.installed.lock().unwrap().insert(APP.into(), copy);
+        backend.send(Command::Launch { app: APP.into(), args: vec![] });
+        let error = launch_result(&mut backend).unwrap_err();
+        assert!(error.contains(crate::process::CLOSED_AT_STARTUP), "{error}");
+        assert!(error.contains("libOpenGL.so.0"), "{error}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn launching_returns_before_the_startup_watch_ends() {
+        let root = tempfile::tempdir().unwrap();
+        let mut backend = backend(root.path(), Platform { os: Os::Linux, arch: Arch::X64 }, None);
+        let started = root.path().join("started");
+        let copy = program_copy(root.path(), &format!("touch '{}'\nsleep 6", started.display()));
+        backend.shared.installed.lock().unwrap().insert(APP.into(), copy);
+        backend.send(Command::Launch { app: APP.into(), args: vec![] });
+        // `send` runs on the UI thread: it is back while the app is still in its first seconds.
+        assert!(!backend.poll().iter().any(|event| matches!(event, Event::JobFinished { .. })));
+        assert!(launch_result(&mut backend).is_ok());
+        assert!(started.exists());
     }
 
     fn published() -> Vec<Release> {

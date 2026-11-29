@@ -1,0 +1,3 @@
+mimeapps.list
+shift-synthetic
+xfce4

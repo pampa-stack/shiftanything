@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenHands Agent Canvas
+Comment=Follow coding-agent sessions and review their diffs
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openhands-canvas/profile/Applications/OpenHands.Agent.Canvas-1.45.0.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=openhands-canvas
+X-ArtCraft-Launcher=true

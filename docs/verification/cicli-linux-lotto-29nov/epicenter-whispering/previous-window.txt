@@ -1,0 +1,6 @@
+title=Whispering
+WM_CLASS(STRING) = "whispering", "Whispering"
+WM_NAME(STRING) = "Whispering"
+_NET_WM_PID(CARDINAL) = 37
+  Width: 1080
+  Height: 800

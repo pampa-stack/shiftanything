@@ -1,0 +1,1 @@
+[2026-11-29][18:25:25][tauri_plugin_updater::updater][ERROR] failed to check for updates: error sending request for url (https://github.com/EpicenterHQ/epicenter/releases/latest/download/latest.json)

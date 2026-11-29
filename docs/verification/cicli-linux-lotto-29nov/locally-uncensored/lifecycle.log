@@ -1,0 +1,52 @@
+2026-11-29T16:10:59+00:00	HOST Linux x86_64 disk-avail-bytes=36571176960
+DIGESTS launcher=sha256sum=github 16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+OFFICIAL v3.1.2 https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.2/Locally.Uncensored_3.1.2_amd64.AppImage bytes=131381752 sha256=16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/locally-uncensored/profile/Applications/Locally.Uncensored_3.1.2_amd64.AppImage version=3.1.2 bytes=131381752 sha256=16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+PASS locally-uncensored install 4068 ms Locally Uncensored installed: 3.1.2
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/locally-uncensored/profile/Applications:
+total 128312
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 16:11 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 16:10 ..
+-rwxr-xr-x 1 ubuntu ubuntu 131381752 Nov 29 16:11 Locally.Uncensored_3.1.2_amd64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/locally-uncensored/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 16:11 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 16:11 ..
+-rw------- 1 ubuntu ubuntu  373 Nov 29 16:11 ai.storyteller.locally-uncensored.desktop
+[Desktop Entry]
+Type=Application
+Name=Locally Uncensored
+Comment=Generate images and video on your own computer
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/locally-uncensored/profile/Applications/Locally.Uncensored_3.1.2_amd64.AppImage" %F
+Terminal=false
+Categories=Utility;
+StartupWMClass=Locally-uncensored
+X-ArtCraft-Launcher=true
+dbus-daemon[8]: [session uid=1000 pid=8] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=17 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[8]: [session uid=1000 pid=8] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+OFFICIAL v3.1.2 https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.2/Locally.Uncensored_3.1.2_amd64.AppImage bytes=131381752 sha256=16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+PASS locally-uncensored open-old 5035 ms Launch request accepted
+CAPTURE open-old attempts=2 non_blank=1 stable=yes
+GUI open-old window=4194319 title=LU
+2026-11-29T16:12:15+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+OFFICIAL v3.1.3 https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/Locally.Uncensored_3.1.3_amd64.AppImage bytes=133315064 sha256=cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+DIGESTS launcher=sha256sum=github 16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+OFFICIAL v3.1.2 https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.2/Locally.Uncensored_3.1.2_amd64.AppImage bytes=131381752 sha256=16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/locally-uncensored/profile/Applications/Locally.Uncensored_3.1.3_amd64.AppImage version=3.1.3 bytes=133315064 sha256=cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+PASS locally-uncensored update 34114 ms Locally Uncensored updated to 3.1.3
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+OFFICIAL v3.1.3 https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/Locally.Uncensored_3.1.3_amd64.AppImage bytes=133315064 sha256=cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+PASS locally-uncensored open-new 5062 ms Launch request accepted
+CAPTURE open-new attempts=2 non_blank=1 stable=yes
+GUI open-new window=4194319 title=LU
+2026-11-29T16:14:19+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+OFFICIAL v3.1.3 https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/Locally.Uncensored_3.1.3_amd64.AppImage bytes=133315064 sha256=cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb
+PASS locally-uncensored remove 1655 ms Locally Uncensored was removed
+2026-11-29T16:14:44+00:00	PASS NATIVE APPIMAGE CYCLE locally-uncensored; DATA KEPT
+2026-11-29T16:14:44+00:00	profile removed

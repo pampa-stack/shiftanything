@@ -1,0 +1,6 @@
+[2026-11-29T18:19:47.436Z] two places: this computer did not say which bots it has (not running)
+[2026-11-29T18:19:49.272Z] startup HTTP cache cleared (no-persisted-version: unknown -> 0.1.186)
+[2026-11-29T18:20:09.263Z] fork /tmp/appimage_extracted_90fb57f9eff33a4d55abf12005c8757b/resources/server/desktop-entry.mjs port=8799
+[2026-11-29T18:20:12.915Z] computer control: unavailable: Local control is off until you enable the beta.
+[2026-11-29T18:20:12.937Z] spawned pid=3297
+[2026-11-29T18:20:37.803Z] [out] [doctor] first start of 0.1.186: 9 checks, 0 fixed, 0 need a person.

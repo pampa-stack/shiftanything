@@ -1,0 +1,14 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+ubuntu         1  0.0  0.0   6508  2672 ?        Ss   18:27   0:00 dbus-run-session -- bash /mostra.sh anythingllm open-old 60
+ubuntu         7  0.0  0.0   8132  4224 ?        S    18:27   0:00 dbus-daemon --nofork --print-address 4 --session
+ubuntu         8  0.1  0.0   5272  4008 ?        S    18:27   0:00 bash /mostra.sh anythingllm open-old 60
+ubuntu        10  0.3  0.2 211740 68012 ?        S    18:27   0:01 Xvfb :88 -screen 0 1280x800x24 -nolisten tcp -ac
+ubuntu        16  0.1  0.3 559788 84116 ?        Sl   18:27   0:00 xfwm4 --compositor=off
+ubuntu        34  0.0  0.0   3160  1928 ?        S    18:27   0:00 tail -c 16384
+ubuntu        35  4.3  0.0  13272 12524 ?        S    18:27   0:22 /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/anythingllm/profile/Applications/AnythingLLMDesktop.AppI
+ubuntu      1526  0.2  0.6 1186916076 145260 ?   Sl   18:29   0:00 /tmp/appimage_extracted_e7333acaa7cfd879a410f1986667b376/anythingllm-desktop --no-sandbox
+ubuntu      1564  0.0  0.2 33798692 50512 ?      S    18:29   0:00 /tmp/appimage_extracted_e7333acaa7cfd879a410f1986667b376/anythingllm-desktop --type=zygote --no-zygote-sandbox --no-sandbox
+ubuntu      1565  0.0  0.2 33798680 49992 ?      S    18:29   0:00 /tmp/appimage_extracted_e7333acaa7cfd879a410f1986667b376/anythingllm-desktop --type=zygote --no-sandbox
+ubuntu      1789  0.0  0.2 33881100 68264 ?      Sl   18:29   0:00 /tmp/appimage_extracted_e7333acaa7cfd879a410f1986667b376/anythingllm-desktop --type=utility --utility-sub-type=network.mojom.NetworkS
+ubuntu      1889  0.0  0.4 34139572 108416 ?     Sl   18:30   0:00 /tmp/appimage_extracted_e7333acaa7cfd879a410f1986667b376/anythingllm-desktop --type=gpu-process --no-sandbox --enable-crash-reporter=
+ubuntu      5917  0.0  0.0   8288  4208 ?        R    18:35   0:00 ps aux

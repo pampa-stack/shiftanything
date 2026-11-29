@@ -1,0 +1,6 @@
+title=Atomic Chat
+WM_CLASS(STRING) = "Atomic-Chat", "Atomic-Chat"
+WM_NAME(STRING) = "Atomic Chat"
+_NET_WM_PID(CARDINAL) = 50
+  Width: 1200
+  Height: 800

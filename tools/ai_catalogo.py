@@ -273,12 +273,15 @@ def costruisci(candidati, testi, programmi, categorie, app_curate, oggi):
             "compatible": compatibili(redazione["kind"], programmi),
             "text": redazione["text"],
         })
+    copiati = []
     for voce in voci:
         fonti = candidati_fonti(candidati, voce["repo"])
         for livello in ("beginner", "expert"):
             for lingua in ("it", "en"):
                 if testo_copiato(voce["text"][livello][lingua], fonti):
-                    raise Errore(f"E_COPIATO: {voce['id']}: il testo {livello}/{lingua} ripete 8 parole di fila di una fonte di terzi")
+                    copiati.append(f"{voce['id']} ({livello}/{lingua})")
+    if copiati:
+        raise Errore("E_COPIATO: testi che ripetono 8 parole di fila di una fonte di terzi: " + ", ".join(copiati))
     if rapporto["da_scrivere"]:
         raise Errore("E_DA_SCRIVERE: mancano i testi di " + ", ".join(rapporto["da_scrivere"]))
     ai = {

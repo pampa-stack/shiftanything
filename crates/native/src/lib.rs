@@ -46,6 +46,7 @@ pub mod proxy;
 pub mod queue;
 pub mod screenshots;
 pub mod self_update;
+pub mod shift_catalog;
 pub mod single_instance;
 pub mod source;
 

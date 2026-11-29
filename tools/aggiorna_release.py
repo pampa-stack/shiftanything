@@ -16,6 +16,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/?")
+# `release.source` di una scheda GitHub: la release letta nel repo che la pubblica, che può non essere quello del codice (#136).
+SOURCE_TAG = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/releases/tag/([^\s?#]+)")
 FLATPAK = re.compile(r"https://flathub\.org/apps/([\w.-]+)")
 VERSION = re.compile(r"(?:[vV]|release-)?(\d+(?:\.\d+)*)(?:\+[\w.-]+)?")
 GODOT_REPO = "godotengine/godot"
@@ -287,6 +289,26 @@ def release_for(app):
     return None
 
 
+def missing_tag(app):
+    """(repo, tag) se la scheda indica una release GitHub che non esiste nel repo della sua fonte, altrimenti None.
+
+    Il tag si cerca dove la fonte lo pubblica (`release.source`), non nel `repo` della scheda: invoke-community
+    ha il codice in invoke-ai/InvokeAI e i pacchetti in invoke-ai/launcher (v1.8.5 esiste solo lì). Un 404 della
+    release non basta: la pagina `/releases/tag/<tag>` esiste per ogni tag git, quindi si guarda anche il tag.
+    Ogni altro errore di rete o di GitHub alza ValueError e non vale come assenza. Si guardano solo le fonti
+    `https://github.com/<repo>/releases/tag/<tag>`: Flathub, GitLab e le pagine `/tree/...` restano fuori."""
+    found = SOURCE_TAG.fullmatch((app.get("release") or {}).get("source") or "")
+    if not found:
+        return None
+    repo, tag = found[1], unquote(found[2])
+    if github(repo, tag=tag):
+        return None
+    refs = github_api(f"repos/{repo}/git/matching-refs/tags/{quote(tag, safe='/@+')}")
+    if any(isinstance(ref, dict) and ref.get("ref") == f"refs/tags/{tag}" for ref in refs):
+        return None
+    return repo, tag
+
+
 def notes_baseline(document):
     if not isinstance(document, dict) or document.get("schema") != 1 or not isinstance(document.get("apps"), dict):
         raise ValueError("Baseline dei changelog non valida")
@@ -346,8 +368,20 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
             raise ValueError(f"Regole approvate duplicate: {'/'.join(target)}")
         targets.add(target)
         approved[target[:2]].append(rule)
-    report = {"checked": [], "changes": [], "unchanged": [], "skipped": [], "size_errors": [], "shifter_updates": []}
+    report = {"checked": [], "changes": [], "unchanged": [], "skipped": [], "size_errors": [], "shifter_updates": [],
+              "tag_inesistente": [], "tag_non_controllati": []}
     proposals = []
+
+    def check_tag(app):
+        """Una scheda la cui release non si è riletta in questo giro: il suo tag deve comunque esistere (#136)."""
+        try:
+            missing = missing_tag(app)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            report["tag_non_controllati"].append(app["id"])
+            return
+        if missing:
+            report["tag_inesistente"].append({"id": app["id"], "repo": missing[0], "tag": missing[1]})
+
     for app in catalog:
         app_id = app["id"]
         if selected and app_id not in selected:
@@ -359,6 +393,7 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
             continue
         if result is None:
             report["skipped"].append({"id": app_id, "reason": "no_stable_supported_source"})
+            check_tag(app)
             continue
         before = app.get("release") or {}
         release, lines = result
@@ -370,11 +405,13 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
             old_key = version_key(previous_preview[1])
         if old_version and old_key is None:
             report["skipped"].append({"id": app_id, "reason": "incomparable_current_version"})
+            check_tag(app)
             continue
         same_version = old_key == new_key and previous_preview is None
         if old_version and not same_version and (new_key < old_key or release["date"] < (before.get("date") or "")):
             report["skipped"].append({"id": app_id, "reason": "rollback", "current": old_version,
                                       "observed": release["version"], "source": release["source"]})
+            check_tag(app)
             continue
 
         distribution_before = [channel.copy() for channel in (app.get("distribution") or [])]

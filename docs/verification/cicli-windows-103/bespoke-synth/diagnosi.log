@@ -1,0 +1,85 @@
+### bespoke-synth install v1.2.1
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\bespoke-synth-v1.2.1.json
+OFFICIAL https://github.com/BespokeSynth/BespokeSynth/releases/download/v1.2.1/Bespoke-Windows-1_2_1.msi bytes=74723542 sha256=83bd99538fbd35ab4ab7fce56e9504590a5184e76dce25ce4fa18291619422b1
+PINNED v1.2.1 from GitHub
+AFTER version=1.2.1 source=Msi location=C:\Program Files\BespokeSynth\BespokeSynth.exe package={8045B790-0D25-4EB7-B93E-6A292EEB64AB}
+VERIFIED Bespoke-Windows-1_2_1.msi v1.2.1 bytes=74723542 sha256=83bd99538fbd35ab4ab7fce56e9504590a5184e76dce25ce4fa18291619422b1
+PASS install 51.2s: Bespoke Synth installed: 1.2.1
+EXIT=0
+BESPOKE_DIRECT HasExited=True ExitCode=0xC0000005
+
+### events
+EVENT Windows Error Reporting 1001: Fault bucket , type 0
+ | Event Name: BEX64
+ | Response: Not available
+ | Cab Id: 0
+ | 
+ | Problem signature:
+ | P1: BespokeSynth.exe
+ | P2: 1.2.1.0
+
+EVENT Application Error 1000: Faulting application name: BespokeSynth.exe, version: 1.2.1.0, time stamp: 0x65060d15
+ | Faulting module name: unknown, version: 0.0.0.0, time stamp: 0x00000000
+ | Exception code: 0xc0000005
+ | Fault offset: 0x0000000000000000
+ | Faulting process id: 0x2990
+ | Faulting application start time: 0x1DD80679B7BDA94
+ | Faulting application path: C:\Program Files\BespokeSynth\BespokeSynth.exe
+ | Faulting module path: unknown
+
+### bespoke logs
+LOG C:\Users\Administrator\Documents\BespokeSynth\crash_2026-11-29_16-43.txt
+
+OS: Windows 11
+CPU vendor: AuthenticAMD
+CPU model: AMD Ryzen 7 PRO 8700GE w/ Radeon 780M Graphics
+CPU speed: 3501 MHz
+num cores: 8
+num CPUs: 8
+RAM: 12250 MB
+computer: DESKTOP-36VK9R3
+language: en
+region: US
+display language: en-US
+description: Windows (Desktop)
+manufacturer: 
+build: bespoke 1.2.1 (Sep 16 2023 20:11:06))
+LOG C:\Users\Administrator\Documents\BespokeSynth\crash_2026-11-29_16-45.txt
+
+OS: Windows 11
+CPU vendor: AuthenticAMD
+CPU model: AMD Ryzen 7 PRO 8700GE w/ Radeon 780M Graphics
+CPU speed: 3632 MHz
+num cores: 8
+num CPUs: 8
+RAM: 12250 MB
+computer: DESKTOP-36VK9R3
+language: en
+region: US
+display language: en-US
+description: Windows (Desktop)
+manufacturer: 
+build: bespoke 1.3.0 (Dec 22 2024 18:35:38))
+LOG C:\Users\Administrator\Documents\BespokeSynth\crash_2026-11-29_17-10.txt
+
+OS: Windows 11
+CPU vendor: AuthenticAMD
+CPU model: AMD Ryzen 7 PRO 8700GE w/ Radeon 780M Graphics
+CPU speed: 3545 MHz
+num cores: 8
+num CPUs: 8
+RAM: 12250 MB
+computer: DESKTOP-36VK9R3
+language: en
+region: US
+display language: en-US
+description: Windows (Desktop)
+manufacturer: 
+build: bespoke 1.2.1 (Sep 16 2023 20:11:06))
+### bespoke-synth uninstall
+BEFORE version=1.2.1 source=Msi location=C:\Program Files\BespokeSynth\BespokeSynth.exe package={8045B790-0D25-4EB7-B93E-6A292EEB64AB}
+AFTER none
+PASS uninstall 52.7s: Bespoke Synth was removed
+EXIT=0
+BESPOKE_EXE_PRESENT=False

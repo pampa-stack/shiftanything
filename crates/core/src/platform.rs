@@ -798,6 +798,14 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
     }
+    // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
+    // the route they had before, Flathub on Linux and none on macOS.
+    if [crate::curated::KSNIP.id, crate::curated::FRESCOBALDI.id, crate::curated::PDF4QT.id, crate::curated::SONIC_VISUALISER.id]
+        .iter()
+        .any(|id| stems.contains(id))
+    {
+        return false;
+    }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
         .any(|id| stems.contains(id))
@@ -947,6 +955,18 @@ mod tests {
     }
 
     #[test]
+    fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
+        for id in ["ksnip", "frescobaldi", "pdf4qt", "sonic-visualiser"] {
+            for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+                for arch in [Arch::X64, Arch::Arm64] {
+                    let platform = Platform { os, arch };
+                    assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn windows_x64_selects_only_reviewed_msi_receipts() {
         use crate::release::release_from_sums;
 
@@ -999,6 +1019,17 @@ mod tests {
             ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
             ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
             ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
+            (
+                "db-browser-for-sqlite",
+                &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")],
+            ),
+            ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
+            ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
+            ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),
+            ("frescobaldi", &[("v4.0.6", "Frescobaldi-4.0.6.msi"), ("v4.0.7", "Frescobaldi-4.0.7.msi")]),
+            ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
+            ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
+            ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

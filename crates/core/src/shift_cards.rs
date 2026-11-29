@@ -96,6 +96,19 @@ pub struct Merged {
     pub discarded: Vec<Discard>,
 }
 
+impl Merged {
+    /// What the interface says about these cards. `applied`: they were installed in time to be used.
+    pub fn info(&self, applied: bool) -> crate::shift_catalog::CardsInfo {
+        crate::shift_catalog::CardsInfo {
+            new: self.new.len(),
+            changed: self.changed.len(),
+            discarded_total: self.discarded.len(),
+            discarded: self.discarded.iter().take(20).cloned().collect(),
+            applied,
+        }
+    }
+}
+
 // ---- links and text ------------------------------------------------------------------------------
 
 /// A link that passed the shape rules: `https`, short, a plain host, no `.`/`..` segment, no escape of `/` or `.`.

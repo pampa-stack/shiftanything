@@ -1,26 +1,35 @@
-//! Startup choice of the verified-apps list (#10): the signed file online, the verified copy on
-//! disk, or the list built into the app. The checks live in `artcraft_launcher_core::shift_catalog`.
-use std::path::Path;
-use std::sync::mpsc;
+//! Startup choice of the verified-apps list (#10) and of its cards (#81): the signed file online, the
+//! verified copy on disk, or the list built into the app. The checks live in `artcraft_launcher_core::shift_catalog`.
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 use artcraft_launcher_core::hosted_catalog::MAX_SIGNATURE_BYTES;
 use artcraft_launcher_core::shift_catalog::{
-    ASSET_URL, Active, Catalog, Date, MAX_BODY_BYTES, RELEASE_ASSET_PREFIX, Reject, Source, VerifyingKey, pinned_key, verify,
+    Active, Baseline, Catalog, Date, Format, MAX_BODY_BYTES, RELEASE_ASSET_PREFIX, Reject, Source, VerifyingKey, pinned_key, verify_as,
 };
 
 use crate::hosted_catalog::read_capped;
 use crate::http::Http;
 use crate::paths::{Paths, write_atomic};
 
-/// The whole startup wait: download and checks together. Past it the app starts with what it has.
+/// How long the start-up waits for the download and the checks together. Past it the app starts with what it has.
 pub const STARTUP_BUDGET: Duration = Duration::from_secs(3);
+/// How long the download itself may take, in its own thread. A file that arrives after the start-up wait is
+/// still checked and saved, for the next start: a slow line would otherwise never get a file of about 1 MB.
+pub const DOWNLOAD_BUDGET: Duration = Duration::from_secs(20);
+const MAX_FILE_BYTES: usize = MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1;
 
 /// What the download step returns: the file, `None` when it is not published, or an error.
 pub type Fetch = Box<dyn FnOnce() -> Result<Option<Vec<u8>>, String> + Send>;
+type Fetched = Result<Option<Vec<u8>>, String>;
 
-pub fn cache_path(paths: &Paths) -> std::path::PathBuf {
-    paths.feed_cache().with_file_name("shift-catalog-v1.signed")
+pub fn cache_path_for(paths: &Paths, format: Format) -> PathBuf {
+    paths.feed_cache().with_file_name(format.file_name())
+}
+
+pub fn cache_path(paths: &Paths) -> PathBuf {
+    cache_path_for(paths, Format::V1)
 }
 
 /// Today's civil date (UTC), for the «list is N days old» notice.
@@ -30,11 +39,78 @@ pub fn today() -> Option<Date> {
 }
 
 /// The real download: the project's `catalogo` release, within `budget`.
-pub fn release_fetch(budget: Duration) -> Fetch {
+pub fn release_fetch(format: Format, budget: Duration) -> Fetch {
     Box::new(move || {
         let http = Http::new()?;
-        http.get_release_asset(ASSET_URL, RELEASE_ASSET_PREFIX, MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1, budget)
+        http.get_release_asset(format.url(), RELEASE_ASSET_PREFIX, MAX_FILE_BYTES, budget)
     })
+}
+
+/// What a run needs to check and save a file: the same for the start-up and for a file that comes late.
+#[derive(Clone)]
+struct Keeper {
+    format: Format,
+    cache: PathBuf,
+    key: VerifyingKey,
+    bundled: Baseline,
+    today: Option<Date>,
+}
+
+impl Keeper {
+    fn saved(&self) -> Option<(Catalog, Vec<u8>)> {
+        let bytes = read_capped(&self.cache, MAX_FILE_BYTES)?;
+        verify_as(self.format, &bytes, &self.key, &self.bundled, self.today).ok().map(|catalog| (catalog, bytes))
+    }
+
+    /// Writes the file unless a run that was quicker already saved a newer one (the copy is read again just before).
+    fn save(&self, bytes: &[u8], sequence: u64) {
+        if self.saved().is_none_or(|(current, _)| current.sequence < sequence)
+            && let Err(why) = write_atomic(&self.cache, bytes)
+        {
+            log::warn!("could not save the verified-apps list: {why}");
+        }
+    }
+
+    /// A file that arrived after the start-up stopped waiting: it is held to the same rules, then saved for the next start.
+    fn late(&self, fetched: Fetched) {
+        let Ok(Some(bytes)) = fetched else { return };
+        let baseline = self.saved().map_or_else(|| self.bundled.clone(), |(catalog, _)| catalog.baseline());
+        if let Ok(catalog) = verify_as(self.format, &bytes, &self.key, &baseline, self.today) {
+            self.save(&bytes, catalog.sequence);
+        }
+    }
+}
+
+enum Slot {
+    Waiting,
+    Done(Fetched),
+    Abandoned,
+}
+
+/// Runs the download in its own thread and waits for it at most `wait`. A result that comes later is handed to `late`.
+fn run(fetch: Fetch, wait: Duration, late: Keeper) -> Option<Fetched> {
+    let shared = Arc::new((Mutex::new(Slot::Waiting), Condvar::new()));
+    let theirs = shared.clone();
+    // The thread is detached on purpose: past the wait the app starts without it.
+    std::thread::spawn(move || {
+        let fetched = fetch();
+        let (slot, ready) = &*theirs;
+        let Ok(mut slot) = slot.lock() else { return };
+        if matches!(*slot, Slot::Abandoned) {
+            drop(slot);
+            late.late(fetched);
+        } else {
+            *slot = Slot::Done(fetched);
+            ready.notify_one();
+        }
+    });
+    let (slot, ready) = &*shared;
+    let Ok(guard) = slot.lock() else { return None };
+    let Ok((mut guard, _)) = ready.wait_timeout_while(guard, wait, |slot| matches!(slot, Slot::Waiting)) else { return None };
+    match std::mem::replace(&mut *guard, Slot::Abandoned) {
+        Slot::Done(fetched) => Some(fetched),
+        _ => None,
+    }
 }
 
 /// The list this run uses. Order: newest valid of (online file, verified cache), else `bundled`.
@@ -46,48 +122,47 @@ pub fn choose(
     fetch: Option<Fetch>,
     budget: Duration,
 ) -> (Catalog, Source, Option<Reject>) {
+    choose_as(Format::V1, cache, bundled, key, fetch, budget, None)
+}
+
+pub fn choose_as(
+    format: Format,
+    cache: &Path,
+    bundled: &Catalog,
+    key: Result<VerifyingKey, Reject>,
+    fetch: Option<Fetch>,
+    wait: Duration,
+    today: Option<Date>,
+) -> (Catalog, Source, Option<Reject>) {
     let key = match key {
         Ok(key) => key,
         Err(why) => return (bundled.clone(), Source::Bundled, Some(why)),
     };
-    let saved = read_capped(cache, MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1)
-        .and_then(|bytes| verify(&bytes, &key, &bundled.baseline()).ok().map(|catalog| (catalog, bytes)));
+    let keeper = Keeper { format, cache: cache.to_path_buf(), key, bundled: bundled.baseline(), today };
+    let saved = keeper.saved();
     let baseline = saved.as_ref().map_or_else(|| bundled.baseline(), |(catalog, _)| catalog.baseline());
     let mut reason = None;
     let mut online = None;
     match fetch {
         None => reason = Some(Reject::Network),
-        Some(fetch) => {
-            let (sender, receiver) = mpsc::channel();
-            // The thread is detached on purpose: past the budget the app starts without it.
-            std::thread::spawn(move || {
-                let _ = sender.send(fetch());
-            });
-            match receiver.recv_timeout(budget) {
-                Ok(Ok(Some(bytes))) => match verify(&bytes, &key, &baseline) {
-                    Ok(catalog) => online = Some((catalog, bytes)),
-                    Err(why) => {
-                        log::warn!("verified-apps list refused: {why:?}");
-                        reason = Some(why);
-                    }
-                },
-                Ok(Ok(None)) => reason = Some(Reject::NotPublished),
-                Ok(Err(why)) => {
-                    log::warn!("verified-apps list not downloaded: {why}");
-                    reason = Some(Reject::Network);
+        Some(fetch) => match run(fetch, wait, keeper.clone()) {
+            Some(Ok(Some(bytes))) => match verify_as(format, &bytes, &keeper.key, &baseline, today) {
+                Ok(catalog) => online = Some((catalog, bytes)),
+                Err(why) => {
+                    log::warn!("verified-apps list refused: {why:?}");
+                    reason = Some(why);
                 }
-                Err(_) => reason = Some(Reject::Network),
+            },
+            Some(Ok(None)) => reason = Some(Reject::NotPublished),
+            Some(Err(why)) => {
+                log::warn!("verified-apps list not downloaded: {why}");
+                reason = Some(Reject::Network);
             }
-        }
+            None => reason = Some(Reject::Network),
+        },
     }
     if let Some((catalog, bytes)) = online {
-        // Read the saved copy again just before writing: another run may have saved a newer one meanwhile.
-        let current = read_capped(cache, MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1).and_then(|bytes| verify(&bytes, &key, &bundled.baseline()).ok());
-        if current.is_none_or(|current| current.sequence < catalog.sequence)
-            && let Err(why) = write_atomic(cache, &bytes)
-        {
-            log::warn!("could not save the verified-apps list: {why}");
-        }
+        keeper.save(&bytes, catalog.sequence);
         return (catalog, Source::Remote, None);
     }
     match saved {
@@ -96,18 +171,19 @@ pub fn choose(
     }
 }
 
-/// `choose` with the compiled-in key and the real download, shaped for the interface.
+/// `choose_as` with the compiled-in key and the real download, shaped for the interface.
 pub fn load_at_startup(
+    format: Format,
     paths: &Paths,
     bundled: &Catalog,
     platform: Option<(&str, &str)>,
     today: Option<Date>,
     known: impl Fn(&str) -> bool,
-) -> Active {
+) -> (Active, Catalog) {
     let key = pinned_key();
-    let fetch = key.is_ok().then(|| release_fetch(STARTUP_BUDGET));
-    let (catalog, source, reason) = choose(&cache_path(paths), bundled, key, fetch, STARTUP_BUDGET);
-    Active::new(&catalog, source, reason, platform, today, known)
+    let fetch = key.is_ok().then(|| release_fetch(format, DOWNLOAD_BUDGET));
+    let (catalog, source, reason) = choose_as(format, &cache_path_for(paths, format), bundled, key, fetch, STARTUP_BUDGET, today);
+    (Active::new(&catalog, source, reason, platform, today, known), catalog)
 }
 
 #[cfg(test)]
@@ -261,6 +337,79 @@ mod tests {
             choose(&dir.path().join("list"), &bundled(1), Err(Reject::KeyNotConfigured), Some(fetch), Duration::from_secs(1));
         assert_eq!((source, reason, ids(&catalog)), (Source::Bundled, Some(Reject::KeyNotConfigured), vec!["old"]));
         assert!(!called.load(Ordering::SeqCst));
+    }
+
+    fn signed_v2(sequence: u64, date: &str, ids: &[&str]) -> Vec<u8> {
+        let list = ids.iter().map(|id| format!("\"{id}\"")).collect::<Vec<_>>().join(",");
+        let body = format!(
+            r#"{{"format":2,"sequence":{sequence},"date":"{date}","verified_platforms":{{"linux":{{"x64":[{list}]}}}},"counts":{{"linux":{{"x64":{}}}}},"cards":[{{"id":"card-a"}}],"card_count":1}}"#,
+            ids.len()
+        );
+        let mut file = STANDARD.encode(key().sign(body.as_bytes()).to_bytes()).into_bytes();
+        file.push(b'\n');
+        file.extend_from_slice(body.as_bytes());
+        file
+    }
+
+    fn bundled_v2(sequence: u64) -> Catalog {
+        let edition = format!(r#"{{"sequence":1,"date":"2026-11-29","file_sha256":"embedded","v2":{{"sequence":{sequence},"date":"2026-11-29"}}}}"#);
+        Catalog::bundled_v2(r#"{"linux":{"x64":["old"]}}"#, &edition).unwrap()
+    }
+
+    fn pick_v2(cache: &Path, bundled: &Catalog, file: Fetched) -> (Catalog, Source, Option<Reject>) {
+        let today = Date::new(2026, 12, 4).ok();
+        choose_as(Format::V2, cache, bundled, Ok(key().verifying_key()), Some(Box::new(move || file)), Duration::from_secs(2), today)
+    }
+
+    #[test]
+    fn a_v2_file_brings_its_cards_and_is_saved_under_its_own_name() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = cache_path_for(&Paths::under(dir.path()), Format::V2);
+        assert!(cache.ends_with("shift-catalog-v2.signed") && !cache.ends_with("shift-catalog-v1.signed"));
+        let (catalog, source, reason) = pick_v2(&cache, &bundled_v2(2026112901), Ok(Some(signed_v2(2026120401, "2026-12-04", &["new"]))));
+        assert_eq!((source, reason, catalog.cards.len()), (Source::Remote, None, 1));
+        let (catalog, source, reason) = pick_v2(&cache, &bundled_v2(2026112901), Err("offline".into()));
+        assert_eq!((source, reason, catalog.cards.len()), (Source::Cache, Some(Reject::Network), 1), "the saved copy keeps its cards");
+        let (_, source, reason) = pick_v2(&cache, &bundled_v2(2026112901), Ok(Some(signed_v2(2026120400, "2026-12-04", &["older"]))));
+        assert_eq!((source, reason), (Source::Cache, Some(Reject::Older)));
+        let (_, source, reason) = pick_v2(&cache, &bundled_v2(2026112901), Ok(Some(signed(5, &["v1-file"]))));
+        assert_eq!((source, reason), (Source::Cache, Some(Reject::UnsupportedFormat)), "a v1 file is not taken for a v2 file");
+    }
+
+    #[test]
+    fn a_file_that_arrives_after_the_wait_is_saved_for_the_next_start() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = dir.path().join("list");
+        let late = signed(5, &["late"]);
+        let fetch: Fetch = Box::new(move || {
+            std::thread::sleep(Duration::from_millis(500));
+            Ok(Some(late))
+        });
+        let (catalog, source, reason) = choose(&cache, &bundled(1), Ok(key().verifying_key()), Some(fetch), Duration::from_millis(100));
+        assert_eq!((source, reason, ids(&catalog)), (Source::Bundled, Some(Reject::Network), vec!["old"]), "this start did not wait for it");
+        let started = std::time::Instant::now();
+        while !cache.exists() && started.elapsed() < Duration::from_secs(5) {
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        let (catalog, source, _) = pick(&cache, &bundled(1), Ok(key().verifying_key()), Err("offline".into()));
+        assert_eq!((source, ids(&catalog)), (Source::Cache, vec!["late"]), "the next start finds it");
+    }
+
+    #[test]
+    fn a_late_file_is_held_to_the_same_rules() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = dir.path().join("list");
+        pick(&cache, &bundled(1), Ok(key().verifying_key()), Ok(Some(signed(7, &["seven"]))));
+        let before = std::fs::read(&cache).unwrap();
+        for late in [signed(6, &["older"]), signed(7, &["same-number-other-bytes"]), file_with(&SigningKey::from_bytes(&[3; 32]), 9, &["foreign"])] {
+            let fetch: Fetch = Box::new(move || {
+                std::thread::sleep(Duration::from_millis(300));
+                Ok(Some(late))
+            });
+            choose(&cache, &bundled(1), Ok(key().verifying_key()), Some(fetch), Duration::from_millis(50));
+            std::thread::sleep(Duration::from_millis(600));
+            assert_eq!(std::fs::read(&cache).unwrap(), before, "a late file that does not pass changes nothing");
+        }
     }
 
     #[test]

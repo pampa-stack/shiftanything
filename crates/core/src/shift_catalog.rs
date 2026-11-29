@@ -20,6 +20,8 @@ use crate::hosted_catalog::{MAX_SIGNATURE_BYTES, check_signature};
 /// Release `catalogo` of the project: a fixed name, so the app never follows a different path.
 pub const RELEASE_ASSET_PREFIX: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/";
 pub const ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v1.signed";
+/// The file that also carries cards (#81). The v1 file stays as it is for the apps that only read it (0.22.0).
+pub const ASSET_URL_V2: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v2.signed";
 pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/shift-catalog-public-key.pem");
 /// Signed JSON only; the signature line comes on top of this.
 pub const MAX_BODY_BYTES: usize = 4 << 20;
@@ -29,7 +31,36 @@ pub const MAX_ARCHITECTURES: usize = 8;
 pub const MAX_ID_BYTES: usize = 80;
 /// Older than this, the interface says so: a signature proves who wrote the file, not when.
 pub const STALE_AFTER_DAYS: i64 = 30;
-const FORMAT: u32 = 1;
+/// At most this many cards in a v2 file.
+pub const MAX_CARDS: usize = 2000;
+
+/// Which of the two files: the list of verified apps (v1), or that list plus cards (v2).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Format {
+    V1,
+    V2,
+}
+
+impl Format {
+    pub fn file_name(self) -> &'static str {
+        match self {
+            Self::V1 => "shift-catalog-v1.signed",
+            Self::V2 => "shift-catalog-v2.signed",
+        }
+    }
+    pub fn url(self) -> &'static str {
+        match self {
+            Self::V1 => ASSET_URL,
+            Self::V2 => ASSET_URL_V2,
+        }
+    }
+    fn number(self) -> u32 {
+        match self {
+            Self::V1 => 1,
+            Self::V2 => 2,
+        }
+    }
+}
 
 /// system → architecture → app ids, as in `verified-platforms.json`.
 pub type Verified = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
@@ -50,6 +81,10 @@ pub enum Reject {
     SameSequenceDifferentBytes,
     CountMismatch,
     InvalidDate,
+    /// A v2 file dated after tomorrow: a signature does not prove a date, so a file from the future is refused.
+    FutureDate,
+    /// A v2 `sequence` is `AAAAMMGGnn`: it must say the same day as `date`.
+    SequenceDateMismatch,
     TooManyEntries,
     InvalidId,
     /// No folder to keep the saved copy in.
@@ -74,6 +109,19 @@ pub struct Baseline {
     pub body_sha256: Option<String>,
 }
 
+/// What the cards of a file did against the cards of this version of the app, for the interface.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct CardsInfo {
+    pub new: usize,
+    pub changed: usize,
+    pub discarded_total: usize,
+    /// The first ones, with the reason (at most 20).
+    pub discarded: Vec<crate::shift_cards::Discard>,
+    /// `false` when the cards could not be used (the file had none, was not newer than the built-in one, or the
+    /// cards were already read before they could be installed).
+    pub applied: bool,
+}
+
 /// A verified list. `body_sha256` is lowercase hex of the signed JSON bytes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Catalog {
@@ -81,11 +129,31 @@ pub struct Catalog {
     pub date: String,
     pub verified: Verified,
     pub body_sha256: String,
+    /// Cards of a v2 file, as signed (not checked yet: `shift_cards::merge` does that). Empty for a v1 file.
+    pub cards: Vec<serde_json::Value>,
 }
 
 impl Catalog {
+    /// An empty `body_sha256` means the bytes of this edition are not known (the built-in v2 list).
     pub fn baseline(&self) -> Baseline {
-        Baseline { sequence: self.sequence, body_sha256: Some(self.body_sha256.clone()) }
+        Baseline { sequence: self.sequence, body_sha256: (!self.body_sha256.is_empty()).then(|| self.body_sha256.clone()) }
+    }
+
+    /// The v2 list built into the app: the same verified apps, the sequence and date of the `v2` block of the edition.
+    pub fn bundled_v2(verified_json: &str, edition_json: &str) -> Result<Self, String> {
+        #[derive(Deserialize)]
+        struct Edition {
+            v2: Block,
+        }
+        #[derive(Deserialize)]
+        struct Block {
+            sequence: u64,
+            date: String,
+        }
+        let edition: Edition = serde_json::from_str(edition_json).map_err(|e| format!("invalid catalog edition: {e}"))?;
+        let v1 = Self::bundled(verified_json, edition_json)?;
+        parse_date(&edition.v2.date).map_err(|why| format!("invalid v2 edition date: {why:?}"))?;
+        Ok(Self { sequence: edition.v2.sequence, date: edition.v2.date, body_sha256: String::new(), ..v1 })
     }
 
     /// The list built into the app, from `verified-platforms.json` and `catalog-edition.json`.
@@ -101,7 +169,7 @@ impl Catalog {
             serde_json::from_str(verified_json).map_err(|e| format!("invalid verified platforms: {e}"))?;
         let verified = sets(verified).map_err(|why| format!("invalid verified platforms: {why:?}"))?;
         parse_date(&edition.date).map_err(|why| format!("invalid edition date: {why:?}"))?;
-        Ok(Self { sequence: edition.sequence, date: edition.date, verified, body_sha256: edition.file_sha256 })
+        Ok(Self { sequence: edition.sequence, date: edition.date, verified, body_sha256: edition.file_sha256, cards: Vec::new() })
     }
 }
 
@@ -119,6 +187,8 @@ pub struct CatalogInfo {
     pub stale: bool,
     /// Why a newer list was not used (network, signature, too old …); absent when the best one won.
     pub reason: Option<Reject>,
+    /// What the file's cards did (#81); all zero for a list without cards.
+    pub cards: CardsInfo,
 }
 
 /// The list the app uses for this run.
@@ -154,8 +224,14 @@ impl Active {
             today.zip(parse_date(&catalog.date).ok()).and_then(|(today, date)| today.since(date).ok()).map(|span| i64::from(span.get_days()));
         let stale = age_days.is_some_and(|days| days > STALE_AFTER_DAYS);
         let info =
-            CatalogInfo { source, sequence: catalog.sequence, date: catalog.date.clone(), platform_count, needs_update, age_days, stale, reason };
+            CatalogInfo { source, sequence: catalog.sequence, date: catalog.date.clone(), platform_count, needs_update, age_days, stale, reason, cards: CardsInfo::default() };
         Self { verified, info }
+    }
+
+    /// The same list with what its cards did (#81).
+    pub fn with_cards(mut self, cards: CardsInfo) -> Self {
+        self.info.cards = cards;
+        self
     }
 
     /// Verified ids for one system and architecture (empty when the list has none).
@@ -186,9 +262,19 @@ pub fn split(file: &[u8]) -> Result<(&[u8], &[u8]), Reject> {
     Ok((&file[..end], &file[end + 1..]))
 }
 
-/// Checks a whole downloaded or cached file. Order: size → signature → parse → format → age →
+/// Checks a whole downloaded or cached v1 file. Order: size → signature → parse → format → age →
 /// shape. Nothing is parsed before the signature is checked.
 pub fn verify(file: &[u8], key: &VerifyingKey, baseline: &Baseline) -> Result<Catalog, Reject> {
+    verify_as(Format::V1, file, key, baseline, None)
+}
+
+/// The same checks for a v2 file, plus its own: `sequence` is `AAAAMMGGnn` and says the day of `date`,
+/// `date` is at most tomorrow (`today`, when known), the cards are at most [`MAX_CARDS`] and `card_count` is their number.
+pub fn verify_v2(file: &[u8], key: &VerifyingKey, baseline: &Baseline, today: Option<Date>) -> Result<Catalog, Reject> {
+    verify_as(Format::V2, file, key, baseline, today)
+}
+
+pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Baseline, today: Option<Date>) -> Result<Catalog, Reject> {
     let (signature, body) = split(file)?;
     if body.len() > MAX_BODY_BYTES {
         return Err(Reject::TooLarge);
@@ -199,7 +285,7 @@ pub fn verify(file: &[u8], key: &VerifyingKey, baseline: &Baseline) -> Result<Ca
         format: u32,
     }
     let head: Head = serde_json::from_slice(body).map_err(|_| Reject::Malformed)?;
-    if head.format != FORMAT {
+    if head.format != format.number() {
         return Err(Reject::UnsupportedFormat);
     }
     #[derive(Deserialize)]
@@ -208,6 +294,9 @@ pub fn verify(file: &[u8], key: &VerifyingKey, baseline: &Baseline) -> Result<Ca
         date: String,
         verified_platforms: BTreeMap<String, BTreeMap<String, Vec<String>>>,
         counts: BTreeMap<String, BTreeMap<String, usize>>,
+        #[serde(default)]
+        cards: Vec<serde_json::Value>,
+        card_count: Option<usize>,
     }
     let document: Document = serde_json::from_slice(body).map_err(|_| Reject::Malformed)?;
     let body_sha256 = format!("{:x}", Sha256::digest(body));
@@ -217,14 +306,39 @@ pub fn verify(file: &[u8], key: &VerifyingKey, baseline: &Baseline) -> Result<Ca
     if document.sequence == baseline.sequence && baseline.body_sha256.as_ref().is_some_and(|known| *known != body_sha256) {
         return Err(Reject::SameSequenceDifferentBytes);
     }
-    parse_date(&document.date)?;
+    let day = parse_date(&document.date)?;
+    let cards = if format == Format::V2 { v2_checks(&document.date, day, document.sequence, document.cards, document.card_count, today)? } else { Vec::new() };
     let listed: BTreeMap<_, BTreeMap<_, _>> =
         document.verified_platforms.iter().map(|(s, a)| (s.clone(), a.iter().map(|(arch, ids)| (arch.clone(), ids.len())).collect())).collect();
     let verified = sets(document.verified_platforms)?;
     if listed != document.counts {
         return Err(Reject::CountMismatch);
     }
-    Ok(Catalog { sequence: document.sequence, date: document.date, verified, body_sha256 })
+    Ok(Catalog { sequence: document.sequence, date: document.date, verified, body_sha256, cards })
+}
+
+fn v2_checks(
+    date: &str,
+    day: Date,
+    sequence: u64,
+    cards: Vec<serde_json::Value>,
+    card_count: Option<usize>,
+    today: Option<Date>,
+) -> Result<Vec<serde_json::Value>, Reject> {
+    let digits: u64 = date.replace('-', "").parse().map_err(|_| Reject::InvalidDate)?;
+    if sequence / 100 != digits {
+        return Err(Reject::SequenceDateMismatch);
+    }
+    if today.is_some_and(|today| today.tomorrow().is_ok_and(|limit| day > limit)) {
+        return Err(Reject::FutureDate);
+    }
+    if cards.len() > MAX_CARDS {
+        return Err(Reject::TooManyEntries);
+    }
+    if card_count != Some(cards.len()) {
+        return Err(Reject::CountMismatch);
+    }
+    Ok(cards)
 }
 
 fn parse_date(date: &str) -> Result<Date, Reject> {
@@ -484,6 +598,77 @@ mod tests {
             "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
         );
         assert!(edition.sequence >= 1);
+    }
+
+    fn body_v2(sequence: u64, date: &str, cards: &str, card_count: usize) -> String {
+        format!(
+            r#"{{"format":2,"sequence":{sequence},"date":"{date}","verified_platforms":{{"linux":{{"x64":["alpha"]}}}},"counts":{{"linux":{{"x64":1}}}},"cards":{cards},"card_count":{card_count}}}"#
+        )
+    }
+
+    fn today() -> Option<Date> {
+        Some(jiff::civil::date(2026, 12, 4))
+    }
+
+    fn v2(file: &[u8], baseline: &Baseline) -> Result<Catalog, Reject> {
+        verify_v2(file, &key().verifying_key(), baseline, today())
+    }
+
+    #[test]
+    fn a_v2_file_carries_its_cards_and_the_v1_reader_refuses_it() {
+        let file = signed(&body_v2(2026120401, "2026-12-04", r#"[{"id":"a"},{"id":"b"}]"#, 2));
+        let catalog = v2(&file, &none()).unwrap();
+        assert_eq!((catalog.sequence, catalog.cards.len(), catalog.verified["linux"]["x64"].len()), (2026120401, 2, 1));
+        assert_eq!(verify(&file, &key().verifying_key(), &none()), Err(Reject::UnsupportedFormat), "0.22.0 does not read a v2 file");
+        assert_eq!(v2(&signed(&body(5, "")), &none()), Err(Reject::UnsupportedFormat), "a v1 file is not a v2 file");
+    }
+
+    #[test]
+    fn a_v1_file_never_brings_cards() {
+        let with_cards = body(5, r#","cards":[{"id":"a"}],"card_count":1"#);
+        assert!(verify_ok(&signed(&with_cards)).cards.is_empty());
+    }
+
+    #[test]
+    fn a_v2_sequence_must_say_the_day_and_the_day_cannot_be_after_tomorrow() {
+        for (sequence, date, why) in [
+            (2026120401, "2026-12-03", Reject::SequenceDateMismatch),
+            (5, "2026-12-04", Reject::SequenceDateMismatch),
+            (u64::MAX, "2026-12-04", Reject::SequenceDateMismatch),
+            (2026120601, "2026-12-06", Reject::FutureDate),
+        ] {
+            let file = signed(&body_v2(sequence, date, "[]", 0));
+            assert_eq!(v2(&file, &none()), Err(why), "{sequence} {date}");
+        }
+        assert!(v2(&signed(&body_v2(2026120501, "2026-12-05", "[]", 0)), &none()).is_ok(), "tomorrow is allowed");
+        assert!(verify_v2(&signed(&body_v2(2026120601, "2026-12-06", "[]", 0)), &key().verifying_key(), &none(), None).is_ok(), "no clock, no check");
+    }
+
+    #[test]
+    fn the_cards_are_counted_capped_and_signed() {
+        assert_eq!(v2(&signed(&body_v2(2026120401, "2026-12-04", "[{}]", 2)), &none()), Err(Reject::CountMismatch));
+        let missing = body_v2(2026120401, "2026-12-04", "[]", 0).replace(r#","card_count":0"#, "");
+        assert_eq!(v2(&signed(&missing), &none()), Err(Reject::CountMismatch));
+        let many = vec!["{}"; MAX_CARDS + 1].join(",");
+        assert_eq!(v2(&signed(&body_v2(2026120401, "2026-12-04", &format!("[{many}]"), MAX_CARDS + 1)), &none()), Err(Reject::TooManyEntries));
+        let mut file = signed(&body_v2(2026120401, "2026-12-04", r#"[{"id":"a"}]"#, 1));
+        let at = file.iter().position(|b| *b == b'a').unwrap();
+        let last_a = file.len() - 1 - file.iter().rev().position(|b| *b == b'a').unwrap();
+        assert!(at <= last_a);
+        file[last_a] = b'z';
+        assert_eq!(v2(&file, &none()), Err(Reject::BadSignature), "a card changed after signing");
+    }
+
+    #[test]
+    fn the_built_in_v2_list_has_no_known_bytes_so_the_same_sequence_is_taken_as_it_comes() {
+        let edition = r#"{"sequence":3,"date":"2026-11-29","file_sha256":"abc","v2":{"sequence":2026112901,"date":"2026-11-29"}}"#;
+        let built_in = Catalog::bundled_v2(r#"{"linux":{"x64":["alpha"]}}"#, edition).unwrap();
+        assert_eq!((built_in.sequence, built_in.baseline().body_sha256), (2026112901, None));
+        let same = signed(&body_v2(2026112901, "2026-11-29", "[]", 0));
+        assert!(v2(&same, &built_in.baseline()).is_ok());
+        let older = signed(&body_v2(2026112801, "2026-11-28", "[]", 0));
+        assert_eq!(v2(&older, &built_in.baseline()), Err(Reject::Older));
+        assert!(Catalog::bundled_v2(r#"{}"#, r#"{"sequence":3,"date":"2026-11-29","file_sha256":"abc"}"#).is_err(), "no v2 block, no v2 list");
     }
 
     #[test]

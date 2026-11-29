@@ -1,8 +1,8 @@
 # Release 0.22.0: prove dal vivo
 
-29 novembre 2026. Sh*ftAnything 0.22.0, prima release con Mac, Linux e Windows. Pacchetti costruiti da `02a2651a` (PR #79), pubblicati con il tag `v0.22.0` sul merge `a50057fe`, stesso albero. Piano e critica: [specs/release-022](../../../specs/release-022/). Note pubblicate: [release-notes.md](release-notes.md).
+29 novembre 2026. Sh*ftAnything 0.22.0, prima release con Mac, Linux e Windows. Pacchetti costruiti da `02a2651a` (PR #79), pubblicati con il tag `v0.22.0` sul merge `a50057fe`, stesso albero. Piano e critica: [specs/release-022](../../../specs/release-022/). Note pubblicate: [release-notes.md](release-notes.md). Versioni, firme e origine dei file non sempre si vedono nelle catture: sono nell'uscita dei comandi letta nello stesso momento, in [comandi.md](comandi.md).
 
-Prima della pubblicazione le copie 0.21.0 «di prova» puntavano a un server nella rete privata (Tailscale sull'AX42) con gli stessi file firmati e un `latest.json` con indirizzi di prova e firme identiche. Dopo la pubblicazione la partenza è la 0.21.0 pubblicata e il server è GitHub.
+Prima della pubblicazione le copie 0.21.0 «di prova» puntavano a un server di prova nella nostra rete privata con gli stessi file firmati e un `latest.json` con indirizzi di prova e firme identiche. Dopo la pubblicazione la partenza è la 0.21.0 pubblicata e il server è GitHub.
 
 ## Prima della pubblicazione
 

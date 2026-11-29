@@ -490,22 +490,44 @@ fn agent_entry_line(entry: &AgentEntry) -> Option<String> {
 
 /// How an AI agent can control the app. Not checked and nothing found read differently; the label
 /// and link come from the best entry (official MCP, community MCP from 5 stars, CLI, API) and every entry with a label is in the hover text.
+/// A label with stars and a licence is long: it wraps inside a width of its own, so it never pushes the
+/// action button or the platform icons out of the row (`short_mcp` is the card; the table has a column).
 fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
+    let width = if short_mcp { (ui.available_width() - 75.0).max(110.0) } else { TABLE_AGENT_WIDTH };
     match app.agent_control() {
         AgentControl::Unchecked => {
             ui.label(tl!("Control unverified"));
         }
         AgentControl::NoneFound(found) => {
-            ui.hyperlink_to(tl!("No API, CLI or MCP found"), &found.source).on_hover_text(&found.verified_at);
+            wrapped(ui, width, |ui| {
+                ui.hyperlink_to(tl!("No API, CLI or MCP found"), &found.source).on_hover_text(&found.verified_at);
+            });
         }
         AgentControl::Found(entries) => {
             if let Some((best, label)) = best_label(entries) {
                 let hover = entries.iter().filter_map(agent_entry_line).collect::<Vec<_>>().join("\n");
-                ui.hyperlink_to(agent_label_text(label, short_mcp), best.source()).on_hover_text(hover);
+                wrapped(ui, width, |ui| {
+                    ui.hyperlink_to(agent_label_text(label, short_mcp), best.source()).on_hover_text(hover);
+                });
+            } else {
+                // No label (only a community MCP under 5 stars): an empty cell, so a table row keeps its columns.
+                ui.allocate_space(egui::Vec2::ZERO);
             }
         }
     }
 }
+
+/// `add_contents` in a column of at most `width` points whose text wraps, even inside a row that does not.
+fn wrapped(ui: &mut egui::Ui, width: f32, add_contents: impl FnOnce(&mut egui::Ui)) {
+    ui.vertical(|ui| {
+        ui.set_max_width(width);
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+        add_contents(ui);
+    });
+}
+
+/// The width of the agent control cell in the table, in points.
+const TABLE_AGENT_WIDTH: f32 = 110.0;
 
 #[cfg(test)]
 mod tests {
@@ -524,6 +546,33 @@ mod tests {
         let text = agent_label_text(Label::CommunityMcp { stars: 120, license: None }, false);
         assert!(text.ends_with(tl!("License not stated")), "{text}");
         assert_ne!(tl!("Community MCP"), tl!("MCP available"));
+    }
+
+    /// An app with nothing to show still takes its cell: in a table the cells after it must not move left.
+    #[test]
+    fn an_app_with_no_label_keeps_the_columns_of_its_row() {
+        let apps = curated::apps();
+        let without = apps.iter().find(|app| matches!(app.agent_control(), AgentControl::Found(entries) if best_label(entries).is_none()));
+        let with = apps.iter().find(|app| matches!(app.agent_control(), AgentControl::Found(entries) if best_label(entries).is_some()));
+        let (without, with) =
+            (without.expect("the catalog has an app whose only MCP is under 5 stars"), with.expect("the catalog has labelled apps"));
+        let mut harness = egui_kittest::Harness::builder().with_size(egui::vec2(600.0, 300.0)).build_ui_state(
+            |ui, marks: &mut Vec<f32>| {
+                marks.clear();
+                egui::Grid::new("table").show(ui, |ui| {
+                    for app in [with, without] {
+                        agent_control(ui, app, false);
+                        marks.push(ui.label("next column").rect.left());
+                        ui.end_row();
+                    }
+                });
+            },
+            Vec::new(),
+        );
+        harness.run_steps(4); // The grid learns its column widths from the frame before.
+        let marks = harness.state();
+        assert_eq!(marks.len(), 2);
+        assert!((marks[1] - marks[0]).abs() < 0.5, "the cell after a label-less app moved: {marks:?}");
     }
 
     #[test]

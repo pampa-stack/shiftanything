@@ -58,8 +58,11 @@ async def main():
                 label, mcps = app["agent_label"], [entry for entry in app["agent"] if entry["kind"] == "mcp"]
                 if label and label["kind"] == "community_mcp":
                     community_labels += 1
-                    assert label["stars"] >= 5 and label["license"] and label["license"] in label["text"]["it"] and label["license"] in label["text"]["en"], app["id"]
-                    assert any(not entry["official"] and entry["stars"] == label["stars"] and entry["license"] == label["license"] for entry in mcps), app["id"]
+                    assert label["stars"] >= 5, app["id"]
+                    # The licence is always on the label; GitHub's NOASSERTION or no licence reads "not stated".
+                    assert label["text"]["it"].endswith(label["license"] or "licenza non indicata"), app["id"]
+                    assert label["text"]["en"].endswith(label["license"] or "License not stated"), app["id"]
+                    assert any(not entry["official"] and entry["stars"] == label["stars"] and label["license"] in (entry.get("license"), None) for entry in mcps), app["id"]
                 if label and label["kind"] == "mcp":
                     official += 1
                     assert any(entry["official"] for entry in mcps), app["id"]

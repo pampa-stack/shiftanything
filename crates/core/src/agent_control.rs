@@ -182,7 +182,11 @@ pub fn best_label(entries: &[AgentEntry]) -> Option<(&AgentEntry, Label<'_>)> {
     let stars = |label: &Label<'_>| if let Label::CommunityMcp { stars, .. } = label { *stars } else { 0 };
     shown()
         .find(|(_, label)| *label == Label::Mcp)
-        .or_else(|| shown().filter(|(_, label)| matches!(label, Label::CommunityMcp { .. })).reduce(|best, next| if stars(&next.1) > stars(&best.1) { next } else { best }))
+        .or_else(|| {
+            shown()
+                .filter(|(_, label)| matches!(label, Label::CommunityMcp { .. }))
+                .reduce(|best, next| if stars(&next.1) > stars(&best.1) { next } else { best })
+        })
         .or_else(|| shown().find(|(_, label)| *label == Label::Cli))
         .or_else(|| shown().find(|(_, label)| *label == Label::Api))
 }

@@ -27,6 +27,7 @@ pub struct MacReceipt {
 pub const APPS: &[(&str, &str)] = &[
     ("anicraft", "storytold/anicraft"),
     ("cadcraft", "storytold/cadcraft"),
+    ("deckcraft", "storytold/deckcraft"),
     ("effectcraft", "storytold/effectcraft"),
     ("figcraft", "storytold/figcraft"),
     ("texturecraft", "storytold/texturecraft"),
@@ -62,6 +63,20 @@ pub const RECEIPTS: &[MacReceipt] = &[
         name: "cadcraft-0.20.1-macos-universal.dmg",
         size: 84_807_713,
         sha256: "c9ef1cf02234e6a5e854287a64fe314ad6d53227915c3c6664fa4161e2a1fe70",
+    },
+    MacReceipt {
+        repo: "storytold/deckcraft",
+        tag: "v0.20.0",
+        name: "deckcraft-0.20.0-macos-universal.dmg",
+        size: 124_264_814,
+        sha256: "e820ee8f0d4cf938de1e759607a45e6361111c938eca1491c796d5825d6ead86",
+    },
+    MacReceipt {
+        repo: "storytold/deckcraft",
+        tag: "v0.19.1",
+        name: "deckcraft-0.19.1-macos-universal.dmg",
+        size: 114_480_941,
+        sha256: "a5233f28b031b74edc4a07df2a0068d43b82ccadfdac865f145765d28b2ce746",
     },
     MacReceipt {
         repo: "storytold/effectcraft",

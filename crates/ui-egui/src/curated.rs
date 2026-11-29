@@ -1,6 +1,6 @@
 //! Curated discovery delegates every managed action to the existing native UI flow.
 use crate::LauncherUi;
-use artcraft_launcher_core::agent_control::{AgentControl, AgentEntry, best_entry};
+use artcraft_launcher_core::agent_control::{AgentControl, AgentEntry, Label, best_label};
 use artcraft_launcher_core::curated;
 
 #[derive(Default)]
@@ -151,7 +151,7 @@ impl LauncherUi {
                                 }
                             });
                             ui.label(&app.author);
-                            agent_control(ui, app, false);
+                            agent_control(ui, app, false, TABLE_AGENT_WIDTH);
                             ui.hyperlink_to(&app.license, &app.license_url);
                             ui.horizontal(|ui| {
                                 if let Some(stars) = &app.stars {
@@ -270,6 +270,16 @@ impl LauncherUi {
         if response.clicked() {
             self.curated.detail = Some(app.id.clone());
         }
+        // This layout places the first item at the right edge.
+        let platforms: Vec<_> = [
+            ("linux", "Linux", egui::include_image!("../../../assets/shiftanything/linux.png")),
+            ("windows", "Windows", egui::include_image!("../../../assets/shiftanything/windows.png")),
+            ("macos", "macOS", egui::include_image!("../../../assets/shiftanything/macos.svg")),
+        ]
+        .into_iter()
+        .filter_map(|(platform, label, image)| app.platform_source(platform).map(|source| (label, image, source)))
+        .collect();
+        let mut label_below = false;
         ui.horizontal(|ui| {
             ui.label(match app.delivery.as_str() {
                 "self-hosted" => tl!("Self-hosted"),
@@ -277,21 +287,29 @@ impl LauncherUi {
                 _ => tl!("Desktop app"),
             });
             ui.hyperlink_to(&app.license, &app.license_url);
-            agent_control(ui, app, true);
+            // The label gets what the platform icons leave; on a narrow card next to a long licence that is too
+            // little, and the label goes on the line below instead of under the icons.
+            let icons = platforms.len() as f32 * (PLATFORM_ICON + ui.spacing().item_spacing.x);
+            let room = ui.available_width() - icons - ui.spacing().item_spacing.x;
+            // A short label stays on the row when it fits whole; a long one needs at least a table column's width.
+            let needed = agent_words(app, true).map_or(0.0, |words| {
+                egui::WidgetText::from(words).into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, egui::TextStyle::Body).size().x
+            });
+            if room >= needed.min(TABLE_AGENT_WIDTH) {
+                agent_control(ui, app, true, room);
+            } else {
+                label_below = true;
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                for (platform, label, image) in [
-                    // This layout places the first item at the right edge.
-                    ("linux", "Linux", egui::include_image!("../../../assets/shiftanything/linux.png")),
-                    ("windows", "Windows", egui::include_image!("../../../assets/shiftanything/windows.png")),
-                    ("macos", "macOS", egui::include_image!("../../../assets/shiftanything/macos.svg")),
-                ] {
-                    if let Some(source) = app.platform_source(platform) {
-                        ui.add(egui::Image::new(image).fit_to_exact_size(egui::vec2(15.0, 15.0)).alt_text(label))
-                            .on_hover_text(format!("{label}\n{source}"));
-                    }
+                for (label, image, source) in &platforms {
+                    ui.add(egui::Image::new(image.clone()).fit_to_exact_size(egui::vec2(PLATFORM_ICON, PLATFORM_ICON)).alt_text(*label))
+                        .on_hover_text(format!("{label}\n{source}"));
                 }
             });
         });
+        if label_below {
+            ui.horizontal(|ui| agent_control(ui, app, true, ui.available_width()));
+        }
         if !app.alternatives.is_empty() {
             ui.label(format!("{} · {}", tl!("Alternative to"), app.alternatives.join(", ")));
         }
@@ -463,45 +481,134 @@ const CATEGORIES: &[(&str, &str)] = &[
     ("didattica", "Education and science"),
 ];
 
-fn agent_kind_label(kind: &str, short_mcp: bool) -> &'static str {
-    match kind {
-        "mcp" if short_mcp => "MCP",
-        "mcp" => tl!("MCP available"),
-        "cli" => tl!("CLI control"),
-        "api" => tl!("API control"),
-        _ => tl!("Control unverified"),
+/// The words on a card for one label. A community MCP names its stars and its licence, so a company
+/// sees GPL or AGPL before it installs anything.
+fn agent_label_text(label: Label<'_>, short_mcp: bool) -> String {
+    match label {
+        Label::Mcp if short_mcp => "MCP".to_owned(),
+        Label::Mcp => tl!("MCP available").to_owned(),
+        Label::CommunityMcp { stars, license } => {
+            format!("{} · ★ {stars} · {}", tl!("Community MCP"), license.unwrap_or(tl!("License not stated")))
+        }
+        Label::Cli => tl!("CLI control").to_owned(),
+        Label::Api => tl!("API control").to_owned(),
     }
 }
 
-/// One line per entry for the hover text: what it is, when it was checked, and the repository of a community MCP.
-fn agent_entry_line(entry: &AgentEntry) -> String {
-    let mut line = format!("{} · {}", agent_kind_label(entry.kind(), false), entry.verified_at());
-    if entry.is_community() {
-        line.push_str(" · ");
-        line.push_str(tl!("Community server"));
-    }
+/// One line per entry that has a label, for the hover text: what it is, when it was checked, and the
+/// repository of a community MCP. A community MCP below the star threshold is in the catalog but not here.
+fn agent_entry_line(entry: &AgentEntry) -> Option<String> {
+    let mut line = format!("{} · {}", agent_label_text(entry.label()?, false), entry.verified_at());
     if let Some(repo) = entry.repo() {
         line.push_str(" · ");
         line.push_str(repo);
     }
-    line
+    Some(line)
 }
 
 /// How an AI agent can control the app. Not checked and nothing found read differently; the label
-/// and link come from the best entry (MCP, then CLI, then API) and every entry is in the hover text.
-fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
+/// and link come from the best entry (official MCP, community MCP from 5 stars, CLI, API) and every entry with a label is in the hover text.
+/// A label with stars and a licence is long: it wraps inside a width of its own, so it does not widen the
+/// table column or push the platform icons off a card (`short_mcp` is the card, `width` the room it has).
+fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool, width: f32) {
+    let Some(words) = agent_words(app, short_mcp) else {
+        // No label (only a community MCP under 5 stars): an empty cell, so a table row keeps its columns.
+        ui.allocate_space(egui::Vec2::ZERO);
+        return;
+    };
     match app.agent_control() {
         AgentControl::Unchecked => {
-            ui.label(tl!("Control unverified"));
+            ui.label(words);
         }
         AgentControl::NoneFound(found) => {
-            ui.hyperlink_to(tl!("No API, CLI or MCP found"), &found.source).on_hover_text(&found.verified_at);
+            wrapped_link(ui, width, words, &found.source).on_hover_text(&found.verified_at);
         }
         AgentControl::Found(entries) => {
-            if let Some(best) = best_entry(entries) {
-                let hover = entries.iter().map(agent_entry_line).collect::<Vec<_>>().join("\n");
-                ui.hyperlink_to(agent_kind_label(best.kind(), short_mcp), best.source()).on_hover_text(hover);
+            if let Some((best, _)) = best_label(entries) {
+                let hover = entries.iter().filter_map(agent_entry_line).collect::<Vec<_>>().join("\n");
+                wrapped_link(ui, width, words, best.source()).on_hover_text(hover);
             }
         }
+    }
+}
+
+/// The words of an app's agent control label, or none when it has no label.
+fn agent_words(app: &curated::App, short_mcp: bool) -> Option<String> {
+    match app.agent_control() {
+        AgentControl::Unchecked => Some(tl!("Control unverified").to_owned()),
+        AgentControl::NoneFound(_) => Some(tl!("No API, CLI or MCP found").to_owned()),
+        AgentControl::Found(entries) => best_label(entries).map(|(_, label)| agent_label_text(label, short_mcp)),
+    }
+}
+
+/// A link at most `width` points wide whose text wraps, even inside a row that does not. It is laid out once to
+/// learn its size and then placed as one widget of that size, so the row centres it like the text beside it.
+fn wrapped_link(ui: &mut egui::Ui, width: f32, text: impl Into<egui::WidgetText>, url: impl ToString) -> egui::Response {
+    let text = text.into();
+    let size = text.clone().into_galley(ui, Some(egui::TextWrapMode::Wrap), width, egui::TextStyle::Body).size();
+    // One point more than the text, so rounding does not wrap it a line earlier than measured. A left-aligned
+    // layout, not `add_sized`: that one justifies the lines of a wrapped label and spreads its letters.
+    ui.allocate_ui_with_layout(size + egui::vec2(1.0, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| {
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+        ui.add(egui::Hyperlink::from_label_and_url(text, url))
+    })
+    .inner
+}
+
+/// The width of the agent control cell in the table, in points, and the least a card gives it beside the platform icons.
+const TABLE_AGENT_WIDTH: f32 = 110.0;
+/// The side of a platform icon on a card, in points.
+const PLATFORM_ICON: f32 = 15.0;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A card shows the licence of every community MCP it labels, and says so when it has none. The test compares
+    /// with the same translated strings, so it holds in every language.
+    #[test]
+    fn a_community_mcp_label_shows_stars_and_licence() {
+        for license in ["GPL-2.0", "GPL-3.0", "AGPL-3.0", "MIT"] {
+            for short in [false, true] {
+                let text = agent_label_text(Label::CommunityMcp { stars: 120, license: Some(license) }, short);
+                assert_eq!(text, format!("{} · ★ 120 · {license}", tl!("Community MCP")));
+            }
+        }
+        let text = agent_label_text(Label::CommunityMcp { stars: 120, license: None }, false);
+        assert!(text.ends_with(tl!("License not stated")), "{text}");
+        assert_ne!(tl!("Community MCP"), tl!("MCP available"));
+    }
+
+    /// An app with nothing to show still takes its cell: in a table the cells after it must not move left.
+    #[test]
+    fn an_app_with_no_label_keeps_the_columns_of_its_row() {
+        let apps = curated::apps();
+        let without = apps.iter().find(|app| matches!(app.agent_control(), AgentControl::Found(entries) if best_label(entries).is_none()));
+        let with = apps.iter().find(|app| matches!(app.agent_control(), AgentControl::Found(entries) if best_label(entries).is_some()));
+        let (without, with) =
+            (without.expect("the catalog has an app whose only MCP is under 5 stars"), with.expect("the catalog has labelled apps"));
+        let mut harness = egui_kittest::Harness::builder().with_size(egui::vec2(600.0, 300.0)).build_ui_state(
+            |ui, marks: &mut Vec<f32>| {
+                marks.clear();
+                egui::Grid::new("table").show(ui, |ui| {
+                    for app in [with, without] {
+                        agent_control(ui, app, false, TABLE_AGENT_WIDTH);
+                        marks.push(ui.label("next column").rect.left());
+                        ui.end_row();
+                    }
+                });
+            },
+            Vec::new(),
+        );
+        harness.run_steps(4); // The grid learns its column widths from the frame before.
+        let marks = harness.state();
+        assert_eq!(marks.len(), 2);
+        assert!((marks[1] - marks[0]).abs() < 0.5, "the cell after a label-less app moved: {marks:?}");
+    }
+
+    #[test]
+    fn an_official_mcp_keeps_its_plain_label() {
+        assert_eq!(agent_label_text(Label::Mcp, false), tl!("MCP available"));
+        assert_eq!(agent_label_text(Label::Mcp, true), "MCP");
     }
 }

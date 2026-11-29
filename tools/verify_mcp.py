@@ -49,6 +49,32 @@ async def main():
                     entries = app["agent"]
                     assert all(entry["source"].startswith("https://") and entry["verified_at"] for entry in entries), app["id"]
                     assert (not entries) if control in ("unchecked", "unknown") else any(entry["kind"] == control for entry in entries), (control, app["id"])
+            # The label rule: official MCP, community MCP from 5 stars with its licence, below 5 stars no label.
+            everything = [app for page_start in range(0, expected_total, 30) for app in (await session.call_tool("search_apps", {"limit": 30, "offset": page_start})).structuredContent["apps"]]
+            assert len(everything) == expected_total
+            assert not [app["id"] for app in everything if not app["agent"]], "an app without a control check"
+            community_labels = hidden = official = 0
+            for app in everything:
+                label, mcps = app["agent_label"], [entry for entry in app["agent"] if entry["kind"] == "mcp"]
+                if label and label["kind"] == "community_mcp":
+                    community_labels += 1
+                    assert label["stars"] >= 5, app["id"]
+                    # The licence is always on the label; GitHub's NOASSERTION or no licence reads "not stated".
+                    assert label["text"]["it"].endswith(label["license"] or "licenza non indicata"), app["id"]
+                    assert label["text"]["en"].endswith(label["license"] or "License not stated"), app["id"]
+                    assert any(not entry["official"] and entry["stars"] == label["stars"] and (entry.get("license") == label["license"] if label["license"] else (entry.get("license") or "").upper() in ("", "NOASSERTION")) for entry in mcps), app["id"]
+                if label and label["kind"] == "mcp":
+                    official += 1
+                    assert any(entry["official"] for entry in mcps), app["id"]
+                for entry in mcps:
+                    if not entry["official"] and (entry.get("stars") or 0) < 5:
+                        hidden += 1
+                        assert not label or label["source"] != entry["source"], ("a community MCP under 5 stars gave a label", app["id"])
+            assert community_labels and hidden and official, (community_labels, hidden, official)
+            labelled_mcp = sum(1 for app in everything if app["agent_label"] and app["agent_label"]["kind"] in ("mcp", "community_mcp"))
+            assert counts["mcp"] == labelled_mcp, (counts["mcp"], labelled_mcp)
+            record = (await session.call_tool("get_app", {"app_id": "photocraft"})).structuredContent["app"]
+            assert record["agent_label"]["kind"] == "mcp"
             tenacity = (await session.call_tool("get_app", {"app_id": "tenacity"})).structuredContent["app"]
             assert tenacity["platform_support"]["windows"] and tenacity["distribution"][0]["download_size"] > 0
             profiles = (await session.call_tool("comparison_profiles", {"query": "PHÓTOSHÓP®"})).structuredContent

@@ -43,7 +43,10 @@ pub const APPS: &[(&str, &str)] = &[
 /// fails when an app that takes a never-reviewed release is in neither list, or when an entry here
 /// is not such an app any more.
 pub const EXEMPT: &[(&str, &str)] = &[
-    ("solidcraft", "Its cycle on this branch is still to run (#123); it leaves this list in the change that brings its log."),
+    (
+        "solidcraft",
+        "Not cycled: when 0.51.2 first opened on the Mac the cycles ran on, a system window (CoreServicesUIAgent) came on screen; the cycle stopped there without touching it (macos/solidcraft/stopped.log), and the Mac is a person's own.",
+    ),
     (
         "filmcraft",
         "Not cycled: its Info.plist asks for the microphone (NSMicrophoneUsageDescription, audio-input entitlement) in 0.20.1 and 0.21.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",

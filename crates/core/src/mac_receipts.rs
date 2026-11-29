@@ -31,9 +31,39 @@ pub const APPS: &[(&str, &str)] = &[
     ("effectcraft", "storytold/effectcraft"),
     ("figcraft", "storytold/figcraft"),
     ("pdfcraft", "storytold/pdfcraft"),
+    ("photocraft", "storytold/photocraft"),
     ("texturecraft", "storytold/texturecraft"),
     ("vectorcraft", "storytold/vectorcraft"),
     ("wordcraft", "storytold/wordcraft"),
+];
+
+/// Apps that on macOS would be accepted without a receipt by the generic
+/// `<app>-<version>-macos-universal.dmg` rule and stay out of [`APPS`]: id and the reason. A test
+/// fails when an app that takes a never-reviewed release is in neither list, or when an entry here
+/// is not such an app any more.
+pub const EXEMPT: &[(&str, &str)] = &[
+    ("designcraft", "Its cycle on this branch is still to run (#123); it leaves this list in the change that brings its log."),
+    ("solidcraft", "Its cycle on this branch is still to run (#123); it leaves this list in the change that brings its log."),
+    (
+        "filmcraft",
+        "Not cycled: its Info.plist asks for the microphone (NSMicrophoneUsageDescription, audio-input entitlement) in 0.20.1 and 0.21.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",
+    ),
+    (
+        "handy",
+        "A third-party app verified on macOS whose disk image the generic rule also reads; its macOS cycle is not part of #123, which covers the Craft apps and SolidCraft (docs/verification/ricevute-altre-app-123/perimetro.md lists it with the other 36).",
+    ),
+    (
+        "lightcraft",
+        "Not cycled: its Info.plist asks to control other apps (NSAppleEventsUsageDescription, apple-events entitlement) in 0.21.1 and 0.22.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",
+    ),
+    (
+        "materialcraft",
+        "The example app without receipts that the engine and window tests use for releases nobody has cycled, as on Linux (linux_receipts::EXEMPT); it is not on the verified macOS list and has no cycle.",
+    ),
+    (
+        "soundcraft",
+        "Not cycled: its Info.plist asks for the microphone (NSMicrophoneUsageDescription, audio-input entitlement) in 0.20.1 and 0.21.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",
+    ),
 ];
 
 /// The reviewed disk images, newest release first for each app. Each pair is the two releases of
@@ -122,6 +152,20 @@ pub const RECEIPTS: &[MacReceipt] = &[
         name: "pdfcraft-0.21.1-macos-universal.dmg",
         size: 135_468_910,
         sha256: "1adc9bf3d319e707e9247004db05a32a059634e3710fe79bc14f92f689ca4d4a",
+    },
+    MacReceipt {
+        repo: "storytold/photocraft",
+        tag: "v0.23.1",
+        name: "photocraft-0.23.1-macos-universal.dmg",
+        size: 274_188_048,
+        sha256: "606a52917188c65dc71709781180a0e3244e0f3b7f40b2f5b80170e87364420d",
+    },
+    MacReceipt {
+        repo: "storytold/photocraft",
+        tag: "v0.23.0",
+        name: "photocraft-0.23.0-macos-universal.dmg",
+        size: 274_134_041,
+        sha256: "8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d",
     },
     MacReceipt {
         repo: "storytold/texturecraft",
@@ -301,6 +345,31 @@ mod tests {
             let tags: std::collections::HashSet<&str> = RECEIPTS.iter().filter(|receipt| receipt.repo == repo).map(|receipt| receipt.tag).collect();
             assert!(tags.len() >= 2 && digests.len() == tags.len(), "{id}: a cycle goes from one release to another");
             assert_ne!(*id, "gridcraft", "GridCraft's receipts are with the other reviewed assets (#104)");
+        }
+    }
+
+    /// The guard of the rule: an app that on macOS takes, through the generic image name, a
+    /// release it was never cycled on must be in `EXEMPT` with its reason; otherwise it needs
+    /// receipts. GridCraft has its receipts with the other reviewed assets (#104).
+    #[test]
+    fn no_app_verified_on_macos_takes_a_never_cycled_disk_image_without_a_reason() {
+        let list: serde_json::Value =
+            serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).expect("verified list");
+        let verified = |id: &str| list["macos"]["arm64"].as_array().is_some_and(|ids| ids.iter().any(|listed| listed == id));
+        let mut taking = Vec::new();
+        for app in crate::hosted_catalog::apps() {
+            if !(verified(app.id) || app.repo.starts_with("storytold/")) {
+                continue;
+            }
+            if picked(app, &unreviewed(app, "9.8.7")).is_some() {
+                taking.push(app.id);
+            }
+        }
+        let unlisted: Vec<&str> = taking.iter().copied().filter(|id| !EXEMPT.iter().any(|(exempt, _)| exempt == id)).collect();
+        assert!(unlisted.is_empty(), "{unlisted:?} take a disk image nobody cycled on macOS: add their receipts or the reason in EXEMPT");
+        for (id, reason) in EXEMPT {
+            assert!(taking.contains(id), "{id} is in EXEMPT but no longer takes a never-cycled disk image");
+            assert!(repo_of(id).is_none() && reason.len() > 20, "{id} needs its reason written and no receipts");
         }
     }
 

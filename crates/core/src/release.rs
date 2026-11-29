@@ -2384,14 +2384,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("storytold/lightcraft", "v0.22.0") => {
             &[("lightcraft-0.22.0-windows-x64.msi", 108_363_776, "4b5aac051e096b1fd61951ab193b9223f3699cccc9f4d024bb8af8ee691effff")]
         }
-        ("storytold/photocraft", "v0.23.0") => &[
-            ("photocraft-0.23.0-macos-universal.dmg", 274_134_041, "8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d"),
-            ("photocraft-0.23.0-windows-x64.msi", 118_390_784, "eac24e0e5a675c3cb50d25752138d63c405f0fb9482163968f0553d04653c789"),
-        ],
-        ("storytold/photocraft", "v0.23.1") => &[
-            ("photocraft-0.23.1-macos-universal.dmg", 274_188_048, "606a52917188c65dc71709781180a0e3244e0f3b7f40b2f5b80170e87364420d"),
-            ("photocraft-0.23.1-windows-x64.msi", 118_427_648, "de757802d8a12a41718ba24248c281d83f3bbecd64c5230f46f10c7f62070671"),
-        ],
+        ("storytold/photocraft", "v0.23.0") => {
+            &[("photocraft-0.23.0-windows-x64.msi", 118_390_784, "eac24e0e5a675c3cb50d25752138d63c405f0fb9482163968f0553d04653c789")]
+        }
+        ("storytold/photocraft", "v0.23.1") => {
+            &[("photocraft-0.23.1-windows-x64.msi", 118_427_648, "de757802d8a12a41718ba24248c281d83f3bbecd64c5230f46f10c7f62070671")]
+        }
         ("storytold/soundcraft", "v0.20.0") => {
             &[("soundcraft-0.20.0-windows-x64.msi", 14_782_464, "c55c80cc1c9ff959a49ddc69d46a025c76355340ef6e46c65c497a74a4ae0d28")]
         }

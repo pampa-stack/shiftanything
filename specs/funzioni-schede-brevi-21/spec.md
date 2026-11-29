@@ -18,8 +18,11 @@ la fonte deve essere la pagina che parla di quella funzione, non quella del prod
    sono le coppie guadagnate. Gli altri 379 prodotti senza profilo restano fuori da questo lavoro e
    restano elencati da `funzioni_catalogo.py senza-profilo`.
 3. I tre file letti dal programma si rigenerano con `python3 tools/funzioni_catalogo.py genera`, mai a mano.
-4. Nessuna evidenza inventata: per le funzioni nuove ogni alternativa resta «non verificato» (nessuna
-   scheda ha ancora letto la sua documentazione per quella funzione). Le fasi del Kit che usano un profilo
+4. Nessuna evidenza inventata: per le funzioni nuove ogni alternativa resta «non verificato», tranne le
+   alternative a **Cursor, ChatGPT e LM Studio** (aggiunta in corso d'opera, scoperto che il comando di SH*FTER
+   scarta le app senza copertura: senza evidenze i nuovi abbinamenti non si vedono e la prova dal vivo sarebbe
+   vuota). Per queste 3 schede ogni evidenza `supported` o `partial` ha la pagina ufficiale dell'app e la frase
+   letta (`evidenze.json`); dove la prova manca, nessuna riga. Le fasi del Kit che usano un profilo
    diventato multi-funzione dicono quali funzioni sono della fase (`steps[].phase`): le stesse di oggi, così
    il Kit non cambia (nessuna alternativa «confermata» nasce senza fonte).
 
@@ -41,5 +44,5 @@ la fonte deve essere la pagina che parla di quella funzione, non quella del prod
 
 ## Fuori scopo
 
-`agent` e `release` delle schede (la PR #76 li tocca); evidenze delle alternative per le funzioni nuove;
+`agent` e `release` delle schede (la PR #76 li tocca); evidenze delle alternative per le funzioni nuove, tranne le 3 schede sopra (le altre 73 coppie nuove e le funzioni nuove dei 76 profili arricchiti: ticket a parte);
 i 379 prodotti senza profilo non nominati da 5 app o più.

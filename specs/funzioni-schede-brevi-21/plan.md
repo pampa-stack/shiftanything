@@ -23,7 +23,8 @@
 4. Test: Rust (`funzioni.rs`: ≥3 funzioni, `checked`, fonti uniche), Python (`test_funzioni_catalogo.py` e
    `test_verifica_fonti.py` con pagine finte).
 5. Prima/dopo con `confronta 6b726dad`; catture IT/EN su 3 prodotti nuovi; PR con tabella e fonti per scheda.
-6. Revisione di Claude, sessione nuova, sola lettura, almeno 15 fonti a campione.
+6. (aggiunto) Evidenze delle alternative a Cursor, ChatGPT e LM Studio: 3 lettori, ogni riga verificata con lo script, `tools/applica_evidenze_21.py` le porta nelle schede con `assorbi`.
+7. Revisione di Claude, sessione nuova, sola lettura, almeno 15 fonti a campione.
 
 ## Rischi e ritorno indietro
 

@@ -1,0 +1,45 @@
+repo	stelle	licenza_github	release_con_msi_x64	esito	motivo
+komi-store/komi-store	22863	Apache-2.0	v1.9.4 / v1.9.3	scartata	sonda: l'MSI installa per l'utente sotto AppData; è anche uno store di app, doppione del launcher
+tonyantony300/dashbeam	10418	AGPL-3.0	v0.7.2 / v0.7.1	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+HuLaSpark/HuLa	7885	Apache-2.0	v3.0.9 / v3.0.8	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+luckjiawei/frpc-desktop	6999	MIT	v2.0.3 / v2.0.2	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+koharu-rs/koharu	6882	Apache-2.0	0.102.2 / 0.102.1	riserva	sondata (si installa e si toglie): non servita, app di intelligenza artificiale di nicchia (traduttore di manga con modelli ML) e pacchetto da 240 MB
+zidoro/pomatez	4932	MIT	v1.11.0 / v1.10.0	scartata	ultimo push il 19 maggio 2026: oltre 6 mesi
+oliverschwendener/ueli	4621	MIT	v9.29.1 / v9.29.0	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+shiyutim/tickets	3651	MIT	v0.6.1 / v0.6.0	scartata	acquisto automatico di biglietti: area grigia
+oinkvm/oink	3425	GPL-3.0	v0.3.7 / v0.3.6	scartata	sonda: installa un servizio e agenti di sistema (condivide tastiera e mouse): strumento di sistema
+vnt-dev/vnt	3282	Apache-2.0	v2.0.11 / v2.0.8	scartata	VPN e tunnel per amministratori: strumento di rete di nicchia
+xevrion/hatchzip	3249	Apache-2.0	v0.1.12 / v0.1.11	scartata	sonda: l'MSI installa per l'utente sotto AppData, non per tutto il computer
+codedogQBY/ReadAny	3029	NOASSERTION	v1.3.7 / v1.3.6	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+SpacingBat3/WebCord	2462	MIT	v4.14.0 / v4.13.2	scartata	client non ufficiale di un servizio di messaggistica
+msasikanth/twine	2456	GPL-3.0	v3.9.0 / v3.8.0	scartata	l'ultima release (v3.10.0) non ha MSI e l'MSI della v3.8.0 si chiama Twine-1.0.0.msi: versione registrata diversa dal tag
+adileo/squirreldisk	2374	AGPL-3.0	v2.6.1 / v2.5.1	scartata	sonda: l'MSI installa per l'utente sotto AppData
+SimonSchubert/LinuxCommandLibrary	2146	Apache-2.0	v4.9.2 / v4.9.1	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+dune3d/dune3d	2144	GPL-3.0	v1.4.0 / v1.3.0	scartata	CAD che chiede OpenGL: la VM non ha scheda video
+Sathvik-Rao/ClipCascade	1994	GPL-3.0	v3.5.1 / v3.5.0	scartata	v3.5.1 e v3.5.0 hanno lo stesso file (stesso SHA-256): il launcher non distingue due versioni
+yjid/kensaku	1960	MIT	v1.0.20 / v1.0.19	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+meshtastic/Meshtastic-Android	1956	GPL-3.0	v2.8.5 / v2.8.4	scartata	richiede una radio Meshtastic: strumento di nicchia legato a un dispositivo
+OlaProeis/Ferrite	1927	MIT	v0.3.1 / v0.3.0	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+hanshuaikang/nezha	1902	GPL-3.0	v0.5.0 / v0.4.7	scartata	strumento per agenti di programmazione
+ProxyShard/ShardBrowser	1848	MIT	v2.1.6 / v2.1.5	scartata	browser anti-rilevamento: area grigia
+vanloctech/youwee	1673	MIT	v0.21.0 / v0.20.4	scartata	scaricatore da servizi di streaming: area grigia
+arpanghosh8453/open-dronelog	1608	AGPL-3.0	3.4.0 / 3.3.3	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+kohii/smoothcsv3	1375	None	v3.27.0 / v3.26.3	scartata	nessun file di licenza nella repo (GitHub: nessuna)
+SimonSchubert/Kai	1374	Apache-2.0	v3.3.0 / v3.2.0	scartata	strumento per agenti
+DnsChanger/dnsChanger-desktop	1366	MIT	v2.3.14 / v2.3.13	scartata	cambia il DNS di sistema con privilegi; il nome del file dice «prelease»: strumento di sistema
+berbicanes/apiark	1304	MIT	v0.4.6 / v0.4.5	scartata	ultimo push il 26 marzo 2026: oltre 6 mesi
+WilliamVenner/gmpublisher	1297	GPL-3.0	3.0.0 / 2.12.2	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+ifer47/markeron	1246	MIT	v2.35.5 / v2.35.4	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+SECHAK-AG/capptivo	1193	MIT	v1.0.4 / v1.0.3	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+mcthesw/game-save-manager	1161	AGPL-3.0	v1.8.0 / v1.6.0	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+NihilDigit/piko	1149	AGPL-3.0	v1.6.0 / v1.5.0	scartata	client non ufficiale di un servizio di archiviazione
+tlecomte/friture	1142	GPL-3.0	v0.54 / v0.53	scartata	ultima release a settembre 2025 (oltre un anno)
+flyl1u/fly-island	1131	GPL-3.0	v3.4.4 / v3.4.3	scartata	legge le notifiche di app di messaggistica e di agenti: area grigia
+neelabo/NeeView	1117	MIT	46.3 / 46.2	scartata	sonda: l'MSI installa per l'utente e il nome registrato contiene la versione («NeeView 46.3»)
+stardustai/dataset-viewer	1109	None	v1.6.4 / v1.6.2	scartata	ultimo push il 28 marzo 2026 e nessuna licenza
+hsr88/mouzi	1055	MIT	v0.2.1 / v0.2.0	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+tong-io/tongflow	1048	AGPL-3.0	v0.3.6 / v0.3.5	scartata	piattaforma per agenti e flussi di lavoro di intelligenza artificiale
+MatinSenPai/Aether-GUI	1044	AGPL-3.0	v0.8.0 / v0.7.0	scartata	tunnel per aggirare la censura: area grigia
+yuxino/Mimi	1020	MIT	v1.7.11 / v1.7.10	scelta	app desktop per il pubblico, sonda superata, un MSI x64 per release, hash uguali al digest di GitHub; ciclo nella VM (vedi README)
+AkiraBit/PicSharp	1011	AGPL-3.0	v2.2.7 / v2.2.6	scartata	ultimo push il 13 aprile 2026: oltre 6 mesi
+Linsxyx/KugouMusic.NET	1004	MIT	v4.3.1 / v4.3.0	scartata	client non ufficiale di un servizio di streaming

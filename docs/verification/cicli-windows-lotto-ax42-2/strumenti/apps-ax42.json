@@ -1,0 +1,197 @@
+[
+ {
+  "id": "dashbeam",
+  "repo": "tonyantony300/dashbeam",
+  "old": "v0.7.1",
+  "new": "v0.7.2",
+  "proc": "DashBeam",
+  "exes": [
+   "C:\\Program Files\\DashBeam\\DashBeam.exe"
+  ],
+  "names": [
+   "DashBeam"
+  ]
+ },
+ {
+  "id": "capptivo",
+  "repo": "SECHAK-AG/capptivo",
+  "old": "v1.0.3",
+  "new": "v1.0.4",
+  "proc": "desktop",
+  "exes": [
+   "C:\\Program Files\\Capptivo\\desktop.exe"
+  ],
+  "names": [
+   "Capptivo"
+  ]
+ },
+ {
+  "id": "game-save-manager",
+  "repo": "mcthesw/game-save-manager",
+  "old": "v1.6.0",
+  "new": "v1.8.0",
+  "proc": "rgsm",
+  "exes": [
+   "C:\\Program Files\\RGSM\\rgsm.exe"
+  ],
+  "names": [
+   "RGSM"
+  ]
+ },
+ {
+  "id": "hula",
+  "repo": "HuLaSpark/HuLa",
+  "old": "v3.0.8",
+  "new": "v3.0.9",
+  "proc": "hula",
+  "exes": [
+   "C:\\Program Files\\HuLa\\hula.exe"
+  ],
+  "names": [
+   "HuLa"
+  ]
+ },
+ {
+  "id": "linux-command-library",
+  "repo": "SimonSchubert/LinuxCommandLibrary",
+  "old": "v4.9.1",
+  "new": "v4.9.2",
+  "proc": "LinuxCommandLibrary",
+  "exes": [
+   "C:\\Program Files\\LinuxCommandLibrary\\LinuxCommandLibrary.exe"
+  ],
+  "names": [
+   "LinuxCommandLibrary"
+  ]
+ },
+ {
+  "id": "markeron",
+  "repo": "ifer47/markeron",
+  "old": "v2.35.4",
+  "new": "v2.35.5",
+  "proc": "markeron",
+  "exes": [
+   "C:\\Program Files\\MarkerOn\\markeron.exe"
+  ],
+  "names": [
+   "MarkerOn"
+  ]
+ },
+ {
+  "id": "mimi",
+  "repo": "yuxino/Mimi",
+  "old": "v1.7.10",
+  "new": "v1.7.11",
+  "proc": "mimi",
+  "exes": [
+   "C:\\Program Files\\mimi\\mimi.exe"
+  ],
+  "names": [
+   "mimi"
+  ]
+ },
+ {
+  "id": "mouzi",
+  "repo": "hsr88/mouzi",
+  "old": "v0.2.0",
+  "new": "v0.2.1",
+  "proc": "mouzi",
+  "exes": [
+   "C:\\Program Files\\Mouzi\\mouzi.exe"
+  ],
+  "names": [
+   "Mouzi"
+  ]
+ },
+ {
+  "id": "open-dronelog",
+  "repo": "arpanghosh8453/open-dronelog",
+  "old": "3.3.3",
+  "new": "3.4.0",
+  "proc": "open-dronelog",
+  "exes": [
+   "C:\\Program Files\\Open DroneLog\\open-dronelog.exe"
+  ],
+  "names": [
+   "Open DroneLog"
+  ]
+ },
+ {
+  "id": "readany",
+  "repo": "codedogQBY/ReadAny",
+  "old": "v1.3.6",
+  "new": "v1.3.7",
+  "proc": "app",
+  "exes": [
+   "C:\\Program Files\\ReadAny\\app.exe"
+  ],
+  "names": [
+   "ReadAny"
+  ]
+ },
+ {
+  "id": "ueli",
+  "repo": "oliverschwendener/ueli",
+  "old": "v9.29.0",
+  "new": "v9.29.1",
+  "proc": "Ueli",
+  "exes": [
+   "C:\\Program Files\\ueli\\Ueli.exe"
+  ],
+  "names": [
+   "Ueli"
+  ]
+ },
+ {
+  "id": "ferrite",
+  "repo": "OlaProeis/Ferrite",
+  "old": "v0.3.0",
+  "new": "v0.3.1",
+  "proc": "ferrite",
+  "exes": [
+   "C:\\Program Files\\Ferrite\\ferrite.exe"
+  ],
+  "names": [
+   "Ferrite"
+  ]
+ },
+ {
+  "id": "kensaku",
+  "repo": "yjid/kensaku",
+  "old": "v1.0.19",
+  "new": "v1.0.20",
+  "proc": "kensaku",
+  "exes": [
+   "C:\\Program Files\\kensaku\\kensaku.exe"
+  ],
+  "names": [
+   "kensaku"
+  ]
+ },
+ {
+  "id": "gmpublisher",
+  "repo": "WilliamVenner/gmpublisher",
+  "old": "2.12.2",
+  "new": "3.0.0",
+  "proc": "gmpublisher",
+  "exes": [
+   "C:\\Program Files\\gmpublisher\\gmpublisher.exe"
+  ],
+  "names": [
+   "gmpublisher"
+  ]
+ },
+ {
+  "id": "frpc-desktop",
+  "repo": "luckjiawei/frpc-desktop",
+  "old": "v2.0.2",
+  "new": "v2.0.3",
+  "proc": "frpc-desktop",
+  "exes": [
+   "C:\\Program Files\\Frpc-Desktop\\frpc-desktop.exe"
+  ],
+  "names": [
+   "Frpc-Desktop"
+  ]
+ }
+]

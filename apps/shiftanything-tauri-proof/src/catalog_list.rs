@@ -38,7 +38,8 @@ fn platform_names(platform: Option<Platform>) -> Option<(String, String)> {
 fn has_recipe(id: &str) -> bool {
     use artcraft_launcher_core::flathub;
     // Only the cards built into this version: a card from the signed file never has a recipe.
-    curated::NATIVE_APPS.iter().any(|app| app.id == id) || curated::bundled().iter().any(|card| card.id == id && flathub::approved_catalog_identity(card))
+    curated::NATIVE_APPS.iter().any(|app| app.id == id)
+        || curated::bundled().iter().any(|card| card.id == id && flathub::approved_catalog_identity(card))
 }
 
 /// The list built into the app, without looking at the network or at any saved copy.
@@ -142,12 +143,20 @@ fn test_endpoint(paths: &Paths) -> Option<(Active, Merged)> {
         .and_then(|pem| key_from_pem(&pem));
     let url = format!("{base}{}", Format::V2.file_name());
     let budget = shift_catalog::STARTUP_BUDGET;
-    let fetch: shift_catalog::Fetch =
-        Box::new(move || artcraft_launcher_native::http::Http::new()?.get_release_asset(&url, &base, MAX_BODY_BYTES + 129, shift_catalog::DOWNLOAD_BUDGET));
+    let fetch: shift_catalog::Fetch = Box::new(move || {
+        artcraft_launcher_native::http::Http::new()?.get_release_asset(&url, &base, MAX_BODY_BYTES + 129, shift_catalog::DOWNLOAD_BUDGET)
+    });
     let names = platform_names(Platform::current());
     let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
-    let (catalog, source, reason) =
-        shift_catalog::choose_as(Format::V2, &shift_catalog::cache_path_for(paths, Format::V2), &bundled(), key, Some(fetch), budget, shift_catalog::today());
+    let (catalog, source, reason) = shift_catalog::choose_as(
+        Format::V2,
+        &shift_catalog::cache_path_for(paths, Format::V2),
+        &bundled(),
+        key,
+        Some(fetch),
+        budget,
+        shift_catalog::today(),
+    );
     Some(finish(Active::new(&catalog, source, reason, platform, shift_catalog::today(), has_recipe), &catalog))
 }
 

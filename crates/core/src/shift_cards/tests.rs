@@ -91,7 +91,9 @@ fn a_changed_identity_field_drops_the_card_and_says_which() {
 #[test]
 fn other_locked_fields_are_ignored_not_applied() {
     let mut changed = card("handy");
-    for (key, value) in [("website", json!("https://evil.example.org/")), ("logo", json!("https://evil.example.org/x.png")), ("author", json!("Someone"))] {
+    for (key, value) in
+        [("website", json!("https://evil.example.org/")), ("logo", json!("https://evil.example.org/x.png")), ("author", json!("Someone"))]
+    {
         changed[key] = value;
     }
     changed["agent"] = json!([]);
@@ -128,7 +130,9 @@ fn a_figure_dated_after_tomorrow_or_too_large_drops_the_card() {
 #[test]
 fn a_release_page_moves_only_inside_the_cards_own_repository_and_never_to_a_download() {
     let repo = "https://github.com/cjpais/Handy";
-    for good in [format!("{repo}/releases/tag/v0.11.0"), format!("{repo}/releases"), "https://github.com/CJPais/handy/releases/tag/v0.11.0".to_string()] {
+    for good in
+        [format!("{repo}/releases/tag/v0.11.0"), format!("{repo}/releases"), "https://github.com/CJPais/handy/releases/tag/v0.11.0".to_string()]
+    {
         let result = merged(&[with(card("handy"), "release.source", json!(good))]);
         assert_eq!((result.discarded.len(), result.changed.len()), (0, 1), "{good}");
     }
@@ -254,7 +258,8 @@ fn two_cards_with_the_same_id_in_one_file_use_the_first() {
 
 #[test]
 fn a_bad_card_does_not_stop_the_others() {
-    let result = merged(&[with(fresh_card(), "id", json!("Bad")), with(card("handy"), "description.it", json!("Nuovo testo.")), Value::Null, json!(5)]);
+    let result =
+        merged(&[with(fresh_card(), "id", json!("Bad")), with(card("handy"), "description.it", json!("Nuovo testo.")), Value::Null, json!(5)]);
     assert_eq!((result.new.len(), result.changed.len(), result.discarded.len()), (0, 1, 3));
 }
 
@@ -264,8 +269,22 @@ fn only_the_dated_hosts_pass_the_link_rules() {
         assert!(link(good).is_some(), "{good}");
     }
     for bad in [
-        "http://a.b/", "https://a/", "https://a.b:80/", "https://1.2.3.4/", "https://a.b/%2E%2e/x", "https://a.b/%zz", "https://a.b/%2F", "https://a.b/..", "https://a.b/x/./y",
-        "https://-a.b/", "https://a..b/", "https://a.b/\n", "https://a.b/'x", "https://a.b/(x)", "https://u:p@a.b/", "https://a.b/;x",
+        "http://a.b/",
+        "https://a/",
+        "https://a.b:80/",
+        "https://1.2.3.4/",
+        "https://a.b/%2E%2e/x",
+        "https://a.b/%zz",
+        "https://a.b/%2F",
+        "https://a.b/..",
+        "https://a.b/x/./y",
+        "https://-a.b/",
+        "https://a..b/",
+        "https://a.b/\n",
+        "https://a.b/'x",
+        "https://a.b/(x)",
+        "https://u:p@a.b/",
+        "https://a.b/;x",
     ] {
         assert!(link(bad).is_none(), "{bad}");
     }

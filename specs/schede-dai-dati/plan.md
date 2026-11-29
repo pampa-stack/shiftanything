@@ -56,7 +56,7 @@ chiavi doppie rifiutate, `object_pairs_hook`. `tools/catalogo_prova_locale.py`: 
 il test incrociato Rust/Python.
 
 **G. Documenti**: `docs/catalogo-remoto.md` (elenco dei campi, tetti, v2, `sequence`, procedura),
-`docs/releasing.md` (v2 prima dell'uscita, `check --release`).
+`docs/catalogo-remoto.md` (v2 prima dell'uscita, `check --release`).
 
 ## Rischi che conosco
 

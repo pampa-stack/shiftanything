@@ -195,7 +195,9 @@ pub fn snapshot_values() -> Vec<serde_json::Value> {
 pub fn apps() -> &'static [App] {
     static MERGED: OnceLock<Vec<App>> = OnceLock::new();
     match REMOTE.get_or_init(|| None) {
-        Some(remote) => MERGED.get_or_init(|| overlay(bundled_values(), remote).into_iter().filter_map(|card| serde_json::from_value(card).ok()).collect()),
+        Some(remote) => {
+            MERGED.get_or_init(|| overlay(bundled_values(), remote).into_iter().filter_map(|card| serde_json::from_value(card).ok()).collect())
+        }
         None => bundled(),
     }
 }

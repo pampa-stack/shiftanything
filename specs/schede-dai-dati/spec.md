@@ -66,14 +66,20 @@ la fusione, il disegno di una scheda nuova, l'aggiornamento sul posto dei campi 
 5. **Tutto il resto è bloccato**: `id`, `name`, `author`, `repo`, `distribution`, `delivery`,
    `level`, `category`, `license`, `license_url`, `website`, `logo`, `screenshots`, `media_source`,
    `review`, `agent`, `platform_support`, `platform_scope_complete`, `releases`, `edition`,
-   `screenshot_credits`. Una scheda incorporata con un solo campo bloccato diverso (assente e
-   `null` contano uguali) viene **scartata per intero, col motivo**; la versione incorporata resta in
-   uso e le altre schede del file si applicano.
+   `screenshot_credits`. Due livelli:
+   - **identità** (`id`, `name`, `repo`, `distribution`, `delivery`): se uno è diverso (assente e `null`
+     contano uguali) la scheda del file viene **scartata per intero, col motivo**; l'incorporata resta in
+     uso e le altre schede del file si applicano. Un `id` cambiato è una scheda che l'app non ha: si
+     giudica come scheda nuova.
+   - **gli altri campi bloccati**: se il file ne ha uno diverso (una versione più nuova dell'app può
+     averlo cambiato nel catalogo) si ignora il valore del file e vale l'incorporato, senza scartare la
+     scheda: i suoi campi modificabili si applicano lo stesso. (Scartare per ogni differenza farebbe
+     comparire «scartate» a ogni avvio di un'app un po' vecchia.)
 6. **Scheda nuova** (id che questa versione non ha), tutte le regole insieme:
    - id `^[a-z0-9][a-z0-9-]{1,63}$`, mai `__proto__`, `constructor`, `prototype`, `toString`…; mai un id
      di `NATIVE_APPS` (anche `former_ids`), di `flathub::IDS`, di `hosted_catalog` o già del file.
-   - Solo le chiavi della scheda (elenco chiuso `CARD_KEYS`, senza `functions`); tutti i campi
-     obbligatori; `category`, `level`, `delivery` ∈ valori già esistenti, con `delivery` solo
+   - Solo le chiavi della scheda (le altre chiavi, anche dentro `review`, `stars`… si scartano e non
+     arrivano alla pagina, senza scartare la scheda; `functions` non viaggia); tutti i campi obbligatori; `category`, `level`, `delivery` ∈ valori già esistenti, con `delivery` solo
      `desktop` o `self-hosted` (`web` aprirebbe un sito come pulsante principale).
    - `name` e `author`: solo caratteri latini (ASCII, Latin-1, Latin Extended-A/B) e punteggiatura
      comune; `name` normalizzato (NFKC, minuscolo, solo lettere e cifre) diverso da quello di ogni
@@ -130,7 +136,7 @@ la fusione, il disegno di una scheda nuova, l'aggiornamento sul posto dei campi 
     schede o le piattaforme sono cambiate dall'ultima edizione; `sign` firma i due file con gli stessi
     controlli; `check` controlla la forma delle schede senza chiedere una nuova edizione a ogni
     modifica di `curated.json`; `check --release` chiede anche che l'edizione incorporata coincida
-    con i dati (da lanciare all'uscita: `docs/releasing.md`).
+    con i dati (da lanciare all'uscita: `docs/catalogo-remoto.md`).
 
 ## Cosa il file può e non può fare (da leggere con attenzione)
 
@@ -154,9 +160,9 @@ la fusione, il disegno di una scheda nuova, l'aggiornamento sul posto dei campi 
 
 1. Una scheda nuova nel v2 firmato compare in `apps()`, nello snapshot e nelle tre viste, senza una
    nuova versione, e non è installabile (`validate` la rifiuta, anche con repo uguale a una ricetta).
-2. Una scheda incorporata che cambia `id`, `name`, `repo` o `distribution` (e ogni altro campo
-   bloccato, uno per uno) viene scartata col motivo; l'incorporata resta in uso; le altre schede
-   del file si applicano. Un campo assente nell'incorporata non si può aggiungere.
+2. Una scheda incorporata che cambia `id`, `name`, `repo`, `distribution` o `delivery` (uno per uno)
+   viene scartata col motivo; l'incorporata resta in uso; le altre schede del file si applicano. Gli
+   altri campi bloccati non cambiano mai. Un campo assente nell'incorporata non si può aggiungere.
 3. Un campo modificabile cambiato si vede; un dato con data più vecchia non sostituisce.
 4. Link ostili (`..`, `%2e%2e`, maiuscole della repo, `releases/download`, utente, porta, indirizzo
    numerico, virgola, altro schema, `xn--`) → scheda scartata. `catalog_links::open` apre ancora

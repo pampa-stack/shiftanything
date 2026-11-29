@@ -223,8 +223,17 @@ impl Active {
         let age_days =
             today.zip(parse_date(&catalog.date).ok()).and_then(|(today, date)| today.since(date).ok()).map(|span| i64::from(span.get_days()));
         let stale = age_days.is_some_and(|days| days > STALE_AFTER_DAYS);
-        let info =
-            CatalogInfo { source, sequence: catalog.sequence, date: catalog.date.clone(), platform_count, needs_update, age_days, stale, reason, cards: CardsInfo::default() };
+        let info = CatalogInfo {
+            source,
+            sequence: catalog.sequence,
+            date: catalog.date.clone(),
+            platform_count,
+            needs_update,
+            age_days,
+            stale,
+            reason,
+            cards: CardsInfo::default(),
+        };
         Self { verified, info }
     }
 
@@ -307,7 +316,11 @@ pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Bas
         return Err(Reject::SameSequenceDifferentBytes);
     }
     let day = parse_date(&document.date)?;
-    let cards = if format == Format::V2 { v2_checks(&document.date, day, document.sequence, document.cards, document.card_count, today)? } else { Vec::new() };
+    let cards = if format == Format::V2 {
+        v2_checks(&document.date, day, document.sequence, document.cards, document.card_count, today)?
+    } else {
+        Vec::new()
+    };
     let listed: BTreeMap<_, BTreeMap<_, _>> =
         document.verified_platforms.iter().map(|(s, a)| (s.clone(), a.iter().map(|(arch, ids)| (arch.clone(), ids.len())).collect())).collect();
     let verified = sets(document.verified_platforms)?;

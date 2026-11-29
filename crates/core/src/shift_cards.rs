@@ -144,7 +144,11 @@ pub fn link(url: &str) -> Option<Link> {
 
 fn percent_ok(url: &str) -> bool {
     let bytes = url.as_bytes();
-    bytes.iter().enumerate().filter(|(_, b)| **b == b'%').all(|(at, _)| bytes.get(at + 1..at + 3).is_some_and(|hex| hex.iter().all(u8::is_ascii_hexdigit)))
+    bytes
+        .iter()
+        .enumerate()
+        .filter(|(_, b)| **b == b'%')
+        .all(|(at, _)| bytes.get(at + 1..at + 3).is_some_and(|hex| hex.iter().all(u8::is_ascii_hexdigit)))
 }
 
 fn host_ok(host: &str) -> bool {
@@ -220,7 +224,9 @@ fn packages_ok(packages: &Value) -> bool {
     items.len() <= MAX_PACKAGES
         && items.iter().all(|package| {
             text(package, "platform").is_some_and(|platform| PLATFORMS.contains(&platform))
-                && ["size_min", "size_max"].iter().all(|key| present(package, key).is_none_or(|size| size.as_u64().is_some_and(|size| size <= MAX_SIZE)))
+                && ["size_min", "size_max"]
+                    .iter()
+                    .all(|key| present(package, key).is_none_or(|size| size.as_u64().is_some_and(|size| size <= MAX_SIZE)))
         })
 }
 
@@ -537,7 +543,10 @@ fn fresh_numbers(object: &Map<String, Value>, repo: &Link, today: Option<Date>) 
         if !(fine && links && text(popularity, "kind").is_some_and(|kind| kind == "flathub_installs")) {
             return Err(why("bad_value", "popularity"));
         }
-        out.insert("popularity".into(), Value::Object(pick(popularity.as_object().unwrap_or(&Map::new()), &["kind", "count", "date", "source", "page"])));
+        out.insert(
+            "popularity".into(),
+            Value::Object(pick(popularity.as_object().unwrap_or(&Map::new()), &["kind", "count", "date", "source", "page"])),
+        );
     }
     Ok(out)
 }
@@ -551,12 +560,17 @@ fn fresh_sources(object: &Map<String, Value>, repo: &Link) -> Verdict<Map<String
         if !(source && method && sources) {
             return Err(why("bad_link", "review"));
         }
-        out.insert("review".into(), Value::Object(pick(review.as_object().unwrap_or(&Map::new()), &["method", "date", "source", "sources", "edition"])));
+        out.insert(
+            "review".into(),
+            Value::Object(pick(review.as_object().unwrap_or(&Map::new()), &["method", "date", "source", "sources", "edition"])),
+        );
     }
     if let Some(support) = object.get("platform_support").filter(|found| !found.is_null()) {
         let map = support.as_object().filter(|map| map.len() <= MAX_PLATFORM_SUPPORT);
         let fine = map.is_some_and(|map| {
-            map.iter().all(|(platform, url)| PLATFORMS.contains(&platform.as_str()) && url.as_str().is_some_and(|url| allowed(url, repo, Allow(REPO | FLATHUB))))
+            map.iter().all(|(platform, url)| {
+                PLATFORMS.contains(&platform.as_str()) && url.as_str().is_some_and(|url| allowed(url, repo, Allow(REPO | FLATHUB)))
+            })
         });
         if !fine {
             return Err(why("bad_link", "platform_support"));
@@ -604,7 +618,10 @@ fn fresh(remote: &Map<String, Value>, taken: &Taken, today: Option<Date>) -> Ver
     fresh_texts(remote, taken)?;
     fresh_links(remote, &repo)?;
     let mut card = pick(remote, &["id", "name", "author", "level", "delivery", "category", "alternatives", "license", "repo", "website", "logo"]);
-    card.extend(pick(remote, &["screenshots", "license_url", "media_source", "releases", "edition", "screenshot_credits", "platform_scope_complete"]));
+    card.extend(pick(
+        remote,
+        &["screenshots", "license_url", "media_source", "releases", "edition", "screenshot_credits", "platform_scope_complete"],
+    ));
     card.insert("description".into(), fresh_description(remote)?);
     card.extend(fresh_numbers(remote, &repo, today)?);
     card.extend(fresh_sources(remote, &repo)?);

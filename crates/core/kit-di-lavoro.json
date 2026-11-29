@@ -21,7 +21,6 @@
           "paid": [
             "Adobe Photoshop"
           ],
-          "compare": "photoshop",
           "options": [
             {
               "app": "gimp",
@@ -58,7 +57,6 @@
           "paid": [
             "Adobe Illustrator"
           ],
-          "compare": "illustrator",
           "options": [
             {
               "app": "inks",
@@ -115,7 +113,6 @@
           "paid": [
             "Figma"
           ],
-          "compare": "figma",
           "options": [
             {
               "app": "figcraft",
@@ -228,7 +225,6 @@
           "paid": [
             "Adobe Acrobat Pro"
           ],
-          "compare": "acrobat",
           "options": [
             {
               "app": "okular",
@@ -455,7 +451,6 @@
           "paid": [
             "Loom"
           ],
-          "compare": "loom",
           "options": [
             {
               "app": "obs",
@@ -484,7 +479,6 @@
           "paid": [
             "Adobe Audition"
           ],
-          "compare": "audition",
           "options": [
             {
               "app": "audacity",
@@ -506,7 +500,6 @@
             "Adobe Premiere Pro",
             "Final Cut Pro"
           ],
-          "compare": "premiere",
           "options": [
             {
               "app": "kdenlive",
@@ -639,7 +632,6 @@
           "paid": [
             "Adobe Premiere Pro"
           ],
-          "compare": "premiere",
           "options": [
             {
               "app": "kdenlive",
@@ -673,7 +665,6 @@
           "paid": [
             "Adobe Lightroom Classic"
           ],
-          "compare": "lightroom",
           "options": [
             {
               "app": "digikam",
@@ -694,7 +685,6 @@
           "paid": [
             "Adobe Lightroom Classic"
           ],
-          "compare": "lightroom",
           "options": [
             {
               "app": "darktable",
@@ -723,7 +713,6 @@
           "paid": [
             "Adobe Photoshop"
           ],
-          "compare": "photoshop",
           "options": [
             {
               "app": "gimp",
@@ -744,7 +733,6 @@
           "paid": [
             "Adobe Lightroom Classic"
           ],
-          "compare": "lightroom",
           "options": [
             {
               "app": "digikam",
@@ -785,7 +773,6 @@
           "paid": [
             "Arq Backup"
           ],
-          "compare": "arq",
           "options": [
             {
               "app": "kopia",
@@ -840,7 +827,6 @@
             "Granola",
             "Otter.ai"
           ],
-          "compare": "granola",
           "options": [
             {
               "app": "meetily",
@@ -861,7 +847,6 @@
           "paid": [
             "Adobe Audition"
           ],
-          "compare": "audition",
           "options": [
             {
               "app": "audacity",
@@ -882,7 +867,6 @@
           "paid": [
             "Adobe Audition"
           ],
-          "compare": "audition",
           "options": [
             {
               "app": "ardour",
@@ -923,7 +907,6 @@
           "paid": [
             "Arq Backup"
           ],
-          "compare": "arq",
           "options": [
             {
               "app": "kopia",
@@ -1065,7 +1048,6 @@
           "paid": [
             "Adobe Audition"
           ],
-          "compare": "audition",
           "options": [
             {
               "app": "audacity",
@@ -1168,7 +1150,6 @@
           "paid": [
             "Adobe Photoshop"
           ],
-          "compare": "photoshop",
           "options": [
             {
               "app": "krita",
@@ -1189,7 +1170,6 @@
           "paid": [
             "Adobe Audition"
           ],
-          "compare": "audition",
           "options": [
             {
               "app": "audacity",
@@ -1250,7 +1230,7 @@
                 "it": "Lavora sul codice con editor e integrazione linguistica.",
                 "en": "Work on code with an editor and language integration."
               },
-              "source": "https://zed.dev/terms/zed"
+              "source": "https://zed.dev/docs/configuring-languages"
             },
             {
               "app": "codeedit",
@@ -1331,7 +1311,6 @@
           "paid": [
             "Parallels Desktop"
           ],
-          "compare": "parallels",
           "options": [
             {
               "app": "utm",
@@ -1360,7 +1339,6 @@
           "paid": [
             "Linear"
           ],
-          "compare": "linear",
           "options": [
             {
               "app": "plane",
@@ -1395,7 +1373,6 @@
             "Adobe Photoshop",
             "Adobe Illustrator"
           ],
-          "compare": "photoshop",
           "options": [
             {
               "app": "gimp",
@@ -1512,7 +1489,7 @@
                 "it": "Raccogli statistiche e usa rapporti sulle visite sul tuo server.",
                 "en": "Collect statistics and use visitor reports on your own server."
               },
-              "source": "https://matomo.org/faq/log-analytics-tool/is-matomo-truly-free-to-use-what-are-the-costs-or-requirements/"
+              "source": "https://matomo.org/features/"
             },
             {
               "app": "plausible-ce",
@@ -1574,7 +1551,6 @@
           "paid": [
             "Microsoft Excel"
           ],
-          "compare": "microsoft-excel",
           "options": [
             {
               "app": "libreoffice",
@@ -1631,7 +1607,6 @@
           "paid": [
             "Adobe Acrobat Pro"
           ],
-          "compare": "acrobat",
           "options": [
             {
               "app": "pdfsam-basic",
@@ -1673,7 +1648,6 @@
           "paid": [
             "Arq Backup"
           ],
-          "compare": "arq",
           "options": [
             {
               "app": "kopia",
@@ -1765,7 +1739,6 @@
             "Linear",
             "Jira"
           ],
-          "compare": "linear",
           "options": [
             {
               "app": "plane",
@@ -1815,7 +1788,6 @@
           "paid": [
             "Granola"
           ],
-          "compare": "granola",
           "options": [
             {
               "app": "meetily",
@@ -1890,7 +1862,6 @@
           "paid": [
             "Adobe Acrobat Pro"
           ],
-          "compare": "acrobat",
           "options": [
             {
               "app": "okular",
@@ -2298,7 +2269,6 @@
           "paid": [
             "Arq Backup"
           ],
-          "compare": "arq",
           "options": [
             {
               "app": "kopia",
@@ -2396,7 +2366,6 @@
           "paid": [
             "Bartender"
           ],
-          "compare": "bartender",
           "options": [
             {
               "app": "ice",
@@ -2425,7 +2394,6 @@
           "paid": [
             "Paste"
           ],
-          "compare": "paste",
           "options": [
             {
               "app": "maccy",
@@ -2515,7 +2483,6 @@
           "paid": [
             "Portainer Business Edition"
           ],
-          "compare": null,
           "options": [
             {
               "app": "portainer-ce",
@@ -2536,7 +2503,6 @@
           "paid": [
             "Portainer Business Edition"
           ],
-          "compare": null,
           "options": [
             {
               "app": "headlamp",
@@ -2557,7 +2523,6 @@
           "paid": [
             "Site24x7"
           ],
-          "compare": "site24x7",
           "options": [
             {
               "app": "uptime",
@@ -2587,7 +2552,6 @@
             "Datadog",
             "Site24x7"
           ],
-          "compare": "site24x7",
           "options": [
             {
               "app": "beszel",
@@ -2617,7 +2581,6 @@
             "Cronitor",
             "Site24x7"
           ],
-          "compare": "site24x7",
           "options": [
             {
               "app": "healthchecks",
@@ -2638,7 +2601,6 @@
           "paid": [
             "Cloudflare Application Services"
           ],
-          "compare": null,
           "options": [
             {
               "app": "nginx-proxy-manager",
@@ -2659,7 +2621,6 @@
           "paid": [
             "Arq Premium"
           ],
-          "compare": "arq",
           "options": [
             {
               "app": "backrest",
@@ -2693,7 +2654,6 @@
           "paid": [
             "Microsoft Excel con Power Query"
           ],
-          "compare": null,
           "options": [
             {
               "app": "openrefine",
@@ -2714,7 +2674,6 @@
           "paid": [
             "DataGrip"
           ],
-          "compare": null,
           "options": [
             {
               "app": "dbeaver-ce",
@@ -2743,7 +2702,6 @@
           "paid": [
             "Microsoft Excel"
           ],
-          "compare": null,
           "options": [
             {
               "app": "libreoffice",
@@ -2765,7 +2723,6 @@
             "Power BI",
             "Tableau"
           ],
-          "compare": "power-bi",
           "options": [
             {
               "app": "apache-superset",
@@ -2794,7 +2751,6 @@
           "paid": [
             "ArcGIS Pro"
           ],
-          "compare": null,
           "options": [
             {
               "app": "qgis",
@@ -2815,7 +2771,6 @@
           "paid": [
             "Microsoft Word"
           ],
-          "compare": null,
           "options": [
             {
               "app": "libreoffice",
@@ -2850,7 +2805,6 @@
             "Evernote",
             "Notion"
           ],
-          "compare": "notion",
           "options": [
             {
               "app": "joplin",
@@ -2879,7 +2833,6 @@
           "paid": [
             "Adobe Acrobat Pro"
           ],
-          "compare": "acrobat",
           "options": [
             {
               "app": "xournal",
@@ -2936,7 +2889,6 @@
           "paid": [
             "Loom"
           ],
-          "compare": "loom",
           "options": [
             {
               "app": "obs",

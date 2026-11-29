@@ -1,4 +1,6 @@
 //! Publisher-signed updates of the launcher itself. Catalog app updates are separate.
+#[cfg(target_os = "linux")]
+mod deb;
 #[cfg(signed_updates)]
 mod signed;
 
@@ -15,6 +17,18 @@ pub(crate) fn check_packaged_channel() -> Result<(), &'static str> {
     return signed::check_packaged_channel();
     #[cfg(not(signed_updates))]
     Err("installation_unsupported")
+}
+
+/// The root half of a Linux update, run by `pkexec` as `shiftanything --install-update-deb <package> <sha256> <version>`.
+#[cfg(target_os = "linux")]
+pub(crate) fn install_update_deb(source: &std::path::Path, sha256: &str, version: &str) -> Result<(), &'static str> {
+    deb::run_elevated(source, sha256, version)
+}
+
+/// The exit code the root half uses for `error`, when it has one of its own (see `deb::dedicated_exit_code`).
+#[cfg(target_os = "linux")]
+pub(crate) fn elevated_exit_code(error: &str) -> Option<i32> {
+    deb::dedicated_exit_code(error)
 }
 
 #[derive(Clone, Serialize)]

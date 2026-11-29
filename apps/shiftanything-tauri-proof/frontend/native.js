@@ -540,6 +540,7 @@
           installation_permissions: ['Serve il permesso per aggiornare Sh*ftAnything.', 'Permission is required to update Sh*ftAnything.'],
           installation_recovery_required: ['Impossibile sostituire il launcher. La copia precedente è stata conservata.', 'The launcher could not be replaced. The previous copy was preserved.'],
           download_or_signature_failed: ['Download interrotto o firma non valida.', 'Download interrupted or invalid signature.'],
+          package_changed: ['Il pacchetto è cambiato durante la richiesta della password. Nessuna modifica fatta.', 'The package changed while the password was requested. No changes were made.'],
           release_invalid: ['Il pacchetto di aggiornamento non ha superato la verifica.', 'The update package failed verification.'],
         };
         const text = errors[error] || ['Aggiornamento non riuscito.', 'Update failed.'];

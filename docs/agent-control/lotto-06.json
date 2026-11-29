@@ -1,0 +1,642 @@
+{
+  "lot": 6,
+  "apps": {
+    "friction": [
+      {
+        "kind": "none",
+        "source": "https://friction.graphics/documentation/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "github-desktop": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.github.com/en/desktop/overview/launching-github-desktop-from-the-command-line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "jellyfin": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://api.jellyfin.org/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/jaredtrent/jellyfin-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/jaredtrent/jellyfin-mcp",
+        "stars": 51,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/AlphaGit/jellyfin-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/AlphaGit/jellyfin-mcp-server",
+        "stars": 12,
+        "license": "NOASSERTION"
+      }
+    ],
+    "jellyfin-desktop": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jellyfin/jellyfin-desktop",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "kap": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wulkano/Kap",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "koboldcpp": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://lite.koboldai.net/koboldcpp_api",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "ksnip": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/ksnip/ksnip/wiki/Command-Line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "langflow": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.langflow.org/api-reference-api-examples",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.langflow.org/mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "localai": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://localai.io/docs/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://localai.io/docs/features/localai-mcp-server/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "mailcow-dockerized": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.mailcow.email/manual-guides/mailcow-UI/u_e-mailcow_ui-api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "mandelbulber": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/buddhi1980/mandelbulber2",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "material-maker": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://rodzill4.github.io/material-maker/doc/command_line.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/graysonchalmers/Tool-MaterialMaker-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/graysonchalmers/Tool-MaterialMaker-MCP",
+        "stars": 12,
+        "license": "MIT"
+      }
+    ],
+    "meshroom": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://meshroom-manual.readthedocs.io/en/latest/feature-documentation/cmd/index.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "powertoys": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://learn.microsoft.com/en-us/windows/powertoys/awake",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "navidrome": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.navidrome.org/docs/developers/subsonic-api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.navidrome.org/docs/usage/admin/cli/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Blakeem/Navidrome-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/Blakeem/Navidrome-MCP",
+        "stars": 98,
+        "license": "AGPL-3.0"
+      }
+    ],
+    "nextcloud-desktop": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.nextcloud.com/server/latest/user_manual/en/desktop/commandline.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "nextcloud-files": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.nextcloud.com/server/latest/developer_manual/client_apis/index.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.nextcloud.com/server/latest/admin_manual/occ_command.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/cbcoutinho/nextcloud-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/cbcoutinho/nextcloud-mcp-server",
+        "stars": 423,
+        "license": "AGPL-3.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/street1983nk/nextcloud-mcp-connector",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/street1983nk/nextcloud-mcp-connector",
+        "stars": 36,
+        "license": "AGPL-3.0"
+      }
+    ],
+    "nextcloud-calendar": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.nextcloud.com/server/latest/user_manual/en/groupware/sync_thunderbird.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/street1983nk/nextcloud-mcp-connector",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/street1983nk/nextcloud-mcp-connector",
+        "stars": 36,
+        "license": "AGPL-3.0"
+      }
+    ],
+    "node-red": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://nodered.org/docs/api/admin/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://nodered.org/docs/user-guide/node-red-admin",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/moises-paschoalick/node-red-mcp-server",
+        "stars": 11,
+        "license": "NOASSERTION"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/gmag11/NodeRed-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/gmag11/NodeRed-MCP",
+        "stars": 7,
+        "license": "Apache-2.0"
+      }
+    ],
+    "openchamber": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/openchamber/openchamber",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "openhands-canvas": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.openhands.dev/openhands/usage/cli/command-reference",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/OpenHands/OpenHands",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "openwork-desktop": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/different-ai/openwork",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      }
+    ],
+    "pencil2d": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/pencil2d/pencil/blob/master/app/src/commandlineparser.cpp",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "portainer-ce": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.portainer.io/api/access",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/portainer/portainer-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "qtractor": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/rncbc/qtractor/blob/main/ChangeLog",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "quickrecorder": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lihaoyun6/QuickRecorder",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "ragflow": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://ragflow.io/docs/http_api_reference",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://ragflow.io/docs/launch_mcp_server",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "rustdesk": [
+      {
+        "kind": "none",
+        "source": "https://rustdesk.com/docs/en/client/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "sdnext": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://vladmandic.github.io/sdnext-docs/API/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "searxng": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.searxng.org/dev/search_api.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/tisDDM/searxng-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/tisDDM/searxng-mcp",
+        "stars": 43,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/TadMSTR/searxng-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/TadMSTR/searxng-mcp",
+        "stars": 30,
+        "license": "MIT"
+      }
+    ],
+    "signal-desktop": [
+      {
+        "kind": "none",
+        "source": "https://github.com/signalapp/Signal-Desktop",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "sillytavern": [
+      {
+        "kind": "none",
+        "source": "https://docs.sillytavern.app/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "simplex-chat": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/simplex-chat/simplex-chat/blob/stable/docs/CLI.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/simplex-chat/simplex-chat/blob/stable/bots/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "sonic-visualiser": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/sonic-visualiser/sonic-visualiser/blob/default/README_OSC.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "stats": [
+      {
+        "kind": "none",
+        "source": "https://github.com/exelban/stats",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "surge-xt": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/surge-synthesizer/surge/tree/main/src/surge-xt/cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "swarmui": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/mcmonkeyprojects/SwarmUI/blob/master/docs/API.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "syncthing": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.syncthing.net/dev/rest.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.syncthing.net/users/syncthing.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "docs": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/sismics/docs",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "textgen": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/oobabooga/textgen/wiki/12-%E2%80%90-OpenAI-API",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "tigervnc": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://tigervnc.org/doc/vncviewer.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "vaultwarden": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/dani-garcia/vaultwarden",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "vokoscreenng": [
+      {
+        "kind": "none",
+        "source": "https://linuxecke.volkoh.de/vokoscreen/vokoscreen.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "whisper-webui": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/jhj0517/Whisper-WebUI/blob/master/backend/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "epicenter-whispering": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/EpicenterHQ/epicenter/blob/main/apps/whispering/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "zulip": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://zulip.com/api/rest",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/PanStudio/zulipchat-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/PanStudio/zulipchat-mcp",
+        "stars": 33,
+        "license": "MIT"
+      }
+    ],
+    "mixpost-lite": [
+      {
+        "kind": "none",
+        "source": "https://docs.mixpost.app/lite/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "formbricks": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://formbricks.com/docs/api-reference/rest-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "opnform": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.opnform.com/api-reference/introduction",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.opnform.com/integrations/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      }
+    ],
+    "plausible-ce": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://plausible.io/docs/stats-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/getsentry/plausible-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/getsentry/plausible-mcp",
+        "stars": 53,
+        "license": "MIT"
+      }
+    ]
+  }
+}

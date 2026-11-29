@@ -1,0 +1,624 @@
+{
+  "lot": 2,
+  "apps": {
+    "librecad": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.librecad.org/en/latest/guides/console-tool.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "prusaslicer": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/prusa3d/PrusaSlicer/blob/master/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Noosbai/PrusaMCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Noosbai/PrusaMCP",
+        "stars": 11,
+        "license": "MIT"
+      }
+    ],
+    "ultimaker-cura": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://manpages.debian.org/trixie/cura-engine/CuraEngine.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/AuraFriday/cura_mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/AuraFriday/cura_mcp",
+        "stars": 13,
+        "license": "Proprietary"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/MichaelGagnon13/cura-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/MichaelGagnon13/cura-mcp",
+        "stars": 0,
+        "license": "AGPL-3.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/SourceBox-LLC/PrintMCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/SourceBox-LLC/PrintMCP",
+        "stars": 5,
+        "license": "Apache-2.0"
+      }
+    ],
+    "lmms": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/LMMS/lmms/blob/master/doc/lmms.1",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/ZipseLu/lmms-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/ZipseLu/lmms-mcp",
+        "stars": 7,
+        "license": "MIT"
+      }
+    ],
+    "mixxx-dj-software": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/mixxxdj/mixxx/wiki/Midi-Scripting",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/cloudygetty-ai/mixxx-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/cloudygetty-ai/mixxx-mcp",
+        "stars": 1,
+        "license": "MIT"
+      }
+    ],
+    "shotcut": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/mltframework/shotcut/pull/1941",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/matrodrigs/shotcut-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/matrodrigs/shotcut-mcp",
+        "stars": 29,
+        "license": "MIT"
+      }
+    ],
+    "openshot-video-editor": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.openshot.org/files/libopenshot/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://cloud.openshot.org/doc/api_endpoints.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "pitivi": [
+      {
+        "kind": "none",
+        "source": "https://www.pitivi.org/manual/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "olive": [
+      {
+        "kind": "none",
+        "source": "https://github.com/olive-editor/olive",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "showtime": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Showtime/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "celluloid": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://celluloid-player.github.io",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "flowblade": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jliljebl/flowblade",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gnome-sound-recorder": [
+      {
+        "kind": "none",
+        "source": "https://wiki.gnome.org/Apps/SoundRecorder",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "passwords-and-keys": [
+      {
+        "kind": "none",
+        "source": "https://wiki.gnome.org/Apps/Seahorse",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "ungoogled-chromium": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ungoogled-software/ungoogled-chromium",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "floorp": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/Floorp-Projects/floorp-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Frumane/gecko-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Frumane/gecko-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "librewolf": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Frumane/gecko-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Frumane/gecko-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "zen": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/sh6drack/zen-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/sh6drack/zen-mcp",
+        "stars": 29,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Frumane/gecko-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Frumane/gecko-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "musicbrainz-picard": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://picard-docs.musicbrainz.org/en/v3.0/usage/exec_commands.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "rhythmbox": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://manpages.debian.org/testing/rhythmbox/rhythmbox-client.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://wiki.gnome.org/Apps/Rhythmbox/Plugins",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "strawberry-music-player": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://man.archlinux.org/man/strawberry.1.en",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://wiki.strawberrymusicplayer.org/wiki/Using_MPRIS2",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "nicotine": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/h-3303/flacli",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/h-3303/flacli",
+        "stars": 1,
+        "license": "GPL-3.0"
+      }
+    ],
+    "qbittorrent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/nicholaswilde/qbittorrent-mcp-rs",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/nicholaswilde/qbittorrent-mcp-rs",
+        "stars": 12,
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/jabberjabberjabber/qbit-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/jabberjabberjabber/qbit-mcp",
+        "stars": 3,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/yjl9903/nqbtc",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/yjl9903/nqbtc",
+        "stars": 3,
+        "license": "MIT"
+      }
+    ],
+    "fragments": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Fragments",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "transmission": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/transmission/transmission/blob/main/docs/rpc-spec.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://man.archlinux.org/man/transmission-remote.1",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/philogicae/transmission-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/philogicae/transmission-mcp",
+        "stars": 6,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/cronus42/transmission-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/cronus42/transmission-mcp",
+        "stars": 4,
+        "license": "MIT"
+      }
+    ],
+    "frog": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TenderOwl/Frog",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "foliate": [
+      {
+        "kind": "none",
+        "source": "https://github.com/johnfactotum/foliate",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "pika-backup": [
+      {
+        "kind": "none",
+        "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "d-j-dup-backups": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://man.archlinux.org/man/extra/deja-dup/deja-dup.1.en",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "kbackup": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.kde.org/trunk_kf6/en/kbackup/kbackup/automating.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "gnome-calculator": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/GNOME/gnome-calculator/main/data/gnome-calculator.1",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "gnome-calendar": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Calendar/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gnome-maps": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Maps/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gnome-clocks": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Clocks/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "ark": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/KDE/ark/master/doc/man-ark.1.docbook",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "file-roller": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/GNOME/file-roller/master/README_COMMANDLINE",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "simple-scan": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/SimpleScan/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "opentoonz": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://opentoonz.readthedocs.io/en/latest/toonzscript.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://morevnaproject.org/2016/11/27/use-opentoonz-cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://pypi.org/project/opentoonz-mcp/",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/konkomaji/opentoonz-mcp",
+        "stars": 4,
+        "license": "MIT"
+      }
+    ],
+    "neochat": [
+      {
+        "kind": "none",
+        "source": "https://invent.kde.org/network/neochat/-/raw/master/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gnu-octave": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.octave.org/latest/Command-Line-Options.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/fmcato/octave-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/fmcato/octave-mcp",
+        "stars": 4,
+        "license": "GPL-3.0"
+      }
+    ],
+    "db-browser-for-sqlite": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/sqlitebrowser/sqlitebrowser/wiki/Command-Line-Interface",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "video-trimmer": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/VideoTrimmer/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "video-downloader": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Unrud/video-downloader",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "secrets": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Secrets/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "pixelorama": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://pixelorama.org/user_manual/cli/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "pinta": [
+      {
+        "kind": "none",
+        "source": "https://github.com/PintaProject/Pinta",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "solvespace": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/solvespace/solvespace/blob/master/exposed/DOC.txt",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://manpages.debian.org/testing/solvespace/solvespace-cli.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "pdfarranger": [
+      {
+        "kind": "none",
+        "source": "https://github.com/pdfarranger/pdfarranger",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "ruffle": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/ruffle-rs/ruffle/wiki/Using-Ruffle",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "audacious": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://man.archlinux.org/man/audtool.1.en",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ]
+  }
+}

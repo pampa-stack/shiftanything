@@ -1,0 +1,640 @@
+{
+  "lot": 7,
+  "apps": {
+    "twenty": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.twenty.com/developers/extend/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.twenty.com/developers/extend/apps/operations/cli",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.twenty.com/developers/extend/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/mhenry3164/twenty-crm-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/mhenry3164/twenty-crm-mcp-server",
+        "stars": 109,
+        "license": "MIT"
+      }
+    ],
+    "wg-easy": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://wg-easy.github.io/wg-easy/latest/advanced/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "wgdashboard": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.wgdashboard.dev/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "headscale-ui": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gurucomputing/headscale-ui",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "opnsense": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.opnsense.org/development/how-tos/api.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/vespo92/OPNSenseMCP",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/vespo92/OPNSenseMCP",
+        "stars": 98,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/lucamarien/opnsense-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/lucamarien/opnsense-mcp-server",
+        "stars": 28,
+        "license": "MIT"
+      }
+    ],
+    "opensnitch": [
+      {
+        "kind": "none",
+        "source": "https://github.com/evilsocket/opensnitch/wiki/Dependencies-and-how-it-works",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "portmaster": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.safing.io/portmaster/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "netalertx": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.netalertx.com/API/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.netalertx.com/API_MCP/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "ntopng": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.ntop.org/guides/ntopng/api/rest/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://www.ntop.org/guides/ntopng/nanalyst/mcp_server.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "malcolm": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://malcolm.fyi/docs/api.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "pangolin": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.pangolin.net/manage/integration-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.pangolin.net/manage/clients/platforms/cli",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "velociraptor": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.velociraptor.app/docs/server_automation/server_api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.velociraptor.app/docs/cli/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/socfortress/velociraptor-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/socfortress/velociraptor-mcp-server",
+        "stars": 44,
+        "license": "AGPL-3.0"
+      }
+    ],
+    "opensearch-dashboards": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.opensearch.org/latest/dashboards/management/saved-objects-api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/eemijuntunen/opensearch-dashboards-mcp-server-py",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/eemijuntunen/opensearch-dashboards-mcp-server-py",
+        "stars": 1,
+        "license": "NOASSERTION"
+      }
+    ],
+    "checkmate": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://checkmate.so/docs/getting-started/api-reference",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "openobserve": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://openobserve.ai/docs/reference/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://openobserve.ai/docs/integration/ai/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "zabbix": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.zabbix.com/documentation/current/en/manual/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://www.zabbix.com/documentation/current/en/manual/concepts/mcp_server",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "authentik-community": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://api.goauthentik.io/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/nikitatsym/authentik-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/nikitatsym/authentik-mcp",
+        "stars": 1,
+        "license": "NOASSERTION"
+      }
+    ],
+    "pocket-id": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://pocket-id.org/docs/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "ente-auth": [
+      {
+        "kind": "none",
+        "source": "https://ente.com/help/cli/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "wireguard-windows": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/WireGuard/wireguard-windows/blob/master/docs/enterprise.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "misp": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.misp-project.org/openapi/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/MISP/misp-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "dfir-iris": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.dfir-iris.org/operations/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/srozb/iris-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/srozb/iris-mcp",
+        "stars": 6,
+        "license": "MIT"
+      }
+    ],
+    "timesketch": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://timesketch.org/developers/api-client/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://timesketch.org/guides/user/cli-client/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/timesketch/timesketch-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "nginx-proxy-manager": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/backend/schema/swagger.json",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/b3nw/nginx-proxy-manager-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/b3nw/nginx-proxy-manager-mcp",
+        "stars": 17,
+        "license": "NOASSERTION"
+      }
+    ],
+    "passbolt-community": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://help.passbolt.com/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/passbolt/go-passbolt-cli",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/scadra/passbolt-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/scadra/passbolt-mcp",
+        "stars": 1,
+        "license": "AGPL-3.0"
+      }
+    ],
+    "plakar-community": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://plakar.io/docs/community/v1.1.0/references/commands/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "freetube": [
+      {
+        "kind": "none",
+        "source": "https://docs.freetubeapp.io/usage/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "defectdojo-community": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.defectdojo.com/automation/api/api-v2-docs/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/DefectDojo/defectdojo-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "dependency-track": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.dependencytrack.org/integrations/rest-api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/secprog/dependency-track-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/secprog/dependency-track-mcp",
+        "stars": 6,
+        "license": "MIT"
+      }
+    ],
+    "certimate": [
+      {
+        "kind": "none",
+        "source": "https://docs.certimate.me/docs/introduction/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "tunnelblick": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://tunnelblick.net/cAppleScriptSupport.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "amnezia-vpn": [
+      {
+        "kind": "none",
+        "source": "https://docs.amnezia.org/documentation",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "openvpn-gui": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/OpenVPN/openvpn-gui/blob/master/README.rst",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "rescuezilla": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/rescuezilla/rescuezilla/blob/master/CHANGELOG.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "restic-browser": [
+      {
+        "kind": "none",
+        "source": "https://github.com/emuell/restic-browser",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "caesium": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Lymphatus/caesium-clt",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "imageoptim": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://imageoptim.com/command-line.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://imageoptim.com/api/post",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "photodemon": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tannerhelland/PhotoDemon",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "shutter-encoder": [
+      {
+        "kind": "none",
+        "source": "https://www.shutterencoder.com/documentation/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "sonobus": [
+      {
+        "kind": "none",
+        "source": "https://sonobus.net/sonobus_userguide.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "corteza": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.cortezaproject.org/corteza-docs/2026.9/integrator-guide/accessing-corteza/api-clients.html",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.cortezaproject.org/corteza-docs/2026.9/devops-guide/references/cli-reference.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "softether-vpn-client": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/SoftEtherVPN/SoftEtherVPN/blob/master/developer_tools/vpnserver-jsonrpc-clients/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.softether.org/4-docs/1-manual/6._Command_Line_Management_Utility_Manual",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "mullvad-browser": [
+      {
+        "kind": "none",
+        "source": "https://mullvad.net/en/help/install-mullvad-browser",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "aliasvault": [
+      {
+        "kind": "none",
+        "source": "https://docs.aliasvault.com/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "headplane": [
+      {
+        "kind": "none",
+        "source": "https://headplane.net/configuration",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "lulu": [
+      {
+        "kind": "none",
+        "source": "https://objective-see.org/products/lulu.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "system-informer": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Xiaobocai08/system-informer-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Xiaobocai08/system-informer-mcp",
+        "stars": 5,
+        "license": "NOASSERTION"
+      }
+    ],
+    "onionshare": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.onionshare.org/2.6/en/advanced.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "authelia": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.authelia.com/reference/cli/authelia/authelia/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "taskexplorer": [
+      {
+        "kind": "none",
+        "source": "https://github.com/DavidXanatos/TaskExplorer",
+        "verified_at": "2026-11-28"
+      }
+    ]
+  }
+}

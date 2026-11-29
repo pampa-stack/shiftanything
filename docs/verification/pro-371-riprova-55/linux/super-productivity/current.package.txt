@@ -1,0 +1,20 @@
+
+Super Productivity - To-do list and time tracker
+
+          ID: com.super_productivity.SuperProductivity
+         Ref: app/com.super_productivity.SuperProductivity/x86_64/stable
+        Arch: x86_64
+      Branch: stable
+     Version: v20.2.0
+     License: MIT
+      Origin: flathub
+  Collection: org.flathub.Stable
+Installation: user
+   Installed: 370.7 MB
+     Runtime: org.freedesktop.Platform/x86_64/25.08
+         Sdk: org.freedesktop.Sdk/x86_64/25.08
+
+      Commit: a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e
+      Parent: 33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8
+     Subject: Merge pull request #150 from flathub/update-master-bfd9a4b (1f61105f7b44)
+        Date: 2026-11-28 22:02:25 +0000

@@ -95,7 +95,8 @@ pub fn configuration_in(root: &std::path::Path) -> Result<String, String> {
     let catalog = support.join("curated.json");
     let comparison_script = support.join("shifter.py");
     let comparison_data = support.join("shifter.json");
-    for target in [&script, &catalog, &comparison_script, &comparison_data] {
+    let labels_script = support.join("etichette_agente.py");
+    for target in [&script, &catalog, &comparison_script, &comparison_data, &labels_script] {
         if std::fs::symlink_metadata(target).is_ok_and(|m| m.file_type().is_symlink()) {
             return Err("MCP support file is a symlink".into());
         }
@@ -104,6 +105,7 @@ pub fn configuration_in(root: &std::path::Path) -> Result<String, String> {
     crate::paths::write_atomic(&catalog, include_bytes!("../../core/curated.json"))?;
     crate::paths::write_atomic(&comparison_script, include_bytes!("../../../tools/shifter.py"))?;
     crate::paths::write_atomic(&comparison_data, include_bytes!("../../core/shifter.json"))?;
+    crate::paths::write_atomic(&labels_script, include_bytes!("../../../tools/etichette_agente.py"))?;
     serde_json::to_string_pretty(&serde_json::json!({"mcpServers": {"shiftanything": {
         "command": uv, "args": ["run", script.to_string_lossy(),
             "--automation-read-root", root.to_string_lossy(), "--automation-write-root", root.to_string_lossy(),

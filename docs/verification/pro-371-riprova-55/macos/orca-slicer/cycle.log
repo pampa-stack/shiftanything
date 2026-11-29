@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v2.5.2 Dmg https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Mac_universal_V2.5.2.dmg 359667480 6ea1afcdffb7e9ab011e2d6f6db665cb18463d1c4774591cd5db7ee0225479d9
+PASS OFFICIAL v2.5.3 Dmg https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg 364915932 7bc16298bf452f6c497e639c7e87d7f91725c0758ba97828fb48282a129af7bc
+NATIVE ORIGIN orca-slicer GitHub
+PASS OFFICIAL v2.5.2 Dmg https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Mac_universal_V2.5.2.dmg 359667480 6ea1afcdffb7e9ab011e2d6f6db665cb18463d1c4774591cd5db7ee0225479d9
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-orca-slicer.cWMFlob6/Applications/OrcaSlicer.app
+PASS NATIVE orca-slicer install: OrcaSlicer installed: 2.5.2; package_bytes=359667480; elapsed=97.463s
+Identifier=com.orcaslicer.OrcaSlicer
+TeamIdentifier=XQK7C38HH5
+/private/tmp/shift55-mac.MzaKfoFJ/profile-orca-slicer.cWMFlob6/Applications/OrcaSlicer.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Li Jiang (XQK7C38HH5)
+BUNDLE VERSION 2.5.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN orca-slicer GitHub
+PASS OFFICIAL v2.5.3 Dmg https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg 364915932 7bc16298bf452f6c497e639c7e87d7f91725c0758ba97828fb48282a129af7bc
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-orca-slicer.cWMFlob6/Applications/OrcaSlicer.app
+PASS NATIVE orca-slicer update: OrcaSlicer updated to 2.5.3; package_bytes=364915932; elapsed=75.085s
+Identifier=com.orcaslicer.OrcaSlicer
+TeamIdentifier=XQK7C38HH5
+/private/tmp/shift55-mac.MzaKfoFJ/profile-orca-slicer.cWMFlob6/Applications/OrcaSlicer.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Li Jiang (XQK7C38HH5)
+BUNDLE VERSION 2.5.3
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE orca-slicer open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-orca-slicer.cWMFlob6/Applications/OrcaSlicer.app
+PROCESSES 21760 /private/tmp/shift55-mac.MzaKfoFJ/profile-orca-slicer.cWMFlob6/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer;
+CAPTURE window=9201 PNG image data, 2400 x 1600, 8-bit/color RGBA, non-interlaced
+PASS NATIVE orca-slicer remove: OrcaSlicer was removed; package_bytes=0; elapsed=0.116s
+PASS NATIVE CYCLE orca-slicer, private Trash and synthetic data preserved

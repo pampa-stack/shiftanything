@@ -884,6 +884,12 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return false;
     }
+    // JASP's reviewed GitHub recipe is the Windows x64 MSI (receipts for v0.98.8 and v0.99.0, #103).
+    // Linux x64 stays verified because its Flathub route is what the catalog verified there; the
+    // interface gates the install button on this answer. Every other system has no recipe (#129).
+    if stems.contains(&crate::curated::JASP.id) {
+        return platform == linux_x64;
+    }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
         .any(|id| stems.contains(id))
@@ -1096,6 +1102,19 @@ mod tests {
                     let platform = Platform { os, arch };
                     assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn jasp_is_offered_only_where_the_catalog_verified_it() {
+        // The relation: the GitHub recipe gate says yes exactly on the systems whose verified list names JASP.
+        let list: serde_json::Value = serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap();
+        let verified = |os: &str, arch: &str| list[os][arch].as_array().is_some_and(|ids| ids.iter().any(|id| id == "jasp"));
+        for (os, name) in [(Os::Windows, "windows"), (Os::MacOs, "macos"), (Os::Linux, "linux"), (Os::FreeBsd, "freebsd")] {
+            for (arch, arch_name) in [(Arch::X64, "x64"), (Arch::Arm64, "arm64")] {
+                let platform = Platform { os, arch };
+                assert_eq!(recipe_platform_verified(&["jasp"], platform), verified(name, arch_name), "jasp on {platform:?}");
             }
         }
     }

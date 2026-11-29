@@ -16,7 +16,7 @@ apps/
   artcraft-launcher-web                 the same UI in the browser (trunk; catalog and downloads only)
 xtask/                                  cargo xtask ci | wasm | version | ico
 packaging/                              macOS, Windows, Linux, FreeBSD and web packaging scripts
-assets/app-icon/                        the launcher's own icon (master SVG, renders, tray icons)
+assets/app-icon/                        the packages' icon, made from assets/shiftanything/icon.png (renders, .ico, .icns, SOURCE.json)
 assets/app-icons/                       the Craft apps' icons, copied from each app's repo
 assets/fonts/                           Archivo, Inter, Geist Mono (OFL-1.1): getartcraft.com's faces
 ```
@@ -48,4 +48,4 @@ A CJK language is drawn with the system's own CJK font (`crates/ui-egui/src/cjk_
 
 ## Icons and brand assets
 
-`ATTRIBUTION.md` has a row per bundled asset: path, title, author, source, licence. The ArtCraft name, logo and "A" mark in `docs/brand/` (the header logo and the tray icon) are trademarks, not MIT/Apache (`docs/brand/LICENSE-brand.txt`). The app icon and the tray icon are renders of the supplied "A" mark. `packaging/icons.sh` (needs `resvg`; runs on any OS) regenerates them. `assets/app-icons/` is copied from each app's repo (`assets/app-icon/hicolor/128x128/apps/ai.storyteller.<app>.png`).
+`ATTRIBUTION.md` has a row per bundled asset: path, title, author, source, licence. The ArtCraft name, logo and "A" mark in `docs/brand/` (the header logo and the tray icon) are trademarks, not MIT/Apache (`docs/brand/LICENSE-brand.txt`). The app icon of the packages (`assets/app-icon/`) is made from the Sh*ftAnything icon, `assets/shiftanything/icon.png`, never from the "A" mark (#138): `packaging/icons.sh` (needs Pillow and cargo; runs on any OS) regenerates it and `tools/tests/test_icone_marchio.py` checks it. `assets/app-icons/` is copied from each app's repo (`assets/app-icon/hicolor/128x128/apps/ai.storyteller.<app>.png`).

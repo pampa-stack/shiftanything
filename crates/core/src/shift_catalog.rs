@@ -420,6 +420,21 @@ mod tests {
         assert!(Catalog::bundled("{}", r#"{"sequence":3,"date":"yesterday","file_sha256":"abc"}"#).is_err());
     }
 
+    /// The file the Python tool signs must be the file the Rust verifier accepts: the two sides share no code.
+    /// Fixtures made by `tools/catalogo_prova_locale.py` with a throwaway key whose private half was never saved.
+    #[test]
+    fn a_file_signed_by_the_python_tool_is_accepted_and_a_wrong_key_is_not() {
+        let key = key_from_pem(include_str!("../tests/fixtures/shift-catalog-test-public-key.pem")).unwrap();
+        let good = include_bytes!("../tests/fixtures/shift-catalog-v1.python-signed");
+        let catalog = verify(good, &key, &none()).unwrap();
+        assert_eq!((catalog.sequence, catalog.date.as_str()), (2, "2026-11-29"));
+        assert_eq!(catalog.verified["linux"]["x64"].len(), 272);
+        assert_eq!(verify(include_bytes!("../tests/fixtures/shift-catalog-v1.python-wrong-key"), &key, &none()), Err(Reject::BadSignature));
+        // CRLF line endings would change the signed bytes: the signature must fail, never be forgiven.
+        let crlf = String::from_utf8(good.to_vec()).unwrap().replace('\n', "\r\n");
+        assert!(verify(crlf.as_bytes(), &key, &none()).is_err());
+    }
+
     #[test]
     fn too_many_architectures_in_one_system_are_rejected() {
         let archs: Vec<_> = (0..=MAX_ARCHITECTURES).map(|n| format!("\"a{n}\":[]")).collect();

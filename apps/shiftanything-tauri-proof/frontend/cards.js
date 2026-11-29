@@ -207,18 +207,25 @@
   }
 
   // ---- a card already in the page: only the fields the file may change -------------------------------------------
-  const where = id => ({
-    nodes: [...document.querySelectorAll('[data-app]')].filter(node => node.dataset.app === id),
-    detail: document.getElementById(`app-detail-${id}`)?.content,
-  });
-  function setStar(link, found) {
-    const title = link.getAttribute('title') || '';
-    const label = /^[^·]*· (.*) · \d{4}-\d{2}-\d{2}$/.exec(title)?.[1];
+  // One pass over the grid and the list, so that each update finds its nodes without searching the page.
+  let index;
+  const where = id => {
+    if (!index) {
+      index = new Map();
+      for (const node of [...grid.children, ...rows.children]) {
+        const key = node.dataset?.app;
+        if (key !== undefined) index.set(key, [...(index.get(key) || []), node]);
+      }
+    }
+    return {nodes: index.get(id) || [], detail: document.getElementById(`app-detail-${id}`)?.content};
+  };
+  function setStar(link, found, written) {
+    const label = /^[^·]*· (.*) · \d{4}-\d{2}-\d{2}$/.exec(link.getAttribute('title') || '')?.[1];
     if (!label) return;
-    const whole = `${numberFormat.format(found.count)} · ${label} · ${found.date}`;
+    const whole = `${written.whole} · ${label} · ${found.date}`;
     link.setAttribute('title', whole);
     link.setAttribute('aria-label', whole);
-    link.textContent = link.textContent.startsWith('★') ? `★ ${fmt.count(found.count, language)}` : `${fmt.count(found.count, language)} Flathub`;
+    link.textContent = link.textContent.startsWith('★') ? `★ ${written.short}` : `${written.short} Flathub`;
   }
   function patchOne(patch) {
     const {nodes, detail} = where(patch.id);
@@ -240,7 +247,8 @@
     for (const group of ['stars', 'popularity']) {
       if (!patch[group]) continue;
       const wanted = group === 'stars' ? link => link.textContent.startsWith('★') : link => link.textContent.endsWith('Flathub');
-      for (const scope of scopes) for (const link of scope.querySelectorAll('.star-count')) if (wanted(link)) setStar(link, patch[group]);
+      const written = {whole: numberFormat.format(patch[group].count), short: fmt.count(patch[group].count, language)};
+      for (const scope of scopes) for (const link of scope.querySelectorAll('.star-count')) if (wanted(link)) setStar(link, patch[group], written);
       for (const node of nodes) node.setAttribute('data-stars', patch[group].count);
     }
     if (patch.release) {

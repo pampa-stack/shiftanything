@@ -930,7 +930,7 @@ mod tests {
             ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
             ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
             ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
-            ("gridcraft", &[("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"), ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi")]),
+            ("gridcraft", &[("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"), ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"), ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi")]),
             ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
             ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
             ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
@@ -1122,7 +1122,7 @@ mod tests {
     fn qualified_mac_dmg_matches_only_the_exact_reviewed_apple_silicon_artifact() {
         let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags) in [
-            (crate::curated::OPENCLAW, &["v2026.11.9", "v2026.11.10"][..]),
+            (crate::curated::OPENCLAW, &["v2026.11.9", "v2026.11.10", "v2026.11.11"][..]),
             (crate::curated::PLAYCOVER, &["3.0.0", "3.1.0"]),
             (crate::curated::MATERIAL_MAKER, &["1.7", "1.8"]),
             (crate::curated::MULLVAD_BROWSER, &["16.0.2", "16.0.3"]),
@@ -1139,7 +1139,7 @@ mod tests {
             (crate::curated::SUNSHINE, &["v2026.906.222525", "v2026.914.233613"]),
             (crate::curated::OPENTTD, &["15.2", "15.3"]),
             (crate::curated::GNUCASH, &["5.16", "5.17"]),
-            (crate::curated::FLOORP, &["v12.21.1", "v12.21.2"]),
+            (crate::curated::FLOORP, &["v12.21.1", "v12.21.2", "v12.21.3"]),
             (crate::curated::JELLYFIN_DESKTOP, &["v1.11.1", "v1.12.0"]),
             (crate::curated::RECTANGLE, &["v2.0.4", "v2.0.5"]),
             (crate::curated::CODEEDIT, &["v0.3.5", "v0.3.6"]),
@@ -1181,7 +1181,7 @@ mod tests {
             (crate::curated::HEADLAMP, &["v0.45.0", "v0.46.0"]),
             (crate::curated::KAP, &["v3.5.5", "v3.6.0"]),
             (crate::curated::SIMPLEX_CHAT, &["v7.1.3", "v7.1.4", "v7.1.5"]),
-            (crate::curated::LOCALAI, &["v5.0.0", "v5.0.1"]),
+            (crate::curated::LOCALAI, &["v5.0.0", "v5.0.1", "v5.1.0"]),
             (crate::curated::UPSCAYL, &["v2.11.5", "v2.15.0"]),
             (crate::curated::LOSSLESSCUT, &["v3.70.1", "v3.70.2"]),
             (crate::curated::BRUNO, &["v4.3.0", "v4.4.0"]),

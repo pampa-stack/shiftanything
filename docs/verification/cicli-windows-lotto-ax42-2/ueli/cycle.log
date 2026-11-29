@@ -1,0 +1,97 @@
+### detect
+BEFORE none
+EXIT=0
+### install v9.29.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\ueli-v9.29.0.json
+OFFICIAL https://github.com/oliverschwendener/ueli/releases/download/v9.29.0/Ueli-9.29.0.msi bytes=171053056 sha256=800c42a3cfcdb0a49e555706a2742982565d454bdd55118d4519956ac5c51547
+PINNED v9.29.0 from GitHub
+AFTER version=9.29.0 source=Msi location=C:\Program Files\ueli\Ueli.exe package={A8D994E5-3446-4486-980C-E91E71AAF435}
+VERIFIED Ueli-9.29.0.msi v9.29.0 bytes=171053056 sha256=800c42a3cfcdb0a49e555706a2742982565d454bdd55118d4519956ac5c51547
+PASS install 25.6s: ueli installed: 9.29.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\ueli.txt
+### launch
+BEFORE version=9.29.0 source=Msi location=C:\Program Files\ueli\Ueli.exe package={A8D994E5-3446-4486-980C-E91E71AAF435}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name    Id MainWindowTitle FileVersion Path                          
+----    -- --------------- ----------- ----                          
+Ueli  6552                 9.29.0      C:\Program Files\ueli\Ueli.exe
+Ueli 13844                 9.29.0      C:\Program Files\ueli\Ueli.exe
+Ueli 13976 Ueli            9.29.0      C:\Program Files\ueli\Ueli.exe
+Ueli 15128                 9.29.0      C:\Program Files\ueli\Ueli.exe
+
+
+
+### window
+WINDOW 347 176 949 577 Ueli
+### close
+
+Name    Id MainWindowTitle FileVersion Path                          
+----    -- --------------- ----------- ----                          
+Ueli  6552                 9.29.0      C:\Program Files\ueli\Ueli.exe
+Ueli 13844                 9.29.0      C:\Program Files\ueli\Ueli.exe
+Ueli 13976 Ueli            9.29.0      C:\Program Files\ueli\Ueli.exe
+Ueli 15128                 9.29.0      C:\Program Files\ueli\Ueli.exe
+
+
+
+CLOSED 4
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v9.29.1
+BEFORE version=9.29.0 source=Msi location=C:\Program Files\ueli\Ueli.exe package={A8D994E5-3446-4486-980C-E91E71AAF435}
+RELEASE_JSON C:\sq\wax\releases\ueli-v9.29.1.json
+OFFICIAL https://github.com/oliverschwendener/ueli/releases/download/v9.29.1/Ueli-9.29.1.msi bytes=198361088 sha256=57a1020829a43817cc8103649ef7bc3d21fe319853309417d37bc2f33c3fb5a7
+AFTER version=9.29.1 source=Msi location=C:\Program Files\ueli\Ueli.exe package={E38507E7-5E14-4669-A1C6-2C383E3AF707}
+VERIFIED Ueli-9.29.1.msi v9.29.1 bytes=198361088 sha256=57a1020829a43817cc8103649ef7bc3d21fe319853309417d37bc2f33c3fb5a7
+PASS update 12.7s: ueli updated to 9.29.1
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\ueli\Ueli.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=9.29.1 source=Msi location=C:\Program Files\ueli\Ueli.exe package={E38507E7-5E14-4669-A1C6-2C383E3AF707}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name    Id MainWindowTitle FileVersion Path                          
+----    -- --------------- ----------- ----                          
+Ueli  1492 Ueli            9.29.1      C:\Program Files\ueli\Ueli.exe
+Ueli  5684                 9.29.1      C:\Program Files\ueli\Ueli.exe
+Ueli 13816                 9.29.1      C:\Program Files\ueli\Ueli.exe
+Ueli 14656                 9.29.1      C:\Program Files\ueli\Ueli.exe
+
+
+
+### window
+WINDOW 339 176 941 577 Ueli
+### close
+
+Name    Id MainWindowTitle FileVersion Path                          
+----    -- --------------- ----------- ----                          
+Ueli  1492 Ueli            9.29.1      C:\Program Files\ueli\Ueli.exe
+Ueli  5684                 9.29.1      C:\Program Files\ueli\Ueli.exe
+Ueli 13816                 9.29.1      C:\Program Files\ueli\Ueli.exe
+Ueli 14656                 9.29.1      C:\Program Files\ueli\Ueli.exe
+
+
+
+CLOSED 4
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=9.29.1 source=Msi location=C:\Program Files\ueli\Ueli.exe package={E38507E7-5E14-4669-A1C6-2C383E3AF707}
+AFTER none
+PASS uninstall 3.9s: ueli was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\ueli.txt
+EXE_PRESENT C:\Program Files\ueli\Ueli.exe = False
+FOLDER_LEFT C:\Program Files\ueli = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

@@ -5480,10 +5480,15 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         h.run_steps(4);
         assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter);
         h.get_by_label("LibreCAD");
-        // AutoCAD has more functions than it has evidence for: only the proven one is checked, so FreeCAD and LibreCAD keep
-        // the coverage they had (1 of 1), and the functions without proof are listed but unchecked.
-        assert!(h.get_all_by_label("1/1").count() >= 2, "{language}: proven function only");
-        assert!(h.query_by_label("1/4").is_none(), "{language}: unproven functions are not counted by default");
+        // Since the proofs of #85 every AutoCAD function has a proof for some app (CadCraft documents all four), so all four open
+        // checked. "Not found" is out of the denominator and listed as "to verify": FreeCAD has two documented functions (one
+        // confirmed, one partial) and two to verify; LibreCAD one confirmed and three to verify. Neither shows 1 of 4.
+        let to_verify = |n: usize| if language == "it" { format!("Da verificare: {n}") } else { format!("To verify: {n}") };
+        h.get_by_label("1/2");
+        h.get_by_label(&to_verify(2));
+        h.get_by_label("1/1");
+        h.get_by_label(&to_verify(3));
+        assert!(h.query_by_label("1/4").is_none(), "{language}: functions not found are not in the denominator");
         snapshot(&mut h, &format!("shifter-autocad-{language}"));
     }
 }
@@ -5502,7 +5507,7 @@ fn the_ranking_window_shows_what_the_agent_tool_serves() {
     {
         let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
         // Tall enough for every row: the table only builds the rows that are on screen.
-        h.set_size(egui::vec2(1440.0, 16000.0));
+        h.set_size(egui::vec2(1440.0, 32000.0));
         h.state_mut().as_mut().unwrap().settings.language = language.into();
         h.run_steps(4);
         h.get_by_role_and_label(egui::accesskit::Role::Button, kits).click_accesskit();

@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE DashBeam_0.7.2_x64_en-US.msi bytes=15388672 sha256=a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac
+PROP UpgradeCode={BCE8FF52-B201-5926-907E-2FF3B219BBF2}
+PROP ALLUSERS=1
+PROP Manufacturer=dashbeam
+PROP ProductCode={8F58498D-E6CC-4D04-A822-80629B99BEAE}
+PROP ProductName=DashBeam
+PROP ProductVersion=0.7.2
+MSIEXEC_INSTALL_EXIT=0
+REG {8F58498D-E6CC-4D04-A822-80629B99BEAE} | DisplayName=DashBeam | Publisher=dashbeam | DisplayVersion=0.7.2 | InstallLocation=C:\Program Files\DashBeam\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\DashBeam
+EXE DashBeam.exe FileVersion=0.7.2 Signed=NotSigned
+LNK DashBeam.lnk -> C:\Program Files\DashBeam\DashBeam.exe
+LNK DashBeam.lnk -> C:\Program Files\DashBeam\DashBeam.exe
+MSIEXEC_REMOVE {8F58498D-E6CC-4D04-A822-80629B99BEAE} EXIT=0
+LEFT 0 uninstall records

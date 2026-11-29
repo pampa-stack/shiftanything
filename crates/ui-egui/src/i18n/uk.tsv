@@ -641,7 +641,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Comparison data unavailable	Дані для порівняння недоступні
 	Complete requirements first, then documented coverage and name.	Спочатку виконані вимоги, потім документоване покриття та назва.
 	Confirmed	Підтверджено
-	Coverage counts confirmed features only. Partial and unverified remain separate.	У покритті враховуються лише підтверджені функції. Часткові та неперевірені враховуються окремо.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	Покриття враховує підтверджені функції серед тих, що мають задокументований стан. Функції, яких не знайдено, показано як «Потрібно перевірити», і вони покриття не знижують.
+	To verify: {n}	Потрібно перевірити: {n}
 	Documented coverage	Документоване покриття
 	Evidence checked	Перевірені підтвердження
 	Features to compare	Функції для порівняння

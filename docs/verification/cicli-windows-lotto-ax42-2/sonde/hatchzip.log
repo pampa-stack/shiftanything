@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE HatchZip-x64.msi bytes=11395072 sha256=0bf1bfe36817b5327f2cc603a607df26c101999d2d721fb82a1293e92fa2754c
+PROP UpgradeCode={083ECD39-645A-4455-AC0F-1647AC24D57A}
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={D6093110-03E5-4BB1-A60A-DA00B20A5A37}
+PROP ProductName=HatchZip
+PROP ProductVersion=0.1.12
+MSIEXEC_INSTALL_EXIT=0
+REG {D6093110-03E5-4BB1-A60A-DA00B20A5A37} | DisplayName=HatchZip | Publisher=(persona fisica, omesso) | DisplayVersion=0.1.12 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Users\Administrator\AppData\Local\Programs\HatchZip
+EXE hatchzip-gui.exe FileVersion=0.1.12 Signed=NotSigned
+EXE hatchzip.exe FileVersion=0.1.12 Signed=NotSigned
+EXE hz.exe FileVersion=0.1.12 Signed=NotSigned
+LNK HatchZip.lnk -> C:\Users\Administrator\AppData\Local\Programs\HatchZip\hatchzip-gui.exe
+MSIEXEC_REMOVE {D6093110-03E5-4BB1-A60A-DA00B20A5A37} EXIT=0
+LEFT 0 uninstall records

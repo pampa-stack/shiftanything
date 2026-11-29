@@ -1,0 +1,13 @@
+CURL_EXIT=0
+FILE Komi-Store-1.9.4.msi bytes=195867024 sha256=1fae8a17182c3ce0897377c352ea66e61103b6c3a9c4d748aeb208cfd7d556c8
+PROP UpgradeCode={16636F66-9D1D-3170-9C91-429014251BB0}
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={8E154FDA-1629-3189-90A3-308D1A23AF0F}
+PROP ProductName=Komi-Store
+PROP ProductVersion=1.9.4
+MSIEXEC_INSTALL_EXIT=0
+REG {8E154FDA-1629-3189-90A3-308D1A23AF0F} | DisplayName=Komi-Store | Publisher=(persona fisica, omesso) | DisplayVersion=1.9.4 | InstallLocation=C:\Users\Administrator\AppData\Local\Komi-Store\ | WindowsInstaller=1 | SystemComponent=
+LNK Komi-Store.lnk -> C:\Users\Administrator\AppData\Local\Komi-Store\Komi-Store.exe
+LNK Komi-Store.lnk -> C:\Users\Administrator\AppData\Local\Komi-Store\Komi-Store.exe
+MSIEXEC_REMOVE {8E154FDA-1629-3189-90A3-308D1A23AF0F} EXIT=0
+LEFT 0 uninstall records

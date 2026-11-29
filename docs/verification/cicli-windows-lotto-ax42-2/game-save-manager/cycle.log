@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.6.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\game-save-manager-v1.6.0.json
+OFFICIAL https://github.com/mcthesw/game-save-manager/releases/download/v1.6.0/RGSM_1.6.0_x64_en-US.msi bytes=8261632 sha256=acc248d239f7912ec267fd03df97d23cadaf38819e9779dc638c7262cb5de7e5
+PINNED v1.6.0 from GitHub
+AFTER version=1.6.0 source=Msi location=C:\Program Files\RGSM\rgsm.exe package={89F32E0E-0436-43D3-A1AE-FF8FE66042A7}
+VERIFIED RGSM_1.6.0_x64_en-US.msi v1.6.0 bytes=8261632 sha256=acc248d239f7912ec267fd03df97d23cadaf38819e9779dc638c7262cb5de7e5
+PASS install 11.3s: Game Save Manager installed: 1.6.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\game-save-manager.txt
+### launch
+BEFORE version=1.6.0 source=Msi location=C:\Program Files\RGSM\rgsm.exe package={89F32E0E-0436-43D3-A1AE-FF8FE66042A7}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name   Id MainWindowTitle   FileVersion Path                          
+----   -- ---------------   ----------- ----                          
+rgsm 1844 Game Save Manager 1.6.0       C:\Program Files\RGSM\rgsm.exe
+
+
+
+### window
+WINDOW 7 0 1289 813 Game Save Manager
+### close
+
+Name   Id MainWindowTitle   FileVersion Path                          
+----   -- ---------------   ----------- ----                          
+rgsm 1844 Game Save Manager 1.6.0       C:\Program Files\RGSM\rgsm.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### update v1.8.0
+BEFORE version=1.6.0 source=Msi location=C:\Program Files\RGSM\rgsm.exe package={89F32E0E-0436-43D3-A1AE-FF8FE66042A7}
+RELEASE_JSON C:\sq\wax\releases\game-save-manager-v1.8.0.json
+OFFICIAL https://github.com/mcthesw/game-save-manager/releases/download/v1.8.0/RGSM_1.8.0_x64_en-US.msi bytes=12746752 sha256=55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449
+AFTER version=1.8.0 source=Msi location=C:\Program Files\RGSM\rgsm.exe package={2D5006FD-DA48-4D4F-B3EE-92F26441E54C}
+VERIFIED RGSM_1.8.0_x64_en-US.msi v1.8.0 bytes=12746752 sha256=55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449
+PASS update 2.9s: Game Save Manager updated to 1.8.0
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\RGSM\rgsm.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=1.8.0 source=Msi location=C:\Program Files\RGSM\rgsm.exe package={2D5006FD-DA48-4D4F-B3EE-92F26441E54C}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name   Id MainWindowTitle   FileVersion Path                          
+----   -- ---------------   ----------- ----                          
+rgsm 1696 Game Save Manager 1.8.0       C:\Program Files\RGSM\rgsm.exe
+
+
+
+### window
+WINDOW 7 0 1289 813 Game Save Manager
+### close
+
+Name   Id MainWindowTitle   FileVersion Path                          
+----   -- ---------------   ----------- ----                          
+rgsm 1696 Game Save Manager 1.8.0       C:\Program Files\RGSM\rgsm.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=1.8.0 source=Msi location=C:\Program Files\RGSM\rgsm.exe package={2D5006FD-DA48-4D4F-B3EE-92F26441E54C}
+AFTER none
+PASS uninstall 1.6s: Game Save Manager was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\game-save-manager.txt
+EXE_PRESENT C:\Program Files\RGSM\rgsm.exe = False
+FOLDER_LEFT C:\Program Files\RGSM = True
+LEFT_FILE C:\Program Files\RGSM\GameSaveManager.config.json 1456 bytes
+LEFT_FILE C:\Program Files\RGSM\GameSaveManager.config.json.bak 1190 bytes
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

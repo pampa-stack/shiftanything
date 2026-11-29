@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install 2.12.2
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\gmpublisher-2.12.2.json
+OFFICIAL https://github.com/WilliamVenner/gmpublisher/releases/download/2.12.2/gmpublisher_2.12.2_x64_en-US.msi bytes=7065600 sha256=6e940ac70a04605543b9b2a08a0897b7bb56484ec4494ca4de196bc6fcb65589
+PINNED 2.12.2 from GitHub
+AFTER version=2.12.2 source=Msi location=C:\Program Files\gmpublisher\gmpublisher.exe package={6D55A9CD-8262-482F-A775-CB14BDD925D7}
+VERIFIED gmpublisher_2.12.2_x64_en-US.msi 2.12.2 bytes=7065600 sha256=6e940ac70a04605543b9b2a08a0897b7bb56484ec4494ca4de196bc6fcb65589
+PASS install 14.7s: gmpublisher installed: 2.12.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\gmpublisher.txt
+### launch
+BEFORE version=2.12.2 source=Msi location=C:\Program Files\gmpublisher\gmpublisher.exe package={6D55A9CD-8262-482F-A775-CB14BDD925D7}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name           Id MainWindowTitle     FileVersion Path                                        
+----           -- ---------------     ----------- ----                                        
+gmpublisher 11476 gmpublisher v2.12.2 2.12.2      C:\Program Files\gmpublisher\gmpublisher.exe
+
+
+
+### window
+WINDOW 137 130 939 762 gmpublisher v2.12.2
+### close
+
+Name           Id MainWindowTitle     FileVersion Path                                        
+----           -- ---------------     ----------- ----                                        
+gmpublisher 11476 gmpublisher v2.12.2 2.12.2      C:\Program Files\gmpublisher\gmpublisher.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update 3.0.0
+BEFORE version=2.12.2 source=Msi location=C:\Program Files\gmpublisher\gmpublisher.exe package={6D55A9CD-8262-482F-A775-CB14BDD925D7}
+RELEASE_JSON C:\sq\wax\releases\gmpublisher-3.0.0.json
+OFFICIAL https://github.com/WilliamVenner/gmpublisher/releases/download/3.0.0/gmpublisher_3.0.0_x64_en-US.msi bytes=6795264 sha256=aedd49df741a1904098e9a16509d9fec598eb50919ceed2146a3d8ced1948bb8
+AFTER version=3.0.0 source=Msi location=C:\Program Files\gmpublisher\gmpublisher.exe package={7B1DD05F-1AEA-4337-B3A9-351B61838A8D}
+VERIFIED gmpublisher_3.0.0_x64_en-US.msi 3.0.0 bytes=6795264 sha256=aedd49df741a1904098e9a16509d9fec598eb50919ceed2146a3d8ced1948bb8
+PASS update 3.1s: gmpublisher updated to 3.0.0
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\gmpublisher\gmpublisher.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=3.0.0 source=Msi location=C:\Program Files\gmpublisher\gmpublisher.exe package={7B1DD05F-1AEA-4337-B3A9-351B61838A8D}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name           Id MainWindowTitle    FileVersion Path                                        
+----           -- ---------------    ----------- ----                                        
+gmpublisher 13764 gmpublisher v3.0.0 3.0.0       C:\Program Files\gmpublisher\gmpublisher.exe
+
+
+
+### window
+WINDOW 59 52 861 684 gmpublisher v3.0.0
+### close
+
+Name           Id MainWindowTitle    FileVersion Path                                        
+----           -- ---------------    ----------- ----                                        
+gmpublisher 13764 gmpublisher v3.0.0 3.0.0       C:\Program Files\gmpublisher\gmpublisher.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=3.0.0 source=Msi location=C:\Program Files\gmpublisher\gmpublisher.exe package={7B1DD05F-1AEA-4337-B3A9-351B61838A8D}
+AFTER none
+PASS uninstall 1.7s: gmpublisher was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\gmpublisher.txt
+EXE_PRESENT C:\Program Files\gmpublisher\gmpublisher.exe = False
+FOLDER_LEFT C:\Program Files\gmpublisher = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

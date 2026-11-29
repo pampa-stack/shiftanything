@@ -1,0 +1,5 @@
+# Ferrite dopo il ciclo fallito: l'MSI v0.3.0 era rimasto installato (il passo `install` aveva scritto AFTER version=0.2.8 e poi fallito).
+# Tolto a mano nella VM con `msiexec /x {D0646331-8BBB-4763-A02C-188C2CE22324} /qn /norestart` e controllato:
+MSIEXEC_REMOVE EXIT=0
+FOLDER False
+ENTRIES 0

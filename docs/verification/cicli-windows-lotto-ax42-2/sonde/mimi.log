@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE mimi_1.7.11_x64_en-US.msi bytes=5459968 sha256=d34db871054ae93420ae252583170118d20ee81503fc83688450fb2b0310415a
+PROP UpgradeCode={9E1B2E2D-EC9D-5A92-BD63-14963529932F}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={BA759404-BCF1-40FE-B5CD-45EDC480AED1}
+PROP ProductName=mimi
+PROP ProductVersion=1.7.11
+MSIEXEC_INSTALL_EXIT=0
+REG {BA759404-BCF1-40FE-B5CD-45EDC480AED1} | DisplayName=mimi | Publisher=(persona fisica, omesso) | DisplayVersion=1.7.11 | InstallLocation=C:\Program Files\mimi\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\mimi
+EXE mimi.exe FileVersion=1.7.11 Signed=NotSigned
+LNK mimi.lnk -> C:\Program Files\mimi\mimi.exe
+LNK mimi.lnk -> C:\Program Files\mimi\mimi.exe
+MSIEXEC_REMOVE {BA759404-BCF1-40FE-B5CD-45EDC480AED1} EXIT=0
+LEFT 0 uninstall records

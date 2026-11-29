@@ -498,39 +498,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	A környezetben a(z) {name} állítja be.
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	A nem telepített betűtípusok előnézete erről a kiszolgálóról jön, és a telepítés is először ezt próbálja. Üresen hagyva az alapértelmezett kiszolgáló.
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	Előzetes verziók bekapcsolása
+	Enable developer builds?	Bekapcsolod az előzetes verziókat?
+	Install developer build	Előzetes verzió telepítése
+	New builds as the apps evolve. Stable copies stay separate.	Új buildek az alkalmazások fejlődésével. A stabil példányok külön maradnak.
+	No developer build is available yet.	Még nincs elérhető előzetes verzió.
+	Only this developer build will be removed. Stable copies and user data are kept.	Csak ez az előzetes verzió lesz eltávolítva. A stabil példányok és a felhasználói adatok megmaradnak.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Csak ellenőrzött, elkülönített buildek telepíthetők. A kikapcsolás soha nem törli a telepített példányokat és azok adatait.
+	Open stable	Stabil verzió megnyitása
+	Developer Builds	Előzetes verziók
+	Developer Build	Előzetes verzió
+	Developer builds are off. Installed copies and their data are kept.	Az előzetes verziók ki vannak kapcsolva. A telepített példányok és azok adatai megmaradnak.
+	Developer build installation is unavailable on this platform.	Az előzetes verziók telepítése ezen a platformon nem érhető el.
+	Show installed copy	Telepített példány megjelenítése
+	Stable	Stabil
+	These are developer builds. They will have issues and may lose work.	Ezek előzetes verziók. Hibásak lesznek, és elveszhet a munkád.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	Külön telepítődnek, saját beállításokkal. Készíts biztonsági mentést: az újabb build által mentett fájlok esetleg nem nyílnak meg a stabil verziókban.
+	Try nightly builds	Éjszakai buildek kipróbálása
+	Turn off developer builds	Előzetes verziók kikapcsolása
+	Uninstall developer build	Előzetes verzió eltávolítása
+	Uninstall developer build?	Eltávolítod az előzetes verziót?
+	Uninstall developer build…	Előzetes verzió eltávolítása…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	Az előzetes verziók ki vannak kapcsolva.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	A telepített példányok és azok adatai megmaradnak. Új buildek felfedezéséhez kapcsold be az előzetes verziókat a Beállításokban.
+	Installed developer build	Telepített előzetes verzió
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Az éjszakai buildek külön telepítést és külön beállításokat használnak. A stabil frissítések változatlanok maradnak.
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	Az előzetes verziók ellenőrzése nem sikerült.
+	No developer builds are available yet.	Még nincsenek elérhető előzetes verziók.
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	Az előzetes kiadások csatornája minden éjjel automatikusan frissül a legújabb kóddal. Hibák, teljesítmény- és stabilitási problémák, valamint befejezetlen funkciók lehetnek benne. Fontos munkához használd a stabil csatornát.
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -544,170 +544,170 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	Éjszakai buildek
-	Discover nightly builds (Developer Builds page)	Éjszakai buildek keresése (Developer Builds oldal)
+	Discover nightly builds (Developer Builds page)	Éjszakai buildek keresése (Előzetes verziók oldal)
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	Külön telepítések, beállítások és adatok. A kikapcsolás megőrzi a telepített példányokat és adataikat.
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	Az előzetes verziók ezen a platformon még nem érhetők el.
 	Betas and release candidates can replace your stable installation.	A béták és a kiadásra jelölt verziók lecserélhetik a stabil telepítést.
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	Az előző ellenőrzött eredmény elavult. Telepítés előtt ellenőrizd újra.
+	Last verified: {ago}	Utoljára ellenőrizve: {ago}
+	Last attempt: {ago}	Utolsó próbálkozás: {ago}
+	Retry available in {minutes} min	Újrapróbálkozás {minutes} perc múlva lehetséges
 	Announcements	Közlemények
 	No announcements	Nincsenek közlemények
 @plural	Announcements, {n} unread|Announcements, {n} unread	Közlemények, {n} olvasatlan|Közlemények, {n} olvasatlan
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	Visszatérsz a(z) {version} verzióra?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	A(z) {app} {installed} verziója nincs közzétéve, ezért ha a(z) {chosen} verzióra való visszatérés sikertelen, az indító inkább a(z) {fallback} verziót telepíti újra. Valószínűleg ez a verzió van meg neked.
+	Go back	Visszatérés
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	A(z) {app} {version} verziója már nincs közzétéve, ezért ha a visszatérés sikertelen, nem lehetne visszaállítani.
+	Going back to an older version of {app} isn't available for this kind of install yet.	A(z) {app} régebbi verziójára való visszatérés ennél a telepítési módnál még nem érhető el.
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	Ügynökvezérlés
+	Alternative to	Alternatíva ehhez:
+	Basic	Alap
+	Catalog	Katalógus
+	Category	Kategória
+	GitHub stars	GitHub-csillagok
+	Managed installation not available	A kezelt telepítés nem érhető el
+	My apps	Alkalmazásaim
+	Publisher	Kiadó
+	Reset filters	Szűrők visszaállítása
+	Search	Keresés
+	Quit Sh*ftAnything	Kilépés a Sh*ftAnythingből
+	Show Sh*ftAnything	Sh*ftAnything megjelenítése
+	All apps	Összes alkalmazás
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} frissítés elérhető|Sh*ftAnything · {n} frissítés elérhető
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	Ügynökkérés
+	Approve this action in the launcher	Hagyd jóvá ezt a műveletet az indítóban
+	Reject	Elutasítás
+	Approve	Jóváhagyás
+	Connect agent	Ügynök csatlakoztatása
+	Search the catalog and request app actions. Approve each action in this launcher.	Keress a katalógusban, és kérj alkalmazásműveleteket. Minden műveletet hagyj jóvá ebben az indítóban.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Az uv szükséges hozzá. Másold ezt a konfigurációt az MCP-kliensedbe, majd hagyd nyitva az indítót.
+	Copy configuration	Konfiguráció másolása
+	Preview unavailable	Az előnézet nem érhető el
+	Media source	Médiaforrás
+	Manage app	Alkalmazás kezelése
+	Featured	Kiemelt
+	Setup unavailable	A beállítás nem érhető el
+	Check connection	Kapcsolat ellenőrzése
+	Documentation	Dokumentáció
+	Agent contacted this launcher in the last minute	Egy ügynök az elmúlt percben felvette a kapcsolatot ezzel az indítóval
+	No recent agent call. Ask your client to call get_inventory.	Nincs friss ügynökhívás. Kérd meg a kliensedet, hogy hívja meg a get_inventory függvényt.
+	Examples	Példák
+	Copy examples	Példák másolása
+	Request history	Kérések előzményei
+	No requests in this session	Ebben a munkamenetben nincs kérés
 
-	Desktop app	Desktop app
+	Desktop app	Asztali alkalmazás
 	Browser app	Webalkalmazás
 	Open in browser	Megnyitás böngészőben
 
-	Last update	Last update
+	Last update	Utolsó frissítés
 
-	Download size	Download size
+	Download size	Letöltési méret
 
-	Source code	Source code
+	Source code	Forráskód
 
-	Self-hosted	Self-hosted
+	Self-hosted	Saját üzemeltetésű
 
-	Contact	Contact
+	Contact	Kapcsolat
 
-	Popularity	Popularity
+	Popularity	Népszerűség
 
-	MCP available	MCP available
+	MCP available	MCP elérhető
 
-	CLI control	CLI control
+	CLI control	CLI-vezérlés
 
-	API control	API control
+	API control	API-vezérlés
 
-	Control unverified	Control unverified
+	Control unverified	Ellenőrizetlen vezérlés
 
-	No API, CLI or MCP found	No API, CLI or MCP found
+	No API, CLI or MCP found	Nem található API, CLI vagy MCP
 
-	Community MCP	Community MCP
+	Community MCP	Közösségi MCP
 
-	License not stated	License not stated
+	License not stated	A licenc nincs megadva
 
-	License	License
+	License	Licenc
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Start Sh*ftAnything when I log in	Sh*ftAnything indítása bejelentkezéskor
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	Hide Sh*ftAnything from the Dock while in the background	Sh*ftAnything elrejtése a Dockról, amíg a háttérben fut
 
-	Absent	Absent
-	Add a feature	Add a feature
-	All required features confirmed	All required features confirmed
-	Choose catalog apps	Choose catalog apps
-	Choose what matters. Compare documented features.	Choose what matters. Compare documented features.
-	Compare manually	Compare manually
-	Comparison data unavailable	Comparison data unavailable
-	Complete requirements first, then documented coverage and name.	Complete requirements first, then documented coverage and name.
-	Confirmed	Confirmed
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Coverage counts confirmed features only. Partial and unverified remain separate.
-	Documented coverage	Documented coverage
-	Evidence checked	Evidence checked
-	Features to compare	Features to compare
-	Manual comparison: no evidence profile. No percentage is calculated.	Manual comparison: no evidence profile. No percentage is calculated.
-	No verified evidence	No verified evidence
-	Paid software	Paid software
-	Partial	Partial
-	Required	Required
-	Required feature not confirmed	Required feature not confirmed
-	Required features	Required features
-	Select a documented profile or start a manual comparison.	Select a documented profile or start a manual comparison.
-	Select at least one feature. No percentage is calculated.	Select at least one feature. No percentage is calculated.
-	Source	Source
-	Unverified	Unverified
+	Absent	Hiányzik
+	Add a feature	Funkció hozzáadása
+	All required features confirmed	Minden szükséges funkció megerősítve
+	Choose catalog apps	Katalógusalkalmazások kiválasztása
+	Choose what matters. Compare documented features.	Válaszd ki, mi számít. Hasonlítsd össze a dokumentált funkciókat.
+	Compare manually	Összehasonlítás kézzel
+	Comparison data unavailable	Az összehasonlítási adatok nem érhetők el
+	Complete requirements first, then documented coverage and name.	Előbb a teljesített követelmények, majd a dokumentált lefedettség és a név.
+	Confirmed	Megerősítve
+	Coverage counts confirmed features only. Partial and unverified remain separate.	A lefedettség csak a megerősített funkciókat számolja. A részleges és az ellenőrizetlen külön marad.
+	Documented coverage	Dokumentált lefedettség
+	Evidence checked	Ellenőrzött bizonyítékok
+	Features to compare	Összehasonlítandó funkciók
+	Manual comparison: no evidence profile. No percentage is calculated.	Kézi összehasonlítás: nincs bizonyítékprofil. Százalék nem számítódik.
+	No verified evidence	Nincs ellenőrzött bizonyíték
+	Paid software	Fizetős szoftver
+	Partial	Részleges
+	Required	Kötelező
+	Required feature not confirmed	A kötelező funkció nincs megerősítve
+	Required features	Kötelező funkciók
+	Select a documented profile or start a manual comparison.	Válassz egy dokumentált profilt, vagy indíts kézi összehasonlítást.
+	Select at least one feature. No percentage is calculated.	Válassz ki legalább egy funkciót. Százalék nem számítódik.
+	Source	Forrás
+	Unverified	Ellenőrizetlen
 
-	Manual comparison. Reuse documented features or add your own.	Manual comparison. Reuse documented features or add your own.
-	No apps selected	No apps selected
-	Remove feature	Remove feature
-	Reuse a documented feature	Reuse a documented feature
+	Manual comparison. Reuse documented features or add your own.	Kézi összehasonlítás. Használj fel újra dokumentált funkciókat, vagy adj hozzá sajátot.
+	No apps selected	Nincs kiválasztott alkalmazás
+	Remove feature	Funkció eltávolítása
+	Reuse a documented feature	Dokumentált funkció újrahasznosítása
 	No alternatives have documented full support for any selected feature.	Egyik alternatíva sem rendelkezik dokumentált teljes támogatással a kiválasztott funkciók egyikéhez sem.
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Confirmed open source alternatives	Confirmed open source alternatives
-	Confirmed alternatives	Confirmed alternatives
-	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Open-source alternatives	Nyílt forráskódú alternatívák
+	Sources / details	Források / részletek
+	Workflow Kits	Munkafolyamat-készletek
+	Workflow kit data unavailable	A munkafolyamat-készletek adatai nem érhetők el
+	Choose a role and find an app for each stage.	Válassz egy szerepet, és találj alkalmazást minden szakaszhoz.
+	Ranking	Rangsor
+	Review installation	Telepítés áttekintése
+	Selected apps	Kiválasztott alkalmazások
+	Stage	Szakasz
+	Open source alternatives	Nyílt forráskódú alternatívák
+	Sources checked	Ellenőrzött források
+	App unavailable in catalog	Az alkalmazás nem érhető el a katalógusban
+	Documented features	Dokumentált funkciók
+	Installable	Telepíthető
+	Select	Kiválasztás
+	In progress	Folyamatban
+	Unmanaged installation	Nem kezelt telepítés
+	Install only these new apps using the native installer. Existing apps will not be updated.	Csak ezeket az új alkalmazásokat telepítsd a natív telepítővel. A meglévő alkalmazások nem frissülnek.
+	App state changed. Review your selection again.	Az alkalmazás állapota megváltozott. Nézd át újra a kijelölést.
+	Install selected apps	Kiválasztott alkalmazások telepítése
+	Compare in SH*FTER	Összehasonlítás a SH*FTER-ben
+	Confirmed open source alternatives	Megerősített nyílt forráskódú alternatívák
+	Confirmed alternatives	Megerősített alternatívák
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	Soronként egy fizetős szoftver a SH*FTER-ben. Azokat a katalógusalkalmazásokat számolja, amelyeknek legalább egy funkcióját forrás erősíti meg: nem a népszerűséget vagy a minőséget méri.
+	Backup and recovery	Mentés és helyreállítás
+	Accounting and invoicing	Könyvelés és számlázás
+	CRM and ERP	CRM és ERP
+	E-commerce	E-kereskedelem
+	Projects and tasks	Projektek és feladatok
+	Notes and wikis	Jegyzetek és wikik
+	Architecture, CAD and BIM	Építészet, CAD és BIM
+	Mapping and GIS	Térképezés és GIS
+	Accessibility and reading	Hozzáférhetőség és olvasás
+	Education and science	Oktatás és tudomány
+	Not supported on this device	Ezen az eszközön nem támogatott
+	Recipe to integrate	Integrálandó recept
 
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	Kedvencek
+	Add to favorites	Hozzáadás a kedvencekhez
+	Remove from favorites	Eltávolítás a kedvencek közül

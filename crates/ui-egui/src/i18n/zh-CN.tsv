@@ -465,39 +465,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	由环境变量 {name} 设置。
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	未安装的字体从此服务器显示预览，安装时也会先尝试此服务器。留空则使用默认服务器。
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	启用预发布版本
+	Enable developer builds?	启用预发布版本？
+	Install developer build	安装预发布版
+	New builds as the apps evolve. Stable copies stay separate.	随应用演进而来的新构建。稳定版副本保持独立。
+	No developer build is available yet.	暂无可用的预发布版。
+	Only this developer build will be removed. Stable copies and user data are kept.	只会移除这个预发布版。稳定版副本和用户数据都会保留。
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	只能安装经过验证、相互隔离的构建。关闭此选项绝不会删除已安装的副本或其数据。
+	Open stable	打开稳定版
+	Developer Builds	预发布版本
+	Developer Build	预发布版
+	Developer builds are off. Installed copies and their data are kept.	预发布版本已关闭。已安装的副本及其数据会保留。
+	Developer build installation is unavailable on this platform.	此平台暂不支持安装预发布版。
+	Show installed copy	显示已安装的副本
+	Stable	稳定版
+	These are developer builds. They will have issues and may lose work.	这些是预发布版本。其中会有缺陷，也可能丢失工作内容。
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	它们会单独安装，并使用各自的设置。请先备份：用较新构建保存的文件，可能无法在稳定版中打开。
+	Try nightly builds	试用每夜构建
+	Turn off developer builds	关闭预发布版本
+	Uninstall developer build	卸载预发布版
+	Uninstall developer build?	卸载预发布版？
+	Uninstall developer build…	卸载预发布版…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	预发布版本已关闭。
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	已安装的副本及其数据会保留。若要发现新的构建，请在设置中启用预发布版本。
+	Installed developer build	已安装的预发布版
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	每夜构建使用独立的安装和设置。稳定版更新保持不变。
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	无法检查预发布版本。
+	No developer builds are available yet.	暂无可用的预发布版本。
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	预发布渠道每晚会使用最新代码自动更新，可能存在错误、性能和稳定性问题，以及尚未完成的功能。重要工作请使用稳定版渠道。
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -511,141 +511,141 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	每夜构建
-	Discover nightly builds (Developer Builds page)	发现每夜构建（Developer Builds 页面）
+	Discover nightly builds (Developer Builds page)	发现每夜构建（预发布版本 页面）
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	安装、设置和数据均独立。关闭后仍会保留已安装的副本及其数据。
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	此平台暂不提供预发布版本。
 	Betas and release candidates can replace your stable installation.	测试版和候选发布版可能会替换您的稳定版安装。
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	之前的验证结果已过期。安装前请再检查一次。
+	Last verified: {ago}	上次验证：{ago}
+	Last attempt: {ago}	上次尝试：{ago}
+	Retry available in {minutes} min	{minutes} 分钟后可重试
 	Announcements	公告
 	No announcements	暂无公告
 @plural	Announcements, {n} unread|Announcements, {n} unread	公告，{n} 条未读
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	回退到 {version}？
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} 未发布，因此如果回退到 {chosen} 失败，启动器会改为重新安装 {fallback}。那很可能就是你现有的版本。
+	Go back	回退
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} 已不再发布，因此如果回退失败，将无法恢复。
+	Going back to an older version of {app} isn't available for this kind of install yet.	此类安装方式暂不支持回退到 {app} 的旧版本。
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	智能体控制
+	Alternative to	替代
+	Basic	基础
+	Catalog	目录
+	Category	类别
+	GitHub stars	GitHub 星标
+	Managed installation not available	无法使用托管安装
+	My apps	我的应用
+	Publisher	发布者
+	Reset filters	重置筛选
+	Search	搜索
+	Quit Sh*ftAnything	退出 Sh*ftAnything
+	Show Sh*ftAnything	显示 Sh*ftAnything
+	All apps	所有应用
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · 有 {n} 个可用更新
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	智能体请求
+	Approve this action in the launcher	请在启动器中批准此操作
+	Reject	拒绝
+	Approve	批准
+	Connect agent	连接智能体
+	Search the catalog and request app actions. Approve each action in this launcher.	搜索目录并请求应用操作。每项操作都要在此启动器中批准。
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	需要 uv。请将此配置复制到你的 MCP 客户端，并保持启动器打开。
+	Copy configuration	复制配置
+	Preview unavailable	预览不可用
+	Media source	媒体来源
+	Manage app	管理应用
+	Featured	精选
+	Setup unavailable	无法设置
+	Check connection	检查连接
+	Documentation	文档
+	Agent contacted this launcher in the last minute	智能体在最近一分钟内联系过此启动器
+	No recent agent call. Ask your client to call get_inventory.	最近没有智能体调用。请让你的客户端调用 get_inventory。
+	Examples	示例
+	Copy examples	复制示例
+	Request history	请求记录
+	No requests in this session	本次会话中没有请求
 
-	Desktop app	Desktop app
+	Desktop app	桌面应用
 	Browser app	浏览器应用
 	Open in browser	在浏览器中打开
 
-	Last update	Last update
+	Last update	最近更新
 
-	Download size	Download size
+	Download size	下载大小
 
-	Source code	Source code
+	Source code	源代码
 
-	Self-hosted	Self-hosted
+	Self-hosted	自托管
 
-	Contact	Contact
+	Contact	联系方式
 
-	Popularity	Popularity
+	Popularity	热度
 
-	MCP available	MCP available
+	MCP available	提供 MCP
 
-	CLI control	CLI control
+	CLI control	CLI 控制
 
-	API control	API control
+	API control	API 控制
 
-	Control unverified	Control unverified
+	Control unverified	控制未验证
 
-	No API, CLI or MCP found	No API, CLI or MCP found
+	No API, CLI or MCP found	未找到 API、CLI 或 MCP
 
-	Community MCP	Community MCP
+	Community MCP	社区 MCP
 
-	License not stated	License not stated
+	License not stated	未注明许可证
 
-	License	License
+	License	许可证
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Start Sh*ftAnything when I log in	登录时启动 Sh*ftAnything
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	Hide Sh*ftAnything from the Dock while in the background	在后台运行时，从程序坞隐藏 Sh*ftAnything
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Confirmed open source alternatives	Confirmed open source alternatives
-	Confirmed alternatives	Confirmed alternatives
-	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Open-source alternatives	开源替代品
+	Sources / details	来源 / 详情
+	Workflow Kits	工作流套件
+	Workflow kit data unavailable	工作流套件数据不可用
+	Choose a role and find an app for each stage.	选择一个角色，为每个阶段找到合适的应用。
+	Ranking	排名
+	Review installation	查看安装
+	Selected apps	已选应用
+	Stage	阶段
+	Open source alternatives	开源替代品
+	Sources checked	已核查的来源
+	App unavailable in catalog	应用不在目录中
+	Documented features	已记录的功能
+	Installable	可安装
+	Select	选择
+	In progress	进行中
+	Unmanaged installation	非托管安装
+	Install only these new apps using the native installer. Existing apps will not be updated.	仅使用原生安装程序安装这些新应用。已有的应用不会更新。
+	App state changed. Review your selection again.	应用状态已变化。请重新查看你的选择。
+	Install selected apps	安装所选应用
+	Compare in SH*FTER	在 SH*FTER 中比较
+	Confirmed open source alternatives	已确认的开源替代品
+	Confirmed alternatives	已确认的替代品
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	SH*FTER 中的每款付费软件占一行。统计的是目录中至少有一项功能经来源确认的应用：它不衡量热度或质量。
+	Backup and recovery	备份与恢复
+	Accounting and invoicing	会计与开票
+	CRM and ERP	CRM 与 ERP
+	E-commerce	电子商务
+	Projects and tasks	项目与任务
+	Notes and wikis	笔记与维基
+	Architecture, CAD and BIM	建筑、CAD 与 BIM
+	Mapping and GIS	测绘与 GIS
+	Accessibility and reading	无障碍与阅读
+	Education and science	教育与科学
+	Not supported on this device	此设备不支持
+	Recipe to integrate	待集成的方案
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	收藏
+	Add to favorites	添加到收藏
+	Remove from favorites	从收藏中移除
 
 	Absent	缺失
 	Add a feature	添加功能

@@ -489,39 +489,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	Задано змінною {name} у середовищі.
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	Невстановлені шрифти показують попередній перегляд із цього сервера, і встановлення спершу пробує його. Порожнє поле — типовий сервер.
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	Увімкнути попередні версії
+	Enable developer builds?	Увімкнути попередні версії?
+	Install developer build	Встановити попередню версію
+	New builds as the apps evolve. Stable copies stay separate.	Нові збірки в міру розвитку застосунків. Стабільні копії залишаються окремо.
+	No developer build is available yet.	Попередніх версій поки немає.
+	Only this developer build will be removed. Stable copies and user data are kept.	Буде видалено лише цю попередню версію. Стабільні копії та дані користувача збережуться.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Встановлюються лише перевірені ізольовані збірки. Вимкнення ніколи не видаляє встановлені копії та їхні дані.
+	Open stable	Відкрити стабільну
+	Developer Builds	Попередні версії
+	Developer Build	Попередня версія
+	Developer builds are off. Installed copies and their data are kept.	Попередні версії вимкнено. Встановлені копії та їхні дані збережуться.
+	Developer build installation is unavailable on this platform.	Встановлення попередніх версій на цій платформі недоступне.
+	Show installed copy	Показати встановлену копію
+	Stable	Стабільна
+	These are developer builds. They will have issues and may lose work.	Це попередні версії. У них будуть помилки, і ви можете втратити свою роботу.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	Вони встановлюються окремо та зі своїми налаштуваннями. Робіть резервні копії: файли, збережені в новішій збірці, можуть не відкритися в стабільних версіях.
+	Try nightly builds	Спробувати нічні збірки
+	Turn off developer builds	Вимкнути попередні версії
+	Uninstall developer build	Видалити попередню версію
+	Uninstall developer build?	Видалити попередню версію?
+	Uninstall developer build…	Видалити попередню версію…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	Попередні версії вимкнено.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Встановлені копії та їхні дані збережуться. Щоб знаходити нові збірки, увімкніть попередні версії в налаштуваннях.
+	Installed developer build	Встановлена попередня версія
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Нічні збірки використовують окреме встановлення та окремі налаштування. Стабільні оновлення залишаються без змін.
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	Не вдалося перевірити попередні версії.
+	No developer builds are available yet.	Попередніх версій поки немає.
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	Канал попередніх версій автоматично оновлюється щоночі найновішим кодом. У ньому можуть бути помилки, проблеми з продуктивністю та стабільністю, а також незавершені функції. Для важливої роботи користуйтеся стабільним каналом.
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -535,170 +535,170 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	Нічні збірки
-	Discover nightly builds (Developer Builds page)	Шукати нічні збірки (сторінка Developer Builds)
+	Discover nightly builds (Developer Builds page)	Шукати нічні збірки (сторінка Попередні версії)
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	Окремі встановлення, налаштування й дані. Після вимкнення встановлені копії та їхні дані зберігаються.
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	Попередні версії поки недоступні на цій платформі.
 	Betas and release candidates can replace your stable installation.	Бета-версії та кандидати на випуск можуть замінити стабільне встановлення.
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	Попередній перевірений результат застарів. Перевірте ще раз перед встановленням.
+	Last verified: {ago}	Остання перевірка: {ago}
+	Last attempt: {ago}	Остання спроба: {ago}
+	Retry available in {minutes} min	Повторити можна через {minutes} хв
 	Announcements	Оголошення
 	No announcements	Немає оголошень
 @plural	Announcements, {n} unread|Announcements, {n} unread	Оголошення, {n} непрочитане|Оголошення, {n} непрочитані|Оголошення, {n} непрочитаних
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	Повернутися до {version}?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	Версія {installed} застосунку {app} не опублікована, тому, якщо повернення до {chosen} не вдасться, лаунчер натомість перевстановить {fallback}. Найімовірніше, це версія, яка у вас є.
+	Go back	Повернутися
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	Версія {version} застосунку {app} більше не опублікована, тому її не можна буде відновити, якщо повернення не вдасться.
+	Going back to an older version of {app} isn't available for this kind of install yet.	Повернення до старішої версії {app} для цього типу встановлення поки недоступне.
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	Керування агентами
+	Alternative to	Альтернатива для
+	Basic	Базовий
+	Catalog	Каталог
+	Category	Категорія
+	GitHub stars	Зірки на GitHub
+	Managed installation not available	Кероване встановлення недоступне
+	My apps	Мої застосунки
+	Publisher	Видавець
+	Reset filters	Скинути фільтри
+	Search	Пошук
+	Quit Sh*ftAnything	Вийти з Sh*ftAnything
+	Show Sh*ftAnything	Показати Sh*ftAnything
+	All apps	Усі застосунки
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} оновлення|Sh*ftAnything · {n} оновлення|Sh*ftAnything · {n} оновлень
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	Запит агента
+	Approve this action in the launcher	Підтвердьте цю дію в лаунчері
+	Reject	Відхилити
+	Approve	Підтвердити
+	Connect agent	Підключити агента
+	Search the catalog and request app actions. Approve each action in this launcher.	Шукайте в каталозі та надсилайте запити на дії із застосунками. Підтверджуйте кожну дію в цьому лаунчері.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Потрібен uv. Скопіюйте цю конфігурацію у свій MCP-клієнт і тримайте лаунчер відкритим.
+	Copy configuration	Копіювати конфігурацію
+	Preview unavailable	Попередній перегляд недоступний
+	Media source	Джерело медіа
+	Manage app	Керування застосунком
+	Featured	Рекомендовані
+	Setup unavailable	Налаштування недоступне
+	Check connection	Перевірити підключення
+	Documentation	Документація
+	Agent contacted this launcher in the last minute	Агент звертався до цього лаунчера за останню хвилину
+	No recent agent call. Ask your client to call get_inventory.	Нещодавніх викликів агента немає. Попросіть свій клієнт викликати get_inventory.
+	Examples	Приклади
+	Copy examples	Копіювати приклади
+	Request history	Історія запитів
+	No requests in this session	У цьому сеансі запитів немає
 
-	Desktop app	Desktop app
+	Desktop app	Застосунок для комп’ютера
 	Browser app	Вебзастосунок
 	Open in browser	Відкрити в браузері
 
-	Last update	Last update
+	Last update	Останнє оновлення
 
-	Download size	Download size
+	Download size	Розмір завантаження
 
-	Source code	Source code
+	Source code	Вихідний код
 
-	Self-hosted	Self-hosted
+	Self-hosted	Власний хостинг
 
-	Contact	Contact
+	Contact	Контакт
 
-	Popularity	Popularity
+	Popularity	Популярність
 
-	MCP available	MCP available
+	MCP available	MCP доступний
 
-	CLI control	CLI control
+	CLI control	Керування через CLI
 
-	API control	API control
+	API control	Керування через API
 
-	Control unverified	Control unverified
+	Control unverified	Керування не перевірено
 
-	No API, CLI or MCP found	No API, CLI or MCP found
+	No API, CLI or MCP found	API, CLI та MCP не знайдено
 
-	Community MCP	Community MCP
+	Community MCP	MCP спільноти
 
-	License not stated	License not stated
+	License not stated	Ліцензію не вказано
 
-	License	License
+	License	Ліцензія
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Start Sh*ftAnything when I log in	Запускати Sh*ftAnything під час входу в систему
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	Hide Sh*ftAnything from the Dock while in the background	Ховати Sh*ftAnything із Dock, поки він працює у фоні
 
-	Absent	Absent
-	Add a feature	Add a feature
-	All required features confirmed	All required features confirmed
-	Choose catalog apps	Choose catalog apps
-	Choose what matters. Compare documented features.	Choose what matters. Compare documented features.
-	Compare manually	Compare manually
-	Comparison data unavailable	Comparison data unavailable
-	Complete requirements first, then documented coverage and name.	Complete requirements first, then documented coverage and name.
-	Confirmed	Confirmed
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Coverage counts confirmed features only. Partial and unverified remain separate.
-	Documented coverage	Documented coverage
-	Evidence checked	Evidence checked
-	Features to compare	Features to compare
-	Manual comparison: no evidence profile. No percentage is calculated.	Manual comparison: no evidence profile. No percentage is calculated.
-	No verified evidence	No verified evidence
-	Paid software	Paid software
-	Partial	Partial
-	Required	Required
-	Required feature not confirmed	Required feature not confirmed
-	Required features	Required features
-	Select a documented profile or start a manual comparison.	Select a documented profile or start a manual comparison.
-	Select at least one feature. No percentage is calculated.	Select at least one feature. No percentage is calculated.
-	Source	Source
-	Unverified	Unverified
+	Absent	Відсутня
+	Add a feature	Додати функцію
+	All required features confirmed	Усі обов’язкові функції підтверджено
+	Choose catalog apps	Вибрати застосунки з каталогу
+	Choose what matters. Compare documented features.	Оберіть, що важливо. Порівняйте описані функції.
+	Compare manually	Порівняти вручну
+	Comparison data unavailable	Дані для порівняння недоступні
+	Complete requirements first, then documented coverage and name.	Спочатку виконані вимоги, потім описане покриття та назва.
+	Confirmed	Підтверджено
+	Coverage counts confirmed features only. Partial and unverified remain separate.	У покритті враховуються лише підтверджені функції. Часткові та неперевірені враховуються окремо.
+	Documented coverage	Описане покриття
+	Evidence checked	Перевірені підтвердження
+	Features to compare	Функції для порівняння
+	Manual comparison: no evidence profile. No percentage is calculated.	Порівняння вручну: профілю підтверджень немає. Відсоток не обчислюється.
+	No verified evidence	Немає перевірених підтверджень
+	Paid software	Платна програма
+	Partial	Частково
+	Required	Обов’язково
+	Required feature not confirmed	Обов’язкову функцію не підтверджено
+	Required features	Обов’язкові функції
+	Select a documented profile or start a manual comparison.	Оберіть описаний профіль або почніть порівняння вручну.
+	Select at least one feature. No percentage is calculated.	Оберіть принаймні одну функцію. Відсоток не обчислюється.
+	Source	Джерело
+	Unverified	Не перевірено
 
-	Manual comparison. Reuse documented features or add your own.	Manual comparison. Reuse documented features or add your own.
-	No apps selected	No apps selected
-	Remove feature	Remove feature
-	Reuse a documented feature	Reuse a documented feature
+	Manual comparison. Reuse documented features or add your own.	Порівняння вручну. Використайте описані функції повторно або додайте свої.
+	No apps selected	Застосунків не вибрано
+	Remove feature	Прибрати функцію
+	Reuse a documented feature	Використати описану функцію повторно
 	No alternatives have documented full support for any selected feature.	Жодна альтернатива не має документально підтвердженої повної підтримки жодної з вибраних функцій.
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Confirmed open source alternatives	Confirmed open source alternatives
-	Confirmed alternatives	Confirmed alternatives
-	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Open-source alternatives	Альтернативи з відкритим кодом
+	Sources / details	Джерела / подробиці
+	Workflow Kits	Набори робочих процесів
+	Workflow kit data unavailable	Дані наборів робочих процесів недоступні
+	Choose a role and find an app for each stage.	Оберіть роль і знайдіть застосунок для кожного етапу.
+	Ranking	Рейтинг
+	Review installation	Перевірити встановлення
+	Selected apps	Вибрані застосунки
+	Stage	Етап
+	Open source alternatives	Альтернативи з відкритим кодом
+	Sources checked	Перевірені джерела
+	App unavailable in catalog	Застосунок недоступний у каталозі
+	Documented features	Описані функції
+	Installable	Можна встановити
+	Select	Вибрати
+	In progress	У процесі
+	Unmanaged installation	Некероване встановлення
+	Install only these new apps using the native installer. Existing apps will not be updated.	Встановіть лише ці нові застосунки за допомогою вбудованого інсталятора. Наявні застосунки не буде оновлено.
+	App state changed. Review your selection again.	Стан застосунку змінився. Перевірте свій вибір ще раз.
+	Install selected apps	Встановити вибрані застосунки
+	Compare in SH*FTER	Порівняти в SH*FTER
+	Confirmed open source alternatives	Підтверджені альтернативи з відкритим кодом
+	Confirmed alternatives	Підтверджені альтернативи
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	Один рядок для кожної платної програми в SH*FTER. Враховуються застосунки каталогу, у яких є принаймні одна функція, підтверджена джерелом; популярність і якість не вимірюються.
+	Backup and recovery	Резервне копіювання та відновлення
+	Accounting and invoicing	Бухгалтерія та виставлення рахунків
+	CRM and ERP	CRM та ERP
+	E-commerce	Електронна комерція
+	Projects and tasks	Проєкти та завдання
+	Notes and wikis	Нотатки та вікі
+	Architecture, CAD and BIM	Архітектура, САПР і BIM
+	Mapping and GIS	Картографія та ГІС
+	Accessibility and reading	Доступність і читання
+	Education and science	Освіта та наука
+	Not supported on this device	Не підтримується на цьому пристрої
+	Recipe to integrate	Рецепт для інтеграції
 
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	Обране
+	Add to favorites	Додати до обраного
+	Remove from favorites	Прибрати з обраного

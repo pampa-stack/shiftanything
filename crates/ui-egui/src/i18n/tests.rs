@@ -225,6 +225,145 @@ fn complete_catalogs_cover_every_ui_literal() {
     assert!(gaps.is_empty(), "{} rows missing from complete catalogs: {gaps:#?}", gaps.len());
 }
 
+/// Rows a complete catalog keeps identical to the English source on purpose, as
+/// (languages, context, English source, why). `*` means every language. Anything not listed here
+/// must differ from English, so a phrase copied over without translating fails the test.
+const KEPT_IN_ENGLISH: &[(&str, &str, &str, &str)] = &[
+    ("*", "", "Launcher", "product name"),
+    ("*", "", "Craft App Suite", "product name"),
+    ("*", "", "Discord", "product name"),
+    ("*", "", "GitHub", "product name"),
+    ("*", "", "ArtCraft", "product name"),
+    ("*", "", "ArtCraft Launcher", "product name"),
+    ("*", "", "ArtCraft Launcher {version}", "product name and a number"),
+    ("*", "", "{name} {version}", "only placeholders, no words"),
+    ("bs,de,pl,pt-BR", "", "Status", "the language uses the same word"),
+    ("bs", "", "Tarball (.tar.gz)", "name of a file format"),
+    ("cs,de,fr,hu,ja,ka,pl,pt-BR", "", "OK", "the same button word in the language"),
+    ("de", "", "Updates", "German uses the same word"),
+    ("de", "", "Name", "German uses the same word"),
+    ("de", "", "Website", "German uses the same word"),
+    ("de", "", "Community", "German uses the same word"),
+    ("de", "", "App", "German uses the same word"),
+    ("de", "column", "App", "German uses the same word"),
+    ("de", "", "Apps", "German uses the same word"),
+    ("de", "", "Name (A–Z)", "German uses the same word"),
+    ("de", "", "Name (Z–A)", "German uses the same word"),
+    ("de", "", "Nightly", "German uses the same word"),
+    ("de,pl,pt-BR", "", "Offline", "the language uses the same word"),
+    ("de,fr", "", "Version", "the language uses the same word"),
+    ("de,fr", "column", "Version", "the language uses the same word"),
+    ("de,fr", "", "Version {version}", "the language uses the same word"),
+    ("de,fr", "", "Version {latest}", "the language uses the same word"),
+    ("fr", "", "Auto", "French uses the same word"),
+    ("fr", "", "Stable", "French uses the same word"),
+    ("fr", "", "Documentation", "French uses the same word"),
+    ("fr", "", "Contact", "French uses the same word"),
+    ("fr", "", "Absent", "French uses the same word"),
+    ("fr", "", "Source", "French uses the same word"),
+    ("fr", "", "Installable", "French uses the same word"),
+    ("fr,cs,pl,pt-BR", "", "E-commerce", "the language uses the same word"),
+    ("pl", "", "Ranking", "Polish uses the same word"),
+    ("fr", "", "Sources", "French uses the same word"),
+    ("pl,pt-BR", "", "link", "the language uses the same word"),
+];
+
+/// Can `c` appear in text written in `lang`'s own script? `None` for the Latin-script languages,
+/// where a cognate can legitimately look like the English word.
+fn in_own_script(lang: &str, c: char) -> Option<bool> {
+    Some(match lang {
+        "ru" | "uk" => ('\u{0400}'..='\u{04ff}').contains(&c),
+        "ka" => ('\u{10a0}'..='\u{10ff}').contains(&c),
+        "ja" => ('\u{3040}'..='\u{30ff}').contains(&c) || ('\u{4e00}'..='\u{9fff}').contains(&c),
+        "zh-CN" | "zh-TW" => ('\u{4e00}'..='\u{9fff}').contains(&c),
+        _ => return None,
+    })
+}
+
+/// Sources whose translation keeps a Latin name on purpose (a file format).
+const LATIN_BY_NAME: &[&str] = &["Tarball (.tar.gz)"];
+
+/// Does `translation` have words, none of them in `lang`'s own script? Placeholders such as
+/// `{day}` are not words.
+fn written_in_another_script(lang: &str, translation: &str) -> bool {
+    let mut words = String::new();
+    let mut in_placeholder = false;
+    for c in translation.chars() {
+        match c {
+            '{' => in_placeholder = true,
+            '}' => in_placeholder = false,
+            _ if !in_placeholder => words.push(c),
+            _ => {}
+        }
+    }
+    let letters: Vec<char> = words.chars().filter(|c| c.is_alphabetic()).collect();
+    !letters.is_empty() && letters.iter().all(|c| in_own_script(lang, *c) == Some(false))
+}
+
+/// A row that is the English text over again.
+fn copies_english(context: &str, source: &str, translation: &str) -> bool {
+    if context == "@plural" {
+        // Forms are checked one by one: a language with 1 or 3 forms never equals the English pair.
+        let english: Vec<&str> = source.split('|').collect();
+        translation.split('|').any(|form| english.contains(&form))
+    } else {
+        source == translation
+    }
+}
+
+#[test]
+fn complete_catalogs_translate_every_row_unless_kept_in_english() {
+    let complete: Vec<&LangInfo> = LANGUAGES.iter().filter(|l| l.complete_menus).collect();
+    let mut copied = Vec::new();
+    let mut wrong_script = Vec::new();
+    let mut seen = HashSet::new();
+    for lang in &complete {
+        for (line, context, source, translation) in rows(lang) {
+            if context == "@id" {
+                continue;
+            }
+            let (source, translation) = (unescape(source), unescape(translation));
+            let kept = KEPT_IN_ENGLISH.iter().position(|(langs, c, s, _)| {
+                *c == context && *s == source && (*langs == "*" || langs.split(',').any(|code| code == lang.code))
+            });
+            if copies_english(context, &source, &translation) {
+                match kept {
+                    Some(entry) => {
+                        seen.insert((entry, lang.code));
+                    }
+                    None => copied.push(format!("{} line {line}: {context:?} {source:?}", lang.code)),
+                }
+            } else if kept.is_none() && !LATIN_BY_NAME.contains(&source.as_str()) && written_in_another_script(lang.code, &translation) {
+                wrong_script.push(format!("{} line {line}: {translation:?}", lang.code));
+            }
+        }
+    }
+    assert!(copied.is_empty(), "{} rows are still the English text; translate them or list them in KEPT_IN_ENGLISH: {copied:#?}", copied.len());
+    assert!(wrong_script.is_empty(), "{} rows aren't written in the language's own script: {wrong_script:#?}", wrong_script.len());
+    // The list stays honest: every entry must still match a row that is identical to English.
+    let mut stale = Vec::new();
+    for (entry, (langs, context, source, why)) in KEPT_IN_ENGLISH.iter().enumerate() {
+        assert!(!why.is_empty(), "{source:?} needs a reason");
+        for lang in &complete {
+            if (*langs == "*" || langs.split(',').any(|code| code == lang.code)) && !seen.contains(&(entry, lang.code)) {
+                stale.push(format!("{}: {context:?} {source:?}", lang.code));
+            }
+        }
+        for code in langs.split(',').filter(|code| *code != "*") {
+            assert!(complete.iter().any(|l| l.code == code), "KEPT_IN_ENGLISH names {code}, which is not a complete catalog");
+        }
+    }
+    assert!(stale.is_empty(), "KEPT_IN_ENGLISH entries with no identical row: {stale:#?}");
+}
+
+#[test]
+fn a_plural_row_copied_from_english_is_caught() {
+    assert!(copies_english("@plural", "{n} app|{n} apps", "{n} apps"));
+    assert!(copies_english("@plural", "{n} app|{n} apps", "{n} app|{n} apps"));
+    assert!(!copies_english("@plural", "{n} app|{n} apps", "{n} приложение|{n} приложения|{n} приложений"));
+    assert!(!copies_english("", "Search", "Suche"));
+}
+
 #[test]
 fn complete_catalogs_translate_every_tagline() {
     for lang in Lang::all().filter(|l| l.complete_menus()) {

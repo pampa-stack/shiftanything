@@ -1,4 +1,4 @@
-//! The quality trial of EE's questions against an engine somebody already runs (the prototype of
+//! The quality trial of Explain's questions against an engine somebody already runs (the prototype of
 //! `specs/explaincraft/prova/`), using the real module: the real prompts, the real reading of the
 //! answers, the real check of every citation against the source folder.
 //!

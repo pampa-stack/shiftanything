@@ -1,4 +1,4 @@
-//! The v2 explanation entry of the EE explanations work, ported to Rust.
+//! The v2 explanation entry of the Explain explanations work, ported to Rust.
 //!
 //! The reference is `tools/ee_spiegazioni.py` (branch `f/ee-spiegazioni-120`). This file ports the
 //! rules that need no clone of the repository: exact keys, field forms, text rules, counts, and the
@@ -21,7 +21,7 @@ pub const QUOTE_MIN: usize = 12;
 pub const QUOTE_MAX: usize = 160;
 
 /// The `mode` of an explanation made on this computer. The v2 only knows `code` and `docs`, so the
-/// signing tool of the EE work **refuses** an entry with this one: a local explanation never enters
+/// signing tool of the Explain work **refuses** an entry with this one: a local explanation never enters
 /// a signed file (decision of 2026-11-29).
 pub const LOCAL_MODE: &str = "local";
 

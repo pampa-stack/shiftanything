@@ -1,4 +1,4 @@
-//! The contract of the EE module with Ollama and with the explanation engine, against a fake Ollama
+//! The contract of the Explain module with Ollama and with the explanation engine, against a fake Ollama
 //! (a thread that answers the recorded `/api/tags` and `/api/show`) and a fake engine (a real
 //! process, `examples/explain_fake_engine.rs`). No model, no network beyond 127.0.0.1.
 
@@ -132,9 +132,11 @@ fn an_ollama_that_is_off_or_not_on_this_computer_is_told_apart() {
 
 fn fake_engine_path() -> PathBuf {
     let exe = std::env::current_exe().unwrap();
-    let examples = exe.parent().and_then(Path::parent).unwrap().join("examples").join(format!("explain_fake_engine{}", std::env::consts::EXE_SUFFIX));
-    assert!(examples.exists(), "build the fake engine first: cargo test builds the examples ({})", examples.display());
-    examples
+    let name = format!("explain_fake_engine{}", std::env::consts::EXE_SUFFIX);
+    // The test binary sits in `target/<profile>/deps` or deeper (a build script's out folder), the
+    // example in `target/<profile>/examples`: look up from the test binary.
+    let found = exe.ancestors().skip(1).map(|dir| dir.join("examples").join(&name)).find(|path| path.exists());
+    found.unwrap_or_else(|| panic!("build the fake engine first (cargo test builds the examples): {name} not found above {}", exe.display()))
 }
 
 struct Setup {
@@ -215,7 +217,7 @@ fn write_source(sources: &Path, id: &str) -> PathBuf {
     std::fs::create_dir_all(dir.join("src")).unwrap();
     std::fs::write(dir.join("README.md"), "# hexy\nA hex viewer for the terminal.\n").unwrap();
     std::fs::write(dir.join("Cargo.toml"), "[package]\nname = \"hexy\"\nversion = \"0.1.0\"\n[dependencies]\nterminal_size = \"0.3\"\n").unwrap();
-    std::fs::write(dir.join("src/main.rs"), "use std::io::Read;\n\nfn main() {\n    let printer = PrinterBuilder::new().show_color(true).build();\n    printer.print_all(std::io::stdin());\n}\n").unwrap();
+    std::fs::write(dir.join("src/main.rs"), "use std::io::Read;\n\nfn main() -> std::io::Result<()> {\n    let printer = PrinterBuilder::new().show_color(true).build();\n    printer.print_all(std::io::stdin());\n}\n").unwrap();
     std::fs::write(dir.join("src/colors.rs"), "pub const COLOR_NULL: &str = \"\\x1b[90m\";\npub const COLOR_ASCII_PRINTABLE: &str = \"\\x1b[36m\";\n").unwrap();
     dir
 }
@@ -227,7 +229,7 @@ fn answers_for_all() -> Vec<(String, String)> {
         .map(|question| {
             let (it, en, file, line) = match question.kind {
                 Kind::Section(Part::Design, _) => ("Definisce i colori del terminale.", "It defines the colours of the terminal.", "src/colors.rs", "pub const COLOR_NULL: &str = \"\\x1b[90m\";"),
-                Kind::Section(Part::Code, _) => ("Il programma parte da una sola funzione.", "The program starts from a single function.", "src/main.rs", "fn main() {"),
+                Kind::Section(Part::Code, _) => ("Il programma parte da una sola funzione.", "The program starts from a single function.", "src/main.rs", "fn main() -> std::io::Result<()> {"),
                 Kind::Section(Part::Logic, _) => ("Costruisce un oggetto per stampare i byte.", "It builds an object that prints bytes.", "src/main.rs", "let printer = PrinterBuilder::new().show_color(true).build();"),
                 Kind::Faq(_) => ("Serve a guardare i byte di un file.", "It is for looking at the bytes of a file.", "Cargo.toml", "terminal_size = \"0.3\""),
             };
@@ -284,7 +286,7 @@ fn a_run_asks_nine_questions_and_saves_a_local_entry_in_the_v2_format_with_its_p
             assert!(!entry.sections.part(part).level(level).is_empty(), "{part:?} {level:?}");
         }
     }
-    // Same bytes the EE tool renders, so the index could pin them: read back and render again.
+    // Same bytes the Explain tool renders, so the index could pin them: read back and render again.
     assert_eq!(std::fs::read(&report.saved.voce_path).unwrap(), voce::render(&entry).unwrap());
     let sheet: serde_json::Value = serde_json::from_slice(&std::fs::read(&report.saved.scheda_path).unwrap()).unwrap();
     assert_eq!(sheet["engine"], "explain-engine");

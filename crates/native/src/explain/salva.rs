@@ -1,4 +1,4 @@
-//! Where explanations are kept: `<data>/explanations/<id>/<commit>.json` (the v2 entry, as the EE
+//! Where explanations are kept: `<data>/explanations/<id>/<commit>.json` (the v2 entry, as the Explain
 //! tool renders it) and `<commit>.local.json` (the sheet). The entry is written first: a sheet
 //! without an entry means nothing. Everything goes to a temporary file and is renamed.
 

@@ -1,4 +1,4 @@
-//! The nine questions EE asks the engine about a repository: three parts (logic, code, design
+//! The nine questions Explain asks the engine about a repository: three parts (logic, code, design
 //! system) at two levels (base: not technical, advanced: technical), and three frequently asked
 //! questions at the base level. They are ours and versioned (`PROMPT_VERSION`): the engine's own
 //! prompts are for developers and have no base level (spec of the engine, "What the engine does not do").

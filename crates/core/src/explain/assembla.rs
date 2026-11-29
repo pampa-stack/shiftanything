@@ -60,7 +60,7 @@ pub struct Origine {
     pub modello: &'static ExpectedModel,
 }
 
-/// A frequently asked question with its answer: the shape the v2 `faq` field is to have (the EE
+/// A frequently asked question with its answer: the shape the v2 `faq` field is to have (the Explain
 /// explanations work adds it; until then it lives in the local sheet).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Faq {
@@ -101,7 +101,7 @@ pub fn id_per(owner: &str, repo: &str) -> String {
     format!("{}-{}", full.chars().take(70).collect::<String>().trim_end_matches(['.', '-']), &hash[..8])
 }
 
-/// A path that looks like a design file (the same list as the EE tool's `DESIGN_FILES`).
+/// A path that looks like a design file (the same list as the Explain tool's `DESIGN_FILES`).
 pub fn design_like(path: &str) -> bool {
     let lower = path.to_lowercase();
     ["tailwind.config", "theme", "token", "design", "color", "colour", "palette", "components/ui/"].iter().any(|word| lower.contains(word)) || lower.ends_with(".css") || lower.ends_with(".scss")
@@ -136,6 +136,7 @@ fn dedupe(mut claims: Vec<Affermazione>) -> Vec<Affermazione> {
 }
 
 /// The entry, the frequently asked questions, and what was left out.
+#[derive(Debug, Clone, PartialEq)]
 pub struct Assemblata {
     pub voce: Voce,
     pub faq: Vec<Faq>,

@@ -1,4 +1,4 @@
-//! Finding the user's Ollama and checking the models EE needs: `GET /api/tags`, then `POST /api/show`
+//! Finding the user's Ollama and checking the models Explain needs: `GET /api/tags`, then `POST /api/show`
 //! for each model that is listed. Nothing is pulled or changed.
 
 use std::time::Duration;
@@ -28,7 +28,7 @@ impl std::fmt::Display for OllamaError {
     }
 }
 
-/// What the user's Ollama has of what EE needs.
+/// What the user's Ollama has of what Explain needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Report {
     /// The normalised base address (`127.0.0.1`, no trailing slash).
@@ -57,7 +57,7 @@ impl Report {
     }
 }
 
-/// Asks Ollama at `base` (a loopback address) about the models of EE.
+/// Asks Ollama at `base` (a loopback address) about the models of Explain.
 pub fn detect(base: &str) -> Result<Report, OllamaError> {
     let base = loopback_base(base).map_err(OllamaError::NotLocal)?;
     let client = agent(Duration::from_secs(10));

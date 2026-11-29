@@ -1,6 +1,6 @@
-# Specifica: il modulo EE che usa il motore (#120, compito 4 del piano)
+# Specifica: il modulo Explain che usa il motore (#120, compito 4 del piano)
 
-Fase 2/9, 29 novembre 2026. Mandato di SHIFTANYTHING - MAIN (lavoro figlio, AX42). Base `f/pro-371-next-verification` (c756a3c0, con la spec del motore, PR #125). Ramo `f/explaincraft-modulo-ee`. Documenti di partenza, letti per intero: [spec](../explaincraft/spec.md), [piano](../explaincraft/plan.md), [critica](../explaincraft/critica.md), [revisione](../explaincraft/revisione.md), [prove](../explaincraft/prova/README.md), il ticket #120 con il commento delle decisioni, `specs/sezioni-nuove/DESIGN.md` (EE 07, Prompticraft 08) e il formato v2 del lavoro EE (ramo `origin/f/ee-spiegazioni-120`: `docs/spiegazioni-ee.md`, `specs/ee-spiegazioni-120/spec.md`, `tools/ee_spiegazioni.py`).
+Fase 2/9, 29 novembre 2026. Mandato di SHIFTANYTHING - MAIN (lavoro figlio, AX42). Base `f/pro-371-next-verification` (c756a3c0, con la spec del motore, PR #125). Ramo `f/explaincraft-modulo-ee`. Documenti di partenza, letti per intero: [spec](../explaincraft/spec.md), [piano](../explaincraft/plan.md), [critica](../explaincraft/critica.md), [revisione](../explaincraft/revisione.md), [prove](../explaincraft/prova/README.md), il ticket #120 con il commento delle decisioni, `specs/sezioni-nuove/DESIGN.md` (Explain 07, Prompticraft 08) e il formato v2 del lavoro Explain (ramo `origin/f/ee-spiegazioni-120`: `docs/spiegazioni-ee.md`, `specs/ee-spiegazioni-120/spec.md`, `tools/ee_spiegazioni.py`).
 
 ## Cosa si fa
 
@@ -8,11 +8,11 @@ Il pezzo C del piano, **dentro il launcher e senza spedire il motore**: un modul
 
 1. **rileva** il motore (un programma dato) e Ollama (`GET /api/tags`, `POST /api/show`), con la causa detta quando qualcosa non va;
 2. **avvia** il motore con l'ambiente costruito da zero e la chiave per avvio sullo standard input, e legge la **riga di pronto**;
-3. **fa le domande di EE** (Logica, Codice, Design system, a livello base e avanzato, più le 3 domande frequenti del base) su `POST /chat/completions/stream`, dietro la guardia, dopo aver fatto indicizzare il sorgente (`POST /repo/prepare`);
-4. **trasforma le risposte nel formato v2** del lavoro EE (stesso schema, stesse regole, stesso sigillo `checked`), tenendo solo ciò che si può verificare sul sorgente, e **salva** ogni spiegazione con la provenienza (repo, commit, data, modello) più una scheda locale per ciò che il v2 non ha (motore, digest del modello, modalità, tempi, domande frequenti);
+3. **fa le domande di Explain** (Logica, Codice, Design system, a livello base e avanzato, più le 3 domande frequenti del base) su `POST /chat/completions/stream`, dietro la guardia, dopo aver fatto indicizzare il sorgente (`POST /repo/prepare`);
+4. **trasforma le risposte nel formato v2** del lavoro Explain (stesso schema, stesse regole, stesso sigillo `checked`), tenendo solo ciò che si può verificare sul sorgente, e **salva** ogni spiegazione con la provenienza (repo, commit, data, modello) più una scheda locale per ciò che il v2 non ha (motore, digest del modello, modalità, tempi, domande frequenti);
 5. è provato con **un Ollama finto e un motore finto** (CI senza modelli) e con una **prova di qualità dei prompt** sul prototipo del motore, fatta in una cartella del worktree e mai committata.
 
-**Fuori** (il mandato lo vieta o lo rimanda): creare il repo del motore, pacchetti, nome pubblico, licenze del pacchetto, l'interfaccia di EE (le schermate), i modelli cloud e la chiave dell'utente. **Non incluso, per scelta mia:** scaricare ed estrarre il sorgente di un repo (piano C2: regola nuova in `docs/install-sources.md` e un estrattore nuovo, rischio 10 della spec del motore). Il mandato elenca rilevare, avviare, domandare, salvare; il modulo parte da **una cartella con il sorgente già estratto, senza link, e dal commit**, e la controlla comunque (nessun link, tetti).
+**Fuori** (il mandato lo vieta o lo rimanda): creare il repo del motore, pacchetti, nome pubblico, licenze del pacchetto, l'interfaccia di Explain (le schermate), i modelli cloud e la chiave dell'utente. **Non incluso, per scelta mia:** scaricare ed estrarre il sorgente di un repo (piano C2: regola nuova in `docs/install-sources.md` e un estrattore nuovo, rischio 10 della spec del motore). Il mandato elenca rilevare, avviare, domandare, salvare; il modulo parte da **una cartella con il sorgente già estratto, senza link, e dal commit**, e la controlla comunque (nessun link, tetti).
 
 ## Pezzo → repo che lo fa già
 
@@ -30,7 +30,7 @@ Stelle e date non rilette: sono quelle della [spec del motore](../explaincraft/s
 | Sha-1 dei file «blob» di git | nessuno | `blob` (v2) è lo sha git del file: serve **`sha1` 0.10** (RustCrypto, MIT OR Apache-2.0, stessa famiglia di `sha2`); unica dipendenza nuova |
 | Guardia, ambiente, rete | `specs/explaincraft/prova/guardia_motore.py` (prototipo, 25 test) | Non cambia qui. Il modulo la usa dal fuori e **non ci si fida**: controlla da sé loopback, niente proxy, modelli |
 
-Non adottato: un client LLM nostro verso Ollama. La spec del motore ha deciso che le domande passano dal motore e dalla sua guardia, non da un secondo client dentro EE (critica, punto 13).
+Non adottato: un client LLM nostro verso Ollama. La spec del motore ha deciso che le domande passano dal motore e dalla sua guardia, non da un secondo client dentro Explain (critica, punto 13).
 
 ## Il nome in un solo punto
 
@@ -83,7 +83,7 @@ Il v2 (`docs/spiegazioni-ee.md`) è rigido: ogni affermazione ha `text` con `it`
 4. **Livello avanzato.** Ogni nome tra apici inversi nel testo deve comparire nelle righe citate o nel percorso (regola v2); altrimenti scartata.
 5. **Niente copiato.** Il testo `en` non ripete 10 parole di fila del README né delle righe citate (regola v2). Il README è letto dal sorgente.
 6. **Assemblaggio.** Per ogni parte e livello da 1 a 8 candidate valide (le prime 8, senza testi uguali). **Se una parte e un livello restano a zero dopo i tentativi** (di base 2 per domanda) la voce **non si salva** e il risultato dice quale domanda e perché: nessuna spiegazione parziale presentata come completa (regola 15 di AGENTS.md). Unica eccezione: se tutte e due le domande del design system rispondono `NONE:` (o non hanno nessuna candidata valida e almeno una ha `NONE`), la parte `design` resta vuota con `design_none {it, en}` dal motivo del modello (passato dagli stessi controlli del testo).
-7. **Controllo finale = regole del v2**, tutte quelle che non richiedono un clone: chiavi esatte, id, repo, release, tag, commit (40 esadecimali), data, modello, tetto di 32 KiB, sezioni e livelli, conteggi. **Sigillo** `checked {commit, content_sha256}`: stesso calcolo del Python (`json.dumps(sort_keys, separators=(",",":"), ensure_ascii=False)` della voce senza `checked`); provato contro una voce vera del lavoro EE.
+7. **Controllo finale = regole del v2**, tutte quelle che non richiedono un clone: chiavi esatte, id, repo, release, tag, commit (40 esadecimali), data, modello, tetto di 32 KiB, sezioni e livelli, conteggi. **Sigillo** `checked {commit, content_sha256}`: stesso calcolo del Python (`json.dumps(sort_keys, separators=(",",":"), ensure_ascii=False)` della voce senza `checked`); provato contro una voce vera del lavoro Explain.
 
 **Cosa il controllo prova e cosa no** (come per il v2): file, riga, frase e nomi esistono alla lettera a quel commit. **Non prova che la frase sia vera.** Con un modello da 1,4 GB la prova di qualità (sotto) dà il tasso di affermazioni vere su un repo; la spiegazione dice sempre il modello, e l'interfaccia dovrà dirlo.
 
@@ -100,7 +100,7 @@ Il v2 rifiuta campi in più, e non ha né le domande frequenti né il motore né
 
 ## Dove si salva
 
-`<dati>/explain-engine/explanations/<id>/<commit>.json` (voce) e `….local.json` (scheda), scritti con file temporaneo e rinomina, in questo ordine (voce prima: una scheda senza voce non conta). `<dati>` lo sceglie EE; `<dati>/explain-engine/` è anche la radice di `home/` del motore (spec del motore, rischio 12). `forget(dati)` cancella `home/` e le spiegazioni: è il «Cancella i dati» del piano (C8) senza interfaccia. I testi della regola di Pampa (modalità locale, `{name} spiega solo codice pubblico`, `{name} non è un prodotto ArtCraft`) sono dell'interfaccia: qui sono costanti in inglese con `{name}`, nel catalogo `i18n` ci andranno con le schermate (regola 16: inglese come chiave; nessuna schermata in questo lavoro).
+`<dati>/explain-engine/explanations/<id>/<commit>.json` (voce) e `….local.json` (scheda), scritti con file temporaneo e rinomina, in questo ordine (voce prima: una scheda senza voce non conta). `<dati>` lo sceglie Explain; `<dati>/explain-engine/` è anche la radice di `home/` del motore (spec del motore, rischio 12). `forget(dati)` cancella `home/` e le spiegazioni: è il «Cancella i dati» del piano (C8) senza interfaccia. I testi della regola di Pampa (modalità locale, `{name} spiega solo codice pubblico`, `{name} non è un prodotto ArtCraft`) sono dell'interfaccia: qui sono costanti in inglese con `{name}`, nel catalogo `i18n` ci andranno con le schermate (regola 16: inglese come chiave; nessuna schermata in questo lavoro).
 
 ## Sicurezza e limiti
 
@@ -116,7 +116,7 @@ Il v2 rifiuta campi in più, e non ha né le domande frequenti né il motore né
 1. **Contratto con un Ollama finto** (`/api/tags`, `/api/show`): modello presente, assente, digest sbagliato, cloud, Ollama spento, indirizzo non loopback.
 2. **Contratto con un motore finto** (processo vero, esempio di `cargo`, in `crates/native/examples/`): chiave sullo standard input e non altrove, ambiente senza le variabili dell'utente, riga di pronto, uscita prima del pronto, `Host` e `Origin`, `401` con la chiave sbagliata, `425`, evento `error` dell'indicizzazione, risposta a pezzi, annullamento, `Drop` che chiude il processo.
 3. **Dal testo alla voce**: citazioni vere, riga inventata (scartata), file inesistente, percorso con `..`, link simbolico (Unix), nome in apici inversi assente, testo con `<`, due lingue, 9 domande che producono una voce completa, una domanda che non produce nulla → nessun file salvato, `design_none`.
-4. **Il v2 vero**: una voce del lavoro EE (committata come fixture, con la provenienza scritta) si legge, si valida e si risigilla con **lo stesso `content_sha256`**; il corpus delle 20 voci è passato una volta a mano (esito nella PR).
+4. **Il v2 vero**: una voce del lavoro Explain (committata come fixture, con la provenienza scritta) si legge, si valida e si risigilla con **lo stesso `content_sha256`**; il corpus delle 20 voci è passato una volta a mano (esito nella PR).
 5. **Qualità dei prompt** sul prototipo (hexyl, `qwen3:1.7b`): tasso di candidate valide, di scartate e perché, e le affermazioni controllate a mano contro il sorgente (vere, parziali, false). Esito in `specs/explaincraft-modulo-ee/prova/`.
 6. Il nome compare in un solo punto; nessuna richiesta del modulo parte verso un indirizzo non loopback.
 7. Checks di AGENTS.md: `cargo fmt --all --check`, `clippy -p … --all-targets -- -D warnings`, `cargo test -p …` per `core` e `native`; `cargo xtask wasm` perché si tocca `core`; generatori del catalogo e test Python e node della repo dopo aver unito la base.

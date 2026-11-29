@@ -1,5 +1,5 @@
-//! EE's local explanations: asking the explanation engine about a repository and turning its
-//! answers into the v2 explanation format (`docs/spiegazioni-ee.md` on the EE explanations work).
+//! Explain's local explanations: asking the explanation engine about a repository and turning its
+//! answers into the v2 explanation format (`docs/spiegazioni-ee.md` on the Explain explanations work).
 //!
 //! Pure and wasm-safe: no I/O. The engine, Ollama and the files live in `artcraft-launcher-native`
 //! (`explain` there); the source tree is read through the [`citazioni::Sorgente`] trait.

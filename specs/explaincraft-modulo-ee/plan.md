@@ -1,4 +1,4 @@
-# Piano: il modulo EE che usa il motore (#120, compito 4)
+# Piano: il modulo Explain che usa il motore (#120, compito 4)
 
 Fase 3/9, 29 novembre 2026. Spec: [spec.md](spec.md). Base `f/pro-371-next-verification`. Stima in dimensione relativa (S/M/L), non in giorni.
 
@@ -26,7 +26,7 @@ crates/native/src/explain/      desktop
 crates/native/examples/explain_fake_engine.rs     il motore finto (processo vero, solo std)
 crates/native/examples/explain_try.rs             la prova di qualità: si attacca a un motore già acceso
 crates/native/tests/it/…        contratto (Ollama finto in-process, motore finto come processo)
-crates/core/tests/fixtures/ee-v2/…                voci vere del lavoro EE (provenienza scritta)
+crates/core/tests/fixtures/ee-v2/…                voci vere del lavoro Explain (provenienza scritta)
 specs/explaincraft-modulo-ee/prova/               script e risultati della prova di qualità
 ```
 
@@ -34,7 +34,7 @@ specs/explaincraft-modulo-ee/prova/               script e risultati della prova
 
 ## Pezzi
 
-**1. Tipi e regole del v2 (core, M).** `Voce`, `Sezioni`, `Livelli`, `Affermazione`, `Testo {it,en}`, `Citazione {path, lines, quote, blob}` con `deny_unknown_fields` (le chiavi in più sono un errore, come il Python). `valida(&Voce) -> Vec<String>`: tutte le regole che non toccano un clone (id, repo, release, tag, commit, data, modello, tetto di 32 KiB, sezioni, livelli, conteggi 1–8, design vuota con `design_none`, testo, citazioni 1–4, forma di `lines`, di `quote`, di `path`). `sigilla(&mut Voce)` e `sigillo_ok`. Test: le voci vere del lavoro EE (due committate; il corpus intero a mano) si leggono, passano e **riproducono lo stesso `content_sha256`**.
+**1. Tipi e regole del v2 (core, M).** `Voce`, `Sezioni`, `Livelli`, `Affermazione`, `Testo {it,en}`, `Citazione {path, lines, quote, blob}` con `deny_unknown_fields` (le chiavi in più sono un errore, come il Python). `valida(&Voce) -> Vec<String>`: tutte le regole che non toccano un clone (id, repo, release, tag, commit, data, modello, tetto di 32 KiB, sezioni, livelli, conteggi 1–8, design vuota con `design_none`, testo, citazioni 1–4, forma di `lines`, di `quote`, di `path`). `sigilla(&mut Voce)` e `sigillo_ok`. Test: le voci vere del lavoro Explain (due committate; il corpus intero a mano) si leggono, passano e **riproducono lo stesso `content_sha256`**.
 
 **2. Domande e prompt (core, S).** Le 9 domande con testo inglese e il blocco di formato; `PROMPT_VERSION`. Il contenuto si fissa con la prova di qualità (pezzo 9) *prima* di congelarlo.
 
@@ -62,7 +62,7 @@ specs/explaincraft-modulo-ee/prova/               script e risultati della prova
 | L'ambiente dell'utente entra nel motore | test: variabili `HTTPS_PROXY`, `OPENAI_API_KEY`, `OLLAMA_HOST` messe nel processo di test, il motore finto riporta i nomi che vede: solo l'elenco previsto |
 | Si parla con un host che non è loopback | test: indirizzo `http://192.0.2.1:1` e `https://…` rifiutati prima di aprire un socket |
 | Il modello inventa una citazione | test su sorgente in memoria: riga che non c'è, file che non c'è, file fuori sorgente, nome in apici assente, `<` nel testo → scartate; una voce con una sola affermazione scartata resta valida se ne restano altre |
-| Il formato v2 diverge dal lavoro EE | fixture vere: stesso sigillo; nessun campo in più |
+| Il formato v2 diverge dal lavoro Explain | fixture vere: stesso sigillo; nessun campo in più |
 | Salva una voce incompleta | test: una domanda a zero affermazioni → nessun file |
 | Il motore resta acceso | test: `Drop` e `stop`; un processo figlio che ignora la chiusura dello stdin viene ucciso entro il tempo |
 

@@ -70,15 +70,19 @@ elif args[:2] == ["image", "inspect"]:
     if labels is None:
         sys.exit(1)
     fmt = args[args.index("--format") + 1]
-    print(f"{labels['dockerfile.sha256']} {labels['built.epoch']} sha256:abcdef0123456789" if "dockerfile.sha256" in fmt else "sha256:abcdef0123456789")
+    image = "sha256:abcdef01234" + labels.get("numero", "0")
+    print(f"{labels['dockerfile.sha256']} {labels['built.epoch']} {image}" if "dockerfile.sha256" in fmt else image)
 elif args[0] == "build":
     labels = {}
     for index, item in enumerate(args):
         if item == "--label":
             key, value = args[index + 1].split("=", 1)
             labels[key] = value
+    labels["numero"] = str(int(load("image.json", {"numero": "0"}).get("numero", "0")) + 1)
     save("image.json", labels)
     log({"build": args})
+elif args[0] == "rmi":
+    log({"rmi": args})
 elif args[0] == "ps":
     print("\n".join(load("orphans.json", [])))
 elif args[0] == "rm":
@@ -507,6 +511,16 @@ class CycleTests(unittest.TestCase):
         self.run_cycle()
         self.run_cycle("--forza")
         self.assertEqual(len([entry for entry in self.log("docker.log") if "build" in entry]), 1)
+
+    def test_the_old_image_is_removed_after_a_rebuild(self):
+        self.run_cycle()
+        labels = json.loads((self.fake / "image.json").read_text(encoding="utf-8"))
+        labels["built.epoch"] = "1"
+        (self.fake / "image.json").write_text(json.dumps(labels), encoding="utf-8")
+        with mock.patch.object(checks, "IMAGE_MAX_AGE", 10):
+            self.run_cycle("--forza")
+        self.assertEqual(len([entry for entry in self.log("docker.log") if "build" in entry]), 2)
+        self.assertEqual([entry["rmi"][-1] for entry in self.log("docker.log") if "rmi" in entry], ["sha256:abcdef012341"], "l'immagine di prima si toglie")
 
     def test_dry_run_writes_nothing_on_github(self):
         code, out, err = self.run_cycle("--dry-run")

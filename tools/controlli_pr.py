@@ -430,9 +430,11 @@ class Checker:
         inspect = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{index .Config.Labels \"dockerfile.sha256\"}} {{index .Config.Labels \"built.epoch\"}} {{.Id}}"],
                            check=False)
         have = inspect.stdout.split() if inspect.returncode == 0 else []
+        old_id = ""
         fresh = len(have) == 3 and have[0] == digest and have[1].isdigit() and time.time() - int(have[1]) < IMAGE_MAX_AGE
         if not fresh:
             self.say("Immagine da costruire o aggiornare")
+            old_id = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"], check=False).stdout.strip()
             build = run_tool(["docker", "build", "--pull", "--no-cache", "--label", f"dockerfile.sha256={digest}", "--label", f"built.epoch={int(time.time())}",
                               "-t", IMAGE, str(dockerfile.parent)], timeout=3600, check=False)
             if build.returncode != 0:
@@ -442,6 +444,8 @@ class Checker:
         inspect = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"], check=False)
         if inspect.returncode != 0:
             raise Stop(8, f"Immagine {IMAGE} assente")
+        if not fresh and old_id and old_id != inspect.stdout.strip():
+            run_tool(["docker", "rmi", old_id], check=False)  # l'immagine di prima resterebbe senza nome: 3,6 GB su una radice quasi piena
         self.image_id = inspect.stdout.strip().replace("sha256:", "")[:12]
 
     def guard_disk(self) -> None:

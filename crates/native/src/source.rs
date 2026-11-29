@@ -1366,6 +1366,39 @@ mod tests {
         assert_eq!(tag(again.cached(&q(REPO), false)), "v0.6.0");
     }
 
+    #[test]
+    fn a_release_saved_before_its_archive_receipt_gets_the_digest_back() {
+        let receipt = &artcraft_launcher_core::pending::UMI_OCR_ARCHIVES[1];
+        let repo = artcraft_launcher_core::curated::UMI_OCR.repo;
+        // What a launcher without the receipt saved: GitHub's answer, with no digest for the file.
+        let saved = Release {
+            tag: receipt.tag.into(),
+            version: release::release_tag_version(repo, receipt.tag),
+            assets: vec![release::Asset {
+                name: receipt.name.into(),
+                size: receipt.size,
+                url: format!("https://github.com/{repo}/releases/download/{}/{}", receipt.tag, receipt.name),
+                sha256: None,
+            }],
+            ..Release::default()
+        };
+        let temp = tempfile::tempdir().unwrap();
+        let cache = CacheFile {
+            entries: [(repo.into(), Entry { etag: Some("old-etag".into()), release: Some(saved), prereleases: false, fetched_at: 7 })].into(),
+            ..Default::default()
+        };
+        let path = temp.path().join("releases.json");
+        std::fs::write(&path, serde_json::to_vec(&cache).unwrap()).unwrap();
+        let source = GitHubSource::new(Http::new().unwrap(), path);
+        let first_digest = |latest: &LatestRelease| match latest {
+            LatestRelease::Found(release) => release.assets.first().and_then(|asset| asset.sha256.clone()),
+            _ => None,
+        };
+        let unchanged = source.ask_api_with(&q(repo), false, |_, _| Ok(Fetched::NotModified)).unwrap().unwrap();
+        assert_eq!(first_digest(&unchanged.latest).as_deref(), Some(receipt.sha256));
+        assert_eq!(source.cached(&q(repo), false).as_ref().and_then(first_digest).as_deref(), Some(receipt.sha256));
+    }
+
     fn shared_selection_saved_source(repo: &str, tag: &str) -> (tempfile::TempDir, GitHubSource, Release) {
         let temp = tempfile::tempdir().unwrap();
         let release = release::parse_github_release(&serde_json::json!({"tag_name":tag,"prerelease":true,"assets":[]}).to_string(), repo).unwrap();

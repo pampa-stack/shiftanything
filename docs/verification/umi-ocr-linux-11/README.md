@@ -11,7 +11,7 @@ GitHub non pubblica un digest per questi file. Gli hash sono stati calcolati con
 | v2.1.4 | `Umi-OCR_Linux_Paddle_2.1.4.tar.xz` | 277.414.412 | `0dae3a93eb4fc8da23097944f403d143430ec27a91ce3fa563ac5d363b69246e` |
 | v2.1.5 | `Umi-OCR_Linux_Paddle_2.1.5.tar.xz` | 277.369.884 | `7ff32e5dc818d67171820545100433c86e7e71155f9bad0851fad2ced9588f9b` |
 
-Gli hash del download stanno in [umi-ocr/](umi-ocr/). Il ciclo controlla che la ricevuta che il launcher legge per la release (`release::add_reviewed_digests` → `pending::reviewed_archive_digest`, anche per una release già salvata in cache) sia uguale all'hash del file scaricato, e il launcher rifà lo stesso controllo sui byte che scarica lui. Tutte e due le versioni hanno l'archivio Linux, quindi il ciclo è quello chiesto (2.1.4 → 2.1.5). La v2.1.3 ha un archivio con un altro nome (`Umi-OCR_Debian_x64_Paddle_2.1.3.tar.xz`) e nessuna ricevuta.
+Gli hash del download stanno in [umi-ocr/](umi-ocr/). Il ciclo controlla che la ricevuta che il launcher legge per la release (`release::add_reviewed_digests` → `pending::reviewed_archive_digest`) sia uguale all'hash del file scaricato, e il launcher rifà lo stesso controllo sui byte che scarica lui. Tutte e due le versioni hanno l'archivio Linux, quindi il ciclo è quello chiesto (2.1.4 → 2.1.5). La v2.1.3 ha un archivio con un altro nome (`Umi-OCR_Debian_x64_Paddle_2.1.3.tar.xz`) e nessuna ricevuta.
 
 ## Cosa è stato provato
 
@@ -26,13 +26,13 @@ Gli hash del download stanno in [umi-ocr/](umi-ocr/). Il ciclo controlla che la 
 | Apri 2.1.5 | Finestra «Umi-OCR v2.1.5» in giapponese («現在のバージョン • 2.1.5»): la lingua scelta prima dell'aggiornamento è rimasta. [PNG](current.png) |
 | Rimuovi | Voce di menu e icona cancellate, record tolto, rilevamento vuoto. Nella cartella restano solo `.settings`, `.pre_settings`, `themes.json` e il plugin dell'utente, con lo stesso SHA-256 di prima. [Elenco](left-after-uninstall.txt) |
 
-Il ciclo è passato 6 volte; i primi giri non avevano ancora il cambio di lingua, l'icona e la prova con l'app aperta. Quello registrato è sul codice finale del ramo: `SHIFT_QA_SETTLE=20 bash run.sh`, 79 secondi.
+Il ciclo è passato 7 volte; i primi giri non avevano ancora il cambio di lingua, l'icona e la prova con l'app aperta. Quello registrato è sul codice finale del ramo: `SHIFT_QA_SETTLE=20 bash run.sh`, 80 secondi. Una release di Umi-OCR salvata in cache prima della ricevuta, senza digest, riprende il digest quando esce dalla cache: lo copre un test di `source.rs` (fallisce senza la correzione), non il ciclo.
 
 **Libreria mancante.** Con il pacchetto `libxcb-icccm4` tolto dal guest (`dpkg -r --force-depends`), `SHIFT_QA_ONLY_REFUSAL=1 bash run.sh` passa: l'installazione è rifiutata prima del download con «Umi-OCR needs system libraries that aren't installed: libxcb-icccm.so.4. On Ubuntu or Debian install them with: sudo apt install libxcb-icccm4», senza file scaricati né cartella o voce di menu. Poi il pacchetto è stato rimesso. [Log](refusal.log)
 
 ## Limiti
 
-- Umi-OCR carica 7 librerie dal sistema (`pending::UMI_OCR_LIBRARIES`) che Ubuntu 24.04 non ha di serie. Il launcher non le installa: controlla che ci siano prima del download e, se ne manca una, dice quali pacchetti installare. Le cerca nelle cartelle di sistema di Debian, Ubuntu, Fedora e Arch; solo Ubuntu 24.04 è stato provato.
+- Umi-OCR carica 7 librerie dal sistema (`pending::UMI_OCR_LIBRARIES`) che Ubuntu 24.04 non ha di serie. Il launcher non le installa: controlla che ci siano prima del download e, se ne manca una, dice quali pacchetti installare. Le cerca nelle cartelle delle librerie a 64 bit di Debian, Ubuntu, Fedora, openSUSE e Arch (`/usr/lib` e `/lib` solo dove non c'è `lib64`, perché su Fedora e openSUSE lì stanno quelle a 32 bit); solo Ubuntu 24.04 è stato provato.
 - `umi-ocr.sh` (dell'autore) non mette tra virgolette il proprio percorso: se la cartella dei dati del launcher ha uno spazio nel percorso, l'installazione è rifiutata prima del download con un messaggio. Questo caso è coperto da un test, non dal ciclo.
 - Ogni passo gira in Bubblewrap con un profilo usa e getta; le aperture hanno solo il loopback (Umi-OCR apre il suo server su `127.0.0.1:1224`). Il riconoscimento del testo non è stato provato.
 

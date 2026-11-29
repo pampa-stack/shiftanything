@@ -25,8 +25,12 @@ const MAX_TRAILING_BYTES: u64 = 1024 * 1024;
 /// How deep a folder the user added is followed when it is carried into an update.
 const MAX_CARRY_DEPTH: usize = 128;
 
-/// Folders the dynamic loader searches on Debian, Ubuntu, Fedora and Arch.
-const LIBRARY_DIRS: [&str; 7] = ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/lib64", "/usr/lib", "/lib", "/usr/local/lib"];
+/// Folders the dynamic loader searches for 64-bit x86 libraries on Debian and Ubuntu (multiarch),
+/// on Fedora and openSUSE (`lib64`), and on Arch (`lib`, which `lib64` points to there).
+const LIBRARY_DIRS: [&str; 5] = ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/lib64", "/usr/local/lib"];
+/// Where a system without `lib64` keeps them. On Fedora and openSUSE these hold 32-bit libraries,
+/// which the app can't load, so they are only read when there is no `lib64`.
+const LIBRARY_DIRS_WITHOUT_LIB64: [&str; 2] = ["/usr/lib", "/lib"];
 
 /// Refuses, before anything is downloaded, an install whose app couldn't start here: a library it
 /// loads from the system is missing, or its folder's path is one its entry can't start from.
@@ -39,7 +43,10 @@ pub fn check_system(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Re
             folder.display()
         ));
     }
-    let dirs: Vec<&Path> = LIBRARY_DIRS.iter().map(Path::new).collect();
+    let mut dirs: Vec<&Path> = LIBRARY_DIRS.iter().map(Path::new).collect();
+    if !Path::new("/usr/lib64").is_dir() {
+        dirs.extend(LIBRARY_DIRS_WITHOUT_LIB64.iter().map(Path::new));
+    }
     let missing = missing_libraries(layout, &dirs);
     if missing.is_empty() {
         return Ok(());

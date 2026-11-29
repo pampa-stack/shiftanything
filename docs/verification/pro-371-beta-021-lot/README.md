@@ -4,7 +4,7 @@ Obiettivo: portare `python3 packaging/release-notes.py HEAD --previous db42c75` 
 
 Il manifest sale solo con la prova del ciclo nello stesso commit: log, PNG letti, hash. I cicli chiusi sono nella sezione [Cicli eseguiti](#cicli-eseguiti).
 
-Le ricette esistono già come codice spento in `crates/core/src/pending.rs`, fuori da ogni tabella viva (`flathub::RECIPES`, elenco AppImage verificate, `COMMUNITY_RECIPES`, formati predefiniti di Linux). Un test fallisce se un candidato compare in una tabella viva o nel manifest Linux prima del tempo. Termix, che ha già la sua prova ed è acceso, usa il cancello generico delle AppImage e non ha più una ricevuta per versione.
+Al 28 novembre le ricette esistono già come codice spento in `crates/core/src/pending.rs`, fuori da ogni tabella viva (`flathub::RECIPES`, elenco AppImage verificate, `COMMUNITY_RECIPES`, formati predefiniti di Linux). Un test fallisce se un candidato compare in una tabella viva o nel manifest Linux prima del tempo. Termix, che ha già la sua prova ed è acceso, usa il cancello generico delle AppImage e non ha più una ricevuta per versione.
 
 ## Perché serve un lotto nuovo
 
@@ -49,7 +49,7 @@ Scritta il 28 novembre, con 7 test in `archive_tree.rs` e 6 in `pending.rs`:
 - Avvio: lo script `umi-ocr.sh` nella cartella estratta, con `DISPLAY` impostato. Servono i 7 pacchetti Ubuntu elencati sopra (`pending::UMI_OCR_LIBRARIES`).
 - Archivi con ricevuta: v2.1.4 (277.414.412 byte, SHA-256 `0dae3a93eb4fc8da23097944f403d143430ec27a91ce3fa563ac5d363b69246e`) e v2.1.5. La v2.1.3 ha un archivio con un altro nome (`Umi-OCR_Debian_x64_Paddle_2.1.3.tar.xz`), senza ricevuta; dalla v2.1.2 in giù non c'è un archivio Linux (elenco delle release letto il 29 novembre).
 
-Manca per accenderla: la scelta del pacchetto (nessun asset diventa `TarXz` oggi), il rilevamento della cartella installata e la voce di menu, che il ciclo reale deve provare.
+Mancava per accenderla, al 28 novembre: la scelta del pacchetto (nessun asset diventava `TarXz`), il rilevamento della cartella installata e la voce di menu, che il ciclo reale deve provare.
 
 ## Come si eseguono i cicli
 

@@ -1,0 +1,359 @@
+{
+ "checked": {
+  "commit": "c1050c16d9b3881e5d4161ee58ccc0582b3f20f9",
+  "content_sha256": "39bb53e032d66c73f55df3233590012268bba7a7f49346377e9e053cd450aae5"
+ },
+ "commit": "c1050c16d9b3881e5d4161ee58ccc0582b3f20f9",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you clone a voice from a recording, design one from a description, and dub videos, all on your own machine.",
+    "it": "Serve a clonare una voce da una registrazione, progettarne una da una descrizione e doppiare video, tutto sul tuo computer."
+   },
+   "cites": [
+    {
+     "quote": "Clone, design and dub voices on your own machine",
+     "sha256": "ab30f228f6ee08b352daa2ea60cd1a3ee4fa6bdef8b6a00a218ddea18aaca430",
+     "url": "https://voicestudio.sh"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The free version needs no account and no cloud, and connects to the internet only when you ask it to, for example for updates or models.",
+    "it": "La versione gratuita non richiede account né cloud e si collega a internet solo quando glielo chiedi, ad esempio per aggiornamenti o modelli."
+   },
+   "cites": [
+    {
+     "quote": "The free app needs no account or cloud, and goes online when you ask it to",
+     "sha256": "ab30f228f6ee08b352daa2ea60cd1a3ee4fa6bdef8b6a00a218ddea18aaca430",
+     "url": "https://voicestudio.sh"
+    },
+    {
+     "quote": "Everything above is free, runs on your own hardware and needs no account.",
+     "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+     "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer with roughly 8 GB of memory is enough to begin; a graphics card speeds things up but is not required.",
+    "it": "Un computer con circa 8 GB di RAM basta per iniziare; una scheda grafica rende tutto più veloce, ma non è indispensabile."
+   },
+   "cites": [
+    {
+     "quote": "About 8 GB of RAM is enough to start",
+     "sha256": "ab30f228f6ee08b352daa2ea60cd1a3ee4fa6bdef8b6a00a218ddea18aaca430",
+     "url": "https://voicestudio.sh"
+    },
+    {
+     "quote": "A GPU just makes everything faster",
+     "sha256": "ab30f228f6ee08b352daa2ea60cd1a3ee4fa6bdef8b6a00a218ddea18aaca430",
+     "url": "https://voicestudio.sh"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "voice-studio",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "0.5.8",
+ "repo": "https://github.com/debpalash/VoiceStudio",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "installs the JavaScript dependencies and, when using a supported",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      },
+      {
+       "quote": "the Python dependencies before launching Electron",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "Running `bun run dev` installs JavaScript packages, plus Python ones when a supported local backend is in use, and then starts Electron.",
+      "it": "Il comando `bun run dev` installa le dipendenze JavaScript e, con un backend locale supportato, anche quelle Python, poi avvia Electron."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "directly when you only need to rebuild the Python environment",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "To rebuild just the Python backend environment, run `bun run setup:api` on its own.",
+      "it": "Per ricostruire solo l'ambiente Python del backend si usa `bun run setup:api`, senza avviare l'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The engine catalogue reports this as",
+       "sha256": "55bc9936349a441c9437c0c0410c45e12e136ddecd4a1801b3c62922d1106920",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/voice-design.md"
+      }
+     ],
+     "text": {
+      "en": "The engine catalogue includes a `supports_voice_design` flag that says whether an engine can design voices.",
+      "it": "Il catalogo dei motori riporta il campo `supports_voice_design`, che dice se un motore sa progettare voci."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Stable images · CPU · NVIDIA CUDA · AMD ROCm.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "A Docker image is published in CPU, NVIDIA CUDA and AMD ROCm variants for running the app in a container.",
+      "it": "Esiste anche un'immagine Docker, in versione CPU, NVIDIA CUDA o AMD ROCm, pensata per l'uso in container."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "while the Electron and Tauri apps",
+       "sha256": "510c70b39bdfe3566433e2a5fefdf62edd245ddb54de5097b866c6d69dd88cf8",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/electron-voice-design.md"
+      },
+      {
+       "quote": "the Tauri shell has since been removed and the shared code",
+       "sha256": "510c70b39bdfe3566433e2a5fefdf62edd245ddb54de5097b866c6d69dd88cf8",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/electron-voice-design.md"
+      }
+     ],
+     "text": {
+      "en": "The desktop version is built on Electron; the older Tauri version has been removed from the code.",
+      "it": "La versione desktop è basata su Electron; la vecchia versione, basata su Tauri, è stata tolta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Choose your system, then expand an installation method.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "To install, pick your operating system first, then open the installation method you prefer.",
+      "it": "Per installare scegli il tuo sistema operativo e poi apri il metodo di installazione che preferisci."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Choose your engines and download only the models you need.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "Each voice engine is a separate part, and you download only the models you actually use.",
+      "it": "Ogni motore vocale è un componente separato: scarichi solo i modelli di cui hai bisogno."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Generation uses the shared lifecycle, cancellation, progress and Vidstack output player.",
+       "sha256": "510c70b39bdfe3566433e2a5fefdf62edd245ddb54de5097b866c6d69dd88cf8",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/electron-voice-design.md"
+      }
+     ],
+     "text": {
+      "en": "Generation shares its lifecycle, cancellation and progress handling, and plays results through the `Vidstack` player.",
+      "it": "La generazione usa il riproduttore `Vidstack` per l'uscita e condivide ciclo di vita, annullamento e progresso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Open Design from the cloning sidebar or command search.",
+       "sha256": "510c70b39bdfe3566433e2a5fefdf62edd245ddb54de5097b866c6d69dd88cf8",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/electron-voice-design.md"
+      }
+     ],
+     "text": {
+      "en": "The design panel is reached through the cloning sidebar or the command search.",
+      "it": "Il pannello di progettazione si apre dalla barra laterale della clonazione o dalla ricerca dei comandi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Demo workspace · Default dark theme",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app ships with a dark theme as its default look.",
+      "it": "Nell'app c'è un tema scuro, che è quello predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Saved design profiles can be restored from the Design sidebar.",
+       "sha256": "510c70b39bdfe3566433e2a5fefdf62edd245ddb54de5097b866c6d69dd88cf8",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/electron-voice-design.md"
+      }
+     ],
+     "text": {
+      "en": "Saved designed voices can be reopened from the dedicated design side panel.",
+      "it": "Le voci progettate e salvate si riaprono dalla barra laterale dedicata al design."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Local API, MCP, reusable recipes and watch folders",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app offers a local API and an `MCP` server that other programs can use to automate work.",
+      "it": "L'app espone un'API locale e un server `MCP`, usabili da altri programmi per automatizzare il lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Telling characters apart uses the pyannote",
+       "sha256": "25eb0011abd36ce4881a15d1b3e1c523143a9a366441587e628fe3f063f81744",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/dubbing/multi-speaker-guide.md"
+      },
+      {
+       "quote": "diarization model, which needs a free Hugging Face token and a one-time",
+       "sha256": "25eb0011abd36ce4881a15d1b3e1c523143a9a366441587e628fe3f063f81744",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/dubbing/multi-speaker-guide.md"
+      }
+     ],
+     "text": {
+      "en": "Speaker detection relies on the `pyannote` model, and you must accept its license once after getting a free access token from Hugging Face.",
+      "it": "La rilevazione dei parlanti usa il modello `pyannote` e richiede un token gratuito di Hugging Face con un'accettazione della licenza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "so IndexTTS2 gets its own venv created",
+       "sha256": "8c45f7e569045c05f8926fa0e1bde9f89ae691eb2667ac07ef3e85c014f815a6",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/engines/disk-usage.md"
+      }
+     ],
+     "text": {
+      "en": "Engines with clashing dependencies, for example `IndexTTS2`, run in a separate virtual environment of their own.",
+      "it": "I motori con dipendenze in conflitto, come `IndexTTS2`, girano in un ambiente Python separato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "accepts a comma-separated string of speaker attributes",
+       "sha256": "55bc9936349a441c9437c0c0410c45e12e136ddecd4a1801b3c62922d1106920",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/docs/voice-design.md"
+      }
+     ],
+     "text": {
+      "en": "The `instruct` argument takes a string of speaker traits separated by commas.",
+      "it": "Il parametro `instruct` accetta una stringa di attributi del parlante separati da virgole."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Everything above is free, runs on your own hardware and needs no account.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "Everything in the app is free, runs on your own computer and needs no account.",
+      "it": "Tutto ciò che c'è nell'app è gratuito, gira sul tuo computer e non richiede un account."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Turn a clean reference recording into speech in a familiar voice.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "From a clean recording of someone's voice, the app produces speech in that same voice.",
+      "it": "Partendo da una registrazione pulita di una voce, l'app genera parlato con quella stessa voce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Translate and dub videos with speech timed to the original.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can translate a video and dub it, with new speech lined up to the original timing.",
+      "it": "Puoi tradurre e doppiare un video, con parlato che segue i tempi del video originale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The app asks before it downloads any model.",
+       "sha256": "2050c77cbd22935eaecb9fd43b769450432269a99b1b9aaf4d8c9bf901a0a2cd",
+       "url": "https://raw.githubusercontent.com/debpalash/VoiceStudio/c1050c16d9b3881e5d4161ee58ccc0582b3f20f9/README.md"
+      }
+     ],
+     "text": {
+      "en": "Before fetching any model, the app asks you first.",
+      "it": "Prima di scaricare un modello, l'app chiede il tuo consenso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.5.8"
+}

@@ -1,0 +1,632 @@
+{
+ "revisione_1": [
+  {
+   "profile": "microsoft-powerpoint",
+   "app_id": "deckcraft",
+   "feature": "transitions",
+   "state": "supported"
+  },
+  {
+   "profile": "final-cut-pro",
+   "app_id": "filmcraft",
+   "feature": "multicam",
+   "state": "supported"
+  },
+  {
+   "profile": "quicktime-player",
+   "app_id": "losslesscut",
+   "feature": "trim",
+   "state": "supported"
+  },
+  {
+   "profile": "conductor",
+   "app_id": "codenomad",
+   "feature": "diff-viewer",
+   "state": "supported"
+  },
+  {
+   "profile": "microsoft-word",
+   "app_id": "wordcraft",
+   "feature": "table-of-contents",
+   "state": "supported"
+  },
+  {
+   "profile": "miro",
+   "app_id": "excalidraw",
+   "feature": "mermaid",
+   "state": "supported"
+  },
+  {
+   "profile": "adobe-after-effects",
+   "app_id": "natron",
+   "feature": "expressions",
+   "state": "supported"
+  },
+  {
+   "profile": "pro-tools",
+   "app_id": "soundcraft",
+   "feature": "record",
+   "state": "supported"
+  },
+  {
+   "profile": "snagit",
+   "app_id": "sharex",
+   "feature": "oscura-informazioni",
+   "state": "supported"
+  },
+  {
+   "profile": "arcgis-pro",
+   "app_id": "grass-gis",
+   "feature": "geoprocessing",
+   "state": "supported"
+  },
+  {
+   "profile": "linear",
+   "app_id": "wekan",
+   "feature": "cycles",
+   "state": "supported"
+  },
+  {
+   "profile": "conductor",
+   "app_id": "codenomad",
+   "feature": "workspace-git-worktree",
+   "state": "supported"
+  },
+  {
+   "profile": "microsoft-excel",
+   "app_id": "openrefine",
+   "feature": "xlsx",
+   "state": "partial"
+  },
+  {
+   "profile": "descript",
+   "app_id": "vibe-transcribe",
+   "feature": "captions",
+   "state": "partial"
+  },
+  {
+   "profile": "trello",
+   "app_id": "kaneo",
+   "feature": "automation",
+   "state": "partial"
+  },
+  {
+   "profile": "evernote",
+   "app_id": "trilium",
+   "feature": "annotate",
+   "state": "partial"
+  },
+  {
+   "profile": "adobe-acrobat-reader",
+   "app_id": "okular",
+   "feature": "firma-pdf",
+   "state": "partial"
+  },
+  {
+   "profile": "cleanshot",
+   "app_id": "ksnip",
+   "feature": "ocr",
+   "state": "partial"
+  },
+  {
+   "profile": "autocad",
+   "app_id": "solvespace",
+   "feature": "dimensions",
+   "state": "partial"
+  },
+  {
+   "profile": "openvpn-connect",
+   "app_id": "tunnelblick",
+   "feature": "command-line",
+   "state": "partial"
+  },
+  {
+   "profile": "conductor",
+   "app_id": "paseo",
+   "feature": "checkpoint",
+   "state": "partial"
+  },
+  {
+   "profile": "sublime-text",
+   "app_id": "geany",
+   "feature": "indicizzazione-simboli",
+   "state": "partial"
+  },
+  {
+   "profile": "arq",
+   "app_id": "restic-browser",
+   "feature": "backup_local",
+   "state": "unsupported"
+  },
+  {
+   "profile": "chatgpt",
+   "app_id": "jan",
+   "feature": "memoria",
+   "state": "unsupported"
+  },
+  {
+   "profile": "granola",
+   "app_id": "meetily",
+   "feature": "ask_notes",
+   "state": "unsupported"
+  },
+  {
+   "profile": "adobe-indesign",
+   "app_id": "scribus",
+   "feature": "text-styles",
+   "state": "unverified"
+  },
+  {
+   "profile": "lucidchart",
+   "app_id": "chartdb",
+   "feature": "import-files",
+   "state": "unverified"
+  },
+  {
+   "profile": "autodesk-recap-pro",
+   "app_id": "mesh-lab",
+   "feature": "auto-registration",
+   "state": "unverified"
+  },
+  {
+   "profile": "bartender",
+   "app_id": "hidden-bar",
+   "feature": "profiles",
+   "state": "unverified"
+  },
+  {
+   "profile": "microsoft-word",
+   "app_id": "abiword",
+   "feature": "track-changes",
+   "state": "unverified"
+  },
+  {
+   "profile": "evernote",
+   "app_id": "cherrytree",
+   "feature": "annotate",
+   "state": "unverified"
+  },
+  {
+   "profile": "chief-architect",
+   "app_id": "free",
+   "feature": "layout-templates",
+   "state": "unverified"
+  },
+  {
+   "profile": "notion",
+   "app_id": "silverbullet",
+   "feature": "board",
+   "state": "unverified"
+  },
+  {
+   "profile": "evernote",
+   "app_id": "cherrytree",
+   "feature": "web-clipper",
+   "state": "unverified"
+  },
+  {
+   "profile": "cleanshot",
+   "app_id": "normcap",
+   "feature": "annotate",
+   "state": "unverified"
+  },
+  {
+   "profile": "1password",
+   "app_id": "secrets",
+   "feature": "passkeys",
+   "state": "unverified"
+  },
+  {
+   "profile": "notion",
+   "app_id": "siyuan",
+   "feature": "calendar",
+   "state": "unverified"
+  },
+  {
+   "profile": "unity",
+   "app_id": "godot-engine",
+   "feature": "prefabs",
+   "state": "unverified"
+  },
+  {
+   "profile": "okta",
+   "app_id": "authentik-community",
+   "feature": "sso",
+   "state": "supported"
+  },
+  {
+   "profile": "1password",
+   "app_id": "aliasvault",
+   "feature": "autofill",
+   "state": "supported"
+  }
+ ],
+ "revisione_2": [
+  {
+   "profile": "pro-tools",
+   "app_id": "soundcraft",
+   "feature": "mix-automation",
+   "state": "supported"
+  },
+  {
+   "profile": "notion",
+   "app_id": "siyuan",
+   "feature": "backlinks",
+   "state": "supported"
+  },
+  {
+   "profile": "procreate",
+   "app_id": "krita",
+   "feature": "animation",
+   "state": "supported"
+  },
+  {
+   "profile": "conductor",
+   "app_id": "nimbalyst",
+   "feature": "workspace-git-worktree",
+   "state": "supported"
+  },
+  {
+   "profile": "tailscale",
+   "app_id": "easytier",
+   "feature": "subnet-routers",
+   "state": "supported"
+  },
+  {
+   "profile": "jira",
+   "app_id": "plane",
+   "feature": "boards",
+   "state": "supported"
+  },
+  {
+   "profile": "eztitles",
+   "app_id": "subtitle-edit",
+   "feature": "shot-changes",
+   "state": "supported"
+  },
+  {
+   "profile": "aseprite",
+   "app_id": "pixelorama",
+   "feature": "indexed-palette",
+   "state": "supported"
+  },
+  {
+   "profile": "okta",
+   "app_id": "casdoor",
+   "feature": "provisioning-utenti",
+   "state": "supported"
+  },
+  {
+   "profile": "linear",
+   "app_id": "vibe-kanban",
+   "feature": "issues",
+   "state": "supported"
+  },
+  {
+   "profile": "istat-menus",
+   "app_id": "stats",
+   "feature": "smart",
+   "state": "supported"
+  },
+  {
+   "profile": "jetbrains-ides",
+   "app_id": "codeedit",
+   "feature": "git",
+   "state": "supported"
+  },
+  {
+   "profile": "adobe-acrobat-reader",
+   "app_id": "okular",
+   "feature": "compilazione-moduli",
+   "state": "partial"
+  },
+  {
+   "profile": "buffer",
+   "app_id": "mixpost-lite",
+   "feature": "calendar",
+   "state": "partial"
+  },
+  {
+   "profile": "apple-compressor",
+   "app_id": "shutter-encoder",
+   "feature": "hdr-color-space",
+   "state": "partial"
+  },
+  {
+   "profile": "datagrip",
+   "app_id": "db-browser-for-sqlite",
+   "feature": "export-data",
+   "state": "partial"
+  },
+  {
+   "profile": "figma",
+   "app_id": "drawio",
+   "feature": "collaboration",
+   "state": "partial"
+  },
+  {
+   "profile": "site24x7",
+   "app_id": "gatus",
+   "feature": "transactions",
+   "state": "partial"
+  },
+  {
+   "profile": "notion",
+   "app_id": "docmost",
+   "feature": "backlinks",
+   "state": "partial"
+  },
+  {
+   "profile": "anydesk",
+   "app_id": "rustdesk",
+   "feature": "unattended-access",
+   "state": "partial"
+  },
+  {
+   "profile": "quicktime-player",
+   "app_id": "vlc",
+   "feature": "playback",
+   "state": "unverified"
+  },
+  {
+   "profile": "microsoft-powerpoint",
+   "app_id": "onlyoffice",
+   "feature": "animations",
+   "state": "unverified"
+  },
+  {
+   "profile": "lucidchart",
+   "app_id": "drawio",
+   "feature": "data-linking",
+   "state": "unverified"
+  },
+  {
+   "profile": "camtasia",
+   "app_id": "subtitle-edit",
+   "feature": "screen-recording",
+   "state": "unverified"
+  },
+  {
+   "profile": "simplify3d",
+   "app_id": "orca-slicer",
+   "feature": "multi-extruder",
+   "state": "unverified"
+  },
+  {
+   "profile": "audition",
+   "app_id": "qtractor",
+   "feature": "audio_batch_effects",
+   "state": "unverified"
+  },
+  {
+   "profile": "datadog",
+   "app_id": "openobserve",
+   "feature": "server-metrics",
+   "state": "unverified"
+  },
+  {
+   "profile": "asana",
+   "app_id": "kaneo",
+   "feature": "dependencies",
+   "state": "unverified"
+  },
+  {
+   "profile": "aseprite",
+   "app_id": "libresprite",
+   "feature": "indexed-palette",
+   "state": "unverified"
+  }
+ ],
+ "revisione_3": [
+  {
+   "profile": "arq",
+   "app_id": "plakar-community",
+   "feature": "backup_retention",
+   "state": "supported"
+  },
+  {
+   "profile": "lucidchart",
+   "app_id": "chartdb",
+   "feature": "diagrams",
+   "state": "partial"
+  },
+  {
+   "profile": "asana",
+   "app_id": "leantime",
+   "feature": "board",
+   "state": "supported"
+  },
+  {
+   "profile": "plex-pass",
+   "app_id": "jellyfin",
+   "feature": "dvr",
+   "state": "supported"
+  },
+  {
+   "profile": "istat-menus",
+   "app_id": "stats",
+   "feature": "fans",
+   "state": "partial"
+  },
+  {
+   "profile": "textsniper",
+   "app_id": "text-grab",
+   "feature": "cattura-testo-da-schermo",
+   "state": "supported"
+  },
+  {
+   "profile": "final-cut-pro",
+   "app_id": "shotcut",
+   "feature": "proxy-media",
+   "state": "supported"
+  },
+  {
+   "profile": "adobe-after-effects",
+   "app_id": "glaxnimate",
+   "feature": "motion",
+   "state": "supported"
+  },
+  {
+   "profile": "acrobat",
+   "app_id": "pdf4qt",
+   "feature": "annotate",
+   "state": "supported"
+  },
+  {
+   "profile": "anydesk",
+   "app_id": "ultravnc",
+   "feature": "remote",
+   "state": "partial"
+  },
+  {
+   "profile": "portainer-business-edition",
+   "app_id": "headlamp",
+   "feature": "access-control",
+   "state": "partial"
+  },
+  {
+   "profile": "lucidchart",
+   "app_id": "chartdb",
+   "feature": "collaboration",
+   "state": "partial"
+  },
+  {
+   "profile": "notebooklm",
+   "app_id": "open-notebook",
+   "feature": "fonti-del-notebook",
+   "state": "supported"
+  },
+  {
+   "profile": "lucidchart",
+   "app_id": "drawdb",
+   "feature": "diagrams",
+   "state": "partial"
+  },
+  {
+   "profile": "anydesk",
+   "app_id": "meshcentral",
+   "feature": "remote",
+   "state": "partial"
+  },
+  {
+   "profile": "quicktime-player",
+   "app_id": "vlc",
+   "feature": "screen-recording",
+   "state": "supported"
+  },
+  {
+   "profile": "okta",
+   "app_id": "zitadel",
+   "feature": "workflows",
+   "state": "partial"
+  },
+  {
+   "profile": "mailchimp",
+   "app_id": "keila",
+   "feature": "segments",
+   "state": "supported"
+  },
+  {
+   "profile": "hootsuite",
+   "app_id": "postiz",
+   "feature": "bulk-scheduling",
+   "state": "partial"
+  },
+  {
+   "profile": "altium-designer",
+   "app_id": "kicad",
+   "feature": "schematic-validation",
+   "state": "supported"
+  },
+  {
+   "profile": "conductor",
+   "app_id": "paseo",
+   "feature": "script-setup-progetto",
+   "state": "partial"
+  },
+  {
+   "profile": "okta",
+   "app_id": "authelia",
+   "feature": "sso",
+   "state": "supported"
+  },
+  {
+   "profile": "altium-designer",
+   "app_id": "kicad",
+   "feature": "interactive-routing",
+   "state": "supported"
+  },
+  {
+   "profile": "okta",
+   "app_id": "zitadel",
+   "feature": "provisioning-utenti",
+   "state": "supported"
+  },
+  {
+   "profile": "otter-ai",
+   "app_id": "vibe-transcribe",
+   "feature": "transcribe",
+   "state": "partial"
+  },
+  {
+   "profile": "hubspot-crm",
+   "app_id": "espocrm",
+   "feature": "record-views-filters",
+   "state": "unverified"
+  },
+  {
+   "profile": "lightroom",
+   "app_id": "digikam",
+   "feature": "tethered_capture",
+   "state": "unverified"
+  },
+  {
+   "profile": "chatgpt",
+   "app_id": "anythingllm",
+   "feature": "progetti",
+   "state": "unverified"
+  },
+  {
+   "profile": "adobe-indesign",
+   "app_id": "scribus",
+   "feature": "parent-pages",
+   "state": "unverified"
+  },
+  {
+   "profile": "arq",
+   "app_id": "vorta",
+   "feature": "backup_s3",
+   "state": "unverified"
+  },
+  {
+   "profile": "chatgpt",
+   "app_id": "enchanted-llm",
+   "feature": "analisi-dati",
+   "state": "unverified"
+  },
+  {
+   "profile": "microsoft-word",
+   "app_id": "abiword",
+   "feature": "pdf-export",
+   "state": "unverified"
+  },
+  {
+   "profile": "obsidian",
+   "app_id": "logseq-db",
+   "feature": "backlinks",
+   "state": "unverified"
+  },
+  {
+   "profile": "descript",
+   "app_id": "whisper-webui",
+   "feature": "text-editing",
+   "state": "unverified"
+  },
+  {
+   "profile": "datadog",
+   "app_id": "beszel",
+   "feature": "dashboards",
+   "state": "unverified"
+  }
+ ]
+}

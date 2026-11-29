@@ -656,7 +656,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Compare manually	手动比较
 	Comparison data unavailable	比较数据不可用
 	Confirmed	已确认
-	Coverage counts confirmed features only. Partial and unverified remain separate.	覆盖率只计算已确认的功能，部分支持和未验证的功能另行列出。
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	覆盖率统计在状态已记录的功能中已确认的功能。未找到的功能显示为“待核实”，不会拉低覆盖率。
+	To verify: {n}	待核实：{n}
 	Documented coverage	已记录的覆盖率
 	Evidence checked	证据已核查
 	Features to compare	要比较的功能

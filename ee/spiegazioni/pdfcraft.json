@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "ac140f809d554981a5276d748e6193fcf4d4bdfa",
-  "content_sha256": "24a7b691d88dd1147974fc100411a9104a766da3ebdfceb793e95af4a7c0952c"
+  "content_sha256": "0a141acb84cf47f7b42e3f13cda882f2bf1fd0195ccc23aa98fc6f78e5e1cc43"
  },
  "commit": "ac140f809d554981a5276d748e6193fcf4d4bdfa",
  "faq": [
@@ -91,6 +91,9 @@
   }
  ],
  "generated_at": "2026-11-29",
+ "hand_edited": [
+  "logic.advanced[1]"
+ ],
  "id": "pdfcraft",
  "model": "claude-haiku-5-5",
  "release": "v0.22.0",

@@ -1,0 +1,365 @@
+{
+ "checked": {
+  "commit": "610ea4b8de1c6e887f03563f067278002f41256e",
+  "content_sha256": "f9a1622e9431a8230876d3cb93f28c127933e543db414354eda47d33df48b9e8"
+ },
+ "commit": "610ea4b8de1c6e887f03563f067278002f41256e",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for writing and editing code, with built-in tools for working with others and for AI-based help.",
+    "it": "Serve a scrivere e modificare codice, con strumenti integrati per lavorare con altre persone e per l'assistenza basata su intelligenza artificiale."
+   },
+   "cites": [
+    {
+     "quote": "Zed is an open-source code editor",
+     "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+     "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+    }
+   ],
+   "question": {
+    "en": "What is Zed for?",
+    "it": "A cosa serve Zed?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The documentation I read does not say where your data is stored. For artificial intelligence, you choose providers in the dedicated overview.",
+    "it": "La documentazione letta non dice dove vengono conservati i tuoi dati. Per l'intelligenza artificiale si scelgono i fornitori nella panoramica dedicata."
+   },
+   "cites": [
+    {
+     "quote": "to configure providers and learn what's possible",
+     "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+     "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need to install it on macOS, Linux, or Windows, then open a folder from the terminal or from the app.",
+    "it": "Serve installarla su macOS, Linux o Windows e poi aprire una cartella, dal terminale o dal programma."
+   },
+   "cites": [
+    {
+     "quote": "or install Zed via your local package manager",
+     "sha256": "b65a564906cc018b47d0d69332d9f7ee0ad4f0668d9762b154a2e9eb364a1f8c",
+     "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/README.md"
+    },
+    {
+     "quote": "Open a folder from the command line:",
+     "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+     "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "zed",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v1.30.2",
+ "repo": "https://github.com/zed-industries/zed",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "for interfacing with our crates",
+       "sha256": "f3b872923d128afb2a740de1a1197ed47400b09d75442723fbfdca6ae6ae1c73",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/README.md"
+      }
+     ],
+     "text": {
+      "en": "The custom preprocessor lives in `crates/docs_preprocessor` and links pages to Zed actions and keybindings.",
+      "it": "Il preprocessore personalizzato si trova in `crates/docs_preprocessor` e collega le pagine alle azioni e ai tasti di Zed."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "script/generate-action-metadata",
+       "sha256": "f3b872923d128afb2a740de1a1197ed47400b09d75442723fbfdca6ae6ae1c73",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/README.md"
+      }
+     ],
+     "text": {
+      "en": "Before running the documentation locally, you run `script/generate-action-metadata`, which writes `actions.json`.",
+      "it": "Prima di avviare la documentazione in locale si esegue `script/generate-action-metadata`, che crea `actions.json`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "you can comment out `[preprocessor.zed-docs-preprocessor]` from the `book.toml`",
+       "sha256": "f3b872923d128afb2a740de1a1197ed47400b09d75442723fbfdca6ae6ae1c73",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/README.md"
+      }
+     ],
+     "text": {
+      "en": "To skip the preprocessor, comment out its section in `book.toml`.",
+      "it": "Per saltare il preprocessore si commenta la sezione relativa nel file `book.toml`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "add `publish = false` under `[package]`",
+       "sha256": "b65a564906cc018b47d0d69332d9f7ee0ad4f0668d9762b154a2e9eb364a1f8c",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/README.md"
+      }
+     ],
+     "text": {
+      "en": "For a new crate with a missing license error, add `publish = false` under `[package]` in `Cargo.toml`.",
+      "it": "Per un nuovo crate con l'errore di licenza mancante si aggiunge `publish = false` nella sezione `[package]` del file `Cargo.toml`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "for interfacing with our crates",
+       "sha256": "f3b872923d128afb2a740de1a1197ed47400b09d75442723fbfdca6ae6ae1c73",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/README.md"
+      }
+     ],
+     "text": {
+      "en": "The project is split into separate parts; one of them connects the documentation to the rest of the code.",
+      "it": "Il progetto è diviso in parti separate; una di queste fa da ponte tra la documentazione e il resto del codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To preview the docs locally",
+       "sha256": "f3b872923d128afb2a740de1a1197ed47400b09d75442723fbfdca6ae6ae1c73",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/README.md"
+      }
+     ],
+     "text": {
+      "en": "To preview the documentation on your own computer, you install mdBook, a tool that builds the site.",
+      "it": "Per leggere la documentazione in anteprima sul proprio computer serve installare mdBook, uno strumento che crea il sito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This is built on push to",
+       "sha256": "f3b872923d128afb2a740de1a1197ed47400b09d75442723fbfdca6ae6ae1c73",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/README.md"
+      }
+     ],
+     "text": {
+      "en": "The documentation is rebuilt and published automatically when changes reach the main branch.",
+      "it": "La documentazione viene ricostruita e pubblicata in automatico quando le modifiche arrivano nel ramo principale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "buffer_font_family",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "The editor font is set with the `buffer_font_family` option, which you find in the settings.",
+      "it": "Il font dell'editor si imposta con l'opzione `buffer_font_family`, che si cerca nelle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "(or {#action workspace::UseClassicLayout})",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "The `workspace::UseClassicLayout` action restores the classic, editor-focused layout.",
+      "it": "Il comando `workspace::UseClassicLayout` riporta l'interfaccia alla disposizione classica, pensata per l'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Search for `format_on_save` and set to `on`",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "An option such as `format_on_save` is searched for in the settings and set to `on`.",
+      "it": "Un'opzione come `format_on_save` si cerca nelle impostazioni e si imposta a `on`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "to open the theme selector",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "To change the theme, you open the theme selector with a keyboard shortcut.",
+      "it": "Per cambiare tema si apre il selettore dei temi con una scorciatoia da tastiera."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Threads Sidebar next to each other on the left",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "You can pick a layout where the agent panel and the threads sidebar sit side by side on the left.",
+      "it": "Puoi scegliere una disposizione in cui il pannello dell'agente e la barra delle conversazioni stanno affiancati a sinistra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The welcome page offers quick actions",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "When no folder is open, Zed shows a welcome page with quick actions.",
+      "it": "Quando non è aperta nessuna cartella, Zed mostra una pagina di benvenuto con alcune azioni rapide."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Open the Settings Editor with",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "Settings are changed in a dedicated screen where you can search for any option.",
+      "it": "Le impostazioni si cambiano in una schermata dedicata, dove puoi cercare ogni opzione."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "To open in a new window instead, use",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "The `zed -n` option opens the project in a new window instead of the current one.",
+      "it": "Il flag `zed -n` apre il progetto in una nuova finestra invece che in quella corrente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Enable `vim_mode` in settings.",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "Setting `vim_mode` enables Vim-style keybindings in the editor.",
+      "it": "Con l'impostazione `vim_mode` si attiva il comportamento di Vim nell'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Enable `helix_mode` in settings.",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "Setting `helix_mode` enables Helix-style keybindings.",
+      "it": "Con l'impostazione `helix_mode` si attivano le scorciatoie in stile Helix."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Zed is an open-source code editor",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "Zed is a code editor that lets people work together and includes tools based on artificial intelligence.",
+      "it": "Zed è un editor di codice che permette di lavorare in gruppo e include strumenti basati su intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "or install Zed via your local package manager",
+       "sha256": "b65a564906cc018b47d0d69332d9f7ee0ad4f0668d9762b154a2e9eb364a1f8c",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can install Zed by downloading it from the website or with your system's package manager.",
+      "it": "Puoi installare Zed scaricandolo dal sito oppure con il gestore di pacchetti del tuo sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Open a folder from the command line:",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "To start, open a folder from the terminal with the zed command, or from inside the app.",
+      "it": "Per iniziare apri una cartella dal terminale con il comando zed, oppure direttamente dal programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Zed includes built-in AI assistance.",
+       "sha256": "cb14e7fe0e0538406dce0bfdf898d81d865ce71fa2bfc465bb3b3d6f4cbbe913",
+       "url": "https://raw.githubusercontent.com/zed-industries/zed/610ea4b8de1c6e887f03563f067278002f41256e/docs/src/getting-started.md"
+      }
+     ],
+     "text": {
+      "en": "Zed has an assistant based on artificial intelligence that you can use for help while writing code.",
+      "it": "Zed ha un assistente basato su intelligenza artificiale, che puoi usare per chiedere aiuto mentre scrivi codice."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.30.2"
+}

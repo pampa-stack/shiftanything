@@ -1,0 +1,311 @@
+{
+ "checked": {
+  "commit": "5e8406789216bed8f043bc503f4927b4034d7a71",
+  "content_sha256": "63e3730ea2f4921ac89a779ce1c59dec0f5ecce3fed4bd32462ca220cce19f40"
+ },
+ "commit": "5e8406789216bed8f043bc503f4927b4034d7a71",
+ "design_none": {
+  "en": "The documentation describes menus, installation and updates, but says nothing about interface colors, components or themes, so no design claims are made.",
+  "it": "La documentazione descrive menu, installazione e aggiornamenti, ma non parla di colori, componenti o temi dell'interfaccia, quindi non scrivo affermazioni di design."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a program for making diagrams that stays on your computer. You can also save files locally instead of online.",
+    "it": "È un programma per fare diagrammi che resta sul tuo computer. Puoi anche salvare i file in locale invece che online."
+   },
+   "cites": [
+    {
+     "quote": "is a diagramming desktop app based on",
+     "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+     "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+    },
+    {
+     "quote": "or save locally with the desktop app",
+     "sha256": "3a92b3e19f8ce2b717d3b19beec82c8b65672f2eda0b3d5c8d4688b6d5864510",
+     "url": "https://www.diagrams.net"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "According to the documentation, diagrams are not sent outside. One exception: if a diagram uses images linked from a web address, that site receives a request.",
+    "it": "Secondo la documentazione i diagrammi non vengono inviati all'esterno. Un'eccezione: se un diagramma usa immagini collegate da un indirizzo web, quel sito riceve una richiesta."
+   },
+   "cites": [
+    {
+     "quote": "No diagram data is ever sent externally",
+     "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+     "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+    },
+    {
+     "quote": "a diagram can reference external media",
+     "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+     "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data end up?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You download the package from the releases page. On Windows, if you lack administrator rights, choose the package that does not need them.",
+    "it": "Scarichi il pacchetto dalla pagina delle release. Su Windows, se non hai i permessi di amministratore, scegli il pacchetto che non li richiede."
+   },
+   "cites": [
+    {
+     "quote": "Download built binaries from the",
+     "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+     "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+    },
+    {
+     "quote": "does not require administrator privileges",
+     "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+     "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "drawio",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v32.7.4",
+ "repo": "https://github.com/jgraph/drawio-desktop",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "modifies the Electron shell",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      },
+      {
+       "quote": "The diagram editor itself lives in the",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The Electron shell lives in `src/main/`, while the editor is in the `drawio` submodule.",
+      "it": "La shell Electron sta in `src/main/`, mentre l'editor è nel sottomodulo `drawio`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "npm run sync -- disableUpdate",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      },
+      {
+       "quote": "stops the app from auto-updating itself back to the",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The `npm run sync` command with `disableUpdate` stops the app from returning automatically to the official release.",
+      "it": "Il comando `npm run sync` con l'opzione `disableUpdate` ferma il ritorno automatico alla versione ufficiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "only runs the plugins that ship inside the app",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The file `PostConfig.js` loads the plugins bundled in the package, and the program never reads an external plugin.",
+      "it": "Il file `PostConfig.js` carica i plugin inclusi nel pacchetto, e un plugin esterno non viene letto dal programma."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "is a diagramming desktop app based on",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      },
+      {
+       "quote": "the core editor is a git",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The program has two parts: the app container that opens the window, and the drawing editor that is loaded inside it.",
+      "it": "Il programma è composto da due parti: il contenitore dell'app, che apre la finestra, e l'editor di disegno, che viene caricato al suo interno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Installs **per-machine** into",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      },
+      {
+       "quote": "does not require administrator privileges",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "On Windows there are several installation packages: some need administrator rights and others do not.",
+      "it": "Su Windows i pacchetti di installazione sono più d'uno: alcuni richiedono i permessi di amministratore, altri no."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "checks github.com once a day for a newer version",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program checks once a day whether a newer version exists, by contacting GitHub.",
+      "it": "Il programma controlla una volta al giorno se esiste una versione più recente, interrogando il sito di GitHub."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "the store updates the app, and draw.io does not check for updates.",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "Versions installed from the Microsoft Store, Snap or Flatpak are updated by the store, not by the program itself.",
+      "it": "Le versioni installate dal Microsoft Store, da Snap o da Flatpak si aggiornano tramite lo store, non tramite il programma."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "is a diagramming desktop app based on",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "draw.io Desktop is a shell built with `Electron` that embeds the main draw.io editor.",
+      "it": "draw.io Desktop è una shell costruita con `Electron` che incorpora l'editor principale di draw.io."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "draw.io only allows a single running instance per user.",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      },
+      {
+       "quote": "launching your copy just opens a",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The program allows only one running instance per user, so a test copy must be started after the official app is closed.",
+      "it": "Il programma ammette una sola istanza in esecuzione per utente, quindi una copia di prova va avviata dopo aver chiuso quella ufficiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "npx electron-builder --config electron-builder-linux-mac.json --linux AppImage deb --x64 --publish never",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The local build uses `electron-builder` to produce AppImage and deb packages, and with `--publish never` it publishes nothing online.",
+      "it": "La build locale usa `electron-builder` per produrre pacchetti AppImage e deb, e con `--publish never` non pubblica nulla online."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "runs after the editor code has loaded and before the",
+       "sha256": "c6189c29934af107338407ded4aa0eaa60123ad271b1ebff33e845e6d543590d",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/doc/BUILDING_FOR_PERSONAL_USE.md"
+      }
+     ],
+     "text": {
+      "en": "The file `PostConfig.js` runs after the editor has loaded and before it starts, so bundled plugins are ready right away.",
+      "it": "Il file `PostConfig.js` viene eseguito dopo il caricamento dell'editor e prima dell'avvio, quindi i plugin inclusi sono pronti subito."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "is a diagramming desktop app based on",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "draw.io Desktop is a program you install on your computer to make diagrams, with the same tools as the main editor.",
+      "it": "draw.io Desktop è un programma da installare sul computer per fare diagrammi, con gli stessi strumenti dell'editor principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "No diagram data is ever sent externally",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "Your diagrams are never sent outside your computer, and the program does not send usage statistics either.",
+      "it": "I tuoi diagrammi non vengono inviati fuori dal computer, e il programma non manda nemmeno statistiche d'uso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "new versions download in the background",
+       "sha256": "5e17e7aaa2fbbebf88b7aa857dbfb5956669c9d3ef817e395afcf577dbdac242",
+       "url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/5e8406789216bed8f043bc503f4927b4034d7a71/README.md"
+      }
+     ],
+     "text": {
+      "en": "On some installation types, new versions download on their own in the background and get installed when you click a notice or close the program.",
+      "it": "Alcuni tipi di installazione scaricano da soli le nuove versioni in secondo piano e le installano quando clicchi un avviso o chiudi il programma."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v32.7.4"
+}

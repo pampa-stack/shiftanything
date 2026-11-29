@@ -1,0 +1,420 @@
+{
+ "checked": {
+  "commit": "03bcefbdf87458f87499abb988ac3b9fac2c07d8",
+  "content_sha256": "689c49c17f28a45c411db30a5a1e1604f84b8aa57aed6e7268c833cc6074be10"
+ },
+ "commit": "03bcefbdf87458f87499abb988ac3b9fac2c07d8",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is meant for taking notes, organizing knowledge, and handling tasks and projects with privacy in focus.",
+    "it": "Serve a prendere appunti, organizzare conoscenze e gestire anche attività e progetti, con attenzione alla privacy."
+   },
+   "cites": [
+    {
+     "quote": "A privacy-first, open-source platform for knowledge management and collaboration",
+     "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+     "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Logseq for?",
+    "it": "A cosa serve Logseq?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your page files are read either from your computer or from cloud storage, depending on your setup. They are then parsed, decrypted if needed, and loaded into the internal database.",
+    "it": "I file delle tue pagine vengono letti dal computer oppure dal cloud, a seconda di come usi il programma. Poi vengono interpretati, eventualmente decifrati, e caricati nel database interno."
+   },
+   "cites": [
+    {
+     "quote": "Logseq loads files from your computer or the cloud, depending on your usage",
+     "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+     "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+    },
+    {
+     "quote": "The files are then parsed (and might be decrypted) and stored in DataScript.",
+     "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+     "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You just download the latest release and install it on your device. The web version needs a compatible browser and, if used remotely, a secure connection.",
+    "it": "Basta scaricare l'ultima versione e installarla sul dispositivo. Nella versione web serve un browser compatibile e, se la usi da remoto, una connessione sicura."
+   },
+   "cites": [
+    {
+     "quote": "Install Logseq on your device and launch the application",
+     "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+     "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+    },
+    {
+     "quote": "to access the file system. You need a",
+     "sha256": "e974764bbca6c0ff8ec2c2bfdb87d52e3307640f65c99386bdb3f3b25b2a5ac9",
+     "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/docker-web-app-guide.md"
+    },
+    {
+     "quote": "Also, an HTTPS connection is required if you are accessing it remotely.",
+     "sha256": "e974764bbca6c0ff8ec2c2bfdb87d52e3307640f65c99386bdb3f3b25b2a5ac9",
+     "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/docker-web-app-guide.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "logseq",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "0.10.15",
+ "repo": "https://github.com/logseq/logseq",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "is an in-memory database that implements the",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "The in-memory `DataScript` database implements the `Datalog` query language.",
+      "it": "Il database in memoria `DataScript` implementa il linguaggio di interrogazione `Datalog`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "is a React wrapper in ClojureScript.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "`Rum` is a wrapper around React, written in ClojureScript.",
+      "it": "`Rum` è un involucro attorno a React, scritto in ClojureScript."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "For other tasks like bundling static resources and building the desktop app",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      },
+      {
+       "quote": "Shadow-cljs is a tool that helps compiling the ClojureScript code to JavaScript.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "`Gulp` handles static resources and the desktop app build, while shadow-cljs compiles ClojureScript.",
+      "it": "`Gulp` si occupa delle risorse statiche e della build dell'app desktop, mentre ClojureScript viene compilato da un altro strumento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "is a library that parses a Logseq graph and saves it to a database",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "The `deps/graph-parser/` folder holds a library that parses a Logseq graph and stores it in a database.",
+      "it": "La cartella `deps/graph-parser/` contiene una libreria che legge un grafo Logseq e lo salva in un database."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "The Logseq app mostly uses Clojure.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      },
+      {
+       "quote": "ClojureScript is just Clojure compiling to JavaScript.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "Most of the program is written in Clojure, a language that gets translated into JavaScript to run in a browser.",
+      "it": "Il programma è scritto soprattutto in Clojure, un linguaggio tradotto in JavaScript per girare nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Save your work to the disk or the cloud",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      },
+      {
+       "quote": "After the change changes, React will dutifully refresh the screen.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "As you type, the app saves your work to disk or cloud right away, then refreshes the screen.",
+      "it": "Quando scrivi, il programma salva subito il lavoro su disco o nel cloud, poi aggiorna lo schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "From v0.5.6, Logseq is also available as a Docker image of Web App.",
+       "sha256": "e974764bbca6c0ff8ec2c2bfdb87d52e3307640f65c99386bdb3f3b25b2a5ac9",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/docker-web-app-guide.md"
+      }
+     ],
+     "text": {
+      "en": "A web version also exists, shipped as a Docker image that you run on your own computer.",
+      "it": "Esiste anche una versione web, distribuita come immagine Docker da avviare sul proprio computer."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "is the international standard for web content accessibility",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      }
+     ],
+     "text": {
+      "en": "The reference is WCAG, the international standard from W3C for web content accessibility.",
+      "it": "Il riferimento è WCAG, lo standard internazionale del W3C per l'accessibilità dei contenuti web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Use semantically correct markup whenever possible.",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      },
+      {
+       "quote": "If you use a `span`, you will also have to override",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      }
+     ],
+     "text": {
+      "en": "Pick semantically meaningful HTML elements, avoiding a `span` styled to act like a button.",
+      "it": "Si devono usare elementi HTML con il significato giusto, non `span` mascherati da pulsanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Basic accessibility testing could be integrated into our CI",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      }
+     ],
+     "text": {
+      "en": "Automated accessibility checks could run in CI using packages built on `axe-core`.",
+      "it": "I test automatici di accessibilità si possono integrare nella CI tramite pacchetti basati su `axe-core`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Keyboard-only navigation",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      },
+      {
+       "quote": "Screen reader testing and compatibility",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      }
+     ],
+     "text": {
+      "en": "Manual tests must include keyboard-only navigation and checks with screen readers.",
+      "it": "Tra i test manuali obbligatori ci sono la navigazione solo da tastiera e la prova con lettori di schermo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "our default themes can aim for AA",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      },
+      {
+       "quote": "we can provide a high-contrast theme that aims for AAA",
+       "sha256": "ef82dc53bd34645fd9172a186195904c1811368ec276d7b9bbd99a2da4108070",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/docs/accessibility.md"
+      }
+     ],
+     "text": {
+      "en": "The default themes aim at a medium web accessibility standard, and a very high-contrast theme could also be offered.",
+      "it": "I temi predefiniti puntano a uno standard di accessibilità web di livello medio. Si potrebbe anche offrire un tema a contrasto molto alto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "In addition to its core features, Logseq has a growing ecosystem of",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      },
+      {
+       "quote": "Awesome Logseq extensions and resources created by the community",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Its look can be changed, since a growing set of community themes is available.",
+      "it": "L'aspetto si può cambiare: esistono temi creati da altri, oltre alle estensioni."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Document-related state (all your pages, blocks, and contents) is stored in DataScript.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "Document state such as pages, blocks and contents lives in the `DataScript` database, queried with `Datalog`.",
+      "it": "Lo stato dei documenti, cioè pagine, blocchi e contenuti, risiede nel database `DataScript`, interrogato con `Datalog`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "UI-related state (such as the current editing block) is kept in Clojure's",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      },
+      {
+       "quote": "We then use Rum's reactive component to subscribe to these states.",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "UI state is kept in Clojure atoms, and `Rum` components subscribe to it so React redraws after changes.",
+      "it": "Lo stato dell'interfaccia sta in atom di Clojure, e i componenti reattivi di `Rum` si aggiornano quando cambia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Various handlers (which are just functions) are listening for events",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "Handlers are plain functions that listen for events such as drag and drop, editing and formatting.",
+      "it": "Gli handler sono funzioni che ascoltano eventi come trascinamento, modifica e formattazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "contains code that powers the Logseq editor",
+       "sha256": "07311ad548b7a658f619a7e51a47acef6e0b76ed67233bc6dc4c55a37aff9490",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/CODEBASE_OVERVIEW.md"
+      }
+     ],
+     "text": {
+      "en": "The `src/main/frontend/` folder holds the code that drives the editor, grouped by feature.",
+      "it": "La cartella `src/main/frontend/` contiene il codice che fa funzionare l'editor, organizzato per funzione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "A privacy-first, open-source platform for knowledge management and collaboration",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Logseq is a program for taking notes and organizing knowledge, designed with privacy in mind and open code.",
+      "it": "Logseq è un programma per prendere appunti e organizzare conoscenze, pensato con attenzione alla privacy e con codice aperto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Install Logseq on your device and launch the application",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      }
+     ],
+     "text": {
+      "en": "To begin, get the newest release, put it on your device, open it, and start writing right away.",
+      "it": "Per iniziare basta scaricare l'ultima versione, installarla sul dispositivo e aprirla: poi puoi già scrivere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "lets you organize your knowledge and ideas using a spatial",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      }
+     ],
+     "text": {
+      "en": "The Whiteboard view lets you place ideas and notes freely in space, like a big sheet, and connect them.",
+      "it": "La lavagna Whiteboard serve a disporre idee e note nello spazio, come su un grande foglio, e a collegarle tra loro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Awesome Logseq extensions and resources created by the community",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      },
+      {
+       "quote": "In addition to its core features, Logseq has a growing ecosystem of",
+       "sha256": "7ea05ba5f0c9768f1574e3d8c2910df15284018a42aa842c8cd1e2eb0b620615",
+       "url": "https://raw.githubusercontent.com/logseq/logseq/03bcefbdf87458f87499abb988ac3b9fac2c07d8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Community members have made extensions and resources that add features or change how the program looks.",
+      "it": "Esistono estensioni e risorse create dalla comunità, che aggiungono funzioni o cambiano l'aspetto del programma."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "0.10.15"
+}

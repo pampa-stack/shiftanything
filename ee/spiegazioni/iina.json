@@ -1,0 +1,375 @@
+{
+ "checked": {
+  "commit": "ac79c17c27c090f1347f913ce14733e290bbc258",
+  "content_sha256": "7c74a916acca7a706161d47997ff346c76a0d2fcaffde9680f26f6d32984114d"
+ },
+ "commit": "ac79c17c27c090f1347f913ce14733e290bbc258",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a video and music player for Mac, built on mpv to play audio and video files.",
+    "it": "È un lettore video e musicale per Mac, basato su mpv e pensato per riprodurre file audio e video."
+   },
+   "cites": [
+    {
+     "quote": "IINA is the modern video player for macOS.",
+     "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+     "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+    },
+    {
+     "quote": "All the features you need for video and music",
+     "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+     "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is IINA for?",
+    "it": "A cosa serve IINA?"
+   }
+  },
+  {
+   "answer": {
+    "en": "According to the website, IINA includes no tracking or telemetry. The documentation describes no other data collection.",
+    "it": "Secondo il sito, IINA non include tracciamento né telemetria. La documentazione non descrive altri servizi di raccolta dati."
+   },
+   "cites": [
+    {
+     "quote": "It does not include tracking or telemetry.",
+     "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+     "url": "https://iina.io"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 12.0 or later, according to the website. The GitHub README mentions recent versions, starting from macOS 11.0. Releases can be downloaded from the release page.",
+    "it": "Serve un Mac con macOS 12.0 o successivo, secondo il sito. Il README su GitHub parla di versioni recenti, a partire da macOS 11.0. Le versioni si scaricano dalla pagina delle release."
+   },
+   "cites": [
+    {
+     "quote": "Requires macOS 12.0",
+     "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+     "url": "https://iina.io"
+    },
+    {
+     "quote": "Designed with modern versions of macOS (11.0+) in mind",
+     "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+     "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+    },
+    {
+     "quote": "For the latest stable and beta releases, visit the",
+     "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+     "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "iina",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v1.5.2",
+ "repo": "https://github.com/iina/iina",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Open iina.xcodeproj in the",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "The project opens in Xcode through `iina.xcodeproj`, using the latest public Xcode release.",
+      "it": "Il progetto si apre in Xcode tramite il file `iina.xcodeproj`, con l'ultima versione pubblica di Xcode."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This script will fetch the latest mpv documentation",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `other/parse_doc.rb` script fetches the mpv docs and generates `MPVOption.swift`, `MPVCommand.swift` and `MPVProperty.swift`, needed only when updating libmpv.",
+      "it": "Lo script `other/parse_doc.rb` scarica la documentazione di mpv e genera `MPVOption.swift`, `MPVCommand.swift` e `MPVProperty.swift`, da usare solo quando si aggiorna libmpv."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Once merged, your plugin will show up",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "A plugin's `id` must equal the `identifier` in its `Info.json` file.",
+      "it": "Il campo `id` di un plugin deve coincidere con `identifier` nel file `Info.json`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "mpv configuration files and script system for advanced users",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "It supports mpv configuration files and a script system aimed at advanced users.",
+      "it": "Supporta i file di configurazione di `mpv` e un sistema di script per utenti esperti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "IINA uses mpv for media playback.",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "IINA relies on mpv to play media files.",
+      "it": "IINA usa mpv per riprodurre i file multimediali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Plugins can extend it further",
+       "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+       "url": "https://iina.io"
+      }
+     ],
+     "text": {
+      "en": "Plugins can be added to extend the app with new features.",
+      "it": "Si possono aggiungere plugin che estendono l'app con nuove funzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Download pre-compiled libraries by running",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "To build IINA, you can first download ready-made libraries with a script.",
+      "it": "Chi vuole compilare IINA può prima scaricare librerie già pronte con uno script."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "multiple color schemes and on screen controller (OSC) layout positioning",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "Several color schemes and a configurable position for the OSC on-screen controller.",
+      "it": "Schemi di colore multipli e posizione configurabile del pannello di controllo OSC."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Force Touch, picture-in-picture and advanced Touch Bar support",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "Advanced `Touch Bar` support plus Force Touch gestures.",
+      "it": "Supporto avanzato per la `Touch Bar` e per i gesti Force Touch."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Picture in Picture, Live Text, and more",
+       "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+       "url": "https://iina.io"
+      }
+     ],
+     "text": {
+      "en": "Works with macOS features such as `Live Text` and Picture in Picture.",
+      "it": "Integra funzioni di macOS come `Live Text` e Picture in Picture."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "an interface that feels at home on the system",
+       "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+       "url": "https://iina.io"
+      }
+     ],
+     "text": {
+      "en": "The app is designed for macOS, with an interface that fits in with the system.",
+      "it": "L'app è disegnata come applicazione per macOS, con un'interfaccia che si integra col sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "IINA lets you adjust its controls, sidebars, and other interface items",
+       "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+       "url": "https://iina.io"
+      }
+     ],
+     "text": {
+      "en": "You can change the controls, sidebars and other interface items to suit how you watch.",
+      "it": "Puoi cambiare i comandi, le barre laterali e altri elementi dell'interfaccia secondo il tuo modo di usarla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Customizable user interface including multiple color schemes",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "The look can be customized with several color schemes.",
+      "it": "L'aspetto si può personalizzare con più schemi di colori."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "built on mpv and maintained by its community",
+       "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+       "url": "https://iina.io"
+      }
+     ],
+     "text": {
+      "en": "IINA is built on `mpv`, the library that handles playback and decoding.",
+      "it": "IINA è costruito sopra `mpv`, che si occupa della riproduzione e della decodifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Command line tool and browser extensions provided",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "It ships with a command line tool and browser extensions.",
+      "it": "Comprende uno strumento da riga di comando ed estensioni per i browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Fully customizable keyboard, mouse, trackpad, and gesture controls",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "Keyboard, mouse, trackpad and gesture controls can all be customized.",
+      "it": "Scorciatoie da tastiera, mouse, trackpad e gesti sono completamente personalizzabili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Convenient and interactive settings for video/audio filters",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "Filter settings for video and audio are interactive and convenient.",
+      "it": "Le impostazioni dei filtri audio e video sono interattive e comode da usare."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "IINA is the modern video player for macOS.",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "IINA is a modern video player designed for Mac.",
+      "it": "IINA è un lettore video moderno pensato per Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Online subtitle searching and intelligent local subtitle matching",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "It looks up subtitles online and matches the ones already stored locally.",
+      "it": "Cerca i sottotitoli online e abbina quelli già presenti sul computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "It does not include tracking or telemetry.",
+       "sha256": "c508f39cc66835fee4dd80dba10039b9d222a80d90d57e3210e9f1c47e96e21d",
+       "url": "https://iina.io"
+      }
+     ],
+     "text": {
+      "en": "It contains no tracking and no telemetry.",
+      "it": "Non include sistemi di tracciamento né telemetria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Unlimited playback history",
+       "sha256": "1d911f03b5ffefa0e4c664dee51fcb5561d1ed28128f23263de4c880b2094ba9",
+       "url": "https://raw.githubusercontent.com/iina/iina/ac79c17c27c090f1347f913ce14733e290bbc258/README.md"
+      }
+     ],
+     "text": {
+      "en": "It keeps a playback history with no limit.",
+      "it": "Tiene una cronologia di riproduzione senza limiti."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.5.2"
+}

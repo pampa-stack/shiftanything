@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import unittest
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -52,12 +53,55 @@ class Pagine(unittest.TestCase):
                     self.assertIn(parola, bottone.lower())
                 self.assertNotIn(f'data-native-app="{identificativo}"', pagina)
 
-    def test_creator_non_c_e_e_le_sezioni_sono_due(self):
-        for nome, pagina in PAGES.items():
+    def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_tre_sono_spente(self):
+        for nome in ("it", "en"):
+            pagina = PAGES[nome]
+            barra = re.search(r'<nav class="sections" aria-label="([^"]+)">(.*?)</nav>', pagina, re.S)
+            self.assertIsNotNone(barra, nome)
+            self.assertEqual(barra[1], "Sezioni" if nome == "it" else "Sections")
+            voci = re.findall(r'<button type="button" class="section-tab"([^>]*)>(.*?)</button>', barra[2])
+            nomi = [re.sub(r"<[^>]+>", "", testo) for _, testo in voci]
+            atteso = [s[1][nome] for s in sezioni_tauri.SEZIONI]
+            self.assertEqual([n.replace("In arrivo", "").replace("Coming soon", "") for n in nomi], atteso, nome)
+            self.assertEqual([n for n in atteso if n in ("EE", "Creator", "Prompticraft")], ["EE", "Creator", "Prompticraft"])
+            self.assertLess(barra[2].index('role="separator"'), barra[2].index("Prompticraft"))
+            self.assertGreater(barra[2].index('role="separator"'), barra[2].index("Creator"))
+            for attributi, testo in voci:
+                acceso = "data-section-tab=" in attributi
+                self.assertEqual("aria-disabled" in attributi, not acceso, testo)
+                self.assertEqual("aria-current" in attributi, 'data-section-tab="app"' in attributi, testo)
+                if not acceso:
+                    self.assertIn("aria-describedby=\"section-soon-note\"", attributi)
+                    self.assertRegex(testo, "In arrivo|Coming soon")
             self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 2, nome)
-            self.assertNotIn('data-section-tab="creator"', pagina)
+            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 3, nome)
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "ee", "creator", "prompticraft"])
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai"])
-        self.assertIn("creator", [s[0] for s in sezioni_tauri.SEZIONI])
+
+    def test_le_schede_della_sezione_ai_che_non_ci_sono_ancora_sono_spente_e_lo_dicono(self):
+        for nome in ("it", "en"):
+            pagina = PAGES[nome]
+            spente = re.findall(r'<button type="button" class="soon-tab"[^>]*data-ai-soon="(\w+)"[^>]*aria-disabled="true"[^>]*>(.*?)</button>', pagina)
+            self.assertEqual([i for i, _ in spente], ["installed", "starter", "ranking"], nome)
+            for _, testo in spente:
+                self.assertRegex(testo, "In arrivo|Coming soon")
+
+    def test_ogni_filtro_di_design_c_e_in_tutte_e_due_le_lingue(self):
+        for nome in ("it", "en"):
+            pagina = PAGES[nome]
+            for chiave in ("provider", "category", "stars_min", "level_ai", "program", "sort"):
+                self.assertEqual(len(re.findall(rf'<select data-filter="{chiave}"', pagina)), 1, f"{nome} {chiave}")
+            self.assertEqual(re.findall(r'data-catalog-kind="(\w+)"', pagina), ["all", "repo", "mcp", "skill"])
+            self.assertEqual(len(re.findall(r'data-explain="(?:beginner|expert)"', pagina)), 2)
+
+    def test_il_riquadro_di_ogni_scheda_ha_i_due_testi_della_voce(self):
+        for nome in ("it", "en"):
+            pagina = PAGES[nome]
+            riquadri = re.findall(r'<div class="preview-shot ai-explain" data-ai-explain data-beginner="([^"]*)" data-expert="([^"]*)"><p>([^<]*)</p></div>', pagina)
+            self.assertEqual(len(riquadri), len(AI_IDS), nome)
+            attesi = [(escape(v["text"]["beginner"][nome]), escape(v["text"]["expert"][nome])) for v in AI["entries"]]
+            self.assertEqual(sorted((a, b) for a, b, _ in riquadri), sorted(attesi))
+            self.assertTrue(all(a == c for a, _, c in riquadri), "all'inizio si vede il testo da principiante")
 
     def test_index_e_la_pagina_italiana(self):
         self.assertEqual(PAGES["index"], PAGES["it"])
@@ -77,6 +121,7 @@ class Pagine(unittest.TestCase):
         script = (FRONT / "catalog.js").read_text(encoding="utf-8")
         self.assertIn(sezioni_tauri.MARCA_JS, script)
         self.assertIn("(data.section || 'app') === section", script)
+        self.assertIn(sezioni_tauri.marca_js(), script)
         self.assertEqual(subprocess.run(["node", "--check", str(FRONT / "catalog.js")], capture_output=True).returncode, 0)
 
     def test_la_patch_di_catalog_js_si_ferma_se_doop_cambia_le_righe(self):

@@ -1,19 +1,20 @@
-"""Le sezioni App · AI (· Creator, nascosta) nelle pagine Tauri (#115), con i componenti che ci sono.
+"""Le sezioni App · AI · EE · Creator | Prompticraft nelle pagine Tauri (#115), con i componenti che ci sono (`specs/sezioni-nuove/DESIGN.md`).
 
-Doop disegna le schede (anche quelle AI, vedi `ai_scheda.py`); qui si aggiunge solo ciò che serve a separarle:
-- il selettore di sezione, un `.seg` come quello delle schede, con i pulsanti App e AI (Creator c'è nell'elenco `SEZIONI`
-  con `visible = False`: per accenderla basta un cambio e un test, ma nelle pagine non c'è);
-- `data-sections` su ogni opzione dei filtri e su ogni voce della barra laterale, `data-only-section` sugli elementi che
-  esistono solo in una sezione (schede Le mie app, SH*FTER, Trova app e Kit nella sezione App; i filtri per stelle e per
-  programma nella sezione AI);
-- i due filtri nuovi (stelle, compatibile con), con lo stesso `<label><select data-filter>` degli altri.
+Doop disegna le schede (anche quelle AI: `ai_scheda.py` e `ai_pagine.py`); qui si aggiunge solo ciò che serve a separare le sezioni:
+- la barra delle sezioni (`nav`), con App e AI accese e EE, Creator e Prompticraft spente con «In arrivo»;
+- `data-sections` su ogni opzione dei filtri e su ogni voce della barra laterale, `data-only-section` sugli elementi che esistono in una
+  sezione sola (schede Le mie app, SH*FTER, Trova app e Kit nella sezione App; Installati, Starter kit e Classifica spente, il selettore
+  delle spiegazioni, il segmento per tipo e i filtri per stelle, livello e programma nella sezione AI);
+- la logica di sezione dentro `catalog.js` (come `native_catalog_script`: asserita, si ferma se Doop cambia le righe da toccare).
 
-L'ordine delle schede e le schede della sezione App restano quelle di Doop e di `curated.json`.
+Ogni pezzo inserito sta fra `<!--s:nome-->` e `<!--/s:nome-->`, così una seconda passata riparte da zero e il risultato è lo stesso.
+Le schede della sezione App e il loro ordine restano quelli di Doop e di `curated.json`.
 
     python3 tools/sezioni_tauri.py            # riscrive it.html, en.html, index.html e catalog.js
     python3 tools/sezioni_tauri.py --check    # fallisce se una pagina non è aggiornata
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -26,33 +27,68 @@ CURATED = ROOT / "crates" / "core" / "curated.json"
 AI = ROOT / "crates" / "core" / "ai.json"
 PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 
-# (id, nome per lingua, visibile): Creator è nominata e spenta.
+# (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
     ("ai", {"it": "AI", "en": "AI"}, True),
+    ("ee", {"it": "EE", "en": "EE"}, False),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
+    ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, False),
+)
+SEPARATORE_PRIMA_DI = "prompticraft"
+# Schede della sezione AI che non funzionano ancora (passi 3 e 4 della #114; la Classifica aspetta la misura di Pampa).
+SCHEDE_IN_ARRIVO = (
+    ("installed", {"it": "Installati", "en": "Installed"}),
+    ("starter", {"it": "Starter kit", "en": "Starter kits"}),
+    ("ranking", {"it": "Classifica", "en": "Ranking"}),
 )
 TESTI = {
     "sezioni": {"it": "Sezioni", "en": "Sections"},
-    "stelle": {"it": "Stelle minime", "en": "Minimum stars"},
+    "in_arrivo": {"it": "In arrivo", "en": "Coming soon"},
+    "in_arrivo_nota_sezione": {"it": "Questa sezione non è ancora disponibile.", "en": "This section is not available yet."},
+    "in_arrivo_nota_scheda": {"it": "Arriva in una prossima versione.", "en": "Arrives in a later version."},
+    "stelle": {"it": "Stelle", "en": "Stars"},
     "stelle_qualsiasi": {"it": "Qualsiasi", "en": "Any"},
-    "programma": {"it": "Compatibile con", "en": "Works with"},
+    "stelle_oltre": {"it": "Oltre {n} stelle", "en": "Over {n} stars"},
+    "livello": {"it": "Livello", "en": "Level"},
+    "livello_tutti": {"it": "Tutti", "en": "All"},
+    "livello_base": {"it": "Principiante", "en": "Beginner"},
+    "livello_avanz": {"it": "Esperto", "en": "Expert"},
+    "programma": {"it": "Programma supportato", "en": "Supported app"},
     "programma_tutti": {"it": "Tutti i programmi", "en": "All programs"},
-    "cerca_ai": {"it": "Cerca strumenti, skill o server MCP…", "en": "Find tools, skills or MCP servers…"},
+    "tipo": {"it": "Tipo", "en": "Type"},
+    "tipo_tutto": {"it": "Tutto", "en": "All"},
+    "tipo_repo": {"it": "Repo", "en": "Repos"},
+    "tipo_mcp": {"it": "MCP", "en": "MCP"},
+    "tipo_skill": {"it": "Skill", "en": "Skills"},
+    "spiegazioni": {"it": "Spiegazioni", "en": "Explanations"},
+    "spiegazioni_principiante": {"it": "Principiante", "en": "Beginner"},
+    "spiegazioni_esperto": {"it": "Esperto", "en": "Expert"},
+    "cerca_ai": {"it": "Cerca repo, MCP o skill…", "en": "Search repos, MCP servers or skills…"},
     "titolo_ai": {"it": "Tutte le voci", "en": "All entries"},
     "preferiti_ai": {"it": "Salva una voce con il cuore per ritrovarla qui.", "en": "Save an entry with the heart to find it here."},
     "nessuna_ai": {"it": "Nessuna voce corrisponde ai filtri.", "en": "No entries match your filters."},
     "unita_ai": {"it": "voci", "en": "entries"},
-    "ultimo_commit": {"it": "Ultimo commit", "en": "Last commit"},
+    "voce": {"it": "Voce", "en": "Entry"},
+    "ordina_stelle": {"it": "Più stelle", "en": "Most stars"},
+    "ordina_recenti": {"it": "Più recenti", "en": "Most recent"},
+    "ordina_nome": {"it": "Nome", "en": "Name"},
     "annuncio_app": {"it": "Sezione App", "en": "Apps section"},
     "annuncio_ai": {"it": "Sezione AI", "en": "AI section"},
+    "annuncio_principiante": {"it": "Spiegazioni per principianti", "en": "Beginner explanations"},
+    "annuncio_esperto": {"it": "Spiegazioni da esperti", "en": "Expert explanations"},
 }
-SOGLIE = (5000, 10000, 50000, 100000)
+SOGLIE = (1000, 5000, 10000, 50000)
+TIPI = ("repo", "mcp", "skill")
 MARCA = "data-section-nav"
 
 
 def t(chiave, lingua):
     return TESTI[chiave][lingua]
+
+
+def numero(valore, lingua):
+    return f"{valore:,}".replace(",", "." if lingua == "it" else ",")
 
 
 def carica():
@@ -62,31 +98,77 @@ def carica():
     return app, ai, programmi
 
 
-def selettore(lingua):
-    pulsanti = []
-    for identificativo, nomi, visibile in SEZIONI:
-        if not visibile:
-            continue
-        attivo = identificativo == "app"
-        pulsanti.append(
-            f'<button type="button" class="{"on" if attivo else ""}" data-section-tab="{identificativo}" '
-            f'aria-pressed="{str(attivo).lower()}">{escape(nomi[lingua])}</button>'
-        )
-    return f'<div class="seg" role="group" aria-label="{escape(t("sezioni", lingua))}" {MARCA}>{"".join(pulsanti)}</div>'
+def pezzo(nome, html):
+    return f"<!--s:{nome}-->{html}<!--/s:{nome}-->"
+
+
+def barra_sezioni(lingua):
+    voci = []
+    for identificativo, nomi, attiva in SEZIONI:
+        if identificativo == SEPARATORE_PRIMA_DI:
+            voci.append('<span class="section-sep" role="separator" aria-orientation="vertical"></span>')
+        nome = escape(nomi[lingua])
+        if attiva:
+            corrente = ' aria-current="page"' if identificativo == "app" else ""
+            voci.append(f'<button type="button" class="section-tab" data-section-tab="{identificativo}"{corrente}>{nome}</button>')
+        else:
+            voci.append(
+                f'<button type="button" class="section-tab" data-section-soon="{identificativo}" aria-disabled="true" '
+                f'aria-describedby="section-soon-note">{nome}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+            )
+    nota = f'<span id="section-soon-note" class="sr-only">{escape(t("in_arrivo_nota_sezione", lingua))}</span>'
+    return pezzo("nav", f'<nav class="sections" aria-label="{escape(t("sezioni", lingua))}">{"".join(voci)}{nota}</nav>')
+
+
+def schede_ai_in_arrivo(lingua):
+    nota = f'<span id="tab-soon-note" class="sr-only" data-only-section="ai" hidden>{escape(t("in_arrivo_nota_scheda", lingua))}</span>'
+    bottoni = "".join(
+        f'<button type="button" class="soon-tab" data-only-section="ai" hidden data-ai-soon="{identificativo}" aria-disabled="true" '
+        f'aria-describedby="tab-soon-note">{escape(nomi[lingua])}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        for identificativo, nomi in SCHEDE_IN_ARRIVO
+    )
+    return pezzo("schede", bottoni + nota)
+
+
+def selettore_spiegazioni(lingua):
+    return pezzo(
+        "spiegazioni",
+        f'<div class="explain" data-only-section="ai" hidden><span id="explain-label" class="explain-label">{escape(t("spiegazioni", lingua))}</span>'
+        f'<div class="seg" role="group" aria-labelledby="explain-label">'
+        f'<button type="button" class="on" data-explain="beginner" aria-pressed="true">{escape(t("spiegazioni_principiante", lingua))}</button>'
+        f'<button type="button" data-explain="expert" aria-pressed="false">{escape(t("spiegazioni_esperto", lingua))}</button></div></div>',
+    )
+
+
+def segmento_tipo(lingua):
+    bottoni = "".join(
+        f'<button type="button" class="{"on" if valore == "all" else ""}" data-catalog-kind="{valore}" aria-pressed="{str(valore == "all").lower()}">'
+        f'{escape(t("tipo_" + chiave, lingua))}</button>'
+        for valore, chiave in (("all", "tutto"), ("repo", "repo"), ("mcp", "mcp"), ("skill", "skill"))
+    )
+    return pezzo(
+        "tipo", f'<div class="seg" role="group" aria-label="{escape(t("tipo", lingua))}" data-only-section="ai" hidden>{bottoni}</div>'
+    )
 
 
 def filtri_nuovi(lingua, programmi):
     stelle = "".join(
-        f'<option value="{soglia}">{soglia // 1000}k+</option>' for soglia in SOGLIE
+        f'<option value="{soglia}">{escape(t("stelle_oltre", lingua).format(n=numero(soglia, lingua)))}</option>' for soglia in SOGLIE
+    )
+    livelli = "".join(
+        f'<option value="{valore}">{escape(t("livello_" + valore, lingua))}</option>' for valore in ("base", "avanz")
     )
     opzioni_programmi = "".join(
         f'<option value="{escape(p["id"])}">{escape(p["name"])}</option>' for p in programmi["programs"]
     )
-    return (
-        f'<label data-only-section="ai" hidden {MARCA}>{escape(t("stelle", lingua))}<select data-filter="stars_min">'
+    return pezzo(
+        "filtri",
+        f'<label data-only-section="ai" hidden>{escape(t("stelle", lingua))}<select data-filter="stars_min">'
         f'<option value="">{escape(t("stelle_qualsiasi", lingua))}</option>{stelle}</select></label>'
-        f'<label data-only-section="ai" hidden {MARCA}>{escape(t("programma", lingua))}<select data-filter="program">'
-        f'<option value="">{escape(t("programma_tutti", lingua))}</option>{opzioni_programmi}</select></label>'
+        f'<label data-only-section="ai" hidden>{escape(t("livello", lingua))}<select data-filter="level_ai">'
+        f'<option value="">{escape(t("livello_tutti", lingua))}</option>{livelli}</select></label>'
+        f'<label data-only-section="ai" hidden>{escape(t("programma", lingua))}<select data-filter="program">'
+        f'<option value="">{escape(t("programma_tutti", lingua))}</option>{opzioni_programmi}</select></label>',
     )
 
 
@@ -98,15 +180,12 @@ def sezioni_di(valore, in_app, in_ai):
 
 def pulisci(pagina):
     """Toglie quello che una passata precedente ha messo, così `apply` si può ripetere."""
-    pagina = re.sub(rf'<div class="seg"[^>]*{MARCA}>.*?</div>', "", pagina, flags=re.S)
-    pagina = re.sub(rf"<label[^>]*{MARCA}>.*?</label>", "", pagina, flags=re.S)
-    pagina = re.sub(rf'<div class="sr-only"[^>]*{MARCA}></div>', "", pagina)
+    pagina = re.sub(r"<!--s:(\w+)-->.*?<!--/s:\1-->", "", pagina, flags=re.S)
+    pagina = re.sub(r'<div class="sr-only"[^>]*data-section-status[^>]*></div>', "", pagina)
     pagina = re.sub(r' data-sections="[^"]*"', "", pagina)
     pagina = re.sub(r' data-only-section="[^"]*"( hidden)?', "", pagina)
-    pagina = re.sub(r' data-ai-label="[^"]*"', "", pagina)
-    pagina = re.sub(r' data-ai-all="[^"]*"', "", pagina)
-    pagina = re.sub(r' data-ai-text="[^"]*"', "", pagina)
-    pagina = re.sub(r' data-ai-(?:latest|unit|empty|empty-favorites)="[^"]*"', "", pagina)
+    pagina = re.sub(r' data-ai-(?:label|all|text|latest|unit|empty|empty-favorites|sort|short)="[^"]*"', "", pagina)
+    pagina = re.sub(r'<span class="long">([^<]*)</span>MCP', r"\1MCP", pagina)
     return pagina
 
 
@@ -118,12 +197,16 @@ def apply(pagina, lingua, app, ai, programmi):
     categorie_app = {voce["category"] for voce in app}
     categorie_ai = {voce["category"] for voce in ai["entries"]}
 
-    # 1. il selettore di sezione, nell'intestazione dopo il nome (non nella barra: più script contano i `.seg` della barra)
+    # 1. la barra delle sezioni, tra il marchio e le azioni; «Collega agente · MCP» diventa «MCP» in una finestra stretta
     fine_marchio = '</span></div>\n<div class="header-actions">'
     assert pagina.count(fine_marchio) == 1, "l'intestazione di Doop è cambiata"
-    pagina = pagina.replace(fine_marchio, "</span>" + selettore(lingua) + '</div>\n<div class="header-actions">', 1)
+    pagina = pagina.replace(fine_marchio, "</span></div>" + barra_sezioni(lingua) + '\n<div class="header-actions">', 1)
+    pagina, trovati = re.subn(
+        r'(<button class="btn agent-link" data-view="mcp_connect">)([^<]* · )MCP</button>', r'\1<span class="long">\2</span>MCP</button>', pagina, count=1
+    )
+    assert trovati == 1, "il tasto «Collega agente · MCP» di Doop è cambiato"
 
-    # 2. schede che esistono solo nella sezione App (Le mie app, SH*FTER, Trova app, Kit, Aggiornamenti)
+    # 2. schede che esistono solo nella sezione App (Le mie app, SH*FTER, Trova app, Kit, Aggiornamenti) e quelle spente della sezione AI
     for vecchio in (
         r'(<span class="" data-view="manage")',
         r'(<button type="button" class="shifter-tab [^"]*" data-view="shifter")',
@@ -131,19 +214,21 @@ def apply(pagina, lingua, app, ai, programmi):
         r'(<button type="button" class="kits-tab [^"]*" data-view="kits")',
         r'(<button class="btn" data-view="manage">)',
     ):
-        pagina, trovati = re.subn(vecchio, lambda m: m[1].replace("data-view=", 'data-only-section="app" data-view=', 1) if "<span" in m[1] or "<button" in m[1] else m[1], pagina, count=1)
+        pagina, trovati = re.subn(vecchio, lambda m: m[1].replace("data-view=", 'data-only-section="app" data-view=', 1), pagina, count=1)
         assert trovati == 1, f"manca l'elemento {vecchio}"
+    fine_schede = '</div><div class="spacer"></div>'
+    assert pagina.count(fine_schede) == 1, "la barra degli strumenti di Doop è cambiata"
+    pagina = pagina.replace(fine_schede, schede_ai_in_arrivo(lingua) + fine_schede, 1)
+    # il selettore delle spiegazioni sta in alto a destra del contenuto, non nella barra: gli script delle schede di App cambiano lo stato di ogni `.bar .seg > *`
+    pagina, trovati = re.subn(r'(<div class="mhead"><h1>.*?</h1>)(</div>)', lambda m: m[1] + selettore_spiegazioni(lingua) + m[2], pagina, count=1, flags=re.S)
+    assert trovati == 1, "la testata del catalogo di Doop è cambiata"
 
     # 3. opzioni dei filtri autore e categoria, voci della barra laterale
-    def opzione_autore(m):
-        valore = m[2]
-        return f'{m[1]} data-sections="{sezioni_di(valore, autori_app, autori_ai)}"{m[3]}' if valore else m[0]
-
     blocco = re.search(r'<select data-filter="provider">.*?</select>', pagina, flags=re.S)
     assert blocco, "il filtro autore non c'è"
     nuovo = re.sub(
-        r'(<option) value="([^"]*)"((?: selected)?>)',
-        lambda m: f'<option value="{m[2]}" data-sections="{sezioni_di(escape_inverso(m[2]), autori_app, autori_ai)}"{m[3]}' if m[2] else m[0],
+        r'<option value="([^"]*)"((?: selected)?>)',
+        lambda m: f'<option value="{m[1]}" data-sections="{sezioni_di(escape_inverso(m[1]), autori_app, autori_ai)}"{m[2]}' if m[1] else m[0],
         blocco[0],
     )
     pagina = pagina.replace(blocco[0], nuovo, 1)
@@ -151,24 +236,37 @@ def apply(pagina, lingua, app, ai, programmi):
     blocco = re.search(r'<select data-filter="category">.*?</select>', pagina, flags=re.S)
     assert blocco, "il filtro categoria non c'è"
     nuovo = re.sub(
-        r'(<option) value="([^"]*)"((?: selected)?>)',
-        lambda m: f'<option value="{m[2]}" data-sections="{sezioni_di(m[2], categorie_app, categorie_ai)}"{m[3]}' if m[2] else m[0],
+        r'<option value="([^"]*)"((?: selected)?>)',
+        lambda m: f'<option value="{m[1]}" data-sections="{sezioni_di(m[1], categorie_app, categorie_ai)}"{m[2]}' if m[1] else m[0],
         blocco[0],
     )
     pagina = pagina.replace(blocco[0], nuovo, 1)
 
-    def bottone_categoria(m):
-        return f'{m[1]} data-sections="{sezioni_di(m[2], categorie_app, categorie_ai)}"{m[3]}' if m[2] else m[0]
+    pagina = re.sub(
+        r'(<button class="cat [^"]*" type="button") data-catalog-category="([^"]*)"((?: [^>]*)?>)',
+        lambda m: f'{m[1]} data-catalog-category="{m[2]}"' + (f' data-sections="{sezioni_di(m[2], categorie_app, categorie_ai)}"' if m[2] else "") + m[3],
+        pagina,
+    )
 
-    pagina = re.sub(r'(<button class="cat [^"]*" type="button") data-catalog-category="([^"]*)"((?: [^>]*)?>)', lambda m: f'{m[1]} data-catalog-category="{m[2]}"' + (f' data-sections="{sezioni_di(m[2], categorie_app, categorie_ai)}"' if m[2] else "") + m[3], pagina)
-
-    # 4. i due filtri nuovi, dopo «Ordina per», e il testo di ogni sezione sugli elementi che cambiano
-    fine_ordina = re.search(r'<label>[^<]*<select data-filter="sort">.*?</select></label>', pagina, flags=re.S)
-    assert fine_ordina, "il filtro di ordinamento non c'è"
-    ordina = fine_ordina[0].replace('<select data-filter="sort">', f'<select data-filter="sort" data-ai-latest="{escape(t("ultimo_commit", lingua))}">', 1)
-    pagina = pagina.replace(fine_ordina[0], ordina + filtri_nuovi(lingua, programmi), 1)
+    # 4. filtri: il segmento Tutte · Base · Avanzate è della sezione App, Tutto · Repo · MCP · Skill della sezione AI; stelle, livello e
+    #    programma si aggiungono prima di «Ordina per» (stesso `<label><select>` degli altri); ordinamento, ricerca e titoli con le parole di ogni sezione
+    segmento_app = '<div class="catalog-filters"><div class="seg">'
+    assert pagina.count(segmento_app) == 1, "la barra dei filtri di Doop è cambiata"
+    fine_segmento = re.search(r'<div class="catalog-filters"><div class="seg">.*?</div>', pagina, flags=re.S)
     pagina = pagina.replace(
-        'data-catalog-search placeholder=',
+        fine_segmento[0],
+        fine_segmento[0].replace('<div class="seg">', '<div class="seg" data-only-section="app">', 1) + segmento_tipo(lingua),
+        1,
+    )
+    ordina = re.search(r'<label>[^<]*<select data-filter="sort">.*?</select></label>', pagina, flags=re.S)
+    assert ordina, "il filtro di ordinamento non c'è"
+    parole_ordine = json.dumps(
+        {"stars": t("ordina_stelle", lingua), "latest": t("ordina_recenti", lingua), "name": t("ordina_nome", lingua)}, ensure_ascii=False
+    )
+    ordina_ai = ordina[0].replace('<select data-filter="sort">', f'<select data-filter="sort" data-ai-sort="{escape(parole_ordine)}">', 1)
+    pagina = pagina.replace(ordina[0], filtri_nuovi(lingua, programmi) + ordina_ai, 1)
+    pagina = pagina.replace(
+        "data-catalog-search placeholder=",
         f'data-catalog-search data-ai-text="{escape(t("cerca_ai", lingua))}" placeholder=', 1,
     )
     pagina = pagina.replace(
@@ -184,20 +282,24 @@ def apply(pagina, lingua, app, ai, programmi):
         lambda m: f'{m[1]}data-ai-empty="{escape(t("nessuna_ai", lingua))}" data-ai-empty-favorites="{escape(t("preferiti_ai", lingua))}" {m[2]}',
         pagina, count=1,
     )
-    # intestazioni della tabella: il terzo titolo («Controllo con un agente») per le voci AI è il tipo
+    # intestazioni della tabella: «app» diventa «voce» e il terzo titolo («Controllo con un agente») il tipo
     pagina = re.sub(
-        r'(<div class="table-row table-labels mono"><span>)([^<]*)(</span><span>[^<]*</span><span)(>[^<]*</span>)',
-        lambda m: f'{m[1]}{m[2]}{m[3]} data-ai-label="{"Tipo" if lingua == "it" else "Type"}"{m[4]}', pagina, count=1,
+        r'(<div class="table-row table-labels mono"><span)>([^<]*)(</span><span>[^<]*</span><span)(>[^<]*</span>)',
+        lambda m: f'{m[1]} data-ai-label="{t("voce", lingua)}">{m[2]}{m[3]} data-ai-label="{t("tipo", lingua)}"{m[4]}', pagina, count=1,
     )
     pagina = pagina.replace(
         '<button class="cat on" type="button" data-catalog-category=""',
         f'<button class="cat on" type="button" data-ai-all="{escape(t("titolo_ai", lingua))}" data-catalog-category=""', 1,
     )
-    # un annuncio per chi usa uno screen reader
+    # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
+    annunci = " ".join(
+        f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"' for chiave in ("app", "ai", "principiante", "esperto")
+    )
     pagina = pagina.replace(
         '<div class="body">',
-        f'<div class="sr-only" role="status" aria-live="polite" data-section-status data-text-app="{escape(t("annuncio_app", lingua))}" '
-        f'data-text-ai="{escape(t("annuncio_ai", lingua))}" {MARCA}></div><div class="body">', 1,
+        pezzo("annuncio", f'<div class="sr-only" role="status" aria-live="polite" data-section-status {annunci}></div>')
+        + '<div class="body">',
+        1,
     )
     return pagina
 
@@ -208,107 +310,179 @@ def escape_inverso(valore):
 
 # ---------------------------------------------------------------- catalog.js
 
-MARCA_JS = "// sezioni App · AI (#115)"
+MARCA_JS = "// sezioni App · AI · EE · Creator · Prompticraft (#115)"
+MARCA_JS_VECCHIA = "// sezioni App · AI (#115)"  # la bozza: va tolta ripartendo da catalog.js di Doop
+
+# Le righe di `catalog.js` di Doop da toccare, una volta sola ciascuna: (vecchio, nuovo). SEZIONE_JS (sotto) entra davanti alla riga delle categorie.
+RIGA_CATEGORIE = "  const categories = new Map([...category.options].map(option => [option.value, option.textContent]));"
+MODIFICHE_JS = (
+    ("  const catalogTitle = title.textContent;", "  let catalogTitle = title.textContent;"),
+    ("  const emptyFilters = empty.textContent;", "  let emptyFilters = empty.textContent;"),
+    (
+        "      return (level === 'all_apps' || data.level === level)\n",
+        "      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))\n",
+    ),
+    (
+        "        && (!provider.value || data.provider === provider.value)\n",
+        "        && (data.section || 'app') === section\n"
+        "        && (!provider.value || data.provider === provider.value)\n"
+        "        && (!starsMin.value || Number(data.stars) > Number(starsMin.value))\n"
+        "        && (!program.value || (data.programs || '').split(' ').includes(program.value))\n",
+    ),
+    (
+        "    empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app))\n",
+        "    empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app) && (item.dataset.section || 'app') === section)\n",
+    ),
+    (
+        "    for (const button of categoryButtons) {\n      const key = button.dataset.catalogCategory;\n",
+        "    for (const button of kindButtons) {\n      const active = button.dataset.catalogKind === kind;\n"
+        "      button.classList.toggle('on', active);\n      button.setAttribute('aria-pressed', active);\n    }\n"
+        "    for (const select of filterSelects) select.closest('label')?.classList.toggle('is-set', Boolean(select.value));\n"
+        "    for (const button of categoryButtons) {\n      const key = button.dataset.catalogCategory;\n"
+        "      button.hidden = Boolean(key) && !(button.dataset.sections || '').split(' ').includes(section);\n",
+    ),
+    (
+        "    loadVisibleMedia();\n  }\n\n  function setInstallOnly",
+        "    for (const group of document.querySelectorAll('.category-group')) group.hidden = ![...group.querySelectorAll('.cat')].some(button => !button.hidden);\n"
+        "    loadVisibleMedia();\n  }\n\n  function setInstallOnly",
+    ),
+    (
+        "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = '';\n    sort.value = 'featured';",
+        "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';\n    kind = 'all';\n    sort.value = section === 'ai' ? 'stars' : 'featured';",
+    ),
+    (
+        "    search.value = provider.value = '';\n    category.value = favoritesOnly ? '' : initialCategory;",
+        "    search.value = provider.value = starsMin.value = levelAi.value = program.value = '';\n    kind = 'all';\n    category.value = favoritesOnly ? '' : initialCategory;",
+    ),
+    (
+        "  catalog.addEventListener('favorites-changed', () => render());",
+        "  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') setSection(tab.dataset.sectionTab); });\n"
+        "  for (const tab of [...sectionTabs, ...soonTabs]) tab.addEventListener('keydown', event => moveInSections(event, tab));\n"
+        "  for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });\n"
+        "  for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));\n"
+        "  // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.\n"
+        "  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { tab.removeAttribute('aria-pressed'); tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});\n"
+        "  filterOptions();\n"
+        "  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());\n"
+        "  catalog.addEventListener('favorites-changed', () => render());",
+    ),
+)
+
+
+def marca_js():
+    """La riga che dice quale versione della patch c'è in `catalog.js`: cambia se cambia una modifica, così un file vecchio non passa il controllo."""
+    impronta = hashlib.sha256(json.dumps([SEZIONE_JS, MODIFICHE_JS]).encode()).hexdigest()[:10]
+    return f"{MARCA_JS} {impronta}"
 
 
 def patch_catalog_js(script):
-    """`catalog.js` con la logica di sezione. Si ferma se Doop ha cambiato le righe da toccare (come `native_catalog_script`)."""
-    if MARCA_JS in script:
+    """`catalog.js` con la logica di sezione. Si ferma se Doop ha cambiato le righe da toccare (come `native_catalog_script`)
+    o se il file ha la patch di un'altra versione (si riparte dal file di Doop)."""
+    marca = marca_js()
+    if marca in script:
         return script
+    assert MARCA_JS not in script and MARCA_JS_VECCHIA not in script, (
+        "catalog.js ha la patch di un'altra versione: ripartire dal file di Doop (export_tauri_proof.py senza --catalog-only)"
+    )
 
     def una_volta(testo, vecchio, nuovo):
         assert testo.count(vecchio) == 1, f"catalog.js non ha più una sola volta: {vecchio[:60]}"
         return testo.replace(vecchio, nuovo, 1)
 
-    script = una_volta(script, "  const catalogTitle = title.textContent;", "  let catalogTitle = title.textContent;")
-    script = una_volta(script, "  const emptyFilters = empty.textContent;", "  let emptyFilters = empty.textContent;")
-    script = una_volta(
-        script,
-        "  const categories = new Map([...category.options].map(option => [option.value, option.textContent]));",
-        SEZIONE_JS + "  const categories = new Map([...category.options].map(option => [option.value, option.textContent]));",
-    )
-    script = una_volta(
-        script,
-        "        && (!provider.value || data.provider === provider.value)\n",
-        "        && (data.section || 'app') === section\n"
-        "        && (!provider.value || data.provider === provider.value)\n"
-        "        && (!starsMin.value || Number(data.stars) >= Number(starsMin.value))\n"
-        "        && (!program.value || (data.programs || '').split(' ').includes(program.value))\n",
-    )
-    script = una_volta(
-        script,
-        "    for (const button of categoryButtons) {\n      const key = button.dataset.catalogCategory;\n",
-        "    for (const button of categoryButtons) {\n      const key = button.dataset.catalogCategory;\n"
-        "      button.hidden = Boolean(key) && !(button.dataset.sections || '').split(' ').includes(section);\n",
-    )
-    script = una_volta(
-        script,
-        "    loadVisibleMedia();\n  }\n\n  function setInstallOnly",
-        "    for (const group of document.querySelectorAll('.category-group')) group.hidden = ![...group.querySelectorAll('.cat')].some(button => !button.hidden);\n"
-        "    loadVisibleMedia();\n  }\n\n  function setInstallOnly",
-    )
-    script = una_volta(
-        script,
-        "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = '';",
-        "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = starsMin.value = program.value = '';",
-    )
-    script = una_volta(
-        script,
-        "  catalog.addEventListener('favorites-changed', () => render());",
-        "  for (const tab of document.querySelectorAll('[data-section-tab]')) tab.addEventListener('click', () => setSection(tab.dataset.sectionTab));\n"
-        "  filterOptions();\n"
-        "  starsMin.addEventListener('change', () => render());\n"
-        "  program.addEventListener('change', () => render());\n"
-        "  catalog.addEventListener('favorites-changed', () => render());",
-    )
+    script = una_volta(script, RIGA_CATEGORIE, SEZIONE_JS.replace(MARCA_JS, marca, 1) + RIGA_CATEGORIE)
+    for vecchio, nuovo in MODIFICHE_JS:
+        script = una_volta(script, vecchio, nuovo)
     return script
 
 
 SEZIONE_JS = f"""  {MARCA_JS}
+  const sectionRoot = document.querySelector('.app');
+  sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
+  const levelAi = select('level_ai');
   const program = select('program');
+  const filterSelects = [provider, category, starsMin, levelAi, program];
+  const sectionTabs = [...document.querySelectorAll('[data-section-tab]')];
+  const soonTabs = [...document.querySelectorAll('[data-section-soon]')];
+  const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
+  const explainButtons = [...document.querySelectorAll('[data-explain]')];
+  const announcer = document.querySelector('[data-section-status]');
   let section = 'app';
+  let kind = 'all';
+  let explain = 'beginner';
   const allProviders = [...provider.options];
   const allCategories = [...category.options];
+  const allSorts = [...sort.options];
   const sectionsOf = option => (option.dataset.sections || '').split(' ');
-  const headerLabel = table.querySelectorAll('.table-labels span')[2];
-  const latestOption = sort.querySelector('option[value="latest"]');
+  const headerLabels = [...table.querySelectorAll('.table-labels span')];
   const counter = count.parentElement;
   const allButton = categoryButtons.find(button => !button.dataset.catalogCategory);
+  const aiSort = JSON.parse(sort.dataset.aiSort || '{{}}');
   const sectionText = {{
     app: {{
       title: title.textContent, placeholder: search.placeholder, empty: empty.textContent,
       emptyFavorites: empty.dataset.emptyFavorites, unit: count.nextSibling.textContent,
-      label: headerLabel?.textContent, latest: latestOption?.textContent, all: allButton?.firstChild?.textContent,
+      labels: headerLabels.map(label => label.textContent), all: allButton?.firstChild?.textContent,
     }},
     ai: {{
       title: title.dataset.aiText, placeholder: search.dataset.aiText, empty: empty.dataset.aiEmpty,
       emptyFavorites: empty.dataset.aiEmptyFavorites, unit: ' ' + counter.dataset.aiUnit,
-      label: headerLabel?.dataset.aiLabel, latest: sort.dataset.aiLatest, all: allButton?.dataset.aiAll,
+      labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     }},
   }};
+  function announce(text) {{
+    if (announcer && text) announcer.textContent = text;
+  }}
   function filterOptions() {{
-    // Authors and categories of the active section only. The browser picks an option by itself when a select is refilled: say «all».
+    // Authors, categories and sort orders of the active section only. The browser picks an option by itself when a select is refilled: say «all».
     provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
     category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
     provider.selectedIndex = 0;
     category.selectedIndex = 0;
+    if (section === 'ai') {{
+      const options = ['stars', 'latest', 'name'].map(value => {{
+        const option = allSorts.find(candidate => candidate.value === value).cloneNode(true);
+        option.textContent = aiSort[value] || option.textContent;
+        return option;
+      }});
+      sort.replaceChildren(...options);
+    }} else sort.replaceChildren(...allSorts);
+    sort.value = section === 'ai' ? 'stars' : 'featured';
+  }}
+  function setExplain(next) {{
+    explain = next;
+    for (const button of explainButtons) {{
+      const active = button.dataset.explain === explain;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }}
+    for (const box of document.querySelectorAll('[data-ai-explain]')) box.firstElementChild.textContent = box.dataset[explain];
+    announce(announcer?.dataset[explain === 'expert' ? 'textEsperto' : 'textPrincipiante']);
+  }}
+  function moveInSections(event, tab) {{
+    // Arrows, Home and End move the focus along the section bar (the soon items too: they are focusable and say why they are off).
+    const items = [...document.querySelectorAll('.sections .section-tab')];
+    const at = items.indexOf(tab);
+    const target = {{ArrowRight: items[(at + 1) % items.length], ArrowLeft: items[(at + items.length - 1) % items.length], Home: items[0], End: items.at(-1)}}[event.key];
+    if (!target) return;
+    event.preventDefault();
+    target.focus();
   }}
   function setSection(next) {{
     if (next === section || !sectionText[next]) return;
     if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
     section = next;
     const words = sectionText[section];
+    sectionRoot.dataset.section = section;
     favoritesOnly = false;
     installOnly = false;
-    search.value = provider.value = category.value = starsMin.value = program.value = '';
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
     level = initialLevel;
-    sort.value = 'featured';
+    kind = 'all';
     filterOptions();
-    for (const tab of document.querySelectorAll('[data-section-tab]')) {{
-      const active = tab.dataset.sectionTab === section;
-      tab.classList.toggle('on', active);
-      tab.setAttribute('aria-pressed', active);
+    for (const tab of sectionTabs) {{
+      if (tab.dataset.sectionTab === section) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
     }}
     for (const element of document.querySelectorAll('[data-only-section]')) element.hidden = element.dataset.onlySection !== section;
     catalogTitle = words.title;
@@ -317,13 +491,11 @@ SEZIONE_JS = f"""  {MARCA_JS}
     emptyFilters = words.empty;
     empty.dataset.emptyFavorites = words.emptyFavorites;
     count.nextSibling.textContent = words.unit;
-    if (headerLabel && words.label) headerLabel.textContent = words.label;
-    if (latestOption && words.latest) latestOption.textContent = words.latest;
+    headerLabels.forEach((label, position) => {{ label.textContent = words.labels[position]; }});
     if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const status = document.querySelector('[data-section-status]');
-    if (status) status.textContent = status.dataset[section === 'ai' ? 'textAi' : 'textApp'];
+    announce(announcer?.dataset[section === 'ai' ? 'textAi' : 'textApp']);
     catalog.scrollTop = 0;
     render({{ reorder: true }});
   }}

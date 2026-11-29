@@ -105,12 +105,40 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 /* In a list row the badge wraps inside its column, so a community MCP with its licence or "No API, CLI or MCP found" does not run over the licence column. */
 .catalog-row .bdg[data-agent-label] { white-space:normal; max-width:100%; box-sizing:border-box; overflow-wrap:break-word; }
 
-/* Sections App · AI (#115): the same segmented control as the toolbar, in the header; elements of one section only. */
-.top .seg button { border:0; border-right:1px solid var(--bd2); padding:5px 12px; background:transparent; color:var(--dim); font-family:var(--mono); font-size:9.5px; letter-spacing:.11em; text-transform:uppercase; cursor:pointer; }
-.top .seg button:last-child { border-right:0; }
-.top .seg button.on { background:var(--tx); color:#08090A; font-weight:700; }
-.top .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
+/* Sections (#115, DESIGN 01): the section bar between the brand and the actions. The active item has three signs (full text, bold, a 2 px line)
+   and aria-current; the sections that are not open yet are focusable, say «Coming soon» and say why in aria-describedby. */
+.top .sections { display:flex; align-items:stretch; align-self:stretch; gap:2px; margin:0 auto 0 22px; }
+.sections .section-tab { display:flex; align-items:center; gap:7px; padding:0 13px; background:transparent; border:0; border-top:2px solid transparent; border-bottom:2px solid transparent; color:var(--dim2); font:500 13px var(--sans); cursor:pointer; }
+.sections .section-tab:hover, .sections .section-tab:focus-visible { color:var(--tx); }
+.sections .section-tab[aria-current="page"] { color:var(--tx); font-weight:700; border-bottom-color:var(--acc); }
+.sections .section-tab[aria-disabled="true"] { cursor:default; }
+.sections .section-sep { width:1px; margin:13px 8px; background:var(--bd2); }
+.sections .section-tab:focus-visible, .bar .seg .soon-tab:focus-visible, .catalog-filters .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
+.soon-tag { font:600 9px var(--mono); font-style:normal; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); border:1px dashed var(--bd2); border-radius:3px; padding:1px 5px; }
+.bar .seg .soon-tab[aria-disabled="true"] { color:var(--dim); cursor:default; display:inline-flex; align-items:center; gap:7px; }
 [data-only-section][hidden], .rail .cat[hidden], .category-group[hidden] { display:none !important; }
+/* The AI section: the explanation selector, the box that stands where the preview is, the filters that are set, controls with a 3:1 border. */
+.mhead { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.explain { display:flex; align-items:center; gap:8px; }
+.explain .seg button { font:700 10px var(--mono); text-transform:uppercase; letter-spacing:.07em; background:transparent; color:var(--dim); border:0; padding:7px 11px; cursor:pointer; }
+.explain .seg button.on { background:var(--tx); color:#090a0b; }
+.explain .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
+.explain-label { font:9.5px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase; color:var(--dim); }
+.ai-explain { height:auto; min-height:134px; padding:12px; box-sizing:border-box; cursor:default; overflow:visible; }
+.ai-explain:hover { border-color:var(--bd); }
+.ai-explain p { margin:0; font-size:12.5px; line-height:1.5; color:var(--tx); }
+.app[data-section="ai"] .catalog-filters select, .app[data-section="ai"] .bar .inp { border-color:#5f6672; }
+.app[data-section="ai"] .catalog-filters select { min-width:112px; max-width:150px; }
+.app[data-section="ai"] .catalog-filters label.is-set select { border-color:var(--acc); background:#102335; }
+.app[data-section="ai"] .catalog-filters label.is-set { color:var(--tx); }
+@media (max-width:900px) {
+  .app[data-section="ai"] .body { grid-template-columns:minmax(0,1fr); }
+  .app[data-section="ai"] .rail { display:none; }
+  .app[data-section="ai"] .catalog-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .app[data-section="ai"] .catalog-filters select { min-width:0; max-width:none; width:100%; }
+  .app[data-section="ai"] .catalog-filters .seg { grid-column:1 / -1; justify-self:start; }
+}
+@media (max-width:820px) { .agent-link .long { display:none; } }
 /* The footer lines about the verified list and the launcher update check (#91). In a narrow window the list line gives way first, with an ellipsis,
    and the update check and the brand keep their words, with a gap between the items. The check's colour is --dim (5.8:1 on the bar), not --dim2 (3.3:1): it is the only sign of a failed check. */
 .status { gap:14px; }

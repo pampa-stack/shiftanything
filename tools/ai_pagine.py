@@ -35,12 +35,28 @@ ETICHETTE = {
     "ai_nessuna_licenza": ("Nessuna licenza dichiarata", "No license declared"),
     "ai_copyleft": ("Copyleft", "Copyleft"),
 }
+LIVELLO = {"base": ("Principiante", "Beginner"), "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
 
 
 
 
 def lingua_indice(lingua):
     return 1 if lingua == "en" else 0
+
+
+def riquadro_spiegazione(voce, lingua):
+    """Il riquadro che sta al posto dell'anteprima (DESIGN 03): non è un bottone, il testo si legge. Porta tutti e due i testi:
+    il selettore «Spiegazioni» della pagina sceglie quale si vede, per tutte le schede insieme."""
+    principiante, esperto = (escape(voce["text"][livello][lingua]) for livello in ("beginner", "expert"))
+    return (
+        f'<div class="preview-shot ai-explain" data-ai-explain data-beginner="{principiante}" data-expert="{esperto}">'
+        f"<p>{principiante}</p></div>"
+    )
+
+
+def badge_livello(voce, lingua):
+    parola = LIVELLO[voce["level"]][lingua_indice(lingua)]
+    return f'<span class="bdg" data-ai-level="{escape(voce["level"])}">{escape(parola)}</span>'
 
 
 def etichette(design):
@@ -112,9 +128,15 @@ def applica(design, ai, lingua, programmi):
             r'(<div class="">' + re.escape(ETICHETTE["ai_licenza"][i]) + r"</div><div>)[^<]*(</div>)",
             lambda m: m[1] + escape(licenza(voce, lang)) + m[2], html, count=1,
         )
-        extra_badge = badge_licenza(lang, voce)
-        if extra_badge:
-            html = re.sub(r'(<div class="badges"[^>]*>.*?)(</div>)', lambda m: m[1] + extra_badge + m[2], html, count=1, flags=re.S)
+        # il riquadro di spiegazione al posto dell'anteprima, e sotto il nome il tipo e la funzione (il testo sta nel riquadro)
+        html, sostituiti = re.subn(r'<button class="preview-shot[^"]*"[^>]*></button>', lambda _: riquadro_spiegazione(voce, lang), html, count=1)
+        assert sostituiti == 1, "la scheda di Doop non ha più il riquadro dell'anteprima"
+        funzione = design.CATEGORIES[voce["category"]][i]
+        tipo = design.LABELS["ai_" + voce["kind"]][i]
+        html, sostituiti = re.subn(r'(<div class="c-tag">)[^<]*(</div>)', lambda m: m[1] + escape(f"{tipo} · {funzione}") + m[2], html, count=1)
+        assert sostituiti == 1, "la scheda di Doop non ha più la riga sotto il nome"
+        extra_badge = badge_livello(voce, lang) + badge_licenza(lang, voce)
+        html = re.sub(r'(<div class="badges"[^>]*>.*?)(</div>)', lambda m: m[1] + extra_badge + m[2], html, count=1, flags=re.S)
         return html
 
     def dettaglio(lang, app, **extra):

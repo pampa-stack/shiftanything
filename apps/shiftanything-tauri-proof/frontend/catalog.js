@@ -178,51 +178,94 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI (#115)
+  // sezioni App · AI · EE · Creator · Prompticraft (#115) 467887b562
+  const sectionRoot = document.querySelector('.app');
+  sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
+  const levelAi = select('level_ai');
   const program = select('program');
+  const filterSelects = [provider, category, starsMin, levelAi, program];
+  const sectionTabs = [...document.querySelectorAll('[data-section-tab]')];
+  const soonTabs = [...document.querySelectorAll('[data-section-soon]')];
+  const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
+  const explainButtons = [...document.querySelectorAll('[data-explain]')];
+  const announcer = document.querySelector('[data-section-status]');
   let section = 'app';
+  let kind = 'all';
+  let explain = 'beginner';
   const allProviders = [...provider.options];
   const allCategories = [...category.options];
+  const allSorts = [...sort.options];
   const sectionsOf = option => (option.dataset.sections || '').split(' ');
-  const headerLabel = table.querySelectorAll('.table-labels span')[2];
-  const latestOption = sort.querySelector('option[value="latest"]');
+  const headerLabels = [...table.querySelectorAll('.table-labels span')];
   const counter = count.parentElement;
   const allButton = categoryButtons.find(button => !button.dataset.catalogCategory);
+  const aiSort = JSON.parse(sort.dataset.aiSort || '{}');
   const sectionText = {
     app: {
       title: title.textContent, placeholder: search.placeholder, empty: empty.textContent,
       emptyFavorites: empty.dataset.emptyFavorites, unit: count.nextSibling.textContent,
-      label: headerLabel?.textContent, latest: latestOption?.textContent, all: allButton?.firstChild?.textContent,
+      labels: headerLabels.map(label => label.textContent), all: allButton?.firstChild?.textContent,
     },
     ai: {
       title: title.dataset.aiText, placeholder: search.dataset.aiText, empty: empty.dataset.aiEmpty,
       emptyFavorites: empty.dataset.aiEmptyFavorites, unit: ' ' + counter.dataset.aiUnit,
-      label: headerLabel?.dataset.aiLabel, latest: sort.dataset.aiLatest, all: allButton?.dataset.aiAll,
+      labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     },
   };
+  function announce(text) {
+    if (announcer && text) announcer.textContent = text;
+  }
   function filterOptions() {
-    // Authors and categories of the active section only. The browser picks an option by itself when a select is refilled: say «all».
+    // Authors, categories and sort orders of the active section only. The browser picks an option by itself when a select is refilled: say «all».
     provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
     category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
     provider.selectedIndex = 0;
     category.selectedIndex = 0;
+    if (section === 'ai') {
+      const options = ['stars', 'latest', 'name'].map(value => {
+        const option = allSorts.find(candidate => candidate.value === value).cloneNode(true);
+        option.textContent = aiSort[value] || option.textContent;
+        return option;
+      });
+      sort.replaceChildren(...options);
+    } else sort.replaceChildren(...allSorts);
+    sort.value = section === 'ai' ? 'stars' : 'featured';
+  }
+  function setExplain(next) {
+    explain = next;
+    for (const button of explainButtons) {
+      const active = button.dataset.explain === explain;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }
+    for (const box of document.querySelectorAll('[data-ai-explain]')) box.firstElementChild.textContent = box.dataset[explain];
+    announce(announcer?.dataset[explain === 'expert' ? 'textEsperto' : 'textPrincipiante']);
+  }
+  function moveInSections(event, tab) {
+    // Arrows, Home and End move the focus along the section bar (the soon items too: they are focusable and say why they are off).
+    const items = [...document.querySelectorAll('.sections .section-tab')];
+    const at = items.indexOf(tab);
+    const target = {ArrowRight: items[(at + 1) % items.length], ArrowLeft: items[(at + items.length - 1) % items.length], Home: items[0], End: items.at(-1)}[event.key];
+    if (!target) return;
+    event.preventDefault();
+    target.focus();
   }
   function setSection(next) {
     if (next === section || !sectionText[next]) return;
     if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
     section = next;
     const words = sectionText[section];
+    sectionRoot.dataset.section = section;
     favoritesOnly = false;
     installOnly = false;
-    search.value = provider.value = category.value = starsMin.value = program.value = '';
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
     level = initialLevel;
-    sort.value = 'featured';
+    kind = 'all';
     filterOptions();
-    for (const tab of document.querySelectorAll('[data-section-tab]')) {
-      const active = tab.dataset.sectionTab === section;
-      tab.classList.toggle('on', active);
-      tab.setAttribute('aria-pressed', active);
+    for (const tab of sectionTabs) {
+      if (tab.dataset.sectionTab === section) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
     }
     for (const element of document.querySelectorAll('[data-only-section]')) element.hidden = element.dataset.onlySection !== section;
     catalogTitle = words.title;
@@ -231,13 +274,11 @@
     emptyFilters = words.empty;
     empty.dataset.emptyFavorites = words.emptyFavorites;
     count.nextSibling.textContent = words.unit;
-    if (headerLabel && words.label) headerLabel.textContent = words.label;
-    if (latestOption && words.latest) latestOption.textContent = words.latest;
+    headerLabels.forEach((label, position) => { label.textContent = words.labels[position]; });
     if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const status = document.querySelector('[data-section-status]');
-    if (status) status.textContent = status.dataset[section === 'ai' ? 'textAi' : 'textApp'];
+    announce(announcer?.dataset[section === 'ai' ? 'textAi' : 'textApp']);
     catalog.scrollTop = 0;
     render({ reorder: true });
   }
@@ -266,12 +307,12 @@
     const q = normalize(search.value).trim().split(/\s+/).filter(Boolean);
     const matchesScope = item => {
       const data = item.dataset;
-      return (level === 'all_apps' || data.level === level)
+      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))
         && (!favoritesOnly || favorites.has(data.app))
         && (!installOnly || installable.has(data.app))
         && (data.section || 'app') === section
         && (!provider.value || data.provider === provider.value)
-        && (!starsMin.value || Number(data.stars) >= Number(starsMin.value))
+        && (!starsMin.value || Number(data.stars) > Number(starsMin.value))
         && (!program.value || (data.programs || '').split(' ').includes(program.value))
         && q.every(word => searchById.get(data.app).includes(word));
     };
@@ -298,7 +339,7 @@
     }
     count.textContent = matched.size;
     empty.hidden = matched.size !== 0;
-    empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app))
+    empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app) && (item.dataset.section || 'app') === section)
       ? empty.dataset.emptyFavorites : emptyFilters;
     title.textContent = favoritesOnly ? title.dataset.favoritesTitle : catalogTitle;
     favoritesButton.setAttribute('aria-pressed', favoritesOnly);
@@ -310,6 +351,12 @@
       button.classList.toggle('on', active);
       button.setAttribute('aria-pressed', active);
     }
+    for (const button of kindButtons) {
+      const active = button.dataset.catalogKind === kind;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }
+    for (const select of filterSelects) select.closest('label')?.classList.toggle('is-set', Boolean(select.value));
     for (const button of categoryButtons) {
       const key = button.dataset.catalogCategory;
       button.hidden = Boolean(key) && !(button.dataset.sections || '').split(' ').includes(section);
@@ -343,16 +390,21 @@
     if (favoritesOnly === showFavorites) return;
     favoritesOnly = showFavorites;
     setInstallOnly(false);
-    search.value = provider.value = '';
+    search.value = provider.value = starsMin.value = levelAi.value = program.value = '';
+    kind = 'all';
     category.value = favoritesOnly ? '' : initialCategory;
     level = favoritesOnly ? 'all_apps' : initialLevel;
     catalog.scrollTop = 0;
     render();
   }
-  for (const tab of document.querySelectorAll('[data-section-tab]')) tab.addEventListener('click', () => setSection(tab.dataset.sectionTab));
+  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') setSection(tab.dataset.sectionTab); });
+  for (const tab of [...sectionTabs, ...soonTabs]) tab.addEventListener('keydown', event => moveInSections(event, tab));
+  for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });
+  for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));
+  // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.
+  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { tab.removeAttribute('aria-pressed'); tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});
   filterOptions();
-  starsMin.addEventListener('change', () => render());
-  program.addEventListener('change', () => render());
+  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());
   catalog.addEventListener('favorites-changed', () => render());
   favoritesButton.addEventListener('click', () => switchView(true));
   catalogButton.addEventListener('click', () => switchView(false));
@@ -383,8 +435,9 @@
     render();
   });
   resetFilters.addEventListener('click', () => {
-    search.value = provider.value = category.value = starsMin.value = program.value = '';
-    sort.value = 'featured';
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
+    kind = 'all';
+    sort.value = section === 'ai' ? 'stars' : 'featured';
     level = favoritesOnly ? 'all_apps' : initialLevel;
     setInstallOnly(false);
     render({ reorder: true });

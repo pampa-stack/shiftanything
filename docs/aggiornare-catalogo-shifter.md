@@ -92,3 +92,24 @@ Le fixture del 27 novembre 2026 contengono campi selezionati da due fonti uffici
 - GIMP 3.2.8 e 3.2.6, metadati AppStream e dimensione. [AppStream](https://flathub.org/api/v2/appstream/org.gimp.GIMP) · [Riepilogo Flathub](https://flathub.org/api/v2/summary/org.gimp.GIMP)
 
 I casi coprono avanzamento, ripetizione invariata, riga aggiunta a versione identica, rollback, release di anteprima, regola approvata e conservazione dei file di ingresso. Il connettore originale proviene da `specs/launcher-scale-anything/aggiorna_release.py`, commit `44d08184` della repo Regia.
+
+## SHIFTER, Kit di lavoro e Trova app nascono dal catalogo
+
+`crates/core/shifter.json`, `kit-di-lavoro.json` e `trova-app.json` sono **file generati**: non si modificano a mano. Le due fonti sono:
+
+- `crates/core/curated.json`: ogni scheda ha `functions` con `compare` (evidenze SHIFTER per profilo), `kit` (fase del Kit, `rank`, testo `use`, fonte) e `find` (domanda di Trova app, `rank`, motivo, fonte). L'appartenenza di un'app a una funzione sta solo qui.
+- `crates/core/funzioni.json`: le definizioni che non descrivono un'app (prodotti a pagamento con funzioni e fonti, kit e fasi con le funzioni di ogni fase, domande con le parole che le riconoscono, classifiche).
+
+```sh
+python3 tools/funzioni_catalogo.py genera      # riscrive i tre file dopo una modifica
+python3 tools/funzioni_catalogo.py verifica    # esce 1 se un file non coincide col catalogo
+python3 tools/funzioni_catalogo.py confronta <commit>   # cosa cambia rispetto ai file di quel commit
+```
+
+Regole (il test `crates/core/src/funzioni.rs` le ricalcola in Rust e fallisce se un file non coincide):
+
+- **SHIFTER**: candidata di un profilo ogni app che lo nomina in `alternatives` (nome o alias) o che ha `functions.compare` per quel profilo. Senza evidenze le funzioni restano «non verificato». Le app che nominano solo prodotti senza profilo entrano quando il profilo esiste (con funzioni e fonti).
+- **Kit**: un'app sta in una fase se la scheda ha `functions.kit` per quella fase e una funzione della fase (`steps[].phase` in `funzioni.json`; per un prodotto con una sola funzione, quella) è `supported`. Un'etichetta non confermata sulla fase resta nella scheda e non compare nel Kit.
+- **Trova app**: un'app sta in una domanda se la scheda ha `functions.find` per quella domanda. In ogni caso `frontend/find-match.js` cerca anche in tutte le schede per nome e per prodotto sostituito (dopo le app della domanda), così ogni app è raggiungibile.
+
+Un'evidenza approvata da `aggiorna_release.py` finisce nello `shifter.json` della snapshot. Per portarla nel catalogo: `python3 tools/funzioni_catalogo.py assorbi <snapshot>/shifter.json` (porta nelle schede le evidenze funzione per funzione, senza togliere quelle che la scheda ha già; rifiuta profili, funzioni, app sconosciuti ed evidenze malformate), poi `genera`. `migra --from-git <commit>` è l'importazione iniziale: rifiuta di girare se il catalogo ha già `functions` (si forza con `--force`, che riparte dai vecchi file e cancella ogni modifica fatta dopo).

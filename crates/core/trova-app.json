@@ -7,30 +7,73 @@
         "it": "Vorrei scrivere in tutte le app dettando",
         "en": "I want to type in any app by speaking"
       },
-      "match": [["dettatur"], ["dettand"], ["dettar"], ["dictat"], ["speech to text"], ["scriv", "voce"], ["scriv", "parland"], ["type", "speak"], ["voice", "typing"]],
-      "exclude": ["riunion", "meeting", "audio di sistema", "system audio", "live caption", "sottotitol"],
-      "apps": [{
-        "id": "handy",
-        "reason": {
-          "it": "Trascrive il microfono in locale e incolla il testo nel campo attivo con una scorciatoia.",
-          "en": "Transcribes microphone input locally and pastes it into the active text field with a shortcut."
+      "match": [
+        [
+          "dettatur"
+        ],
+        [
+          "dettand"
+        ],
+        [
+          "dettar"
+        ],
+        [
+          "dictat"
+        ],
+        [
+          "speech to text"
+        ],
+        [
+          "scriv",
+          "voce"
+        ],
+        [
+          "scriv",
+          "parland"
+        ],
+        [
+          "type",
+          "speak"
+        ],
+        [
+          "voice",
+          "typing"
+        ]
+      ],
+      "exclude": [
+        "riunion",
+        "meeting",
+        "audio di sistema",
+        "system audio",
+        "live caption",
+        "sottotitol"
+      ],
+      "apps": [
+        {
+          "id": "handy",
+          "reason": {
+            "it": "Trascrive il microfono in locale e incolla il testo nel campo attivo con una scorciatoia.",
+            "en": "Transcribes microphone input locally and pastes it into the active text field with a shortcut."
+          },
+          "source": "https://handy.computer/docs"
         },
-        "source": "https://handy.computer/docs"
-      }, {
-        "id": "openwhispr",
-        "reason": {
-          "it": "Una scorciatoia avvia la dettatura locale e incolla il testo dove stai scrivendo.",
-          "en": "Use a shortcut to dictate locally and paste the text where you are typing."
+        {
+          "id": "openwhispr",
+          "reason": {
+            "it": "Una scorciatoia avvia la dettatura locale e incolla il testo dove stai scrivendo.",
+            "en": "Use a shortcut to dictate locally and paste the text where you are typing."
+          },
+          "source": "https://docs.openwhispr.com/guides/dictation"
         },
-        "source": "https://docs.openwhispr.com/guides/dictation"
-      }, {
-        "id": "epicenter-whispering",
-        "reason": {
-          "it": "Trascrive con un modello locale e incolla il testo nel campo attivo quando il sistema lo consente.",
-          "en": "Transcribe with a local model and paste into the active field when the operating system allows it."
-        },
-        "source": "https://github.com/EpicenterHQ/epicenter/blob/main/apps/whispering/README.md"
-      }]
+        {
+          "id": "epicenter-whispering",
+          "reason": {
+            "it": "Trascrive con un modello locale e incolla il testo nel campo attivo quando il sistema lo consente.",
+            "en": "Transcribe with a local model and paste into the active field when the operating system allows it."
+          },
+          "source": "https://github.com/EpicenterHQ/epicenter/blob/main/apps/whispering/README.md"
+        }
+      ]
     },
     {
       "id": "password-management",
@@ -132,15 +175,50 @@
         "it": "Voglio la trascrizione e il riepilogo di una riunione",
         "en": "Transcribe and summarize a meeting"
       },
-      "match": [["riunion", "trascriv"], ["riunion", "trascriz"], ["riunion", "riassum"], ["riunion", "riepilog"], ["meeting", "transcrib"], ["meeting", "summar"], ["meeting", "notes"], ["verbale", "riunion"]],
-      "apps": [{
-        "id": "meetily",
-        "reason": {
-          "it": "Trascrive e riepiloga riunioni in locale nell’edizione Community.",
-          "en": "Transcribes and summarizes meetings locally in the Community edition."
-        },
-        "source": "https://github.com/Zackriya-Solutions/meetily#readme"
-      }]
+      "match": [
+        [
+          "riunion",
+          "trascriv"
+        ],
+        [
+          "riunion",
+          "trascriz"
+        ],
+        [
+          "riunion",
+          "riassum"
+        ],
+        [
+          "riunion",
+          "riepilog"
+        ],
+        [
+          "meeting",
+          "transcrib"
+        ],
+        [
+          "meeting",
+          "summar"
+        ],
+        [
+          "meeting",
+          "notes"
+        ],
+        [
+          "verbale",
+          "riunion"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "meetily",
+          "reason": {
+            "it": "Trascrive e riepiloga riunioni in locale nell’edizione Community.",
+            "en": "Transcribes and summarizes meetings locally in the Community edition."
+          },
+          "source": "https://github.com/Zackriya-Solutions/meetily#readme"
+        }
+      ]
     },
     {
       "id": "screen-ocr",
@@ -148,15 +226,42 @@
         "it": "Copia il testo che vedo sullo schermo",
         "en": "Copy text from a region of my screen"
       },
-      "match": [["scherm", "testo"], ["screenshot", "testo"], ["scherm", "ocr"], ["screen", "text"], ["screen", "ocr"], ["screenshot", "text"]],
-      "apps": [{
-        "id": "normcap",
-        "reason": {
-          "it": "Selezioni una zona dello schermo e copi il testo riconosciuto negli appunti.",
-          "en": "Select a screen region and copy the recognized text to your clipboard."
-        },
-        "source": "https://dynobo.github.io/normcap/usage/"
-      }]
+      "match": [
+        [
+          "scherm",
+          "testo"
+        ],
+        [
+          "screenshot",
+          "testo"
+        ],
+        [
+          "scherm",
+          "ocr"
+        ],
+        [
+          "screen",
+          "text"
+        ],
+        [
+          "screen",
+          "ocr"
+        ],
+        [
+          "screenshot",
+          "text"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "normcap",
+          "reason": {
+            "it": "Selezioni una zona dello schermo e copi il testo riconosciuto negli appunti.",
+            "en": "Select a screen region and copy the recognized text to your clipboard."
+          },
+          "source": "https://dynobo.github.io/normcap/usage/"
+        }
+      ]
     },
     {
       "id": "pdf-ocr",
@@ -164,15 +269,43 @@
         "it": "Rendi ricercabile un PDF scansionato",
         "en": "Make a scanned PDF searchable"
       },
-      "match": [["pdf", "scans"], ["pdf", "scanned"], ["pdf", "ricerc"], ["pdf", "searchab"], ["pdf", "ocr"], ["pdf", "testo", "estr"]],
-      "apps": [{
-        "id": "naps2",
-        "reason": {
-          "it": "Aggiunge un livello di testo ricercabile anche ai PDF scansionati che importi.",
-          "en": "Adds a searchable text layer to scanned PDF files you import."
-        },
-        "source": "https://www.naps2.com/doc/ocr"
-      }]
+      "match": [
+        [
+          "pdf",
+          "scans"
+        ],
+        [
+          "pdf",
+          "scanned"
+        ],
+        [
+          "pdf",
+          "ricerc"
+        ],
+        [
+          "pdf",
+          "searchab"
+        ],
+        [
+          "pdf",
+          "ocr"
+        ],
+        [
+          "pdf",
+          "testo",
+          "estr"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "naps2",
+          "reason": {
+            "it": "Aggiunge un livello di testo ricercabile anche ai PDF scansionati che importi.",
+            "en": "Adds a searchable text layer to scanned PDF files you import."
+          },
+          "source": "https://www.naps2.com/doc/ocr"
+        }
+      ]
     },
     {
       "id": "encrypted-backup",
@@ -180,22 +313,55 @@
         "it": "Fai un backup cifrato dei miei file",
         "en": "Back up and encrypt my files"
       },
-      "match": [["backup", "cifr"], ["backup", "cript"], ["back up", "encrypt"], ["backup", "encrypt"], ["copi", "sicurezz", "file"], ["ripristin", "file"], ["restor", "file"]],
-      "apps": [{
-        "id": "kopia",
-        "reason": {
-          "it": "Crea istantanee cifrate e permette di ripristinare singoli file con KopiaUI.",
-          "en": "Creates encrypted snapshots and can restore individual files through KopiaUI."
+      "match": [
+        [
+          "backup",
+          "cifr"
+        ],
+        [
+          "backup",
+          "cript"
+        ],
+        [
+          "back up",
+          "encrypt"
+        ],
+        [
+          "backup",
+          "encrypt"
+        ],
+        [
+          "copi",
+          "sicurezz",
+          "file"
+        ],
+        [
+          "ripristin",
+          "file"
+        ],
+        [
+          "restor",
+          "file"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "kopia",
+          "reason": {
+            "it": "Crea istantanee cifrate e permette di ripristinare singoli file con KopiaUI.",
+            "en": "Creates encrypted snapshots and can restore individual files through KopiaUI."
+          },
+          "source": "https://kopia.io/docs/getting-started/"
         },
-        "source": "https://kopia.io/docs/getting-started/"
-      }, {
-        "id": "backrest",
-        "reason": {
-          "it": "Pianifica backup cifrati e ripristina file da una dashboard locale.",
-          "en": "Schedules encrypted backups and restores files from a local dashboard."
-        },
-        "source": "https://github.com/garethgeorge/backrest#key-features"
-      }]
+        {
+          "id": "backrest",
+          "reason": {
+            "it": "Pianifica backup cifrati e ripristina file da una dashboard locale.",
+            "en": "Schedules encrypted backups and restores files from a local dashboard."
+          },
+          "source": "https://github.com/garethgeorge/backrest#key-features"
+        }
+      ]
     },
     {
       "id": "system-snapshot",
@@ -203,15 +369,35 @@
         "it": "Ripristina Linux dopo un aggiornamento",
         "en": "Restore Linux after a system update"
       },
-      "match": [["linux", "ripristin", "aggiorn"], ["linux", "restor", "updat"], ["snapshot", "sistem"], ["system snapshot"]],
-      "apps": [{
-        "id": "timeshift",
-        "reason": {
-          "it": "Crea istantanee di sistema Linux che puoi ripristinare dopo un aggiornamento.",
-          "en": "Creates Linux system snapshots you can restore after an update."
-        },
-        "source": "https://github.com/linuxmint/timeshift#readme"
-      }]
+      "match": [
+        [
+          "linux",
+          "ripristin",
+          "aggiorn"
+        ],
+        [
+          "linux",
+          "restor",
+          "updat"
+        ],
+        [
+          "snapshot",
+          "sistem"
+        ],
+        [
+          "system snapshot"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "timeshift",
+          "reason": {
+            "it": "Crea istantanee di sistema Linux che puoi ripristinare dopo un aggiornamento.",
+            "en": "Creates Linux system snapshots you can restore after an update."
+          },
+          "source": "https://github.com/linuxmint/timeshift#readme"
+        }
+      ]
     },
     {
       "id": "local-files",
@@ -219,15 +405,42 @@
         "it": "Passa file dal telefono al computer senza cloud",
         "en": "Send files from my phone to my computer without the cloud"
       },
-      "match": [["file", "telefon"], ["file", "phone"], ["file", "senza cloud"], ["file", "without the cloud"], ["file", "rete locale"], ["file", "local network"]],
-      "apps": [{
-        "id": "localsend",
-        "reason": {
-          "it": "Trasferisce i file tra dispositivi sulla stessa rete locale.",
-          "en": "Transfers files between devices on the same local network."
-        },
-        "source": "https://localsend.org/"
-      }]
+      "match": [
+        [
+          "file",
+          "telefon"
+        ],
+        [
+          "file",
+          "phone"
+        ],
+        [
+          "file",
+          "senza cloud"
+        ],
+        [
+          "file",
+          "without the cloud"
+        ],
+        [
+          "file",
+          "rete locale"
+        ],
+        [
+          "file",
+          "local network"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "localsend",
+          "reason": {
+            "it": "Trasferisce i file tra dispositivi sulla stessa rete locale.",
+            "en": "Transfers files between devices on the same local network."
+          },
+          "source": "https://localsend.org/"
+        }
+      ]
     },
     {
       "id": "schedule-social",
@@ -441,23 +654,46 @@
         "it": "Registra lo schermo e il microfono",
         "en": "Record my screen and microphone"
       },
-      "match": [["regist", "scherm"], ["record", "screen"], ["cattur", "scherm", "video"]],
-      "exclude": ["webcam", "fotocamera", "camera overlay", "facecam", "screenshot"],
-      "apps": [{
-        "id": "obs",
-        "reason": {
-          "it": "Registra il desktop e gestisce separatamente le sorgenti audio.",
-          "en": "Records the desktop and lets you manage audio sources separately."
+      "match": [
+        [
+          "regist",
+          "scherm"
+        ],
+        [
+          "record",
+          "screen"
+        ],
+        [
+          "cattur",
+          "scherm",
+          "video"
+        ]
+      ],
+      "exclude": [
+        "webcam",
+        "fotocamera",
+        "camera overlay",
+        "facecam",
+        "screenshot"
+      ],
+      "apps": [
+        {
+          "id": "obs",
+          "reason": {
+            "it": "Registra il desktop e gestisce separatamente le sorgenti audio.",
+            "en": "Records the desktop and lets you manage audio sources separately."
+          },
+          "source": "https://obsproject.com/kb/quick-start-guide"
         },
-        "source": "https://obsproject.com/kb/quick-start-guide"
-      }, {
-        "id": "kooha",
-        "reason": {
-          "it": "Su Linux registra un monitor o un’area, con audio del sistema e microfono.",
-          "en": "On Linux, record a monitor or region with desktop audio and microphone input."
-        },
-        "source": "https://github.com/SeaDve/Kooha#readme"
-      }]
+        {
+          "id": "kooha",
+          "reason": {
+            "it": "Su Linux registra un monitor o un’area, con audio del sistema e microfono.",
+            "en": "On Linux, record a monitor or region with desktop audio and microphone input."
+          },
+          "source": "https://github.com/SeaDve/Kooha#readme"
+        }
+      ]
     },
     {
       "id": "screen-and-camera",
@@ -465,46 +701,103 @@
         "it": "Registra lo schermo con la webcam in un angolo",
         "en": "Record my screen with a webcam overlay"
       },
-      "match": [["scherm", "webcam"], ["scherm", "fotocamera"], ["screen", "webcam"], ["screen", "camera overlay"], ["screen", "facecam"]],
-      "apps": [{
-        "id": "obs",
-        "reason": {
-          "it": "Combina la webcam e la cattura dello schermo nella stessa scena.",
-          "en": "Combines webcam and screen capture in the same scene."
-        },
-        "source": "https://obsproject.com/kb/quick-start-guide"
-      }]
+      "match": [
+        [
+          "scherm",
+          "webcam"
+        ],
+        [
+          "scherm",
+          "fotocamera"
+        ],
+        [
+          "screen",
+          "webcam"
+        ],
+        [
+          "screen",
+          "camera overlay"
+        ],
+        [
+          "screen",
+          "facecam"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "obs",
+          "reason": {
+            "it": "Combina la webcam e la cattura dello schermo nella stessa scena.",
+            "en": "Combines webcam and screen capture in the same scene."
+          },
+          "source": "https://obsproject.com/kb/quick-start-guide"
+        }
+      ]
     },
     {
       "id": "video-editing",
-      "exclude": ["proxy", "proxies"],
+      "exclude": [
+        "proxy",
+        "proxies"
+      ],
       "example": {
         "it": "Monta più clip video e aggiungi transizioni",
         "en": "Edit multiple video clips and add transitions"
       },
-      "match": [["monta", "clip"], ["montar", "video"], ["montagg", "video"], ["edit", "video", "clip"], ["edit", "video", "transition"], ["video", "timeline"]],
-      "apps": [{
-        "id": "kdenlive",
-        "reason": {
-          "it": "Monta clip su più tracce e aggiunge transizioni ed effetti.",
-          "en": "Edits clips on multiple tracks with transitions and effects."
+      "match": [
+        [
+          "monta",
+          "clip"
+        ],
+        [
+          "montar",
+          "video"
+        ],
+        [
+          "montagg",
+          "video"
+        ],
+        [
+          "edit",
+          "video",
+          "clip"
+        ],
+        [
+          "edit",
+          "video",
+          "transition"
+        ],
+        [
+          "video",
+          "timeline"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "kdenlive",
+          "reason": {
+            "it": "Monta clip su più tracce e aggiunge transizioni ed effetti.",
+            "en": "Edits clips on multiple tracks with transitions and effects."
+          },
+          "source": "https://docs.kdenlive.org/en/getting_started/quickstart.html"
         },
-        "source": "https://docs.kdenlive.org/en/getting_started/quickstart.html"
-      }, {
-        "id": "filmcraft",
-        "reason": {
-          "it": "Offre una timeline multitraccia e pannelli per montaggio, effetti, colore e audio.",
-          "en": "Offers a multitrack timeline and workspaces for editing, effects, color and audio."
+        {
+          "id": "filmcraft",
+          "reason": {
+            "it": "Offre una timeline multitraccia e pannelli per montaggio, effetti, colore e audio.",
+            "en": "Offers a multitrack timeline and workspaces for editing, effects, color and audio."
+          },
+          "source": "https://github.com/storytold/filmcraft#edit"
         },
-        "source": "https://github.com/storytold/filmcraft#edit"
-      }, {
-        "id": "shotcut",
-        "reason": {
-          "it": "Monta direttamente in timeline file con formati e risoluzioni diversi.",
-          "en": "Edits files of different formats and resolutions directly on the timeline."
-        },
-        "source": "https://www.shotcut.org/features/"
-      }]
+        {
+          "id": "shotcut",
+          "reason": {
+            "it": "Monta direttamente in timeline file con formati e risoluzioni diversi.",
+            "en": "Edits files of different formats and resolutions directly on the timeline."
+          },
+          "source": "https://www.shotcut.org/features/"
+        }
+      ]
     },
     {
       "id": "lossless-video-trim",
@@ -512,15 +805,43 @@
         "it": "Taglia un video senza ricodificarlo",
         "en": "Trim a video without re-encoding it"
       },
-      "match": [["tagli", "video", "ricodific"], ["tagli", "video", "senza perdere qualita"], ["trim", "video", "without re encod"], ["cut", "video", "without re encod"], ["lossless", "video", "cut"]],
-      "apps": [{
-        "id": "losslesscut",
-        "reason": {
-          "it": "Taglia senza ricodifica nei formati supportati. Il punto di taglio può dipendere dai fotogrammi chiave.",
-          "en": "Cuts supported formats without re-encoding. Cut points can depend on keyframes."
-        },
-        "source": "https://github.com/mifi/lossless-cut#readme"
-      }]
+      "match": [
+        [
+          "tagli",
+          "video",
+          "ricodific"
+        ],
+        [
+          "tagli",
+          "video",
+          "senza perdere qualita"
+        ],
+        [
+          "trim",
+          "video",
+          "without re encod"
+        ],
+        [
+          "cut",
+          "video",
+          "without re encod"
+        ],
+        [
+          "lossless",
+          "video",
+          "cut"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "losslesscut",
+          "reason": {
+            "it": "Taglia senza ricodifica nei formati supportati. Il punto di taglio può dipendere dai fotogrammi chiave.",
+            "en": "Cuts supported formats without re-encoding. Cut points can depend on keyframes."
+          },
+          "source": "https://github.com/mifi/lossless-cut#readme"
+        }
+      ]
     },
     {
       "id": "video-subtitles",
@@ -528,22 +849,46 @@
         "it": "Crea e sincronizza i sottotitoli di un video",
         "en": "Create and sync subtitles for a video"
       },
-      "match": [["sottotitol", "video"], ["crea", "sottotitol"], ["edit", "subtitle"], ["creat", "subtitle"], ["caption", "video"]],
-      "apps": [{
-        "id": "subtitle-edit",
-        "reason": {
-          "it": "Modifica il testo e corregge tempi, durata e sincronizzazione dei sottotitoli.",
-          "en": "Edits subtitle text and adjusts timing, duration and synchronization."
+      "match": [
+        [
+          "sottotitol",
+          "video"
+        ],
+        [
+          "crea",
+          "sottotitol"
+        ],
+        [
+          "edit",
+          "subtitle"
+        ],
+        [
+          "creat",
+          "subtitle"
+        ],
+        [
+          "caption",
+          "video"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "subtitle-edit",
+          "reason": {
+            "it": "Modifica il testo e corregge tempi, durata e sincronizzazione dei sottotitoli.",
+            "en": "Edits subtitle text and adjusts timing, duration and synchronization."
+          },
+          "source": "https://subtitleedit.github.io/subtitleedit/"
         },
-        "source": "https://subtitleedit.github.io/subtitleedit/"
-      }, {
-        "id": "shotcut",
-        "reason": {
-          "it": "Crea, importa ed esporta sottotitoli direttamente dal progetto video.",
-          "en": "Creates, imports and exports subtitles directly from the video project."
-        },
-        "source": "https://www.shotcut.org/features/"
-      }]
+        {
+          "id": "shotcut",
+          "reason": {
+            "it": "Crea, importa ed esporta sottotitoli direttamente dal progetto video.",
+            "en": "Creates, imports and exports subtitles directly from the video project."
+          },
+          "source": "https://www.shotcut.org/features/"
+        }
+      ]
     },
     {
       "id": "video-compression",
@@ -551,15 +896,39 @@
         "it": "Comprimi un video per inviarlo",
         "en": "Compress a video so I can send it"
       },
-      "match": [["comprim", "video"], ["ridurr", "pes", "video"], ["compress", "video"], ["video", "smaller"], ["video", "less space"]],
-      "apps": [{
-        "id": "handbrake",
-        "reason": {
-          "it": "Ricodifica il video con preimpostazioni e controlli per qualità e dimensione.",
-          "en": "Re-encodes video with presets and controls for quality and file size."
-        },
-        "source": "https://handbrake.fr/docs/en/latest/introduction/about.html"
-      }]
+      "match": [
+        [
+          "comprim",
+          "video"
+        ],
+        [
+          "ridurr",
+          "pes",
+          "video"
+        ],
+        [
+          "compress",
+          "video"
+        ],
+        [
+          "video",
+          "smaller"
+        ],
+        [
+          "video",
+          "less space"
+        ]
+      ],
+      "apps": [
+        {
+          "id": "handbrake",
+          "reason": {
+            "it": "Ricodifica il video con preimpostazioni e controlli per qualità e dimensione.",
+            "en": "Re-encodes video with presets and controls for quality and file size."
+          },
+          "source": "https://handbrake.fr/docs/en/latest/introduction/about.html"
+        }
+      ]
     },
     {
       "id": "ai-video",
@@ -621,31 +990,59 @@
         "en": "Build a video game prototype"
       },
       "match": [
-        ["crea", "videogioc"],
-        ["svilupp", "videogioc"],
-        ["prototip", "videogioc"],
-        ["build", "video game"],
-        ["creat", "video game"],
-        ["make", "a game"],
-        ["game development"],
-        ["game prototype"]
+        [
+          "crea",
+          "videogioc"
+        ],
+        [
+          "svilupp",
+          "videogioc"
+        ],
+        [
+          "prototip",
+          "videogioc"
+        ],
+        [
+          "build",
+          "video game"
+        ],
+        [
+          "creat",
+          "video game"
+        ],
+        [
+          "make",
+          "a game"
+        ],
+        [
+          "game development"
+        ],
+        [
+          "game prototype"
+        ]
       ],
-      "exclude": ["game trailer", "trailer del videogioco"],
-      "apps": [{
-        "id": "godot-engine",
-        "reason": {
-          "it": "Editor per sviluppare giochi 2D e 3D e pubblicarli su più piattaforme.",
-          "en": "An editor for creating 2D and 3D games and exporting to multiple platforms."
+      "exclude": [
+        "game trailer",
+        "trailer del videogioco"
+      ],
+      "apps": [
+        {
+          "id": "godot-engine",
+          "reason": {
+            "it": "Editor per sviluppare giochi 2D e 3D e pubblicarli su più piattaforme.",
+            "en": "An editor for creating 2D and 3D games and exporting to multiple platforms."
+          },
+          "source": "https://docs.godotengine.org/en/stable/about/introduction.html"
         },
-        "source": "https://docs.godotengine.org/en/stable/about/introduction.html"
-      }, {
-        "id": "opengame",
-        "reason": {
-          "it": "Prova un modello giocabile nello studio locale. Per modificarlo con l’AI puoi collegare un agente.",
-          "en": "Try a playable template in the local studio. Connect an agent if you want to edit it with AI."
-        },
-        "source": "https://github.com/nexu-io/opengame/blob/f17151f3cc7838ddbe13d9b94392e0f983fc341b/docs/opengame-setup.md"
-      }]
+        {
+          "id": "opengame",
+          "reason": {
+            "it": "Prova un modello giocabile nello studio locale. Per modificarlo con l’AI puoi collegare un agente.",
+            "en": "Try a playable template in the local studio. Connect an agent if you want to edit it with AI."
+          },
+          "source": "https://github.com/nexu-io/opengame/blob/f17151f3cc7838ddbe13d9b94392e0f983fc341b/docs/opengame-setup.md"
+        }
+      ]
     },
     {
       "id": "remote-desktop",

@@ -10,7 +10,9 @@ uv run tools/mcp_catalogo.py --automation-read-root "$PWD" --automation-write-ro
 
 Nel catalogo, `agent` di ogni app è un elenco: voci `api`, `cli`, `mcp` con fonte, data del controllo e tipo di accesso. Un elenco vuoto significa «non ancora controllato», mai «non esiste»; una sola voce `none` significa «controllato, niente trovato». `search_apps` filtra con `control`: `mcp`, `cli`, `api`, `none`, `unchecked` (`unknown` resta come sinonimo di `unchecked`). Ogni app porta anche `agent_label`, ciò che la sua scheda mostra: «MCP disponibile» per un MCP ufficiale; «MCP della community · ★ 120 · GPL-3.0» per un MCP della community con almeno 5 stelle, sempre con la licenza (se manca: «licenza non indicata»); sotto 5 stelle la voce resta in `agent` ma non dà etichetta, e `control: mcp` non la conta. Poi vengono CLI e API. La forma di `agent` è cambiata rispetto a `{kind, source}`; formato e regole in [agent-control](agent-control/README.md).
 
-Senza `--bridge-root` sono disponibili soltanto `catalog_filters`, `search_apps` e `get_app`. Il server rifiuta l'avvio senza entrambe le root. Non espone shell, script, argomenti di avvio, percorsi o URL forniti dall'agente.
+`kit_rankings` (sola lettura) dà la classifica della pagina Kit → Classifica, con le stesse righe nello stesso ordine. `ranking` vale `confirmed` (predefinito: una riga per software a pagamento di SH*FTER, con quante app del catalogo hanno almeno una funzione confermata da una fonte; conta alternative documentate, non misura popolarità né qualità) oppure l'id di un sondaggio pubblicato (`design-it`, `architecture-aibd`, `companies-moss`: cifre del sondaggio, con `publisher` e `source`). Ogni riga ha `position`, `paid`, `value` (`unit`: `count` o `percent`), `apps` (id da leggere con `get_app`) e `compare_profile` (da passare a `compare_apps` come `profile_id`); i testi arrivano come `{it, en}`. Un id sconosciuto restituisce l'elenco valido in `available`. Il tool non conta né ordina nulla: legge `classifica.json`, che il core del launcher genera con `cargo run -p artcraft-launcher-core --example classifica > crates/core/classifica.json`. Un test del core fallisce se il file non è ciò che il core calcola, e un test della finestra legge lo schermo e fallisce se numeri o ordine differiscono dal file.
+
+Senza `--bridge-root` sono disponibili soltanto `catalog_filters`, `search_apps`, `get_app`, `comparison_profiles`, `compare_apps` e `kit_rankings`. Il server rifiuta l'avvio senza entrambe le root. Non espone shell, script, argomenti di avvio, percorsi o URL forniti dall'agente.
 
 ## Comandi reali del protocollo
 
@@ -22,6 +24,8 @@ search_apps {"query":"Granola","level":"base"}
 search_apps {"query":"Linear"}
 search_apps {"query":"OCR"}
 get_app {"app_id":"handy"}
+kit_rankings {}
+kit_rankings {"ranking":"design-it"}
 get_inventory {}
 request_action {"operation":"install","app_ids":["handy"]}
 get_request_status {"request_id":"<ID restituito dalla richiesta>"}

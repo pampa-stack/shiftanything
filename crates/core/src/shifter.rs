@@ -29,7 +29,7 @@ pub struct Feature {
     pub name: Text,
     pub source: String,
 }
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Text {
     pub it: String,
     pub en: String,

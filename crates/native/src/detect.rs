@@ -71,7 +71,8 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
     }
     Some(Installed {
         // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
-        version: version::parse(&rec.version).or_else(|| version::parse_karing(&rec.version)),
+        version: version::parse(&rec.version)
+            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,
@@ -1226,7 +1227,12 @@ mod tests {
         let two = read("1.2.26.2933").unwrap();
         let three = read("1.2.26.2934").unwrap();
         assert_eq!(artcraft_launcher_core::version::label(&two), "1.2.26.2933");
-        assert!(three > two);
+        assert!(artcraft_launcher_core::version::is_newer(&three, &two));
+        // Only Karing's records are read this way.
+        let mut other = Manifest::default();
+        other.apps.insert("dbeaver-ce".into(), record("26.2.5.2"));
+        let dbeaver = artcraft_launcher_core::curated::DBEAVER_CE;
+        assert!(from_manifest(&dbeaver, &other).and_then(|found| found.version).is_none());
         assert!(read("not a version").is_none());
         std::fs::remove_dir_all(&dir).unwrap();
     }

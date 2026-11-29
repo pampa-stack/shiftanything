@@ -70,11 +70,11 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
         "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
-        "rizzo-pii" => ("Office;Utility;", None),
-        "bolt-diy" => ("Development;", None),
-        "openhands-canvas" => ("Development;", None),
-        "openclaw" => ("Network;Utility;", None),
-        "openmausbot" => ("Development;", None),
+        "rizzo-pii" => ("Office;Utility;", Some("App")),
+        "bolt-diy" => ("Development;", Some("bolt")),
+        "openhands-canvas" => ("Development;", Some("openhands-agent-canvas")),
+        "openclaw" => ("Network;Utility;", Some("Openclaw-desktop")),
+        "openmausbot" => ("Development;", Some("com.openmausbot.app")),
         "atomic-chat" => ("Network;", Some("Atomic-Chat")),
         "aiderdesk" => ("Development;", Some("aider-desk")),
         "locally-uncensored" => ("Utility;", Some("Locally-uncensored")),
@@ -223,6 +223,30 @@ mod tests {
     use std::path::PathBuf;
 
     use super::*;
+
+    /// The window class each lot app declared when it was opened for its cycle
+    /// (`docs/verification/cicli-linux-lotto-29nov/<app>/previous-window.txt`): the menu entry names it,
+    /// so the desktop can match the window to the entry.
+    #[test]
+    fn the_lot_menu_entries_name_the_window_class_each_app_declared() {
+        for (id, class) in [
+            ("localai", "local-ai-launcher"),
+            ("karing", "Karing"),
+            ("locally-uncensored", "Locally-uncensored"),
+            ("openclaw", "Openclaw-desktop"),
+            ("rizzo-pii", "App"),
+            ("openhands-canvas", "openhands-agent-canvas"),
+            ("aiderdesk", "aider-desk"),
+            ("atomic-chat", "Atomic-Chat"),
+            ("openmausbot", "com.openmausbot.app"),
+            ("epicenter-whispering", "Whispering"),
+            ("bolt-diy", "bolt"),
+        ] {
+            let app = CraftApp::by_id(id).unwrap();
+            let text = render(app, Path::new("/home/ana/Applications/app.AppImage"), false).unwrap();
+            assert!(text.lines().any(|line| line == format!("StartupWMClass={class}")), "{id}: {text}");
+        }
+    }
 
     fn app(id: &str) -> &'static CraftApp {
         CraftApp::by_id(id).unwrap()

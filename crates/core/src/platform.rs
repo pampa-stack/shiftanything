@@ -814,6 +814,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform == linux_x64;
     }
+    // bolt.diy and OpenHands got their identity with the 29 November lot, for Linux x64 only.
+    if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].iter().any(|id| stems.contains(id)) {
+        return platform == linux_x64;
+    }
     // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
     if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
         return true;

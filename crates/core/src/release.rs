@@ -3688,6 +3688,17 @@ mod tests {
                 assert_eq!(pick(&other_name, linux), None, "{tag}");
                 assert_eq!(pick(&release, Platform { arch: Arch::Arm64, ..linux }), None, "{tag}");
                 assert_eq!(pick(&release, Platform { os: Os::Windows, arch: Arch::X64 }), None, "{tag}");
+                // No other system is offered the lot's AppImage, whatever package kinds it takes.
+                for other in [
+                    Platform { os: Os::MacOs, arch: Arch::Arm64 },
+                    Platform { os: Os::MacOs, arch: Arch::X64 },
+                    Platform { os: Os::Windows, arch: Arch::Arm64 },
+                    Platform { os: Os::Windows, arch: Arch::X64 },
+                    Platform { os: Os::Linux, arch: Arch::Arm64 },
+                ] {
+                    let offered = pick_asset(&release, &[app.id], other, other.download_kinds()).map(|(asset, _)| asset.name.clone());
+                    assert_ne!(offered.as_deref(), Some(expected.name.as_str()), "{tag} on {other:?}");
+                }
                 release.prerelease = true;
                 assert_eq!(pick(&release, linux), None, "{tag}");
             }

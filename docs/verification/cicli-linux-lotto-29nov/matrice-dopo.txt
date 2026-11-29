@@ -338,7 +338,7 @@ atomic-chat 1 1 0 1 1 1
 audiobookshelf 1 1 1 1 1 1
 bespoke-synth 1 1 1 1 1 1
 beszel 1 1 1 1 1 1
-bolt-diy 1 1 1 1 1 1
+bolt-diy 0 0 0 0 0 1
 calibre-web 1 1 1 1 1 1
 cardinal 1 1 1 1 1 1
 carla 1 1 1 1 1 1
@@ -388,7 +388,7 @@ node-red 1 1 1 1 1 1
 nuclear 1 1 1 1 1 1
 open-brush 1 1 1 1 1 1
 openchamber 1 0 0 0 0 1
-openhands-canvas 1 1 1 1 1 1
+openhands-canvas 0 0 0 0 0 1
 openwork-desktop 1 0 0 0 0 1
 orca-slicer 1 0 0 0 0 1
 pencil2d 0 0 0 0 0 1

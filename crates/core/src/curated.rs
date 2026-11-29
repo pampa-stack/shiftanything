@@ -4581,6 +4581,7 @@ mod recipe_tests {
             super::OPENCLAW,
             super::OPENHANDS_CANVAS,
             super::BOLT_DIY,
+            super::RIZZO_PII,
             // LOT-VERIFIED-END
         ] {
             assert!(super::verified_linux_appimage(&app, linux));

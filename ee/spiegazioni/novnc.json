@@ -1,0 +1,523 @@
+{
+ "checked": {
+  "commit": "63107bd06d9e1f6136ff21aeda8cd62cbf0d433e",
+  "content_sha256": "ef346c655c4e8da6b00ba4d01f008c379a789a5f013570cf949656c4e3563914"
+ },
+ "commit": "63107bd06d9e1f6136ff21aeda8cd62cbf0d433e",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you view and control a remote computer's screen from a web page, that is, directly in the browser.",
+    "it": "Serve a vedere e controllare lo schermo di un computer remoto da una pagina web, cioè direttamente dal browser."
+   },
+   "cites": [
+    {
+     "blob": "b1df39020d960b90b7a5702927fbf951b85e0d53",
+     "lines": "4",
+     "path": "package.json",
+     "quote": "\"description\": \"An HTML5 VNC client\","
+    },
+    {
+     "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+     "lines": "90",
+     "path": "core/rfb.js",
+     "quote": "export default class RFB extends EventTargetMixin {"
+    }
+   ],
+   "question": {
+    "en": "What is noVNC for?",
+    "it": "A cosa serve noVNC?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings stay in the browser: with the Chrome extension in chrome.storage, otherwise in localStorage.",
+    "it": "Le impostazioni restano nel browser: con l'estensione di Chrome nello spazio chrome.storage, altrimenti in localStorage."
+   },
+   "cites": [
+    {
+     "blob": "1ecdc1282901796f80ed545f37c764838335e50c",
+     "lines": "147",
+     "path": "app/webutil.js",
+     "quote": "window.chrome.storage.sync.set(settings);"
+    },
+    {
+     "blob": "1ecdc1282901796f80ed545f37c764838335e50c",
+     "lines": "149",
+     "path": "app/webutil.js",
+     "quote": "localStorageSet(name, value);"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need an address to connect to and a page opened over a secure connection: without one, the program warns that it may crash.",
+    "it": "Serve un indirizzo a cui collegarsi e una pagina aperta in una connessione sicura: senza di essa il programma avvisa che potrebbe bloccarsi."
+   },
+   "cites": [
+    {
+     "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+     "lines": "96",
+     "path": "core/rfb.js",
+     "quote": "throw new Error(\"Must specify URL, WebSocket or RTCDataChannel\");"
+    },
+    {
+     "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+     "lines": "102",
+     "path": "core/rfb.js",
+     "quote": "noVNC requires a secure context (TLS). Expect crashes!"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "novnc",
+ "model": "claude-haiku-5-5",
+ "release": "1.7.0",
+ "repo": "https://github.com/novnc/noVNC",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "276",
+       "path": "core/rfb.js",
+       "quote": "this._sock = new Websock();"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "263",
+       "path": "core/rfb.js",
+       "quote": "this._display = new Display(this._canvas);"
+      }
+     ],
+     "text": {
+      "en": "In its constructor, the RFB class creates a `Websock` object for networking and a `Display` object for drawing.",
+      "it": "Nel costruttore, la classe RFB crea un oggetto `Websock` per la rete e un oggetto `Display` per il disegno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "277",
+       "path": "core/rfb.js",
+       "quote": "this._sock.on('open', this._socketOpen.bind(this));"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "278",
+       "path": "core/rfb.js",
+       "quote": "this._sock.on('close', this._socketClose.bind(this));"
+      }
+     ],
+     "text": {
+      "en": "`_socketOpen`, `_socketClose` and _handleMessage handle the open, close and message events of the socket.",
+      "it": "`_socketOpen`, `_socketClose` e _handleMessage gestiscono gli eventi open, close e message del socket."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "269",
+       "path": "core/rfb.js",
+       "quote": "this._keyboard = new Keyboard(this._canvas);"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "270",
+       "path": "core/rfb.js",
+       "quote": "this._keyboard.onkeyevent = this._handleKeyEvent.bind(this);"
+      }
+     ],
+     "text": {
+      "en": "`_keyboard` is a `Keyboard` object that forwards keyboard events to `_handleKeyEvent`.",
+      "it": "`_keyboard` è un oggetto `Keyboard` che passa gli eventi della tastiera a `_handleKeyEvent`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee8a4bc42819ca0a9f55472ccc29bfd1f25c8887",
+       "lines": "9",
+       "path": "core/websock.js",
+       "quote": "Websock has built-in receive queue buffering"
+      },
+      {
+       "blob": "ee8a4bc42819ca0a9f55472ccc29bfd1f25c8887",
+       "lines": "50",
+       "path": "core/websock.js",
+       "quote": "export default class Websock {"
+      }
+     ],
+     "text": {
+      "en": "The `Websock` class in websock.js keeps a receive queue for incoming data.",
+      "it": "La classe `Websock` in websock.js mantiene una coda di ricezione per i dati in arrivo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "23",
+       "path": "core/rfb.js",
+       "quote": "import Websock from \"./websock.js\";"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "20",
+       "path": "core/rfb.js",
+       "quote": "import Keyboard from \"./input/keyboard.js\";"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "30",
+       "path": "core/rfb.js",
+       "quote": "import RawDecoder from \"./decoders/raw.js\";"
+      }
+     ],
+     "text": {
+      "en": "The protocol engine connects the network, the screen, the keyboard and the image decoders.",
+      "it": "Il motore del protocollo collega tra loro la rete, lo schermo, la tastiera e i decodificatori delle immagini."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "249",
+       "path": "core/rfb.js",
+       "quote": "this._decoders[encodings.encodingRaw] = new RawDecoder();"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "256",
+       "path": "core/rfb.js",
+       "quote": "this._decoders[encodings.encodingZRLE] = new ZRLEDecoder();"
+      }
+     ],
+     "text": {
+      "en": "Each compression type has a decoder registered in a table.",
+      "it": "Ogni tipo di compressione delle immagini ha un decodificatore registrato in una tabella."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4efd6f4b97dfda3ab450723ff8c722c8258d60fc",
+       "lines": "48",
+       "path": "core/display.js",
+       "quote": "// The hidden canvas, where we do the actual rendering"
+      },
+      {
+       "blob": "4efd6f4b97dfda3ab450723ff8c722c8258d60fc",
+       "lines": "28",
+       "path": "core/display.js",
+       "quote": "// The visible canvas"
+      }
+     ],
+     "text": {
+      "en": "Screen drawing happens on a hidden canvas, kept separate from the visible one.",
+      "it": "Il disegno dello schermo avviene su una tela nascosta, separata da quella visibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8434a51d0d23f4245ee7385e6514684e79b41c92",
+       "lines": "60",
+       "path": "app/ui.js",
+       "quote": "await l10n.setup(LINGUAS, \"app/locale/\");"
+      },
+      {
+       "blob": "8434a51d0d23f4245ee7385e6514684e79b41c92",
+       "lines": "66",
+       "path": "app/ui.js",
+       "quote": "await WebUtil.initSettings();"
+      }
+     ],
+     "text": {
+      "en": "At startup, the interface loads the translations first and then the saved settings.",
+      "it": "All'avvio, l'interfaccia carica prima le traduzioni e poi le impostazioni salvate."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1123a3efcfc899e7bf478fe38155ad311e166995",
+       "lines": "15",
+       "path": "app/styles/constants.css",
+       "quote": "/* Transparent to make button colors adapt to the background */"
+      },
+      {
+       "blob": "1123a3efcfc899e7bf478fe38155ad311e166995",
+       "lines": "16",
+       "path": "app/styles/constants.css",
+       "quote": "--novnc-buttongrey: rgba(192, 192, 192, 0.5);"
+      }
+     ],
+     "text": {
+      "en": "`--novnc-buttongrey` is semi-transparent, so the buttons pick up the background colour.",
+      "it": "`--novnc-buttongrey` è semitrasparente, così i pulsanti prendono il colore dello sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1123a3efcfc899e7bf478fe38155ad311e166995",
+       "lines": "29",
+       "path": "app/styles/constants.css",
+       "quote": "--input-xpadding: 1em;"
+      }
+     ],
+     "text": {
+      "en": "The variable `--input-xpadding` is set to 1em and works as horizontal spacing.",
+      "it": "La variabile `--input-xpadding` vale 1em e fa da spaziatura orizzontale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33f0f359631cced30799b2576a824a92523482f4",
+       "lines": "23",
+       "path": "app/styles/base.css",
+       "quote": "State variables (set on :root):"
+      },
+      {
+       "blob": "33f0f359631cced30799b2576a824a92523482f4",
+       "lines": "28",
+       "path": "app/styles/base.css",
+       "quote": "noVNC_connected: Connected to server (most common state)"
+      }
+     ],
+     "text": {
+      "en": "The page status is described by state variables, such as `noVNC_connected`, set on `:root`.",
+      "it": "Lo stato della pagina è descritto da variabili di stato, come `noVNC_connected`, impostate su `:root`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1123a3efcfc899e7bf478fe38155ad311e166995",
+       "lines": "11",
+       "path": "app/styles/constants.css",
+       "quote": "--novnc-grey: rgb(128, 128, 128);"
+      },
+      {
+       "blob": "1123a3efcfc899e7bf478fe38155ad311e166995",
+       "lines": "23",
+       "path": "app/styles/constants.css",
+       "quote": "--novnc-yellow: rgb(255, 255, 0);"
+      }
+     ],
+     "text": {
+      "en": "The main colors are defined as named variables in a file dedicated to style constants.",
+      "it": "I colori principali sono definiti come variabili con nome in un file dedicato alle costanti di stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33f0f359631cced30799b2576a824a92523482f4",
+       "lines": "11",
+       "path": "app/styles/base.css",
+       "quote": "0: Main screen"
+      },
+      {
+       "blob": "33f0f359631cced30799b2576a824a92523482f4",
+       "lines": "12",
+       "path": "app/styles/base.css",
+       "quote": "10: Control bar"
+      }
+     ],
+     "text": {
+      "en": "Overlapping parts of the interface are ordered by numeric layers: the control bar sits above the main screen.",
+      "it": "Le parti sovrapposte dell'interfaccia sono ordinate per livelli numerici: la barra di controllo sta sopra lo schermo principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33f0f359631cced30799b2576a824a92523482f4",
+       "lines": "41",
+       "path": "app/styles/base.css",
+       "quote": "background-color:#494949;"
+      }
+     ],
+     "text": {
+      "en": "The background of the page body is a fixed dark grey.",
+      "it": "Lo sfondo del corpo della pagina è un grigio scuro fisso."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "91",
+       "path": "core/rfb.js",
+       "quote": "constructor(target, urlOrChannel, options) {"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "96",
+       "path": "core/rfb.js",
+       "quote": "throw new Error(\"Must specify URL, WebSocket or RTCDataChannel\");"
+      }
+     ],
+     "text": {
+      "en": "The RFB constructor accepts a target element, a URL or channel, and an options object.",
+      "it": "Il costruttore RFB accetta un elemento target, una URL o un canale, e un oggetto di opzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "279",
+       "path": "core/rfb.js",
+       "quote": "this._sock.on('message', this._handleMessage.bind(this));"
+      }
+     ],
+     "text": {
+      "en": "`_handleMessage` is bound to the message event of the Websock socket that the RFB class creates.",
+      "it": "`_handleMessage` è collegato all'evento message del socket Websock creato dalla classe RFB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "124",
+       "path": "core/rfb.js",
+       "quote": "this._rfbConnectionState = '';"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "287",
+       "path": "core/rfb.js",
+       "quote": "this._updateConnectionState('connecting');"
+      }
+     ],
+     "text": {
+      "en": "`_rfbConnectionState` starts as an empty string and is updated through `_updateConnectionState`.",
+      "it": "`_rfbConnectionState` parte come stringa vuota e viene aggiornato tramite `_updateConnectionState`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ecdc1282901796f80ed545f37c764838335e50c",
+       "lines": "142",
+       "path": "app/webutil.js",
+       "quote": "export function writeSetting(name, value) {"
+      },
+      {
+       "blob": "1ecdc1282901796f80ed545f37c764838335e50c",
+       "lines": "147",
+       "path": "app/webutil.js",
+       "quote": "window.chrome.storage.sync.set(settings);"
+      }
+     ],
+     "text": {
+      "en": "`writeSetting` updates the `settings` cache and then writes the value to chrome.storage or to localStorage.",
+      "it": "`writeSetting` aggiorna la cache `settings` e poi scrive il valore in chrome.storage oppure in localStorage."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b1df39020d960b90b7a5702927fbf951b85e0d53",
+       "lines": "4",
+       "path": "package.json",
+       "quote": "\"description\": \"An HTML5 VNC client\","
+      }
+     ],
+     "text": {
+      "en": "noVNC is a program that runs inside the browser and connects to a remote computer using the VNC protocol, a system for viewing and controlling another computer's screen from a distance.",
+      "it": "noVNC è un programma che gira nel browser e serve a collegarsi a un computer remoto con il protocollo VNC, cioè un sistema per vedere e controllare lo schermo di un altro computer a distanza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "96",
+       "path": "core/rfb.js",
+       "quote": "throw new Error(\"Must specify URL, WebSocket or RTCDataChannel\");"
+      }
+     ],
+     "text": {
+      "en": "To connect you must say where the remote computer is: if the address is missing, the program stops at once with an error.",
+      "it": "Per collegarsi bisogna indicare dove si trova il computer remoto: se manca l'indirizzo, il programma si ferma subito con un errore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "286",
+       "path": "core/rfb.js",
+       "quote": "// All prepared, kick off the connection"
+      },
+      {
+       "blob": "80011e4a10203806f14df1ffc3b8425861a965a7",
+       "lines": "287",
+       "path": "core/rfb.js",
+       "quote": "this._updateConnectionState('connecting');"
+      }
+     ],
+     "text": {
+      "en": "Once everything is ready, the program starts the connection and the status switches to connecting.",
+      "it": "Quando tutto è pronto, il programma avvia la connessione e lo stato passa a 'in connessione'."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ecdc1282901796f80ed545f37c764838335e50c",
+       "lines": "147",
+       "path": "app/webutil.js",
+       "quote": "window.chrome.storage.sync.set(settings);"
+      },
+      {
+       "blob": "1ecdc1282901796f80ed545f37c764838335e50c",
+       "lines": "149",
+       "path": "app/webutil.js",
+       "quote": "localStorageSet(name, value);"
+      }
+     ],
+     "text": {
+      "en": "User settings are saved in the browser: in the Chrome extension inside chrome.storage, otherwise in localStorage.",
+      "it": "Le impostazioni scelte dall'utente vengono salvate nel browser: nell'estensione di Chrome nello spazio chrome.storage, altrimenti in localStorage."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.7.0"
+}

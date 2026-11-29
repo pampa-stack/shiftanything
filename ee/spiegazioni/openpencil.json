@@ -1,0 +1,591 @@
+{
+ "checked": {
+  "commit": "8524f1aa181aa7b28d8e5a3f5b3637b009af2d5f",
+  "content_sha256": "727a08be29660016dab6a7d0de2b2fb45eff4225ffd5ed0da5dd7e18afd39074"
+ },
+ "commit": "8524f1aa181aa7b28d8e5a3f5b3637b009af2d5f",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for creating and editing designs, optionally with help from the chat assistant, in the browser or as a desktop app.",
+    "it": "Serve a creare e modificare disegni, anche con l'aiuto dell'assistente in chat, nel browser o come app desktop."
+   },
+   "cites": [
+    {
+     "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "Open-source design editor. Opens"
+    },
+    {
+     "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "describe what you want in chat, 100+ tools create and modify nodes"
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The editor is built to work locally, and Cloud is optional. Data leaves the app to external services in these cases: AI model requests, if you add your own key for a provider; checking for new versions on GitHub; and error reports you choose to send.",
+    "it": "L'editor è pensato per funzionare in locale, e il Cloud è facoltativo. Verso l'esterno escono: le richieste al modello di IA, se aggiungi una tua chiave per un fornitore; il controllo di nuove versioni su GitHub; e le segnalazioni di errore che scegli di inviare."
+   },
+   "cites": [
+    {
+     "blob": "2cc32886c8155fed98e41fdfaaad102cd61c7660",
+     "lines": "5",
+     "path": "packages/cloud/README.md",
+     "quote": "local-first and works without it."
+    },
+    {
+     "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "Bring your own key for the major providers or any compatible endpoint"
+    },
+    {
+     "blob": "c0a3245325dac6e53566c73f391d789b9618efa6",
+     "lines": "17",
+     "path": "desktop/src/updates.rs",
+     "quote": "const STABLE_FEED: &str ="
+    },
+    {
+     "blob": "8c75ba6a51f48a3ea916ca2757a23aca144ca348",
+     "lines": "9",
+     "path": "packages/feedback/README.md",
+     "quote": "Error and problem reports a person chose to send from the app"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A recent browser is enough, or you can install the desktop app on macOS, Windows, or Linux.",
+    "it": "Basta un browser recente, oppure installare l'app desktop su macOS, Windows o Linux."
+   },
+   "cites": [
+    {
+     "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "the web app needs Chrome 111, Edge 111, Firefox 128, or Safari 16.4 or later"
+    },
+    {
+     "blob": "bcbf65bddc8fd981e26fe4afd88e112b23b9a26a",
+     "lines": "11",
+     "path": "packages/docs/getting-started.md",
+     "quote": "Pre-built binaries for macOS, Windows, and Linux are available"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "openpencil",
+ "model": "claude-haiku-5-5",
+ "release": "0.17.0",
+ "repo": "https://github.com/open-pencil/open-pencil",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5fa62339b449b5342d7f09a05dafa20b8a5e98f8",
+       "lines": "6",
+       "path": "src/main.ts",
+       "quote": "if (!(await runSupportGate())) return"
+      },
+      {
+       "blob": "5fa62339b449b5342d7f09a05dafa20b8a5e98f8",
+       "lines": "13",
+       "path": "src/main.ts",
+       "quote": "const { boot } = await import('./boot')"
+      }
+     ],
+     "text": {
+      "en": "The `main.ts` file calls `runSupportGate` and then loads the boot module with a dynamic import.",
+      "it": "Il file `main.ts` chiama `runSupportGate` e poi carica il modulo boot con un import dinamico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "951c3abf7901a9f4b10da9c3213bf56f0b3d6e2f",
+       "lines": "47",
+       "path": "src/boot.ts",
+       "quote": ".use(createRetainedScopePlugin())"
+      },
+      {
+       "blob": "951c3abf7901a9f4b10da9c3213bf56f0b3d6e2f",
+       "lines": "48",
+       "path": "src/boot.ts",
+       "quote": ".use(createOpenOverlaysPlugin())"
+      },
+      {
+       "blob": "951c3abf7901a9f4b10da9c3213bf56f0b3d6e2f",
+       "lines": "49",
+       "path": "src/boot.ts",
+       "quote": ".mount('#app')"
+      }
+     ],
+     "text": {
+      "en": "The `createRetainedScopePlugin` and `createOpenOverlaysPlugin` plugins are registered with use, before the mount.",
+      "it": "I plugin `createRetainedScopePlugin` e `createOpenOverlaysPlugin` sono registrati con use, prima del mount."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d21cc4c5e2618e8b976986646ebb1d2cb8a6cd1",
+       "lines": "75",
+       "path": "desktop/src/credentials.rs",
+       "quote": "struct NativeCredentialBackend;"
+      },
+      {
+       "blob": "3d21cc4c5e2618e8b976986646ebb1d2cb8a6cd1",
+       "lines": "8",
+       "path": "desktop/src/credentials.rs",
+       "quote": "use keyring::{Entry, Error as KeyringError};"
+      },
+      {
+       "blob": "3d21cc4c5e2618e8b976986646ebb1d2cb8a6cd1",
+       "lines": "80",
+       "path": "desktop/src/credentials.rs",
+       "quote": "Entry::new(CREDENTIAL_SERVICE, account).map_err(map_keyring_error)"
+      },
+      {
+       "blob": "3d21cc4c5e2618e8b976986646ebb1d2cb8a6cd1",
+       "lines": "282",
+       "path": "desktop/src/credentials.rs",
+       "quote": "backend.write(&account, value).map_err(public_error)"
+      }
+     ],
+     "text": {
+      "en": "The `credentials.rs` file writes values through `NativeCredentialBackend`, which uses the `keyring` library for the system keychain.",
+      "it": "Il file `credentials.rs` scrive i valori con `NativeCredentialBackend`, che usa la libreria `keyring` per il portachiavi di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1befa5c3d72ef05fc28dad25d2e9a44f7abd02e8",
+       "lines": "1",
+       "path": "packages/core/src/index.ts",
+       "quote": "export * from './editor'"
+      },
+      {
+       "blob": "367b0e1eb4ca69d43fe2043b0f3da0e0add10411",
+       "lines": "7",
+       "path": "packages/core/README.md",
+       "quote": "The root entry is the editor: `createEditor` and its types."
+      }
+     ],
+     "text": {
+      "en": "The core `index.ts` file re-exports the editor module, and the root entry is `createEditor`.",
+      "it": "Il file `index.ts` del core reesporta il modulo editor, e il punto d'ingresso è `createEditor`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "367b0e1eb4ca69d43fe2043b0f3da0e0add10411",
+       "lines": "5",
+       "path": "packages/core/README.md",
+       "quote": "keeps browser DOM out so it runs in the app, the CLI, the MCP server, and headless scripts alike"
+      },
+      {
+       "blob": "11dd06c5d9392b0818eedf8edaec7af15db14751",
+       "lines": "3",
+       "path": "packages/cli/README.md",
+       "quote": "Headless command line for [OpenPencil]"
+      }
+     ],
+     "text": {
+      "en": "The program is split into parts: a drawing engine used by the app, the command line, the server for AI agents, and scripts.",
+      "it": "Il programma è diviso in parti: un motore del disegno usato dall'app, dalla riga di comando, dal server per gli agenti IA e dagli script."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d28d3005df4e78a7b3316b5c15fbf0bb6a3823f",
+       "lines": "3",
+       "path": "packages/scene-graph/README.md",
+       "quote": "Shared OpenPencil design document model."
+      },
+      {
+       "blob": "3d28d3005df4e78a7b3316b5c15fbf0bb6a3823f",
+       "lines": "5",
+       "path": "packages/scene-graph/README.md",
+       "quote": "It does not own editor state, UI, file format policy, rendering, or app document I/O."
+      }
+     ],
+     "text": {
+      "en": "The design is described by a shared model, kept separate from the interface, the file format, and the on-screen drawing.",
+      "it": "Il disegno è descritto da un modello condiviso, tenuto separato dall'interfaccia, dal formato dei file e dal disegno a schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+       "lines": "44",
+       "path": "README.md",
+       "quote": "flex and grid layout via Taffy WASM"
+      },
+      {
+       "blob": "19bc7f56834c941d27a64c67331ac45016d3a568",
+       "lines": "3",
+       "path": "packages/taffy/README.md",
+       "quote": "the Rust flexbox and grid layout engine, compiled to WebAssembly as OpenPencil builds it"
+      }
+     ],
+     "text": {
+      "en": "Automatic layout, with flex and grid, is calculated by a layout library compiled to WebAssembly.",
+      "it": "Il layout automatico, con flex e griglia, è calcolato da una libreria di layout compilata in WebAssembly."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "187ee23363472188eca8a3783eaf001b7b1d791a",
+       "lines": "3",
+       "path": "packages/fig/README.md",
+       "quote": "`.fig` file-format package for OpenPencil."
+      }
+     ],
+     "text": {
+      "en": "The Figma file format has its own dedicated package.",
+      "it": "Il formato dei file Figma ha un pacchetto dedicato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "145",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "html[data-theme='light'] {"
+      },
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "73",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "The theme's colors are its own: Tailwind's default palette is left out."
+      }
+     ],
+     "text": {
+      "en": "The `tokens.css` file collects the theme colours and changes some of them under the `html[data-theme='light']` selector.",
+      "it": "Il file `tokens.css` raccoglie i colori del tema e ne cambia alcuni nel selettore `html[data-theme='light']`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "51c1f8d426e082bd731963b32a65cd84af046c6b",
+       "lines": "4",
+       "path": "packages/theme/src/button/button.ts",
+       "quote": "export const buttonTheme = {"
+      },
+      {
+       "blob": "51c1f8d426e082bd731963b32a65cd84af046c6b",
+       "lines": "40",
+       "path": "packages/theme/src/button/button.ts",
+       "quote": "compoundVariants: ["
+      }
+     ],
+     "text": {
+      "en": "`buttonTheme` is a tailwind-variants configuration with `compoundVariants`, which combines colour and variant.",
+      "it": "`buttonTheme` è una configurazione tailwind-variants con `compoundVariants`, che combina colore e variante."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "51c1f8d426e082bd731963b32a65cd84af046c6b",
+       "lines": "1",
+       "path": "packages/theme/src/button/button.ts",
+       "quote": "import { focusStyles } from '#theme/focus/styles'"
+      },
+      {
+       "blob": "51c1f8d426e082bd731963b32a65cd84af046c6b",
+       "lines": "9",
+       "path": "packages/theme/src/button/button.ts",
+       "quote": "focusStyles.ring,"
+      },
+      {
+       "blob": "51c1f8d426e082bd731963b32a65cd84af046c6b",
+       "lines": "4",
+       "path": "packages/theme/src/button/button.ts",
+       "quote": "export const buttonTheme = {"
+      }
+     ],
+     "text": {
+      "en": "`focusStyles` provides the focus ring, which `buttonTheme` reuses in its base.",
+      "it": "`focusStyles` fornisce l'anello di focus, che `buttonTheme` riusa nella propria base."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "64",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "Sizes are in rem, like Tailwind's own scale"
+      },
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "65",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "whole interface follows the root font size"
+      }
+     ],
+     "text": {
+      "en": "Text sizes use rem units, so the entire interface scales with the root font size of the page.",
+      "it": "Le dimensioni del testo sono in rem, quindi l'intera interfaccia segue la dimensione di base della radice."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1ce2dd0e0c4c0c8ff3d86182a10a50b6089f7a36",
+       "lines": "7",
+       "path": "packages/theme/README.md",
+       "quote": "The design tokens, light and dark, with OpenPencil's custom variants and utilities."
+      },
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "145",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "html[data-theme='light'] {"
+      }
+     ],
+     "text": {
+      "en": "The app's colours and shapes come from one shared theme, with a light and a dark version.",
+      "it": "I colori e le forme dell'app sono raccolti in un tema comune, con una versione chiara e una scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "84",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "--color-canvas: #1e1e1e;"
+      },
+      {
+       "blob": "6fca5b7fbd8ca82faf5900d62f37a32d8fa2ad33",
+       "lines": "153",
+       "path": "packages/theme/src/tokens.css",
+       "quote": "--color-canvas: #f3f4f6;"
+      }
+     ],
+     "text": {
+      "en": "The drawing area background is dark in the normal version and light in the light version.",
+      "it": "Lo sfondo dell'area di disegno è scuro nella versione normale e chiaro in quella chiara."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "51c1f8d426e082bd731963b32a65cd84af046c6b",
+       "lines": "120",
+       "path": "packages/theme/src/button/button.ts",
+       "quote": "defaultVariants: { color: 'neutral', variant: 'ghost', size: 'sm', shape: 'rounded' } as const"
+      }
+     ],
+     "text": {
+      "en": "The standard button is neutral in colour, ghost in style, small, and has rounded corners.",
+      "it": "Il pulsante standard ha colore neutro, stile ghost, dimensione piccola e angoli arrotondati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5a37f9c16dc96157bfd0556ae5f33544cdbf98bb",
+       "lines": "4",
+       "path": "packages/theme/package.json",
+       "quote": "No framework and no runtime dependencies"
+      },
+      {
+       "blob": "1ce2dd0e0c4c0c8ff3d86182a10a50b6089f7a36",
+       "lines": "3",
+       "path": "packages/theme/README.md",
+       "quote": "for pages built apart from the editor"
+      }
+     ],
+     "text": {
+      "en": "The theme does not depend on a framework and can be used in pages outside the app.",
+      "it": "Il tema non dipende da un framework e può essere usato anche in pagine fuori dall'app."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5fa62339b449b5342d7f09a05dafa20b8a5e98f8",
+       "lines": "6",
+       "path": "src/main.ts",
+       "quote": "if (!(await runSupportGate())) return"
+      },
+      {
+       "blob": "5fa62339b449b5342d7f09a05dafa20b8a5e98f8",
+       "lines": "13",
+       "path": "src/main.ts",
+       "quote": "const { boot } = await import('./boot')"
+      }
+     ],
+     "text": {
+      "en": "The `main.ts` file calls `runSupportGate` and then loads the startup module through a dynamic import.",
+      "it": "Il file `main.ts` chiama `runSupportGate` e poi carica il modulo di avvio con un import dinamico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "951c3abf7901a9f4b10da9c3213bf56f0b3d6e2f",
+       "lines": "42",
+       "path": "src/boot.ts",
+       "quote": "const app = createApp(App)"
+      },
+      {
+       "blob": "951c3abf7901a9f4b10da9c3213bf56f0b3d6e2f",
+       "lines": "49",
+       "path": "src/boot.ts",
+       "quote": ".mount('#app')"
+      }
+     ],
+     "text": {
+      "en": "The `boot.ts` file creates the app with `createApp`, attaches the router and head, then mounts it on `#app`.",
+      "it": "Il file `boot.ts` crea l'app con `createApp`, la collega a router e head, poi la monta su `#app`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c0a3245325dac6e53566c73f391d789b9618efa6",
+       "lines": "72",
+       "path": "desktop/src/updates.rs",
+       "quote": "pub async fn check_for_update<R: Runtime>("
+      },
+      {
+       "blob": "c0a3245325dac6e53566c73f391d789b9618efa6",
+       "lines": "51",
+       "path": "desktop/src/updates.rs",
+       "quote": "pub fn offers(channel: UpdateChannel"
+      },
+      {
+       "blob": "c0a3245325dac6e53566c73f391d789b9618efa6",
+       "lines": "17",
+       "path": "desktop/src/updates.rs",
+       "quote": "const STABLE_FEED: &str ="
+      }
+     ],
+     "text": {
+      "en": "The `check_for_update` function in `updates.rs` picks the feed for the channel, stable or nightly, and uses `offers` to compare versions.",
+      "it": "La funzione `check_for_update` in `updates.rs` sceglie il feed del canale, stabile o nightly, e usa `offers` per confrontare le versioni."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Open-source design editor. Opens"
+      },
+      {
+       "blob": "bcbf65bddc8fd981e26fe4afd88e112b23b9a26a",
+       "lines": "5",
+       "path": "packages/docs/getting-started.md",
+       "quote": "OpenPencil runs in the browser"
+      },
+      {
+       "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+       "lines": "45",
+       "path": "README.md",
+       "quote": "Tauri v2 for macOS, Windows, Linux"
+      }
+     ],
+     "text": {
+      "en": "It is an open-source design editor that opens Figma files and Pencil documents, and it runs in the browser or as a desktop app.",
+      "it": "È un editor di design open source che apre file di Figma e documenti Pencil, e lavora nel browser oppure come app desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+       "lines": "34",
+       "path": "README.md",
+       "quote": "describe what you want in chat, 100+ tools create and modify nodes"
+      }
+     ],
+     "text": {
+      "en": "By typing in the chat you can ask for parts of a design to be created or changed, and the built-in assistant works with over a hundred tools.",
+      "it": "Scrivendo in chat puoi chiedere di creare o cambiare parti del disegno: l'assistente integrato usa oltre cento strumenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+       "lines": "42",
+       "path": "README.md",
+       "quote": "share a peer-to-peer room over WebRTC with no server or account"
+      }
+     ],
+     "text": {
+      "en": "You can share a peer-to-peer working room and connect directly with other people, with no server and no account.",
+      "it": "Puoi condividere una stanza di lavoro tra pari, collegandoti direttamente con altre persone, senza server né account."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2cc32886c8155fed98e41fdfaaad102cd61c7660",
+       "lines": "5",
+       "path": "packages/cloud/README.md",
+       "quote": "local-first and works without it."
+      },
+      {
+       "blob": "fa04b3dc8066d33c9bd9ad62bdc08ac008d9eb1e",
+       "lines": "43",
+       "path": "README.md",
+       "quote": "keep documents on your team's own"
+      }
+     ],
+     "text": {
+      "en": "There is also an optional Cloud service, and the editor still works without it.",
+      "it": "C'è anche un servizio Cloud facoltativo: l'editor funziona anche senza di esso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.17.0"
+}

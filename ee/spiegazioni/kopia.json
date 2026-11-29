@@ -1,0 +1,363 @@
+{
+ "checked": {
+  "commit": "72ec08fd8edb86c67ed27099bf1b955e1f308ffa",
+  "content_sha256": "1c6002e73412076aa70adb385ee244968f055eec01979e4a486fa4130405983f"
+ },
+ "commit": "72ec08fd8edb86c67ed27099bf1b955e1f308ffa",
+ "design_none": {
+  "en": "The files I read contain no colors, tokens or interface components: the site style file holds only a comment, and the desktop package has only startup and build configuration.",
+  "it": "Nei file letti non ci sono colori, token o componenti dell'interfaccia: il file di stile del sito contiene solo un commento e il pacchetto desktop ha solo la configurazione di avvio e di build."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It keeps encrypted backup copies of the files and folders you choose, rather than of the whole computer.",
+    "it": "Serve a salvare copie di sicurezza cifrate dei file e delle cartelle che scegli tu, non dell'intero computer."
+   },
+   "cites": [
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "Kopia does not 'image' your whole machine."
+    },
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "Kopia is a fast and secure open-source backup/restore tool"
+    }
+   ],
+   "question": {
+    "en": "What is this program for?",
+    "it": "A cosa serve questo programma?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They go to the storage place you select, such as cloud, a network server, or a local disk. You have to set up and pay for that space yourself.",
+    "it": "Finiscono nello spazio di archiviazione che scegli: cloud, server di rete o disco locale. Quello spazio lo devi attivare e pagare tu."
+   },
+   "cites": [
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "45",
+     "path": "README.md",
+     "quote": "You must provision and pay for the storage provider"
+    },
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "29",
+     "path": "README.md",
+     "quote": "Kopia supports saving your [encrypted]"
+    }
+   ],
+   "question": {
+    "en": "Where does my data end up?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You install the program, choose where the copies go, and follow the introductory guide. It can be used from a terminal or through a window.",
+    "it": "Devi installare il programma, scegliere dove salvare le copie e seguire la guida introduttiva. Puoi usarlo da riga di comando o con una finestra grafica."
+   },
+   "cites": [
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "Kopia has both"
+    },
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "When ready, head to the"
+    },
+    {
+     "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "make sure to read the [Getting Started Guide]"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "kopia",
+ "model": "claude-haiku-5-5",
+ "release": "v0.23.1",
+ "repo": "https://github.com/kopia/kopia",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "117",
+       "path": "cli/command_repository_create.go",
+       "quote": "err := c.ensureEmpty(ctx, st)"
+      },
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "145",
+       "path": "cli/command_repository_create.go",
+       "quote": "if err := repo.Initialize(ctx, st, options, pass); err != nil {"
+      },
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "110",
+       "path": "cli/command_repository_create.go",
+       "quote": "return errors.New(\"found existing data in storage location\")"
+      }
+     ],
+     "text": {
+      "en": "runCreateCommandWithStorage calls `ensureEmpty` first, then `repo.Initialize`, so non-empty storage is rejected.",
+      "it": "runCreateCommandWithStorage controlla con `ensureEmpty` che lo spazio sia vuoto, poi chiama `repo.Initialize`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "62",
+       "path": "cli/command_repository_create.go",
+       "quote": "for _, prov := range svc.storageProviders() {"
+      },
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "65",
+       "path": "cli/command_repository_create.go",
+       "quote": "cc := cmd.Command(prov.Name"
+      }
+     ],
+     "text": {
+      "en": "`storageProviders` supplies the list of providers, and each one gets its own create subcommand named after it.",
+      "it": "`storageProviders` fornisce l'elenco dei provider: per ognuno il comando create riceve un sottocomando con il suo nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "359",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "ignoreIdenticalSnapshot := policyTree.EffectivePolicy().RetentionPolicy.IgnoreIdenticalSnapshots.OrDefault(false)"
+      },
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "361",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "if previous[0].RootObjectID() == manifest.RootObjectID() {"
+      }
+     ],
+     "text": {
+      "en": "With `IgnoreIdenticalSnapshots` set, saving is skipped when the `RootObjectID` matches the previous manifest.",
+      "it": "Con `IgnoreIdenticalSnapshots` attivo, il salvataggio viene saltato quando il `RootObjectID` del nuovo manifest coincide con quello precedente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "365f411553d25bc6435eec6bb447010988e89605",
+       "lines": "105",
+       "path": "app/package.json",
+       "quote": "\"from\": \"../dist/kopia_linux_${arch}\","
+      }
+     ],
+     "text": {
+      "en": "In the Linux build configuration, the kopia binary is taken from a separate dist folder.",
+      "it": "Nella configurazione di build per Linux, il binario kopia viene preso da una cartella dist separata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "eb78e801aaecb79db1aec846e40fd9acd79a4fa1",
+       "lines": "2",
+       "path": "main.go",
+       "quote": "Command-line tool for creating and accessing backups."
+      }
+     ],
+     "text": {
+      "en": "The program is a tool driven by commands for making and reading backup copies.",
+      "it": "Il programma è uno strumento con comandi per creare e leggere le copie di sicurezza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "365f411553d25bc6435eec6bb447010988e89605",
+       "lines": "2",
+       "path": "app/package.json",
+       "quote": "\"name\": \"kopia-ui\","
+      },
+      {
+       "blob": "365f411553d25bc6435eec6bb447010988e89605",
+       "lines": "139",
+       "path": "app/package.json",
+       "quote": "\"main\": \"public/electron.js\","
+      }
+     ],
+     "text": {
+      "en": "The desktop window is a separate app with its own starting file.",
+      "it": "L'interfaccia grafica per il desktop è un'app a parte, con un proprio file di avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "124",
+       "path": "cli/command_repository_create.go",
+       "quote": "pass, err := c.svc.getPasswordFromFlags(ctx, true, false)"
+      },
+      {
+       "blob": "985676ef24479b045826e04ddb0186c64c43281e",
+       "lines": "145",
+       "path": "cli/command_repository_create.go",
+       "quote": "if err := repo.Initialize(ctx, st, options, pass); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "To create a repository the program gets a password before initializing it.",
+      "it": "Per creare un archivio il programma ottiene una password prima di inizializzarlo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "eb78e801aaecb79db1aec846e40fd9acd79a4fa1",
+       "lines": "67",
+       "path": "main.go",
+       "quote": "app := cli.NewApp()"
+      },
+      {
+       "blob": "eb78e801aaecb79db1aec846e40fd9acd79a4fa1",
+       "lines": "76",
+       "path": "main.go",
+       "quote": "app.Attach(kp)"
+      }
+     ],
+     "text": {
+      "en": "The `main` function builds the app with `NewApp` and attaches it to the kingpin parser through `Attach`.",
+      "it": "La funzione `main` crea l'app con `NewApp` e la collega al parser kingpin tramite `Attach`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "93",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "func (c *commandSnapshotCreate) run(ctx context.Context, rep repo.RepositoryWriter) error {"
+      },
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "136",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "for _, snapshotDir := range sources {"
+      },
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "147",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "if err := c.snapshotSingleSource(ctx, fsEntry, setManual, rep, u, sourceInfo, tags, &st); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "`snapshotSingleSource` runs once for each source inside the `run` loop of `commandSnapshotCreate`.",
+      "it": "`snapshotSingleSource` viene chiamata per ogni sorgente nel ciclo di `run`, un metodo di `commandSnapshotCreate`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "367",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "if _, finalErr = snapshot.SaveSnapshot(ctx, rep, manifest); finalErr != nil {"
+      },
+      {
+       "blob": "6a9a994fe7b206cd241747c13a76627cdeef46ea",
+       "lines": "371",
+       "path": "cli/command_snapshot_create.go",
+       "quote": "if _, finalErr = policy.ApplyRetentionPolicy(ctx, rep, sourceInfo, true); finalErr != nil {"
+      }
+     ],
+     "text": {
+      "en": "Inside snapshotSingleSource, the manifest is saved with `snapshot.SaveSnapshot` before `policy.ApplyRetentionPolicy` runs.",
+      "it": "Dentro snapshotSingleSource il manifest viene salvato con `snapshot.SaveSnapshot` e poi la retention viene applicata con `policy.ApplyRetentionPolicy`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+       "lines": "20",
+       "path": "README.md",
+       "quote": "Kopia does not 'image' your whole machine."
+      }
+     ],
+     "text": {
+      "en": "Kopia makes backup copies of the files and folders you pick, not of the entire computer.",
+      "it": "Kopia crea copie di sicurezza di file e cartelle che scegli tu, non di tutto il computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "Kopia supports saving your [encrypted]"
+      },
+      {
+       "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+       "lines": "40",
+       "path": "README.md",
+       "quote": "Your local machine and any network-attached storage"
+      }
+     ],
+     "text": {
+      "en": "Copies are encrypted and stored in a place you choose: cloud, a network server, or your own disk.",
+      "it": "Le copie sono cifrate e vanno salvate in uno spazio scelto da te: cloud, server di rete o disco locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5222c20296380b6610faab7119ee3b182ea67ed0",
+       "lines": "45",
+       "path": "README.md",
+       "quote": "Kopia also supports backing up multiple machines"
+      }
+     ],
+     "text": {
+      "en": "Several computers can save their copies into the same storage space.",
+      "it": "Più computer possono salvare le proprie copie nello stesso spazio di archiviazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.23.1"
+}

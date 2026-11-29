@@ -649,7 +649,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Comparison data unavailable	შედარების მონაცემები მიუწვდომელია
 	Complete requirements first, then documented coverage and name.	ჯერ შესრულებული მოთხოვნები, შემდეგ დოკუმენტირებული დაფარვა და სახელი.
 	Confirmed	დადასტურებულია
-	Coverage counts confirmed features only. Partial and unverified remain separate.	დაფარვა მხოლოდ დადასტურებულ ფუნქციებს ითვლის. ნაწილობრივი და შეუმოწმებელი ცალკე რჩება.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	დაფარვა ითვლის დადასტურებულ ფუნქციებს იმათგან, რომლებსაც დოკუმენტირებული სტატუსი აქვს. ვერმოძებნილი ფუნქციები ჩანს როგორც „გადასამოწმებელი“ და დაფარვას არ ამცირებს.
+	To verify: {n}	გადასამოწმებელია: {n}
 	Documented coverage	დოკუმენტირებული დაფარვა
 	Evidence checked	შემოწმებული მტკიცებულებები
 	Features to compare	შესადარებელი ფუნქციები

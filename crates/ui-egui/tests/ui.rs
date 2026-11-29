@@ -5480,12 +5480,15 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         h.run_steps(4);
         assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter);
         h.get_by_label("LibreCAD");
-        // Three apps are shown (CadCraft, FreeCAD, LibreCAD each confirm a function). `dimensions` has a proof from three apps
-        // and opens checked; `layers` and `layouts` only from CadCraft (one of three), so they open unchecked. FreeCAD and
-        // LibreCAD therefore show 1 of 2, not 1 of 4. Before #85 only the proven function opened checked (1 of 1).
-        assert!(h.get_all_by_label("1/2").count() >= 2, "{language}: two functions are checked by default, one confirmed per app");
-        assert!(h.query_by_label("1/4").is_none(), "{language}: functions proven by fewer than half of the shown apps stay unchecked");
-        assert!(h.query_by_label("1/1").is_none(), "{language}: `dimensions` is checked by default");
+        // Since the proofs of #85 every AutoCAD function has a proof for some app (CadCraft documents all four), so all four open
+        // checked. "Not found" is out of the denominator and listed as "to verify": FreeCAD has two documented functions (one
+        // confirmed, one partial) and two to verify; LibreCAD one confirmed and three to verify. Neither shows 1 of 4.
+        let to_verify = |n: usize| if language == "it" { format!("Da verificare: {n}") } else { format!("To verify: {n}") };
+        h.get_by_label("1/2");
+        h.get_by_label(&to_verify(2));
+        h.get_by_label("1/1");
+        h.get_by_label(&to_verify(3));
+        assert!(h.query_by_label("1/4").is_none(), "{language}: functions not found are not in the denominator");
         snapshot(&mut h, &format!("shifter-autocad-{language}"));
     }
 }

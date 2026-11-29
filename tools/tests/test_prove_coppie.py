@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import prove_coppie as pc  # noqa: E402
+import shifter as sh  # noqa: E402
 import verifica_fonti_funzioni as vf  # noqa: E402
 
 TESTO = (
@@ -382,7 +383,7 @@ class PrefiltroEPassaggi(unittest.TestCase):
 
 class Copertura(unittest.TestCase):
     """La selezione di default segue `Profile::default_selection` in Rust: funzioni di prima sempre; nuove solo con una prova di qualunque tipo
-    (supported, partial, unsupported; mai `unverified` o senza voce) da almeno metà delle app mostrate."""
+    (supported, partial, unsupported), mai con `unverified` o senza voce."""
 
     def test_selezione_come_in_rust(self):
         features = [funzione("old_unproven", "v", "old"), funzione("yes", "s", "yes", "2026-11-29"), funzione("some", "p", "some", "2026-11-29"),
@@ -391,27 +392,32 @@ class Copertura(unittest.TestCase):
         profilo = shifter(candidates, features)["profiles"][0]
         self.assertEqual(pc.selezione_predefinita(profilo), ["old_unproven", "yes", "some", "no"])
 
-    def test_una_funzione_nuova_si_spunta_solo_con_la_prova_di_meta_delle_app_mostrate(self):
-        features = [funzione("old", "o", "old"), funzione("wide", "w", "wide", "2026-11-29"), funzione("narrow", "n", "narrow", "2026-11-29")]
-        candidates = [{"app_id": "a", "evidence": {"old": evidenza("supported"), "wide": evidenza("supported"), "narrow": evidenza("partial")}},
-                      {"app_id": "b", "evidence": {"old": evidenza("supported"), "wide": evidenza("partial")}},
-                      {"app_id": "c", "evidence": {"old": evidenza("supported"), "wide": evidenza("unverified")}},
-                      {"app_id": "d", "evidence": {"old": evidenza("supported")}}]
-        profilo = shifter(candidates, features)["profiles"][0]
-        self.assertEqual(pc.selezione_predefinita(profilo), ["old", "wide"])
-        # la regola della base (per il «prima» del confronto): basta la prova di una sola app
-        self.assertEqual(pc.selezione_predefinita(profilo, almeno_meta=False), ["old", "wide", "narrow"])
-
     def test_cambio_di_copertura_dice_il_motivo(self):
         features = [funzione("a", "a", "a"), funzione("b", "b", "b", "2026-11-29")]
         prima = shifter([{"app_id": "x", "evidence": {"a": evidenza("supported")}}, {"app_id": "y", "evidence": {"a": evidenza("supported")}}], features)
         dopo = shifter([{"app_id": "x", "evidence": {"a": evidenza("supported"), "b": evidenza("supported")}},
-                        {"app_id": "y", "evidence": {"a": evidenza("supported"), "b": evidenza("unverified")}}], features)
+                        {"app_id": "y", "evidence": {"a": evidenza("supported"), "b": evidenza("partial")}}], features)
         apps = [{"id": "x", "name": "X"}, {"id": "y", "name": "Y"}]
         cambi = {c["app"]: c for c in pc.confronto_coperture(prima, dopo, apps, {"photoshop": "Photoshop"})}
         self.assertEqual((cambi["y"]["prima"], cambi["y"]["dopo"]), (100, 50))
         self.assertIn("b", cambi["y"]["motivo"])
         self.assertNotIn("x", [c for c in cambi if cambi[c]["prima"] == cambi[c]["dopo"]])
+
+    def test_il_prima_usa_la_formula_che_gli_viene_data(self):
+        features = [funzione("a", "a", "a")]
+        dati = shifter([{"app_id": "x", "evidence": {"a": evidenza("supported")}}], features)
+        apps = [{"id": "x", "name": "X"}]
+        vecchia = lambda profilo, apps_, selezione, richieste: [{"app_id": "x", "coverage": 10}]  # la formula della base, finta
+        cambi = pc.confronto_coperture(dati, dati, apps, {"photoshop": "Photoshop"}, vecchia)
+        self.assertEqual([(c["prima"], c["dopo"]) for c in cambi], [(10, 100)])
+
+    def test_una_non_trovata_non_abbassa_la_copertura_e_si_conta_da_verificare(self):
+        features = [funzione("a", "a", "a"), funzione("b", "b", "b")]
+        dati = shifter([{"app_id": "x", "evidence": {"a": evidenza("supported"), "b": evidenza("unverified")}},
+                        {"app_id": "y", "evidence": {"a": evidenza("unverified"), "b": evidenza("unverified")}}], features)
+        riga = {r["app_id"]: r for r in sh.compare(dati["profiles"][0], [{"id": "x", "name": "X"}, {"id": "y", "name": "Y"}], ["a", "b"], [])}
+        self.assertEqual((riga["x"]["coverage"], riga["x"]["unverified"]), (100, 1))
+        self.assertEqual((riga["y"]["coverage"], riga["y"]["unverified"]), (None, 2))
 
 
 class DatiDelCatalogo(unittest.TestCase):

@@ -23,7 +23,8 @@
     clearGaps: ['Tutti coperti', 'All covered'],
     missingEssential: ['funzione da coprire', 'feature to cover'],
     missingEssentials: ['funzioni da coprire', 'features to cover'],
-    unverified: ['Da documentare', 'Needs a source'],
+    unverified: ['Da verificare', 'To verify'],
+    toVerify: ['Da verificare', 'To verify'],
     supported: ['Supportata', 'Supported'],
     partial: ['Parziale', 'Partial'],
     unsupported: ['Assente nell’edizione gratuita', 'Unavailable in free edition'],
@@ -46,7 +47,7 @@
     knownFunction: ['Scegli una funzione', 'Choose a feature'],
     addFunction: ['Aggiungi funzione', 'Add feature'],
     customFunction: ['Scrivi una funzione', 'Enter a feature'],
-    about: ['La copertura conta le funzioni selezionate supportate per intero. Fonti controllate il', 'Coverage counts selected features with full support. Sources checked on'],
+    about: ['La copertura conta le funzioni supportate per intero tra quelle con uno stato documentato; le funzioni non trovate compaiono come «Da verificare» e non la abbassano. Fonti controllate il', 'Coverage counts fully supported features among those with a documented state; features not found are shown as To verify and do not lower it. Sources checked on'],
     customNote: ['La funzione è stata aggiunta manualmente.', 'This feature was added manually.'],
     loading: ['Caricamento del confronto…', 'Loading comparison…'],
     loadError: ['Impossibile caricare il confronto. Riprova dal tab SH*FTER.', 'Unable to load the comparison. Try opening SH*FTER again.'],
@@ -390,7 +391,7 @@
     for (const feature of features) {
       const state = evidenceByApp.get(app.id)?.get(feature.key)?.state ?? 'unverified';
       const supported = state === 'supported';
-      const mark = node('span', supported ? '✓' : '×', supported ? 'is-covered' : 'is-missing');
+      const mark = node('span', supported ? '✓' : state === 'unverified' ? '?' : '×', supported ? 'is-covered' : 'is-missing');
       mark.setAttribute('aria-hidden', 'true');
       const description = node('span', feature.name[lang]);
       description.append(node('small', labels[state]));
@@ -467,7 +468,10 @@
 
       row.append(name);
       const coverage = node('td', undefined, 'sh-rate');
-      coverage.append(node('strong', score.coverage + '%'), ' ', node('span', score.supported + '/' + selected.length, 'dim'), coverageInfo(app, selected));
+      const documented = score.supported + score.partial + score.unsupported;
+      coverage.append(node('strong', score.coverage + '%'), ' ', node('span', score.supported + '/' + documented, 'dim'));
+      if (score.unverified > 0) coverage.append(' ', node('span', labels.toVerify + ': ' + score.unverified, 'dim'));
+      coverage.append(coverageInfo(app, selected));
       row.append(coverage);
       const source = evidenceByApp.get(app.id);
       const evidenceKey = feature => activeProfile ? feature.id : feature.key;

@@ -112,9 +112,13 @@ def compare_apps(
     Catalog-wide comparisons return only alternatives with positive documented coverage.
     To inspect specific apps including zero or unverified coverage, pass an app_ids
     shortlist with a manual software_name.
-    Coverage is rounded half up: supported / ALL selected features. Partial, unsupported,
-    and unverified are separate. No percentage for empty selection or all unverified.
-    Omitted evidence entries are unverified. This tool never installs or changes evidence.
+    Coverage is rounded half up: supported / DOCUMENTED selected features, where documented
+    means supported, partial or unsupported. A feature not found (unverified, including an
+    omitted evidence entry) is NOT in the denominator and does not lower the coverage: read
+    `unverified` for how many selected features still need a proof, and prefer an app with
+    more `supported` over one with 100% on a single proven feature. No percentage when the
+    selection is empty or every selected feature is unverified. Ties are ordered by more
+    supported, then fewer unverified. This tool never installs or changes evidence.
     """
     if any(len(feature) > 240 for feature in [*selected_features, *required_features]):
         return {"error": "invalid_feature"}

@@ -662,7 +662,8 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Compare manually	Uporedi ručno
 	Comparison data unavailable	Podaci za poređenje nisu dostupni
 	Confirmed	Potvrđeno
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Pokrivenost računa samo potvrđene mogućnosti. Djelimične i neprovjerene vode se odvojeno.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	Pokrivenost računa potvrđene mogućnosti među onima s dokumentiranim stanjem. Mogućnosti koje nisu pronađene prikazuju se kao „Za provjeru“ i ne smanjuju je.
+	To verify: {n}	Za provjeru: {n}
 	Documented coverage	Dokumentovana pokrivenost
 	Evidence checked	Dokazi provjereni
 	Features to compare	Mogućnosti za poređenje

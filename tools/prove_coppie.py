@@ -720,27 +720,21 @@ def da_applicare(righe, shifter, sostituisci=False):
 # ----------------------------------------------------------------------------------------------------- conti
 
 
-def selezione_predefinita(profilo, almeno_meta=True):
-    """Come `Profile::default_selection` in Rust: tutte le funzioni di prima, più le nuove (`added`) che hanno una prova (di qualunque tipo)
-    da almeno metà delle app mostrate. «Mostrata» = l'app ha una funzione `supported` nel profilo. Con `almeno_meta=False` la regola della base
-    (#97), usata solo per il «prima» del confronto: una nuova funzione entra con la prova di una sola app."""
-    candidate = profilo["candidates"]
-    mostrate_ = sum(1 for c in candidate if any(e.get("state") == "supported" for e in c.get("evidence", {}).values()))
-
+def selezione_predefinita(profilo):
+    """Come `Profile::default_selection` in Rust: tutte le funzioni di prima, più le nuove (`added`) con una prova di qualunque tipo."""
     def provata(funzione):
-        con_prova = sum(1 for c in candidate if c.get("evidence", {}).get(funzione["id"], {}).get("state") not in (None, "unverified"))
-        return con_prova > 0 and (not almeno_meta or 2 * con_prova >= mostrate_)
+        return any(c.get("evidence", {}).get(funzione["id"], {}).get("state") not in (None, "unverified") for c in profilo["candidates"])
     return [f["id"] for f in profilo["features"] if "added" not in f or provata(f)]
 
 
-def mostrate(shifter, apps, almeno_meta=True):
+def mostrate(shifter, apps, confronta=None):
     """Per profilo: selezione di default e, per ogni app con copertura positiva, la copertura (come il comando di SH*FTER)."""
     risultato = {}
     for profilo in shifter["profiles"]:
-        selezione = selezione_predefinita(profilo, almeno_meta)
+        selezione = selezione_predefinita(profilo)
         coperture = {}
         if selezione:
-            for riga in sh.compare(profilo, apps, selezione, []):
+            for riga in (confronta or sh.compare)(profilo, apps, selezione, []):
                 if riga["coverage"]:
                     coperture[riga["app_id"]] = riga["coverage"]
         risultato[profilo["id"]] = {"selezione": selezione, "coperture": coperture}
@@ -770,8 +764,18 @@ def git_json(rev, percorso):
     return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{percorso}"], check=True, capture_output=True, text=True).stdout)
 
 
-def confronto_coperture(prima, dopo, apps, nomi_profili):
-    prime, dopo_ = mostrate(prima, apps, almeno_meta=False), mostrate(dopo, apps)  # il «prima» è ciò che la base mostrava, con la sua regola
+def modulo_base(rev):
+    """`tools/shifter.py` com'era alla base: il «prima» del confronto usa la formula che la base mostrava (le «non trovata» nel denominatore),
+    senza una seconda copia a mano."""
+    import types
+    sorgente = subprocess.run(["git", "show", f"{rev}:tools/shifter.py"], check=True, capture_output=True, text=True, cwd=ROOT).stdout
+    modulo = types.ModuleType("shifter_base")
+    exec(compile(sorgente, f"{rev}:tools/shifter.py", "exec"), modulo.__dict__)
+    return modulo
+
+
+def confronto_coperture(prima, dopo, apps, nomi_profili, confronta_prima=None):
+    prime, dopo_ = mostrate(prima, apps, confronta_prima), mostrate(dopo, apps)
     cambi = []
     for profilo in dopo["profiles"]:
         pid = profilo["id"]
@@ -787,9 +791,9 @@ def confronto_coperture(prima, dopo, apps, nomi_profili):
             elif dopo_cov is None:
                 motivo = "l'app esce dal confronto"
             elif nuove_in_selezione:
-                motivo = "la selezione di default include ora " + ", ".join(nuove_in_selezione) + " (funzione nuova con la prova di almeno metà delle app mostrate)"
+                motivo = "la selezione di default include ora " + ", ".join(nuove_in_selezione) + " (prima prova di una funzione nuova)"
             else:
-                motivo = "prove nuove su funzioni già nella selezione"
+                motivo = "prove nuove su funzioni già nella selezione; le «non trovata» non entrano più nel conteggio (Da verificare)"
             cambi.append({"profile": pid, "profile_name": nomi_profili.get(pid, pid), "app": app, "prima": prima_cov, "dopo": dopo_cov, "motivo": motivo})
     return cambi
 
@@ -996,7 +1000,7 @@ def cmd_conta(args):
     prima = git_json(args.base, "crates/core/shifter.json")
     righe = righe_evidenze()
     nomi = {p["id"]: p["name"] for p in dopo["profiles"]}
-    cambi = confronto_coperture(prima, dopo, apps, nomi)
+    cambi = confronto_coperture(prima, dopo, apps, nomi, modulo_base(args.base).compare)
     report = {"base": args.base, "prima": numeri(prima), "dopo": numeri(dopo), "celle_senza_riga_di_prova": len(scoperte(dopo, righe)),
               "righe_per_stato": {s: sum(1 for r in righe if r["state"] == s) for s in STATI}, "coperture_cambiate": len(cambi)}
     if args.md:

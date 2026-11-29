@@ -104,9 +104,10 @@ async def main():
             manual = await comparison(software_name="Photoshop", selected_features=["custom feature"])
             assert manual["manual"] and not manual["results"]
             manual = await comparison(software_name="An unknown product", app_ids=["photocraft"], selected_features=["photoshop:layers", "custom:fixture"])
-            assert manual["results"][0]["coverage"] == 50 and manual["results"][0]["evidence"]["photoshop:layers"]["source"]
+            # `custom:fixture` has no proof for any app: it is "to verify" (unverified 1) and stays out of the denominator.
+            assert manual["results"][0]["coverage"] == 100 and manual["results"][0]["unverified"] == 1 and manual["results"][0]["evidence"]["photoshop:layers"]["source"]
             manual = await comparison(software_name="An unknown product", selected_features=["photoshop:layers", "custom:fixture"])
-            assert any(row["app_id"] == "photocraft" and row["coverage"] == 50 for row in manual["results"])
+            assert any(row["app_id"] == "photocraft" and row["coverage"] == 100 and row["unverified"] == 1 for row in manual["results"])
             assert all((row["coverage"] or 0) > 0 for row in manual["results"])
 
             # A catalog-wide comparison returns only alternatives with positive coverage, so a profile with no `supported`

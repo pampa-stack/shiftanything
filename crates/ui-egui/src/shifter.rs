@@ -246,7 +246,9 @@ impl LauncherUi {
         }
         ui.add_space(12.0);
         ui.label(format!("{} · {}", tl!("Evidence checked"), data.checked_on));
-        ui.label(tl!("Coverage counts confirmed features only. Partial and unverified remain separate."));
+        ui.label(tl!(
+            "Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it."
+        ));
     }
 
     fn shifter_results(&mut self, ui: &mut Ui, profile: &shifter::Profile, language: &str) {
@@ -321,7 +323,10 @@ impl LauncherUi {
                         row.col(|ui| {
                             if let Some(coverage) = score.coverage {
                                 ui.label(RichText::new(format!("{coverage}%")).size(18.0).strong().color(tokens.good));
-                                ui.label(format!("{}/{}", score.supported, selected.len()));
+                                ui.label(format!("{}/{}", score.supported, score.documented()));
+                                if score.unverified > 0 {
+                                    ui.label(to_verify(score.unverified));
+                                }
                             }
                         });
                         if !required.is_empty() {
@@ -532,7 +537,11 @@ impl LauncherUi {
                         });
                         row.col(|ui| {
                             if let Some(coverage) = score.coverage {
-                                ui.label(format!("{coverage}% · {}/{}", score.supported, features.len()));
+                                let mut text = format!("{coverage}% · {}/{}", score.supported, score.documented());
+                                if score.unverified > 0 {
+                                    text = format!("{text} · {}", to_verify(score.unverified));
+                                }
+                                ui.label(text);
                             }
                         });
                         if !required.is_empty() {
@@ -620,4 +629,9 @@ fn evidence_cell(ui: &mut Ui, evidence: Option<&shifter::Evidence>, language: &s
     } else {
         ui.label(label);
     }
+}
+
+/// "To verify: 3": the selected features no proof was found for. They are not in the coverage denominator.
+fn to_verify(count: usize) -> String {
+    crate::i18n::fmt(&tl!("To verify: {n}"), &[("n", &count.to_string())])
 }

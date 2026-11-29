@@ -649,7 +649,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Comparison data unavailable	Vergleichsdaten nicht verfügbar
 	Complete requirements first, then documented coverage and name.	Zuerst die Anforderungen erfüllen, dann dokumentierte Abdeckung und Name.
 	Confirmed	Bestätigt
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Die Abdeckung zählt nur bestätigte Funktionen. Teilweise und ungeprüfte bleiben getrennt.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	Die Abdeckung zählt bestätigte Funktionen unter denen mit dokumentiertem Status. Nicht gefundene Funktionen erscheinen als „Noch zu prüfen“ und senken sie nicht.
+	To verify: {n}	Noch zu prüfen: {n}
 	Documented coverage	Dokumentierte Abdeckung
 	Evidence checked	Belege geprüft
 	Features to compare	Zu vergleichende Funktionen

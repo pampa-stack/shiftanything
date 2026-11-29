@@ -44,13 +44,16 @@ def _score_apps(apps, evidence, selected, required):
             supported, partial, unsupported = (status.count(kind) for kind in ('supported', 'partial', 'unsupported'))
             missing_required = [feature for feature in required if states.get(feature, {}).get('state') != 'supported']
         unverified = selected_count - supported - partial - unsupported
+        documented = supported + partial + unsupported
         coverage = None
-        if unverified < selected_count:
-            coverage = (200 * supported + selected_count) // (2 * selected_count)
+        if documented:
+            # "Not found" is listed as to-verify and stays out of the denominator; partial and unsupported stay in.
+            coverage = (200 * supported + documented) // (2 * documented)
         results.append(dict(app_id=app_id, supported=supported, partial=partial, unsupported=unsupported,
                             unverified=unverified, coverage=coverage, missing_required=missing_required))
     results.sort(key=lambda row: (len(row['missing_required']),
                                  -(row['coverage'] if row['coverage'] is not None else -1),
+                                 -row['supported'], row['unverified'],
                                  app_names[row['app_id']], row['app_id']))
     return results
 

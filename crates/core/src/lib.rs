@@ -39,5 +39,7 @@ pub mod shifter;
 
 pub mod kits;
 
+pub mod classifica;
+
 #[cfg(test)]
 mod funzioni;

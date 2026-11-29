@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.20.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\designcraft-v0.20.1.json
+OFFICIAL https://github.com/storytold/designcraft/releases/download/v0.20.1/designcraft-0.20.1-windows-x64.msi bytes=99581952 sha256=358fcfb94311dec9a3fabe5c437ca732de8c46ba7b6fd27a7be3e5dfe017175a
+AFTER version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\DesignCraft\designcraft.exe package={E3B7172E-AF9F-425A-8FD6-5E69F87E2EA7}
+VERIFIED designcraft-0.20.1-windows-x64.msi v0.20.1 bytes=99581952 sha256=358fcfb94311dec9a3fabe5c437ca732de8c46ba7b6fd27a7be3e5dfe017175a
+PASS install 4.7s: DesignCraft installed: 0.20.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\designcraft.txt
+### launch old
+BEFORE version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\DesignCraft\designcraft.exe package={E3B7172E-AF9F-425A-8FD6-5E69F87E2EA7}
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+### kill old
+
+Name          Id MainWindowTitle FileVersion
+----          -- --------------- -----------
+designcraft 6392 DesignCraft     0.20.1     
+
+
+
+KILLED 1
+### update v0.21.1
+BEFORE version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\DesignCraft\designcraft.exe package={E3B7172E-AF9F-425A-8FD6-5E69F87E2EA7}
+RELEASE_JSON C:/sq/w50/releases\designcraft-v0.21.1.json
+OFFICIAL https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-windows-x64.msi bytes=108253184 sha256=204c0fdc89fcd101f550b2bbd4bcf22b775939fffb255e0c0be0dbff76a45676
+AFTER version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\DesignCraft\designcraft.exe package={188F1AE9-F3DB-4721-ACF8-69A26F340826}
+VERIFIED designcraft-0.21.1-windows-x64.msi v0.21.1 bytes=108253184 sha256=204c0fdc89fcd101f550b2bbd4bcf22b775939fffb255e0c0be0dbff76a45676
+PASS update 9.0s: DesignCraft updated to 0.21.1
+EXIT=0
+### launch new
+BEFORE version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\DesignCraft\designcraft.exe package={188F1AE9-F3DB-4721-ACF8-69A26F340826}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name          Id MainWindowTitle FileVersion
+----          -- --------------- -----------
+designcraft 4364 DesignCraft     0.21.1     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\DesignCraft\designcraft.exe package={188F1AE9-F3DB-4721-ACF8-69A26F340826}
+AFTER none
+PASS uninstall 1.2s: DesignCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\designcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

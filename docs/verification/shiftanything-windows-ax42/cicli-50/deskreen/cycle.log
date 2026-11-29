@@ -1,0 +1,64 @@
+### detect
+BEFORE none
+EXIT=0
+### install v3.2.15
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\deskreen-v3.2.15.json
+OFFICIAL https://github.com/pavlobu/deskreen/releases/download/v3.2.15/deskreen-ce-3.2.15-x64.msi bytes=130162688 sha256=8a67f5bad4e21be8812e6428e7a01b60109bfc7ffc187550e92fdd74488842eb
+AFTER version=3.2.15 source=Msi location=C:\Program Files\deskreen-ce\Deskreen CE.exe package={A8205633-7763-4653-B961-72DD2CF597B1}
+VERIFIED deskreen-ce-3.2.15-x64.msi v3.2.15 bytes=130162688 sha256=8a67f5bad4e21be8812e6428e7a01b60109bfc7ffc187550e92fdd74488842eb
+PASS install 8.4s: Deskreen Community Edition installed: 3.2.15
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\deskreen.txt
+### launch old
+BEFORE version=3.2.15 source=Msi location=C:\Program Files\deskreen-ce\Deskreen CE.exe package={A8205633-7763-4653-B961-72DD2CF597B1}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill old
+
+Name          Id MainWindowTitle FileVersion
+----          -- --------------- -----------
+Deskreen CE  192                 3.2.15     
+Deskreen CE  820                 3.2.15     
+Deskreen CE 1556                 3.2.15     
+Deskreen CE 1604 Deskreen CE     3.2.15     
+Deskreen CE 1720                 3.2.15     
+
+
+
+KILLED 5
+### update v3.2.16
+BEFORE version=3.2.15 source=Msi location=C:\Program Files\deskreen-ce\Deskreen CE.exe package={A8205633-7763-4653-B961-72DD2CF597B1}
+RELEASE_JSON C:/sq/w50/releases\deskreen-v3.2.16.json
+OFFICIAL https://github.com/pavlobu/deskreen/releases/download/v3.2.16/deskreen-ce-3.2.16-x64.msi bytes=130162688 sha256=9c890626f9a7db5590b9885f862f83f6a8c1526d97ad860e146e8cf7b52ddea6
+AFTER version=3.2.16 source=Msi location=C:\Program Files\deskreen-ce\Deskreen CE.exe package={62B6C60A-4584-43F0-9B73-B22555393C74}
+VERIFIED deskreen-ce-3.2.16-x64.msi v3.2.16 bytes=130162688 sha256=9c890626f9a7db5590b9885f862f83f6a8c1526d97ad860e146e8cf7b52ddea6
+PASS update 17.5s: Deskreen Community Edition updated to 3.2.16
+EXIT=0
+### launch new
+BEFORE version=3.2.16 source=Msi location=C:\Program Files\deskreen-ce\Deskreen CE.exe package={62B6C60A-4584-43F0-9B73-B22555393C74}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name          Id MainWindowTitle FileVersion
+----          -- --------------- -----------
+Deskreen CE 3892                 3.2.16     
+Deskreen CE 5684 Deskreen CE     3.2.16     
+Deskreen CE 6152                 3.2.16     
+Deskreen CE 8400                 3.2.16     
+Deskreen CE 9544                 3.2.16     
+
+
+
+KILLED 5
+### uninstall
+BEFORE version=3.2.16 source=Msi location=C:\Program Files\deskreen-ce\Deskreen CE.exe package={62B6C60A-4584-43F0-9B73-B22555393C74}
+AFTER none
+PASS uninstall 2.9s: Deskreen Community Edition was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\deskreen.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

@@ -573,9 +573,14 @@ mod tests {
     #[test]
     fn shared_selection_legacy_picker_really_follows_and_pins_main_supported_nightlies() {
         use egui_kittest::kittest::Queryable;
-        // Apps without their own Nightly channel keep main's ordinary picker behaviour.
-        for id in ["solidcraft", "pdfcraft"] {
-            assert!(!CraftApp::by_id(id).unwrap().has_separate_nightly_channel(), "{id} must stay an app without its own Nightly channel");
+        // Apps without their own Nightly channel keep main's ordinary picker behaviour. SolidCraft and
+        // PdfCraft no longer fit: they have reviewed Windows MSIs, and on Windows only those install,
+        // so their picker offers no Nightly there. MailCraft has neither.
+        {
+            let id = "mailcraft";
+            let app = CraftApp::by_id(id).unwrap();
+            assert!(!app.has_separate_nightly_channel(), "{id} must stay an app without its own Nightly channel");
+            assert!(artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_none(), "{id} must stay an app without reviewed Windows MSIs");
             let (mut harness, sent) = picker(id, VersionTrack::Stable, "v0.9.0");
             harness.get_by_value("v0.9.0 (latest release)").click();
             harness.run_steps(3);

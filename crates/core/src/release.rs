@@ -1031,8 +1031,6 @@ const LINUX_LOT_APPIMAGES: &[crate::CraftApp] = &[
     crate::curated::OPENHANDS_CANVAS,
     crate::curated::BOLT_DIY,
     crate::curated::RIZZO_PII,
-    crate::curated::NIMBALYST,
-    crate::curated::ANYTHING_LLM,
     // LOT-APPS-END
 ];
 
@@ -2325,14 +2323,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("T3-Code-0.1.13-arm64.dmg", 237_415_130, "dfdc4e87a7e56ac11fb5c7ec3cf608db854b3e9c4f755acc75b13f266a9478fa"),
             ("T3-Code-x86_64.AppImage", 256_003_692, "dac1bbe9e93c1a5fb0942332befa998597f6a086232a87766ef5d8235a44f56d"),
         ],
-        ("Mintplex-Labs/anything-llm", "v1.19.0") => &[
-            ("AnythingLLMDesktop-Silicon.dmg", 584_275_091, "0498b5d929aa7776a30f453d2a3a16fe172a9d63e149e67d224d2630c88e7dd5"),
-            ("AnythingLLMDesktop.AppImage", 905_441_828, "8b407abafa281e5f2b58af04399011784894a5a0414fb58eb32062dad6cc8ef2"),
-        ],
-        ("Mintplex-Labs/anything-llm", "v1.20.0") => &[
-            ("AnythingLLMDesktop-Silicon.dmg", 604_481_437, "eb5d0702d86ba7452660efcb6482141e8da863e397e802498a3884f21404aade"),
-            ("AnythingLLMDesktop.AppImage", 951_055_817, "bf101b602c590eae0a96e96c3fac609763565f4ad39f860434ed50ce2480daad"),
-        ],
+        ("Mintplex-Labs/anything-llm", "v1.19.0") => {
+            &[("AnythingLLMDesktop-Silicon.dmg", 584_275_091, "0498b5d929aa7776a30f453d2a3a16fe172a9d63e149e67d224d2630c88e7dd5")]
+        }
+        ("Mintplex-Labs/anything-llm", "v1.20.0") => {
+            &[("AnythingLLMDesktop-Silicon.dmg", 604_481_437, "eb5d0702d86ba7452660efcb6482141e8da863e397e802498a3884f21404aade")]
+        }
         ("usebruno/bruno", "v4.3.0") => &[
             ("bruno_4.3.0_arm64_mac.dmg", 167_922_780, "bb4c4d8de817a6f529880627606137fd16346ddece547c6a0862e84bd1cc69bf"),
             ("bruno_4.3.0_x64_win.msi", 135_000_064, "551768b18db4232133511d2422c4a407c40f7867dac001368ed8eafb2cee1efa"),
@@ -3045,12 +3041,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("stackblitz-labs/bolt.diy", "v1.0.3") => {
             &[("bolt-1.0.3-linux-x86_64.AppImage", 263_971_763, "0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb")]
         }
-        ("nimbalyst/nimbalyst", "v0.83.0") => {
-            &[("Nimbalyst-Linux.AppImage", 840_164_942, "8f5614d0215f8e2af761c04f81b098454f88b7111046679537d43a5fe512dc2f")]
-        }
-        ("nimbalyst/nimbalyst", "v0.84.5") => {
-            &[("Nimbalyst-Linux.AppImage", 632_614_946, "c03737b198fcf52c3bf7b7af083036299b31d42ccca1673aacec6cf09031a805")]
-        }
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {
@@ -3521,13 +3511,11 @@ mod tests {
             PackageKind,
             Platform,
             curated::AIDER_DESK,
-            curated::ANYTHING_LLM,
             curated::ATOMIC_CHAT,
             curated::BOLT_DIY,
             curated::KARING,
             curated::LOCALAI,
             curated::LOCALLY_UNCENSORED,
-            curated::NIMBALYST,
             curated::OPENCLAW,
             curated::OPENHANDS_CANVAS,
             curated::OPENMAUSBOT,
@@ -3551,8 +3539,6 @@ mod tests {
             (OPENHANDS_CANVAS, &["v1.45.0", "v1.46.0"][..], "v1.47.0"),
             (BOLT_DIY, &["v1.0.2", "v1.0.3"][..], "v1.0.4"),
             (RIZZO_PII, &["v2.1.0", "v2.2.0"][..], "v2.3.0"),
-            (NIMBALYST, &["v0.83.0", "v0.84.5"][..], "v0.84.6"),
-            (ANYTHING_LLM, &["v1.19.0", "v1.20.0"][..], "v1.21.0"),
             // LOT-TABLE-END
         ] {
             assert!(linux_lot_appimage(&[app.id]) && recipe_platform_verified(&[app.id], linux));

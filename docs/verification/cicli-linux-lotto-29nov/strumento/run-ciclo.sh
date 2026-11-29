@@ -37,7 +37,7 @@ show() {
         -e WEBKIT_DISABLE_COMPOSITING_MODE=1 -e WEBKIT_DISABLE_DMABUF_RENDERER=1 -e GDK_BACKEND=x11 \
         -e HOME="$home" -e XDG_CONFIG_HOME="$home/config" -e XDG_DATA_HOME="$home/data" -e XDG_CACHE_HOME="$home/cache" \
         -e XDG_STATE_HOME="$home/state" -e XDG_RUNTIME_DIR="$home/runtime" -e TMPDIR=/tmp \
-        -e PROBE="$bin" -e OUT="$proof/out" -e LOTTO_MIN_AREA="${LOTTO_MIN_AREA:-100000}" -e LOTTO_STABLE="${LOTTO_STABLE:-6}" \
+        -e PROBE="$bin" -e OUT="$proof/out" -e LOTTO_MIN_AREA="${LOTTO_MIN_AREA:-100000}" -e LOTTO_STABLE="${LOTTO_STABLE:-6}" -e LOTTO_SPREAD="${LOTTO_SPREAD:-0.005}" \
         "$image" dbus-run-session -- bash /mostra.sh "$id" "$phase" "$settle" || status=$?
     say "CONTAINER $phase exit=$status"
     chmod -R u+rwX "$w/tmp-$phase" 2>/dev/null || true

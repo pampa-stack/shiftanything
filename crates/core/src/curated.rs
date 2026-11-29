@@ -3885,27 +3885,6 @@ pub const FREEPLANE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("CSHVD99Y7K"),
 };
 
-pub const NIMBALYST: crate::CraftApp = crate::CraftApp {
-    id: "nimbalyst",
-    name: "Nimbalyst",
-    tagline: "Local workspace for coding and reviews",
-    repo: "nimbalyst/nimbalyst",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [132, 96, 230],
-    ink_light: [84, 52, 178],
-    ink_dark: [199, 178, 255],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "Nimbalyst",
-    msi_publisher: None,
-    bundle: Some("nimbalyst"),
-    site: Some("https://nimbalyst.com/"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const BOLT_DIY: crate::CraftApp = crate::CraftApp {
     id: "bolt-diy",
     name: "bolt.diy",
@@ -4062,7 +4041,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     ULTIMAKER_CURA,
     DUST3D,
     RAWTHERAPEE,
-    NIMBALYST,
     BOLT_DIY,
     OPENHANDS_CANVAS,
     OPEN_PENCIL,
@@ -4472,7 +4450,7 @@ mod recipe_tests {
             assert!(!super::verified_linux_appimage(&app, arm));
             assert!(!super::verified_linux_appimage(&CraftApp { repo: "unrelated/repository", ..app }, linux));
         }
-        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 72);
+        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 70);
     }
 
     #[test]

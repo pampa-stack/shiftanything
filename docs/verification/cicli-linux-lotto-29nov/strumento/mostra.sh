@@ -5,11 +5,12 @@
 # Usage: mostra.sh <id> <phase open-old|open-new> <settle seconds>
 # Env: PROBE (the cycle tool), OUT (proof folder), LOTTO_MIN_AREA (smallest window that counts as the
 # app's main window, default 100000 px: splash screens are smaller), LOTTO_STABLE (identical captures in
-# a row, 4 s apart, default 6; 0 = take the first non-blank capture).
+# a row, 4 s apart, default 6; 0 = take the first non-blank capture), LOTTO_SPREAD (standard deviation of
+# the pixels under which a capture counts as blank, default 0.005; a page with only a menu bar is ~0.01).
 set -uo pipefail
 id=$1 phase=$2 settle=${3:-20}
 probe=${PROBE:?} out=${OUT:?}
-min_area=${LOTTO_MIN_AREA:-100000} need=${LOTTO_STABLE:-6}
+min_area=${LOTTO_MIN_AREA:-100000} need=${LOTTO_STABLE:-6} spread_min=${LOTTO_SPREAD:-0.005}
 export DISPLAY=:88 APPIMAGE_EXTRACT_AND_RUN=1 LIBGL_ALWAYS_SOFTWARE=1 LC_ALL=C.UTF-8
 mkdir -p "$out"
 Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp -ac > "$out/$phase-xvfb.log" 2>&1 &
@@ -45,7 +46,7 @@ for ((n=0;n<90;n++)); do
     if read -r candidate area < <(largest); then window=$candidate; else sleep 4; continue; fi
     if xwd -silent -id "$window" > "$out/$phase.xwd" 2>/dev/null && convert "xwd:$out/$phase.xwd" "png:$out/$phase.png" 2>/dev/null; then
         sum=$(sha256sum "$out/$phase.png" | cut -d' ' -f1)
-        spread=$(convert "$out/$phase.png" -format '%[fx:standard_deviation>0.005?1:0]' info:)
+        spread=$(convert "$out/$phase.png" -format "%[fx:standard_deviation>$spread_min?1:0]" info:)
         if [[ $sum == "$prev" && $spread == 1 && $area -ge $min_area ]]; then same=$((same+1)); else same=0; fi
         prev=$sum
         # LOTTO_STABLE=0 is for an app with an animation that never repeats a frame (a spinner): the

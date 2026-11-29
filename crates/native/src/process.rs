@@ -275,7 +275,7 @@ fn output_relay(log: &Path) -> Option<(std::process::Child, std::io::PipeWriter)
     let (reader, writer) = std::io::pipe().ok()?;
     let mut relay = command("/bin/sh");
     relay
-        .args(["-c", r#"dd bs=4096 count="$1" iflag=count_bytes status=none; exec tail -c "$2" > "$3""#, "sh"])
+        .args(["-c", r#"exec 3> "$3"; dd bs=4096 count="$1" iflag=count_bytes status=none; exec tail -c "$2" >&3"#, "sh"])
         .arg(LAUNCH_LOG_LIMIT.to_string())
         .arg(LAUNCH_END_LIMIT.to_string())
         .arg(log_end(log))
@@ -316,23 +316,24 @@ fn log_end(log: &Path) -> PathBuf {
     log.with_extension("end.log")
 }
 
-/// What an app that closed said last: the end of its output when it printed more than the log
-/// keeps from the start, else the log itself.
+/// What an app that closed said last: the last lines of its log, followed by the end of an
+/// output longer than the log keeps (so a short end still has the lines before it).
 #[cfg(target_os = "linux")]
 fn said_last(log: &Path) -> Vec<String> {
-    let end = last_lines(&log_end(log));
-    if end.is_empty() { last_lines(log) } else { end }
+    let read = |file: &Path| std::fs::read(file).map(|bytes| String::from_utf8_lossy(&bytes).into_owned()).unwrap_or_default();
+    last_lines(&format!("{}\n{}", read(log), read(&log_end(log))))
 }
 
-/// The last few non-empty lines of a file, cut to a readable length and without control or
+/// The last few non-empty lines of `text`, cut to a readable length and without control or
 /// invisible formatting characters (which could hide or reorder the text around them).
 #[cfg(target_os = "linux")]
-fn last_lines(file: &Path) -> Vec<String> {
+fn last_lines(text: &str) -> Vec<String> {
     const LINES: usize = 3;
     const WIDTH: usize = 300;
-    let shown = |c: &char| !c.is_control() && !matches!(c, '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2060}'..='\u{2069}' | '\u{FEFF}');
-    let Ok(bytes) = std::fs::read(file) else { return Vec::new() };
-    let text = String::from_utf8_lossy(&bytes);
+    let shown = |c: &char| {
+        !c.is_control()
+            && !matches!(c, '\u{061C}' | '\u{180E}' | '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2060}'..='\u{2069}' | '\u{FEFF}')
+    };
     let mut lines: Vec<String> = text
         .lines()
         .rev()
@@ -1149,12 +1150,20 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn quoted_lines_drop_characters_that_hide_or_reorder_text() {
-        let dir = tempfile::tempdir().unwrap();
-        let file = dir.path().join("app.log");
-        std::fs::write(&file, "plain \u{202E}desrever\u{202C} \u{200B}text\u{1b}[31m\n").unwrap();
-        let line = last_lines(&file).join("\n");
+        let line = last_lines("plain \u{202E}desrever\u{202C} \u{200B}text\u{1b}[31m\n").join("\n");
         assert!(!line.chars().any(|c| matches!(c, '\u{202E}' | '\u{202C}' | '\u{200B}' | '\u{1b}')), "{line:?}");
         assert!(line.contains("plain"));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_short_end_of_output_keeps_the_lines_before_it() {
+        let dir = tempfile::tempdir().unwrap();
+        let log = dir.path().join("app.log");
+        std::fs::write(&log, "starting\nError: missing libOpenGL.so.0\n").unwrap();
+        std::fs::write(log_end(&log), "Aborted\n").unwrap();
+        let said = said_last(&log).join("\n");
+        assert!(said.contains("libOpenGL.so.0") && said.contains("Aborted"), "{said}");
     }
 
     /// A program found through a relative `PATH` entry comes back as an absolute path, so it is

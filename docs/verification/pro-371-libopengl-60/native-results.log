@@ -29,3 +29,10 @@ NATIVE orca-slicer: failed: Couldn't open OrcaSlicer: it closed right after it s
 Error: missing host OpenGL runtime library libOpenGL.so.0.
 On Ubuntu/Pop!_OS/Debian, install: libopengl0
 On Arch/CachyOS, install: libglvnd
+APPROVED ui-1 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: failed: Couldn't open OrcaSlicer: it closed right after it started (exit code 1). It said:
+Error: missing host OpenGL runtime library libOpenGL.so.0.
+On Ubuntu/Pop!_OS/Debian, install: libopengl0
+On Arch/CachyOS, install: libglvnd
+APPROVED ui-2 Launch { app: "localsend", args: [] }
+NATIVE localsend: completed: Launch request accepted

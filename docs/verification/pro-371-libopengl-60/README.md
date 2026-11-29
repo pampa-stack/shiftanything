@@ -31,6 +31,8 @@ Processi del caso 3, prima e dopo la chiusura del launcher (`ps -eo pid,ppid,pgi
 
 Il relay ora tiene anche la coda dell'output (ultimi 16 KiB in `<app>.end.log`, scritti quando l'app chiude) e l'avvio Flathub non tiene più il lucchetto Flatpak durante i 5 secondi. Ripetuto il caso 1 con la build nuova: [stesso messaggio, LocalSend accanto con «Operazione completata»](it-after-review-two-apps.png). Il file di coda resta vuoto quando l'output sta nei primi 64 KiB, e allora si usa l'inizio.
 
+Seconda lettura della revisione: il file di coda si apre subito (`exec 3>`), e le righe citate vengono dalla fine del log seguita dalla coda. Con la build finale: [messaggio di OrcaSlicer](final-it-my-apps-message.png), e LocalSend [resta aperta dopo la chiusura del launcher](final-launcher-closed-localsend-alive.png), con il relay nello stesso gruppo di processi. La tabella del caso 3 sopra mostra i processi della prima versione del relay.
+
 ## Limiti
 
 - **LightCraft** non è servita come app di controllo: su Linux si installa con l'installatore di sistema, che nella sessione di prova senza agente polkit si ferma (errore 127). Non dipende da questa modifica; al suo posto LocalSend.

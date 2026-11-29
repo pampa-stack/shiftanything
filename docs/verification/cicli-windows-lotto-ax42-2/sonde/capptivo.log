@@ -1,0 +1,18 @@
+CURL_EXIT=0
+FILE Capptivo_1.0.4_x64_en-US.msi bytes=82460672 sha256=bba18d4d6739c9e8fb29757c7f3343d79fee4a4f445e597fd7f5364a4d11575f
+PROP UpgradeCode={873B8A6F-9F06-5494-BF77-07056FDD6A5A}
+PROP ALLUSERS=1
+PROP Manufacturer=capptivo
+PROP ProductCode={2FA3D27B-FCC1-4319-8AB1-6F911B6ECB90}
+PROP ProductName=Capptivo
+PROP ProductVersion=1.0.4
+MSIEXEC_INSTALL_EXIT=0
+REG {2FA3D27B-FCC1-4319-8AB1-6F911B6ECB90} | DisplayName=Capptivo | Publisher=capptivo | DisplayVersion=1.0.4 | InstallLocation=C:\Program Files\Capptivo\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Capptivo
+EXE capptivo-ffmpeg.exe FileVersion=8.1.3-Jellyfin Signed=NotSigned
+EXE capptivo-ffprobe.exe FileVersion=8.1.3-Jellyfin Signed=NotSigned
+EXE desktop.exe FileVersion=1.0.4 Signed=NotSigned
+LNK Capptivo.lnk -> C:\Program Files\Capptivo\desktop.exe
+LNK Capptivo.lnk -> C:\Program Files\Capptivo\desktop.exe
+MSIEXEC_REMOVE {2FA3D27B-FCC1-4319-8AB1-6F911B6ECB90} EXIT=0
+LEFT 0 uninstall records

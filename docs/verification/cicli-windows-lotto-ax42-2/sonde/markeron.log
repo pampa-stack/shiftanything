@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE MarkerOn_2.35.5_x64_zh-CN.msi bytes=4747264 sha256=55ce1bff9404ea5551e7baefed71f877bb53a82468b6ca8dd670ee99abb56e61
+PROP UpgradeCode={B0092356-F52A-528B-B909-C41D3DA3B2EC}
+PROP ALLUSERS=1
+PROP Manufacturer=markeron
+PROP ProductCode={47AF6B74-1938-4234-AEEF-A8C8D2141559}
+PROP ProductName=MarkerOn
+PROP ProductVersion=2.35.5
+MSIEXEC_INSTALL_EXIT=0
+REG {47AF6B74-1938-4234-AEEF-A8C8D2141559} | DisplayName=MarkerOn | Publisher=markeron | DisplayVersion=2.35.5 | InstallLocation=C:\Program Files\MarkerOn\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\MarkerOn
+EXE markeron.exe FileVersion=2.35.5 Signed=UnknownError
+LNK MarkerOn.lnk -> C:\Program Files\MarkerOn\markeron.exe
+LNK MarkerOn.lnk -> C:\Program Files\MarkerOn\markeron.exe
+MSIEXEC_REMOVE {47AF6B74-1938-4234-AEEF-A8C8D2141559} EXIT=0
+LEFT 0 uninstall records

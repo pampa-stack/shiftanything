@@ -1,0 +1,17 @@
+CURL_EXIT=0
+FILE SmoothCSV_3.27.0_x64_en-US.msi bytes=23146496 sha256=5b1693391dcbc496f77bfd9995ed62cc6c319e0fb2b2937f1ce779c6c06942b8
+PROP UpgradeCode={1CA01270-DEE8-532F-A976-8EDF99B4F18A}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={FA101B24-C04A-4986-A433-89034BF5834E}
+PROP ProductName=SmoothCSV
+PROP ProductVersion=3.27.0
+MSIEXEC_INSTALL_EXIT=0
+REG {FA101B24-C04A-4986-A433-89034BF5834E} | DisplayName=SmoothCSV | Publisher=(persona fisica, omesso) | DisplayVersion=3.27.0 | InstallLocation=C:\Program Files\SmoothCSV\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\SmoothCSV
+EXE smoothcsv-app.exe FileVersion=3.27.0 Signed=Valid
+EXE smoothcsv-cli.exe FileVersion= Signed=Valid
+LNK SmoothCSV.lnk -> C:\Program Files\SmoothCSV\smoothcsv-app.exe
+LNK SmoothCSV.lnk -> C:\Program Files\SmoothCSV\smoothcsv-app.exe
+MSIEXEC_REMOVE {FA101B24-C04A-4986-A433-89034BF5834E} EXIT=0
+LEFT 0 uninstall records

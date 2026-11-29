@@ -23,7 +23,7 @@ Quello della #145, più le prove di questo lotto:
 
 1. Due release stabili di fila con **un solo MSI x64** ciascuna nella repo della scheda; tag che `version::parse` legge (`vX.Y.Z`, `X.Y.Z`, `X.Y`).
 2. App desktop vera per il pubblico del catalogo; più di 1.000 stelle; push negli ultimi 6 mesi (verificato il 29 novembre 2026: scartate pomatez, apiark, dataset-viewer, PicSharp); licenza letta nel file `LICENSE` della repo e scritta nella scheda (scartata smoothcsv3: nessun file di licenza).
-3. **Sonda nella VM** prima di tutto (`probe-ax42.ps1`): l'MSI si installa per tutto il computer sotto Program Files e si toglie senza lasciare voci. Scartate dalla sonda: Komi-Store, HatchZip, NeeView e SquirrelDisk (installano per l'utente sotto AppData), Oink (servizio e agente di sistema).
+3. **Sonda nella VM** prima di tutto (`probe-ax42.ps1`, 22 MSI nuovi): l'MSI si installa per tutto il computer sotto Program Files e si toglie senza lasciare voci. La sonda installa e toglie; che l'app si apra e che la versione vecchia e la nuova si registrino allo stesso modo lo prova il ciclo. Scartate dalla sonda: Komi-Store, HatchZip, NeeView e SquirrelDisk (installano per l'utente sotto AppData), Oink (servizio e agenti di sistema).
 4. Scartate per area grigia o natura: client non ufficiali di servizi (WebCord, KugouMusic.NET, Piko), scaricatori (youwee), anti-detect browser (ShardBrowser), strumenti per agenti (Kai, nezha, tongflow), tunnel per aggirare la censura (Aether-GUI), CAD che chiede OpenGL (dune3d), app per acquisti di biglietti (tickets), sincronizzatori e VPN di nicchia (vnt, ClipCascade con due release identiche).
 5. Categoria che c'è già; testi della scheda nostri; alternative che non coincidono con un profilo di SH*FTER (il test `every_app_is_in_every_shifter_profile_its_rule_puts_it_in` lo fa vedere).
 6. Le schede valgono **solo su Windows x64** finché non c'è una prova su Mac o Linux.
@@ -41,9 +41,12 @@ Quello della #145, più le prove di questo lotto:
 1. Per ognuna delle 15 app: `cycle.log` con le righe `VERIFIED` (byte e SHA-256 misurati sul file) e `PASS` di installa, aggiorna, rimuovi; due catture della sola finestra, lette; controllo finale con file sintetico intatto, eseguibile assente, nessuna voce di disinstallazione.
 2. Ricette e ricevute in `crates/core/src/release.rs` solo per le app che hanno passato; `verified-platforms.json` con 88 voci per `windows.x64`; edizione dell'elenco rigenerata con `tools/catalogo_remoto.py build` dopo l'unione col ramo base (niente firma).
 3. Il test `apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64` e `windows_x64_selects_only_reviewed_msi_receipts` coprono le app nuove.
-4. App che non passano: tolte con motivo e log (come Sunshine in #126); se ne provano altre dalle riserve (Koharu, gmpublisher, frpc-desktop) fino a 15.
+4. App che non passano: tolte con motivo e log (come Sunshine in #126); se ne prova un'altra dalla riserva (Koharu, già sondata) fino a 15. [Fatto: Ferrite non passa, Koharu la sostituisce.]
 
 ## Limiti dichiarati (scritti anche nel README)
+
+- Le ricevute invecchiano: tre app (MarkerOn, Mimi, kensaku) pubblicano una release ogni pochi giorni; il launcher offre la versione provata, che oggi è la più nuova stabile.
+- Il nome dell'editore registrato da un MSI può essere quello di una persona fisica: sta solo nella ricetta (dove il codice lo confronta), non in log, README o PR.
 
 - Il runner gira come Administrator: niente UAC (come nei cicli verso 50).
 - Funzioni delle app oltre l'apertura non provate; le app che chiedono un account o la rete mostrano la schermata di accesso. La VM non ha scheda video.

@@ -1,0 +1,17 @@
+2026-11-29T19:26:14+00:00	DISK AVAILABLE 21201358848
+OFFICIAL v0.4.0 https://github.com/storytold/materialcraft/releases/download/v0.4.0/materialcraft-0.4.0-linux-x86_64.AppImage bytes=21072376 sha256=4d1c6ade18c8f43cd5ea77945145d8efe9aafb96a2feb6123c7313b9b23fa934
+FILE /home/qa/shift123/profile-materialcraft/Applications/materialcraft-0.4.0-linux-x86_64.AppImage version=0.4.0 bytes=21072376 sha256=4d1c6ade18c8f43cd5ea77945145d8efe9aafb96a2feb6123c7313b9b23fa934
+PASS materialcraft install 963 ms MaterialCraft installed: 0.4.0
+OFFICIAL v0.4.0 https://github.com/storytold/materialcraft/releases/download/v0.4.0/materialcraft-0.4.0-linux-x86_64.AppImage bytes=21072376 sha256=4d1c6ade18c8f43cd5ea77945145d8efe9aafb96a2feb6123c7313b9b23fa934
+PASS materialcraft open-old 5040 ms Launch request accepted
+2026-11-29T19:26:42+00:00	GUI open-old window=4194306 MaterialCraft
+OFFICIAL v0.4.1 https://github.com/storytold/materialcraft/releases/download/v0.4.1/materialcraft-0.4.1-linux-x86_64.AppImage bytes=21101048 sha256=d51fbe4034a8220474507222f64d801e26649c8133b3e7b458f3e9758c08b6a1
+OFFICIAL v0.4.0 https://github.com/storytold/materialcraft/releases/download/v0.4.0/materialcraft-0.4.0-linux-x86_64.AppImage bytes=21072376 sha256=4d1c6ade18c8f43cd5ea77945145d8efe9aafb96a2feb6123c7313b9b23fa934
+FILE /home/qa/shift123/profile-materialcraft/Applications/materialcraft-0.4.1-linux-x86_64.AppImage version=0.4.1 bytes=21101048 sha256=d51fbe4034a8220474507222f64d801e26649c8133b3e7b458f3e9758c08b6a1
+PASS materialcraft update 1540 ms MaterialCraft updated to 0.4.1
+OFFICIAL v0.4.1 https://github.com/storytold/materialcraft/releases/download/v0.4.1/materialcraft-0.4.1-linux-x86_64.AppImage bytes=21101048 sha256=d51fbe4034a8220474507222f64d801e26649c8133b3e7b458f3e9758c08b6a1
+PASS materialcraft open-new 5059 ms Launch request accepted
+2026-11-29T19:27:13+00:00	GUI open-new window=4194306 MaterialCraft
+OFFICIAL v0.4.1 https://github.com/storytold/materialcraft/releases/download/v0.4.1/materialcraft-0.4.1-linux-x86_64.AppImage bytes=21101048 sha256=d51fbe4034a8220474507222f64d801e26649c8133b3e7b458f3e9758c08b6a1
+PASS materialcraft remove 93 ms MaterialCraft was removed
+2026-11-29T19:27:15+00:00	PASS NATIVE APPIMAGE CYCLE materialcraft; DATA PRESERVED

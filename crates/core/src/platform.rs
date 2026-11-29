@@ -687,6 +687,16 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         .iter()
         .filter_map(|asset| parse_asset_name(&asset.name, stems).map(|name| (asset, name)))
         .filter(|(asset, name)| {
+            // Linux x64 AppImages of the apps whose cycle has a receipt (#123). Only this format: the
+            // distro packages, Flatpak and tarballs of the same release go by the generic rule below.
+            // The receipt is looked up by every stem the app's files may carry (its former ids too).
+            if platform.os == Os::Linux
+                && platform.arch == Arch::X64
+                && name.kind == PackageKind::AppImage
+                && let Some(repo) = stems.iter().find_map(|id| crate::release::linux_receipt_repo(id))
+            {
+                return crate::release::reviewed_linux_receipt_asset(repo, release, asset);
+            }
             if name.kind == PackageKind::MacZip {
                 return crate::release::godot_mac_asset(release, asset);
             }
@@ -767,17 +777,26 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
                 || stems.iter().any(|id| crate::release::mac_receipt_repo(id).is_some())
         }
         Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
-        Os::Linux => crate::release::qualified_linux_appimage_recipe(stems).is_some(),
+        Os::Linux => {
+            crate::release::qualified_linux_appimage_recipe(stems).is_some()
+                || (platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()))
+        }
         Os::FreeBsd => false,
     }
 }
 
 /// Whether `release` has a package the launcher takes for `app` on `platform`, in any format the
 /// app installs there. When the newest release has none, the check offers the newest one that
-/// has (#105).
+/// has (#105). For an app whose Linux x64 AppImage goes by receipts (#123) only that AppImage
+/// counts: its distro packages are published too, but they are not what the receipt covers, so
+/// a release whose AppImage has no receipt is "without a package" and the check falls back.
 pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
     let stems: Vec<&str> = app.stems().collect();
-    let kinds: Vec<PackageKind> = platform.download_kinds().iter().chain(&[PackageKind::TarXz]).copied().filter(|kind| app.installs(*kind)).collect();
+    let mut kinds: Vec<PackageKind> =
+        platform.download_kinds().iter().chain(&[PackageKind::TarXz]).copied().filter(|kind| app.installs(*kind)).collect();
+    if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
+        kinds.retain(|kind| *kind == PackageKind::AppImage);
+    }
     pick_asset(release, &stems, platform, &kinds).is_some()
 }
 
@@ -1262,7 +1281,7 @@ mod tests {
     }
 
     /// #104: on macOS GridCraft takes only a disk image with a receipt, even when the release's
-    /// `SHA256SUMS.txt` vouches for a newer one; Linux keeps the checksum manifest.
+    /// `SHA256SUMS.txt` vouches for a newer one. Since #123 its Linux x64 AppImage goes by receipts too.
     #[test]
     fn gridcraft_on_macos_installs_only_a_version_with_a_receipt() {
         use crate::release::{Asset, release_from_sums};
@@ -1288,7 +1307,9 @@ mod tests {
         let mut untested = release_from_sums(app.repo, "v0.21.0", &[]);
         untested.assets = vec![newer("gridcraft-0.21.0-macos-universal.dmg"), newer("gridcraft-0.21.0-linux-x86_64.AppImage")];
         assert!(!has_package_for(app, &untested, mac), "no receipt, no Mac package");
-        assert!(has_package_for(app, &untested, linux), "Linux still goes by the checksum manifest");
+        // The AppImage goes by a receipt on Linux too since #123: the 0.20.0 cycle has one, 0.21.0 has not.
+        assert!(!has_package_for(app, &untested, linux), "no receipt, no Linux AppImage");
+        assert!(has_package_for(app, &receipted, linux), "the cycled 0.20.0 AppImage is taken");
     }
 
     #[test]
@@ -2045,42 +2066,46 @@ mod tests {
     #[test]
     fn strictly_matches_architecture_for_all_linux_package_formats() {
         let multi_arch_release = release(&[
-            "photocraft-0.5.0-linux-aarch64.AppImage",
-            "photocraft-0.5.0-linux-x86_64.AppImage",
-            "photocraft-0.5.0-linux-aarch64.deb",
-            "photocraft-0.5.0-linux-x86_64.deb",
-            "photocraft-0.5.0-linux-aarch64.rpm",
-            "photocraft-0.5.0-linux-x86_64.rpm",
-            "photocraft-0.5.0-linux-aarch64.pkg.tar.zst",
-            "photocraft-0.5.0-linux-x86_64.pkg.tar.zst",
-            "photocraft-0.5.0-linux-aarch64.flatpak",
-            "photocraft-0.5.0-linux-x86_64.flatpak",
-            "photocraft-0.5.0-linux-aarch64.tar.gz",
-            "photocraft-0.5.0-linux-x86_64.tar.gz",
+            "examplecraft-0.5.0-linux-aarch64.AppImage",
+            "examplecraft-0.5.0-linux-x86_64.AppImage",
+            "examplecraft-0.5.0-linux-aarch64.deb",
+            "examplecraft-0.5.0-linux-x86_64.deb",
+            "examplecraft-0.5.0-linux-aarch64.rpm",
+            "examplecraft-0.5.0-linux-x86_64.rpm",
+            "examplecraft-0.5.0-linux-aarch64.pkg.tar.zst",
+            "examplecraft-0.5.0-linux-x86_64.pkg.tar.zst",
+            "examplecraft-0.5.0-linux-aarch64.flatpak",
+            "examplecraft-0.5.0-linux-x86_64.flatpak",
+            "examplecraft-0.5.0-linux-aarch64.tar.gz",
+            "examplecraft-0.5.0-linux-x86_64.tar.gz",
         ]);
 
         let p_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
         let p_arm64 = Platform { os: Os::Linux, arch: Arch::Arm64 };
 
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
-            let pick_x64 = pick_asset(&multi_arch_release, &["photocraft"], p_x64, &[kind]).map(|(a, _)| a.name.clone());
+            let pick_x64 = pick_asset(&multi_arch_release, &["examplecraft"], p_x64, &[kind]).map(|(a, _)| a.name.clone());
             assert!(pick_x64.as_deref().unwrap().contains("linux-x86_64"), "Expected x86_64 asset for {kind:?}, got {pick_x64:?}");
 
-            let pick_arm64 = pick_asset(&multi_arch_release, &["photocraft"], p_arm64, &[kind]).map(|(a, _)| a.name.clone());
+            let pick_arm64 = pick_asset(&multi_arch_release, &["examplecraft"], p_arm64, &[kind]).map(|(a, _)| a.name.clone());
             assert!(pick_arm64.as_deref().unwrap().contains("linux-aarch64"), "Expected aarch64 asset for {kind:?}, got {pick_arm64:?}");
         }
 
         // On x86_64 Linux, an aarch64-only asset must NEVER match or fall back
         let arm_only_release = release(&[
-            "photocraft-0.5.0-linux-aarch64.AppImage",
-            "photocraft-0.5.0-linux-aarch64.deb",
-            "photocraft-0.5.0-linux-aarch64.rpm",
-            "photocraft-0.5.0-linux-aarch64.pkg.tar.zst",
-            "photocraft-0.5.0-linux-aarch64.flatpak",
-            "photocraft-0.5.0-linux-aarch64.tar.gz",
+            "examplecraft-0.5.0-linux-aarch64.AppImage",
+            "examplecraft-0.5.0-linux-aarch64.deb",
+            "examplecraft-0.5.0-linux-aarch64.rpm",
+            "examplecraft-0.5.0-linux-aarch64.pkg.tar.zst",
+            "examplecraft-0.5.0-linux-aarch64.flatpak",
+            "examplecraft-0.5.0-linux-aarch64.tar.gz",
         ]);
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
-            assert_eq!(pick_asset(&arm_only_release, &["photocraft"], p_x64, &[kind]), None, "x86_64 must never match an aarch64 asset for {kind:?}");
+            assert_eq!(
+                pick_asset(&arm_only_release, &["examplecraft"], p_x64, &[kind]),
+                None,
+                "x86_64 must never match an aarch64 asset for {kind:?}"
+            );
         }
     }
 }

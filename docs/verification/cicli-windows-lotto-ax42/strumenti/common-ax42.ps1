@@ -43,7 +43,13 @@ function Win {
   [WAX]::DwmGetWindowAttribute($h, 9, [ref]$r, 16) | Out-Null
   "WINDOW $($r.L) $($r.T) $($r.R) $($r.B) $($w[0].MainWindowTitle)"
 }
-function Close-App { "### close"; Procs; $p = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if ($p.Count) { $p | Stop-Process -Force }; "CLOSED $($p.Count)"; Start-Sleep 3 }
+function Close-App {
+  "### close"; Procs
+  $p = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if ($p.Count) { $p | Stop-Process -Force }; "CLOSED $($p.Count)"
+  # Windows' firewall prompt ("Do you want to allow public and private networks to access this app?") stays on the screen after its app is closed.
+  $f = @(Get-Process -Name PickerHost -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'Windows Security' }); if ($f.Count) { $f | Stop-Process -Force }; "CLOSED_FIREWALL_PROMPT $($f.Count)"
+  Start-Sleep 3
+}
 function Check {
   "### check"
   if ((Get-Content $marker -ErrorAction SilentlyContinue) -eq 'synthetic user data') { "MARKER_PRESERVED $marker" } else { 'MARKER_CHANGED' }

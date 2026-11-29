@@ -603,6 +603,31 @@ mod tests {
         }
     }
     #[test]
+    fn a_reviewed_windows_msi_app_offers_no_nightly_on_windows() {
+        use egui_kittest::kittest::Queryable;
+        // SolidCraft and PdfCraft install only their reviewed MSIs on Windows, so a published
+        // Nightly is neither followed nor listed there: the moved legacy picker test no longer
+        // covers them, this one does.
+        for (id, stable) in [("solidcraft", "v0.51.2"), ("pdfcraft", "v0.22.0")] {
+            assert!(artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some(), "{id} must keep reviewed Windows MSIs here");
+            let (mut harness, sent) = picker(id, VersionTrack::Stable, stable);
+            harness.get_by_value(&format!("{stable} (latest release)")).click();
+            harness.run_steps(3);
+            assert!(harness.query_by_label("Nightly (none published yet)").is_some(), "{id}: Nightly stays visible but empty");
+            assert!(harness.query_by_label("Nightly").is_none(), "{id}: no Nightly to follow");
+            assert!(harness.query_by_label("v1.0.0-dev.nightly.1").is_none(), "{id}: the Nightly is not listed");
+            assert!(harness.query_by_label(&format!("{stable} (latest release)")).is_some(), "{id}: the reviewed release is offered");
+            harness.get_by_label("Nightly (none published yet)").click();
+            harness.run_steps(3);
+            assert_eq!(
+                harness.state().as_ref().unwrap().settings.versions.get(id),
+                Some(&VersionTrack::Stable),
+                "{id}: the disabled row changes nothing"
+            );
+            assert!(!sent.0.borrow().iter().any(|c| matches!(c, artcraft_launcher_core::protocol::Command::Configure(_))));
+        }
+    }
+    #[test]
     fn shared_selection_saved_photo_nightly_is_reconciled_before_the_ordinary_picker_draws() {
         use egui_kittest::kittest::Queryable;
         for saved in [VersionTrack::Nightly, VersionTrack::Pinned("v1.0.0-dev.nightly.1".into())] {

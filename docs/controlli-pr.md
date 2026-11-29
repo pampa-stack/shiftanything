@@ -77,7 +77,7 @@ Misurati il 29 novembre 2026 su VPS2 (8 CPU, 22 GB di memoria condivisi con altr
 | `verifica-mcp` | 28 s | 30 s |
 | `rust-fmt` | 2 s | 2 s |
 | `rust-clippy` | 11 min 15 s | 1 min 34 s |
-| `rust-test` | 14 min 10 s | 7 min 12 s |
+| `rust-test` | 14 min 10 s | 7 min 12 s (8 min 45 s nel terzo giro, con `LANG`) |
 | `wasm` | 4 min 19 s | 1 min 32 s |
 | `windows` | 11 min 55 s | 4 min 29 s |
 | `windows-clippy` | 2 min 24 s | 1 min 46 s |
@@ -91,7 +91,7 @@ Tetti: 45 minuti per passo, 2 ore per PR, 3 ore per giro (`CONTROLLI_TEMPO_PASSO
 
 - `vps/verifica-mcp` è instabile sotto carico: in 5 prove nel contenitore ha passato 1 volta e ha fallito 4 con errori diversi (`request.json` non trovato, `approval_queue_busy` atteso e non arrivato). Fallisce uguale sul ramo base. Non è un difetto dei controlli: è `tools/verify_mcp.py` (timing fra il file di stato e il server MCP). Da aprire a parte.
 - `vps/windows-clippy`: senza la feature `windows-lifecycle`, clippy per Windows dà `launcher_update.rs:38: variants Checking, Available, Downloading, Restarting are never constructed`. C'è già sul ramo base. È il problema che il ticket #20 descrive: la CI Windows senza feature non vede il codice dell'aggiornamento e lo segna come codice morto.
-- `vps/rust-test` ha 1 test già rotto sul ramo base: `process::tests::running_paths_are_matched_literally` (percorso con caratteri cinesi; dopo `LANG=C.UTF-8` da rivedere).
+- `vps/rust-test`: nel secondo giro 1 test falliva (anche sul ramo base), `process::tests::running_paths_are_matched_literally`, per un percorso con caratteri cinesi senza `LANG`. Con `LANG=C.UTF-8` nei contenitori, come sulla CI, passa: terzo giro 8 min 45 s, tutti i test verdi.
 - `vps/windows` passa: il crate Tauri con `windows-lifecycle` compila, passa da clippy e si collega (eseguibili `.exe` prodotti con mingw, non eseguiti).
 
 ## Limiti da conoscere

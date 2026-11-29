@@ -3211,6 +3211,29 @@ pub mod macos {
         }
     }
 
+    /// LocalAI 5.1.0 renamed `local-ai-launcher.app` to `LocalAI.app`: both DMGs must yield their app.
+    #[cfg(test)]
+    #[test]
+    fn localai_disk_images_yield_the_app_under_its_old_and_new_name() {
+        use artcraft_launcher_core::curated::LOCALAI;
+
+        for (name, label) in [("LocalAI", "5.1.0"), ("local-ai-launcher", "5.0.1")] {
+            let root = tempfile::tempdir().unwrap();
+            let mount = root.path().join("mount");
+            let destination = root.path().join("Applications");
+            let contents = mount.join(format!("{name}.app/Contents"));
+            std::fs::create_dir_all(&contents).unwrap();
+            std::fs::create_dir_all(&destination).unwrap();
+            let plist = plist::Dictionary::from_iter([
+                ("CFBundleIdentifier", plist::Value::String("io.localai.launcher".into())),
+                ("CFBundleShortVersionString", plist::Value::String(label.into())),
+            ]);
+            plist::Value::Dictionary(plist).to_file_xml(contents.join("Info.plist")).unwrap();
+            let result = copy_app(&LOCALAI, &mount, None, Some(&destination), None, &Expect { team: None, version: None });
+            assert_eq!(result, Ok(destination.join(format!("{name}.app"))), "{name}");
+        }
+    }
+
     /// Copies the `.app` from a mounted or extracted package, verifies it and swaps it into Applications.
     #[cfg(test)]
     #[test]

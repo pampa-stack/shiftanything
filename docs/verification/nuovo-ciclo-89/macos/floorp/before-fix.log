@@ -1,0 +1,10 @@
+# First update attempt on the Air, 29 Nov 2026 ~13:27, with the receipts but before the detect.rs fix (the fix is in efa09035)
+PASS NATIVE floorp install: Floorp installed: 12.21.2; package_bytes=262628533; elapsed=49.289s
+BUNDLE VERSION 12.21.2@160.0.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN floorp GitHub
+PASS OFFICIAL v12.21.3 Dmg https://github.com/Floorp-Projects/Floorp/releases/download/v12.21.3/floorp-macOS-universal.dmg 263902666 455a419cb4d560335fa07ade6ddc6af7a34fa17bd887a73d8916aa54436a565a
+Error: "the app inside isn't version 12.21.3, so it wasn't installed"
+# Info.plist of the v12.21.3 DMG (hdiutil attach, read-only):
+CFBundleShortVersionString=12.21.3@161.0
+CFBundleVersion=1226.11.29

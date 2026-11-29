@@ -1,0 +1,10 @@
+# 29 Nov 2026 ~13:30, MacBook Air: detect.rs with the new test rows and the old Floorp rule
+# (cargo test -p artcraft-launcher-native --lib --no-fail-fast -- bundle_versions)
+test detect::macos::reviewed_bundle_versions_match_their_publisher_tags ... FAILED
+thread 'detect::macos::reviewed_bundle_versions_match_their_publisher_tags' (78509469) panicked at crates/native/src/detect.rs:400:13:
+  left: None
+ right: Some("12.21.3")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 631 filtered out; finished in 0.00s
+# Same command with the fix (efa09035):
+test detect::macos::reviewed_bundle_versions_match_their_publisher_tags ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 631 filtered out; finished in 0.00s

@@ -1,0 +1,34 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v0.1.5061 Dmg https://github.com/yetone/magpie/releases/download/v0.1.5061/magpie-darwin-arm64.dmg 47731283 cd8780f651dc50ad7a35517a747eeafe3263e7aa969fca7732a30c821b36e75a
+PASS OFFICIAL v0.1.5076 Dmg https://github.com/yetone/magpie/releases/download/v0.1.5076/magpie-darwin-arm64.dmg 47767880 54bc967bba5b701a701564de046e4fc8def9ab50ee479f8b999f8698af8cacd7
+NATIVE ORIGIN magpie GitHub
+PASS OFFICIAL v0.1.5061 Dmg https://github.com/yetone/magpie/releases/download/v0.1.5061/magpie-darwin-arm64.dmg 47731283 cd8780f651dc50ad7a35517a747eeafe3263e7aa969fca7732a30c821b36e75a
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-magpie.UH4uqmkc/Applications/magpie.app
+PASS NATIVE magpie install: Magpie installed: 0.1.5061; package_bytes=47731283; elapsed=21.280s
+Identifier=com.yetone.magpie
+TeamIdentifier=LY7MVTUDZG
+/private/tmp/shift89-mac.jFoBrxRV/profile-magpie.UH4uqmkc/Applications/magpie.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Xipeng Guan (LY7MVTUDZG)
+BUNDLE VERSION 0.1.5061
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PIN UPDATE magpie to v0.1.5076
+NATIVE ORIGIN magpie GitHub
+PASS OFFICIAL v0.1.5076 Dmg https://github.com/yetone/magpie/releases/download/v0.1.5076/magpie-darwin-arm64.dmg 47767880 54bc967bba5b701a701564de046e4fc8def9ab50ee479f8b999f8698af8cacd7
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-magpie.UH4uqmkc/Applications/magpie.app
+PASS NATIVE magpie update: Magpie updated to 0.1.5076; package_bytes=47767880; elapsed=14.427s
+Identifier=com.yetone.magpie
+TeamIdentifier=LY7MVTUDZG
+/private/tmp/shift89-mac.jFoBrxRV/profile-magpie.UH4uqmkc/Applications/magpie.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Xipeng Guan (LY7MVTUDZG)
+BUNDLE VERSION 0.1.5076
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE magpie open: Launch request accepted; bundle=/private/tmp/shift89-mac.jFoBrxRV/profile-magpie.UH4uqmkc/Applications/magpie.app
+PROCESSES 70637 /private/tmp/shift89-mac.jFoBrxRV/profile-magpie.UH4uqmkc/Applications/magpie.app/Contents/MacOS/magpie;
+CAPTURE -l9834 PNG image data, 1318 x 1198, 8-bit/color RGBA, non-interlaced
+VERSION AT CAPTURE 0.1.5076
+SELF-UPDATED magpie to 0.1.5107 while open
+PASS NATIVE magpie remove: Magpie was removed; package_bytes=0; elapsed=0.171s
+PASS NATIVE CYCLE magpie, private Trash and synthetic data preserved

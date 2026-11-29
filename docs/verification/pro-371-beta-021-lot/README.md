@@ -44,7 +44,7 @@ Scritta il 28 novembre, con 7 test in `archive_tree.rs` e 6 in `pending.rs`:
 
 - `PackageKind::TarXz` per Linux. L'installer chiama `xz -dc` e legge il flusso con la libreria `tar` già presente, quindi nessuna dipendenza nuova.
 - `archive_tree::install` accetta solo file, cartelle e link verso un nome vicino; rifiuta `..`, percorsi assoluti, hard link, dispositivi, più cartelle in cima e uno script d'avvio mancante o che è un link. Limiti: 50.000 voci e 2 GiB (l'archivio Umi-OCR ha 6.007 voci e 1,1 GB). Un download troncato o rifiutato lascia intatta la copia installata.
-- L'aggiornamento porta nella copia nuova `UmiOCR-data/.settings` e `.pre_settings`; la rimozione cancella tutto il resto e lascia quei due file.
+- L'aggiornamento porta nella copia nuova i dati dell'utente che la documentazione di Umi-OCR indica (v2.1.5, 29 novembre): `UmiOCR-data/.settings`, `.pre_settings`, `themes.json` e i plugin aggiunti in `UmiOCR-data/plugins` (tutti tranne il motore incluso, `linux_x64_PaddleOCR-json_v141`). La rimozione cancella tutto il resto e lascia quei file e quelle cartelle. Fuori: `logs/` (diagnostica). Correzione di #31, prima erano solo i primi due file.
 - Il cancello prima del download (`install_at_with_profile`) lascia passare solo l'archivio Umi-OCR con dimensione e SHA-256 delle ricevute, su Linux x86-64.
 - Avvio: lo script `umi-ocr.sh` nella cartella estratta, con `DISPLAY` impostato. Servono i 7 pacchetti Ubuntu elencati sopra (`pending::UMI_OCR_UBUNTU_PACKAGES`).
 - Archivi con ricevuta: v2.1.4 (277.414.412 byte, SHA-256 `0dae3a93eb4fc8da23097944f403d143430ec27a91ce3fa563ac5d363b69246e`) e v2.1.5. Le versioni dalla 2.1.3 in giù non hanno un archivio Linux.

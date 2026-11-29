@@ -61,20 +61,25 @@ mod tests {
     #[test]
     fn every_paid_product_in_a_kit_is_in_shifter_and_the_ranking_with_its_kit_alternatives() {
         let shifter = crate::shifter::data().unwrap();
+        let funzioni = crate::funzioni::load();
         let ranked: std::collections::BTreeMap<_, _> =
             shifter.confirmed_alternatives().into_iter().map(|(profile, apps)| (profile.id.as_str(), apps.len())).collect();
         let mut gaps = BTreeSet::new();
-        for step in data().unwrap().kits.iter().flat_map(|kit| &kit.steps) {
+        for (kit, step) in data().unwrap().kits.iter().flat_map(|kit| kit.steps.iter().map(move |step| (kit, step))) {
+            let definition = funzioni.step(&kit.id, &step.id);
             let profiles: Vec<_> = step.paid.iter().filter_map(|paid| shifter.profile_named(paid)).collect();
             for paid in step.paid.iter().filter(|paid| shifter.profile_named(paid).is_none()) {
                 gaps.insert(format!("{paid}: no profile"));
             }
-            // A stage can list several paid products: each alternative must be confirmed against one of them.
-            for option in step.options.iter().filter(|option| !profiles.iter().any(|profile| profile.confirms(&option.app))) {
-                gaps.insert(format!("{}: {} unconfirmed", step.paid.join(", "), option.app));
+            // A stage can list several paid products. An alternative is confirmed only when a feature of that stage
+            // (not any feature of the product) is supported for one of them (#21).
+            for option in step.options.iter().filter(|option| !funzioni.confirmed_on_step(definition, &option.app)) {
+                gaps.insert(format!("{}/{}: {} unconfirmed on the stage", kit.id, step.id, option.app));
             }
-            for profile in profiles.iter().filter(|profile| !step.options.iter().any(|option| profile.confirms(&option.app))) {
-                gaps.insert(format!("{}: no kit alternative confirmed", profile.name));
+            for profile in
+                profiles.iter().filter(|profile| !step.options.iter().any(|option| funzioni.confirms_phase(definition, &profile.id, &option.app)))
+            {
+                gaps.insert(format!("{}: no kit alternative confirmed on the stage", profile.name));
             }
             for profile in profiles.iter().filter(|profile| ranked.get(profile.id.as_str()).is_none_or(|apps| *apps == 0)) {
                 gaps.insert(format!("{}: missing from the ranking", profile.name));

@@ -841,8 +841,9 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .then_some(())
             .ok_or_else(mismatch);
     }
-    if let Some(recipe) = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
-        && asset.name.ends_with(recipe.suffix())
+    // On Linux an app of the AX42 lot installs only the file with its receipt: any other file is refused.
+    if cfg!(target_os = "linux")
+        && let Some(recipe) = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
     {
         return artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset).then_some(()).ok_or_else(mismatch);
     }

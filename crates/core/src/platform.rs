@@ -798,7 +798,7 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
         Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
         Os::Linux => {
             crate::release::qualified_linux_appimage_recipe(stems).is_some()
-                || crate::linux_lot::recipe(stems).is_some()
+                || (platform.arch == Arch::X64 && crate::linux_lot::recipe(stems).is_some())
                 || (platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()))
         }
         Os::FreeBsd => false,

@@ -829,11 +829,13 @@ pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool)
 /// SHA-256 ([`crate::pending::reviewed_archive_digest`]), whatever GitHub said. GitHub publishes
 /// no digest for these files; a release saved before the receipt existed gets it here too.
 pub fn add_reviewed_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
-    for asset in assets {
+    for asset in assets.iter_mut() {
         if let Some(digest) = crate::pending::reviewed_archive_digest(repo, tag, &asset.name) {
             asset.sha256 = Some(digest.to_string());
         }
     }
+    // The lot's packages take their digest from their receipt here too, so a release read back from the cache has it.
+    crate::linux_lot::add_digests(repo, tag, assets);
 }
 
 fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, String> {
@@ -870,7 +872,6 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         }
     }
     add_reviewed_digests(repo, &tag, &mut assets);
-    crate::linux_lot::add_digests(repo, &tag, &mut assets);
     Ok(Release {
         version: release_tag_version(repo, &tag),
         name: v["name"].as_str().map(|n| truncate(n, 120)).filter(|n| !n.is_empty()).unwrap_or_else(|| tag.clone()),

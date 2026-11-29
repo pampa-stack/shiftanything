@@ -864,7 +864,7 @@ pub mod linux {
     }
 
     /// Where a package put the app's binary: on `PATH`, else `/usr/bin/<id>`.
-    fn binary_on_path(id: &str) -> String {
+    pub(crate) fn binary_on_path(id: &str) -> String {
         // A package that keeps its program outside `PATH` (`/usr/sbin/rescuezilla`) names the full path.
         if Path::new(id).is_absolute() {
             return id.to_string();
@@ -1113,6 +1113,12 @@ mod linux_tests {
         let latest = version::parse("0.9.0").unwrap();
         assert_eq!(installed.version.as_ref().unwrap().to_string(), "0.7.0");
         assert_eq!(status(Some(&installed), Latest::Found { version: Some(&latest), has_asset: true }), AppStatus::UpdateAvailable);
+    }
+
+    #[test]
+    fn a_program_named_with_its_full_path_is_not_looked_up_on_path() {
+        assert_eq!(linux::binary_on_path("/usr/sbin/rescuezilla"), "/usr/sbin/rescuezilla");
+        assert!(linux::binary_on_path("surely-not-a-program-here").ends_with("/usr/bin/surely-not-a-program-here"));
     }
 
     #[test]

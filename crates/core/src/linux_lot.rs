@@ -129,6 +129,25 @@ pub fn receipts<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> 
     })
 }
 
+/// Every receipt of the app `id`, oldest listed first, as the assets they describe.
+pub fn receipts_of(id: &str) -> impl Iterator<Item = ReceiptOf> + '_ {
+    RECEIPTS.iter().filter(move |receipt| receipt.0 == id).map(|&(_, tag, name, size, sha256)| ReceiptOf {
+        tag: tag.into(),
+        name: name.into(),
+        size,
+        sha256: sha256.into(),
+    })
+}
+
+/// One receipt, read by tests of the callers.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReceiptOf {
+    pub tag: String,
+    pub name: String,
+    pub size: u64,
+    pub sha256: String,
+}
+
 /// Gives each asset of `repo`'s release `tag` that has a receipt the receipt's SHA-256, whatever GitHub said.
 pub fn add_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
     for asset in assets {
@@ -233,6 +252,20 @@ mod tests {
             )
             .unwrap();
             assert_eq!(pick(&next, linux, &[recipe.kind]), None);
+        }
+    }
+
+    /// The check for an older release with a package asks for a lot app only on Linux x86_64: on Linux arm64 it keeps the answer
+    /// it had before the lot (no).
+    #[test]
+    fn only_linux_x64_looks_for_an_older_release_of_a_lot_app() {
+        use crate::platform::reviewed_recipe_on;
+        use crate::{Arch, Os, Platform};
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        for recipe in RECIPES {
+            assert!(reviewed_recipe_on(&[recipe.id], linux), "{}", recipe.id);
+            assert!(!reviewed_recipe_on(&[recipe.id], Platform { arch: Arch::Arm64, ..linux }), "{}", recipe.id);
         }
     }
 

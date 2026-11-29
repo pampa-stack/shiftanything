@@ -92,7 +92,10 @@ fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release
     let allowed = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
-        Os::Linux if artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == PackageKind::Deb) => {
+        Os::Linux
+            if platform.arch == artcraft_launcher_core::Arch::X64
+                && artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == PackageKind::Deb) =>
+        {
             &[PackageKind::Deb]
         }
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
@@ -745,6 +748,29 @@ mod tests {
         for id in verified_installs(Some(mac)).iter().chain(verified_installs(Some(linux))).chain(verified_installs(Some(windows))) {
             assert!(catalog.iter().any(|app| &app.id == id), "verification refers to unknown app {id}");
         }
+    }
+
+    /// The Debian packages of the AX42 lot are offered on Linux x64 only, and only the file with a receipt.
+    #[test]
+    fn the_window_offers_a_lot_debian_package_on_linux_x64_only() {
+        use artcraft_launcher_core::linux_lot::RECIPES;
+        use artcraft_launcher_core::release::parse_github_release;
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let recipe = RECIPES.iter().find(|recipe| recipe.kind == PackageKind::Deb).unwrap();
+        let app = CraftApp::by_id(recipe.id).unwrap();
+        let receipt = artcraft_launcher_core::linux_lot::receipts_of(recipe.id).next().unwrap();
+        let release_of = |name: &str| {
+            let url = format!("https://github.com/{}/releases/download/{}/{name}", recipe.repo, receipt.tag);
+            let json = serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": name, "size": receipt.size, "browser_download_url": url}]});
+            parse_github_release(&json.to_string(), recipe.repo).unwrap()
+        };
+        assert_eq!(compatible_asset(app, linux, &release_of(&receipt.name)).map(|asset| asset.name.as_str()), Some(receipt.name.as_str()));
+        // Not on another processor or system, and not a file without a receipt.
+        for platform in [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::Windows, arch: Arch::X64 }] {
+            assert!(compatible_asset(app, platform, &release_of(&receipt.name)).is_none(), "{platform:?}");
+        }
+        assert!(compatible_asset(app, linux, &release_of("other_amd64.deb")).is_none());
     }
 
     #[test]

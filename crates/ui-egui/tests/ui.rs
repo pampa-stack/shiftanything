@@ -996,16 +996,14 @@ fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
             ..Default::default()
         };
         let (h, _, _) = version_menu_for(id, machine, reviewed.clone(), vec![reviewed, made_up]);
-        // The newer made-up release is the newest stable one, so the reviewed release is listed
-        // by its tag, or as the latest release if the list ever skips what can't install.
-        let offered = [reviewed_tag.to_string(), format!("{reviewed_tag} (latest release)")]
-            .iter()
-            .any(|label| h.query_all_by_role_and_label(egui::accesskit::Role::Button, label).next().is_some());
-        assert!(offered, "{id}: the reviewed release is offered");
-        assert!(
-            h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.99.0").next().is_none(),
-            "{id}: a newer release without reviewed MSIs is not"
-        );
+        // The made-up release is the newest stable one; it can't install here, so no row is the
+        // latest and the reviewed release is listed by its tag. Without the restriction the
+        // made-up release would be listed, as the latest.
+        let button = |label: &str| h.query_all_by_role_and_label(egui::accesskit::Role::Button, label).next().is_some();
+        assert!(button(reviewed_tag), "{id}: the reviewed release is offered");
+        for hidden in ["v0.99.0", "v0.99.0 (latest release)"] {
+            assert!(!button(hidden), "{id}: a newer release without reviewed MSIs is not offered ({hidden})");
+        }
     }
 }
 

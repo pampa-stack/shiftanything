@@ -1,0 +1,426 @@
+//! The signed list of verified apps that Sh*ftAnything downloads on its own (#10).
+//!
+//! Pure data and checks: no network and no disk (the desktop shell does those in `crates/native`).
+//! The file says which apps are verified for each system and architecture. It cannot add cards,
+//! links or install recipes: it only chooses among recipes already compiled into the app, and the
+//! install checks (asset, checksum, publisher signature) still apply. See `docs/catalogo-remoto.md`.
+//!
+//! File: one line with the base64 Ed25519 signature, then the exact signed JSON bytes.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use ed25519_dalek::{VerifyingKey, pkcs8::DecodePublicKey};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+
+use crate::hosted_catalog::{MAX_SIGNATURE_BYTES, check_signature};
+
+/// Release `catalogo` of the project: a fixed name, so the app never follows a different path.
+pub const RELEASE_ASSET_PREFIX: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/";
+pub const ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v1.signed";
+pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/shift-catalog-public-key.pem");
+/// Signed JSON only; the signature line comes on top of this.
+pub const MAX_BODY_BYTES: usize = 4 << 20;
+pub const MAX_IDS_PER_PLATFORM: usize = 2000;
+pub const MAX_SYSTEMS: usize = 8;
+pub const MAX_ARCHITECTURES: usize = 8;
+pub const MAX_ID_BYTES: usize = 80;
+/// Older than this, the interface says so: a signature proves who wrote the file, not when.
+pub const STALE_AFTER_DAYS: i64 = 30;
+const FORMAT: u32 = 1;
+
+/// system → architecture → app ids, as in `verified-platforms.json`.
+pub type Verified = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
+
+/// Why a file was not used. Short codes: the interface turns them into a sentence.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Reject {
+    KeyNotConfigured,
+    Network,
+    NotPublished,
+    TooLarge,
+    MissingSignature,
+    BadSignature,
+    Malformed,
+    UnsupportedFormat,
+    Older,
+    SameSequenceDifferentBytes,
+    CountMismatch,
+    InvalidDate,
+    TooManyEntries,
+    InvalidId,
+    /// Another process step already read the list this run.
+    AlreadyInUse,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Source {
+    Remote,
+    Cache,
+    Bundled,
+}
+
+/// What a file must beat: the highest `sequence` already seen (cache or built in), and the exact
+/// bytes of that edition, so the same `sequence` with other bytes is refused.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Baseline {
+    pub sequence: u64,
+    pub body_sha256: Option<String>,
+}
+
+/// A verified list. `body_sha256` is lowercase hex of the signed JSON bytes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Catalog {
+    pub sequence: u64,
+    pub date: String,
+    pub verified: Verified,
+    pub body_sha256: String,
+}
+
+impl Catalog {
+    pub fn baseline(&self) -> Baseline {
+        Baseline { sequence: self.sequence, body_sha256: Some(self.body_sha256.clone()) }
+    }
+
+    /// The list built into the app, from `verified-platforms.json` and `catalog-edition.json`.
+    pub fn bundled(verified_json: &str, edition_json: &str) -> Result<Self, String> {
+        #[derive(Deserialize)]
+        struct Edition {
+            sequence: u64,
+            date: String,
+            file_sha256: String,
+        }
+        let edition: Edition = serde_json::from_str(edition_json).map_err(|e| format!("invalid catalog edition: {e}"))?;
+        let verified: BTreeMap<String, BTreeMap<String, Vec<String>>> =
+            serde_json::from_str(verified_json).map_err(|e| format!("invalid verified platforms: {e}"))?;
+        let verified = sets(verified).map_err(|why| format!("invalid verified platforms: {why:?}"))?;
+        parse_date(&edition.date).map_err(|why| format!("invalid edition date: {why:?}"))?;
+        Ok(Self { sequence: edition.sequence, date: edition.date, verified, body_sha256: edition.file_sha256 })
+    }
+}
+
+/// Which list this run uses, ready for the interface.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct CatalogInfo {
+    pub source: Source,
+    pub sequence: u64,
+    pub date: String,
+    /// Verified apps for this system and architecture that this app version can install.
+    pub platform_count: Option<usize>,
+    /// Listed for this platform but without a recipe in this version of the app.
+    pub needs_update: usize,
+    pub age_days: Option<i64>,
+    pub stale: bool,
+    /// Why a newer list was not used (network, signature, too old …); absent when the best one won.
+    pub reason: Option<Reject>,
+}
+
+/// The list the app uses for this run.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Active {
+    pub verified: Verified,
+    pub info: CatalogInfo,
+}
+
+impl Active {
+    /// Keeps only ids with a compiled recipe (`known`); the rest only counts as «needs a new version».
+    pub fn new(
+        catalog: &Catalog,
+        source: Source,
+        reason: Option<Reject>,
+        platform: Option<(&str, &str)>,
+        today: Option<jiff::civil::Date>,
+        known: impl Fn(&str) -> bool,
+    ) -> Self {
+        let mut needs_update = 0;
+        let mut verified = Verified::new();
+        for (system, architectures) in &catalog.verified {
+            for (architecture, ids) in architectures {
+                let usable: BTreeSet<_> = ids.iter().filter(|id| known(id)).cloned().collect();
+                if platform == Some((system.as_str(), architecture.as_str())) {
+                    needs_update = ids.len() - usable.len();
+                }
+                verified.entry(system.clone()).or_default().insert(architecture.clone(), usable);
+            }
+        }
+        let platform_count = platform.map(|(system, architecture)| verified.get(system).and_then(|a| a.get(architecture)).map_or(0, BTreeSet::len));
+        let age_days =
+            today.zip(parse_date(&catalog.date).ok()).and_then(|(today, date)| today.since(date).ok()).map(|span| i64::from(span.get_days()));
+        let stale = age_days.is_some_and(|days| days > STALE_AFTER_DAYS);
+        let info =
+            CatalogInfo { source, sequence: catalog.sequence, date: catalog.date.clone(), platform_count, needs_update, age_days, stale, reason };
+        Self { verified, info }
+    }
+
+    /// Verified ids for one system and architecture (empty when the list has none).
+    pub fn ids(&self, system: &str, architecture: &str) -> Option<&BTreeSet<String>> {
+        self.verified.get(system).and_then(|a| a.get(architecture))
+    }
+}
+
+/// The public key compiled in, or why there is none.
+pub fn pinned_key() -> Result<VerifyingKey, Reject> {
+    VerifyingKey::from_public_key_pem(PUBLIC_KEY_PEM).map_err(|_| Reject::KeyNotConfigured)
+}
+
+/// Splits the file into the signature line and the signed bytes.
+pub fn split(file: &[u8]) -> Result<(&[u8], &[u8]), Reject> {
+    if file.len() > MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1 {
+        return Err(Reject::TooLarge);
+    }
+    let end = file.iter().position(|b| *b == b'\n').ok_or(Reject::MissingSignature)?;
+    if end > MAX_SIGNATURE_BYTES {
+        return Err(Reject::MissingSignature);
+    }
+    Ok((&file[..end], &file[end + 1..]))
+}
+
+/// Checks a whole downloaded or cached file. Order: size → signature → parse → format → age →
+/// shape. Nothing is parsed before the signature is checked.
+pub fn verify(file: &[u8], key: &VerifyingKey, baseline: &Baseline) -> Result<Catalog, Reject> {
+    let (signature, body) = split(file)?;
+    if body.len() > MAX_BODY_BYTES {
+        return Err(Reject::TooLarge);
+    }
+    check_signature(body, signature, MAX_BODY_BYTES, key).map_err(|_| Reject::BadSignature)?;
+    #[derive(Deserialize)]
+    struct Head {
+        format: u32,
+    }
+    let head: Head = serde_json::from_slice(body).map_err(|_| Reject::Malformed)?;
+    if head.format != FORMAT {
+        return Err(Reject::UnsupportedFormat);
+    }
+    #[derive(Deserialize)]
+    struct Document {
+        sequence: u64,
+        date: String,
+        verified_platforms: BTreeMap<String, BTreeMap<String, Vec<String>>>,
+        counts: BTreeMap<String, BTreeMap<String, usize>>,
+    }
+    let document: Document = serde_json::from_slice(body).map_err(|_| Reject::Malformed)?;
+    let body_sha256 = format!("{:x}", Sha256::digest(body));
+    if document.sequence < baseline.sequence {
+        return Err(Reject::Older);
+    }
+    if document.sequence == baseline.sequence && baseline.body_sha256.as_ref().is_some_and(|known| *known != body_sha256) {
+        return Err(Reject::SameSequenceDifferentBytes);
+    }
+    parse_date(&document.date)?;
+    let listed: BTreeMap<_, BTreeMap<_, _>> =
+        document.verified_platforms.iter().map(|(s, a)| (s.clone(), a.iter().map(|(arch, ids)| (arch.clone(), ids.len())).collect())).collect();
+    let verified = sets(document.verified_platforms)?;
+    if listed != document.counts {
+        return Err(Reject::CountMismatch);
+    }
+    Ok(Catalog { sequence: document.sequence, date: document.date, verified, body_sha256 })
+}
+
+fn parse_date(date: &str) -> Result<jiff::civil::Date, Reject> {
+    if date.len() != 10 {
+        return Err(Reject::InvalidDate);
+    }
+    date.parse().map_err(|_| Reject::InvalidDate)
+}
+
+fn name_ok(name: &str) -> bool {
+    !name.is_empty() && name.len() <= 16 && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+}
+
+pub fn id_ok(id: &str) -> bool {
+    !id.is_empty() && id.len() <= MAX_ID_BYTES && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'_' | b'.'))
+}
+
+/// Applies the caps and turns the lists into sets; a repeated id is an error.
+fn sets(lists: BTreeMap<String, BTreeMap<String, Vec<String>>>) -> Result<Verified, Reject> {
+    if lists.len() > MAX_SYSTEMS {
+        return Err(Reject::TooManyEntries);
+    }
+    let mut verified = Verified::new();
+    for (system, architectures) in lists {
+        if architectures.len() > MAX_ARCHITECTURES {
+            return Err(Reject::TooManyEntries);
+        }
+        if !name_ok(&system) {
+            return Err(Reject::InvalidId);
+        }
+        for (architecture, ids) in architectures {
+            if ids.len() > MAX_IDS_PER_PLATFORM {
+                return Err(Reject::TooManyEntries);
+            }
+            if !name_ok(&architecture) || !ids.iter().all(|id| id_ok(id)) {
+                return Err(Reject::InvalidId);
+            }
+            let count = ids.len();
+            let set: BTreeSet<_> = ids.into_iter().collect();
+            if set.len() != count {
+                return Err(Reject::Malformed);
+            }
+            verified.entry(system.clone()).or_default().insert(architecture, set);
+        }
+    }
+    Ok(verified)
+}
+
+#[cfg(test)]
+mod tests {
+    use base64::{Engine, engine::general_purpose::STANDARD};
+    use ed25519_dalek::{Signer, SigningKey};
+
+    use super::*;
+
+    // A test-only key made inside the test run: it signs nothing outside the tests.
+    fn key() -> SigningKey {
+        SigningKey::from_bytes(&[9; 32])
+    }
+
+    fn body(sequence: u64, extra: &str) -> String {
+        format!(
+            r#"{{"format":1,"sequence":{sequence},"date":"2026-12-04","verified_platforms":{{"linux":{{"x64":["alpha","beta"]}},"macos":{{"arm64":["alpha"]}}}},"counts":{{"linux":{{"x64":2}},"macos":{{"arm64":1}}}}{extra}}}"#
+        )
+    }
+
+    fn signed(body: &str) -> Vec<u8> {
+        signed_with(&key(), body.as_bytes())
+    }
+
+    fn signed_with(key: &SigningKey, body: &[u8]) -> Vec<u8> {
+        let mut file = STANDARD.encode(key.sign(body).to_bytes()).into_bytes();
+        file.push(b'\n');
+        file.extend_from_slice(body);
+        file
+    }
+
+    fn none() -> Baseline {
+        Baseline { sequence: 0, body_sha256: None }
+    }
+
+    fn verify_ok(file: &[u8]) -> Catalog {
+        verify(file, &key().verifying_key(), &none()).unwrap()
+    }
+
+    fn rejected(file: &[u8], baseline: &Baseline) -> Reject {
+        verify(file, &key().verifying_key(), baseline).unwrap_err()
+    }
+
+    #[test]
+    fn a_valid_file_is_read_and_unknown_fields_are_ignored() {
+        let catalog = verify_ok(&signed(&body(5, r#","future_field":{"x":1}"#)));
+        assert_eq!((catalog.sequence, catalog.date.as_str()), (5, "2026-12-04"));
+        assert_eq!(catalog.verified["linux"]["x64"].len(), 2);
+    }
+
+    #[test]
+    fn wrong_key_changed_byte_empty_or_missing_signature_are_rejected() {
+        let file = signed(&body(5, ""));
+        let other = SigningKey::from_bytes(&[3; 32]);
+        assert_eq!(verify(&file, &other.verifying_key(), &none()), Err(Reject::BadSignature));
+        let mut changed = file.clone();
+        *changed.last_mut().unwrap() = b' ';
+        assert_eq!(rejected(&changed, &none()), Reject::BadSignature);
+        let (_, text) = split(&file).unwrap();
+        assert_eq!(rejected(text, &none()), Reject::MissingSignature);
+        let mut empty = b"\n".to_vec();
+        empty.extend_from_slice(text);
+        assert_eq!(rejected(&empty, &none()), Reject::BadSignature);
+        let mut not_base64 = b"not-base64!\n".to_vec();
+        not_base64.extend_from_slice(text);
+        assert_eq!(rejected(&not_base64, &none()), Reject::BadSignature);
+    }
+
+    #[test]
+    fn a_truncated_file_is_rejected() {
+        let file = signed(&body(5, ""));
+        for cut in [1, 10, file.len() / 2] {
+            assert!(verify(&file[..file.len() - cut], &key().verifying_key(), &none()).is_err(), "cut {cut}");
+        }
+    }
+
+    #[test]
+    fn a_file_over_the_cap_is_rejected_before_anything_else() {
+        let big = vec![b'a'; MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 2];
+        assert_eq!(rejected(&big, &none()), Reject::TooLarge);
+        let mut text = body(5, "").into_bytes();
+        text.resize(MAX_BODY_BYTES + 1, b' ');
+        assert_eq!(rejected(&signed_with(&key(), &text), &none()), Reject::TooLarge);
+    }
+
+    #[test]
+    fn an_older_sequence_is_rejected_and_the_same_one_only_with_the_same_bytes() {
+        let current = verify_ok(&signed(&body(7, "")));
+        assert_eq!(rejected(&signed(&body(6, "")), &current.baseline()), Reject::Older);
+        assert_eq!(verify(&signed(&body(7, "")), &key().verifying_key(), &current.baseline()), Ok(current.clone()));
+        assert_eq!(rejected(&signed(&body(7, r#","note":"other""#)), &current.baseline()), Reject::SameSequenceDifferentBytes);
+        assert!(verify(&signed(&body(8, "")), &key().verifying_key(), &current.baseline()).is_ok());
+    }
+
+    #[test]
+    fn counts_format_and_date_are_checked() {
+        let wrong = body(5, "").replace(r#""x64":2"#, r#""x64":3"#);
+        assert_eq!(rejected(&signed(&wrong), &none()), Reject::CountMismatch);
+        let future = body(5, "").replace(r#""format":1"#, r#""format":2"#);
+        assert_eq!(rejected(&signed(&future), &none()), Reject::UnsupportedFormat);
+        for date in ["2026-13-01", "26-12-04", "2026-12-4", "not a date"] {
+            let text = body(5, "").replace("2026-12-04", date);
+            assert_eq!(rejected(&signed(&text), &none()), Reject::InvalidDate, "{date}");
+        }
+        assert_eq!(rejected(&signed("not json"), &none()), Reject::Malformed);
+    }
+
+    #[test]
+    fn caps_on_ids_systems_and_names_are_enforced() {
+        let ids: Vec<_> = (0..=MAX_IDS_PER_PLATFORM).map(|n| format!("\"a{n}\"")).collect();
+        let many = format!(
+            r#"{{"format":1,"sequence":5,"date":"2026-12-04","verified_platforms":{{"linux":{{"x64":[{}]}}}},"counts":{{"linux":{{"x64":{}}}}}}}"#,
+            ids.join(","),
+            ids.len()
+        );
+        assert_eq!(rejected(&signed(&many), &none()), Reject::TooManyEntries);
+        let long = body(5, "").replace("beta", &"b".repeat(MAX_ID_BYTES + 1));
+        assert_eq!(rejected(&signed(&long), &none()), Reject::InvalidId);
+        for bad in ["Beta", "be ta", "../x", ""] {
+            assert_eq!(rejected(&signed(&body(5, "").replace("beta", bad)), &none()), Reject::InvalidId, "{bad:?}");
+        }
+        let twice = body(5, "").replace("beta", "alpha");
+        assert_eq!(rejected(&signed(&twice), &none()), Reject::Malformed);
+        let systems: Vec<_> = (0..=MAX_SYSTEMS).map(|n| format!("\"s{n}\":{{}}")).collect();
+        let text = format!(r#"{{"format":1,"sequence":5,"date":"2026-12-04","verified_platforms":{{{0}}},"counts":{{{0}}}}}"#, systems.join(","));
+        assert_eq!(rejected(&signed(&text), &none()), Reject::TooManyEntries);
+    }
+
+    #[test]
+    fn only_ids_with_a_recipe_are_usable_and_the_rest_is_counted() {
+        let catalog = verify_ok(&signed(&body(5, "")));
+        let today = jiff::civil::date(2026, 12, 20);
+        let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), Some(today), |id| id == "alpha");
+        assert_eq!(active.ids("linux", "x64").unwrap().iter().collect::<Vec<_>>(), ["alpha"]);
+        assert_eq!(active.info.platform_count, Some(1));
+        assert_eq!(active.info.needs_update, 1);
+        assert_eq!((active.info.age_days, active.info.stale), (Some(16), false));
+        let old = Active::new(&catalog, Source::Cache, Some(Reject::Network), None, Some(jiff::civil::date(2027, 2, 1)), |_| true);
+        assert!(old.info.stale);
+        assert_eq!((old.info.platform_count, old.info.reason), (None, Some(Reject::Network)));
+    }
+
+    #[test]
+    fn the_bundled_list_is_read_from_the_two_embedded_files() {
+        let edition = r#"{"sequence":3,"date":"2026-11-29","content_sha256":"x","file_sha256":"abc"}"#;
+        let catalog = Catalog::bundled(r#"{"linux":{"x64":["alpha"]}}"#, edition).unwrap();
+        assert_eq!((catalog.sequence, catalog.body_sha256.as_str()), (3, "abc"));
+        assert!(Catalog::bundled(r#"{"linux":{"x64":["Bad id"]}}"#, edition).is_err());
+        assert!(Catalog::bundled("{}", r#"{"sequence":3,"date":"yesterday","file_sha256":"abc"}"#).is_err());
+    }
+
+    #[test]
+    fn the_compiled_key_is_a_real_key_or_clearly_missing() {
+        match pinned_key() {
+            Ok(_) => assert!(PUBLIC_KEY_PEM.contains("BEGIN PUBLIC KEY")),
+            Err(why) => {
+                assert_eq!(why, Reject::KeyNotConfigured);
+                assert!(!PUBLIC_KEY_PEM.contains("-----BEGIN PUBLIC KEY-----\nM"), "a key is present but unreadable");
+            }
+        }
+    }
+}

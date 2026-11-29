@@ -1,0 +1,133 @@
+[2026-11-29][18:10:12][core][INFO] atomic-chat-app-core 0.24.7 starting (pid 122, linux/x64)
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] SGLang runtime descriptor from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/runtimes/sglang.json could not be read (getaddrinfo EAI_AGAIN raw.githubusercontent.com); none is cached.
+[2026-11-29][18:10:18][core][WARN] vLLM runtime descriptor from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/runtimes/vllm.json could not be read (getaddrinfo EAI_AGAIN raw.githubusercontent.com); none is cached.
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] TensorRT-LLM runtime descriptor from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/runtimes/tensorrt-llm.json could not be read (getaddrinfo EAI_AGAIN raw.githubusercontent.com); none is cached.
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] Environment manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/runtimes/environments/linux.json could not be read (getaddrinfo EAI_AGAIN raw.githubusercontent.com); none is cached.
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [media-catalog] live catalog unavailable: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:18][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:18][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:18][core][INFO] public API on http://127.0.0.1:1337/v1
+[2026-11-29][18:10:20][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:20][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:20][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:20][core][WARN] [upstream-releases] release list unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:20][core][WARN] FastFlowLM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/fastflowlm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] LiteRT-LM manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/litert-lm-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] Foundry Local manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/foundry-local-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] Strata manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/strata-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:20][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] audio.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:20][core][WARN] [prism-catalog] live manifest unavailable: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] release index failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] /releases/latest redirect failed: getaddrinfo EAI_AGAIN github.com
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] legacy conf manifest failed: All manifest fetch attempts failed: core fetch: getaddrinfo EAI_AGAIN raw.githubusercontent.com
+[2026-11-29][18:10:20][core][WARN] [fetchStableIndex] no release index available, falling back to local backends only
+[2026-11-29][18:10:22][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached
+[2026-11-29][18:10:25][core][INFO] core 0.24.7 owns /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/data/Atomic Chat/data (control http://127.0.0.1:38083)
+[2026-11-29][18:10:27][core][WARN] sd.cpp manifest from https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/sdcpp-manifest.json: getaddrinfo EAI_AGAIN raw.githubusercontent.com; none is cached

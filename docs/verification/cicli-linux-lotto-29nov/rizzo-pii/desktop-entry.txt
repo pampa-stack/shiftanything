@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rizzo PII
+Comment=Redact personal information in local documents
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/Applications/Rizzo-PII-2.1.0-Linux-x86_64.AppImage" %F
+Terminal=false
+Categories=Office;Utility;
+StartupWMClass=com.rizzoai.pii-anonymizer
+X-ArtCraft-Launcher=true

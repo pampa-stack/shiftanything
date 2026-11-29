@@ -4081,6 +4081,48 @@ pub const FREEPLANE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("CSHVD99Y7K"),
 };
 
+pub const BOLT_DIY: crate::CraftApp = crate::CraftApp {
+    id: "bolt-diy",
+    name: "bolt.diy",
+    tagline: "Build web apps with prompts and a live preview",
+    repo: "stackblitz-labs/bolt.diy",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [226, 132, 52],
+    ink_light: [150, 74, 14],
+    ink_dark: [255, 196, 142],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "StackBlitz Labs and community",
+    msi_publisher: None,
+    bundle: Some("bolt-diy"),
+    site: Some("https://stackblitz-labs.github.io/bolt.diy/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const OPENHANDS_CANVAS: crate::CraftApp = crate::CraftApp {
+    id: "openhands-canvas",
+    name: "OpenHands Agent Canvas",
+    tagline: "Follow coding-agent sessions and review their diffs",
+    repo: "OpenHands/OpenHands",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [222, 86, 96],
+    ink_light: [150, 36, 48],
+    ink_dark: [255, 166, 172],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "OpenHands",
+    msi_publisher: None,
+    bundle: Some("openhands-canvas"),
+    site: Some("https://www.openhands.dev/product/canvas"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     AIONUI,
     RUFFLE,
@@ -4199,6 +4241,8 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     ULTIMAKER_CURA,
     DUST3D,
     RAWTHERAPEE,
+    BOLT_DIY,
+    OPENHANDS_CANVAS,
     OPEN_PENCIL,
     OPEN_WHISPR,
     FREECAD,
@@ -4593,12 +4637,24 @@ mod recipe_tests {
             super::RECORDLY,
             super::SNIFFNET,
             super::TERMIX,
+            super::LOCALAI,
+            super::KARING,
+            super::WHISPERING,
+            super::LOCALLY_UNCENSORED,
+            super::AIDER_DESK,
+            super::ATOMIC_CHAT,
+            super::OPENMAUSBOT,
+            super::OPENCLAW,
+            super::OPENHANDS_CANVAS,
+            super::BOLT_DIY,
+            super::RIZZO_PII,
+            // LOT-VERIFIED-END
         ] {
             assert!(super::verified_linux_appimage(&app, linux));
             assert!(!super::verified_linux_appimage(&app, arm));
             assert!(!super::verified_linux_appimage(&CraftApp { repo: "unrelated/repository", ..app }, linux));
         }
-        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 59);
+        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 70);
     }
 
     #[test]
@@ -4786,10 +4842,13 @@ mod recipe_tests {
                 assert_eq!(official.assets[0].sha256.as_ref().map(String::len), Some(64));
                 assert!(select(&official, Platform { os: Os::MacOs, arch: Arch::X64 }).is_none());
                 let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-                assert_eq!(
-                    select(&official, linux).map(|(_, kind)| kind),
-                    super::verified_linux_appimage(&app, linux).then_some(PackageKind::AppImage),
-                );
+                // The 29 November lot offers an AppImage only for the releases that have a receipt for one.
+                let expected_linux = if release::linux_lot_appimage(&[app.id]) {
+                    official.assets.iter().any(|asset| asset.name.ends_with(".AppImage")).then_some(PackageKind::AppImage)
+                } else {
+                    super::verified_linux_appimage(&app, linux).then_some(PackageKind::AppImage)
+                };
+                assert_eq!(select(&official, linux).map(|(_, kind)| kind), expected_linux);
                 assert!(select(&official, Platform { os: Os::Windows, arch: Arch::Arm64 }).is_none());
                 let mut missing_hash = official.clone();
                 missing_hash.assets.retain(|asset| asset.name == filename);

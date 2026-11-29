@@ -893,6 +893,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         return platform == mac_arm64 || platform == linux_x64;
     }
     if crate::release::qualified_mac_dmg_recipe(stems).is_some() {
+        // A lot AppImage app that also has a reviewed Mac DMG keeps its old rule off macOS.
+        if crate::release::linux_lot_appimage(stems) && platform.os != Os::MacOs {
+            return true;
+        }
         return platform == mac_arm64;
     }
     if ["nextcloud-desktop", "notepadnext", "rapidraw", "rustdesk"].iter().any(|id| stems.contains(id)) {
@@ -969,6 +973,16 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lot_appimage_app_with_a_mac_dmg_is_verified_on_apple_silicon_and_keeps_its_rule_elsewhere() {
+        let lu = [crate::curated::LOCALLY_UNCENSORED.id];
+        assert!(recipe_platform_verified(&lu, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&lu, Platform { os: Os::MacOs, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+        assert!(recipe_platform_verified(&lu, Platform { os: Os::FreeBsd, arch: Arch::X64 }));
+    }
 
     #[test]
     fn openscreen_and_neovide_route_only_reviewed_appimages_on_linux_x64() {

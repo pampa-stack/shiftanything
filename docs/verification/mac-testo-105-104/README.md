@@ -9,7 +9,7 @@ Prove del 29 novembre 2026 sul MacBook Air (macOS 26.6.2, Apple Silicon), solo a
 
 ## Ciclo dal vivo sull'Air
 
-Strumento: [shift105-cycle.rs](shift105-cycle.rs) e [run.sh](run.sh), copiati da quelli di #89 ([nuovo-ciclo-89/macos](../nuovo-ciclo-89/macos)) con tre differenze: la cartella di prova è una sola (`~/shift-105-104/proof`), l'aggiornamento si fa sempre con un controllo normale (`CheckForUpdates`, nessuna versione scelta) e scrive la riga `OFFERED`, e al posto della cattura lo script scrive i processi avviati dal bundle e la versione del bundle aperto. Profilo usa e getta, stessa lista delle due versioni ufficiali messa nella cache del profilo come in #89; la release più recente arriva dal vivo (GitHub o feed).
+Codice: commit `2ddc9b00` per OpenClaw (rifatto dopo la revisione, alle 16:51), `df57b5a0` per GridCraft (le ricevute non sono cambiate dopo). Strumento: [shift105-cycle.rs](shift105-cycle.rs) e [run.sh](run.sh), copiati da quelli di #89 ([nuovo-ciclo-89/macos](../nuovo-ciclo-89/macos)) con tre differenze: la cartella di prova è una sola (`~/shift-105-104/proof`), l'aggiornamento si fa sempre con un controllo normale (`CheckForUpdates`, nessuna versione scelta) e scrive la riga `OFFERED`, e al posto della cattura lo script scrive i processi avviati dal bundle e la versione del bundle aperto. Profilo usa e getta, stessa lista delle due versioni ufficiali messa nella cache del profilo come in #89; la release più recente arriva dal vivo (GitHub o feed).
 
 | App | Passi | Esito |
 |---|---|---|
@@ -24,7 +24,7 @@ Prima della correzione, lo stesso aggiornamento di OpenClaw si poteva fare solo 
 - `a_stand_in_is_the_newest_older_stable_release_with_a_package` (core): mai una release più nuova né una beta senza le pre-release.
 - `a_stand_in_is_sought_only_where_it_can_help_and_not_again_after_nothing_was_found` (motore): nessuna richiesta per un'app senza copia né ricetta rivista (PhotoCraft su Mac), una sola per OpenClaw quando la lista non ha niente, di nuovo solo con il controllo premuto.
 - La frase della scheda Tauri, letta da `frontend/native.js` con Node in 5 casi (aggiornamento, già alla più recente, gestione spenta, non installata, release normale): [stand-in-note.log](stand-in-note.log), script [stand-in-note.mjs](stand-in-note.mjs).
-- Controlli sull'Air: [checks-air.log](checks-air.log). `cargo fmt --check` e clippy `-D warnings` di core, native, ui-egui e app Tauri: verdi. `cargo test --no-fail-fast`: core, native e app Tauri verdi; ui-egui ha 1 test rosso, `german_switches_persists_and_keeps_install_actions` («ka Grid VectorCraft: the menu left the window»), rosso allo stesso modo sul ramo base `f/pro-371-next-verification` (ebacb4ac) sull'Air.
+- Controlli sull'Air sul commit `2ddc9b00`: [checks-air.log](checks-air.log). `cargo fmt --check` e clippy `-D warnings` di core, native, ui-egui e app Tauri: verdi. `cargo test --no-fail-fast`: core, native e app Tauri verdi; ui-egui ha 1 test rosso, `german_switches_persists_and_keeps_install_actions` («ka Grid VectorCraft: the menu left the window»), rosso allo stesso modo sul ramo base `f/pro-371-next-verification` (ebacb4ac) sull'Air.
 
 ## Revisione
 

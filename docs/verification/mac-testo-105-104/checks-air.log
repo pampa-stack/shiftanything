@@ -10,71 +10,73 @@ EXIT=0
 EXIT=0
 ## test artcraft-launcher-core
      Running unittests src/lib.rs (~/shift-105-104/target/debug/deps/artcraft_launcher_core-78eb2281c6e20756)
-test result: ok. 238 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 267 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.37s
+     Running tests/it/main.rs (~/shift-105-104/target/debug/deps/it-fd9ab3085057661f)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 EXIT=0
 ## test artcraft-launcher-native
      Running unittests src/lib.rs (~/shift-105-104/target/debug/deps/artcraft_launcher_native-269203a532b77e94)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.00s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.00s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.01s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.17s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.24s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.06s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.05s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.13s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.12s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.02s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.26s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.40s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.08s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.10s
-test result: ok. 627 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 48.12s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.27s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.07s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.07s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.13s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.25s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.27s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.43s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.09s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.12s
+test result: ok. 632 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 52.75s
      Running tests/windows_msi_context.rs (~/shift-105-104/target/debug/deps/windows_msi_context-f6c0ffe07e893648)
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 EXIT=0
 ## test artcraft-launcher-ui-egui
      Running unittests src/lib.rs (~/shift-105-104/target/debug/deps/artcraft_launcher_ui_egui-7b7924888c2e68f9)
-test result: ok. 163 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.03s
+test result: ok. 163 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.67s
      Running tests/chinese.rs (~/shift-105-104/target/debug/deps/chinese-e3a2d8f39b346595)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
      Running tests/fonts.rs (~/shift-105-104/target/debug/deps/fonts-7f8010803707d026)
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
      Running tests/french.rs (~/shift-105-104/target/debug/deps/french-95756348d867175e)
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
      Running tests/georgian.rs (~/shift-105-104/target/debug/deps/georgian-5f49835c53db455a)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
      Running tests/german.rs (~/shift-105-104/target/debug/deps/german-0c0d686d01ea2657)
 test german_switches_persists_and_keeps_install_actions ... FAILED
-thread 'german_switches_persists_and_keeps_install_actions' (79337003) panicked at crates/ui-egui/tests/german.rs:306:13:
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.58s
+thread 'german_switches_persists_and_keeps_install_actions' (79548622) panicked at crates/ui-egui/tests/german.rs:306:13:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.60s
      Running tests/hungarian.rs (~/shift-105-104/target/debug/deps/hungarian-0694b3517171278e)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
      Running tests/italian.rs (~/shift-105-104/target/debug/deps/italian-0b7999c889be2cdc)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
      Running tests/japanese.rs (~/shift-105-104/target/debug/deps/japanese-b5d908744826c7fe)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
      Running tests/polish.rs (~/shift-105-104/target/debug/deps/polish-867d27be8b906ffe)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
      Running tests/portuguese.rs (~/shift-105-104/target/debug/deps/portuguese-b6080cbdd6182dd9)
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
      Running tests/russian.rs (~/shift-105-104/target/debug/deps/russian-25df0b5a119eac93)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
      Running tests/spanish.rs (~/shift-105-104/target/debug/deps/spanish-47b7ea0416401b05)
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
      Running tests/traditional_chinese.rs (~/shift-105-104/target/debug/deps/traditional_chinese-bce1237bd01c09f9)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
      Running tests/ui.rs (~/shift-105-104/target/debug/deps/ui-b63e07b869b07511)
-test result: ok. 150 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.30s
+test result: ok. 150 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.69s
      Running tests/ukrainian.rs (~/shift-105-104/target/debug/deps/ukrainian-8afd7550a1037ff8)
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 EXIT=101
 ## test shiftanything-tauri-proof
      Running unittests src/main.rs (~/shift-105-104/target/debug/deps/shiftanything_tauri_proof-3a37008544c53730)
-test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s
      Running tests/it/main.rs (~/shift-105-104/target/debug/deps/it-35df4f41ce2e73fc)
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 EXIT=0

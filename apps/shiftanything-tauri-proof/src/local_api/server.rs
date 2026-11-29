@@ -219,9 +219,8 @@ fn route(context: &Context, granted: &Granted, method: &Method, uri: &hyper::Uri
 
 fn catalog() -> &'static [Value] {
     static CATALOG: OnceLock<Vec<Value>> = OnceLock::new();
-    CATALOG.get_or_init(|| {
-        serde_json::from_str(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/core/curated.json"))).unwrap_or_default()
-    })
+    // The cards in use: the built-in ones with the signed file's changes and new cards (#81), as the window shows them.
+    CATALOG.get_or_init(artcraft_launcher_core::curated::snapshot_values)
 }
 
 fn search(query: Option<&str>) -> Vec<Value> {

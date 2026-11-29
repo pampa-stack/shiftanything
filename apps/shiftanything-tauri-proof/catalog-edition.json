@@ -2,5 +2,10 @@
   "sequence": 2,
   "date": "2026-11-29",
   "content_sha256": "cef098ad9bbc6f47f06810d067afa9269e6b2afa1326a452636ac614882e730d",
-  "file_sha256": "6087adbd3bd919f7b2ad2c6466c18587d931a986f7005054e56eda2e8b5194e1"
+  "file_sha256": "6087adbd3bd919f7b2ad2c6466c18587d931a986f7005054e56eda2e8b5194e1",
+  "v2": {
+    "sequence": 2026112901,
+    "date": "2026-11-29",
+    "content_sha256": "ee57f8a3cb61e2a3cc12febc03f181b15230c2d6b4ab5d6f29ed3d3d4b8631d6"
+  }
 }

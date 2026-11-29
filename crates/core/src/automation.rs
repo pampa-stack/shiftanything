@@ -27,7 +27,7 @@ impl Request {
         }
         let mut ids = std::collections::HashSet::new();
         for id in &self.apps {
-            let entry = crate::curated::apps().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
+            let entry = crate::curated::bundled().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
             let has_recipe = crate::CraftApp::by_id(id)
                 .is_some_and(|native| entry.repo.trim_end_matches('/') == format!("https://github.com/{}", native.repo))
                 || crate::flathub::approved_catalog_identity(entry);

@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.18.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\deckcraft-v0.18.1.json
+OFFICIAL https://github.com/storytold/deckcraft/releases/download/v0.18.1/deckcraft-0.18.1-windows-x64.msi bytes=82989056 sha256=a8553fc7400c8087d55ace4e17ad00148646ba970c7a4749e718ca2f77384e13
+AFTER version=0.18.1 source=Msi location=C:\Program Files\ArtCraft\DeckCraft\deckcraft.exe package={1A0F2C94-15B7-40A0-BFAE-61641FFCD65E}
+VERIFIED deckcraft-0.18.1-windows-x64.msi v0.18.1 bytes=82989056 sha256=a8553fc7400c8087d55ace4e17ad00148646ba970c7a4749e718ca2f77384e13
+PASS install 4.2s: DeckCraft installed: 0.18.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\deckcraft.txt
+### launch old
+BEFORE version=0.18.1 source=Msi location=C:\Program Files\ArtCraft\DeckCraft\deckcraft.exe package={1A0F2C94-15B7-40A0-BFAE-61641FFCD65E}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+deckcraft 1288 DeckCraft       0.18.1     
+
+
+
+KILLED 1
+### update v0.19.1
+BEFORE version=0.18.1 source=Msi location=C:\Program Files\ArtCraft\DeckCraft\deckcraft.exe package={1A0F2C94-15B7-40A0-BFAE-61641FFCD65E}
+RELEASE_JSON C:/sq/w50/releases\deckcraft-v0.19.1.json
+OFFICIAL https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-windows-x64.msi bytes=84463616 sha256=fdaa2672dab8f9bfa7ef31b60d0f28997f8e3c22f779b16aa2ad123ca75b6b40
+AFTER version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\DeckCraft\deckcraft.exe package={033807C7-AC25-4481-AAA0-FF64F4E0AA22}
+VERIFIED deckcraft-0.19.1-windows-x64.msi v0.19.1 bytes=84463616 sha256=fdaa2672dab8f9bfa7ef31b60d0f28997f8e3c22f779b16aa2ad123ca75b6b40
+PASS update 5.1s: DeckCraft updated to 0.19.1
+EXIT=0
+### launch new
+BEFORE version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\DeckCraft\deckcraft.exe package={033807C7-AC25-4481-AAA0-FF64F4E0AA22}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+deckcraft 5928 DeckCraft       0.19.1     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\DeckCraft\deckcraft.exe package={033807C7-AC25-4481-AAA0-FF64F4E0AA22}
+AFTER none
+PASS uninstall 1.2s: DeckCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\deckcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

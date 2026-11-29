@@ -1,0 +1,65 @@
+### detect
+BEFORE none
+EXIT=0
+### install v9.3.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\onlyoffice-v9.3.1.json
+OFFICIAL https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v9.3.1/DesktopEditors_x64.msi bytes=577402880 sha256=46f334aa12fa997dd49d88742a272905e290254148a35c7fed9f59a92d4cba7d
+AFTER version=9.3.1 source=Msi location=C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe package={3AA714B2-CD54-0456-29C2-E67A0D51CCB8}
+VERIFIED DesktopEditors_x64.msi v9.3.1 bytes=577402880 sha256=46f334aa12fa997dd49d88742a272905e290254148a35c7fed9f59a92d4cba7d
+PASS install 48.4s: ONLYOFFICE Desktop Editors installed: 9.3.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\onlyoffice.txt
+### launch old
+BEFORE version=9.3.1 source=Msi location=C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe package={3AA714B2-CD54-0456-29C2-E67A0D51CCB8}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name             Id MainWindowTitle FileVersion
+----             -- --------------- -----------
+editors        5392 ONLYOFFICE      9.3.1.8    
+editors_helper 5196                 9.3.1.8    
+editors_helper 5480                 9.3.1.8    
+editors_helper 9552                 9.3.1.8    
+editors_helper 9676                 9.3.1.8    
+x2t            8204                 9.3.1.8    
+
+
+
+KILLED 6
+### update v9.4.0
+BEFORE version=9.3.1 source=Msi location=C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe package={3AA714B2-CD54-0456-29C2-E67A0D51CCB8}
+RELEASE_JSON C:/sq/w50/releases\onlyoffice-v9.4.0.json
+OFFICIAL https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v9.4.0/DesktopEditors_x64.msi bytes=615632896 sha256=1db1d01eaeea7c494aca9bc5b853d1aaa376792e05408faf2533e72a5c67eae9
+AFTER version=9.4.0 source=Msi location=C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe package={2BC23EF7-7EF5-317D-9967-2AE583956171}
+VERIFIED DesktopEditors_x64.msi v9.4.0 bytes=615632896 sha256=1db1d01eaeea7c494aca9bc5b853d1aaa376792e05408faf2533e72a5c67eae9
+PASS update 85.5s: ONLYOFFICE Desktop Editors updated to 9.4.0
+EXIT=0
+### launch new
+BEFORE version=9.4.0 source=Msi location=C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe package={2BC23EF7-7EF5-317D-9967-2AE583956171}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name             Id MainWindowTitle FileVersion
+----             -- --------------- -----------
+editors        8112 ONLYOFFICE      9.4.0.129  
+editors_helper 2768                 9.4.0.129  
+editors_helper 4752                 9.4.0.129  
+editors_helper 5456                 9.4.0.129  
+editors_helper 9676                 9.4.0.129  
+
+
+
+KILLED 5
+### uninstall
+BEFORE version=9.4.0 source=Msi location=C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe package={2BC23EF7-7EF5-317D-9967-2AE583956171}
+AFTER none
+PASS uninstall 38.4s: ONLYOFFICE Desktop Editors was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\onlyoffice.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

@@ -120,7 +120,7 @@ fn russian_ui_translates_labels_dates_and_messages() {
     snapshot(&mut h, "grid-ru-dark");
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
-    h.get_by_label("My apps");
+    h.get_by_label("Мои приложения");
     h.get_by_label("Редактирование изображений");
     h.get_by_label("Обновить до 0.5.0");
     h.get_by_label_contains("Проверка контрольной суммы…");

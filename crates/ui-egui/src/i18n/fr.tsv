@@ -495,39 +495,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	Défini par {name} dans l'environnement.
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	Les polices non installées affichent leur aperçu depuis ce serveur, et les installations l'essaient en premier. Vide : le serveur par défaut.
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	Activer les préversions
+	Enable developer builds?	Activer les préversions ?
+	Install developer build	Installer la préversion
+	New builds as the apps evolve. Stable copies stay separate.	De nouvelles versions au fil de l'évolution des applications. Les copies stables restent séparées.
+	No developer build is available yet.	Aucune préversion n'est encore disponible.
+	Only this developer build will be removed. Stable copies and user data are kept.	Seule cette préversion sera supprimée. Les copies stables et les données de l'utilisateur sont conservées.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Seules les versions vérifiées et isolées sont installables. Désactiver cette option ne supprime jamais les copies installées ni leurs données.
+	Open stable	Ouvrir la version stable
+	Developer Builds	Préversions
+	Developer Build	Préversion
+	Developer builds are off. Installed copies and their data are kept.	Les préversions sont désactivées. Les copies installées et leurs données sont conservées.
+	Developer build installation is unavailable on this platform.	L'installation de préversions n'est pas disponible sur cette plateforme.
+	Show installed copy	Afficher la copie installée
 	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+	These are developer builds. They will have issues and may lose work.	Ce sont des préversions. Elles auront des défauts et peuvent entraîner une perte de travail.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	Elles s'installent séparément, avec leurs propres réglages. Faites des sauvegardes : les fichiers enregistrés avec une version plus récente peuvent ne pas s'ouvrir dans les versions stables.
+	Try nightly builds	Essayer les versions nightly
+	Turn off developer builds	Désactiver les préversions
+	Uninstall developer build	Désinstaller la préversion
+	Uninstall developer build?	Désinstaller la préversion ?
+	Uninstall developer build…	Désinstaller la préversion…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	Les préversions sont désactivées.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Les copies installées et leurs données sont conservées. Pour découvrir de nouvelles versions, activez les préversions dans les réglages.
+	Installed developer build	Préversion installée
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Les versions nightly utilisent une installation et des réglages séparés. Les mises à jour stables restent inchangées.
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	Impossible de rechercher les préversions.
+	No developer builds are available yet.	Aucune préversion n'est encore disponible.
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	Le canal des préversions est mis à jour automatiquement chaque nuit avec le code le plus récent. Il peut contenir des bogues, des problèmes de performances et de stabilité, ainsi que des fonctions inachevées. Pour un travail important, utilisez le canal stable.
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -541,170 +541,170 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	Versions nightly
-	Discover nightly builds (Developer Builds page)	Découvrir les versions nightly (page Developer Builds)
+	Discover nightly builds (Developer Builds page)	Découvrir les versions nightly (page Préversions)
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	Installations, réglages et données séparés. La désactivation conserve les copies installées et leurs données.
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	Les préversions ne sont pas encore disponibles sur cette plateforme.
 	Betas and release candidates can replace your stable installation.	Les bêtas et les versions candidates peuvent remplacer votre installation stable.
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	Le résultat vérifié précédent est périmé. Vérifiez à nouveau avant d'installer.
+	Last verified: {ago}	Dernière vérification : {ago}
+	Last attempt: {ago}	Dernière tentative : {ago}
+	Retry available in {minutes} min	Nouvel essai possible dans {minutes} min
 	Announcements	Annonces
 	No announcements	Aucune annonce
 @plural	Announcements, {n} unread|Announcements, {n} unread	Annonces, {n} non lue|Annonces, {n} non lues
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	Revenir à la version {version} ?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} n'est pas publiée. Si le retour à {chosen} échoue, le lanceur réinstalle donc {fallback}. C'est très probablement la version que vous avez.
+	Go back	Revenir en arrière
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} n'est plus publiée : elle ne pourrait pas être remise en place si le retour en arrière échoue.
+	Going back to an older version of {app} isn't available for this kind of install yet.	Le retour à une version plus ancienne de {app} n'est pas encore possible pour ce type d'installation.
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	Contrôle par agent
+	Alternative to	Alternative à
+	Basic	Basique
+	Catalog	Catalogue
+	Category	Catégorie
+	GitHub stars	Étoiles GitHub
+	Managed installation not available	Installation gérée indisponible
+	My apps	Mes applications
+	Publisher	Éditeur
+	Reset filters	Réinitialiser les filtres
+	Search	Rechercher
+	Quit Sh*ftAnything	Quitter Sh*ftAnything
+	Show Sh*ftAnything	Afficher Sh*ftAnything
+	All apps	Toutes les applications
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} mise à jour disponible|Sh*ftAnything · {n} mises à jour disponibles
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
+	Agent request	Demande de l'agent
+	Approve this action in the launcher	Approuvez cette action dans le lanceur
+	Reject	Refuser
+	Approve	Approuver
+	Connect agent	Connecter un agent
+	Search the catalog and request app actions. Approve each action in this launcher.	Recherchez dans le catalogue et demandez des actions sur les applications. Approuvez chaque action dans ce lanceur.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Nécessite uv. Copiez cette configuration dans votre client MCP, puis laissez le lanceur ouvert.
+	Copy configuration	Copier la configuration
+	Preview unavailable	Aperçu indisponible
+	Media source	Source du média
+	Manage app	Gérer l'application
+	Featured	À la une
+	Setup unavailable	Configuration indisponible
+	Check connection	Vérifier la connexion
 	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent contacted this launcher in the last minute	Un agent a contacté ce lanceur dans la dernière minute
+	No recent agent call. Ask your client to call get_inventory.	Aucun appel récent d'un agent. Demandez à votre client d'appeler get_inventory.
+	Examples	Exemples
+	Copy examples	Copier les exemples
+	Request history	Historique des demandes
+	No requests in this session	Aucune demande dans cette session
 
-	Desktop app	Desktop app
+	Desktop app	Application de bureau
 	Browser app	Application web
 	Open in browser	Ouvrir dans le navigateur
 
-	Last update	Last update
+	Last update	Dernière mise à jour
 
-	Download size	Download size
+	Download size	Taille du téléchargement
 
-	Source code	Source code
+	Source code	Code source
 
-	Self-hosted	Self-hosted
+	Self-hosted	Auto-hébergé
 
 	Contact	Contact
 
-	Popularity	Popularity
+	Popularity	Popularité
 
-	MCP available	MCP available
+	MCP available	MCP disponible
 
-	CLI control	CLI control
+	CLI control	Contrôle par CLI
 
-	API control	API control
+	API control	Contrôle par API
 
-	Control unverified	Control unverified
+	Control unverified	Contrôle non vérifié
 
-	No API, CLI or MCP found	No API, CLI or MCP found
+	No API, CLI or MCP found	Aucune API, CLI ou MCP trouvée
 
-	Community MCP	Community MCP
+	Community MCP	MCP communautaire
 
-	License not stated	License not stated
+	License not stated	Licence non indiquée
 
-	License	License
+	License	Licence
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Start Sh*ftAnything when I log in	Lancer Sh*ftAnything à l'ouverture de session
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	Hide Sh*ftAnything from the Dock while in the background	Masquer Sh*ftAnything du Dock lorsqu'il est en arrière-plan
 
 	Absent	Absent
-	Add a feature	Add a feature
-	All required features confirmed	All required features confirmed
-	Choose catalog apps	Choose catalog apps
-	Choose what matters. Compare documented features.	Choose what matters. Compare documented features.
-	Compare manually	Compare manually
-	Comparison data unavailable	Comparison data unavailable
-	Complete requirements first, then documented coverage and name.	Complete requirements first, then documented coverage and name.
-	Confirmed	Confirmed
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Coverage counts confirmed features only. Partial and unverified remain separate.
-	Documented coverage	Documented coverage
-	Evidence checked	Evidence checked
-	Features to compare	Features to compare
-	Manual comparison: no evidence profile. No percentage is calculated.	Manual comparison: no evidence profile. No percentage is calculated.
-	No verified evidence	No verified evidence
-	Paid software	Paid software
-	Partial	Partial
-	Required	Required
-	Required feature not confirmed	Required feature not confirmed
-	Required features	Required features
-	Select a documented profile or start a manual comparison.	Select a documented profile or start a manual comparison.
-	Select at least one feature. No percentage is calculated.	Select at least one feature. No percentage is calculated.
+	Add a feature	Ajouter une fonction
+	All required features confirmed	Toutes les fonctions requises sont confirmées
+	Choose catalog apps	Choisir des applications du catalogue
+	Choose what matters. Compare documented features.	Choisissez ce qui compte. Comparez les fonctions documentées.
+	Compare manually	Comparer manuellement
+	Comparison data unavailable	Données de comparaison indisponibles
+	Complete requirements first, then documented coverage and name.	D'abord les exigences remplies, puis la couverture documentée et le nom.
+	Confirmed	Confirmé
+	Coverage counts confirmed features only. Partial and unverified remain separate.	La couverture ne compte que les fonctions confirmées. Les fonctions partielles et non vérifiées restent à part.
+	Documented coverage	Couverture documentée
+	Evidence checked	Preuves vérifiées
+	Features to compare	Fonctions à comparer
+	Manual comparison: no evidence profile. No percentage is calculated.	Comparaison manuelle : aucun profil de preuves. Aucun pourcentage n'est calculé.
+	No verified evidence	Aucune preuve vérifiée
+	Paid software	Logiciel payant
+	Partial	Partiel
+	Required	Requis
+	Required feature not confirmed	Fonction requise non confirmée
+	Required features	Fonctions requises
+	Select a documented profile or start a manual comparison.	Sélectionnez un profil documenté ou lancez une comparaison manuelle.
+	Select at least one feature. No percentage is calculated.	Sélectionnez au moins une fonction. Aucun pourcentage n'est calculé.
 	Source	Source
-	Unverified	Unverified
+	Unverified	Non vérifié
 
-	Manual comparison. Reuse documented features or add your own.	Manual comparison. Reuse documented features or add your own.
-	No apps selected	No apps selected
-	Remove feature	Remove feature
-	Reuse a documented feature	Reuse a documented feature
+	Manual comparison. Reuse documented features or add your own.	Comparaison manuelle. Réutilisez des fonctions documentées ou ajoutez les vôtres.
+	No apps selected	Aucune application sélectionnée
+	Remove feature	Retirer la fonction
+	Reuse a documented feature	Réutiliser une fonction documentée
 	No alternatives have documented full support for any selected feature.	Aucune alternative n'offre de prise en charge complète documentée pour l'une des fonctions sélectionnées.
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
+	Open-source alternatives	Alternatives open source
+	Sources / details	Sources / détails
+	Workflow Kits	Kits de workflow
+	Workflow kit data unavailable	Données des kits de workflow indisponibles
+	Choose a role and find an app for each stage.	Choisissez un rôle et trouvez une application pour chaque étape.
+	Ranking	Classement
+	Review installation	Vérifier l'installation
+	Selected apps	Applications sélectionnées
+	Stage	Étape
+	Open source alternatives	Alternatives open source
+	Sources checked	Sources vérifiées
+	App unavailable in catalog	Application indisponible dans le catalogue
+	Documented features	Fonctions documentées
 	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Confirmed open source alternatives	Confirmed open source alternatives
-	Confirmed alternatives	Confirmed alternatives
-	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
+	Select	Sélectionner
+	In progress	En cours
+	Unmanaged installation	Installation non gérée
+	Install only these new apps using the native installer. Existing apps will not be updated.	Installez uniquement ces nouvelles applications avec l'installeur natif. Les applications existantes ne seront pas mises à jour.
+	App state changed. Review your selection again.	L'état d'une application a changé. Vérifiez à nouveau votre sélection.
+	Install selected apps	Installer les applications sélectionnées
+	Compare in SH*FTER	Comparer dans SH*FTER
+	Confirmed open source alternatives	Alternatives open source confirmées
+	Confirmed alternatives	Alternatives confirmées
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	Une ligne pour chaque logiciel payant dans SH*FTER. Elle compte les applications du catalogue qui ont au moins une fonction confirmée par une source : elle ne mesure ni la popularité ni la qualité.
+	Backup and recovery	Sauvegarde et restauration
+	Accounting and invoicing	Comptabilité et facturation
+	CRM and ERP	CRM et ERP
 	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Projects and tasks	Projets et tâches
+	Notes and wikis	Notes et wikis
+	Architecture, CAD and BIM	Architecture, CAO et BIM
+	Mapping and GIS	Cartographie et SIG
+	Accessibility and reading	Accessibilité et lecture
+	Education and science	Éducation et sciences
+	Not supported on this device	Non pris en charge sur cet appareil
+	Recipe to integrate	Recette à intégrer
 
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	Favoris
+	Add to favorites	Ajouter aux favoris
+	Remove from favorites	Retirer des favoris

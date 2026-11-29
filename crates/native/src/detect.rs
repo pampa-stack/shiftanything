@@ -141,6 +141,16 @@ const PUBLISHER: &str = "Learning Machines LLC";
 /// installers have registered.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn is_installer_entry(app: &CraftApp, display_name: &str, publisher: &str) -> bool {
+    if let Some(recipe) = artcraft_launcher_core::release::windows_msi_recipe(app.id)
+        && (!recipe.publishers.is_empty() || !recipe.display_names.is_empty() || recipe.display_prefix.is_some())
+    {
+        let publisher_matches =
+            if recipe.publishers.is_empty() { publisher == app.msi_publisher.unwrap_or(PUBLISHER) } else { recipe.publishers.contains(&publisher) };
+        let name_matches = recipe.display_names.contains(&display_name)
+            || recipe.display_prefix.is_some_and(|prefix| display_name.starts_with(prefix))
+            || app.names().any(|n| n == display_name);
+        return publisher_matches && name_matches;
+    }
     publisher == app.msi_publisher.unwrap_or(PUBLISHER)
         && if app.uses_tdf_releases() {
             display_name.strip_prefix("LibreOffice ").and_then(libreoffice_msi_version).is_some()
@@ -155,12 +165,16 @@ fn is_installer_entry(app: &CraftApp, display_name: &str, publisher: &str) -> bo
 /// and in each folder `<stem>.exe` for each stem, current first. Doesn't touch the disk.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn exe_candidates(app: &CraftApp, location: Option<&Path>, program_files: &[PathBuf]) -> Vec<PathBuf> {
-    let in_program_files = program_files.iter().flat_map(|root| app.names().map(move |n| root.join(n)));
+    let recipe = artcraft_launcher_core::release::windows_msi_recipe(app.id);
+    let folders = recipe.map_or(&[][..], |recipe| recipe.folders);
+    let in_program_files = program_files.iter().flat_map(|root| folders.iter().copied().chain(app.names()).map(move |n| root.join(n)));
     let dirs = location.map(Path::to_path_buf).into_iter().chain(in_program_files);
     if app.uses_tdf_releases() {
         return dirs.map(|dir| dir.join("program").join("soffice.exe")).collect();
     }
-    dirs.flat_map(|d| app.stems().map(move |s| d.join(format!("{s}.exe")))).collect()
+    let exes = recipe.map_or(&[][..], |recipe| recipe.exes);
+    dirs.flat_map(|d| exes.iter().map(|exe| d.join(exe)).collect::<Vec<_>>().into_iter().chain(app.stems().map(move |s| d.join(format!("{s}.exe")))))
+        .collect()
 }
 
 /// The folder under `ArtCraft` that the MSI installs to when it is not the display name: the launcher
@@ -487,6 +501,16 @@ fn newest_first(a: Option<&version::Version>, b: Option<&version::Version>) -> s
 fn msi_display_version(app: &CraftApp, text: &str) -> Option<version::Version> {
     if app.uses_tdf_releases() {
         return libreoffice_msi_version(text);
+    }
+    // Some official MSIs register the release X.Y.Z with a fourth number (`5.14.3.0`, `1.19.7.6591`).
+    if artcraft_launcher_core::release::windows_msi_recipe(app.id).is_some_and(|recipe| recipe.four_part_version)
+        && let Some((core, build)) = text.trim().rsplit_once('.')
+        && !build.is_empty()
+        && build.bytes().all(|b| b.is_ascii_digit())
+        && core.split('.').count() == 3
+        && let Ok(parsed) = version::Version::parse(core)
+    {
+        return Some(parsed);
     }
     // The official draw.io MSI registers X.Y.Z.0 for the upstream release X.Y.Z.
     if app.id == "drawio"
@@ -1278,6 +1302,30 @@ mod tests {
             exe_candidates(&LIBREOFFICE, Some(root), std::slice::from_ref(&program_files)),
             [root.join("program").join("soffice.exe"), program_files.join("LibreOffice").join("program").join("soffice.exe")],
         );
+    }
+
+    #[test]
+    fn reviewed_third_party_msis_match_their_registered_identity() {
+        use artcraft_launcher_core::curated::{CRYPTOMATOR, DESKREEN, MEETILY, VSCODIUM, ZULIP};
+
+        assert_eq!(msi_display_version(&ZULIP, "5.14.3.0"), version::parse("5.14.3"));
+        assert_eq!(msi_display_version(&CRYPTOMATOR, "1.19.7.6591"), version::parse("1.19.7"));
+        for unsupported in ["5.14.3.0.1", "5.14.3.x", "5.14.3."] {
+            assert_eq!(msi_display_version(&ZULIP, unsupported), None);
+        }
+        assert_eq!(msi_display_version(SUITE.iter().find(|app| app.id == "photocraft").unwrap(), "1.19.7.6591"), None);
+
+        assert!(is_installer_entry(&MEETILY, "meetily", "Meetily"));
+        assert!(is_installer_entry(&MEETILY, "meetily", "meetily"));
+        assert!(!is_installer_entry(&MEETILY, "meetily", "Other"));
+        assert!(is_installer_entry(&VSCODIUM, "VSCodium 1.143.17232 (x64)", "VSCodium"));
+        assert!(!is_installer_entry(&VSCODIUM, "VSCodium 1.143.17232 (x64)", "Other"));
+        assert!(!is_installer_entry(&VSCODIUM, "Codium 1.143.17232", "VSCodium"));
+        assert!(!is_installer_entry(&ZULIP, "Zulip", "Learning Machines LLC"));
+
+        let program_files = PathBuf::from("Program Files");
+        let candidates = exe_candidates(&DESKREEN, None, std::slice::from_ref(&program_files));
+        assert_eq!(candidates.first(), Some(&program_files.join("deskreen-ce").join("Deskreen CE.exe")));
     }
 
     /// A file without VERSIONINFO, or one that isn't there, has no version.

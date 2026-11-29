@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v14.0.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\flameshot-v14.0.0.json
+OFFICIAL https://github.com/flameshot-org/flameshot/releases/download/v14.0.0/Flameshot-14.0.0-win64.msi bytes=19030016 sha256=b3c38680c792410812e787d48ac1825c771fb044380d45789719b9e8373327ea
+AFTER version=14.0.0 source=Msi location=C:\Program Files\Flameshot\bin\flameshot.exe package={341B2BF9-AA0C-4060-B485-05FB7C561C1A}
+VERIFIED Flameshot-14.0.0-win64.msi v14.0.0 bytes=19030016 sha256=b3c38680c792410812e787d48ac1825c771fb044380d45789719b9e8373327ea
+PASS install 2.2s: Flameshot installed: 14.0.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\flameshot.txt
+### launch old
+BEFORE version=14.0.0 source=Msi location=C:\Program Files\Flameshot\bin\flameshot.exe package={341B2BF9-AA0C-4060-B485-05FB7C561C1A}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+flameshot 5940                 14.0.0     
+
+
+
+KILLED 1
+### update v15.0.0
+BEFORE version=14.0.0 source=Msi location=C:\Program Files\Flameshot\bin\flameshot.exe package={341B2BF9-AA0C-4060-B485-05FB7C561C1A}
+RELEASE_JSON C:/sq/w50/releases\flameshot-v15.0.0.json
+OFFICIAL https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0-win64.msi bytes=19062784 sha256=69b8245ab4cb060e70716f493a7b2319e0421649d3e1b194a1b81503f3199a2d
+AFTER version=15.0.0 source=Msi location=C:\Program Files\Flameshot\bin\flameshot.exe package={FDB5DF78-06A3-4B93-AFAE-19BDCB6CE1CA}
+VERIFIED Flameshot-15.0.0-win64.msi v15.0.0 bytes=19062784 sha256=69b8245ab4cb060e70716f493a7b2319e0421649d3e1b194a1b81503f3199a2d
+PASS update 4.2s: Flameshot updated to 15.0.0
+EXIT=0
+### launch new
+BEFORE version=15.0.0 source=Msi location=C:\Program Files\Flameshot\bin\flameshot.exe package={FDB5DF78-06A3-4B93-AFAE-19BDCB6CE1CA}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+flameshot 8632                 15.0.0     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=15.0.0 source=Msi location=C:\Program Files\Flameshot\bin\flameshot.exe package={FDB5DF78-06A3-4B93-AFAE-19BDCB6CE1CA}
+AFTER none
+PASS uninstall 1.7s: Flameshot was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\flameshot.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

@@ -262,13 +262,11 @@ impl NightlyState {
                     // own backoff arrives through each app's status.
                     self.held_back_until = rate_limited_until;
                 }
-                Event::NightlyStatus { app, mut status } => {
-                    if self.entries.iter().any(|entry| entry.app.id == app) {
-                        status.message = status.message.map(|message| message.chars().take(512).collect());
-                        self.statuses.insert(app, status);
-                        self.attempted_at = self.statuses.values().filter_map(|status| status.attempted_at).max();
-                        self.checked_at = self.statuses.values().filter_map(|status| status.verified_at).max();
-                    }
+                Event::NightlyStatus { app, mut status } if self.entries.iter().any(|entry| entry.app.id == app) => {
+                    status.message = status.message.map(|message| message.chars().take(512).collect());
+                    self.statuses.insert(app, status);
+                    self.attempted_at = self.statuses.values().filter_map(|status| status.attempted_at).max();
+                    self.checked_at = self.statuses.values().filter_map(|status| status.verified_at).max();
                 }
                 Event::Latest { app, mut latest, from } => {
                     // An in-flight check can finish after consent is withdrawn. It must not

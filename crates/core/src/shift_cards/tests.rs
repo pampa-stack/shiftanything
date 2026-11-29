@@ -292,3 +292,77 @@ fn only_the_dated_hosts_pass_the_link_rules() {
     }
     assert!(link(&format!("https://a.b/{}", "x".repeat(MAX_LINK_BYTES))).is_none());
 }
+
+#[test]
+fn a_host_that_the_url_parser_would_read_as_an_ip_address_is_refused() {
+    for bad in [
+        "https://0xc0.168.1.0x1/",
+        "https://0x7f.0.0.0x1/",
+        "https://1.0x2/",
+        "https://127.1/",
+        "https://1.2.3.4/",
+        "https://a.1/",
+        "https://example.0x1/",
+        "https://2130706433.1/",
+    ] {
+        assert!(link(bad).is_none(), "{bad}");
+    }
+    assert!(link("https://a1.example.org/").is_some() && link("https://sub.1example.org/").is_some());
+}
+
+#[test]
+fn a_name_dressed_up_with_accents_look_alike_letters_or_digits_is_the_same_name() {
+    for name in ["Hándy", "H4ndy".replace('4', "a").as_str(), "HANDY", "Hañdy", "Handÿ", "Hand\u{0079}"] {
+        let found = discarded(with(fresh_card(), "name", json!(name)));
+        assert_eq!(found.first().map(|d| d.1), Some("taken_name"), "{name}: {found:?}");
+    }
+    // Look-alikes of a built-in name: dotless i, slashed o, l with a stroke, zero for o, one or capital i for l.
+    assert_eq!(name_key("Fırefox"), name_key("Firefox"));
+    assert_eq!(name_key("L0calSend"), name_key("LocalSend"));
+    assert_eq!(name_key("IocalSend"), name_key("LocalSend"));
+    assert_eq!(name_key("Łocalsend"), name_key("Localsend"));
+    assert_ne!(name_key("Handy"), name_key("Handy Pro"));
+}
+
+#[test]
+fn a_card_cannot_pose_as_a_recipe_by_name_repository_or_the_launcher_id() {
+    let context = context();
+    let all = embedded();
+    assert!(context.reserved_ids.contains(crate::catalog::LAUNCHER_ID));
+    let found = merge(&all, &[with(fresh_card(), "id", json!(crate::catalog::LAUNCHER_ID))], &context).discarded;
+    assert_eq!(found.first().map(|d| d.code), Some("taken_id"));
+    let native = crate::curated::NATIVE_APPS.iter().find(|app| app.id == "materialcraft").expect("a recipe without a card");
+    let found = discarded(with(fresh_card(), "name", json!(native.name)));
+    assert_eq!(found.first().map(|d| d.1), Some("taken_name"), "{found:?}");
+    let found = discarded(with(fresh_card(), "repo", json!(format!("https://github.com/{}", native.repo))));
+    assert_eq!(found.first().map(|d| d.1), Some("taken_repo"), "{found:?}");
+}
+
+#[test]
+fn a_figure_without_its_date_does_not_replace_one_that_has_it() {
+    let mut no_date = card("handy");
+    no_date["stars"] = json!({"count": 5});
+    assert_eq!(merged(&[no_date]).changed.len(), 0);
+    let mut release = card("handy");
+    release["release"] = json!({"version": "v9", "source": card("handy")["release"]["source"]});
+    assert_eq!(merged(&[release]).changed.len(), 0);
+}
+
+#[test]
+fn a_discarded_card_never_repeats_an_id_that_is_not_well_formed() {
+    let huge = "x".repeat(200_000);
+    let result = merged(&[with(fresh_card(), "id", json!(huge)), json!({"id": "Bad Id!\n"}), json!({"name": "no id"})]);
+    assert_eq!(result.discarded.len(), 3);
+    assert!(result.discarded.iter().all(|d| d.id == "?"), "{:?}", result.discarded.iter().map(|d| d.id.len()).collect::<Vec<_>>());
+    assert!(result.info(true).discarded.len() <= 20);
+}
+
+#[test]
+fn the_other_fields_a_new_card_carries_are_checked_too() {
+    for (path, bad) in [("review.date", "not a date"), ("review.date", "2099-01-01"), ("review.edition", "a\u{202E}b")] {
+        assert_eq!(discarded(with(fresh_card(), path, json!(bad)))[0].1, "bad_value", "{path} {bad}");
+    }
+    let channel = |checked: &str| json!([{"platform": "linux", "manager": "flatpak", "id": "org.example.App", "source": "https://flathub.org/apps/org.example.App", "download_size_checked": checked}]);
+    assert_eq!(discarded(with(fresh_card(), "distribution", channel("whenever")))[0].1, "bad_link");
+    assert_eq!(merged(&[with(fresh_card(), "distribution", channel("2026-11-28"))]).discarded, vec![]);
+}

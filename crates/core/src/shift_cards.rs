@@ -71,6 +71,10 @@ type Verdict<T> = Result<T, (&'static str, String)>;
 pub struct Context {
     pub today: Option<Date>,
     pub reserved_ids: BTreeSet<String>,
+    /// Names (as `name_key` writes them) and repositories (lowercase `https://github.com/…`) of the recipes: a card
+    /// with no id of a recipe still cannot pose as one.
+    pub reserved_names: BTreeSet<String>,
+    pub reserved_repos: BTreeSet<String>,
 }
 
 impl Context {
@@ -80,7 +84,10 @@ impl Context {
         let mut reserved_ids: BTreeSet<String> = crate::curated::NATIVE_APPS.iter().flat_map(|app| app.stems()).map(str::to_string).collect();
         reserved_ids.extend(crate::flathub::IDS.iter().map(|id| id.to_string()));
         reserved_ids.extend(crate::hosted_catalog::apps().iter().map(|app| app.id.to_string()));
-        Self { today, reserved_ids }
+        reserved_ids.insert(crate::catalog::LAUNCHER_ID.to_string());
+        let reserved_names = crate::curated::NATIVE_APPS.iter().flat_map(|app| app.names()).map(name_key).collect();
+        let reserved_repos = crate::curated::NATIVE_APPS.iter().map(|app| format!("https://github.com/{}", app.repo).to_ascii_lowercase()).collect();
+        Self { today, reserved_ids, reserved_names, reserved_repos }
     }
 }
 
@@ -157,7 +164,9 @@ fn host_ok(host: &str) -> bool {
         && labels.iter().all(|label| {
             !label.is_empty() && !label.starts_with('-') && !label.ends_with('-') && label.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
         })
-        && labels.last().is_some_and(|last| !last.bytes().all(|b| b.is_ascii_digit()))
+        // The URL parser reads a host whose last label is a number (`127.1`, `0x7f.1`, `1.0x2`) as an IP address: a real
+        // domain ends in a label that starts with a letter.
+        && labels.last().is_some_and(|last| last.bytes().next().is_some_and(|first| first.is_ascii_alphabetic()))
 }
 
 /// Letters, digits and common punctuation of Latin scripts only: a name that cannot hide as another one.
@@ -181,8 +190,22 @@ fn latin_ok(text: &str, max: usize) -> bool {
     text_ok(text, max) && text.chars().all(latin)
 }
 
+/// What a name looks like once the tricks are folded away: compatibility forms, accents, letters that look alike
+/// (`ı`, `ø`, `ł`), and digits and capital i that stand for letters. Two names with the same key are the same name.
 fn name_key(name: &str) -> String {
-    name.nfkc().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+    name.nfkd()
+        .filter(|c| !unicode_normalization::char::is_combining_mark(*c) && c.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .flat_map(|c| match c {
+            'ı' | 'i' | '1' | 'l' | 'ł' => vec!['l'],
+            '0' | 'ø' => vec!['o'],
+            'đ' => vec!['d'],
+            'ß' => vec!['s', 's'],
+            'æ' => vec!['a', 'e'],
+            'œ' => vec!['o', 'e'],
+            other => vec![other],
+        })
+        .collect()
 }
 
 fn date_ok(date: &str, today: Option<Date>) -> bool {
@@ -261,9 +284,12 @@ fn release_page_ok(source: &str, repo: &Link) -> bool {
 
 fn group_new(base: &Value, remote: &Value, name: &str, keys: &[&str]) -> Option<Value> {
     let (old, new) = (present(base, name)?, present(remote, name)?);
-    // A dated figure older than the one the app has never replaces it: the date decides, not the count.
-    if matches!((text(new, "date"), text(old, "date")), (Some(new), Some(old)) if new < old) {
-        return None;
+    // A dated figure older than the one the app has never replaces it: the date decides, not the count. A figure that
+    // comes without its date does not replace one that has it.
+    match (text(new, "date"), text(old, "date")) {
+        (Some(new), Some(old)) if new < old => return None,
+        (None, Some(_)) => return None,
+        _ => {}
     }
     let mut merged = old.clone();
     for key in keys {
@@ -318,12 +344,15 @@ fn existing(base: &Value, remote: &Value, today: Option<Date>) -> Verdict<Value>
     }
     let mut merged = base.clone();
     for (name, keys) in GROUPS {
-        let changed = if *name == "alternatives" { present(remote, name).cloned() } else { group_new(base, remote, name, keys) };
+        let changed =
+            if *name == "alternatives" { present(base, name).and(present(remote, name)).cloned() } else { group_new(base, remote, name, keys) };
         if let (Some(value), Some(target)) = (changed, merged.as_object_mut()) {
             target.insert((*name).to_string(), value);
         }
     }
     check_groups(base, &merged, repo_link(base).as_ref(), today)?;
+    // The card must still read as a card: one that did not would vanish from `apps()` and stay in the snapshot.
+    serde_json::from_value::<crate::curated::App>(merged.clone()).map_err(|_| why("bad_value", "card"))?;
     Ok(merged)
 }
 
@@ -366,8 +395,8 @@ impl Taken {
         ids.extend(context.reserved_ids.iter().cloned());
         Self {
             ids,
-            names: collect("name", &name_key),
-            repos: collect("repo", &str::to_ascii_lowercase),
+            names: collect("name", &name_key).into_iter().chain(context.reserved_names.iter().cloned()).collect(),
+            repos: collect("repo", &str::to_ascii_lowercase).into_iter().chain(context.reserved_repos.iter().cloned()).collect(),
             categories: collect("category", &str::to_string),
             levels: collect("level", &str::to_string),
         }
@@ -551,14 +580,19 @@ fn fresh_numbers(object: &Map<String, Value>, repo: &Link, today: Option<Date>) 
     Ok(out)
 }
 
-fn fresh_sources(object: &Map<String, Value>, repo: &Link) -> Verdict<Map<String, Value>> {
+fn fresh_sources(object: &Map<String, Value>, repo: &Link, today: Option<Date>) -> Verdict<Map<String, Value>> {
     let mut out = Map::new();
     if let Some(review) = object.get("review").filter(|found| !found.is_null()) {
         let source = text(review, "source").is_some_and(|url| allowed(url, repo, Allow(REPO)));
         let method = text(review, "method").is_some_and(|method| matches!(method, "fonti_ufficiali" | "appstream"));
         let sources = review.get("sources").is_none_or(|_| string_links(review.get("sources"), MAX_REVIEW_SOURCES, "review", repo, REPO).is_ok());
+        let dated = text(review, "date").is_some_and(|date| date_ok(date, today));
+        let edition = present(review, "edition").is_none_or(|edition| edition.as_str().is_some_and(|found| latin_ok(found, MAX_LICENSE)));
         if !(source && method && sources) {
             return Err(why("bad_link", "review"));
+        }
+        if !(dated && edition) {
+            return Err(why("bad_value", "review"));
         }
         out.insert(
             "review".into(),
@@ -580,7 +614,7 @@ fn fresh_sources(object: &Map<String, Value>, repo: &Link) -> Verdict<Map<String
     Ok(out)
 }
 
-fn fresh_distribution(object: &Map<String, Value>, repo: &Link) -> Verdict<Option<Value>> {
+fn fresh_distribution(object: &Map<String, Value>, repo: &Link, today: Option<Date>) -> Verdict<Option<Value>> {
     let Some(found) = object.get("distribution").filter(|found| !found.is_null()) else { return Ok(None) };
     let items = found.as_array().filter(|items| items.len() <= MAX_DISTRIBUTION).ok_or_else(|| why("bad_link", "distribution"))?;
     let mut kept = Vec::new();
@@ -591,7 +625,8 @@ fn fresh_distribution(object: &Map<String, Value>, repo: &Link) -> Verdict<Optio
             && text(item, "id").is_some_and(|id| text_ok(id, 100))
             && text(item, "source").is_some_and(|url| allowed(url, repo, allow))
             && present(item, "download_size_source").is_none_or(|url| url.as_str().is_some_and(|url| allowed(url, repo, allow)))
-            && present(item, "download_size").is_none_or(|size| size.as_u64().is_some_and(|size| size <= MAX_SIZE));
+            && present(item, "download_size").is_none_or(|size| size.as_u64().is_some_and(|size| size <= MAX_SIZE))
+            && present(item, "download_size_checked").is_none_or(|day| day.as_str().is_some_and(|day| date_ok(day, today)));
         if !fine {
             return Err(why("bad_link", "distribution"));
         }
@@ -624,8 +659,8 @@ fn fresh(remote: &Map<String, Value>, taken: &Taken, today: Option<Date>) -> Ver
     ));
     card.insert("description".into(), fresh_description(remote)?);
     card.extend(fresh_numbers(remote, &repo, today)?);
-    card.extend(fresh_sources(remote, &repo)?);
-    if let Some(distribution) = fresh_distribution(remote, &repo)? {
+    card.extend(fresh_sources(remote, &repo, today)?);
+    if let Some(distribution) = fresh_distribution(remote, &repo, today)? {
         card.insert("distribution".into(), distribution);
     }
     if let Some(agent) = fresh_agent(remote, today)? {
@@ -648,9 +683,10 @@ pub fn merge(embedded: &[Value], remote: &[Value], context: &Context) -> Merged 
     let mut taken = Taken::from(embedded, context);
     let mut seen = BTreeSet::new();
     for card in remote {
-        let id = text(card, "id").unwrap_or("?").to_string();
+        // An id that is not well-formed is never repeated in the report: it could be of any length or hold any character.
+        let id = text(card, "id").filter(|id| id_ok(id)).map_or_else(|| "?".to_string(), str::to_string);
         let mut discard = |(code, field): (&'static str, String)| out.discarded.push(Discard { id: id.clone(), code, field });
-        if !card.is_object() || !seen.insert(id.clone()) {
+        if !card.is_object() || (id != "?" && !seen.insert(id.clone())) {
             discard(why("not_a_card", "id"));
             continue;
         }

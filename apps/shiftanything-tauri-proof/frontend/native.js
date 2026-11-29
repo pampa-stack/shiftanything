@@ -104,7 +104,9 @@
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
   const https = url => typeof url === 'string' && url.startsWith('https://');
-  const projectGuide = entry => [entry?.review?.source, entry?.website, entry?.repo].find(https);
+  // A card that came from the signed file (`remote`) never sends the main button to its `website`: only to its repository
+  // or to a source inside it. Its website is a secondary link in the detail page.
+  const projectGuide = entry => [entry?.review?.source, entry?.remote ? undefined : entry?.website, entry?.repo].find(https);
   function manualDownload(entry, platform) {
     const release = entry?.release?.source;
     if (https(release) && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases(?:[/?#]|$)/.test(release)) {
@@ -112,7 +114,7 @@
     }
     const channel = entry?.distribution?.find(item => item.platform === platform && https(item.source));
     if (channel) return {label:it?'Fonte ufficiale':'Official source', target:channel.source};
-    const target = [entry?.repo, entry?.website].find(https);
+    const target = [entry?.repo, entry?.remote ? undefined : entry?.website].find(https);
     if (!target) return {label:it?'Download non disponibile':'Download unavailable'};
     return {label:target.startsWith('https://github.com/') ? 'GitHub' : (it?'Fonte ufficiale':'Official source'), target};
   }
@@ -278,7 +280,7 @@
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
     }
     if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install'};
-    if (entry?.delivery === 'web' && https(entry.website)) {
+    if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {
       return {label:it?'Apri nel browser':'Open in browser', target:entry.website};
     }
     const guide = entry?.delivery === 'self-hosted' && projectGuide(entry);

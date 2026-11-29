@@ -32,3 +32,24 @@ essi cambia la strada (21). Cosa ne ho fatto:
 | 23 | Media | Script iniettato su 3 sistemi; tempo di disegno | **Accettato**: alla finestra va solo il sottoinsieme modificabile per le schede cambiate e le schede nuove complete; tempo misurato (tetto 300 ms). macOS e Windows **non provati** (scritto). |
 | 24 | Bassa | JS scritto a mano | **Accettato**: dichiarato nella PR come deroga alla regola 11 (il frontend Tauri è già HTML/JS scritto a mano). |
 | 25 | Bassa | Salvataggio in ritardo: corse | **Accettato**: scritto nella spec, con test. |
+
+## Revisione del codice (fase 7)
+
+Fatta da una sessione Claude nuova, sola lettura, con occhio di sicurezza, modello dichiarato **Claude Opus 5.5**
+(autore: Claude Sonnet 5.5). Il testo integrale va nel commento della PR (rimandato: stop ai push ordinato dalla
+regia). 12 punti, 3 da correggere prima dell'unione. Esito:
+
+| # | Gravità | Punto | Esito |
+|---|---|---|---|
+| 1 | Media | Il pulsante principale di una scheda nuova `self-hosted` apre `website` (`native.js`) | **Corretto**: `projectGuide`, `manualDownload` e «Apri nel browser» non usano `website` per le schede `remote`. |
+| 2 | Media | `https://0xc0.168.1.0x1/` passa `link()` e il parser lo apre come `192.168.1.1` | **Corretto**: l'ultima etichetta dell'host deve cominciare con una lettera; test in `shift_cards` e in `catalog_links` contro il parser vero (`tauri::Url`). |
+| 3 | Bassa-Media | Un id lunghissimo di una scheda scartata gonfia ogni aggiornamento e il log | **Corretto**: un id non valido si scrive «?». |
+| 4 | Bassa-Media | Nomi con accenti e lettere simili (`Fırefox`, `L0calSend`) | **Corretto**: chiave del nome con NFKD, senza accenti e con le lettere simili e le cifre piegate. |
+| 5 | Bassa | Id/nomi/repo di ricette non riservati (launcher, ricette senza scheda) | **Corretto**: riservati `LAUNCHER_ID`, nomi e repo delle ricette native. Resta: le app aggiunte dal catalogo ospitato a runtime (dopo `init`) non sono riservate; le installazioni le rifiuta comunque `Request::validate`. |
+| 6 | Bassa | Conteggio senza data; campi aggiunti dove l'incorporata ha `null`; scheda fusa che non si legge come `App` | **Corretto**: la data è obbligatoria per sostituire, `alternatives` solo dove c'è già, la scheda fusa deve leggersi come `App`. |
+| 7 | Bassa | `release.packages` può far comparire «Non supportata» | **Scritto** nei rischi (docs). |
+| 8 | Bassa | Due avvii insieme possono far tornare indietro la copia | **Corretto**: file di blocco `shift-catalog-v2.lock` (chi lo trova non scrive e non aspetta; ripreso dopo 60 s se orfano) + test. |
+| 9 | Bassa | Un errore di `localizeCatalog` lascia la scheda mezza dentro | **Corretto**: si localizza prima di mettere la scheda nella pagina. |
+| 10 | Bassa | Un preferito di una scheda sparita non si toglie; file dei preferiti oltre il tetto | **Corretto**: un id sconosciuto si può togliere; `set` rifiuta una scrittura oltre 64 KiB. |
+| 11 | Bassa | Solo 128 schede su 591 passerebbero come nuove | **Scritto** nei documenti (scelta consapevole: regole più strette per le schede nuove). |
+| 12 | Bassa | `review.date`/`edition` e `download_size_checked` non controllati | **Corretto**: controllati. |

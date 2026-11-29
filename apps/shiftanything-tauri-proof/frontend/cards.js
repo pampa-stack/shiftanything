@@ -269,11 +269,12 @@
       const cell = drawCell(card);
       const row = drawRow(card);
       const detail = drawDetail(card);
-      // Only when all three exist, so a card is never half in the page.
+      // Numbers are localized before anything is in the page, and the card goes in only when all three views exist:
+      // a card is never half in the page, and one that fails here never reaches it.
+      for (const node of [cell, row, detail.content]) fmt?.localizeCatalog?.(node);
       grid.append(cell);
       rows.append(row);
       templates.append(detail);
-      for (const node of [cell, row, detail.content]) fmt?.localizeCatalog?.(node);
       drawn.add(card.id);
     } catch (error) {
       failed.push(String(card?.id));

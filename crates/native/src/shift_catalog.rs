@@ -63,7 +63,17 @@ impl Keeper {
     }
 
     /// Writes the file unless a run that was quicker already saved a newer one (the copy is read again just before).
+    /// Only one run writes at a time: a run that finds another one writing does not wait and does not write (the other
+    /// run saves its own file, and the next start downloads again), so two starts together cannot put an older file
+    /// over a newer one between the read and the write.
     fn save(&self, bytes: &[u8], sequence: u64) {
+        if let Some(folder) = self.cache.parent() {
+            let _ = std::fs::create_dir_all(folder);
+        }
+        let Some(_writing) = WriteLock::take(&self.cache.with_extension("lock")) else {
+            log::info!("another run is saving the verified-apps list: not saving it twice");
+            return;
+        };
         if self.saved().is_none_or(|(current, _)| current.sequence < sequence)
             && let Err(why) = write_atomic(&self.cache, bytes)
         {
@@ -78,6 +88,36 @@ impl Keeper {
         if let Ok(catalog) = verify_as(self.format, &bytes, &self.key, &baseline, self.today) {
             self.save(&bytes, catalog.sequence);
         }
+    }
+}
+
+/// A file created with `create_new`, removed when dropped. One left behind by a run that was killed is taken over after a minute.
+struct WriteLock(PathBuf);
+
+impl WriteLock {
+    const STALE_AFTER: Duration = Duration::from_secs(60);
+
+    fn take(path: &Path) -> Option<Self> {
+        for _ in 0..2 {
+            match std::fs::OpenOptions::new().write(true).create_new(true).open(path) {
+                Ok(_) => return Some(Self(path.to_path_buf())),
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+                    let age = std::fs::metadata(path).and_then(|found| found.modified()).ok().and_then(|at| at.elapsed().ok());
+                    if age.is_none_or(|age| age < Self::STALE_AFTER) {
+                        return None;
+                    }
+                    let _ = std::fs::remove_file(path);
+                }
+                Err(_) => return None,
+            }
+        }
+        None
+    }
+}
+
+impl Drop for WriteLock {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
     }
 }
 
@@ -410,6 +450,25 @@ mod tests {
             std::thread::sleep(Duration::from_millis(600));
             assert_eq!(std::fs::read(&cache).unwrap(), before, "a late file that does not pass changes nothing");
         }
+    }
+
+    #[test]
+    fn two_starts_together_do_not_write_over_each_other_and_a_stale_lock_is_taken_over() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = dir.path().join("list.signed");
+        let lock = cache.with_extension("lock");
+        let key = key().verifying_key();
+        let keeper = Keeper { format: Format::V1, cache: cache.clone(), key, bundled: bundled(1).baseline(), today: None };
+        // Another run is writing: this one does not write and does not wait.
+        std::fs::write(&lock, b"").unwrap();
+        keeper.save(&signed(5, &["five"]), 5);
+        assert!(!cache.exists(), "a run that finds the lock taken leaves the writing to the other one");
+        assert!(lock.exists(), "and does not remove the other run's lock");
+        // A lock left by a run that was killed is taken over after a minute.
+        let old = std::time::SystemTime::now() - Duration::from_secs(120);
+        std::fs::OpenOptions::new().write(true).open(&lock).unwrap().set_modified(old).unwrap();
+        keeper.save(&signed(5, &["five"]), 5);
+        assert!(cache.exists() && !lock.exists(), "the stale lock is replaced, used and removed");
     }
 
     #[test]

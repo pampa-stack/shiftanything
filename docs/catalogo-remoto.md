@@ -60,6 +60,9 @@ SH*FTER, Kit e Trova app restano incorporati). L'app le confronta con le sue.
 | `release.source` | uguale all'incorporato oppure `<repo>/releases` o `<repo>/releases/tag/<x>` della repo della scheda (maiuscole ignorate), mai un download |
 | `popularity.count`, `popularity.date` | come le stelle |
 
+Un conteggio senza la sua data non sostituisce uno che ce l'ha. Il pulsante principale e la guida di una scheda
+nuova non usano mai il suo `website` (vanno alla repo o a una fonte dentro la repo): `native.js` lo sa dal campo `remote`.
+
 Un campo assente o `null` nell'incorporata **resta bloccato**: il file non può aggiungerlo. Un dato con data più
 vecchia di quella incorporata non la sostituisce (decide la data, non il conteggio).
 
@@ -70,12 +73,13 @@ immagini, licenza, agente, link delle stelle…) si ignora: la scheda incorporat
 **Una scheda nuova** (un id che questa versione non ha) compare in fondo, senza «Installa»:
 
 - id `^[a-z0-9][a-z0-9-]{1,63}$`, mai `__proto__`/`constructor`/…, mai l'id di una ricetta (native, Flathub,
-  `former_ids`, catalogo ospitato) né di un'altra scheda del file. Una ricetta senza scheda, come `materialcraft`,
-  non può essere rubata da una scheda nuova.
+  `former_ids`, catalogo ospitato, il launcher) né di un'altra scheda del file. Una ricetta senza scheda, come
+  `materialcraft`, non può essere rubata da una scheda nuova, e nemmeno il suo nome o la sua repo.
 - tutti i campi obbligatori; `category` e `level` già esistenti; `delivery` solo `desktop` o `self-hosted`;
   `repo` esattamente `https://github.com/<proprietario>/<repo>` e diversa da ogni altra (maiuscole ignorate);
   `name` e `author` di soli caratteri latini, e il nome (normalizzato NFKC, minuscolo, solo lettere e cifre)
-  diverso da ogni altro.
+  diverso da ogni altro; il confronto non si lascia ingannare da accenti, lettere simili (`ı`, `ø`, `ł`) né da cifre
+  per lettere (`0` per `o`, `1`/`I` per `l`).
 - link: `website` libero (host senza `xn--`); `logo`, `screenshots`, `media_source`, `license_url`, `review`,
   `release.source`, `stars.source`, `distribution`, `platform_support`, `agent` solo dentro la repo
   (`github.com/<repo>/…`, `raw.githubusercontent.com/<repo>/…`, `api.github.com/repos/<repo>`), su `flathub.org`
@@ -87,6 +91,8 @@ immagini, licenza, agente, link delle stelle…) si ignora: la scheda incorporat
 **Regole di ogni link che arriva dal file**: `https`, ≤ 300 byte, solo `A-Z a-z 0-9 - . _ ~ : / ? # = & + %`,
 `%` solo come `%XX` e mai `%2e`, `%2f`, `%5c`; niente `\`, spazi, utente, porta, indirizzo numerico, segmenti `.`
 e `..`, virgola, `;`, `!`, `$`, `(`, `)`, `*`, `[`, `]`, `'` (su Windows i link passano da `explorer.exe`).
+L'ultima etichetta dell'host comincia con una lettera: `127.1`, `0x7f.1` o `1.0x2` il browser li legge come indirizzi
+numerici e non passano.
 **Regole di ogni testo**: niente caratteri di controllo né di inversione del testo, spazi a larghezza zero, U+2028/9.
 Il testo non è HTML: la pagina lo scrive con `textContent` e `setAttribute`, mai come markup (`cards.js` non usa
 `innerHTML`; un test lo controlla e una prova in Chromium usa testi ostili).
@@ -106,6 +112,16 @@ Il testo non è HTML: la pagina lo scrive con `textContent` e `setAttribute`, ma
   nome, l'autore, la categoria o le immagini.
 - Se il v2 non è pubblicato, è rifiutato o non arriva, l'app nuova usa la copia salvata o l'incorporato (non ripiega
   sul v1): il v2 si pubblica prima dell'uscita dell'app.
+
+Le schede nuove passano regole più strette di quelle incorporate (logo e catture nella repo, repo su GitHub, link
+di licenza e recensione nella repo…): oggi 128 delle 591 schede, mandate come nuove a un'app che non le ha, le
+passerebbero. Per le altre l'app mostra «scartate» e aspetta la prossima uscita, che le incorpora. Vale per chi
+cura il catalogo: una scheda pensata per arrivare dal file deve avere logo e catture nella sua repo.
+
+Una scheda esistente che cambia `release.packages` può togliere un sistema all'elenco: con `platform_scope_complete` la
+pagina mostra «Non supportata» per quel sistema. È dello stesso ordine del rischio qui sotto (chi ha la chiave può
+anche togliere l'app dall'elenco delle verificate). Due avvii nello stesso istante: chi trova il file di blocco
+(`shift-catalog-v2.lock`, ripreso dopo un minuto se resta orfano) non scrive la copia e non aspetta.
 
 **Rischio che resta**: chi ha la chiave privata può dichiarare «verificata» una ricetta già compilata che non ha avuto
 il ciclo di prova completo; può scrivere testi ingannevoli su qualunque scheda e aggiungere una scheda nuova con un

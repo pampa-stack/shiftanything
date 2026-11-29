@@ -41,7 +41,8 @@ impl Favorites {
     }
 
     pub fn set(&mut self, id: String, favorite: bool) -> Result<BTreeSet<String>, String> {
-        if !known(&id) {
+        // A favorite whose card is not here today (it came from the signed file and the file is missing) can be taken off.
+        if favorite && !known(&id) {
             return Err("Unknown curated app".into());
         }
         let mut ids = self.ids.clone();
@@ -50,7 +51,11 @@ impl Favorites {
         } else {
             ids.remove(&id);
         }
-        artcraft_launcher_native::paths::write_atomic(&self.path, &serde_json::to_vec(&ids).map_err(|error| error.to_string())?)?;
+        let bytes = serde_json::to_vec(&ids).map_err(|error| error.to_string())?;
+        if bytes.len() as u64 > MAX_FILE {
+            return Err("Too many favorites".into());
+        }
+        artcraft_launcher_native::paths::write_atomic(&self.path, &bytes)?;
         self.ids = ids;
         Ok(self.ids.clone())
     }
@@ -71,6 +76,7 @@ mod tests {
         assert!(super::Favorites::load(first.path())?.ids().contains("handy"));
         assert!(super::Favorites::load(second.path())?.ids().is_empty());
         assert!(store.set("unknown-app".into(), true).is_err());
+        assert!(store.set("unknown-app".into(), false).is_ok(), "an id that is not known can still be taken off");
         assert_eq!(super::Favorites::load(first.path())?.ids().len(), 1);
         std::fs::write(first.path().join("favorites.json"), r#"["handy","card-from-the-file","Bad Id!"]"#).map_err(|error| error.to_string())?;
         let kept: Vec<_> = super::Favorites::load(first.path())?.ids().iter().cloned().collect();

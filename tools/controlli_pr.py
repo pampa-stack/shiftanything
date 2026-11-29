@@ -525,7 +525,7 @@ class Checker:
     def container_env(self, step_key: str, role: str, pins: list[str]) -> dict[str, str]:
         return {"HOME": "/tmp", "CARGO_HOME": "/cargo", "RUSTUP_TOOLCHAIN": "stable", "CARGO_TARGET_DIR": "/target", "CARGO_NET_OFFLINE": "true",
                 "CARGO_INCREMENTAL": "0", "CARGO_TERM_COLOR": "never", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
-                "NO_COLOR": "1", "TERM": "dumb", "PYTHONDONTWRITEBYTECODE": "1", "CONTROLLI_STEP": step_key, "CONTROLLI_ROLE": role,
+                "NO_COLOR": "1", "TERM": "dumb", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1", "CONTROLLI_STEP": step_key, "CONTROLLI_ROLE": role,
                 "CONTROLLI_PINS": " ".join(pins)}
 
     def run_container(self, command: list[str], name: str, timeout: float, log_path: Path) -> tuple[int | None, str]:

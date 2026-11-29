@@ -243,6 +243,18 @@ def read_pins(source: Path) -> list[str]:
     return pins
 
 
+def json_pages(text: str) -> list:
+    """`gh api --paginate` stampa una lista JSON per pagina, una dopo l'altra: le unisce."""
+    decoder, index, items = json.JSONDecoder(), 0, []
+    while index < len(text):
+        if text[index].isspace():
+            index += 1
+            continue
+        page, index = decoder.raw_decode(text, index)
+        items.extend(page if isinstance(page, list) else [page])
+    return items
+
+
 def trim_log(text: str, limit: int = LOG_STEP_LIMIT) -> str:
     if len(text) <= limit:
         return text
@@ -388,8 +400,7 @@ class Checker:
 
     # --- GitHub
     def list_prs(self) -> list[dict]:
-        pages = json.loads(gh_api(["--paginate", "--slurp", f"repos/{self.cfg.repo}/pulls?state=open&per_page=100"]) or "[]")
-        pulls = [item for page in pages for item in (page if isinstance(page, list) else [page])]
+        pulls = json_pages(gh_api(["--paginate", f"repos/{self.cfg.repo}/pulls?state=open&per_page=100"]))
         found = [info for info in (eligible(pull, self.cfg.repo, self.cfg.authors) for pull in pulls) if info]
         return sorted(found, key=lambda info: info["updated"], reverse=True)
 

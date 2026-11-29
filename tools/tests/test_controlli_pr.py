@@ -40,8 +40,9 @@ elif args[:1] == ["api"] and "-X" in args:
     statuses = load("statuses-" + sha + ".json", [])
     statuses.insert(0, entry)
     json.dump(statuses, open(os.path.join(home, "statuses-" + sha + ".json"), "w"))
-elif args[:1] == ["api"] and "--slurp" in args:
-    print(json.dumps([load("pulls.json", [])]))
+elif args[:1] == ["api"] and "--paginate" in args:
+    pulls = load("pulls.json", [])
+    print(json.dumps(pulls[:1]) + json.dumps(pulls[1:]))
 elif args[:1] == ["api"] and "/statuses?" in args[-1]:
     print(json.dumps(load("statuses-" + args[-1].split("/commits/")[1].split("/")[0] + ".json", [])))
 else:
@@ -188,6 +189,10 @@ class PureTests(unittest.TestCase):
             (Path(folder) / "tools" / "verify_mcp.py").write_text(MCP.replace("mcp==1.30.0", "mcp @ https://evil.example/x.whl"), encoding="utf-8")
             with self.assertRaises(ValueError):
                 checks.read_pins(Path(folder))
+
+    def test_paginated_output_from_gh_is_joined(self):
+        self.assertEqual(checks.json_pages('[{"a":1}]\n[{"a":2},{"a":3}][]'), [{"a": 1}, {"a": 2}, {"a": 3}])
+        self.assertEqual(checks.json_pages(""), [])
 
     def test_descriptions_are_short_and_plain(self):
         text = checks.safe_description("x" * 300 + "\n<script>")

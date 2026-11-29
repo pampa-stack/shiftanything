@@ -229,9 +229,9 @@ fn answers_for_all() -> Vec<(String, String)> {
         .map(|question| {
             let (it, en, file, line) = match question.kind {
                 Kind::Section(Part::Design, _) => ("Definisce i colori del terminale.", "It defines the colours of the terminal.", "src/colors.rs", "pub const COLOR_NULL: &str = \"\\x1b[90m\";"),
-                Kind::Section(Part::Code, _) => ("Il programma parte da una sola funzione.", "The program starts from a single function.", "src/main.rs", "fn main() -> std::io::Result<()> {"),
+                Kind::Section(Part::Code, _) => ("La funzione principale restituisce un risultato.", "The main function returns a result.", "src/main.rs", "fn main() -> std::io::Result<()> {"),
                 Kind::Section(Part::Logic, _) => ("Costruisce un oggetto per stampare i byte.", "It builds an object that prints bytes.", "src/main.rs", "let printer = PrinterBuilder::new().show_color(true).build();"),
-                Kind::Faq(_) => ("Serve a guardare i byte di un file.", "It is for looking at the bytes of a file.", "Cargo.toml", "terminal_size = \"0.3\""),
+                Kind::Faq(_) => ("Mostra i byte in un terminale.", "It shows bytes in a terminal.", "Cargo.toml", "terminal_size = \"0.3\""),
             };
             let answer = format!("IT: {it}\nEN: {en}\nFILE: {file}\nLINE: {line}\n");
             let first_line = question.prompt().lines().next().unwrap().to_string();
@@ -291,7 +291,8 @@ fn a_run_asks_nine_questions_and_saves_a_local_entry_in_the_v2_format_with_its_p
     let sheet: serde_json::Value = serde_json::from_slice(&std::fs::read(&report.saved.scheda_path).unwrap()).unwrap();
     assert_eq!(sheet["engine"], "explain-engine");
     assert_eq!(sheet["text_model"]["digest"], "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7");
-    assert_eq!(sheet["faq"].as_array().unwrap().len(), 3);
+    assert_eq!(entry.faq.as_ref().map(Vec::len), Some(3), "the three frequently asked questions are in the entry itself");
+    assert!(sheet.get("faq").is_none(), "the sheet no longer carries them");
     assert_eq!(sheet["entry_sha256"], entry.checked.as_ref().unwrap().content_sha256.as_str());
     assert_eq!(sheet["complete"], true);
     assert!(sheet["cited_files"].as_array().unwrap().iter().any(|file| file["path"] == "src/colors.rs"));

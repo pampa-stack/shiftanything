@@ -9,7 +9,7 @@ use sha2::Digest as _;
 
 use super::citazioni::Scarto;
 use super::domande::{Domanda, Kind};
-use super::voce::{self, Affermazione, Level, MAX_CLAIMS, Part, Testo, Voce};
+use super::voce::{self, Affermazione, FAQ_COUNT, Level, MAX_CLAIMS, Part, Testo, Voce};
 use super::{ENGINE_ID, ExpectedModel, PROMPT_VERSION};
 
 /// What one question produced, over all its attempts.
@@ -60,13 +60,7 @@ pub struct Origine {
     pub modello: &'static ExpectedModel,
 }
 
-/// A frequently asked question with its answer: the shape the v2 `faq` field is to have (the Explain
-/// explanations work adds it; until then it lives in the local sheet).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Faq {
-    pub question: Testo,
-    pub answer: Affermazione,
-}
+
 
 /// Why there is no entry.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -139,7 +133,8 @@ fn dedupe(mut claims: Vec<Affermazione>) -> Vec<Affermazione> {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Assemblata {
     pub voce: Voce,
-    pub faq: Vec<Faq>,
+    /// The answered questions, whether or not the entry could carry them (it needs all three).
+    pub faq: Vec<voce::Faq>,
     /// FAQ questions with no verified answer (their text, in English).
     pub faq_senza_risposta: Vec<String>,
 }
@@ -159,12 +154,13 @@ pub fn assembla(origine: &Origine, esiti: &[Esito], has_design_files: bool) -> R
         sections: voce::Sezioni::default(),
         checked: None,
         design_none: None,
+        faq: None,
     };
     let mut vuote = Vec::new();
     let design_answers: Vec<&Esito> = esiti.iter().filter(|esito| matches!(esito.domanda.kind, Kind::Section(Part::Design, _))).collect();
     // Only when both design questions say there is nothing, and no file of the source looks like one.
     let design_nothing = !has_design_files && design_answers.len() == 2 && design_answers.iter().all(|esito| esito.none.is_some() && esito.tenute.is_empty());
-    let mut faq = Vec::new();
+    let mut faq: Vec<voce::Faq> = Vec::new();
     let mut faq_senza_risposta = Vec::new();
     for esito in esiti {
         match esito.domanda.kind {
@@ -174,7 +170,7 @@ pub fn assembla(origine: &Origine, esiti: &[Esito], has_design_files: bool) -> R
             Kind::Faq(_) => {
                 let question = esito.domanda.faq_question();
                 match esito.tenute.first() {
-                    Some(answer) => faq.push(Faq { question, answer: answer.clone() }),
+                    Some(answer) => faq.push(voce::Faq { question, answer: answer.text.clone(), cites: answer.cites.clone() }),
                     None => faq_senza_risposta.push(question.en),
                 }
             }
@@ -202,6 +198,11 @@ pub fn assembla(origine: &Origine, esiti: &[Esito], has_design_files: bool) -> R
     }
     if !vuote.is_empty() {
         return Err(Incompleta { vuote, regole: Vec::new() });
+    }
+    // The v2 wants exactly three, each with a true citation: with fewer there is no `faq` at all, and
+    // the sheet says so (the entry is not complete).
+    if faq.len() == FAQ_COUNT {
+        voce.faq = Some(faq.clone());
     }
     let sealed = voce::seal(&mut voce);
     let mut regole = voce::validate(&voce, voce::Scope::Local);
@@ -236,7 +237,6 @@ pub struct Scheda {
     pub text_model: ModelloRegistrato,
     pub embed_model: ModelloRegistrato,
     pub questions: Vec<DomandaRegistrata>,
-    pub faq: Vec<Faq>,
     pub faq_without_answer: Vec<String>,
     /// False when a frequently asked question has no verified answer.
     pub complete: bool,
@@ -288,7 +288,6 @@ impl Scheda {
                     none: esito.none.clone(),
                 })
                 .collect(),
-            faq: assemblata.faq.clone(),
             faq_without_answer: assemblata.faq_senza_risposta.clone(),
             complete: assemblata.faq_senza_risposta.is_empty(),
             entry_sha256: assemblata.voce.checked.as_ref().map(|checked| checked.content_sha256.clone()).unwrap_or_default(),
@@ -302,6 +301,7 @@ fn cited_files(voce: &Voce) -> Vec<FileCitato> {
         .iter()
         .flat_map(|part| Level::ALL.iter().flat_map(move |level| voce.sections.part(*part).level(*level).iter()))
         .flat_map(|claim| claim.cites.iter())
+        .chain(voce.faq.iter().flatten().flat_map(|item| item.cites.iter()))
         .map(|cite| FileCitato { path: cite.path.clone(), git_blob: cite.blob.clone().unwrap_or_default() })
         .collect();
     files.sort_by(|a, b| a.path.cmp(&b.path));

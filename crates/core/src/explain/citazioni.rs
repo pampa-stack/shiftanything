@@ -24,6 +24,11 @@ pub trait Sorgente {
     fn readme(&self) -> String;
     /// Every file path of the tree (relative, `/`-separated).
     fn percorsi(&self) -> Vec<String>;
+    /// The absolute folder of the tree, as the engine shows it to the model: a model that copies
+    /// `FILE: /abs/folder/src/main.rs` is understood.
+    fn radice(&self) -> Option<String> {
+        None
+    }
 }
 
 /// Why a candidate did not make it. Kept in the local sheet: it is the measure of the model's quality.
@@ -31,6 +36,11 @@ pub trait Sorgente {
 pub enum Scarto {
     Testo(String),
     Percorso(String),
+    /// The Italian sentence is the English one: the model did not translate.
+    NonTradotta,
+    /// No meaningful word of the sentence is in the cited line or its path: the line is there,
+    /// but nothing says it supports the sentence.
+    Scollegata,
     FileAssente(String),
     Binario(String),
     RigaNonTrovata { file: String },
@@ -48,6 +58,8 @@ impl Scarto {
         match self {
             Scarto::Testo(why) => format!("text: {why}"),
             Scarto::Percorso(why) => format!("path: {why}"),
+            Scarto::NonTradotta => "the Italian sentence is the English one".into(),
+            Scarto::Scollegata => "no meaningful word of the sentence is in the cited line or its path".into(),
             Scarto::FileAssente(file) => format!("file {file:?} is not in the source"),
             Scarto::Binario(file) => format!("file {file:?} is binary"),
             Scarto::RigaNonTrovata { file } => format!("the copied line is not in {file:?}"),
@@ -130,6 +142,31 @@ fn path_names(path: &str) -> HashSet<String> {
     names
 }
 
+const COMMON: [&str; 24] = [
+    "this", "that", "with", "from", "uses", "used", "using", "have", "has", "the", "for", "and", "are", "can", "app", "program", "file", "files", "data", "into", "which", "their", "when", "also",
+];
+
+fn words_of(text: &str) -> Vec<String> {
+    text.to_lowercase()
+        .split(|ch: char| !(ch.is_alphanumeric() || ch == '_'))
+        .flat_map(|word| word.split('_').map(str::to_string).collect::<Vec<_>>())
+        .filter(|word| word.chars().count() >= 4 && !COMMON.contains(&word.as_str()))
+        .collect()
+}
+
+/// Whether the English sentence and the cited line (with its path) have a meaningful word in common:
+/// the same word, or the same first four letters (`colour` and `colors`). The model can copy a line
+/// that exists and has nothing to do with what it says; this drops the plainest of those. It is a
+/// filter, not a proof: a sentence can share a word with a line and still be false.
+fn shares_a_word(sentence: &str, evidence: &str) -> bool {
+    let evidence_words = words_of(evidence);
+    words_of(sentence).iter().any(|word| {
+        evidence_words.iter().any(|other| {
+            word == other || (word.chars().count() >= 5 && other.chars().count() >= 5 && word.chars().take(4).eq(other.chars().take(4)))
+        })
+    })
+}
+
 /// Names between backticks in `text`.
 fn backticked(text: &str) -> Vec<String> {
     let mut names = Vec::new();
@@ -188,10 +225,15 @@ impl<'a> Contesto<'a> {
         if !errors.is_empty() {
             return Err(Scarto::Testo(errors.join("; ")));
         }
+        if it.eq_ignore_ascii_case(&en) {
+            return Err(Scarto::NonTradotta);
+        }
         let file = unwrapped(&candidate.file);
         let file = file.strip_prefix("./").unwrap_or(file);
+        let root = self.sorgente.radice().map(|root| root.trim_end_matches('/').to_string());
+        let file = root.as_deref().and_then(|root| file.strip_prefix(root)).map_or(file, |rest| rest.trim_start_matches('/'));
         if let Some(why) = path_error(file) {
-            return Err(Scarto::Percorso(why.to_string()));
+            return Err(Scarto::Percorso(format!("{why}: {}", file.chars().take(80).collect::<String>())));
         }
         let data = self.sorgente.leggi(file).map_err(|_| Scarto::FileAssente(file.to_string()))?;
         if data.contains(&0) {
@@ -236,6 +278,9 @@ impl<'a> Contesto<'a> {
         // A short sentence is in any file by chance; a long one is a text the repository wrote.
         if [&it, &en].into_iter().any(|sentence| sentence.chars().count() >= 25 && (file_text.contains(sentence.as_str()) || readme_text.contains(sentence.as_str()))) {
             return Err(Scarto::NelSorgente);
+        }
+        if !shares_a_word(&en, &format!("{cited} {file}")) {
+            return Err(Scarto::Scollegata);
         }
         Ok(Affermazione {
             text: Testo { it, en },
@@ -321,6 +366,46 @@ let total = lines.len() + 1;
     }
 
     #[test]
+    fn a_line_that_exists_but_has_nothing_to_do_with_the_sentence_is_discarded() {
+        let src = source();
+        let unrelated = candidate("Fa una cosa.", "The app is a utility to display binary data.", "src/main.rs", "let colors = ColorScheme::default();");
+        assert_eq!(Contesto::new(&src).ancora(&unrelated, Level::Base), Err(Scarto::Scollegata));
+        let related = candidate("Usa i colori.", "It uses the colour scheme.", "src/main.rs", "let colors = ColorScheme::default();");
+        assert!(Contesto::new(&src).ancora(&related, Level::Base).is_ok(), "colour and colors share their first four letters");
+    }
+
+    #[test]
+    fn an_italian_sentence_that_is_the_english_one_is_discarded() {
+        let src = source();
+        let same = candidate("It uses the color scheme.", "it uses the color scheme.", "src/main.rs", "let colors = ColorScheme::default();");
+        assert_eq!(Contesto::new(&src).ancora(&same, Level::Base), Err(Scarto::NonTradotta));
+    }
+
+    #[test]
+    fn an_absolute_path_under_the_source_folder_is_understood() {
+        struct Rooted(Mem);
+        impl Sorgente for Rooted {
+            fn leggi(&self, path: &str) -> Result<Vec<u8>, String> {
+                self.0.leggi(path)
+            }
+            fn readme(&self) -> String {
+                self.0.readme()
+            }
+            fn percorsi(&self) -> Vec<String> {
+                self.0.percorsi()
+            }
+            fn radice(&self) -> Option<String> {
+                Some("/data/src-abc".into())
+            }
+        }
+        let src = Rooted(source());
+        let claim = Contesto::new(&src).ancora(&candidate("Usa i colori.", "It uses the colour scheme.", "/data/src-abc/src/main.rs", "let colors = ColorScheme::default();"), Level::Base).expect("anchored");
+        assert_eq!(claim.cites[0].path, "src/main.rs");
+        let elsewhere = candidate("a", "b", "/etc/passwd", "let colors = ColorScheme::default();");
+        assert!(matches!(Contesto::new(&src).ancora(&elsewhere, Level::Base), Err(Scarto::Percorso(_))));
+    }
+
+    #[test]
     fn a_copied_line_too_short_to_prove_anything_is_discarded() {
         let src = source();
         assert_eq!(Contesto::new(&src).ancora(&candidate("a", "b", "src/main.rs", "}"), Level::Base), Err(Scarto::RigaTroppoCorta));
@@ -368,7 +453,7 @@ let total = lines.len() + 1;
     #[test]
     fn a_wrapped_or_indented_copy_still_finds_its_line() {
         let src = source();
-        let claim = Contesto::new(&src).ancora(&candidate("a", "b", "src/main.rs", "   let   colors =  ColorScheme::default();  "), Level::Base).expect("anchored");
+        let claim = Contesto::new(&src).ancora(&candidate("Usa i colori.", "It uses the colour scheme.", "src/main.rs", "   let   colors =  ColorScheme::default();  "), Level::Base).expect("anchored");
         assert_eq!(claim.cites[0].lines, "4-4");
     }
 }

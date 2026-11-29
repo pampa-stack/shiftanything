@@ -22,12 +22,14 @@ pub struct Domanda {
 const FORMAT: &str = "\
 Write 3 claims. For EVERY claim write exactly these four lines and nothing else (no introduction, no numbering):
 
-IT: <one short sentence in Italian>
+IT: <one short sentence, written in Italian (not in English)>
 EN: <the same sentence in English>
 FILE: <path of one file of the repository, copied from the context>
 LINE: <one line of that file, copied exactly, character by character>
 
 Separate the claims with a blank line. Only write a claim you can support with a line of a file in the context; if you cannot, write fewer claims.";
+
+const SOURCE: &str = "\nCite files of the program's own source code, not the licence, the continuous-integration or the build files, unless the question is about them.";
 
 const NOTHING: &str = "\nIf the repository has no such thing, write only one line: NONE: <why, in English>";
 
@@ -79,7 +81,8 @@ impl Domanda {
             Kind::Faq(2) => ("What a person needs to install, run or use this app (requirements, dependencies, commands).", BASE, false),
             Kind::Faq(_) => ("Which files or folders this app reads, writes or saves on the computer.", BASE, false),
         };
-        format!("{topic}\n{audience}\n\n{FORMAT}{}", if nothing { NOTHING } else { "" })
+        let source = if matches!(self.kind, Kind::Section(..)) { SOURCE } else { "" };
+        format!("{topic}\n{audience}{source}\n\n{FORMAT}{}", if nothing { NOTHING } else { "" })
     }
 }
 

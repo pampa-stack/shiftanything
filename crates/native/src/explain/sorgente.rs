@@ -143,4 +143,8 @@ impl Sorgente for Albero {
     fn percorsi(&self) -> Vec<String> {
         self.paths.clone()
     }
+
+    fn radice(&self) -> Option<String> {
+        self.root.to_str().map(str::to_string)
+    }
 }

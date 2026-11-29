@@ -1,6 +1,6 @@
 # The local explanation module of section Explain (#120)
 
-`artcraft_launcher_core::explain` (pure) and `artcraft_launcher_native::explain` (desktop) ask the explanation engine about a source folder and save what it says in the **v2 explanation format** of the Explain explanations work (`docs/spiegazioni-ee.md` on `f/ee-spiegazioni-120`, commit `f782e22a`). No screen uses it yet. Full specification: [specs/explaincraft-modulo-ee](../specs/explaincraft-modulo-ee/spec.md).
+`artcraft_launcher_core::explain` (pure) and `artcraft_launcher_native::explain` (desktop) ask the explanation engine about a source folder and save what it says in the **v2 explanation format** of the Explain explanations work (`docs/spiegazioni-ee.md` on `f/ee-spiegazioni-120`, commit `d9c303e7`). No screen uses it yet. Full specification: [specs/explaincraft-modulo-ee](../specs/explaincraft-modulo-ee/spec.md).
 
 ## What a run does
 
@@ -29,4 +29,4 @@ A citation is the file, the line, the quote and the file's git sha, found in the
 
 ## Limits
 
-Windows and macOS are written and not run. On Windows the engine is not put in a job object, so a helper it started can outlive it, and files with several names are not detected. Downloading and extracting the source at a commit is a separate piece (its own rule in `docs/install-sources.md`): until it exists the module cannot tell that the folder is that commit, and the entry's `blob` comes from the folder's bytes, which `export-subst` or an `eol` attribute can make differ from the commit's. The three frequently asked questions live in the local sheet (`<commit>.local.json`) until the v2 has a `faq` field.
+Windows and macOS are written and not run. On Windows the engine is not put in a job object, so a helper it started can outlive it, and files with several names are not detected. Downloading and extracting the source at a commit is a separate piece (its own rule in `docs/install-sources.md`): until it exists the module cannot tell that the folder is that commit, and the entry's `blob` comes from the folder's bytes, which `export-subst` or an `eol` attribute can make differ from the commit's.

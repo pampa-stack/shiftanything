@@ -1,6 +1,6 @@
 //! The v2 explanation entry of the Explain explanations work, ported to Rust.
 //!
-//! The reference is `tools/ee_spiegazioni.py` (branch `f/ee-spiegazioni-120`). This file ports the
+//! The reference is `tools/ee_spiegazioni.py` (branch `f/ee-spiegazioni-120`, commit `d9c303e7`). This file ports the
 //! rules that need no clone of the repository: exact keys, field forms, text rules, counts, and the
 //! `checked` seal. Whether a citation is true at the commit is checked by
 //! [`super::citazioni`] against the extracted source.
@@ -81,6 +81,18 @@ pub struct Affermazione {
     pub cites: Vec<Citazione>,
 }
 
+/// A frequently asked question: exactly three per entry, the answer checked like a base-level claim.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Faq {
+    pub question: Testo,
+    pub answer: Testo,
+    pub cites: Vec<Citazione>,
+}
+
+pub const FAQ_COUNT: usize = 3;
+pub const MAX_QUESTION: usize = 200;
+
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Livelli {
@@ -155,6 +167,8 @@ pub struct Voce {
     pub checked: Option<Checked>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub design_none: Option<Testo>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub faq: Option<Vec<Faq>>,
 }
 
 /// Reads an entry's bytes. Unknown keys, a missing key, or a `docs` entry is an error.
@@ -485,6 +499,110 @@ pub fn validate(voce: &Voce, scope: Scope) -> Vec<String> {
         (Some(_), false) => errors.push("design_none only when the design section is empty".into()),
         (None, false) => {}
     }
+    if let Some(faq) = &voce.faq {
+        if faq.len() != FAQ_COUNT {
+            errors.push(format!("faq: exactly {FAQ_COUNT} questions are needed"));
+        }
+        for (number, item) in faq.iter().enumerate() {
+            let whom = format!("faq[{}]", number + 1);
+            for (lang, text) in [("it", &item.question.it), ("en", &item.question.en)] {
+                errors.extend(text_errors(text, &format!("{whom}.question.{lang}")));
+                if text.chars().count() > MAX_QUESTION {
+                    errors.push(format!("{whom}.question.{lang}: over {MAX_QUESTION} characters"));
+                }
+            }
+            let answer = Affermazione { text: item.answer.clone(), cites: item.cites.clone() };
+            errors.extend(claim_errors(&answer, &whom));
+        }
+    }
     errors.extend(seal_error(voce));
     errors
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Real entries of the Explain explanations work (`ee/spiegazioni/*.json` at `d9c303e7`): see
+    /// `tests/fixtures/ee-v2/PROVENANCE.md`. Every file of the folder is checked.
+    fn fixtures() -> Vec<(String, Vec<u8>)> {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ee-v2");
+        let mut files: Vec<_> = std::fs::read_dir(dir).unwrap().filter_map(Result::ok).filter(|entry| entry.path().extension().is_some_and(|ext| ext == "json")).collect();
+        files.sort_by_key(std::fs::DirEntry::file_name);
+        files.into_iter().map(|entry| (entry.file_name().to_string_lossy().into_owned(), std::fs::read(entry.path()).unwrap())).collect()
+    }
+
+    #[test]
+    fn real_entries_are_read_pass_the_catalog_rules_and_reproduce_their_seal() {
+        let files = fixtures();
+        assert!(files.len() >= 2);
+        for (name, bytes) in files {
+            let entry = parse(&bytes).unwrap_or_else(|why| panic!("{name}: {why}"));
+            let errors = validate(&entry, Scope::Catalog);
+            assert!(errors.is_empty(), "{name}: {errors:?}");
+            let sealed = entry.checked.clone().unwrap();
+            assert_eq!(content_sha256(&entry).unwrap(), sealed.content_sha256, "{name}: the seal is the Python tool's");
+        }
+    }
+
+    #[test]
+    fn the_rendered_bytes_read_back_to_the_same_entry_and_keep_the_seal() {
+        for (name, bytes) in fixtures() {
+            let entry = parse(&bytes).unwrap();
+            let again = parse(&render(&entry).unwrap()).unwrap();
+            assert_eq!(entry, again, "{name}");
+            assert_eq!(seal_error(&again), None, "{name}");
+        }
+    }
+
+    #[test]
+    fn a_catalog_entry_is_not_a_local_one_and_the_other_way_round() {
+        let (_, bytes) = fixtures().remove(0);
+        let mut entry = parse(&bytes).unwrap();
+        assert!(validate(&entry, Scope::Local).iter().any(|why| why.contains("mode")));
+        entry.mode = Some(LOCAL_MODE.into());
+        seal(&mut entry).unwrap();
+        assert!(validate(&entry, Scope::Catalog).iter().any(|why| why.contains("mode")), "the signing rules refuse a local entry");
+        assert!(validate(&entry, Scope::Local).is_empty());
+    }
+
+    #[test]
+    fn a_changed_entry_a_key_too_many_or_a_docs_entry_is_refused() {
+        let (_, bytes) = fixtures().remove(0);
+        let mut entry = parse(&bytes).unwrap();
+        entry.sections.logic.base[0].text.en.push('!');
+        assert!(validate(&entry, Scope::Catalog).iter().any(|why| why.contains("changed after")));
+        let mut value: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        value["extra"] = serde_json::json!(1);
+        assert!(parse(value.to_string().as_bytes()).is_err());
+        let mut docs: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        docs["sections"]["logic"]["base"][0]["cites"][0] = serde_json::json!({ "url": "https://example.org/a", "quote": "x", "sha256": "0" });
+        assert!(parse(docs.to_string().as_bytes()).is_err(), "citations by URL (docs mode) are not read here");
+    }
+
+    #[test]
+    fn the_text_rules_refuse_what_the_tool_refuses() {
+        for bad in ["a <b> c", "see https://x.org", "www.x.org", "key sk-abcdefghijklmnopqrstuvwxyz", "in /home/ubuntu", "ab\u{200b}cd", "x\u{202e}y", "ssh-rsa AAAA", "AKIAABCDEFGHIJKLMNOP", &"A".repeat(41), &"é".repeat(601), ""] {
+            assert!(!text_errors(bad, "t").is_empty(), "{bad:?}");
+        }
+        for good in ["It reads a file, then shows its bytes (in colour).", "Il file `main.rs` è letto.", &"é".repeat(600)] {
+            assert!(text_errors(good, "t").is_empty(), "{good:?}");
+        }
+    }
+
+    #[test]
+    fn paths_lines_and_quotes_follow_the_tools_rules() {
+        for bad in ["", "/etc/passwd", "a/../b", "a//b", "./a", "a\\b", ".git/config", "a/.GIT/x"] {
+            assert!(path_error(bad).is_some(), "{bad:?}");
+        }
+        assert!(path_error("src/main.rs").is_none());
+        assert_eq!(parse_lines("7"), Some((7, 7)));
+        assert_eq!(parse_lines("10-40"), Some((10, 40)));
+        for bad in ["", "-3", "3-", "a", "1-2-3", "12345678", "1.5"] {
+            assert_eq!(parse_lines(bad), None, "{bad:?}");
+        }
+        assert!(quote_error("short").is_some());
+        assert!(quote_error(&"x ".repeat(100)).is_some());
+        assert!(quote_error("let colors = ColorScheme::default();").is_none());
+    }
 }

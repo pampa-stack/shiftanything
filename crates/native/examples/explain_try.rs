@@ -59,6 +59,8 @@ fn main() -> Result<(), String> {
         let tree = Albero::apri(&source)?;
         let contesto = Contesto::new(&tree);
         let engine = Engine::attach(port, key.trim());
+        say("indexing (a no-op when the engine already has the index)".into());
+        engine.prepare(&source, "qwen3:1.7b", Duration::from_secs(3600), &cancel).map_err(|why| why.to_string())?;
         for wanted in only.split(',') {
             let Some(question) = Domanda::all().into_iter().find(|question| question.key() == wanted) else { return Err(format!("no question {wanted}")) };
             let esito = ask_question(&engine, &contesto, &source, question, &request, &cancel, |attempt| say(format!("{wanted}: attempt {attempt}"))).map_err(|why| why.to_string())?;

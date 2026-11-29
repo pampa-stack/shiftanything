@@ -15,7 +15,7 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 
 ## Limiti dichiarati
 
-- Il runner gira come Administrator con privilegi elevati: Windows Installer non mostra la richiesta UAC e le app si aprono con lo stesso account. Le prove precedenti con utente standard e UAC restano valide per il percorso dell'interfaccia.
+- Il runner gira come Administrator con privilegi elevati: Windows Installer non mostra la richiesta UAC e le app si aprono con lo stesso account. Quello che vede un utente standard è nella sezione «Utente standard» in fondo.
 - L'indirizzo IP dell'AX42 ha esaurito la quota anonima dell'API GitHub. La risposta JSON di ogni tag viene presa sul Mac con `gh api repos/<repo>/releases/tags/<tag>` e passata al runner (`SHIFT_WINDOWS_MSI_RELEASES`); l'MSI viene comunque scaricato dal suo URL ufficiale e confrontato con la ricevuta.
 - Le due catture di una stessa app possono sembrare uguali: la versione aperta si legge nella colonna `FileVersion` del processo e nel registro.
 - Deskreen CE ha aperto la richiesta di Windows Firewall «Do you want to allow public and private networks to access this app?». La finestra di Windows è rimasta aperta dopo la rimozione di Deskreen e si vede sopra le catture di SimpleX, Whispering, Meetily e VSCodium; l'app è dietro e il processo con la sua finestra è nel log. Da quel punto il passo di chiusura chiude anche questa richiesta.
@@ -78,3 +78,12 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 - **Sniffnet** 1.5.1 → 1.6.0: installazione, aggiornamento e rimozione dal motore sono riuscite, ma dopo `Launch` nessun processo Sniffnet era in esecuzione e nessuna finestra si è aperta, in nessuna delle due versioni. Non entra nel manifest. [Log](sniffnet-escluso.log)
 - **Deskflow** 1.26.0: il suo MSI si ferma con l'errore 1603 perché richiede Microsoft Visual C++ Redistributable 14.50 già installato («Microsoft Visual C++ Redistributable v14.50 or later is required»). Un Windows appena installato non lo ha e il launcher non lo installa. Ricetta e ricevute tolte. [Log](deskflow-escluso.log)
 - **NormCap** 0.6.0: installazione, apertura e rimozione dal motore sono riuscite, ma ha una sola release con MSI Windows x64, quindi l'aggiornamento non si può provare. Come OpenUtau su Linux, non entra nel manifest. [Prove](normcap/)
+
+## Utente standard
+
+Il setup del launcher costruito da `f734e24` (`ShiftAnything-0.21.0-windows-x64-setup.exe`, non firmato, SHA-256 `8886a297…6b9689`) è stato installato come `ShiftQa50`, un utente standard fuori dal gruppo Administrators. Il launcher si apre con la sua finestra vera ([cattura](utente-standard/1-launcher-aperto.png)) e lo stato del suo aggiornamento è `check_failed`, non `installation_unsupported`: la copia installata è riconosciuta e fallisce solo il server di prova della PR #17, che è spento. Dettagli in [prova.log](utente-standard/prova.log).
+
+- **NAPS2** (MSI solo per tutto il computer): dopo «Install» e «Approve» nel launcher ([conferma](utente-standard/2-naps2-conferma.png)) Windows mostra l'UAC «Do you want to allow this app to make changes to your device?» con un nome di file a caso (`166e61c.msi`), «Verified publisher: NAPS2 Software» e «To continue, enter an admin username and password.» ([UAC](utente-standard/3-naps2-uac.png)).
+- **Zulip** (MSI con doppio ambito): il launcher chiede comunque l'installazione per tutto il computer (`ALLUSERS=1`; il log di Windows Installer scrive «Modifying ALLUSERS property. Its current value is '2'. Its new value: '1'»), quindi appare la stessa richiesta UAC con «Verified publisher: Kandra Labs, Inc.» ([UAC](utente-standard/6-zulip-uac.png)).
+
+Cosa vuol dire per chi installa: con un account standard ogni app nuova chiede nome e password di un amministratore. In questa VM l'unico amministratore è disattivato, quindi l'UAC offre solo «No». Dopo il «No» Windows Installer chiude con 1602 (annullata), non resta niente installato e il launcher torna a «Ready» con il pulsante «Install», senza dire che l'installazione non è avvenuta ([NAPS2](utente-standard/4-naps2-dopo-no.png), [Zulip](utente-standard/7-zulip-dopo-no.png)). Installazione, aggiornamento e rimozione dopo l'UAC sono provati dai cicli del runner qui sopra, che girano come amministratore.

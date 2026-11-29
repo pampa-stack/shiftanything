@@ -98,6 +98,11 @@ impl Paths {
         self.data.join("logs")
     }
 
+    /// What an app printed during its last launch from here: `<logs>/apps/<app>.log`.
+    pub fn launch_log(&self, app: &str) -> PathBuf {
+        self.logs().join("apps").join(format!("{app}.log"))
+    }
+
     /// Where tarball installs (FreeBSD, Linux without AppImage) are unpacked: `<data>/apps/<app>`.
     pub fn apps(&self) -> PathBuf {
         self.data.join("apps")

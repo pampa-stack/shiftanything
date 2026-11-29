@@ -65,7 +65,8 @@ mod linux {
         Install,
         Update,
         Remove,
-        Open(&'a [String]),
+        /// Run it with these arguments, its output going to this launch log.
+        Open(&'a [String], &'a Path),
     }
 
     #[cfg(test)]
@@ -359,7 +360,7 @@ mod linux {
             let (id, reference) = recipe(catalog_id)?;
             let deployments = self.deployments(&reference)?;
             let deployed = (!deployments.is_empty()).then(|| selected(&deployments));
-            if let Action::Open(args) = action {
+            if let Action::Open(args, log) = action {
                 let deployed = deployed.ok_or("This Flatpak is not installed")?;
                 if !exported_gui(&self.location(&reference, deployed)?, id) {
                     return Err("No verified desktop entry for this Flatpak".into());
@@ -380,7 +381,7 @@ mod linux {
                     command.arg("--player-operation-mode=pseudo-gui");
                 }
                 command.args(args);
-                process::check_desktop_start(command, Duration::from_secs(1))?;
+                process::check_desktop_start(command, process::DESKTOP_START_GRACE, Some(log))?;
                 return Ok(None);
             }
             let at_start = match action {
@@ -401,7 +402,7 @@ mod linux {
             };
             let target = match action {
                 Action::Install | Action::Update => Some(self.remote_commit(&reference)?),
-                Action::Remove | Action::Open(_) => None,
+                Action::Remove | Action::Open(..) => None,
             };
             // Revalidate after querying the network. Never add --reinstall or --delete-data.
             self.verify_remote()?;
@@ -423,7 +424,7 @@ mod linux {
                     .arg(format!("--commit={}", target.as_deref().ok_or("Missing verified Flatpak target")?))
                     .arg(&reference),
                 Action::Remove => command.args(["uninstall", "--user", "--noninteractive", "--assumeyes", &reference]),
-                Action::Open(_) => return Err("Already handled this Flatpak launch".into()),
+                Action::Open(..) => return Err("Already handled this Flatpak launch".into()),
             };
             let output = process::cancellable_output(command, || stop.check())?;
             if !output.status.success() {

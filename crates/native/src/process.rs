@@ -186,29 +186,150 @@ pub fn spawn_detached(mut cmd: Command) -> Result<(), String> {
     Ok(())
 }
 
-/// Reports immediate launcher errors without waiting for a running desktop app to close.
+/// How long a desktop app has to stay up before its launch counts as done. One that fails
+/// sooner (a missing system library, a broken package) is reported instead of a silent success.
 #[cfg(target_os = "linux")]
-pub(crate) fn check_desktop_start(mut cmd: Command, grace: Duration) -> Result<(), String> {
-    let mut child = cmd
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|error| format!("Couldn't start the desktop application ({error})"))?;
+pub(crate) const DESKTOP_START_GRACE: Duration = Duration::from_secs(5);
+
+/// The most of an app's output its launch log keeps. The rest is read and thrown away, so an app
+/// that stays open and prints a lot can't fill the disk.
+#[cfg(target_os = "linux")]
+const LAUNCH_LOG_LIMIT: u64 = 64 * 1024;
+
+/// The words every startup failure carries, which the interfaces look for to explain it.
+pub const CLOSED_AT_STARTUP: &str = "closed right after it started";
+
+/// Starts a desktop app and watches it for `grace`. An app still running then counts as started,
+/// and so does one that has already exited cleanly (a starter that handed over to the real
+/// window). One that exits with an error comes back as an error with its exit status and the
+/// last lines it printed. With a `log`, the app's output goes there (see [`output_relay`]);
+/// without one it is thrown away. The caller waits through `grace`: keep it off the UI thread.
+#[cfg(target_os = "linux")]
+pub(crate) fn check_desktop_start(mut cmd: Command, grace: Duration, log: Option<&Path>) -> Result<(), String> {
+    use std::os::unix::process::CommandExt;
+    let mut relay = log.and_then(output_relay);
+    let output = |relay: &Option<(std::process::Child, std::io::PipeWriter)>| {
+        relay.as_ref().and_then(|(_, pipe)| pipe.try_clone().ok()).map_or_else(Stdio::null, Stdio::from)
+    };
+    cmd.stdin(Stdio::null()).stdout(output(&relay)).stderr(output(&relay));
+    if let Some((relay, _)) = &relay {
+        // The relay and the app share a process group, so a signal to one group reaches both
+        // and the relay never goes away under an app that is still writing to it.
+        cmd.process_group(i32::try_from(relay.id()).unwrap_or(0));
+    }
+    let spawned = cmd.spawn();
+    // Only the app holds the pipe now: the relay sees its end when the app's last copy closes.
+    let relay = relay.take().map(|(relay, pipe)| {
+        drop(pipe);
+        relay
+    });
+    let mut child = match spawned {
+        Ok(child) => child,
+        Err(error) => {
+            reap(relay);
+            return Err(format!("Couldn't start the desktop application ({error})"));
+        }
+    };
     let start = Instant::now();
     loop {
         match child.try_wait() {
-            Ok(Some(status)) if status.success() => return Ok(()),
-            Ok(Some(status)) => return Err(format!("Desktop application exited during startup ({status})")),
+            Ok(Some(status)) if status.success() => {
+                reap(relay);
+                return Ok(());
+            }
+            Ok(Some(status)) => {
+                let said = relay.map(|relay| settle(relay, Duration::from_secs(1))).and(log).map(last_lines).unwrap_or_default();
+                return Err(startup_failure(status, &said));
+            }
             Ok(None) if start.elapsed() < grace => std::thread::sleep(Duration::from_millis(25)),
             result => {
                 std::thread::spawn(move || {
                     let _ = child.wait();
+                    reap(relay);
                 });
                 return result.map(|_| ()).map_err(|error| format!("Couldn't observe desktop application startup ({error})"));
             }
         }
     }
+}
+
+/// Starts the process that copies an app's output into `log`: the first [`LAUNCH_LOG_LIMIT`]
+/// bytes, then it keeps reading and discards the rest until the app closes its end. It is a
+/// separate process, so it outlives the launcher and the app never writes into a closed pipe
+/// (which would kill it) after the launcher quits. Returns it with the pipe's writing end for the
+/// app, or `None` when the log can't be set up: the app then starts without one.
+#[cfg(target_os = "linux")]
+fn output_relay(log: &Path) -> Option<(std::process::Child, std::io::PipeWriter)> {
+    use std::os::unix::process::CommandExt;
+    std::fs::create_dir_all(log.parent()?).ok()?;
+    // A new file each launch: an earlier copy of the app may still be writing to the old one.
+    let _ = std::fs::remove_file(log);
+    let file = std::fs::File::create(log).ok()?;
+    let (reader, writer) = std::io::pipe().ok()?;
+    let mut relay = command("/bin/sh");
+    relay
+        .args(["-c", r#"head -c "$1"; exec cat > /dev/null"#, "sh"])
+        .arg(LAUNCH_LOG_LIMIT.to_string())
+        .stdin(reader)
+        .stdout(file)
+        .stderr(Stdio::null())
+        .process_group(0);
+    Some((relay.spawn().ok()?, writer))
+}
+
+/// Waits up to `timeout` for the relay to copy what an app that just exited printed. Children
+/// the app left running may still hold the pipe; the relay is then reaped once they finish.
+#[cfg(target_os = "linux")]
+fn settle(mut relay: std::process::Child, timeout: Duration) {
+    let start = Instant::now();
+    while start.elapsed() < timeout {
+        if !matches!(relay.try_wait(), Ok(None)) {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    reap(Some(relay));
+}
+
+/// Collects a relay's exit status whenever it ends, without waiting for it here.
+#[cfg(target_os = "linux")]
+fn reap(relay: Option<std::process::Child>) {
+    if let Some(mut relay) = relay {
+        std::thread::spawn(move || {
+            let _ = relay.wait();
+        });
+    }
+}
+
+/// The last few non-empty lines of a launch log, without control characters and each cut to a
+/// readable length: what the app said just before it closed.
+#[cfg(target_os = "linux")]
+fn last_lines(log: &Path) -> Vec<String> {
+    const LINES: usize = 3;
+    const WIDTH: usize = 300;
+    let Ok(bytes) = std::fs::read(log) else { return Vec::new() };
+    let text = String::from_utf8_lossy(&bytes);
+    let mut lines: Vec<String> = text
+        .lines()
+        .rev()
+        .map(|line| line.chars().filter(|c| !c.is_control()).collect::<String>().trim().chars().take(WIDTH).collect::<String>())
+        .filter(|line| !line.is_empty())
+        .take(LINES)
+        .collect();
+    lines.reverse();
+    lines
+}
+
+/// The error for an app that closed during startup: how it ended, then its last lines.
+#[cfg(target_os = "linux")]
+fn startup_failure(status: std::process::ExitStatus, said: &[String]) -> String {
+    use std::os::unix::process::ExitStatusExt;
+    let how = match (status.code(), status.signal()) {
+        (Some(code), _) => format!("exit code {code}"),
+        (None, Some(signal)) => format!("signal {signal}"),
+        (None, None) => status.to_string(),
+    };
+    if said.is_empty() { format!("it {CLOSED_AT_STARTUP} ({how}).") } else { format!("it {CLOSED_AT_STARTUP} ({how}). It said:\n{}", said.join("\n")) }
 }
 
 /// Waits up to `timeout` for the process `pid` to exit, and says whether it has. A process that
@@ -411,6 +532,11 @@ pub fn launch_binary(exe: &Path, args: &[String]) -> Result<(), String> {
 /// sandbox `flatpak-spawn` does not pass the launcher's environment on, so each one becomes an
 /// `--env=` argument instead.
 pub fn launch_binary_with_env(exe: &Path, args: &[String], env: &[(&str, &std::ffi::OsStr)]) -> Result<(), String> {
+    spawn_detached(binary_command(exe, args, env))
+}
+
+/// The command [`launch_binary_with_env`] runs, for a caller that starts it another way.
+pub(crate) fn binary_command(exe: &Path, args: &[String], env: &[(&str, &std::ffi::OsStr)]) -> Command {
     let mut cmd = if in_sandbox() {
         let mut c = command("flatpak-spawn");
         c.arg("--host");
@@ -426,7 +552,22 @@ pub fn launch_binary_with_env(exe: &Path, args: &[String], env: &[(&str, &std::f
     if let Some(dir) = exe.parent() {
         cmd.current_dir(dir);
     }
-    spawn_detached(cmd)
+    cmd
+}
+
+/// Starts a desktop app the person asked to open. On Linux it is watched through
+/// [`DESKTOP_START_GRACE`] with its output in `log` (see [`check_desktop_start`]), so this blocks
+/// that long; elsewhere it returns once the app is started.
+pub(crate) fn start_desktop_app(cmd: Command, log: &Path) -> Result<(), String> {
+    #[cfg(target_os = "linux")]
+    {
+        check_desktop_start(cmd, DESKTOP_START_GRACE, Some(log))
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = log;
+        spawn_detached(cmd)
+    }
 }
 
 /// `--env=NAME=VALUE` for each of `env`, as `flatpak run` and `flatpak-spawn` take them.
@@ -918,11 +1059,47 @@ mod tests {
     fn desktop_start_reports_a_quick_failure_and_leaves_a_running_child_alone() {
         let mut failing = Command::new("/bin/sh");
         failing.args(["-c", "exit 42"]);
-        assert!(check_desktop_start(failing, Duration::from_secs(1)).unwrap_err().contains("42"));
+        assert!(check_desktop_start(failing, Duration::from_secs(1), None).unwrap_err().contains("42"));
 
         let mut running = Command::new("/bin/sh");
         running.args(["-c", "sleep 1; exit 42"]);
-        assert!(check_desktop_start(running, Duration::from_millis(50)).is_ok());
+        assert!(check_desktop_start(running, Duration::from_millis(50), None).is_ok());
+
+        // A starter that hands over to the real window and exits cleanly is a successful start.
+        let mut handed_over = Command::new("/bin/sh");
+        handed_over.args(["-c", "echo handing over; exit 0"]);
+        assert!(check_desktop_start(handed_over, Duration::from_secs(1), None).is_ok());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_startup_failure_quotes_the_last_lines_the_app_printed() {
+        let dir = tempfile::tempdir().unwrap();
+        let log = dir.path().join("logs/app.log");
+        let mut failing = Command::new("/bin/sh");
+        failing.args(["-c", "echo early; echo 'Error: missing libOpenGL.so.0' >&2; echo; echo 'install: libopengl0'; echo 'install: libglvnd' >&2; exit 3"]);
+        let error = check_desktop_start(failing, Duration::from_secs(5), Some(&log)).unwrap_err();
+        assert!(error.contains(CLOSED_AT_STARTUP), "{error}");
+        assert!(error.contains("exit code 3"), "{error}");
+        for line in ["Error: missing libOpenGL.so.0", "install: libopengl0", "install: libglvnd"] {
+            assert!(error.contains(line), "{line} missing from {error}");
+        }
+        assert!(!error.contains("early"), "only the last lines: {error}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_launch_log_stops_growing_at_its_limit_without_blocking_the_app() {
+        let dir = tempfile::tempdir().unwrap();
+        let log = dir.path().join("app.log");
+        // Far more than the limit and the pipe can hold: the app only gets to its exit if the
+        // relay keeps reading after the log is full.
+        let mut chatty = Command::new("/bin/sh");
+        chatty.args(["-c", "head -c 4000000 /dev/zero; exit 9"]);
+        let error = check_desktop_start(chatty, Duration::from_secs(10), Some(&log)).unwrap_err();
+        assert!(error.contains("exit code 9"), "{error}");
+        let kept = std::fs::metadata(&log).unwrap().len();
+        assert!(kept > 0 && kept <= LAUNCH_LOG_LIMIT, "{kept}");
     }
 
     /// A program found through a relative `PATH` entry comes back as an absolute path, so it is

@@ -1,0 +1,391 @@
+{
+ "checked": {
+  "commit": "63d35f702ee9e362e43263742981836ec0710384",
+  "content_sha256": "766a3395f07202208c6652df7005d2808ce9b35f0b9d77867272b592fce45a7a"
+ },
+ "commit": "63d35f702ee9e362e43263742981836ec0710384",
+ "faq": [
+  {
+   "answer": {
+    "en": "It makes your computer a host that sends games and applications to other devices running the Moonlight app.",
+    "it": "Serve a far diventare il tuo computer un host che manda giochi e applicazioni ad altri dispositivi tramite l'app Moonlight."
+   },
+   "cites": [
+    {
+     "quote": "Sunshine is the host: it runs on the PC with your games and applications.",
+     "sha256": "4f833129ed04e33331a3ab781d410f575971050976141b4e00155483a0b66d46",
+     "url": "https://sunshine.lizardbyte.dev/"
+    }
+   ],
+   "question": {
+    "en": "What is Sunshine for?",
+    "it": "A cosa serve Sunshine?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Sunshine runs on your own hardware and needs no cloud subscription; the documentation does not detail where its configuration files are saved.",
+    "it": "Sunshine gira sul tuo hardware e non richiede un abbonamento cloud; la documentazione non descrive nel dettaglio dove vengono salvati i file di configurazione."
+   },
+   "cites": [
+    {
+     "quote": "Sunshine is free, open-source software that runs on your own hardware.",
+     "sha256": "4f833129ed04e33331a3ab781d410f575971050976141b4e00155483a0b66d46",
+     "url": "https://sunshine.lizardbyte.dev/"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a host computer with your games and Sunshine installed, plus a device with the Moonlight client; an AMD, Intel or NVIDIA card helps, but software encoding is also available.",
+    "it": "Serve un computer host con i giochi e Sunshine installato, più un dispositivo con il client Moonlight; una scheda AMD, Intel o NVIDIA aiuta, ma è disponibile anche la codifica via software."
+   },
+   "cites": [
+    {
+     "quote": "Install the host on the computer that runs your games.",
+     "sha256": "4f833129ed04e33331a3ab781d410f575971050976141b4e00155483a0b66d46",
+     "url": "https://sunshine.lizardbyte.dev/"
+    },
+    {
+     "quote": "Install a client on your laptop, phone, TV, or handheld.",
+     "sha256": "4f833129ed04e33331a3ab781d410f575971050976141b4e00155483a0b66d46",
+     "url": "https://sunshine.lizardbyte.dev/"
+    },
+    {
+     "quote": "Software encoding is also available.",
+     "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+     "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "sunshine",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "2026.914.233613",
+ "repo": "https://github.com/SunshineStream/Sunshine",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Sunshine binaries are built using",
+       "sha256": "2115244ff0a390eba0a6fcf52409fa7b8a429fc24fdf77e6f45ad00037843781",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/building.md"
+      },
+      {
+       "quote": "cmake -B build -G Ninja -S .",
+       "sha256": "2115244ff0a390eba0a6fcf52409fa7b8a429fc24fdf77e6f45ad00037843781",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/building.md"
+      }
+     ],
+     "text": {
+      "en": "Binaries are built with CMake; the command `cmake -B build -G Ninja -S .` configures the build, which is then compiled with Ninja.",
+      "it": "I binari si compilano con CMake; il comando `cmake -B build -G Ninja -S .` configura la build, che poi si compila con Ninja."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "If you are using KMS, patching the Sunshine binary with",
+       "sha256": "2115244ff0a390eba0a6fcf52409fa7b8a429fc24fdf77e6f45ad00037843781",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/building.md"
+      },
+      {
+       "quote": "sudo setcap cap_sys_admin,cap_sys_nice+p /tmp/sunshine",
+       "sha256": "2115244ff0a390eba0a6fcf52409fa7b8a429fc24fdf77e6f45ad00037843781",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/building.md"
+      }
+     ],
+     "text": {
+      "en": "On Linux, KMS capture needs `setcap` with the `cap_sys_admin,cap_sys_nice+p` capabilities applied to the binary.",
+      "it": "Su Linux la cattura KMS richiede `setcap` con i permessi `cap_sys_admin,cap_sys_nice+p` applicati al binario."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Installing the CUDA Toolkit after Sunshine was compiled does not enable CUDA support",
+       "sha256": "2115244ff0a390eba0a6fcf52409fa7b8a429fc24fdf77e6f45ad00037843781",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/building.md"
+      },
+      {
+       "quote": "CUDA support is selected at compile time and is used for NVFBC capture and direct GPU-memory NVENC encoding.",
+       "sha256": "2115244ff0a390eba0a6fcf52409fa7b8a429fc24fdf77e6f45ad00037843781",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/building.md"
+      }
+     ],
+     "text": {
+      "en": "CUDA support is chosen at compile time, so installing CUDA afterwards requires rebuilding Sunshine.",
+      "it": "Il supporto CUDA si decide al momento della compilazione: installare CUDA dopo non basta, perché Sunshine va ricompilato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "A web UI is provided to allow configuration, and client pairing, from your favorite web browser.",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      }
+     ],
+     "text": {
+      "en": "Sunshine consists of a program running on the host computer and a web interface opened in the browser.",
+      "it": "Sunshine è fatto di un programma che gira sul computer host e di un'interfaccia web che si apre nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "They are available for FreeBSD, Linux, macOS, and Windows.",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      },
+      {
+       "quote": "Binaries of Sunshine are created for each release.",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "Packages exist for Windows, Linux, macOS and FreeBSD, so you install the program on the system you use.",
+      "it": "Esistono pacchetti per Windows, Linux, macOS e FreeBSD, quindi il programma si installa sul sistema che usi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "support for AMD, Intel, and Nvidia GPUs for hardware",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      },
+      {
+       "quote": "Software encoding is also available.",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      }
+     ],
+     "text": {
+      "en": "Video encoding can use an AMD, Intel or NVIDIA graphics card, or the processor through software encoding.",
+      "it": "La codifica del video può usare la scheda grafica AMD, Intel o NVIDIA, oppure il processore se la scheda non è supportata."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Sunshine is configured via the web ui, which is available on",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      },
+      {
+       "quote": "Ignore any warning given by your browser about",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "After installation you open the web UI over HTTPS; the certificate is self-signed, so the browser shows a warning to ignore.",
+      "it": "Dopo l'installazione si apre la web UI in HTTPS; il certificato è autofirmato, quindi il browser mostra un avviso da ignorare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Login to the web-ui",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      },
+      {
+       "quote": "Type in your PIN and press",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "To pair a client, log in to the web UI, open the `PIN` entry in the navbar, and enter the PIN shown by Moonlight.",
+      "it": "Per accoppiare un client si accede alla web UI, si apre la voce `PIN` nella barra di navigazione e si inserisce il PIN mostrato da Moonlight."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Find Moonlight clients and other tools for Sunshine in the",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "Featured apps, such as Moonlight clients, are listed in the `Featured Apps` tab of the interface.",
+      "it": "Le app in evidenza, come i client Moonlight, si trovano nella scheda `Featured Apps` dell'interfaccia."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Change the web-ui to your desired theme, using the dropdown menu in the navbar.",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "Sunshine has visual themes that you pick from a dropdown in the top bar of the web interface.",
+      "it": "Sunshine ha temi grafici che si scelgono dal menu a tendina nella barra in alto dell'interfaccia web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "client pairing, from your favorite web browser",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      }
+     ],
+     "text": {
+      "en": "The web interface, opened in a browser, is used to configure Sunshine and to pair devices.",
+      "it": "L'interfaccia web, che si apre nel browser, serve a configurare Sunshine e ad accoppiare i dispositivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "If you run into issues, logs are available in the",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "If something goes wrong, the Troubleshooting tab lists warnings and errors from the logs.",
+      "it": "Se qualcosa non funziona, la scheda Troubleshooting mostra avvisi ed errori con i log."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Sunshine has a RESTful API which can be used to interact with the service.",
+       "sha256": "77d4121e8ed6bdfcf714083e67f47a98b4463df7e10b791ea59df6a85b2a086c",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/api.md"
+      },
+      {
+       "quote": "Unless otherwise specified, authentication is required for all API calls.",
+       "sha256": "77d4121e8ed6bdfcf714083e67f47a98b4463df7e10b791ea59df6a85b2a086c",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/api.md"
+      }
+     ],
+     "text": {
+      "en": "The server exposes a REST API; unless stated otherwise, authentication is required, and reading the configuration uses `GET /api/config`.",
+      "it": "Il server espone un'API REST; salvo eccezioni serve l'autenticazione, e per leggere la configurazione si usa `GET /api/config`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "State-changing API endpoints (POST, DELETE) are protected against Cross-Site Request Forgery (CSRF) attacks.",
+       "sha256": "77d4121e8ed6bdfcf714083e67f47a98b4463df7e10b791ea59df6a85b2a086c",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/api.md"
+      },
+      {
+       "quote": "does not apply to non-browser clients that explicitly provide credentials with every request",
+       "sha256": "77d4121e8ed6bdfcf714083e67f47a98b4463df7e10b791ea59df6a85b2a086c",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/api.md"
+      }
+     ],
+     "text": {
+      "en": "Calls that change data, namely POST and DELETE, are guarded against cross-site request forgery; browsers must send an `X-CSRF-Token` header, while non-browser clients are exempt.",
+      "it": "Le richieste che modificano dati, cioè POST e DELETE, sono protette da CSRF; dal browser serve il token `X-CSRF-Token`, mentre i client non browser ne sono esentati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "When an application is started, if there is an application already running, it will be terminated.",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      },
+      {
+       "quote": "If any of the prep-commands fail, starting the application is aborted.",
+       "sha256": "57b3ab23ba70a311a57fffcef4d006cab9bff033d3e7189708b7e9db1d4b17d8",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/docs/getting_started.md"
+      }
+     ],
+     "text": {
+      "en": "Starting an app closes any app already running, and a failing prep-command aborts the start.",
+      "it": "Quando un'applicazione parte, quella già in esecuzione viene chiusa; se un comando di preparazione fallisce, l'avvio viene annullato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Sunshine is a self-hosted game stream host for Moonlight.",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      },
+      {
+       "quote": "You can connect to Sunshine from any Moonlight client on a variety of",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      }
+     ],
+     "text": {
+      "en": "Sunshine turns your computer into a game streaming server: the game runs there and the picture appears on other devices that connect to it.",
+      "it": "Sunshine trasforma il tuo computer in un server per i giochi: il gioco gira lì e lo schermo appare su altri dispositivi che lo richiedono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Offering low-latency, cloud gaming server capabilities",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      },
+      {
+       "quote": "support for AMD, Intel, and Nvidia GPUs for hardware",
+       "sha256": "9272b224e7adf9b9ed0167a59da4865ad07f4debd34c25eaba8add4b96558846",
+       "url": "https://raw.githubusercontent.com/SunshineStream/Sunshine/63d35f702ee9e362e43263742981836ec0710384/README.md"
+      }
+     ],
+     "text": {
+      "en": "Streaming is designed for low delay and can use the video card to compress the picture before sending it.",
+      "it": "Lo streaming è pensato per avere poco ritardo e può usare la scheda video per comprimere l'immagine prima di inviarla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Pair your client with Sunshine, choose an application, and start streaming.",
+       "sha256": "4f833129ed04e33331a3ab781d410f575971050976141b4e00155483a0b66d46",
+       "url": "https://sunshine.lizardbyte.dev/"
+      }
+     ],
+     "text": {
+      "en": "To connect a device you pair the client with Sunshine, then choose the application to launch.",
+      "it": "Per collegare un dispositivo si accoppiano il client e Sunshine, poi si sceglie l'applicazione da avviare."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2026.914.233613"
+}

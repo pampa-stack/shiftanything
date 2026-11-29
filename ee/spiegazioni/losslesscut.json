@@ -1,0 +1,340 @@
+{
+ "checked": {
+  "commit": "2610284b6c9a68db124a7a2ef436464ce41ea1d2",
+  "content_sha256": "c9872e72f249212d118bd4634b5dee6235c79c54cd0f085ad5e3f47fafa25ab7"
+ },
+ "commit": "2610284b6c9a68db124a7a2ef436464ce41ea1d2",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to cut, join and prepare video and audio files in seconds, without losing quality.",
+    "it": "Serve a tagliare, unire e preparare file video e audio in pochi secondi, senza perdere qualità."
+   },
+   "cites": [
+    {
+     "quote": "LosslessCut cuts, merges and edits video and audio files without re-encoding them",
+     "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+     "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+    },
+    {
+     "quote": "Shave gigabytes off video and audio files in seconds without loss of quality",
+     "sha256": "04ee78c421778d217e097f970dccfc51046272b9900f4e783695dd462f256e9b",
+     "url": "https://losslesscut.app/"
+    }
+   ],
+   "question": {
+    "en": "What is LosslessCut for?",
+    "it": "A cosa serve LosslessCut?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The original video is not changed: exporting creates a new file. LosslessCut has no ads or tracking, and saving segments to resume work can be turned off in the settings.",
+    "it": "Il video originale non viene modificato: l'esportazione crea un file nuovo. LosslessCut non ha pubblicità né tracciamento, e il salvataggio dei segmenti per riprendere il lavoro si può disattivare nelle impostazioni."
+   },
+   "cites": [
+    {
+     "quote": "The original video file will not be modified",
+     "sha256": "3394cb16b112917f30bc0a190120fb6e55b227cc0fc37d84306c43aee13d6c43",
+     "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/getting-started.md"
+    },
+    {
+     "quote": "LosslessCut has no ads or tracking",
+     "sha256": "1dd0a0f4168e022196af78898542971103b881f6d0fad5b5210965c2eba6dd6f",
+     "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/faq.md"
+    },
+    {
+     "quote": "You can turn them off in the settings",
+     "sha256": "1dd0a0f4168e022196af78898542971103b881f6d0fad5b5210965c2eba6dd6f",
+     "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/faq.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer with Windows, macOS or Linux. It is best to download it only from official sources: the website, GitHub or the app stores.",
+    "it": "Un computer con Windows, macOS o Linux. Conviene scaricarla solo da fonti ufficiali: il sito, GitHub o gli store."
+   },
+   "cites": [
+    {
+     "quote": "Windows, macOS and Linux",
+     "sha256": "1dd0a0f4168e022196af78898542971103b881f6d0fad5b5210965c2eba6dd6f",
+     "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/faq.md"
+    },
+    {
+     "quote": "The only official sources of LosslessCut are this website",
+     "sha256": "04ee78c421778d217e097f970dccfc51046272b9900f4e783695dd462f256e9b",
+     "url": "https://losslesscut.app/"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "losslesscut",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v3.70.2",
+ "repo": "https://github.com/mifi/lossless-cut",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "LosslessCut can be controlled via a HTTP API",
+       "sha256": "5a4f1672c8f25989772581b023488336dea0e735025fbc3688c79c56066d75bd",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/api.md"
+      },
+      {
+       "quote": "so it cannot be reached from other computers",
+       "sha256": "5a4f1672c8f25989772581b023488336dea0e735025fbc3688c79c56066d75bd",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/api.md"
+      }
+     ],
+     "text": {
+      "en": "The HTTP interface is enabled with the `--http-api` flag and listens only on `127.0.0.1`.",
+      "it": "L'interfaccia HTTP si attiva con il flag `--http-api` e ascolta solo su `127.0.0.1`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Simulate a keyboard press action in an already running instance",
+       "sha256": "efb554055c4c1e4d517f1ff99602f6dc546d4ed43939213becef26ec44c04e22",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/cli.md"
+      }
+     ],
+     "text": {
+      "en": "From the command line, `--keyboard-action` sends a keyboard action to an instance that is already running.",
+      "it": "Da riga di comando, `--keyboard-action` invia un'azione da tastiera a un'istanza già aperta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "LosslessCut [options] [files]",
+       "sha256": "efb554055c4c1e4d517f1ff99602f6dc546d4ed43939213becef26ec44c04e22",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/cli.md"
+      },
+      {
+       "quote": "Settings are validated, and if the JSON or any key or value is invalid",
+       "sha256": "efb554055c4c1e4d517f1ff99602f6dc546d4ed43939213becef26ec44c04e22",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/cli.md"
+      }
+     ],
+     "text": {
+      "en": "The base command is LosslessCut followed by options and files, and some settings can be passed with `--settings-json`.",
+      "it": "Il comando base è LosslessCut seguito da opzioni e file, e alcune impostazioni si possono passare con `--settings-json`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "fueled by the awesome FFmpeg which does all the grunt work",
+       "sha256": "e17ed3df5bd001d345fcb839d2ce4455e460684a9b97b74f1ba099a1fac67d88",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program is a graphical window built on top of FFmpeg, the engine that does the real work.",
+      "it": "Il programma è una finestra grafica costruita sopra FFmpeg, il motore che fa il lavoro vero e proprio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Opens almost any format FFmpeg can read",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "The program opens almost any format that FFmpeg can read.",
+      "it": "Il programma apre quasi qualsiasi formato che FFmpeg sa leggere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "LosslessCut uses the Chromium browser's HTML5 video player",
+       "sha256": "e17ed3df5bd001d345fcb839d2ce4455e460684a9b97b74f1ba099a1fac67d88",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/README.md"
+      }
+     ],
+     "text": {
+      "en": "The preview uses a built-in video player based on the same engine as the Chromium browser.",
+      "it": "L'anteprima usa un lettore video integrato, basato sullo stesso motore del browser Chromium."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Video thumbnails and audio waveform on the timeline",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      },
+      {
+       "quote": "Timeline with zoom and frame/keyframe jumping",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "The timeline shows video thumbnails and an audio waveform, with zoom and jumps to keyframes.",
+      "it": "La timeline mostra miniature dei video e la forma d'onda dell'audio, con zoom e salto ai keyframe."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Keyboard shortcut workflow, with customizable shortcuts",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "Keyboard shortcuts can be customized from the dedicated dialog.",
+      "it": "Le scorciatoie da tastiera sono personalizzabili dalla finestra dedicata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Simple and advanced mode, dark and light themes, and 26 languages",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "The interface has a simple mode and an advanced mode, and it can be light or dark.",
+      "it": "L'interfaccia ha una modalità semplice e una avanzata, e può essere chiara o scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "in the bottom left to enable additional functionality",
+       "sha256": "1dd0a0f4168e022196af78898542971103b881f6d0fad5b5210965c2eba6dd6f",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/faq.md"
+      }
+     ],
+     "text": {
+      "en": "The button at the bottom left turns on the advanced view and shows more functions.",
+      "it": "Il pulsante in basso a sinistra attiva la vista avanzata e mostra più funzioni."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Because lossless cuts start from the keyframe before the cut point",
+       "sha256": "1dd0a0f4168e022196af78898542971103b881f6d0fad5b5210965c2eba6dd6f",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/faq.md"
+      }
+     ],
+     "text": {
+      "en": "The cut starts at the keyframe before the chosen point, so the start can be a few seconds early.",
+      "it": "Il taglio parte dal keyframe che precede il punto scelto, quindi l'inizio può risultare anticipato di qualche secondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Segments are saved per file in a project file",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "Segments are stored per file in the `.llc` project file, so work can resume when the file is reopened.",
+      "it": "I segmenti sono salvati per file nel progetto `.llc`, così il lavoro può riprendere alla riapertura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The files must have identical codec parameters",
+       "sha256": "1dd0a0f4168e022196af78898542971103b881f6d0fad5b5210965c2eba6dd6f",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/faq.md"
+      },
+      {
+       "quote": "Lossless merge/concatenation of files with identical codec parameters",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "Merging requires files with identical codec parameters.",
+      "it": "Le unioni richiedono file con parametri di codec identici."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "LosslessCut cuts, merges and edits video and audio files without re-encoding them",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      },
+      {
+       "quote": "Everything is extremely fast because it does an almost direct data copy",
+       "sha256": "e17ed3df5bd001d345fcb839d2ce4455e460684a9b97b74f1ba099a1fac67d88",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/README.md"
+      }
+     ],
+     "text": {
+      "en": "LosslessCut cuts video and audio without re-encoding them: the data is copied in pieces, so the work is quick and the original quality stays intact.",
+      "it": "LosslessCut serve a tagliare video e audio senza ricodificarli: il file viene copiato a pezzi, quindi il lavoro è rapido e la qualità resta quella originale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Cut out commercials from a recorded TV show",
+       "sha256": "5d699ec0d5445a24849b7b6b4a1235babff8041174af9b20ff7f27158cc2f844",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/features.md"
+      }
+     ],
+     "text": {
+      "en": "For example, you can remove the ads from a recorded TV show and save it in another format, without losing quality.",
+      "it": "Esempio concreto: si possono togliere le pubblicità da una registrazione TV e salvarla in un altro formato, senza perdere qualità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "LosslessCut is maintained by me alone and will always remain free and open source",
+       "sha256": "e17ed3df5bd001d345fcb839d2ce4455e460684a9b97b74f1ba099a1fac67d88",
+       "url": "https://raw.githubusercontent.com/mifi/lossless-cut/2610284b6c9a68db124a7a2ef436464ce41ea1d2/README.md"
+      }
+     ],
+     "text": {
+      "en": "It is free and open source, maintained by a single person.",
+      "it": "È gratuito e open source, mantenuto da una sola persona."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.70.2"
+}

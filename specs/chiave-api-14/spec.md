@@ -24,10 +24,11 @@ Un agente esterno (curl, uno script, un coding agent) parla con l'app su `http:/
 
 ### Chiavi
 
-1. **Creazione** dalle Impostazioni dell'app Tauri: nome e permessi scelti con caselle. L'app genera 32 byte casuali. Formato: `sfa_<id di 16 caratteri esadecimali>_<segreto in base64url senza padding>`. La chiave intera si mostra una volta sola, con il pulsante Copia.
+1. **Creazione** dalle Impostazioni dell'app Tauri: nome e permessi scelti con caselle. L'app genera 32 byte casuali. Formato: `sfa_<id di 16 caratteri esadecimali>_<segreto di 64 caratteri esadecimali>`. La chiave intera si mostra una volta sola, con il pulsante Copia.
 2. **Dove sta:** il segreto e i permessi stanno solo nel portachiavi del sistema (servizio `ShiftAnything local API`, account = id della chiave). Su disco (`<dati>/local-api/keys.json`) c'è solo l'elenco per la finestra: id, nome, permessi, data di creazione. I permessi che contano sono quelli del portachiavi.
-3. **Revoca:** cancella la voce dal portachiavi e dall'elenco; la richiesta successiva con quella chiave è rifiutata subito (cache in memoria svuotata).
-4. **Mai in chiaro:** la chiave non va mai in file, log, registro delle azioni, messaggi d'errore o output di `eprintln!`. Il registro scrive solo l'id.
+3. **Revoca:** toglie la chiave dalla memoria e dall'elenco, poi dal portachiavi; la richiesta successiva è rifiutata subito, anche se il portachiavi non risponde.
+4. **Lettura del portachiavi:** solo all'accensione dell'API e alla creazione, mai durante una richiesta (un avviso del sistema non deve bloccare il server).
+5. **Mai in chiaro:** la chiave non va mai in file, log, registro delle azioni, messaggi d'errore o output di `eprintln!`. Il registro scrive solo l'id.
 
 ### Permessi (scelti alla creazione, almeno uno)
 
@@ -65,18 +66,18 @@ Un agente esterno (curl, uno script, un coding agent) parla con l'app su `http:/
 
 ### Registro delle azioni
 
-Ogni richiesta, accettata o rifiutata, aggiunge una riga JSON a `<dati>/local-api/audit.jsonl`: ora, id della chiave (o niente), metodo, percorso senza query, stato HTTP, motivo, `request_id` se c'è. Oltre 1 MiB il file passa a `audit.jsonl.1` (uno solo). Le Impostazioni mostrano le ultime 10 righe.
+Ogni richiesta aggiunge una riga JSON: ora, id della chiave (o niente), metodo, percorso senza query e senza pezzi a forma di chiave, stato HTTP, motivo, `request_id` se c'è. Le richieste con chiave valida vanno in `<dati>/local-api/audit.jsonl`, i rifiuti senza chiave valida in `refused.jsonl`, così un'inondazione dal browser non cancella le azioni vere. Oltre 1 MiB ogni file passa a `.1` (uno solo). Le Impostazioni mostrano le ultime 10 azioni.
 
 ### Interruttore
 
-Nelle Impostazioni dell'app Tauri, una sezione «API locale»: interruttore (spento di base, salvato in `<dati>/local-api/settings.json`), stato (accesa, porta occupata, portachiavi non disponibile), elenco chiavi con Revoca, creazione chiave, ultime azioni. Funziona solo con il ciclo di vita attivo (come l'MCP). Se la porta è occupata l'interruttore torna spento con il motivo.
+Nelle Impostazioni dell'app Tauri, una sezione «API locale»: interruttore (spento di base, salvato in `<dati>/local-api/settings.json`), stato (accesa, porta occupata, portachiavi non disponibile), elenco chiavi con Revoca, creazione chiave, ultime azioni. Funziona solo con il ciclo di vita attivo (come l'MCP). Se la porta è occupata l'interruttore resta acceso, mostra il motivo e riprova a ogni apertura delle Impostazioni e a ogni avvio; prima di un riavvio dell'app il server si ferma.
 
 ## Criteri di finito
 
 1. Test che **falliscono senza il controllo** (ognuno provato togliendo il controllo):
    - chiave sbagliata e chiave assente → 401;
-   - `Host` diverso (`evil.example`, `127.0.0.1:1`) → rifiutata;
-   - `Origin: https://evil.example` → 403, e nessuna risposta ha `Access-Control-Allow-Origin`;
+   - `Host` diverso (`evil.example`, `127.0.0.1:1`) con chiave valida → esattamente 421;
+   - `Origin: https://evil.example` o `Sec-Fetch-Site: cross-site` con chiave valida → esattamente 403;
    - chiave con solo `read` che chiede `install` → 403; con `install` → 202 e `request.json` letto da `take_request_in`;
    - il server è legato a un indirizzo di loopback (`local_addr().ip().is_loopback()`), e una connessione all'indirizzo di rete della macchina, se esiste, è rifiutata;
    - chiave revocata → 401.

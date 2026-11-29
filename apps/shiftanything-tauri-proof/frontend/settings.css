@@ -47,3 +47,16 @@
 @media (max-width: 740px) {
   .launcher-settings .set-b { grid-template-columns: minmax(0, 1fr); }
 }
+
+.launcher-settings .local-api { grid-column: 1 / -1; }
+.launcher-settings .local-api h4 { margin: 14px 0 6px; font-size: 13px; }
+.api-new { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--bd); border-radius: 3px; display: grid; gap: 10px; }
+.api-new legend { padding: 0 4px; color: var(--dim); }
+.api-name { display: grid; gap: 4px; color: var(--dim); }
+.api-name input { max-width: 360px; padding: 6px 10px; color: var(--tx); background: var(--bg); border: 1px solid var(--bd2); border-radius: 3px; font: inherit; }
+.api-perms { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.api-new .btn.solid { justify-self: start; }
+.api-key { min-height: 0; user-select: all; }
+.api-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.api-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--dim); overflow-wrap: anywhere; font-family: var(--mono); font-size: 11px; }
+.launcher-settings :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }

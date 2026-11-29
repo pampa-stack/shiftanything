@@ -84,7 +84,7 @@ WINDOWS = "--features windows-lifecycle --target x86_64-pc-windows-gnu --locked"
 # Il Python del venv è un parametro per poter provare lo spezzone fuori da Docker (tools/tests/test_controlli_pr_passi.py).
 PONTE_TESTS = """
 if [ -f tools/tests/test_verify_mcp_ponte.py ]; then
-{python} - <<'PY' || exit 1
+{python} - <<'PY' || rc=1
 import sys, unittest
 suite = unittest.defaultTestLoader.discover("tools/tests", pattern="test_verify_mcp_ponte.py")
 result = unittest.TextTestRunner(verbosity=2).run(suite)
@@ -97,8 +97,9 @@ if not result.wasSuccessful():
 PY
 fi
 """
-VERIFICA_MCP = ('python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --no-index --find-links /wheels --quiet $CONTROLLI_PINS'
-                " && /tmp/venv/bin/python tools/verify_mcp.py || exit 1\n" + PONTE_TESTS.format(python="/tmp/venv/bin/python"))
+# I due controlli girano sempre tutti e due: il log di un rosso dice se è rotto `verify_mcp.py`, il ponte o entrambi.
+VERIFICA_MCP = ('python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --no-index --find-links /wheels --quiet $CONTROLLI_PINS || exit 1\n'
+                "rc=0\n/tmp/venv/bin/python tools/verify_mcp.py || rc=1" + PONTE_TESTS.format(python="/tmp/venv/bin/python") + "exit $rc")
 # I tre controlli dell'edizione dell'elenco (#96). Ognuno gira solo se il suo file c'è nell'albero unito (un ramo base vecchio non li ha).
 # Il filtro di cargo che non trova nessun test uscirebbe 0: si chiede almeno una riga `test result: ok. N passed` con N > 0.
 EDITION_SCRIPT = """rc=0

@@ -42,7 +42,7 @@ class Workdir(unittest.TestCase):
 
 class BridgeTestsStep(Workdir):
     def run_part(self):
-        return self.bash(checks.PONTE_TESTS.format(python=sys.executable))
+        return self.bash("rc=0\n" + checks.PONTE_TESTS.format(python=sys.executable) + "exit $rc")
 
     def test_a_branch_without_the_bridge_tests_does_not_fail(self):
         result = self.run_part()
@@ -81,6 +81,8 @@ class BridgeTestsStep(Workdir):
     def test_the_real_step_runs_the_bridge_tests_after_verify_mcp_in_the_venv(self):
         script = next(step.script for step in checks.STEPS if step.key == "verifica-mcp")
         self.assertLess(script.index("tools/verify_mcp.py"), script.index("test_verify_mcp_ponte.py"))
+        self.assertNotIn("|| exit 1\n/tmp/venv/bin/python tools/verify_mcp.py", script)
+        self.assertIn("verify_mcp.py || rc=1", script, "un verify_mcp.py rosso non salta i test del ponte: il log dice cosa è rotto")
         self.assertIn("/tmp/venv/bin/python - <<'PY'", script)
         self.assertNotIn("{python}", script)
 

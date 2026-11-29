@@ -1899,7 +1899,9 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         },
         "logseq" => WindowsMsiRecipe { exes: &["Logseq.exe"], four_part_version: true, ..publisher(c::LOGSEQ.repo, &["Logseq"]) },
         "mattermost" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::MATTERMOST.repo, &["Mattermost, Inc."]) },
-        "rocketchat" => WindowsMsiRecipe { exes: &["Rocket.Chat.exe"], four_part_version: true, ..publisher(c::ROCKET_CHAT.repo, &["Rocket.Chat Support"]) },
+        "rocketchat" => {
+            WindowsMsiRecipe { exes: &["Rocket.Chat.exe"], four_part_version: true, ..publisher(c::ROCKET_CHAT.repo, &["Rocket.Chat Support"]) }
+        }
         "zeal" => WindowsMsiRecipe { ..publisher(c::ZEAL.repo, &["Oleg Shparber"]) },
         "yubico-authenticator" => WindowsMsiRecipe {
             folders: &["Yubico"],
@@ -1911,7 +1913,11 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "lrcget" => WindowsMsiRecipe { ..publisher(c::LRCGET.repo, &["lrclib"]) },
         "solomd" => WindowsMsiRecipe { ..publisher(c::SOLOMD.repo, &["zhitong"]) },
         "opendeck" => WindowsMsiRecipe { ..publisher(c::OPENDECK.repo, &["Aman Khanna (nekename)"]) },
-        "beekeeper-studio" => WindowsMsiRecipe { exes: &["Beekeeper Studio.exe"], four_part_version: true, ..publisher(c::BEEKEEPER_STUDIO.repo, &["Beekeeper Studio Team"]) },
+        "beekeeper-studio" => WindowsMsiRecipe {
+            exes: &["Beekeeper Studio.exe"],
+            four_part_version: true,
+            ..publisher(c::BEEKEEPER_STUDIO.repo, &["Beekeeper Studio Team"])
+        },
         "clypra" => WindowsMsiRecipe { ..publisher(c::CLYPRA.repo, &["AIEraDev"]) },
         "wasabi-wallet" => {
             WindowsMsiRecipe { folders: &["WasabiWallet"], exes: &["wassabee.exe"], ..publisher(c::WASABI_WALLET.repo, &["zkSNACKs"]) }

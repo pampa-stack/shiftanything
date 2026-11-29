@@ -6,6 +6,10 @@ FROM ubuntu:24.04
 
 # Un server dei pacchetti che non risponde non deve fermare la ricostruzione per ore (29 nov 2026: apt-get update senza
 # risposta per 32 minuti): tempo massimo di 30 secondi per richiesta e 3 tentativi.
+# Specchio dei pacchetti alternativo, se archive.ubuntu.com non risponde (29 nov 2026: irraggiungibile da VPS2 per ore, mentre
+# lo specchio del fornitore rispondeva). Si passa con CONTROLLI_APT_MIRROR=http://... nell'ambiente del comando.
+ARG APT_MIRROR=""
+RUN if [ -n "$APT_MIRROR" ]; then sed -i "s#http://archive.ubuntu.com/ubuntu/#${APT_MIRROR%/}/#g" /etc/apt/sources.list.d/ubuntu.sources; fi
 RUN printf 'Acquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nAcquire::Retries "3";\n' > /etc/apt/apt.conf.d/80-controlli
 
 # Gli stessi pacchetti della CI (.github/workflows/ci.yml), quelli che Tauri 2 chiede su Ubuntu

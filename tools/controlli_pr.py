@@ -42,6 +42,7 @@ IMAGE_MAX_AGE = 7 * 24 * 3600
 SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
 SAFE_SHA = re.compile(r"^[0-9a-f]{40}$")
 SAFE_PIN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*==[A-Za-z0-9][A-Za-z0-9_.!+-]*$")
+SAFE_MIRROR = re.compile(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/[A-Za-z0-9._/-]*)?$")
 SAFE_PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
 ALLOWED_SOURCES = ("registry+https://github.com/rust-lang/crates.io-index", "git+https://github.com/storytold/")
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
@@ -435,8 +436,11 @@ class Checker:
         if not fresh:
             self.say("Immagine da costruire o aggiornare")
             old_id = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"], check=False).stdout.strip()
+            mirror = os.environ.get("CONTROLLI_APT_MIRROR", "")
+            if mirror and not SAFE_MIRROR.match(mirror):
+                raise Stop(8, "CONTROLLI_APT_MIRROR non è un indirizzo http(s) semplice")
             build = run_tool(["docker", "build", "--pull", "--no-cache", "--label", f"dockerfile.sha256={digest}", "--label", f"built.epoch={int(time.time())}",
-                              "-t", IMAGE, str(dockerfile.parent)], timeout=1800, check=False)
+                              *(["--build-arg", f"APT_MIRROR={mirror}"] if mirror else []), "-t", IMAGE, str(dockerfile.parent)], timeout=1800, check=False)
             if build.returncode != 0:
                 if not have:
                     raise Stop(8, f"Immagine {IMAGE} non costruita: {build.stderr.strip()[-300:]}")

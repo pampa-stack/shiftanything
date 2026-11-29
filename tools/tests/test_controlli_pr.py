@@ -512,6 +512,16 @@ class CycleTests(unittest.TestCase):
         self.run_cycle("--forza")
         self.assertEqual(len([entry for entry in self.log("docker.log") if "build" in entry]), 1)
 
+    def test_the_apt_mirror_is_passed_to_the_build_and_checked(self):
+        self.run_cycle(CONTROLLI_APT_MIRROR="http://nova.clouds.archive.ubuntu.com/ubuntu")
+        build = [entry for entry in self.log("docker.log") if "build" in entry][0]["build"]
+        self.assertEqual(build[build.index("--build-arg") + 1], "APT_MIRROR=http://nova.clouds.archive.ubuntu.com/ubuntu")
+        (self.fake / "image.json").unlink()
+        builds = len([entry for entry in self.log("docker.log") if "build" in entry])
+        code, out, err = self.run_cycle(CONTROLLI_APT_MIRROR="http://x; rm -rf /")
+        self.assertEqual(code, 8, out + err)
+        self.assertEqual(len([entry for entry in self.log("docker.log") if "build" in entry]), builds, "con un indirizzo strano non si costruisce niente")
+
     def test_the_old_image_is_removed_after_a_rebuild(self):
         self.run_cycle()
         labels = json.loads((self.fake / "image.json").read_text(encoding="utf-8"))

@@ -2,6 +2,7 @@
   const invoke = window.__TAURI__.core.invoke;
   const language = document.documentElement.lang;
   const it = language === 'it';
+  const {shiftFormat} = window;
   const label = value => value?.[language] || value?.en || '';
   const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const showEvent = 'shiftanything:surface';
@@ -125,7 +126,6 @@
       ['linux', 'Linux', 'brand/linux.png'],
       ['freebsd', 'FreeBSD'],
     ];
-    const compact = new Intl.NumberFormat(language, {notation:'compact', maximumFractionDigits:1});
     const fullNumber = new Intl.NumberFormat(language);
     const content = node('div', '', 'find-content');
     find.classList.add('find-panel');
@@ -169,13 +169,13 @@
       logo.dataset.findLogo = app.id;
       const summary = node('div', '', 'find-app-summary');
       const byline = node('div', '', 'find-byline');
-      byline.append(node('span', app.author));
+      byline.append(node('span', shiftFormat.author(app.author, language)));
       if (app.stars?.count) {
-        const stars = node('span', `★ ${compact.format(app.stars.count)}`, 'star-count');
+        const stars = node('span', `★ ${shiftFormat.count(app.stars.count)}`, 'star-count');
         stars.title = `${fullNumber.format(app.stars.count)} · ${it?'Stelle GitHub':'GitHub stars'}`;
         byline.append(stars);
       } else if (app.popularity?.kind === 'flathub_installs') {
-        byline.append(node('span', `${compact.format(app.popularity.count)} Flathub`, 'star-count'));
+        byline.append(node('span', `${shiftFormat.count(app.popularity.count)} Flathub`, 'star-count'));
       }
       if (app.repo?.startsWith('https://github.com/')) byline.append(source('GitHub', app.id, app.repo));
       const description = node('p', label(app.description), 'find-description');
@@ -268,7 +268,6 @@
     const rankingHeading = it ? 'Classifica' : 'Rankings';
     const confirmedTitle = it ? 'Alternative libere confermate' : 'Confirmed open source alternatives';
     const confirmedMetric = it ? 'Alternative confermate' : 'Confirmed alternatives';
-    const compact = new Intl.NumberFormat(language, {notation:'compact', maximumFractionDigits:1});
     const percentage = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:1});
     const detailLabel = it ? 'Scheda' : 'App details';
     kits.classList.add('kits-panel');
@@ -356,8 +355,8 @@
       logo.setAttribute('aria-hidden', 'true');
       logo.dataset.kitLogo = app.id;
       identity.append(logo, node('strong', app.name));
-      if (app.stars?.count) identity.append(node('span', `★ ${compact.format(app.stars.count)}`, 'kit-popularity'));
-      else if (app.popularity?.kind === 'flathub_installs') identity.append(node('span', `${compact.format(app.popularity.count)} Flathub`, 'kit-popularity'));
+      if (app.stars?.count) identity.append(node('span', `★ ${shiftFormat.count(app.stars.count)}`, 'kit-popularity'));
+      else if (app.popularity?.kind === 'flathub_installs') identity.append(node('span', `${shiftFormat.count(app.popularity.count)} Flathub`, 'kit-popularity'));
       return identity;
     }
     function appDetails(app) {

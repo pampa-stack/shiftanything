@@ -34,7 +34,14 @@ pub(crate) fn start(args: Vec<OsString>) -> Result<Option<Launch>, StartupError>
         let (Some(sha256), Some(version)) = (sha256.to_str(), version.to_str()) else {
             return Err("--install-update-deb takes UTF-8 arguments".into());
         };
-        crate::launcher_update::install_update_deb(Path::new(package), sha256, version)?;
+        if let Err(error) = crate::launcher_update::install_update_deb(Path::new(package), sha256, version) {
+            if let Some(code) = crate::launcher_update::elevated_exit_code(error) {
+                // The launcher that asked for root reads this code to tell the user what happened.
+                eprintln!("Error: {error:?}");
+                std::process::exit(code);
+            }
+            return Err(error.into());
+        }
         return Ok(None);
     }
     #[cfg(windows)]

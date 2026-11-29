@@ -38,3 +38,6 @@ pub mod automation;
 pub mod shifter;
 
 pub mod kits;
+
+#[cfg(test)]
+mod funzioni;

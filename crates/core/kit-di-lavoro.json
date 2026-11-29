@@ -233,14 +233,6 @@
                 "en": "Annotate and review the supplied PDF."
               },
               "source": "https://flathub.org/apps/org.kde.okular"
-            },
-            {
-              "app": "pdfarranger",
-              "use": {
-                "it": "Riordina, ruota e ritaglia le pagine del PDF.",
-                "en": "Reorder, rotate and crop PDF pages."
-              },
-              "source": "https://flathub.org/apps/com.github.jeromerobert.pdfarranger"
             }
           ]
         }
@@ -3066,44 +3058,157 @@
   ],
   "rankings": [
     {
-      "id":"design-it",
-      "name":{"it":"Design · Italia","en":"Design · Italy"},
-      "metric":{"it":"Uso dichiarato","en":"Reported use"},
-      "scope":{"it":"529 partecipanti al sondaggio aperto 2026. Estratto per le app del kit.","en":"529 participants in the 2026 open survey. Extract for apps in the kit."},
-      "source":"https://xdapolidesign.com/wp-content/uploads/2026/09/Stato-UX-Italia-2026-Experience-Design-Academy.pdf#page=39",
-      "publisher":"POLI.design · Experience Design Academy",
-      "entries":[
-        {"paid":"Figma","value":91,"apps":["figcraft","doop","openpencil","penpot"],"compare":"figma"},
-        {"paid":"Adobe Illustrator","value":29,"apps":["inks","vectorcraft"],"compare":"illustrator"},
-        {"paid":"Adobe Photoshop","value":25,"apps":["gimp","photocraft","krita"],"compare":"photoshop"},
-        {"paid":"Adobe InDesign","value":6,"apps":["scribus","designcraft"]}
+      "id": "design-it",
+      "name": {
+        "it": "Design · Italia",
+        "en": "Design · Italy"
+      },
+      "metric": {
+        "it": "Uso dichiarato",
+        "en": "Reported use"
+      },
+      "scope": {
+        "it": "529 partecipanti al sondaggio aperto 2026. Estratto per le app del kit.",
+        "en": "529 participants in the 2026 open survey. Extract for apps in the kit."
+      },
+      "source": "https://xdapolidesign.com/wp-content/uploads/2026/09/Stato-UX-Italia-2026-Experience-Design-Academy.pdf#page=39",
+      "publisher": "POLI.design · Experience Design Academy",
+      "entries": [
+        {
+          "paid": "Figma",
+          "value": 91,
+          "apps": [
+            "figcraft",
+            "doop",
+            "openpencil",
+            "penpot"
+          ],
+          "compare": "figma"
+        },
+        {
+          "paid": "Adobe Illustrator",
+          "value": 29,
+          "apps": [
+            "inks",
+            "vectorcraft"
+          ],
+          "compare": "illustrator"
+        },
+        {
+          "paid": "Adobe Photoshop",
+          "value": 25,
+          "apps": [
+            "gimp",
+            "photocraft",
+            "krita"
+          ],
+          "compare": "photoshop"
+        },
+        {
+          "paid": "Adobe InDesign",
+          "value": 6,
+          "apps": [
+            "scribus",
+            "designcraft"
+          ]
+        }
       ]
     },
     {
-      "id":"architecture-aibd",
-      "name":{"it":"Architettura · AIBD","en":"Architecture · AIBD"},
-      "metric":{"it":"Software principale","en":"Primary software"},
-      "scope":{"it":"165 risposte da progettisti di edilizia residenziale, 2026. Estratto per le app del kit.","en":"165 responses from residential building designers, 2026. Extract for apps in the kit."},
-      "source":"https://american-institute-of-building-design-aibd.kit.com/posts/2026-architectural-software-survey-results-are-in",
-      "publisher":"American Institute of Building Design",
-      "entries":[
-        {"paid":"Chief Architect","value":33.9,"apps":["free"]},
-        {"paid":"SoftPlan","value":19.4,"apps":["free"]},
-        {"paid":"Revit","value":12.1,"apps":["free"]},
-        {"paid":"AutoCAD","value":10.9,"apps":["librecad","free"]},
-        {"paid":"Archicad","value":6.1,"apps":["free"]}
+      "id": "architecture-aibd",
+      "name": {
+        "it": "Architettura · AIBD",
+        "en": "Architecture · AIBD"
+      },
+      "metric": {
+        "it": "Software principale",
+        "en": "Primary software"
+      },
+      "scope": {
+        "it": "165 risposte da progettisti di edilizia residenziale, 2026. Estratto per le app del kit.",
+        "en": "165 responses from residential building designers, 2026. Extract for apps in the kit."
+      },
+      "source": "https://american-institute-of-building-design-aibd.kit.com/posts/2026-architectural-software-survey-results-are-in",
+      "publisher": "American Institute of Building Design",
+      "entries": [
+        {
+          "paid": "Chief Architect",
+          "value": 33.9,
+          "apps": [
+            "free"
+          ]
+        },
+        {
+          "paid": "SoftPlan",
+          "value": 19.4,
+          "apps": [
+            "free"
+          ]
+        },
+        {
+          "paid": "Revit",
+          "value": 12.1,
+          "apps": [
+            "free"
+          ]
+        },
+        {
+          "paid": "AutoCAD",
+          "value": 10.9,
+          "apps": [
+            "librecad",
+            "free"
+          ]
+        },
+        {
+          "paid": "Archicad",
+          "value": 6.1,
+          "apps": [
+            "free"
+          ]
+        }
       ]
     },
     {
-      "id":"companies-moss",
-      "name":{"it":"Aziende · spesa rilevata","en":"Companies · recorded spending"},
-      "metric":{"it":"Aziende con acquisti","en":"Companies with purchases"},
-      "scope":{"it":"Aziende europee della categoria Design nel campione Moss. Dati di pagamento fino a maggio 2026. Estratto di due fornitori.","en":"European companies in the Design category in the Moss sample. Payment data through May 2026. Two vendors shown."},
-      "source":"https://www.getmoss.com/vendor-market-spend/design-tools",
-      "publisher":"Moss",
-      "entries":[
-        {"paid":"Adobe · suite","value":68.4,"apps":["gimp","photocraft","inks","vectorcraft","scribus","designcraft"]},
-        {"paid":"Figma","value":35.7,"apps":["figcraft","doop","openpencil","penpot"],"compare":"figma"}
+      "id": "companies-moss",
+      "name": {
+        "it": "Aziende · spesa rilevata",
+        "en": "Companies · recorded spending"
+      },
+      "metric": {
+        "it": "Aziende con acquisti",
+        "en": "Companies with purchases"
+      },
+      "scope": {
+        "it": "Aziende europee della categoria Design nel campione Moss. Dati di pagamento fino a maggio 2026. Estratto di due fornitori.",
+        "en": "European companies in the Design category in the Moss sample. Payment data through May 2026. Two vendors shown."
+      },
+      "source": "https://www.getmoss.com/vendor-market-spend/design-tools",
+      "publisher": "Moss",
+      "entries": [
+        {
+          "paid": "Adobe · suite",
+          "value": 68.4,
+          "apps": [
+            "gimp",
+            "photocraft",
+            "inks",
+            "vectorcraft",
+            "scribus",
+            "designcraft"
+          ]
+        },
+        {
+          "paid": "Figma",
+          "value": 35.7,
+          "apps": [
+            "figcraft",
+            "doop",
+            "openpencil",
+            "penpot"
+          ],
+          "compare": "figma"
+        }
       ]
     }
   ]

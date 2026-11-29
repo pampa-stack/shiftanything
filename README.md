@@ -13,6 +13,9 @@
   <a href="README.it.md">Italiano</a>
 </p>
 
+<!-- Screenshots of the Sh*ftAnything window on Linux (Xvfb); provenance in docs/screenshots/media-provenance.json. No image made on a Mac is kept in this repository. -->
+![Sh*ftAnything catalog with app previews, filters and install buttons](docs/screenshots/shiftanything-catalog.png)
+
 ## Download
 
 | Platform | Package |
@@ -34,6 +37,22 @@ Get the packages from the [download page](https://promptica.it/shiftanything) or
 - **Find Apps** — Start with a task in your own words, such as “I want to type in any app by speaking.” Matching runs locally using a curated set of tasks and aliases.
 - **Workflow Kits** — See what a role needs, from image editing to prototyping, and review which apps to install for each stage.
 - **Connect Agent** — Connect a coding agent through local MCP. Setup uses Python via `uv`, and management actions require approval in the launcher.
+
+### Manage installed apps
+
+![My Apps lists installed versions and checks for updates; here a profile with no apps installed](docs/screenshots/shiftanything-my-apps.png)
+
+### Compare features with SH\*FTER
+
+![SH*FTER compares four Photoshop alternatives with documented feature coverage and sources](docs/screenshots/shiftanything-shifter.png)
+
+### Find an app by describing what you need
+
+![Find Apps recommends voice dictation apps for Linux](docs/screenshots/shiftanything-find-apps.png)
+
+### Start with a Workflow Kit
+
+![The Designer Workflow Kit groups open-source alternatives by stage, from image editing to prototyping](docs/screenshots/shiftanything-workflow-kits.png)
 
 ## Contribute
 

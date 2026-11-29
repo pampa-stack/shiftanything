@@ -1,0 +1,17 @@
+2026-11-29T19:39:05+00:00	DISK AVAILABLE 21201293312
+OFFICIAL v0.14.0 https://github.com/UCSLabs/mailcraft/releases/download/v0.14.0/mailcraft-0.14.0-linux-x86_64.AppImage bytes=37480952 sha256=8543b249b69bd484e1fb203a3590c0c21026601380f80b02b0e51bd1f73fc4a6
+FILE /home/qa/shift123/profile-mailcraft/Applications/mailcraft-0.14.0-linux-x86_64.AppImage version=0.14.0 bytes=37480952 sha256=8543b249b69bd484e1fb203a3590c0c21026601380f80b02b0e51bd1f73fc4a6
+PASS mailcraft install 1163 ms MailCraft installed: 0.14.0
+OFFICIAL v0.14.0 https://github.com/UCSLabs/mailcraft/releases/download/v0.14.0/mailcraft-0.14.0-linux-x86_64.AppImage bytes=37480952 sha256=8543b249b69bd484e1fb203a3590c0c21026601380f80b02b0e51bd1f73fc4a6
+PASS mailcraft open-old 5019 ms Launch request accepted
+2026-11-29T19:39:33+00:00	GUI open-old window=4194306 Inbox - Mailbox - MailCraft
+OFFICIAL v0.15.0 https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-linux-x86_64.AppImage bytes=38500856 sha256=07b85f9a10a55989c05a9391e185d698dd7e37797378fc036fff966bfd845bce
+OFFICIAL v0.14.0 https://github.com/UCSLabs/mailcraft/releases/download/v0.14.0/mailcraft-0.14.0-linux-x86_64.AppImage bytes=37480952 sha256=8543b249b69bd484e1fb203a3590c0c21026601380f80b02b0e51bd1f73fc4a6
+FILE /home/qa/shift123/profile-mailcraft/Applications/mailcraft-0.15.0-linux-x86_64.AppImage version=0.15.0 bytes=38500856 sha256=07b85f9a10a55989c05a9391e185d698dd7e37797378fc036fff966bfd845bce
+PASS mailcraft update 1083 ms MailCraft updated to 0.15.0
+OFFICIAL v0.15.0 https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-linux-x86_64.AppImage bytes=38500856 sha256=07b85f9a10a55989c05a9391e185d698dd7e37797378fc036fff966bfd845bce
+PASS mailcraft open-new 5028 ms Launch request accepted
+2026-11-29T19:40:02+00:00	GUI open-new window=4194306 Inbox - Mailbox - MailCraft
+OFFICIAL v0.15.0 https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-linux-x86_64.AppImage bytes=38500856 sha256=07b85f9a10a55989c05a9391e185d698dd7e37797378fc036fff966bfd845bce
+PASS mailcraft remove 40 ms MailCraft was removed
+2026-11-29T19:40:05+00:00	PASS NATIVE APPIMAGE CYCLE mailcraft; DATA PRESERVED

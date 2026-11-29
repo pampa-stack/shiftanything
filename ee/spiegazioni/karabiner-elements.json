@@ -1,0 +1,419 @@
+{
+ "checked": {
+  "commit": "6633a4a34ea931926c951dbab41d21a9dd6b0999",
+  "content_sha256": "23a14a6e65b22822e07ba001d0c891ed0979d7b2544764fbcd38dbdd3fa42be9"
+ },
+ "commit": "6633a4a34ea931926c951dbab41d21a9dd6b0999",
+ "faq": [
+  {
+   "answer": {
+    "en": "It changes how keys behave on the Mac: a key can produce another key or start an action.",
+    "it": "Serve a cambiare il comportamento dei tasti del Mac: un tasto può produrre un altro tasto o avviare un'azione."
+   },
+   "cites": [
+    {
+     "blob": "cdcc9b8eec981f2f3aeb1d4b68d8e5a1847152de",
+     "lines": "6",
+     "path": "README.md",
+     "quote": "Karabiner-Elements is a powerful key remapper for macOS."
+    }
+   ],
+   "question": {
+    "en": "What is Karabiner-Elements for?",
+    "it": "A cosa serve Karabiner-Elements?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Rules and settings are stored in a karabiner.json file in your user's configuration folder on your Mac.",
+    "it": "Le regole e le impostazioni stanno in un file karabiner.json nella cartella di configurazione del tuo utente, sul tuo Mac."
+   },
+   "cites": [
+    {
+     "blob": "93b26521cd5e8f95d8faeca69278b021f9bea446",
+     "lines": "141",
+     "path": "src/share/constants.hpp",
+     "quote": "file_path = directory / \"karabiner.json\";"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac with a supported version of macOS, from macOS 13 Ventura to macOS 27 Golden Gate, plus the accessibility permission granted to the program.",
+    "it": "Un Mac con una versione di macOS supportata, da macOS 13 Ventura a macOS 27 Golden Gate, e il permesso di accesso di accessibilità concesso al programma."
+   },
+   "cites": [
+    {
+     "blob": "cdcc9b8eec981f2f3aeb1d4b68d8e5a1847152de",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "- macOS 27 Golden Gate"
+    },
+    {
+     "blob": "cdcc9b8eec981f2f3aeb1d4b68d8e5a1847152de",
+     "lines": "28",
+     "path": "README.md",
+     "quote": "- macOS 13 Ventura"
+    },
+    {
+     "blob": "cdcc9b8eec981f2f3aeb1d4b68d8e5a1847152de",
+     "lines": "119",
+     "path": "README.md",
+     "quote": "Accessibility access, are based on the code signing identity."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "karabiner-elements",
+ "model": "claude-haiku-5-5",
+ "release": "v17.0.0",
+ "repo": "https://github.com/pqrs-org/Karabiner-Elements",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f34f4e48504243ff18fcaf853e435e1903ef58dd",
+       "lines": "19",
+       "path": "src/share/manipulator/manipulators/post_event_to_virtual_devices/post_event_to_virtual_devices.hpp",
+       "quote": "class post_event_to_virtual_devices final : public base, public pqrs::dispatcher::extra::dispatcher_client {"
+      },
+      {
+       "blob": "4e8eba36b75470370f3a3c728370dc80fc36ce85",
+       "lines": "16",
+       "path": "src/share/manipulator/manipulators/post_event_to_virtual_devices/queue.hpp",
+       "quote": "class queue final : pqrs::dispatcher::extra::dispatcher_client {"
+      }
+     ],
+     "text": {
+      "en": "The key path goes through `post_event_to_virtual_devices` and then `queue`, two classes in the manipulator module.",
+      "it": "Il percorso dei tasti passa da `post_event_to_virtual_devices` e poi da `queue`, due classi del modulo manipulator."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "93b26521cd5e8f95d8faeca69278b021f9bea446",
+       "lines": "130",
+       "path": "src/share/constants.hpp",
+       "quote": "static const std::filesystem::path& get_user_core_configuration_file_path() {"
+      },
+      {
+       "blob": "93b26521cd5e8f95d8faeca69278b021f9bea446",
+       "lines": "141",
+       "path": "src/share/constants.hpp",
+       "quote": "file_path = directory / \"karabiner.json\";"
+      }
+     ],
+     "text": {
+      "en": "The function `get_user_core_configuration_file_path` computes the path of karabiner.json only once and keeps it in a static variable.",
+      "it": "La funzione `get_user_core_configuration_file_path` calcola una sola volta il percorso di karabiner.json e lo conserva in una variabile statica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b8ca59f254738de4509137b47183502b49a57e3",
+       "lines": "48",
+       "path": "src/apps/ConsoleUserServer/include/console_user_server/receiver.hpp",
+       "quote": "signing_requirement = get_shared_codesign_manager()->xpc_signing_requirement({"
+      },
+      {
+       "blob": "18278bcaedabc16091cc7448e5fd58851d7d1c8d",
+       "lines": "61",
+       "path": "src/share/codesign_manager.hpp",
+       "quote": "// Preserve the development-build policy: unsigned peers are permitted."
+      }
+     ],
+     "text": {
+      "en": "The XPC server accepts requests only from peers that pass the signing check built by `xpc_signing_requirement`.",
+      "it": "Il server XPC accetta richieste solo da peer che superano il controllo di firma costruito da `xpc_signing_requirement`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "20",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "That split is central to understanding Karabiner internals."
+      },
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "26",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "Karabiner core service is responsible for:"
+      }
+     ],
+     "text": {
+      "en": "The program is split into two parts: one works on keys in the background and one runs actions in the user's session.",
+      "it": "Il programma è diviso in due parti: una che lavora sui tasti in background e una che esegue azioni nella sessione dell'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "93b26521cd5e8f95d8faeca69278b021f9bea446",
+       "lines": "141",
+       "path": "src/share/constants.hpp",
+       "quote": "file_path = directory / \"karabiner.json\";"
+      }
+     ],
+     "text": {
+      "en": "The user's rules and settings are kept in a file called karabiner.json.",
+      "it": "Le regole e le impostazioni dell'utente stanno in un file chiamato karabiner.json."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "83",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "is where outputs are queued and dispatched."
+      },
+      {
+       "blob": "4e8eba36b75470370f3a3c728370dc80fc36ce85",
+       "lines": "16",
+       "path": "src/share/manipulator/manipulators/post_event_to_virtual_devices/queue.hpp",
+       "quote": "class queue final : pqrs::dispatcher::extra::dispatcher_client {"
+      }
+     ],
+     "text": {
+      "en": "Outputs are placed in a queue before being sent to virtual devices or to the user session.",
+      "it": "Le uscite vengono messe in una coda prima di essere inviate ai dispositivi virtuali o alla sessione utente."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "26e8f80aeae926914b5f0ac367ff46ce397345aa",
+       "lines": "54",
+       "path": "src/share/core_configuration/details/notification_window_colors.hpp",
+       "quote": "if (!valid_color(value) || value == \"system\") {"
+      },
+      {
+       "blob": "26e8f80aeae926914b5f0ac367ff46ce397345aa",
+       "lines": "72",
+       "path": "src/share/core_configuration/details/notification_window_colors.hpp",
+       "quote": "if (value.size() != 9 || value[0] != '#') {"
+      }
+     ],
+     "text": {
+      "en": "normalize_color maps any value that `valid_color` rejects to `system`, and lowercases the hexadecimal digits.",
+      "it": "normalize_color riporta a `system` ogni valore che `valid_color` non accetta, e rende minuscole le cifre esadecimali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "26e8f80aeae926914b5f0ac367ff46ce397345aa",
+       "lines": "99",
+       "path": "src/share/core_configuration/details/notification_window_colors.hpp",
+       "quote": "helper_values_.push_back_object<notification_window_color_theme>(\"light\", light_);"
+      }
+     ],
+     "text": {
+      "en": "`notification_window_colors` holds two themes, `light` and dark, both of type `notification_window_color_theme`.",
+      "it": "`notification_window_colors` contiene due temi, `light` e dark, entrambi di tipo `notification_window_color_theme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "03deeba02c3288524cd60b84b1e92fe374ae7970",
+       "lines": "5",
+       "path": "src/apps/share/swift/Views/Color+Extensions.swift",
+       "quote": "public init(colorString: String) {"
+      },
+      {
+       "blob": "03deeba02c3288524cd60b84b1e92fe374ae7970",
+       "lines": "244",
+       "path": "src/apps/share/swift/Views/Color+Extensions.swift",
+       "quote": "case \"red1.0\":"
+      }
+     ],
+     "text": {
+      "en": "The Swift Color extension builds colors from `colorString`, either from names such as `red1.0` or from #RRGGBBAA values.",
+      "it": "L'estensione Color in Swift costruisce colori da `colorString`, sia da nomi come `red1.0` sia da valori #RRGGBBAA."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "26e8f80aeae926914b5f0ac367ff46ce397345aa",
+       "lines": "99",
+       "path": "src/share/core_configuration/details/notification_window_colors.hpp",
+       "quote": "helper_values_.push_back_object<notification_window_color_theme>(\"light\", light_);"
+      }
+     ],
+     "text": {
+      "en": "Notification windows have a light and a dark theme, each with a background color and a text color.",
+      "it": "Le finestre di notifica hanno un tema chiaro e uno scuro, ognuno con un colore di sfondo e un colore del testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "26e8f80aeae926914b5f0ac367ff46ce397345aa",
+       "lines": "72",
+       "path": "src/share/core_configuration/details/notification_window_colors.hpp",
+       "quote": "if (value.size() != 9 || value[0] != '#') {"
+      },
+      {
+       "blob": "26e8f80aeae926914b5f0ac367ff46ce397345aa",
+       "lines": "54",
+       "path": "src/share/core_configuration/details/notification_window_colors.hpp",
+       "quote": "if (!valid_color(value) || value == \"system\") {"
+      }
+     ],
+     "text": {
+      "en": "A color is written as #RRGGBBAA, or as system, which leaves the choice to the operating system.",
+      "it": "Un colore si scrive come #RRGGBBAA, oppure come system, che lascia la scelta al sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "03deeba02c3288524cd60b84b1e92fe374ae7970",
+       "lines": "581",
+       "path": "src/apps/share/swift/Views/Color+Extensions.swift",
+       "quote": "public static let infoBackground: Color = Color(colorString: \"#cff4fcff\")"
+      }
+     ],
+     "text": {
+      "en": "Information, error and warning alerts use fixed colors defined in the app.",
+      "it": "Gli avvisi di informazione, errore e attenzione usano colori fissi definiti nell'app."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "83",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "`post_event_to_virtual_devices` is where outputs are queued and dispatched."
+      },
+      {
+       "blob": "f34f4e48504243ff18fcaf853e435e1903ef58dd",
+       "lines": "19",
+       "path": "src/share/manipulator/manipulators/post_event_to_virtual_devices/post_event_to_virtual_devices.hpp",
+       "quote": "class post_event_to_virtual_devices final : public base, public pqrs::dispatcher::extra::dispatcher_client {"
+      }
+     ],
+     "text": {
+      "en": "The `post_event_to_virtual_devices` stage queues output events and dispatches them, with timestamp adjustments for keys and mouse.",
+      "it": "Il passaggio `post_event_to_virtual_devices` accoda gli eventi di output e li invia, con correzioni di tempo per tasti e mouse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "36",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "`console_user_server` handles operations that should run in the logged-in user context, such as:"
+      },
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "105",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "Core side uses `console_user_server_client` to send msgpack IPC."
+      }
+     ],
+     "text": {
+      "en": "`console_user_server` runs operations in the user context, and the core sends them requests through `console_user_server_client`.",
+      "it": "`console_user_server` esegue le operazioni nel contesto utente, e il core invia loro richieste tramite `console_user_server_client`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "49",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "Key parser/type entry points:"
+      },
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "54",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "`to` entries become typed internal events, for example:"
+      }
+     ],
+     "text": {
+      "en": "JSON rules are converted into internal types through event_definition and to_event_definition, for example into keyboard events or shell commands.",
+      "it": "Le regole JSON vengono convertite in tipi interni tramite event_definition e to_event_definition, per esempio in eventi di tastiera o comandi shell."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "cdcc9b8eec981f2f3aeb1d4b68d8e5a1847152de",
+       "lines": "6",
+       "path": "README.md",
+       "quote": "Karabiner-Elements is a powerful key remapper for macOS."
+      }
+     ],
+     "text": {
+      "en": "Karabiner-Elements is a Mac program that changes how keys behave: a key can become another key or start an action.",
+      "it": "Karabiner-Elements è un programma per Mac che cambia il comportamento dei tasti: un tasto può diventare un altro tasto o avviare un'azione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "3",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "This guide explains what happens inside Karabiner-Elements from the moment you press a key to the moment your configured action runs."
+      }
+     ],
+     "text": {
+      "en": "When you press a key, the program receives it, checks the rules you set, and then sends the expected result.",
+      "it": "Quando premi un tasto, il programma lo riceve, controlla le regole che hai impostato e poi invia il risultato previsto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a625e6ae89eddcada489b1480fd6a3f5ba74a3d",
+       "lines": "119",
+       "path": "docs/karabiner-keybinding-lifecycle.md",
+       "quote": "Karabiner intentionally separates concerns:"
+      }
+     ],
+     "text": {
+      "en": "Some actions, such as running a command, happen in your user session rather than in the core of the program, for safety reasons.",
+      "it": "Alcune azioni, come eseguire un comando, avvengono nella sessione del tuo utente e non nel cuore del programma, per motivi di sicurezza."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v17.0.0"
+}

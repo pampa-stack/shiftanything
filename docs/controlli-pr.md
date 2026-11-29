@@ -4,9 +4,9 @@ Le GitHub Actions sono spente su questa repo, quindi le PR non mostrano nessun c
 
 ## Cosa si vede su una PR
 
-Nove voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `vps/rust-fmt`, `vps/rust-clippy`, `vps/rust-test`, `vps/wasm`, `vps/windows`, `vps/windows-clippy` e il riassunto `vps/controlli`. Ognuna ha il link «Details» al log completo (un gist segreto: chi ha il link lo legge, quindi niente segreti nei test).
+Undici voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `vps/rust-fmt`, `vps/rust-clippy`, `vps/rust-test`, `vps/wasm`, `vps/windows`, `vps/windows-clippy`, `vps/catture`, `vps/edizione` e il riassunto `vps/controlli`; più `vps/catture-storia`, che non entra nel riassunto (vedi sotto). Ognuna ha il link «Details» al log completo (un gist segreto: chi ha il link lo legge, quindi niente segreti nei test).
 
-- **verde** con la scritta «già rotto sul ramo base: N»: il passo fallisce, ma con gli stessi errori che ci sono anche nel punto da cui la PR è partita. Non è colpa della PR.
+- **verde** con la scritta «già rotto sul ramo base: N» (non vale per `vps/edizione` e per i test del ponte MCP: lì un rosso è sempre rosso): il passo fallisce, ma con gli stessi errori che ci sono anche nel punto da cui la PR è partita. Non è colpa della PR.
 - **rosso**: errori nuovi (la descrizione ne cita uno), o un passo che fallisce senza dire cosa.
 - **error**: il passo non è stato eseguito (tempo scaduto, memoria, disco, preparazione fallita). Il giro dopo ci riprova, al massimo 3 volte per commit.
 - **giallo (pending)** senza muoversi per più di un'ora: il giro è morto; il successivo lo rifà.
@@ -16,11 +16,21 @@ Nove voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `v
 | Voce | Cosa fa | Limite |
 |---|---|---|
 | `test-python` | `unittest discover` su `tools/tests` | con 0 test eseguiti è rosso; i test `.mjs` non girano (niente Node) |
-| `verifica-mcp` | `tools/verify_mcp.py` con le ruote fissate nel file | |
+| `verifica-mcp` | `tools/verify_mcp.py` con le ruote fissate nel file, poi `tools/tests/test_verify_mcp_ponte.py` nello stesso venv (#99) | rosso se un test fallisce, **salta** o è segnato «atteso come rotto» (nel venv `mcp` c'è, quindi non deve saltare); se la PR non ha quel file, non succede niente |
 | `rust-fmt`, `rust-clippy`, `rust-test` | `fmt --check`, clippy `-D warnings`, test con `--no-fail-fast`, su tutto il workspace (Linux) | |
 | `wasm` | `cargo xtask wasm` e clippy per `wasm32` come il job `web` | non fa `packaging/web/package.sh` (serve `trunk`) |
 | `windows` | clippy e `cargo test --no-run` del crate Tauri con `windows-lifecycle` per `x86_64-pc-windows-gnu` (ticket #20) | compila e collega, **non esegue** i test Windows; `gnu`, non `msvc` |
 | `windows-clippy` | clippy di tutto il workspace per Windows (`gnu`) | |
+| `catture` | `tools/controllo_catture.py albero` sull'albero della PR, con lo **script e l'elenco delle eccezioni del ramo principale** (sovrascritti dopo l'estrazione: una PR non li cambia per passare); regole e provenienza in [catture-immagini.md](catture-immagini.md) | rosso se c'è un'immagine a misura di schermo senza provenienza, con segni di macOS, con un nome da Mac, o illeggibile; non si confronta col ramo base; la descrizione nomina la prima |
+| `edizione` | sul **risultato dell'unione** della testa con la punta del ramo base (#96): `catalogo_remoto.py check`, `test_catalogo_remoto.py` e `cargo test -p artcraft-launcher-core shift_catalog` | basta uno dei tre rosso; un filtro di cargo senza nessun test è rosso; ogni comando gira solo se il suo file c'è nell'albero unito; con conflitti l'esito è rosso e nomina i file; non si confronta col ramo base |
+
+### `vps/catture-storia`
+
+Un programma a parte (`tools/controlli_catture_pr.py`, lanciato da `deploy/controlli-pr.sh` dopo il giro principale, stessa copia dedicata e stesso blocco): guarda gli **oggetti che la PR porta rispetto al suo ramo base**, cioè anche un'immagine aggiunta e tolta in un commit successivo, che nell'albero non si vede. Usa lo script e l'elenco del ramo principale, gira sull'host con un ambiente ridotto, `RLIMIT_AS` 2 GiB e `RLIMIT_CPU` 300 s (un limite che il sistema non accetta, come `RLIMIT_AS` su macOS, si salta). Scrive lo status `vps/catture-storia` e non entra nel riassunto `vps/controlli`.
+
+### L'edizione e il ramo base che si muove
+
+La descrizione di `vps/edizione` comincia con `unione con <12 caratteri>:`, la punta del ramo base usata. Se dopo l'esito il ramo base si muove (come il 29 novembre: la #88 è entrata prima della #80, e la #80 era verde contro un ramo base senza la #88), al giro dopo si rifà **solo** `edizione` per ogni PR già finita (dopo le PR nuove, nei limiti di `CONTROLLI_MAX_PR`), si riscrive il suo status con la punta nuova e si ricalcola `vps/controlli` con gli esiti già scritti degli altri passi (il link del riassunto resta quello del giro intero, quello dell'edizione è un log a parte). Non si scrive mai `pending` sul riassunto. Se l'edizione finisce in `error` (tempo, disco, un guasto del ricontrollo) il riassunto diventa rosso («non eseguiti: edizione»: un verde non verificato sulla punta nuova non c'è) e si ritenta da sola al massimo 3 volte per la stessa punta, senza rifare la PR intera. Se il guasto avviene dopo i passi sulla testa di un giro intero, i loro esiti si pubblicano lo stesso e l'edizione è `error`. Serve git 2.38 o più (`git merge-tree --write-tree`): sotto, il giro esce con codice 7.
 
 Non c'è: macOS, FreeBSD, Nix, SonarCloud, la prova PowerShell del file firmato, il controllo dei `.rs` non raggiunti da un `mod`.
 
@@ -89,13 +99,18 @@ Tetti: 45 minuti per passo, 2 ore per PR, 3 ore per giro (`CONTROLLI_TEMPO_PASSO
 
 ## Cosa ha trovato nella prova dal vivo
 
-- `vps/verifica-mcp` era instabile sotto carico (#94): in 5 prove nel contenitore passava 1 volta, e con 4 copie in parallelo 8 volte su 20 (le quattro copie passavano o fallivano insieme). Causa: il server MCP fa `fsync` di `request.json`, e sul disco dati di VPS2, saturo per le altre build, un `fsync` di 100 byte ha dato mediana 44 ms e massimo 15,6 s (su `/tmp` del contenitore, 0 ms). `tools/verify_mcp.py` scriveva lo stato del launcher una volta sola e il server lo chiama «vecchio» dopo 10 s: dopo una chiamata ferma 18,8 s, la successiva riceveva `launcher_unavailable_or_stale` al posto della risposta attesa. Il controllo ora ripubblica lo stato prima di ogni chiamata e rifà (al massimo 3 volte) solo la chiamata rifiutata come «vecchia»; asserzioni, soglia del server e tempi non cambiano. Prova: `tools/tests/test_verify_mcp_ponte.py` (richiede `mcp`; da lanciare con `uv run --with mcp==1.30.0 python -m unittest discover -s tools/tests -p test_verify_mcp_ponte.py`, nei controlli delle PR risulta saltato, perché lì `mcp` non c'è: #99).
+- `vps/verifica-mcp` era instabile sotto carico (#94): in 5 prove nel contenitore passava 1 volta, e con 4 copie in parallelo 8 volte su 20 (le quattro copie passavano o fallivano insieme). Causa: il server MCP fa `fsync` di `request.json`, e sul disco dati di VPS2, saturo per le altre build, un `fsync` di 100 byte ha dato mediana 44 ms e massimo 15,6 s (su `/tmp` del contenitore, 0 ms). `tools/verify_mcp.py` scriveva lo stato del launcher una volta sola e il server lo chiama «vecchio» dopo 10 s: dopo una chiamata ferma 18,8 s, la successiva riceveva `launcher_unavailable_or_stale` al posto della risposta attesa. Il controllo ora ripubblica lo stato prima di ogni chiamata e rifà (al massimo 3 volte) solo la chiamata rifiutata come «vecchia»; asserzioni, soglia del server e tempi non cambiano. Prova: `tools/tests/test_verify_mcp_ponte.py` (richiede `mcp`; da lanciare con `uv run --with mcp==1.30.0 python -m unittest discover -s tools/tests -p test_verify_mcp_ponte.py`, nel passo `test-python` risulta saltato, perché lì `mcp` non c'è; ora gira nel venv di `vps/verifica-mcp`, dove un test saltato è un rosso: #99).
 - `vps/windows-clippy`: senza la feature `windows-lifecycle`, clippy per Windows dà `launcher_update.rs:38: variants Checking, Available, Downloading, Restarting are never constructed`. C'è già sul ramo base. È il problema che il ticket #20 descrive: la CI Windows senza feature non vede il codice dell'aggiornamento e lo segna come codice morto.
 - `vps/rust-test`: nel secondo giro 1 test falliva (anche sul ramo base), `process::tests::running_paths_are_matched_literally`, per un percorso con caratteri cinesi senza `LANG`. Con `LANG=C.UTF-8` nei contenitori, come sulla CI, passa: terzo giro 8 min 45 s, tutti i test verdi.
 - `vps/windows` passa: il crate Tauri con `windows-lifecycle` compila, passa da clippy e si collega (eseguibili `.exe` prodotti con mingw, non eseguiti).
 
 ## Limiti da conoscere
 
+- `vps/edizione` e i test del ponte MCP non si confrontano col ramo base: se il ramo base è rosso per l'edizione, ogni PR aperta diventa rossa finché non entra la correzione (una PR che la porta diventa verde).
+- Due PR con la stessa testa e basi diverse si pestano lo status `vps/edizione` (è uno per commit): la punta scritta cambia a ogni giro e l'edizione si rifà a ogni giro.
+- Se una PR cancella `test_verify_mcp_ponte.py` il passo non lo nota (senza file non succede niente); si vede nel diff e la regola 31 di `AGENTS.md` lo vieta.
+- Nell'immagine non c'è il pacchetto `cryptography`: i test di firma di `test_catalogo_remoto.py` (`SigningTests`) si saltano in silenzio, quelli sui dati veri (`RealDataTests`) no.
+- Ogni ricontrollo dell'edizione compila `core`: con il ramo base che si muove spesso e molte PR aperte costa una compilazione per PR a ogni mossa.
 - Il confronto col ramo base usa righe-chiave dell'output (nome del test, messaggio di clippy senza riga). Un test già rotto sul base che ora fallisce per un motivo nuovo non si vede.
 - Gli status `vps/*` li può scrivere chiunque abbia lo stesso token: non sono un controllo obbligatorio affidabile (e il ramo base non ne richiede).
 - Il confine di fiducia è l'elenco degli autori: `pampa-stack` è anche l'identità degli agenti.

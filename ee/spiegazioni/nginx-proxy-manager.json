@@ -1,0 +1,519 @@
+{
+ "checked": {
+  "commit": "89c43f564422a78bd0732046b636cbcd5e566b03",
+  "content_sha256": "d15daaa2bff8825e0e7093aa334a920434100ee45bbc5abb40030f73cba6224c"
+ },
+ "commit": "89c43f564422a78bd0732046b636cbcd5e566b03",
+ "generated_at": "2026-11-29",
+ "id": "nginx-proxy-manager",
+ "model": "claude-haiku-5-5",
+ "release": "v2.17.1",
+ "repo": "https://github.com/NginxProxyManager/nginx-proxy-manager",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d16ddc912258fabd758d0f82ec40f7b61eb23e0d",
+       "lines": "27-27",
+       "path": "backend/models/proxy_host.js",
+       "quote": "class ProxyHost extends Model {"
+      },
+      {
+       "blob": "d16ddc912258fabd758d0f82ec40f7b61eb23e0d",
+       "lines": "68-70",
+       "path": "backend/models/proxy_host.js",
+       "quote": "return \"proxy_host\";"
+      }
+     ],
+     "text": {
+      "en": "`ProxyHost` is the model that maps to the `proxy_host` table in the database.",
+      "it": "`ProxyHost` è il modello che corrisponde alla tabella `proxy_host` del database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "21-21",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "create: (access, data) => {"
+      },
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "29-30",
+       "path": "backend/internal/proxy-host.js",
+       "quote": ".can(\"proxy_hosts:create\", thisData)"
+      },
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "70-70",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "insertAndFetch(thisData)"
+      },
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "103-104",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "return internalNginx.configure(proxyHostModel, \"proxy_host\", row).then(() => {"
+      }
+     ],
+     "text": {
+      "en": "`create` in `proxy-host.js` checks permissions, saves the record and calls `configure`.",
+      "it": "`create` in `proxy-host.js` controlla i permessi, salva il record e chiama `configure`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a6afda7bbff962104ccd60c0e216257e6a2983fd",
+       "lines": "14-16",
+       "path": "backend/index.js",
+       "quote": "return migrateUp()"
+      },
+      {
+       "blob": "a6afda7bbff962104ccd60c0e216257e6a2983fd",
+       "lines": "33-33",
+       "path": "backend/index.js",
+       "quote": "const server = app.listen(3000, () => {"
+      }
+     ],
+     "text": {
+      "en": "At startup `index.js` runs `migrateUp`, then `setup`, and finally starts listening with `app.listen`.",
+      "it": "All'avvio `index.js` esegue `migrateUp`, poi `setup`, e infine mette il server in ascolto con `app.listen`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d719bb4869ce6701112b83a3d2f2ba80c037681",
+       "lines": "58-58",
+       "path": "backend/routes/main.js",
+       "quote": "router.use(\"/nginx/proxy-hosts\", proxyHostsRoutes);"
+      }
+     ],
+     "text": {
+      "en": "The site APIs live under the path `/nginx/proxy-hosts`, handled by the `router` in `main.js`.",
+      "it": "Le API dei siti sono sotto il percorso `/nginx/proxy-hosts`, gestite dal router `router` in `main.js`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a6afda7bbff962104ccd60c0e216257e6a2983fd",
+       "lines": "33-33",
+       "path": "backend/index.js",
+       "quote": "const server = app.listen(3000, () => {"
+      },
+      {
+       "blob": "0dd9355d3b7f52d0f9fb635bfc8226ee29bc4bc5",
+       "lines": "32-32",
+       "path": "frontend/package.json",
+       "quote": "\"react\": \"^19.3.1\","
+      }
+     ],
+     "text": {
+      "en": "The program has two parts: an interface you use in the browser and a service on the server that does the work.",
+      "it": "Il programma ha due parti: un'interfaccia che usi nel browser e un servizio sul server che fa il lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "326-326",
+       "path": "backend/internal/nginx.js",
+       "quote": "fs.writeFileSync(filename, config_text"
+      }
+     ],
+     "text": {
+      "en": "When you save a site, the program writes a rules file that the web server reads.",
+      "it": "Quando salvi un sito, il programma scrive un file di regole che il server web legge."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "113-115",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "action: \"created\","
+      }
+     ],
+     "text": {
+      "en": "When you create a site, the action is recorded in an action log.",
+      "it": "Quando crei un sito, l'operazione viene registrata in un diario delle azioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "42-43",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "if (result.is_taken) {"
+      }
+     ],
+     "text": {
+      "en": "Before saving a new site, the program checks that no other site already uses that address.",
+      "it": "Prima di salvare un nuovo sito, il programma controlla che nessun altro sito usi già quell'indirizzo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "31-31",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "export const ThemeProvider"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "60-60",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "document.documentElement.setAttribute(\"data-bs-theme\", theme);"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` in `ThemeContext.tsx` sets `data-bs-theme` on `document.documentElement` on every render of the provider.",
+      "it": "`ThemeProvider` in `ThemeContext.tsx` imposta `data-bs-theme` su `document.documentElement` ad ogni rendering del provider."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "48-48",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "const toggleTheme = () => {"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "52-52",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "const setTheme = (newTheme: Theme) => {"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "64-64",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "export function useTheme(): ThemeContextType {"
+      }
+     ],
+     "text": {
+      "en": "`toggleTheme` and `setTheme` update the theme state, and `useTheme` exposes them to components.",
+      "it": "`toggleTheme` e `setTheme` aggiornano lo stato del tema, e `useTheme` li rende disponibili ai componenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "4-4",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "const StorageKey = \"tabler-theme\";"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "25-25",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "if (window.matchMedia(\"(prefers-color-scheme: dark)\").matches) {"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "36-36",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "return stored || getBrowserDefault();"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "45-45",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "localStorage.setItem(StorageKey, theme);"
+      }
+     ],
+     "text": {
+      "en": "The chosen theme is saved in `localStorage` under the key `tabler-theme`; if none exists, the system preference is used.",
+      "it": "Il tema scelto viene salvato in `localStorage` con la chiave `tabler-theme`; se manca, si usa la preferenza del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "894f70cc916f1dc61ebcd8144349e63f95744488",
+       "lines": "38-38",
+       "path": "frontend/src/App.css",
+       "quote": "color: var(--tblr-body-color);"
+      },
+      {
+       "blob": "894f70cc916f1dc61ebcd8144349e63f95744488",
+       "lines": "39-39",
+       "path": "frontend/src/App.css",
+       "quote": "background-color: var(--tblr-bg-forms);"
+      }
+     ],
+     "text": {
+      "en": "Styles in `App.css` use the variables `--tblr-body-color` and `--tblr-bg-forms`, so colours and backgrounds change with the theme.",
+      "it": "Gli stili in `App.css` usano le variabili `--tblr-body-color` e `--tblr-bg-forms`, così colori e sfondi cambiano con il tema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "4-4",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "const StorageKey = \"tabler-theme\";"
+      },
+      {
+       "blob": "e01ad022c29f25876d358855a1d14de07c9eae7e",
+       "lines": "45-45",
+       "path": "frontend/src/context/ThemeContext.tsx",
+       "quote": "localStorage.setItem(StorageKey, theme);"
+      }
+     ],
+     "text": {
+      "en": "You can switch between the light and dark themes, and the program remembers your choice in the browser.",
+      "it": "Puoi passare dal tema chiaro al tema scuro, e il programma ricorda la tua scelta nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9cb6697877c39e0b364379bfa6ac6cf0735001d4",
+       "lines": "1-1",
+       "path": "frontend/src/components/ThemeSwitcher.tsx",
+       "quote": "import { IconMoon, IconSun } from \"@tabler/icons-react\";"
+      }
+     ],
+     "text": {
+      "en": "The theme button shows a moon icon or a sun icon.",
+      "it": "Il pulsante per cambiare tema mostra un'icona a luna oppure a sole."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0dd9355d3b7f52d0f9fb635bfc8226ee29bc4bc5",
+       "lines": "19-19",
+       "path": "frontend/package.json",
+       "quote": "\"@tabler/core\": \"^1.7.5\","
+      }
+     ],
+     "text": {
+      "en": "The look is based on a ready-made design library, Tabler, which provides styles and colours.",
+      "it": "L'aspetto si basa su una libreria grafica già pronta, Tabler, che fornisce stili e colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "894f70cc916f1dc61ebcd8144349e63f95744488",
+       "lines": "37-38",
+       "path": "frontend/src/App.css",
+       "quote": "color: var(--tblr-body-color);"
+      },
+      {
+       "blob": "894f70cc916f1dc61ebcd8144349e63f95744488",
+       "lines": "38-39",
+       "path": "frontend/src/App.css",
+       "quote": "background-color: var(--tblr-bg-forms);"
+      }
+     ],
+     "text": {
+      "en": "Text and background of dropdown selectors also adapt to the chosen theme.",
+      "it": "Anche il testo e lo sfondo dei menu a tendina si adattano al tema scelto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "31-34",
+       "path": "backend/internal/nginx.js",
+       "quote": "configure: (model, host_type, host) => {"
+      },
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "120-122",
+       "path": "backend/internal/nginx.js",
+       "quote": "return internalNginx.reload();"
+      }
+     ],
+     "text": {
+      "en": "`configure` in `nginx.js` tests the config, generates it, tests it again and then reloads nginx.",
+      "it": "`configure` in `nginx.js` prova la configurazione, la genera, la ricontrolla e poi ricarica nginx."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "249-249",
+       "path": "backend/internal/nginx.js",
+       "quote": "generateConfig: async (host_type, host_row) => {"
+      },
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "256-257",
+       "path": "backend/internal/nginx.js",
+       "quote": "refuse any that could add directives"
+      }
+     ],
+     "text": {
+      "en": "`generateConfig` in `nginx.js` calls `assertHostRenderable`, which rejects values that could add directives.",
+      "it": "`generateConfig` in `nginx.js` chiama `assertHostRenderable`, che rifiuta i valori capaci di aggiungere direttive."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "163-163",
+       "path": "backend/internal/nginx.js",
+       "quote": "renderLocations: (host) => {"
+      },
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "198-198",
+       "path": "backend/internal/nginx.js",
+       "quote": "if (locationCopy.access_list_id > 0 && locationCopy.access_list_id !== host.access_list?.id) {"
+      },
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "222-224",
+       "path": "backend/internal/nginx.js",
+       "quote": "locationCopy.access_list = host.access_list;"
+      }
+     ],
+     "text": {
+      "en": "`renderLocations` uses the location's own access list if it has one, otherwise it inherits the host's list.",
+      "it": "`renderLocations` usa la lista di accesso della location se ne ha una, altrimenti eredita quella dell'host."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d16ddc912258fabd758d0f82ec40f7b61eb23e0d",
+       "lines": "136-136",
+       "path": "backend/models/proxy_host.js",
+       "quote": "export const scopeToOwnerOrAllowed = (query, userId, permissionMeta) => {"
+      },
+      {
+       "blob": "d16ddc912258fabd758d0f82ec40f7b61eb23e0d",
+       "lines": "139-139",
+       "path": "backend/models/proxy_host.js",
+       "quote": "builder.where(\"owner_user_id\", userId);"
+      },
+      {
+       "blob": "d16ddc912258fabd758d0f82ec40f7b61eb23e0d",
+       "lines": "141-141",
+       "path": "backend/models/proxy_host.js",
+       "quote": "builder.orWhereIn(\"id\", allowedIds);"
+      }
+     ],
+     "text": {
+      "en": "`scopeToOwnerOrAllowed` restricts queries to sites owned by the user or granted by id in their permissions.",
+      "it": "`scopeToOwnerOrAllowed` limita le query ai siti del proprietario o a quelli concessi tramite gli id nei permessi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d23ca46fa248fe9e7ba77c96c273b71cebfca32a",
+       "lines": "9-9",
+       "path": "backend/templates/proxy_host.conf",
+       "quote": "\"{{ forward_host }}\";"
+      },
+      {
+       "blob": "d23ca46fa248fe9e7ba77c96c273b71cebfca32a",
+       "lines": "45-46",
+       "path": "backend/templates/proxy_host.conf",
+       "quote": "include conf.d/include/proxy.conf;"
+      }
+     ],
+     "text": {
+      "en": "When someone opens the address of one of your sites, the program passes the request on to the computer that hosts it.",
+      "it": "Quando qualcuno apre l'indirizzo di un tuo sito, il programma inoltra la richiesta al computer che lo ospita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "18-19",
+       "path": "backend/internal/nginx.js",
+       "quote": "- test the nginx config first to make sure it's OK"
+      },
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "131-133",
+       "path": "backend/internal/nginx.js",
+       "quote": "return utils.execFile"
+      }
+     ],
+     "text": {
+      "en": "Before applying a change, the program checks that the new rules are valid.",
+      "it": "Prima di applicare una modifica, il programma controlla che le nuove regole siano valide."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "98-100",
+       "path": "backend/internal/nginx.js",
+       "quote": "// config is bad, update meta and delete config"
+      },
+      {
+       "blob": "06180e011737993a2c332ab9647b054622a48a5c",
+       "lines": "111-112",
+       "path": "backend/internal/nginx.js",
+       "quote": "Keep the failed config as a .err file for inspection"
+      }
+     ],
+     "text": {
+      "en": "If the new rules are not valid, the site is marked as not active and the faulty version is set aside.",
+      "it": "Se le nuove regole non vanno bene, il sito viene segnato come non attivo e la versione sbagliata viene messa da parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "231-232",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "No need to add nginx config if host is disabled"
+      },
+      {
+       "blob": "7b0a23072dac2e88e6e453898960243dab490f2e",
+       "lines": "407-409",
+       "path": "backend/internal/proxy-host.js",
+       "quote": "// Delete Nginx Config"
+      }
+     ],
+     "text": {
+      "en": "If you turn off a site, the program removes it from the active list and reloads the service.",
+      "it": "Se disattivi un sito, il programma lo toglie dall'elenco di quelli attivi e ricarica il servizio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.17.1"
+}

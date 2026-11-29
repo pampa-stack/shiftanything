@@ -1,0 +1,17 @@
+2026-11-29T19:38:00+00:00	DISK AVAILABLE 21201293312
+OFFICIAL v0.21.1 https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-linux-x86_64.AppImage bytes=115673592 sha256=c4212da22777a0000d9eb66c85b7865e9e9911f47a60207d7852b7c063ada8a9
+FILE /home/qa/shift123/profile-lightcraft/Applications/lightcraft-0.21.1-linux-x86_64.AppImage version=0.21.1 bytes=115673592 sha256=c4212da22777a0000d9eb66c85b7865e9e9911f47a60207d7852b7c063ada8a9
+PASS lightcraft install 2647 ms LightCraft installed: 0.21.1
+OFFICIAL v0.21.1 https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-linux-x86_64.AppImage bytes=115673592 sha256=c4212da22777a0000d9eb66c85b7865e9e9911f47a60207d7852b7c063ada8a9
+PASS lightcraft open-old 5028 ms Launch request accepted
+2026-11-29T19:38:29+00:00	GUI open-old window=4194306 LightCraft — LightCraft Library
+OFFICIAL v0.22.0 https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.AppImage bytes=125008376 sha256=ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3
+OFFICIAL v0.21.1 https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-linux-x86_64.AppImage bytes=115673592 sha256=c4212da22777a0000d9eb66c85b7865e9e9911f47a60207d7852b7c063ada8a9
+FILE /home/qa/shift123/profile-lightcraft/Applications/lightcraft-0.22.0-linux-x86_64.AppImage version=0.22.0 bytes=125008376 sha256=ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3
+PASS lightcraft update 2045 ms LightCraft updated to 0.22.0
+OFFICIAL v0.22.0 https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.AppImage bytes=125008376 sha256=ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3
+PASS lightcraft open-new 5024 ms Launch request accepted
+2026-11-29T19:39:00+00:00	GUI open-new window=4194306 LightCraft — LightCraft Library
+OFFICIAL v0.22.0 https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.AppImage bytes=125008376 sha256=ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3
+PASS lightcraft remove 40 ms LightCraft was removed
+2026-11-29T19:39:02+00:00	PASS NATIVE APPIMAGE CYCLE lightcraft; DATA PRESERVED

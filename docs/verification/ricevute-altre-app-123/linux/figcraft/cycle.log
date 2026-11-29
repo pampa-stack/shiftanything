@@ -1,0 +1,17 @@
+2026-11-29T19:34:41+00:00	DISK AVAILABLE 21201309696
+OFFICIAL v0.18.0 https://github.com/storytold/figcraft/releases/download/v0.18.0/figcraft-0.18.0-linux-x86_64.AppImage bytes=95820280 sha256=0b7ae3c415598a5762c57f5fed01b7737f487d9bcf53995968a5b65a254df22d
+FILE /home/qa/shift123/profile-figcraft/Applications/figcraft-0.18.0-linux-x86_64.AppImage version=0.18.0 bytes=95820280 sha256=0b7ae3c415598a5762c57f5fed01b7737f487d9bcf53995968a5b65a254df22d
+PASS figcraft install 4733 ms FigCraft installed: 0.18.0
+OFFICIAL v0.18.0 https://github.com/storytold/figcraft/releases/download/v0.18.0/figcraft-0.18.0-linux-x86_64.AppImage bytes=95820280 sha256=0b7ae3c415598a5762c57f5fed01b7737f487d9bcf53995968a5b65a254df22d
+PASS figcraft open-old 5015 ms Launch request accepted
+2026-11-29T19:35:13+00:00	GUI open-old window=6291458 FigCraft
+OFFICIAL v0.18.1 https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-linux-x86_64.AppImage bytes=95914488 sha256=9586942dd631b96b4c5522988e9e80213907b8022ffafbca624a3fc11ae7a9e9
+OFFICIAL v0.18.0 https://github.com/storytold/figcraft/releases/download/v0.18.0/figcraft-0.18.0-linux-x86_64.AppImage bytes=95820280 sha256=0b7ae3c415598a5762c57f5fed01b7737f487d9bcf53995968a5b65a254df22d
+FILE /home/qa/shift123/profile-figcraft/Applications/figcraft-0.18.1-linux-x86_64.AppImage version=0.18.1 bytes=95914488 sha256=9586942dd631b96b4c5522988e9e80213907b8022ffafbca624a3fc11ae7a9e9
+PASS figcraft update 1764 ms FigCraft updated to 0.18.1
+OFFICIAL v0.18.1 https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-linux-x86_64.AppImage bytes=95914488 sha256=9586942dd631b96b4c5522988e9e80213907b8022ffafbca624a3fc11ae7a9e9
+PASS figcraft open-new 5016 ms Launch request accepted
+2026-11-29T19:35:43+00:00	GUI open-new window=6291458 FigCraft
+OFFICIAL v0.18.1 https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-linux-x86_64.AppImage bytes=95914488 sha256=9586942dd631b96b4c5522988e9e80213907b8022ffafbca624a3fc11ae7a9e9
+PASS figcraft remove 40 ms FigCraft was removed
+2026-11-29T19:35:45+00:00	PASS NATIVE APPIMAGE CYCLE figcraft; DATA PRESERVED

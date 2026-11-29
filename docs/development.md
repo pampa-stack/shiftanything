@@ -30,6 +30,10 @@ The product name in user-facing text is ArtCraft Launcher, and the suite is the 
 - Errors use each crate's error type and `?`. Production crate roots (`lib.rs`, each binary's `main.rs`, `xtask`) carry `#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]`.
 - Release parsing and asset picking in `core` are tested with real GitHub release JSON fixtures, small and committed under `crates/core/tests/fixtures/`.
 
+## Images and screenshots
+
+No image made on a Mac goes into the repository, and every screenshot is of the app window only, taken on Linux or in a VM. `tools/controllo_catture.py` enforces it: install the pre-push hook once per clone with `tools/installa-hook-catture.sh`; the PR checks on the VPS run the same check as `vps/catture`. Rules, provenance files and how to take a capture: [catture-immagini.md](catture-immagini.md).
+
 ## Look and feel
 
 The UI follows the apps page on getartcraft.com (`artcraft-website-next` in `artcraft-services`): square corners, 1 px hairlines instead of shadows, Archivo (620, 118 % width) for headings and app names, Inter for body text, upper-case Geist Mono labels and buttons, and the site's colour tokens by name (`theme::Tokens`). Widgets live in `widgets.rs`.

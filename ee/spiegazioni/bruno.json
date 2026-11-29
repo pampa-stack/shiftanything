@@ -1,0 +1,449 @@
+{
+ "checked": {
+  "commit": "8a7a9148167d7e8214eaaa2a52f493bc8aa79a36",
+  "content_sha256": "d52074e1f700bf667b0ba0035ed37f2823eaf52ec519048f4b0d8a2dc6d43fc2"
+ },
+ "commit": "8a7a9148167d7e8214eaaa2a52f493bc8aa79a36",
+ "generated_at": "2026-11-29",
+ "id": "bruno",
+ "model": "claude-haiku-5-5",
+ "release": "v4.4.0",
+ "repo": "https://github.com/usebruno/bruno",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "13e5cfbc94283e324becb55b7adb6be104e6d203",
+       "lines": "4",
+       "path": "package.json",
+       "quote": "\"workspaces\": ["
+      },
+      {
+       "blob": "13e5cfbc94283e324becb55b7adb6be104e6d203",
+       "lines": "5-6",
+       "path": "package.json",
+       "quote": "\"packages/bruno-app\","
+      }
+     ],
+     "text": {
+      "en": "The monorepo uses npm `workspaces`: the root package.json lists `packages/bruno-app`, `packages/bruno-electron` and the other packages.",
+      "it": "Il monorepo usa i `workspaces` di npm: il package.json radice elenca `packages/bruno-app`, `packages/bruno-electron` e gli altri pacchetti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5e3dbe98fff1219d34104acba7a35720a335daeb",
+       "lines": "11",
+       "path": "packages/bruno-electron/package.json",
+       "quote": "\"main\": \"src/index.js\","
+      },
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "18",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "require('electron');"
+      }
+     ],
+     "text": {
+      "en": "The Electron part uses `src/index.js` as its entry point, declared in the `main` field of its package.json.",
+      "it": "La parte Electron ha come entry point `src/index.js`, dichiarato nel campo `main` del suo package.json."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "22-23",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "Must run before any ipcMain.handle/on registration below."
+      },
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "23",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "restrictIpcToAppFrames(ipcMain);"
+      }
+     ],
+     "text": {
+      "en": "Before registering IPC channels, the main process calls `restrictIpcToAppFrames` to limit IPC to the app's own pages.",
+      "it": "Prima di registrare i canali IPC, il processo principale chiama `restrictIpcToAppFrames` per limitare l'IPC alle sole pagine dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "31",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "useLocalStorage('bruno.theme', 'system')"
+      },
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "7",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "import useLocalStorage from 'hooks/useLocalStorage/index';"
+      }
+     ],
+     "text": {
+      "en": "The chosen theme is saved with the `useLocalStorage` hook under the key `bruno.theme`.",
+      "it": "Il tema scelto è salvato con l'hook `useLocalStorage` sotto la chiave `bruno.theme`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "62",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "window.ipcRenderer.send('renderer:theme-change', storedTheme, themeBg);"
+      },
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "46",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "const registerNetworkIpc = require('./ipc/network');"
+      }
+     ],
+     "text": {
+      "en": "The program is split into two parts: the window you see and an engine on the computer, which talk to each other by sending messages.",
+      "it": "Il programma è diviso in due parti: la finestra che vedi e un motore sul computer, che comunicano tra loro inviandosi messaggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13e5cfbc94283e324becb55b7adb6be104e6d203",
+       "lines": "5-7",
+       "path": "package.json",
+       "quote": "\"packages/bruno-electron\","
+      }
+     ],
+     "text": {
+      "en": "The code is organized into separate packages: one for the graphical part, one for Electron, one for the command line, and others.",
+      "it": "Il codice è organizzato in pacchetti separati, uno per la parte grafica, uno per Electron, uno per la riga di comando e altri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "65792e48a4cec6a3bbe4143473449c1cd072ab9c",
+       "lines": "2",
+       "path": "packages/bruno-cli/package.json",
+       "quote": "\"name\": \"@usebruno/cli\","
+      }
+     ],
+     "text": {
+      "en": "The command-line version is a separate package, named @usebruno/cli.",
+      "it": "La versione a riga di comando è un pacchetto separato, con il nome @usebruno/cli."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "70",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "const theme = useMemo(() => {"
+      },
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "77",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "const selectedTheme = themes[variantName];"
+      },
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "90",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "validator.validate(selectedTheme, themeSchema);"
+      }
+     ],
+     "text": {
+      "en": "The active theme is computed with `useMemo` in `providers/Theme/index.js`, which reads `themes` and validates the result with `themeSchema`.",
+      "it": "Il tema attivo è calcolato con `useMemo` in `providers/Theme/index.js`, che legge `themes` e valida il risultato con `themeSchema`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "300231e50e721821db1f931c950f1cd83dece4a1",
+       "lines": "20",
+       "path": "packages/bruno-app/src/themes/index.js",
+       "quote": "const themes = {"
+      },
+      {
+       "blob": "300231e50e721821db1f931c950f1cd83dece4a1",
+       "lines": "46",
+       "path": "packages/bruno-app/src/themes/index.js",
+       "quote": "export const themeRegistry = {"
+      },
+      {
+       "blob": "300231e50e721821db1f931c950f1cd83dece4a1",
+       "lines": "159-160",
+       "path": "packages/bruno-app/src/themes/index.js",
+       "quote": "export const getLightThemes = () =>"
+      }
+     ],
+     "text": {
+      "en": "All themes are objects registered in `themes/index.js` in the `themes` object, with metadata in `themeRegistry` read by `getLightThemes` and `getDarkThemes`.",
+      "it": "Tutti i temi sono oggetti registrati in `themes/index.js` nell'oggetto `themes`, con metadati in `themeRegistry` letti da `getLightThemes` e `getDarkThemes`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bde4bf017ca8a9f2772e7f3ea40ff338b19bd3ee",
+       "lines": "2-4",
+       "path": "packages/bruno-app/src/themes/light/light.js",
+       "quote": "export const palette = {"
+      },
+      {
+       "blob": "bde4bf017ca8a9f2772e7f3ea40ff338b19bd3ee",
+       "lines": "88-90",
+       "path": "packages/bruno-app/src/themes/light/light.js",
+       "quote": "const lightTheme = {"
+      },
+      {
+       "blob": "bde4bf017ca8a9f2772e7f3ea40ff338b19bd3ee",
+       "lines": "90",
+       "path": "packages/bruno-app/src/themes/light/light.js",
+       "quote": "brand: palette.primary.SOLID,"
+      }
+     ],
+     "text": {
+      "en": "The default light theme is defined in `light/light.js`: a `palette` of colors that `lightTheme` uses for values such as `primary`.",
+      "it": "Il tema chiaro di base è definito in `light/light.js`: una `palette` di colori che `lightTheme` usa per valori come `primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7006a5cdfb1fa964055415368a53c3ebd010db80",
+       "lines": "122",
+       "path": "packages/bruno-app/src/components/StatusBar/ThemeDropdown/index.js",
+       "quote": "const handleKeyDown = useCallback((e) => {"
+      },
+      {
+       "blob": "7006a5cdfb1fa964055415368a53c3ebd010db80",
+       "lines": "204-205",
+       "path": "packages/bruno-app/src/components/StatusBar/ThemeDropdown/index.js",
+       "quote": "if (!isOpen) return;"
+      },
+      {
+       "blob": "7006a5cdfb1fa964055415368a53c3ebd010db80",
+       "lines": "204-205",
+       "path": "packages/bruno-app/src/components/StatusBar/ThemeDropdown/index.js",
+       "quote": "document.addEventListener('keydown', handleKeyDown);"
+      }
+     ],
+     "text": {
+      "en": "The theme menu is handled by `handleKeyDown`, attached to the document `keydown` event only while the menu is open.",
+      "it": "Il menu dei temi è gestito da `handleKeyDown`, agganciato all'evento `keydown` del documento solo quando il menu è aperto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "300231e50e721821db1f931c950f1cd83dece4a1",
+       "lines": "20",
+       "path": "packages/bruno-app/src/themes/index.js",
+       "quote": "const themes = {"
+      },
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "17",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';"
+      }
+     ],
+     "text": {
+      "en": "Bruno offers many graphic themes, light and dark, and can automatically follow the light or dark mode of the system.",
+      "it": "Bruno offre molti temi grafici, chiari e scuri, e può seguire in automatico la modalità chiara o scura del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7006a5cdfb1fa964055415368a53c3ebd010db80",
+       "lines": "10",
+       "path": "packages/bruno-app/src/components/StatusBar/ThemeDropdown/index.js",
+       "quote": "const MODES = ['light', 'dark', 'system'];"
+      },
+      {
+       "blob": "7006a5cdfb1fa964055415368a53c3ebd010db80",
+       "lines": "11-15",
+       "path": "packages/bruno-app/src/components/StatusBar/ThemeDropdown/index.js",
+       "quote": "{ mode: 'light', icon: IconSun, title: 'Light' },"
+      }
+     ],
+     "text": {
+      "en": "In the theme menu you choose light, dark or system mode with three icon buttons.",
+      "it": "Nel menu dei temi si sceglie la modalità chiara, scura o di sistema con tre pulsanti con icona."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7db29df61ce078435227d370ff86ee7002ab2fe",
+       "lines": "94",
+       "path": "packages/bruno-app/src/providers/Theme/index.js",
+       "quote": "Using default ${fallbackName} theme."
+      }
+     ],
+     "text": {
+      "en": "When a theme contains invalid data, Bruno shows a warning and uses the standard theme instead.",
+      "it": "Quando un tema contiene dati non validi, Bruno mostra un avviso e usa il tema standard al suo posto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7006a5cdfb1fa964055415368a53c3ebd010db80",
+       "lines": "134",
+       "path": "packages/bruno-app/src/components/StatusBar/ThemeDropdown/index.js",
+       "quote": "'ArrowDown': () => {"
+      }
+     ],
+     "text": {
+      "en": "The theme menu can also be used with the keyboard, with the arrow keys to move through the lists.",
+      "it": "Il menu dei temi si può usare anche con la tastiera, con le frecce per muoversi nelle liste."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "65792e48a4cec6a3bbe4143473449c1cd072ab9c",
+       "lines": "6-7",
+       "path": "packages/bruno-cli/package.json",
+       "quote": "\"bru\": \"./bin/bru.js\""
+      }
+     ],
+     "text": {
+      "en": "The `bru` command is declared in the `bin` field of packages/bruno-cli/package.json and points to ./bin/bru.js.",
+      "it": "Il comando `bru` è dichiarato nel campo `bin` di packages/bruno-cli/package.json e punta a ./bin/bru.js."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5e3dbe98fff1219d34104acba7a35720a335daeb",
+       "lines": "11",
+       "path": "packages/bruno-electron/package.json",
+       "quote": "\"main\": \"src/index.js\","
+      },
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "18",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "const { BrowserWindow, app, session, Menu"
+      }
+     ],
+     "text": {
+      "en": "The Electron main process is `src/index.js` in the bruno-electron package, which imports `electron` to create windows and menus.",
+      "it": "Il processo principale di Electron è `src/index.js` del pacchetto bruno-electron, che importa `electron` per creare finestre e menu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "46",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "const registerNetworkIpc = require('./ipc/network');"
+      },
+      {
+       "blob": "9f6ff7e6a05acd9531ebc613685ce6058ebaf8c0",
+       "lines": "47",
+       "path": "packages/bruno-electron/src/index.js",
+       "quote": "const registerCollectionsIpc = require('./ipc/collection');"
+      }
+     ],
+     "text": {
+      "en": "The main process registers IPC channels, for example `registerNetworkIpc` for networking and `registerCollectionsIpc` for collections.",
+      "it": "Il processo principale registra i canali IPC, ad esempio `registerNetworkIpc` per la rete e `registerCollectionsIpc` per le raccolte."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "08263e4c05b622b99d83196ef128f5aa2e635abe",
+       "lines": "4",
+       "path": "readme.md",
+       "quote": "Opensource IDE for exploring and testing APIs."
+      }
+     ],
+     "text": {
+      "en": "Bruno is a computer program for exploring and testing web services, the connections that apps use to exchange data.",
+      "it": "Bruno è un programma per il computer che serve a esplorare e provare i servizi web, cioè i collegamenti con cui le app si scambiano dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08263e4c05b622b99d83196ef128f5aa2e635abe",
+       "lines": "37",
+       "path": "readme.md",
+       "quote": "Bruno stores your collections directly in a folder on your filesystem"
+      },
+      {
+       "blob": "08263e4c05b622b99d83196ef128f5aa2e635abe",
+       "lines": "39",
+       "path": "readme.md",
+       "quote": "You can use Git or any version control of your choice"
+      }
+     ],
+     "text": {
+      "en": "Collections of requests are saved directly in a folder on the computer, so they can be tracked with Git.",
+      "it": "Le raccolte di richieste sono salvate direttamente in una cartella del computer, quindi si possono tenere sotto controllo con Git."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08263e4c05b622b99d83196ef128f5aa2e635abe",
+       "lines": "41",
+       "path": "readme.md",
+       "quote": "Bruno is offline-only. There are no plans to add cloud-sync to Bruno, ever."
+      }
+     ],
+     "text": {
+      "en": "Bruno does not use a cloud service: data stays on the device and is not synced online.",
+      "it": "Bruno non usa un servizio cloud: i dati restano sul dispositivo e non vengono sincronizzati online."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08263e4c05b622b99d83196ef128f5aa2e635abe",
+       "lines": "118",
+       "path": "readme.md",
+       "quote": "lets you run your API collections from the command line"
+      }
+     ],
+     "text": {
+      "en": "There is also a command-line version, useful to run collections in automatic tests and continuous integration processes.",
+      "it": "C'è anche una versione a riga di comando, utile per far girare le raccolte nei test automatici e nei processi di integrazione continua."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.4.0"
+}

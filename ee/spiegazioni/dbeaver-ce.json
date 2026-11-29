@@ -1,0 +1,323 @@
+{
+ "checked": {
+  "commit": "aa9fbc54f89fe840a98ef27c7c49701bef39c5ac",
+  "content_sha256": "e0ad1359b9864b5d2cf56e71785748006de0254ae5df590e45eda28179e83030"
+ },
+ "commit": "aa9fbc54f89fe840a98ef27c7c49701bef39c5ac",
+ "generated_at": "2026-11-29",
+ "id": "dbeaver-ce",
+ "model": "claude-haiku-5-5",
+ "release": "26.2.5.2",
+ "repo": "https://github.com/dbeaver/dbeaver",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "41bcd142ec901578ba99c29a66a34f6506c4a96f",
+       "lines": "5-8",
+       "path": "plugins/org.jkiss.dbeaver.core/plugin.xml",
+       "quote": "<extension-point id=\"org.jkiss.dbeaver.workbenchHandler\" name=\"Workbench handlers\""
+      }
+     ],
+     "text": {
+      "en": "The core `plugin.xml` declares four `extension-point` elements for handlers, toolbar configurations and command features.",
+      "it": "Il file `plugin.xml` del core dichiara quattro `extension-point` per handler, configurazioni della toolbar e funzioni di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "41bcd142ec901578ba99c29a66a34f6506c4a96f",
+       "lines": "37-41",
+       "path": "plugins/org.jkiss.dbeaver.core/plugin.xml",
+       "quote": "class=\"org.jkiss.dbeaver.ui.views.qm.QueryManagerView\""
+      }
+     ],
+     "text": {
+      "en": "The `QueryManagerView` view is registered under the `org.eclipse.ui.views` extension point.",
+      "it": "La vista `QueryManagerView` è registrata sotto il punto di estensione `org.eclipse.ui.views`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33df7e43021b762242193c9957210b08c9845832",
+       "lines": "36-60",
+       "path": "plugins/org.jkiss.dbeaver.model.sql/src/org/jkiss/dbeaver/model/sql/format/tokenized/SQLFormatterTokenized.java",
+       "quote": "public class SQLFormatterTokenized implements SQLFormatter {"
+      }
+     ],
+     "text": {
+      "en": "The default formatter `SQLFormatterTokenized` implements `SQLFormatter` and creates an `SQLTokensParser` in the `format` method.",
+      "it": "Il formattatore predefinito `SQLFormatterTokenized` implementa `SQLFormatter` e crea un `SQLTokensParser` nel metodo `format`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "44",
+       "path": "README.md",
+       "quote": "platform for plugins and dependency management"
+      }
+     ],
+     "text": {
+      "en": "The program is made of many small modules, called plugins, and each one adds a part of the features.",
+      "it": "Il programma è fatto di tanti moduli piccoli, chiamati plugin, e ognuno aggiunge una parte di funzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "49",
+       "path": "README.md",
+       "quote": "We separate model plugins from desktop UI plugins"
+      },
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "49",
+       "path": "README.md",
+       "quote": "This allows us to use the same set of"
+      }
+     ],
+     "text": {
+      "en": "The visual part and the part that works on databases are kept apart, so the same engine can also serve another application.",
+      "it": "La parte grafica e la parte che lavora sui database sono separate, così lo stesso motore può servire anche un'altra applicazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "41bcd142ec901578ba99c29a66a34f6506c4a96f",
+       "lines": "37-41",
+       "path": "plugins/org.jkiss.dbeaver.core/plugin.xml",
+       "quote": "class=\"org.jkiss.dbeaver.ui.views.qm.QueryManagerView\""
+      }
+     ],
+     "text": {
+      "en": "The core module declares in its configuration file the views it provides, for example the query manager.",
+      "it": "Il modulo core dichiara nel suo file di configurazione le viste che mette a disposizione, per esempio il gestore delle query."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "42-44",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-foreground {"
+      }
+     ],
+     "text": {
+      "en": "Colors are CSS rules that use the `ColorDefinition#` selector followed by the color identifier.",
+      "it": "I colori sono regole CSS che usano il selettore `ColorDefinition#` seguito dall'identificativo del colore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "1-6",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "ColorDefinition#org-jkiss-dbeaver-txn-color-reverted-background {"
+      }
+     ],
+     "text": {
+      "en": "The transaction color keys are defined with the `ColorDefinition#` selector, one for each state.",
+      "it": "Le chiavi di colore delle transazioni sono definite con il selettore `ColorDefinition#`, una per ogni stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "50-54",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "background-color: '#org-eclipse-ui-workbench-DARK_BACKGROUND';"
+      }
+     ],
+     "text": {
+      "en": "The `Text.readOnlyConnectionUrl` selector inherits the `DARK_BACKGROUND` background from the Eclipse theme through a reference.",
+      "it": "Il selettore `Text.readOnlyConnectionUrl` eredita lo sfondo `DARK_BACKGROUND` dal tema Eclipse tramite un riferimento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "42-44",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-foreground {"
+      }
+     ],
+     "text": {
+      "en": "The dark color theme is written in style sheets, where each color has a name and a code value.",
+      "it": "Il tema scuro dei colori è scritto in fogli di stile, dove ogni colore ha un nome e un valore di codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "1-2",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "ColorDefinition#org-jkiss-dbeaver-txn-color-committed-background {"
+      },
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "5-6",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "ColorDefinition#org-jkiss-dbeaver-txn-color-reverted-background {"
+      }
+     ],
+     "text": {
+      "en": "Committed transactions get a very dark green background, while reverted ones get a very dark reddish-brown background.",
+      "it": "Le transazioni confermate hanno uno sfondo verde molto scuro, quelle annullate uno sfondo rosso-marrone scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da6cb07e5ee3e6235d2ae2aca8efb97d3b07713c",
+       "lines": "50-54",
+       "path": "plugins/org.jkiss.dbeaver.core/css/e4-dark_dbeaver_prefstyle.css",
+       "quote": "/* Matches Eclipse's dark-theme read-only text color. */"
+      }
+     ],
+     "text": {
+      "en": "In the dark theme, the read-only connection URL text uses the light gray of the Eclipse theme.",
+      "it": "Nel tema scuro il testo di sola lettura dell'indirizzo di connessione usa il grigio chiaro del tema Eclipse."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "44",
+       "path": "README.md",
+       "quote": "platform for plugins and dependency management"
+      },
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "50",
+       "path": "README.md",
+       "quote": "being an OSGI application we use P2 repositories"
+      }
+     ],
+     "text": {
+      "en": "The project is a set of OSGi plugins managed by a module framework, with dependencies taken from P2 repositories.",
+      "it": "Il progetto è un insieme di plugin OSGi gestiti da un framework di moduli, con dipendenze prese da repository P2."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "45",
+       "path": "README.md",
+       "quote": "platform for rich user interface build"
+      }
+     ],
+     "text": {
+      "en": "The desktop interface is built on the Eclipse RCP framework, meant for rich user interfaces.",
+      "it": "L'interfaccia desktop è costruita sul framework Eclipse RCP, pensato per interfacce utente ricche."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33df7e43021b762242193c9957210b08c9845832",
+       "lines": "36-60",
+       "path": "plugins/org.jkiss.dbeaver.model.sql/src/org/jkiss/dbeaver/model/sql/format/tokenized/SQLFormatterTokenized.java",
+       "quote": "public class SQLFormatterTokenized implements SQLFormatter {"
+      }
+     ],
+     "text": {
+      "en": "The default SQL formatter is `SQLFormatterTokenized`, which implements `SQLFormatter` and creates an `SQLTokensParser` in the `format` method.",
+      "it": "Il formattatore SQL predefinito è `SQLFormatterTokenized`, che implementa `SQLFormatter` e crea un `SQLTokensParser` nel metodo `format`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Free multi-platform database tool for developers, SQL programmers"
+      }
+     ],
+     "text": {
+      "en": "DBeaver is a free program, available on several operating systems, made for people who write database queries and for those who manage databases.",
+      "it": "DBeaver è un programma gratuito, disponibile su più sistemi, pensato per chi scrive interrogazioni sui database e per chi li amministra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "Out of the box DBeaver supports following database drivers:"
+      },
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "57",
+       "path": "README.md",
+       "quote": "SQLite, SQream DB, StarRocks"
+      }
+     ],
+     "text": {
+      "en": "With this program you can connect many different kinds of databases, for example MySQL, PostgreSQL or SQLite.",
+      "it": "Con questo programma si possono collegare molti tipi di database diversi, per esempio MySQL, PostgreSQL o SQLite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "data export/import/migration"
+      }
+     ],
+     "text": {
+      "en": "You can view and edit data in tables, export and import it, or move it from one database to another.",
+      "it": "Si possono vedere e modificare i dati in tabelle, esportarli e importarli, oppure spostarli da un database all'altro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "090775fbe59e4be1ff280add77a39bfbc93621e5",
+       "lines": "14",
+       "path": "README.md",
+       "quote": "Integrates AI tools for work with data, SQL and database structure"
+      }
+     ],
+     "text": {
+      "en": "It includes artificial intelligence tools that help work with data, queries and the database structure.",
+      "it": "Ci sono strumenti di intelligenza artificiale che aiutano a lavorare con i dati, le query e la struttura del database."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "26.2.5.2"
+}

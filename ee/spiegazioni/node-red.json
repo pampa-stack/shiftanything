@@ -1,0 +1,515 @@
+{
+ "checked": {
+  "commit": "f613ba109eff360a1c8f8cb9add7b39531c75f12",
+  "content_sha256": "f367b84ba14d8a300fa11c123d8ddf2a8cbc207088feca04ff24565f56cc5357"
+ },
+ "commit": "f613ba109eff360a1c8f8cb9add7b39531c75f12",
+ "faq": [
+  {
+   "answer": {
+    "en": "To build automations by connecting visual blocks, without writing much code.",
+    "it": "A creare automazioni collegando blocchi visivi, senza scrivere molto codice."
+   },
+   "cites": [
+    {
+     "blob": "1293e94d8503d6734c251cc2962524ffb4b291fd",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "Low-code programming for event-driven applications"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The program saves flows with a local file storage module. By default the working folder is a .node-red folder in the user's home.",
+    "it": "Il programma salva i flussi con un modulo di archiviazione su file locali. Di norma la cartella di lavoro è una cartella .node-red nella casa dell'utente."
+   },
+   "cites": [
+    {
+     "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+     "lines": "46",
+     "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+     "quote": "process.env.NODE_RED_HOME,\".node-red\");"
+    },
+    {
+     "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+     "lines": "76",
+     "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+     "quote": "saveFlows: projects.saveFlows,"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need two terminal commands: one to install the program and one to start it.",
+    "it": "Servono due comandi da terminale: uno per installare il programma e uno per avviarlo."
+   },
+   "cites": [
+    {
+     "blob": "1293e94d8503d6734c251cc2962524ffb4b291fd",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "sudo npm install -g --unsafe-perm node-red"
+    },
+    {
+     "blob": "1293e94d8503d6734c251cc2962524ffb4b291fd",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "2. `node-red`"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "node-red",
+ "model": "claude-haiku-5-5",
+ "release": "5.0.10",
+ "repo": "https://github.com/node-red/node-red",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1ac43032b74f561f5869f9ceb1259c0cf8a3329f",
+       "lines": "68",
+       "path": "packages/node_modules/@node-red/runtime/lib/index.js",
+       "quote": "server = httpServer;"
+      },
+      {
+       "blob": "1ac43032b74f561f5869f9ceb1259c0cf8a3329f",
+       "lines": "92",
+       "path": "packages/node_modules/@node-red/runtime/lib/index.js",
+       "quote": "settings.init(userSettings);"
+      }
+     ],
+     "text": {
+      "en": "`init` in `index.js` assigns `server` and calls `settings.init` before creating the Express apps.",
+      "it": "`init` nel file `index.js` assegna `server` e chiama `settings.init` prima di creare le app Express."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2004927f2ad7959d874f551a96cc038ba8c0b0a6",
+       "lines": "23",
+       "path": "packages/node_modules/@node-red/editor-api/lib/editor/theme.js",
+       "quote": "var defaultContext = {"
+      },
+      {
+       "blob": "2004927f2ad7959d874f551a96cc038ba8c0b0a6",
+       "lines": "38",
+       "path": "packages/node_modules/@node-red/editor-api/lib/editor/theme.js",
+       "quote": "main: \"red/main.min.js\","
+      }
+     ],
+     "text": {
+      "en": "`defaultContext` in `theme.js` describes the page title, the icon and the editor asset entries.",
+      "it": "`defaultContext` in `theme.js` descrive il titolo della pagina, l'icona e gli asset dell'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2004927f2ad7959d874f551a96cc038ba8c0b0a6",
+       "lines": "104",
+       "path": "packages/node_modules/@node-red/editor-api/lib/editor/theme.js",
+       "quote": "async function loadThemePlugin () {"
+      },
+      {
+       "blob": "2004927f2ad7959d874f551a96cc038ba8c0b0a6",
+       "lines": "110",
+       "path": "packages/node_modules/@node-red/editor-api/lib/editor/theme.js",
+       "quote": "if (themePlugin.css) {"
+      }
+     ],
+     "text": {
+      "en": "`loadThemePlugin` reads `themePlugin.css` and merges it into themeContext.page.css.",
+      "it": "`loadThemePlugin` legge `themePlugin.css` e lo unisce a themeContext.page.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+       "lines": "75",
+       "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+       "quote": "getFlows: projects.getFlows,"
+      },
+      {
+       "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+       "lines": "80",
+       "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+       "quote": "getSettings: runtimeSettings.getSettings,"
+      }
+     ],
+     "text": {
+      "en": "The `localfilesystem` module exposes `getFlows`, saveFlows and `getSettings` to the runtime.",
+      "it": "Il modulo `localfilesystem` espone `getFlows`, saveFlows e `getSettings` verso il runtime."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "42321af5ba100eda60f315f326ecf4549b298ff2",
+       "lines": "19",
+       "path": "packages/node_modules/@node-red/runtime/package.json",
+       "quote": "\"@node-red/registry\": \"5.0.10\","
+      },
+      {
+       "blob": "2004927f2ad7959d874f551a96cc038ba8c0b0a6",
+       "lines": "46",
+       "path": "packages/node_modules/@node-red/editor-api/lib/editor/theme.js",
+       "quote": "themeContext is an object passed to the mustache template to generate the editor index.html."
+      }
+     ],
+     "text": {
+      "en": "The program is split into parts: an engine that runs the flows, a browser interface, and support modules that work together.",
+      "it": "Il programma è diviso in parti: un motore che esegue i flussi, un'interfaccia nel browser e moduli di supporto che collaborano tra loro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42321af5ba100eda60f315f326ecf4549b298ff2",
+       "lines": "5",
+       "path": "packages/node_modules/@node-red/runtime/package.json",
+       "quote": "\"main\": \"./lib/index.js\","
+      }
+     ],
+     "text": {
+      "en": "The engine starts from the main file in the lib folder, which is the package entry point.",
+      "it": "Il motore parte dal file principale della cartella lib, indicato come punto di ingresso del pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+       "lines": "75",
+       "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+       "quote": "getFlows: projects.getFlows,"
+      },
+      {
+       "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+       "lines": "76",
+       "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+       "quote": "saveFlows: projects.saveFlows,"
+      }
+     ],
+     "text": {
+      "en": "Flows are read and written through a storage module that works with local files.",
+      "it": "I flussi si leggono e si scrivono tramite un modulo di archiviazione su file locali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2004927f2ad7959d874f551a96cc038ba8c0b0a6",
+       "lines": "117",
+       "path": "packages/node_modules/@node-red/editor-api/lib/editor/theme.js",
+       "quote": "themeContext.page.css = cssFiles.concat(themeContext.page.css || [])"
+      }
+     ],
+     "text": {
+      "en": "A plugin can bring a theme and add style sheets that are inserted into the editor page.",
+      "it": "Un plugin può portare un tema e aggiungere fogli di stile che vengono inseriti nella pagina dell'editor."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d09993450da03fa778b197c3a96acc83c0b5ed4f",
+       "lines": "11",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/variables.scss",
+       "quote": "--red-ui-primary-background: #{colors.$primary-background};"
+      },
+      {
+       "blob": "a0b5d39c2f5287c42cd61ff5b4810b67084aa631",
+       "lines": "21",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/colors.scss",
+       "quote": "$primary-background: #f0f0f0;"
+      }
+     ],
+     "text": {
+      "en": "Colours are CSS variables such as `--red-ui-primary-background`, built from `colors.scss`.",
+      "it": "I colori sono variabili CSS come `--red-ui-primary-background`, costruite a partire da `colors.scss`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ef01152dae735d2b79b2f4ab3dded7f81688c98c",
+       "lines": "12",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-theme.scss",
+       "quote": "html.nr-theme-dark {"
+      }
+     ],
+     "text": {
+      "en": "The dark theme is activated by the `nr-theme-dark` class on the `html` root.",
+      "it": "Il tema scuro si attiva con la classe `nr-theme-dark` sulla radice `html`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ef01152dae735d2b79b2f4ab3dded7f81688c98c",
+       "lines": "10",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-theme.scss",
+       "quote": "@use \"dark-colors\" as dc;"
+      },
+      {
+       "blob": "ef01152dae735d2b79b2f4ab3dded7f81688c98c",
+       "lines": "27",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-theme.scss",
+       "quote": "#{dc.$secondary-background};"
+      }
+     ],
+     "text": {
+      "en": "`dark-theme.scss` overrides `--red-ui-secondary-background` using `dc.$secondary-background`.",
+      "it": "`dark-theme.scss` sovrascrive `--red-ui-secondary-background` usando `dc.$secondary-background`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7307ac826ae459fe0e6afe761422c72c518affa",
+       "lines": "7",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-colors.scss",
+       "quote": "#0e0e12; // primary canvas / header / sunken cards"
+      },
+      {
+       "blob": "b7307ac826ae459fe0e6afe761422c72c518affa",
+       "lines": "8",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-colors.scss",
+       "quote": "#08080e; // text editor / event log"
+      }
+     ],
+     "text": {
+      "en": "`dark-colors.scss` defines the background scale with names such as `$canvas-bg` and $bg-1.",
+      "it": "`dark-colors.scss` definisce la scala di sfondo con nomi come `$canvas-bg` e $bg-1."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ef01152dae735d2b79b2f4ab3dded7f81688c98c",
+       "lines": "2",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-theme.scss",
+       "quote": "Dark Theme for Node-RED"
+      }
+     ],
+     "text": {
+      "en": "The interface has a light look by default and a dark look that is switched on separately.",
+      "it": "L'interfaccia ha un aspetto chiaro di base e uno scuro, che si attiva a parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0b5d39c2f5287c42cd61ff5b4810b67084aa631",
+       "lines": "21",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/colors.scss",
+       "quote": "$primary-background: #f0f0f0;"
+      }
+     ],
+     "text": {
+      "en": "The light background is a very pale grey, almost white.",
+      "it": "Lo sfondo chiaro è un grigio molto chiaro, quasi bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7307ac826ae459fe0e6afe761422c72c518affa",
+       "lines": "7",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-colors.scss",
+       "quote": "#0e0e12; // primary canvas / header / sunken cards"
+      }
+     ],
+     "text": {
+      "en": "In the dark theme the main background is almost black, with lighter outline colours.",
+      "it": "Nel tema scuro lo sfondo principale è quasi nero, con colori di contorno più chiari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7307ac826ae459fe0e6afe761422c72c518affa",
+       "lines": "2",
+       "path": "packages/node_modules/@node-red/editor-client/src/sass/dark-colors.scss",
+       "quote": "$form-input-focus-color: #e84a4a;"
+      }
+     ],
+     "text": {
+      "en": "The accent colour of the dark theme is a bright red.",
+      "it": "Il colore d'accento del tema scuro è un rosso acceso."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1ac43032b74f561f5869f9ceb1259c0cf8a3329f",
+       "lines": "20",
+       "path": "packages/node_modules/@node-red/runtime/lib/index.js",
+       "quote": "var flows = require(\"./flows\");"
+      },
+      {
+       "blob": "1ac43032b74f561f5869f9ceb1259c0cf8a3329f",
+       "lines": "21",
+       "path": "packages/node_modules/@node-red/runtime/lib/index.js",
+       "quote": "var storage = require(\"./storage\");"
+      }
+     ],
+     "text": {
+      "en": "The runtime `index.js` loads the `flows` and `storage` modules at startup.",
+      "it": "Il file `index.js` del runtime carica i moduli `flows` e `storage` all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ac43032b74f561f5869f9ceb1259c0cf8a3329f",
+       "lines": "67",
+       "path": "packages/node_modules/@node-red/runtime/lib/index.js",
+       "quote": "function init(_userSettings,httpServer,_adminApi) {"
+      },
+      {
+       "blob": "1ac43032b74f561f5869f9ceb1259c0cf8a3329f",
+       "lines": "91",
+       "path": "packages/node_modules/@node-red/runtime/lib/index.js",
+       "quote": "userSettings.version = getVersion();"
+      }
+     ],
+     "text": {
+      "en": "The `init` function stores user settings, reads the version and initializes the runtime settings.",
+      "it": "La funzione `init` salva le impostazioni utente, ricava la versione e inizializza le impostazioni del runtime."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f21bd56f968ce9a2699601ec4cfa830822e79498",
+       "lines": "76",
+       "path": "packages/node_modules/@node-red/runtime/lib/flows/index.js",
+       "quote": "function loadFlows() {"
+      },
+      {
+       "blob": "f21bd56f968ce9a2699601ec4cfa830822e79498",
+       "lines": "81",
+       "path": "packages/node_modules/@node-red/runtime/lib/flows/index.js",
+       "quote": "return credentials.load(config.credentials).then(function() {"
+      }
+     ],
+     "text": {
+      "en": "In `flows/index.js` the `loadFlows` function calls storage.getFlows and then `credentials.load`.",
+      "it": "In `flows/index.js` la funzione `loadFlows` chiama storage.getFlows e poi `credentials.load`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+       "lines": "40",
+       "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+       "quote": "if (!settings.userDir) {"
+      },
+      {
+       "blob": "024ae21e5b53315eee2513435226e7cb93ab206f",
+       "lines": "46",
+       "path": "packages/node_modules/@node-red/runtime/lib/storage/localfilesystem/index.js",
+       "quote": "settings.userDir = fspath.join(process.env.HOME ||"
+      }
+     ],
+     "text": {
+      "en": "The `localfilesystem` module sets `settings.userDir` as the working folder when none is given.",
+      "it": "Il modulo `localfilesystem` imposta `settings.userDir` come cartella di lavoro se non è indicata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1293e94d8503d6734c251cc2962524ffb4b291fd",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Low-code programming for event-driven applications"
+      }
+     ],
+     "text": {
+      "en": "Node-RED helps you build automations by connecting visual blocks, without writing much code.",
+      "it": "Node-RED serve a creare automazioni collegando blocchi visivi, senza dover scrivere molto codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1293e94d8503d6734c251cc2962524ffb4b291fd",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "event-driven applications"
+      }
+     ],
+     "text": {
+      "en": "The program reacts to events: when something happens, the linked sequence of blocks starts.",
+      "it": "Il programma reagisce agli eventi: quando succede qualcosa, parte la sequenza di blocchi collegata a quell'evento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f21bd56f968ce9a2699601ec4cfa830822e79498",
+       "lines": "78",
+       "path": "packages/node_modules/@node-red/runtime/lib/flows/index.js",
+       "quote": "return storage.getFlows().then(function(_config) {"
+      }
+     ],
+     "text": {
+      "en": "At startup, the program reads the flow configuration from its storage and then activates the flows.",
+      "it": "All'avvio, il programma legge la configurazione dei flussi dal suo archivio e poi li rende attivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42321af5ba100eda60f315f326ecf4549b298ff2",
+       "lines": "3",
+       "path": "packages/node_modules/@node-red/runtime/package.json",
+       "quote": "\"version\": \"5.0.10\","
+      }
+     ],
+     "text": {
+      "en": "The current version of the engine is 5.0.10.",
+      "it": "La versione attuale del motore è la 5.0.10."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "5.0.10"
+}

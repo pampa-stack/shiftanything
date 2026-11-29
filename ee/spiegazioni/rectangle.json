@@ -1,0 +1,361 @@
+{
+ "checked": {
+  "commit": "1a48978e7d3a5a83d1a0c2aa20d94c8ab7ff5dc1",
+  "content_sha256": "d440d1b2e9b3c06403752ee8e7b8ff8a442c7e96faf214f917c4e3c022d23089"
+ },
+ "commit": "1a48978e7d3a5a83d1a0c2aa20d94c8ab7ff5dc1",
+ "design_none": {
+  "en": "In the files I read, the interface is built with macOS menus and windows, and I found no design system with declared colors or tokens. I could not search the whole repo, so this is a partial finding.",
+  "it": "Nei file che ho letto l'interfaccia è costruita con menu e finestre di macOS, e non ho trovato un design system con colori o token dichiarati. Non ho potuto cercare in tutto il repo, quindi questa è una constatazione parziale."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It arranges the windows on your Mac screen, using keyboard commands or by dragging windows toward the edges.",
+    "it": "Serve a sistemare le finestre sullo schermo del Mac, con comandi da tastiera oppure trascinandole verso i bordi."
+   },
+   "cites": [
+    {
+     "blob": "b9170a9cb56492bbaaa338f965917dc115dd9d53",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "Rectangle is a window management app for macOS based on Spectacle."
+    },
+    {
+     "blob": "b9170a9cb56492bbaaa338f965917dc115dd9d53",
+     "lines": "31",
+     "path": "README.md",
+     "quote": "Drag a window to the edge of the screen."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Shortcuts and preferences are saved in your user settings on this Mac. A configuration file is used only if you confirm.",
+    "it": "Le scorciatoie e le preferenze sono salvate nelle impostazioni del tuo utente su questo Mac. Un file di configurazione viene usato solo se confermi."
+   },
+   "cites": [
+    {
+     "blob": "fc31f9ff541a8f898fe2f8c5ba448d2089e3c421",
+     "lines": "78",
+     "path": "Rectangle/Config/Config.swift",
+     "quote": "UserDefaults.standard.setValue(dictValue, forKey: action.name)"
+    },
+    {
+     "blob": "fc31f9ff541a8f898fe2f8c5ba448d2089e3c421",
+     "lines": "134",
+     "path": "Rectangle/Config/Config.swift",
+     "quote": "let response = AlertUtil.twoButtonAlert("
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac with macOS 14 or later and the accessibility permission, which the app asks for at launch.",
+    "it": "Un Mac con macOS 14 o successivo e il permesso di accessibilità, che l'app chiede all'avvio."
+   },
+   "cites": [
+    {
+     "blob": "b9170a9cb56492bbaaa338f965917dc115dd9d53",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "Rectangle supports macOS v14+."
+    },
+    {
+     "blob": "a2c3a142a3427f5039b4bbad1b1988f2261f758a",
+     "lines": "13",
+     "path": "Rectangle/AccessibilityAuthorization/AccessibilityAuthorization.swift",
+     "quote": "if !AXIsProcessTrusted() {"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "rectangle",
+ "model": "claude-haiku-5-5",
+ "release": "v2.0.5",
+ "repo": "https://github.com/rxhanson/Rectangle",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "68",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "func execute(_ parameters: ExecutionParameters) {"
+      },
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "87",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "guard let move = planMove(windowElement, windowId: windowId, parameters: parameters),"
+      },
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "309",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "private func perform(_ move: PlannedMove) {"
+      }
+     ],
+     "text": {
+      "en": "`execute` in `WindowManager` builds a `PlannedMove` with `planMove` and then calls `perform`.",
+      "it": "`execute` in `WindowManager` costruisce un `PlannedMove` con `planMove` e poi chiama `perform`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "47",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "self.delegateProviders = delegateProviders ?? ["
+      },
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "48",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "CooperativeResizeDelegateProvider(windowHistory: windowHistory)"
+      }
+     ],
+     "text": {
+      "en": "The `WindowManager` initializer uses `CooperativeResizeDelegateProvider` when no other delegateProviders are passed.",
+      "it": "Il costruttore di `WindowManager` usa `CooperativeResizeDelegateProvider` quando non riceve altri delegateProviders."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "161",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "let windowCalculation = WindowCalculationFactory.calculationsByAction[action]"
+      }
+     ],
+     "text": {
+      "en": "The calculationsByAction table is indexed by action, and the window manager looks it up on every request.",
+      "it": "La tabella calculationsByAction è indicizzata per azione, e il gestore delle finestre la consulta a ogni richiesta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e70e9983cf2c6426be469b90b3cc1f5d7ebba7d0",
+       "lines": "473",
+       "path": "Rectangle/Managers/ShortcutManager.swift",
+       "quote": "static func groups(actions: [WindowAction] = WindowAction.active,"
+      }
+     ],
+     "text": {
+      "en": "`groups` in the ShortcutCycle structure groups the actions that share the same shortcut, using a shortcut identifier as the key.",
+      "it": "`groups` nella struttura ShortcutCycle raggruppa le azioni che condividono la stessa scorciatoia, usando un identificatore di scorciatoia come chiave."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ad7d237ba495bf90e852b24296ead97355285464",
+       "lines": "161",
+       "path": "Rectangle/Managers/WindowManager.swift",
+       "quote": "let windowCalculation = WindowCalculationFactory.calculationsByAction[action]"
+      }
+     ],
+     "text": {
+      "en": "For each type of action the program has a dedicated calculation that decides where the window goes and how big it is.",
+      "it": "Per ogni tipo di azione il programma ha un calcolo dedicato che decide dove va la finestra e quanto è grande."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e70e9983cf2c6426be469b90b3cc1f5d7ebba7d0",
+       "lines": "286",
+       "path": "Rectangle/Managers/ShortcutManager.swift",
+       "quote": "windowManager.execute(parameters)"
+      }
+     ],
+     "text": {
+      "en": "When you press a shortcut, the command passes from the shortcut manager to the window manager, which really moves the window.",
+      "it": "Quando premi una scorciatoia, il comando passa dal gestore delle scorciatoie a quello delle finestre, che sposta davvero la finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc31f9ff541a8f898fe2f8c5ba448d2089e3c421",
+       "lines": "100",
+       "path": "Rectangle/Config/Config.swift",
+       "quote": "let configURL = rectangleSupportURL.appendingPathComponent("
+      },
+      {
+       "blob": "fc31f9ff541a8f898fe2f8c5ba448d2089e3c421",
+       "lines": "134",
+       "path": "Rectangle/Config/Config.swift",
+       "quote": "let response = AlertUtil.twoButtonAlert("
+      }
+     ],
+     "text": {
+      "en": "The program can load settings from a file called RectangleConfig.json, but only after you confirm.",
+      "it": "Il programma può caricare impostazioni da un file chiamato RectangleConfig.json, ma solo dopo la tua conferma."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "053889eb282fc5b8ddc89dc039d17f803a8d3650",
+       "lines": "144",
+       "path": "Rectangle/AppDelegate.swift",
+       "quote": "func accessibilityTrusted() {"
+      },
+      {
+       "blob": "053889eb282fc5b8ddc89dc039d17f803a8d3650",
+       "lines": "146",
+       "path": "Rectangle/AppDelegate.swift",
+       "quote": "self.windowManager = WindowManager()"
+      }
+     ],
+     "text": {
+      "en": "`accessibilityTrusted` in `AppDelegate` creates `WindowManager` and the other managers, so the work starts only after the permission.",
+      "it": "`accessibilityTrusted` in `AppDelegate` crea `WindowManager` e gli altri gestori, cioè il lavoro parte solo dopo il permesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e70e9983cf2c6426be469b90b3cc1f5d7ebba7d0",
+       "lines": "153",
+       "path": "Rectangle/Managers/ShortcutManager.swift",
+       "quote": "bindingStore.bindShortcut(withDefaultsKey: representativeAction.name, toAction: representativeAction.post)"
+      }
+     ],
+     "text": {
+      "en": "The bindShortcuts function registers each shortcut group with `bindingStore` and `bindShortcut`, linking it to the window action.",
+      "it": "La funzione bindShortcuts registra ogni gruppo di scorciatoie con `bindingStore` e `bindShortcut`, collegandolo all'azione della finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e70e9983cf2c6426be469b90b3cc1f5d7ebba7d0",
+       "lines": "286",
+       "path": "Rectangle/Managers/ShortcutManager.swift",
+       "quote": "windowManager.execute(parameters)"
+      }
+     ],
+     "text": {
+      "en": "`execute` in `ShortcutManager` passes the parameters to `windowManager`, which performs the move.",
+      "it": "`execute` in `ShortcutManager` passa i parametri a `windowManager`, che esegue lo spostamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc31f9ff541a8f898fe2f8c5ba448d2089e3c421",
+       "lines": "116",
+       "path": "Rectangle/Config/Config.swift",
+       "quote": "if (attrs[.type] as? FileAttributeType) == .typeSymbolicLink {"
+      },
+      {
+       "blob": "fc31f9ff541a8f898fe2f8c5ba448d2089e3c421",
+       "lines": "134",
+       "path": "Rectangle/Config/Config.swift",
+       "quote": "let response = AlertUtil.twoButtonAlert("
+      }
+     ],
+     "text": {
+      "en": "The loadFromSupportDir function of the Defaults type refuses symbolic links and asks for confirmation through `AlertUtil` before applying a configuration.",
+      "it": "La funzione loadFromSupportDir del tipo Defaults rifiuta i link simbolici e chiede conferma con `AlertUtil` prima di applicare una configurazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b9170a9cb56492bbaaa338f965917dc115dd9d53",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Rectangle is a window management app for macOS based on Spectacle."
+      }
+     ],
+     "text": {
+      "en": "Rectangle is a Mac app that arranges open windows on the screen, so you do not have to move them by hand.",
+      "it": "Rectangle è un'app per Mac che sistema le finestre aperte sullo schermo, così non devi spostarle a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9170a9cb56492bbaaa338f965917dc115dd9d53",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "Drag a window to the edge of the screen."
+      },
+      {
+       "blob": "b9170a9cb56492bbaaa338f965917dc115dd9d53",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "you'll see a footprint that Rectangle will attempt to resize and move the window to when the click is released."
+      }
+     ],
+     "text": {
+      "en": "If you drag a window toward the edge of the screen, a preview box appears, and when you release the mouse the window fits that space.",
+      "it": "Se trascini una finestra verso il bordo dello schermo compare un riquadro di anteprima, e quando rilasci il mouse la finestra si adatta a quello spazio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e70e9983cf2c6426be469b90b3cc1f5d7ebba7d0",
+       "lines": "499",
+       "path": "Rectangle/Managers/ShortcutManager.swift",
+       "quote": "return group.action(after: lastAction?.action)"
+      }
+     ],
+     "text": {
+      "en": "If you press the same shortcut again, the window moves to the next action linked to that shortcut.",
+      "it": "Se premi di nuovo la stessa scorciatoia, la finestra passa all'azione successiva collegata a quella scorciatoia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2c3a142a3427f5039b4bbad1b1988f2261f758a",
+       "lines": "13",
+       "path": "Rectangle/AccessibilityAuthorization/AccessibilityAuthorization.swift",
+       "quote": "if !AXIsProcessTrusted() {"
+      }
+     ],
+     "text": {
+      "en": "To move windows Rectangle needs the macOS accessibility permission: until you grant it, it does not activate its features.",
+      "it": "Per muovere le finestre Rectangle ha bisogno del permesso di accessibilità di macOS: finché non lo concedi non attiva le sue funzioni."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.0.5"
+}

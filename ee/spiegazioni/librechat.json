@@ -1,0 +1,387 @@
+{
+ "checked": {
+  "commit": "d4e85d2205c78413ee27d631d7e3b7313556f21d",
+  "content_sha256": "cba6ae046c7cdf04d42df1c2840331da8fd100d76de284a262c40ee258ea9139"
+ },
+ "commit": "d4e85d2205c78413ee27d631d7e3b7313556f21d",
+ "generated_at": "2026-11-29",
+ "id": "librechat",
+ "model": "claude-haiku-5-5",
+ "release": "v0.8.9",
+ "repo": "https://github.com/LibreChat-AI/LibreChat",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e38945062559b446a2852228757337e12b82f7e7",
+       "lines": "9",
+       "path": "api/server/index.js",
+       "quote": "const express = require('express');"
+      },
+      {
+       "blob": "e38945062559b446a2852228757337e12b82f7e7",
+       "lines": "11",
+       "path": "api/server/index.js",
+       "quote": "const passport = require('passport');"
+      }
+     ],
+     "text": {
+      "en": "The server `api/server/index.js` uses `express` to handle web requests and `passport` for user login.",
+      "it": "Il server `api/server/index.js` usa `express` per gestire le richieste web e `passport` per l'accesso degli utenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e38945062559b446a2852228757337e12b82f7e7",
+       "lines": "33",
+       "path": "api/server/index.js",
+       "quote": "createStreamServices,"
+      },
+      {
+       "blob": "e38945062559b446a2852228757337e12b82f7e7",
+       "lines": "74",
+       "path": "api/server/index.js",
+       "quote": "} = require('@librechat/api');"
+      }
+     ],
+     "text": {
+      "en": "Many server functions come from the `@librechat/api` package, for example `createStreamServices`.",
+      "it": "Molte funzioni del server arrivano dal pacchetto `@librechat/api`, per esempio `createStreamServices`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fca132744623e1706217cded9cfb22276842a080",
+       "lines": "1",
+       "path": "api/db/models.js",
+       "quote": "const mongoose = require('mongoose');"
+      },
+      {
+       "blob": "fca132744623e1706217cded9cfb22276842a080",
+       "lines": "1-3",
+       "path": "api/db/models.js",
+       "quote": "const models = createModels(mongoose);"
+      }
+     ],
+     "text": {
+      "en": "Database models are created by `createModels` from `mongoose`, in `api/db/models.js`.",
+      "it": "I modelli del database sono creati da `createModels` a partire da `mongoose`, in `api/db/models.js`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fffe925720d37238b664322cc6e8f1a2b7443687",
+       "lines": "15",
+       "path": "client/src/main.jsx",
+       "quote": "const container = document.getElementById('root');"
+      },
+      {
+       "blob": "e38945062559b446a2852228757337e12b82f7e7",
+       "lines": "9",
+       "path": "api/server/index.js",
+       "quote": "const express = require('express');"
+      }
+     ],
+     "text": {
+      "en": "The project has two main parts: the site you see in the browser, in the client folder, and the server, in the api folder.",
+      "it": "Il progetto ha due parti principali: il sito che vedi nel browser, nella cartella client, e il server, nella cartella api."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d16724907cb592c0cafe3f9880c0dddeedde433b",
+       "lines": "19",
+       "path": "docker-compose.yml",
+       "quote": "MONGO_URI=mongodb://mongodb:27017/LibreChat"
+      },
+      {
+       "blob": "d16724907cb592c0cafe3f9880c0dddeedde433b",
+       "lines": "58",
+       "path": "docker-compose.yml",
+       "quote": "image: docker.io/library/mongo:8.0.20"
+      }
+     ],
+     "text": {
+      "en": "The app's data is stored in a database, which in this setup is MongoDB.",
+      "it": "I dati dell'app sono salvati in un database, che in questa configurazione è MongoDB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d16724907cb592c0cafe3f9880c0dddeedde433b",
+       "lines": "6",
+       "path": "docker-compose.yml",
+       "quote": "container_name: LibreChat"
+      }
+     ],
+     "text": {
+      "en": "The program starts with Docker Compose, which runs the services in separate containers.",
+      "it": "Il programma si avvia con Docker Compose, che fa partire i servizi in contenitori separati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d20c6590beba90a936256f5830bb473a27f68a0c",
+       "lines": "38",
+       "path": "client/src/Providers/DeploymentTheme.tsx",
+       "quote": "Resolves `interface.theme` from librechat.yaml to a theme definition: a bundled"
+      },
+      {
+       "blob": "d20c6590beba90a936256f5830bb473a27f68a0c",
+       "lines": "42",
+       "path": "client/src/Providers/DeploymentTheme.tsx",
+       "quote": "export function resolveDeploymentTheme(theme: DeploymentThemeValue): ThemeDefinition | undefined {"
+      }
+     ],
+     "text": {
+      "en": "`resolveDeploymentTheme` turns `interface.theme` into a theme definition, using a bundled name or a validated definition.",
+      "it": "`resolveDeploymentTheme` trasforma `interface.theme` in una definizione di tema, usando un nome incluso oppure una definizione validata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42176968bc5f77fc0253672b0d4d61f870c1745c",
+       "lines": "4",
+       "path": "packages/client/src/theme/tokens.css",
+       "quote": "Every semantic token resolves to a CSS custom property that ThemeProvider/applyTheme"
+      },
+      {
+       "blob": "42176968bc5f77fc0253672b0d4d61f870c1745c",
+       "lines": "5",
+       "path": "packages/client/src/theme/tokens.css",
+       "quote": "rewrites at runtime, which is what"
+      }
+     ],
+     "text": {
+      "en": "Semantic tokens are CSS variables that `ThemeProvider` and `applyTheme` rewrite at runtime.",
+      "it": "I token semantici sono variabili CSS che `ThemeProvider` e `applyTheme` riscrivono a runtime."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f5d85ecd61a711baae986e63ed31c1620a5347a6",
+       "lines": "16",
+       "path": "client/src/Providers/themeCache.ts",
+       "quote": "The boot script in `client/index.html` reads this key and"
+      },
+      {
+       "blob": "f5d85ecd61a711baae986e63ed31c1620a5347a6",
+       "lines": "19",
+       "path": "client/src/Providers/themeCache.ts",
+       "quote": "export const THEME_CACHE_KEY = 'deployment-theme';"
+      }
+     ],
+     "text": {
+      "en": "The copy of the last served theme is stored under the key `THEME_CACHE_KEY`, which the script in `client/index.html` reads.",
+      "it": "La copia dell'ultimo tema servito è salvata con la chiave `THEME_CACHE_KEY`, che lo script in `client/index.html` legge."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e1f6480c3ee00c58bd604d0ddb4009465040a149",
+       "lines": "1-2",
+       "path": "client/tailwind.config.cjs",
+       "quote": "// Semantic colors are declared in"
+      },
+      {
+       "blob": "e1f6480c3ee00c58bd604d0ddb4009465040a149",
+       "lines": "2",
+       "path": "client/tailwind.config.cjs",
+       "quote": "packages/client/src/theme/tokens.css, which src/style.css imports."
+      }
+     ],
+     "text": {
+      "en": "The app's colors are defined in one place, so every screen uses them in the same way.",
+      "it": "I colori dell'app sono definiti in un punto solo, così tutte le schermate li usano allo stesso modo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42176968bc5f77fc0253672b0d4d61f870c1745c",
+       "lines": "5",
+       "path": "packages/client/src/theme/tokens.css",
+       "quote": "rewrites at runtime, which is what"
+      },
+      {
+       "blob": "42176968bc5f77fc0253672b0d4d61f870c1745c",
+       "lines": "7",
+       "path": "packages/client/src/theme/tokens.css",
+       "quote": "re-colors the app without regenerating CSS"
+      }
+     ],
+     "text": {
+      "en": "When the theme changes, the colors update at once, without regenerating the style sheets.",
+      "it": "Quando cambi tema, i colori si aggiornano subito, senza rigenerare i fogli di stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d20c6590beba90a936256f5830bb473a27f68a0c",
+       "lines": "38",
+       "path": "client/src/Providers/DeploymentTheme.tsx",
+       "quote": "Resolves `interface.theme` from librechat.yaml to a theme definition: a bundled"
+      },
+      {
+       "blob": "d20c6590beba90a936256f5830bb473a27f68a0c",
+       "lines": "40",
+       "path": "client/src/Providers/DeploymentTheme.tsx",
+       "quote": "else is reported once and ignored, so a bad value falls back to today's theme."
+      }
+     ],
+     "text": {
+      "en": "The administrator can set one theme for the whole installation. If the value is invalid, the normal theme is used.",
+      "it": "L'amministratore può impostare un tema per tutta l'installazione. Se il valore non è valido, si usa il tema normale."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "89",
+       "path": "README.md",
+       "quote": "Flexible & Extensible: Use MCP Servers, tools, file search, code execution, and more"
+      },
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "96",
+       "path": "README.md",
+       "quote": "Model Context Protocol (MCP) Support"
+      }
+     ],
+     "text": {
+      "en": "Agents can use external tools connected through the Model Context Protocol (MCP).",
+      "it": "Gli agenti possono usare strumenti esterni collegati tramite il Model Context Protocol (MCP)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f0faf367ae0179371574b42c02127689b70da934",
+       "lines": "14",
+       "path": "api/server/services/RefreshTokenBridge.js",
+       "quote": "module.exports = createRefreshTokenBridgeService({"
+      },
+      {
+       "blob": "f0faf367ae0179371574b42c02127689b70da934",
+       "lines": "17",
+       "path": "api/server/services/RefreshTokenBridge.js",
+       "quote": "encrypt: encryptV2,"
+      }
+     ],
+     "text": {
+      "en": "Renewing access tokens is handled by `createRefreshTokenBridgeService`, which receives `encryptV2` to encrypt data.",
+      "it": "Il rinnovo dei token di accesso è affidato a `createRefreshTokenBridgeService`, che riceve `encryptV2` per cifrare i dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3327a743a7cf539a0e585970d4a01f5a3d2151a",
+       "lines": "30",
+       "path": "api/server/services/OboTokenService.js",
+       "quote": "exchange per key removes the thundering herd."
+      },
+      {
+       "blob": "c3327a743a7cf539a0e585970d4a01f5a3d2151a",
+       "lines": "32",
+       "path": "api/server/services/OboTokenService.js",
+       "quote": "const inFlightExchanges = new Map();"
+      }
+     ],
+     "text": {
+      "en": "Identical parallel requests to the identity provider are merged into one, using `inFlightExchanges`.",
+      "it": "Più richieste identiche in parallelo verso il provider di identità vengono unite in una sola, grazie a `inFlightExchanges`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "71",
+       "path": "README.md",
+       "quote": "AI Model Selection"
+      },
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "72",
+       "path": "README.md",
+       "quote": "Anthropic (Claude), AWS Bedrock, OpenAI, Azure OpenAI, Google, Vertex AI, OpenAI Responses API (incl. Azure)"
+      }
+     ],
+     "text": {
+      "en": "You can use artificial intelligence models from different providers, choosing them inside the app.",
+      "it": "Puoi usare modelli di intelligenza artificiale di fornitori diversi, scegliendoli nell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "86",
+       "path": "README.md",
+       "quote": "No-Code Custom Assistants: Build specialized, AI-driven helpers"
+      },
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "88",
+       "path": "README.md",
+       "quote": "Collaborative Sharing: Share agents with specific users and groups"
+      }
+     ],
+     "text": {
+      "en": "You can create custom assistants without coding and share them with other people or groups.",
+      "it": "Puoi creare assistenti personalizzati senza programmare e condividerli con altre persone o gruppi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "79",
+       "path": "README.md",
+       "quote": "Secure, Sandboxed Execution in Python, Node.js (JS/TS), Go, C/C++, Java, PHP, Rust, and Fortran"
+      },
+      {
+       "blob": "30ea086e024aa4c3ebb35f7156d556ceb9824de7",
+       "lines": "81",
+       "path": "README.md",
+       "quote": "Fully isolated and secure execution"
+      }
+     ],
+     "text": {
+      "en": "Code written by the assistant can run in an isolated environment, in many programming languages.",
+      "it": "Il codice scritto dall'assistente può essere eseguito in un ambiente isolato, in molti linguaggi di programmazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.8.9"
+}

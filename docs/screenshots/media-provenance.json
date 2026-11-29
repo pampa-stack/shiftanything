@@ -1,0 +1,74 @@
+{
+ "catture": [
+  {
+   "file": "shiftanything-catalog.png",
+   "sha256": "e1daf951b12685311ce5bda024bf09c8c2d52e988fb7c6eabbc43289c952e4f3",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Catalogo (Tutte le app), lingua en. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-my-apps.png",
+   "sha256": "4dad1149eaaf1c2b3590f3566a1a648a8ae42dbf0b500205f027e4c8def805b9",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Le mie app, profilo vuoto, lingua en. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-shifter.png",
+   "sha256": "9f2c2a79bc3a07e56feed604900f1398860283b9d8febaaf093655445c233bb3",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "SH*FTER: Adobe Photoshop con le quattro funzioni scelte, lingua en. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-find-apps.png",
+   "sha256": "99c7788ef82c95c9ca81b3abb1b0d3ed0092e6bdb67c1ac14c90a7b9244f2a96",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Trova app con il primo esempio, lingua en. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-workflow-kits.png",
+   "sha256": "f0e0768b8e5b304de282a43eabf2c3a609cee56f894517ba273ea1025d04a318",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Kit di lavoro: Designer, lingua en. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-catalog-it.png",
+   "sha256": "83b9bc8866f59984fca339955b684e23e592f67bc5271fddf21c05b763b7f1aa",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Catalogo (Tutte le app), lingua it. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-my-apps-it.png",
+   "sha256": "f5c9afe23f6f97f04e4df0116931e2943fe0719ef4205083cb3b75e451064102",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Le mie app, profilo vuoto, lingua it. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-shifter-it.png",
+   "sha256": "792b3f910e18998a0a5e23367cee18e9b9aed948256cc7c46e805dfb03d100f1",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "SH*FTER: Adobe Photoshop con le quattro funzioni scelte, lingua it. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-find-apps-it.png",
+   "sha256": "e9b5746075fece73743f9c30fe7cc29d8ff5c144b71f58afe76456350f20ab3d",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Trova app con il primo esempio, lingua it. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  },
+  {
+   "file": "shiftanything-workflow-kits-it.png",
+   "sha256": "e8f3823fa7a84ad256a6c6ca0e14673403f2bec3f41f5f477d1daef31d15c351",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Kit di lavoro: Designer, lingua it. Finestra dell'app Tauri (build di debug 0.22.0, commit 79563230) su Xvfb 1440×900 senza gestore di finestre, profilo isolato e vuoto, senza rete, clic con xdotool, `xwd` convertito con tools/xwd_a_png.py senza ritaglio (la finestra riempie lo schermo virtuale). Letta prima del commit."
+  }
+ ]
+}

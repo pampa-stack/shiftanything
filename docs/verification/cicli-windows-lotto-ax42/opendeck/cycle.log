@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.14.2
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\opendeck-v2.14.2.json
+OFFICIAL https://github.com/nekename/OpenDeck/releases/download/v2.14.2/OpenDeck_2.14.2_x64_en-US.msi bytes=34385920 sha256=b19228e8930fc5ed2d310a297fe97847ad16b3b106eea6dd72ebe3adf8e59af5
+PINNED v2.14.2 from GitHub
+AFTER version=2.14.2 source=Msi location=C:\Program Files\OpenDeck\opendeck.exe package={7529825D-7FA5-4A16-A0AB-D2BC0D4E7742}
+VERIFIED OpenDeck_2.14.2_x64_en-US.msi v2.14.2 bytes=34385920 sha256=b19228e8930fc5ed2d310a297fe97847ad16b3b106eea6dd72ebe3adf8e59af5
+PASS install 17.0s: OpenDeck installed: 2.14.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\opendeck.txt
+### launch
+BEFORE version=2.14.2 source=Msi location=C:\Program Files\OpenDeck\opendeck.exe package={7529825D-7FA5-4A16-A0AB-D2BC0D4E7742}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name       Id MainWindowTitle           FileVersion Path                                  
+----       -- ---------------           ----------- ----                                  
+opendeck 6544 OpenDeck update available 2.14.2      C:\Program Files\OpenDeck\opendeck.exe
+
+
+
+### window
+WINDOW 353 215 911 468 OpenDeck update available
+### close
+
+Name       Id MainWindowTitle           FileVersion Path                                  
+----       -- ---------------           ----------- ----                                  
+opendeck 6544 OpenDeck update available 2.14.2      C:\Program Files\OpenDeck\opendeck.exe
+
+
+
+CLOSED 1
+### update v2.14.3
+BEFORE version=2.14.2 source=Msi location=C:\Program Files\OpenDeck\opendeck.exe package={7529825D-7FA5-4A16-A0AB-D2BC0D4E7742}
+RELEASE_JSON C:\sq\wax\releases\opendeck-v2.14.3.json
+OFFICIAL https://github.com/nekename/OpenDeck/releases/download/v2.14.3/OpenDeck_2.14.3_x64_en-US.msi bytes=34390016 sha256=27c601680724ac326c7a7ba102bd07eede97b19dd2f937d913db4eaf481f9828
+AFTER version=2.14.3 source=Msi location=C:\Program Files\OpenDeck\opendeck.exe package={A77C6199-D91D-4677-9E12-5D81D928C52C}
+VERIFIED OpenDeck_2.14.3_x64_en-US.msi v2.14.3 bytes=34390016 sha256=27c601680724ac326c7a7ba102bd07eede97b19dd2f937d913db4eaf481f9828
+PASS update 6.2s: OpenDeck updated to 2.14.3
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\OpenDeck\opendeck.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=2.14.3 source=Msi location=C:\Program Files\OpenDeck\opendeck.exe package={A77C6199-D91D-4677-9E12-5D81D928C52C}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name        Id MainWindowTitle FileVersion Path                                  
+----        -- --------------- ----------- ----                                  
+opendeck 10236 OpenDeck        2.14.3      C:\Program Files\OpenDeck\opendeck.exe
+
+
+
+### window
+WINDOW 239 60 1041 692 OpenDeck
+### close
+
+Name        Id MainWindowTitle FileVersion Path                                  
+----        -- --------------- ----------- ----                                  
+opendeck 10236 OpenDeck        2.14.3      C:\Program Files\OpenDeck\opendeck.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=2.14.3 source=Msi location=C:\Program Files\OpenDeck\opendeck.exe package={A77C6199-D91D-4677-9E12-5D81D928C52C}
+AFTER none
+PASS uninstall 1.7s: OpenDeck was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\opendeck.txt
+EXE_PRESENT C:\Program Files\OpenDeck\opendeck.exe = False
+UNINSTALL_ENTRIES_LEFT=0

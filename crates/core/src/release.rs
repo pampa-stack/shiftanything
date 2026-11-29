@@ -1966,6 +1966,13 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "readany" => WindowsMsiRecipe { exes: &["app.exe"], ..publisher(c::READANY.repo, &["readany"]) },
         "open-dronelog" => WindowsMsiRecipe { ..publisher(c::OPEN_DRONELOG.repo, &["drone-logbook"]) },
         "koharu" => WindowsMsiRecipe { display_names: &["koharu"], folders: &["koharu"], ..publisher(c::KOHARU.repo, &["Koharu"]) },
+        "ueli" => WindowsMsiRecipe {
+            display_names: &["Ueli"],
+            folders: &["ueli"],
+            exes: &["Ueli.exe"],
+            four_part_version: true,
+            ..publisher(c::UELI.repo, &["Oliver Schwendener"])
+        },
         _ => return None,
     })
 }
@@ -3351,6 +3358,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("koharu-rs/koharu", "0.102.2") => {
             &[("koharu_0.102.2_x64_en-US.msi", 240_676_864, "b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780")]
+        }
+        ("oliverschwendener/ueli", "v9.29.0") => {
+            &[("Ueli-9.29.0.msi", 171_053_056, "800c42a3cfcdb0a49e555706a2742982565d454bdd55118d4519956ac5c51547")]
+        }
+        ("oliverschwendener/ueli", "v9.29.1") => {
+            &[("Ueli-9.29.1.msi", 198_361_088, "57a1020829a43817cc8103649ef7bc3d21fe319853309417d37bc2f33c3fb5a7")]
         }
         _ => &[],
     };

@@ -53040,5 +53040,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "ueli",
+    "name": "ueli",
+    "repo": "https://github.com/oliverschwendener/ueli",
+    "author": "ueli project",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Lanciatore da tastiera: trova app e file e avvia azioni da una sola barra di ricerca, con estensioni da attivare",
+      "en": "Keyboard launcher: find apps and files and start actions from a single search bar, with extensions you can turn on"
+    },
+    "alternatives": [
+      "Alfred"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/oliverschwendener/ueli/blob/main/LICENSE",
+    "website": "https://ueli.app",
+    "releases": "https://github.com/oliverschwendener/ueli/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/oliverschwendener/ueli#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/oliverschwendener/ueli/main/assets/Build/app-icon-light.png",
+    "screenshots": [],
+    "media_source": "https://github.com/oliverschwendener/ueli/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/oliverschwendener/ueli/blob/main/README.md"
+    },
+    "stars": {
+      "count": 4621,
+      "source": "https://github.com/oliverschwendener/ueli/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v9.29.1",
+      "date": "2026-10-23",
+      "source": "https://github.com/oliverschwendener/ueli/releases/tag/v9.29.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 198361088,
+          "size_max": 198361088
+        }
+      ]
+    }
   }
 ]

@@ -2420,6 +2420,27 @@ pub const KOHARU: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const UELI: crate::CraftApp = crate::CraftApp {
+    id: "ueli",
+    name: "ueli",
+    tagline: "Launch apps and run commands from the keyboard",
+    repo: "oliverschwendener/ueli",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [170, 90, 220],
+    ink_light: [85, 45, 110],
+    ink_dark: [221, 189, 241],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "ueli project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://ueli.app"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4641,6 +4662,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     READANY,
     OPEN_DRONELOG,
     KOHARU,
+    UELI,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

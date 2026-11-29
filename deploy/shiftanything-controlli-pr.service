@@ -1,0 +1,25 @@
+[Unit]
+Description=Controlli delle PR di Sh*ftAnything su VPS (al posto delle GitHub Actions)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# Utente con il login di `gh` e il gruppo docker (vedi docs/controlli-pr.md). Il codice delle PR gira solo dentro
+# i contenitori; qui gira soltanto lo script del ramo principale.
+User=ubuntu
+# Copia dedicata del repo su VPS2 (non quella dei worktree di Orca): il comando la porta al ramo principale prima di ogni giro.
+ExecStart=/mnt/dati/lavori/shiftanything-controlli/deploy/controlli-pr.sh
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Il giro si ferma da solo dopo 3 ore (CONTROLLI_TEMPO_GIRO); qui il tetto duro.
+TimeoutStartSec=4h
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+# Nessun riavvio: il timer riparte da solo dieci minuti dopo la fine. Uscita 3 = un altro giro è in corso (non è un guasto).
+# Uscite 2 (copia mancante), 4 (file assenti nel ramo), 5 (copia modificata a mano), 6 (poco spazio), 7 (gh o docker), 8 (immagine) restano visibili nel journal.
+SuccessExitStatus=3

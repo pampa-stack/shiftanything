@@ -1,0 +1,14 @@
+{
+ "stale": false,
+ "launcher_update": {
+  "current": "0.22.0",
+  "status": "error",
+  "error": "check_failed",
+  "last_check": {
+   "outcome": "failed",
+   "reason": "network",
+   "at": 1795959001
+  }
+ },
+ "error": null
+}

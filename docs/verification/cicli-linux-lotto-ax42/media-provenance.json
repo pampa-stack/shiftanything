@@ -85,6 +85,20 @@
       "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
     },
     {
+      "file": "rescuezilla/current.png",
+      "sha256": "86b32e705b595f39b0f69a89cca2930f6e090c557b5acd0fe793e38818861554",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "rescuezilla/previous.png",
+      "sha256": "e40f1938b6b197f9a3c8c65eb9b2dd45e5902fda82f8c951a86e5513d63ebf40",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
       "file": "vibe-transcribe/current.png",
       "sha256": "c8e539ebab7769bca34d4458a96012552323eb28d2a544326d6f94bdac0ab63e",
       "macchina": "vm-linux",

@@ -53097,5 +53097,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "kensaku",
+    "name": "kensaku",
+    "repo": "https://github.com/yjid/kensaku",
+    "author": "kensaku project",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Cerca nel contenuto di documenti, codice e schermate sul tuo computer, con riconoscimento del testo nelle immagini",
+      "en": "Search inside documents, code and screenshots on your computer, with text recognition in images"
+    },
+    "alternatives": [
+      "Everything"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/yjid/kensaku/blob/master/LICENSE",
+    "website": "https://github.com/yjid/kensaku",
+    "releases": "https://github.com/yjid/kensaku/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/yjid/kensaku#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/yjid/kensaku/master/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/yjid/kensaku/blob/master/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/yjid/kensaku/blob/master/README.md"
+    },
+    "stars": {
+      "count": 1960,
+      "source": "https://github.com/yjid/kensaku/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v1.0.20",
+      "date": "2026-11-25",
+      "source": "https://github.com/yjid/kensaku/releases/tag/v1.0.20",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 22020096,
+          "size_max": 22020096
+        }
+      ]
+    }
   }
 ]

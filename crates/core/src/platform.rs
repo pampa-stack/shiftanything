@@ -832,6 +832,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::OPEN_DRONELOG.id,
         crate::curated::KOHARU.id,
         crate::curated::UELI.id,
+        crate::curated::KENSAKU.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1027,6 +1028,7 @@ mod tests {
             "open-dronelog",
             "koharu",
             "ueli",
+            "kensaku",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1128,6 +1130,7 @@ mod tests {
             ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
             ("koharu", &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi")]),
             ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
+            ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

@@ -1973,6 +1973,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             four_part_version: true,
             ..publisher(c::UELI.repo, &["Oliver Schwendener"])
         },
+        "kensaku" => WindowsMsiRecipe { ..publisher(c::KENSAKU.repo, &["Yash Jangid"]) },
         _ => return None,
     })
 }
@@ -3364,6 +3365,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("oliverschwendener/ueli", "v9.29.1") => {
             &[("Ueli-9.29.1.msi", 198_361_088, "57a1020829a43817cc8103649ef7bc3d21fe319853309417d37bc2f33c3fb5a7")]
+        }
+        ("yjid/kensaku", "v1.0.19") => {
+            &[("kensaku_1.0.19_x64_en-US.msi", 21_995_520, "edcbc2566d8f0a471ed13b957f7c9d814296a190e4dad2b0c9be14d28b43fdcc")]
+        }
+        ("yjid/kensaku", "v1.0.20") => {
+            &[("kensaku_1.0.20_x64_en-US.msi", 22_020_096, "e2ee37753fd06a58505174fb2fe14d2fa94934f84813b1841ad485eb238364de")]
         }
         _ => &[],
     };

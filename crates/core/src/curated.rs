@@ -2441,6 +2441,27 @@ pub const UELI: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const KENSAKU: crate::CraftApp = crate::CraftApp {
+    id: "kensaku",
+    name: "kensaku",
+    tagline: "Search inside files and screenshots on your computer",
+    repo: "yjid/kensaku",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 120, 230],
+    ink_light: [30, 60, 115],
+    ink_dark: [177, 201, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "kensaku project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/yjid/kensaku"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4663,6 +4684,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     OPEN_DRONELOG,
     KOHARU,
     UELI,
+    KENSAKU,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

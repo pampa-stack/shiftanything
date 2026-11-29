@@ -1,0 +1,405 @@
+{
+ "checked": {
+  "commit": "160afa00ac0eca6315aabe662b2e7673c8c96172",
+  "content_sha256": "a24ab084a2c527ee212a2172c58e0f6e587f27fca8be00e699bb15dd37936b2d"
+ },
+ "commit": "160afa00ac0eca6315aabe662b2e7673c8c96172",
+ "generated_at": "2026-11-29",
+ "id": "anythingllm",
+ "model": "claude-haiku-5-5",
+ "release": "v1.20.0",
+ "repo": "https://github.com/Mintplex-Labs/anything-llm",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "52-52",
+       "path": "server/index.js",
+       "quote": "const apiRouter = express.Router();"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "98-98",
+       "path": "server/index.js",
+       "quote": "app.use(\"/api\", apiRouter);"
+      }
+     ],
+     "text": {
+      "en": "`express.Router()` creates `apiRouter`, the router to which the functions are attached.",
+      "it": "`express.Router()` crea `apiRouter`, il router a cui si agganciano le funzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "53-54",
+       "path": "server/index.js",
+       "quote": "const EMBED_BODY_LIMIT = \"1mb\";"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "70-75",
+       "path": "server/index.js",
+       "quote": "app.use(\"/api/embed\", ["
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "75-75",
+       "path": "server/index.js",
+       "quote": "app.use(bodyParser.text({ limit: FILE_LIMIT }));"
+      }
+     ],
+     "text": {
+      "en": "`bodyParser` uses two limits: `FILE_LIMIT` for general requests and `EMBED_BODY_LIMIT` for `/api/embed`.",
+      "it": "`bodyParser` usa due limiti: `FILE_LIMIT` per le richieste generali e `EMBED_BODY_LIMIT` per `/api/embed`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2f7eb16a6e7b1bf043aa32193918669da3fbaed9",
+       "lines": "7-11",
+       "path": "frontend/src/ThemeContext.jsx",
+       "quote": "export function ThemeProvider({ children }) {"
+      },
+      {
+       "blob": "2f7eb16a6e7b1bf043aa32193918669da3fbaed9",
+       "lines": "10-12",
+       "path": "frontend/src/ThemeContext.jsx",
+       "quote": "paletteStore.refresh();"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` calls `paletteStore.refresh()` as soon as the theme is mounted.",
+      "it": "`ThemeProvider` avvia `paletteStore.refresh()` appena il tema viene montato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f06ff49d229614b22df5944fa131789e97edbe3c",
+       "lines": "36-36",
+       "path": "frontend/package.json",
+       "quote": "\"react\": \"^18.2.0\","
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "8-8",
+       "path": "server/index.js",
+       "quote": "const express = require(\"express\");"
+      }
+     ],
+     "text": {
+      "en": "The website is written with React and the server with Express.",
+      "it": "Il sito è scritto con React e il server con Express."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f2d701518ed47d720cd2c235a42039b89f8485e",
+       "lines": "22-22",
+       "path": "collector/index.js",
+       "quote": "const COLLECTOR_PORT = getCollectorPort();"
+      },
+      {
+       "blob": "8f2d701518ed47d720cd2c235a42039b89f8485e",
+       "lines": "226-228",
+       "path": "collector/index.js",
+       "quote": "Document processor app listening on port"
+      }
+     ],
+     "text": {
+      "en": "The document processor is a separate program that listens on its own port.",
+      "it": "Il processore di documenti è un programma separato che ascolta su una porta propria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "53-53",
+       "path": "server/index.js",
+       "quote": "const FILE_LIMIT = \"3GB\";"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "54-54",
+       "path": "server/index.js",
+       "quote": "const EMBED_BODY_LIMIT = \"1mb\";"
+      }
+     ],
+     "text": {
+      "en": "The server accepts requests up to 3 GB, while the public embed part stops at 1 MB.",
+      "it": "Il server accetta richieste fino a 3 GB, mentre la parte pubblica embed si ferma a 1 MB."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "5-5",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "Must match PALETTE_SEEDS in frontend/src/palettes/index.js."
+      },
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "7-7",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "const PALETTE_SEEDS = [\"main\", \"accent\"];"
+      }
+     ],
+     "text": {
+      "en": "`PALETTE_SEEDS` on the server must stay equal to the frontend one, as the comment says.",
+      "it": "`PALETTE_SEEDS` nel server deve restare uguale a quello del frontend, come dice il commento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "10a3a21faee8e9a36c2c61f3979fb779e20ecffa",
+       "lines": "6-6",
+       "path": "frontend/tailwind.config.js",
+       "quote": "function paletteScale(name, extraSteps = {}) {"
+      }
+     ],
+     "text": {
+      "en": "`paletteScale` builds each Tailwind colour scale and reads it from CSS variables.",
+      "it": "`paletteScale` costruisce ogni scala di colori di Tailwind e la legge dalle variabili CSS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "10a3a21faee8e9a36c2c61f3979fb779e20ecffa",
+       "lines": "17-17",
+       "path": "frontend/tailwind.config.js",
+       "quote": "darkMode: \"class\","
+      }
+     ],
+     "text": {
+      "en": "In `tailwind.config.js` the dark theme is activated by a class, because `darkMode` is set to `class`.",
+      "it": "In `tailwind.config.js` il tema scuro è attivato da una classe, perché `darkMode` vale `class`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5833eb358c6c2609c9326e70b17bb45cd5bcae39",
+       "lines": "15-16",
+       "path": "frontend/src/palettes/palettes.css",
+       "quote": "--theme-bg-primary: rgb(var(--palette-zinc-925));"
+      },
+      {
+       "blob": "5833eb358c6c2609c9326e70b17bb45cd5bcae39",
+       "lines": "39-39",
+       "path": "frontend/src/palettes/palettes.css",
+       "quote": "--theme-button-primary: rgb(var(--palette-sky-400));"
+      }
+     ],
+     "text": {
+      "en": "The theme is made of colour variables, such as the main background, that point to a colour scale.",
+      "it": "Il tema è fatto di variabili di colore, come lo sfondo principale, che puntano a una scala di colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "1-2",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "Instance color palettes defined by admins and served to every user."
+      },
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "3-4",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "Every palette is exactly these colors, the frontend derives every shade"
+      },
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "7-7",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "const PALETTE_SEEDS = [\"main\", \"accent\"];"
+      }
+     ],
+     "text": {
+      "en": "Each palette is made of two colours, main and accent, and all other shades are calculated from them.",
+      "it": "Ogni palette è fatta di due colori, principale e accento, e tutte le altre sfumature vengono calcolate da questi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "8-8",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "const MAX_PALETTES = 20;"
+      },
+      {
+       "blob": "306fda0b8960bc508d7fe76a892c17adb03d32e8",
+       "lines": "59-59",
+       "path": "server/utils/themePalettes/index.js",
+       "quote": "if (!name || !colors) continue;"
+      }
+     ],
+     "text": {
+      "en": "The server accepts at most 20 palettes per instance and discards incomplete ones.",
+      "it": "Il server accetta al massimo 20 palette per istanza e scarta quelle incomplete."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a1445c1785cba6f756c3ceefb45ab678fe0d3eb8",
+       "lines": "29-29",
+       "path": "server/utils/agents/index.js",
+       "quote": "class AgentHandler {"
+      },
+      {
+       "blob": "a1445c1785cba6f756c3ceefb45ab678fe0d3eb8",
+       "lines": "42-43",
+       "path": "server/utils/agents/index.js",
+       "quote": "constructor({ uuid }) {"
+      },
+      {
+       "blob": "a1445c1785cba6f756c3ceefb45ab678fe0d3eb8",
+       "lines": "42-43",
+       "path": "server/utils/agents/index.js",
+       "quote": "this.#invocationUUID = uuid;"
+      }
+     ],
+     "text": {
+      "en": "`AgentHandler` stores the invocation identifier it receives in its constructor.",
+      "it": "`AgentHandler` salva l'identificativo dell'invocazione ricevuto nel costruttore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "92-93",
+       "path": "server/index.js",
+       "quote": "if (!!process.env.ENABLE_HTTPS) {"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "92-93",
+       "path": "server/index.js",
+       "quote": "bootSSL(app, process.env.SERVER_PORT || 3001);"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "198-198",
+       "path": "server/index.js",
+       "quote": "if (!process.env.ENABLE_HTTPS) bootHTTP(app, process.env.SERVER_PORT || 3001);"
+      }
+     ],
+     "text": {
+      "en": "`ENABLE_HTTPS` decides whether `bootSSL` or `bootHTTP` starts the server.",
+      "it": "`ENABLE_HTTPS` decide se `bootSSL` o `bootHTTP` avvia il server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "98-98",
+       "path": "server/index.js",
+       "quote": "app.use(\"/api\", apiRouter);"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "99-104",
+       "path": "server/index.js",
+       "quote": "systemEndpoints(apiRouter);"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "102-104",
+       "path": "server/index.js",
+       "quote": "chatEndpoints(apiRouter);"
+      }
+     ],
+     "text": {
+      "en": "`apiRouter` is mounted under `/api` and receives the system, workspace and chat functions.",
+      "it": "`apiRouter` è montato sotto `/api` e riceve le funzioni di sistema, degli spazi di lavoro e delle chat."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "102-104",
+       "path": "server/index.js",
+       "quote": "workspaceEndpoints(apiRouter);"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "102-104",
+       "path": "server/index.js",
+       "quote": "chatEndpoints(apiRouter);"
+      }
+     ],
+     "text": {
+      "en": "The server has one part for workspaces and one for chats, and each answers requests from the website.",
+      "it": "Il server ha una parte per gli spazi di lavoro e una per le chat, e ognuna risponde alle richieste del sito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1445c1785cba6f756c3ceefb45ab678fe0d3eb8",
+       "lines": "55-56",
+       "path": "server/utils/agents/index.js",
+       "quote": "the user explicitly invokes an agent (via @agent prefix)"
+      }
+     ],
+     "text": {
+      "en": "When the user explicitly asks for an agent with the @agent prefix, the program activates the agent.",
+      "it": "Quando l'utente chiede esplicitamente un agente con il prefisso @agent, il programma attiva l'agente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "92-93",
+       "path": "server/index.js",
+       "quote": "if (!!process.env.ENABLE_HTTPS) {"
+      },
+      {
+       "blob": "cb5de4cb3f3974f3fe8cde3e545097e9de0dfaa3",
+       "lines": "198-198",
+       "path": "server/index.js",
+       "quote": "if (!process.env.ENABLE_HTTPS) bootHTTP(app, process.env.SERVER_PORT || 3001);"
+      }
+     ],
+     "text": {
+      "en": "A setting decides whether the server starts with HTTPS or with plain HTTP.",
+      "it": "Un'impostazione decide se il server parte in HTTPS oppure in HTTP normale."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.20.0"
+}

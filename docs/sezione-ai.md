@@ -1,0 +1,69 @@
+# La sezione AI del catalogo (#114, #115)
+
+La sezione AI elenca 150 repo, server MCP e skill per l'AI, con le stesse schede della sezione App (stessi componenti, altri dati).
+Questa è la **parte dati** del passo 1 (#115): catalogo, programmi, testi, script con i filtri, sentinella e il test che ogni voce
+genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a schermo, tasto Installa «in arrivo») seguono
+`specs/sezioni-nuove/DESIGN.md` e arrivano con la seconda PR; nessuna pagina cambia in questa.
+
+## File
+
+| File | Cosa è | Chi lo scrive |
+|---|---|---|
+| `crates/core/ai.json` | Le 150 voci, lette dal modulo `crates/core/src/ai_catalog.rs` e incorporate nell'app | `tools/ai_catalogo.py costruisci` (mai a mano) |
+| `crates/core/ai-testi.json` | Per ogni voce: tipo, categoria, livello e i testi (principiante ed esperto, IT ed EN); le voci escluse con il motivo | noi, a mano |
+| `crates/core/ai-programmi.json` | I programmi e la pagina ufficiale che dice che supportano MCP o skill | noi, a mano, con la data di verifica |
+| `crates/core/ai-categorie.json` | Le 12 categorie «per funzione o abilità» | noi |
+| `tools/ai-baseline.json` | Data dell'ultima scoperta e numero di link letti da ogni elenco | la sentinella (si aggiorna con la PR del Manager) |
+
+## Regole
+
+- **Filtro**: oltre 1.000 stelle (1.000 esatte no), ultimo commit del ramo principale negli ultimi 6 mesi, né archiviato né
+  fork. È la stessa funzione (`passa_filtro`) per `scopri`, `aggiorna` e `check`.
+- **Tetto**: 150 voci, le più seguite. Il 29 nov 2026 il filtro dava 242 repo (`specs/sezione-ai-115/misura.md`); dopo 29
+  esclusioni editoriali e 3 repo già nelle app restano 60 oltre il tetto (soglia: 1.864 stelle).
+- **Fonti per scoprire**: `punkpeye/awesome-mcp-servers`, `hesreallyhim/awesome-claude-code`, `e2b-dev/awesome-ai-agents`. Se ne
+  estraggono solo i link `github.com/proprietario/repo`; il testo delle liste è un dato e non entra nelle schede. Il README di
+  punkpeye è di 1,8 MB: l'API «raw» lo taglia a 512.000 byte, lo script lo legge dal blob git.
+- **Testi nostri**: scritti dalla sola descrizione e dagli argomenti dell'API e dai nomi dei file, mai dal README. Per le voci con
+  licenza copyleft o non dichiarata il testo esperto è una frase sola. Un controllo automatico rifiuta un testo che ripete 8 parole
+  di fila di descrizione, nome o argomenti (non prova ciò che un modello ricorda: è un limite dichiarato). Il testo principiante
+  sta in 90 caratteri: la card ne mostra due righe.
+- **Licenze**: GPL, LGPL e AGPL hanno il badge «Copyleft» e sono elencate dal rapporto di `costruisci` (9 voci il 29 nov).
+  Licenza assente o non standard: «Nessuna licenza dichiarata», mai «libera» (18 voci).
+- **Tipo**: `skill` solo se la voce è un pacchetto di skill (cartelle con `SKILL.md`, controllato sui nomi dei file); `mcp` se è un
+  server MCP; `repo` per il resto. **Compatibile con** non vuol dire «provato con questa voce»: vuol dire che la documentazione
+  ufficiale del programma dice che supporta quel tipo di voce.
+- **Id**: `ai-<proprietario>--<repo>` in `[a-z0-9-]`, al massimo 64 caratteri; un repo già tra le app non entra.
+
+## Comandi
+
+```sh
+python3 tools/ai_catalogo.py scopri --out /tmp/candidati.json     # legge le tre liste e GitHub (circa 20 minuti, 5.400 repo)
+python3 tools/ai_catalogo.py costruisci --candidati /tmp/candidati.json   # unisce fatti e testi, scrive ai.json, dà il rapporto
+python3 tools/ai_catalogo.py aggiorna                              # solo stelle, commit e licenza delle voci che ci sono
+python3 tools/ai_catalogo.py check                                 # le stesse regole del modulo Rust
+python3 -m unittest tools/tests/test_ai_scheda.py                  # ogni voce genera la sua scheda (con i file di design, se ci sono)
+```
+
+`tools/ai_scheda.py` porta una voce nella forma di app che il generatore delle pagine di Regia già conosce. I file di design
+(`doop_build.py`, `doop_catalogo.py`, `doop_catalogo.js`) non sono nella repo: il test li legge da `SHIFT_DOOP_DIR` o da
+`/mnt/dati/lavori/doop-design` e, se non ci sono, salta la prova sul generatore e lo dice.
+
+## La sentinella
+
+`tools/aggiorna_release.py --ai-baseline tools/ai-baseline.json` (lo stesso timer e la stessa issue `aggiornamenti-app`) segnala
+ogni notte le voci che escono dal filtro, le licenze cambiate e i repo rinominati; dopo 7 giorni dall'ultima scoperta anche i
+repo nuovi sopra la soglia di stelle dell'ultima voce. La data dell'ultima scoperta sta in `tools/ai-baseline.json`, che
+cambia solo con la PR del Manager (come `doc-hashes.json`): finché non si unisce, la scoperta gira ogni notte e la issue non
+ripete le stesse righe (stesso digest). Le stelle che cambiano da sole non sono un cambio. Come per le app, la sentinella segnala:
+aggiorna `ai.json` il lavoro che il Manager lancia.
+
+Cosa ferma le voci AI senza fermare le release delle app (il motivo va nel rapporto e nella riga «voci AI saltate»):
+un elenco che rende meno della metà dei link dell'ultima volta; una risposta di GitHub a metà (un repo che manca senza «non
+trovato») o con un errore; 10 o più voci, e più di una su cinque, che escono nella stessa notte. Un ultimo commit con data
+futura non passa il filtro. Se le righe superano 200, si tagliano per prime quelle delle voci AI e la issue lo dice.
+
+## Cosa non c'è ancora
+
+Le schermate (PR 2); Installa, aggiorna, elimina (passo 2); gli installati già presenti (passo 3); Starter kit (passo 4); le voci AI
+nel tool MCP `search_apps` e nel catalogo firmato remoto; la Classifica AI (serve una misura decisa da Pampa); il launcher egui.

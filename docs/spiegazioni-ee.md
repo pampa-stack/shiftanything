@@ -1,0 +1,103 @@
+# Le spiegazioni di EE (#120)
+
+La sezione EE spiega un'app a due livelli: **base** (per chi non è tecnico) e **avanzato** (tecnico), in tre parti: logica, come funziona il codice, design system. Ogni frase cita il file (o la pagina) da cui viene, con la versione e il commit del repo. Questo documento descrive il **formato**, il **file firmato** e lo **strumento** che li produce. Nessuna schermata: le interfacce aspettano `specs/sezioni-nuove/DESIGN.md` (#119). Specifica completa: [specs/ee-spiegazioni-120](../specs/ee-spiegazioni-120/spec.md).
+
+## Cosa c'è
+
+| Cosa | Dove |
+|---|---|
+| Una voce per app (sorgente) | `ee/spiegazioni/<id>.json` |
+| Sequenza e data dell'ultima edizione | `ee/edizione.json` |
+| Indice firmato + file delle voci, di prova | `ee/prova/` (firmato con una chiave di prova, **non** quella di produzione) |
+| Strumento | `tools/ee_spiegazioni.py` |
+| Test (senza rete) | `tools/tests/test_ee_spiegazioni.py` |
+
+## Il file firmato (formato 2)
+
+- **Indice** `shift-explanations-v2.signed`: una riga di firma Ed25519 in base64 e poi i byte firmati, lo stesso schema di `shift-catalog-v1.signed` ([catalogo-remoto.md](catalogo-remoto.md)) e la stessa chiave pubblica incorporata. Contiene una riga per app: `id`, `release`, `repo`, `commit`, `mode`, `model`, `generated_at`, `file`, `sha256`, `size`. Le righe sono ordinate per `id`; massimo 2.000; indice sotto 1 MiB.
+- **Un file per app**, `ee-<id>-<primi 16 caratteri dello sha256>.json`, non firmato ma fissato dall'indice (sha256 e dimensione): chi lo scarica ricalcola l'hash prima di leggerlo. Voce sotto 32 KiB.
+- Perché non un file solo: il catalogo ha 4 MiB per 591 schede; 591 voci da 10-32 KiB sarebbero 6-19 MiB da scaricare per aprire una sola app. L'app scarica l'indice (~200 KiB per 591 app) all'apertura di EE e il file di una voce solo quando la apri. Il v1 «tutto in un file» è stato scartato prima di pubblicarlo (decisione della regia, 29 nov).
+- Il campo `kind` (`shift-explanations-index`) è nei byte firmati: un file del catalogo, firmato con la stessa chiave, non passa come indice di spiegazioni.
+- Come per il catalogo: `sequence` solo cresce, `date` è quella dell'edizione, campi sconosciuti si ignorano, un cambio che rompe la lettura ha un altro nome di file (`-v3`). **Finché l'app non porta con sé un'edizione incorporata, la `sequence` non protegge da un ritorno indietro**: lo farà il lettore Rust, in un lavoro successivo.
+- **Limite noto**: i file stanno come asset di una release GitHub (`spiegazioni`, `--latest=false`), al massimo 1.000 asset; a ogni edizione i file vecchi vanno cancellati. Oltre 1.000 voci servono più release (formato 3).
+
+## La voce
+
+Campi: `id`, `repo`, `release`, `tag`, `commit` (40 esadecimali, il commit a cui punta il tag, mai l'oggetto del tag annotato), `generated_at`, `model`, `mode`, `sections`, `checked`; facoltativi: `design_none` (se l'app non ha un'interfaccia: obbligatorio quando la sezione design è vuota) e `faq`.
+
+**`faq`** (facoltativo, per ExplainCraft): esattamente 3 domande che farebbe un non tecnico, ciascuna `{ "question": {it, en}, "answer": {it, en}, "cites": [ ... ] }`. La risposta ha gli stessi controlli di un'affermazione di livello `base` (stesse citazioni, stesse regole del testo); la domanda al massimo 200 caratteri, senza link né caratteri invisibili. Una faq senza una citazione vera fa rifiutare l'intera voce.
+
+`sections` ha `logic`, `code`, `design`; ognuna `base` e `advanced`, da 1 a 8 affermazioni. Una affermazione è `{ "text": {"it", "en"}, "cites": [ ... ] }`. Il testo è solo testo (mai HTML o Markdown); niente link, `<`, `>`, caratteri invisibili, segreti o percorsi del computer; 600 caratteri al massimo; fino a 4 citazioni.
+
+**Modo `code`** (app con licenza permissiva, 235 su 591): citazione `{ "path", "lines", "quote", "blob" }`. Il file deve esistere **a quel commit**, essere un file normale (mai un link simbolico, mai binario), le righe devono stare nel file (al massimo 200), `quote` deve comparire alla lettera in quelle righe, i nomi tra apici inversi nel testo avanzato devono comparire nelle righe o nel nome del file. Il link per l'utente si costruisce: `<repo>/blob/<commit>/<path>#L10-L40`.
+
+**Modo `docs`** («spiegata dalla documentazione», app con licenza GPL, LGPL o AGPL o senza licenza dichiarata; decisione della regia del 29 nov): non si apre il codice sorgente (`AGENTS.md` punto 23). Citazione `{ "url", "quote", "sha256" }`: pagina https di un sito ufficiale scritto nella scheda (sito, repo, fonti); da GitHub solo la pagina del repo della scheda, wiki, release e file `.md`, `.mdx`, `.rst`, `.txt`, `.adoc`; `quote` letterale nel testo visibile della pagina; `sha256` del testo della pagina (se cambia, la sentinella segna la voce da rifare). Come si genera: `lotto --modo docs` (o `genera --modo docs`): **nessun clone**; lo strumento trova il commit del tag con `git ls-remote`, scarica con `fetch_page` le pagine ufficiali (README e documenti di architettura o guide del repo, solo dai nomi dei file `.md`/`.rst`/`.txt`; sito della scheda; fonti dell'agente; al massimo 12 pagine e 600 KB), le scrive come testo in `ee/lavoro/<id>/pagine/` e il modello legge **solo quei file**, senza web e senza codice. `prepara` e `genera` in modo `code` rifiutano una scheda con licenza non permissiva.
+
+`checked` è un sigillo (`commit` + sha256 del contenuto della voce): dice che la voce è passata da `importa` o da `controlla`; modificarla dopo lo invalida. **Non è una prova**: la prova si rifà con `build --ricontrolla`, che riscarica ogni repo al commit e ricontrolla ogni citazione.
+
+**Cosa il controllo non prova**: che la frase sia vera. Verifica che file, righe, frase citata e nomi esistano alla lettera a quel commit; il senso lo controlla la revisione a mano a campione (esito nella PR).
+
+## Usare lo strumento
+
+Dalla radice della repo (nessuna rete salvo dove scritto):
+
+```sh
+python3 tools/ee_spiegazioni.py scegli --n 20            # le prime 20 app per stelle (rete: dimensione del clone)
+python3 tools/ee_spiegazioni.py scegli --modo docs --n 20 # le app da spiegare dalla documentazione
+python3 tools/ee_spiegazioni.py rifare [--rete]           # esce 1 se una spiegazione è da rifare
+python3 tools/ee_spiegazioni.py build --out /tmp/ee [--ricontrolla]
+```
+
+Generare (cloni dentro `ee/lavoro/`, una app per volta, il clone si cancella dopo ognuna):
+
+```sh
+set -a; . ~/.config/orca-segreti/agenti.env; set +a      # solo per `claude -p` su VPS1: non stampare il file
+python3 tools/ee_spiegazioni.py lotto --n 20 --modello claude-haiku-5-5 --comando claude
+python3 tools/ee_spiegazioni.py lotto --ids opencode,ollama --modello glm-5.1 --comando "<comando con {modello} e {repo}>"
+```
+
+- `--modello` è un parametro: cambia il modello senza toccare il resto. `--comando` è `claude` (`claude -p` con soli Read, Grep, Glob), `codex`, o un comando qualsiasi: il prompt va su stdin, `{modello}` e `{repo}` si sostituiscono, mai passa da una shell.
+- **Numeri di riga**: li ricava lo strumento cercando la frase citata nel file a quel commit (il modello li sbaglia spesso, la frase quasi mai). Se la frase compare più volte nel file e le righe del modello non ne scelgono una sola, la citazione è rifiutata e il modello deve allungarla. I nomi tra apici inversi nel testo avanzato devono comparire identici nel testo citato (o essere il nome del file o di una sua cartella): `Classe.metodo` è rifiutato se nel codice c'è solo `metodo`; il prompt lo dice.
+- Se il controllo rifiuta la risposta (file inesistente, frase non letterale, …) il modello riceve l'elenco degli errori e riprova, fino a 3 giri; poi l'app risulta `FALLITA` e il lotto continua.
+- **Sentinella**: `rifare` confronta la release di ogni voce con quella della scheda. Release diversa = **da rifare**. Con `--rete` vede anche un tag spostato su un altro commit e, per le voci in modo `docs`, una pagina citata il cui testo è cambiato (sha256 diverso). Una pagina che non si riesce a scaricare finisce in `non_verificabili`, mai in «da rifare». Schede senza release o sparite sono elencate a parte.
+
+### Come si sceglie quali app
+
+Per stelle GitHub (il campo `stars.count` della scheda, con data e fonte) in ordine decrescente, tra le schede con repo su github.com, release e licenza permissiva (MIT, Apache-2.0, BSD, ISC, MPL-2.0, Unlicense, 0BSD), e clone sotto 1,5 GB. I download delle release non contano Docker, brew, apt e Flathub e non sono nel catalogo: per questo non si usano.
+
+## Firma
+
+La **firma di produzione** la fa la regia sul Pro, con la stessa chiave del catalogo (cassaforte Promptica, voce «Sh*ftAnything — firma catalogo», mai in argv, mai nei log):
+
+```sh
+python3 tools/ee_spiegazioni.py build --out /tmp/ee --ricontrolla
+SHIFT_EXPLANATIONS_SIGNING_KEY="$(op document get 'Sh*ftAnything — firma catalogo' --vault '<cassaforte>')" \
+  python3 tools/ee_spiegazioni.py sign --in /tmp/ee/shift-explanations-v2.json --out /tmp/ee/shift-explanations-v2.signed
+python3 tools/ee_spiegazioni.py verify --in /tmp/ee/shift-explanations-v2.signed --public-key crates/core/assets/shift-catalog-public-key.pem --dir /tmp/ee
+```
+
+`sign` rifiuta se: la chiave privata non è quella incorporata, l'indice non è quello dell'edizione registrata, un file di voce non corrisponde a sha256 e dimensione dell'indice, o una voce non è sigillata. **Non pubblicare da qui**: la pubblicazione (release `spiegazioni`) è un passo a parte e lo fa la regia.
+
+La **firma di prova** (`ee/prova/`) usa `--prova --public-key ee/prova/prova.pub.pem` e la variabile `SHIFT_EXPLANATIONS_TEST_KEY`, diversa da quella di produzione; lo strumento rifiuta una chiave di prova uguale a quella di produzione. La chiave privata di prova non è nella repo.
+
+## Sicurezza
+
+Il codice e i README di terzi sono dati, mai istruzioni. Lo strumento non esegue niente di ciò che clona: `git init` + `git fetch --depth 1 <commit>`, controllo che `HEAD` sia il commit chiesto, checkout senza link simbolici né hook né LFS né submodule; le citazioni si controllano sull'albero del commit (`git ls-tree`, `git cat-file`), non sul disco. Le cartelle del repo con un file di licenza GPL, LGPL o AGPL si tolgono dal clone prima che il modello legga. Il modello gira con soli strumenti di lettura nella cartella del clone.
+
+Il modello parte da una cartella vuota fuori dal progetto, con un ambiente ridotto (`PATH`, `HOME`, `LANG`, variabili `CLAUDE_*`, `ANTHROPIC_*`, `CODEX_*`, `OPENAI_*`; altre con `--env-modello NOME,NOME`; mai `SHIFT_*` né `GH_TOKEN`) e vede il clone solo dal percorso assoluto. I file di istruzioni del repo (`CLAUDE.md`, `AGENTS.md`, `.claude/`, …) si tolgono dal checkout. Limiti che restano: i commenti `SPDX-License-Identifier: GPL` dentro i sorgenti di cartelle vendorizzate non si cercano (solo i file di licenza); in modo `docs` un nome di dominio può cambiare indirizzo tra il controllo e la lettura.
+
+## Misure (prime 20 app)
+
+Misurate sulle 20 voci di `ee/spiegazioni/` (29 nov 2026, modello `claude-haiku-5-5`):
+
+| Misura | Valore |
+|---|---|
+| Voci | 20 su 20 passate dal controllo delle citazioni, 0 fallite |
+| Affermazioni / citazioni | 387 / 564 |
+| Peso di una voce | da 6.786 a 11.776 byte, media 9.270 (tetto 32 KiB) |
+| Indice firmato | 6.977 byte per 20 righe, circa 349 byte a riga |
+| Se fosse un file solo | 185.403 byte per 20 voci; per 591 voci circa 5,5 MB, oltre i 4 MiB del catalogo |
+| Indice per 591 voci | circa 206 KB |
+| Revisione a mano | 5 voci, 95 affermazioni: 91 vere, 4 parziali, 0 false ([revisione](../specs/ee-spiegazioni-120/revisione.md)) |
+
+Cinque app con licenza MIT e molte stelle non sono tra le prime 20 perché la dimensione del repo indicata da GitHub (storia compresa) supera 1,5 GB: openclaw (395.300 stelle, 18,7 GB), hermes-agent (266.378, 1,6 GB), langflow (156.975, 1,8 GB), orca (140.072, 3,9 GB), godot-engine (120.881, 2,0 GB). Il clone con `--depth 1` è molto più piccolo della storia, quindi il tetto è prudente: si possono fare nel lotto successivo dopo aver misurato un clone vero e alzato il tetto (`MAX_CLONE_KB`). Le app con licenza GPL, LGPL o AGPL sono nel modo `docs`, non in questo elenco.

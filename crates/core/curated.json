@@ -52865,5 +52865,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "readany",
+    "name": "ReadAny",
+    "repo": "https://github.com/codedogQBY/ReadAny",
+    "author": "ReadAny project",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Lettore di e-book con note, ricerca anche per significato e sincronizzazione WebDAV",
+      "en": "E-book reader with notes, search by meaning too, and WebDAV sync"
+    },
+    "alternatives": [
+      "Apple Books"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/codedogQBY/ReadAny/blob/main/LICENSE",
+    "website": "https://codedogqby.github.io/ReadAny/",
+    "releases": "https://github.com/codedogQBY/ReadAny/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/codedogQBY/ReadAny#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/codedogQBY/ReadAny/main/packages/app/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/codedogQBY/ReadAny/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/codedogQBY/ReadAny/blob/main/README.md"
+    },
+    "stars": {
+      "count": 3029,
+      "source": "https://github.com/codedogQBY/ReadAny/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v1.3.7",
+      "date": "2026-11-29",
+      "source": "https://github.com/codedogQBY/ReadAny/releases/tag/v1.3.7",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 22175744,
+          "size_max": 22175744
+        }
+      ]
+    }
   }
 ]

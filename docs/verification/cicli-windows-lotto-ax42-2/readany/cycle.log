@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.3.6
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\readany-v1.3.6.json
+OFFICIAL https://github.com/codedogQBY/ReadAny/releases/download/v1.3.6/ReadAny_1.3.6_x64_en-US.msi bytes=21970944 sha256=cc32b35227430d44de37813f3b1dae0faae8e4b3efdbf6ef06288ffc415ade15
+PINNED v1.3.6 from GitHub
+AFTER version=1.3.6 source=Msi location=C:\Program Files\ReadAny\app.exe package={F4829D2C-F1B5-47E9-B3CD-FAEA270A9DA6}
+VERIFIED ReadAny_1.3.6_x64_en-US.msi v1.3.6 bytes=21970944 sha256=cc32b35227430d44de37813f3b1dae0faae8e4b3efdbf6ef06288ffc415ade15
+PASS install 18.5s: ReadAny installed: 1.3.6
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\readany.txt
+### launch
+BEFORE version=1.3.6 source=Msi location=C:\Program Files\ReadAny\app.exe package={F4829D2C-F1B5-47E9-B3CD-FAEA270A9DA6}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name    Id MainWindowTitle FileVersion Path                            
+----    -- --------------- ----------- ----                            
+app  14272 ReadAny         1.3.6       C:\Program Files\ReadAny\app.exe
+
+
+
+### window
+WINDOW 7 0 1289 813 ReadAny
+### close
+
+Name    Id MainWindowTitle FileVersion Path                            
+----    -- --------------- ----------- ----                            
+app  14272 ReadAny         1.3.6       C:\Program Files\ReadAny\app.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### update v1.3.7
+BEFORE version=1.3.6 source=Msi location=C:\Program Files\ReadAny\app.exe package={F4829D2C-F1B5-47E9-B3CD-FAEA270A9DA6}
+RELEASE_JSON C:\sq\wax\releases\readany-v1.3.7.json
+OFFICIAL https://github.com/codedogQBY/ReadAny/releases/download/v1.3.7/ReadAny_1.3.7_x64_en-US.msi bytes=22175744 sha256=95c8eafca0d3c57f9623a6ce60614479b217d7fa0b0832fb646e808a24b2adc5
+AFTER version=1.3.7 source=Msi location=C:\Program Files\ReadAny\app.exe package={C404EBDA-379F-4013-971F-59EE446744D8}
+VERIFIED ReadAny_1.3.7_x64_en-US.msi v1.3.7 bytes=22175744 sha256=95c8eafca0d3c57f9623a6ce60614479b217d7fa0b0832fb646e808a24b2adc5
+PASS update 6.2s: ReadAny updated to 1.3.7
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\ReadAny\app.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=1.3.7 source=Msi location=C:\Program Files\ReadAny\app.exe package={C404EBDA-379F-4013-971F-59EE446744D8}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name   Id MainWindowTitle FileVersion Path                            
+----   -- --------------- ----------- ----                            
+app  3552 ReadAny         1.3.7       C:\Program Files\ReadAny\app.exe
+
+
+
+### window
+WINDOW 7 0 1289 813 ReadAny
+### close
+
+Name   Id MainWindowTitle FileVersion Path                            
+----   -- --------------- ----------- ----                            
+app  3552 ReadAny         1.3.7       C:\Program Files\ReadAny\app.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=1.3.7 source=Msi location=C:\Program Files\ReadAny\app.exe package={C404EBDA-379F-4013-971F-59EE446744D8}
+AFTER none
+PASS uninstall 3.5s: ReadAny was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\readany.txt
+EXE_PRESENT C:\Program Files\ReadAny\app.exe = False
+FOLDER_LEFT C:\Program Files\ReadAny = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

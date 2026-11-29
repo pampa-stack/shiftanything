@@ -2357,6 +2357,27 @@ pub const MIMI: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const READANY: crate::CraftApp = crate::CraftApp {
+    id: "readany",
+    name: "ReadAny",
+    tagline: "Read e-books with notes and search",
+    repo: "codedogQBY/ReadAny",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [200, 90, 60],
+    ink_light: [100, 45, 30],
+    ink_dark: [233, 189, 177],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "ReadAny project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://codedogqby.github.io/ReadAny/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4575,6 +4596,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     HULA,
     MARKERON,
     MIMI,
+    READANY,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

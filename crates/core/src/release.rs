@@ -1963,6 +1963,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "hula" => WindowsMsiRecipe { ..publisher(c::HULA.repo, &["hula"]) },
         "markeron" => WindowsMsiRecipe { ..publisher(c::MARKERON.repo, &["markeron"]) },
         "mimi" => WindowsMsiRecipe { display_names: &["mimi"], folders: &["mimi"], ..publisher(c::MIMI.repo, &["yuxino"]) },
+        "readany" => WindowsMsiRecipe { exes: &["app.exe"], ..publisher(c::READANY.repo, &["readany"]) },
         _ => return None,
     })
 }
@@ -3331,6 +3332,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("yuxino/Mimi", "v1.7.10") => &[("mimi_1.7.10_x64_en-US.msi", 5_455_872, "f8855fe157c09d13f7bd4a60c28e89c542948ae13471c86489358d2639f3fb71")],
         ("yuxino/Mimi", "v1.7.11") => &[("mimi_1.7.11_x64_en-US.msi", 5_459_968, "d34db871054ae93420ae252583170118d20ee81503fc83688450fb2b0310415a")],
+        ("codedogQBY/ReadAny", "v1.3.6") => {
+            &[("ReadAny_1.3.6_x64_en-US.msi", 21_970_944, "cc32b35227430d44de37813f3b1dae0faae8e4b3efdbf6ef06288ffc415ade15")]
+        }
+        ("codedogQBY/ReadAny", "v1.3.7") => {
+            &[("ReadAny_1.3.7_x64_en-US.msi", 22_175_744, "95c8eafca0d3c57f9623a6ce60614479b217d7fa0b0832fb646e808a24b2adc5")]
+        }
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

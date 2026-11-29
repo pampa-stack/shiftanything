@@ -1,0 +1,393 @@
+{
+ "checked": {
+  "commit": "9e50dc245157de376b1a9a5b8dcd78a9cde3f2e6",
+  "content_sha256": "ef3cdd9b0187bdeaf9306679d1c48811df096b3e6e9e388b755b2907fb140a34"
+ },
+ "commit": "9e50dc245157de376b1a9a5b8dcd78a9cde3f2e6",
+ "generated_at": "2026-11-29",
+ "id": "meetily",
+ "model": "claude-haiku-5-5",
+ "release": "v0.5.0",
+ "repo": "https://github.com/Zackriya-Solutions/meetily",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "47",
+       "path": "docs/architecture.md",
+       "quote": "Frontend code calls Rust commands with `invoke` from `@tauri-apps/api/core`."
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "48",
+       "path": "docs/architecture.md",
+       "quote": "Rust emits events through Tauri, and frontend listeners update React state."
+      }
+     ],
+     "text": {
+      "en": "The frontend calls Rust through `invoke` from `@tauri-apps/api/core`, and Rust events return to React listeners.",
+      "it": "Il frontend chiama Rust tramite `invoke` da `@tauri-apps/api/core`, e gli eventi Rust tornano ai listener React."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "47",
+       "path": "docs/architecture.md",
+       "quote": "Command registration lives in"
+      },
+      {
+       "blob": "43df0ef9aeb5d96d30834c06f50686c22192fd1c",
+       "lines": "41",
+       "path": "frontend/src-tauri/src/lib.rs",
+       "quote": "pub mod audio;"
+      }
+     ],
+     "text": {
+      "en": "`lib.rs` registers the Tauri commands, and the `audio` module is declared there with the other Rust modules.",
+      "it": "`lib.rs` registra i comandi Tauri, e il modulo `audio` viene dichiarato lì insieme agli altri moduli Rust."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62fe9d908fdd028cf861e6f5fa224d0856909121",
+       "lines": "549-553",
+       "path": "llama-helper/src/main.rs",
+       "quote": "let idle_timeout_secs = std::env::var(\"LLAMA_IDLE_TIMEOUT\")"
+      },
+      {
+       "blob": "62fe9d908fdd028cf861e6f5fa224d0856909121",
+       "lines": "568-569",
+       "path": "llama-helper/src/main.rs",
+       "quote": "Idle timeout reached, shutting down"
+      }
+     ],
+     "text": {
+      "en": "`LLAMA_IDLE_TIMEOUT` sets how long `main.rs` waits without requests before it stops; the default is 300 seconds.",
+      "it": "`LLAMA_IDLE_TIMEOUT` decide quanto il processo `main.rs` attende senza richieste prima di chiudersi; il default è 300 secondi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "3",
+       "path": "docs/architecture.md",
+       "quote": "Meetily is a self-contained desktop application built with"
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "32",
+       "path": "docs/architecture.md",
+       "quote": "Provides the user interface for managing meetings, displaying transcriptions, and configuring the application."
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "37",
+       "path": "docs/architecture.md",
+       "quote": "responsible for managing the window, handling events, and exposing the Rust core to the frontend."
+      }
+     ],
+     "text": {
+      "en": "The app is a desktop window built with web tools, and its core is written in Rust.",
+      "it": "L'app è una finestra desktop costruita con strumenti web, e il suo cuore è scritto in Rust."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "47",
+       "path": "docs/architecture.md",
+       "quote": "Frontend code calls Rust commands with `invoke` from `@tauri-apps/api/core`."
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "48",
+       "path": "docs/architecture.md",
+       "quote": "Rust emits events through Tauri, and frontend listeners update React state."
+      }
+     ],
+     "text": {
+      "en": "The screens ask the core for work with commands, and the core replies with events.",
+      "it": "Le schermate chiedono lavoro al cuore con dei comandi, e il cuore risponde con degli eventi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "The Python/FastAPI, Docker, and standalone whisper-server code under `backend/` is an unsupported legacy archive."
+      }
+     ],
+     "text": {
+      "en": "An old Python part, in the backend folder, is not used by the official app anymore.",
+      "it": "Una vecchia parte in Python, nella cartella del backend, non è più usata dall'app ufficiale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "03580b2352b58c91de16ae71e854cc107fbed1af",
+       "lines": "81",
+       "path": "frontend/src/app/globals.css",
+       "quote": "--background: 0 0% 100%;"
+      },
+      {
+       "blob": "c985a5122080d23a3c6e0ea661ee33776518cf7b",
+       "lines": "16-17",
+       "path": "frontend/tailwind.config.js",
+       "quote": "background: 'hsl(var(--background))',"
+      }
+     ],
+     "text": {
+      "en": "Design tokens are HSL values in CSS variables, such as `--background`, mapped to Tailwind colors in `tailwind.config.js`.",
+      "it": "I token sono valori HSL in variabili CSS, come `--background`, collegati ai colori di Tailwind in `tailwind.config.js`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a917bd5a5a359c1fe1eb2b2e63d4fceef81e6f7b",
+       "lines": "7",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "a917bd5a5a359c1fe1eb2b2e63d4fceef81e6f7b",
+       "lines": "59",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "Button.displayName = \"Button\""
+      }
+     ],
+     "text": {
+      "en": "The `Button` component uses `cva` from class-variance-authority to build its style variants.",
+      "it": "Il componente `Button` usa `cva` di class-variance-authority per costruire le varianti di stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f4117f0f242bc03d8372e6380389bb4bf88cb79",
+       "lines": "4",
+       "path": "frontend/src/components/ui/switch.tsx",
+       "quote": "import * as SwitchPrimitives from \"@radix-ui/react-switch\""
+      },
+      {
+       "blob": "5f4117f0f242bc03d8372e6380389bb4bf88cb79",
+       "lines": "14",
+       "path": "frontend/src/components/ui/switch.tsx",
+       "quote": "data-[state=checked]:bg-primary data-[state=unchecked]:bg-input"
+      }
+     ],
+     "text": {
+      "en": "The switch uses Radix primitives and colors its on and off states through data attributes.",
+      "it": "Lo switch usa i primitivi Radix e colora stato acceso e spento tramite attributi data."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "03580b2352b58c91de16ae71e854cc107fbed1af",
+       "lines": "80-81",
+       "path": "frontend/src/app/globals.css",
+       "quote": "--background: 0 0% 100%;"
+      },
+      {
+       "blob": "03580b2352b58c91de16ae71e854cc107fbed1af",
+       "lines": "108-109",
+       "path": "frontend/src/app/globals.css",
+       "quote": "--background: 0 0% 3.9%;"
+      }
+     ],
+     "text": {
+      "en": "Colors are defined once as named values: one set for the light theme and one for the dark theme.",
+      "it": "I colori sono definiti una sola volta come valori con nome: un insieme per il tema chiaro e uno per il tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a917bd5a5a359c1fe1eb2b2e63d4fceef81e6f7b",
+       "lines": "13",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "bg-primary text-primary-foreground shadow hover:bg-primary/90"
+      },
+      {
+       "blob": "a917bd5a5a359c1fe1eb2b2e63d4fceef81e6f7b",
+       "lines": "16-17",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground"
+      },
+      {
+       "blob": "a917bd5a5a359c1fe1eb2b2e63d4fceef81e6f7b",
+       "lines": "27-28",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "default: \"h-9 px-4 py-2\","
+      }
+     ],
+     "text": {
+      "en": "Buttons come in several looks, such as main and outline, and in several sizes.",
+      "it": "I pulsanti hanno diversi aspetti, come principale e contorno, e diverse dimensioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c985a5122080d23a3c6e0ea661ee33776518cf7b",
+       "lines": "3",
+       "path": "frontend/tailwind.config.js",
+       "quote": "darkMode: ['class'],"
+      },
+      {
+       "blob": "03580b2352b58c91de16ae71e854cc107fbed1af",
+       "lines": "108-109",
+       "path": "frontend/src/app/globals.css",
+       "quote": "--background: 0 0% 3.9%;"
+      }
+     ],
+     "text": {
+      "en": "Dark mode turns on with a class on the page, and the same color names then take dark values.",
+      "it": "Il tema scuro si attiva con una classe sulla pagina, e gli stessi nomi di colore cambiano valore."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "561890ff420e89b9a223c5abc627db8f8b85f7fc",
+       "lines": "11",
+       "path": "frontend/src-tauri/src/audio/pipeline.rs",
+       "quote": "use super::audio_processing::{audio_to_mono, LoudnessNormalizer, NoiseSuppressionProcessor, HighPassFilter};"
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "53",
+       "path": "docs/architecture.md",
+       "quote": "converts input to mono, resamples when necessary, and buffers samples for mixing."
+      }
+     ],
+     "text": {
+      "en": "`pipeline.rs` imports `audio_to_mono` and buffers microphone and system samples for mixing.",
+      "it": "`pipeline.rs` importa `audio_to_mono` e accumula i campioni del microfono e del sistema per il mixaggio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "561890ff420e89b9a223c5abc627db8f8b85f7fc",
+       "lines": "14-15",
+       "path": "frontend/src-tauri/src/audio/pipeline.rs",
+       "quote": "How long a silence must last before the VAD closes a speech segment, and"
+      },
+      {
+       "blob": "561890ff420e89b9a223c5abc627db8f8b85f7fc",
+       "lines": "25",
+       "path": "frontend/src-tauri/src/audio/pipeline.rs",
+       "quote": "const VAD_REDEMPTION_TIME_MS: u32 = 500;"
+      }
+     ],
+     "text": {
+      "en": "`pipeline.rs` sets `VAD_REDEMPTION_TIME_MS` to 500 ms, so a speech segment closes after half a second of silence.",
+      "it": "`pipeline.rs` imposta `VAD_REDEMPTION_TIME_MS` a 500 ms, quindi un segmento di parlato si chiude dopo mezzo secondo di silenzio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62fe9d908fdd028cf861e6f5fa224d0856909121",
+       "lines": "19",
+       "path": "llama-helper/src/main.rs",
+       "quote": "// Protocol Messages (JSON over stdin/stdout)"
+      },
+      {
+       "blob": "62fe9d908fdd028cf861e6f5fa224d0856909121",
+       "lines": "22-24",
+       "path": "llama-helper/src/main.rs",
+       "quote": "enum Request {"
+      }
+     ],
+     "text": {
+      "en": "`main.rs` in the helper runs as a separate process and exchanges JSON messages over stdin and stdout.",
+      "it": "`main.rs` del helper gira come processo separato e scambia messaggi JSON su stdin e stdout."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "3",
+       "path": "docs/architecture.md",
+       "quote": "Meetily is a self-contained desktop application built with"
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "38",
+       "path": "docs/architecture.md",
+       "quote": "Captures audio from the microphone and system"
+      },
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "39",
+       "path": "docs/architecture.md",
+       "quote": "Uses local speech-to-text models (Whisper or Parakeet) to transcribe the captured audio."
+      }
+     ],
+     "text": {
+      "en": "Meetily is a desktop app that records meetings and turns speech into text directly on the device.",
+      "it": "Meetily è un'app da computer che registra le riunioni e trasforma il parlato in testo direttamente sul dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "41",
+       "path": "docs/architecture.md",
+       "quote": "Generates meeting summaries using various Large Language Models (LLMs), including local models via Ollama."
+      }
+     ],
+     "text": {
+      "en": "The app can write summaries with several language models, including local ones run through Ollama.",
+      "it": "L'app può scrivere i riassunti con diversi modelli linguistici, anche quelli che girano in locale tramite Ollama."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "631c5cac3d16ceb15ed7e8934a9b44f02f1db250",
+       "lines": "40",
+       "path": "docs/architecture.md",
+       "quote": "A local SQLite database that stores meeting metadata, transcripts, and summaries."
+      }
+     ],
+     "text": {
+      "en": "Meeting titles, transcripts and summaries are stored in a local archive on the device.",
+      "it": "Titoli, trascrizioni e riassunti vengono salvati in un archivio che resta sul dispositivo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.5.0"
+}

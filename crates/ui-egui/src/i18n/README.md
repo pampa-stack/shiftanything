@@ -20,4 +20,4 @@ SHIFT_REQUIRE_TRANSLATIONS=1 cargo test -p artcraft-launcher-ui-egui --lib \
   i18n::tests::complete_catalogs_translate_every_row_unless_kept_in_english
 ```
 
-With `SHIFT_REQUIRE_TRANSLATIONS=1` the same test fails and lists every row that is not translated.
+Only the value `1` turns the check on. The same test then fails and lists every row that is not translated, with no cut-off (the warning shows the first 60).

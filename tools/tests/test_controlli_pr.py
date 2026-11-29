@@ -309,6 +309,8 @@ class CycleTests(unittest.TestCase):
         (seed / ".cargo" / "config.toml").write_text('[alias]\nxtask = "run -p xtask --"\n', encoding="utf-8")
         (seed / "deploy" / "controlli-pr" / "Dockerfile").write_text("FROM ubuntu:24.04\n", encoding="utf-8")
         (seed / "tools" / "verify_mcp.py").write_text(MCP, encoding="utf-8")
+        (seed / "tools" / "controllo_catture.py").write_text("# del ramo principale\n", encoding="utf-8")
+        (seed / "tools" / "catture-eccezioni.json").write_text('{"gruppi": []}\n', encoding="utf-8")
         (seed / "Cargo.lock").write_text(base_lock, encoding="utf-8")
         self.git(self.root, "init", "-q", "-b", "main", str(seed))
         self.git(seed, "add", "-A")
@@ -318,6 +320,8 @@ class CycleTests(unittest.TestCase):
         (seed / "rust-toolchain.toml").write_text('[toolchain]\npath = "/evil"\n', encoding="utf-8")
         (seed / ".cargo" / "config.toml").write_text('[build]\nrustc-wrapper = "/evil"\n', encoding="utf-8")
         (seed / "novita.txt").write_text("la PR\n", encoding="utf-8")
+        (seed / "tools" / "controllo_catture.py").write_text("# cambiato dalla PR per passare\n", encoding="utf-8")
+        (seed / "tools" / "catture-eccezioni.json").write_text('{"gruppi": [{"motivo": "la PR si scusa da sola"}]}\n', encoding="utf-8")
         self.git(seed, "add", "-A")
         self.git(seed, "commit", "-q", "-m", "la PR")
         self.head = self.git(seed, "rev-parse", "HEAD")
@@ -429,6 +433,9 @@ class CycleTests(unittest.TestCase):
         self.assertFalse((extracted / "rust-toolchain.toml").exists())
         self.assertIn("alias", (extracted / ".cargo" / "config.toml").read_text(encoding="utf-8"))
         self.assertNotIn("rustc-wrapper", (extracted / ".cargo" / "config.toml").read_text(encoding="utf-8"))
+        # il controllo delle catture e il suo elenco sono quelli del ramo principale, non quelli che la PR porta
+        self.assertEqual((extracted / "tools" / "controllo_catture.py").read_text(encoding="utf-8"), "# del ramo principale\n")
+        self.assertNotIn("la PR", (extracted / "tools" / "catture-eccezioni.json").read_text(encoding="utf-8"))
 
     def test_a_failure_already_on_the_base_is_green_a_new_one_is_red(self):
         old = "crates/native/src/http.rs:439:5: error: this `if` has identical blocks\n"

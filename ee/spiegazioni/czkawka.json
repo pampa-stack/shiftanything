@@ -1,0 +1,451 @@
+{
+ "checked": {
+  "commit": "f9be31f586f9473a91b9fe3785b7ba76ddaecf44",
+  "content_sha256": "553d644ad172cf47f36800b7eb0afffc9733c4b57325b848b7f6818b665ca195"
+ },
+ "commit": "f9be31f586f9473a91b9fe3785b7ba76ddaecf44",
+ "generated_at": "2026-11-29",
+ "id": "czkawka",
+ "model": "claude-haiku-5-5",
+ "release": "12.0.2",
+ "repo": "https://github.com/qarmin/czkawka",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "8",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "use crossbeam_channel::{Receiver, Sender, unbounded};"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "70",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "let (progress_sender, progress_receiver): (Sender<ProgressData>, Receiver<ProgressData>) = unbounded();"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "74",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "let calculate_thread = thread::Builder::new()"
+      }
+     ],
+     "text": {
+      "en": "The CLI runs the computation in a `thread` and receives progress through `crossbeam_channel`.",
+      "it": "La CLI lancia il calcolo in un `thread` e riceve il progresso tramite `crossbeam_channel`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "98",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "let application = Application::new(None::<String>, ApplicationFlags::HANDLES_OPEN"
+      }
+     ],
+     "text": {
+      "en": "The GUI creates a GTK `Application` with the `HANDLES_OPEN` and `HANDLES_COMMAND_LINE` flags.",
+      "it": "La GUI crea un'`Application` di GTK con i flag `HANDLES_OPEN` e `HANDLES_COMMAND_LINE`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "119-149",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "let gui_data: GuiData = GuiData::new_with_application(application);"
+      }
+     ],
+     "text": {
+      "en": "`build_ui` creates `GuiData` and wires up the buttons, for example with `connect_button_search`.",
+      "it": "`build_ui` crea `GuiData` e collega i pulsanti, per esempio con `connect_button_search`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "73",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "pub const CZKAWKA_GTK_TOOL_NUMBER: usize = TOOLS_NUMBER - 3;"
+      },
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "73",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "// Missing exif, video optimizer, bad names tools"
+      },
+      {
+       "blob": "98a566fd989cef30fbb0ad4169b0fa2fa56bc777",
+       "lines": "12",
+       "path": "czkawka_core/src/lib.rs",
+       "quote": "pub const TOOLS_NUMBER: usize = 14;"
+      }
+     ],
+     "text": {
+      "en": "The GUI defines `CZKAWKA_GTK_TOOL_NUMBER` as `TOOLS_NUMBER` minus three, because three tools are missing.",
+      "it": "La GUI definisce `CZKAWKA_GTK_TOOL_NUMBER` come `TOOLS_NUMBER` meno tre, perché mancano tre strumenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "98a566fd989cef30fbb0ad4169b0fa2fa56bc777",
+       "lines": "1-4",
+       "path": "czkawka_core/src/lib.rs",
+       "quote": "pub mod tools;"
+      },
+      {
+       "blob": "f47ad1d5b5a215fd99bb35777c9d6c57df21e1a5",
+       "lines": "24",
+       "path": "README.md",
+       "quote": "allows to reuse functionality in other apps"
+      }
+     ],
+     "text": {
+      "en": "The calculation code lives in a separate library, meant to be reused.",
+      "it": "Il codice di calcolo sta in una libreria separata, pensata per essere riusata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "94-101",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "Got Ctrl+C signal, stopping..."
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "94-101",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "store_flag_cloned.store(true, std::sync::atomic::Ordering::SeqCst);"
+      }
+     ],
+     "text": {
+      "en": "Pressing Ctrl+C makes the terminal program print a notice and ask the running searches to stop.",
+      "it": "Premendo Ctrl+C il programma da terminale avvisa e chiede alle ricerche di fermarsi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "180-185",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "window_main.connect_close_request(move |_| {"
+      },
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "180-185",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "if !used_additional_arguments {"
+      }
+     ],
+     "text": {
+      "en": "When the window is closed, the settings are saved, unless the program was started with options.",
+      "it": "Quando si chiude la finestra, le impostazioni vengono salvate, a meno che il programma sia stato avviato con opzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "618-633",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "common_cli_items.file_to_save.file_name()"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "618-633",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "common_cli_items.json_pretty_file_to_save.file_name()"
+      }
+     ],
+     "text": {
+      "en": "The terminal program can save results to a text file or to a structured data file.",
+      "it": "Il programma da terminale può salvare i risultati in un file di testo o in un file di dati strutturati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "543b34345a393b0fc091899c4c86667559815b22",
+       "lines": "11",
+       "path": "czkawka_gui/ui/main_window.ui",
+       "quote": "<object class=\"GtkWindow\" id=\"window_main\">"
+      }
+     ],
+     "text": {
+      "en": "The file `main_window.ui` defines a `GtkWindow` with id `window_main`.",
+      "it": "Il file `main_window.ui` definisce una `GtkWindow` con id `window_main`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "543b34345a393b0fc091899c4c86667559815b22",
+       "lines": "5",
+       "path": "czkawka_gui/ui/main_window.ui",
+       "quote": "<requires lib=\"gtk\" version=\"4.6\"/>"
+      }
+     ],
+     "text": {
+      "en": "The file requires the GTK library at version 4.6 or later.",
+      "it": "Il file richiede la libreria GTK almeno nella versione 4.6."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "38-39",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "use gui_structs::gui_data::{"
+      },
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "39",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "CZK_ICON_ADD, CZK_ICON_COMPARE, CZK_ICON_DELETE, CZK_ICON_HARDLINK"
+      }
+     ],
+     "text": {
+      "en": "The button icons are `CZK_ICON_ADD`-style constants imported from the gui_structs::gui_data module.",
+      "it": "Le icone dei pulsanti sono costanti `CZK_ICON_ADD` importate dal modulo gui_structs::gui_data."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "072a08396f30d19fc55dfed7102079e860f3b9e1",
+       "lines": "1",
+       "path": "czkawka_gui/icons/czk_search.svg",
+       "quote": "<g fill=\"#01579b\" fill-rule=\"nonzero\">"
+      }
+     ],
+     "text": {
+      "en": "The SVG icons use fixed colors, for example the blue `#01579b`.",
+      "it": "Le icone SVG usano colori fissi, per esempio il blu `#01579b`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "543b34345a393b0fc091899c4c86667559815b22",
+       "lines": "11",
+       "path": "czkawka_gui/ui/main_window.ui",
+       "quote": "<object class=\"GtkWindow\" id=\"window_main\">"
+      }
+     ],
+     "text": {
+      "en": "The main window is described in a separate file, apart from the program code.",
+      "it": "La finestra principale è descritta in un file a parte, separato dal codice del programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "40",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "CZK_ICON_SEARCH, CZK_ICON_SELECT"
+      },
+      {
+       "blob": "072a08396f30d19fc55dfed7102079e860f3b9e1",
+       "lines": "1",
+       "path": "czkawka_gui/icons/czk_search.svg",
+       "quote": "<circle cx=\"768.67108\" cy=\"766.4572\" r=\"465.17685\""
+      }
+     ],
+     "text": {
+      "en": "Buttons have small pictures, for example a magnifying glass for searching.",
+      "it": "I pulsanti hanno piccole immagini, per esempio una lente per cercare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "39",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "CZK_ICON_ADD, CZK_ICON_COMPARE, CZK_ICON_DELETE, CZK_ICON_HARDLINK"
+      },
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "40",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "CZK_ICON_MOVE, CZK_ICON_RIGHT, CZK_ICON_SAVE"
+      }
+     ],
+     "text": {
+      "en": "Each action has its own icon, for example for deleting, saving or moving.",
+      "it": "Ogni azione ha una sua icona, per esempio per cancellare, salvare o spostare."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "21",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "use czkawka_core::tools::duplicate::{DuplicateFinder, DuplicateFinderParameters};"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "137-145",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "let params = DuplicateFinderParameters::new("
+      }
+     ],
+     "text": {
+      "en": "Duplicate search is the `DuplicateFinder` module, configured with `DuplicateFinderParameters`.",
+      "it": "La ricerca dei duplicati è il modulo `DuplicateFinder`, configurato con `DuplicateFinderParameters`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "119",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "fn duplicates(duplicates: DuplicatesArgs"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "145-153",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "let mut tool = DuplicateFinder::new(params);"
+      }
+     ],
+     "text": {
+      "en": "The `duplicates` CLI command creates `DuplicateFinder` and calls `search`.",
+      "it": "Il comando `duplicates` della CLI crea `DuplicateFinder` e chiama `search`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c62d94ec9ac376d49038575182f33b4f2ccc7f47",
+       "lines": "27",
+       "path": "czkawka_gui/src/main.rs",
+       "quote": "use czkawka_core::TOOLS_NUMBER;"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "10",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "use czkawka_core::common::consts::DEFAULT_THREAD_SIZE;"
+      }
+     ],
+     "text": {
+      "en": "Both the GUI and the CLI import `czkawka_core`, the shared library.",
+      "it": "Sia la GUI sia la CLI importano `czkawka_core`, la libreria condivisa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "112",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "if cli_output.found_any_files && !cli_output.ignored_error_code_on_found {"
+      },
+      {
+       "blob": "9da82261f35b758231f2bc754c5701d7a30d9e02",
+       "lines": "113",
+       "path": "czkawka_cli/src/main.rs",
+       "quote": "std::process::exit(11);"
+      }
+     ],
+     "text": {
+      "en": "The CLI exits with code 11 when `found_any_files` is true and `ignored_error_code_on_found` is false.",
+      "it": "La CLI esce con codice 11 quando `found_any_files` è vero e `ignored_error_code_on_found` è falso."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f47ad1d5b5a215fd99bb35777c9d6c57df21e1a5",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "Finds duplicates based on file name, size or hash"
+      }
+     ],
+     "text": {
+      "en": "The program looks for duplicate files by comparing name, size or a content fingerprint. For example, it can find two copies of the same photo saved in different folders.",
+      "it": "Il programma cerca file duplicati confrontando nome, dimensione o impronta del contenuto. Ad esempio può trovare due copie della stessa foto salvate in cartelle diverse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f47ad1d5b5a215fd99bb35777c9d6c57df21e1a5",
+       "lines": "26",
+       "path": "README.md",
+       "quote": "Czkawka does not have access to the Internet, nor does it collect any user information or statistics"
+      }
+     ],
+     "text": {
+      "en": "The program has no access to the Internet and does not collect information about users.",
+      "it": "Il programma non ha accesso a Internet e non raccoglie informazioni sugli utenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f47ad1d5b5a215fd99bb35777c9d6c57df21e1a5",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "for easy automation"
+      }
+     ],
+     "text": {
+      "en": "There is also a version to use in the terminal, useful for automating operations.",
+      "it": "C'è anche una versione da usare nel terminale, utile per automatizzare le operazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f47ad1d5b5a215fd99bb35777c9d6c57df21e1a5",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "older gtk4 GUI frontend, superseded by Krokiet"
+      },
+      {
+       "blob": "f47ad1d5b5a215fd99bb35777c9d6c57df21e1a5",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "Version 12.0 is the last released version"
+      }
+     ],
+     "text": {
+      "en": "This windowed version is old and no new ready-made files will be published; switching to Krokiet is recommended.",
+      "it": "Questa versione con finestre è vecchia e non riceverà più file pronti; si consiglia di passare a Krokiet."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "12.0.2"
+}

@@ -1999,6 +1999,18 @@ pub fn reviewed_mac_receipt_asset(repo: &str, release: &Release, asset: &Asset) 
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// The repository of an app that, on Linux x64, installs only a release with a receipt for its
+/// AppImage (#123): the same rule as [`mac_receipt_repo`], with the receipts in
+/// [`crate::linux_receipts`] and their cycles under `docs/verification/ricevute-altre-app-123/linux`.
+pub fn linux_receipt_repo(id: &str) -> Option<&'static str> {
+    crate::linux_receipts::repo_of(id)
+}
+
+/// Admit only the exact AppImage of `release` whose cycle on Linux has a receipt.
+pub fn reviewed_linux_receipt_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    crate::linux_receipts::reviewed(repo, release, asset)
+}
+
 /// The official signed Ruffle archive reviewed on Apple Silicon.
 pub fn ruffle_mac_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -3301,7 +3313,7 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         _ => &[],
     };
-    receipts.iter().filter_map(move |&(name, size, sha256)| {
+    receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).filter_map(move |(name, size, sha256)| {
         let url = if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {

@@ -1,0 +1,353 @@
+{
+ "checked": {
+  "commit": "11ae15f26fdd3529175cc9691b6f8c7254f7dfd5",
+  "content_sha256": "db30cd26b5a44e9281995c3fbc6cf8a47dd5e7e6ab59bd6885f5dbd3ce742ddd"
+ },
+ "commit": "11ae15f26fdd3529175cc9691b6f8c7254f7dfd5",
+ "generated_at": "2026-11-29",
+ "id": "ghost",
+ "model": "claude-haiku-5-5",
+ "release": "v6.79.0",
+ "repo": "https://github.com/TryGhost/Ghost",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Endpoint code delegates domain and integration logic to the services under"
+      },
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Keep the domain behavior in the server rather than duplicating it in an HTTP"
+      }
+     ],
+     "text": {
+      "en": "Endpoints delegate domain logic to the services in `ghost/core/server/services/` instead of writing it in routes.",
+      "it": "Gli endpoint delegano la logica di dominio ai servizi in `ghost/core/server/services/`, invece di scriverla nelle route."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Ghost's boot sequence owns service initialization. Boot initializes every"
+      }
+     ],
+     "text": {
+      "en": "Boot initializes every standard service root in its phase, before the first request, not on first use.",
+      "it": "Il boot inizializza ogni servizio standard nella sua fase, prima della prima richiesta, e non al primo utilizzo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Admin is the React application in `apps/admin/`, served at `/ghost/` and"
+      }
+     ],
+     "text": {
+      "en": "The admin interface is a React frontend living in `apps/admin/`; it is delivered under `/ghost/` and relies on the Admin API.",
+      "it": "L'admin è un'app React in `apps/admin/`, servita su `/ghost/` e costruita sull'API Admin."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b49834e26ac97b3555ee5c7887a8c6c394d0a482",
+       "lines": "1-100",
+       "path": "docs/codebase/monorepo-structure.md",
+       "quote": "Ghost is a pnpm workspace. Nx runs build, lint, test, and development tasks"
+      },
+      {
+       "blob": "b49834e26ac97b3555ee5c7887a8c6c394d0a482",
+       "lines": "1-100",
+       "path": "docs/codebase/monorepo-structure.md",
+       "quote": "`koenig/` contains the Lexical editor UI and the `kg-*` packages used to store,"
+      }
+     ],
+     "text": {
+      "en": "The project is one repository split into several folders: server, admin, editor and public apps.",
+      "it": "Il progetto è un unico repository diviso in più cartelle: server, admin, editor e app pubbliche."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "The full application has a shared parent and two main Express applications:"
+      }
+     ],
+     "text": {
+      "en": "When a request arrives, the server sends it to the right part: backend for the APIs and admin, frontend for the public site.",
+      "it": "Quando arriva una richiesta, il server la manda alla parte giusta: backend per API e admin, frontend per il sito pubblico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Portal, Comments, Search, Signup Form, Announcement Bar, and Admin Toolbar are"
+      },
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "separate browser applications. Ghost adds their script configuration to public"
+      }
+     ],
+     "text": {
+      "en": "Public apps such as comments and search are separate and are loaded on the public site pages.",
+      "it": "Le app pubbliche, come commenti e ricerca, sono separate e vengono caricate nelle pagine del sito."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ec11c6fbf90b15db30ba31a2462dc922b607b63e",
+       "lines": "1-60",
+       "path": "apps/shade/theme-variables.css",
+       "quote": "--surface-page: var(--color-white);"
+      },
+      {
+       "blob": "ec11c6fbf90b15db30ba31a2462dc922b607b63e",
+       "lines": "1-60",
+       "path": "apps/shade/theme-variables.css",
+       "quote": "[data-admin7-design] {"
+      }
+     ],
+     "text": {
+      "en": "Semantic tokens such as `--surface-page` and `--text-primary` are defined on `:root` and inside `[data-admin7-design]`.",
+      "it": "I token semantici come `--surface-page` e `--text-primary` sono definiti in `:root` e dentro `[data-admin7-design]`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "67b6a2c5c0960a73b4232739f1e9e945f9ee53cc",
+       "lines": "1-3",
+       "path": "apps/shade/tokens.css",
+       "quote": "/* Token-only CSS entrypoint (no preflight or utility layers). */"
+      },
+      {
+       "blob": "67b6a2c5c0960a73b4232739f1e9e945f9ee53cc",
+       "lines": "1-3",
+       "path": "apps/shade/tokens.css",
+       "quote": "@import './theme-variables.css';"
+      }
+     ],
+     "text": {
+      "en": "`tokens.css` has no styles of its own: it imports `tailwind.theme.css` and `theme-variables.css`, without preflight.",
+      "it": "`tokens.css` non contiene stili propri: importa `tailwind.theme.css` e `theme-variables.css`, senza preflight."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6a08fe243606d450ef876badbd304a7dea8bee5",
+       "lines": "1-80",
+       "path": "apps/admin/src/hooks/use-theme.ts",
+       "quote": "const [resolvedTheme, setResolvedTheme] = useState"
+      },
+      {
+       "blob": "f90a12d5c56dc671d58beb6fa3613ba1d32682c1",
+       "lines": "1-11",
+       "path": "apps/admin/src/providers/theme-provider.tsx",
+       "quote": "// Instantiates useTheme exactly once so every consumer shares the same"
+      }
+     ],
+     "text": {
+      "en": "The theme state is kept with `useState` inside `useTheme`, and `ThemeProvider` shares it with all components.",
+      "it": "Lo stato del tema è tenuto con `useState` dentro `useTheme`, e `ThemeProvider` lo condivide con tutti i componenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ec11c6fbf90b15db30ba31a2462dc922b607b63e",
+       "lines": "1-60",
+       "path": "apps/shade/theme-variables.css",
+       "quote": "Runtime semantic variables shared by styles.css and tokens.css. Declared on"
+      },
+      {
+       "blob": "ec11c6fbf90b15db30ba31a2462dc922b607b63e",
+       "lines": "1-60",
+       "path": "apps/shade/theme-variables.css",
+       "quote": "--background: var(--color-white);"
+      }
+     ],
+     "text": {
+      "en": "The background, text and border colors of the admin interface are defined as shared variables, so they can be changed in one place.",
+      "it": "I colori di sfondo, testo e bordi dell'interfaccia admin sono definiti in variabili condivise, così si cambiano in un punto solo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6a08fe243606d450ef876badbd304a7dea8bee5",
+       "lines": "1-80",
+       "path": "apps/admin/src/hooks/use-theme.ts",
+       "quote": "const persistedTheme: ThemeMode = preferences?.nightShift ?? 'light';"
+      }
+     ],
+     "text": {
+      "en": "The light or dark appearance of the admin depends on the user's preferences and starts as light.",
+      "it": "Il tema chiaro o scuro dell'admin dipende dalle preferenze dell'utente e parte da quello chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6a08fe243606d450ef876badbd304a7dea8bee5",
+       "lines": "1-80",
+       "path": "apps/admin/src/hooks/use-theme.ts",
+       "quote": "Restore the previous choice, resolving system appearance at rollback time."
+      }
+     ],
+     "text": {
+      "en": "If saving the theme fails, Ghost restores the previous choice.",
+      "it": "Se il salvataggio del tema fallisce, Ghost ripristina la scelta precedente."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "The Content API and Admin API are mounted under `/ghost/api/`. Their HTTP"
+      },
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "The full application has a shared parent and two main Express applications:"
+      }
+     ],
+     "text": {
+      "en": "The Content and Admin APIs are mounted under `/ghost/api/`, inside the Express backend application.",
+      "it": "Le API Content e Admin sono montate sotto `/ghost/api/`, dentro l'applicazione backend Express."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Ghost starts with a small Express application in maintenance mode while it"
+      }
+     ],
+     "text": {
+      "en": "At startup the server uses a small Express app in maintenance mode until boot completes.",
+      "it": "All'avvio il server usa una piccola app Express in modalità manutenzione, finché il boot non è completo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "afb3cc7744e93b51e8977c2872242ae3b5a29e3f",
+       "lines": "1-60",
+       "path": "docs/codebase/jobs.md",
+       "quote": "`ghost/core/server/services/jobs-service/`. Jobs can run once or on a"
+      },
+      {
+       "blob": "afb3cc7744e93b51e8977c2872242ae3b5a29e3f",
+       "lines": "1-60",
+       "path": "docs/codebase/jobs.md",
+       "quote": "Jobs run in-process and share the main process's initialized services. Keep"
+      }
+     ],
+     "text": {
+      "en": "Background jobs run in the same process through the `jobs-service` service, as described in the jobs guide.",
+      "it": "I lavori in background girano nello stesso processo tramite il servizio `jobs-service`, descritto nella guida dei job."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2627fe619d0738e06465a2d05f7bd25a757d5e0e",
+       "lines": "1-120",
+       "path": "docs/codebase/runtime-architecture.md",
+       "quote": "Ghost Core is one Node.js application which serves the public site, Admin, and"
+      }
+     ],
+     "text": {
+      "en": "Ghost is a single application that runs the public site, the admin area and the interfaces used by other apps.",
+      "it": "Ghost è una sola applicazione che gestisce il sito pubblico, l'area di amministrazione e le interfacce per le altre app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6fab091128cc432d5952aec106c72e24af1e2e7a",
+       "lines": "1-50",
+       "path": "docs/codebase/database.md",
+       "quote": "Post statuses are `draft`, `scheduled`, `published`, and `sent`."
+      }
+     ],
+     "text": {
+      "en": "A post can be a draft, scheduled, published or sent.",
+      "it": "Un articolo può essere in bozza, programmato, pubblicato o inviato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b3f15aae0619cc1afe0e853a05a53d7c6f03480",
+       "lines": "1-50",
+       "path": "docs/codebase/authentication.md",
+       "quote": "Ghost has three distinct identities that authenticate across its APIs:"
+      }
+     ],
+     "text": {
+      "en": "Ghost recognizes three kinds of users: staff, integrations and members.",
+      "it": "Ghost riconosce tre tipi di utente: lo staff, le integrazioni e i membri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b3f15aae0619cc1afe0e853a05a53d7c6f03480",
+       "lines": "1-50",
+       "path": "docs/codebase/authentication.md",
+       "quote": "These identities do not provide interchangeable access. Authentication proves"
+      }
+     ],
+     "text": {
+      "en": "Ghost keeps identities separate: knowing who makes a request does not automatically grant access to everything.",
+      "it": "Ghost tiene separate le identità: chi fa una richiesta non ottiene automaticamente accesso a tutto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v6.79.0"
+}

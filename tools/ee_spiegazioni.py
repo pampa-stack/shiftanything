@@ -1,4 +1,4 @@
-"""Le spiegazioni di EE (#120): una voce per app, due livelli, ogni affermazione con file e commit.
+"""Le spiegazioni di Explain (#120): una voce per app, due livelli, ogni affermazione con file e commit.
 
 Formato, tetti e regole: docs/spiegazioni-ee.md e specs/ee-spiegazioni-120/spec.md. Stessa firma del
 catalogo remoto (`tools/catalogo_remoto.py`: riga di firma Ed25519 in base64, poi i byte firmati),
@@ -1487,6 +1487,64 @@ def verify(signed, public_pem, directory=None):
 # ───────────────────────── riga di comando ─────────────────────────
 
 
+MAX_PARALLELI = 8
+
+
+def run_batch(chosen, done, lavoro, make, ricomincia=False, paralleli=1, keep=False, say=None):
+    """Genera le app di `chosen` (fino a `paralleli` insieme) con `make(card)`; cancella il lavoro di ognuna dopo; continua se una fallisce.
+
+    Ogni app lavora solo nella sua cartella `lavoro/<id>` e scrive solo il suo `ee/spiegazioni/<id>.json`: il parallelismo non condivide niente
+    e `ee/edizione.json` non si tocca. Restituisce quante app sono fallite."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    if not isinstance(paralleli, int) or not 1 <= paralleli <= MAX_PARALLELI:
+        raise Refused(f"--paralleli va da 1 a {MAX_PARALLELI}")
+    lock = threading.Lock()
+
+    def tell(text):
+        with lock:
+            (say or (lambda line: print(line, flush=True)))(text)
+
+    todo, seen = [], set()
+    for card in chosen:
+        if card["id"] in seen:
+            tell(f"SALTATA {card['id']}: id ripetuto nell'elenco")
+            continue
+        seen.add(card["id"])
+        have = done.get(card["id"])
+        if have and have["release"] == card["release"]["version"] and not ricomincia:
+            tell(f"SALTATA {card['id']}: già spiegata alla {have['release']}")
+        else:
+            todo.append(card)
+
+    def one(card):
+        try:
+            entry = make(card)
+            tell(f"OK {card['id']} {entry['release']} ({len(json.dumps(entry))} byte)")
+            return 0
+        except Refused as why:
+            tell(f"FALLITA {card['id']}: {str(why)[:400]}")
+            return 1
+        except Exception as why:  # un errore imprevisto di una app non ferma le altre
+            tell(f"FALLITA {card['id']}: errore imprevisto ({type(why).__name__}): {str(why)[:300]}")
+            return 1
+        finally:
+            target = (Path(lavoro) / check_id(card["id"])).resolve()
+            if target.parent == Path(lavoro).resolve() and target.exists() and not keep:
+                shutil.rmtree(target, ignore_errors=True)
+
+    if paralleli == 1:
+        return sum(one(card) for card in todo)
+    with ThreadPoolExecutor(max_workers=paralleli) as pool:
+        futures = [pool.submit(one, card) for card in todo]
+        try:
+            return sum(future.result() for future in futures)
+        except KeyboardInterrupt:  # Ctrl-C: le app non ancora partite non partono
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
+
+
 def find_card(id_):
     check_id(id_)
     for card in cr.read_json(CARDS):
@@ -1522,7 +1580,7 @@ def main(argv=None):
             sub.add_argument("--env-modello", default="", help="nomi di variabili d'ambiente in più da passare al modello (separate da virgola)")
         if name == "importa":
             sub.add_argument("--risposta", required=True)
-    batch = commands.add_parser("lotto", help="genera una app per volta, cancella il clone dopo ognuna, continua se una fallisce")
+    batch = commands.add_parser("lotto", help="genera le app (una per volta, o fino a --paralleli insieme), cancella il clone dopo ognuna, continua se una fallisce")
     batch.add_argument("--ids", help="id separati da virgola (altrimenti le prime --n di `scegli`)")
     batch.add_argument("--n", type=int, default=20)
     batch.add_argument("--modello", required=True)
@@ -1531,6 +1589,7 @@ def main(argv=None):
     batch.add_argument("--lavoro", default=str(LAVORO))
     batch.add_argument("--modo", choices=MODES, default="code", help="code: legge il codice (licenze permissive); docs: solo documentazione pubblica (GPL, LGPL, AGPL)")
     batch.add_argument("--ricomincia", action="store_true", help="rifà anche le app già spiegate alla release attuale")
+    batch.add_argument("--paralleli", type=int, default=1, help=f"quante app insieme (da 1 a {MAX_PARALLELI}, predefinito 1): ognuna ha la sua cartella e il suo file, l'edizione non si tocca")
     tell = commands.add_parser("rifare")
     tell.add_argument("--rete", action="store_true")
     build_cmd = commands.add_parser("build")
@@ -1570,8 +1629,8 @@ def main(argv=None):
             path = DATA_DIR / f"{check_id(args.id)}.json"
             entry = cr.read_json(path)
             entry.pop("checked", None)
+            seal(entry)  # recheck_entry pretende un sigillo coerente: il file si riscrive solo se ogni citazione passa
             recheck_entry(entry)
-            seal(entry)
             write_entry(entry)
             print("citazioni verificate a quel commit")
         elif args.command == "lotto":
@@ -1579,23 +1638,12 @@ def main(argv=None):
             cards = cr.read_json(CARDS)
             by_id = {card["id"]: card for card in cards}
             chosen = [find_card(i) for i in args.ids.split(",")] if args.ids else scegli(cards, args.n, github_size_kb, args.modo)
-            done = load_entries()
-            failed = 0
-            for card in chosen:
-                have = done.get(card["id"])
-                if have and have["release"] == card["release"]["version"] and not args.ricomincia:
-                    print(f"SALTATA {card['id']}: già spiegata alla {have['release']}", flush=True)
-                    continue
-                try:
-                    entry = genera(by_id[card["id"]], args.modello, args.comando, lavoro, env_extra=[n for n in args.env_modello.split(",") if n], modo=args.modo)
-                    print(f"OK {card['id']} {entry['release']} ({len(json.dumps(entry))} byte)", flush=True)
-                except Refused as why:
-                    failed += 1
-                    print(f"FALLITA {card['id']}: {str(why)[:400]}", flush=True)
-                finally:
-                    target = (lavoro / card["id"]).resolve()
-                    if target.parent == lavoro and target.exists() and "--tieni" not in sys.argv:
-                        shutil.rmtree(target, ignore_errors=True)
+            env_extra = [n for n in args.env_modello.split(",") if n]
+            failed = run_batch(
+                chosen, load_entries(), lavoro,
+                lambda card: genera(by_id[card["id"]], args.modello, args.comando, lavoro, env_extra=env_extra, modo=args.modo),
+                ricomincia=args.ricomincia, paralleli=args.paralleli, keep="--tieni" in sys.argv,
+            )
             return 1 if failed else 0
         elif args.command == "pulisci":
             lavoro = inside_root(args.lavoro)

@@ -1,0 +1,551 @@
+{
+ "checked": {
+  "commit": "05704cb7d2b19892ffcb9742b0ab3cc6116af165",
+  "content_sha256": "7461877546cba222347f4fd18b05435a9320579d1554a70f050cf7691dd0ff05"
+ },
+ "commit": "05704cb7d2b19892ffcb9742b0ab3cc6116af165",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for writing and editing code on a Mac, with syntax highlighting, a terminal and Git.",
+    "it": "Serve a scrivere e modificare codice su Mac, con evidenziazione della sintassi, terminale e Git."
+   },
+   "cites": [
+    {
+     "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "Features include syntax highlighting, code completion, project find and replace"
+    },
+    {
+     "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "snippets, terminal, task running, debugging, git integration"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Themes and settings are kept in an app folder inside your user profile on your Mac.",
+    "it": "Temi e impostazioni stanno in una cartella dell'app dentro il profilo del tuo utente, sul tuo Mac."
+   },
+   "cites": [
+    {
+     "blob": "fb755a9fea67603932d8117f1d2d1c78a45b14b6",
+     "lines": "27",
+     "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel.swift",
+     "quote": "/// The base folder url `~/Library/Application Support/CodeEdit/`"
+    },
+    {
+     "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+     "lines": "28",
+     "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+     "quote": "/// Loads all available themes from `~/Library/Application Support/CodeEdit/Themes/`"
+    },
+    {
+     "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+     "lines": "33",
+     "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+     "quote": "/// When overrides are found in `~/Library/Application Support/CodeEdit/settings.json`"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac, because the app is written for macOS. It is still in development, so it is better to try it without relying on it for important work.",
+    "it": "Serve un Mac, perché l'app è scritta per macOS. È ancora in sviluppo, quindi conviene provarla senza affidarle lavori importanti."
+   },
+   "cites": [
+    {
+     "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "written entirely and unapologetically for macOS"
+    },
+    {
+     "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+     "lines": "31",
+     "path": "README.md",
+     "quote": "CodeEdit is currently in development and not yet recommended for production use"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "codeedit",
+ "model": "claude-haiku-5-5",
+ "release": "v0.3.6",
+ "repo": "https://github.com/CodeEditApp/CodeEdit",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8222163ff12ffdc4fbd0fe45aa1935d1c661cb3a",
+       "lines": "13",
+       "path": "CodeEdit/CodeEditApp.swift",
+       "quote": "struct CodeEditApp: App {"
+      },
+      {
+       "blob": "8222163ff12ffdc4fbd0fe45aa1935d1c661cb3a",
+       "lines": "21",
+       "path": "CodeEdit/CodeEditApp.swift",
+       "quote": "ServiceContainer.register("
+      },
+      {
+       "blob": "8222163ff12ffdc4fbd0fe45aa1935d1c661cb3a",
+       "lines": "59",
+       "path": "CodeEdit/CodeEditApp.swift",
+       "quote": "SettingsWindow()"
+      }
+     ],
+     "text": {
+      "en": "`CodeEditApp` is the entry point: it registers LSPService with `ServiceContainer` and creates the welcome, settings and about windows.",
+      "it": "`CodeEditApp` è il punto di ingresso: registra LSPService con `ServiceContainer` e crea le finestre di benvenuto, impostazioni e info."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "30",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "@StateObject private var themeModel: ThemeModel = .shared"
+      },
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "77",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "themeModel.colorScheme = newValue"
+      }
+     ],
+     "text": {
+      "en": "`WorkspaceView` holds a `ThemeModel` as a StateObject and updates `colorScheme` when the Mac appearance changes.",
+      "it": "`WorkspaceView` tiene un `ThemeModel` come StateObject e ne aggiorna `colorScheme` quando cambia l'aspetto del Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "20",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "let theme = try JSONDecoder().decode(Theme.self, from: json)"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "258",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "let encoder = JSONEncoder()"
+      }
+     ],
+     "text": {
+      "en": "ThemeModel decodes each file with `JSONDecoder` into a `Theme`, and saves changes with `JSONEncoder`.",
+      "it": "ThemeModel legge ogni file con `JSONDecoder` nella struttura `Theme`, e salva le modifiche con `JSONEncoder`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a258d9dd6554ba5cf4fe0b2061415c20ce7e1ee",
+       "lines": "12",
+       "path": "CodeEdit/Utils/Extensions/Color/Color+HEX.swift",
+       "quote": "/// Initializes a `Color` from a HEX String"
+      },
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "114",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "var color: String"
+      }
+     ],
+     "text": {
+      "en": "`Color` is created from a hexadecimal string through the `Color+HEX` extension, so theme colors are stored as text, for example #1F1F24.",
+      "it": "`Color` si crea da un testo esadecimale con l'estensione `Color+HEX`, quindi i colori dei temi restano come testo, per esempio #1F1F24."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8222163ff12ffdc4fbd0fe45aa1935d1c661cb3a",
+       "lines": "8",
+       "path": "CodeEdit/CodeEditApp.swift",
+       "quote": "import SwiftUI"
+      },
+      {
+       "blob": "ab34f579bb02c737a003cbe1f6a49e8aa46002a3",
+       "lines": "10",
+       "path": "CodeEdit/Features/Settings/SettingsWindow.swift",
+       "quote": "struct SettingsWindow: Scene {"
+      }
+     ],
+     "text": {
+      "en": "The program is built with Apple's interface technology, and its code is split into folders by feature.",
+      "it": "Il programma è costruito con la tecnologia Apple per le interfacce, e il codice è diviso in cartelle per funzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "210",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "let file = CEWorkspaceFile(url: url)"
+      },
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "211",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "editorManager.activeEditor.openTab(file: file)"
+      }
+     ],
+     "text": {
+      "en": "When you drag a file into the window, the app opens it in an editor tab.",
+      "it": "Quando trascini un file nella finestra, l'app lo apre in una scheda dell'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8be58a3c58c6c7fb4ad18f2b07c50273cc499407",
+       "lines": "19",
+       "path": "CodeEdit/Features/LSP/Service/LSPService.swift",
+       "quote": "such as code completion, diagnostics, and more are available for various programming languages"
+      }
+     ],
+     "text": {
+      "en": "The program can start support services for programming languages, for example for code completion.",
+      "it": "Il programma può avviare servizi di supporto per i linguaggi di programmazione, per esempio per il completamento del codice."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "114",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "var color: String"
+      },
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "111",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "struct Attributes: Codable, Equatable, Hashable, Loopable {"
+      },
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "99",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "enum ThemeType: String, Codable, Hashable {"
+      }
+     ],
+     "text": {
+      "en": "`Theme` defines colors as `Attributes` with a `color` field in hexadecimal format, and `ThemeType` tells dark and light apart.",
+      "it": "`Theme` definisce i colori come `Attributes` con un campo `color` in formato esadecimale, e `ThemeType` distingue dark e light."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb755a9fea67603932d8117f1d2d1c78a45b14b6",
+       "lines": "25",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel.swift",
+       "quote": "let filemanager = FileManager.default"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "259",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "encoder.outputFormatting = [.sortedKeys]"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "255",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "func save(_ theme: Theme) {"
+      }
+     ],
+     "text": {
+      "en": "`ThemeModel` uses `FileManager` for files, and `save` rewrites the file with its keys in alphabetical order.",
+      "it": "`ThemeModel` usa `FileManager` per i file e `save` riscrive il file con le chiavi in ordine alfabetico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "120",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "background(EffectView(.contentBackground))"
+      },
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "11",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "struct WorkspaceView: View {"
+      }
+     ],
+     "text": {
+      "en": "`EffectView` with the `contentBackground` value provides the background of the workspace window area.",
+      "it": "`EffectView` con il valore `contentBackground` fa da sfondo all'area di lavoro della finestra."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "db17ef87584255ef4ccae6da4af21a6b4b8396f3",
+       "lines": "18",
+       "path": "CodeEdit/Assets.xcassets/Custom Colors/Amber.colorset/Contents.json",
+       "quote": "\"appearance\" : \"luminosity\","
+      }
+     ],
+     "text": {
+      "en": "The app has its own colors, stored among the project resources: for example, Amber has one version for light mode and one for dark mode.",
+      "it": "L'app ha colori propri, salvati tra le risorse del progetto: per esempio Amber ha una versione per il tema chiaro e una per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb755a9fea67603932d8117f1d2d1c78a45b14b6",
+       "lines": "32",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel.swift",
+       "quote": "var bundledThemesURL: URL? {"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "56",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "// get all bundled theme URLs"
+      }
+     ],
+     "text": {
+      "en": "Visual themes are files with editor and terminal colors, and the program ships with a folder of ready-made themes.",
+      "it": "I temi grafici sono file con i colori di editor e terminale, e il programma porta con sé una cartella di temi pronti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "134",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "func importTheme() {"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "223",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "func rename(to newName: String, theme: Theme) {"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "255",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "func save(_ theme: Theme) {"
+      }
+     ],
+     "text": {
+      "en": "You can import a theme, duplicate it or rename it, and the changes end up in the theme file.",
+      "it": "Puoi importare un tema, duplicarlo o cambiarne il nome, e le modifiche finiscono nel file del tema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "11",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "struct WorkspaceView: View {"
+      },
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "46",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "SplitView(axis: .vertical) {"
+      }
+     ],
+     "text": {
+      "en": "`WorkspaceView` is the main view of the project window: it draws the editor area and the lower panel inside a vertical `SplitView`.",
+      "it": "`WorkspaceView` è la vista principale della finestra di progetto: disegna l'area editor e il pannello inferiore dentro un `SplitView` verticale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb755a9fea67603932d8117f1d2d1c78a45b14b6",
+       "lines": "19",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel.swift",
+       "quote": "static let shared: ThemeModel = .init()"
+      },
+      {
+       "blob": "fb755a9fea67603932d8117f1d2d1c78a45b14b6",
+       "lines": "54",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel.swift",
+       "quote": "/// Selected 'light' theme"
+      }
+     ],
+     "text": {
+      "en": "`ThemeModel` is a singleton that loads theme files and keeps the selected theme for light and for dark mode.",
+      "it": "`ThemeModel` è un singleton che carica i file dei temi e tiene il tema scelto per il modo chiaro e per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "36",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "func loadThemes() throws {"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "33",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "/// When overrides are found in `~/Library/Application Support/CodeEdit/settings.json`"
+      }
+     ],
+     "text": {
+      "en": "`loadThemes` reads themes from the user folder and from the folder bundled in the app, then applies changes saved in `settings.json`.",
+      "it": "`loadThemes` legge i temi dalla cartella dell'utente e da quella inclusa nell'app, poi applica le modifiche salvate in `settings.json`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "16",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "struct Theme: Identifiable, Codable, Equatable, Hashable, Loopable {"
+      },
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "174",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "struct EditorColors: Codable, Hashable, Loopable {"
+      },
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "327",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "struct TerminalColors: Codable, Hashable, Loopable {"
+      },
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "111",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "struct Attributes: Codable, Equatable, Hashable, Loopable {"
+      }
+     ],
+     "text": {
+      "en": "`Theme` groups the editor and terminal colors into `EditorColors` and `TerminalColors`, which both use `Attributes`.",
+      "it": "`Theme` raggruppa i colori dell'editor e del terminale in `EditorColors` e `TerminalColors`, che a loro volta usano `Attributes`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+       "lines": "19",
+       "path": "README.md",
+       "quote": "written entirely and unapologetically for macOS"
+      },
+      {
+       "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+       "lines": "55",
+       "path": "README.md",
+       "quote": "It is our commitment to keep CodeEdit open source and free forever"
+      }
+     ],
+     "text": {
+      "en": "CodeEdit is a code editor made for macOS, built by the community and free forever.",
+      "it": "CodeEdit è un editor di codice pensato per macOS, sviluppato dalla comunità e gratuito per sempre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8553cd7f33e5f42d2200ce8a09f7f6e3f499b01b",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "CodeEdit is currently in development and not yet recommended for production use"
+      }
+     ],
+     "text": {
+      "en": "The app is still in development: you can try it and report problems, but it is not recommended for important work.",
+      "it": "L'app è ancora in sviluppo: puoi provarla e segnalare problemi, ma non è consigliata per lavori importanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "749d1c1afdcf629f46e2c3dda99ae9149c5a28c6",
+       "lines": "15",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/Theme.swift",
+       "quote": "/// The model structure of themes for the editor & terminal emulator"
+      },
+      {
+       "blob": "3c9e5e09361e8f2ea15b2403772e83e299c04c53",
+       "lines": "28",
+       "path": "CodeEdit/Features/Settings/Pages/ThemeSettings/Models/ThemeModel+CRUD.swift",
+       "quote": "/// Loads all available themes from `~/Library/Application Support/CodeEdit/Themes/`"
+      }
+     ],
+     "text": {
+      "en": "A theme is a file that tells the app which colors to use for text, background and terminal.",
+      "it": "Un tema è un file che dice all'app quali colori usare per il testo, lo sfondo e il terminale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "78",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "if matchAppearance {"
+      },
+      {
+       "blob": "b52159d1eddd824a0098196744e725d102df4075",
+       "lines": "77",
+       "path": "CodeEdit/WorkspaceView.swift",
+       "quote": "themeModel.colorScheme = newValue"
+      }
+     ],
+     "text": {
+      "en": "If automatic matching is on, the app switches theme by itself when the Mac changes between light and dark mode.",
+      "it": "Se attivi l'abbinamento automatico, l'app cambia tema da sola quando passi dal modo chiaro a quello scuro del Mac."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.3.6"
+}

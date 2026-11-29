@@ -1,0 +1,647 @@
+{
+ "checked": {
+  "commit": "c97759f0ca4badc824ab0ff43f1571cc3c8f3a72",
+  "content_sha256": "dfa115023869183765c7d803c29998cb13c522916057192cc7cd786094d96934"
+ },
+ "commit": "c97759f0ca4badc824ab0ff43f1571cc3c8f3a72",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you watch the state of several computers or servers from a single web page: how loaded the processor, memory, disks, and network are, including running Docker programs, and it warns you when something crosses the limits you set.",
+    "it": "Serve a controllare da una sola pagina web lo stato di più computer o server: quanto sono carichi processore, memoria, dischi e rete, anche dei programmi Docker in esecuzione, e ad avvisarti quando qualcosa supera i limiti che hai impostato."
+   },
+   "cites": [
+    {
+     "blob": "7c0104d2ac8aa514e417a6a7cb9788d94defb87b",
+     "lines": "1",
+     "path": "agent/agent.go",
+     "quote": "// Package agent implements the Beszel monitoring agent that collects and serves system metrics."
+    },
+    {
+     "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+     "lines": "1",
+     "path": "internal/hub/hub.go",
+     "quote": "// Package hub handles updating systems and serving the web UI."
+    }
+   ],
+   "question": {
+    "en": "What is Beszel for?",
+    "it": "A cosa serve Beszel?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The measurements stay on the machine running the hub, in its data folder (beszel_data if you use Docker); the agent installed on the monitored machines keeps only a small folder of its own.",
+    "it": "Le misurazioni restano sul computer dove gira l'hub, nella sua cartella dei dati (beszel_data se usi Docker); l'agente installato sulle macchine controllate tiene per sé solo una piccola cartella."
+   },
+   "cites": [
+    {
+     "blob": "a29cbdf2e87bd344e208a2246439fc57e63a85e9",
+     "lines": "12",
+     "path": "supplemental/docker/hub/docker-compose.yml",
+     "quote": "- ./beszel_data:/beszel_data"
+    },
+    {
+     "blob": "f7cc534fc6e12c83b9b5bf3786b094603d7fccca",
+     "lines": "13",
+     "path": "supplemental/docker/agent/docker-compose.yml",
+     "quote": "- ./beszel_agent_data:/var/lib/beszel-agent"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove vengono salvati i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Two pieces: the hub, available as a Docker image and reachable on port 8090, and on each computer you want to watch the agent, which is started by giving it the hub's address and public key.",
+    "it": "Due pezzi: l'hub, disponibile come immagine Docker e raggiungibile sulla porta 8090, e su ogni computer da controllare l'agente, che si avvia indicando l'indirizzo dell'hub e la sua chiave pubblica."
+   },
+   "cites": [
+    {
+     "blob": "a29cbdf2e87bd344e208a2246439fc57e63a85e9",
+     "lines": "6",
+     "path": "supplemental/docker/hub/docker-compose.yml",
+     "quote": "image: \"henrygd/beszel\""
+    },
+    {
+     "blob": "a29cbdf2e87bd344e208a2246439fc57e63a85e9",
+     "lines": "10",
+     "path": "supplemental/docker/hub/docker-compose.yml",
+     "quote": "- \"8090:8090\""
+    },
+    {
+     "blob": "f7cc534fc6e12c83b9b5bf3786b094603d7fccca",
+     "lines": "20",
+     "path": "supplemental/docker/agent/docker-compose.yml",
+     "quote": "HUB_URL: \"<hub url>\""
+    },
+    {
+     "blob": "f7cc534fc6e12c83b9b5bf3786b094603d7fccca",
+     "lines": "19",
+     "path": "supplemental/docker/agent/docker-compose.yml",
+     "quote": "KEY: \"<public key>\""
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "beszel",
+ "model": "glm-5.3",
+ "release": "v0.21.2",
+ "repo": "https://github.com/henrygd/beszel",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7c0104d2ac8aa514e417a6a7cb9788d94defb87b",
+       "lines": "207",
+       "path": "agent/agent.go",
+       "quote": "func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedData {"
+      },
+      {
+       "blob": "7c0104d2ac8aa514e417a6a7cb9788d94defb87b",
+       "lines": "211",
+       "path": "agent/agent.go",
+       "quote": "cacheTimeMs := options.CacheTimeMs"
+      }
+     ],
+     "text": {
+      "en": "In the agent, `gatherStats` builds a `system.CombinedData` combining system stats, containers, and network monitors, reusing the cache when the `cacheTimeMs` matches.",
+      "it": "Nell'agente, `gatherStats` costruisce un `system.CombinedData` che unisce statistiche di sistema, container e monitor di rete, riusando la cache quando il `cacheTimeMs` coincide."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+       "lines": "144",
+       "path": "internal/hub/hub.go",
+       "quote": "// registerCronJobs sets up scheduled tasks"
+      },
+      {
+       "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+       "lines": "147",
+       "path": "internal/hub/hub.go",
+       "quote": "h.Cron().MustAdd(\"delete old records\", \"8 * * * *\", h.rm.DeleteOldRecords)"
+      },
+      {
+       "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+       "lines": "149",
+       "path": "internal/hub/hub.go",
+       "quote": "h.Cron().MustAdd(\"create longer records\", \"*/10 * * * *\", h.rm.CreateLongerRecords)"
+      }
+     ],
+     "text": {
+      "en": "`registerCronJobs` registers two recurring jobs on the hub: every hour `DeleteOldRecords` cleans up old data, and every ten minutes `CreateLongerRecords` builds the longer averages.",
+      "it": "`registerCronJobs` registra due lavori periodici sull'hub: ogni ora `DeleteOldRecords` ripulisce i dati vecchi, ogni dieci minuti `CreateLongerRecords` crea le medie più lunghe."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2b36fb63ec54904b8cfdf5fcad760a41a87f4b6",
+       "lines": "57",
+       "path": "internal/records/records.go",
+       "quote": "func (rm *RecordManager) CreateLongerRecords() {"
+      },
+      {
+       "blob": "f2b36fb63ec54904b8cfdf5fcad760a41a87f4b6",
+       "lines": "92",
+       "path": "internal/records/records.go",
+       "quote": "collections[0], err = txApp.FindCachedCollectionByNameOrId(\"system_stats\")"
+      },
+      {
+       "blob": "f2b36fb63ec54904b8cfdf5fcad760a41a87f4b6",
+       "lines": "96",
+       "path": "internal/records/records.go",
+       "quote": "collections[1], err = txApp.FindCachedCollectionByNameOrId(\"container_stats\")"
+      },
+      {
+       "blob": "f2b36fb63ec54904b8cfdf5fcad760a41a87f4b6",
+       "lines": "258",
+       "path": "internal/records/records.go",
+       "quote": "func (rm *RecordManager) AverageSystemStats(db dbx.Builder, records RecordIds) *system.Stats {"
+      }
+     ],
+     "text": {
+      "en": "`CreateLongerRecords` averages the short records of the `system_stats` and `container_stats` collections into longer tiers, computing the averages with `AverageSystemStats`.",
+      "it": "`CreateLongerRecords` media i record brevi delle collezioni `system_stats` e `container_stats` in livelli più lunghi, calcolando le medie con `AverageSystemStats`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2f00f60a27d6a413eeb3e4b522601cc9102053b",
+       "lines": "45",
+       "path": "internal/site/package.json",
+       "quote": "\"react\": \"^19.1.2\","
+      },
+      {
+       "blob": "a2f00f60a27d6a413eeb3e4b522601cc9102053b",
+       "lines": "47",
+       "path": "internal/site/package.json",
+       "quote": "\"recharts\": \"^2.15.4\","
+      },
+      {
+       "blob": "a2f00f60a27d6a413eeb3e4b522601cc9102053b",
+       "lines": "8",
+       "path": "internal/site/package.json",
+       "quote": "\"build\": \"lingui extract --overwrite && lingui compile && tsc -b && vite build\","
+      },
+      {
+       "blob": "95b4f646c0e755640644fb9b80e3bfbfd77bed49",
+       "lines": "9",
+       "path": "internal/site/embed.go",
+       "quote": "//go:embed all:dist"
+      }
+     ],
+     "text": {
+      "en": "The interface is a single-page application built on `react` and `recharts`, compiled by `vite` and embedded into the hub's Go program with `go:embed`.",
+      "it": "L'interfaccia è un'applicazione a pagina unica costruita su `react` e `recharts`, compilata da `vite` e incorporata nel programma Go dell'hub con `go:embed`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8fb547f99e6f56d6a866488b2d157ed95a4b0e2f",
+       "lines": "1",
+       "path": "go.mod",
+       "quote": "module github.com/henrygd/beszel"
+      },
+      {
+       "blob": "8fb547f99e6f56d6a866488b2d157ed95a4b0e2f",
+       "lines": "7",
+       "path": "go.mod",
+       "quote": "ganigeorgiev.com/pocketbase/pocketbase v0.42.2"
+      }
+     ],
+     "text": {
+      "en": "All the code lives in a single Go project; among the external foundations it uses is PocketBase, which the hub depends on.",
+      "it": "Tutto il codice sta in un unico progetto Go; tra le basi esterne usate c'è PocketBase, da cui dipende l'hub."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2b36fb63ec54904b8cfdf5fcad760a41a87f4b6",
+       "lines": "56",
+       "path": "internal/records/records.go",
+       "quote": "// Create longer records by averaging shorter records"
+      },
+      {
+       "blob": "4ef0f98b05fa2c7cfa7c6a691ddee1025bc11ad7",
+       "lines": "59",
+       "path": "internal/records/records_deletion.go",
+       "quote": "// Deletes system_stats records older than what is displayed in the UI"
+      }
+     ],
+     "text": {
+      "en": "The measurement history does not stay at the same detail forever: the program builds longer averages from shorter ones and automatically deletes data that is too old.",
+      "it": "Lo storico delle misurazioni non resta per sempre allo stesso dettaglio: il programma crea medie più lunghe partendo da quelle corte e cancella in automatico i dati troppo vecchi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2f00f60a27d6a413eeb3e4b522601cc9102053b",
+       "lines": "45",
+       "path": "internal/site/package.json",
+       "quote": "\"react\": \"^19.1.2\","
+      },
+      {
+       "blob": "95b4f646c0e755640644fb9b80e3bfbfd77bed49",
+       "lines": "9",
+       "path": "internal/site/embed.go",
+       "quote": "//go:embed all:dist"
+      }
+     ],
+     "text": {
+      "en": "The web page is a separate application, written with React, that is compiled and then embedded inside the hub program: whoever installs Beszel ends up with a single piece to run.",
+      "it": "La pagina web è un'applicazione a parte, scritta con React, che viene compilata e poi infilata dentro il programma dell'hub: chi installa Beszel ha alla fine un solo pezzo da avviare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "344063cf2318ca9a529c1a89e69c05c5ed03ac81",
+       "lines": "77",
+       "path": "agent/server.go",
+       "quote": "// check public key(s)"
+      },
+      {
+       "blob": "344063cf2318ca9a529c1a89e69c05c5ed03ac81",
+       "lines": "89",
+       "path": "agent/server.go",
+       "quote": "// disable pty"
+      },
+      {
+       "blob": "344063cf2318ca9a529c1a89e69c05c5ed03ac81",
+       "lines": "93",
+       "path": "agent/server.go",
+       "quote": "// close idle connections after 70 seconds"
+      }
+     ],
+     "text": {
+      "en": "The agent opens a small, protected communication gate reserved for the hub: it only lets in whoever presents the right key, does not allow using it as a terminal, and closes connections left idle.",
+      "it": "L'agente apre una piccola porta di comunicazione protetta e riservata all'hub: fa entrare solo chi presenta la chiave giusta, non permette di usarla come terminale e chiude le connessioni rimaste ferme."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "9",
+       "path": "internal/site/src/index.css",
+       "quote": "--background: hsl(30 8% 98%);"
+      },
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "15",
+       "path": "internal/site/src/index.css",
+       "quote": "--primary: hsl(240 5.88% 10%);"
+      },
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "66",
+       "path": "internal/site/src/index.css",
+       "quote": "@theme inline {"
+      },
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "5",
+       "path": "internal/site/src/index.css",
+       "quote": "@custom-variant dark (&:is(.dark *));"
+      }
+     ],
+     "text": {
+      "en": "Colors are CSS variables (`--background`, `--primary`) republished as Tailwind 4 utilities through `@theme inline`, with the dark variant bound to the `.dark` class.",
+      "it": "I colori sono variabili CSS (`--background`, `--primary`) ripubblicate come utility Tailwind 4 tramite `@theme inline`, con la variante scura agganciata alla classe `.dark`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d7710ad3140fbce4ac1eaaf32fc8cc31c9f0ad8",
+       "lines": "7",
+       "path": "internal/site/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "4d7710ad3140fbce4ac1eaaf32fc8cc31c9f0ad8",
+       "lines": "39",
+       "path": "internal/site/src/components/ui/button.tsx",
+       "quote": "const Button = React.forwardRef<HTMLButtonElement, ButtonProps>("
+      },
+      {
+       "blob": "4d7710ad3140fbce4ac1eaaf32fc8cc31c9f0ad8",
+       "lines": "13",
+       "path": "internal/site/src/components/ui/button.tsx",
+       "quote": "destructive: \"bg-destructive text-destructive-foreground hover:bg-destructive/90\","
+      }
+     ],
+     "text": {
+      "en": "The `Button` component defines its variants with `buttonVariants`, generated by `cva`; each variant, such as the destructive one, is a combination of classes tied to the color tokens.",
+      "it": "Il pulsante `Button` definisce le sue varianti con `buttonVariants`, generato da `cva`; ogni variante, come quella distruttiva, è una combinazione di classi legate ai token di colore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2813503bdcaa83a88414c5764ad5933468d44dfb",
+       "lines": "26",
+       "path": "internal/site/src/components/theme-provider.tsx",
+       "quote": "export function ThemeProvider({"
+      },
+      {
+       "blob": "2813503bdcaa83a88414c5764ad5933468d44dfb",
+       "lines": "29",
+       "path": "internal/site/src/components/theme-provider.tsx",
+       "quote": "storageKey = \"ui-theme\","
+      },
+      {
+       "blob": "2813503bdcaa83a88414c5764ad5933468d44dfb",
+       "lines": "68",
+       "path": "internal/site/src/components/theme-provider.tsx",
+       "quote": "export const useTheme = () => useContext(ThemeProviderContext)"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` manages the theme, saves it in the browser under the `ui-theme` key, and exposes it to components through the `useTheme` hook.",
+      "it": "`ThemeProvider` gestisce il tema, lo salva nel browser sotto la chiave `ui-theme` e lo espone ai componenti con l'hook `useTheme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8e980372b7a0878076fa79b4092bffd776be4d9",
+       "lines": "7",
+       "path": "internal/site/src/components/token-value.tsx",
+       "quote": "/** Reduce accidental disclosure during screen sharing; this is not an access control. */"
+      },
+      {
+       "blob": "f8e980372b7a0878076fa79b4092bffd776be4d9",
+       "lines": "8",
+       "path": "internal/site/src/components/token-value.tsx",
+       "quote": "export function TokenValue({ token, label, disabled = false }: { token: string; label: string; disabled?: boolean }) {"
+      }
+     ],
+     "text": {
+      "en": "The `TokenValue` component displays secret tokens as dots, with buttons to reveal or copy them, to reduce accidental exposure during screen sharing.",
+      "it": "Il componente `TokenValue` mostra i codici segreti come puntini, con pulsanti per rivelarli o copiarli, per ridurre le esposizioni accidentali durante la condivisione dello schermo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "9",
+       "path": "internal/site/src/index.css",
+       "quote": "--background: hsl(30 8% 98%);"
+      },
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "42",
+       "path": "internal/site/src/index.css",
+       "quote": "--background: hsl(220 5.5% 9%);"
+      }
+     ],
+     "text": {
+      "en": "Every color in the interface comes in two versions, one for the light look and one for the dark: the background, for example, is nearly white in the first and nearly black in the second.",
+      "it": "Ogni colore dell'interfaccia esiste in due versioni, una per l'aspetto chiaro e una per lo scuro: lo sfondo, per esempio, è quasi bianco nel primo e quasi nero nel secondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "76",
+       "path": "internal/site/src/index.css",
+       "quote": "--radius-lg: var(--radius);"
+      }
+     ],
+     "text": {
+      "en": "The roundness of corners on buttons and cards is decided once, and the other sizes, smaller and larger, are derived from it.",
+      "it": "La curvatura degli angoli di pulsanti e schede è decisa una volta sola, e le altre misure, più piccole e più grandi, derivano da quella."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "29",
+       "path": "internal/site/src/index.css",
+       "quote": "--chart-1: hsl(220 70% 50%);"
+      },
+      {
+       "blob": "403a2f1a089c000b8acbae8bf532eaf1de99f0e3",
+       "lines": "33",
+       "path": "internal/site/src/index.css",
+       "quote": "--chart-5: hsl(340 75% 55%);"
+      }
+     ],
+     "text": {
+      "en": "The charts use a small fixed set of clearly distinct colors, the same across all pages.",
+      "it": "I grafici usano una piccola serie fissa di colori ben distinti tra loro, uguale per tutte le pagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2813503bdcaa83a88414c5764ad5933468d44dfb",
+       "lines": "32",
+       "path": "internal/site/src/components/theme-provider.tsx",
+       "quote": "const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(storageKey) as Theme) || defaultTheme)"
+      },
+      {
+       "blob": "2813503bdcaa83a88414c5764ad5933468d44dfb",
+       "lines": "33",
+       "path": "internal/site/src/components/theme-provider.tsx",
+       "quote": "const [systemDark, setSystemDark] = useState(() => window.matchMedia(\"(prefers-color-scheme: dark)\").matches)"
+      }
+     ],
+     "text": {
+      "en": "The light or dark preference is saved in the browser and, when left on automatic, follows the setting chosen in the operating system.",
+      "it": "La preferenza tra chiaro e scuro resta salvata nel browser e, se lasciata su automatica, segue il gusto impostato nel sistema operativo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+       "lines": "43",
+       "path": "internal/hub/hub.go",
+       "quote": "func NewHub(app core.App) *Hub {"
+      },
+      {
+       "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+       "lines": "45",
+       "path": "internal/hub/hub.go",
+       "quote": "hub.AlertManager = alerts.NewAlertManager(hub)"
+      }
+     ],
+     "text": {
+      "en": "The application's core is created by `NewHub`, which receives the PocketBase app as `core.App` and attaches the internal managers to it, starting with the `AlertManager`.",
+      "it": "Il cuore dell'applicazione è creato da `NewHub`, che riceve l'app PocketBase come `core.App` e vi aggancia i gestori interni, a partire dall'`AlertManager`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f78981beb12da62e1c56d91904b1354381e7ba3b",
+       "lines": "141",
+       "path": "internal/hub/agent_connect.go",
+       "quote": "token := headers.Get(\"X-Token\")"
+      },
+      {
+       "blob": "f78981beb12da62e1c56d91904b1354381e7ba3b",
+       "lines": "142",
+       "path": "internal/hub/agent_connect.go",
+       "quote": "agentVersion := headers.Get(\"X-Beszel\")"
+      },
+      {
+       "blob": "f78981beb12da62e1c56d91904b1354381e7ba3b",
+       "lines": "103",
+       "path": "internal/hub/agent_connect.go",
+       "quote": "// verifyWsConn verifies the WebSocket connection using the agent's fingerprint and"
+      }
+     ],
+     "text": {
+      "en": "Each agent identifies itself to the hub with a token in the `X-Token` header and its version in `X-Beszel`; the connection is upgraded to WebSocket and verified by `verifyWsConn` using the SSH key fingerprint and signature.",
+      "it": "Ogni agente si presenta all'hub con un codice nell'intestazione `X-Token` e la propria versione in `X-Beszel`; la connessione viene promossa a WebSocket e verificata da `verifyWsConn` tramite l'impronta e la firma della chiave SSH."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9895853e5daf50c9ade6d8bd245b00dd745ef5ba",
+       "lines": "14",
+       "path": "beszel.go",
+       "quote": "// MinVersionCbor is the minimum supported version for CBOR compatibility."
+      },
+      {
+       "blob": "9895853e5daf50c9ade6d8bd245b00dd745ef5ba",
+       "lines": "17",
+       "path": "beszel.go",
+       "quote": "// MinVersionAgentResponse is the minimum supported version for AgentResponse compatibility."
+      }
+     ],
+     "text": {
+      "en": "Compatibility between agent versions is declared by constants like `MinVersionCbor` and `MinVersionAgentResponse`, which set the minimum version required for various features.",
+      "it": "La compatibilità tra versioni dell'agente è dichiarata da costanti come `MinVersionCbor` e `MinVersionAgentResponse`, che fissano la versione minima richiesta per le varie funzionalità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be60d865ccf3a2af922276f8e43d58716596129a",
+       "lines": "15",
+       "path": "internal/alerts/alerts.go",
+       "quote": "\"github.com/nicholas-fedor/shoutrrr\""
+      },
+      {
+       "blob": "e69ef152ec48e1ad030b26b95a565674c7d5b40a",
+       "lines": "55",
+       "path": "internal/alerts/notification_client.go",
+       "quote": "func sendPublicNotification(rawURL, message string) error {"
+      },
+      {
+       "blob": "e69ef152ec48e1ad030b26b95a565674c7d5b40a",
+       "lines": "49",
+       "path": "internal/alerts/notification_client.go",
+       "quote": "if !ip.IsGlobalUnicast() || isInternalIP(ip) {"
+      }
+     ],
+     "text": {
+      "en": "Notification delivery goes through the `shoutrrr` library; `sendPublicNotification` routes the send, and before connecting the code checks with `isInternalIP` that the destination is not an internal address.",
+      "it": "La consegna delle notifiche passa per la libreria `shoutrrr`; `sendPublicNotification` instrada l'invio e, prima di connettersi, il codice verifica con `isInternalIP` che la destinazione non sia un indirizzo interno."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7c0104d2ac8aa514e417a6a7cb9788d94defb87b",
+       "lines": "1",
+       "path": "agent/agent.go",
+       "quote": "// Package agent implements the Beszel monitoring agent that collects and serves system metrics."
+      }
+     ],
+     "text": {
+      "en": "Beszel is a program that keeps an eye on the health of computers and servers: it continuously reads how busy the processor, memory, disks, and network are, and shows everything on a web page.",
+      "it": "Beszel è un programma che controlla lo stato di salute di computer e server: legge continuamente quanto sono impegnati processore, memoria, dischi e rete, e mostra tutto in una pagina web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c0104d2ac8aa514e417a6a7cb9788d94defb87b",
+       "lines": "3",
+       "path": "agent/agent.go",
+       "quote": "// The agent runs on monitored systems and communicates collected data"
+      },
+      {
+       "blob": "132ae53fc6254629efb3f94c7a07cf886e89147d",
+       "lines": "1",
+       "path": "internal/hub/hub.go",
+       "quote": "// Package hub handles updating systems and serving the web UI."
+      }
+     ],
+     "text": {
+      "en": "It works with two cooperating pieces: a small program (the agent) installed on each monitored machine collects the data and sends it to the app's heart (the hub), which gathers it and shows the dashboard.",
+      "it": "Funziona con due pezzi che collaborano: un piccolo programma (l'agente) installato su ogni macchina controllata raccoglie i dati e li invia al cuore dell'app (l'hub), che li raccoglie e mostra la pagina di controllo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c0104d2ac8aa514e417a6a7cb9788d94defb87b",
+       "lines": "226",
+       "path": "agent/agent.go",
+       "quote": "if containerStats, err := a.dockerManager.getDockerStats(cacheTimeMs); err == nil {"
+      }
+     ],
+     "text": {
+      "en": "Besides the computer as a whole, the agent also watches the individual Docker programs that are running, to see for example how much processor or memory each one uses.",
+      "it": "Oltre al computer nel suo insieme, l'agente controlla anche i singoli programmi Docker in funzione, per vedere per esempio quanto processore o memoria consuma ciascuno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be60d865ccf3a2af922276f8e43d58716596129a",
+       "lines": "91",
+       "path": "internal/alerts/alerts.go",
+       "quote": "// notification services that support title param"
+      }
+     ],
+     "text": {
+      "en": "When a value crosses the limits you set, the hub can warn you through external notification services, so you find out right away, for example, that a disk is filling up.",
+      "it": "Quando un valore supera i limiti che hai scelto, l'hub può avvisarti attraverso servizi di notifica esterni, così scopri subito, per esempio, che un disco si sta riempiendo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.21.2"
+}

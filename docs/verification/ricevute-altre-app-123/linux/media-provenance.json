@@ -1,0 +1,270 @@
+{
+ "catture": [
+  {
+   "file": "anicraft/open-new.png",
+   "sha256": "adb4b71104a4650ee1e246f4dc90d345c5fc507f8f87d5ebc2884caf1d6128ae",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "anicraft/open-old.png",
+   "sha256": "dff9c2adcc12f6d62fef68ff2d0913871a671569fcba442f582545cc8334f91f",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "cadcraft/open-new.png",
+   "sha256": "f5857b4e6a10c5c80cc9d68a04d8f73cba0b7e09181c105a85e589ee4624c467",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "cadcraft/open-old.png",
+   "sha256": "ef859c79306c2028c4a1d646a3fdf96ad0685e85632b08e58ff1dbcbd985e830",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "craft-anything/open-new.png",
+   "sha256": "a49f7b1ec8948f73ca663921ffd63822cad8013254086b68729ded0adb68d792",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "craft-anything/open-old.png",
+   "sha256": "8eace61b52f9de6c65b2f815fe33ee8797131a81d822a0443729e3ff2311ef9c",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "deckcraft/open-new.png",
+   "sha256": "c5ab54bd689a140182769c91b48210ae2722207409b37ab8bcf515928ff4da4e",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "deckcraft/open-old.png",
+   "sha256": "3435528c7b57e20c2da8586621aa71dad8fa2c7b4af1554c9ed2917a912578f8",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "designcraft/open-new.png",
+   "sha256": "573509e272eacad70e93e488e4cae331d3a281c13387e5124fe7242bc7e8bce2",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "designcraft/open-old.png",
+   "sha256": "4f92df64781718beb8294ccd2b0802ba3920cc29c5be2fbb672116c8e149dac2",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "effectcraft/open-new.png",
+   "sha256": "9e470a0e8390b3ebf0e15627068d6025758cebdbacca90dfa122fc8ccc1891df",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "effectcraft/open-old.png",
+   "sha256": "8984b5417b20c7722ad09882ba24db81ff087d438f859d6972340c751fa9f1ad",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "figcraft/open-new.png",
+   "sha256": "d64815a0be842ed501a16a710fbd96caef6e043ef03f16c99e8600280445bd32",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "figcraft/open-old.png",
+   "sha256": "d64815a0be842ed501a16a710fbd96caef6e043ef03f16c99e8600280445bd32",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "filmcraft/open-new.png",
+   "sha256": "b63aa4a62762b379f89c9b1b452a2ede9cadc6c0162e3105d5d8e728227b4d94",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "filmcraft/open-old.png",
+   "sha256": "daa3f9256159b2e4287689a954b89592c071e5839c95413dbfcbc4c883669c95",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "gridcraft/open-new.png",
+   "sha256": "20702156054948f534561e1ca865ef9a8363daf4df47e16f1f6648566c2426d7",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "gridcraft/open-old.png",
+   "sha256": "fc86e55e2c5840e03a6cc7e3d7a472f64d42ae8bb2649ec19d6e940300793ff1",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "lightcraft/open-new.png",
+   "sha256": "1bab16fe975b3a9af1aec927e5f61cb066db40d71153c3784d91a79f35f42bd7",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "lightcraft/open-old.png",
+   "sha256": "c02a1a3ff708fab3008c222edb45906cc77a910a60f9d7055e1b18f32ad60eff",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "mailcraft/open-new.png",
+   "sha256": "3645b4fbef4411fb38b85e1556094448dd9dc46a898c62827c7511c74522cd18",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "mailcraft/open-old.png",
+   "sha256": "3645b4fbef4411fb38b85e1556094448dd9dc46a898c62827c7511c74522cd18",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "materialcraft/open-new.png",
+   "sha256": "1a0b949f3ebac63f13686f0bdd3167fde65ade7ec1814508524c80ce83f7ee76",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "materialcraft/open-old.png",
+   "sha256": "c7bb296345291e5800902684a378e08abb72244bce9b15cd59f6908cbf710045",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "pdfcraft/open-new.png",
+   "sha256": "a9e86b4ea22ee15ea4369a6915acdcd9a6886b33bad63d6f03ac28692281935c",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "pdfcraft/open-old.png",
+   "sha256": "70454c57983d483fe557623f93a5d4396d3be9c01206d2edaa10ec2d7ce35a59",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "photocraft/open-new.png",
+   "sha256": "3a8201af707569aaeeb0822f2677327409a19ea9729228f642278fb638185e42",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "photocraft/open-old.png",
+   "sha256": "e3e076037f657f6f12f6b688d651c149dcc94165f3153aca8d6ef232e7930cec",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "solidcraft/open-new.png",
+   "sha256": "4100a93059a0df3e55effcaf3927dd90fa9247bb75eab16bcf76c1d7fc85656d",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "solidcraft/open-old.png",
+   "sha256": "c32a126f0a4554875e643f69176d8cc930c1da7e0d4c99bf386eadfa03ab0a2a",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "soundcraft/open-new.png",
+   "sha256": "8011d71796576a24d4af017c1e05a8756281d666463f8b43c311a019d458fc26",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "soundcraft/open-old.png",
+   "sha256": "21e53bf051badbd51f3599859d18fa9474c9a6c254a0aae4c688e0ad27614de5",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "texturecraft/open-new.png",
+   "sha256": "e4a140eb4fd14c9fbbe5a13e4364c75e0053b75317eb2c48cf560db8db56ef3e",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "texturecraft/open-old.png",
+   "sha256": "87b861f33e189f45fff15d0d8a3b540a016d5508ee47ff0c73f527687f87efd3",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "vectorcraft/open-new.png",
+   "sha256": "0f8f7f8cc2be1b896712c659c4ed29654285c8e819fb05e30a0080ff86495dfe",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "vectorcraft/open-old.png",
+   "sha256": "251d9517e7f3dfb9d7261939da8cb4239b90ded66172ddc9c8fab8ae9e3edd43",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "wordcraft/open-new.png",
+   "sha256": "1565b40ab19a228937bb0c23c7e61edd1988e16d4228477766c1a778fa6b9b4d",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  },
+  {
+   "file": "wordcraft/open-old.png",
+   "sha256": "22b5dbe7c7d5cb894d8d433a834d8eb87797861038b3d291a79e4002c2351a7d",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440x960 con xfwm4 in un guest Linux usa e getta, profilo isolato, solo la finestra dell'app"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+[1795972540.833] === AVVIO === config: 127.0.0.1:5005
+[1795972541.005] download del modello in "/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/data/rizzo-pii/models/rizzo-pii-0.3B-v1.5.0"
+[1795972541.006] errore di rete: https://huggingface.co/rizzoaiacademy/rizzo-pii-0.3B/resolve/8cc0815c52357cb9ff58cb08f139115a9d2e43c5/config.json: Dns Failed: resolve dns name 'huggingface.co:443': failed to lookup address information: Temporary failure in name resolution
+[1795972541.006] download config.json: tentativo 1 fallito: huggingface.co non raggiungibile: sei connesso a internet?
+[1795972543.007] errore di rete: https://huggingface.co/rizzoaiacademy/rizzo-pii-0.3B/resolve/8cc0815c52357cb9ff58cb08f139115a9d2e43c5/config.json: Dns Failed: resolve dns name 'huggingface.co:443': failed to lookup address information: Temporary failure in name resolution
+[1795972543.007] download config.json: tentativo 2 fallito: huggingface.co non raggiungibile: sei connesso a internet?
+[1795972547.007] errore di rete: https://huggingface.co/rizzoaiacademy/rizzo-pii-0.3B/resolve/8cc0815c52357cb9ff58cb08f139115a9d2e43c5/config.json: Dns Failed: resolve dns name 'huggingface.co:443': failed to lookup address information: Temporary failure in name resolution
+[1795972547.014] download config.json: tentativo 3 fallito: huggingface.co non raggiungibile: sei connesso a internet?
+[1795972553.015] errore di rete: https://huggingface.co/rizzoaiacademy/rizzo-pii-0.3B/resolve/8cc0815c52357cb9ff58cb08f139115a9d2e43c5/config.json: Dns Failed: resolve dns name 'huggingface.co:443': failed to lookup address information: Temporary failure in name resolution
+[1795972553.015] ERRORE download modello: huggingface.co non raggiungibile: sei connesso a internet?

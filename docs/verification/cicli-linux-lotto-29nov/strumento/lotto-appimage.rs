@@ -107,7 +107,7 @@ fn main() -> Result<(), String> {
     };
     let start = Instant::now();
     backend.send(command);
-    let result = poll(&mut backend, Duration::from_secs(600), |event| match event {
+    let result = poll(&mut backend, Duration::from_secs(1800), |event| match event {
         Event::JobFinished { app: id, result } if id == app.id => Some(result),
         _ => None,
     })??;

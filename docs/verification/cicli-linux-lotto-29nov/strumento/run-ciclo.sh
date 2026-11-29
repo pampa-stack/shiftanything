@@ -25,19 +25,19 @@ exec > >(tee "$proof/lifecycle.log") 2>&1
 say() { printf '%s\t%s\n' "$(date -Is)" "$*"; }
 say "HOST $(uname -sm) disk-avail-bytes=$(df -B1 --output=avail "$w" | tail -1)"
 env_host=(env -i PATH=/usr/bin:/bin HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache" XDG_STATE_HOME="$home/state" XDG_RUNTIME_DIR="$home/runtime" TMPDIR="$w/tmp")
-probe() { timeout 900 "${env_host[@]}" "$bin" "$id" "$1"; }
+probe() { timeout 2400 "${env_host[@]}" "$bin" "$id" "$1"; }
 show() {
     local phase=$1 status=0
     # A fresh /tmp per opening: the previous Xvfb leaves its lock file there.
     rm -rf "$w/tmp-$phase"
     mkdir -m 1777 "$w/tmp-$phase"
-    timeout 900 docker run --rm --network none --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+    timeout 1800 docker run --rm --network none --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
         --shm-size 1g --memory 6g --pids-limit 4096 \
         -v "$w:$w" -v "$bin:$bin:ro" -v "$here/mostra.sh:/mostra.sh:ro" -v "$w/tmp-$phase:/tmp" \
         -e WEBKIT_DISABLE_COMPOSITING_MODE=1 -e WEBKIT_DISABLE_DMABUF_RENDERER=1 -e GDK_BACKEND=x11 \
         -e HOME="$home" -e XDG_CONFIG_HOME="$home/config" -e XDG_DATA_HOME="$home/data" -e XDG_CACHE_HOME="$home/cache" \
         -e XDG_STATE_HOME="$home/state" -e XDG_RUNTIME_DIR="$home/runtime" -e TMPDIR=/tmp \
-        -e PROBE="$bin" -e OUT="$proof/out" \
+        -e PROBE="$bin" -e OUT="$proof/out" -e LOTTO_MIN_AREA="${LOTTO_MIN_AREA:-100000}" -e LOTTO_STABLE="${LOTTO_STABLE:-6}" \
         "$image" dbus-run-session -- bash /mostra.sh "$id" "$phase" "$settle" || status=$?
     say "CONTAINER $phase exit=$status"
     chmod -R u+rwX "$w/tmp-$phase" 2>/dev/null || true

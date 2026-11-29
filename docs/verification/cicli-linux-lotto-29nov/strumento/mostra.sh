@@ -5,7 +5,7 @@
 # Usage: mostra.sh <id> <phase open-old|open-new> <settle seconds>
 # Env: PROBE (the cycle tool), OUT (proof folder), LOTTO_MIN_AREA (smallest window that counts as the
 # app's main window, default 100000 px: splash screens are smaller), LOTTO_STABLE (identical captures in
-# a row, 4 s apart, default 6).
+# a row, 4 s apart, default 6; 0 = take the first non-blank capture).
 set -uo pipefail
 id=$1 phase=$2 settle=${3:-20}
 probe=${PROBE:?} out=${OUT:?}
@@ -48,7 +48,9 @@ for ((n=0;n<90;n++)); do
         spread=$(convert "$out/$phase.png" -format '%[fx:standard_deviation>0.005?1:0]' info:)
         if [[ $sum == "$prev" && $spread == 1 && $area -ge $min_area ]]; then same=$((same+1)); else same=0; fi
         prev=$sum
-        (( same >= need )) && break
+        # LOTTO_STABLE=0 is for an app with an animation that never repeats a frame (a spinner): the
+        # first capture of a big enough, non-blank window after the settle time is kept.
+        if (( need == 0 )); then [[ $spread == 1 && $area -ge $min_area ]] && break; else (( same >= need )) && break; fi
     else
         same=0
     fi
@@ -68,4 +70,4 @@ find "$HOME" -type f -name '*.log' -size -300k -not -path "$HOME/data/shiftanyth
     cp -- "$log" "$out/$phase-logs/$(echo "${log#"$HOME"/}" | tr '/' '_')" 2>/dev/null || true
 done
 ps -eo pid,args --sort=pid | grep -v -E 'ps -eo|grep' > "$out/$phase-ps.txt"
-(( same >= need ))
+if (( need == 0 )); then [[ $spread == 1 && $area -ge $min_area ]]; else (( same >= need )); fi

@@ -1,0 +1,6 @@
+title=Rizzo PII
+WM_CLASS(STRING) = "app", "App"
+WM_NAME(STRING) = "Rizzo PII"
+_NET_WM_PID(CARDINAL) = 218
+  Width: 460
+  Height: 400

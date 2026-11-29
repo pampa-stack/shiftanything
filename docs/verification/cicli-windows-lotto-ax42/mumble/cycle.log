@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.5.634
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\mumble-v1.5.634.json
+OFFICIAL https://github.com/mumble-voip/mumble/releases/download/v1.5.634/mumble_client-1.5.634.x64.msi bytes=24395776 sha256=ad4a49d9ac08c0f281bb90f34742bc60887d969f91420cdcfab1f88c7d25ab3e
+PINNED v1.5.634 from GitHub
+AFTER version=1.5.634 source=Msi location=C:\Program Files\Mumble\client\mumble.exe package={1A0D4969-28F8-44D0-8DF6-45D2FCB2B6C5}
+VERIFIED mumble_client-1.5.634.x64.msi v1.5.634 bytes=24395776 sha256=ad4a49d9ac08c0f281bb90f34742bc60887d969f91420cdcfab1f88c7d25ab3e
+PASS install 9.2s: Mumble installed: 1.5.634
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\mumble.txt
+### launch
+BEFORE version=1.5.634 source=Msi location=C:\Program Files\Mumble\client\mumble.exe package={1A0D4969-28F8-44D0-8DF6-45D2FCB2B6C5}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open old
+
+Name     Id MainWindowTitle FileVersion Path                                     
+----     -- --------------- ----------- ----                                     
+mumble 3444 Mumble          1.5.634     C:\Program Files\Mumble\client\mumble.exe
+
+
+
+### window
+WINDOW 0 0 737 467 Mumble
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                     
+----     -- --------------- ----------- ----                                     
+mumble 3444 Mumble          1.5.634     C:\Program Files\Mumble\client\mumble.exe
+
+
+
+CLOSED 1
+### update v1.5.735
+BEFORE version=1.5.634 source=Msi location=C:\Program Files\Mumble\client\mumble.exe package={1A0D4969-28F8-44D0-8DF6-45D2FCB2B6C5}
+RELEASE_JSON C:\sq\wax\releases\mumble-v1.5.735.json
+OFFICIAL https://github.com/mumble-voip/mumble/releases/download/v1.5.735/mumble_client-1.5.735.x64.msi bytes=24244224 sha256=2778beac1a7970814372f6b688645cb67a831f52d79e008201461769fadc20bb
+AFTER version=1.5.735 source=Msi location=C:\Program Files\Mumble\client\mumble.exe package={757A3637-D6EE-4621-B2C6-3943980DAE6B}
+VERIFIED mumble_client-1.5.735.x64.msi v1.5.735 bytes=24244224 sha256=2778beac1a7970814372f6b688645cb67a831f52d79e008201461769fadc20bb
+PASS update 4.4s: Mumble updated to 1.5.735
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Mumble\client\mumble.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=1.5.735 source=Msi location=C:\Program Files\Mumble\client\mumble.exe package={757A3637-D6EE-4621-B2C6-3943980DAE6B}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name     Id MainWindowTitle FileVersion Path                                     
+----     -- --------------- ----------- ----                                     
+mumble 2960 Mumble          1.5.735     C:\Program Files\Mumble\client\mumble.exe
+
+
+
+### window
+WINDOW 0 0 737 467 Mumble
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                     
+----     -- --------------- ----------- ----                                     
+mumble 2960 Mumble          1.5.735     C:\Program Files\Mumble\client\mumble.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=1.5.735 source=Msi location=C:\Program Files\Mumble\client\mumble.exe package={757A3637-D6EE-4621-B2C6-3943980DAE6B}
+AFTER none
+PASS uninstall 2.0s: Mumble was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\mumble.txt
+EXE_PRESENT C:\Program Files\Mumble\client\mumble.exe = False
+UNINSTALL_ENTRIES_LEFT=0

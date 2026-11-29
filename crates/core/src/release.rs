@@ -1906,6 +1906,45 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         // The x64 package installs below Program Files (x86) and registers 1.7.1.0 for v1.7.1.0.
         "pdf4qt" => WindowsMsiRecipe { exes: &["Pdf4QtEditor.exe"], four_part_version: true, ..publisher(c::PDF4QT.repo, &["Jakub Melka"]) },
         "sonic-visualiser" => WindowsMsiRecipe { exes: &["Sonic Visualiser.exe"], ..publisher(c::SONIC_VISUALISER.repo, &["sonicvisualiser.org"]) },
+        // The release also carries `mumble_server-*.msi`; only the client has a receipt.
+        "mumble" => WindowsMsiRecipe {
+            display_names: &["Mumble (client)"],
+            folders: &["Mumble"],
+            exes: &["client\\mumble.exe"],
+            ..publisher(c::MUMBLE.repo, &["Mumble VoIP"])
+        },
+        // For both, a stub `<app>.exe` in the install folder starts the real one in `app-<version>`.
+        "headlamp" => WindowsMsiRecipe {
+            display_names: &["Headlamp (Machine - MSI)"],
+            exes: &["headlamp.exe"],
+            four_part_version: true,
+            ..publisher(c::HEADLAMP.repo, &["Kinvolk"])
+        },
+        "logseq" => WindowsMsiRecipe { exes: &["Logseq.exe"], four_part_version: true, ..publisher(c::LOGSEQ.repo, &["Logseq"]) },
+        "mattermost" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::MATTERMOST.repo, &["Mattermost, Inc."]) },
+        "rocketchat" => {
+            WindowsMsiRecipe { exes: &["Rocket.Chat.exe"], four_part_version: true, ..publisher(c::ROCKET_CHAT.repo, &["Rocket.Chat Support"]) }
+        }
+        "zeal" => WindowsMsiRecipe { ..publisher(c::ZEAL.repo, &["Oleg Shparber"]) },
+        "yubico-authenticator" => WindowsMsiRecipe {
+            folders: &["Yubico"],
+            exes: &["Yubico Authenticator\\authenticator.exe"],
+            ..publisher(c::YUBICO_AUTHENTICATOR.repo, &["Yubico AB"])
+        },
+        "blinko" => WindowsMsiRecipe { ..publisher(c::BLINKO.repo, &["blinko"]) },
+        "lap" => WindowsMsiRecipe { ..publisher(c::LAP.repo, &["julyx10"]) },
+        "lrcget" => WindowsMsiRecipe { ..publisher(c::LRCGET.repo, &["lrclib"]) },
+        "solomd" => WindowsMsiRecipe { ..publisher(c::SOLOMD.repo, &["zhitong"]) },
+        "opendeck" => WindowsMsiRecipe { ..publisher(c::OPENDECK.repo, &["Aman Khanna (nekename)"]) },
+        "beekeeper-studio" => WindowsMsiRecipe {
+            exes: &["Beekeeper Studio.exe"],
+            four_part_version: true,
+            ..publisher(c::BEEKEEPER_STUDIO.repo, &["Beekeeper Studio Team"])
+        },
+        "clypra" => WindowsMsiRecipe { ..publisher(c::CLYPRA.repo, &["AIEraDev"]) },
+        "wasabi-wallet" => {
+            WindowsMsiRecipe { folders: &["WasabiWallet"], exes: &["wassabee.exe"], ..publisher(c::WASABI_WALLET.repo, &["zkSNACKs"]) }
+        }
         _ => return None,
     })
 }
@@ -2772,12 +2811,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("osaurus-ai/osaurus", "1.0.14") => {
             &[("Osaurus-1.0.14.dmg", 126_512_824, "550733e953dd3dad26df3019168aab648525a01345f3709aede606fc40b3d614")]
         }
-        ("kubernetes-sigs/headlamp", "v0.45.0") => {
-            &[("Headlamp-0.45.0-mac-arm64.dmg", 143_705_681, "4f3e7de1c048f8dbe84bfd6c18ac61d0aafd4d909278ca44648d4562c80995f3")]
-        }
-        ("kubernetes-sigs/headlamp", "v0.46.0") => {
-            &[("Headlamp-0.46.0-mac-arm64.dmg", 145_502_945, "20294a2f1e92aa98c2a90aa0717b6b8e730ed55a0300c03db18c2f779ed7b564")]
-        }
+        ("kubernetes-sigs/headlamp", "v0.45.0") => &[
+            ("Headlamp-0.45.0-mac-arm64.dmg", 143_705_681, "4f3e7de1c048f8dbe84bfd6c18ac61d0aafd4d909278ca44648d4562c80995f3"),
+            ("Headlamp-0.45.0-win-x64.msi", 171_182_085, "33dc5c69d74104dbfc0a58629750674c25a599d7f25ac354f9f2d2403b193886"),
+        ],
+        ("kubernetes-sigs/headlamp", "v0.46.0") => &[
+            ("Headlamp-0.46.0-mac-arm64.dmg", 145_502_945, "20294a2f1e92aa98c2a90aa0717b6b8e730ed55a0300c03db18c2f779ed7b564"),
+            ("Headlamp-0.46.0-win-x64.msi", 171_320_777, "595e97a2046bd29faba0c2ffdab6679e030d6b44e1bba79f1d24120a989d8667"),
+        ],
         ("zen-browser/desktop", "1.24.2b") => {
             &[("zen.macos-universal.dmg", 240_772_424, "04ee33c2e906b52f90f73384aa50e80a92530ae4b3414fb26a0a982e257f172c")]
         }
@@ -3151,6 +3192,86 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("sonic-visualiser/sonic-visualiser", "sv_v5.2") => {
             &[("sonic-visualiser-5.2-win64.msi", 22_614_016, "6bd8158a658e275abce5648050bf40ee0534734f6e698ecc828b0bd4d85b469b")]
+        }
+        ("mumble-voip/mumble", "v1.5.634") => {
+            &[("mumble_client-1.5.634.x64.msi", 24_395_776, "ad4a49d9ac08c0f281bb90f34742bc60887d969f91420cdcfab1f88c7d25ab3e")]
+        }
+        ("mumble-voip/mumble", "v1.5.735") => {
+            &[("mumble_client-1.5.735.x64.msi", 24_244_224, "2778beac1a7970814372f6b688645cb67a831f52d79e008201461769fadc20bb")]
+        }
+        ("logseq/logseq", "0.10.14") => {
+            &[("Logseq-win-x64-0.10.14.msi", 217_825_683, "ed92dba70fd2590dba3d8e105b9d94a274486c4dd09a76ed65f009de5bca943b")]
+        }
+        ("logseq/logseq", "0.10.15") => {
+            &[("Logseq-win-x64-0.10.15.msi", 237_090_540, "a71aace5050eaba8df351b1108e0199701795a7776d6a5ca14f6a2b5c94c343a")]
+        }
+        ("mattermost/desktop", "v6.3.2") => {
+            &[("mattermost-desktop-6.3.2-win-x64.msi", 125_181_952, "f468e53a41204dee816025772934b83416dee80077b3581daa81476d55efdad8")]
+        }
+        ("mattermost/desktop", "v6.4.0") => {
+            &[("mattermost-desktop-6.4.0-win-x64.msi", 132_722_688, "6e08729149e88091fa79bf29b41ba550f2727e89d6d4e7bc99e2ddc275d9b98b")]
+        }
+        ("RocketChat/Rocket.Chat.Electron", "4.19.3") => {
+            &[("rocketchat-4.19.3-win-x64.msi", 130_539_520, "bdf6b45087a25ee0ae84566c8e52530a976e758d4c12731ef9dd275e25a00060")]
+        }
+        ("RocketChat/Rocket.Chat.Electron", "4.19.4") => {
+            &[("rocketchat-4.19.4-win-x64.msi", 130_572_288, "b46341f68a4d01e546836e9c1e965234def5ed8334a5a0ce76b06358562b38d7")]
+        }
+        ("zealdocs/zeal", "v0.9.1") => {
+            &[("zeal-0.9.1-windows-x64.msi", 110_329_856, "cc6108100167637e60595c8c7372e2406ff5cb5d3954b40f130121e6d0fd20c9")]
+        }
+        ("zealdocs/zeal", "v0.9.2") => {
+            &[("zeal-0.9.2-windows-x64.msi", 110_084_096, "53fe3efbe10e3119cc01727958e23519301c1d1a9ffc8294f6f70ec71a7539eb")]
+        }
+        ("Yubico/yubioath-flutter", "7.5.0") => {
+            &[("yubico-authenticator-7.5.0-win-x64.msi", 21_700_608, "2a90a6ba3ce651baf58ffb9ca5a4e404b48daef1e0600089ae733dc58328d401")]
+        }
+        ("Yubico/yubioath-flutter", "7.5.1") => {
+            &[("yubico-authenticator-7.5.1-win-x64.msi", 21_909_504, "1412e29174f84eadfc3c5e38adbdbfc3a03c45ef7f183a0c51a8e1285c977e10")]
+        }
+        ("blinkospace/blinko", "1.8.8") => {
+            &[("Blinko_1.8.8_x64_en-US.msi", 13_520_896, "ca60ef29cf3024fa797d49536fb92e82ec79236a16c1a2459e63cd826e6105f1")]
+        }
+        ("blinkospace/blinko", "1.8.9") => {
+            &[("Blinko_1.8.9_x64_en-US.msi", 13_418_496, "68266faa344db84173fd1edbb7ed79a0154457b35dd2950ff6b268d6ecb0fe0c")]
+        }
+        ("julyx10/lap", "v0.4.0") => &[("Lap_0.4.0_x64_en-US.msi", 238_088_192, "e7955de955ac444d42cfa3ecc56935c9f6e7abe3cca6222937525a0a50def058")],
+        ("julyx10/lap", "v0.4.1") => &[("Lap_0.4.1_x64_en-US.msi", 238_100_480, "402c6c678dea391c190746c301d342ee69648bb6ec0ccc03391648719748d30f")],
+        ("tranxuanthang/lrcget", "2.2.1") => {
+            &[("LRCGET_2.2.1_x64_en-US.msi", 80_355_328, "14b610cca59cb16ab6e3ccaaff3278d43b89fb93b208ba2484330ab5e4c6c4c4")]
+        }
+        ("tranxuanthang/lrcget", "2.2.2") => {
+            &[("LRCGET_2.2.2_x64_en-US.msi", 80_347_136, "67dcea83ea0cecf20172839d4a1a95cab00867ad53c017870e3c95fec6292f77")]
+        }
+        ("zhitongblog/solomd", "v5.4.5") => {
+            &[("SoloMD_5.4.5_x64_en-US.msi", 15_257_600, "f6dad4003e57b7f469fa04f189b791a35419e067d69f6dbdc533bd5d7e8c5910")]
+        }
+        ("zhitongblog/solomd", "v5.4.6") => {
+            &[("SoloMD_5.4.6_x64_en-US.msi", 15_261_696, "ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22")]
+        }
+        ("nekename/OpenDeck", "v2.14.2") => {
+            &[("OpenDeck_2.14.2_x64_en-US.msi", 34_385_920, "b19228e8930fc5ed2d310a297fe97847ad16b3b106eea6dd72ebe3adf8e59af5")]
+        }
+        ("nekename/OpenDeck", "v2.14.3") => {
+            &[("OpenDeck_2.14.3_x64_en-US.msi", 34_390_016, "27c601680724ac326c7a7ba102bd07eede97b19dd2f937d913db4eaf481f9828")]
+        }
+        ("beekeeper-studio/beekeeper-studio", "v6.3.2") => {
+            &[("Beekeeper-Studio-6.3.2.msi", 295_075_840, "f87f04462fffe9c2a27b3996de79cb3567e7459523e60ab101a98c5ec4812658")]
+        }
+        ("beekeeper-studio/beekeeper-studio", "v6.3.3") => {
+            &[("Beekeeper-Studio-6.3.3.msi", 294_379_520, "5863a9148289977ea6145a44c0132eaddb0e4aad54bc451ffd609218424b8903")]
+        }
+        ("AIEraDev/Clypra", "v1.7.3") => {
+            &[("Clypra_1.7.3_x64_en-US.msi", 95_244_288, "44ab37a1e4d7a2766e8afff14dccaf1da9c8e3847c620926e5bd38e2b83a3e28")]
+        }
+        ("AIEraDev/Clypra", "v1.7.4") => {
+            &[("Clypra_1.7.4_x64_en-US.msi", 95_567_872, "0beec67e236d42dd92a961c8381df7a6b5c2ad1083553ba4d5db80756a9633c7")]
+        }
+        ("WalletWasabi/WalletWasabi", "v2.8.4") => {
+            &[("Wasabi-2.8.4.msi", 99_340_288, "fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f")]
+        }
+        ("WalletWasabi/WalletWasabi", "v2.8.5") => {
+            &[("Wasabi-2.8.5.msi", 98_742_272, "6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9")]
         }
         _ => &[],
     };

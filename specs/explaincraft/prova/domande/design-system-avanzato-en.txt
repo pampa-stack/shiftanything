@@ -1,0 +1,1 @@
+Describe, at a technical level, the design system of this project: how its output looks (colors, symbols, layout) and where in the code those choices are defined. Cite the file paths. If the project has no design system, say so explicitly instead of inventing one.

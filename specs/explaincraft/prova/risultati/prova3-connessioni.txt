@@ -1,0 +1,4 @@
+== prova 3, engine: connect() non Unix, per destinazione
+     14 inet_addr("127.0.0.1"
+== prova 3, ollama: connect() non Unix, per destinazione
+    593 inet_addr("127.0.0.1"

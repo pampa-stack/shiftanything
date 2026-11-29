@@ -823,6 +823,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::DASHBEAM.id,
         crate::curated::CAPPTIVO.id,
         crate::curated::GAME_SAVE_MANAGER.id,
+        crate::curated::LINUX_COMMAND_LIBRARY.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1009,6 +1010,7 @@ mod tests {
             "dashbeam",
             "capptivo",
             "game-save-manager",
+            "linux-command-library",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1101,6 +1103,7 @@ mod tests {
             ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
             ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
             ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
+            ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

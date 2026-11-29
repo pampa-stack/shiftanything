@@ -52580,5 +52580,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "linux-command-library",
+    "name": "Linux Command Library",
+    "repo": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+    "author": "Linux Command Library project",
+    "level": "base",
+    "category": "didattica",
+    "description": {
+      "it": "Consulta i comandi Linux con spiegazioni, esempi e pagine di manuale ordinate, anche senza connessione",
+      "en": "Look up Linux commands with explanations, examples and tidy manual pages, also offline"
+    },
+    "alternatives": [
+      "tldr pages"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/SimonSchubert/LinuxCommandLibrary/blob/master/LICENSE",
+    "website": "http://linuxcommandlibrary.com",
+    "releases": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/SimonSchubert/LinuxCommandLibrary#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/SimonSchubert/LinuxCommandLibrary/master/desktopApp/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/SimonSchubert/LinuxCommandLibrary/blob/master/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/SimonSchubert/LinuxCommandLibrary/blob/master/README.md"
+    },
+    "stars": {
+      "count": 2147,
+      "source": "https://github.com/SimonSchubert/LinuxCommandLibrary/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v4.9.2",
+      "date": "2026-11-09",
+      "source": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/tag/v4.9.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 66424512,
+          "size_max": 66424512
+        }
+      ]
+    }
   }
 ]

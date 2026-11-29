@@ -1953,6 +1953,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["rgsm.exe"],
             ..publisher(c::GAME_SAVE_MANAGER.repo, &["game-save-manager"])
         },
+        "linux-command-library" => WindowsMsiRecipe {
+            display_names: &["LinuxCommandLibrary"],
+            folders: &["LinuxCommandLibrary"],
+            exes: &["LinuxCommandLibrary.exe"],
+            ..publisher(c::LINUX_COMMAND_LIBRARY.repo, &["Unknown"])
+        },
         _ => return None,
     })
 }
@@ -3298,6 +3304,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("mcthesw/game-save-manager", "v1.8.0") => {
             &[("RGSM_1.8.0_x64_en-US.msi", 12_746_752, "55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449")]
+        }
+        ("SimonSchubert/LinuxCommandLibrary", "v4.9.1") => {
+            &[("LinuxCommandLibrary-4.9.1-windows.msi", 65_485_381, "4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3")]
+        }
+        ("SimonSchubert/LinuxCommandLibrary", "v4.9.2") => {
+            &[("LinuxCommandLibrary-4.9.2-windows.msi", 66_424_512, "c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf")]
         }
         _ => &[],
     };

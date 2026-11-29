@@ -824,11 +824,14 @@ mod tests {
         let designcraft = CraftApp::by_id("designcraft").unwrap();
         let untested = CraftApp::by_id("kopia").unwrap();
         let image = |name: &str| Release { assets: vec![Asset { name: name.into(), ..Default::default() }], ..Default::default() };
-        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_some());
+        // PhotoCraft's and DesignCraft's Linux AppImages go by receipts since #123: the reviewed releases.
+        let reviewed = |app: &CraftApp, tag: &str| artcraft_launcher_core::release::release_from_sums(app.repo, tag, &[]);
+        assert!(compatible_asset(photo, platform, &reviewed(photo, "v0.23.1")).is_some());
+        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_none(), "no receipt, no AppImage");
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.deb")).is_none());
         assert!(compatible_asset(photo, Platform { arch: Arch::Arm64, ..platform }, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
-        assert!(compatible_asset(designcraft, platform, &image("designcraft-0.21.1-linux-x86_64.AppImage")).is_some());
+        assert!(compatible_asset(designcraft, platform, &reviewed(designcraft, "v0.21.1")).is_some());
         assert!(compatible_asset(untested, platform, &image("kopia-0.23.1-linux-x86_64.AppImage")).is_none());
         for (id, tag) in [("dust3d", "1.1.6"), ("invoke-community", "v1.8.5"), ("openwork-desktop", "v0.18.73"), ("rawtherapee", "5.13")] {
             let app = CraftApp::by_id(id).unwrap();

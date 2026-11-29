@@ -864,16 +864,29 @@ fn a_version_row_sizes_the_package_this_install_would_use() {
 #[test]
 fn a_linux_version_row_sizes_only_a_certain_package() {
     let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-    let r = release_with("photocraft", "0.5.0", &[("linux-x86_64.AppImage", 150), ("linux-x86_64.deb", 100)]);
+    // PhotoCraft's Linux AppImage goes by receipts since #123, so the release carries the reviewed
+    // 0.23.1 AppImage (132,164,088 bytes) next to a package of the same release.
+    let mut r = release("photocraft", "0.23.1", NOW);
+    r.assets = artcraft_launcher_core::release::release_from_sums("storytold/photocraft", "v0.23.1", &[])
+        .assets
+        .into_iter()
+        .filter(|asset| asset.name.ends_with("-linux-x86_64.AppImage"))
+        .chain([Asset {
+            name: "photocraft-0.23.1-linux-x86_64.deb".into(),
+            url: "https://x/photocraft-0.23.1-linux-x86_64.deb".into(),
+            size: 100 << 20,
+            sha256: Some("0".repeat(64)),
+        }])
+        .collect();
     let cases = [
         (photocraft_not_installed(), None, "a fresh install depends on the package managers"),
         (photocraft_installed(InstallSource::Deb), None, "a package depends on the package managers"),
-        (photocraft_installed(InstallSource::AppImage), Some("150 MB"), "an AppImage updates as an AppImage"),
+        (photocraft_installed(InstallSource::AppImage), Some("126 MB"), "an AppImage updates as an AppImage"),
     ];
     for (detected, size, why) in cases {
         let machine = Machine { platform: linux, more: vec![detected], ..Machine::default() };
         let (h, _, _) = version_menu_on(machine, r.clone(), vec![r.clone()]);
-        let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
+        let facts = row_facts(&h, "v0.23.1 (latest release)").unwrap_or_default();
         let tail = size.map_or_else(|| ", 2026".to_string(), |size| format!(", 2026 · {size}"));
         assert!(facts.starts_with("Oct ") && facts.ends_with(&tail), "{why}: {facts:?}");
     }

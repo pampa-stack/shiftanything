@@ -1,0 +1,17 @@
+2026-11-29T19:31:01+00:00	DISK AVAILABLE 21201321984
+OFFICIAL v0.19.1 https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-x86_64.AppImage bytes=100628984 sha256=8295d0fb795bbd0c7ab8ae97cdf0993e1e6cf14d90aac35aab78b816dcdaa2fe
+FILE /home/qa/shift123/profile-deckcraft/Applications/deckcraft-0.19.1-linux-x86_64.AppImage version=0.19.1 bytes=100628984 sha256=8295d0fb795bbd0c7ab8ae97cdf0993e1e6cf14d90aac35aab78b816dcdaa2fe
+PASS deckcraft install 6338 ms DeckCraft installed: 0.19.1
+OFFICIAL v0.19.1 https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-x86_64.AppImage bytes=100628984 sha256=8295d0fb795bbd0c7ab8ae97cdf0993e1e6cf14d90aac35aab78b816dcdaa2fe
+PASS deckcraft open-old 5057 ms Launch request accepted
+2026-11-29T19:31:35+00:00	GUI open-old window=4194306 DeckCraft
+OFFICIAL v0.20.0 https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.AppImage bytes=104925688 sha256=55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0
+OFFICIAL v0.19.1 https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-linux-x86_64.AppImage bytes=100628984 sha256=8295d0fb795bbd0c7ab8ae97cdf0993e1e6cf14d90aac35aab78b816dcdaa2fe
+FILE /home/qa/shift123/profile-deckcraft/Applications/deckcraft-0.20.0-linux-x86_64.AppImage version=0.20.0 bytes=104925688 sha256=55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0
+PASS deckcraft update 3439 ms DeckCraft updated to 0.20.0
+OFFICIAL v0.20.0 https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.AppImage bytes=104925688 sha256=55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0
+PASS deckcraft open-new 5074 ms Launch request accepted
+2026-11-29T19:32:09+00:00	GUI open-new window=4194306 DeckCraft
+OFFICIAL v0.20.0 https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.AppImage bytes=104925688 sha256=55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0
+PASS deckcraft remove 135 ms DeckCraft was removed
+2026-11-29T19:32:11+00:00	PASS NATIVE APPIMAGE CYCLE deckcraft; DATA PRESERVED

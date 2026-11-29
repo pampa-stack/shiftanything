@@ -25,12 +25,10 @@ const MAX_TRAILING_BYTES: u64 = 1024 * 1024;
 /// How deep a folder the user added is followed when it is carried into an update.
 const MAX_CARRY_DEPTH: usize = 128;
 
-/// Folders the dynamic loader searches for 64-bit x86 libraries on Debian and Ubuntu (multiarch),
-/// on Fedora and openSUSE (`lib64`), and on Arch (`lib`, which `lib64` points to there).
-const LIBRARY_DIRS: [&str; 5] = ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/lib64", "/usr/local/lib"];
-/// Where a system without `lib64` keeps them. On Fedora and openSUSE these hold 32-bit libraries,
-/// which the app can't load, so they are only read when there is no `lib64`.
-const LIBRARY_DIRS_WITHOUT_LIB64: [&str; 2] = ["/usr/lib", "/lib"];
+/// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
+/// (`lib64`) and Arch (`lib`). Some of them hold 32-bit libraries on some systems, so a file
+/// counts only when it is a 64-bit x86 library ([`x86_64_library`]).
+const LIBRARY_DIRS: [&str; 7] = ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/lib64", "/usr/lib", "/lib", "/usr/local/lib"];
 
 /// Refuses, before anything is downloaded, an install whose app couldn't start here: a library it
 /// loads from the system is missing, or its folder's path is one its entry can't start from.
@@ -43,10 +41,7 @@ pub fn check_system(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Re
             folder.display()
         ));
     }
-    let mut dirs: Vec<&Path> = LIBRARY_DIRS.iter().map(Path::new).collect();
-    if !Path::new("/usr/lib64").is_dir() {
-        dirs.extend(LIBRARY_DIRS_WITHOUT_LIB64.iter().map(Path::new));
-    }
+    let dirs: Vec<&Path> = LIBRARY_DIRS.iter().map(Path::new).collect();
     let missing = missing_libraries(layout, &dirs);
     if missing.is_empty() {
         return Ok(());
@@ -61,9 +56,20 @@ pub fn check_system(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Re
     ))
 }
 
-/// The libraries of `layout` that none of `dirs` holds.
+/// The libraries of `layout` that none of `dirs` holds as a 64-bit x86 library.
 fn missing_libraries<'a>(layout: &'a ArchiveLayout, dirs: &[&Path]) -> Vec<&'a SystemLibrary> {
-    layout.libraries.iter().filter(|library| !dirs.iter().any(|dir| dir.join(library.file).exists())).collect()
+    layout.libraries.iter().filter(|library| !dirs.iter().any(|dir| x86_64_library(&dir.join(library.file)))).collect()
+}
+
+/// Whether `path` (or what it links to) is an ELF file for 64-bit little-endian x86: the only
+/// kind the app's own 64-bit libraries can load.
+fn x86_64_library(path: &Path) -> bool {
+    let mut header = [0u8; 20];
+    std::fs::File::open(path).and_then(|mut file| file.read_exact(&mut header)).is_ok()
+        && header[..4] == *b"\x7fELF"
+        && header[4] == 2
+        && header[5] == 1
+        && u16::from_le_bytes([header[18], header[19]]) == 0x3e
 }
 
 /// Whether an unquoted shell expansion keeps `path` one word: no whitespace and no glob character.
@@ -917,8 +923,19 @@ mod tests {
         let dirs = [libs.as_path()];
         let layout = &UMI_OCR_LAYOUT;
         assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len());
+        // The start of an ELF header: 64-bit, little-endian, x86-64 (or 32-bit x86 with `class` 1).
+        let elf = |class: u8, machine: u16| {
+            let mut header = vec![0x7f, b'E', b'L', b'F', class, 1];
+            header.resize(18, 0);
+            header.extend(machine.to_le_bytes());
+            header
+        };
         for library in layout.libraries {
-            std::fs::write(libs.join(library.file), b"").unwrap();
+            std::fs::write(libs.join(library.file), elf(1, 0x03)).unwrap();
+        }
+        assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len(), "32-bit libraries can't be loaded");
+        for library in layout.libraries {
+            std::fs::write(libs.join(library.file), elf(2, 0x3e)).unwrap();
         }
         assert!(missing_libraries(layout, &dirs).is_empty());
         std::fs::remove_file(libs.join(layout.libraries[0].file)).unwrap();

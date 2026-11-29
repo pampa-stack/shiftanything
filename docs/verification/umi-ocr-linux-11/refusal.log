@@ -1,6 +1,6 @@
 HOST Linux x86_64
-UTC 2026-11-29T10:21:00+00:00
-PROFILE /var/tmp/shift-official-linux-profile.umi-ocr.s1l9xk8X
+UTC 2026-11-29T10:26:08+00:00
+PROFILE /var/tmp/shift-official-linux-profile.umi-ocr.nEyELHvY
 DETECTED before install-refused: None
 PASS umi-ocr install-refused: refused before the download: Umi-OCR needs system libraries that aren't installed: libxcb-icccm.so.4. On Ubuntu or Debian install them with: sudo apt install libxcb-icccm4
 PASS umi-ocr install refused, nothing downloaded or installed

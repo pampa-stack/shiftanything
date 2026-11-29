@@ -238,7 +238,7 @@
     else if (bar.position < 0 || bar.value !== percent) bar.value = percent;
   }
   const permissionDeclined = 'cancelled: permission declined';
-  const declinedLabel = it?'Annullata: Windows non ha avuto il permesso. Nulla è cambiato.':'Cancelled: Windows didn’t get permission. Nothing changed.';
+  const declinedLabel = it?'Annullata: Windows non ha avuto il permesso. Nulla è cambiato.':'Cancelled: Windows didn’t get permission. Nothing was changed.';
   function appActivity(snapshot, id) {
     const live = progressLabel(snapshot.progress[id]);
     if (live) return {label:live};
@@ -688,29 +688,32 @@
     // and stays until another job runs.
     let seenResults;
     let notice = '';
+    let noticeApp;
     function announceDeclined(snapshot) {
       const results = snapshot.inventory.results;
       const before = seenResults === undefined ? results : seenResults;
       for (const [key, value] of Object.entries(results)) {
         if (key.startsWith('app:') && value === permissionDeclined && before[key] !== value) {
-          notice = `${catalogById.get(key.slice(4))?.name || key.slice(4)} · ${declinedLabel}`;
+          noticeApp = key.slice(4);
+          notice = `${catalogById.get(noticeApp)?.name || noticeApp} · ${declinedLabel}`;
         }
       }
       seenResults = {...results};
       // A running job's next result is new even when it reads the same as the last one.
       for (const id of Object.keys(snapshot.progress)) delete seenResults['app:'+id];
+      // The notice stays until that app runs a job again, even while other apps are busy.
+      if (noticeApp && snapshot.progress[noticeApp]) notice = '';
     }
     function poll(snapshot) {
       render(snapshot);
       const progress = Object.entries(snapshot.progress).map(([id, job]) =>
         `${catalogById.get(id)?.name || id} · ${progressLabel(job)}`).join(' · ');
       announceDeclined(snapshot);
-      if (progress) notice = '';
       if (snapshot.isolated_profile) {
         const profile = snapshot.lifecycle_enabled ? (it?'Profilo temporaneo':'Temporary profile') : note;
         setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}`);
       } else {
-        setText(status, progress || notice || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
+        setText(status, [progress, notice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
       }
       status.title = actionError;
       const interval = snapshot.install_checks_pending?.length && performance.now() - startTime < 2000 ? 200 : 1000;

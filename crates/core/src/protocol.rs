@@ -224,9 +224,9 @@ pub const CANCELLED: &str = "cancelled";
 pub const INSTALL_CANCELLED: &str = "install cancelled";
 /// The `JobFinished` error of a Windows install, update or removal that Windows didn't get
 /// permission for: its permission prompt (UAC) was declined, or Windows Installer, asking for
-/// that permission itself, ended as cancelled (1602), refused by policy (1625) or, for a
-/// removal, without the administrator it needs (1603 with error 1730). Nothing was changed. A
-/// cancellation the person has to be told about, not a success.
+/// that permission itself, ended as cancelled (1602) or, for a removal, without the administrator
+/// it needs (1603 with error 1730). Nothing was changed. A cancellation the person has to be told
+/// about, not a success.
 pub const PERMISSION_DECLINED: &str = "permission declined";
 
 /// Whether a `JobFinished` error means the job paused rather than failed: the download is kept

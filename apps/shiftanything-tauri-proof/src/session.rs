@@ -252,8 +252,7 @@ impl NativeState {
     }
 
     fn finish_job(&mut self, app: &str, result: Result<String, String>) {
-        // Windows not getting permission also ends the job with nothing changed.
-        let stopped = result.as_ref().is_err_and(|error| error == CANCELLED || error == PERMISSION_DECLINED);
+        let stopped = stopped(&result);
         self.record_job_end(app, job_message(result), stopped);
     }
 
@@ -638,6 +637,12 @@ fn validate_ui_request(request: &Request, inventory: &Inventory) -> Result<(), S
     Ok(())
 }
 
+/// Whether a job ended without changing anything, so an agent that asked to cancel it hears that
+/// the cancellation held. Windows not getting permission ends a job that way too.
+fn stopped(result: &Result<String, String>) -> bool {
+    result.as_ref().is_err_and(|error| error == CANCELLED || error == PERMISSION_DECLINED)
+}
+
 /// What a finished job reports, in the window and to agents. Windows not getting permission (#66)
 /// is a cancellation with its reason, so it is neither a success nor a silent "cancelled".
 fn job_message(result: Result<String, String>) -> String {
@@ -715,6 +720,9 @@ mod tests {
         // The person's own cancel and a dismissed password prompt elsewhere stay plain cancels.
         assert_eq!(job_message(Err(CANCELLED.into())), CANCELLED);
         assert_eq!(job_message(Err(INSTALL_CANCELLED.into())), CANCELLED);
+        // An agent that asked to cancel while Windows was asking hears that nothing changed.
+        assert!(stopped(&Err(PERMISSION_DECLINED.into())) && stopped(&Err(CANCELLED.into())));
+        assert!(!stopped(&Err("failed".into())) && !stopped(&Ok("done".into())));
     }
 
     #[test]

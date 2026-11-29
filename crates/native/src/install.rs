@@ -3683,14 +3683,15 @@ mod freebsd {
 
 /// What a Windows Installer exit code means for a `msiexec` the launcher started without
 /// elevation, which asks Windows for permission itself when `asks_permission` (a per-machine
-/// package): there, a cancel (1602) is above all a declined permission prompt, and a policy
-/// refusal (1625) is Windows not giving permission. Both changed nothing, and the person is told
-/// so ([`PERMISSION_DECLINED`]) instead of seeing the app go back to Install in silence (#66).
-/// The `/passive` progress window's own Cancel button ends with 1602 too; its person knows.
+/// package): there, a cancel (1602) is above all a declined permission prompt. It changed
+/// nothing, and the person is told so ([`PERMISSION_DECLINED`]) instead of seeing the app go back
+/// to Install in silence (#66). The `/passive` progress window's own Cancel button ends with 1602
+/// too; its person knows. A policy that forbids the package (1625) is no answer to a prompt, so
+/// it stays an error that says what to do ([`explain`]).
 #[cfg(any(windows, test))]
 fn explain_asked(code: Option<i32>, asks_permission: bool) -> Result<(), String> {
     match code {
-        Some(1602 | 1625) if asks_permission => Err(PERMISSION_DECLINED.into()),
+        Some(1602) if asks_permission => Err(PERMISSION_DECLINED.into()),
         other => explain(other),
     }
 }
@@ -3711,6 +3712,18 @@ fn administrator_was_needed(log: &[u8]) -> bool {
     text.lines().any(|line| line.split_once("]: Note: 1: ").is_some_and(|(_, note)| note.split_whitespace().next() == Some("1730")))
 }
 
+/// What a removal that stopped says: a refused permission after another registration was already
+/// removed did change something, so it is not reported as a cancellation that changed nothing.
+#[cfg(any(windows, test))]
+fn partly_removed(app: &str, removal: msi_downgrade::Removal) -> String {
+    match removal {
+        msi_downgrade::Removal { error, partly: true } if error == PERMISSION_DECLINED => {
+            format!("{app} was only partly removed: Windows didn't get permission to remove the rest")
+        }
+        msi_downgrade::Removal { error, .. } => error,
+    }
+}
+
 /// What a Windows Installer exit code means for the job that ran it.
 #[cfg(any(windows, test))]
 fn explain(code: Option<i32>) -> Result<(), String> {
@@ -3719,6 +3732,7 @@ fn explain(code: Option<i32>) -> Result<(), String> {
         Some(1602) => Err("cancelled".into()),
         Some(1618) => Err("another installation is in progress. Wait for it to finish, then try again.".into()),
         Some(1925 | 1303) => Err("Windows didn't allow the install (administrator permission is needed)".into()),
+        Some(1625) => Err("a Windows policy on this computer doesn't allow this package (error 1625). Ask the computer's administrator".into()),
         Some(c) => Err(format!("the Windows Installer stopped with error {c}")),
         None => Err("the Windows Installer was interrupted".into()),
     }
@@ -3775,7 +3789,7 @@ pub mod windows {
 
     use super::{
         CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, administrator_was_needed, cancelled, explain_asked, msi_batch, msi_command,
-        msi_downgrade, msi_folder_argument, msi_log, msi_scope_arguments, msi_session, process, turn,
+        msi_downgrade, msi_folder_argument, msi_log, msi_scope_arguments, msi_session, partly_removed, process, turn,
     };
 
     pub(super) fn msiexec() -> PathBuf {
@@ -4005,7 +4019,7 @@ pub mod windows {
     }
 
     pub fn uninstall_msi(app: &CraftApp, stop: &Stop, phase: &mut dyn FnMut(JobPhase)) -> Result<(), String> {
-        in_turn(stop, phase, JobPhase::Removing, || remove_registrations(app).map_err(|removal| removal.error))
+        in_turn(stop, phase, JobPhase::Removing, || remove_registrations(app).map_err(|removal| partly_removed(app.name, removal)))
     }
 
     /// Removes every Windows Installer registration of `app` in turn, within the caller's queue
@@ -4027,7 +4041,7 @@ pub mod windows {
             let asks_permission = m.scope == MsiScope::PerMachine;
             // A per-machine removal whose permission prompt is declined ends with 1603 and
             // error 1730 ("you must be an Administrator"), which only the log tells apart.
-            let log = std::env::temp_dir().join(format!("{}-removal.log", app.id));
+            let log = std::env::temp_dir().join(format!("{}-removal-{}.log", app.id, std::process::id()));
             let status = process::command(msiexec())
                 .args(["/x", &m.product_code, "/passive", "/norestart", "/l*v"])
                 .arg(&log)
@@ -4038,7 +4052,14 @@ pub mod windows {
                         asks_permission && status.code() == Some(1603) && std::fs::read(&log).is_ok_and(|text| administrator_was_needed(&text));
                     if refused { Err(PERMISSION_DECLINED.into()) } else { explain_asked(status.code(), asks_permission) }
                 });
-            let _ = std::fs::remove_file(&log);
+            // A real failure keeps its log and says where it is; anything else leaves nothing behind.
+            let status = match status {
+                Err(e) if e != PERMISSION_DECLINED && e != CANCELLED && log.is_file() => Err(format!("{e}. Its log is at {}", log.display())),
+                other => {
+                    let _ = std::fs::remove_file(&log);
+                    other
+                }
+            };
             if let Err(error) = status {
                 return Err(msi_downgrade::Removal { error, partly: removed > 0 });
             }
@@ -4481,17 +4502,27 @@ mod tests {
 
     #[test]
     fn a_declined_windows_permission_is_told_apart_from_a_plain_cancel() {
-        // msiexec asked for permission itself: No (1602) or a policy refusal (1625) is reported
-        // as such, never as a silent cancel or a success (#66).
-        for code in [1602, 1625] {
-            assert_eq!(explain_asked(Some(code), true), Err(PERMISSION_DECLINED.into()), "{code}");
-        }
+        // msiexec asked for permission itself: No (1602) is reported as such, never as a silent
+        // cancel or a success (#66).
+        assert_eq!(explain_asked(Some(1602), true), Err(PERMISSION_DECLINED.into()));
         // Nothing was asked (a per-user install): 1602 is the progress window's own Cancel.
         assert_eq!(explain_asked(Some(1602), false), Err(CANCELLED.into()));
-        assert_ne!(explain_asked(Some(1625), false), Err(PERMISSION_DECLINED.into()));
+        // A policy that forbids the package is an error that names it, not a declined prompt.
+        for asked in [true, false] {
+            let policy = explain_asked(Some(1625), asked).unwrap_err();
+            assert!(policy.contains("1625") && policy.contains("administrator"), "{policy}");
+        }
         // Every other outcome reads as before.
         assert_eq!(explain_asked(Some(0), true), Ok(()));
         assert_eq!(explain_asked(Some(1603), true), explain(Some(1603)));
+    }
+
+    #[test]
+    fn a_refusal_after_part_of_the_app_was_removed_is_not_reported_as_nothing_changed() {
+        let refused = |partly| msi_downgrade::Removal { error: PERMISSION_DECLINED.into(), partly };
+        assert_eq!(partly_removed("NAPS2", refused(false)), PERMISSION_DECLINED);
+        let partial = partly_removed("NAPS2", refused(true));
+        assert!(partial != PERMISSION_DECLINED && partial.contains("partly removed"), "{partial}");
     }
 
     #[test]

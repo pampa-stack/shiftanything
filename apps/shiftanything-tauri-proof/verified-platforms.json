@@ -461,6 +461,7 @@
   },
   "windows": {
     "x64": [
+      "ackee",
       "anicraft",
       "anki",
       "atomic-chat",

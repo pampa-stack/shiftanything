@@ -19,3 +19,8 @@ ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/ca
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal \
       -c clippy -c rustfmt -t wasm32-unknown-unknown -t x86_64-pc-windows-gnu \
  && chmod -R a+rX /usr/local/rustup /usr/local/cargo
+
+# Librerie Python che i test di tools/tests importano (jsonschema, pydantic). Dopo rustup: cambiarle non rifà il resto.
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-jsonschema python3-pydantic \
+ && rm -rf /var/lib/apt/lists/*

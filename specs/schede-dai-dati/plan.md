@@ -1,87 +1,88 @@
-# Piano: schede dai dati (#81)
+# Piano: schede dai dati (#81), versione 2 (dopo la critica)
 
 Tabella «pezzo → repo che lo fa già»: in `spec.md`. Nostro codice nuovo = colla.
 
 ## Pezzi
 
-**A. `crates/core/src/shift_catalog.rs`** (puro, wasm-safe)
-- `verify` legge anche `format` 2: stessa busta, stessi tetti, stesse regole di `sequence` e
-  `counts`; in più `cards` (≤ 2.000, valori JSON) e `card_count`. Un file di formato 1 non porta
-  schede; un file di formato 2 non vale come v1 (nome del file fisso e controllo del formato).
-- `Catalog` guadagna `cards: Vec<serde_json::Value>`. `Catalog::bundled` resta con `cards` vuote.
-- Nuove costanti: `ASSET_URL_V2`, `MAX_CARDS`.
-- `CatalogInfo` guadagna `cards: CardsInfo { new, changed, discarded: Vec<Discard> (≤ 20), discarded_total, applied }`.
+**A. `crates/core/src/shift_cards.rs`** (nuovo, puro, wasm-safe, nessun globale)
+- `EDITABLE`, `CARD_KEYS`, tetti: costanti con nome.
+- `link_ok(url, &Policy)`, `text_ok`, `name_key` (NFKC) e le regole di forma.
+- `merge(embedded: &[Value], remote: Vec<Value>, ctx: &Context) -> Merged`, con
+  `Context { today, native_ids, flathub_ids, hosted_ids, categories, levels, deliveries }` (tutto
+  ciò che serve a decidere, passato dal chiamante: la funzione si prova con insiemi piccoli).
+- `Merged { patches: Vec<Patch>, new: Vec<Value>, discarded: Vec<Discard> }`; `Discard { id, code, field }`.
+  Un percorso modificabile cambiato produce un `Patch`; la scheda fusa per `apps()` si ricostruisce da
+  `embedded + patch` (funzione `apply`), così la fusione e la pagina usano la stessa cosa.
 
-**B. `crates/core/src/shift_cards.rs`** (nuovo, puro)
-- `EDITABLE`: l'elenco scritto dei campi modificabili; `CARD_KEYS`: i campi della scheda.
-- `merge(embedded: &[Value], remote: Vec<Value>) -> Merged { cards, new, changed, discarded }`.
-  Scheda incorporata: tutto fuori da `EDITABLE` deve essere uguale (come JSON); i campi
-  modificabili passano per le regole di testo e di link, con la guardia sulle date. Scheda nuova:
-  tutti i campi obbligatori, deserializzata come `App`, regole di forma, testo, link, valori di
-  `category/level/delivery` già esistenti, nome e repo non doppi, nessuna parentela con le ricette.
-- `link_ok`, `text_ok`: in `core`, usate anche dallo script nei test incrociati.
-- Funzione pura, nessun globale: si prova con insiemi piccoli.
+**B. `crates/core/src/shift_catalog.rs`**
+- `verify` legge anche `format` 2 (`verify_v2`): stessa busta, tetti, `sequence`, `counts`; in più
+  `cards` (≤ 2.000), `card_count`, `sequence` = `AAAAMMGGnn` coerente con `date`, `date` ≤ oggi + 1.
+  `Catalog.cards: Vec<Value>`. Formato 1 non porta schede; formato 2 non vale come v1.
+- `ASSET_URL_V2`, nuovi `Reject`: `FutureDate`, `SequenceDateMismatch`.
+- `CatalogInfo.cards: CardsInfo { new, changed, discarded: Vec<Discard> (≤ 20), discarded_total, applied }`.
+- La baseline v2 incorporata: `sequence` del blocco `v2` di `catalog-edition.json`; le schede si
+  applicano solo se la `sequence` del file è maggiore.
 
 **C. `crates/core/src/curated.rs`**
-- `bundled() -> &'static [App]` (solo l'incorporato), `apps()` = incorporato + fusione installata,
-  `install_remote(Vec<Value>) -> bool` (`OnceLock`; falso se `apps()` è già stata letta),
-  `snapshot_values() -> Vec<Value>` (incorporato con le schede della fusione al posto/in fondo).
-- `App.remote: bool` (`#[serde(skip)]`, vero per le schede nuove). `automation::Request::validate`
-  e `flathub::approved_catalog_identity` rifiutano una scheda `remote` (cintura e bretelle: una
-  scheda nuova non ha già un id con ricetta).
+- `bundled()` (solo incorporato), `apps()` (incorporato + fusione installata), `install_remote(…) -> bool`
+  (`OnceLock`; falso se `apps()` è già stata letta), `snapshot_values()` (valori JSON con le patch e le
+  schede nuove, queste con `"remote": true`).
+- `automation::Request::validate` e `flathub::approved_catalog_identity` leggono solo `bundled()`;
+  `App.remote` (`#[serde(skip)]`) come seconda cintura.
+- Un solo test su `install_remote`, in un binario a parte (`apps/…/tests/it`).
 
-**D. `crates/native/src/shift_catalog.rs`**
-- `Format { V1, V2 }`: URL, nome della copia salvata, `verify` giusto. L'app usa `V2`.
-- Il download gira con un tetto di 20 s nel suo thread; l'attesa dell'avvio resta 3 s. Se il
-  risultato arriva dopo l'attesa, il thread lo verifica e lo salva per l'avvio dopo (stesse
-  regole: `sequence` che non torna indietro, riscrittura atomica).
+**D. `crates/native`**
+- `shift_catalog`: `Format { V1, V2 }` (URL, nome della copia salvata); l'app usa `V2`; download in
+  ritardo (20 s nel thread, attesa 3 s) che verifica e salva per l'avvio dopo; `Http` invariato.
+- `favorites` vive nell'app Tauri: vedi E.
 
 **E. App Tauri**
-- `catalog_list.rs`: dopo la scelta, `shift_cards::merge`, `curated::install_remote`, JSON delle
-  schede per la pagina. `has_recipe` usa `curated::bundled()` (una scheda nuova non ha ricette).
-- `main.rs`: `.initialization_script("window.__shiftCards=…")` e `catalog_snapshot` con
-  `curated::snapshot_values()`.
-- `frontend/cards.js` (nuovo, sincrono, prima di `catalog.js`): `h` (template con escape),
-  `renderCell`, `renderRow`, `renderDetail` per `it` e `en`; inserisce o sostituisce nelle tre
-  viste; aggiunge l'opzione del filtro «autore» se manca; passa dalle funzioni di `numbers.js`.
-- `it.html`, `en.html`, `index.html` e `tools/export_tauri_proof.py`: una riga `<script src="cards.js">`
-  prima di `catalog.js`.
-- `frontend/numbers.js`: la riga dell'elenco dice schede nuove / cambiate / scartate.
+- `catalog_list.rs`: dopo la scelta, `merge` con il `Context` vero, `install_remote`, JSON per la pagina
+  (nuove complete + patch); `has_recipe` su `bundled()`.
+- `main.rs`: `initialization_script("window.__shiftCards=…")`; `catalog_snapshot` e `local_api` con
+  `snapshot_values()`.
+- `favorites.rs`: tiene gli id validi sconosciuti, tetto 64 KiB.
+- `frontend/cards.js` (sincrono, prima di `catalog.js`): `drawNew` (tre viste, `el()`), `patchOld`
+  (testo, alternative, stelle, uscita, `data-search`), `try` per scheda, `window.__shiftCardsDrawn`.
+  `native.js`: confronto degli id che tiene conto di `__shiftCardsDrawn`; per le schede `remote`
+  `projectGuide`/`manualDownload` non usano `website`; segno «Aggiunta online». `numbers.js`: la riga dice
+  schede nuove / cambiate / scartate.
+- `it.html`, `en.html`, `index.html`, `tools/export_tauri_proof.py`: una riga `<script src="cards.js">`.
+- Il filtro «autore» riceve la voce nuova se manca.
 
-**F. Script** `tools/catalogo_remoto.py`: `build` scrive anche il v2 e aggiorna il blocco `v2` di
-`catalog-edition.json`; `sign` e `verify` valgono per entrambi; `check` controlla le schede.
-Fixture firmate dallo script con una chiave di prova per i test incrociati Rust/Python.
+**F. Script** `tools/catalogo_remoto.py`: v2 (`build`, `sign`, `verify`, `check`, `check --release`),
+chiavi doppie rifiutate, `object_pairs_hook`. `tools/catalogo_prova_locale.py`: file di prova v2
+(scheda nuova, cambiata, scartata, ostile). Fixture firmata dallo script con una chiave di prova per
+il test incrociato Rust/Python.
 
-**G. Documenti**: `docs/catalogo-remoto.md` (elenco dei campi, v2, procedura di pubblicazione).
+**G. Documenti**: `docs/catalogo-remoto.md` (elenco dei campi, tetti, v2, `sequence`, procedura),
+`docs/releasing.md` (v2 prima dell'uscita, `check --release`).
 
-## Rischi che conosco (da far rompere alla critica)
+## Rischi che conosco
 
-1. Il v2 può sostituire testi e dati numerici delle schede esistenti: ingannevole, non pericoloso
-   per l'installazione. Mitigazioni: elenco corto dei campi, tetti, caratteri vietati, date.
-2. `website` libero nelle schede nuove: un clic porta a un sito scelto da chi firma.
-3. `OnceLock` di `apps()`: un uso prima dell'installazione perde le schede nuove (non l'avvio).
-4. Il disegno nelle pagine duplica la logica del generatore Doop (che non sta su questa macchina):
-   il test sulle 591 schede è l'unica rete di sicurezza, e va rilanciato a ogni rigenerazione.
-5. 1 MB a ogni avvio dentro 3 secondi: sotto circa 2,7 Mbit/s il file non arriva in tempo (si usa
-   la copia salvata o l'incorporato); il salvataggio in ritardo lo recupera all'avvio dopo.
-6. `sequence` del v2 e file dell'edizione: ci sono due righe di edizione (v1 e v2) e bisogna
-   committare l'edizione prima di firmare (lo script lo ricorda; non lo può verificare).
-7. Schede nuove senza dati di SH*FTER/Kit: compaiono nell'elenco ma con confronti vuoti.
+1. Testi ingannevoli e `website` di una scheda nuova con chiave rubata: ridotti (link secondario,
+   segno «aggiunta online», solo caratteri latini, tetti) ma non azzerati. Scritto nella spec.
+2. `OnceLock` di `apps()`: un uso prima dell'installazione perde le schede nuove (non l'avvio).
+3. Le pagine scritte restano di Doop: `patchOld` dipende dalla loro forma (selettori). Se una
+   rigenerazione li cambia, `patchOld` non trova il nodo e salta senza rompere (ogni campo in un
+   suo `try`); un test node controlla ogni selettore su `it.html` e `en.html`.
+4. 1 MB a ogni avvio dentro 3 secondi: il salvataggio in ritardo lo recupera all'avvio dopo.
+5. Windows e macOS non provati (stesso codice, prova dal vivo solo su Linux).
+6. I test node non girano in CI: lo dichiaro nella PR.
 
 ## Compiti (ognuno col suo test prima)
 
-1. Spec, piano, critica (questa cartella). Critica di Claude nuova, sola lettura, con occhio di
-   sicurezza, incollata nella PR.
+1. Spec, piano, critica (fatti). Critica nella PR (fatto).
 2. `shift_cards.rs` + test (criteri 2-5).
-3. `shift_catalog.rs` v2 (core) + test (6-8).
-4. `curated.rs` insieme unico + test (1, 10).
-5. native: formato, salvataggio in ritardo + test (8, 9).
-6. Script + fixture + test Python e Rust incrociati (6, 7, 11).
-7. `cards.js` + test node contro le 591 schede (11) + test dell'escape (5).
-8. App Tauri: iniezione, snapshot, riga di stato, `build.rs` ancora verde.
+3. `shift_catalog.rs` v2 + test (7, 8).
+4. `curated.rs`, `validate`/`approved_catalog_identity` su `bundled()` + test (1, 5).
+5. native: formato, download in ritardo + test (8, 10).
+6. Script + fixture + test Python e Rust incrociati (7, 8, 9).
+7. `cards.js` + test node con una pagina vera (`it.html`) e prova nel motore (3, 6, 11).
+8. App Tauri: iniezione, snapshot, `local_api`, preferiti, riga di stato.
 9. Documenti.
-10. Merge della base, generatori, tutti i test (fmt, clippy -D warnings, `cargo test --no-fail-fast`
+10. Merge della base, tutti i generatori, tutti i test (fmt, clippy -D warnings, `cargo test --no-fail-fast`
     dei crate toccati e dell'app, `cargo xtask wasm`, Python, node).
-11. Prova dal vivo su Xvfb (12), catture lette.
-12. Revisione ufficiale di Claude nuova, sola lettura, con occhio di sicurezza; correzioni;
-    di nuovo il compito 10.
+11. Prova dal vivo su Xvfb (13), catture lette.
+12. Revisione ufficiale di Claude nuova, sola lettura, con occhio di sicurezza, incollata nella PR;
+    correzioni; di nuovo il compito 10.

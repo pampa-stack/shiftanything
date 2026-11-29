@@ -24,7 +24,8 @@ pub struct MacReceipt {
 
 /// The apps that on macOS install only a release with a receipt, besides GridCraft (#104, whose
 /// receipts are with the other reviewed assets): catalog id and repository.
-pub const APPS: &[(&str, &str)] = &[("anicraft", "storytold/anicraft"), ("texturecraft", "storytold/texturecraft")];
+pub const APPS: &[(&str, &str)] =
+    &[("anicraft", "storytold/anicraft"), ("effectcraft", "storytold/effectcraft"), ("texturecraft", "storytold/texturecraft")];
 
 /// The reviewed disk images, newest release first for each app. Each pair is the two releases of
 /// an app's cycle: the one it started from and the one it updated to.
@@ -42,6 +43,20 @@ pub const RECEIPTS: &[MacReceipt] = &[
         name: "anicraft-0.2.1-macos-universal.dmg",
         size: 35_683_097,
         sha256: "e42c864afb704d1e302092f9a903935c2edada1161b336328255de653405b215",
+    },
+    MacReceipt {
+        repo: "storytold/effectcraft",
+        tag: "v0.26.0",
+        name: "effectcraft-0.26.0-macos-universal.dmg",
+        size: 102_578_691,
+        sha256: "0e522f524168be056d575c216f8ff0c94ecf917f3b1f806e352c82af60209179",
+    },
+    MacReceipt {
+        repo: "storytold/effectcraft",
+        tag: "v0.25.1",
+        name: "effectcraft-0.25.1-macos-universal.dmg",
+        size: 90_485_479,
+        sha256: "c54579332a66d8b0f3b9e01d8a712039516eed9f624bde9cefe6d134b3caec28",
     },
     MacReceipt {
         repo: "storytold/texturecraft",

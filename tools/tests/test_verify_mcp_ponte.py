@@ -74,10 +74,10 @@ class StalledServerCall(unittest.TestCase):
                     (Path(folder) / "snapshot.json").write_text(json.dumps(state))
                 params = stalled_params(self.script, "fsync")
                 params.args += ["--bridge-root", folder]
-                publish()
                 async with stdio_client(params) as (reader, writer):
                     async with ClientSession(reader, writer) as session:
                         await session.initialize()
+                        publish()  # after the start: a slow start must not age the snapshot
                         queued = (await session.call_tool("request_action", dict(operation="update", app_ids=["handy"]))).structuredContent
                         self.assertIn("request_id", queued)  # this call is the one held in fsync
                         (Path(folder) / "request.json").unlink()

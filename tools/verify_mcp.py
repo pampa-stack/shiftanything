@@ -166,8 +166,9 @@ async def bridge_checks(root, params):
                         publish()
                         result = await session.call_tool(name, args)
                         assert not result.isError, result
-                        if result.structuredContent.get("error") != "launcher_unavailable_or_stale":
+                        if (result.structuredContent or {}).get("error") != "launcher_unavailable_or_stale":
                             break
+                    assert (result.structuredContent or {}).get("error") != "launcher_unavailable_or_stale", "snapshot still stale after 3 tries"
                     return result.structuredContent
                 for op in ["update", "update_all", "open", "remove", "cancel"]:
                     assert (await call("request_action", operation=op, app_ids=["handy"]))["error"] == "invalid_native_state"

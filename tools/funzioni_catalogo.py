@@ -310,7 +310,7 @@ def cmd_migra(args):
 
 
 def cmd_assorbi(args):
-    """Copia nelle schede le evidenze di un `shifter.json` (profili e funzioni già nelle definizioni) che differiscono da quelle del catalogo."""
+    """Porta nelle schede le evidenze di un `shifter.json` (profili e funzioni già nelle definizioni), funzione per funzione: non toglie mai quelle che la scheda ha già."""
     cards = read(args.catalog)
     index = {card["id"]: card for card in cards}
     defs = read(args.defs)
@@ -325,14 +325,22 @@ def cmd_assorbi(args):
             unknown = set(candidate["evidence"]) - profiles[profile["id"]]
             if unknown:
                 raise ValueError(f"{profile['id']}/{candidate['app_id']}: funzioni sconosciute {sorted(unknown)}")
+            for feature, item in candidate["evidence"].items():
+                bad = item.get("state") not in ("supported", "partial", "unsupported", "unverified") or not str(item.get("source", "")).startswith("https://") \
+                    or not {"it", "en"} <= set(item.get("note", {}))
+                if bad:
+                    raise ValueError(f"{profile['id']}/{candidate['app_id']}/{feature}: evidenza malformata (state, source https, note it/en)")
             entries = index[candidate["app_id"]]["functions"]["compare"]
             entry = next((item for item in entries if item["profile"] == profile["id"]), None)
             if entry is None and candidate["evidence"]:
                 entries.append({"profile": profile["id"], "evidence": candidate["evidence"]})
                 changed.append((profile["id"], candidate["app_id"]))
-            elif entry is not None and entry["evidence"] != candidate["evidence"]:
-                entry["evidence"] = candidate["evidence"]
-                changed.append((profile["id"], candidate["app_id"]))
+            elif entry is not None:
+                # Per funzione: una snapshot più vecchia o più corta non toglie evidenze che la scheda ha già.
+                merged = {**entry["evidence"], **candidate["evidence"]}
+                if merged != entry["evidence"]:
+                    entry["evidence"] = merged
+                    changed.append((profile["id"], candidate["app_id"]))
     args.catalog.write_text(dump(cards), encoding="utf-8")
     print(f"evidenze portate nelle schede: {len(changed)}", *[f"  {profile}/{app}" for profile, app in changed], sep="\n")
     return 0

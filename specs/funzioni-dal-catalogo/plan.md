@@ -18,7 +18,7 @@ Pezzo → repo che lo fa già: nessuna. È colla sui nostri dati. Si riusano `to
    (seconda implementazione, indipendente dal Python) e confronta con i tre file.
    Il test `kits` passa da «almeno una funzione» a «funzione della fase».
 4. `find-match.js` (+ tag script nelle 3 pagine e in `export_tauri_proof.py`); `discoveries.js` lo usa e
-   mostra la ricerca per nome quando nessuna domanda corrisponde.
+   aggiunge la ricerca per nome dopo i risultati delle domande (`search()`).
 5. Test: `tools/tests/test_funzioni_catalogo.py` (idempotenza, verifica, campi intoccati),
    `tools/tests/test_find_match.mjs` (591 schede, 76 domande invariate), Rust.
 6. Docs: `docs/aggiornare-catalogo-shifter.md` (come si aggiunge una app a una funzione).

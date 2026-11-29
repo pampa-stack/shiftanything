@@ -19,7 +19,7 @@ poi con «photoshop», «okular» e «ebook2audiobook»; Kit di lavoro, fase «C
 
 | Cattura | Prima | Dopo |
 | --- | --- | --- |
-| Domanda scritta (`trova-0`) | 3 risultati: Handy, OpenWhispr, Whispering | identica byte per byte |
+| Domanda scritta (`trova-0`) | 3 risultati: Handy, OpenWhispr, Whispering | stessi 3 risultati e stesso ordine (in inglese il file è identico byte per byte; in italiano differisce di pochi pixel nell'intestazione in alto a destra) |
 | «photoshop» (`trova-1`) | «Nessuna corrispondenza» | 4 risultati (PhotoCraft, Upscayl, GIMP, Krita), motivo «Nel catalogo come alternativa a Adobe Photoshop» |
 | «ebook2audiobook» (`trova-3`) | 1 risultato (calibre, dalla domanda sugli ebook) | 2 risultati: calibre e ebook2audiobook («Corrisponde al nome»): la domanda che risponde non nasconde più l'app trovata per nome |
 | «okular» (`trova-2`) | «Nessuna corrispondenza» | 1 risultato: Okular |

@@ -32,10 +32,10 @@ non nomina il prodotto del profilo nelle sue `alternatives` (es. Drawpile sotto 
 ## Regola scritta per ogni funzione
 
 - **Trova app** — tutte le 591 raggiungibili. Una app compare in una domanda se la sua scheda ha
-  `functions.find` per quella domanda (file generato). Se nessuna domanda riconosce le parole
-  scritte, la ricerca guarda nome e `alternatives` di tutte le schede (ogni parola scritta deve
-  iniziare una parola di nome o alternativa). Così «krita» o «photoshop» trovano una app anche senza
-  domanda scritta. La regola vive in `frontend/find-match.js` (funzione pura) e un test con node
+  `functions.find` per quella domanda (file generato). In ogni caso la ricerca guarda anche nome e
+  `alternatives` di tutte le schede (ogni parola scritta deve iniziare una parola di nome o
+  alternativa), dopo le app della domanda. Così «krita» o «photoshop» trovano una app anche senza
+  domanda scritta, e una domanda che risponde non nasconde l'app trovata per nome. La regola vive in `frontend/find-match.js` (funzione pura) e un test con node
   la prova su tutte le 591 schede.
 - **SHIFTER** — ogni app con `alternatives` verso un prodotto proprietario *che ha un profilo*.
   Candidata del profilo P se `alternatives` nomina P (nome o alias, senza maiuscole, accenti e ™®)

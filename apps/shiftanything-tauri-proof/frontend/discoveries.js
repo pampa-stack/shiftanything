@@ -253,7 +253,7 @@
       const count = rows.length + browserRows.length;
       const resultLabel = count === 1 ? (it ? 'risultato' : 'result') : (it ? 'risultati' : 'results');
       const capped = found.total > found.named
-        ? (it ? ` · primi ${found.named} di ${found.total}: scrivi di più per restringere` : ` · first ${found.named} of ${found.total}: type more to narrow down`) : '';
+        ? (it ? ` · ricerca per nome: primi ${found.named} di ${found.total}, scrivi di più per restringere` : ` · name search: first ${found.named} of ${found.total}, type more to narrow down`) : '';
       feedback.textContent = !phrase ? '' : count ? `${count} ${resultLabel}${capped}` : found.matched || found.total
         ? (it?'Nessun risultato documentato per questo sistema.':'No documented result for this system.')
         : (it?'Nessuna corrispondenza. Prova con un problema più specifico.':'No matches. Try a more specific problem.');

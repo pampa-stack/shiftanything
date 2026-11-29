@@ -142,14 +142,17 @@ class FunzioniTests(unittest.TestCase):
 
     def test_migra_refuses_to_overwrite_what_the_catalog_already_has(self):
         workspace = self.migrated()
-        card = fc.read(workspace.catalog)[0]
-        card["functions"]["find"].append({"intent": "q1", "rank": 9, "reason": T("x"), "source": SOURCE})  # a later edit
         catalog = fc.read(workspace.catalog)
-        catalog[0] = card
+        catalog[0]["functions"]["find"].append({"intent": "q1", "rank": 9, "reason": T("x"), "source": SOURCE})  # a later edit
         workspace.catalog.write_text(fc.dump(catalog))
         before = workspace.catalog.read_text()
         self.assertEqual(workspace.run("migra", "--from-dir", str(workspace.old)), 2)
         self.assertEqual(workspace.catalog.read_text(), before)
+        # cards without functions but definitions already there: refused too
+        workspace.catalog.write_text(fc.dump(copy.deepcopy(CARDS)))
+        self.assertTrue(workspace.defs.exists())
+        self.assertEqual(workspace.run("migra", "--from-dir", str(workspace.old)), 2)
+        self.assertEqual(json.loads(workspace.catalog.read_text()), CARDS)
 
     def test_assorbi_copies_new_evidence_into_the_cards_and_genera_shows_it(self):
         workspace = self.migrated()
@@ -163,7 +166,23 @@ class FunzioniTests(unittest.TestCase):
         paint = generated["shifter"]["profiles"][0]["candidates"]
         self.assertEqual({c["app_id"]: c["evidence"].get("draw", {}).get("state") for c in paint}, {"alfa": "supported", "beta": "supported", "delta": "supported"})
         self.assertEqual([o["app"] for o in generated["kits"]["kits"][0]["steps"][0]["options"]], ["beta", "alfa"])  # beta is confirmed on the stage now
+        # a shorter snapshot never removes what the card already has
+        short = copy.deepcopy(OLD["shifter"])
+        for profile in short["profiles"]:
+            for candidate in profile["candidates"]:
+                candidate["evidence"] = {}
+        path.write_text(fc.dump(short))
+        before = workspace.catalog.read_text()
+        self.assertEqual(workspace.run("assorbi", str(path)), 0)
+        self.assertEqual(workspace.catalog.read_text(), before)
+        # a malformed evidence is refused
+        broken = copy.deepcopy(OLD["shifter"])
+        broken["profiles"][0]["candidates"][0]["evidence"]["draw"]["source"] = "http://example.org"
+        path.write_text(fc.dump(broken))
+        with self.assertRaises(ValueError):
+            workspace.run("assorbi", str(path))
         snapshot["profiles"][0]["candidates"].append({"app_id": "nobody", "evidence": {}})
+        path.write_text(fc.dump(snapshot))
         path.write_text(fc.dump(snapshot))
         with self.assertRaises(ValueError):
             workspace.run("assorbi", str(path))

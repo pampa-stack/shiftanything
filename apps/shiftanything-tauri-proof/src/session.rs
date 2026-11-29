@@ -2,7 +2,7 @@
 use crate::app_restart::{self, OpenBundles};
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
-    automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
+    automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
     platform::{pick_asset, recipe_platform_verified},
     protocol::{
@@ -267,7 +267,7 @@ impl NativeState {
         Ok(())
     }
 
-    fn inventory(&self) -> Inventory {
+    fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
         let verified = verified_installs(platform);
         let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
@@ -328,14 +328,14 @@ impl NativeState {
                 },
             );
         }
-        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone() }
+        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update }
     }
 
     fn validate(&self, request: &Request) -> Result<(), String> {
         if !self.enabled {
             return Err("Read-only proof".into());
         }
-        validate_ui_request(request, &self.inventory())?;
+        validate_ui_request(request, &self.inventory(None))?;
         if request.operation == Operation::Cancel && self.cancellations.contains_key(&request.apps[0]) {
             return Err("Cancellation already requested".into());
         }
@@ -359,7 +359,7 @@ impl NativeState {
         Ok(())
     }
 
-    pub fn snapshot(&mut self) -> Snapshot {
+    pub fn snapshot(&mut self, launcher_update: Option<LauncherUpdate>) -> Snapshot {
         self.poll();
         if self.enabled && !self.restarting {
             if self.pending.is_none() && self.jobs.is_empty() && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL {
@@ -380,7 +380,7 @@ impl NativeState {
                 }
             }
         }
-        let inventory = self.inventory();
+        let inventory = self.inventory(launcher_update);
         if self.enabled {
             automation::publish(&inventory);
         }

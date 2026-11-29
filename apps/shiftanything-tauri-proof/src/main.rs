@@ -120,9 +120,14 @@ fn open_mcp_docs(client: McpClient) -> Result<(), String> {
     artcraft_launcher_native::process::open(std::ffi::OsStr::new(client.docs()))
 }
 #[tauri::command]
-fn native_snapshot(state: tauri::State<'_, Mutex<NativeState>>) -> Result<session::Snapshot, String> {
+fn native_snapshot(
+    state: tauri::State<'_, Mutex<NativeState>>,
+    updater: tauri::State<'_, launcher_update::LauncherUpdater>,
+) -> Result<session::Snapshot, String> {
+    // Asked before the native lock is taken, so the two locks are never held together.
+    let launcher_update = updater.agent_view();
     let mut state = state.lock().map_err(|e| e.to_string())?;
-    let snapshot = state.snapshot();
+    let snapshot = state.snapshot(launcher_update);
     if state.isolated_profile() {
         artcraft_launcher_native::paths::write_atomic(
             &state.diagnostics.join("native-state.json"),

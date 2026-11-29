@@ -495,6 +495,14 @@
     banner.append(message, action);
     document.querySelector('.app > .top').after(banner);
 
+    // The outcome of the last check, in the footer next to the verified-list line (#91): a failed check used to be hidden, so it
+    // looked the same as one that found nothing. It is its own status region, and the banner above is left as it is.
+    const checkInfo = document.createElement('span');
+    checkInfo.dataset.updateCheck = '';
+    checkInfo.setAttribute('role', 'status');
+    checkInfo.hidden = true;
+    document.querySelector('.status .footer-brand').before(checkInfo);
+
     let update;
     let eventCount = 0;
     let pending = '';
@@ -502,6 +510,10 @@
     function renderUpdate() {
       if (!update) return;
       const {available, status: phase, error} = update;
+      const checkLine = window.shiftFormat?.updateCheckLine(update) || {text: '', title: ''};
+      setText(checkInfo, checkLine.text);
+      if (checkInfo.title !== checkLine.title) checkInfo.title = checkLine.title;
+      checkInfo.hidden = !checkLine.text;
       const restarting = phase === 'restart_pending' || phase === 'restarting';
       const hiddenError = !commandError && ['channel_disabled', 'installation_unsupported', 'check_failed'].includes(error);
       banner.hidden = hiddenError || (!available && !['downloading', 'ready', 'error'].includes(phase) && !commandError);

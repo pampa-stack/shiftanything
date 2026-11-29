@@ -1,9 +1,8 @@
 # Sezione AI, schermate (#115): prova dal vivo
 
-Fatta il 29 nov 2026 sull'AX42 (Linux x86_64): app Tauri di debug (`cargo build --locked -p shiftanything-tauri-proof`, WebKitGTK 2.52.6) sulla testa
-indicata nella PR, in un profilo isolato (`<cartella> it|en`), dentro uno Xvfb 1440×900 (preso dai pacchetti Ubuntu e usato da una cartella di lavoro, niente
+Fatta il 29 nov 2026 sull'AX42 (Linux x86_64): app Tauri di debug (`cargo build --locked -p shiftanything-tauri-proof`, WebKitGTK 2.52.6) in un profilo isolato (`<cartella> it|en`), dentro uno Xvfb 1440×900 (preso dai pacchetti Ubuntu e usato da una cartella di lavoro, niente
 installato nel sistema). Catture con `xwd` della sola finestra (la finestra riempie lo schermo), convertite in PNG; click con `xdotool`.
-Tutte le catture vengono da Linux: nessuna immagine di un Mac. Ogni cattura è stata guardata prima del commit; qui sotto cosa si vede.
+Le catture dell'app sono della testa `5f259f5f`; dopo, la revisione ha portato correzioni (altezza fissa del riquadro, schede spente inerti, nota fuori dalla barra) che a 1440 px non cambiano niente di visibile; i test nel browser sono stati rilanciati dopo le correzioni (11 su 11). Tutte le catture vengono da Linux: nessuna immagine di un Mac. Ogni cattura è stata guardata prima del commit; qui sotto cosa si vede.
 macOS e Windows non provati.
 
 | Cattura | Cosa si vede |

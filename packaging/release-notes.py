@@ -13,6 +13,7 @@ TAURI = "apps/shiftanything-tauri-proof"
 TARGETS = (
     ("Mac con chip Apple", "macos", "arm64"),
     ("Linux x64", "linux", "x64"),
+    ("Windows x64", "windows", "x64"),
 )
 MIN_NEW_VERIFICATIONS = 20
 

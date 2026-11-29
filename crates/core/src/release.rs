@@ -2889,6 +2889,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("storytold/cadcraft", "v0.20.0") => {
             &[("cadcraft-0.20.0-windows-x64.msi", 59_482_112, "14101fe317298afda535bab21cbfbf8e4e62a73f0a75af20f5aebf29bca1b1ea")]
         }
+        ("storytold/gridcraft", "v0.20.0") => {
+            &[("gridcraft-0.20.0-windows-x64.msi", 50_204_672, "1c257edf62fad88e4bf0a737e22a635230b9181cb4452725c0aeb69c4e7e388d")]
+        }
         ("storytold/gridcraft", "v0.19.1") => {
             &[("gridcraft-0.19.1-windows-x64.msi", 41_926_656, "a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c")]
         }

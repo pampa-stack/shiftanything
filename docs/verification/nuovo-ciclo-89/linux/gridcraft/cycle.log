@@ -1,0 +1,17 @@
+2026-11-29T12:05:38+00:00	DISK AVAILABLE 54723276800
+OFFICIAL v0.19.1 https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-linux-x86_64.AppImage bytes=50297336 sha256=5b1ce10ad6c7a2d389249dfd259010014a85fce1aa42c627fc4cda571671e221
+FILE /home/qa/shift89/profile-gridcraft/Applications/gridcraft-0.19.1-linux-x86_64.AppImage version=0.19.1 bytes=50297336 sha256=5b1ce10ad6c7a2d389249dfd259010014a85fce1aa42c627fc4cda571671e221
+PASS gridcraft install 801 ms GridCraft installed: 0.19.1
+OFFICIAL v0.19.1 https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-linux-x86_64.AppImage bytes=50297336 sha256=5b1ce10ad6c7a2d389249dfd259010014a85fce1aa42c627fc4cda571671e221
+PASS gridcraft open-old 5015 ms Launch request accepted
+2026-11-29T12:06:05+00:00	GUI open-old window=4194306 Book1
+OFFICIAL v0.20.0 https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.AppImage bytes=60115448 sha256=1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235
+OFFICIAL v0.19.1 https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-linux-x86_64.AppImage bytes=50297336 sha256=5b1ce10ad6c7a2d389249dfd259010014a85fce1aa42c627fc4cda571671e221
+FILE /home/qa/shift89/profile-gridcraft/Applications/gridcraft-0.20.0-linux-x86_64.AppImage version=0.20.0 bytes=60115448 sha256=1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235
+PASS gridcraft update 1202 ms GridCraft updated to 0.20.0
+OFFICIAL v0.20.0 https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.AppImage bytes=60115448 sha256=1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235
+PASS gridcraft open-new 5019 ms Launch request accepted
+2026-11-29T12:06:35+00:00	GUI open-new window=4194306 Book1
+OFFICIAL v0.20.0 https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.AppImage bytes=60115448 sha256=1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235
+PASS gridcraft remove 40 ms GridCraft was removed
+2026-11-29T12:06:37+00:00	PASS NATIVE APPIMAGE CYCLE gridcraft; DATA PRESERVED

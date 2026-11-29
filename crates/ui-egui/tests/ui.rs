@@ -5418,3 +5418,68 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         snapshot(&mut h, &format!("shifter-autocad-{language}"));
     }
 }
+
+/// Kits and SH*FTER in every complete language: their buttons stay inside the window, and the
+/// comparison opens SH*FTER with its own translated heading. With `ARTCRAFT_LAUNCHER_SNAPSHOTS`
+/// set, each language's Kits tab, ranking and SH*FTER page are saved as PNGs to look at.
+#[test]
+fn kits_and_shifter_fit_the_window_in_every_complete_language() {
+    use artcraft_launcher_ui_egui::i18n::{LANGUAGES, lang_from_tag, tr};
+    const WIDTH: f32 = 1440.0;
+    let inside = |h: &Harness<'_, Option<LauncherUi>>, code: &str, page: &str| {
+        for button in h.query_all_by_role(egui::accesskit::Role::Button) {
+            let rect = button.rect();
+            assert!(
+                rect.left() >= 0.0 && rect.right() <= WIDTH,
+                "{code} {page}: a button leaves the window: {:?} {rect:?}",
+                button.accesskit_node().label()
+            );
+        }
+    };
+    let open_kits = |code: &str, kits: &str| {
+        let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
+        h.set_size(egui::vec2(WIDTH, 900.0));
+        h.state_mut().as_mut().unwrap().settings.language = code.into();
+        h.run_steps(4);
+        h.get_by_role_and_label(egui::accesskit::Role::Button, kits).click_accesskit();
+        h.run_steps(5);
+        h
+    };
+    let mut checked = 0;
+    for info in LANGUAGES.iter().filter(|l| l.complete_menus) {
+        let code = info.code;
+        let lang = lang_from_tag(code).expect("a registered language");
+        let (kits, ranking, compare) = (tr(lang, "Workflow Kits"), tr(lang, "Ranking"), tr(lang, "Compare in SH*FTER"));
+        assert_ne!(kits, "Workflow Kits", "{code}: the Kits tab is translated");
+        if lang.needs_cjk_font() && !artcraft_launcher_ui_egui::theme::cjk_font_available(lang) {
+            // Without a system font the UI stays in English (see `traditional_chinese.rs`). A runner
+            // that has the fonts sets `ARTCRAFT_REQUIRE_FONTS` so that a skip becomes a failure.
+            assert!(
+                !std::env::var("ARTCRAFT_REQUIRE_FONTS").is_ok_and(|v| !v.is_empty()),
+                "{code}: no system font, but ARTCRAFT_REQUIRE_FONTS is set"
+            );
+            eprintln!("{code}: no system font on this machine, skipped");
+            continue;
+        }
+        checked += 1;
+        let mut h = open_kits(code, kits);
+        h.check_accessibility();
+        inside(&h, code, "kits");
+        snapshot(&mut h, &format!("kits-designer-{code}"));
+        h.get_by_label(ranking).click_accesskit();
+        h.run_steps(4);
+        inside(&h, code, "ranking");
+        snapshot(&mut h, &format!("kits-ranking-{code}"));
+
+        let mut h = open_kits(code, kits);
+        h.get_by_label(&format!("{compare} · Adobe Photoshop")).click_accesskit();
+        h.run_steps(4);
+        assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter, "{code}");
+        h.get_by_label(tr(lang, "Features to compare"));
+        h.check_accessibility();
+        inside(&h, code, "SH*FTER");
+        snapshot(&mut h, &format!("shifter-photoshop-{code}"));
+    }
+    // The ten languages in Latin and Cyrillic script need no system font, so they always run.
+    assert!(checked >= 10, "only {checked} languages were checked");
+}

@@ -120,7 +120,7 @@ fn polish_ui_translates_labels_dates_and_messages() {
     snapshot(&mut h, "grid-pl-dark");
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
-    h.get_by_label("My apps");
+    h.get_by_label("Moje aplikacje");
     h.get_by_label("Edycja zdjęć");
     h.get_by_label("Zaktualizuj do 0.5.0");
     h.get_by_label_contains("Weryfikowanie sumy kontrolnej…");

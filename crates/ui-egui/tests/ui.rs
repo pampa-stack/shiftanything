@@ -807,8 +807,8 @@ fn release_with(stem: &str, v: &str, assets: &[(&str, u64)]) -> Release {
 
 /// Synthetic MSI (120 MB) and portable ZIP (90 MB) for generic Windows version tests.
 /// PhotoCraft only accepts its separately tested, reviewed Windows packages.
-fn windows_vectorcraft(v: &str) -> Release {
-    release_with("vectorcraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
+fn windows_materialcraft(v: &str) -> Release {
+    release_with("materialcraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
 }
 
 fn photocraft_installed(source: InstallSource) -> Event {
@@ -846,13 +846,11 @@ fn a_version_row_sizes_the_package_this_install_would_use() {
         (None, vec![], "120 MB", "a fresh install takes the MSI by default"),
     ];
     for (source, preferred, size, why) in cases {
-        let more =
-            vec![source.map_or_else(
-                || Event::Detected { app: "vectorcraft".into(), installed: None },
-                |source| version_app_installed("vectorcraft", source),
-            )];
+        let more = vec![
+            source.map_or_else(|| Event::Detected { app: "mailcraft".into(), installed: None }, |source| version_app_installed("mailcraft", source)),
+        ];
         let machine = Machine { platform: windows, preferred, more, ..Machine::default() };
-        let (h, _, _) = version_menu_for("vectorcraft", machine, windows_vectorcraft("0.5.0"), vec![windows_vectorcraft("0.5.0")]);
+        let (h, _, _) = version_menu_for("mailcraft", machine, windows_mailcraft("0.5.0"), vec![windows_mailcraft("0.5.0")]);
         let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
         assert!(facts.ends_with(&format!(" · {size}")), "{why}: {facts:?}");
         assert_eq!(painted_facts(&h, "v0.5.0 (latest release)").map(|(text, _)| text), Some(facts), "{why}");
@@ -959,12 +957,64 @@ fn the_version_dialog_wont_install_a_version_the_install_would_refuse() {
     assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Install { .. })), "{:?}", sent.borrow());
 }
 
-/// Windows, with VectorCraft as Windows Installer registered it: `v` holds only what the registry has.
-fn windows_with_msi_vectorcraft(v: &str) -> Machine {
+/// The same synthetic Windows packages for MailCraft, the suite app in the discovery catalog
+/// without reviewed Windows MSIs: a fresh install is reached through discovery.
+fn windows_mailcraft(v: &str) -> Release {
+    release_with("mailcraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
+}
+
+/// On Windows an app with reviewed x64 MSIs (VectorCraft, GridCraft) installs only those: its
+/// version list offers a reviewed release, and not a newer release of the same app whose
+/// packages aren't reviewed, which an app without receipts would offer. The generic version
+/// tests use MaterialCraft and MailCraft for that reason.
+#[test]
+fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
+    use artcraft_launcher_core::release::release_from_sums;
+    for (id, repo, name, installed_tag, reviewed_tag) in [
+        ("vectorcraft", "storytold/vectorcraft", "VectorCraft", "0.24.0", "v0.24.1"),
+        ("gridcraft", "storytold/gridcraft", "GridCraft", "0.19.0", "v0.19.1"),
+    ] {
+        let reviewed = release_from_sums(repo, reviewed_tag, &[]);
+        assert!(!reviewed.assets.is_empty(), "{id} {reviewed_tag} has reviewed receipts");
+        let made_up = release_with(id, "0.99.0", &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)]);
+        let installed = Installed {
+            version: version::parse(installed_tag),
+            source: InstallSource::Msi,
+            location: format!(r"C:\Program Files\ArtCraft\{name}\{id}.exe"),
+            package: Some("{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}".into()),
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        };
+        let machine = Machine {
+            platform: Platform { os: Os::Windows, arch: Arch::X64 },
+            // The suite's events leave a GridCraft download reconnecting; end it so the card is idle.
+            more: vec![
+                Event::JobFinished { app: id.into(), result: Err(artcraft_launcher_core::protocol::CANCELLED.into()) },
+                Event::Detected { app: id.into(), installed: Some(installed) },
+            ],
+            ..Default::default()
+        };
+        let (h, _, _) = version_menu_for(id, machine, reviewed.clone(), vec![reviewed, made_up]);
+        // The newer made-up release is the newest stable one, so the reviewed release is listed
+        // by its tag, or as the latest release if the list ever skips what can't install.
+        let offered = [reviewed_tag.to_string(), format!("{reviewed_tag} (latest release)")]
+            .iter()
+            .any(|label| h.query_all_by_role_and_label(egui::accesskit::Role::Button, label).next().is_some());
+        assert!(offered, "{id}: the reviewed release is offered");
+        assert!(
+            h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.99.0").next().is_none(),
+            "{id}: a newer release without reviewed MSIs is not"
+        );
+    }
+}
+
+/// Windows, with MaterialCraft as Windows Installer registered it: `v` holds only what the registry has.
+fn windows_with_msi_materialcraft(v: &str) -> Machine {
     let installed = Installed {
         version: version::parse(v),
         source: InstallSource::Msi,
-        location: r"C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe".into(),
+        location: r"C:\Program Files\ArtCraft\MaterialCraft\materialcraft.exe".into(),
         package: Some("{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}".into()),
         externally_managed: false,
         origin: None,
@@ -972,16 +1022,16 @@ fn windows_with_msi_vectorcraft(v: &str) -> Machine {
     };
     Machine {
         platform: Platform { os: Os::Windows, arch: Arch::X64 },
-        more: vec![Event::Detected { app: "vectorcraft".into(), installed: Some(installed) }],
+        more: vec![Event::Detected { app: "materialcraft".into(), installed: Some(installed) }],
         ..Default::default()
     }
 }
 
 /// A release candidate and the latest stable release in the scenario from #1617.
 fn rc_and_latest() -> (Release, Release) {
-    let mut rc = windows_vectorcraft("0.24.0-rc.1");
+    let mut rc = windows_materialcraft("0.24.0-rc.1");
     rc.prerelease = true;
-    (rc, windows_vectorcraft("0.23.1"))
+    (rc, windows_materialcraft("0.23.1"))
 }
 
 /// The installs `sent` asked for.
@@ -1005,25 +1055,25 @@ fn dialog_button<'h>(h: &'h Harness<'static, Option<LauncherUi>>, label: &'h str
 /// with the install beside it greyed out and saying why (#1616).
 fn a_chosen_version_that_cant_go_back_keeps_open_on_the_card() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, _) = versions_harness_for("vectorcraft", windows_with_msi_vectorcraft("0.24.0"), Some(rc.clone()), vec![rc, latest]);
+    let (mut h, sent, _) = versions_harness_for("materialcraft", windows_with_msi_materialcraft("0.24.0"), Some(rc.clone()), vec![rc, latest]);
     h.state_mut()
         .as_mut()
         .expect("the harness built the launcher")
         .settings
         .versions
-        .insert("vectorcraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.24.0-rc.1".into()));
+        .insert("materialcraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.24.0-rc.1".into()));
     h.run_steps(8);
-    h.get_by_label("More actions for VectorCraft").scroll_to_me();
+    h.get_by_label("More actions for MaterialCraft").scroll_to_me();
     h.run_steps(3);
     let install = h.get_by_label("Install version v0.24.0-rc.1");
     assert!(install.accesskit_node().is_disabled(), "going back would be refused");
     install.hover();
     h.run_steps(4);
-    h.get_by_label_contains("VectorCraft 0.24.0 isn't published any more");
+    h.get_by_label_contains("MaterialCraft 0.24.0 isn't published any more");
     sent.borrow_mut().clear();
     h.get_by_label("Open 0.24.0").click();
     h.run_steps(3);
-    assert_eq!(launches_and_installs(&sent, "vectorcraft"), (1, 0), "Open works: {:?}", sent.borrow());
+    assert_eq!(launches_and_installs(&sent, "materialcraft"), (1, 0), "Open works: {:?}", sent.borrow());
     sent.borrow_mut().clear();
     h.get_by_label("Install version v0.24.0-rc.1").click();
     h.run_steps(3);
@@ -1036,18 +1086,18 @@ fn a_chosen_version_that_cant_go_back_keeps_open_on_the_card() {
 /// next release is offered as an update again (#1617).
 fn going_back_to_the_latest_release_keeps_following_releases() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_for("vectorcraft", windows_with_msi_vectorcraft("0.24.0-rc.1"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0-rc.1"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     sent.borrow_mut().clear();
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
-    let picked = Command::InstallChosen { app: "vectorcraft".into(), tag: "v0.23.1".into(), fallback: None };
+    let picked = Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: None };
     assert_eq!(installs(&sent), [picked], "{:?}", sent.borrow());
-    assert_eq!(h.state().as_ref().unwrap().settings.versions.get("vectorcraft"), None, "still following the latest release");
+    assert_eq!(h.state().as_ref().unwrap().settings.versions.get("materialcraft"), None, "still following the latest release");
     // Rolled back, and a newer release comes out: it is an update again.
-    let mut back = windows_with_msi_vectorcraft("0.23.1").more;
-    back.push(Event::Latest { app: "vectorcraft".into(), latest: LatestRelease::Found(windows_vectorcraft("0.23.2")), from: Origin::GitHub });
+    let mut back = windows_with_msi_materialcraft("0.23.1").more;
+    back.push(Event::Latest { app: "materialcraft".into(), latest: LatestRelease::Found(windows_materialcraft("0.23.2")), from: Origin::GitHub });
     queue.borrow_mut().extend(back);
     h.run_steps(6);
     h.get_by_label_contains("Update to 0.23.2");
@@ -1058,16 +1108,16 @@ fn going_back_to_the_latest_release_keeps_following_releases() {
 /// latest release once the person agrees that a failure puts the 0.24.0 release candidate back.
 fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_for("vectorcraft", windows_with_msi_vectorcraft("0.24.0"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
     queue.borrow_mut().extend([
-        Event::GoBackFallback { app: "vectorcraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
+        Event::GoBackFallback { app: "materialcraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
         Event::JobFinished {
-            app: "vectorcraft".into(),
-            result: Err("VectorCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
+            app: "materialcraft".into(),
+            result: Err("MaterialCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
         },
     ]);
     h.run_steps(6);
@@ -1076,12 +1126,12 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
     sent.borrow_mut().clear();
     h.get_by_label("Go back").click();
     h.run_steps(4);
-    let agreed = Command::InstallChosen { app: "vectorcraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
+    let agreed = Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
     assert_eq!(installs(&sent), std::slice::from_ref(&agreed), "{:?}", sent.borrow());
     // The connection drops mid-download: Resume asks for the same release by name, with the same answer.
     queue.borrow_mut().extend([
-        Event::Paused { app: "vectorcraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
-        Event::JobFinished { app: "vectorcraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED.into()) },
+        Event::Paused { app: "materialcraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
+        Event::JobFinished { app: "materialcraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED.into()) },
     ]);
     h.run_steps(6);
     sent.borrow_mut().clear();
@@ -1094,7 +1144,7 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
         h.run_steps(3);
     }
     assert!(installs(&sent).contains(&agreed), "{:?}", sent.borrow());
-    assert!(!installs(&sent).contains(&Command::Install { app: "vectorcraft".into() }), "{:?}", sent.borrow());
+    assert!(!installs(&sent).contains(&Command::Install { app: "materialcraft".into() }), "{:?}", sent.borrow());
 }
 
 #[test]
@@ -1103,28 +1153,28 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
 /// and the same fallback rather than a plain install (#1621).
 fn a_connection_caused_pause_keeps_the_agreed_version() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_for("vectorcraft", windows_with_msi_vectorcraft("0.24.0"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
     queue.borrow_mut().extend([
-        Event::GoBackFallback { app: "vectorcraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
+        Event::GoBackFallback { app: "materialcraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
         Event::JobFinished {
-            app: "vectorcraft".into(),
-            result: Err("VectorCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
+            app: "materialcraft".into(),
+            result: Err("MaterialCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
         },
     ]);
     h.run_steps(6);
     sent.borrow_mut().clear();
     h.get_by_label("Go back").click();
     h.run_steps(4);
-    let agreed = Command::InstallChosen { app: "vectorcraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
+    let agreed = Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
     assert_eq!(installs(&sent), std::slice::from_ref(&agreed), "{:?}", sent.borrow());
     // The connection keeps dropping: the download pauses, and the job ends as a pause that says so.
     queue.borrow_mut().extend([
-        Event::Paused { app: "vectorcraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
-        Event::JobFinished { app: "vectorcraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED_BY_CONNECTION.into()) },
+        Event::Paused { app: "materialcraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
+        Event::JobFinished { app: "materialcraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED_BY_CONNECTION.into()) },
     ]);
     h.run_steps(6);
     h.get_by_label_contains("the connection keeps dropping");
@@ -1138,7 +1188,7 @@ fn a_connection_caused_pause_keeps_the_agreed_version() {
         h.run_steps(3);
     }
     assert!(installs(&sent).contains(&agreed), "{:?}", sent.borrow());
-    assert!(!installs(&sent).contains(&Command::Install { app: "vectorcraft".into() }), "{:?}", sent.borrow());
+    assert!(!installs(&sent).contains(&Command::Install { app: "materialcraft".into() }), "{:?}", sent.borrow());
 }
 
 #[test]
@@ -1146,19 +1196,19 @@ fn a_connection_caused_pause_keeps_the_agreed_version() {
 /// waits while the check still has an older release on screen.
 fn the_dialog_waits_for_the_latest_release_it_names() {
     let (rc, latest) = rc_and_latest();
-    let older = windows_vectorcraft("0.23.0");
+    let older = windows_materialcraft("0.23.0");
     let (mut h, sent, queue) =
-        version_menu_for("vectorcraft", windows_with_msi_vectorcraft("0.24.0-rc.1"), older.clone(), vec![rc, latest.clone(), older]);
+        version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0-rc.1"), older.clone(), vec![rc, latest.clone(), older]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     assert!(dialog_button(&h, "Install version v0.23.1").accesskit_node().is_disabled(), "v0.23.0 is still the checked release");
     assert!(h.query_by_label("Install version v0.23.0").is_none(), "the older checked release is never offered");
-    queue.borrow_mut().push(Event::Latest { app: "vectorcraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
+    queue.borrow_mut().push(Event::Latest { app: "materialcraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
     h.run_steps(4);
     sent.borrow_mut().clear();
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
-    assert_eq!(installs(&sent), [Command::InstallChosen { app: "vectorcraft".into(), tag: "v0.23.1".into(), fallback: None }]);
+    assert_eq!(installs(&sent), [Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: None }]);
 }
 
 #[test]
@@ -1430,9 +1480,9 @@ fn windows_package_harness(
 #[test]
 fn the_install_folder_default_follows_the_package_the_backend_falls_back_to() {
     let (mut h, initial) =
-        windows_package_harness(&[("gridcraft", &["gridcraft-0.6.0-windows-x86.msi"])], vec![artcraft_launcher_core::PackageKind::PortableZip]);
+        windows_package_harness(&[("mailcraft", &["mailcraft-0.6.0-windows-x86.msi"])], vec![artcraft_launcher_core::PackageKind::PortableZip]);
     h.run_steps(8);
-    discover_management(&mut h, "gridcraft");
+    discover_management(&mut h, "mailcraft");
     h.get_by_label("Install").scroll_to_me();
     h.run_steps(3);
     h.get_by_label("Install").click();
@@ -1457,10 +1507,10 @@ fn settings_shows_a_default_folder_only_when_every_app_shares_it() {
         h.run_steps(3);
         initial.take()
     };
-    let x64 = ["gridcraft-0.6.0-windows-x64.msi", "gridcraft-0.6.0-windows-x86.msi"];
-    let shared = open_settings_browse(&[("gridcraft", &x64), ("vectorcraft", &["vectorcraft-0.6.0-windows-x64.msi"])]);
+    let x64 = ["materialcraft-0.6.0-windows-x64.msi", "materialcraft-0.6.0-windows-x86.msi"];
+    let shared = open_settings_browse(&[("materialcraft", &x64), ("mailcraft", &["mailcraft-0.6.0-windows-x64.msi"])]);
     assert_eq!(shared, Some(Some("Msi X64".into())));
-    let mixed = open_settings_browse(&[("gridcraft", &x64), ("vectorcraft", &["vectorcraft-0.6.0-windows-x86.msi"])]);
+    let mixed = open_settings_browse(&[("materialcraft", &x64), ("mailcraft", &["mailcraft-0.6.0-windows-x86.msi"])]);
     assert_eq!(mixed, Some(None));
 }
 
@@ -4502,19 +4552,19 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
             self.0.now()
         }
         fn download_size(&self, app: &str) -> Option<(PackageKind, u64)> {
-            (app == "gridcraft").then_some(self.1).flatten()
+            (app == "materialcraft").then_some(self.1).flatten()
         }
     }
     for (manage, installer_size, has_plan) in
         [(false, 100 << 20, true), (false, 0, true), (true, 100 << 20, true), (true, 0, true), (true, 100 << 20, false)]
     {
-        let mut r = release("gridcraft", "0.5.0", NOW);
+        let mut r = release("materialcraft", "0.5.0", NOW);
         r.assets = [("windows-x64.msi", installer_size), ("windows-x64-portable.zip", 2 << 30), ("linux-x86_64.AppImage", 3 << 20)]
             .into_iter()
             .map(|(suffix, size)| Asset {
-                name: format!("gridcraft-0.5.0-{suffix}"),
+                name: format!("materialcraft-0.5.0-{suffix}"),
                 size,
-                url: format!("https://github.com/storytold/gridcraft/releases/download/v0.5.0/gridcraft-0.5.0-{suffix}"),
+                url: format!("https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-{suffix}"),
                 sha256: None,
             })
             .collect();
@@ -4522,13 +4572,13 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
         let mut backend = Some(Windows(
             Fake {
                 events: vec![
-                    Event::Latest { app: "gridcraft".into(), latest: LatestRelease::Found(r), from: Origin::ArtCraftApi },
+                    Event::Latest { app: "materialcraft".into(), latest: LatestRelease::Found(r), from: Origin::ArtCraftApi },
                     Event::Detected {
-                        app: "gridcraft".into(),
+                        app: "materialcraft".into(),
                         installed: Some(Installed {
                             version: version::parse("0.4.0"),
                             source: InstallSource::MacApp,
-                            location: "/fixture/GridCraft.app".into(),
+                            location: "/fixture/MaterialCraft.app".into(),
                             package: None,
                             externally_managed: false,
                             origin: None,
@@ -4563,7 +4613,7 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
         h.run_steps(4);
         // Keep the target card in view regardless of the suite's alphabetical order.
         h.get_by_role(egui::accesskit::Role::TextInput).click();
-        h.get_by_role(egui::accesskit::Role::TextInput).type_text("GridCraft");
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("MaterialCraft");
         h.run_steps(4);
         if manage && has_plan && installer_size > 0 {
             h.get_by_label("Download size: 100 MB");

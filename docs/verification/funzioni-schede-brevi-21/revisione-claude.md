@@ -155,3 +155,5 @@ Misure fatte in sola lettura con uno script Python su `crates/core/shifter.json`
 | Bassa 7: dichiarare che `partial` e `unsupported` contano come prova | Corretto nei docs e nel README. |
 | Bassa 8: regola 13 e 33 | Nessun `unwrap` fuori dai test; comandi eseguiti scritti nella PR. |
 | Bassa 9: test cambiato in tauri-proof e parentesi sbagliata nel README | Già detto nella PR; parentesi corretta. |
+
+**Aggiornamento dopo la decisione della regia (Media 1).** Le funzioni già presenti prima del #21 restano spuntate come prima: la regola «senza prove = non spuntata» vale solo per le 281 funzioni nuove, marcate con il campo `added` in `funzioni.json`. Loom (openscreen 83 %) e Granola tornano come prima; test di core: profili non toccati con tutte le funzioni spuntate, Loom con openscreen a 83 %, profilo di prova con funzioni vecchie, nuove con prova di ogni tipo e nuove senza prova.

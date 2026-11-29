@@ -1344,7 +1344,8 @@
               "en": "Edit text in PDFs"
             },
             "source": "https://help.abbyy.com/en-us/finereader/16/user_guide/edittext/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "compare-documents",
@@ -1353,7 +1354,8 @@
               "en": "Compare documents"
             },
             "source": "https://pdf.abbyy.com/how-to/compare-documents/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "convert-word-excel",
@@ -1362,7 +1364,8 @@
               "en": "Convert to Word and Excel"
             },
             "source": "https://pdf.abbyy.com/how-to/create-and-convert-pdfs/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1387,7 +1390,8 @@
               "en": "Audio warping and tempo"
             },
             "source": "https://www.ableton.com/en/live-manual/12/audio-clips-tempo-and-warping/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "recording-clips",
@@ -1396,7 +1400,8 @@
               "en": "Record audio and MIDI clips"
             },
             "source": "https://www.ableton.com/en/live-manual/12/recording-new-clips/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mixer",
@@ -1405,7 +1410,8 @@
               "en": "Mixer and tracks"
             },
             "source": "https://www.ableton.com/en/live-manual/12/mixing/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1439,7 +1445,8 @@
               "en": "Expressions"
             },
             "source": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "motion-tracking",
@@ -1448,7 +1455,8 @@
               "en": "Motion tracking"
             },
             "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1473,7 +1481,8 @@
               "en": "Drag-and-drop analysis workspace"
             },
             "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/home",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "segments",
@@ -1482,7 +1491,8 @@
               "en": "Visitor segments"
             },
             "source": "https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "attribution",
@@ -1491,7 +1501,8 @@
               "en": "Conversion attribution"
             },
             "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/panels/attribution",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1516,7 +1527,8 @@
               "en": "Parent pages (master pages)"
             },
             "source": "https://helpx.adobe.com/indesign/using/parent-pages.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "text-styles",
@@ -1525,7 +1537,8 @@
               "en": "Character and paragraph styles"
             },
             "source": "https://helpx.adobe.com/indesign/using/paragraph-character-styles.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "pdf-export",
@@ -1534,7 +1547,8 @@
               "en": "PDF export for print"
             },
             "source": "https://helpx.adobe.com/indesign/using/exporting-publishing-pdf.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1559,7 +1573,8 @@
               "en": "Watch folders"
             },
             "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/overview-media-encoder-user-interface.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "custom-presets",
@@ -1568,7 +1583,8 @@
               "en": "Custom presets"
             },
             "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/custom-encoding-presets.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export-settings",
@@ -1577,7 +1593,8 @@
               "en": "Export settings"
             },
             "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1602,7 +1619,8 @@
               "en": "Remote control of an Android phone"
             },
             "source": "https://www.airdroid.com/personal/remote-control-android-devices/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "screen-mirroring",
@@ -1611,7 +1629,8 @@
               "en": "Mirror the phone screen"
             },
             "source": "https://www.airdroid.com/personal/screen-mirroring/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "notifications-sms",
@@ -1620,7 +1639,8 @@
               "en": "Notifications and SMS on the computer"
             },
             "source": "https://www.airdroid.com/personal/sms-notification-call-on-pc/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1645,7 +1665,8 @@
               "en": "Interactive routing"
             },
             "source": "https://www.altium.com/documentation/altium-designer/pcb/routing/interactive",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "design-rule-check",
@@ -1654,7 +1675,8 @@
               "en": "Design rule check"
             },
             "source": "https://www.altium.com/documentation/altium-designer/pcb/drc",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "schematic-validation",
@@ -1663,7 +1685,8 @@
               "en": "Schematic validation"
             },
             "source": "https://www.altium.com/documentation/altium-designer/schematic/design-validation",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1688,7 +1711,8 @@
               "en": "Unattended access"
             },
             "source": "https://support.anydesk.com/docs/unattended-access",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "file-transfer",
@@ -1697,7 +1721,8 @@
               "en": "File transfer"
             },
             "source": "https://support.anydesk.com/docs/file-manager-and-file-transfer",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "session-recording",
@@ -1706,7 +1731,8 @@
               "en": "Session recording"
             },
             "source": "https://support.anydesk.com/docs/session-recording",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1731,7 +1757,8 @@
               "en": "Watch folders"
             },
             "source": "https://support.apple.com/guide/compressor/use-watch-folders-cpsra6b76395/6.0/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "effects",
@@ -1740,7 +1767,8 @@
               "en": "Video and audio effects"
             },
             "source": "https://support.apple.com/guide/compressor/add-and-remove-effects-cpsrb72504ce/6.0/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "hdr-color-space",
@@ -1749,7 +1777,8 @@
               "en": "Color space and HDR"
             },
             "source": "https://support.apple.com/guide/compressor/modify-color-space-and-hdr-metadata-cpsr6b7c489e/6.0/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1774,7 +1803,8 @@
               "en": "Geoprocessing tools"
             },
             "source": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/geoprocessing/basics/what-is-geoprocessing-.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "layouts",
@@ -1783,7 +1813,8 @@
               "en": "Map layouts for printing"
             },
             "source": "https://doc.esri.com/en/arcgis-pro/latest/help/layouts/layouts-in-arcgis-pro.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "editing",
@@ -1792,7 +1823,8 @@
               "en": "Edit geographic data"
             },
             "source": "https://doc.esri.com/en/arcgis-pro/latest/help/editing/overview-of-desktop-editing.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1817,7 +1849,8 @@
               "en": "Interactive schedules"
             },
             "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/055_InteractiveSchedule/055_InteractiveSchedule-1.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "teamwork",
@@ -1826,7 +1859,8 @@
               "en": "Teamwork on one project"
             },
             "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/080_Collaboration/080_Collaboration-2.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "ifc",
@@ -1835,7 +1869,8 @@
               "en": "Import and export IFC"
             },
             "source": "https://help.graphisoft.com/AC/30/INT/Topics/121_IFC/121_IFC-5.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1860,7 +1895,8 @@
               "en": "Custom fields"
             },
             "source": "https://developers.asana.com/docs/custom-fields-guide",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "dependencies",
@@ -1869,7 +1905,8 @@
               "en": "Task dependencies"
             },
             "source": "https://developers.asana.com/reference/adddependenciesfortask",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1894,7 +1931,8 @@
               "en": "Onion skinning"
             },
             "source": "https://www.aseprite.org/docs/onion-skinning/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "sprite-sheet",
@@ -1903,7 +1941,8 @@
               "en": "Export sprite sheets"
             },
             "source": "https://www.aseprite.org/docs/sprite-sheet/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "indexed-palette",
@@ -1912,7 +1951,8 @@
               "en": "Indexed color mode and palette"
             },
             "source": "https://www.aseprite.org/docs/color-mode/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1937,7 +1977,8 @@
               "en": "Smart playlists"
             },
             "source": "https://help.audirvana.com/en/support/solutions/articles/202000050836-how-to-create-a-smart-playlist-",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "upsampling",
@@ -1946,7 +1987,8 @@
               "en": "Upsampling and oversampling"
             },
             "source": "https://help.audirvana.com/en/support/solutions/articles/202000050818-how-to-setup-upsampling-in-audirv%C4%81na-",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "audio-plugins",
@@ -1955,7 +1997,8 @@
               "en": "Audio plugins for EQ and correction"
             },
             "source": "https://help.audirvana.com/en/support/solutions/articles/202000051049-how-to-use-plugins-for-eq-or-acoustic-correction-in-audirv%C4%81na-",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -1980,7 +2023,8 @@
               "en": "Layers"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-FA005756-B8F5-4A78-988F-31335A68D77C.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "dimensions",
@@ -1989,7 +2033,8 @@
               "en": "Dimensions and dimension styles"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-9810D35D-E975-49E2-88EA-51FE4ACC92DB.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "layouts",
@@ -1998,7 +2043,8 @@
               "en": "Layouts and viewports"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-DF5C5E9A-113E-456E-AFC4-4CEDAEE60A78.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2054,7 +2100,8 @@
               "en": "Keyframe animation and curves"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Animation/files/GUID-6D38EAEA-6032-471E-BD0E-54A74D4443C0.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "skinning",
@@ -2063,7 +2110,8 @@
               "en": "Rigging and skin binding"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharacterAnimation/files/GUID-8DBA9E62-3854-4348-A0AD-1F981ECEA54F.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "ncloth",
@@ -2072,7 +2120,8 @@
               "en": "Cloth simulation (nCloth)"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharEffEnvBuild/files/GUID-ED791F1C-8412-4785-829F-9925F2604E8A.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2097,7 +2146,8 @@
               "en": "Automatic scan registration"
             },
             "source": "https://help.autodesk.com/cloudhelp/2018/ENU/Reality-Capture/files/GUID-F863ED13-20A7-4873-AE42-2AAFDDF02295.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "ground-classification",
@@ -2106,7 +2156,8 @@
               "en": "Ground classification"
             },
             "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/Classifications/auto_ground_classification.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export-formats",
@@ -2115,7 +2166,8 @@
               "en": "Export to E57, PTS and RCP"
             },
             "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/project_save_export.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2140,7 +2192,8 @@
               "en": "File restore"
             },
             "source": "https://www.backblaze.com/computer-backup/docs/create-a-restore",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "version-history",
@@ -2149,7 +2202,8 @@
               "en": "Version history"
             },
             "source": "https://www.backblaze.com/computer-backup/docs/version-history",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "exclusions",
@@ -2158,7 +2212,8 @@
               "en": "Folder exclusions"
             },
             "source": "https://www.backblaze.com/computer-backup/docs/back-up-select-folders",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2183,7 +2238,8 @@
               "en": "Clipboard history"
             },
             "source": "https://docs.folivora.ai/docs/actions/clipboard-manager/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "trackpad-gestures",
@@ -2192,7 +2248,8 @@
               "en": "Trackpad and Magic Mouse gestures"
             },
             "source": "https://docs.folivora.ai/docs/trackpad-mouse/magic-mouse-trackpad/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "window-snapping",
@@ -2201,7 +2258,8 @@
               "en": "Window snapping"
             },
             "source": "https://docs.folivora.ai/docs/window-snapping/basic-setup/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2226,7 +2284,8 @@
               "en": "Collaborative review sessions"
             },
             "source": "https://support.bluebeam.com/user-manual/menus/window/attend-studio-session.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "page-scale",
@@ -2235,7 +2294,8 @@
               "en": "Drawing scale and measurements"
             },
             "source": "https://support.bluebeam.com/revu/how-to/set-the-page-scale-on-drawing.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "compare",
@@ -2244,7 +2304,8 @@
               "en": "Compare drawing revisions"
             },
             "source": "https://support.bluebeam.com/revu/features/compare-documents-vs-overlay-pages.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2269,7 +2330,8 @@
               "en": "Sync reading across devices"
             },
             "source": "https://docs.bookfusion.com/docs/reading/reading-across-devices",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "calibre",
@@ -2278,7 +2340,8 @@
               "en": "Connect Calibre"
             },
             "source": "https://docs.bookfusion.com/docs/Calibre/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "text-to-speech",
@@ -2287,7 +2350,8 @@
               "en": "Listen to books (text to speech)"
             },
             "source": "https://docs.bookfusion.com/docs/text-to-speech-&-audio/overview",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2312,7 +2376,8 @@
               "en": "Content calendar"
             },
             "source": "https://support.buffer.com/articles/how-to-use-buffers-calendar-feature-FSSKbH32DN",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "insights",
@@ -2321,7 +2386,8 @@
               "en": "Channel insights"
             },
             "source": "https://support.buffer.com/articles/using-insights-in-buffer-x4gLauQU5a",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "approvals",
@@ -2330,7 +2396,8 @@
               "en": "Drafts and approvals"
             },
             "source": "https://support.buffer.com/articles/managing-and-approving-draft-posts-57li7M8tDA",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2355,7 +2422,8 @@
               "en": "Record screen and camera"
             },
             "source": "https://support.techsmith.com/hc/en-us/articles/39968968889101-How-to-Record-Audio-and-Video-with-Camtasia-Editor",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "annotations",
@@ -2364,7 +2432,8 @@
               "en": "Callouts and annotations"
             },
             "source": "https://www.techsmith.com/learn/tutorials/camtasia/annotations/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "transitions",
@@ -2373,7 +2442,8 @@
               "en": "Transitions"
             },
             "source": "https://www.techsmith.com/learn/tutorials/camtasia/video-transitions/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2398,7 +2468,8 @@
               "en": "Automatic framing"
             },
             "source": "https://www.chiefarchitect.com/support/article/KB-00465/general-framing-guidelines.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "layout-templates",
@@ -2407,7 +2478,8 @@
               "en": "Layout templates"
             },
             "source": "https://www.chiefarchitect.com/support/article/KB-00737/creating-and-using-layout-templates.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "dwg-export",
@@ -2416,7 +2488,8 @@
               "en": "DWG and DXF export"
             },
             "source": "https://www.chiefarchitect.com/support/article/KB-00013/converting-plan-files-to-dwg-or-dxf.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2441,7 +2514,8 @@
               "en": "DNS record management"
             },
             "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "cache",
@@ -2450,7 +2524,8 @@
               "en": "Caching and CDN"
             },
             "source": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "waf-custom-rules",
@@ -2459,7 +2534,8 @@
               "en": "Firewall rules (WAF)"
             },
             "source": "https://developers.cloudflare.com/waf/custom-rules/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2484,7 +2560,8 @@
               "en": "Heartbeat monitoring"
             },
             "source": "https://cronitor.io/docs/heartbeat-monitoring",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "uptime-checks",
@@ -2493,7 +2570,8 @@
               "en": "Website and API uptime checks"
             },
             "source": "https://cronitor.io/docs/uptime-monitoring",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "status-pages",
@@ -2502,7 +2580,8 @@
               "en": "Public status pages"
             },
             "source": "https://cronitor.io/docs/status-pages",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2527,7 +2606,8 @@
               "en": "Sunburst disk map"
             },
             "source": "https://daisydiskapp.com/guide/4/en/UnderstandingSunburst/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "collector",
@@ -2536,7 +2616,8 @@
               "en": "Collector and file deletion"
             },
             "source": "https://daisydiskapp.com/guide/4/en/DeletingFiles/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "quick-look",
@@ -2545,7 +2626,8 @@
               "en": "File preview"
             },
             "source": "https://daisydiskapp.com/guide/4/en/Previewing/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2570,7 +2652,8 @@
               "en": "Custom dashboards"
             },
             "source": "https://www.datadoghq.com/product/platform/dashboards/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "log-management",
@@ -2579,7 +2662,8 @@
               "en": "Log management"
             },
             "source": "https://www.datadoghq.com/product/log-management/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "apm-tracing",
@@ -2588,7 +2672,8 @@
               "en": "Application tracing (APM)"
             },
             "source": "https://www.datadoghq.com/product/apm/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2613,7 +2698,8 @@
               "en": "Data editor"
             },
             "source": "https://www.jetbrains.com/help/datagrip/data-editor-and-viewer.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export-data",
@@ -2622,7 +2708,8 @@
               "en": "Export data"
             },
             "source": "https://www.jetbrains.com/help/datagrip/export-data.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "schema-comparison",
@@ -2631,7 +2718,8 @@
               "en": "Schema comparison"
             },
             "source": "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2656,7 +2744,8 @@
               "en": "Video captions"
             },
             "source": "https://help.descript.com/visuals/captions",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "text-editing",
@@ -2665,7 +2754,8 @@
               "en": "Edit by editing the transcript"
             },
             "source": "https://help.descript.com/getting-started/edit-like-a-doc",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "studio-sound",
@@ -2674,7 +2764,8 @@
               "en": "Voice audio cleanup"
             },
             "source": "https://help.descript.com/effects-animations-transitions/studio-sound",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2699,7 +2790,8 @@
               "en": "File version history"
             },
             "source": "https://help.dropbox.com/delete-restore/version-history-overview",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "online-only",
@@ -2708,7 +2800,8 @@
               "en": "Online-only files"
             },
             "source": "https://help.dropbox.com/desktop-web/smart-sync",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "file-requests",
@@ -2717,7 +2810,8 @@
               "en": "Collect files with requests"
             },
             "source": "https://help.dropbox.com/share/create-file-request",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2742,7 +2836,8 @@
               "en": "Find full text"
             },
             "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/07searchingonline/how_tofind_retrvefulltext.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "duplicates",
@@ -2751,7 +2846,8 @@
               "en": "Find duplicates"
             },
             "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/04search/finding_duplicaterefs.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "cite-while-you-write",
@@ -2760,7 +2856,8 @@
               "en": "Cite while you write"
             },
             "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/09word/the_cwyw_cmmnds_word-win.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2785,7 +2882,8 @@
               "en": "PBR materials"
             },
             "source": "https://documentation.chaos.com/space/ENSCAPE/841023490/Materials",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "asset-library",
@@ -2794,7 +2892,8 @@
               "en": "3D asset library"
             },
             "source": "https://documentation.chaos.com/space/ENSCAPE/841810013/Cosmos+Asset+Library",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "video-editor",
@@ -2803,7 +2902,8 @@
               "en": "Video editor"
             },
             "source": "https://documentation.chaos.com/space/ENSCAPE/842235911/Video+in+Enscape",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2828,7 +2928,8 @@
               "en": "Web Clipper"
             },
             "source": "https://help.evernote.com/hc/en-us/articles/209125877-Evernote-Web-Clipper-Quick-Start-Guide",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "notebooks",
@@ -2837,7 +2938,8 @@
               "en": "Organize with notebooks"
             },
             "source": "https://help.evernote.com/hc/en-us/articles/209005637-Organize-with-notebooks",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "annotate",
@@ -2846,7 +2948,8 @@
               "en": "Annotate images and PDFs"
             },
             "source": "https://help.evernote.com/hc/en-us/articles/209005587-Annotate-images-and-PDFs",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2871,7 +2974,8 @@
               "en": "Subtitle timing and timecode"
             },
             "source": "https://eztitles.com/Webhelp/EZTitles/enter_and_modify_timecode.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "shot-changes",
@@ -2880,7 +2984,8 @@
               "en": "Shot change detection"
             },
             "source": "https://eztitles.com/Webhelp/EZTitles/shot_change_detection.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export-ebu-stl",
@@ -2889,7 +2994,8 @@
               "en": "Export to EBU STL"
             },
             "source": "https://eztitles.com/Webhelp/EZTitles/export_subtitles_ebu.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2914,7 +3020,8 @@
               "en": "Multicam editing"
             },
             "source": "https://support.apple.com/guide/final-cut-pro/intro-to-multicam-editing-ver23c76439/mac",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "color-correction",
@@ -2923,7 +3030,8 @@
               "en": "Color correction"
             },
             "source": "https://support.apple.com/guide/final-cut-pro/intro-to-color-correction-effects-verca9e937d/mac",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "proxy-media",
@@ -2932,7 +3040,8 @@
               "en": "Proxy media workflow"
             },
             "source": "https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verb8e5f6fd/mac",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -2957,7 +3066,8 @@
               "en": "Piano roll"
             },
             "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mixer",
@@ -2966,7 +3076,8 @@
               "en": "Mixer and effects"
             },
             "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "playlist",
@@ -2975,7 +3086,8 @@
               "en": "Playlist arrangement"
             },
             "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3000,7 +3112,8 @@
               "en": "Time tracking"
             },
             "source": "https://www.freshbooks.com/features/time-tracking",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "expenses",
@@ -3009,7 +3122,8 @@
               "en": "Expense tracking"
             },
             "source": "https://www.freshbooks.com/features/expense-management",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "profit-loss-report",
@@ -3018,7 +3132,8 @@
               "en": "Profit and loss report"
             },
             "source": "https://www.freshbooks.com/financial-reporting",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3043,7 +3158,8 @@
               "en": "Bulk scheduling"
             },
             "source": "https://help.hootsuite.com/s/article/bulk-schedule",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "streams",
@@ -3052,7 +3168,8 @@
               "en": "Monitoring with streams"
             },
             "source": "https://help.hootsuite.com/s/article/overview-streams",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "inbox-analytics",
@@ -3061,7 +3178,8 @@
               "en": "Inbox performance reports"
             },
             "source": "https://help.hootsuite.com/s/article/inbox-analytics-report",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3086,7 +3204,8 @@
               "en": "Marketing automation workflows"
             },
             "source": "https://knowledge.hubspot.com/workflows/create-workflows",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "marketing-email",
@@ -3095,7 +3214,8 @@
               "en": "Marketing emails"
             },
             "source": "https://knowledge.hubspot.com/marketing-email/create-and-send-marketing-emails",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "forms",
@@ -3104,7 +3224,8 @@
               "en": "Lead capture forms"
             },
             "source": "https://knowledge.hubspot.com/forms/create-and-edit-forms",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3138,7 +3259,8 @@
               "en": "Fan control"
             },
             "source": "https://bjango.com/help/istatmenus7/fans/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "smart",
@@ -3147,7 +3269,8 @@
               "en": "Drive health (S.M.A.R.T.)"
             },
             "source": "https://bjango.com/help/istatmenus7/smart/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3172,7 +3295,8 @@
               "en": "Code refactoring"
             },
             "source": "https://www.jetbrains.com/help/idea/refactoring-source-code.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "debugger",
@@ -3181,7 +3305,8 @@
               "en": "Debugger"
             },
             "source": "https://www.jetbrains.com/help/idea/debugging-code.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "git",
@@ -3190,7 +3315,8 @@
               "en": "Git version control"
             },
             "source": "https://www.jetbrains.com/help/idea/commit-and-push-changes.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3215,7 +3341,8 @@
               "en": "Sprints"
             },
             "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-sprint/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "boards",
@@ -3224,7 +3351,8 @@
               "en": "Boards with columns"
             },
             "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-jira-software-board/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "jql",
@@ -3233,7 +3361,8 @@
               "en": "Advanced search (JQL)"
             },
             "source": "https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3258,7 +3387,8 @@
               "en": "Environment lighting (HDRI)"
             },
             "source": "https://manuals.keyshot.com/kss2026/en-us/manual/environments.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "animation",
@@ -3267,7 +3397,8 @@
               "en": "Timeline animation"
             },
             "source": "https://manuals.keyshot.com/kss2026/en-us/manual/working-with-animations.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "depth-of-field",
@@ -3276,7 +3407,8 @@
               "en": "Depth of field"
             },
             "source": "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3301,7 +3433,8 @@
               "en": "Automation modes"
             },
             "source": "https://support.apple.com/guide/logicpro/choose-automation-modes-lgcpb1a6ab26/mac",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "piano-roll",
@@ -3310,7 +3443,8 @@
               "en": "MIDI Piano Roll editor"
             },
             "source": "https://support.apple.com/guide/logicpro/overview-lgcpa9111b0d/mac",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "flex-time",
@@ -3319,7 +3453,8 @@
               "en": "Flex Time (audio timing)"
             },
             "source": "https://support.apple.com/guide/logicpro/flex-time-and-pitch-overview-lgcp15968647/mac",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3344,7 +3479,8 @@
               "en": "Import Visio and other files"
             },
             "source": "https://help.lucid.co/hc/en-us/articles/16389149809428-Import-files-into-Lucidchart",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "collaboration",
@@ -3353,7 +3489,8 @@
               "en": "Real-time collaboration"
             },
             "source": "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "data-linking",
@@ -3362,7 +3499,8 @@
               "en": "Link data to a diagram"
             },
             "source": "https://help.lucid.co/hc/en-us/articles/16493391394068-Link-data-to-a-Lucidchart-document",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3387,7 +3525,8 @@
               "en": "Ray tracing"
             },
             "source": "https://support.lumion.com/hc/en-us/articles/7442305609628",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "effects",
@@ -3396,7 +3535,8 @@
               "en": "Photo and movie effects"
             },
             "source": "https://support.lumion.com/hc/en-us/articles/18454762855452",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "model-import",
@@ -3405,7 +3545,8 @@
               "en": "CAD and BIM model import"
             },
             "source": "https://support.lumion.com/hc/en-us/articles/360003455174",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3430,7 +3571,8 @@
               "en": "Synced brightness"
             },
             "source": "https://lunar.fyi/pro",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "light-sensor",
@@ -3439,7 +3581,8 @@
               "en": "External ambient light sensor"
             },
             "source": "https://lunar.fyi/sensor",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "shortcuts",
@@ -3448,7 +3591,8 @@
               "en": "Shortcuts automations"
             },
             "source": "https://lunar.fyi/shortcuts",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3473,7 +3617,8 @@
               "en": "Windows in any active Space"
             },
             "source": "https://magnet.crowdcafe.com/faq.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "snap-edges",
@@ -3482,7 +3627,8 @@
               "en": "Snap to edges and corners"
             },
             "source": "https://magnet.crowdcafe.com/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3507,7 +3653,8 @@
               "en": "Segment contacts"
             },
             "source": "https://mailchimp.com/help/getting-started-with-segments/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "automation-flows",
@@ -3516,7 +3663,8 @@
               "en": "Marketing automation flows"
             },
             "source": "https://mailchimp.com/help/create-customer-journey/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "landing-pages",
@@ -3525,7 +3673,8 @@
               "en": "Landing pages"
             },
             "source": "https://mailchimp.com/help/about-landing-pages/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3550,7 +3699,8 @@
               "en": "Online-only files (Files On-Demand)"
             },
             "source": "https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "version-history",
@@ -3559,7 +3709,8 @@
               "en": "File version history"
             },
             "source": "https://support.microsoft.com/en-us/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "restore-onedrive",
@@ -3568,7 +3719,8 @@
               "en": "Restore the whole OneDrive"
             },
             "source": "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3593,7 +3745,8 @@
               "en": "Slide transitions"
             },
             "source": "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "animations",
@@ -3602,7 +3755,8 @@
               "en": "Object animations"
             },
             "source": "https://support.microsoft.com/en-us/powerpoint/change-remove-or-turn-off-animation-effects-in-powerpoint",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "slide-master",
@@ -3611,7 +3765,8 @@
               "en": "Slide master and layouts"
             },
             "source": "https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3636,7 +3791,8 @@
               "en": "Critical path"
             },
             "source": "https://support.microsoft.com/en-us/project/show-the-critical-path-of-your-project-in-project",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "baseline",
@@ -3645,7 +3801,8 @@
               "en": "Project baseline"
             },
             "source": "https://support.microsoft.com/en-us/project/set-and-save-a-baseline",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "resource-leveling",
@@ -3654,7 +3811,8 @@
               "en": "Resource leveling"
             },
             "source": "https://support.microsoft.com/en-us/project/distribute-project-work-evenly-level-resource-assignments",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3679,7 +3837,8 @@
               "en": "Shapes for flowcharts"
             },
             "source": "https://help.miro.com/hc/en-us/articles/360017730713-Shapes",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "connection-lines",
@@ -3688,7 +3847,8 @@
               "en": "Connection lines"
             },
             "source": "https://help.miro.com/hc/en-us/articles/360017730733-Connection-lines",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mermaid",
@@ -3697,7 +3857,8 @@
               "en": "Mermaid diagrams from code"
             },
             "source": "https://help.miro.com/hc/en-us/articles/7004628130962-Create-Mermaid-diagrams",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3722,7 +3883,8 @@
               "en": "Import audio or video files"
             },
             "source": "https://help.otter.ai/hc/en-us/articles/360047733574-Import-an-audio-or-video-file",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export-srt",
@@ -3731,7 +3893,8 @@
               "en": "Export to text and SRT"
             },
             "source": "https://help.otter.ai/hc/en-us/articles/360047733634-Export-conversations",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "meeting-transcription",
@@ -3740,7 +3903,8 @@
               "en": "Transcribe Meet and Zoom meetings"
             },
             "source": "https://help.otter.ai/hc/en-us/articles/1500001857021-Otter-Chrome-extension",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3765,7 +3929,8 @@
               "en": "Live TV and DVR"
             },
             "source": "https://support.plex.tv/articles/225877347-live-tv-dvr/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "hw-transcoding",
@@ -3774,7 +3939,8 @@
               "en": "Hardware-accelerated transcoding"
             },
             "source": "https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mobile-downloads",
@@ -3783,7 +3949,8 @@
               "en": "Download media to a phone for offline viewing"
             },
             "source": "https://support.plex.tv/articles/download-ios-android/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3817,7 +3984,8 @@
               "en": "Role-based access control"
             },
             "source": "https://docs.portainer.io/advanced/docker-roles-and-permissions",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "app-templates",
@@ -3826,7 +3994,8 @@
               "en": "Stack templates"
             },
             "source": "https://docs.portainer.io/user/docker/templates/deploy-stack",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3851,7 +4020,8 @@
               "en": "Request collections"
             },
             "source": "https://learning.postman.com/docs/use/use-collections/overview/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "test-scripts",
@@ -3860,7 +4030,8 @@
               "en": "Automated response tests"
             },
             "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mock-servers",
@@ -3869,7 +4040,8 @@
               "en": "API mock servers"
             },
             "source": "https://learning.postman.com/docs/design-apis/mock-apis/mock-servers/overview/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3894,7 +4066,8 @@
               "en": "Layer masks and locks"
             },
             "source": "https://help.procreate.com/procreate/handbook/layers/layers-mask",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "animation",
@@ -3903,7 +4076,8 @@
               "en": "Frame animation"
             },
             "source": "https://help.procreate.com/procreate/handbook/animation/animation-interface",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "liquify",
@@ -3912,7 +4086,8 @@
               "en": "Liquify warping"
             },
             "source": "https://help.procreate.com/procreate/handbook/adjustments/adjustments-liquify",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3939,7 +4114,8 @@
               "en": "Time-stretch audio to tempo"
             },
             "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1438",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mix-automation",
@@ -3948,7 +4124,8 @@
               "en": "Mix automation"
             },
             "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1672",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "midi",
@@ -3957,7 +4134,8 @@
               "en": "MIDI sequencing"
             },
             "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=110",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -3982,7 +4160,8 @@
               "en": "Flashcards"
             },
             "source": "https://help.quizlet.com/hc/en-us/articles/360030988091-Studying-with-Flashcards",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "study-path",
@@ -3991,7 +4170,8 @@
               "en": "Personalized study path"
             },
             "source": "https://help.quizlet.com/hc/en-us/articles/360048314692-Setting-up-a-study-path",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "test",
@@ -4000,7 +4180,8 @@
               "en": "Practice test mode"
             },
             "source": "https://help.quizlet.com/hc/en-us/articles/360030642972-Studying-with-Test",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4025,7 +4206,8 @@
               "en": "One-way sync (read only)"
             },
             "source": "https://help.resilio.com/hc/en-us/articles/204754279-Is-one-way-synchronization-possible",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "selective-sync",
@@ -4034,7 +4216,8 @@
               "en": "Selective sync"
             },
             "source": "https://help.resilio.com/hc/en-us/articles/205458095-Selective-Sync",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "archive",
@@ -4043,7 +4226,8 @@
               "en": "File version archive"
             },
             "source": "https://help.resilio.com/hc/en-us/articles/204754239-Using-Archive-for-file-versioning-and-restoring-deleted-files",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4068,7 +4252,8 @@
               "en": "Parametric families"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-6DDC1D52-E847-4835-8F9A-466531E5FD29.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "worksharing",
@@ -4077,7 +4262,8 @@
               "en": "Team worksharing on one model"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Collaborate/files/GUID-6ED32B4D-4BDE-4AB0-83A8-C2D284AD0950.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "schedules",
@@ -4086,7 +4272,8 @@
               "en": "Schedules and quantities"
             },
             "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-73090B70-8A13-4E12-909C-F25D724D5BA7.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4111,7 +4298,8 @@
               "en": "Invite guests to the studio"
             },
             "source": "https://support.riverside.com/hc/en-us/articles/5252390112413-Invite-participants-to-record-in-your-studio",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "local-tracks",
@@ -4120,7 +4308,8 @@
               "en": "Separate local tracks"
             },
             "source": "https://support.riverside.com/hc/en-us/articles/5599382543389-Glossary",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "in-person",
@@ -4129,7 +4318,8 @@
               "en": "Record in-person guests"
             },
             "source": "https://support.riverside.com/hc/en-us/articles/30009945147165-Record-in-person-and-hybrid-sessions",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4154,7 +4344,8 @@
               "en": "Wavetable and sample oscillators"
             },
             "source": "https://xferrecords.com/web-manual/serum-2/exploring-sound-design-in-serum",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "filters-routing",
@@ -4163,7 +4354,8 @@
               "en": "Filters and routing"
             },
             "source": "https://xferrecords.com/web-manual/serum-2/routing-an-oscillator-or-filter",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "modulation",
@@ -4172,7 +4364,8 @@
               "en": "LFO and envelope modulation"
             },
             "source": "https://xferrecords.com/web-manual/serum-2/exploring-serum",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4197,7 +4390,8 @@
               "en": "Support structures"
             },
             "source": "https://www.simplify3d.com/resources/articles/adding-and-modifying-support-structures/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "variable-settings",
@@ -4206,7 +4400,8 @@
               "en": "Different settings for different regions"
             },
             "source": "https://www.simplify3d.com/resources/articles/different-settings-for-different-regions-of-a-model/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "multi-extruder",
@@ -4215,7 +4410,8 @@
               "en": "Printing with multiple extruders"
             },
             "source": "https://www.simplify3d.com/resources/articles/printing-with-multiple-extruders/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4240,7 +4436,8 @@
               "en": "Color formats"
             },
             "source": "https://docs.sipapp.io/color-formats",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "palettes",
@@ -4249,7 +4446,8 @@
               "en": "Color palettes"
             },
             "source": "https://docs.sipapp.io/palettes",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "contrast-checker",
@@ -4258,7 +4456,8 @@
               "en": "Contrast checker"
             },
             "source": "https://docs.sipapp.io/contrast-checker",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4283,7 +4482,8 @@
               "en": "3D visualization"
             },
             "source": "https://ww2.softplan.com/?page_id=12565",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "materials-list",
@@ -4292,7 +4492,8 @@
               "en": "Materials takeoff"
             },
             "source": "https://ww2.softplan.com/?page_id=188",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "review-viewer",
@@ -4301,7 +4502,8 @@
               "en": "3D model sharing"
             },
             "source": "https://ww2.softplan.com/?page_id=677",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4326,7 +4528,8 @@
               "en": "Publish a workbook"
             },
             "source": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "joins",
@@ -4335,7 +4538,8 @@
               "en": "Join data from multiple tables"
             },
             "source": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "calculated-fields",
@@ -4344,7 +4548,8 @@
               "en": "Calculated fields"
             },
             "source": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4369,7 +4574,8 @@
               "en": "Card and board automation"
             },
             "source": "https://support.atlassian.com/trello/docs/automation-overview/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "calendar-view",
@@ -4378,7 +4584,8 @@
               "en": "Calendar view"
             },
             "source": "https://support.atlassian.com/trello/docs/calendar-view/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "checklists",
@@ -4387,7 +4594,8 @@
               "en": "Card checklists"
             },
             "source": "https://support.atlassian.com/trello/docs/adding-checklists-to-cards/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4412,7 +4620,8 @@
               "en": "Branching logic"
             },
             "source": "https://help.typeform.com/hc/en-us/articles/360029116392-What-is-branching-logic",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export",
@@ -4421,7 +4630,8 @@
               "en": "Export responses"
             },
             "source": "https://help.typeform.com/hc/en-us/articles/360029253572-Export-your-responses",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "calculations",
@@ -4430,7 +4640,8 @@
               "en": "Score and price calculations"
             },
             "source": "https://help.typeform.com/hc/en-us/articles/360054424131-Add-a-price-or-score-calculation-to-your-form",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4464,7 +4675,8 @@
               "en": "Reusable prefabs"
             },
             "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-gameobjects/prefabs",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "animation",
@@ -4473,7 +4685,8 @@
               "en": "Animation of models and assets"
             },
             "source": "https://docs.unity.com/en-us/engine/6000.3/manual/animation-section",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4498,7 +4711,8 @@
               "en": "Visual scripting (Blueprints)"
             },
             "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "nanite",
@@ -4507,7 +4721,8 @@
               "en": "Virtualized geometry (Nanite)"
             },
             "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "lumen",
@@ -4516,7 +4731,8 @@
               "en": "Dynamic global illumination (Lumen)"
             },
             "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4541,7 +4757,8 @@
               "en": "Command and output blocks"
             },
             "source": "https://docs.warp.dev/terminal/blocks/block-basics/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "synchronized-inputs",
@@ -4550,7 +4767,8 @@
               "en": "Synchronized inputs"
             },
             "source": "https://docs.warp.dev/terminal/entry/synchronized-inputs/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "completions",
@@ -4559,7 +4777,8 @@
               "en": "Tab completions"
             },
             "source": "https://docs.warp.dev/terminal/command-completions/completions/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4584,7 +4803,8 @@
               "en": "Window search"
             },
             "source": "https://manytricks.com/witch/help/advanced.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "window-keys",
@@ -4593,7 +4813,8 @@
               "en": "Manage windows with the keyboard"
             },
             "source": "https://manytricks.com/witch/help/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "appearance",
@@ -4602,7 +4823,8 @@
               "en": "Panel appearance and presets"
             },
             "source": "https://manytricks.com/witch/help/appear.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4620,7 +4842,8 @@
               "en": "Isolated workspaces via Git worktrees"
             },
             "source": "https://docs.conductor.build/concepts/git-worktrees",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "diff-viewer",
@@ -4629,7 +4852,8 @@
               "en": "Diff viewer"
             },
             "source": "https://docs.conductor.build/reference/diff-viewer",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "checkpoint",
@@ -4638,7 +4862,8 @@
               "en": "Checkpoints and turn revert"
             },
             "source": "https://docs.conductor.build/reference/checkpoints",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "script-setup-progetto",
@@ -4647,7 +4872,8 @@
               "en": "Project setup scripts"
             },
             "source": "https://docs.conductor.build/configure-your-project",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4666,7 +4892,8 @@
               "en": "Projects"
             },
             "source": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "memoria",
@@ -4675,7 +4902,8 @@
               "en": "Memory"
             },
             "source": "https://help.openai.com/en/articles/8590148-memory-faq",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "ricerca-approfondita",
@@ -4684,7 +4912,8 @@
               "en": "Deep research"
             },
             "source": "https://help.openai.com/en/articles/10500283-deep-research",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "analisi-dati",
@@ -4693,7 +4922,8 @@
               "en": "Data analysis"
             },
             "source": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4712,7 +4942,8 @@
               "en": "Multiple selections"
             },
             "source": "https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "sistemi-di-build",
@@ -4721,7 +4952,8 @@
               "en": "Build systems"
             },
             "source": "https://www.sublimetext.com/docs/build_systems.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "indicizzazione-simboli",
@@ -4730,7 +4962,8 @@
               "en": "Symbol indexing and Goto Definition"
             },
             "source": "https://www.sublimetext.com/docs/indexing.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "progetti",
@@ -4739,7 +4972,8 @@
               "en": "Projects"
             },
             "source": "https://www.sublimetext.com/docs/projects.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4758,7 +4992,8 @@
               "en": "Notebook sources"
             },
             "source": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "chat-con-citazioni",
@@ -4767,7 +5002,8 @@
               "en": "Chat with citations"
             },
             "source": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "panoramica-audio",
@@ -4776,7 +5012,8 @@
               "en": "Audio Overview"
             },
             "source": "https://support.google.com/gemininotebook/answer/16212820?hl=en",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mappe-mentali",
@@ -4785,7 +5022,8 @@
               "en": "Mind Maps"
             },
             "source": "https://support.google.com/gemininotebook/answer/16212283?hl=en",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4804,7 +5042,8 @@
               "en": "Single sign-on (SSO)"
             },
             "source": "https://help.okta.com/oie/en-us/content/topics/apps/apps-about-sso.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mfa",
@@ -4813,7 +5052,8 @@
               "en": "Multifactor authentication"
             },
             "source": "https://help.okta.com/en-us/content/topics/security/mfa/about-mfa.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "provisioning-utenti",
@@ -4822,7 +5062,8 @@
               "en": "User provisioning (SCIM)"
             },
             "source": "https://help.okta.com/en-us/content/topics/provisioning/lcm/con-okta-prov.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "workflows",
@@ -4831,7 +5072,8 @@
               "en": "Workflows automation"
             },
             "source": "https://help.okta.com/wf/en-us/content/topics/workflows/learn/learn-workflows.htm",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4850,7 +5092,8 @@
               "en": "Filling PDF forms"
             },
             "source": "https://helpx.adobe.com/reader/desktop/fill-forms.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "firma-pdf",
@@ -4859,7 +5102,8 @@
               "en": "Signing PDFs"
             },
             "source": "https://helpx.adobe.com/reader/desktop/sign-pdfs.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "copia-contenuti",
@@ -4868,7 +5112,8 @@
               "en": "Copying text and images"
             },
             "source": "https://helpx.adobe.com/reader/desktop/copy-content-pdfs.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "ricerca-nel-pdf",
@@ -4877,7 +5122,8 @@
               "en": "Searching in a PDF"
             },
             "source": "https://helpx.adobe.com/reader/desktop/save-view-search-pdfs.html",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4896,7 +5142,8 @@
               "en": "Scrolling capture"
             },
             "source": "https://www.techsmith.com/learn/tutorials/snagit/scrolling-capture/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "registrazione-video",
@@ -4905,7 +5152,8 @@
               "en": "Screen video recording"
             },
             "source": "https://www.techsmith.com/learn/tutorials/snagit/how-to-capture-video/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "estrazione-testo-ocr",
@@ -4914,7 +5162,8 @@
               "en": "Text extraction (OCR)"
             },
             "source": "https://www.techsmith.com/learn/tutorials/snagit/edit-image-text/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "oscura-informazioni",
@@ -4923,7 +5172,8 @@
               "en": "Redact sensitive information"
             },
             "source": "https://www.techsmith.com/learn/tutorials/snagit/hide-sensitive-information/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4941,7 +5191,8 @@
               "en": "Screen text capture"
             },
             "source": "https://textsniper.app/support",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "lingue-di-riconoscimento",
@@ -4950,7 +5201,8 @@
               "en": "Text recognition languages"
             },
             "source": "https://textsniper.app/release-notes",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "lettura-codici-qr",
@@ -4959,7 +5211,8 @@
               "en": "QR code and barcode scanning"
             },
             "source": "https://apps.apple.com/us/app/textsniper-pdf-image-ocr/id1528890965",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -4978,7 +5231,8 @@
               "en": "Tab completion"
             },
             "source": "https://cursor.com/docs/tab/overview",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "agent",
@@ -4987,7 +5241,8 @@
               "en": "Coding agent"
             },
             "source": "https://cursor.com/docs/agent/overview",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "rules",
@@ -4996,7 +5251,8 @@
               "en": "Project rules"
             },
             "source": "https://cursor.com/docs/context/rules",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mcp",
@@ -5005,7 +5261,8 @@
               "en": "MCP servers"
             },
             "source": "https://cursor.com/docs/context/mcp",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -5024,7 +5281,8 @@
               "en": "Model download"
             },
             "source": "https://lmstudio.ai/docs/app/basics/download-model",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "chat-with-documents",
@@ -5033,7 +5291,8 @@
               "en": "Chat with documents"
             },
             "source": "https://lmstudio.ai/docs/app/basics/rag",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mcp-host",
@@ -5042,7 +5301,8 @@
               "en": "MCP host"
             },
             "source": "https://lmstudio.ai/docs/app/mcp",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "local-api-server",
@@ -5051,7 +5311,8 @@
               "en": "Local API server"
             },
             "source": "https://lmstudio.ai/docs/developer/core/server",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -5070,7 +5331,8 @@
               "en": "Video and audio playback"
             },
             "source": "https://support.apple.com/guide/quicktime-player/open-and-play-a-file-qtp6cee0761b/10.5/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "screen-recording",
@@ -5079,7 +5341,8 @@
               "en": "Screen recording"
             },
             "source": "https://support.apple.com/guide/quicktime-player/record-your-screen-qtp97b08e666/10.5/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "trim",
@@ -5088,7 +5351,8 @@
               "en": "Movie trimming"
             },
             "source": "https://support.apple.com/guide/quicktime-player/trim-a-movie-or-clip-qtpf2115f6fd/10.5/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "export",
@@ -5097,7 +5361,8 @@
               "en": "Movie export"
             },
             "source": "https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/10.5/mac/27",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -5116,7 +5381,8 @@
               "en": "Deal pipelines"
             },
             "source": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "activity-logging",
@@ -5125,7 +5391,8 @@
               "en": "Activity logging"
             },
             "source": "https://knowledge.hubspot.com/records/manually-log-activities-on-records",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "tasks",
@@ -5134,7 +5401,8 @@
               "en": "Tasks and reminders"
             },
             "source": "https://knowledge.hubspot.com/tasks/create-tasks",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "record-views-filters",
@@ -5143,7 +5411,8 @@
               "en": "Record views and filters"
             },
             "source": "https://knowledge.hubspot.com/records/view-and-filter-records",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -5161,7 +5430,8 @@
               "en": "Internal links"
             },
             "source": "https://obsidian.md/help/links",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "backlinks",
@@ -5170,7 +5440,8 @@
               "en": "Backlinks"
             },
             "source": "https://obsidian.md/help/plugins/backlinks",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "graph-view",
@@ -5179,7 +5450,8 @@
               "en": "Graph view"
             },
             "source": "https://obsidian.md/help/plugins/graph",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "canvas",
@@ -5188,7 +5460,8 @@
               "en": "Canvas"
             },
             "source": "https://obsidian.md/help/plugins/canvas",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -5207,7 +5480,8 @@
               "en": "Profile import"
             },
             "source": "https://openvpn.net/connect-docs/import-profile/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "mfa-totp",
@@ -5216,7 +5490,8 @@
               "en": "Multi-factor authentication"
             },
             "source": "https://openvpn.net/connect-docs/mfa/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "pkcs12-certificates",
@@ -5225,7 +5500,8 @@
               "en": "PKCS #12 certificates"
             },
             "source": "https://openvpn.net/connect-docs/import-a-certificate/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "command-line",
@@ -5234,7 +5510,8 @@
               "en": "Command line"
             },
             "source": "https://openvpn.net/connect-docs/command-line/",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       },
@@ -5252,7 +5529,8 @@
               "en": "Exit nodes"
             },
             "source": "https://tailscale.com/docs/features/exit-nodes",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "subnet-routers",
@@ -5261,7 +5539,8 @@
               "en": "Subnet routers"
             },
             "source": "https://tailscale.com/docs/features/subnet-routers",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "magicdns",
@@ -5270,7 +5549,8 @@
               "en": "MagicDNS"
             },
             "source": "https://tailscale.com/docs/features/magicdns",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           },
           {
             "id": "tailscale-ssh",
@@ -5279,7 +5559,8 @@
               "en": "Tailscale SSH"
             },
             "source": "https://tailscale.com/docs/features/tailscale-ssh",
-            "checked": "2026-11-29"
+            "checked": "2026-11-29",
+            "added": "2026-11-29"
           }
         ]
       }

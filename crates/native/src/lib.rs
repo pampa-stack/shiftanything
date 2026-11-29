@@ -12,6 +12,7 @@ pub mod backend;
 pub mod desktop_entry;
 pub mod detect;
 pub mod downloads;
+pub mod explain;
 pub mod feed_throttle;
 pub mod flatpak;
 mod github_budget;

@@ -288,9 +288,7 @@ impl Lease {
         };
         match self.apps.info(&self.stage_name())? {
             Some((stage, true)) if !self.apps.prune(&self.stage_name(), &stage)? => {
-                return Err(
-                    "An unsealed Nightly preparation slot with content was preserved. Its ownership cannot be reconstructed safely.".into()
-                );
+                return Err("An unsealed Nightly preparation slot with content was preserved. Its ownership cannot be reconstructed safely.".into());
             }
             // No slot, or an empty one that `prune` just removed.
             None | Some((_, true)) => {}

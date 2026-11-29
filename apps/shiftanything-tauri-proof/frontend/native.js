@@ -88,7 +88,6 @@
       window.dispatchEvent(new CustomEvent('native-favorites',{detail:ids}));
     } catch(error) {actionError=String(error);status.textContent=actionError;}
   });
-  window.nativeAppActivity = appActivity;
   window.showDownloadProgress = showDownloadProgress;
   let paintKey;
   let requesting = false;
@@ -237,35 +236,8 @@
     if (percent === undefined) bar.removeAttribute('value');
     else if (bar.position < 0 || bar.value !== percent) bar.value = percent;
   }
-  function appActivity(snapshot, id) {
-    const live = progressLabel(snapshot.progress[id]);
-    if (live) return {label:live};
-    const detail = snapshot.inventory.results['app:'+id];
-    if (!detail) return {};
-    // The native installer returns this before touching the running app's files.
-    if (/^failed: (?:.+ is running\. Quit it, then try again\.|App is still open\.)/.test(detail)) {
-      return {label:it?'App aperta. Chiudila e riprova.':'App is open. Quit it and try again.',detail,blocked:true};
-    }
-    // The native engine watches an app's first seconds after Open (CLOSED_AT_STARTUP in Rust).
-    const closed = /closed right after it started \((exit code|signal) (-?\d+)\)\.(?: It said:\n([\s\S]*))?$/.exec(detail);
-    if (closed) {
-      const how = closed[1] === 'signal' ? (it?`segnale ${closed[2]}`:`signal ${closed[2]}`) : (it?`codice di uscita ${closed[2]}`:`exit code ${closed[2]}`);
-      const short = it?'Si è chiusa subito dopo l’avvio.':'It closed right after starting.';
-      const said = (closed[3] || '').split('\n').join(' · ');
-      const more = said ? (it?` Messaggio dell’app: ${said}`:` The app said: ${said}`)
-        : (it?' Controlla i requisiti nella scheda dell’app.':' Check the requirements on the app’s page.');
-      return {label:`${short.slice(0, -1)} (${how}).${more}`, short, detail, blocked:true};
-    }
-    let label;
-    if (detail === 'cancelled') label = it?'Operazione annullata':'Action cancelled';
-    else if (detail.startsWith('installed; could not open:')) label = it?'Installata. Apertura non riuscita.':'Installed. Could not open.';
-    else if (detail.startsWith('updated; could not reopen:')) label = it?'Aggiornata. Riapertura non riuscita.':'Updated. Could not reopen.';
-    else if (detail === 'completed: app updated and reopened') label = it?'Aggiornata e riaperta':'Updated and reopened';
-    else if (detail.startsWith('completed:')) label = it?'Operazione completata':'Action completed';
-    else if (detail.startsWith('rejected:')) label = it?'Operazione rifiutata':'Action rejected';
-    else label = it?'Operazione non riuscita':'Action failed';
-    return {label,detail};
-  }
+  const {appActivity, cardMessage} = window.shiftActivity.create({it, progressLabel});
+  window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
     if (delivery === 'web') return it?'Nessun download':'No download';
@@ -349,7 +321,7 @@
     const actions = button.parentElement;
     const appId = button.dataset.nativeApp;
     const activity = appActivity(current, appId);
-    const message = activity.blocked ? (activity.short || activity.label) : action.reason;
+    const message = cardMessage(activity, action.reason);
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
     if (!reason && (message || reserveSpace || progress)) {
@@ -688,15 +660,43 @@
       setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '') || '');
     }
 
+    // The status bar is the live region: a newly declined or failed operation is announced there once,
+    // and stays until another job runs.
+    let seenResults;
+    let notice = '';
+    let noticeApp;
+    let noticeResult;
+    function announceNotices(snapshot) {
+      const results = snapshot.inventory.results;
+      const before = seenResults === undefined ? results : seenResults;
+      for (const [key, value] of Object.entries(results)) {
+        if (!key.startsWith('app:') || before[key] === value) continue;
+        const id = key.slice(4);
+        const activity = appActivity({progress: {}, inventory: {results: {[key]: value}}}, id);
+        if (activity.notice || activity.failed) {
+          noticeApp = id;
+          noticeResult = value;
+          notice = `${catalogById.get(id)?.name || id} · ${activity.label}`;
+        }
+      }
+      seenResults = {...results};
+      // A running job's next result is new even when it reads the same as the last one.
+      for (const id of Object.keys(snapshot.progress)) delete seenResults['app:'+id];
+      // The notice stays until that app runs a job again, even while other apps are busy.
+      if (noticeApp && snapshot.progress[noticeApp]) notice = '';
+      // A result that is gone or replaced (Open clears it without a job) takes its notice away too.
+      if (noticeApp && results['app:'+noticeApp] !== noticeResult) notice = '';
+    }
     function poll(snapshot) {
       render(snapshot);
       const progress = Object.entries(snapshot.progress).map(([id, job]) =>
         `${catalogById.get(id)?.name || id} · ${progressLabel(job)}`).join(' · ');
+      announceNotices(snapshot);
       if (snapshot.isolated_profile) {
         const profile = snapshot.lifecycle_enabled ? (it?'Profilo temporaneo':'Temporary profile') : note;
         setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}`);
       } else {
-        setText(status, progress || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
+        setText(status, [progress, notice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
       }
       status.title = actionError;
       paintCatalogInfo(snapshot);

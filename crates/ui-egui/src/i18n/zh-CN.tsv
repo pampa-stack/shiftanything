@@ -303,6 +303,7 @@ figcraft	Interface design and prototyping	界面设计与原型制作
 	Stop waiting; the update can be started again later	停止等待；稍后可重新开始更新
 	Download again	重新下载
 	Install cancelled	安装已取消
+	Cancelled: Windows didn't get permission. Nothing was changed.	已取消：Windows 未获得权限。没有做任何更改。
 	Install cancelled. The download is kept for the next try.	安装已取消。已下载的文件会保留，供下次使用。
 	Update cancelled	更新已取消
 	Uninstall cancelled	卸载已取消

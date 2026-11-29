@@ -164,6 +164,7 @@
 	Stop waiting; the update can be started again later	Ne plus attendre ; la mise à jour pourra être relancée plus tard
 	Download again	Télécharger à nouveau
 	Install cancelled	Installation annulée
+	Cancelled: Windows didn't get permission. Nothing was changed.	Annulé : Windows n’a pas obtenu l’autorisation. Rien n’a été modifié.
 	Install cancelled. The download is kept for the next try.	Installation annulée. Le téléchargement est conservé pour la prochaine tentative.
 	Update cancelled	Mise à jour annulée
 	Uninstall cancelled	Désinstallation annulée

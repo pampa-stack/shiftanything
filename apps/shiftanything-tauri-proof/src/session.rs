@@ -5,7 +5,9 @@ use artcraft_launcher_core::{
     automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, verified_linux_appimage},
     platform::{pick_asset, recipe_platform_verified},
-    protocol::{Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease},
+    protocol::{
+        Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
+    },
     release::{Asset, Release},
     status::Installed,
 };
@@ -236,13 +238,8 @@ impl NativeState {
     }
 
     fn finish_job(&mut self, app: &str, result: Result<String, String>) {
-        let stopped = result.as_ref().is_err_and(|error| error == CANCELLED);
-        let message = match result {
-            Ok(message) => format!("completed: {message}"),
-            Err(error) if error == CANCELLED || error == INSTALL_CANCELLED => CANCELLED.into(),
-            Err(error) => format!("failed: {error}"),
-        };
-        self.record_job_end(app, message, stopped);
+        let stopped = stopped(&result);
+        self.record_job_end(app, job_message(result), stopped);
     }
 
     fn record_job_end(&mut self, app: &str, message: String, stopped: bool) {
@@ -627,6 +624,23 @@ fn validate_ui_request(request: &Request, inventory: &Inventory) -> Result<(), S
     Ok(())
 }
 
+/// Whether a job ended without changing anything, so an agent that asked to cancel it hears that
+/// the cancellation held. Windows not getting permission ends a job that way too.
+fn stopped(result: &Result<String, String>) -> bool {
+    result.as_ref().is_err_and(|error| error == CANCELLED || error == PERMISSION_DECLINED)
+}
+
+/// What a finished job reports, in the window and to agents. Windows not getting permission (#66)
+/// is a cancellation with its reason, so it is neither a success nor a silent "cancelled".
+fn job_message(result: Result<String, String>) -> String {
+    match result {
+        Ok(message) => format!("completed: {message}"),
+        Err(error) if error == CANCELLED || error == INSTALL_CANCELLED => CANCELLED.into(),
+        Err(error) if error == PERMISSION_DECLINED => format!("{CANCELLED}: {PERMISSION_DECLINED}"),
+        Err(error) => format!("failed: {error}"),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -683,6 +697,19 @@ mod tests {
         assert!(!state.begin_restart(), "the same restart cannot be reserved twice");
         assert_eq!(state.request(Operation::Install, vec![app]).unwrap_err(), "Sh*ftAnything is restarting");
         Ok(())
+    }
+
+    #[test]
+    fn a_declined_windows_permission_reaches_agents_as_a_cancellation_with_its_reason() {
+        let declined = job_message(Err(PERMISSION_DECLINED.into()));
+        assert!(declined.starts_with(CANCELLED) && declined.contains(PERMISSION_DECLINED), "{declined}");
+        assert!(!declined.starts_with("completed") && !declined.starts_with("failed"), "{declined}");
+        // The person's own cancel and a dismissed password prompt elsewhere stay plain cancels.
+        assert_eq!(job_message(Err(CANCELLED.into())), CANCELLED);
+        assert_eq!(job_message(Err(INSTALL_CANCELLED.into())), CANCELLED);
+        // An agent that asked to cancel while Windows was asking hears that nothing changed.
+        assert!(stopped(&Err(PERMISSION_DECLINED.into())) && stopped(&Err(CANCELLED.into())));
+        assert!(!stopped(&Err("failed".into())) && !stopped(&Ok("done".into())));
     }
 
     #[test]

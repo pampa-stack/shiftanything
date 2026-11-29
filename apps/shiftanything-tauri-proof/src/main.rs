@@ -8,6 +8,7 @@ mod discovery;
 mod favorites;
 mod github_stats;
 mod launcher_update;
+mod local_api;
 mod media;
 mod session;
 mod shifter;
@@ -234,6 +235,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
     catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
+    let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle)?);
+    let api_at_start = api.clone();
+    let api_at_exit = api.clone();
     let catalog_media = media::Media::new(state.catalog_media());
     let project_stats = github_stats::Store::new(&launch.root);
     println!("DESKTOP_PID={}", std::process::id());
@@ -249,6 +253,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(catalog_media)
         .manage(project_stats)
         .manage(launcher_updater)
+        .manage(api)
         .invoke_handler(tauri::generate_handler![
             catalog_snapshot,
             media::fetch_catalog_media,
@@ -272,7 +277,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             open_mcp_docs,
             shifter::shifter_workspace,
             shifter::compare_shifter,
-            shifter::open_shifter_source
+            shifter::open_shifter_source,
+            local_api::local_api_state,
+            local_api::local_api_set_enabled,
+            local_api::local_api_create_key,
+            local_api::local_api_revoke_key
         ])
         .setup(move |app| {
             #[cfg(target_os = "macos")]
@@ -289,11 +298,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
                 .build()?;
             launcher_update::start(app.handle())?;
+            // Reading the keyring may wait on a system prompt: never on the main thread.
+            std::thread::spawn(move || api_at_start.ensure());
             println!("Local-only window created; native lifecycle enabled: {lifecycle}");
             Ok(())
         })
         .build(context)?
         .run_return(|_, _| {});
+    api_at_exit.stop();
     if exit_code == launcher_update::RESTART_EXIT_CODE {
         // The new process must be able to acquire the same desktop instance lock.
         drop(launch);

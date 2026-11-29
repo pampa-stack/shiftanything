@@ -4,7 +4,7 @@
   const it = language === 'it';
   const {shiftFormat} = window;
   const label = value => value?.[language] || value?.en || '';
-  const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const {normalize} = window.shiftFind;
   const showEvent = 'shiftanything:surface';
   const catalogBody = document.querySelector('.body');
   const tabs = [...document.querySelectorAll('.bar .seg > *')];
@@ -233,12 +233,12 @@
     renderFind = () => {
       const phrase = normalize(query.value);
       for (const example of chips) example.chip.setAttribute('aria-pressed', String(phrase === example.phrase));
-      const includes = term => (' ' + phrase).includes(' ' + term);
-      const matched = phrase ? intents.filter(intent => !intent.exclude?.some(includes) && intent.match.some(group => group.every(includes))) : [];
+      const matched = window.shiftFind.questions(phrase, intents);
+      const named = matched.length || !phrase ? {found: [], total: 0} : window.shiftFind.byName(phrase, [...catalog.values()]);
       const seen = new Set();
       const rows = [];
       const browserRows = [];
-      for (const intent of matched) for (const result of intent.apps) {
+      for (const result of matched.length ? matched.flatMap(intent => intent.apps) : named.found) {
         const app = catalog.get(result.id);
         const os = system.value;
         if (!app || seen.has(app.id)) continue;
@@ -253,7 +253,9 @@
       for (const group of [results, browserResults]) group.dispatchEvent(new Event('find-logos-rendered', {bubbles:true}));
       const count = rows.length + browserRows.length;
       const resultLabel = count === 1 ? (it ? 'risultato' : 'result') : (it ? 'risultati' : 'results');
-      feedback.textContent = !phrase ? '' : count ? `${count} ${resultLabel}` : matched.length
+      const capped = named.total > named.found.length
+        ? (it ? ` · primi ${named.found.length} di ${named.total}: scrivi di più per restringere` : ` · first ${named.found.length} of ${named.total}: type more to narrow down`) : '';
+      feedback.textContent = !phrase ? '' : count ? `${count} ${resultLabel}${capped}` : matched.length || named.total
         ? (it?'Nessun risultato documentato per questo sistema.':'No documented result for this system.')
         : (it?'Nessuna corrispondenza. Prova con un problema più specifico.':'No matches. Try a more specific problem.');
     };

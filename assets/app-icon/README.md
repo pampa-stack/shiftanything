@@ -1,29 +1,26 @@
-# ArtCraft Launcher app icon
+# Launcher app icon
 
-The app icon is the **ArtCraft "A" mark in blue** (getartcraft.com's favicon), exactly as supplied in
-[`docs/brand/artcraft-mark.svg`](../../docs/brand/artcraft-mark.svg). Every file in this
-directory is rendered from it by `packaging/icons.sh`.
-
-**These files are an ArtCraft trademark. They are not open source and not covered by ArtCraft
-Launcher's MIT or Apache-2.0 license.** Their terms are in
-[`docs/brand/LICENSE-brand.txt`](../../docs/brand/LICENSE-brand.txt): use them only as part of
-ArtCraft Launcher, never redraw, recolor or crop them, and remove them from forks and modified
-versions.
+The app icon of every package is the **Sh*ftAnything icon**, [`assets/shiftanything/icon.png`](../shiftanything/icon.png)
+(original Promptica artwork, recorded in `ATTRIBUTION.md`). It is **not** the ArtCraft "A" mark: that mark is an
+ArtCraft trademark and [`docs/brand/LICENSE-brand.txt`](../../docs/brand/LICENSE-brand.txt) does not let a
+modified version of the launcher carry it (#138).
 
 ## Files
 
-- `artcraft-launcher.svg`: a copy of `docs/brand/artcraft-mark.svg`; also the hicolor scalable icon.
-- `artcraft-launcher-1024.png`: 1024 px render, with extra transparent margin for Apple's icon grid.
-- `artcraft-launcher.icns`: macOS bundle icon (`CFBundleIconFile`).
+- `artcraft-launcher-1024.png`: 1024 px render on Apple's icon grid (artwork 824 px, rounded corners,
+  transparent margin).
+- `artcraft-launcher.icns`: macOS bundle icon (`CFBundleIconFile`), made from the same grid renders.
 - `artcraft-launcher.ico`: Windows icon, 16–256 px, embedded in the `.exe` by
   `apps/artcraft-launcher/build.rs` and used by the MSI.
 - `hicolor/<size>/apps/ai.storyteller.artcraft-launcher.png` (16–512) and
-  `hicolor/scalable/apps/ai.storyteller.artcraft-launcher.svg`: Linux icon theme.
-- The tray / menu-bar icon is the same mark, rendered into `docs/brand/artcraft-mark-black-44.png`
-  (macOS template, 22 pt @2x) and `docs/brand/artcraft-mark-64.png` (blue; Windows, Linux, FreeBSD).
+  `hicolor/scalable/apps/ai.storyteller.artcraft-launcher.svg` (the 512 px PNG inside an SVG): Linux icon theme.
+  File names and the id keep the `artcraft-launcher` form because desktop files, Flatpak, the MSI and pinned
+  shortcuts refer to them; renaming is a separate change.
+- `SOURCE.json`: the source and the SHA-256 of every file here.
 
 ## Regenerate
 
-Run `packaging/icons.sh` on any OS. It needs `resvg`; the `.ico` and `.icns` are packed by
-`cargo xtask ico`. Never edit these files by hand: change the source only if the ArtCraft Team
-supplies a new mark in `docs/brand/`.
+Run `packaging/icons.sh` on any OS (python3 with Pillow, and cargo for `cargo xtask ico` / `icns`). Never edit these
+files by hand. `python3 -m unittest discover -s tools/tests -p test_icone_marchio.py` checks that the files match
+`SOURCE.json`, that none is a rendering of the ArtCraft mark (`tools/icone-artcraft-vietate.json`) and that the
+packages name only our icon files.

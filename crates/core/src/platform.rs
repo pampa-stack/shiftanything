@@ -401,6 +401,27 @@ fn umi_ocr_archive<'a>(release: &'a Release, kinds: &[PackageKind]) -> Option<(&
     release.assets.iter().find(|asset| crate::pending::umi_ocr_asset(release, asset)).map(|asset| (asset, PackageKind::TarXz))
 }
 
+/// For an app that installs on `platform` only a package with a receipt for its version (Windows
+/// MSIs, GridCraft's macOS image: docs/install-sources.md), that package of `release`, if any.
+/// `None` when the app goes by another recipe on `platform`.
+fn receipted_package<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+) -> Option<Option<(&'a Asset, PackageKind)>> {
+    let (repo, kind, receipted): (_, _, fn(&str, &Release, &Asset) -> bool) = match platform.os {
+        Os::Windows => {
+            (stems.iter().find_map(|id| crate::release::reviewed_windows_msi_repo(id))?, PackageKind::Msi, crate::release::reviewed_windows_msi_asset)
+        }
+        Os::MacOs => {
+            (stems.iter().find_map(|id| crate::release::mac_receipt_repo(id))?, PackageKind::Dmg, crate::release::reviewed_mac_receipt_asset)
+        }
+        _ => return None,
+    };
+    Some(kinds.contains(&kind).then(|| release.assets.iter().find(|asset| receipted(repo, release, asset)).map(|asset| (asset, kind))).flatten())
+}
+
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -423,11 +444,8 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         }
         return release.assets.iter().find(|asset| crate::release::naps2_linux_asset(release, asset)).map(|asset| (asset, PackageKind::Flatpak));
     }
-    if platform.os == Os::Windows
-        && let Some(repo) = stems.iter().find_map(|id| crate::release::reviewed_windows_msi_repo(id))
-    {
-        let kind = *kinds.iter().find(|&&kind| kind == PackageKind::Msi)?;
-        return release.assets.iter().find(|asset| crate::release::reviewed_windows_msi_asset(repo, release, asset)).map(|asset| (asset, kind));
+    if let Some(picked) = receipted_package(release, stems, platform, kinds) {
+        return picked;
     }
     if platform.os == Os::Linux
         && (platform.arch == Arch::X64 || !crate::release::linux_lot_appimage(stems))
@@ -738,6 +756,31 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
     None
 }
 
+/// Whether `stems` install on `platform` through a reviewed recipe (a receipt per version or an
+/// exactly qualified package): an app the launcher was proven to install there. The check looks
+/// for an older release with a package only for these and for copies already installed (#105).
+pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
+    match platform.os {
+        Os::MacOs => {
+            crate::release::qualified_mac_dmg_recipe(stems).is_some()
+                || reviewed_mac_archive(stems).is_some()
+                || stems.iter().any(|id| crate::release::mac_receipt_repo(id).is_some())
+        }
+        Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
+        Os::Linux => crate::release::qualified_linux_appimage_recipe(stems).is_some(),
+        Os::FreeBsd => false,
+    }
+}
+
+/// Whether `release` has a package the launcher takes for `app` on `platform`, in any format the
+/// app installs there. When the newest release has none, the check offers the newest one that
+/// has (#105).
+pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
+    let stems: Vec<&str> = app.stems().collect();
+    let kinds: Vec<PackageKind> = platform.download_kinds().iter().chain(&[PackageKind::TarXz]).copied().filter(|kind| app.installs(*kind)).collect();
+    pick_asset(release, &stems, platform, &kinds).is_some()
+}
+
 /// Recipe validation is separate from the publisher's list of supported platforms.
 pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     use crate::curated::{
@@ -755,6 +798,14 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     }
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
+    }
+    // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
+    // the route they had before, Flathub on Linux and none on macOS.
+    if [crate::curated::KSNIP.id, crate::curated::FRESCOBALDI.id, crate::curated::PDF4QT.id, crate::curated::SONIC_VISUALISER.id]
+        .iter()
+        .any(|id| stems.contains(id))
+    {
+        return false;
     }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
@@ -909,6 +960,18 @@ mod tests {
     }
 
     #[test]
+    fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
+        for id in ["ksnip", "frescobaldi", "pdf4qt", "sonic-visualiser"] {
+            for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+                for arch in [Arch::X64, Arch::Arm64] {
+                    let platform = Platform { os, arch };
+                    assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn windows_x64_selects_only_reviewed_msi_receipts() {
         use crate::release::release_from_sums;
 
@@ -961,6 +1024,17 @@ mod tests {
             ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
             ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
             ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
+            (
+                "db-browser-for-sqlite",
+                &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")],
+            ),
+            ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
+            ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
+            ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),
+            ("frescobaldi", &[("v4.0.6", "Frescobaldi-4.0.6.msi"), ("v4.0.7", "Frescobaldi-4.0.7.msi")]),
+            ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
+            ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
+            ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {
@@ -1128,6 +1202,36 @@ mod tests {
         latest.version = crate::version::parse("3.13.0");
         latest.tag = "v3.13.0".into();
         assert!(!select(&latest, platform));
+    }
+
+    /// #104: on macOS GridCraft takes only a disk image with a receipt, even when the release's
+    /// `SHA256SUMS.txt` vouches for a newer one; Linux keeps the checksum manifest.
+    #[test]
+    fn gridcraft_on_macos_installs_only_a_version_with_a_receipt() {
+        use crate::release::{Asset, release_from_sums};
+
+        let app = crate::CraftApp::by_id("gridcraft").unwrap();
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let receipted = release_from_sums(app.repo, "v0.20.0", &[]);
+        assert_eq!(
+            pick_asset(&receipted, &["gridcraft"], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.name.as_str()),
+            Some("gridcraft-0.20.0-macos-universal.dmg")
+        );
+        let mut changed = receipted.clone();
+        changed.assets.iter_mut().filter(|asset| asset.name.ends_with(".dmg")).for_each(|asset| asset.size += 1);
+        assert!(!has_package_for(app, &changed, mac), "an image unlike its receipt is refused");
+
+        let newer = |name: &str| Asset {
+            name: name.into(),
+            size: 110_000_000,
+            url: format!("{}v0.21.0/{name}", crate::release::download_prefix(app.repo)),
+            sha256: Some("b".repeat(64)),
+        };
+        let mut untested = release_from_sums(app.repo, "v0.21.0", &[]);
+        untested.assets = vec![newer("gridcraft-0.21.0-macos-universal.dmg"), newer("gridcraft-0.21.0-linux-x86_64.AppImage")];
+        assert!(!has_package_for(app, &untested, mac), "no receipt, no Mac package");
+        assert!(has_package_for(app, &untested, linux), "Linux still goes by the checksum manifest");
     }
 
     #[test]

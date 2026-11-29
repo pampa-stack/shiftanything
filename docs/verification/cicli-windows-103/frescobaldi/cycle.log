@@ -1,0 +1,82 @@
+### detect
+BEFORE none
+EXIT=0
+### install v4.0.6
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\frescobaldi-v4.0.6.json
+OFFICIAL https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.6/Frescobaldi-4.0.6.msi bytes=208830656 sha256=173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917
+PINNED v4.0.6 from GitHub
+AFTER version=4.0.6 source=Msi location=C:\Program Files\Frescobaldi\Frescobaldi.exe package={1FCDD611-D57F-4D44-85C8-E220F5B6A3F6}
+VERIFIED Frescobaldi-4.0.6.msi v4.0.6 bytes=208830656 sha256=173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917
+PASS install 50.2s: Frescobaldi installed: 4.0.6
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\frescobaldi.txt
+### launch
+BEFORE version=4.0.6 source=Msi location=C:\Program Files\Frescobaldi\Frescobaldi.exe package={1FCDD611-D57F-4D44-85C8-E220F5B6A3F6}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open old
+
+Name          Id MainWindowTitle        FileVersion Path                                        
+----          -- ---------------        ----------- ----                                        
+Frescobaldi 7924 Untitled – Frescobaldi 4.0.6       C:\Program Files\Frescobaldi\Frescobaldi.exe
+
+### window
+WINDOW 212 78 1067 643 Untitled – Frescobaldi
+### close
+
+Name          Id MainWindowTitle        FileVersion Path                                        
+----          -- ---------------        ----------- ----                                        
+Frescobaldi 7924 Untitled – Frescobaldi 4.0.6       C:\Program Files\Frescobaldi\Frescobaldi.exe
+
+CLOSED 1
+### update v4.0.7
+BEFORE version=4.0.6 source=Msi location=C:\Program Files\Frescobaldi\Frescobaldi.exe package={1FCDD611-D57F-4D44-85C8-E220F5B6A3F6}
+RELEASE_JSON C:\sq\w103\releases\frescobaldi-v4.0.7.json
+OFFICIAL https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.msi bytes=208878135 sha256=600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889
+AFTER version=4.0.7 source=Msi location=C:\Program Files\Frescobaldi\Frescobaldi.exe package={FE787EE7-EC1E-46C3-BCD1-A4B429F026B7}
+VERIFIED Frescobaldi-4.0.7.msi v4.0.7 bytes=208878135 sha256=600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889
+PASS update 121.5s: Frescobaldi updated to 4.0.7
+EXIT=0
+### signature
+
+Path   : C:\Program Files\Frescobaldi\Frescobaldi.exe
+Status : NotSigned
+Signer : 
+
+### launch
+BEFORE version=4.0.7 source=Msi location=C:\Program Files\Frescobaldi\Frescobaldi.exe package={FE787EE7-EC1E-46C3-BCD1-A4B429F026B7}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name           Id MainWindowTitle        FileVersion Path                                        
+----           -- ---------------        ----------- ----                                        
+Frescobaldi 12756 Untitled – Frescobaldi 4.0.7       C:\Program Files\Frescobaldi\Frescobaldi.exe
+
+### window
+WINDOW 212 78 1067 643 Untitled – Frescobaldi
+### close
+
+Name           Id MainWindowTitle        FileVersion Path                                        
+----           -- ---------------        ----------- ----                                        
+Frescobaldi 12756 Untitled – Frescobaldi 4.0.7       C:\Program Files\Frescobaldi\Frescobaldi.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=4.0.7 source=Msi location=C:\Program Files\Frescobaldi\Frescobaldi.exe package={FE787EE7-EC1E-46C3-BCD1-A4B429F026B7}
+AFTER none
+PASS uninstall 56.7s: Frescobaldi was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\frescobaldi.txt
+EXE_PRESENT C:\Program Files\Frescobaldi\Frescobaldi.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:48:01Z
+{'return': {}}
+SCREEN 1280x800 CROP 212 78 1067 643 PNG 855x565 /var/tmp/shift-103-hashes.ph88Al/run/evidence/frescobaldi/open-old.png
+### capture open-new.png 2026-11-29T15:50:38Z
+{'return': {}}
+SCREEN 1280x800 CROP 212 78 1067 643 PNG 855x565 /var/tmp/shift-103-hashes.ph88Al/run/evidence/frescobaldi/open-new.png

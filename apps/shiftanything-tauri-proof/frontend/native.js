@@ -104,7 +104,9 @@
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
   const https = url => typeof url === 'string' && url.startsWith('https://');
-  const projectGuide = entry => [entry?.review?.source, entry?.website, entry?.repo].find(https);
+  // A card that came from the signed file (`remote`) never sends the main button to its `website`: only to its repository
+  // or to a source inside it. Its website is a secondary link in the detail page.
+  const projectGuide = entry => [entry?.review?.source, entry?.remote ? undefined : entry?.website, entry?.repo].find(https);
   function manualDownload(entry, platform) {
     const release = entry?.release?.source;
     if (https(release) && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases(?:[/?#]|$)/.test(release)) {
@@ -112,7 +114,7 @@
     }
     const channel = entry?.distribution?.find(item => item.platform === platform && https(item.source));
     if (channel) return {label:it?'Fonte ufficiale':'Official source', target:channel.source};
-    const target = [entry?.repo, entry?.website].find(https);
+    const target = [entry?.repo, entry?.remote ? undefined : entry?.website].find(https);
     if (!target) return {label:it?'Download non disponibile':'Download unavailable'};
     return {label:target.startsWith('https://github.com/') ? 'GitHub' : (it?'Fonte ufficiale':'Official source'), target};
   }
@@ -263,22 +265,32 @@
     }
     if (datesChanged) document.querySelector('[data-catalog]').dispatchEvent(new Event('releases-changed'));
   }
+  // The newest release has no verified package for this system, so an older one is offered (#105).
+  function standInNote(snapshot, app) {
+    const newer = app?.newer_without_package;
+    const offered = app?.latest_version;
+    if (!newer || !offered || app.installed_version === newer) return undefined;
+    const system = platformLabels[snapshot.platform?.os] || (it?'questo sistema':'this system');
+    return it ? `La ${newer} non ha ancora un pacchetto verificato per ${system}: qui la più recente è la ${offered}.`
+      : `${newer} has no verified package for ${system} yet; ${offered} is the newest here.`;
+  }
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
     const platform = snapshot.platform?.os?.toLowerCase();
     if (app?.job) return {label:it?'In corso…':'Working…', enabled:false, busy:true};
+    const standIn = standInNote(snapshot, app);
     if (app?.installed) {
       const available = app.detected && snapshot.lifecycle_enabled;
-      if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update'};
-      return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open'};
+      if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update', reason:standIn};
+      return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open', reason:standIn};
     }
     if (platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
       && !entry.release?.packages?.some(pkg => pkg.platform === platform)
       && !entry.distribution?.some(channel => channel.platform === platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
     }
-    if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install'};
-    if (entry?.delivery === 'web' && https(entry.website)) {
+    if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
+    if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {
       return {label:it?'Apri nel browser':'Open in browser', target:entry.website};
     }
     const guide = entry?.delivery === 'self-hosted' && projectGuide(entry);
@@ -495,6 +507,13 @@
     banner.append(message, action);
     document.querySelector('.app > .top').after(banner);
 
+    // The outcome of the last check, in the footer next to the verified-list line (#91): a failed check used to be hidden, so it
+    // looked the same as one that found nothing. It is its own status region, and the banner above is left as it is.
+    const checkInfo = document.createElement('span');
+    checkInfo.dataset.updateCheck = '';
+    checkInfo.setAttribute('role', 'status');
+    document.querySelector('.status .footer-brand').before(checkInfo);
+
     let update;
     let eventCount = 0;
     let pending = '';
@@ -502,6 +521,10 @@
     function renderUpdate() {
       if (!update) return;
       const {available, status: phase, error} = update;
+      const checkLine = window.shiftFormat?.updateCheckLine(update) || {text: '', title: ''};
+      // Always on the page, even when empty, like the verified-list line: a region that appears with its text already in it is not always announced.
+      setText(checkInfo, checkLine.text);
+      if (checkInfo.title !== checkLine.title) checkInfo.title = checkLine.title;
       const restarting = phase === 'restart_pending' || phase === 'restarting';
       const hiddenError = !commandError && ['channel_disabled', 'installation_unsupported', 'check_failed'].includes(error);
       banner.hidden = hiddenError || (!available && !['downloading', 'ready', 'error'].includes(phase) && !commandError);
@@ -649,7 +672,10 @@
     const [catalog, firstSnapshot] = await Promise.all([catalogData, invoke('native_snapshot'), listenersReady]);
     for (const app of catalog) catalogById.set(app.id, app);
     const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]')].map(node => node.dataset.app));
-    if (catalog.length !== ids.size || catalog.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
+    // A card from the signed file that could not be drawn (cards.js) is left out of the comparison: it must not stop the installs of the others.
+    const undrawn = new Set(window.__shiftCardsDrawn?.failed || []);
+    const expected = catalog.filter(app => !undrawn.has(app.id));
+    if (expected.length !== ids.size || expected.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
 
     // The verified-apps list in use: its date, count for this system and where it came from (#10).
     const catalogInfo = document.createElement('span');
@@ -657,7 +683,9 @@
     catalogInfo.setAttribute('role', 'status');
     status.after(catalogInfo);
     function paintCatalogInfo(snapshot) {
-      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '') || '');
+      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '', undefined, undrawn.size) || '');
+      // Narrow windows cut this line with an ellipsis (see proof.css): the whole text stays in the tooltip.
+      if (catalogInfo.title !== catalogInfo.textContent) catalogInfo.title = catalogInfo.textContent;
     }
 
     // The status bar is the live region: a newly declined or failed operation is announced there once,

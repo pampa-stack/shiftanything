@@ -219,9 +219,8 @@ fn route(context: &Context, granted: &Granted, method: &Method, uri: &hyper::Uri
 
 fn catalog() -> &'static [Value] {
     static CATALOG: OnceLock<Vec<Value>> = OnceLock::new();
-    CATALOG.get_or_init(|| {
-        serde_json::from_str(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/core/curated.json"))).unwrap_or_default()
-    })
+    // The cards in use: the built-in ones with the signed file's changes and new cards (#81), as the window shows them.
+    CATALOG.get_or_init(artcraft_launcher_core::curated::snapshot_values)
 }
 
 fn search(query: Option<&str>) -> Vec<Value> {
@@ -364,6 +363,17 @@ mod tests {
                     ..Default::default()
                 }],
                 results: Default::default(),
+                launcher_update: Some(artcraft_launcher_core::automation::LauncherUpdate {
+                    current: "0.22.0".into(),
+                    status: "error".into(),
+                    error: Some("check_failed".into()),
+                    available_version: None,
+                    last_check: Some(artcraft_launcher_core::automation::UpdateCheck {
+                        outcome: "failed".into(),
+                        reason: Some("network".into()),
+                        at: artcraft_launcher_native::now(),
+                    }),
+                }),
             };
             std::fs::write(bridge.join("snapshot.json"), serde_json::to_vec(&snapshot).unwrap()).unwrap();
             let api = dir.path().join("local-api");
@@ -408,6 +418,19 @@ mod tests {
             let body = format!("{{\"operation\":\"{operation}\",\"apps\":[\"handy\"]}}");
             self.send("POST", "/v1/requests", &self.host(), Some(key), &[("Content-Type", "application/json")], &body)
         }
+    }
+
+    #[test]
+    fn an_agent_reading_the_inventory_sees_that_the_launcher_update_check_failed() {
+        let fixture = Fixture::new();
+        let (status, response) = fixture.get("/v1/inventory", Some(&fixture.read), &[]);
+        assert_eq!(status, 200);
+        let body: serde_json::Value = serde_json::from_str(response.split("\r\n\r\n").nth(1).unwrap()).unwrap();
+        let update = &body["launcher_update"];
+        assert_eq!(update["status"], "error");
+        assert_eq!(update["last_check"]["outcome"], "failed");
+        assert_eq!(update["last_check"]["reason"], "network");
+        assert!(update["last_check"]["at"].as_i64().unwrap() > 0);
     }
 
     #[test]

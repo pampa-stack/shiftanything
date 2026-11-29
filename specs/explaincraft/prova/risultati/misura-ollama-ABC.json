@@ -1,0 +1,32 @@
+[
+ {
+  "config": "A: thread di Ollama (8), contesto 8192",
+  "wall_s": 73.5,
+  "load_s": 1.8,
+  "prompt_tokens": 3813,
+  "prompt_tok_per_s": 65.6,
+  "decode_tokens": 73,
+  "decode_tok_per_s": 5.37,
+  "runner_rss_mib": 2380
+ },
+ {
+  "config": "B: 2 thread, contesto 8192",
+  "wall_s": 55.2,
+  "load_s": 1.5,
+  "prompt_tokens": 3813,
+  "prompt_tok_per_s": 81.6,
+  "decode_tokens": 68,
+  "decode_tok_per_s": 9.84,
+  "runner_rss_mib": 2377
+ },
+ {
+  "config": "C: 2 thread, contesto 32000",
+  "wall_s": 48.8,
+  "load_s": 2.5,
+  "prompt_tokens": 3813,
+  "prompt_tok_per_s": 93.7,
+  "decode_tokens": 68,
+  "decode_tok_per_s": 12.3,
+  "runner_rss_mib": 4981
+ }
+]

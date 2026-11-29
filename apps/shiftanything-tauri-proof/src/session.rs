@@ -2,7 +2,7 @@
 use crate::app_restart::{self, OpenBundles};
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
-    automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
+    automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
     platform::{pick_asset, recipe_platform_verified},
     protocol::{
@@ -267,7 +267,7 @@ impl NativeState {
         Ok(())
     }
 
-    fn inventory(&self) -> Inventory {
+    fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
         let verified = verified_installs(platform);
         let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
@@ -305,6 +305,7 @@ impl NativeState {
                     can_remove: naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none())),
                     installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
+                    newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
                 }
             })
@@ -324,18 +325,19 @@ impl NativeState {
                     can_remove: Some(state.can_remove),
                     installed_version: state.installed_version_label,
                     latest_version: None,
+                    newer_without_package: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
         }
-        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone() }
+        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update }
     }
 
     fn validate(&self, request: &Request) -> Result<(), String> {
         if !self.enabled {
             return Err("Read-only proof".into());
         }
-        validate_ui_request(request, &self.inventory())?;
+        validate_ui_request(request, &self.inventory(None))?;
         if request.operation == Operation::Cancel && self.cancellations.contains_key(&request.apps[0]) {
             return Err("Cancellation already requested".into());
         }
@@ -359,7 +361,7 @@ impl NativeState {
         Ok(())
     }
 
-    pub fn snapshot(&mut self) -> Snapshot {
+    pub fn snapshot(&mut self, launcher_update: Option<LauncherUpdate>) -> Snapshot {
         self.poll();
         if self.enabled && !self.restarting {
             if self.pending.is_none() && self.jobs.is_empty() && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL {
@@ -380,7 +382,7 @@ impl NativeState {
                 }
             }
         }
-        let inventory = self.inventory();
+        let inventory = self.inventory(launcher_update);
         if self.enabled {
             automation::publish(&inventory);
         }
@@ -789,6 +791,7 @@ mod tests {
             can_remove: None,
             installed_version: None,
             latest_version: Some("33.0.3".into()),
+            newer_without_package: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -805,6 +808,7 @@ mod tests {
                 can_remove: Some(true),
                 installed_version: Some("33.0.2".into()),
                 latest_version: None,
+                newer_without_package: None,
                 job: None,
             },
         );

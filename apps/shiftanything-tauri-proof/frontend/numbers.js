@@ -62,7 +62,7 @@
   };
   const catalogSources = {it: {remote: 'scaricato ora', cache: 'copia salvata', bundled: 'incorporato nell’app'}, en: {remote: 'downloaded now', cache: 'saved copy', bundled: 'built into the app'}};
   const systemNames = {MacOs: 'macOS', Linux: 'Linux', Windows: 'Windows', FreeBsd: 'FreeBSD'};
-  function catalogLine(info, os, language = document.documentElement.lang) {
+  function catalogLine(info, os, language = document.documentElement.lang, undrawn = 0) {
     const system = systemNames[os] || os;
     if (!info || typeof info.date !== 'string' || !catalogSources.en[info.source]) return '';
     const key = /^it\b/i.test(language) ? 'it' : 'en';
@@ -75,10 +75,38 @@
     const why = info.source !== 'remote' && info.reason ? catalogReasons[key][info.reason] : '';
     parts.push(catalogSources[key][info.source] + (why ? ` (${why})` : ''));
     if (info.stale && Number.isInteger(info.age_days)) parts.push(key === 'it' ? `vecchio di ${info.age_days} giorni` : `${info.age_days} days old`);
+    // The cards of the file (#81): how many are new, changed, not used (the first reason on hover is in the diagnostics) or not drawn.
+    const cards = info.cards || {};
+    if (cards.new > 0) parts.push(key === 'it' ? `${cards.new} ${cards.new === 1 ? 'scheda nuova' : 'schede nuove'}` : `${cards.new} new ${cards.new === 1 ? 'card' : 'cards'}`);
+    if (cards.changed > 0) parts.push(key === 'it' ? `${cards.changed} ${cards.changed === 1 ? 'scheda aggiornata' : 'schede aggiornate'}` : `${cards.changed} ${cards.changed === 1 ? 'card' : 'cards'} updated`);
+    if (cards.discarded_total > 0) parts.push(key === 'it' ? `${cards.discarded_total} ${cards.discarded_total === 1 ? 'scheda scartata' : 'schede scartate'}` : `${cards.discarded_total} ${cards.discarded_total === 1 ? 'card' : 'cards'} not used`);
+    if (undrawn > 0) parts.push(key === 'it' ? `${undrawn} non disegnate` : `${undrawn} not drawn`);
     return parts.join(' · ');
   }
 
-  window.shiftFormat = {count, author, localizeCatalog, catalogLine};
+  // The footer line about the launcher's own update check (#91). A failed check used to be hidden, so nobody could tell it from
+  // a check that found nothing. The text carries no time, so the live region speaks again only when the result changes (the check
+  // runs every hour); the time of the check is the tooltip. The codes come from the native app.
+  const updateCheckTexts = {
+    it: {failed: 'Controllo aggiornamenti non riuscito', worked: 'Aggiornamenti controllati · nessuna novità', when: 'Ultimo controllo',
+      reasons: {network: 'rete non raggiungibile', server: 'risposta di GitHub non valida', release: 'pacchetto non valido'}},
+    en: {failed: 'Update check failed', worked: 'Checked for updates · nothing new', when: 'Last check',
+      reasons: {network: 'network unreachable', server: 'invalid response from GitHub', release: 'invalid package'}},
+  };
+  function updateCheckLine(update, language = document.documentElement.lang, timeZone) {
+    const check = update?.last_check;
+    if (!check || (check.outcome !== 'failed' && check.outcome !== 'up_to_date')) return {text: '', title: ''};
+    const key = /^it\b/i.test(language) ? 'it' : 'en';
+    const words = updateCheckTexts[key];
+    const reason = check.outcome === 'failed' && Object.hasOwn(words.reasons, check.reason) ? words.reasons[check.reason] : '';
+    const text = check.outcome === 'failed' ? words.failed + (reason ? ` · ${reason}` : '') : words.worked;
+    const moment = new Date(Number(check.at) * 1000);
+    const title = Number.isFinite(moment.getTime()) && check.at > 0
+      ? `${words.when}: ${new Intl.DateTimeFormat(key === 'it' ? 'it-IT' : 'en-GB', {dateStyle: 'medium', timeStyle: 'short', timeZone}).format(moment)}` : '';
+    return {text, title};
+  }
+
+  window.shiftFormat = {count, author, localizeCatalog, catalogLine, updateCheckLine};
   if (typeof document.querySelectorAll === 'function') {
     localizeCatalog(document);
     // App detail pages are cloned from templates when they open.

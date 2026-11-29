@@ -13,9 +13,6 @@
   <a href="README.it.md">Italiano</a>
 </p>
 
-<!-- Screenshots captured from the published Sh*ftAnything 0.21.0 macOS app. -->
-![Sh*ftAnything catalog with app previews, filters and install buttons](docs/screenshots/shiftanything-catalog.webp)
-
 ## Download
 
 | Platform | Package |
@@ -37,22 +34,6 @@ Get the packages from the [download page](https://promptica.it/shiftanything) or
 - **Find Apps** — Start with a task in your own words, such as “I want to type in any app by speaking.” Matching runs locally using a curated set of tasks and aliases.
 - **Workflow Kits** — See what a role needs, from image editing to prototyping, and review which apps to install for each stage.
 - **Connect Agent** — Connect a coding agent through local MCP. Setup uses Python via `uv`, and management actions require approval in the launcher.
-
-### Manage installed apps
-
-![My Apps lists installed versions, checks for updates and lets you open apps](docs/screenshots/shiftanything-my-apps.webp)
-
-### Compare features with SH\*FTER
-
-![SH*FTER compares four Photoshop alternatives with documented feature coverage and sources](docs/screenshots/shiftanything-shifter.webp)
-
-### Find an app by describing what you need
-
-![Find Apps recommends voice dictation apps for macOS](docs/screenshots/shiftanything-find-apps.webp)
-
-### Start with a Workflow Kit
-
-![The Designer Workflow Kit groups open-source alternatives by stage, from image editing to prototyping](docs/screenshots/shiftanything-workflow-kits.webp)
 
 ## Contribute
 

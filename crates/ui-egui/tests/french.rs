@@ -50,6 +50,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         html_url: format!("https://github.com/storytold/{id}/releases/tag/v{v}"),
         notes: String::new(),
         prerelease: false,
+        newer_without_package: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,

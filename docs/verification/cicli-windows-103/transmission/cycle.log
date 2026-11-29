@@ -1,0 +1,82 @@
+### detect
+BEFORE none
+EXIT=0
+### install 4.1.3
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\transmission-4.1.3.json
+OFFICIAL https://github.com/transmission/transmission/releases/download/4.1.3/transmission-4.1.3-x64.msi bytes=23326720 sha256=c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8
+PINNED 4.1.3 from GitHub
+AFTER version=4.1.3 source=Msi location=C:\Program Files\Transmission\transmission-qt.exe package={6F8D6CC5-B77E-4803-8EFA-34509F53360F}
+VERIFIED transmission-4.1.3-x64.msi 4.1.3 bytes=23326720 sha256=c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8
+PASS install 4.8s: Transmission installed: 4.1.3
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\transmission.txt
+### launch
+BEFORE version=4.1.3 source=Msi location=C:\Program Files\Transmission\transmission-qt.exe package={6F8D6CC5-B77E-4803-8EFA-34509F53360F}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open old
+
+Name              Id MainWindowTitle FileVersion        Path                                             
+----              -- --------------- -----------        ----                                             
+transmission-qt 5448 Transmission    4.1.3 (838877323f) C:\Program Files\Transmission\transmission-qt.exe
+
+### window
+WINDOW 49 19 651 551 Transmission
+### close
+
+Name              Id MainWindowTitle FileVersion        Path                                             
+----              -- --------------- -----------        ----                                             
+transmission-qt 5448 Transmission    4.1.3 (838877323f) C:\Program Files\Transmission\transmission-qt.exe
+
+CLOSED 1
+### update 4.1.4
+BEFORE version=4.1.3 source=Msi location=C:\Program Files\Transmission\transmission-qt.exe package={6F8D6CC5-B77E-4803-8EFA-34509F53360F}
+RELEASE_JSON C:\sq\w103\releases\transmission-4.1.4.json
+OFFICIAL https://github.com/transmission/transmission/releases/download/4.1.4/transmission-4.1.4-x64.msi bytes=23457792 sha256=cf51e5772f39a3ead3c8f763b689399b9b4b8b016a4c0ca68ab5d6c634be2e1c
+AFTER version=4.1.4 source=Msi location=C:\Program Files\Transmission\transmission-qt.exe package={2E2CAC73-C12A-4807-9524-2640DCD21328}
+VERIFIED transmission-4.1.4-x64.msi 4.1.4 bytes=23457792 sha256=cf51e5772f39a3ead3c8f763b689399b9b4b8b016a4c0ca68ab5d6c634be2e1c
+PASS update 6.9s: Transmission updated to 4.1.4
+EXIT=0
+### signature
+
+Path   : C:\Program Files\Transmission\transmission-qt.exe
+Status : Valid
+Signer : CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US
+
+### launch
+BEFORE version=4.1.4 source=Msi location=C:\Program Files\Transmission\transmission-qt.exe package={2E2CAC73-C12A-4807-9524-2640DCD21328}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name              Id MainWindowTitle FileVersion        Path                                             
+----              -- --------------- -----------        ----                                             
+transmission-qt 1268 Transmission    4.1.4 (a6d907d9ea) C:\Program Files\Transmission\transmission-qt.exe
+
+### window
+WINDOW 49 19 651 551 Transmission
+### close
+
+Name              Id MainWindowTitle FileVersion        Path                                             
+----              -- --------------- -----------        ----                                             
+transmission-qt 1268 Transmission    4.1.4 (a6d907d9ea) C:\Program Files\Transmission\transmission-qt.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=4.1.4 source=Msi location=C:\Program Files\Transmission\transmission-qt.exe package={2E2CAC73-C12A-4807-9524-2640DCD21328}
+AFTER none
+PASS uninstall 2.8s: Transmission was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\transmission.txt
+EXE_PRESENT C:\Program Files\Transmission\transmission-qt.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:37:39Z
+{'return': {}}
+SCREEN 1280x800 CROP 49 19 651 551 PNG 602x532 /var/tmp/shift-103-hashes.ph88Al/run/evidence/transmission/open-old.png
+### capture open-new.png 2026-11-29T15:38:22Z
+{'return': {}}
+SCREEN 1280x800 CROP 49 19 651 551 PNG 602x532 /var/tmp/shift-103-hashes.ph88Al/run/evidence/transmission/open-new.png

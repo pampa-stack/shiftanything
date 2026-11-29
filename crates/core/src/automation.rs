@@ -27,7 +27,7 @@ impl Request {
         }
         let mut ids = std::collections::HashSet::new();
         for id in &self.apps {
-            let entry = crate::curated::apps().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
+            let entry = crate::curated::bundled().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
             let has_recipe = crate::CraftApp::by_id(id)
                 .is_some_and(|native| entry.repo.trim_end_matches('/') == format!("https://github.com/{}", native.repo))
                 || crate::flathub::approved_catalog_identity(entry);
@@ -52,6 +52,10 @@ pub struct InventoryEntry {
     pub can_remove: Option<bool>,
     pub installed_version: Option<String>,
     pub latest_version: Option<String>,
+    /// The newer release `latest_version` stands in for, when that one has no package the
+    /// launcher takes on this system (#105).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub newer_without_package: Option<String>,
     pub job: Option<String>,
 }
 impl Request {
@@ -77,11 +81,40 @@ impl Request {
     }
 }
 
+/// The outcome of the launcher's own last check for a newer version. Codes only: no text from the network, no addresses.
+#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+pub struct UpdateCheck {
+    /// `up_to_date` (the check worked, nothing new), `available` (it worked, a newer version exists) or `failed`.
+    pub outcome: String,
+    /// Only for `failed`: `network`, `server`, `release` or `other`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    /// Unix seconds when the check finished.
+    pub at: i64,
+}
+
+/// What an agent may know about the launcher's own update, the same state the window shows.
+#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+pub struct LauncherUpdate {
+    pub current: String,
+    pub status: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub available_version: Option<String>,
+    /// Absent until the first check ends (and for builds that do not check at all).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_check: Option<UpdateCheck>,
+}
+
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 pub struct Snapshot {
     pub updated_at: i64,
     pub apps: Vec<InventoryEntry>,
     pub results: std::collections::BTreeMap<String, String>,
+    /// Older files and the egui launcher have none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub launcher_update: Option<LauncherUpdate>,
 }
 
 #[cfg(test)]
@@ -158,5 +191,26 @@ mod tests {
         assert!(req.validate().is_err());
         assert!(serde_json::from_str::<Request>(r#"{"id":"test","operation":"shell","apps":["handy"]}"#).is_err());
         assert!(serde_json::from_str::<Request>(r#"{"id":"test","operation":"open","apps":["handy"],"command":"echo"}"#).is_err());
+    }
+    #[test]
+    fn the_launcher_update_state_reaches_agents_and_old_files_still_read() {
+        let state = LauncherUpdate {
+            current: "0.22.0".into(),
+            status: "error".into(),
+            error: Some("check_failed".into()),
+            available_version: None,
+            last_check: Some(UpdateCheck { outcome: "failed".into(), reason: Some("network".into()), at: 1_700_000_000 }),
+        };
+        let written = serde_json::to_value(Snapshot { launcher_update: Some(state.clone()), ..Default::default() }).unwrap();
+        assert_eq!(written["launcher_update"]["last_check"]["outcome"], "failed");
+        assert_eq!(written["launcher_update"]["last_check"]["reason"], "network");
+        assert_eq!(serde_json::from_value::<Snapshot>(written).unwrap().launcher_update, Some(state));
+        // A snapshot from before this field, and one from a launcher that does not report it.
+        let old: Snapshot = serde_json::from_str(r#"{"updated_at":1,"apps":[],"results":{}}"#).unwrap();
+        assert!(old.launcher_update.is_none());
+        assert!(serde_json::to_value(old).unwrap().get("launcher_update").is_none());
+        // A check that worked has no reason.
+        let worked = serde_json::to_value(UpdateCheck { outcome: "up_to_date".into(), reason: None, at: 5 }).unwrap();
+        assert!(worked.get("reason").is_none());
     }
 }

@@ -1,5 +1,7 @@
 # Issue #89: 6 app riprovate con la versione nuova
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prove del 29 novembre 2026 sui rami `f/nuovo-ciclo-6-app-89` (Windows e Linux, PR #102) e `f/nuovo-ciclo-mac-89b` (Mac). Ogni ciclo usa il motore nativo del launcher (`NativeBackend`) in un profilo o in una macchina usa e getta: installa la versione già verificata, apre, aggiorna alla nuova, apre, rimuove. Ogni PNG qui sotto è stato aperto e letto.
 
 ## Esito per app e piattaforma
@@ -26,7 +28,7 @@ Sull'AX42 ho scaricato dalle release ufficiali 11 pacchetti delle 6 app e i 2 `S
 
 ## Windows x64 (VM Windows 11 sull'AX42)
 
-GridCraft v0.19.1 → v0.20.0, 29 novembre (catture alle 12:53 e alle 13:04 ora della VM). Strumento: [shift89_windows_msi.rs](windows/shift89_windows_msi.rs), copia di `crates/native/examples/verify_windows_msi.rs` con una sola differenza: `install <tag>` fissa quella release e la installa con `InstallChosen`. Il motivo: il catalogo dal vivo ora offre subito la release più recente rivista (0.20.0), quindi l'installazione «della vecchia» con il comando normale installava la 0.20.0 (primo tentativo: lo strumento se ne è accorto ed è uscito con errore, poi lo script ha aperto quella 0.20.0 una volta; la 0.20.0 è stata rimossa prima del ciclo registrato, [log](windows/gridcraft/first-attempt-and-reset.log)). Un secondo tentativo con `InstallChosen` senza aspettare la release fissata è stato rifiutato dal launcher («the selected version isn't available yet») e non ha installato niente (in fondo allo stesso log). Issue per lo strumento del repo: #103. Passi: [common.ps1](windows/common.ps1), [step-a.ps1](windows/step-a.ps1), [step-b.ps1](windows/step-b.ps1), [step-c.ps1](windows/step-c.ps1); catture via QMP con [qmpshot.py](windows/qmpshot.py). [Log](windows/gridcraft/cycle.log).
+GridCraft v0.19.1 → v0.20.0, 29 novembre (catture alle 12:53 e alle 13:04 ora della VM). Strumento: `shift89_windows_msi.rs` ([com'era in quel ciclo](https://github.com/pampa-stack/shiftanything/blob/ebacb4ac/docs/verification/nuovo-ciclo-89/windows/shift89_windows_msi.rs); la #103 ha portato la correzione nell'esempio del repo e tolto la copia), copia di `crates/native/examples/verify_windows_msi.rs` con una sola differenza: `install <tag>` fissa quella release e la installa con `InstallChosen`. Il motivo: il catalogo dal vivo ora offre subito la release più recente rivista (0.20.0), quindi l'installazione «della vecchia» con il comando normale installava la 0.20.0 (primo tentativo: lo strumento se ne è accorto ed è uscito con errore, poi lo script ha aperto quella 0.20.0 una volta; la 0.20.0 è stata rimossa prima del ciclo registrato, [log](windows/gridcraft/first-attempt-and-reset.log)). Un secondo tentativo con `InstallChosen` senza aspettare la release fissata è stato rifiutato dal launcher («the selected version isn't available yet») e non ha installato niente (in fondo allo stesso log). Issue per lo strumento del repo: #103. Passi: [common.ps1](windows/common.ps1), [step-a.ps1](windows/step-a.ps1), [step-b.ps1](windows/step-b.ps1), [step-c.ps1](windows/step-c.ps1); catture via QMP con [qmpshot.py](windows/qmpshot.py). [Log](windows/gridcraft/cycle.log).
 
 | Passo | Esito |
 |---|---|
@@ -56,12 +58,12 @@ GridCraft AppImage v0.19.1 → v0.20.0. Strumento: [shift89-appimage.rs](linux/s
 
 | App | Versioni | Team | Tempi (installa, aggiorna, rimuovi) | Cattura |
 |---|---|---|---|---|
-| Floorp | 12.21.2 → 12.21.3 | `DV2U35YBHT` | 47,3 s · 45,8 s · 0,1 s | [Welcome to Floorp](macos/floorp/open-new.png) |
-| IINA | 1.5.1 → 1.5.2 | `67CQ77V27R` | 27,3 s · 20,1 s · 0,1 s | [Highlights in IINA v1.5.2](macos/iina/open-new.png) |
-| LocalAI | 5.0.1 → 5.1.0 | `34F3GGU9A6` | 29,9 s · 22,1 s · 0,1 s | [Richiesta del portachiavi «LocalAI Launcher Key»](macos/localai/open-new.png) (ritaglio) |
-| Magpie | 0.1.5061 → 0.1.5076 | `LY7MVTUDZG` | 21,3 s · 14,4 s · 0,2 s | [Get started](macos/magpie/open-new.png) (ritaglio) |
-| OpenClaw | 2026.11.10 → 2026.11.11 | `FWJYW4S8P8` | 77,9 s · 73,1 s · 0,1 s | [Benvenuto in OpenClaw](macos/openclaw/open-new.png) |
-| GridCraft | 0.19.1 → 0.20.0 | `DJ6XS33FX8` | 17,4 s · 24,8 s · 0,1 s | [Book1](macos/gridcraft/open-new.png) |
+| Floorp | 12.21.2 → 12.21.3 | `DV2U35YBHT` | 47,3 s · 45,8 s · 0,1 s | Welcome to Floorp |
+| IINA | 1.5.1 → 1.5.2 | `67CQ77V27R` | 27,3 s · 20,1 s · 0,1 s | Highlights in IINA v1.5.2 |
+| LocalAI | 5.0.1 → 5.1.0 | `34F3GGU9A6` | 29,9 s · 22,1 s · 0,1 s | Richiesta del portachiavi «LocalAI Launcher Key» (ritaglio) |
+| Magpie | 0.1.5061 → 0.1.5076 | `LY7MVTUDZG` | 21,3 s · 14,4 s · 0,2 s | Get started (ritaglio) |
+| OpenClaw | 2026.11.10 → 2026.11.11 | `FWJYW4S8P8` | 77,9 s · 73,1 s · 0,1 s | Benvenuto in OpenClaw |
+| GridCraft | 0.19.1 → 0.20.0 | `DJ6XS33FX8` | 17,4 s · 24,8 s · 0,1 s | Book1 |
 
 Log di ogni ciclo: `macos/<app>/cycle.log`. Floorp, IINA, LocalAI e GridCraft sono passati con una versione precedente dello script, non pubblicata: quella di `efa09035` con LocalAI già tra le app senza finestra, senza le righe `PIN UPDATE` e `VERSION AT CAPTURE` e con la cattura a schermo intero (usata solo da LocalAI) dentro la cartella delle prove. OpenClaw e Magpie sono stati rifatti con lo script pubblicato qui. Gli elenchi delle finestre (`windows.txt`) sono copiati dalla cartella di prova dell'Air; quello di LocalAI è vuoto perché non ha aperto finestre. La riga `CAPTURE` descrive il file originale; i PNG pubblicati sono ridimensionati a 1400 pixel sul lato lungo, tranne LocalAI, e quelli di LocalAI e Magpie sono ritagliati. Nei log dei test il percorso temporaneo è sostituito con `<tmp>`. Per OpenClaw e Magpie la riga `PIN UPDATE` segna l'aggiornamento scelto a mano e `VERSION AT CAPTURE` la versione del bundle nell'attimo della cattura.
 

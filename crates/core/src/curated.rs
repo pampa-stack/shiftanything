@@ -33,6 +33,10 @@ pub struct App {
     pub platform_scope_complete: bool,
     #[serde(default)]
     pub distribution: Vec<Distribution>,
+    /// A card that came in the signed catalog file (#81) and is not in this version of the app: it can be
+    /// seen and its links opened, never installed.
+    #[serde(default)]
+    pub remote: bool,
 }
 #[derive(Debug, Deserialize)]
 pub struct Review {
@@ -148,9 +152,54 @@ impl Popularity {
         }
     }
 }
+fn parse() -> Vec<App> {
+    serde_json::from_str(include_str!("../curated.json")).unwrap_or_default()
+}
+/// The cards built into this version of the app, and only those: what decides an installation reads them.
+pub fn bundled() -> &'static [App] {
+    static BUNDLED: OnceLock<Vec<App>> = OnceLock::new();
+    BUNDLED.get_or_init(parse)
+}
+/// The built-in cards as JSON, with every field (including the ones `App` does not read).
+pub fn bundled_values() -> Vec<serde_json::Value> {
+    serde_json::from_str(include_str!("../curated.json")).unwrap_or_default()
+}
+struct Remote {
+    changed: Vec<serde_json::Value>,
+    new: Vec<serde_json::Value>,
+}
+static REMOTE: OnceLock<Option<Remote>> = OnceLock::new();
+/// Cards from the signed file (#81): `changed` replace the built-in card with the same id, `new` go last.
+/// Only before the first read of [`apps`]; `false` when it is too late (the cards are then not used).
+pub fn install_remote(changed: Vec<serde_json::Value>, new: Vec<serde_json::Value>) -> bool {
+    REMOTE.set(Some(Remote { changed, new })).is_ok()
+}
+fn overlay(mut cards: Vec<serde_json::Value>, remote: &Remote) -> Vec<serde_json::Value> {
+    for card in &remote.changed {
+        if let Some(at) = cards.iter().position(|old| old.get("id") == card.get("id")) {
+            cards[at] = card.clone();
+        }
+    }
+    cards.extend(remote.new.iter().cloned());
+    cards
+}
+/// Every card, as JSON, with the signed file's changes and new cards (the built-in set when there are none).
+pub fn snapshot_values() -> Vec<serde_json::Value> {
+    let cards = bundled_values();
+    match REMOTE.get_or_init(|| None) {
+        Some(remote) => overlay(cards, remote),
+        None => cards,
+    }
+}
+/// The cards in use: built-in, with the signed file's changes and new cards when [`install_remote`] ran first.
 pub fn apps() -> &'static [App] {
-    static APPS: OnceLock<Vec<App>> = OnceLock::new();
-    APPS.get_or_init(|| serde_json::from_str(include_str!("../curated.json")).unwrap_or_default())
+    static MERGED: OnceLock<Vec<App>> = OnceLock::new();
+    match REMOTE.get_or_init(|| None) {
+        Some(remote) => {
+            MERGED.get_or_init(|| overlay(bundled_values(), remote).into_iter().filter_map(|card| serde_json::from_value(card).ok()).collect())
+        }
+        None => bundled(),
+    }
 }
 #[cfg(test)]
 mod tests {
@@ -1758,6 +1807,90 @@ pub const JASP: crate::CraftApp = crate::CraftApp {
     msi_publisher: None,
     bundle: None,
     site: Some("https://www.jasp-stats.org"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const KSNIP: crate::CraftApp = crate::CraftApp {
+    id: "ksnip",
+    name: "Ksnip",
+    tagline: "Capture and annotate screenshots",
+    repo: "ksnip/ksnip",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [52, 120, 198],
+    ink_light: [28, 72, 128],
+    ink_dark: [150, 190, 235],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Ksnip contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: None,
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const FRESCOBALDI: crate::CraftApp = crate::CraftApp {
+    id: "frescobaldi",
+    name: "Frescobaldi",
+    tagline: "Write sheet music with LilyPond",
+    repo: "frescobaldi/frescobaldi",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [160, 110, 60],
+    ink_light: [100, 64, 30],
+    ink_dark: [225, 190, 150],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Frescobaldi project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.frescobaldi.org/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const PDF4QT: crate::CraftApp = crate::CraftApp {
+    id: "pdf4qt",
+    name: "PDF4QT",
+    tagline: "Read, annotate and edit PDFs",
+    repo: "JakubMelka/PDF4QT",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [200, 60, 50],
+    ink_light: [130, 30, 25],
+    ink_dark: [240, 160, 150],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Jakub Melka",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://jakubmelka.github.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const SONIC_VISUALISER: crate::CraftApp = crate::CraftApp {
+    id: "sonic-visualiser",
+    name: "Sonic Visualiser",
+    tagline: "Analyze audio recordings",
+    repo: "sonic-visualiser/sonic-visualiser",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 150, 120],
+    ink_light: [20, 90, 70],
+    ink_dark: [140, 215, 190],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Centre for Digital Music",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://sonicvisualiser.org"),
     mac_bundle_name: None,
     mac_team: None,
 };
@@ -3954,6 +4087,10 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     SCREENTOGIF,
     LOCALLY_UNCENSORED,
     JASP,
+    KSNIP,
+    FRESCOBALDI,
+    PDF4QT,
+    SONIC_VISUALISER,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

@@ -1,0 +1,35 @@
+repo	tag	file	digest_github_api	esito
+AIEraDev/Clypra	v1.7.3	Clypra_1.7.3_x64_en-US.msi	sha256:44ab37a1e4d7a2766e8afff14dccaf1da9c8e3847c620926e5bd38e2b83a3e28	uguale
+AIEraDev/Clypra	v1.7.4	Clypra_1.7.4_x64_en-US.msi	sha256:0beec67e236d42dd92a961c8381df7a6b5c2ad1083553ba4d5db80756a9633c7	uguale
+RocketChat/Rocket.Chat.Electron	4.19.3	rocketchat-4.19.3-win-x64.msi	sha256:bdf6b45087a25ee0ae84566c8e52530a976e758d4c12731ef9dd275e25a00060	uguale
+RocketChat/Rocket.Chat.Electron	4.19.4	rocketchat-4.19.4-win-x64.msi	sha256:b46341f68a4d01e546836e9c1e965234def5ed8334a5a0ce76b06358562b38d7	uguale
+SimoHypers/limusic	v1.4.0	limusic_1.4.0_x64_en-US.msi	sha256:a03a5649fc769729382c947029344afaa58545e5cb463a61f2000bd3c8915306	uguale
+SimoHypers/limusic	v1.4.1	limusic_1.4.1_x64_en-US.msi	sha256:5598d0eb1f5ec3e2ab8c24d90324b69c11cef25f793584413dd668e277bf6047	uguale
+WalletWasabi/WalletWasabi	v2.8.4	Wasabi-2.8.4.msi	sha256:fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f	uguale
+WalletWasabi/WalletWasabi	v2.8.5	Wasabi-2.8.5.msi	sha256:6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9	uguale
+Yubico/yubioath-flutter	7.5.0	yubico-authenticator-7.5.0-win-x64.msi	sha256:2a90a6ba3ce651baf58ffb9ca5a4e404b48daef1e0600089ae733dc58328d401	uguale
+Yubico/yubioath-flutter	7.5.1	yubico-authenticator-7.5.1-win-x64.msi	sha256:1412e29174f84eadfc3c5e38adbdbfc3a03c45ef7f183a0c51a8e1285c977e10	uguale
+aandrew-me/ytDownloader	v4.1.0	YTDownloader_Win.msi	sha256:d66bd18488000c9c53e02a641d27c70463df35677eefc6ccbd66661bd8f6b898	uguale
+aandrew-me/ytDownloader	v4.2.0	YTDownloader_Win.msi	sha256:f82aa0f3fda454cd51c11341a531dc39271d19cb15c1a56a7ddd6ffffde80c31	uguale
+beekeeper-studio/beekeeper-studio	v6.3.2	Beekeeper-Studio-6.3.2.msi	sha256:f87f04462fffe9c2a27b3996de79cb3567e7459523e60ab101a98c5ec4812658	uguale
+beekeeper-studio/beekeeper-studio	v6.3.3	Beekeeper-Studio-6.3.3.msi	sha256:5863a9148289977ea6145a44c0132eaddb0e4aad54bc451ffd609218424b8903	uguale
+blinkospace/blinko	1.8.8	Blinko_1.8.8_x64_en-US.msi	sha256:ca60ef29cf3024fa797d49536fb92e82ec79236a16c1a2459e63cd826e6105f1	uguale
+blinkospace/blinko	1.8.9	Blinko_1.8.9_x64_en-US.msi	sha256:68266faa344db84173fd1edbb7ed79a0154457b35dd2950ff6b268d6ecb0fe0c	uguale
+julyx10/lap	v0.4.0	Lap_0.4.0_x64_en-US.msi	sha256:e7955de955ac444d42cfa3ecc56935c9f6e7abe3cca6222937525a0a50def058	uguale
+julyx10/lap	v0.4.1	Lap_0.4.1_x64_en-US.msi	sha256:402c6c678dea391c190746c301d342ee69648bb6ec0ccc03391648719748d30f	uguale
+kubernetes-sigs/headlamp	v0.45.0	Headlamp-0.45.0-win-x64.msi	sha256:33dc5c69d74104dbfc0a58629750674c25a599d7f25ac354f9f2d2403b193886	uguale
+kubernetes-sigs/headlamp	v0.46.0	Headlamp-0.46.0-win-x64.msi	sha256:595e97a2046bd29faba0c2ffdab6679e030d6b44e1bba79f1d24120a989d8667	uguale
+logseq/logseq	0.10.14	Logseq-win-x64-0.10.14.msi	sha256:ed92dba70fd2590dba3d8e105b9d94a274486c4dd09a76ed65f009de5bca943b	uguale
+logseq/logseq	0.10.15	Logseq-win-x64-0.10.15.msi	sha256:a71aace5050eaba8df351b1108e0199701795a7776d6a5ca14f6a2b5c94c343a	uguale
+mattermost/desktop	v6.3.2	mattermost-desktop-6.3.2-win-x64.msi	sha256:f468e53a41204dee816025772934b83416dee80077b3581daa81476d55efdad8	uguale
+mattermost/desktop	v6.4.0	mattermost-desktop-6.4.0-win-x64.msi	sha256:6e08729149e88091fa79bf29b41ba550f2727e89d6d4e7bc99e2ddc275d9b98b	uguale
+mumble-voip/mumble	v1.5.634	mumble_client-1.5.634.x64.msi	nessuno (release senza digest)	nessun digest: riferimento = misura ripetuta (AX42 e VM)
+mumble-voip/mumble	v1.5.735	mumble_client-1.5.735.x64.msi	nessuno (release senza digest)	nessun digest: riferimento = misura ripetuta (AX42 e VM)
+nekename/OpenDeck	v2.14.2	OpenDeck_2.14.2_x64_en-US.msi	sha256:b19228e8930fc5ed2d310a297fe97847ad16b3b106eea6dd72ebe3adf8e59af5	uguale
+nekename/OpenDeck	v2.14.3	OpenDeck_2.14.3_x64_en-US.msi	sha256:27c601680724ac326c7a7ba102bd07eede97b19dd2f937d913db4eaf481f9828	uguale
+tranxuanthang/lrcget	2.2.1	LRCGET_2.2.1_x64_en-US.msi	sha256:14b610cca59cb16ab6e3ccaaff3278d43b89fb93b208ba2484330ab5e4c6c4c4	uguale
+tranxuanthang/lrcget	2.2.2	LRCGET_2.2.2_x64_en-US.msi	sha256:67dcea83ea0cecf20172839d4a1a95cab00867ad53c017870e3c95fec6292f77	uguale
+zealdocs/zeal	v0.9.1	zeal-0.9.1-windows-x64.msi	sha256:cc6108100167637e60595c8c7372e2406ff5cb5d3954b40f130121e6d0fd20c9	uguale
+zealdocs/zeal	v0.9.2	zeal-0.9.2-windows-x64.msi	sha256:53fe3efbe10e3119cc01727958e23519301c1d1a9ffc8294f6f70ec71a7539eb	uguale
+zhitongblog/solomd	v5.4.5	SoloMD_5.4.5_x64_en-US.msi	sha256:f6dad4003e57b7f469fa04f189b791a35419e067d69f6dbdc533bd5d7e8c5910	uguale
+zhitongblog/solomd	v5.4.6	SoloMD_5.4.6_x64_en-US.msi	sha256:ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22	uguale

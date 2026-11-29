@@ -1,0 +1,6 @@
+title=OpenClaw
+WM_CLASS(STRING) = "openclaw-desktop", "Openclaw-desktop"
+WM_NAME(STRING) = "OpenClaw"
+_NET_WM_PID(CARDINAL) = 973
+  Width: 1080
+  Height: 720

@@ -1,0 +1,52 @@
+2026-11-29T18:09:22+00:00	HOST Linux x86_64 disk-avail-bytes=50864009216
+DIGESTS launcher=sha256sum=github 43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+OFFICIAL v2.4.7 https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.4.7/Atomic.Chat_2.4.7_amd64.AppImage bytes=354716152 sha256=43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/Applications/Atomic.Chat_2.4.7_amd64.AppImage version=2.4.7 bytes=354716152 sha256=43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+PASS atomic-chat install 38238 ms Atomic Chat installed: 2.4.7
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/Applications:
+total 346416
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 18:10 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 18:09 ..
+-rwxr-xr-x 1 ubuntu ubuntu 354716152 Nov 29 18:10 Atomic.Chat_2.4.7_amd64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 18:10 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 18:10 ..
+-rw------- 1 ubuntu ubuntu  332 Nov 29 18:10 ai.storyteller.atomic-chat.desktop
+[Desktop Entry]
+Type=Application
+Name=Atomic Chat
+Comment=Local AI models in a desktop chat
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/Applications/Atomic.Chat_2.4.7_amd64.AppImage" %F
+Terminal=false
+Categories=Network;
+StartupWMClass=Atomic-Chat
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+OFFICIAL v2.4.7 https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.4.7/Atomic.Chat_2.4.7_amd64.AppImage bytes=354716152 sha256=43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+PASS atomic-chat open-old 5029 ms Launch request accepted
+CAPTURE open-old attempts=1 area=960000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Atomic Chat
+2026-11-29T18:11:18+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github 8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+OFFICIAL v2.5.2 https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.5.2/Atomic.Chat_2.5.2_amd64.AppImage bytes=355269112 sha256=8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+DIGESTS launcher=sha256sum=github 43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+OFFICIAL v2.4.7 https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.4.7/Atomic.Chat_2.4.7_amd64.AppImage bytes=354716152 sha256=43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/Applications/Atomic.Chat_2.5.2_amd64.AppImage version=2.5.2 bytes=355269112 sha256=8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+PASS atomic-chat update 66273 ms Atomic Chat updated to 2.5.2
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+OFFICIAL v2.5.2 https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.5.2/Atomic.Chat_2.5.2_amd64.AppImage bytes=355269112 sha256=8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+PASS atomic-chat open-new 5063 ms Launch request accepted
+CAPTURE open-new attempts=1 area=960000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=Atomic Chat
+2026-11-29T18:14:06+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github 8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+OFFICIAL v2.5.2 https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.5.2/Atomic.Chat_2.5.2_amd64.AppImage bytes=355269112 sha256=8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4
+PASS atomic-chat remove 897 ms Atomic Chat was removed
+2026-11-29T18:14:10+00:00	PASS NATIVE APPIMAGE CYCLE atomic-chat; DATA KEPT
+2026-11-29T18:14:11+00:00	profile removed

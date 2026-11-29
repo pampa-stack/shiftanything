@@ -30,7 +30,7 @@ Use `127.0.0.1`, not `localhost`: some clients resolve `localhost` to `::1`, whe
 |---|---|---|
 | `GET /v1/catalog?q=` | read | apps of the curated catalog, filtered by id, name or description |
 | `GET /v1/apps/<id>` | read | one catalog entry |
-| `GET /v1/inventory` | read | installed versions, jobs and outcomes; `stale: true` when older than 10 seconds |
+| `GET /v1/inventory` | read | installed versions, jobs and outcomes; `stale: true` when older than 10 seconds; `launcher_update`, the launcher's own update, with `last_check` (`outcome` `up_to_date`, `available` or `failed`, and for `failed` a `reason`: `network`, `server`, `release` or `other`; `at` in Unix seconds), absent until a first check ends |
 | `POST /v1/requests` | install, update (`update`, `update_all`), remove; `cancel` with any of the three | `202` and a `request_id` |
 | `GET /v1/requests/<id>` | read | the request's state and per-app outcomes |
 

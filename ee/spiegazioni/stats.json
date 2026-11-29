@@ -1,0 +1,393 @@
+{
+ "checked": {
+  "commit": "f47dca1e2549db5efe776e8acdf3b5a108f6004d",
+  "content_sha256": "13eb109324060c1257789d87a6d19ee1d443644a9bb2f2914228d4803e60bb88"
+ },
+ "commit": "f47dca1e2549db5efe776e8acdf3b5a108f6004d",
+ "generated_at": "2026-11-29",
+ "id": "stats",
+ "model": "claude-haiku-5-5",
+ "release": "v3.1.1",
+ "repo": "https://github.com/exelban/stats",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "40",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "class AppDelegate: NSObject, NSApplicationDelegate,"
+      },
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "63",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "static func main() {"
+      },
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "65",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "let app = NSApplication.shared"
+      }
+     ],
+     "text": {
+      "en": "The entry point is `main` in the `AppDelegate` class, which creates `NSApplication`.",
+      "it": "Il punto d'ingresso è `main` nella classe `AppDelegate`, che crea `NSApplication`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c83613556a1decb2e8eb88f23439ed48e0296f9",
+       "lines": "14",
+       "path": "Kit/plugins/Store.swift",
+       "quote": "public class Store {"
+      },
+      {
+       "blob": "2c83613556a1decb2e8eb88f23439ed48e0296f9",
+       "lines": "16",
+       "path": "Kit/plugins/Store.swift",
+       "quote": "private let defaults = UserDefaults.standard"
+      },
+      {
+       "blob": "2c83613556a1decb2e8eb88f23439ed48e0296f9",
+       "lines": "17",
+       "path": "Kit/plugins/Store.swift",
+       "quote": "private var cache: [String: Any] = [:]"
+      },
+      {
+       "blob": "2c83613556a1decb2e8eb88f23439ed48e0296f9",
+       "lines": "18",
+       "path": "Kit/plugins/Store.swift",
+       "quote": "private let cacheQueue = DispatchQueue(label:"
+      }
+     ],
+     "text": {
+      "en": "`Store` keeps an in-memory `cache` guarded by `cacheQueue` and saves to `UserDefaults`.",
+      "it": "`Store` tiene una cache in memoria (`cache`) protetta da `cacheQueue` e salva su `UserDefaults`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31459d833ffb3049868bc622eb5d302bdd55ec80",
+       "lines": "19",
+       "path": "Kit/plugins/Repeater.swift",
+       "quote": "internal class Repeater {"
+      },
+      {
+       "blob": "31459d833ffb3049868bc622eb5d302bdd55ec80",
+       "lines": "23",
+       "path": "Kit/plugins/Repeater.swift",
+       "quote": "private var timer: DispatchSourceTimer ="
+      },
+      {
+       "blob": "31459d833ffb3049868bc622eb5d302bdd55ec80",
+       "lines": "43",
+       "path": "Kit/plugins/Repeater.swift",
+       "quote": "leeway: .milliseconds(200)"
+      }
+     ],
+     "text": {
+      "en": "`Repeater` uses a `DispatchSourceTimer` with a `leeway` tolerance of 200 milliseconds.",
+      "it": "`Repeater` usa un `DispatchSourceTimer` con una tolleranza (`leeway`) di 200 millisecondi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "23",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "import Remote"
+      },
+      {
+       "blob": "1c0bfc491c7e3a204b5b392820d5275636ee4d43",
+       "lines": "14",
+       "path": "Modules/Remote/reader.swift",
+       "quote": "public final class DataReader: Reader"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders: one for each module, such as processor or Remote, plus a shared folder with common parts.",
+      "it": "Il codice è diviso in cartelle: una per ogni modulo, come processore o Remote, più una cartella comune con le parti condivise."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "82",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "self.showSettingsIfNoActiveWidgets()"
+      }
+     ],
+     "text": {
+      "en": "After startup the app checks whether there are active items and, based on that, may show the settings.",
+      "it": "Dopo l'avvio l'app controlla se ci sono elementi attivi e, in base a questo, può mostrare le impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "186",
+       "path": "Kit/module/reader.swift",
+       "quote": "self.repeatTask?.pause()"
+      }
+     ],
+     "text": {
+      "en": "When a module is paused, its periodic reading stops.",
+      "it": "Quando un modulo viene messo in pausa, la sua lettura periodica si ferma."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "853a6f958dabe63c1940d4699f0f30e7687c72e1",
+       "lines": "45",
+       "path": "Kit/constants.swift",
+       "quote": "public struct Constants {"
+      },
+      {
+       "blob": "853a6f958dabe63c1940d4699f0f30e7687c72e1",
+       "lines": "46",
+       "path": "Kit/constants.swift",
+       "quote": "public static let Popup: Popup_c_s = Popup_c_s()"
+      }
+     ],
+     "text": {
+      "en": "`Constants` gathers the shared measurements for the popup, settings and widgets.",
+      "it": "`Constants` raccoglie le misure condivise per popup, impostazioni e widget."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "83afd86931e345afb0bbf909ae4f90a1fcde4eae",
+       "lines": "14",
+       "path": "Kit/Widgets/Dot.swift",
+       "quote": "public class DotWidget: WidgetWrapper {"
+      },
+      {
+       "blob": "83afd86931e345afb0bbf909ae4f90a1fcde4eae",
+       "lines": "15",
+       "path": "Kit/Widgets/Dot.swift",
+       "quote": "private var value: NSColor = .systemGreen"
+      }
+     ],
+     "text": {
+      "en": "`DotWidget` uses the system `NSColor` colors, such as `.systemGreen`, for its state.",
+      "it": "`DotWidget` usa i colori di sistema `NSColor`, come `.systemGreen`, per lo stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f9c9318ac632a4049cdffa0b712bf25841dbb5a",
+       "lines": "14",
+       "path": "Kit/module/widget.swift",
+       "quote": "public enum widget_t: String {"
+      },
+      {
+       "blob": "8f9c9318ac632a4049cdffa0b712bf25841dbb5a",
+       "lines": "17",
+       "path": "Kit/module/widget.swift",
+       "quote": "case lineChart = \"line_chart\""
+      }
+     ],
+     "text": {
+      "en": "`widget_t` lists the widget types, each with a text identifier, for example `line_chart`.",
+      "it": "`widget_t` elenca i tipi di widget con un identificatore testuale, per esempio `line_chart`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "853a6f958dabe63c1940d4699f0f30e7687c72e1",
+       "lines": "15",
+       "path": "Kit/constants.swift",
+       "quote": "public let width: CGFloat = 264"
+      },
+      {
+       "blob": "853a6f958dabe63c1940d4699f0f30e7687c72e1",
+       "lines": "21",
+       "path": "Kit/constants.swift",
+       "quote": "public let radius: CGFloat = 6"
+      }
+     ],
+     "text": {
+      "en": "The window that opens from the menu bar has a fixed width and rounded corners.",
+      "it": "La finestra che si apre dalla barra dei menu ha una larghezza fissa e angoli arrotondati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "83afd86931e345afb0bbf909ae4f90a1fcde4eae",
+       "lines": "25",
+       "path": "Kit/Widgets/Dot.swift",
+       "quote": "self.value = value ? .systemGreen : .systemRed"
+      }
+     ],
+     "text": {
+      "en": "The status indicator is a green or red dot, depending on whether the value is true or false.",
+      "it": "L'indicatore di stato è un pallino verde o rosso, a seconda che il valore sia vero o falso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "853a6f958dabe63c1940d4699f0f30e7687c72e1",
+       "lines": "35",
+       "path": "Kit/constants.swift",
+       "quote": "let systemHeight = NSApplication.shared.mainMenu?.menuBarHeight"
+      }
+     ],
+     "text": {
+      "en": "The widget height follows the height of the macOS menu bar, so they line up well.",
+      "it": "L'altezza dei widget segue quella della barra dei menu di macOS, così si allineano bene."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "72",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "func applicationDidFinishLaunching(_ aNotification: Notification) {"
+      },
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "80",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "modules.reversed().forEach{ $0.mount() }"
+      }
+     ],
+     "text": {
+      "en": "The flow starts at `applicationDidFinishLaunching`, which mounts the modules with `mount`.",
+      "it": "Il flusso parte da `applicationDidFinishLaunching`, che monta i moduli con `mount`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "281",
+       "path": "Kit/module/reader.swift",
+       "quote": "extension Reader: Reader_p {"
+      },
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "240-241",
+       "path": "Kit/module/reader.swift",
+       "quote": "self.repeatTask = Repeater(seconds: Int(interval)) { [weak self] in"
+      }
+     ],
+     "text": {
+      "en": "Each `Reader` uses a `Repeater` to repeat `read` at the `interval`.",
+      "it": "Ogni `Reader` usa un `Repeater` per ripetere `read` con l'intervallo `interval`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "95",
+       "path": "Kit/module/reader.swift",
+       "quote": "DB.shared.setup(T.self,"
+      },
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "96",
+       "path": "Kit/module/reader.swift",
+       "quote": "if let lastValue = DB.shared.findOne(T.self, key:"
+      },
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "281",
+       "path": "Kit/module/reader.swift",
+       "quote": "extension Reader: Reader_p {"
+      }
+     ],
+     "text": {
+      "en": "Each `Reader` saves its value to the `DB` database and restores it at startup.",
+      "it": "Ogni `Reader` salva il valore nel database `DB` e lo ripristina all'avvio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "26-37",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "var modules: [Module] = ["
+      },
+      {
+       "blob": "e56d36d1915b23bcfa90b386f1ad97caacc2424f",
+       "lines": "46",
+       "path": "Stats/AppDelegate.swift",
+       "quote": "internal var menuBarItem: NSStatusItem? = nil"
+      }
+     ],
+     "text": {
+      "en": "The app shows system data in the Mac menu bar, such as processor, memory, disk, network and battery.",
+      "it": "L'app mostra nella barra dei menu del Mac i dati del sistema, come processore, memoria, disco, rete e batteria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "57",
+       "path": "Kit/module/reader.swift",
+       "quote": "public var defaultInterval: Int = 1"
+      },
+      {
+       "blob": "e22fa1e8bc048ffa67ecf1fee795f41310dab847",
+       "lines": "111",
+       "path": "Kit/module/reader.swift",
+       "quote": "let updateInterval = Store.shared.int(key:"
+      }
+     ],
+     "text": {
+      "en": "Each value is read again on its own at regular intervals, for example the processor every second.",
+      "it": "Ogni dato viene riletto da solo a intervalli regolari, per esempio il processore ogni secondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c83613556a1decb2e8eb88f23439ed48e0296f9",
+       "lines": "42",
+       "path": "Kit/plugins/Store.swift",
+       "quote": "self.defaults.set(value, forKey: key)"
+      }
+     ],
+     "text": {
+      "en": "The choices made by the user stay saved and still apply after a restart.",
+      "it": "Le scelte fatte dall'utente restano salvate e valgono anche dopo un riavvio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.1.1"
+}

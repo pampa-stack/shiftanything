@@ -2,7 +2,7 @@
 use crate::app_restart::{self, OpenBundles};
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
-    automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
+    automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
     platform::{pick_asset, recipe_platform_verified},
     protocol::{
@@ -267,7 +267,7 @@ impl NativeState {
         Ok(())
     }
 
-    fn inventory(&self) -> Inventory {
+    fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
         let verified = verified_installs(platform);
         let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
@@ -330,14 +330,14 @@ impl NativeState {
                 },
             );
         }
-        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone() }
+        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update }
     }
 
     fn validate(&self, request: &Request) -> Result<(), String> {
         if !self.enabled {
             return Err("Read-only proof".into());
         }
-        validate_ui_request(request, &self.inventory())?;
+        validate_ui_request(request, &self.inventory(None))?;
         if request.operation == Operation::Cancel && self.cancellations.contains_key(&request.apps[0]) {
             return Err("Cancellation already requested".into());
         }
@@ -361,7 +361,7 @@ impl NativeState {
         Ok(())
     }
 
-    pub fn snapshot(&mut self) -> Snapshot {
+    pub fn snapshot(&mut self, launcher_update: Option<LauncherUpdate>) -> Snapshot {
         self.poll();
         if self.enabled && !self.restarting {
             if self.pending.is_none() && self.jobs.is_empty() && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL {
@@ -382,7 +382,7 @@ impl NativeState {
                 }
             }
         }
-        let inventory = self.inventory();
+        let inventory = self.inventory(launcher_update);
         if self.enabled {
             automation::publish(&inventory);
         }
@@ -824,11 +824,14 @@ mod tests {
         let designcraft = CraftApp::by_id("designcraft").unwrap();
         let untested = CraftApp::by_id("kopia").unwrap();
         let image = |name: &str| Release { assets: vec![Asset { name: name.into(), ..Default::default() }], ..Default::default() };
-        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_some());
+        // PhotoCraft's and DesignCraft's Linux AppImages go by receipts since #123: the reviewed releases.
+        let reviewed = |app: &CraftApp, tag: &str| artcraft_launcher_core::release::release_from_sums(app.repo, tag, &[]);
+        assert!(compatible_asset(photo, platform, &reviewed(photo, "v0.23.1")).is_some());
+        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_none(), "no receipt, no AppImage");
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.deb")).is_none());
         assert!(compatible_asset(photo, Platform { arch: Arch::Arm64, ..platform }, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
-        assert!(compatible_asset(designcraft, platform, &image("designcraft-0.21.1-linux-x86_64.AppImage")).is_some());
+        assert!(compatible_asset(designcraft, platform, &reviewed(designcraft, "v0.21.1")).is_some());
         assert!(compatible_asset(untested, platform, &image("kopia-0.23.1-linux-x86_64.AppImage")).is_none());
         for (id, tag) in [("dust3d", "1.1.6"), ("invoke-community", "v1.8.5"), ("openwork-desktop", "v0.18.73"), ("rawtherapee", "5.13")] {
             let app = CraftApp::by_id(id).unwrap();

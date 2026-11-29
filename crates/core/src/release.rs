@@ -915,6 +915,10 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
         netnewswire_mac_version(tag)
     } else if repo == crate::curated::PICARD.repo {
         picard_version(tag)
+    } else if repo == crate::curated::PDF4QT.repo {
+        pdf4qt_version(tag)
+    } else if repo == crate::curated::SONIC_VISUALISER.repo {
+        version::parse(tag.strip_prefix("sv_")?)
     } else if repo == crate::curated::ANKI.repo {
         anki_date_version(tag).or_else(|| version::parse(tag))
     } else if repo == crate::curated::UTM.repo && tag == "v5.0.9-2" {
@@ -932,6 +936,12 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
     } else {
         version::parse(tag)
     }
+}
+
+/// PDF4QT tags its releases with a fourth number that is always 0 (`v1.7.1.0`).
+fn pdf4qt_version(tag: &str) -> Option<Version> {
+    let version = version::parse(tag.strip_prefix('v')?.strip_suffix(".0")?)?;
+    (version.pre.is_empty() && version.build.is_empty() && tag == format!("v{version}.0")).then_some(version)
 }
 
 /// PrusaSlicer's stable release and bundle metadata contain the same numeric version.
@@ -1043,7 +1053,29 @@ pub fn qualified_linux_appimage_recipe(stems: &[&str]) -> Option<&'static crate:
         ULTIMAKER_CURA,
         VOICE_STUDIO,
     ];
-    RECIPES.iter().find(|app| stems.contains(&app.id))
+    RECIPES.iter().chain(LINUX_LOT_APPIMAGES).find(|app| stems.contains(&app.id))
+}
+
+/// AppImage recipes added with the 29 November Linux lot (`docs/verification/cicli-linux-lotto-29nov`).
+/// They are Linux x86_64 only: other systems keep the rules they had before the lot.
+const LINUX_LOT_APPIMAGES: &[crate::CraftApp] = &[
+    crate::curated::LOCALAI,
+    crate::curated::KARING,
+    crate::curated::WHISPERING,
+    crate::curated::LOCALLY_UNCENSORED,
+    crate::curated::AIDER_DESK,
+    crate::curated::ATOMIC_CHAT,
+    crate::curated::OPENMAUSBOT,
+    crate::curated::OPENCLAW,
+    crate::curated::OPENHANDS_CANVAS,
+    crate::curated::BOLT_DIY,
+    crate::curated::RIZZO_PII,
+    // LOT-APPS-END
+];
+
+/// Whether one of `stems` is an app whose AppImage recipe belongs to the 29 November lot.
+pub fn linux_lot_appimage(stems: &[&str]) -> bool {
+    LINUX_LOT_APPIMAGES.iter().any(|app| stems.contains(&app.id))
 }
 
 pub fn qualified_linux_appimage_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
@@ -1055,7 +1087,8 @@ pub fn qualified_linux_appimage_asset(app: &crate::CraftApp, release: &Release, 
     if qualified_linux_appimage_recipe(&[app.id]).is_none_or(|recipe| recipe.repo != app.repo)
         || release.prerelease
         || !version.pre.is_empty()
-        || !version.build.is_empty()
+        // Karing writes its fourth number as build metadata by design (`parse_karing`).
+        || (!version.build.is_empty() && app.id != crate::curated::KARING.id)
         || release_tag_version(app.repo, &release.tag).as_ref() != Some(version)
     {
         return false;
@@ -1394,6 +1427,10 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::WWDC,
         crate::curated::PIKA_COLOR,
         crate::curated::LOGSEQ_DB,
+        crate::curated::GEANY,
+        crate::curated::FREAC,
+        crate::curated::JITSI_MEET,
+        crate::curated::LOCALLY_UNCENSORED,
         crate::curated::OPENMTP,
         crate::curated::INVOKE_COMMUNITY,
         crate::curated::MIST,
@@ -1453,9 +1490,15 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 version.patch == 0 && release.tag == format!("{}.{}", version.major, version.minor)
             } else if (app.id, app.repo) == (crate::curated::MIST.id, crate::curated::MIST.repo) {
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
-            } else if [crate::curated::PIKA_COLOR, crate::curated::LOGSEQ_DB, crate::curated::PLAYCOVER, crate::curated::MULLVAD_BROWSER]
-                .iter()
-                .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo))
+            } else if [
+                crate::curated::PIKA_COLOR,
+                crate::curated::GEANY,
+                crate::curated::LOGSEQ_DB,
+                crate::curated::PLAYCOVER,
+                crate::curated::MULLVAD_BROWSER,
+            ]
+            .iter()
+            .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo))
             {
                 release.tag == version.to_string()
             } else if [crate::curated::VIRTUALBUDDY, crate::curated::WWDC, crate::curated::MATERIAL_MAKER]
@@ -1857,6 +1900,61 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["JASPDesktop.exe"],
             ..publisher(c::JASP.repo, &["JASP Services B.V."])
         },
+        // The 3.13.0 package registers itself as 3.13.99, newer than 3.13.1: it has no receipt.
+        "db-browser-for-sqlite" => {
+            WindowsMsiRecipe { exes: &["DB Browser for SQLite.exe"], ..publisher(c::DB_BROWSER_SQLITE.repo, &["DB Browser for SQLite Team"]) }
+        }
+        "lapce" => publisher(c::LAPCE.repo, &["Lapce"]),
+        "transmission" => WindowsMsiRecipe {
+            display_prefix: Some("Transmission "),
+            exes: &["transmission-qt.exe"],
+            ..publisher(c::TRANSMISSION.repo, &["Transmission Project"])
+        },
+        "neovide" => publisher(c::NEOVIDE.repo, &["Neovide"]),
+        "frescobaldi" => WindowsMsiRecipe { exes: &["Frescobaldi.exe"], ..publisher(c::FRESCOBALDI.repo, &["Wilbert Berendsen"]) },
+        "ksnip" => WindowsMsiRecipe { display_names: &["ksnip"], folders: &["ksnip"], ..publisher(c::KSNIP.repo, &["ksnip"]) },
+        // The x64 package installs below Program Files (x86) and registers 1.7.1.0 for v1.7.1.0.
+        "pdf4qt" => WindowsMsiRecipe { exes: &["Pdf4QtEditor.exe"], four_part_version: true, ..publisher(c::PDF4QT.repo, &["Jakub Melka"]) },
+        "sonic-visualiser" => WindowsMsiRecipe { exes: &["Sonic Visualiser.exe"], ..publisher(c::SONIC_VISUALISER.repo, &["sonicvisualiser.org"]) },
+        // The release also carries `mumble_server-*.msi`; only the client has a receipt.
+        "mumble" => WindowsMsiRecipe {
+            display_names: &["Mumble (client)"],
+            folders: &["Mumble"],
+            exes: &["client\\mumble.exe"],
+            ..publisher(c::MUMBLE.repo, &["Mumble VoIP"])
+        },
+        // For both, a stub `<app>.exe` in the install folder starts the real one in `app-<version>`.
+        "headlamp" => WindowsMsiRecipe {
+            display_names: &["Headlamp (Machine - MSI)"],
+            exes: &["headlamp.exe"],
+            four_part_version: true,
+            ..publisher(c::HEADLAMP.repo, &["Kinvolk"])
+        },
+        "logseq" => WindowsMsiRecipe { exes: &["Logseq.exe"], four_part_version: true, ..publisher(c::LOGSEQ.repo, &["Logseq"]) },
+        "mattermost" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::MATTERMOST.repo, &["Mattermost, Inc."]) },
+        "rocketchat" => {
+            WindowsMsiRecipe { exes: &["Rocket.Chat.exe"], four_part_version: true, ..publisher(c::ROCKET_CHAT.repo, &["Rocket.Chat Support"]) }
+        }
+        "zeal" => WindowsMsiRecipe { ..publisher(c::ZEAL.repo, &["Oleg Shparber"]) },
+        "yubico-authenticator" => WindowsMsiRecipe {
+            folders: &["Yubico"],
+            exes: &["Yubico Authenticator\\authenticator.exe"],
+            ..publisher(c::YUBICO_AUTHENTICATOR.repo, &["Yubico AB"])
+        },
+        "blinko" => WindowsMsiRecipe { ..publisher(c::BLINKO.repo, &["blinko"]) },
+        "lap" => WindowsMsiRecipe { ..publisher(c::LAP.repo, &["julyx10"]) },
+        "lrcget" => WindowsMsiRecipe { ..publisher(c::LRCGET.repo, &["lrclib"]) },
+        "solomd" => WindowsMsiRecipe { ..publisher(c::SOLOMD.repo, &["zhitong"]) },
+        "opendeck" => WindowsMsiRecipe { ..publisher(c::OPENDECK.repo, &["Aman Khanna (nekename)"]) },
+        "beekeeper-studio" => WindowsMsiRecipe {
+            exes: &["Beekeeper Studio.exe"],
+            four_part_version: true,
+            ..publisher(c::BEEKEEPER_STUDIO.repo, &["Beekeeper Studio Team"])
+        },
+        "clypra" => WindowsMsiRecipe { ..publisher(c::CLYPRA.repo, &["AIEraDev"]) },
+        "wasabi-wallet" => {
+            WindowsMsiRecipe { folders: &["WasabiWallet"], exes: &["wassabee.exe"], ..publisher(c::WASABI_WALLET.repo, &["zkSNACKs"]) }
+        }
         _ => return None,
     })
 }
@@ -1901,6 +1999,18 @@ pub fn reviewed_mac_receipt_asset(repo: &str, release: &Release, asset: &Asset) 
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// The repository of an app that, on Linux x64, installs only a release with a receipt for its
+/// AppImage (#123): the same rule as [`mac_receipt_repo`], with the receipts in
+/// [`crate::linux_receipts`] and their cycles under `docs/verification/ricevute-altre-app-123/linux`.
+pub fn linux_receipt_repo(id: &str) -> Option<&'static str> {
+    crate::linux_receipts::repo_of(id)
+}
+
+/// Admit only the exact AppImage of `release` whose cycle on Linux has a receipt.
+pub fn reviewed_linux_receipt_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    crate::linux_receipts::reviewed(repo, release, asset)
+}
+
 /// The official signed Ruffle archive reviewed on Apple Silicon.
 pub fn ruffle_mac_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -1918,12 +2028,14 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 // Official package receipts apply only to the original repository, tag and exact asset.
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
-        ("magiksoft/aider-desk", "v0.92.0") => {
-            &[("aider-desk-0.92.0-macos-arm64.dmg", 339_492_455, "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6")]
-        }
-        ("magiksoft/aider-desk", "v0.93.0") => {
-            &[("aider-desk-0.93.0-macos-arm64.dmg", 338_687_954, "b166d37fc423172df8f38e6b2af44baa216d470f82241b0fe8cb4af6c47b25a8")]
-        }
+        ("magiksoft/aider-desk", "v0.92.0") => &[
+            ("aider-desk-0.92.0-macos-arm64.dmg", 339_492_455, "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6"),
+            ("aider-desk-0.92.0-x86_64.AppImage", 355_730_213, "fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587"),
+        ],
+        ("magiksoft/aider-desk", "v0.93.0") => &[
+            ("aider-desk-0.93.0-macos-arm64.dmg", 338_687_954, "b166d37fc423172df8f38e6b2af44baa216d470f82241b0fe8cb4af6c47b25a8"),
+            ("aider-desk-0.93.0-x86_64.AppImage", 346_755_649, "26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7"),
+        ],
         ("zulip/zulip-desktop", "v5.14.2") => &[
             ("Zulip-5.14.2-arm64.dmg", 123_295_839, "e54a5e6bcd0150914cf2a2942ccf8ac8df58aa1102039dc66d47af79c6d28776"),
             ("Zulip-5.14.2-x64.msi", 128_851_968, "f549d0ed26954f866fab358e012191d154a397f526cd57b3f57853e206cbc435"),
@@ -1977,9 +2089,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("KaringX/karing", "v1.2.26.2932") => {
             &[("karing_1.2.26.2932_macos_universal.dmg", 116_879_271, "3631628da559b802aebb8435431f2f0aa01da132cb2a87985abc636fcb4369fc")]
         }
-        ("KaringX/karing", "v1.2.26.2934") => {
-            &[("karing_1.2.26.2934_macos_universal.dmg", 116_908_954, "eade8421f83695ce440709fb07a477995fa64ff0608e6180d6e4cca1bf7bc79e")]
-        }
+        ("KaringX/karing", "v1.2.26.2934") => &[
+            ("karing_1.2.26.2934_macos_universal.dmg", 116_908_954, "eade8421f83695ce440709fb07a477995fa64ff0608e6180d6e4cca1bf7bc79e"),
+            ("karing_1.2.26.2934_linux_amd64.AppImage", 73_660_920, "f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37"),
+        ],
         ("leits/MeetingBar", "v4.11.6") => &[("MeetingBar.dmg", 11_294_412, "4f19af496d4ff44b9b0ee02be02bc76207f3e365a7f9e77c7219a08c607838d7")],
         ("leits/MeetingBar", "v5.0.0") => &[("MeetingBar.dmg", 8_210_845, "26d4759f73f429c2aa93d225704bf85cdde8b1c035c12aadeb63d4dddbdae1e4")],
         ("syncthing/syncthing-macos", "v2.1.5-1") => {
@@ -2076,12 +2189,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("kopia/kopia", "v0.23.1") => {
             &[("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c")]
         }
-        ("transmission/transmission", "4.1.3") => {
-            &[("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a")]
-        }
-        ("transmission/transmission", "4.1.4") => {
-            &[("Transmission-4.1.4.dmg", 11_545_854, "495c5d21d515c8deb859b0db6692fd5606644a1613c2cac87c1d3e7672755a59")]
-        }
+        ("transmission/transmission", "4.1.3") => &[
+            ("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a"),
+            ("transmission-4.1.3-x64.msi", 23_326_720, "c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8"),
+        ],
+        ("transmission/transmission", "4.1.4") => &[
+            ("Transmission-4.1.4.dmg", 11_545_854, "495c5d21d515c8deb859b0db6692fd5606644a1613c2cac87c1d3e7672755a59"),
+            ("transmission-4.1.4-x64.msi", 23_457_792, "cf51e5772f39a3ead3c8f763b689399b9b4b8b016a4c0ca68ab5d6c634be2e1c"),
+        ],
         ("iina/iina", "v1.5.0") => &[("IINA.v1.5.0.dmg", 113_048_935, "8fad50479b10e09645053457cec46bd53d054ced2242cfe68f74586735a20dc7")],
         ("iina/iina", "v1.5.1") => &[("IINA.v1.5.1.dmg", 113_092_405, "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd")],
         ("iina/iina", "v1.5.2") => &[("IINA.v1.5.2.dmg", 112_444_318, "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17")],
@@ -2099,12 +2214,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("meetily_0.5.0_aarch64.dmg", 48_053_942, "c7ac63bf80c4085d95388e6c569c95f9a7bcb1b539f3fe964f4522c63eac2ef3"),
             ("meetily_0.5.0_x64_en-US.msi", 68_816_896, "34333b28a2f8f5851ee546e5f917e2612dcca36729d1d6989a7854a86ba4d7ba"),
         ],
-        ("Rizzo-AI-Academy/rizzo-pii", "v2.1.0") => {
-            &[("Rizzo-PII-2.1.0-macOS-arm64.dmg", 132_561_673, "f94fd21db84e9e355b9bd873c50686ead334e38bebed39ae6daf7f54c336dfe7")]
-        }
-        ("Rizzo-AI-Academy/rizzo-pii", "v2.2.0") => {
-            &[("Rizzo-PII-2.2.0-macOS-arm64.dmg", 197_183_674, "eb732c316dc5a60c84afe5a921162c7abb52575b3fb6e0aaf0c7902642c0e808")]
-        }
+        ("Rizzo-AI-Academy/rizzo-pii", "v2.1.0") => &[
+            ("Rizzo-PII-2.1.0-macOS-arm64.dmg", 132_561_673, "f94fd21db84e9e355b9bd873c50686ead334e38bebed39ae6daf7f54c336dfe7"),
+            ("Rizzo-PII-2.1.0-Linux-x86_64.AppImage", 240_437_752, "8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e"),
+        ],
+        ("Rizzo-AI-Academy/rizzo-pii", "v2.2.0") => &[
+            ("Rizzo-PII-2.2.0-macOS-arm64.dmg", 197_183_674, "eb732c316dc5a60c84afe5a921162c7abb52575b3fb6e0aaf0c7902642c0e808"),
+            ("Rizzo-PII-2.2.0-Linux-x86_64.AppImage", 306_035_192, "13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed"),
+        ],
         ("audacity/audacity", "Audacity-4.0.1") => &[
             ("audacity-linux-4.0.1-x86_64.AppImage", 73_755_128, "ca2f04f172124d1f18ac608749854c5d31f04ab266a758c348190c05d9b2087c"),
             ("audacity-macOS-4.0.1-arm64.dmg", 50_034_126, "278c8647b78c77af7f07dbd5e7d9bfc950bc14168047b65738716b61d12055ec"),
@@ -2162,6 +2279,7 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("EpicenterHQ/epicenter", "v7.9.0") => &[
             ("Whispering_7.9.0_aarch64.dmg", 15_206_641, "6a0e45d47ecdb2ada6afa8309914dd73c03db896fd153272e0891976867851c7"),
             ("Whispering_7.9.0_x64_en-US.msi", 24_821_760, "1c3dca5caf1de50fc476aaab5b1303a971e7d99da856503ca1e86bcc673ab1ab"),
+            ("Whispering_7.9.0_amd64.AppImage", 104_409_592, "75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef"),
         ],
         ("EpicenterHQ/epicenter", "v7.11.0") => &[
             ("Whispering_7.11.0_aarch64.dmg", 15_606_745, "7c15883a5562e594633e2636db5abbc8197b8ae93c4714711bf802b531eaf2d0"),
@@ -2240,12 +2358,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             &[(SUPER_PRODUCTIVITY_MAC_DMG, 149_020_330, "a7903af515c1edffdaf03e1a34b7c79c5580b460a986b47fe0f7c67f2f981de3")]
         }
         // These older release assets do not carry an API digest: https://download.sqlitebrowser.org/SHA256SUMS.txt
-        ("sqlitebrowser/sqlitebrowser", "v3.12.2") => {
-            &[(DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8")]
-        }
-        ("sqlitebrowser/sqlitebrowser", "v3.13.1") => {
-            &[("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e")]
-        }
+        ("sqlitebrowser/sqlitebrowser", "v3.12.2") => &[
+            (DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8"),
+            ("DB.Browser.for.SQLite-3.12.2-win64.msi", 18_038_784, "723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae"),
+        ],
+        ("sqlitebrowser/sqlitebrowser", "v3.13.1") => &[
+            ("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"),
+            ("DB.Browser.for.SQLite-v3.13.1-win64.msi", 19_857_408, "d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688"),
+        ],
         ("storytold/craft-anything", "v0.6.0") => &[
             ("craft-anything-0.6.0-macos-universal.dmg", 133_747_537, "c88b5b128eb2e827d232a910c026c7b23bb4c7002cf0e2d32fff48fbb675d8b5"),
             ("craft-anything-0.6.0-windows-x64.msi", 57_507_840, "a650c94819e6f8f6edccb2bbd804130413a273148a746edaff07e3590c75d042"),
@@ -2295,9 +2415,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("openclaw/openclaw", "v2026.11.10") => {
             &[("OpenClaw-2026.11.10-arm64.dmg", 248_813_181, "e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a")]
         }
-        ("openclaw/openclaw", "v2026.11.11") => {
-            &[("OpenClaw-2026.11.11-arm64.dmg", 249_192_004, "7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574")]
-        }
+        ("openclaw/openclaw", "v2026.11.11") => &[
+            ("OpenClaw-2026.11.11-arm64.dmg", 249_192_004, "7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574"),
+            ("OpenClaw-2026.11.11-amd64.AppImage", 498_674_168, "8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e"),
+        ],
         ("anomalyco/opencode", "v2.4.1") => &[
             ("opencode-desktop-mac-arm64.dmg", 345_340_005, "0d69386bec754af9a4d933148a47bc21beea85c1d414295a5b295f2e34640cea"),
             ("opencode-desktop-linux-x86_64.AppImage", 325_645_884, "0b68c8f5a6d1ad992815c026bb90a56e43d9e3db37c7fba5ea3f6094080b9a33"),
@@ -2376,6 +2497,20 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
+        ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
+        ("enzo1982/freac", "v1.1.6") => {
+            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
+        }
+        ("enzo1982/freac", "v1.1.7") => {
+            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
+        }
+        ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
+            &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
+        }
+        ("jitsi/jitsi-meet-electron", "v2026.10.0") => {
+            &[("jitsi-meet.dmg", 227_227_387, "6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f")]
+        }
         ("superhighfives/pika", "2.0.3") => &[("Pika-2.0.3.dmg", 8_613_124, "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f")],
         ("Sigil-Ebook/Sigil", "2.8.1") => {
             &[("Sigil.app-2.8.1-Mac-arm64.txz", 129_467_312, "285addb9abee1d69c913d6a6b504240946b5274fd2193942ed59697536279afe")]
@@ -2415,8 +2550,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("simplex-desktop-windows-x86_64.msi", 265_969_664, "3979dda4c44f67e7bfcb5c8fd2378537b72af6e7e3c73118344935a2e5c31b0b"),
         ],
         ("mudler/LocalAI", "v5.0.0") => &[("LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62")],
-        ("mudler/LocalAI", "v5.0.1") => &[("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85")],
-        ("mudler/LocalAI", "v5.1.0") => &[("LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0")],
+        ("mudler/LocalAI", "v5.0.1") => &[
+            ("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85"),
+            ("LocalAI-Launcher-x86_64.AppImage", 137_495_923, "5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c"),
+        ],
+        ("mudler/LocalAI", "v5.1.0") => &[
+            ("LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0"),
+            ("LocalAI-Launcher-x86_64.AppImage", 137_541_102, "e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e"),
+        ],
         ("HKUDS/DeepTutor", "v1.7.3") => {
             &[("Open-DeepTutor-MacOS-Apple-Silicon-v1.7.3.dmg", 504_015_269, "cc48aa2dd80a78856233cfbf23d8934f2aebea9d1e69012a13923d59c5030699")]
         }
@@ -2443,9 +2584,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("milind-soni/OpenMausBot", "v0.1.184") => {
             &[("OpenMausBot-0.1.184-arm64.dmg", 329_203_649, "6382b1cb17860aae80fd71a2da1643ecff13266dad406d1aecbf61e950271a44")]
         }
-        ("milind-soni/OpenMausBot", "v0.1.186") => {
-            &[("OpenMausBot-0.1.186-arm64.dmg", 329_025_867, "e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3")]
-        }
+        ("milind-soni/OpenMausBot", "v0.1.186") => &[
+            ("OpenMausBot-0.1.186-arm64.dmg", 329_025_867, "e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3"),
+            ("OpenMausBot-0.1.186-x86_64.AppImage", 332_858_372, "7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee"),
+        ],
         ("huxingyi/dust3d", "1.1.5") => &[("dust3d-1.1.5.AppImage", 36_648_128, "8575ac93f7403717cf92893471b8ea8525a1321c57cf0f5edaf134e6ff3e5844")],
         ("huxingyi/dust3d", "1.1.6") => &[("dust3d-1.1.6.AppImage", 36_680_896, "efbc1fafe9aa6cbc2679494e45a43bae6df50c7feec58e4a850e94189904fc5a")],
         ("RawTherapee/RawTherapee", "5.12") => {
@@ -2705,12 +2847,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("osaurus-ai/osaurus", "1.0.14") => {
             &[("Osaurus-1.0.14.dmg", 126_512_824, "550733e953dd3dad26df3019168aab648525a01345f3709aede606fc40b3d614")]
         }
-        ("kubernetes-sigs/headlamp", "v0.45.0") => {
-            &[("Headlamp-0.45.0-mac-arm64.dmg", 143_705_681, "4f3e7de1c048f8dbe84bfd6c18ac61d0aafd4d909278ca44648d4562c80995f3")]
-        }
-        ("kubernetes-sigs/headlamp", "v0.46.0") => {
-            &[("Headlamp-0.46.0-mac-arm64.dmg", 145_502_945, "20294a2f1e92aa98c2a90aa0717b6b8e730ed55a0300c03db18c2f779ed7b564")]
-        }
+        ("kubernetes-sigs/headlamp", "v0.45.0") => &[
+            ("Headlamp-0.45.0-mac-arm64.dmg", 143_705_681, "4f3e7de1c048f8dbe84bfd6c18ac61d0aafd4d909278ca44648d4562c80995f3"),
+            ("Headlamp-0.45.0-win-x64.msi", 171_182_085, "33dc5c69d74104dbfc0a58629750674c25a599d7f25ac354f9f2d2403b193886"),
+        ],
+        ("kubernetes-sigs/headlamp", "v0.46.0") => &[
+            ("Headlamp-0.46.0-mac-arm64.dmg", 145_502_945, "20294a2f1e92aa98c2a90aa0717b6b8e730ed55a0300c03db18c2f779ed7b564"),
+            ("Headlamp-0.46.0-win-x64.msi", 171_320_777, "595e97a2046bd29faba0c2ffdab6679e030d6b44e1bba79f1d24120a989d8667"),
+        ],
         ("zen-browser/desktop", "1.24.2b") => {
             &[("zen.macos-universal.dmg", 240_772_424, "04ee33c2e906b52f90f73384aa50e80a92530ae4b3414fb26a0a982e257f172c")]
         }
@@ -2729,8 +2873,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ],
         ("solvespace/solvespace", "v3.2") => &[(SOLVESPACE_MAC_DMG, 13_333_565, "714ca23cc6989c1fd842b353412ef9ba24a23eb2f17446c1bc91740d79869b51")],
         ("solvespace/solvespace", "v3.3") => &[(SOLVESPACE_MAC_DMG, 13_136_637, "9a83620fb2a34dd26961e35a8054a2ee68f36e3dfeaaefb443d3308c9cfc1f11")],
-        ("lapce/lapce", "v0.4.5") => &[(LAPCE_MAC_DMG, 46_084_234, "354e7e5b89e9f9eb1c08d32fa08906b9230b825c0dcc70624585c4e026fd13b8")],
-        ("lapce/lapce", "v0.4.6") => &[(LAPCE_MAC_DMG, 45_483_653, "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5")],
+        ("lapce/lapce", "v0.4.5") => &[
+            (LAPCE_MAC_DMG, 46_084_234, "354e7e5b89e9f9eb1c08d32fa08906b9230b825c0dcc70624585c4e026fd13b8"),
+            ("Lapce-windows.msi", 20_660_224, "c7ef946790da78656669433e2e99b259e42d67cbb190133f9b84b40dda02fbf0"),
+        ],
+        ("lapce/lapce", "v0.4.6") => &[
+            (LAPCE_MAC_DMG, 45_483_653, "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5"),
+            ("Lapce-windows.msi", 20_393_984, "1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b"),
+        ],
         ("keycastr/keycastr", "v0.11.0") => &[(KEYCASTR_MAC_ZIP, 2_628_593, "00cc656a786012bcbdb5b203b1a56604727ad2ced5e4f5c1d189296f62881033")],
         ("keycastr/keycastr", "v0.11.1") => &[(KEYCASTR_MAC_ZIP, 2_714_588, "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c")],
         ("metabrainz/picard", "release-3.0.4") => {
@@ -2746,10 +2896,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("neovide/neovide", "0.17.4") => &[
             (NEOVIDE_MAC_DMG, 12_338_261, "5a4647cce0703552906552ae1d0d955e221f3153af832fa6739ffc0592774e2a"),
             ("neovide.AppImage", 13_511_160, "70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6"),
+            ("neovide.msi", 13_053_952, "ed0f84226a911e3bd4d73613a549554b8576672f31a6e20cd83ed2545ad7735d"),
         ],
         ("neovide/neovide", "0.17.5") => &[
             (NEOVIDE_MAC_DMG, 12_357_734, "290dc7c4a8f4c0d9acf5846b4c63ad9ab088d8619ff3cf09484156f0424710ef"),
             ("neovide.AppImage", 13_511_160, "972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b"),
+            ("neovide.msi", 13_066_240, "5a96379380603a3a72c9115189f84498e10356056f280b9aa5ec7eb527296533"),
         ],
         ("Termix-SSH/Termix", "v26.11.2") => &[
             (TERMIX_MAC_DMG, 254_640_116, "c9b8eda86bf88f85ab2f2aa295e76fe1409805f65b3ab3c69a0cd7186c7cac5e"),
@@ -2971,12 +3123,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("torakiki/pdfsam", "v6.0.10") => {
             &[("pdfsam-basic-6.0.10-windows-x64.msi", 96_768_000, "b61bc499398d892a3c849fc17e65797aeadb7615e1c624ebca663ad307e413e8")]
         }
-        ("AtomicBot-ai/Atomic-Chat", "v2.5.2") => {
-            &[("Atomic.Chat_2.5.2_x64_en-US.msi", 257_912_832, "050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539")]
-        }
-        ("AtomicBot-ai/Atomic-Chat", "v2.4.7") => {
-            &[("Atomic.Chat_2.4.7_x64_en-US.msi", 257_335_296, "05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d")]
-        }
+        ("AtomicBot-ai/Atomic-Chat", "v2.5.2") => &[
+            ("Atomic.Chat_2.5.2_x64_en-US.msi", 257_912_832, "050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539"),
+            ("Atomic.Chat_2.5.2_amd64.AppImage", 355_269_112, "8876acb234f34d112cd5b3dd706c7969a370e5a833dd6376200b1e699f016aa4"),
+        ],
+        ("AtomicBot-ai/Atomic-Chat", "v2.4.7") => &[
+            ("Atomic.Chat_2.4.7_x64_en-US.msi", 257_335_296, "05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d"),
+            ("Atomic.Chat_2.4.7_amd64.AppImage", 354_716_152, "43edcef54d129cebead5e4e530485fe8ac794ccb96cbe9d5df31a2a0979f0182"),
+        ],
         ("pdfarranger/pdfarranger", "1.14.0") => {
             &[("pdfarranger-1.14.0-windows-installer.msi", 63_311_360, "33ba1c3028cc81eb364b8eed288389fc8a4869c015ce817b9408a3d31e0e90b0")]
         }
@@ -3017,21 +3171,149 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("storytold/anicraft", "v0.2.1") => {
             &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")]
         }
-        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => {
-            &[("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df")]
-        }
-        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => {
-            &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")]
-        }
+        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => &[
+            ("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df"),
+            ("Locally.Uncensored_3.1.3_amd64.AppImage", 133_315_064, "cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb"),
+            ("LU_3.1.3_aarch64.dmg", 34_061_898, "ac011b24f685d5f7d517883df27b1beabcbd4478951ca046b6cf44e10c90a6e3"),
+        ],
+        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => &[
+            ("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd"),
+            ("Locally.Uncensored_3.1.2_amd64.AppImage", 131_381_752, "16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd"),
+            ("LU_3.1.2_aarch64.dmg", 33_050_189, "8f95bfc3875762f972fc7d48e05f3f36c1f8e043224d4831bb95efe02870bc08"),
+        ],
         ("jasp-stats/jasp-desktop", "v0.99.0") => {
             &[("JASP-0.99.0-Community.msi", 1_281_368_064, "5c5d6d0edac993bfb759aeff4b8be7f5a3b65bcdd7b280a66786791d249d800c")]
         }
         ("jasp-stats/jasp-desktop", "v0.98.8") => {
             &[("JASP-0.98.8-Community.msi", 1_368_403_968, "0eb7c1a4088cb948fa2ce87a9bafcc4ec7dbc77e7952e7ec3b4dfe12acd420bf")]
         }
+        ("KaringX/karing", "v1.2.26.2933") => {
+            &[("karing_1.2.26.2933_linux_amd64.AppImage", 73_628_152, "7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0")]
+        }
+        ("EpicenterHQ/epicenter", "v7.10.0") => {
+            &[("Whispering_7.10.0_amd64.AppImage", 107_215_352, "035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038")]
+        }
+        ("milind-soni/OpenMausBot", "v0.1.187") => {
+            &[("OpenMausBot-0.1.187-x86_64.AppImage", 333_075_149, "d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd")]
+        }
+        ("openclaw/openclaw", "v2026.11.12") => {
+            &[("OpenClaw-2026.11.12-amd64.AppImage", 498_907_640, "bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e")]
+        }
+        ("OpenHands/OpenHands", "v1.45.0") => {
+            &[("OpenHands.Agent.Canvas-1.45.0.AppImage", 200_550_258, "0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6")]
+        }
+        ("OpenHands/OpenHands", "v1.46.0") => {
+            &[("OpenHands.Agent.Canvas-1.46.0.AppImage", 200_698_136, "a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12")]
+        }
+        ("stackblitz-labs/bolt.diy", "v1.0.2") => {
+            &[("bolt-1.0.0-linux-x86_64.AppImage", 263_971_761, "087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c")]
+        }
+        ("stackblitz-labs/bolt.diy", "v1.0.3") => {
+            &[("bolt-1.0.3-linux-x86_64.AppImage", 263_971_763, "0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb")]
+        }
+        ("frescobaldi/frescobaldi", "v4.0.7") => {
+            &[("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889")]
+        }
+        ("frescobaldi/frescobaldi", "v4.0.6") => {
+            &[("Frescobaldi-4.0.6.msi", 208_830_656, "173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917")]
+        }
+        ("ksnip/ksnip", "v1.10.1") => &[("ksnip-1.10.1.msi", 15_753_216, "bc7b586f3094b5d762a92f8f36cf267f38d99be5ccf65c3a0dcc221b26cfb110")],
+        ("ksnip/ksnip", "v1.10.0") => &[("ksnip-1.10.0.msi", 15_704_064, "8e23535f7fbebd3f2a63add6490524bc76d4774284938de8f83a3ed084d6aaca")],
+        ("JakubMelka/PDF4QT", "v1.7.1.0") => {
+            &[("JakubMelka.PDF4QT_1.7.1.0.msi", 54_390_784, "8d2fe1b0fe7d8eda1023fcf1aaa8a59ba69469aaf0420557ba5ede6847364ef8")]
+        }
+        ("JakubMelka/PDF4QT", "v1.7.0.0") => {
+            &[("JakubMelka.PDF4QT_1.7.0.0.msi", 54_239_232, "30503892c8a83b0e4841488d18e697f70830f02ec33bd2d0e9e18b475b4390da")]
+        }
+        ("sonic-visualiser/sonic-visualiser", "sv_v5.2.1") => {
+            &[("sonic-visualiser-5.2.1-win64.msi", 22_614_016, "fb421363db474de2161ef5e73d5a5a1f548d2df0624d811ad0713e76bdae43b1")]
+        }
+        ("sonic-visualiser/sonic-visualiser", "sv_v5.2") => {
+            &[("sonic-visualiser-5.2-win64.msi", 22_614_016, "6bd8158a658e275abce5648050bf40ee0534734f6e698ecc828b0bd4d85b469b")]
+        }
+        ("mumble-voip/mumble", "v1.5.634") => {
+            &[("mumble_client-1.5.634.x64.msi", 24_395_776, "ad4a49d9ac08c0f281bb90f34742bc60887d969f91420cdcfab1f88c7d25ab3e")]
+        }
+        ("mumble-voip/mumble", "v1.5.735") => {
+            &[("mumble_client-1.5.735.x64.msi", 24_244_224, "2778beac1a7970814372f6b688645cb67a831f52d79e008201461769fadc20bb")]
+        }
+        ("logseq/logseq", "0.10.14") => {
+            &[("Logseq-win-x64-0.10.14.msi", 217_825_683, "ed92dba70fd2590dba3d8e105b9d94a274486c4dd09a76ed65f009de5bca943b")]
+        }
+        ("logseq/logseq", "0.10.15") => {
+            &[("Logseq-win-x64-0.10.15.msi", 237_090_540, "a71aace5050eaba8df351b1108e0199701795a7776d6a5ca14f6a2b5c94c343a")]
+        }
+        ("mattermost/desktop", "v6.3.2") => {
+            &[("mattermost-desktop-6.3.2-win-x64.msi", 125_181_952, "f468e53a41204dee816025772934b83416dee80077b3581daa81476d55efdad8")]
+        }
+        ("mattermost/desktop", "v6.4.0") => {
+            &[("mattermost-desktop-6.4.0-win-x64.msi", 132_722_688, "6e08729149e88091fa79bf29b41ba550f2727e89d6d4e7bc99e2ddc275d9b98b")]
+        }
+        ("RocketChat/Rocket.Chat.Electron", "4.19.3") => {
+            &[("rocketchat-4.19.3-win-x64.msi", 130_539_520, "bdf6b45087a25ee0ae84566c8e52530a976e758d4c12731ef9dd275e25a00060")]
+        }
+        ("RocketChat/Rocket.Chat.Electron", "4.19.4") => {
+            &[("rocketchat-4.19.4-win-x64.msi", 130_572_288, "b46341f68a4d01e546836e9c1e965234def5ed8334a5a0ce76b06358562b38d7")]
+        }
+        ("zealdocs/zeal", "v0.9.1") => {
+            &[("zeal-0.9.1-windows-x64.msi", 110_329_856, "cc6108100167637e60595c8c7372e2406ff5cb5d3954b40f130121e6d0fd20c9")]
+        }
+        ("zealdocs/zeal", "v0.9.2") => {
+            &[("zeal-0.9.2-windows-x64.msi", 110_084_096, "53fe3efbe10e3119cc01727958e23519301c1d1a9ffc8294f6f70ec71a7539eb")]
+        }
+        ("Yubico/yubioath-flutter", "7.5.0") => {
+            &[("yubico-authenticator-7.5.0-win-x64.msi", 21_700_608, "2a90a6ba3ce651baf58ffb9ca5a4e404b48daef1e0600089ae733dc58328d401")]
+        }
+        ("Yubico/yubioath-flutter", "7.5.1") => {
+            &[("yubico-authenticator-7.5.1-win-x64.msi", 21_909_504, "1412e29174f84eadfc3c5e38adbdbfc3a03c45ef7f183a0c51a8e1285c977e10")]
+        }
+        ("blinkospace/blinko", "1.8.8") => {
+            &[("Blinko_1.8.8_x64_en-US.msi", 13_520_896, "ca60ef29cf3024fa797d49536fb92e82ec79236a16c1a2459e63cd826e6105f1")]
+        }
+        ("blinkospace/blinko", "1.8.9") => {
+            &[("Blinko_1.8.9_x64_en-US.msi", 13_418_496, "68266faa344db84173fd1edbb7ed79a0154457b35dd2950ff6b268d6ecb0fe0c")]
+        }
+        ("julyx10/lap", "v0.4.0") => &[("Lap_0.4.0_x64_en-US.msi", 238_088_192, "e7955de955ac444d42cfa3ecc56935c9f6e7abe3cca6222937525a0a50def058")],
+        ("julyx10/lap", "v0.4.1") => &[("Lap_0.4.1_x64_en-US.msi", 238_100_480, "402c6c678dea391c190746c301d342ee69648bb6ec0ccc03391648719748d30f")],
+        ("tranxuanthang/lrcget", "2.2.1") => {
+            &[("LRCGET_2.2.1_x64_en-US.msi", 80_355_328, "14b610cca59cb16ab6e3ccaaff3278d43b89fb93b208ba2484330ab5e4c6c4c4")]
+        }
+        ("tranxuanthang/lrcget", "2.2.2") => {
+            &[("LRCGET_2.2.2_x64_en-US.msi", 80_347_136, "67dcea83ea0cecf20172839d4a1a95cab00867ad53c017870e3c95fec6292f77")]
+        }
+        ("zhitongblog/solomd", "v5.4.5") => {
+            &[("SoloMD_5.4.5_x64_en-US.msi", 15_257_600, "f6dad4003e57b7f469fa04f189b791a35419e067d69f6dbdc533bd5d7e8c5910")]
+        }
+        ("zhitongblog/solomd", "v5.4.6") => {
+            &[("SoloMD_5.4.6_x64_en-US.msi", 15_261_696, "ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22")]
+        }
+        ("nekename/OpenDeck", "v2.14.2") => {
+            &[("OpenDeck_2.14.2_x64_en-US.msi", 34_385_920, "b19228e8930fc5ed2d310a297fe97847ad16b3b106eea6dd72ebe3adf8e59af5")]
+        }
+        ("nekename/OpenDeck", "v2.14.3") => {
+            &[("OpenDeck_2.14.3_x64_en-US.msi", 34_390_016, "27c601680724ac326c7a7ba102bd07eede97b19dd2f937d913db4eaf481f9828")]
+        }
+        ("beekeeper-studio/beekeeper-studio", "v6.3.2") => {
+            &[("Beekeeper-Studio-6.3.2.msi", 295_075_840, "f87f04462fffe9c2a27b3996de79cb3567e7459523e60ab101a98c5ec4812658")]
+        }
+        ("beekeeper-studio/beekeeper-studio", "v6.3.3") => {
+            &[("Beekeeper-Studio-6.3.3.msi", 294_379_520, "5863a9148289977ea6145a44c0132eaddb0e4aad54bc451ffd609218424b8903")]
+        }
+        ("AIEraDev/Clypra", "v1.7.3") => {
+            &[("Clypra_1.7.3_x64_en-US.msi", 95_244_288, "44ab37a1e4d7a2766e8afff14dccaf1da9c8e3847c620926e5bd38e2b83a3e28")]
+        }
+        ("AIEraDev/Clypra", "v1.7.4") => {
+            &[("Clypra_1.7.4_x64_en-US.msi", 95_567_872, "0beec67e236d42dd92a961c8381df7a6b5c2ad1083553ba4d5db80756a9633c7")]
+        }
+        ("WalletWasabi/WalletWasabi", "v2.8.4") => {
+            &[("Wasabi-2.8.4.msi", 99_340_288, "fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f")]
+        }
+        ("WalletWasabi/WalletWasabi", "v2.8.5") => {
+            &[("Wasabi-2.8.5.msi", 98_742_272, "6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9")]
+        }
         _ => &[],
     };
-    receipts.iter().filter_map(move |&(name, size, sha256)| {
+    receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).filter_map(move |(name, size, sha256)| {
         let url = if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {
@@ -3167,6 +3449,58 @@ mod tests {
         assert_eq!(stand_in_with_package(&latest, &list, true, |r| r.prerelease).unwrap().tag, "v2026.11.12-beta.1");
         assert!(stand_in_with_package(&latest, &list, false, |r| r.tag == "v2026.11.13").is_none());
     }
+    #[test]
+    fn the_text_lot_apps_use_only_their_reviewed_apple_silicon_disk_images() {
+        use crate::{Arch, Os, PackageKind, Platform, curated};
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, tags, next) in [
+            (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
+            (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
+            (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
+            (curated::LOCALLY_UNCENSORED, ["v3.1.2", "v3.1.3"], "v3.1.4"),
+        ] {
+            // The chosen package and its kind, from the whole release (MSI and AppImage included).
+            let select = |release: &Release, platform: Platform| {
+                crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(asset, kind)| (asset.name.clone(), kind))
+            };
+            let mut reviewed = None;
+            for tag in tags {
+                let release = release_from_sums(app.repo, tag, &[]);
+                let dmgs: Vec<_> = release.assets.iter().filter(|asset| asset.name.ends_with(".dmg")).collect();
+                assert_eq!(dmgs.len(), 1, "{} {tag}", app.id);
+                let dmg = dmgs[0].name.clone();
+                assert_eq!(select(&release, mac), Some((dmg.clone(), PackageKind::Dmg)), "{} {tag}", app.id);
+                assert_eq!(select(&release, Platform { arch: Arch::X64, ..mac }), None, "{} {tag}", app.id);
+                let at = release.assets.iter().position(|asset| asset.name == dmg).unwrap();
+                let mut untrusted = release.clone();
+                untrusted.prerelease = true;
+                assert_eq!(select(&untrusted, mac), None);
+                for change in [
+                    (|asset: &mut Asset| asset.size += 1) as fn(&mut Asset),
+                    |asset| asset.sha256 = None,
+                    |asset| asset.url = asset.url.replace(".dmg", "-x64.dmg"),
+                    |asset| asset.name = asset.name.replace(".dmg", "-x64.dmg"),
+                ] {
+                    untrusted = release.clone();
+                    change(&mut untrusted.assets[at]);
+                    assert_eq!(select(&untrusted, mac), None, "{} {tag}", app.id);
+                }
+                reviewed = Some(release);
+            }
+            // The same file under the next tag is not a reviewed package.
+            let mut later = reviewed.unwrap();
+            let last = tags[1];
+            later.tag = next.to_string();
+            later.version = release_tag_version(app.repo, next);
+            for asset in &mut later.assets {
+                asset.url = asset.url.replace(&format!("/download/{last}/"), &format!("/download/{next}/"));
+            }
+            assert!(later.version.is_some(), "{next}");
+            assert_eq!(select(&later, mac), None, "{}", app.id);
+        }
+    }
+
     #[test]
     fn pika_uses_only_the_reviewed_apple_silicon_disk_images() {
         use crate::{Arch, Os, PackageKind, Platform, curated::PIKA_COLOR};
@@ -3500,6 +3834,253 @@ mod tests {
                 release.assets = vec![other_edition];
                 assert_eq!(pick(&release, mac), None, "{edition}");
             }
+        }
+    }
+
+    /// The 29 November lot (`docs/verification/cicli-linux-lotto-29nov`): each app offers only the
+    /// AppImage whose name, size and SHA-256 are in `reviewed_assets`, on Linux x86_64, and no other
+    /// system's rules moved.
+    #[test]
+    fn linux_lot_selects_only_reviewed_appimages() {
+        use crate::{
+            Arch,
+            Os,
+            PackageKind,
+            Platform,
+            curated::AIDER_DESK,
+            curated::ATOMIC_CHAT,
+            curated::BOLT_DIY,
+            curated::KARING,
+            curated::LOCALAI,
+            curated::LOCALLY_UNCENSORED,
+            curated::OPENCLAW,
+            curated::OPENHANDS_CANVAS,
+            curated::OPENMAUSBOT,
+            curated::RIZZO_PII,
+            curated::WHISPERING,
+            // LOT-IMPORTS-END
+            platform::{pick_asset, recipe_platform_verified},
+        };
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        // (app, tags with a receipt, a later tag with none)
+        for (app, tags, next) in [
+            (LOCALAI, &["v5.0.1", "v5.1.0"][..], "v5.1.1"),
+            (KARING, &["v1.2.26.2933", "v1.2.26.2934"][..], "v1.2.26.2935"),
+            (WHISPERING, &["v7.9.0", "v7.10.0"][..], "v7.11.0"),
+            (LOCALLY_UNCENSORED, &["v3.1.2", "v3.1.3"][..], "v3.1.4"),
+            (AIDER_DESK, &["v0.92.0", "v0.93.0"][..], "v0.94.0"),
+            (ATOMIC_CHAT, &["v2.4.7", "v2.5.2"][..], "v2.5.3"),
+            (OPENMAUSBOT, &["v0.1.186", "v0.1.187"][..], "v0.1.188"),
+            (OPENCLAW, &["v2026.11.11", "v2026.11.12"][..], "v2026.11.13"),
+            (OPENHANDS_CANVAS, &["v1.45.0", "v1.46.0"][..], "v1.47.0"),
+            (BOLT_DIY, &["v1.0.2", "v1.0.3"][..], "v1.0.4"),
+            (RIZZO_PII, &["v2.1.0", "v2.2.0"][..], "v2.3.0"),
+            // LOT-TABLE-END
+        ] {
+            assert!(linux_lot_appimage(&[app.id]) && recipe_platform_verified(&[app.id], linux));
+            // bolt.diy and OpenHands got their identity with the lot: no other system counts them as verified.
+            if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].contains(&app.id) {
+                for other in [
+                    Platform { os: Os::MacOs, arch: Arch::Arm64 },
+                    Platform { os: Os::MacOs, arch: Arch::X64 },
+                    Platform { os: Os::Windows, arch: Arch::Arm64 },
+                    Platform { os: Os::Windows, arch: Arch::X64 },
+                    Platform { os: Os::Linux, arch: Arch::Arm64 },
+                ] {
+                    assert!(!recipe_platform_verified(&[app.id], other), "{} on {other:?}", app.id);
+                }
+            }
+            let pick =
+                |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::AppImage]).map(|(asset, _)| asset.clone());
+            for tag in tags {
+                let expected = reviewed_assets(app.repo, tag).find(|asset| asset.name.ends_with(".AppImage")).unwrap();
+                assert!(expected.size > 0 && is_hex64(expected.sha256.as_deref().unwrap()), "{tag}");
+                let api = |size: u64| serde_json::json!({"tag_name": tag, "assets": [{"name": expected.name, "size": size, "browser_download_url": expected.url}]});
+                let mut release = parse_github_release(&api(expected.size).to_string(), app.repo).unwrap();
+                assert_eq!(pick(&release, linux), Some(expected.clone()), "{tag}");
+                assert_eq!(pick(&release_from_sums(app.repo, tag, &[]), linux), Some(expected.clone()), "{tag}");
+                // A file of another size, another hash or another name is not the reviewed one.
+                let other_size = parse_github_release(&api(expected.size + 1).to_string(), app.repo).unwrap();
+                assert_eq!(pick(&other_size, linux), None, "{tag}");
+                let mut other_hash = release.clone();
+                other_hash.assets[0].sha256 = Some("a".repeat(64));
+                assert_eq!(pick(&other_hash, linux), None, "{tag}");
+                let mut other_name = release.clone();
+                other_name.assets[0].name = format!("x-{}", expected.name);
+                assert_eq!(pick(&other_name, linux), None, "{tag}");
+                assert_eq!(pick(&release, Platform { arch: Arch::Arm64, ..linux }), None, "{tag}");
+                assert_eq!(pick(&release, Platform { os: Os::Windows, arch: Arch::X64 }), None, "{tag}");
+                // No other system is offered the lot's AppImage, whatever package kinds it takes.
+                for other in [
+                    Platform { os: Os::MacOs, arch: Arch::Arm64 },
+                    Platform { os: Os::MacOs, arch: Arch::X64 },
+                    Platform { os: Os::Windows, arch: Arch::Arm64 },
+                    Platform { os: Os::Windows, arch: Arch::X64 },
+                    Platform { os: Os::Linux, arch: Arch::Arm64 },
+                ] {
+                    let offered = pick_asset(&release, &[app.id], other, other.download_kinds()).map(|(asset, _)| asset.name.clone());
+                    assert_ne!(offered.as_deref(), Some(expected.name.as_str()), "{tag} on {other:?}");
+                }
+                release.prerelease = true;
+                assert_eq!(pick(&release, linux), None, "{tag}");
+            }
+            assert_eq!(pick(&release_from_sums(app.repo, next, &[]), linux), None, "{next} has no receipt");
+        }
+    }
+
+    /// The lot added AppImage receipts to arms that already held macOS and Windows receipts: every one of
+    /// the older receipts of its eleven repositories is still there, with the same size and hash.
+    #[test]
+    fn the_lot_kept_the_macos_and_windows_receipts_of_the_arms_it_shares() {
+        for (repo, tag, name, size, sha256) in [
+            (
+                "magiksoft/aider-desk",
+                "v0.92.0",
+                "aider-desk-0.92.0-macos-arm64.dmg",
+                339_492_455,
+                "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6",
+            ),
+            (
+                "magiksoft/aider-desk",
+                "v0.93.0",
+                "aider-desk-0.93.0-macos-arm64.dmg",
+                338_687_954,
+                "b166d37fc423172df8f38e6b2af44baa216d470f82241b0fe8cb4af6c47b25a8",
+            ),
+            (
+                "KaringX/karing",
+                "v1.2.26.2932",
+                "karing_1.2.26.2932_macos_universal.dmg",
+                116_879_271,
+                "3631628da559b802aebb8435431f2f0aa01da132cb2a87985abc636fcb4369fc",
+            ),
+            (
+                "KaringX/karing",
+                "v1.2.26.2934",
+                "karing_1.2.26.2934_macos_universal.dmg",
+                116_908_954,
+                "eade8421f83695ce440709fb07a477995fa64ff0608e6180d6e4cca1bf7bc79e",
+            ),
+            (
+                "Rizzo-AI-Academy/rizzo-pii",
+                "v2.1.0",
+                "Rizzo-PII-2.1.0-macOS-arm64.dmg",
+                132_561_673,
+                "f94fd21db84e9e355b9bd873c50686ead334e38bebed39ae6daf7f54c336dfe7",
+            ),
+            (
+                "Rizzo-AI-Academy/rizzo-pii",
+                "v2.2.0",
+                "Rizzo-PII-2.2.0-macOS-arm64.dmg",
+                197_183_674,
+                "eb732c316dc5a60c84afe5a921162c7abb52575b3fb6e0aaf0c7902642c0e808",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.9.0",
+                "Whispering_7.9.0_aarch64.dmg",
+                15_206_641,
+                "6a0e45d47ecdb2ada6afa8309914dd73c03db896fd153272e0891976867851c7",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.9.0",
+                "Whispering_7.9.0_x64_en-US.msi",
+                24_821_760,
+                "1c3dca5caf1de50fc476aaab5b1303a971e7d99da856503ca1e86bcc673ab1ab",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.11.0",
+                "Whispering_7.11.0_aarch64.dmg",
+                15_606_745,
+                "7c15883a5562e594633e2636db5abbc8197b8ae93c4714711bf802b531eaf2d0",
+            ),
+            (
+                "EpicenterHQ/epicenter",
+                "v7.11.0",
+                "Whispering_7.11.0_x64_en-US.msi",
+                23_764_992,
+                "e6d56e8503334b5efe8451ccbde31f90505fbe657aa53f36736367e152cc6f9c",
+            ),
+            (
+                "openclaw/openclaw",
+                "v2026.11.9",
+                "OpenClaw-2026.11.9-arm64.dmg",
+                256_294_306,
+                "b8583ed29e820ff9482839a73744d433c0530ba54019440c7faa6ff733f4f56f",
+            ),
+            (
+                "openclaw/openclaw",
+                "v2026.11.10",
+                "OpenClaw-2026.11.10-arm64.dmg",
+                248_813_181,
+                "e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a",
+            ),
+            (
+                "openclaw/openclaw",
+                "v2026.11.11",
+                "OpenClaw-2026.11.11-arm64.dmg",
+                249_192_004,
+                "7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574",
+            ),
+            ("mudler/LocalAI", "v5.0.0", "LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62"),
+            ("mudler/LocalAI", "v5.0.1", "LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85"),
+            ("mudler/LocalAI", "v5.1.0", "LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0"),
+            (
+                "milind-soni/OpenMausBot",
+                "v0.1.182",
+                "OpenMausBot-0.1.182-arm64.dmg",
+                329_009_773,
+                "6bd04ed658c9e56d840106947ba5dea4af60f538ec60a9661f236c52ffce46cd",
+            ),
+            (
+                "milind-soni/OpenMausBot",
+                "v0.1.184",
+                "OpenMausBot-0.1.184-arm64.dmg",
+                329_203_649,
+                "6382b1cb17860aae80fd71a2da1643ecff13266dad406d1aecbf61e950271a44",
+            ),
+            (
+                "milind-soni/OpenMausBot",
+                "v0.1.186",
+                "OpenMausBot-0.1.186-arm64.dmg",
+                329_025_867,
+                "e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3",
+            ),
+            (
+                "AtomicBot-ai/Atomic-Chat",
+                "v2.5.2",
+                "Atomic.Chat_2.5.2_x64_en-US.msi",
+                257_912_832,
+                "050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539",
+            ),
+            (
+                "AtomicBot-ai/Atomic-Chat",
+                "v2.4.7",
+                "Atomic.Chat_2.4.7_x64_en-US.msi",
+                257_335_296,
+                "05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d",
+            ),
+            (
+                "PurpleDoubleD/locally-uncensored",
+                "v3.1.3",
+                "Locally.Uncensored_3.1.3_x64_en-US.msi",
+                44_494_848,
+                "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df",
+            ),
+            (
+                "PurpleDoubleD/locally-uncensored",
+                "v3.1.2",
+                "Locally.Uncensored_3.1.2_x64_en-US.msi",
+                42_520_576,
+                "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd",
+            ),
+        ] {
+            let found = reviewed_assets(repo, tag).find(|asset| asset.name == name);
+            let found = found.unwrap_or_else(|| panic!("{repo} {tag} lost {name}"));
+            assert_eq!((found.size, found.sha256.as_deref()), (size, Some(sha256)), "{repo} {tag} {name}");
         }
     }
 

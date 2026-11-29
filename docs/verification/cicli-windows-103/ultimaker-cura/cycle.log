@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install 5.13.0
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\ultimaker-cura-5.13.0.json
+OFFICIAL https://github.com/Ultimaker/Cura/releases/download/5.13.0/UltiMaker-Cura-5.13.0-win64-X64.msi bytes=179818496 sha256=d049b1e9bd80adb2defbb76fcd8e5bfc395e297bd0141b4f2894e37d09d1c33c
+PINNED 5.13.0 from GitHub
+AFTER version=5.13.0 source=Msi location=C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe package={4CA5C253-9D8B-4DCE-9715-6DC6C7DA3613}
+VERIFIED UltiMaker-Cura-5.13.0-win64-X64.msi 5.13.0 bytes=179818496 sha256=d049b1e9bd80adb2defbb76fcd8e5bfc395e297bd0141b4f2894e37d09d1c33c
+PASS install 141.6s: UltiMaker Cura installed: 5.13.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\ultimaker-cura.txt
+### launch
+BEFORE version=5.13.0 source=Msi location=C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe package={4CA5C253-9D8B-4DCE-9715-6DC6C7DA3613}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name              Id MainWindowTitle        FileVersion Path                                                     
+----              -- ---------------        ----------- ----                                                     
+UltiMaker-Cura 12296 Failed to probe OpenGL             C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe
+
+### window
+WINDOW 379 287 881 418 Failed to probe OpenGL
+### close
+
+Name              Id MainWindowTitle        FileVersion Path                                                     
+----              -- ---------------        ----------- ----                                                     
+UltiMaker-Cura 12296 Failed to probe OpenGL             C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe
+
+CLOSED 1
+### update 5.14.0
+BEFORE version=5.13.0 source=Msi location=C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe package={4CA5C253-9D8B-4DCE-9715-6DC6C7DA3613}
+RELEASE_JSON C:\sq\w103\releases\ultimaker-cura-5.14.0.json
+OFFICIAL https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-win64-X64.msi bytes=193908736 sha256=5e80c3590b1c706afce3fe8bcaf6d8b4fbfacd5bacfe5011a6ad994157866de8
+AFTER version=5.14.0 source=Msi location=C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe package={86C4340E-38B5-46BE-B4E1-EB6BC5C65343}
+VERIFIED UltiMaker-Cura-5.14.0-win64-X64.msi 5.14.0 bytes=193908736 sha256=5e80c3590b1c706afce3fe8bcaf6d8b4fbfacd5bacfe5011a6ad994157866de8
+PASS update 155.7s: UltiMaker Cura updated to 5.14.0
+EXIT=0
+### signature
+
+Path   : C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe
+Status : Valid
+Signer : CN=UltiMaker BV, O=UltiMaker BV, S=Gelderland, C=NL
+
+Path   : C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe
+Status : Valid
+Signer : CN=UltiMaker BV, O=UltiMaker BV, S=Gelderland, C=NL
+
+### launch
+BEFORE version=5.14.0 source=Msi location=C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe package={86C4340E-38B5-46BE-B4E1-EB6BC5C65343}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open new
+
+Name             Id MainWindowTitle        FileVersion Path                                                     
+----             -- ---------------        ----------- ----                                                     
+UltiMaker-Cura 4820 Failed to probe OpenGL             C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe
+
+### window
+WINDOW 379 287 881 418 Failed to probe OpenGL
+### close
+
+Name             Id MainWindowTitle        FileVersion Path                                                     
+----             -- ---------------        ----------- ----                                                     
+UltiMaker-Cura 4820 Failed to probe OpenGL             C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=5.14.0 source=Msi location=C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe package={86C4340E-38B5-46BE-B4E1-EB6BC5C65343}
+AFTER none
+PASS uninstall 462.0s: UltiMaker Cura was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\ultimaker-cura.txt
+EXE_PRESENT C:\Program Files\UltiMaker Cura 5.13.0\UltiMaker-Cura.exe = False
+EXE_PRESENT C:\Program Files\UltiMaker Cura 5.14.0\UltiMaker-Cura.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:54:36Z
+{'return': {}}
+SCREEN 1280x800 CROP 379 287 881 418 PNG 502x131 /var/tmp/shift-103-hashes.ph88Al/run/evidence/ultimaker-cura/open-old.png
+### capture open-new.png 2026-11-29T15:57:46Z
+{'return': {}}
+SCREEN 1280x800 CROP 379 287 881 418 PNG 502x131 /var/tmp/shift-103-hashes.ph88Al/run/evidence/ultimaker-cura/open-new.png

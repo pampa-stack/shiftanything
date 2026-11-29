@@ -1,0 +1,333 @@
+{
+ "checked": {
+  "commit": "48a9c5a60ff83ff620f98661339be6281a7debc6",
+  "content_sha256": "ec5b0211c586a18dac1bf6ae52dc7a2b4097d7773daa7e7cd7c82aa77e8cdd9d"
+ },
+ "commit": "48a9c5a60ff83ff620f98661339be6281a7debc6",
+ "generated_at": "2026-11-29",
+ "id": "craft-anything",
+ "model": "claude-haiku-5-5",
+ "release": "v0.6.1",
+ "repo": "https://github.com/storytold/craft-anything",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "269d3f0846ba1dcb84731174229376f0d8c3ef00",
+       "lines": "2-17",
+       "path": "crates/ui-egui/Cargo.toml",
+       "quote": "craft-anything-engine = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The `craft-anything-ui-egui` crate depends on `craft-anything-engine` and `craft-anything-ai` through the workspace.",
+      "it": "Il crate `craft-anything-ui-egui` dipende da `craft-anything-engine` e `craft-anything-ai` tramite il workspace."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b3e350655c2adc9fb819028722c2c997553d50f",
+       "lines": "2-14",
+       "path": "crates/mcp/Cargo.toml",
+       "quote": "craft-anything-engine = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The `craft-anything-mcp` crate is the MCP server and depends directly on `craft-anything-engine`.",
+      "it": "Il crate `craft-anything-mcp` è il server MCP e dipende direttamente da `craft-anything-engine`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb1eca6277ca51b2639895e655f283fa1c7fa852",
+       "lines": "2-3",
+       "path": "crates/evidence/Cargo.toml",
+       "quote": "Evidence records, canonical ids, confidence, unknowns"
+      }
+     ],
+     "text": {
+      "en": "The `craft-anything-evidence` crate holds evidence records, canonical ids and confidence levels.",
+      "it": "Il crate `craft-anything-evidence` contiene i record di prova, gli identificativi canonici e i livelli di confidenza."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1ff9bc64c1d38424074a1584f5ae2174338d9d07",
+       "lines": "3",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      }
+     ],
+     "text": {
+      "en": "The project is split into several separate pieces, grouped in one workspace.",
+      "it": "Il progetto è diviso in più pezzi separati, raccolti in un unico spazio di lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "269d3f0846ba1dcb84731174229376f0d8c3ef00",
+       "lines": "3",
+       "path": "crates/ui-egui/Cargo.toml",
+       "quote": "The Craft Anything egui interface: Beginner and Experienced modes"
+      }
+     ],
+     "text": {
+      "en": "The window you see is its own piece, with two modes: beginner and experienced.",
+      "it": "L'interfaccia che vedi è un pezzo a sé, con due modalità: principiante ed esperto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2ef34dbd31d00f2128be48f2792ff7a93998331f",
+       "lines": "3",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "Craft Anything engine: session, projects, the tool registry every surface dispatches through"
+      }
+     ],
+     "text": {
+      "en": "The engine handles sessions, projects, settings and jobs, and every part of the app goes through it.",
+      "it": "Il motore gestisce sessioni, progetti, impostazioni e lavori, e ogni parte dell'app passa da lui."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "47-49",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` type collects the colour and shape tokens: backgrounds, borders, text, accent and radii.",
+      "it": "Il tipo `Tokens` raccoglie i token di colore e di forma: sfondi, bordi, testo, accento e raggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "6",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "instead of hard-coding colours, so a theme switch applies everywhere"
+      }
+     ],
+     "text": {
+      "en": "Widgets read colours with `Tokens::get` instead of fixed values, so a theme switch applies everywhere.",
+      "it": "I widget leggono i colori con `Tokens::get` invece di valori fissi, quindi il cambio tema vale ovunque."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "88",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const BRAND: Color32 = Color32::from_rgb(0x16, 0x59, 0xc4);"
+      },
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "129",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: BRAND,"
+      }
+     ],
+     "text": {
+      "en": "The `BRAND` constant is RGB 0x16 0x59 0xc4 and is the accent colour of the dark theme.",
+      "it": "La costante `BRAND` vale RGB 0x16 0x59 0xc4 ed è il colore di accento del tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "221-223",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Install DM Sans (three weights: body, labels and bold for headings; it has no static"
+      }
+     ],
+     "text": {
+      "en": "The `install_fonts` function installs DM Sans in three weights and JetBrains Mono for code.",
+      "it": "La funzione `install_fonts` installa DM Sans in tre pesi e JetBrains Mono per il codice."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "3",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "A calm desktop look: neutral graphite (or near-white) surfaces, a slightly darker sidebar,"
+      }
+     ],
+     "text": {
+      "en": "The look is calm and desktop-like: dark grey or near-white surfaces, with a slightly darker sidebar.",
+      "it": "L'aspetto è calmo e da desktop: superfici grigio scuro o quasi bianche, con una barra laterale un po' più scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "22",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const ALL: [ThemeKind; 2] = [ThemeKind::Studio, ThemeKind::StudioLight];"
+      }
+     ],
+     "text": {
+      "en": "There are two themes: a dark one, Studio, and a light one, Studio Light.",
+      "it": "Ci sono due temi: uno scuro, Studio, e uno chiaro, Studio Light."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "5",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Indigo is the app colour for highlights, progress, links and selection."
+      }
+     ],
+     "text": {
+      "en": "The highlight colour is indigo: it is used for important points, progress, links and selections.",
+      "it": "Il colore di evidenza è l'indaco: si usa per i punti importanti, l'avanzamento, i link e le selezioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59792f3915aa0a270be6cf2c5df048b5aa9f24d2",
+       "lines": "7",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Confidence has its own fixed palette so"
+      }
+     ],
+     "text": {
+      "en": "The confidence levels have a fixed palette, so they read the same way in both themes.",
+      "it": "I livelli di sicurezza hanno una tavolozza fissa, così si leggono allo stesso modo in entrambi i temi."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2ef34dbd31d00f2128be48f2792ff7a93998331f",
+       "lines": "2-3",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "the tool registry every surface dispatches through"
+      }
+     ],
+     "text": {
+      "en": "The `craft-anything-engine` crate is the engine: the tool registry is the single point every surface goes through.",
+      "it": "Il crate `craft-anything-engine` è il motore: la registry degli strumenti è il punto per cui passano tutte le superfici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21ce0547604f293e94cc0a9df2a149c7cc2c551f",
+       "lines": "123-132",
+       "path": "README.es.md",
+       "quote": "Ambos modos manejan el mismo motor."
+      }
+     ],
+     "text": {
+      "en": "The Simple and Advanced modes run on the same engine.",
+      "it": "Le modalità Simple e Advanced usano lo stesso motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa8f9f3db511f5ef29cd78598a3736cc77ea9c44",
+       "lines": "74-77",
+       "path": "crates/ui-egui/src/palette.rs",
+       "quote": "app.engine.registry().all().iter()"
+      }
+     ],
+     "text": {
+      "en": "The palette in `palette.rs` lists the app commands and every tool from `registry()`.",
+      "it": "La palette in `palette.rs` elenca i comandi dell'app e tutti gli strumenti di `registry()`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "21ce0547604f293e94cc0a9df2a149c7cc2c551f",
+       "lines": "97-98",
+       "path": "README.es.md",
+       "quote": "Apunta Craft Anything a un objetivo, di qué quieres y presiona Start."
+      }
+     ],
+     "text": {
+      "en": "You point it at a website, app or game, say what you want, and press Start.",
+      "it": "Basta indicare un sito, un'app o un gioco, dire cosa si vuole e premere Start."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21ce0547604f293e94cc0a9df2a149c7cc2c551f",
+       "lines": "100",
+       "path": "README.es.md",
+       "quote": "inspecciona el original: sus páginas en cada ancho, su código, sus archivos, cómo se ejecuta."
+      }
+     ],
+     "text": {
+      "en": "First the app studies the original: its pages, its files and how it runs.",
+      "it": "Prima l'app studia l'originale: guarda le sue pagine, i suoi file e come funziona."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21ce0547604f293e94cc0a9df2a149c7cc2c551f",
+       "lines": "103",
+       "path": "README.es.md",
+       "quote": "compara lo construido con el original y enumera lo que aún no coincide."
+      }
+     ],
+     "text": {
+      "en": "Then it compares what it built with the original and lists what does not match yet.",
+      "it": "Poi confronta ciò che ha costruito con l'originale e segnala cosa non coincide ancora."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21ce0547604f293e94cc0a9df2a149c7cc2c551f",
+       "lines": "138-139",
+       "path": "README.es.md",
+       "quote": "no se lee nada de dentro del original, ni su código, ni sus archivos,"
+      }
+     ],
+     "text": {
+      "en": "In Clean room mode it does not read the original's code or files and works only with what a visitor can see.",
+      "it": "In modalità Clean room non legge il codice né i file dell'originale: lavora solo su ciò che si vede dall'esterno."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.6.1"
+}

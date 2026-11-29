@@ -1,0 +1,3 @@
+bolt
+shift-synthetic
+xfce4

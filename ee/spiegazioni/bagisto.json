@@ -1,0 +1,593 @@
+{
+ "checked": {
+  "commit": "03114b667914054d48f0dd27698db04da5e07a13",
+  "content_sha256": "3ebec706b3130e8a5a066d6d318a40efed35510573f102bf6bbce44670413cfa"
+ },
+ "commit": "03114b667914054d48f0dd27698db04da5e07a13",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to build an online shop, with a storefront for customers and a panel for the staff who manage orders and products.",
+    "it": "Serve a creare un negozio online, con una vetrina per i clienti e un pannello per chi gestisce ordini e prodotti."
+   },
+   "cites": [
+    {
+     "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+     "lines": "4",
+     "path": "composer.json",
+     "quote": "\"description\": \"Bagisto Laravel E-Commerce\","
+    },
+    {
+     "blob": "3c69f367749ffd2e7baf33710ca93b786299e033",
+     "lines": "109",
+     "path": "packages/Webkul/Admin/src/Config/command-palette.php",
+     "quote": "'key' => 'orders',"
+    },
+    {
+     "blob": "3c69f367749ffd2e7baf33710ca93b786299e033",
+     "lines": "94",
+     "path": "packages/Webkul/Admin/src/Config/command-palette.php",
+     "quote": "'key' => 'products',"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Data goes to the database set in the environment configuration; in the example it is MySQL, and login sessions are also stored in the database.",
+    "it": "I dati finiscono nel database indicato nella configurazione dell'ambiente; nell'esempio è MySQL, e anche le sessioni di accesso stanno nel database."
+   },
+   "cites": [
+    {
+     "blob": "3f5f7fe65ecb271c4ed95deecbabe1f121849a7f",
+     "lines": "26",
+     "path": ".env.example",
+     "quote": "DB_CONNECTION=mysql"
+    },
+    {
+     "blob": "3f5f7fe65ecb271c4ed95deecbabe1f121849a7f",
+     "lines": "36",
+     "path": ".env.example",
+     "quote": "SESSION_DRIVER=database"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with PHP 8.4 or compatible, Laravel 13 installed through Composer, and a database such as MySQL, or Docker with the services ready.",
+    "it": "Serve un server con PHP 8.4 o compatibile e Laravel 13 installato tramite Composer, più un database come MySQL, oppure Docker con i servizi già pronti."
+   },
+   "cites": [
+    {
+     "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+     "lines": "11",
+     "path": "composer.json",
+     "quote": "\"php\": \"^8.4\","
+    },
+    {
+     "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+     "lines": "32",
+     "path": "composer.json",
+     "quote": "\"laravel/framework\": \"^13.0\","
+    },
+    {
+     "blob": "ff5755484307ef4328b960da26dbbe3e60183ecc",
+     "lines": "68",
+     "path": "docker-compose.yml",
+     "quote": "image: 'mysql:8.0'"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "bagisto",
+ "model": "claude-haiku-5-5",
+ "release": "v2.5.2",
+ "repo": "https://github.com/bagisto/bagisto",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "33",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "protected ChannelRepository $channelRepository"
+      },
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "34",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "protected SectionRepository $sectionRepository"
+      },
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "102",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "public function sectionCount(int $channelId, string $themeCode): int"
+      }
+     ],
+     "text": {
+      "en": "`ThemeCatalog` receives `ChannelRepository` and `SectionRepository` through its constructor, and `sectionCount` counts the customizations stored per channel and theme.",
+      "it": "`ThemeCatalog` riceve `ChannelRepository` e `SectionRepository` dal contenitore, e `sectionCount` conta le personalizzazioni salvate per canale e tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "105",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "protected function activateOn($channel, string $code): void"
+      },
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "119",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "Event::dispatch('appearance.theme.activate.after', $channel);"
+      }
+     ],
+     "text": {
+      "en": "`activateOn` updates a single channel and dispatches system events before and after the save, so other modules can react.",
+      "it": "`activateOn` aggiorna un singolo canale e lancia eventi di sistema prima e dopo il salvataggio, così altri moduli possono reagire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb91b36ab2da2bc5d8a0556453f4ae04cf89bddc",
+       "lines": "56",
+       "path": "bootstrap/app.php",
+       "quote": "$middleware->trustProxies(at: '*');"
+      },
+      {
+       "blob": "cb91b36ab2da2bc5d8a0556453f4ae04cf89bddc",
+       "lines": "36",
+       "path": "bootstrap/app.php",
+       "quote": "$middleware->append(SecureHeaders::class);"
+      }
+     ],
+     "text": {
+      "en": "In `bootstrap/app.php` the `trustProxies` method receives the asterisk value, so it accepts headers from any proxy.",
+      "it": "In `bootstrap/app.php` il metodo `trustProxies` riceve il valore asterisco, quindi accetta le intestazioni da qualsiasi proxy."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2019d096723d983b57214f327f353fc4af120cdb",
+       "lines": "26",
+       "path": "app/Providers/AppServiceProvider.php",
+       "quote": "if (in_array(Request::ip(), $allowedIPs)) {"
+      },
+      {
+       "blob": "2019d096723d983b57214f327f353fc4af120cdb",
+       "lines": "27",
+       "path": "app/Providers/AppServiceProvider.php",
+       "quote": "Debugbar::enable();"
+      }
+     ],
+     "text": {
+      "en": "`AppServiceProvider` enables `Debugbar` only when the request IP is in the debug_allowed_ips list, otherwise it disables it.",
+      "it": "`AppServiceProvider` attiva `Debugbar` solo se l'IP della richiesta è nella lista debug_allowed_ips, altrimenti la disattiva."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+       "lines": "11",
+       "path": "composer.json",
+       "quote": "\"php\": \"^8.4\","
+      },
+      {
+       "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+       "lines": "32",
+       "path": "composer.json",
+       "quote": "\"laravel/framework\": \"^13.0\","
+      }
+     ],
+     "text": {
+      "en": "The project is built on the Laravel framework, written in PHP; the required PHP version is 8.4 or a compatible one.",
+      "it": "Il progetto è costruito sul framework Laravel, scritto in PHP: la versione richiesta di PHP è la 8.4 o una compatibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+       "lines": "169",
+       "path": "composer.json",
+       "quote": "\"url\": \"packages/*/*\","
+      },
+      {
+       "blob": "fb0ebbee33987f92663475dde298fc4ef9148c84",
+       "lines": "2",
+       "path": "packages/Webkul/Checkout/composer.json",
+       "quote": "\"name\": \"bagisto/laravel-checkout\","
+      }
+     ],
+     "text": {
+      "en": "The code is split into packages: each feature lives in its own folder under packages/Webkul, instead of being all in one place.",
+      "it": "Il codice è diviso in pacchetti: ogni funzione sta in una sua cartella dentro packages/Webkul, invece di essere tutta in un unico posto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb91b36ab2da2bc5d8a0556453f4ae04cf89bddc",
+       "lines": "36",
+       "path": "bootstrap/app.php",
+       "quote": "$middleware->append(SecureHeaders::class);"
+      },
+      {
+       "blob": "cb91b36ab2da2bc5d8a0556453f4ae04cf89bddc",
+       "lines": "37",
+       "path": "bootstrap/app.php",
+       "quote": "$middleware->append(CanInstall::class);"
+      }
+     ],
+     "text": {
+      "en": "Some checks run before every page, for example the installation check and the security headers.",
+      "it": "Alcuni controlli girano prima di ogni pagina, per esempio la verifica dell'installazione e le intestazioni di sicurezza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "113",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "$channel->save();"
+      },
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "111",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "$channel->theme = $code;"
+      }
+     ],
+     "text": {
+      "en": "When staff change the theme from the panel, the new theme is saved directly on the channel.",
+      "it": "Quando lo staff cambia il tema dal pannello, il nuovo tema viene salvato direttamente nel canale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4e11d6f2970aff5619c119dd0db328d84e0cdfe5",
+       "lines": "5",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "@import \"tailwindcss\" source(\"../../../\");"
+      },
+      {
+       "blob": "4e11d6f2970aff5619c119dd0db328d84e0cdfe5",
+       "lines": "34",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "--font-inter: Inter;"
+      }
+     ],
+     "text": {
+      "en": "The admin CSS imports `tailwindcss` and defines its tokens in the @theme block, with breakpoints, colours and fonts.",
+      "it": "Il CSS del pannello importa `tailwindcss` e definisce i token nel blocco @theme, con breakpoint, colori e font."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3957351da67e2c58c8e375bfee68623e9a06265",
+       "lines": "51",
+       "path": "packages/Webkul/Shop/src/Resources/assets/css/app.css",
+       "quote": "padding-inline: 90px;"
+      },
+      {
+       "blob": "a3957351da67e2c58c8e375bfee68623e9a06265",
+       "lines": "54",
+       "path": "packages/Webkul/Shop/src/Resources/assets/css/app.css",
+       "quote": "max-width: 1440px;"
+      }
+     ],
+     "text": {
+      "en": "In the storefront the container uses `padding-inline` of 90px, and the 2xl variant caps its width at 1440px.",
+      "it": "Nella vetrina il container usa `padding-inline` da 90px, e la variante 2xl limita la larghezza a 1440px."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e773cec058066474c7a800c84142ab31eb962197",
+       "lines": "33",
+       "path": "config/themes.php",
+       "quote": "'assets_path' => 'public/themes/shop/default',"
+      },
+      {
+       "blob": "e773cec058066474c7a800c84142ab31eb962197",
+       "lines": "38",
+       "path": "config/themes.php",
+       "quote": "'build_directory' => 'themes/shop/default/build',"
+      }
+     ],
+     "text": {
+      "en": "Storefront themes are declared in config/themes.php, each with its own assets folder and Vite build folder.",
+      "it": "I temi della vetrina sono dichiarati in config/themes.php, ciascuno con la sua cartella di asset e la sua cartella di build Vite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "147",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "protected function screenshotUrl(?string $screenshot): ?string"
+      },
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "157",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "return bagisto_asset($screenshot, 'admin');"
+      }
+     ],
+     "text": {
+      "en": "`ThemeCatalog` builds the preview image with `screenshotUrl`: a remote URL is kept as it is, otherwise it goes through `bagisto_asset`.",
+      "it": "`ThemeCatalog` calcola l'immagine di anteprima con `screenshotUrl`: un URL remoto resta tale, altrimenti passa da `bagisto_asset`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4e11d6f2970aff5619c119dd0db328d84e0cdfe5",
+       "lines": "27",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "--color-darkGreen: #40994A;"
+      }
+     ],
+     "text": {
+      "en": "The admin panel uses named colours, for example a dark green.",
+      "it": "Il pannello di amministrazione usa colori con nome, per esempio un verde scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3957351da67e2c58c8e375bfee68623e9a06265",
+       "lines": "36",
+       "path": "packages/Webkul/Shop/src/Resources/assets/css/app.css",
+       "quote": "--font-poppins: \"Poppins\", sans-serif;"
+      },
+      {
+       "blob": "a3957351da67e2c58c8e375bfee68623e9a06265",
+       "lines": "28",
+       "path": "packages/Webkul/Shop/src/Resources/assets/css/app.css",
+       "quote": "--color-lightOrange: #F6F2EB;"
+      }
+     ],
+     "text": {
+      "en": "The storefront uses the Poppins font for its text, and a light colour named lightOrange.",
+      "it": "La vetrina usa il carattere Poppins per i testi, e un colore chiaro con il nome lightOrange."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4e11d6f2970aff5619c119dd0db328d84e0cdfe5",
+       "lines": "12",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "@custom-variant dark (&:where(.dark, .dark *));"
+      }
+     ],
+     "text": {
+      "en": "The admin panel has a dark version, turned on when an element has the dark class.",
+      "it": "Il pannello ha una versione scura, che si attiva quando un elemento ha la classe dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4e11d6f2970aff5619c119dd0db328d84e0cdfe5",
+       "lines": "148",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "@utility icon-* {"
+      },
+      {
+       "blob": "a3957351da67e2c58c8e375bfee68623e9a06265",
+       "lines": "70",
+       "path": "packages/Webkul/Shop/src/Resources/assets/css/app.css",
+       "quote": "@source inline(\"{icon-dollar-sign,icon-product,icon-share,icon-support,icon-truck}\");"
+      }
+     ],
+     "text": {
+      "en": "Icons are symbols from a special font, used as classes with names such as icon-product.",
+      "it": "Le icone sono simboli di un carattere speciale, usati come classi con nomi come icon-product."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "72",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "public function activate(string $code)"
+      },
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "111",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "$channel->theme = $code;"
+      }
+     ],
+     "text": {
+      "en": "`ThemeController` exposes `activate`, which sets the `theme` field on one or more channels after validating the ids it receives.",
+      "it": "`ThemeController` espone `activate`, che imposta il campo `theme` su uno o più canali dopo aver validato gli id ricevuti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c5b3b03955af4be7dd4c5cb080d1b8fea2ec875",
+       "lines": "26",
+       "path": "packages/Webkul/Shop/src/Http/Middleware/Theme.php",
+       "quote": "$themes->exists($channelThemeCode)"
+      },
+      {
+       "blob": "e773cec058066474c7a800c84142ab31eb962197",
+       "lines": "17",
+       "path": "config/themes.php",
+       "quote": "'shop-default' => 'default',"
+      }
+     ],
+     "text": {
+      "en": "The `Theme` middleware reads the current channel, applies its theme if it is registered, and otherwise falls back to `shop-default`.",
+      "it": "Il middleware `Theme` legge il canale corrente, applica il suo tema se è registrato e altrimenti ricade su `shop-default`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "42",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "$installed = collect(config('themes.shop', []));"
+      },
+      {
+       "blob": "5ec1b15b65e4bc205433184298d62b89d05a3e95",
+       "lines": "136",
+       "path": "packages/Webkul/Theme/src/ThemeCatalog.php",
+       "quote": "'status' => match (true) {"
+      }
+     ],
+     "text": {
+      "en": "`ThemeCatalog` reads the storefront theme configuration, merges each entry with the catalog, and assigns its status through the build function.",
+      "it": "`ThemeCatalog` legge la configurazione dei temi della vetrina, unisce ogni voce con il catalogo e assegna lo stato con la funzione build."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e9bd74579bb6ed5bf2239f950c148a563f767b25",
+       "lines": "28",
+       "path": "packages/Webkul/Shop/src/Http/Middleware/PreviewImageTheme.php",
+       "quote": "&& bouncer()->hasPermission('appearance.sections')"
+      },
+      {
+       "blob": "e9bd74579bb6ed5bf2239f950c148a563f767b25",
+       "lines": "30",
+       "path": "packages/Webkul/Shop/src/Http/Middleware/PreviewImageTheme.php",
+       "quote": "$request->attributes->set(TemplateRegistry::PINNED_THEME, $themeCode);"
+      }
+     ],
+     "text": {
+      "en": "The `PreviewImageTheme` middleware pins product images to the preview theme, but only for admins who hold the `appearance.sections` permission.",
+      "it": "Il middleware `PreviewImageTheme` fissa le immagini sul tema di anteprima, ma solo per chi ha il permesso `appearance.sections`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f8886f2c6c86d4b37d5f5bf4851f6e91604a2ba4",
+       "lines": "4",
+       "path": "composer.json",
+       "quote": "\"description\": \"Bagisto Laravel E-Commerce\","
+      },
+      {
+       "blob": "3c69f367749ffd2e7baf33710ca93b786299e033",
+       "lines": "109",
+       "path": "packages/Webkul/Admin/src/Config/command-palette.php",
+       "quote": "'key' => 'orders',"
+      }
+     ],
+     "text": {
+      "en": "Bagisto is an online shop: it lets you sell products on the internet and keep track of orders and customers. For example, a shoe store can publish its shoes and receive purchases in one place.",
+      "it": "Bagisto è un negozio online: serve a vendere prodotti su internet e a tenere sotto controllo ordini e clienti. Per esempio, un negozio di scarpe pubblica le scarpe e riceve gli acquisti in un unico posto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c5b3b03955af4be7dd4c5cb080d1b8fea2ec875",
+       "lines": "26",
+       "path": "packages/Webkul/Shop/src/Http/Middleware/Theme.php",
+       "quote": "$themes->exists($channelThemeCode)"
+      },
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "37",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "return view('admin::appearance.themes.index', compact('themes', 'channels'));"
+      }
+     ],
+     "text": {
+      "en": "The site has two parts: the storefront that customers see and the admin panel that staff use.",
+      "it": "Il sito ha due parti: la vetrina che vedono i clienti e il pannello di amministrazione che usa lo staff."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c5b3b03955af4be7dd4c5cb080d1b8fea2ec875",
+       "lines": "24",
+       "path": "packages/Webkul/Shop/src/Http/Middleware/Theme.php",
+       "quote": "$channelThemeCode = $channel->theme"
+      },
+      {
+       "blob": "39b671c827ea1059cc8568df0e32d145e58cebd1",
+       "lines": "111",
+       "path": "packages/Webkul/Admin/src/Http/Controllers/Appearance/ThemeController.php",
+       "quote": "$channel->theme = $code;"
+      }
+     ],
+     "text": {
+      "en": "A store can have several sales channels, and each channel can use its own graphic theme for the storefront.",
+      "it": "Un negozio può avere più canali di vendita, e ogni canale può usare un tema grafico diverso per la sua vetrina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c5b3b03955af4be7dd4c5cb080d1b8fea2ec875",
+       "lines": "28",
+       "path": "packages/Webkul/Shop/src/Http/Middleware/Theme.php",
+       "quote": ": $themes->set(config('themes.shop-default'));"
+      },
+      {
+       "blob": "e773cec058066474c7a800c84142ab31eb962197",
+       "lines": "17",
+       "path": "config/themes.php",
+       "quote": "'shop-default' => 'default',"
+      }
+     ],
+     "text": {
+      "en": "If the theme chosen for a channel is not installed, the storefront uses the default theme, which is named default in the configuration.",
+      "it": "Se il tema scelto per un canale non è installato, la vetrina usa il tema predefinito, che nella configurazione si chiama default."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.5.2"
+}

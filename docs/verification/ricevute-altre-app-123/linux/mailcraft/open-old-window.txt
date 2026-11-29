@@ -1,0 +1,3 @@
+Inbox - Mailbox - MailCraft
+  Width: 1440
+  Height: 920

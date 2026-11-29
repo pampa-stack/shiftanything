@@ -89,5 +89,38 @@ class StalledServerCall(unittest.TestCase):
         asyncio.run(scenario())
 
 
+@unittest.skipIf(ClientSession is None, "needs the mcp package (see the docstring)")
+class LauncherUpdateReachesAgents(unittest.TestCase):
+    """A failed check of the launcher's own update is in `get_inventory`, apart from one that found nothing (#91)."""
+
+    def inventory(self, **extra):
+        async def scenario():
+            with tempfile.TemporaryDirectory(prefix=".mcp-proof-", dir=ROOT) as folder:
+                state = dict(updated_at=int(time.time()), apps=[], results={}, **extra)
+                (Path(folder) / "snapshot.json").write_text(json.dumps(state))
+                params = StdioServerParameters(command=sys.executable, args=[
+                    str(TOOLS / "mcp_catalogo.py"), "--automation-read-root", str(ROOT), "--automation-write-root", str(ROOT), "--bridge-root", folder])
+                async with stdio_client(params) as (reader, writer):
+                    async with ClientSession(reader, writer) as session:
+                        await session.initialize()
+                        return (await session.call_tool("get_inventory", {})).structuredContent
+        return asyncio.run(scenario())
+
+    def test_a_failed_check_and_one_that_found_nothing_are_both_readable_and_differ(self):
+        failed = self.inventory(launcher_update=dict(current="0.22.0", status="error", error="check_failed",
+                                                     last_check=dict(outcome="failed", reason="network", at=int(time.time()))))
+        worked = self.inventory(launcher_update=dict(current="0.22.0", status="idle", last_check=dict(outcome="up_to_date", at=int(time.time()))))
+        self.assertEqual(failed["launcher_update"]["last_check"]["outcome"], "failed")
+        self.assertEqual(failed["launcher_update"]["last_check"]["reason"], "network")
+        self.assertEqual(worked["launcher_update"]["last_check"]["outcome"], "up_to_date")
+        self.assertNotIn("reason", worked["launcher_update"]["last_check"])
+
+    def test_a_snapshot_from_a_launcher_that_does_not_report_it_still_reads(self):
+        old = self.inventory()
+        self.assertNotIn("launcher_update", old)
+        self.assertNotIn("error", old)
+        self.assertEqual(old["apps"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

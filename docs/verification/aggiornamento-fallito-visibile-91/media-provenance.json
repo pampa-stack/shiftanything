@@ -1,0 +1,74 @@
+{
+ "catture": [
+  {
+   "file": "barra-en-rete-attiva.png",
+   "sha256": "5ce757674850c1364e2423893defe8b0ed5f7199efa19d0ece06c80692fd74a7",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Ritaglio della barra in basso, ingrandito 2×, di una cattura della finestra dell'app Tauri: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "barra-en-rete-staccata.png",
+   "sha256": "7a6cd58962d95b137ceb348d861ec807239497faea874b0f5701febbe0ee0ddf",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Ritaglio della barra in basso, ingrandito 2×, di una cattura della finestra dell'app Tauri: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "barra-it-1200-rete-staccata.png",
+   "sha256": "fcd7f093d980fd8e3adfd2f46c5c61fe3160cda2d626eef93a8606f5b7c8d23b",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Ritaglio della barra in basso, ingrandito 2×, di una cattura della finestra dell'app Tauri: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "barra-it-rete-attiva.png",
+   "sha256": "2de1ec61a725d2105c2162be5e813ac8e2ebdbccf45ad034a3a2d69d193f8aec",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Ritaglio della barra in basso, ingrandito 2×, di una cattura della finestra dell'app Tauri: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "barra-it-rete-staccata.png",
+   "sha256": "8814a1c7cfdcd5ee1defb664b2739137220d67c61b41cbbc874448290bcf5532",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Ritaglio della barra in basso, ingrandito 2×, di una cattura della finestra dell'app Tauri: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "en-rete-attiva.png",
+   "sha256": "7ce110541cb8c35ac0d7b03ddc592b6ffd8afc1ead2225a2003a1135464e749b",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri (build di debug) su Xvfb 1440×900 senza gestore di finestre, profilo isolato, dentro bwrap: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "en-rete-staccata.png",
+   "sha256": "f60fd5a387785665225bd7e822bf44f2c03bb77a8aaef5e2977e6bbef0e29a6a",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri (build di debug) su Xvfb 1440×900 senza gestore di finestre, profilo isolato, dentro bwrap: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "it-1200-rete-staccata.png",
+   "sha256": "fb2a0a44d473e9647bcaa36bc9239f7c54f0d319d2f8ebde86e2a90fd2c31bf2",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri (build di debug) su Xvfb 1440×900 senza gestore di finestre, profilo isolato, dentro bwrap: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "it-rete-attiva.png",
+   "sha256": "bb8560575a294deb677002aba84c2e7f2780d5b51c81947839116d58373119ce",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri (build di debug) su Xvfb 1440×900 senza gestore di finestre, profilo isolato, dentro bwrap: Linux, nessuna cattura di un Mac (README della cartella)."
+  },
+  {
+   "file": "it-rete-staccata.png",
+   "sha256": "b85c3d66e5e451b6c554d780141fc7712150b984b9b7b7336f324a5c208273c5",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri (build di debug) su Xvfb 1440×900 senza gestore di finestre, profilo isolato, dentro bwrap: Linux, nessuna cattura di un Mac (README della cartella)."
+  }
+ ]
+}

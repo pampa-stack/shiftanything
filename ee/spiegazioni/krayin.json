@@ -1,0 +1,563 @@
+{
+ "checked": {
+  "commit": "ed6deebfcb8c616eaf352c893a10a6d8e666fc6e",
+  "content_sha256": "cf5027cd5a822953b854eed824270e9af1072053a117a5626b0c48241a5aba51"
+ },
+ "commit": "ed6deebfcb8c616eaf352c893a10a6d8e666fc6e",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps a business follow its customers from start to finish, with contacts and potential customers in one place.",
+    "it": "Serve a seguire i clienti di un'azienda dall'inizio alla fine, con contatti e potenziali clienti in un unico posto."
+   },
+   "cites": [
+    {
+     "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+     "lines": "41",
+     "path": "README.md",
+     "quote": "Laravel CRM solution for SMEs and Enterprises for complete customer lifecycle management"
+    },
+    {
+     "blob": "78f413c1b424473e27726c59a7d686a0c71ccb31",
+     "lines": "15",
+     "path": "packages/Webkul/Admin/composer.json",
+     "quote": "\"krayin/laravel-lead\": \"^1.0\","
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the database you set in the configuration file; the default expected type is MySQL or MariaDB.",
+    "it": "Nel database che configuri nel file di configurazione; il tipo previsto di base è MySQL o MariaDB."
+   },
+   "cites": [
+    {
+     "blob": "3437a7fffc451fb3d487e30bed81bc43e07a37ab",
+     "lines": "18",
+     "path": ".env.example",
+     "quote": "# Supported: mysql, mariadb"
+    },
+    {
+     "blob": "3437a7fffc451fb3d487e30bed81bc43e07a37ab",
+     "lines": "19",
+     "path": ".env.example",
+     "quote": "DB_CONNECTION=mysql"
+    },
+    {
+     "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+     "lines": "88",
+     "path": "README.md",
+     "quote": "Configure the **Mail** and **Database** parameters inside **.env** file."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "An Apache or NGINX server, PHP version 8.3 or later, at least 3 gigabytes of memory and a MySQL or MariaDB database.",
+    "it": "Un server Apache o NGINX, la versione 8.3 o successiva del linguaggio PHP, almeno 3 gigabyte di memoria e un database MySQL o MariaDB."
+   },
+   "cites": [
+    {
+     "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+     "lines": "71",
+     "path": "README.md",
+     "quote": "**SERVER**: Apache 2 or NGINX."
+    },
+    {
+     "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+     "lines": "73",
+     "path": "README.md",
+     "quote": "**PHP**: 8.3 or higher"
+    },
+    {
+     "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+     "lines": "72",
+     "path": "README.md",
+     "quote": "**RAM**: 3 GB or higher."
+    },
+    {
+     "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+     "lines": "75",
+     "path": "README.md",
+     "quote": "**For MySQL users**: 8.0.32 or higher."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "krayin",
+ "model": "claude-haiku-5-5",
+ "release": "v2.2.8",
+ "repo": "https://github.com/krayin/laravel-crm",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1c1a401f0356942601c7206dd685d1632ad5cda9",
+       "lines": "42",
+       "path": "packages/Webkul/Admin/src/Providers/AdminServiceProvider.php",
+       "quote": "Route::middleware(['web', 'admin_locale', 'user'])"
+      },
+      {
+       "blob": "1c1a401f0356942601c7206dd685d1632ad5cda9",
+       "lines": "32",
+       "path": "packages/Webkul/Admin/src/Providers/AdminServiceProvider.php",
+       "quote": "$router->aliasMiddleware('user', BouncerMiddleware::class);"
+      }
+     ],
+     "text": {
+      "en": "`AdminServiceProvider` loads the admin routes in a group with the `web`, `admin_locale` and `user` middleware.",
+      "it": "`AdminServiceProvider` carica le rotte admin in un gruppo con middleware `web`, `admin_locale` e `user`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "48aa9f7eeb0413b5f69295cc40196020b8b2ebed",
+       "lines": "8",
+       "path": "packages/Webkul/Lead/src/Providers/LeadServiceProvider.php",
+       "quote": "class LeadServiceProvider extends ServiceProvider"
+      },
+      {
+       "blob": "48aa9f7eeb0413b5f69295cc40196020b8b2ebed",
+       "lines": "17",
+       "path": "packages/Webkul/Lead/src/Providers/LeadServiceProvider.php",
+       "quote": "$this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');"
+      },
+      {
+       "blob": "48aa9f7eeb0413b5f69295cc40196020b8b2ebed",
+       "lines": "25",
+       "path": "packages/Webkul/Lead/src/Providers/LeadServiceProvider.php",
+       "quote": "public function register() {}"
+      }
+     ],
+     "text": {
+      "en": "`LeadServiceProvider` extends `ServiceProvider`, loads its migrations in the boot method and leaves register empty.",
+      "it": "`LeadServiceProvider` estende `ServiceProvider`, carica le migrazioni nel metodo boot e lascia vuoto register."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1c1a401f0356942601c7206dd685d1632ad5cda9",
+       "lines": "59",
+       "path": "packages/Webkul/Admin/src/Providers/AdminServiceProvider.php",
+       "quote": "Relation::morphMap(["
+      },
+      {
+       "blob": "1c1a401f0356942601c7206dd685d1632ad5cda9",
+       "lines": "60",
+       "path": "packages/Webkul/Admin/src/Providers/AdminServiceProvider.php",
+       "quote": "'leads' => Lead::class,"
+      }
+     ],
+     "text": {
+      "en": "`AdminServiceProvider` registers in `Relation::morphMap` the short names of leads, persons, organizations, products, quotes and warehouses.",
+      "it": "`AdminServiceProvider` registra in `Relation::morphMap` i nomi brevi di leads, persons, organizations, products, quotes e warehouses."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "259e23faf5abad3e43c117103a23d62c5e52196e",
+       "lines": "11",
+       "path": "packages/Webkul/Admin/src/Routes/Admin/web.php",
+       "quote": "require 'leads-routes.php';"
+      }
+     ],
+     "text": {
+      "en": "Admin routes are split into separate files, such as `leads-routes.php`, pulled in by the `web.php` file.",
+      "it": "Le rotte amministrative sono divise in file separati, come `leads-routes.php`, richiamati dal file `web.php`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e4118b030a184fdaeb210fbac620852382365885",
+       "lines": "100",
+       "path": "composer.json",
+       "quote": "\"url\": \"packages/*/*\","
+      }
+     ],
+     "text": {
+      "en": "The program is made of separate modules, each in its own folder inside packages and linked together as packages.",
+      "it": "Il programma è fatto di moduli separati, ognuno nella sua cartella dentro packages, collegati tra loro come pacchetti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "167e10ce2f2e8e2dee6b2f8af99646b20ecf780e",
+       "lines": "13",
+       "path": "packages/Webkul/Lead/composer.json",
+       "quote": "\"krayin/laravel-contact\": \"^1.0\","
+      },
+      {
+       "blob": "167e10ce2f2e8e2dee6b2f8af99646b20ecf780e",
+       "lines": "16",
+       "path": "packages/Webkul/Lead/composer.json",
+       "quote": "\"krayin/laravel-product\": \"^1.0\","
+      }
+     ],
+     "text": {
+      "en": "The leads module (potential customers) declares which other modules it depends on, for example contacts and products.",
+      "it": "Il modulo dei potenziali clienti (lead) dichiara da quali altri moduli dipende, per esempio contatti e prodotti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "43",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "return $next($request);"
+      },
+      {
+       "blob": "1c1a401f0356942601c7206dd685d1632ad5cda9",
+       "lines": "42",
+       "path": "packages/Webkul/Admin/src/Providers/AdminServiceProvider.php",
+       "quote": "Route::middleware(['web', 'admin_locale', 'user'])"
+      }
+     ],
+     "text": {
+      "en": "Every request to the management area passes the access check first and only then reaches the chosen page.",
+      "it": "Ogni richiesta all'area di gestione passa prima dal controllo di accesso e solo dopo arriva alla pagina scelta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3437a7fffc451fb3d487e30bed81bc43e07a37ab",
+       "lines": "18",
+       "path": ".env.example",
+       "quote": "# Supported: mysql, mariadb"
+      },
+      {
+       "blob": "3437a7fffc451fb3d487e30bed81bc43e07a37ab",
+       "lines": "22",
+       "path": ".env.example",
+       "quote": "DB_DATABASE=laravel-crm"
+      }
+     ],
+     "text": {
+      "en": "Data is saved in a MySQL or MariaDB database, and the database name is set in the configuration file.",
+      "it": "I dati si salvano in un database di tipo MySQL o MariaDB, e il nome del database si indica nel file di configurazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7fe663ac399a0d658358158b1d86b9716ad87d67",
+       "lines": "40",
+       "path": "packages/Webkul/Admin/tailwind.config.js",
+       "quote": "darkMode: 'class',"
+      },
+      {
+       "blob": "c5cda3730059d9c8755566150296d6c07735d069",
+       "lines": "175",
+       "path": "packages/Webkul/Admin/src/Resources/views/components/layouts/header/index.blade.php",
+       "quote": "document.documentElement.classList.toggle('dark', this.isDarkMode === 1);"
+      }
+     ],
+     "text": {
+      "en": "Tailwind uses `darkMode` set to 'class', so the dark theme depends on the dark class on the document root.",
+      "it": "Tailwind usa `darkMode` impostato su 'class', quindi il tema scuro dipende dalla classe dark sulla radice del documento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7fe663ac399a0d658358158b1d86b9716ad87d67",
+       "lines": "30",
+       "path": "packages/Webkul/Admin/tailwind.config.js",
+       "quote": "brandColor: \"var(--brand-color)\","
+      }
+     ],
+     "text": {
+      "en": "The brand colour is a token: `brandColor` points to a CSS variable named `--brand-color`.",
+      "it": "Il colore del marchio è un token: `brandColor` rimanda a una variabile CSS chiamata `--brand-color`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7fe663ac399a0d658358158b1d86b9716ad87d67",
+       "lines": "22",
+       "path": "packages/Webkul/Admin/tailwind.config.js",
+       "quote": "xl: \"1240px\","
+      },
+      {
+       "blob": "7fe663ac399a0d658358158b1d86b9716ad87d67",
+       "lines": "23",
+       "path": "packages/Webkul/Admin/tailwind.config.js",
+       "quote": "\"2xl\": \"1440px\","
+      }
+     ],
+     "text": {
+      "en": "Breakpoints are customised, for example `xl` at 1240 pixels and `2xl` at 1440 pixels.",
+      "it": "I punti di interruzione sono personalizzati, per esempio `xl` a 1240 pixel e `2xl` a 1440 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86018c087444d354e8275f7c645527877913f907",
+       "lines": "17",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "font-family: 'icomoon', sans-serif !important;"
+      },
+      {
+       "blob": "86018c087444d354e8275f7c645527877913f907",
+       "lines": "30",
+       "path": "packages/Webkul/Admin/src/Resources/assets/css/app.css",
+       "quote": "/* Help menu glyph rendered as an SVG mask (no icomoon glyph available). */"
+      }
+     ],
+     "text": {
+      "en": "Icons come from an icomoon font with icon- classes; the help icon is instead an SVG mask defined in .icon-help.",
+      "it": "Le icone vengono da un font icomoon con classi icon-; l'icona di aiuto è invece una maschera SVG definita in .icon-help."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "460e5329204b7f212d13cafa34c88d4ce6768165",
+       "lines": "55",
+       "path": "packages/Webkul/Admin/tests/e2e-pw/tests/ui-theme.spec.ts",
+       "quote": "toggling dark mode persists through a reload"
+      },
+      {
+       "blob": "460e5329204b7f212d13cafa34c88d4ce6768165",
+       "lines": "35",
+       "path": "packages/Webkul/Admin/tests/e2e-pw/tests/ui-theme.spec.ts",
+       "quote": "the theme starts light"
+      }
+     ],
+     "text": {
+      "en": "The header has a button that switches between the light and dark themes, and the choice survives a page reload.",
+      "it": "Nell'intestazione c'è un pulsante che passa dal tema chiaro a quello scuro, e la scelta resta anche dopo un ricaricamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5cda3730059d9c8755566150296d6c07735d069",
+       "lines": "171",
+       "path": "packages/Webkul/Admin/src/Resources/views/components/layouts/header/index.blade.php",
+       "quote": "expiryDate.setMonth(expiryDate.getMonth() + 1);"
+      },
+      {
+       "blob": "c5cda3730059d9c8755566150296d6c07735d069",
+       "lines": "173",
+       "path": "packages/Webkul/Admin/src/Resources/views/components/layouts/header/index.blade.php",
+       "quote": "document.cookie = 'dark_mode=' + this.isDarkMode + '; path=/; expires=' + expiryDate.toGMTString();"
+      }
+     ],
+     "text": {
+      "en": "The theme choice is saved in the browser for one month, so it stays when you change page.",
+      "it": "La scelta del tema viene salvata nel browser per un mese, così resta anche quando si cambia pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5cda3730059d9c8755566150296d6c07735d069",
+       "lines": "180",
+       "path": "packages/Webkul/Admin/src/Resources/views/components/layouts/header/index.blade.php",
+       "quote": "document.getElementById('logo-image').src = this.dark_logo;"
+      }
+     ],
+     "text": {
+      "en": "When the theme changes, the logo is also swapped for the version designed for that background.",
+      "it": "Quando cambia tema, anche il logo viene sostituito con la versione pensata per quello sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5cda3730059d9c8755566150296d6c07735d069",
+       "lines": "1",
+       "path": "packages/Webkul/Admin/src/Resources/views/components/layouts/header/index.blade.php",
+       "quote": "transition-all dark:border-gray-800 dark:bg-gray-900"
+      }
+     ],
+     "text": {
+      "en": "Header elements change colour in dark theme: the border and background move to shades of dark grey.",
+      "it": "Gli elementi dell'intestazione cambiano colore nel tema scuro: il bordo e il fondo passano a tonalità di grigio scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "27",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "if (! (bool) auth()->guard($guard)->user()->status) {"
+      },
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "43",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "return $next($request);"
+      }
+     ],
+     "text": {
+      "en": "The `Bouncer` middleware checks login, user status and permissions in order, then passes the request on.",
+      "it": "Il middleware `Bouncer` controlla in sequenza accesso, stato dell'utente e permessi, poi passa la richiesta avanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "93",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "public function checkIfAuthorized()"
+      },
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "122",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "if (! $this->isAuthorizedByFeature($routeName, $roles)) {"
+      }
+     ],
+     "text": {
+      "en": "`checkIfAuthorized` maps the route name to ACL entries; if none matches, `isAuthorizedByFeature` walks up to the nearest prefix.",
+      "it": "`checkIfAuthorized` collega il nome della rotta alle voci ACL; se manca una voce, `isAuthorizedByFeature` risale al prefisso più vicino."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "131",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "protected function isAllowlistedRoute(string $routeName): bool"
+      },
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "148",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "'admin.notifications.index',"
+      }
+     ],
+     "text": {
+      "en": "`isAllowlistedRoute` lists routes open to every authenticated user, such as notifications, without a permission check.",
+      "it": "`isAllowlistedRoute` elenca le rotte aperte a ogni utente autenticato, come le notifiche, senza verifica dei permessi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "53",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "protected function terminateSession($guard): void"
+      },
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "61",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "session()->flash('error', trans('admin::app.errors.401'));"
+      }
+     ],
+     "text": {
+      "en": "`terminateSession` logs the user out, invalidates the session, regenerates the token and flashes an error message.",
+      "it": "`terminateSession` esce dall'account, invalida la sessione, rigenera il token e lascia un messaggio di errore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a710fad50d9d90a613da7bae22449fcc9c9941e8",
+       "lines": "41",
+       "path": "README.md",
+       "quote": "Laravel CRM solution for SMEs and Enterprises for complete customer lifecycle management"
+      }
+     ],
+     "text": {
+      "en": "Krayin is a program for managing a company's whole relationship with its customers, from start to finish.",
+      "it": "Krayin è un programma per gestire l'intero rapporto con i clienti di un'azienda, dall'inizio alla fine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "19",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "if (! auth()->guard($guard)->check()) {"
+      },
+      {
+       "blob": "1c1a401f0356942601c7206dd685d1632ad5cda9",
+       "lines": "42",
+       "path": "packages/Webkul/Admin/src/Providers/AdminServiceProvider.php",
+       "quote": "Route::middleware(['web', 'admin_locale', 'user'])"
+      }
+     ],
+     "text": {
+      "en": "To enter the management panel you need an account: anyone who is not logged in is sent back to the login page.",
+      "it": "Per entrare nel pannello di gestione serve un account: chi non ha fatto l'accesso viene rimandato alla pagina di login."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "120",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "Fail closed: authorize against the nearest mapped ancestor feature, otherwise deny."
+      }
+     ],
+     "text": {
+      "en": "If a page is not covered by the permissions of your role, access is denied by default.",
+      "it": "Se una pagina non è coperta dai permessi del proprio ruolo, l'accesso viene negato in modo predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cfd7edebf18f669a0fbc1fa384ba5434b600c2a",
+       "lines": "27",
+       "path": "packages/Webkul/Admin/src/Http/Middleware/Bouncer.php",
+       "quote": "if (! (bool) auth()->guard($guard)->user()->status) {"
+      }
+     ],
+     "text": {
+      "en": "If a user is switched off, the next request closes their session and brings back the login screen.",
+      "it": "Se un utente viene disattivato, alla sua richiesta successiva la sessione si chiude e torna la schermata di accesso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.2.8"
+}

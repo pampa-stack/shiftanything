@@ -121,6 +121,40 @@ test('the footer line names the date, the count for this system, the source and 
   assert.equal(catalogLine({...base, platform_count: null}, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · downloaded now');
 });
 
+test('a failed update check says so, with its reason, in both languages; a check that found nothing reads differently (#91)', () => {
+  const at = 1_796_000_000; // 30 Nov 2026, 00:53 UTC
+  const failed = reason => ({status: 'error', error: 'check_failed', last_check: {outcome: 'failed', reason, at}});
+  const en = load('en').updateCheckLine;
+  const it = load('it').updateCheckLine;
+  assert.equal(en(failed('network'), 'en', 'UTC').text, 'Update check failed · network unreachable');
+  assert.equal(en(failed('server'), 'en', 'UTC').text, 'Update check failed · invalid response from GitHub');
+  assert.equal(en(failed('release'), 'en', 'UTC').text, 'Update check failed · invalid package');
+  assert.equal(it(failed('network'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · rete non raggiungibile');
+  assert.equal(it(failed('server'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · risposta di GitHub non valida');
+  assert.equal(it(failed('release'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · pacchetto non valido');
+  // A reason the page does not know, or none, leaves the failure without a reason: never a raw code.
+  for (const reason of ['other', 'unknown_code', undefined, '__proto__', 'constructor']) {
+    assert.equal(en(failed(reason), 'en', 'UTC').text, 'Update check failed');
+    assert.equal(it(failed(reason), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito');
+  }
+  const worked = {status: 'idle', last_check: {outcome: 'up_to_date', at}};
+  assert.equal(en(worked, 'en', 'UTC').text, 'Checked for updates · nothing new');
+  assert.equal(it(worked, 'it', 'UTC').text, 'Aggiornamenti controllati · nessuna novità');
+  assert.notEqual(en(worked, 'en', 'UTC').text, en(failed('network'), 'en', 'UTC').text);
+  // The time is the tooltip and not the text, so the hourly check does not make the status region speak again.
+  assert.equal(en(worked, 'en', 'UTC').title, 'Last check: 30 Nov 2026, 00:53');
+  assert.equal(it(worked, 'it', 'UTC').title, 'Ultimo controllo: 30 nov 2026, 00:53');
+  const later = {...worked, last_check: {...worked.last_check, at: at + 3600}};
+  assert.equal(en(later, 'en', 'UTC').text, en(worked, 'en', 'UTC').text);
+  // Nothing to say: never checked, a newer version (the banner offers it), a build that does not check, odd input.
+  for (const quiet of [undefined, null, {}, {status: 'idle'}, {status: 'error', error: 'channel_disabled'},
+    {last_check: {outcome: 'available', at}}, {last_check: {outcome: 'surprise', at}}, {last_check: null}]) {
+    const line = en(quiet, 'en', 'UTC');
+    assert.equal(line.text + line.title, '');
+  }
+  assert.equal(en({last_check: {outcome: 'failed', reason: 'network', at: 0}}, 'en', 'UTC').title, '');
+});
+
 test('the footer line says how many cards of the signed file are new, updated, not used and not drawn (#81)', () => {
   const {catalogLine} = load('en');
   const base = {source: 'remote', sequence: 4, date: '2026-12-04', platform_count: 282, needs_update: 0, age_days: 3, stale: false, reason: null};

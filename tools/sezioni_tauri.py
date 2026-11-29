@@ -1,7 +1,7 @@
-"""Le sezioni App · AI · EE · Creator | Prompticraft nelle pagine Tauri (#115), con i componenti che ci sono (`specs/sezioni-nuove/DESIGN.md`).
+"""Le sezioni App · AI · Explain · Creator | Prompticraft nelle pagine Tauri (#115), con i componenti che ci sono (`specs/sezioni-nuove/DESIGN.md`).
 
 Doop disegna le schede (anche quelle AI: `ai_scheda.py` e `ai_pagine.py`); qui si aggiunge solo ciò che serve a separare le sezioni:
-- la barra delle sezioni (`nav`), con App e AI accese e EE, Creator e Prompticraft spente con «In arrivo»;
+- la barra delle sezioni (`nav`), con App e AI accese e Explain, Creator e Prompticraft spente con «In arrivo»;
 - `data-sections` su ogni opzione dei filtri e su ogni voce della barra laterale, `data-only-section` sugli elementi che esistono in una
   sezione sola (schede Le mie app, SH*FTER, Trova app e Kit nella sezione App; Installati, Starter kit e Classifica spente, il selettore
   delle spiegazioni, il segmento per tipo e i filtri per stelle, livello e programma nella sezione AI);
@@ -31,7 +31,7 @@ PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
     ("ai", {"it": "AI", "en": "AI"}, True),
-    ("ee", {"it": "EE", "en": "EE"}, False),
+    ("explain", {"it": "Explain", "en": "Explain"}, False),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
     ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, False),
 )
@@ -310,7 +310,7 @@ def escape_inverso(valore):
 
 # ---------------------------------------------------------------- catalog.js
 
-MARCA_JS = "// sezioni App · AI · EE · Creator · Prompticraft (#115)"
+MARCA_JS = "// sezioni App · AI · Explain · Creator · Prompticraft (#115)"
 MARCA_JS_VECCHIA = "// sezioni App · AI (#115)"  # la bozza: va tolta ripartendo da catalog.js di Doop
 
 # Le righe di `catalog.js` di Doop da toccare, una volta sola ciascuna: (vecchio, nuovo). SEZIONE_JS (sotto) entra davanti alla riga delle categorie.

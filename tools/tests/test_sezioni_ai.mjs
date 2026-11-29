@@ -116,7 +116,7 @@ test.before(async () => {
   profile = mkdtempSync(join(root, 'target', 'sezioni-ai-'));  // dentro la copia di lavoro, ignorata da git
   debugPort = 9400 + Math.floor(Math.random() * 400);
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank'], {stdio: 'ignore'});
-  for (let i = 0; i < 80; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
+  for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
 });
 test.after(async () => {
   if (browser) { const exited = new Promise(resolve => browser.once('exit', resolve)); browser.kill(); await Promise.race([exited, sleep(5000)]); }
@@ -133,12 +133,12 @@ for (const language of ['it', 'en']) {
     favorites.clear();
     const page = await openPage(language);
     try {
-      // barra: ordine di DESIGN, App attiva, EE, Creator e Prompticraft spente e focalizzabili con il motivo
+      // barra: ordine di DESIGN, App attiva, Explain, Creator e Prompticraft spente e focalizzabili con il motivo
       const bar = await page.run(`(() => { const nav = document.querySelector('nav.sections'); return {label: nav.getAttribute('aria-label'),
         items: [...nav.querySelectorAll('.section-tab')].map(b => ({text: b.firstChild.textContent, soon: b.querySelector('.soon-tag')?.textContent ?? null, current: b.getAttribute('aria-current'), disabled: b.getAttribute('aria-disabled'), described: b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby')).textContent.length > 0})),
         separatorBefore: nav.querySelector('[role=separator]').nextElementSibling.textContent.startsWith('Prompticraft')}; })()`);
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
-      assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'EE', 'Creator', 'Prompticraft']);
+      assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
       assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
       assert.deepEqual(bar.items.map(item => item.disabled), [null, null, 'true', 'true', 'true']);
       assert.deepEqual(bar.items.map(item => item.soon), [null, null, w.soon, w.soon, w.soon]);
@@ -148,7 +148,7 @@ for (const language of ['it', 'en']) {
       await page.run(click('[data-section-soon="creator"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
-      assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-soon=ee]'); b.focus(); return document.activeElement === b; })()"), true);
+      assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-soon=explain]'); b.focus(); return document.activeElement === b; })()"), true);
 
       // App: le stesse schede di curated.json nello stesso ordine, gli stessi autori e le stesse categorie di prima; niente di AI visibile
       assert.deepEqual(await page.run(visible), apps.map(app => app.id));
@@ -161,7 +161,7 @@ for (const language of ['it', 'en']) {
       const arrow = key => page.run(`(() => { document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: '${key}', bubbles: true, cancelable: true})); return document.activeElement.firstChild.textContent; })()`);
       assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=app]'); b.focus(); return document.activeElement === b; })()"), true);
       assert.equal(await arrow('ArrowRight'), 'AI');
-      assert.equal(await arrow('ArrowRight'), 'EE');
+      assert.equal(await arrow('ArrowRight'), 'Explain');
       assert.equal(await arrow('End'), 'Prompticraft');
       assert.equal(await arrow('ArrowRight'), 'App');
       assert.equal(await arrow('ArrowLeft'), 'Prompticraft');
@@ -340,7 +340,7 @@ for (const language of ['it', 'en']) {
       // anello di fuoco da 2 px sui controlli nuovi, quando il fuoco arriva da tastiera
       await page.send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Tab', code: 'Tab'});
       await page.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Tab', code: 'Tab'});
-      for (const selector of ['.sections [data-section-tab=ai]', '.sections [data-section-soon=ee]', '[data-ai-soon=installed]', '[data-explain=expert]', '[data-catalog-kind=mcp]']) {
+      for (const selector of ['.sections [data-section-tab=ai]', '.sections [data-section-soon=explain]', '[data-ai-soon=installed]', '[data-explain=expert]', '[data-catalog-kind=mcp]']) {
         const ring = await page.run(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.focus(); const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor]; })()`);
         assert.deepEqual(ring, ['solid', '2px', 'rgb(233, 255, 116)'], `anello di fuoco di ${selector}`);
       }

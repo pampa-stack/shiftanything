@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · EE · Creator · Prompticraft (#115) 467887b562
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) ce23d5ba34
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');

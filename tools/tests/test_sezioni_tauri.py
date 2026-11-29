@@ -63,7 +63,7 @@ class Pagine(unittest.TestCase):
             nomi = [re.sub(r"<[^>]+>", "", testo) for _, testo in voci]
             atteso = [s[1][nome] for s in sezioni_tauri.SEZIONI]
             self.assertEqual([n.replace("In arrivo", "").replace("Coming soon", "") for n in nomi], atteso, nome)
-            self.assertEqual([n for n in atteso if n in ("EE", "Creator", "Prompticraft")], ["EE", "Creator", "Prompticraft"])
+            self.assertEqual([n for n in atteso if n in ("Explain", "Creator", "Prompticraft")], ["Explain", "Creator", "Prompticraft"])
             self.assertLess(barra[2].index('role="separator"'), barra[2].index("Prompticraft"))
             self.assertGreater(barra[2].index('role="separator"'), barra[2].index("Creator"))
             for attributi, testo in voci:
@@ -75,7 +75,7 @@ class Pagine(unittest.TestCase):
                     self.assertRegex(testo, "In arrivo|Coming soon")
             self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 2, nome)
             self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 3, nome)
-        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "ee", "creator", "prompticraft"])
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator", "prompticraft"])
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai"])
 
     def test_le_schede_della_sezione_ai_che_non_ci_sono_ancora_sono_spente_e_lo_dicono(self):

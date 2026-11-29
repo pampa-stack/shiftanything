@@ -22,8 +22,8 @@ Nessuna dipendenza nuova (JS senza librerie, Python standard, Rust invariato sal
 
 ## Cosa fa
 
-1. **Barra delle sezioni** (DESIGN 01) in alto, tra il marchio e le azioni: `<nav aria-label="Sezioni">` con **App · AI · EE · Creator**,
-   una riga verticale, **Prompticraft**. App e AI funzionano. **EE, Creator e Prompticraft** non hanno ancora una pagina:
+1. **Barra delle sezioni** (DESIGN 01) in alto, tra il marchio e le azioni: `<nav aria-label="Sezioni">` con **App · AI · Explain · Creator**,
+   una riga verticale, **Prompticraft**. App e AI funzionano. **Explain, Creator e Prompticraft** non hanno ancora una pagina:
    sono voci spente (`aria-disabled="true"`, motivo in `aria-describedby`), con la scritta «In arrivo» / «Coming soon» (regola 15:
    nessuna finta riuscita); Creator è «In arrivo» come in DESIGN. La voce attiva ha tre segnali (testo pieno, grassetto, linea
    da 2 px) e `aria-current="page"`. Frecce, Home e Fine muovono il fuoco fra tutte le voci, anche quelle spente (che si possono focalizzare e dicono perché sono spente); Tab ci passa dentro. A 900 px
@@ -57,7 +57,7 @@ Nessuna dipendenza nuova (JS senza librerie, Python standard, Rust invariato sal
 - Non porta il livello «Intermedio» di DESIGN: i dati hanno `base` e `avanz`. Si chiede alla regia se aggiungerlo al file dei dati.
 - Le 11 categorie di DESIGN non coincidono con le 12 dei dati (`ai-categorie.json`): si usano quelle dei dati.
 - «Si installa» (nel progetto o globale) non c'è: la scheda mostra la licenza al suo posto finché non c'è l'installazione.
-- Nessuna pagina per EE e Prompticraft (#120 e un ticket da aprire); Creator resta un segnaposto.
+- Nessuna pagina per Explain e Prompticraft (#120 e un ticket da aprire); Creator resta un segnaposto.
 - Non cambia i 23 token di colore di DESIGN, né i bordi dei campi e l'anello di fuoco della sezione App (la sezione App resta com'è, 02):
   proposta di PR a parte.
 - Non cambia `curated.json`, né il catalogo firmato, né il tool MCP `search_apps`. Nessuna immagine dei Mac.
@@ -74,7 +74,7 @@ Nessuna dipendenza nuova (JS senza librerie, Python standard, Rust invariato sal
    filtro senza risultati mostra il testo vuoto; il numero dei risultati sta in una zona viva; la sezione App ha le stesse card, autori e categorie di prima.
 4. **Spiegazioni**: con «Principiante» ogni riquadro ha il testo `principiante` della voce, con «Esperto» quello `esperto`, in IT ed EN; il cambio non
    cambia le card visibili né la riga sotto il nome; l'altezza del riquadro è la stessa nei due modi.
-5. **Barra**: ordine App, AI, EE, Creator, Prompticraft; `nav` con nome; `aria-current` solo sulla voce attiva; EE, Creator e Prompticraft `aria-disabled`
+5. **Barra**: ordine App, AI, Explain, Creator, Prompticraft; `nav` con nome; `aria-current` solo sulla voce attiva; Explain, Creator e Prompticraft `aria-disabled`
    con la scritta «In arrivo» e il motivo; le frecce spostano il fuoco; il cambio di sezione è annunciato; nessuna voce spenta cambia sezione.
 6. **Installa** (nodo): dopo 3 secondi (il ciclo di `native.js` gira) ogni tasto Installa AI è ancora spento e dice «in arrivo».
 7. **Preferiti** (nodo): un id AI si salva e compare solo nei Preferiti AI; il vuoto dei Preferiti AI dice il testo della sezione anche con un preferito fra le app. Che
@@ -88,7 +88,7 @@ Nessuna dipendenza nuova (JS senza librerie, Python standard, Rust invariato sal
 
 ## Decisioni da confermare con la regia
 
-- **EE, Creator, Prompticraft spente e visibili** invece di nascoste (DESIGN le mostra; la spec dei dati diceva «Creator assente»). Se si preferisce
+- **Explain, Creator, Prompticraft spente e visibili** invece di nascoste (DESIGN le mostra; la spec dei dati diceva «Creator assente»). Se si preferisce
   nasconderle, basta un cambio in `SEZIONI` e nel test.
 - **Livello a due valori** (Principiante, Esperto) finché i dati non hanno «Intermedio».
 - **Soglie di stelle di DESIGN** (1.000, 5.000, 10.000, 50.000): la prima non esclude niente (tutte le voci hanno oltre 1.000 stelle) ma c'è in DESIGN.

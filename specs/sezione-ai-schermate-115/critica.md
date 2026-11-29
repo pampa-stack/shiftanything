@@ -25,12 +25,11 @@ schermate (soglie 5k-100k, segmento Tutti/Base/Avanzato, Creator assente, naviga
 - Stato del segmento per tipo: azzerato in cambio di sezione, nei Preferiti e in Azzera filtri.
 - Gli script delle schede di App cambiano `aria-pressed` e `on` di ogni `.bar .seg > *`: le tre schede AI spente restano sprovviste di `aria-pressed` (osservatore) e il selettore delle spiegazioni sta fuori dalla barra.
 - Filtro Programma: i 54 repo non hanno programmi e spariscono a ogni scelta, per costruzione dei dati («n/d»).
-- **Nomi (regola 22).** Controllo della regia (29 nov): il nome lungo da cui deriva «EE» è un marchio registrato all'EUIPO da un terzo (software, classi 9 e 42) e non va scritto in nessun testo
-  visibile né nei documenti pubblici; la sezione si chiama solo «EE», spenta e «In arrivo», finché Pampa non sceglie il nome nuovo; nei commenti e nelle spec si scrive «sezione EE».
-  «Prompticraft» è libero (0 risultati); «ExplainCraft» ha ancora il controllo aperto (`docs/feature-names.md`). La barra mostra «EE» e «Prompticraft» spente, come DESIGN.
+- **Nomi (regola 22).** Il nome lungo da cui derivava «Explain» è un marchio registrato di un terzo e non si scrive in nessun testo: Pampa ha scelto «Explain» (29 nov). «Prompticraft»
+  ed «ExplainCraft» sono liberi (controllo della regia su TMview). La barra mostra «Explain» e «Prompticraft» spente, come DESIGN.
 - Tre copie da 5,7 MB delle pagine ad ogni commit: si rigenera una volta per pezzo, non a ogni modifica.
 
 ## Decisioni per Pampa (nella PR)
 
-Mostrare EE, Creator e Prompticraft spente invece di nasconderle; livello a due valori; soglie di DESIGN; categorie dei dati (12) invece delle 11 di DESIGN; bordi da 3:1 solo nella sezione AI;
+Mostrare Explain, Creator e Prompticraft spente invece di nasconderle; livello a due valori; soglie di DESIGN; categorie dei dati (12) invece delle 11 di DESIGN; bordi da 3:1 solo nella sezione AI;
 spiegazioni: valore iniziale e persistenza; la ricerca non cerca nel testo da esperto; `search_apps` senza voci AI.

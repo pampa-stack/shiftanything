@@ -5,7 +5,7 @@ Spec, piano e critica: `specs/sezione-ai-schermate-115/`.
 
 ## Cosa c'è
 
-- **Barra delle sezioni** (`nav`, nome «Sezioni»): App · AI · EE · Creator | Prompticraft. App e AI funzionano; EE, Creator e Prompticraft sono
+- **Barra delle sezioni** (`nav`, nome «Sezioni»): App · AI · Explain · Creator | Prompticraft. App e AI funzionano; Explain, Creator e Prompticraft sono
   spente (`aria-disabled`), dicono «In arrivo» e il motivo sta in `aria-describedby`. La voce attiva ha `aria-current="page"`, grassetto e linea da 2 px.
   Frecce, Home e Fine spostano il fuoco fra tutte le voci. Sotto 820 px «Collega agente · MCP» diventa «MCP».
 - **Sezione AI**: stessa pagina della sezione App, con altri dati. Schede Catalogo e Preferiti; Installati, Starter kit e Classifica sono spente
@@ -53,11 +53,10 @@ filtri, ricerca, i tre ordinamenti, le Spiegazioni, i Preferiti, i tasti Install
 - «Si installa» non c'è: la scheda mostra la licenza finché non c'è l'installazione.
 - Segmenti con `aria-pressed`, come il resto della pagina, non `role="tablist"`/`aria-selected`.
 - Il bordo da 3:1 e l'anello di fuoco `#e9ff74` valgono per i controlli nuovi e per la sezione AI; la sezione App resta com'è. I 23 token di colore di DESIGN sono un'altra PR.
-- EE, Creator e Prompticraft si vedono, spente. «Prompticraft» ed «ExplainCraft» hanno il controllo dei marchi aperto (`docs/feature-names.md`) «EE» è il nome
-  provvisorio della sezione EE: la regia ha trovato che il nome lungo da cui deriva è un marchio registrato altrui e non va scritto in nessun testo visibile. La sezione
-  resta «EE», spenta e «In arrivo», finché Pampa non sceglie il nome nuovo.
+- Explain, Creator e Prompticraft si vedono, spente e «In arrivo». La sezione si chiama «Explain» per decisione di Pampa (29 nov); «Prompticraft» ed «ExplainCraft» sono liberi
+  (`docs/feature-names.md`).
 
 ## Cosa non c'è ancora
 
-Installa, aggiorna, elimina (passo 2); gli installati (passo 3); Starter kit (passo 4); la Classifica AI; le pagine di EE e Prompticraft; le voci AI nel tool MCP `search_apps` e nel
+Installa, aggiorna, elimina (passo 2); gli installati (passo 3); Starter kit (passo 4); la Classifica AI; le pagine di Explain e Prompticraft; le voci AI nel tool MCP `search_apps` e nel
 catalogo firmato remoto; il launcher egui (nessuna riga nuova nei `*.tsv`: l'interfaccia egui non cambia).

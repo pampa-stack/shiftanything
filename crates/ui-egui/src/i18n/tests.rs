@@ -132,6 +132,30 @@ fn ellipsis_preserved() {
     }
 }
 
+/// The string literal that starts a call's argument list, `rest` being the text right after the
+/// `(`. The literal may sit on the next line (`tl!(\n    "…"\n)`); nothing is returned when the
+/// argument is anything else (`t(&name)`).
+fn leading_literal(rest: &str) -> Option<&str> {
+    let body = rest.trim_start().strip_prefix('"')?;
+    let mut escaped = false;
+    for (i, c) in body.char_indices() {
+        match c {
+            _ if escaped => escaped = false,
+            '\\' => escaped = true,
+            '"' => return Some(&body[..i]),
+            _ => {}
+        }
+    }
+    None
+}
+
+#[test]
+fn a_literal_is_read_across_lines_and_not_when_it_is_a_variable() {
+    assert_eq!(leading_literal("\"One\")"), Some("One"));
+    assert_eq!(leading_literal("\n        \"Two words, long\"\n    )"), Some("Two words, long"));
+    assert_eq!(leading_literal("&name)"), None);
+}
+
 /// Every string the UI looks up by literal (`tl!("…")`, `t("…")`) in the language of each catalog
 /// that claims to be complete.
 #[test]
@@ -143,12 +167,18 @@ fn complete_catalogs_cover_every_ui_literal() {
         include_str!("../bell.rs"),
         include_str!("../details.rs"),
         include_str!("../dialogs.rs"),
+        include_str!("../fonts.rs"),
+        include_str!("../icons.rs"),
         include_str!("../card_parts.rs"),
+        include_str!("../kits.rs"),
         include_str!("../model.rs"),
         include_str!("../notes.rs"),
         include_str!("../nightly.rs"),
         include_str!("../settings.rs"),
         include_str!("../settings_dialog.rs"),
+        include_str!("../shifter.rs"),
+        include_str!("../theme.rs"),
+        include_str!("../versions.rs"),
         include_str!("../views.rs"),
         include_str!("../widgets.rs"),
         // The desktop shell's tray menu and tooltip.
@@ -157,19 +187,17 @@ fn complete_catalogs_cover_every_ui_literal() {
     let mut keys = BTreeSet::new();
     for source in sources {
         // `t("…")` calls, not `fmt(`, `.get(` and the like.
-        for (i, _) in source.match_indices("t(\"") {
+        for (i, _) in source.match_indices("t(") {
             if source[..i].ends_with(|c: char| c.is_alphanumeric() || c == '_' || c == '.') {
                 continue;
             }
-            let start = i + 3;
-            if let Some(len) = source[start..].find('"') {
-                keys.insert(&source[start..start + len]);
+            if let Some(key) = leading_literal(&source[i + 2..]) {
+                keys.insert(key);
             }
         }
-        for (i, _) in source.match_indices("tl!(\"") {
-            let start = i + 5;
-            if let Some(len) = source[start..].find('"') {
-                keys.insert(&source[start..start + len]);
+        for (i, _) in source.match_indices("tl!(") {
+            if let Some(key) = leading_literal(&source[i + 4..]) {
+                keys.insert(key);
             }
         }
     }
@@ -188,12 +216,13 @@ fn complete_catalogs_cover_every_ui_literal() {
         }
     }
     assert!(plurals.len() >= 4, "found only {plurals:?}");
+    // Every language is checked before the test fails, so one run lists all the missing rows.
+    let mut gaps = Vec::new();
     for lang in Lang::all().filter(|l| l.complete_menus()) {
-        let missing: Vec<_> = keys.iter().filter(|k| !super::has(lang, k)).collect();
-        assert!(missing.is_empty(), "{} is missing translations for {missing:#?}", lang.code());
-        let missing: Vec<_> = plurals.iter().filter(|k| lang.catalog().plural(k, 0).is_none()).collect();
-        assert!(missing.is_empty(), "{} is missing @plural rows for {missing:#?}", lang.code());
+        gaps.extend(keys.iter().filter(|k| !super::has(lang, k)).map(|k| format!("{}: {k}", lang.code())));
+        gaps.extend(plurals.iter().filter(|k| lang.catalog().plural(k, 0).is_none()).map(|k| format!("{}: @plural {k}", lang.code())));
     }
+    assert!(gaps.is_empty(), "{} rows missing from complete catalogs: {gaps:#?}", gaps.len());
 }
 
 #[test]

@@ -1522,10 +1522,12 @@ fn remove_appimage(app: &CraftApp, path: &Path, record: Option<&Record>) -> Resu
     Ok(())
 }
 
-/// Starts an installed app with `args` (the user's launch flags) on its command line.
+/// Starts an installed app with `args` (the user's launch flags) on its command line. On Linux
+/// this waits through the app's first seconds and fails if it closes with an error in them (see
+/// [`process::start_desktop_app`]), so call it off the UI thread.
 pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[String]) -> Result<(), String> {
-    let _ = paths;
     let path = Path::new(&installed.location);
+    let log = paths.launch_log(app.id);
     // Every app is told where the shared version-choice file is (see `craft_update::pins`), so
     // it finds it even when its own data folder points elsewhere: a redirected home, a sandbox,
     // or a launcher whose data folder moved.
@@ -1540,7 +1542,7 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             cmd.arg(installed.package.clone().unwrap_or_else(|| app.bundle_id()));
             // After the app's id: flags before it would go to `flatpak run` itself.
             cmd.args(args);
-            process::spawn_detached(cmd)
+            process::start_desktop_app(cmd, &log)
         }
         // Normal Launch Services uses the user's home. An explicitly isolated CF profile is
         // forwarded by open_app and fails closed if this host cannot accept --env.
@@ -1564,7 +1566,7 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
             }
-            process::spawn_detached(cmd)
+            process::start_desktop_app(cmd, &log)
         }
         _ if cfg!(target_os = "macos") && path.extension().is_some_and(|e| e == "app") => process::open_app(path, args),
         _ => {
@@ -1581,9 +1583,9 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 && args.first().is_none_or(|arg| arg != flag)
             {
                 let args: Vec<String> = std::iter::once(flag.to_owned()).chain(args.iter().cloned()).collect();
-                process::launch_binary_with_env(path, &args, &env)
+                process::start_desktop_app(process::binary_command(path, &args, &env), &log)
             } else {
-                process::launch_binary_with_env(path, args, &env)
+                process::start_desktop_app(process::binary_command(path, args, &env), &log)
             }
         }
     }

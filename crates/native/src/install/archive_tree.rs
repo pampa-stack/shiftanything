@@ -186,7 +186,8 @@ fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<()
     for relative in layout.keep {
         let relative = Path::new(relative);
         let old = dest.join(relative);
-        if !std::fs::symlink_metadata(&old).is_ok_and(|meta| meta.file_type().is_file()) {
+        // A file, or a link to one the user keeps elsewhere: both are carried as they are.
+        if !std::fs::symlink_metadata(&old).is_ok_and(|meta| meta.file_type().is_file() || meta.file_type().is_symlink()) {
             continue;
         }
         let new = top.join(relative);
@@ -243,22 +244,33 @@ fn make_parents(top: &Path, relative: &Path) -> Result<(), String> {
 /// Copies one file, folder or link of the installed copy to `new`, which doesn't exist yet. Links
 /// are recreated as they were and never followed; folders come out writable by their owner.
 fn carry_tree(old: &Path, new: &Path, depth: usize) -> std::io::Result<()> {
+    // A hard link costs no space and cannot follow a link; the copy is for a filesystem without them.
+    carry_tree_via(old, new, depth, &|from, to| std::fs::hard_link(from, to))
+}
+
+fn carry_tree_via(old: &Path, new: &Path, depth: usize, link: &dyn Fn(&Path, &Path) -> std::io::Result<()>) -> std::io::Result<()> {
     let meta = std::fs::symlink_metadata(old)?;
     let kind = meta.file_type();
+    let named = |error: std::io::Error| std::io::Error::new(error.kind(), format!("{}: {error}", old.display()));
     if kind.is_symlink() {
-        std::os::unix::fs::symlink(std::fs::read_link(old)?, new)
+        std::os::unix::fs::symlink(std::fs::read_link(old)?, new).map_err(named)
     } else if kind.is_file() {
-        // A hard link costs no space and cannot follow a link; the copy is for a filesystem without them.
-        std::fs::hard_link(old, new).or_else(|_| copy_file_without_links(old, new))
+        link(old, new).or_else(|_| copy_file_without_links(old, new)).map_err(named)
     } else if kind.is_dir() && depth < MAX_CARRY_DEPTH {
-        std::fs::create_dir(new)?;
+        let mode = meta.permissions().mode();
+        // The installed copy is deleted after the swap: a folder the user made read-only would stop
+        // that and leave the whole old copy behind.
+        std::fs::set_permissions(old, std::fs::Permissions::from_mode(mode | 0o700)).map_err(named)?;
+        std::fs::create_dir(new).map_err(named)?;
         for entry in std::fs::read_dir(old)? {
             let name = entry?.file_name();
-            carry_tree(&old.join(&name), &new.join(&name), depth + 1)?;
+            carry_tree_via(&old.join(&name), &new.join(&name), depth + 1, link)?;
         }
-        std::fs::set_permissions(new, std::fs::Permissions::from_mode(meta.permissions().mode() | 0o700))
+        std::fs::set_permissions(new, std::fs::Permissions::from_mode(mode | 0o700)).map_err(named)
+    } else if kind.is_dir() {
+        Err(named(std::io::Error::other(format!("folders nested deeper than {MAX_CARRY_DEPTH} levels can't be kept"))))
     } else {
-        Err(std::io::Error::other("not a file, folder or link the launcher can keep, or too deep"))
+        Err(named(std::io::Error::other("not a file, folder or link, so it can't be kept")))
     }
 }
 
@@ -317,6 +329,7 @@ mod tests {
     use super::*;
     use artcraft_launcher_core::pending::{UMI_OCR_LAYOUT, UserFolder};
     use std::io::Write;
+    use std::process::Command;
 
     const LAYOUT: ArchiveLayout = ArchiveLayout { entry: "run.sh", keep: &["data/.settings"], user_folders: &[] };
 
@@ -646,9 +659,67 @@ mod tests {
         }
         std::fs::create_dir_all(&deep).unwrap();
         let error = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap_err();
-        assert!(error.contains("couldn't keep"), "{error}");
+        assert!(error.contains("couldn't keep") && error.contains("nested deeper"), "{error}");
         assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 1"));
         assert!(deep.is_dir() && !paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    #[test]
+    fn a_settings_file_the_user_keeps_elsewhere_stays_a_link_through_an_update_and_a_removal() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        let elsewhere = root.path().join("synced");
+        write(&elsewhere.join("settings"), "mine");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        std::os::unix::fs::symlink(elsewhere.join("settings"), data.join(".settings")).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join(".settings")).unwrap(), elsewhere.join("settings"));
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join(".settings")).unwrap(), elsewhere.join("settings"));
+        assert_eq!(std::fs::read_to_string(elsewhere.join("settings")).unwrap(), "mine");
+    }
+
+    #[test]
+    fn a_read_only_folder_of_the_user_does_not_leave_the_whole_old_copy_behind() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        write(&data.join("plugins/mine/locked/data.bin"), "data");
+        std::fs::set_permissions(data.join("plugins/mine/locked"), std::fs::Permissions::from_mode(0o555)).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(data.join("plugins/mine/locked/data.bin")).unwrap(), "data");
+        let names: Vec<_> = std::fs::read_dir(paths.apps()).unwrap().map(|entry| entry.unwrap().file_name()).collect();
+        assert_eq!(names, [OsStr::new("umi-ocr")], "the replaced copy must be gone, not parked in a backup folder");
+    }
+
+    #[test]
+    fn a_fifo_among_the_users_files_stops_the_update_and_is_named() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        std::fs::create_dir_all(data.join("plugins/mine")).unwrap();
+        assert!(Command::new("mkfifo").arg(data.join("plugins/mine/pipe")).status().unwrap().success());
+        let error = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("plugins/mine/pipe") && error.contains("can't be kept"), "{error}");
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 1"));
+    }
+
+    #[test]
+    fn user_files_are_linked_without_taking_space_and_copied_whole_where_links_are_not_possible() {
+        use std::os::unix::fs::MetadataExt;
+        let dir = tempfile::tempdir().unwrap();
+        let old = dir.path().join("old");
+        write(&old.join("models/m.bin"), "model");
+        std::fs::set_permissions(old.join("models/m.bin"), std::fs::Permissions::from_mode(0o640)).unwrap();
+        carry_tree(&old, &dir.path().join("linked"), 0).unwrap();
+        let linked = std::fs::metadata(dir.path().join("linked/models/m.bin")).unwrap();
+        assert_eq!(linked.ino(), std::fs::metadata(old.join("models/m.bin")).unwrap().ino(), "a link, not a second copy of the bytes");
+        let refuse = |_: &Path, _: &Path| Err(std::io::Error::other("no links on this filesystem"));
+        carry_tree_via(&old, &dir.path().join("copied"), 0, &refuse).unwrap();
+        let copied = std::fs::metadata(dir.path().join("copied/models/m.bin")).unwrap();
+        assert_ne!(copied.ino(), linked.ino());
+        assert_eq!(std::fs::read_to_string(dir.path().join("copied/models/m.bin")).unwrap(), "model");
+        assert_eq!(copied.permissions().mode() & 0o777, 0o640);
     }
 
     #[test]
@@ -761,10 +832,10 @@ mod tests {
         let over = compress(root.path(), "over.tar.xz", &header_of(MAX_UNPACKED_BYTES + 1));
         let error = install(&app(), &over, &LAYOUT, &paths).unwrap_err();
         assert!(error.contains("larger than the reviewed limit"), "{error}");
-        // Exactly at the limit the header passes, and the missing data is what fails.
+        // Exactly at the limit the header passes, and the missing data is what fails: unpacking starts.
         let at = compress(root.path(), "at.tar.xz", &header_of(MAX_UNPACKED_BYTES));
         let error = install(&app(), &at, &LAYOUT, &paths).unwrap_err();
-        assert!(!error.contains("larger than the reviewed limit"), "{error}");
+        assert!(error.starts_with("couldn't unpack an archive entry"), "the header passed the limit and the missing data stopped it: {error}");
         assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"));
     }
 }

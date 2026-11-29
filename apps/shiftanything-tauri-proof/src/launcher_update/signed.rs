@@ -11,8 +11,9 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 const DOWNLOAD_IDLE: Duration = Duration::from_secs(30);
 /// Time to reach the server before the first byte; the same for the check and the download.
 const CONNECT_LIMIT: Duration = Duration::from_secs(15);
-/// The longest a whole download may take, however alive the line is. It bounds time, not memory:
-/// the updater keeps the file in memory, and its size is the one the signed release announces.
+/// The longest a whole download may take, however alive the line is. It bounds time and nothing else:
+/// the updater plugin keeps the whole body in memory and checks the signature only at the end, so a
+/// server that never stops sending is held back by this and the idle limit, not by a size.
 const DOWNLOAD_TOTAL: Duration = Duration::from_secs(30 * 60);
 
 const ENDPOINT: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_ENDPOINT");
@@ -271,11 +272,11 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn the_interface_explains_in_both_languages_every_error_the_user_can_act_on() {
+    fn the_interface_explains_in_both_languages_the_errors_the_root_half_and_the_download_can_report() {
         let script = include_str!("../../frontend/native.js");
         let codes = [elevated_error(Some(126)), elevated_error(Some(127)), elevated_error(super::super::deb::dedicated_exit_code("package_changed"))];
         assert_eq!(codes, ["installation_cancelled", "installation_permissions", "package_changed"]);
-        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed"]) {
+        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed", "installation_recovery_required"]) {
             let line = script
                 .lines()
                 .find(|line| line.trim_start().starts_with(&format!("{code}:")))

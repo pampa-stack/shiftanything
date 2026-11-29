@@ -629,10 +629,14 @@ def main(argv=None):
             report.update(docs_report)
         if args.ai_baseline and not args.app:
             import ai_catalogo
-            changes, files["ai-baseline.json"] = ai_catalogo.cambi_sentinella(
-                json_file(ai_catalogo.AI), json_file(ai_catalogo.PROGRAMMI), json_file(ai_catalogo.CATEGORIE),
-                [(app["id"], app["repo"]) for app in catalog], json_file(ai_catalogo.TESTI), args.as_of, json_file(args.ai_baseline))
-            report["ai_changes"] = changes
+            try:
+                changes, files["ai-baseline.json"] = ai_catalogo.cambi_sentinella(
+                    json_file(ai_catalogo.AI), json_file(ai_catalogo.PROGRAMMI), json_file(ai_catalogo.CATEGORIE),
+                    [(app["id"], app["repo"]) for app in catalog], json_file(ai_catalogo.TESTI), args.as_of, json_file(args.ai_baseline))
+                report["ai_changes"] = changes
+            except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+                # Le voci AI non fermano le release delle app: il motivo resta nel rapporto e nella riga di riepilogo.
+                report["ai_skipped"] = f"{type(error).__name__}: {error}"[:200]
         if args.output:
             publish(args.output, {**files, "release-report.json": report})
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:

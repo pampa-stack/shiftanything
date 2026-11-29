@@ -131,6 +131,15 @@ class Filtro(unittest.TestCase):
         self.assertEqual(tool.mesi_prima(datetime.date(2026, 8, 31), 6), datetime.date(2026, 2, 28))
         self.assertEqual(tool.mesi_prima(datetime.date(2026, 1, 15), 6), datetime.date(2025, 7, 15))
 
+    def test_un_commit_nel_futuro_non_passa(self):
+        self.assertFalse(tool.passa_filtro(fatti(ultimo_commit="2026-11-30T00:00:00Z"), OGGI))
+        self.assertTrue(tool.passa_filtro(fatti(ultimo_commit="2026-11-29T23:59:59Z"), OGGI))
+
+    def test_la_data_e_solo_aaaa_mm_gg(self):
+        for cattiva in ("2026-W48-1", "20261129  ", "2026-11-2 ", "２０２６-11-29"):
+            with self.assertRaises(ValueError):
+                tool.data_iso(cattiva)
+
     def test_archiviati_fork_e_senza_ramo_sono_esclusi(self):
         self.assertFalse(tool.passa_filtro(fatti(archiviato=True), OGGI))
         self.assertFalse(tool.passa_filtro(fatti(fork=True), OGGI))
@@ -203,12 +212,19 @@ class Liste(unittest.TestCase):
         with self.assertRaises(tool.Errore):
             tool.fatti_github(["a/b"], lambda argomenti: rotto)
 
+    def test_una_risposta_a_meta_ferma_tutto(self):
+        vuota = json.dumps({"data": {}})
+        with self.assertRaisesRegex(tool.Errore, "E_RETE"):
+            tool.fatti_github(["a/b"], lambda argomenti: vuota)
+
     def test_i_lotti_sono_da_60(self):
         chiamate = []
 
         def conta(argomenti):
-            chiamate.append(argomenti[-1].count("repository("))
-            return json.dumps({"data": {}})
+            query = argomenti[-1]
+            chiamate.append(query.count("repository("))
+            return json.dumps({"data": {f"r{i}": None for i in range(chiamate[-1])},
+                               "errors": [{"type": "NOT_FOUND", "path": [f"r{i}"]} for i in range(chiamate[-1])]})
         tool.fatti_github([f"o/r{i}" for i in range(130)], conta)
         self.assertEqual(chiamate, [60, 60, 10])
 
@@ -317,6 +333,16 @@ class Aggiornamento(unittest.TestCase):
         self.assertEqual(ai["entries"], [])
         self.assertEqual(rapporto["usciti"], ["example-org/server-uno"])
 
+    def test_un_repo_rinominato_resta_e_si_segnala(self):
+        def graphql(argomenti):
+            risposta = json.loads(self.risposta(7000, "2026-11-25T00:00:00Z")(argomenti))
+            risposta["data"]["r0"]["nameWithOwner"] = "example-org/nuovo-nome"
+            return json.dumps(risposta)
+        ai, rapporto = tool.aggiorna(self.un_solo_elemento(), PROGRAMMI, CATEGORIE, APP, OGGI, graphql)
+        self.assertEqual(len(ai["entries"]), 1)
+        self.assertEqual(rapporto["usciti"], [])
+        self.assertEqual(rapporto["rinominati"], [{"repo": "example-org/server-uno", "nuovo": "example-org/nuovo-nome"}])
+
     def test_licenza_cambiata_in_agpl_e_segnalata(self):
         ai, rapporto = tool.aggiorna(self.un_solo_elemento(), PROGRAMMI, CATEGORIE, APP, OGGI, self.risposta(7000, "2026-11-25T00:00:00Z", "AGPL-3.0"))
         self.assertTrue(ai["entries"][0]["copyleft"])
@@ -354,6 +380,37 @@ class Sentinella(unittest.TestCase):
         self.assertIn("esce dal filtro", testo)
         self.assertIn("licenza cambiata", testo)
         self.assertNotIn("Ignora", testo)
+
+    def test_un_commit_nel_futuro_non_ferma_il_giro_ma_fa_uscire_la_voce(self):
+        def graphql(argomenti):
+            risposta = json.loads(self.esegui(5000, "AGPL-3.0")(argomenti))
+            for repo in risposta["data"].values():
+                repo["defaultBranchRef"]["target"]["committedDate"] = "2027-01-01T00:00:00Z"
+            return json.dumps(risposta)
+        ai = valido()
+        ai["entries"][1]["license"] = {"spdx": "AGPL-3.0", "declared": True}
+        cambi, _ = tool.cambi_sentinella(ai, PROGRAMMI, CATEGORIE, APP, {"esclusi": {}}, OGGI,
+                                         {"last_discovery": "2026-11-28", "link_per_lista": {}}, esegui=graphql)
+        self.assertEqual({c["tipo"] for c in cambi}, {"uscita"})
+
+    def test_troppe_uscite_in_una_notte_sono_un_errore_di_rete(self):
+        ai = valido()
+        modello = ai["entries"][0]
+        ai["entries"] = [{**modello, "id": f"ai-o--r{i}", "repo": f"https://github.com/o/r{i}"} for i in range(20)]
+        nessuno = lambda argomenti: json.dumps({"data": {f"r{i}": None for i in range(20)},
+                                                "errors": [{"type": "NOT_FOUND", "path": [f"r{i}"]} for i in range(20)]})
+        with self.assertRaisesRegex(tool.Errore, "E_RETE"):
+            tool.cambi_sentinella(ai, PROGRAMMI, CATEGORIE, APP, {"esclusi": {}}, OGGI,
+                                  {"last_discovery": "2026-11-28", "link_per_lista": {}}, esegui=nessuno)
+
+    def test_se_l_elenco_si_taglia_si_taglia_sulle_voci_ai_e_si_dice(self):
+        import apri_issue_aggiornamenti as issue
+        cambi = [{"id": f"ai-o--r{i:03}", "tipo": "uscita", "repo": f"https://github.com/o/r{i}"} for i in range(issue.MAX_APPS + 5)]
+        report = {"changes": [{"id": "zzz-app", "kind": "release", "before": {"version": "1.0"},
+                               "release": {"version": "2.0", "source": "https://github.com/o/zzz"}}], "ai_changes": cambi}
+        testo = issue.body(report)
+        self.assertIn("`zzz-app`", testo)
+        self.assertIn("altre 6 voci non mostrate", testo)
 
     def test_nessun_cambio_nessuna_issue(self):
         import apri_issue_aggiornamenti as issue
@@ -395,8 +452,15 @@ class Sentinella(unittest.TestCase):
         self.assertEqual(baseline["last_discovery"], "2026-11-29")
 
     def test_un_elenco_che_perde_la_forma_ferma_tutto(self):
+        base = self.esegui(5000, "AGPL-3.0")
+
         def graphql(argomenti):
-            return json.dumps({"data": {}})
+            risposta = json.loads(base(argomenti))
+            tutti = [f"r{i}" for i in range(argomenti[-1].count("repository("))]
+            mancanti = [alias for alias in tutti if alias not in risposta["data"]]
+            risposta["data"].update({alias: None for alias in mancanti})
+            risposta["errors"] = [{"type": "NOT_FOUND", "path": [alias]} for alias in mancanti]
+            return json.dumps(risposta)
         with self.assertRaisesRegex(tool.Errore, "E_ELENCO"):
             tool.cambi_sentinella(valido(), PROGRAMMI, CATEGORIE, APP, {"esclusi": {}}, OGGI,
                                   {"last_discovery": "2026-11-01", "link_per_lista": {lista: 1000 for lista in tool.LISTE}},
@@ -427,6 +491,13 @@ class Controlli(unittest.TestCase):
         self.assertEqual({p.name for p in FIXTURE.glob("*.json")}, set(attesi))
         for nome, ai in attesi.items():
             self.assertEqual(json.loads((FIXTURE / nome).read_text(encoding="utf-8")), ai, nome)
+
+    def test_nomi_di_repo_che_non_sono_repo(self):
+        for cattivo in ("..", ".", "nome.git", "Nome.GIT"):
+            ai = valido()
+            ai["entries"][0]["repo"] = "https://github.com/example-org/" + cattivo
+            with self.assertRaisesRegex(tool.Errore, "E_REPO"):
+                self.controlla(ai)
 
     def test_id_uguale_a_una_app(self):
         with self.assertRaisesRegex(tool.Errore, "E_ID_APP"):
@@ -466,7 +537,8 @@ class FileVero(unittest.TestCase):
         for voce in self.ai["entries"]:
             self.assertRegex(voce["id"], issue.APP_ID.pattern + "$")
 
-    def test_i_testi_di_terzi_non_ci_sono(self):
+    def test_nessun_url_e_nessuna_descrizione_di_terzi_nei_dati(self):
+        """Prova solo la forma (nessun campo `description`, nessun URL nei testi): la copia di parole è fermata da `testo_copiato`."""
         for voce in self.ai["entries"]:
             self.assertNotIn("description", voce)
             for livello in voce["text"].values():

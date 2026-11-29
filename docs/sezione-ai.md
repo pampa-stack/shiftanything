@@ -52,9 +52,16 @@ python3 -m unittest tools/tests/test_ai_scheda.py                  # ogni voce g
 ## La sentinella
 
 `tools/aggiorna_release.py --ai-baseline tools/ai-baseline.json` (lo stesso timer e la stessa issue `aggiornamenti-app`) segnala
-ogni notte le voci che escono dal filtro e le licenze cambiate; una volta ogni 7 giorni anche i repo nuovi sopra la soglia di
-stelle dell'ultima voce. Le stelle che cambiano da sole non sono un cambio. Come per le app, la sentinella segnala: aggiorna
-`ai.json` il lavoro che il Manager lancia. Un elenco che rende meno della metà dei link dell'ultima volta ferma tutto.
+ogni notte le voci che escono dal filtro, le licenze cambiate e i repo rinominati; dopo 7 giorni dall'ultima scoperta anche i
+repo nuovi sopra la soglia di stelle dell'ultima voce. La data dell'ultima scoperta sta in `tools/ai-baseline.json`, che
+cambia solo con la PR del Manager (come `doc-hashes.json`): finché non si unisce, la scoperta gira ogni notte e la issue non
+ripete le stesse righe (stesso digest). Le stelle che cambiano da sole non sono un cambio. Come per le app, la sentinella segnala:
+aggiorna `ai.json` il lavoro che il Manager lancia.
+
+Cosa ferma le voci AI senza fermare le release delle app (il motivo va nel rapporto e nella riga «voci AI saltate»):
+un elenco che rende meno della metà dei link dell'ultima volta; una risposta di GitHub a metà (un repo che manca senza «non
+trovato») o con un errore; 10 o più voci, e più di una su cinque, che escono nella stessa notte. Un ultimo commit con data
+futura non passa il filtro. Se le righe superano 200, si tagliano per prime quelle delle voci AI e la issue lo dice.
 
 ## Cosa non c'è ancora
 

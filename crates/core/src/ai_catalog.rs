@@ -183,6 +183,8 @@ fn valid_repo(repo: &str) -> bool {
         && !name.is_empty()
         && owner.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
         && name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+        && !matches!(name, "." | "..")
+        && !name.to_ascii_lowercase().ends_with(".git")
 }
 
 pub fn is_copyleft(spdx: &str) -> bool {
@@ -318,6 +320,20 @@ mod tests {
         let text = std::fs::read_to_string(fixtures().join(file)).map_err(|error| error.to_string())?;
         let catalog: Catalog = serde_json::from_str(&text).map_err(|error| format!("E_FORMATO: {error}"))?;
         check(&catalog, programs()?, categories()?, &apps())
+    }
+
+    #[test]
+    fn a_repo_address_needs_a_real_repo_name() {
+        assert!(valid_repo("https://github.com/example-org/server.js"));
+        for bad in [
+            "https://github.com/example-org/..",
+            "https://github.com/example-org/.",
+            "https://github.com/example-org/x.git",
+            "https://github.com/example-org/X.GIT",
+            "http://github.com/a/b",
+        ] {
+            assert!(!valid_repo(bad), "{bad}");
+        }
     }
 
     #[test]

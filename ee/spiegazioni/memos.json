@@ -1,0 +1,357 @@
+{
+ "checked": {
+  "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+  "content_sha256": "ff1c42ce92876fc99d5b960dcc7fc69834637336147a6538f45507572e6c96a8"
+ },
+ "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+ "generated_at": "2026-11-29",
+ "id": "memos",
+ "model": "claude-haiku-5-5",
+ "release": "26.11.3",
+ "repo": "https://github.com/usememos/memos",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "119",
+       "path": "cmd/memos/main.go",
+       "quote": "func runServer() error {"
+      },
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "150",
+       "path": "cmd/memos/main.go",
+       "quote": "dbDriver, err := db.NewDBDriver(instanceProfile)"
+      },
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "164",
+       "path": "cmd/memos/main.go",
+       "quote": "if err := storeInstance.Migrate(ctx); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "`runServer` creates the driver with `NewDBDriver` and then calls `Migrate` before starting.",
+      "it": "`runServer` crea il driver con `NewDBDriver` e poi chiama `Migrate` prima di partire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "25",
+       "path": "server/api/memo_service.go",
+       "quote": "func (s *APIService) CreateMemo(ctx context.Context, request *apipb.CreateMemoRequest) (*apipb.Memo, error) {"
+      },
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "106",
+       "path": "server/api/memo_service.go",
+       "quote": "s.SSEHub.publishMemoChanged()"
+      }
+     ],
+     "text": {
+      "en": "`CreateMemo` calls `publishMemoChanged` on `SSEHub` after writing the memo.",
+      "it": "`CreateMemo` chiama `publishMemoChanged` su `SSEHub` dopo aver scritto il memo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a5e858f0f3ba2f8b76343b5c69a32b2d6825476d",
+       "lines": "100",
+       "path": "server/api/api.go",
+       "quote": "func NewAPIService(secret string, profile *profile.Profile, store *store.Store) *APIService {"
+      },
+      {
+       "blob": "a5e858f0f3ba2f8b76343b5c69a32b2d6825476d",
+       "lines": "110",
+       "path": "server/api/api.go",
+       "quote": "NewSSEHub(),"
+      },
+      {
+       "blob": "a5e858f0f3ba2f8b76343b5c69a32b2d6825476d",
+       "lines": "112",
+       "path": "server/api/api.go",
+       "quote": "newProfileRateLimiter(profile),"
+      }
+     ],
+     "text": {
+      "en": "`NewAPIService` creates the SSE hub with `NewSSEHub` and the rate limiter with `newProfileRateLimiter`.",
+      "it": "`NewAPIService` crea l'hub SSE con `NewSSEHub` e il limitatore con `newProfileRateLimiter`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "15",
+       "path": "cmd/memos/main.go",
+       "quote": "\"github.com/spf13/cobra\""
+      },
+      {
+       "blob": "2b77a5860deda0bb032ca2e731cbeff1338aeb53",
+       "lines": "48",
+       "path": "web/package.json",
+       "quote": "\"react\": \"^19.3.1\""
+      }
+     ],
+     "text": {
+      "en": "The program is written in Go, a programming language, and the website seen in the browser is written in React.",
+      "it": "Il programma è scritto in Go, un linguaggio di programmazione, e il sito che si vede nel browser è scritto in React."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "42-44",
+       "path": "cmd/memos/main.go",
+       "quote": "return runServer()"
+      },
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "184",
+       "path": "cmd/memos/main.go",
+       "quote": "s, err := server.NewServer(ctx, instanceProfile, storeInstance)"
+      }
+     ],
+     "text": {
+      "en": "The program starts from the main command, which starts the server.",
+      "it": "Il programma parte dal comando principale, che avvia il server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "863137e673fdb31a529e281c33702c58ed75a23b",
+       "lines": "68",
+       "path": "cmd/memos/main.go",
+       "quote": "rootCmd.Flags().String(\"driver\", \"sqlite\", \"database driver (sqlite, mysql, postgres)\")"
+      }
+     ],
+     "text": {
+      "en": "The data is kept in a database: SQLite by default, or MySQL or PostgreSQL.",
+      "it": "I dati stanno in un database: SQLite di default, oppure MySQL o PostgreSQL."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e93204bab0a262d9a6c0b3695e85bdafa137218f",
+       "lines": "6-19",
+       "path": "web/src/themes/paper.css",
+       "quote": "[data-theme=\"paper\"] {"
+      }
+     ],
+     "text": {
+      "en": "`paper.css` sets the Paper theme colors with `--mu-canvas` and `--mu-text`.",
+      "it": "`paper.css` imposta i colori del tema Paper con `--mu-canvas` e `--mu-text`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eba5a923fb0884325498ae84daf3d664a26cb7dc",
+       "lines": "11-17",
+       "path": "web/src/themes/default.css",
+       "quote": "--font-sans: var(--mu-font-sans);"
+      },
+      {
+       "blob": "eba5a923fb0884325498ae84daf3d664a26cb7dc",
+       "lines": "15-16",
+       "path": "web/src/themes/default.css",
+       "quote": "--font-serif:"
+      }
+     ],
+     "text": {
+      "en": "`default.css` sets only the fonts and the wordmark serif, with no colors: it uses `--font-sans` and `--font-serif`.",
+      "it": "`default.css` imposta solo i font e il serif del marchio, senza colori: usa `--font-sans` e `--font-serif`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e42e662d175f6df812cdf863316951d13be6407",
+       "lines": "21",
+       "path": "web/src/utils/theme.ts",
+       "quote": "const STORAGE_KEY = \"memos-theme\";"
+      }
+     ],
+     "text": {
+      "en": "`utils/theme.ts` defines the key `memos-theme` that keeps the theme choice in the browser.",
+      "it": "`utils/theme.ts` definisce la chiave `memos-theme` con cui la scelta del tema resta nel browser."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2b77a5860deda0bb032ca2e731cbeff1338aeb53",
+       "lines": "32",
+       "path": "web/package.json",
+       "quote": "\"@usememos/ui\": \"26.11.26\""
+      }
+     ],
+     "text": {
+      "en": "Memos uses a shared package of colors and components, called @usememos/ui.",
+      "it": "Memos usa un pacchetto comune di colori e componenti, chiamato @usememos/ui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e93204bab0a262d9a6c0b3695e85bdafa137218f",
+       "lines": "2-4",
+       "path": "web/src/themes/paper.css",
+       "quote": "Paper: memos' warm app theme on @usememos/ui's tokens."
+      }
+     ],
+     "text": {
+      "en": "There is a warm light theme called Paper, designed as the app's own theme.",
+      "it": "C'è un tema chiaro e caldo, chiamato Paper, pensato come tema dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e42e662d175f6df812cdf863316951d13be6407",
+       "lines": "8",
+       "path": "web/src/utils/theme.ts",
+       "quote": "const VALID_THEMES = [\"system\", \"default\", \"default-dark\", \"paper\"] as const;"
+      }
+     ],
+     "text": {
+      "en": "There are four theme choices: automatic, light, dark, and Paper.",
+      "it": "Le scelte di tema sono quattro: automatico, chiaro, scuro e Paper."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "113-116",
+       "path": "server/api/memo_service.go",
+       "quote": "func (s *APIService) ListMemos(ctx context.Context, request *apipb.ListMemosRequest) (*apipb.ListMemosResponse, error) {"
+      },
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "172",
+       "path": "server/api/memo_service.go",
+       "quote": "memos, err := s.Store.ListMemos(ctx, memoFind)"
+      }
+     ],
+     "text": {
+      "en": "`ListMemos` reads memos through `Store.ListMemos` after applying access and state filters.",
+      "it": "`ListMemos` legge i memo con `Store.ListMemos` dopo aver applicato accesso e stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a5e858f0f3ba2f8b76343b5c69a32b2d6825476d",
+       "lines": "140",
+       "path": "server/api/api.go",
+       "quote": "func (s *APIService) NewHandler(ctx context.Context) (http.Handler, error) {"
+      },
+      {
+       "blob": "a5e858f0f3ba2f8b76343b5c69a32b2d6825476d",
+       "lines": "253-255",
+       "path": "server/api/api.go",
+       "quote": "case strings.HasPrefix(requestPath, \"/memos.api.\"):"
+      },
+      {
+       "blob": "a5e858f0f3ba2f8b76343b5c69a32b2d6825476d",
+       "lines": "256-257",
+       "path": "server/api/api.go",
+       "quote": "case strings.HasPrefix(requestPath, \"/api/\") || strings.HasPrefix(requestPath, \"/file/\"):"
+      }
+     ],
+     "text": {
+      "en": "`NewHandler` sends `/api/` and `/file/` to `gwMux` and `memos.api.` services to `connectMux`.",
+      "it": "`NewHandler` manda `/api/` e `/file/` a `gwMux` e i servizi `memos.api.` a `connectMux`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "25",
+       "path": "server/api/memo_service.go",
+       "quote": "func (s *APIService) CreateMemo(ctx context.Context, request *apipb.CreateMemoRequest) (*apipb.Memo, error) {"
+      },
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "63-73",
+       "path": "server/api/memo_service.go",
+       "quote": "if err := s.checkMemoQuota(ctx, user.ID); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "`CreateMemo` checks the memo limit with `checkMemoQuota` before writing the row.",
+      "it": "`CreateMemo` controlla il limite di memo con `checkMemoQuota` prima di scrivere la riga."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "146",
+       "path": "server/api/memo_service.go",
+       "quote": "// Default ordering by create_time desc."
+      }
+     ],
+     "text": {
+      "en": "By default the memo list shows the newest memos first.",
+      "it": "Di default la lista dei memo mostra prima quelli più recenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0a838b2519aba28447406d908766437561bcc16",
+       "lines": "127-134",
+       "path": "server/api/memo_service.go",
+       "quote": "// Archived memos are only visible to their creator."
+      }
+     ],
+     "text": {
+      "en": "Archived memos can be seen only by the person who wrote them.",
+      "it": "I memo archiviati li vede solo chi li ha scritti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a5a6ead8849f6e885e896472c372740241a9d717",
+       "lines": "34-43",
+       "path": "store/memo.go",
+       "quote": "// Protected is the PROTECTED visibility."
+      }
+     ],
+     "text": {
+      "en": "Every memo has a visibility: public, protected, private, or shared space.",
+      "it": "Ogni memo ha una visibilità: pubblico, protetto, privato o per spazio condiviso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "26.11.3"
+}

@@ -1,0 +1,343 @@
+{
+ "checked": {
+  "commit": "6744099b279b991c17e31c243f0920477bd31cb6",
+  "content_sha256": "49e94b38db9f0a6fdaaeafb5bee4fec94affbbe8fb570c1ac4e26189c5770062"
+ },
+ "commit": "6744099b279b991c17e31c243f0920477bd31cb6",
+ "generated_at": "2026-11-29",
+ "id": "aionui",
+ "model": "claude-haiku-5-5",
+ "release": "v2.2.2",
+ "repo": "https://github.com/iOfficeAI/AionUi",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f2a571aa7d34e52dfdc501845266ad2811aff030",
+       "lines": "18-26",
+       "path": "packages/desktop/src/process/bridge/index.ts",
+       "quote": "initThemeBridge();"
+      }
+     ],
+     "text": {
+      "en": "`initAllBridges` registers all the bridges in order, including `initThemeBridge`.",
+      "it": "`initAllBridges` registra in sequenza tutti i bridge, incluso `initThemeBridge`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2dc0eab79f963c6c0b0ca41f96e2c8107202dc4d",
+       "lines": "7-9",
+       "path": "packages/desktop/src/process/utils/initBridge.ts",
+       "quote": "initAllBridges();"
+      }
+     ],
+     "text": {
+      "en": "`initBridge.ts` calls `initAllBridges` as soon as it is imported.",
+      "it": "`initBridge.ts` chiama `initAllBridges` appena viene importato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7d7e7df7281a986e9d7c5b355bead02690b0f06",
+       "lines": "68-72",
+       "path": "packages/desktop/src/renderer/utils/theme/applyTheme.ts",
+       "quote": "upsertStyle(TOKENS_STYLE_ID, tokensToCss(theme.tokens), root);"
+      }
+     ],
+     "text": {
+      "en": "`applyTheme` uses `upsertStyle` to write the theme tokens into the document.",
+      "it": "`applyTheme` usa `upsertStyle` per scrivere i token del tema nel documento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f6d5968300bc12c1d4d8be4fc7a9bcbc58877a5d",
+       "lines": "28",
+       "path": "packages/desktop/src/renderer/pages/conversation/platforms/acp/useAcpMessage.ts",
+       "quote": "acpStatus: 'connecting' | 'connected' | 'authenticated' | 'session_active' | 'disconnected' | 'error' | null;"
+      }
+     ],
+     "text": {
+      "en": "`acpStatus` holds the connection state to ACP agents, for example connecting or connected.",
+      "it": "`acpStatus` tiene lo stato della connessione agli agenti ACP, ad esempio connecting o connected."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e78a5d9210f03ab93759d99dc531ce26b401f6f3",
+       "lines": "19-21",
+       "path": "packages/desktop/src/process/index.ts",
+       "quote": "import './utils/initBridge';"
+      },
+      {
+       "blob": "2dc0eab79f963c6c0b0ca41f96e2c8107202dc4d",
+       "lines": "7-9",
+       "path": "packages/desktop/src/process/utils/initBridge.ts",
+       "quote": "initAllBridges();"
+      }
+     ],
+     "text": {
+      "en": "At startup the program turns on the communication channels between its parts.",
+      "it": "All'avvio il programma attiva i canali di comunicazione tra le sue parti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7d7e7df7281a986e9d7c5b355bead02690b0f06",
+       "lines": "68-72",
+       "path": "packages/desktop/src/renderer/utils/theme/applyTheme.ts",
+       "quote": "upsertStyle(TOKENS_STYLE_ID, tokensToCss(theme.tokens), root);"
+      }
+     ],
+     "text": {
+      "en": "Applying a theme changes the page by writing its colors into a style block.",
+      "it": "Applicare un tema modifica la pagina, scrivendo i suoi colori in un blocco di stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34adcfafe2706b68dd96a5481a04a8ec8eb10b66",
+       "lines": "47-48",
+       "path": "packages/desktop/src/renderer/hooks/context/ThemeContext.tsx",
+       "quote": "const [activeTheme, selectTheme, activeId] = useTheme();"
+      }
+     ],
+     "text": {
+      "en": "The page reads the active theme from a shared React context.",
+      "it": "La pagina legge il tema attivo da un contesto condiviso di React."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "79a1321d99565ef8152d2f3e5be99b83a36b9b43",
+       "lines": "10-10",
+       "path": "packages/desktop/src/common/theme/tokenContract.ts",
+       "quote": "The authoritative list of CSS custom properties a theme is allowed to override"
+      },
+      {
+       "blob": "79a1321d99565ef8152d2f3e5be99b83a36b9b43",
+       "lines": "49-49",
+       "path": "packages/desktop/src/common/theme/tokenContract.ts",
+       "quote": "export const THEME_TOKENS: readonly ThemeTokenDescriptor[] = ["
+      }
+     ],
+     "text": {
+      "en": "`THEME_TOKENS` lists the CSS tokens that a theme may override.",
+      "it": "`THEME_TOKENS` elenca i token CSS che un tema può sovrascrivere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "79a1321d99565ef8152d2f3e5be99b83a36b9b43",
+       "lines": "15-19",
+       "path": "packages/desktop/src/common/theme/tokenContract.ts",
+       "quote": "`appearance-scoped` tokens differ per mode"
+      }
+     ],
+     "text": {
+      "en": "Tokens are split between `appearance-invariant`, same in both modes, and `appearance-scoped`, different per mode.",
+      "it": "I token sono divisi tra `appearance-invariant`, uguali nei due temi, e `appearance-scoped`, diversi per modalità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34adcfafe2706b68dd96a5481a04a8ec8eb10b66",
+       "lines": "47-48",
+       "path": "packages/desktop/src/renderer/hooks/context/ThemeContext.tsx",
+       "quote": "const [activeTheme, selectTheme, activeId] = useTheme();"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` provides the active theme, via `useTheme`, to the whole React interface.",
+      "it": "`ThemeProvider` fornisce il tema attivo, tramite `useTheme`, a tutta l'interfaccia React."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "68c5892f78d684d3a616f67a2f39dbd090055a00",
+       "lines": "22",
+       "path": "docs/theming/tokens.md",
+       "quote": "utility classes map to these vars"
+      }
+     ],
+     "text": {
+      "en": "UnoCSS classes point to the CSS variables, wired in `uno.config.ts`.",
+      "it": "Le classi di UnoCSS puntano alle variabili CSS, collegate in `uno.config.ts`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "53112fdf6088b2bf136e7ad91c2bf23f87bf84dd",
+       "lines": "13-19",
+       "path": "packages/desktop/src/renderer/theme/builtinThemes.ts",
+       "quote": "// Only the official themes ship built in: Light, Dark, and"
+      }
+     ],
+     "text": {
+      "en": "The app has a light theme and a dark theme, and no other built-in themes.",
+      "it": "L'app ha un tema chiaro e un tema scuro, e nessun altro tema incorporato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a59e40e56493c18efa88788f5cd2abbfb700a1b6",
+       "lines": "18-19",
+       "path": "packages/desktop/src/renderer/styles/themes/default-color-scheme.css",
+       "quote": "--bg-base: #ffffff;"
+      },
+      {
+       "blob": "a59e40e56493c18efa88788f5cd2abbfb700a1b6",
+       "lines": "91-92",
+       "path": "packages/desktop/src/renderer/styles/themes/default-color-scheme.css",
+       "quote": "--bg-base: #0e0e0e;"
+      }
+     ],
+     "text": {
+      "en": "Each color has one value for the light theme and one for the dark theme.",
+      "it": "Ogni colore ha un valore per il tema chiaro e uno per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "68c5892f78d684d3a616f67a2f39dbd090055a00",
+       "lines": "79",
+       "path": "docs/theming/tokens.md",
+       "quote": "`--primary` | `#165dff` | `#4d9fff`"
+      }
+     ],
+     "text": {
+      "en": "The main app color has different values for the light and dark themes.",
+      "it": "Il colore principale dell'app ha valori diversi per tema chiaro e tema scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d7d7e7df7281a986e9d7c5b355bead02690b0f06",
+       "lines": "75-79",
+       "path": "packages/desktop/src/renderer/utils/theme/applyTheme.ts",
+       "quote": "await configService.set('theme.activeId', activeId);"
+      }
+     ],
+     "text": {
+      "en": "The `setActiveTheme` function applies the theme and then saves the chosen id with `configService`.",
+      "it": "La funzione `setActiveTheme` applica il tema e poi salva l'id scelto con `configService`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ef3da8e2f4c401df1dc6916de0050d2424d37535",
+       "lines": "15-16",
+       "path": "packages/desktop/src/common/theme/resolveTheme.ts",
+       "quote": "const targetId = activeId === SYSTEM_THEME_ID ? (prefersDark ? DARK_THEME_ID : LIGHT_THEME_ID) : activeId;"
+      }
+     ],
+     "text": {
+      "en": "The `resolveActiveTheme` function turns the system id into the light or dark theme.",
+      "it": "La funzione `resolveActiveTheme` traduce l'id di sistema in tema chiaro o scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1a5747a066363db82d17dd1fccbb2242a4d0e02",
+       "lines": "42-46",
+       "path": "packages/desktop/src/process/bridge/themeBridge.ts",
+       "quote": "cachedTheme = resolved;"
+      }
+     ],
+     "text": {
+      "en": "`initThemeBridge` registers the handler that stores the theme in `cachedTheme` in the main process.",
+      "it": "`initThemeBridge` registra il gestore che salva il tema in `cachedTheme` nel processo principale."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e0f58b5fa9c7a9a842f112b2dd998232077414ea",
+       "lines": "4",
+       "path": "package.json",
+       "quote": "Transform your command-line AI agent into a modern, efficient AI Chat interface."
+      }
+     ],
+     "text": {
+      "en": "The program takes an AI agent normally used from the command line and shows it as a chat.",
+      "it": "Il programma prende un agente AI da riga di comando e lo mostra come una chat."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4508467c704bca94f720669a1a577219b1207d84",
+       "lines": "9-10",
+       "path": "packages/desktop/src/common/theme/constants.ts",
+       "quote": "export const SYSTEM_THEME_ID = 'system';"
+      },
+      {
+       "blob": "ef3da8e2f4c401df1dc6916de0050d2424d37535",
+       "lines": "15-16",
+       "path": "packages/desktop/src/common/theme/resolveTheme.ts",
+       "quote": "const targetId = activeId === SYSTEM_THEME_ID ? (prefersDark ? DARK_THEME_ID : LIGHT_THEME_ID) : activeId;"
+      }
+     ],
+     "text": {
+      "en": "You can choose the light or dark theme, or let the program follow the system setting.",
+      "it": "Puoi scegliere il tema chiaro o quello scuro, oppure lasciare che il programma segua il sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7d7e7df7281a986e9d7c5b355bead02690b0f06",
+       "lines": "75-79",
+       "path": "packages/desktop/src/renderer/utils/theme/applyTheme.ts",
+       "quote": "await configService.set('theme.activeId', activeId);"
+      },
+      {
+       "blob": "a1a5747a066363db82d17dd1fccbb2242a4d0e02",
+       "lines": "44-46",
+       "path": "packages/desktop/src/process/bridge/themeBridge.ts",
+       "quote": "ipcBridge.theme.changed.emit(resolved);"
+      }
+     ],
+     "text": {
+      "en": "When you change theme, the choice is saved and then sent to all open windows.",
+      "it": "Quando cambi tema, la scelta viene salvata e poi inviata a tutte le finestre aperte."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.2.2"
+}

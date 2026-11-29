@@ -1,0 +1,461 @@
+{
+ "checked": {
+  "commit": "98a57ebedc3e311e669de17366adb1c20129b7cc",
+  "content_sha256": "578b31d12cd59e0fcfebe7ad2bc8ab3a69f7aa02dfa44cb5ebe55c4a4580ea81"
+ },
+ "commit": "98a57ebedc3e311e669de17366adb1c20129b7cc",
+ "generated_at": "2026-11-29",
+ "id": "openmaic",
+ "model": "claude-haiku-5-5",
+ "release": "v1.5.0",
+ "repo": "https://github.com/THU-MAIC/OpenMAIC",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2a60608c2f4309695c5bca950c885b04b0d0d743",
+       "lines": "41",
+       "path": "app/layout.tsx",
+       "quote": "Applies the dark theme before the first paint"
+      },
+      {
+       "blob": "2a60608c2f4309695c5bca950c885b04b0d0d743",
+       "lines": "47",
+       "path": "app/layout.tsx",
+       "quote": "document.documentElement.classList.add('dark')"
+      },
+      {
+       "blob": "2a60608c2f4309695c5bca950c885b04b0d0d743",
+       "lines": "80",
+       "path": "app/layout.tsx",
+       "quote": "<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />"
+      }
+     ],
+     "text": {
+      "en": "The layout inserts the inline script `THEME_INIT_SCRIPT`, which adds the `dark` class before the first paint.",
+      "it": "Il layout inserisce lo script inline `THEME_INIT_SCRIPT`, che aggiunge la classe `dark` prima del primo paint."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f7e4541f122a13e0edef2fdfd68af8124796d9b",
+       "lines": "25",
+       "path": "lib/hooks/use-theme.tsx",
+       "quote": "Hydrate from localStorage after mount"
+      },
+      {
+       "blob": "1f7e4541f122a13e0edef2fdfd68af8124796d9b",
+       "lines": "27",
+       "path": "lib/hooks/use-theme.tsx",
+       "quote": "useEffect(() => {"
+      },
+      {
+       "blob": "1f7e4541f122a13e0edef2fdfd68af8124796d9b",
+       "lines": "28",
+       "path": "lib/hooks/use-theme.tsx",
+       "quote": "const stored = localStorage.getItem('theme') as Theme | null;"
+      }
+     ],
+     "text": {
+      "en": "The saved theme is read from `localStorage` inside a `useEffect`, so only after the page mounts.",
+      "it": "Il tema salvato viene letto da `localStorage` dentro un `useEffect`, cioè solo dopo il montaggio della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "19",
+       "path": "app/globals.css",
+       "quote": "@custom-variant dark (&:is(.dark *));"
+      },
+      {
+       "blob": "1f7e4541f122a13e0edef2fdfd68af8124796d9b",
+       "lines": "40-42",
+       "path": "lib/hooks/use-theme.tsx",
+       "quote": "root.classList.add('dark');"
+      }
+     ],
+     "text": {
+      "en": "Tailwind dark styles apply when the `dark` class is added to the root element of the page.",
+      "it": "Lo stile scuro di Tailwind si attiva aggiungendo la classe `dark` alla radice della pagina."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d84186b92fdff57ade0a11f21a19d10af8a7a624",
+       "lines": "4",
+       "path": "packages/@openmaic/storage/package.json",
+       "quote": "The MAIC pluggable persistence layer: document / runtime / KV / asset primitives with browser and HTTP backends"
+      },
+      {
+       "blob": "2f4a90bcd426d6f975d4fb00d46fdfb6cebdd5a3",
+       "lines": "4",
+       "path": "packages/@openmaic/generation/package.json",
+       "quote": "Pure generation pipeline contracts and packaged prompt assets for MAIC consumers."
+      }
+     ],
+     "text": {
+      "en": "The project is split into smaller packages: one saves data, another handles content generation.",
+      "it": "Il progetto è diviso in pacchetti più piccoli: uno si occupa di salvare i dati, un altro della generazione dei contenuti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ed336a830114732e922193218cea4d63a99c4e23",
+       "lines": "66",
+       "path": "docker-compose.yml",
+       "quote": "PostgreSQL for the app-embedded persistence API."
+      },
+      {
+       "blob": "ed336a830114732e922193218cea4d63a99c4e23",
+       "lines": "71",
+       "path": "docker-compose.yml",
+       "quote": "image: postgres:16"
+      }
+     ],
+     "text": {
+      "en": "The app uses a PostgreSQL database, started alongside it in a separate container, to store its data.",
+      "it": "L'app usa un database PostgreSQL, avviato insieme ad essa in un contenitore separato, per salvare i dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ed336a830114732e922193218cea4d63a99c4e23",
+       "lines": "25",
+       "path": "docker-compose.yml",
+       "quote": "Published on loopback by default: the single-user owner"
+      },
+      {
+       "blob": "ed336a830114732e922193218cea4d63a99c4e23",
+       "lines": "32",
+       "path": "docker-compose.yml",
+       "quote": "'${OPENMAIC_PUBLISH_ADDRESS:-127.0.0.1}:${OPENMAIC_PORT:-3000}:3000'"
+      }
+     ],
+     "text": {
+      "en": "By default the app can only be reached from the same machine, not from the network.",
+      "it": "Per impostazione l'app è raggiungibile solo dalla stessa macchina, non dalla rete."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "64-76",
+       "path": "app/globals.css",
+       "quote": "--primary: #722ed1;"
+      },
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "104-111",
+       "path": "app/globals.css",
+       "quote": "--primary: #8b47ea;"
+      }
+     ],
+     "text": {
+      "en": "Colours are CSS custom properties defined in `:root` and `.dark`, for example `--primary`.",
+      "it": "I colori sono variabili CSS definite in `:root` e in `.dark`, per esempio `--primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "21",
+       "path": "app/globals.css",
+       "quote": "@theme inline {"
+      },
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "22",
+       "path": "app/globals.css",
+       "quote": "--color-background: var(--background);"
+      }
+     ],
+     "text": {
+      "en": "The `@theme inline` block links CSS variables to Tailwind colour classes, such as `--color-background`.",
+      "it": "Il blocco `@theme inline` collega le variabili CSS alle classi di colore di Tailwind, come `--color-background`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da686cdf91138a5c9012ddd8ca702686b3e0a8e8",
+       "lines": "7-22",
+       "path": "components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "da686cdf91138a5c9012ddd8ca702686b3e0a8e8",
+       "lines": "21",
+       "path": "components/ui/button.tsx",
+       "quote": "link: 'text-primary underline-offset-4 hover:underline',"
+      }
+     ],
+     "text": {
+      "en": "Buttons have variants (default, outline, secondary, ghost, destructive, link) built with `cva`.",
+      "it": "I pulsanti hanno varianti (default, outline, secondary, ghost, destructive, link) costruite con `cva`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a7b7a02bd54f1b0fcd91e3104ba8b9f05a040d48",
+       "lines": "5-15",
+       "path": "components/ui/card.tsx",
+       "quote": "function Card({"
+      },
+      {
+       "blob": "a7b7a02bd54f1b0fcd91e3104ba8b9f05a040d48",
+       "lines": "15",
+       "path": "components/ui/card.tsx",
+       "quote": "bg-card text-card-foreground gap-6 overflow-hidden rounded-xl py-6"
+      }
+     ],
+     "text": {
+      "en": "The `Card` component uses the card background colour and rounded corners.",
+      "it": "Il componente `Card` usa il colore di sfondo delle schede e angoli arrotondati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e9c15c55a8f3d697fd5a8207f8c1916c6fad871c",
+       "lines": "10-14",
+       "path": "components/site-header/theme-toggle.tsx",
+       "quote": "{ value: 'system', icon: Monitor },"
+      },
+      {
+       "blob": "1f7e4541f122a13e0edef2fdfd68af8124796d9b",
+       "lines": "5",
+       "path": "lib/hooks/use-theme.tsx",
+       "quote": "type Theme = 'light' | 'dark' | 'system';"
+      }
+     ],
+     "text": {
+      "en": "Users can choose a light theme, a dark theme, or follow the device setting.",
+      "it": "L'utente può scegliere tra tema chiaro, tema scuro o quello del dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "76",
+       "path": "app/globals.css",
+       "quote": "--primary: #722ed1;"
+      },
+      {
+       "blob": "da686cdf91138a5c9012ddd8ca702686b3e0a8e8",
+       "lines": "12",
+       "path": "components/ui/button.tsx",
+       "quote": "default: 'bg-primary text-primary-foreground hover:bg-primary/80',"
+      }
+     ],
+     "text": {
+      "en": "The main colour is purple, and buttons use it as their default background.",
+      "it": "Il colore principale è il viola, e i pulsanti lo usano come sfondo predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e9c15c55a8f3d697fd5a8207f8c1916c6fad871c",
+       "lines": "54-55",
+       "path": "components/site-header/theme-toggle.tsx",
+       "quote": "bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400"
+      }
+     ],
+     "text": {
+      "en": "The active theme option is highlighted with a light purple background and purple text.",
+      "it": "L'opzione di tema attiva viene evidenziata con uno sfondo viola chiaro e testo viola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "164a2d00f8ee1404add2dc32ba26df6523613ab9",
+       "lines": "69",
+       "path": "app/globals.css",
+       "quote": "--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;"
+      }
+     ],
+     "text": {
+      "en": "Text uses the Inter font, with system fonts as a fallback.",
+      "it": "Il testo usa il font Inter, con i font di sistema come riserva."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "20",
+       "path": "app/page.tsx",
+       "quote": "import { isWorkbenchEntryEnabled } from '@/lib/workbench/entry-gate';"
+      },
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "9-10",
+       "path": "app/page.tsx",
+       "quote": "The decision is the server-side gate"
+      },
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "25",
+       "path": "app/page.tsx",
+       "quote": "if (!isWorkbenchEntryEnabled()) return"
+      }
+     ],
+     "text": {
+      "en": "The home page chooses between the classic view and the workspace through `isWorkbenchEntryEnabled()`, a server-side check.",
+      "it": "La pagina principale sceglie tra vista classica e spazio di lavoro tramite `isWorkbenchEntryEnabled()`, un controllo lato server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "9-10",
+       "path": "app/page.tsx",
+       "quote": "routes cannot disagree: a disabled"
+      },
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "9",
+       "path": "app/page.tsx",
+       "quote": "The decision is the server-side gate"
+      }
+     ],
+     "text": {
+      "en": "The `/workspace` route uses the same server-side check as the home page, so the two cannot disagree.",
+      "it": "La route `/workspace` usa lo stesso controllo lato server della pagina iniziale, quindi le due non possono contraddirsi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2a60608c2f4309695c5bca950c885b04b0d0d743",
+       "lines": "86-96",
+       "path": "app/layout.tsx",
+       "quote": "<AdaptiveProvider initialMobileLayout={initialMobileLayout}>"
+      },
+      {
+       "blob": "2a60608c2f4309695c5bca950c885b04b0d0d743",
+       "lines": "96",
+       "path": "app/layout.tsx",
+       "quote": "<AccessCodeGuard>{children}</AccessCodeGuard>"
+      }
+     ],
+     "text": {
+      "en": "The root layout wraps every page in providers for adaptive layout, theme, language and access.",
+      "it": "Il layout principale avvolge tutte le pagine con i provider per layout adattivo, tema, lingua e accesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ed336a830114732e922193218cea4d63a99c4e23",
+       "lines": "93",
+       "path": "docker-compose.yml",
+       "quote": "Opt-in: only starts with `--profile video-export`, since"
+      },
+      {
+       "blob": "ed336a830114732e922193218cea4d63a99c4e23",
+       "lines": "96",
+       "path": "docker-compose.yml",
+       "quote": "docker compose --profile video-export up --build"
+      }
+     ],
+     "text": {
+      "en": "The MP4 video render service starts only when requested with the `video-export` profile.",
+      "it": "Il servizio di esportazione video in MP4 parte solo se richiesto con il profilo `video-export`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2a60608c2f4309695c5bca950c885b04b0d0d743",
+       "lines": "59",
+       "path": "app/layout.tsx",
+       "quote": "Upload a PDF to instantly generate an immersive, multi-agent learning experience"
+      }
+     ],
+     "text": {
+      "en": "You upload a PDF file and the app builds an interactive lesson, with several digital assistants teaching together.",
+      "it": "Carichi un file PDF e l'app crea una lezione interattiva, con più assistenti digitali che insegnano insieme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "6",
+       "path": "app/page.tsx",
+       "quote": "With it off — the default — the classic home stays"
+      },
+      {
+       "blob": "6b856fc8e67fe00a4ca7f380224248046e23a9c3",
+       "lines": "4",
+       "path": "app/page.tsx",
+       "quote": "With the workbench entry on, the home page is the workspace itself"
+      }
+     ],
+     "text": {
+      "en": "The home page has two versions: the classic one is the default, while the new one is turned on with a setting.",
+      "it": "La pagina iniziale ha due versioni: quella classica è la predefinita, mentre quella nuova si attiva con un'impostazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "baaec46ea5da9d34dcf49379e8586ae1d58ec4b5",
+       "lines": "52",
+       "path": "README.md",
+       "quote": "generation survives closed tabs, models live in"
+      }
+     ],
+     "text": {
+      "en": "Course creation keeps running on the server even after the browser tab is closed.",
+      "it": "La creazione dei corsi prosegue sul server anche quando la scheda del browser viene chiusa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "baaec46ea5da9d34dcf49379e8586ae1d58ec4b5",
+       "lines": "52",
+       "path": "README.md",
+       "quote": "classroom export to PPTX and HTML"
+      }
+     ],
+     "text": {
+      "en": "Lessons can be exported as PowerPoint or HTML files.",
+      "it": "Le lezioni si possono esportare come file PowerPoint o HTML."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.5.0"
+}

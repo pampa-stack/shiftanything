@@ -1,0 +1,425 @@
+{
+ "checked": {
+  "commit": "70eb44c1a27cd124b5dced709f024507693dbdc4",
+  "content_sha256": "33842e0fe42736c362e4d90c9a3ac0925400755bafd0c1a2dba581787f065b95"
+ },
+ "commit": "70eb44c1a27cd124b5dced709f024507693dbdc4",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you chat with a team of bots, each with its own character, model and linked apps, and have them do work for you.",
+    "it": "Serve a chattare con una squadra di bot, ognuno con un proprio carattere, un proprio modello e proprie app collegate, e a farli lavorare al tuo posto."
+   },
+   "cites": [
+    {
+     "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "your own team of AI bots, in a chat app."
+    },
+    {
+     "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "Every bot in the sidebar is a real agent"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On your own computer: in the desktop app, service keys are encrypted by the operating system, while elsewhere they are stored in plain text in a private file.",
+    "it": "Sul tuo computer: nell'app desktop le chiavi dei servizi vengono cifrate dal sistema operativo, mentre altrove restano salvate in chiaro in un file privato."
+   },
+   "cites": [
+    {
+     "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+     "lines": "524",
+     "path": "README.md",
+     "quote": "saved as plaintext, not encrypted,"
+    },
+    {
+     "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+     "lines": "526",
+     "path": "README.md",
+     "quote": "AI provider and service keys encrypted through the operating system instead"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Node 24 or newer; on first launch a guided setup helps you choose AI access and a model.",
+    "it": "Serve Node 24 o una versione più recente; al primo avvio una procedura guidata ti aiuta a scegliere l'accesso all'intelligenza artificiale e il modello."
+   },
+   "cites": [
+    {
+     "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+     "lines": "495",
+     "path": "README.md",
+     "quote": "With Node 24 or newer, install once and run:"
+    },
+    {
+     "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+     "lines": "503",
+     "path": "README.md",
+     "quote": "choose AI access, sign in or paste a hidden API key"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "openmausbot",
+ "model": "claude-haiku-5-5",
+ "release": "v0.1.186",
+ "repo": "https://github.com/milind-soni/OpenMausBot",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c7962c083140bea5b714ee12412b12a70814c7b5",
+       "lines": "18",
+       "path": "package.json",
+       "quote": "\"main\": \"electron/boot.mjs\","
+      },
+      {
+       "blob": "c7962c083140bea5b714ee12412b12a70814c7b5",
+       "lines": "33",
+       "path": "package.json",
+       "quote": "\"companion\": \"node --experimental-strip-types companion/src/index.ts\","
+      }
+     ],
+     "text": {
+      "en": "The main field in package.json points to `electron/boot.mjs`, while the companion script starts the sidecar with `--experimental-strip-types`.",
+      "it": "Il campo `main` di package.json punta a `electron/boot.mjs`, mentre lo script `companion` avvia il sidecar con `--experimental-strip-types`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "145",
+       "path": "connector/src/main.ts",
+       "quote": "const adopted = mode === \"customer-run\" ? new AdoptedHome({"
+      },
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "149",
+       "path": "connector/src/main.ts",
+       "quote": "const home = adopted ?? new Home({"
+      }
+     ],
+     "text": {
+      "en": "`AdoptedHome` handles servers run by their owner, while `Home` handles the rest; the choice depends on `mode`.",
+      "it": "`AdoptedHome` gestisce i server di proprietà del cliente, mentre `Home` gestisce gli altri; la scelta dipende da `mode`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "68",
+       "path": "connector/src/main.ts",
+       "quote": "function hostReporter(docker: SocketDocker, admin: () => string | null, mode: ServerMode) {"
+      },
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "67",
+       "path": "connector/src/main.ts",
+       "quote": "What the host reports, with Docker's info read again at most every five minutes"
+      }
+     ],
+     "text": {
+      "en": "`hostReporter` rereads Docker's information at most every five minutes.",
+      "it": "`hostReporter` rilegge le informazioni di Docker al massimo ogni cinque minuti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c7962c083140bea5b714ee12412b12a70814c7b5",
+       "lines": "18",
+       "path": "package.json",
+       "quote": "\"main\": \"electron/boot.mjs\","
+      },
+      {
+       "blob": "c7962c083140bea5b714ee12412b12a70814c7b5",
+       "lines": "33",
+       "path": "package.json",
+       "quote": "\"companion\": \"node --experimental-strip-types companion/src/index.ts\","
+      },
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "131",
+       "path": "connector/src/main.ts",
+       "quote": "waiting for this server to be connected: run the install command with the code MausBot shows"
+      }
+     ],
+     "text": {
+      "en": "The app is made of separate parts: the desktop app, a program that links a phone to the computer, and a program that runs on a server.",
+      "it": "L'app è fatta di pezzi separati: l'app desktop, un programma che collega il telefono al computer e un programma che gira su un server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "131",
+       "path": "connector/src/main.ts",
+       "quote": "waiting for this server to be connected: run the install command with the code MausBot shows"
+      }
+     ],
+     "text": {
+      "en": "The server program waits to be connected to MausBot before doing any work.",
+      "it": "Il programma sul server aspetta di essere collegato a MausBot prima di fare qualsiasi lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "67",
+       "path": "connector/src/main.ts",
+       "quote": "What the host reports, with Docker's info read again at most every five minutes"
+      }
+     ],
+     "text": {
+      "en": "Some information about the computer is only reread at intervals, so the program does not ask for everything constantly.",
+      "it": "Alcune informazioni sul computer vengono rilette solo a intervalli, così il programma non chiede tutto di continuo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "76",
+       "path": "DESIGN.md",
+       "quote": "Every colour comes from a token in"
+      },
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "76-77",
+       "path": "DESIGN.md",
+       "quote": "Use them through Tailwind"
+      }
+     ],
+     "text": {
+      "en": "Colours come from tokens such as `bg-panel` and `text-ink-secondary`, used through Tailwind.",
+      "it": "I colori arrivano da token come `bg-panel` e `text-ink-secondary`, usati tramite Tailwind."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "380",
+       "path": "DESIGN.md",
+       "quote": "`useAdvancedMode()` from `src/lib/interface-mode.ts` tells you which mode is"
+      },
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "381",
+       "path": "DESIGN.md",
+       "quote": "Simple is the default for new installs."
+      }
+     ],
+     "text": {
+      "en": "`useAdvancedMode` tells you which mode is active, and Simple is the default for new installs.",
+      "it": "`useAdvancedMode` dice quale modalità è attiva, e la modalità semplice è quella predefinita per le nuove installazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "292",
+       "path": "DESIGN.md",
+       "quote": "`useModalDialog` for the focus trap, Escape and returning focus"
+      }
+     ],
+     "text": {
+      "en": "Dialogs manage focus with `useModalDialog`, which keeps it inside and gives it back on close.",
+      "it": "Le finestre di dialogo gestiscono il focus con `useModalDialog`, che lo tiene dentro e lo restituisce alla chiusura."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "7",
+       "path": "DESIGN.md",
+       "quote": "They are rules, not suggestions."
+      }
+     ],
+     "text": {
+      "en": "The look rules are written in one document and are binding, not suggestions.",
+      "it": "Le regole di aspetto sono scritte in un documento unico e sono vincolanti, non consigli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "90",
+       "path": "DESIGN.md",
+       "quote": "**No raw colours.** No hex, `rgb()`, or Tailwind palette classes"
+      }
+     ],
+     "text": {
+      "en": "No colour is typed by hand: each one comes from a preset name.",
+      "it": "Nessun colore viene scritto a mano: ogni colore arriva da un nome prestabilito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "92592f2fad311bd371e742739b571ce0ca1c2481",
+       "lines": "107",
+       "path": "DESIGN.md",
+       "quote": "**Check both reference skins.** Midnight (dark) and Daylight (light) are the"
+      }
+     ],
+     "text": {
+      "en": "The two reference themes are a dark one, called Midnight, and a light one, called Daylight.",
+      "it": "I due temi di riferimento sono uno scuro, chiamato Midnight, e uno chiaro, chiamato Daylight."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "08de44113bd64ffbdacff62e46547a5518eeb330",
+       "lines": "94",
+       "path": "companion/src/index.ts",
+       "quote": "const CONTROL_PORT = num(process.env.OMB_CONTROL_PORT, 8811);"
+      },
+      {
+       "blob": "08de44113bd64ffbdacff62e46547a5518eeb330",
+       "lines": "368",
+       "path": "companion/src/index.ts",
+       "quote": "await listen(control, CONTROL_PORT, \"127.0.0.1\");"
+      },
+      {
+       "blob": "08de44113bd64ffbdacff62e46547a5518eeb330",
+       "lines": "278",
+       "path": "companion/src/index.ts",
+       "quote": "const control = createControlServer({"
+      }
+     ],
+     "text": {
+      "en": "The pairing channel uses `CONTROL_PORT`, bound to 127.0.0.1, and its server is built with `createControlServer`.",
+      "it": "Il canale di abbinamento usa `CONTROL_PORT`, legato a 127.0.0.1, e il suo server nasce con `createControlServer`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08de44113bd64ffbdacff62e46547a5518eeb330",
+       "lines": "216",
+       "path": "companion/src/index.ts",
+       "quote": "function applyRelay(config: RelayConfig | null): void {"
+      },
+      {
+       "blob": "08de44113bd64ffbdacff62e46547a5518eeb330",
+       "lines": "226",
+       "path": "companion/src/index.ts",
+       "quote": "relay = new RelayClient({"
+      }
+     ],
+     "text": {
+      "en": "The relay is created in `applyRelay` with `RelayClient`, and only when end-to-end encryption is on.",
+      "it": "Il relay viene creato in `applyRelay` con `RelayClient`, e solo quando la cifratura end-to-end è attiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "164",
+       "path": "connector/src/main.ts",
+       "quote": "const runner = jobRunner({"
+      },
+      {
+       "blob": "c02a89f84e9f008e95e07cf8278028e6ddf67cae",
+       "lines": "202",
+       "path": "connector/src/main.ts",
+       "quote": "const role = await updater.atStart("
+      }
+     ],
+     "text": {
+      "en": "The connector creates a `runner` for jobs and calls `atStart` at startup to handle its own update.",
+      "it": "Il connettore crea un `runner` per i lavori e chiama `atStart` all'avvio per gestire l'aggiornamento di sé."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "Every bot in the sidebar is a real agent"
+      }
+     ],
+     "text": {
+      "en": "Each bot in the list at the side is a genuine agent running on your own machine, backed by Claude or Codex.",
+      "it": "Ogni bot nella lista laterale è un agente vero che gira sul tuo computer, con Claude o Codex dietro le quinte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "72849101c220d74ad255a1c46c63d420b058cac9",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "personality, its own model, its own cloud computer, and its own connected apps."
+      }
+     ],
+     "text": {
+      "en": "Each bot has its own character, its own language model, its own cloud computer and its own linked apps.",
+      "it": "Ogni bot ha un suo carattere, un suo modello di intelligenza artificiale, un suo computer nel cloud e le sue app collegate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08de44113bd64ffbdacff62e46547a5518eeb330",
+       "lines": "2",
+       "path": "companion/src/index.ts",
+       "quote": "Running it is the opt-in."
+      }
+     ],
+     "text": {
+      "en": "Linking a phone is optional: the program only starts when someone decides to run it.",
+      "it": "Il collegamento con il telefono è facoltativo: il programma parte solo quando qualcuno decide di avviarlo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.1.186"
+}

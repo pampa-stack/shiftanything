@@ -1,0 +1,519 @@
+{
+ "checked": {
+  "commit": "e1664aa5215b11015d4ab2bd8ccb1d6dc4908a29",
+  "content_sha256": "ef19502676ce074d5437d55dfdcf8d4659268d11131c31230a173fbfad82740c"
+ },
+ "commit": "e1664aa5215b11015d4ab2bd8ccb1d6dc4908a29",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you organize to-dos, plan your day and record work time in one tool.",
+    "it": "Serve a organizzare le cose da fare, pianificare la giornata e registrare il tempo di lavoro in un unico strumento."
+   },
+   "cites": [
+    {
+     "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "A to-do list, time tracker and daily planner for focused personal work"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay on the device and only leave it if you turn on syncing.",
+    "it": "Restano sul dispositivo e lasciano il dispositivo solo se attivi la sincronizzazione."
+   },
+   "cites": [
+    {
+     "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+     "lines": "50",
+     "path": "README.md",
+     "quote": "Your data stays on your device unless you choose to sync it."
+    },
+    {
+     "blob": "ec92d293391da874166cfe48b84eeda313b861f6",
+     "lines": "66",
+     "path": "docs/repository-map.md",
+     "quote": "Current persistence lives in [op-log/persistence](../src/app/op-log/persistence/)."
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "No account and no connection are needed, since it works offline.",
+    "it": "Non servono un account né una connessione: l'app funziona anche offline."
+   },
+   "cites": [
+    {
+     "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+     "lines": "28",
+     "path": "README.md",
+     "quote": "No account · No tracking · Works offline"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "super-productivity",
+ "model": "claude-haiku-5-5",
+ "release": "v20.2.0",
+ "repo": "https://github.com/super-productivity/super-productivity",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dddce48cba09ce45e0629677a5076328ffe32911",
+       "lines": "3",
+       "path": "src/app/root-store/meta/meta-reducer-registry.ts",
+       "quote": "import { operationCaptureMetaReducer } from '../../op-log/capture/operation-capture.meta-reducer';"
+      },
+      {
+       "blob": "dddce48cba09ce45e0629677a5076328ffe32911",
+       "lines": "40",
+       "path": "src/app/root-store/meta/meta-reducer-registry.ts",
+       "quote": "Captures the original state BEFORE any modifications for operation logging."
+      }
+     ],
+     "text": {
+      "en": "`operationCaptureMetaReducer` is imported in the registry and must run early, before any state change.",
+      "it": "Il meta-reducer `operationCaptureMetaReducer` è importato nel registro e deve stare presto nella catena, prima di ogni modifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "188",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "@Injectable({ providedIn: 'root' })"
+      },
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "189",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "export class GlobalThemeService {"
+      },
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "552",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "if (misc?.isDisableAnimations) {"
+      }
+     ],
+     "text": {
+      "en": "`GlobalThemeService` is a root-level service that wires theme, background and body CSS classes.",
+      "it": "`GlobalThemeService` è un servizio radice che collega tema, sfondo e classi CSS del body."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b1b1f654185c5686f11d46c365e925c2c61b2ef",
+       "lines": "85",
+       "path": "src/app/core/theme/custom-theme.service.ts",
+       "quote": "export const BUILT_IN_THEMES: CustomTheme[] = ["
+      },
+      {
+       "blob": "1b1b1f654185c5686f11d46c365e925c2c61b2ef",
+       "lines": "77",
+       "path": "src/app/core/theme/custom-theme.service.ts",
+       "quote": "export const pickInitialActiveRef = ("
+      }
+     ],
+     "text": {
+      "en": "`BUILT_IN_THEMES` lists the bundled themes, while `pickInitialActiveRef` picks the starting theme, honoring any stored choice.",
+      "it": "`BUILT_IN_THEMES` elenca i temi predefiniti, e `pickInitialActiveRef` sceglie il tema iniziale rispettando una scelta già salvata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "238",
+       "path": "package.json",
+       "quote": "\"@angular/core\": \"^22.2.6\","
+      },
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "299",
+       "path": "package.json",
+       "quote": "\"electron\": \"44.10.0\","
+      },
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "247",
+       "path": "package.json",
+       "quote": "\"@capacitor/android\": \"^8.6.0\","
+      }
+     ],
+     "text": {
+      "en": "The app is a web application built with Angular, packaged for desktop with Electron and for Android with Capacitor.",
+      "it": "L'app è scritta come applicazione web con Angular; la versione desktop usa Electron e quella per Android usa Capacitor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec92d293391da874166cfe48b84eeda313b861f6",
+       "lines": "27",
+       "path": "docs/repository-map.md",
+       "quote": "Tasks, subtasks, completion, task list, drag and drop"
+      },
+      {
+       "blob": "ec92d293391da874166cfe48b84eeda313b861f6",
+       "lines": "28",
+       "path": "docs/repository-map.md",
+       "quote": "Today, due dates, planner, timeline, scheduling"
+      }
+     ],
+     "text": {
+      "en": "The code is split by feature, so tasks, planner, time tracking and other parts each have their own folder.",
+      "it": "Il codice è diviso per funzioni: attività, pianificatore, tempo e altre parti hanno ciascuna la propria cartella."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "270",
+       "path": "package.json",
+       "quote": "\"@ngrx/store\": \"22.0.1\","
+      },
+      {
+       "blob": "ec92d293391da874166cfe48b84eeda313b861f6",
+       "lines": "32",
+       "path": "docs/repository-map.md",
+       "quote": "NgRx, actions, reducers, effects, cross-entity state"
+      }
+     ],
+     "text": {
+      "en": "App state is kept in NgRx, a central store that holds the data and the rules to change it.",
+      "it": "Lo stato dell'app è gestito con NgRx, che tiene i dati in un archivio centrale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "379",
+       "path": "package.json",
+       "quote": "\"workspaces\": ["
+      },
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "380",
+       "path": "package.json",
+       "quote": "\"packages/*\","
+      }
+     ],
+     "text": {
+      "en": "The repository is a monorepo: shared packages sit in a packages folder and are linked as npm workspaces.",
+      "it": "Il progetto è un monorepo npm con pacchetti condivisi in una cartella packages, collegati come workspace."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "26a95e3718e73ee7e8b4d0a4a9870c8e3f26b19e",
+       "lines": "12",
+       "path": "src/assets/themes/classic.css",
+       "quote": "--surface-1: #f8f8f7;"
+      },
+      {
+       "blob": "26a95e3718e73ee7e8b4d0a4a9870c8e3f26b19e",
+       "lines": "13",
+       "path": "src/assets/themes/classic.css",
+       "quote": "--surface-2: #ffffff;"
+      },
+      {
+       "blob": "26a95e3718e73ee7e8b4d0a4a9870c8e3f26b19e",
+       "lines": "14",
+       "path": "src/assets/themes/classic.css",
+       "quote": "--ink: rgb(44, 44, 44);"
+      }
+     ],
+     "text": {
+      "en": "The Classic theme sets `--surface-1`, `--surface-2` and `--ink` to fixed light-mode values.",
+      "it": "Il tema Classic imposta `--surface-1`, `--surface-2` e `--ink` con valori fissi per la modalità chiara."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5457c52544d924081d0b0ab0d17ba7b49a320cb2",
+       "lines": "37",
+       "path": "docs/theming-contract.md",
+       "quote": "`--ink-on-channel` | RGB triplet (no `rgb()` wrapper) for overlay tokens"
+      },
+      {
+       "blob": "5457c52544d924081d0b0ab0d17ba7b49a320cb2",
+       "lines": "74",
+       "path": "docs/theming-contract.md",
+       "quote": "This is the keystone primitive."
+      }
+     ],
+     "text": {
+      "en": "`--ink-on-channel` holds a bare RGB triplet so overlays can be built with alpha in either mode.",
+      "it": "La variabile `--ink-on-channel` è una terna RGB senza funzione rgb, pensata per creare sfondi semitrasparenti corretti in entrambe le modalità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "189",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "export class GlobalThemeService {"
+      },
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "552",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "if (misc?.isDisableAnimations) {"
+      }
+     ],
+     "text": {
+      "en": "`GlobalThemeService` adds or removes body CSS classes reactively, for example to disable animations.",
+      "it": "`GlobalThemeService` aggiunge o toglie classi CSS sul body, ad esempio per disattivare le animazioni, in modo reattivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b07ae656a7da4d509274ef12c9053c5b8e514734",
+       "lines": "288",
+       "path": "package.json",
+       "quote": "\"angular-material-css-vars\": \"^11.0.0\","
+      },
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "25",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "import { MaterialCssVarsService } from 'angular-material-css-vars';"
+      },
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "349",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "this._materialCssVarsService.setPrimaryColor(theme.primary!);"
+      }
+     ],
+     "text": {
+      "en": "Material component colors come from `angular-material-css-vars`, set from the active work-context theme.",
+      "it": "I colori primario, accento e avviso dei componenti Material arrivano da `angular-material-css-vars`, impostati dal tema del contesto di lavoro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "242",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "window.matchMedia('(prefers-color-scheme: dark)')"
+      },
+      {
+       "blob": "28ca16541378deddea5cf597a2d56ad76dfc6237",
+       "lines": "82",
+       "path": "src/app/core/theme/global-theme.service.ts",
+       "quote": "export type DarkModeCfg = 'dark' | 'light' | 'system';"
+      }
+     ],
+     "text": {
+      "en": "The app has a light and a dark mode that can follow the system or stay fixed.",
+      "it": "L'app ha due modalità di colore, chiara e scura, che può seguire il sistema oppure restare fissa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b1b1f654185c5686f11d46c365e925c2c61b2ef",
+       "lines": "110",
+       "path": "src/app/core/theme/custom-theme.service.ts",
+       "quote": "name: 'Catppuccin Mocha',"
+      },
+      {
+       "blob": "5457c52544d924081d0b0ab0d17ba7b49a320cb2",
+       "lines": "7",
+       "path": "docs/theming-contract.md",
+       "quote": "Drop a CSS file with at minimum these four declarations"
+      }
+     ],
+     "text": {
+      "en": "Several ready-made themes come with the app, and more can be installed.",
+      "it": "Ci sono temi già pronti, come Classic, Zen, Arc e Catppuccin Mocha, e se ne possono installare altri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5457c52544d924081d0b0ab0d17ba7b49a320cb2",
+       "lines": "18",
+       "path": "docs/theming-contract.md",
+       "quote": "Themes are pure CSS"
+      }
+     ],
+     "text": {
+      "en": "A theme is only CSS, with no scripts, remote links or bundled assets.",
+      "it": "Un tema è solo CSS: non può contenere script, collegamenti esterni né risorse incluse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5457c52544d924081d0b0ab0d17ba7b49a320cb2",
+       "lines": "28",
+       "path": "docs/theming-contract.md",
+       "quote": "If your CSS doesn't declare a token, the base value applies."
+      }
+     ],
+     "text": {
+      "en": "If a theme leaves a setting out, the base value is used.",
+      "it": "Se un tema non dichiara una variabile, vale il valore base."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c66f41b2a4886e387b40f462ea920bad31dafd14",
+       "lines": "4",
+       "path": "docs/sync-and-op-log/README.md",
+       "quote": "Persistent NgRx actions update the live projection and are captured"
+      }
+     ],
+     "text": {
+      "en": "Persistent NgRx actions change the in-memory view and are also stored as durable operations for synchronization.",
+      "it": "Le azioni NgRx persistenti aggiornano la proiezione live dello stato e vengono anche salvate come operazioni durevoli per la sincronizzazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c66f41b2a4886e387b40f462ea920bad31dafd14",
+       "lines": "6",
+       "path": "docs/sync-and-op-log/README.md",
+       "quote": "Vector clocks detect causal order and concurrent edits."
+      }
+     ],
+     "text": {
+      "en": "Vector clocks separate causally ordered changes from concurrent edits.",
+      "it": "Gli orologi vettoriali distinguono le modifiche in ordine causale da quelle concorrenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c66f41b2a4886e387b40f462ea920bad31dafd14",
+       "lines": "29",
+       "path": "docs/sync-and-op-log/README.md",
+       "quote": "WebDAV/Nextcloud is atomic only when the server supplies strong ETags"
+      }
+     ],
+     "text": {
+      "en": "On WebDAV and Nextcloud, writes are only fully safe when the server returns strong ETags, otherwise the check is best effort.",
+      "it": "Su WebDAV e Nextcloud la scrittura è sicura solo se il server restituisce ETag forti; altrimenti il controllo è best effort."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dddce48cba09ce45e0629677a5076328ffe32911",
+       "lines": "28",
+       "path": "src/app/root-store/meta/meta-reducer-registry.ts",
+       "quote": "NgRx composes meta-reducers such that FIRST in array = OUTERMOST in call chain."
+      }
+     ],
+     "text": {
+      "en": "In the `meta-reducer-registry` file the order of meta-reducers matters, since the first entry wraps all the others.",
+      "it": "Nel file `meta-reducer-registry` l'ordine dei meta-reducer conta: il primo elemento è il più esterno nella catena di chiamata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "A to-do list, time tracker and daily planner for focused personal work"
+      }
+     ],
+     "text": {
+      "en": "The app brings to-dos, daily planning and work time tracking into one place.",
+      "it": "L'app riunisce in un solo posto le cose da fare, la pianificazione della giornata e il tempo dedicato al lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+       "lines": "45",
+       "path": "README.md",
+       "quote": "and the date is set"
+      }
+     ],
+     "text": {
+      "en": "You can write a task with its date in everyday words and the app sets the date for you.",
+      "it": "Puoi scrivere un'attività con la data in linguaggio semplice e l'app imposta la data da sola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+       "lines": "47",
+       "path": "README.md",
+       "quote": "Pick a task and start a Pomodoro, Flowtime or countdown session"
+      }
+     ],
+     "text": {
+      "en": "Choose a task, start a focus timer, and the time is logged against it.",
+      "it": "Puoi scegliere un'attività, avviare un timer di concentrazione e il tempo viene registrato su quell'attività."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c8eac8c1c62fdd28fb3f3d7322d16c3afad97ec",
+       "lines": "50",
+       "path": "README.md",
+       "quote": "Your data stays on your device unless you choose to sync it."
+      }
+     ],
+     "text": {
+      "en": "Data stays on the device unless you decide to sync it.",
+      "it": "I tuoi dati restano sul dispositivo, a meno che tu non decida di sincronizzarli."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v20.2.0"
+}

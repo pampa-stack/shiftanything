@@ -286,10 +286,9 @@ nel catalogo.
 ## Cosa resta segnaposto
 
 - **Creator:** sezione vuota (09).
-- **Discord e Reddit nella community di Prompticraft:** tasti spenti, senza indirizzo. Attenzione:
-  la barra di stato di `it.html` ha già un link Discord (`discord.gg/Xrg2kksz2m`) e uno Reddit
-  (`reddit.com/user/Comfortable_Ice_4281`) etichettati «Promptica». O sono gli account veri e i
-  tasti si possono accendere, o quei link vanno tolti anche dal piè di pagina: decide Pampa.
+- **Discord e Reddit nella community di Prompticraft:** tasti spenti, senza indirizzo, finché Pampa
+  non dà l'ok. I link Discord e Reddit nella barra di stato di `it.html` sono un'altra cosa: sono i
+  canali generali di Promptica, già pubblici, e restano dove sono (decisione del 29 nov 2026).
 - **Icona di ExplainCraft:** non fatta, perché l'MCP Higgsfield non era autorizzato nella sessione di
   design. Sulla tela c'è il marchio Promptica al suo posto.
 - **Stelle, versioni e date della sezione AI:** indicative.

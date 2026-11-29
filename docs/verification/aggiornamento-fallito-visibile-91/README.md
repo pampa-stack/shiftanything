@@ -1,6 +1,6 @@
 # Prova dal vivo: il controllo aggiornamenti fallito si vede (#91)
 
-29 nov 2026, VPS2, ramo unito con la base fino a `77ce7be8` (#122). App Tauri **non isolata** in debug, costruita con l'indirizzo vero
+29 nov 2026, VPS2. Le sei catture e la prova MCP sono sul ramo unito con la base fino a `77ce7be8` (#122); dopo l'ultima unione (base `948c3006`, #124, testa `50b57f78`) ho rifatto da capo i controlli e due casi dal vivo (IT rete staccata, EN rete attiva: stesso esito, barre rilette). App Tauri **non isolata** in debug, costruita con l'indirizzo vero
 degli aggiornamenti (`https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json`; la 0.22.0 è l'ultima) e con
 `SHIFT_UPDATE_CHECK_PROOF=1` (solo build di debug: salta il controllo «installata come pacchetto»; l'installazione resta rifiutata).
 Xvfb 1440×900, HOME usa e getta, dentro `bwrap`: **rete staccata** = nessuna interfaccia di rete (certificati e resolver presenti, come
@@ -38,7 +38,7 @@ carico (VPS2 a load 30) aveva dato `stale: true` per lo snapshot più vecchio di
 
 ## Controlli sul codice unito
 
-fmt e clippy `-D warnings` (core, native, ui-egui, app Tauri) senza avvisi; test Rust dei 4 crate 1410 su 1410; test Python 222 su 222 (con `mcp==1.30.0`);
+fmt e clippy `-D warnings` (core, native, ui-egui, app Tauri) senza avvisi; test Rust dei 4 crate 1414 su 1414 (`--test-threads=2`); test Python 225 su 225 (con `mcp==1.30.0`);
 test node 25 su 25; `catalogo_remoto.py check` senza differenze. `export_tauri_proof.py` non rilanciato: legge la cartella di design di Regia e rigenera le pagine HTML,
 che questo lavoro non tocca (cambiano solo `native.js`, `numbers.js`, `proof.css`).
 

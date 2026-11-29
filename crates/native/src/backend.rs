@@ -2542,7 +2542,12 @@ fn sweep(
                     let (latest, from, used) = match mirror {
                         Some(_) => mirror_chosen(app, feed, now, track),
                         None if *track != VersionTrack::Stable => track_answer(app, track, feed, source.as_ref(), shared, force, now),
-                        None => latest_for(app, feed, fallback, source.as_ref(), shared, options.prereleases, force, now),
+                        None => {
+                            let (latest, from, used) = latest_for(app, feed, fallback, source.as_ref(), shared, options.prereleases, force, now);
+                            let latest = latest
+                                .map(|answer| with_package_here(app, answer, platform, feed, source.as_ref(), shared, options.prereleases, force));
+                            (latest, from, used)
+                        }
                     };
                     let latest = if shared.channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
                         latest.map(|answer| match (answer, http, platform) {
@@ -2796,6 +2801,62 @@ impl Shared {
         }
         *last = Some(now);
         true
+    }
+}
+
+/// `latest`, or, when it has no package the launcher takes for `app` on `platform`, the newest
+/// older stable release that has one, marked with `latest`'s label (#105). A copy installed here,
+/// or an app with a reviewed recipe for this system, then still gets its updates when a
+/// publisher's newest release skips the system (OpenClaw 2026.11.12 had only Linux packages) or
+/// isn't verified there yet (#104). Other apps aren't asked about: most of the catalog has never
+/// had a package for every system. The version list is GitHub's saved one while it is under an
+/// hour old, else asked for, else the saved one however old; a search that found nothing isn't
+/// repeated for an hour unless the check was pressed. Stable channel and track only: a chosen
+/// version is never swapped.
+#[allow(clippy::too_many_arguments)]
+fn with_package_here(
+    app: &CraftApp,
+    latest: LatestRelease,
+    platform: Option<Platform>,
+    feed: Option<&Feed>,
+    source: &dyn ReleaseSource,
+    shared: &Shared,
+    prereleases: bool,
+    force: bool,
+) -> LatestRelease {
+    let (LatestRelease::Found(release), Some(platform)) = (&latest, platform) else { return latest };
+    let stems: Vec<&str> = app.stems().collect();
+    if app.id == LAUNCHER_ID
+        || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
+        || routes_to_flathub(app.id, Some(platform), shared.channel)
+        || !artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform)
+        || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
+        || artcraft_launcher_core::platform::has_package_for(app, release, platform)
+    {
+        return latest;
+    }
+    let key = format!("{}@stand-in", app.id);
+    let now = crate::now();
+    let tried = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner).get(&key).copied();
+    if !force && tried.is_some_and(|at| (0..crate::source::VERSIONS_FRESH).contains(&(now - at))) {
+        return latest;
+    }
+    let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
+    let stand_in = source.versions(&query).ok().or_else(|| source.saved_versions(&query)).and_then(|releases| {
+        artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
+            artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
+        })
+    });
+    let mut asked = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner);
+    match stand_in {
+        Some(stand_in) => {
+            asked.remove(&key);
+            LatestRelease::Found(stand_in)
+        }
+        None => {
+            asked.insert(key, now);
+            latest
+        }
     }
 }
 
@@ -4127,6 +4188,101 @@ mod tests {
             _ => None,
         });
         assert_eq!(answered.as_deref(), Some("v0.5.0"), "the pinned release, not the newer one");
+    }
+
+    /// #105: OpenClaw 2026.11.12 has only Linux packages. On a Mac the check offers 2026.11.11,
+    /// the newest release with a reviewed disk image, and says which release it stands in for.
+    #[test]
+    fn a_latest_release_without_a_package_here_gives_way_to_the_newest_one_with_one() {
+        struct Published;
+        impl ReleaseSource for Published {
+            fn latest(&self, _query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
+                crate::source::Answer { latest: LatestRelease::Found(linux_only()), source: Source::GitHubApi }
+            }
+            fn versions(&self, query: &ReleaseQuery) -> Result<Vec<Release>, String> {
+                let with_dmg = |tag| artcraft_launcher_core::release::release_from_sums(&query.repo, tag, &[]);
+                Ok(vec![linux_only(), with_dmg("v2026.11.11"), with_dmg("v2026.11.10")])
+            }
+            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        fn linux_only() -> Release {
+            let repo = artcraft_launcher_core::curated::OPENCLAW.repo;
+            let mut release = artcraft_launcher_core::release::release_from_sums(repo, "v2026.11.12", &[]);
+            let name = "OpenClaw-2026.11.12-x86_64.AppImage";
+            release.assets = vec![Asset {
+                name: name.into(),
+                size: 250_000_000,
+                url: format!("{}v2026.11.12/{name}", artcraft_launcher_core::release::download_prefix(repo)),
+                sha256: Some("c".repeat(64)),
+            }];
+            release
+        }
+        let app = CraftApp::by_id("openclaw").unwrap();
+        let mac = Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
+        let dir = tempfile::tempdir().unwrap();
+        let mut backend = backend(dir.path(), mac, None);
+        let source: Arc<dyn ReleaseSource> = Arc::new(Published);
+        let pressed = Fallback { trust_feed: false, github_every: GITHUB_FALLBACK_EVERY };
+        let queue = Mutex::new(vec![app]);
+        sweep(&queue, &None, None, pressed, &source, &backend.shared, &backend.paths, (Some(mac), &BackendOptions::default()), true, NOW, None);
+        let offered = backend.poll().into_iter().find_map(|event| match event {
+            Event::Latest { app, latest: LatestRelease::Found(release), .. } if app == "openclaw" => Some(release),
+            _ => None,
+        });
+        let offered = offered.expect("the check answered for OpenClaw");
+        assert_eq!((offered.tag.as_str(), offered.newer_without_package.as_deref()), ("v2026.11.11", Some("2026.11.12")));
+        assert_eq!(backend.shared.latest.lock().unwrap().get("openclaw").map(|r| r.tag.as_str()), Some("v2026.11.11"), "an install takes it too");
+    }
+
+    /// #105: the version list is asked for only when a stand-in can help (a copy here, or a
+    /// reviewed recipe for this system), and a search that found nothing waits an hour unless the
+    /// check is pressed.
+    #[test]
+    fn a_stand_in_is_sought_only_where_it_can_help_and_not_again_after_nothing_was_found() {
+        #[derive(Default)]
+        struct NothingForMac(AtomicUsize);
+        impl ReleaseSource for NothingForMac {
+            fn latest(&self, query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
+                let mut release = artcraft_launcher_core::release::release_from_sums(&query.repo, "v2026.11.12", &[]);
+                release.assets.retain(|asset| !asset.name.ends_with(".dmg"));
+                crate::source::Answer { latest: LatestRelease::Found(release), source: Source::GitHubApi }
+            }
+            fn versions(&self, query: &ReleaseQuery) -> Result<Vec<Release>, String> {
+                self.0.fetch_add(1, Ordering::SeqCst);
+                Ok(vec![self.latest(query, false).latest]
+                    .into_iter()
+                    .filter_map(|l| if let LatestRelease::Found(r) = l { Some(r) } else { None })
+                    .collect())
+            }
+            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        let mac = Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
+        let dir = tempfile::tempdir().unwrap();
+        let backend = backend(dir.path(), mac, None);
+        let counting = Arc::new(NothingForMac::default());
+        let source: Arc<dyn ReleaseSource> = counting.clone();
+        let fallback = Fallback { trust_feed: false, github_every: 0 };
+        let check = |id: &str, force: bool| {
+            let queue = Mutex::new(vec![CraftApp::by_id(id).unwrap()]);
+            sweep(&queue, &None, None, fallback, &source, &backend.shared, &backend.paths, (Some(mac), &BackendOptions::default()), force, NOW, None);
+            counting.0.load(Ordering::SeqCst)
+        };
+        assert_eq!(check("photocraft", true), 0, "not installed and no reviewed recipe for macOS: nothing asked");
+        assert_eq!(check("openclaw", false), 1, "a reviewed recipe: the version list is read");
+        assert_eq!(check("openclaw", false), 1, "nothing found: not asked again within the hour");
+        assert_eq!(check("openclaw", true), 2, "a pressed check asks again");
     }
 
     #[test]

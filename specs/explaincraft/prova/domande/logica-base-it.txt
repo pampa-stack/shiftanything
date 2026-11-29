@@ -1,0 +1,1 @@
+Spiega in italiano, a una persona che non programma, cosa fa questa app e come funziona. Usa 4 passi numerati e parole semplici, senza termini tecnici. Usa solo ciò che è scritto nei file del progetto: se qualcosa non c'è, dillo.

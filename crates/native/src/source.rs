@@ -106,6 +106,11 @@ pub trait ReleaseSource: Send + Sync {
         };
         Answer { latest, source }
     }
+    /// The version list saved last time, however old, without asking GitHub. `None` when no
+    /// list is saved.
+    fn saved_versions(&self, _query: &ReleaseQuery) -> Option<Vec<Release>> {
+        None
+    }
     /// The release `track` follows in the version list saved last time, however old, without
     /// asking GitHub. `None` when no list is saved.
     fn saved_choice(&self, _query: &ReleaseQuery, _track: &artcraft_launcher_core::protocol::VersionTrack) -> Option<LatestRelease> {
@@ -846,6 +851,11 @@ impl ReleaseSource for GitHubSource {
 
     fn saved_choice(&self, query: &ReleaseQuery, track: &artcraft_launcher_core::protocol::VersionTrack) -> Option<LatestRelease> {
         with_former(query, |q| self.saved_choice_in(q, track), |c| matches!(c, None | Some(LatestRelease::None)))
+    }
+
+    fn saved_versions(&self, query: &ReleaseQuery) -> Option<Vec<Release>> {
+        let saved = |q: &ReleaseQuery| self.cache.lock().unwrap_or_else(PoisonError::into_inner).versions.get(&q.repo).map(|(_, list)| list.clone());
+        with_former(query, saved, |list| list.as_ref().is_none_or(Vec::is_empty))
     }
 
     fn newest_tag(&self, repo: &str) -> Option<String> {

@@ -289,3 +289,4 @@ month	Dec	dic
 @plural	{n} day ago|{n} days ago	{n} giorno fa|{n} giorni fa
 
 	Cancelled: Windows didn't get permission. Nothing was changed.	Annullata: Windows non ha avuto il permesso. Nulla è cambiato.
+	{latest} has no verified package for this system yet.	La {latest} non ha ancora un pacchetto verificato per questo sistema.

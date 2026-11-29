@@ -5504,7 +5504,7 @@ fn the_ranking_window_shows_what_the_agent_tool_serves() {
     {
         let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
         // Tall enough for every row: the table only builds the rows that are on screen.
-        h.set_size(egui::vec2(1440.0, 16000.0));
+        h.set_size(egui::vec2(1440.0, 32000.0));
         h.state_mut().as_mut().unwrap().settings.language = language.into();
         h.run_steps(4);
         h.get_by_role_and_label(egui::accesskit::Role::Button, kits).click_accesskit();

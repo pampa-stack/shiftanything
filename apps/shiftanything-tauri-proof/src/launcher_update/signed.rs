@@ -105,8 +105,10 @@ fn classify(error: &tauri_plugin_updater::Error) -> &'static str {
     use tauri_plugin_updater::Error;
     match error {
         Error::Reqwest(error) if error.is_connect() || error.is_timeout() || error.is_request() => "network",
-        Error::Reqwest(_)
-        | Error::ReleaseNotFound
+        // The server was reached and what came back is wrong. A client that could not even be built (no certificate store, a bad
+        // address) is ours, not GitHub's: it stays `other`.
+        Error::Reqwest(error) if error.is_decode() || error.is_body() || error.is_status() || error.is_redirect() => "server",
+        Error::ReleaseNotFound
         | Error::TargetNotFound(_)
         | Error::TargetsNotFound(_)
         | Error::Serialization(_)
@@ -565,6 +567,11 @@ mod tests {
         .unwrap_err();
         assert!(garbled.is_decode(), "the premise: a body that is not JSON is a decode error");
         assert_eq!(classify(&Error::Reqwest(garbled)), "server");
+
+        // A client that could not be built (here: an address that does not parse) never reached any server.
+        let unbuilt = tauri::async_runtime::block_on(reqwest::Client::new().get("http://[::1").send()).unwrap_err();
+        assert!(unbuilt.is_builder(), "the premise: a bad address is a builder error");
+        assert_eq!(classify(&Error::Reqwest(unbuilt)), "other");
 
         // A 404 or 5xx is not an error of its own: the plugin ends with `ReleaseNotFound`.
         assert_eq!(classify(&Error::ReleaseNotFound), "server");

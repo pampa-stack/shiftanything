@@ -31,3 +31,21 @@ EXIT=0
 BEFORE none
 EXIT=0
 MARKER_REMOVED
+### job s89w2-a (second attempt: InstallChosen without waiting for the pinned release)
+### detect
+BEFORE none
+EXIT=0
+### install v0.19.1
+BEFORE none
+RELEASE_JSON C:\sq\w89\releases\gridcraft-v0.19.1.json
+OFFICIAL https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64.msi bytes=41926656 sha256=a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c
+Error: "install failed after 0.1s: the selected version isn't available yet. Check for updates before installing."
+EXIT=1
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa89\gridcraft.txt
+### launch
+BEFORE none
+Error: "nothing installed"
+EXIT=1
+### open old
+

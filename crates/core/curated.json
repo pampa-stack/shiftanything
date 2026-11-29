@@ -52922,5 +52922,64 @@
         }
       ]
     }
+  },
+  {
+    "id": "open-dronelog",
+    "name": "Open DroneLog",
+    "repo": "https://github.com/arpanghosh8453/open-dronelog",
+    "author": "Open DroneLog project",
+    "level": "base",
+    "category": "dati",
+    "description": {
+      "it": "Organizza e analizza sul tuo computer i log di volo dei droni DJI e Litchi, con grafici, mappa e statistiche",
+      "en": "Organize and analyze the flight logs of DJI and Litchi drones on your own computer, with charts, a map and statistics"
+    },
+    "alternatives": [
+      "Airdata"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/arpanghosh8453/open-dronelog/blob/main/LICENSE",
+    "website": "https://www.opendronelog.com",
+    "releases": "https://github.com/arpanghosh8453/open-dronelog/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/arpanghosh8453/open-dronelog#external-agents-with-mcp",
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/arpanghosh8453/open-dronelog/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/arpanghosh8453/open-dronelog/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/arpanghosh8453/open-dronelog/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1608,
+      "source": "https://github.com/arpanghosh8453/open-dronelog/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "3.4.0",
+      "date": "2026-11-24",
+      "source": "https://github.com/arpanghosh8453/open-dronelog/releases/tag/3.4.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 17829888,
+          "size_max": 17829888
+        }
+      ]
+    }
   }
 ]

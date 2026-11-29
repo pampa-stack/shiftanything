@@ -1964,6 +1964,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "markeron" => WindowsMsiRecipe { ..publisher(c::MARKERON.repo, &["markeron"]) },
         "mimi" => WindowsMsiRecipe { display_names: &["mimi"], folders: &["mimi"], ..publisher(c::MIMI.repo, &["yuxino"]) },
         "readany" => WindowsMsiRecipe { exes: &["app.exe"], ..publisher(c::READANY.repo, &["readany"]) },
+        "open-dronelog" => WindowsMsiRecipe { ..publisher(c::OPEN_DRONELOG.repo, &["drone-logbook"]) },
         _ => return None,
     })
 }
@@ -3337,6 +3338,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("codedogQBY/ReadAny", "v1.3.7") => {
             &[("ReadAny_1.3.7_x64_en-US.msi", 22_175_744, "95c8eafca0d3c57f9623a6ce60614479b217d7fa0b0832fb646e808a24b2adc5")]
+        }
+        ("arpanghosh8453/open-dronelog", "3.3.3") => {
+            &[("Open.DroneLog_3.3.3_x64_en-US.msi", 16_842_752, "7569de6e200d5d449adb7404c00681abaef874ca09a0058b6c2699528ec47a51")]
+        }
+        ("arpanghosh8453/open-dronelog", "3.4.0") => {
+            &[("Open.DroneLog_3.4.0_x64_en-US.msi", 17_829_888, "807df3cd90faf1c7aa9a2a3b30c547c08f32463ef0d1ce36ad8444938fa775ab")]
         }
         _ => &[],
     };

@@ -829,6 +829,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::MARKERON.id,
         crate::curated::MIMI.id,
         crate::curated::READANY.id,
+        crate::curated::OPEN_DRONELOG.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1021,6 +1022,7 @@ mod tests {
             "markeron",
             "mimi",
             "readany",
+            "open-dronelog",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1119,6 +1121,7 @@ mod tests {
             ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
             ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
             ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
+            ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

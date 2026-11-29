@@ -382,7 +382,7 @@ class PrefiltroEPassaggi(unittest.TestCase):
 
 class Copertura(unittest.TestCase):
     """La selezione di default segue `Profile::default_selection` in Rust: funzioni di prima sempre; nuove solo con una prova di qualunque tipo
-    (supported, partial, unsupported), mai con `unverified` o senza voce."""
+    (supported, partial, unsupported; mai `unverified` o senza voce) da almeno metà delle app mostrate."""
 
     def test_selezione_come_in_rust(self):
         features = [funzione("old_unproven", "v", "old"), funzione("yes", "s", "yes", "2026-11-29"), funzione("some", "p", "some", "2026-11-29"),
@@ -390,6 +390,17 @@ class Copertura(unittest.TestCase):
         candidates = [{"app_id": "a", "evidence": {"yes": evidenza("supported"), "some": evidenza("partial"), "no": evidenza("unsupported"), "unverified": evidenza("unverified")}}]
         profilo = shifter(candidates, features)["profiles"][0]
         self.assertEqual(pc.selezione_predefinita(profilo), ["old_unproven", "yes", "some", "no"])
+
+    def test_una_funzione_nuova_si_spunta_solo_con_la_prova_di_meta_delle_app_mostrate(self):
+        features = [funzione("old", "o", "old"), funzione("wide", "w", "wide", "2026-11-29"), funzione("narrow", "n", "narrow", "2026-11-29")]
+        candidates = [{"app_id": "a", "evidence": {"old": evidenza("supported"), "wide": evidenza("supported"), "narrow": evidenza("partial")}},
+                      {"app_id": "b", "evidence": {"old": evidenza("supported"), "wide": evidenza("partial")}},
+                      {"app_id": "c", "evidence": {"old": evidenza("supported"), "wide": evidenza("unverified")}},
+                      {"app_id": "d", "evidence": {"old": evidenza("supported")}}]
+        profilo = shifter(candidates, features)["profiles"][0]
+        self.assertEqual(pc.selezione_predefinita(profilo), ["old", "wide"])
+        # la regola della base (per il «prima» del confronto): basta la prova di una sola app
+        self.assertEqual(pc.selezione_predefinita(profilo, almeno_meta=False), ["old", "wide", "narrow"])
 
     def test_cambio_di_copertura_dice_il_motivo(self):
         features = [funzione("a", "a", "a"), funzione("b", "b", "b", "2026-11-29")]

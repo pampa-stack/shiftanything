@@ -5480,12 +5480,12 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         h.run_steps(4);
         assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter);
         h.get_by_label("LibreCAD");
-        // Since the proofs of #85 every AutoCAD function has a proof for some app (CadCraft documents all four), so all four
-        // open checked and FreeCAD and LibreCAD, with one proven function and three "not found", show 1 of 4. Before #85 only the
-        // proven function opened checked (1 of 1); that rule (new functions with no proof of any kind start unchecked) is kept
-        // by the fixture tests in `crates/core/src/shifter.rs`.
-        assert!(h.get_all_by_label("1/4").count() >= 2, "{language}: four proven functions, one per app");
-        assert!(h.query_by_label("1/1").is_none(), "{language}: all four functions are counted by default");
+        // Three apps are shown (CadCraft, FreeCAD, LibreCAD each confirm a function). `dimensions` has a proof from three apps
+        // and opens checked; `layers` and `layouts` only from CadCraft (one of three), so they open unchecked. FreeCAD and
+        // LibreCAD therefore show 1 of 2, not 1 of 4. Before #85 only the proven function opened checked (1 of 1).
+        assert!(h.get_all_by_label("1/2").count() >= 2, "{language}: two functions are checked by default, one confirmed per app");
+        assert!(h.query_by_label("1/4").is_none(), "{language}: functions proven by fewer than half of the shown apps stay unchecked");
+        assert!(h.query_by_label("1/1").is_none(), "{language}: `dimensions` is checked by default");
         snapshot(&mut h, &format!("shifter-autocad-{language}"));
     }
 }

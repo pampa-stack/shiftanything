@@ -105,12 +105,19 @@ impl Profile {
     pub fn evidence(&self, app_id: &str, feature: &str) -> Option<&Evidence> {
         self.candidates.iter().find(|candidate| candidate.app_id == app_id)?.evidence.get(feature)
     }
-    /// The features a comparison opens with: every feature the profile had before, plus the new ones (`added`) that some catalog
-    /// app has evidence for. A new feature with no evidence for any app (so "not verified") starts unchecked, because checking it
-    /// would lower every coverage already shown without proving anything; the user can still tick it.
+    /// The features a comparison opens with: every feature the profile had before, plus the new ones (`added`) that at least half of
+    /// the apps a comparison can show have evidence for. "Shown" means the app has a confirmed (`supported`) feature in the profile,
+    /// so the rule does not depend on the selection it produces. A new feature with less evidence than that starts unchecked, because
+    /// checking it would lower the coverage of the apps without a proof and prove nothing; the user can still tick it.
     pub fn default_selection(&self) -> Vec<String> {
+        let shown = self.candidates.iter().filter(|candidate| candidate.evidence.values().any(|evidence| evidence.state == State::Supported)).count();
         let proven = |feature: &Feature| {
-            self.candidates.iter().any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))
+            let with_proof = self
+                .candidates
+                .iter()
+                .filter(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))
+                .count();
+            with_proof > 0 && 2 * with_proof >= shown
         };
         self.features.iter().filter(|feature| feature.added.is_none() || proven(feature)).map(|feature| feature.id.clone()).collect()
     }
@@ -329,6 +336,37 @@ mod tests {
     }
 
     #[test]
+    fn a_new_feature_opens_checked_only_when_at_least_half_of_the_shown_apps_have_a_proof_for_it() {
+        // Four apps are shown (each has a confirmed feature). `wide` has a proof from two of them (half): checked. `narrow` has a proof
+        // from one of four: it stays unchecked, so the three apps without it keep their coverage. An old feature is always checked.
+        let proof = |state: &str| serde_json::json!({"state":state,"source":"https://example.org","note":{"it":"x","en":"x"}});
+        let feature = |id: &str, added: bool| {
+            let mut value = serde_json::json!({"id":id,"name":{"it":id,"en":id},"source":"https://example.org"});
+            if added {
+                value["added"] = "2026-11-29".into();
+            }
+            value
+        };
+        let profile: Profile = serde_json::from_value(serde_json::json!({
+            "id":"fixture", "name":"Fixture", "aliases":[],
+            "features":[feature("old", false), feature("wide", true), feature("narrow", true)],
+            "candidates":[
+                {"app_id":"a","evidence":{"old":proof("supported"),"wide":proof("supported"),"narrow":proof("partial")}},
+                {"app_id":"b","evidence":{"old":proof("supported"),"wide":proof("partial")}},
+                {"app_id":"c","evidence":{"old":proof("supported"),"wide":proof("unverified")}},
+                {"app_id":"d","evidence":{"old":proof("supported")}}
+            ]
+        }))
+        .unwrap();
+        assert_eq!(profile.default_selection(), ["old", "wide"]);
+        // Relation: the apps without a proof for `narrow` score higher than they would with it ticked.
+        let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
+        let default = profile.default_selection();
+        let coverage = |selected: &[String], app: &str| profile.score(app, selected, &[]).coverage.unwrap_or(0);
+        assert!(coverage(&default, "d") > coverage(&all, "d"));
+    }
+
+    #[test]
     fn profiles_the_new_work_did_not_touch_open_with_every_feature_checked_as_before() {
         let data = data().unwrap();
         for profile in data.profiles.iter().filter(|profile| profile.features.iter().all(|feature| feature.added.is_none())) {
@@ -351,17 +389,26 @@ mod tests {
     }
 
     #[test]
-    fn the_catalog_opens_every_profile_with_old_and_proven_features_and_ticking_the_rest_can_only_lower_coverage() {
+    fn ticking_the_features_a_catalog_profile_opens_without_can_only_lower_the_coverage_of_apps_with_no_proof_for_them() {
+        // A new feature that fewer than half of the shown apps prove opens unchecked. Ticking it lowers every app that has no proof
+        // for it (more features in the denominator, nothing in the numerator); an app that has the proof may go up, so it is excluded.
         let data = data().unwrap();
         for profile in &data.profiles {
             let default = profile.default_selection();
-            let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
-            if default.is_empty() || default.len() == all.len() {
+            let left_out: Vec<&str> =
+                profile.features.iter().map(|feature| feature.id.as_str()).filter(|id| !default.iter().any(|d| d == id)).collect();
+            if default.is_empty() || left_out.is_empty() {
                 continue;
             }
+            let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
             let with_default = profile.compare(&default, &[]).unwrap();
             let with_all = profile.compare(&all, &[]).unwrap();
             for score in &with_default {
+                let has_proof =
+                    left_out.iter().any(|id| profile.evidence(&score.app_id, id).is_some_and(|evidence| evidence.state != State::Unverified));
+                if has_proof {
+                    continue;
+                }
                 let other = with_all.iter().find(|other| other.app_id == score.app_id).unwrap();
                 assert!(score.coverage >= other.coverage, "{}/{}", profile.id, score.app_id);
             }

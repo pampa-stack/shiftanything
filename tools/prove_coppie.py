@@ -720,18 +720,24 @@ def da_applicare(righe, shifter, sostituisci=False):
 # ----------------------------------------------------------------------------------------------------- conti
 
 
-def selezione_predefinita(profilo):
-    """Come `Profile::default_selection` in Rust: tutte le funzioni di prima, più le nuove (`added`) con una prova di qualunque tipo."""
+def selezione_predefinita(profilo, almeno_meta=True):
+    """Come `Profile::default_selection` in Rust: tutte le funzioni di prima, più le nuove (`added`) che hanno una prova (di qualunque tipo)
+    da almeno metà delle app mostrate. «Mostrata» = l'app ha una funzione `supported` nel profilo. Con `almeno_meta=False` la regola della base
+    (#97), usata solo per il «prima» del confronto: una nuova funzione entra con la prova di una sola app."""
+    candidate = profilo["candidates"]
+    mostrate_ = sum(1 for c in candidate if any(e.get("state") == "supported" for e in c.get("evidence", {}).values()))
+
     def provata(funzione):
-        return any(c.get("evidence", {}).get(funzione["id"], {}).get("state") not in (None, "unverified") for c in profilo["candidates"])
+        con_prova = sum(1 for c in candidate if c.get("evidence", {}).get(funzione["id"], {}).get("state") not in (None, "unverified"))
+        return con_prova > 0 and (not almeno_meta or 2 * con_prova >= mostrate_)
     return [f["id"] for f in profilo["features"] if "added" not in f or provata(f)]
 
 
-def mostrate(shifter, apps):
+def mostrate(shifter, apps, almeno_meta=True):
     """Per profilo: selezione di default e, per ogni app con copertura positiva, la copertura (come il comando di SH*FTER)."""
     risultato = {}
     for profilo in shifter["profiles"]:
-        selezione = selezione_predefinita(profilo)
+        selezione = selezione_predefinita(profilo, almeno_meta)
         coperture = {}
         if selezione:
             for riga in sh.compare(profilo, apps, selezione, []):
@@ -765,7 +771,7 @@ def git_json(rev, percorso):
 
 
 def confronto_coperture(prima, dopo, apps, nomi_profili):
-    prime, dopo_ = mostrate(prima, apps), mostrate(dopo, apps)
+    prime, dopo_ = mostrate(prima, apps, almeno_meta=False), mostrate(dopo, apps)  # il «prima» è ciò che la base mostrava, con la sua regola
     cambi = []
     for profilo in dopo["profiles"]:
         pid = profilo["id"]
@@ -781,7 +787,7 @@ def confronto_coperture(prima, dopo, apps, nomi_profili):
             elif dopo_cov is None:
                 motivo = "l'app esce dal confronto"
             elif nuove_in_selezione:
-                motivo = "la selezione di default include ora " + ", ".join(nuove_in_selezione) + " (prima prova di una funzione nuova)"
+                motivo = "la selezione di default include ora " + ", ".join(nuove_in_selezione) + " (funzione nuova con la prova di almeno metà delle app mostrate)"
             else:
                 motivo = "prove nuove su funzioni già nella selezione"
             cambi.append({"profile": pid, "profile_name": nomi_profili.get(pid, pid), "app": app, "prima": prima_cov, "dopo": dopo_cov, "motivo": motivo})

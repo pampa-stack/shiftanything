@@ -1,5 +1,7 @@
 # MacBook Air package verification
 
+> The images taken on Macs for this check are not in the repository: the image names below remain as a plain-text description of what they showed.
+
 MacBook Air with Apple Silicon, macOS 26.6.2, 27–28 November 2026. Baseline v0.20.8 (`1914684`) lists 96 verified Mac ARM64 recipes. This batch adds eighteen, bringing the total to 114.
 
 | App | Official package versions | Apple signing team | Minimum macOS | Native result |

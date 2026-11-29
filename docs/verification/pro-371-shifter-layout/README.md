@@ -1,5 +1,7 @@
 # Tabella SH*FTER e confronto con Photoshop
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prova desktop macOS Apple Silicon del 27 novembre 2026. Finestra WebKit reale a 1440 × 900, profilo temporaneo con traffico in uscita bloccato. La tabella segue il riferimento Doop per l’intestazione compatta e l’ordine delle colonne. Fonti precede Scheda. Il nome del software è allineato a destra e il conteggio è accanto alla paginazione. L’elenco resta ricercabile sulle 528 schede e mostra le iniziali se manca il logo.
 
 Selezionato «Riempimento generativo integrato» come indispensabile. Krita, PhotoCraft e GIMP mostrano una funzione da coprire e presentano in Fonti le estensioni documentate come supporto parziale. I loro punteggi per il supporto integrato restano rispettivamente 75%, 75% e 50%. Le estensioni sono state verificate dalla documentazione degli autori. La prova desktop esercita selezione, ricalcolo e pannello Fonti. [Krita AI Diffusion](https://github.com/Acly/krita-ai-diffusion#readme) · [OpenFill](https://github.com/beckettharriman/openfill/blob/main/docs/install.md)

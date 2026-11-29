@@ -1,5 +1,7 @@
 # Sh*ftAnything, prova desktop del 27 novembre 2026
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Catalogo **528 app e dashboard**. Incluse **44 di sicurezza, 17 VPN e 18 di rete**. Controllati 541 asset e 505 loghi delle app inclusi nel pacchetto. Gli altri loghi passano dal motore Rust con le fonti curate, quando disponibili. Altrimenti la tabella mostra le iniziali. [Verifica degli asset](catalog-media.txt) · [Fonti delle aggiunte](../pro-371-catalog-522/README.md)
 
 ## Pacchetti finali

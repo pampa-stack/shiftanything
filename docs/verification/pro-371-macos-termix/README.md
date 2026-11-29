@@ -1,5 +1,7 @@
 # Termix su macOS Apple Silicon
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prova del 27 novembre 2026 in un profilo temporaneo su disco esterno, con Applications, cache e cestino separati. La ricetta usa il DMG desktop ARM64 standard, richiede macOS 12 o successivo e verifica il bundle `com.karmaa.termix` del team Developer ID `2CPC5YZYFN`. [Codice e licenza Apache-2.0](https://github.com/Termix-SSH/Termix/blob/v26.11.3/LICENSE)
 
 | Versione | Byte | SHA-256 |

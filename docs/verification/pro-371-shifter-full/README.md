@@ -1,5 +1,7 @@
 # SH*FTER con l'intero catalogo
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 27 novembre 2026. Finestra Tauri nativa macOS Apple Silicon, profilo temporaneo, 1440 × 900. L'apertura del confronto Figma da Kit di lavoro presenta 419 risultati in italiano e inglese. Doop e Penpot risultano con 7 funzioni coperte su 8, FigCraft con 6. La colonna Indispensabili compare scegliendo Migrazione dei file Figma. Le schede senza evidenze mostrano un trattino. Il pulsante Fonti compare sulle schede con evidenze.
 
 La prova browser locale, con risposta nativa di fixture, ha percorso tutte le 35 pagine, verificato ricerca bilingue, 419 ID distinti, tabella senza overflow del documento da mobile e transizioni della colonna Indispensabili. Il protocollo MCP su stdio reale ha restituito l'intero catalogo dai nove profili e nel confronto manuale. `verify_shifter.py` concorda con Rust su 20.175 selezioni.
@@ -58,7 +60,7 @@ Ubuntu 24.04+ amd64, DEB SHA-256 `cc35780d8be453a7a82b8d41f1a90b0ad13333cbda4a1c
 
 SH*FTER mostra il logo dell'app a sinistra del nome. I file locali coprono 496 app su 505. Verificati l'associazione alla risorsa ufficiale, gli hash, la decodifica e i riferimenti nei due template per tutti i 530 file del manifest. Le altre nove schede mostrano le iniziali offline. Il marchio Ghost richiede permesso per le icone di catalogo e la scheda usa le iniziali anche online. [Manifest](../../../apps/shiftanything-tauri-proof/media-provenance.json) · [Policy Ghost](https://ghost.org/trademark/)
 
-Mac Apple Silicon, DMG locale SHA-256 `fe3ce7317b52870c00309049c340b356f4cb5262f52f720342babe4b25906e89`. Firma ad hoc deep/strict, verifica DMG in sola lettura, versione e finestra in profilo temporaneo con rete in uscita bloccata. Screenshot letti di Photoshop e Ackee, Healthchecks e SoftEther. Sono le tre nuove immagini incluse. Il confronto Wispr Flow in italiano proviene dal checkpoint immediatamente precedente `7007986`. Entrambe le lingue misurano 505 riquadri di 408,328 × 400 px nella griglia a 1440 × 900.
+Mac Apple Silicon, DMG locale SHA-256 `fe3ce7317b52870c00309049c340b356f4cb5262f52f720342babe4b25906e89`. Firma ad hoc deep/strict, verifica DMG in sola lettura, versione e finestra in profilo temporaneo con rete in uscita bloccata. Screenshot letti di Photoshop e Ackee, Healthchecks e SoftEther. Il confronto Wispr Flow in italiano proviene dal checkpoint immediatamente precedente `7007986`. Entrambe le lingue misurano 505 riquadri di 408,328 × 400 px nella griglia a 1440 × 900.
 
 Ubuntu 24.04+ amd64, DEB da `7007986` SHA-256 `5ce5b35228ea2437fd2ba7eef8d2d84b76c03d22a9f56845ee4d282965bc9e40`. Eseguibile estratto e aperto su Ubuntu 26.04, con Xvfb, profilo temporaneo e namespace di rete con il solo loopback. Screenshot letti di Wispr Flow e Photoshop. Pinta, KeePassXC e Xournal++ hanno aperto il consenso nativo. Rifiuto via Esc, nessuna installazione e nessun job avviato in questa prova offline.
 

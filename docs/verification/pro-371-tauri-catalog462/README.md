@@ -1,5 +1,7 @@
 # Catalogo 462 nella finestra macOS
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 27 novembre 2026, Mac Apple Silicon, WebKit nativo e profilo temporaneo. Le tre schermate sono state lette dopo averle catturate a 1440 × 900.
 
 - VPN mostra sei schede con anteprime ufficiali, fonti ed eventuali loghi ufficiali. Apri guida rimanda alla documentazione del progetto self-hosted.

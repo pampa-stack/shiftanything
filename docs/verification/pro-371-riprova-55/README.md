@@ -1,5 +1,7 @@
 # Issue #55: 11 app riprovate con la versione nuova
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prove del 29 novembre 2026 sul ramo `f/riprova-11-app-55`. Ogni ciclo usa il motore nativo del launcher (`NativeBackend`) in un profilo usa e getta: installa la versione già verificata, aggiorna alla nuova, apre l'app con il comando Apri del launcher, cattura la finestra, rimuove. Il file sintetico del profilo resta intatto in ogni ciclo. Ogni PNG qui sotto è stato aperto e letto.
 
 ## Hash e pesi

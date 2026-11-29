@@ -1,5 +1,7 @@
 # Sh*ftAnything 0.20.3 beta
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Build dal commit `32fd18929fe3c307321ebcb4edcb0d511a79a63f` del 27 novembre 2026. Il catalogo contiene 531 schede, con 55 installazioni verificate per macOS Apple Silicon e 141 per Linux x64.
 
 | Pacchetto | Dimensione in byte | SHA-256 |

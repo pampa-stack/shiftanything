@@ -1,5 +1,7 @@
 # Sh*ftAnything · checkpoint del 27 novembre 2026
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Il catalogo contiene 531 app e dashboard. I pacchetti includono 506 loghi e 36 altri asset con provenienza registrata. Il filtro Installabili qui usa lo stato del motore nativo per sistema e architettura. SH*FTER confronta il catalogo con 13 profili documentati. Le coperture indicano le funzionalità documentate selezionate. [Fonti dei media](../../../apps/shiftanything-tauri-proof/media-provenance.json) · [Prova filtro](../pro-371-desktop-installable/README.md) · [Prova SH*FTER](../pro-371-shifter-full/README.md)
 
 ## Cicli reali con il motore nativo

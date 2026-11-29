@@ -1,5 +1,7 @@
 # Catalogo creativo e desktop remoto
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Il 27 novembre 2026 la build isolata Tauri macOS Apple Silicon ha caricato 538 schede dal catalogo Rust. Il controllo delle 35 voci della foto trova 32 schede: Writer, Calc, Impress e Draw fanno parte di LibreOffice, che appare cercando ciascuno dei quattro nomi. I sette nuovi record riportano licenza, fonte e conteggio GitHub. Le 13 immagini locali coincidono con gli SHA256 in `media-provenance.json`.
 
 - La ricerca «Graphite» restituisce una scheda con logo e anteprima, azione «Apri nel browser» e «Nessun download». Finestra macOS

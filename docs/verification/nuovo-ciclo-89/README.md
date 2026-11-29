@@ -1,5 +1,7 @@
 # Issue #89: 6 app riprovate con la versione nuova
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prove del 29 novembre 2026 sui rami `f/nuovo-ciclo-6-app-89` (Windows e Linux, PR #102) e `f/nuovo-ciclo-mac-89b` (Mac). Ogni ciclo usa il motore nativo del launcher (`NativeBackend`) in un profilo o in una macchina usa e getta: installa la versione già verificata, apre, aggiorna alla nuova, apre, rimuove. Ogni PNG qui sotto è stato aperto e letto.
 
 ## Esito per app e piattaforma

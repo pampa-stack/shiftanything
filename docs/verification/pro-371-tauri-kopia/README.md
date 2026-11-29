@@ -1,5 +1,7 @@
 # KopiaUI su macOS Apple Silicon
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Il 27 novembre 2026 da Sh*ftAnything in italiano sono stati approvati il download ufficiale di KopiaUI 0.23.1, il primo avvio e la rimozione. Il bundle è finito nel cestino del profilo di prova con i dati sul posto. Conferma installazione · Conferma rimozione
 
 L'opzione di primo avvio usa Launch Services. AppKit ha visto il processo e gli elementi del Dock includevano KopiaUI in esecuzione dal bundle temporaneo. La finestra di KopiaUI è rimasta in caricamento. Il processo Go rispondeva su loopback e gli errori del renderer non riportavano la causa. Il timeout degli aggiornamenti era un evento distinto. Finestra KopiaUI · [Prova Dock](dock.log)

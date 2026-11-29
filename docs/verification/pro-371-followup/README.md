@@ -1,5 +1,7 @@
 # Sh*ftAnything · aggiornamenti e schede del 27 novembre 2026
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 ## Pacchetti locali 0.20.3
 
 Entrambi i pacchetti provengono da `baaeeed6eaa7f78ec5a8710acd6825a7c7835114` e sono disponibili nella cartella locale `/Volumes/T7-Backup/builder-staging-agenti/shift-531-metadata-mac.edfwF65v/package/`.

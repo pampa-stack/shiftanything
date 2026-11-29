@@ -1,5 +1,7 @@
 # Ciclo nativo nella finestra Tauri — 27 novembre 2026
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prova macOS Apple Silicon in profili temporanei, con clic background Orca nella finestra reale. Nessuna configurazione client, installazione personale o istanza Handy esistente modificata. Il backend, il download, la verifica SHA-256/firma, il rilevamento e la rimozione sono le primitive Rust del prodotto.
 
 ## Eseguito

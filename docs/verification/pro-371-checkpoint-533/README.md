@@ -1,5 +1,7 @@
 # Build locale Sh*ftAnything con 533 app
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 27 novembre 2026. Sorgente di entrambi i pacchetti `6fadcc03ef901762716c1d501ea3d15ef7d8f3b9`. Il catalogo include 45 schede di sicurezza difensiva, 18 di VPN e accesso remoto e 21 di rete. [Fonti delle ultime aggiunte](../pro-371-catalog-533/README.md)
 
 ## Mac Apple Silicon

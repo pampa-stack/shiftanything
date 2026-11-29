@@ -1,5 +1,7 @@
 # Trova app · design Doop
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prova del 27 novembre 2026 sulla finestra Tauri reale macOS arm64, 1440×900, usando profili temporanei. Il confronto con `runtime-find-app-it.webp` ha guidato larghezza, campo di ricerca, selezione del sistema e risultati a riga. La barra mantiene i controlli aggiunti al launcher e gli esempi successivi ai primi sette si possono espandere nella stessa pagina.
 
 - L’esempio di dettatura restituisce Handy, OpenWhispr Local e Whispering. Le righe mostrano logo, autore, stelle, motivazione, sistemi documentati, fonte e accesso alla scheda. Italiano · English

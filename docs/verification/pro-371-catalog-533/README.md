@@ -1,5 +1,7 @@
 # Cinque nuove app Avanzate
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Catalogo del 27 novembre 2026. Totale 533 schede, con 45 nella sicurezza difensiva, 18 in VPN e accesso remoto e 21 in rete. Ogni nuova scheda usa il repository canonico e una release stabile. Le stelle sono quelle lette da GitHub il 27 novembre.
 
 | App | Stelle | Licenza | Versione e piattaforme documentate | Interfaccia |

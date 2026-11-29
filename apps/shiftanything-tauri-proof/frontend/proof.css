@@ -111,3 +111,9 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .top .seg button.on { background:var(--tx); color:#08090A; font-weight:700; }
 .top .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
 [data-only-section][hidden], .rail .cat[hidden], .category-group[hidden] { display:none !important; }
+/* The footer lines about the verified list and the launcher update check (#91). In a narrow window the list line gives way first, with an ellipsis,
+   and the update check and the brand keep their words, with a gap between the items. The check's colour is --dim (5.8:1 on the bar), not --dim2 (3.3:1): it is the only sign of a failed check. */
+.status { gap:14px; }
+.status > .footer-brand { flex:none; white-space:nowrap; }
+.status > [data-catalog-info] { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.status > [data-update-check] { flex:none; white-space:nowrap; color:var(--dim); }

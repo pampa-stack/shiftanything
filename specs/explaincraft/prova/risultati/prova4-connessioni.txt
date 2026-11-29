@@ -1,0 +1,5 @@
+== prova 4, engine: connect() non Unix, per destinazione
+      5 htons(11555), sin_addr=inet_addr("127.0.0.1"
+== prova 4, ollama: connect() non Unix, per destinazione
+     10 htons(41165), sin_addr=inet_addr("127.0.0.1"
+     17 htons(42913), sin_addr=inet_addr("127.0.0.1"

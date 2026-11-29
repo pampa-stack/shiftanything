@@ -1,0 +1,38 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2026.906.222525
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\sunshine-v2026.906.222525.json
+OFFICIAL https://github.com/SunshineStream/Sunshine/releases/download/v2026.906.222525/Sunshine-Windows-AMD64-installer.msi bytes=33595392 sha256=59ed473a5bd77c6886f74674d9424336e829bae40494c76f9d69b3d5bd2bc89d
+PINNED v2026.906.222525 from GitHub
+AFTER version=2026.906.222525 source=Msi location=C:\Program Files\Sunshine\sunshine.exe package={CF727414-4CA1-4E43-8248-86D42E51A8C3}
+VERIFIED Sunshine-Windows-AMD64-installer.msi v2026.906.222525 bytes=33595392 sha256=59ed473a5bd77c6886f74674d9424336e829bae40494c76f9d69b3d5bd2bc89d
+PASS install 25.4s: Sunshine installed: 2026.906.222525
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\sunshine.txt
+### launch
+BEFORE version=2026.906.222525 source=Msi location=C:\Program Files\Sunshine\sunshine.exe package={CF727414-4CA1-4E43-8248-86D42E51A8C3}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name        Id MainWindowTitle FileVersion     Path                                  
+----        -- --------------- -----------     ----                                  
+sunshine  3744                 2026.906.222525 C:\Program Files\Sunshine\sunshine.exe
+sunshine 10812                 2026.906.222525 C:\Program Files\Sunshine\Sunshine.exe
+
+### window
+NO_WINDOW
+ERROR: STEP_FAILED update v2026.914.233613
+At C:\sq\w103\common103.ps1:31 char:28
++   if ($p.ExitCode -ne 0) { throw "STEP_FAILED $($a -join ' ')" }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED update v2026.914.233613:String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED update v2026.914.233613
+ 
+CYCLE_STOPPED sunshine at b
+
+### capture open-old.png 2026-11-29T15:39:26Z
+NO_WINDOW: no capture

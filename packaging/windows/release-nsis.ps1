@@ -26,6 +26,7 @@ if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new output direct
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Build on Windows x64.' }
 
 # The receipt names the commit, so the build must come from exactly that clean checkout.
+$SourceCommit = $SourceCommit.ToLowerInvariant()
 $head = Invoke-Native git.exe @('-C', $root, 'rev-parse', 'HEAD')
 if ($LASTEXITCODE -ne 0 -or $head -ne $SourceCommit) { throw "The checkout is at $head, not $SourceCommit." }
 $dirty = Invoke-Native git.exe @('-C', $root, 'status', '--porcelain')

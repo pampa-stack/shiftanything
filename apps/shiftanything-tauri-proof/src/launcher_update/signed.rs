@@ -303,7 +303,8 @@ fn installed_path() -> Result<PathBuf, &'static str> {
         return Err("installation_unsupported");
     }
     let exe = std::env::current_exe().and_then(std::fs::canonicalize).map_err(|_| "installation_unsupported")?;
-    // Read through the registry API: the values stay UTF-16, so paths with any characters compare exactly, and no console opens.
+    // Read through the registry API, so no console opens and paths with accented or non-Latin characters compare exactly.
+    // A path that is not valid Unicode cannot be read back as a String and fails safe as installation_unsupported.
     let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(UNINSTALL_KEY).map_err(|_| "installation_unsupported")?;
     let value = |name: &str| key.get_value::<String, _>(name).map_err(|_| "installation_unsupported");
     let folder = PathBuf::from(value("InstallLocation")?.trim_matches('"'));

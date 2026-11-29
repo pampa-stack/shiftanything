@@ -251,6 +251,9 @@ fn restart_when_idle(handle: AppHandle) {
                         }
                         Err(_) => None,
                     };
+                    // macOS and Linux have already installed the update: the old process must not keep running on new files.
+                    #[cfg(not(windows))]
+                    let staged = staged.or(Some(signed::Staged {}));
                     let result = staged.ok_or("restart_failed").and_then(|staged| signed::finish(&handle, staged));
                     if let Err(error) = result {
                         // The setup did not start: the current version keeps running.

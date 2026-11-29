@@ -89,6 +89,7 @@ def applica(difese, prodotti, scartate=frozenset()):
             fonti.append({
                 "profile": profilo_id, "feature": riga["id"], "source": riga["source"], "checked": DATA,
                 "quote": riga["quote"], "version": riga.get("version", "non indicata"), "note": riga.get("note", ""),
+                "read_by": riga.get("read_by", "script"),
             })
         fonti_uniche = [f["source"] for f in profilo["features"] if "checked" in f]
         if len(set(fonti_uniche)) != len(fonti_uniche):

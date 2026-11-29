@@ -28,6 +28,9 @@ pub struct Feature {
     pub id: String,
     pub name: Text,
     pub source: String,
+    /// Day (YYYY-MM-DD) the official page in `source` was read; absent on features not yet re-read.
+    #[serde(default)]
+    pub checked: Option<String>,
 }
 #[derive(Debug, Deserialize)]
 pub struct Text {

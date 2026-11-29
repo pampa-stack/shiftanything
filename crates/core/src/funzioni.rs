@@ -109,6 +109,39 @@ fn file(name: &str) -> Value {
 }
 
 #[test]
+fn every_shifter_profile_has_three_or_more_functions_each_with_its_own_dated_official_page() {
+    let funzioni = load();
+    assert!(!funzioni.profiles().is_empty());
+    for profile in funzioni.profiles() {
+        let id = text(&profile["id"]);
+        let features = list(&profile["features"]);
+        assert!(features.len() >= 3, "{id}: solo {} funzioni", features.len());
+        // Profiles re-read for #21 date every function; older profiles keep their sources until they are re-read.
+        let dated = features.iter().any(|feature| feature.get("checked").is_some());
+        let mut pages = BTreeSet::new();
+        for feature in features {
+            let name = text(&feature["id"]);
+            let source = text(&feature["source"]);
+            assert!(source.starts_with("https://"), "{id}/{name}: fonte non https");
+            if !dated {
+                continue;
+            }
+            // A fragment does not make a new page, except `#page=N` inside a PDF (one reference guide, many pages).
+            let page = match source.split_once('#') {
+                Some((base, fragment)) if base.ends_with(".pdf") && fragment.starts_with("page=") => source,
+                Some((base, _)) => base,
+                None => source,
+            };
+            assert!(pages.insert(page), "{id}/{name}: la stessa pagina serve due funzioni");
+            let checked = text(&feature["checked"]);
+            let day: jiff::civil::Date = checked.parse().unwrap_or_else(|_| panic!("{id}/{name}: data di lettura mancante o non valida"));
+            assert!(checked.len() == 10 && day <= jiff::Timestamp::now().to_zoned(jiff::tz::TimeZone::UTC).date(), "{id}/{name}: data nel futuro");
+            assert!(!text(&feature["name"]["it"]).is_empty() && !text(&feature["name"]["en"]).is_empty(), "{id}/{name}: nome");
+        }
+    }
+}
+
+#[test]
 fn every_card_declares_its_functions_and_only_for_known_definitions() {
     let funzioni = load();
     assert_eq!(funzioni.cards.len(), crate::curated::apps().len());

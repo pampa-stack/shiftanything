@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFS = ROOT / "crates/core/funzioni.json"
 FONTI = ROOT / "docs/verification/funzioni-schede-brevi-21/fonti.json"
 USER_AGENT = "ShiftAnything-verifica-fonti/1.0 (+https://github.com/pampa-stack/shiftanything)"
+USER_AGENT_CURL = "curl/8.5.0"
 MAX_BYTES = 4_000_000
 TIMEOUT = 20
 PAUSA = 1.0
@@ -98,20 +99,28 @@ def scarica(url):
         raise ValueError("fonte non https")
     _host_pubblico(parti.hostname)
     opener = urllib.request.build_opener(_SoloHttps())
-    richiesta = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,*/*;q=0.5"})
-    try:
-        with opener.open(richiesta, timeout=TIMEOUT) as risposta:
-            tipo = (risposta.headers.get("Content-Type") or "").lower()
-            if not any(kind in tipo for kind in ("text/", "html", "xml", "json", "markdown")):
-                raise ValueError(f"contenuto non di testo ({tipo or 'senza tipo'})")
-            grezzo = risposta.read(MAX_BYTES + 1)
-            if len(grezzo) > MAX_BYTES:
-                raise ValueError("pagina oltre 4 MB")
-            codifica = risposta.headers.get_content_charset() or "utf-8"
-    except urllib.error.HTTPError as error:
-        raise ValueError(f"HTTP {error.code}") from error
-    except (urllib.error.URLError, TimeoutError, OSError) as error:
-        raise ValueError(f"rete: {getattr(error, 'reason', error)}") from error
+    for agente in (USER_AGENT, USER_AGENT_CURL):
+        richiesta = urllib.request.Request(url, headers={"User-Agent": agente, "Accept": "text/html,text/plain,*/*;q=0.5"})
+        try:
+            return _leggi(opener, richiesta)
+        except urllib.error.HTTPError as error:
+            # Alcuni siti (Adobe) rifiutano ogni User-Agent che non sia quello di curl: una seconda prova con quello.
+            if error.code not in (403, 429) or agente == USER_AGENT_CURL:
+                raise ValueError(f"HTTP {error.code}") from error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            raise ValueError(f"rete: {getattr(error, 'reason', error)}") from error
+    raise ValueError("pagina non letta")
+
+
+def _leggi(opener, richiesta):
+    with opener.open(richiesta, timeout=TIMEOUT) as risposta:
+        tipo = (risposta.headers.get("Content-Type") or "").lower()
+        if not any(kind in tipo for kind in ("text/", "html", "xml", "json", "markdown")):
+            raise ValueError(f"contenuto non di testo ({tipo or 'senza tipo'})")
+        grezzo = risposta.read(MAX_BYTES + 1)
+        if len(grezzo) > MAX_BYTES:
+            raise ValueError("pagina oltre 4 MB")
+        codifica = risposta.headers.get_content_charset() or "utf-8"
     contenuto = grezzo.decode(codifica, errors="replace")
     if "json" in tipo or "markdown" in tipo or "text/plain" in tipo:
         return normalizza(contenuto)

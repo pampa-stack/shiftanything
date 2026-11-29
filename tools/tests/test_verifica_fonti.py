@@ -87,5 +87,36 @@ class Coerenza(unittest.TestCase):
         self.assertEqual(vf.coerenza(self.DIFESE, [riga]), [])
 
 
+class DatiVeri(unittest.TestCase):
+    """I dati del catalogo: nessun profilo SHIFTER con meno di 3 funzioni, ogni funzione riletta ha la sua pagina e la sua riga di fonte."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+
+        cls.difese = json.loads(vf.DEFS.read_text(encoding="utf-8"))
+        cls.righe = json.loads(vf.FONTI.read_text(encoding="utf-8")) if vf.FONTI.exists() else []
+
+    def test_nessun_profilo_ha_meno_di_tre_funzioni(self):
+        corti = {p["id"]: len(p["features"]) for p in self.difese["shifter"]["profiles"] if len(p["features"]) < 3}
+        self.assertEqual(corti, {})
+
+    def test_i_profili_riletti_datano_ogni_funzione_con_pagine_diverse(self):
+        import datetime
+
+        for profilo in self.difese["shifter"]["profiles"]:
+            funzioni = profilo["features"]
+            if not any("checked" in f for f in funzioni):
+                continue
+            pagine = [f["source"] if f["source"].split("#")[0].endswith(".pdf") and "#page=" in f["source"] else f["source"].split("#")[0] for f in funzioni]
+            self.assertEqual(len(set(pagine)), len(pagine), profilo["id"])
+            for f in funzioni:
+                self.assertTrue(f["source"].startswith("https://"), (profilo["id"], f["id"]))
+                self.assertLessEqual(datetime.date.fromisoformat(f["checked"]), datetime.date.today(), (profilo["id"], f["id"]))
+
+    def test_fonti_json_coincide_con_funzioni_json(self):
+        self.assertEqual(vf.coerenza(self.difese, self.righe), [])
+
+
 if __name__ == "__main__":
     unittest.main()

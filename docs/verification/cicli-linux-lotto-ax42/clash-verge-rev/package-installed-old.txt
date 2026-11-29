@@ -1,0 +1,1 @@
+clash-verge 2.5.9 amd64

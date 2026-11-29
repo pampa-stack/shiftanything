@@ -1,0 +1,16 @@
+2026-11-29T19:29:52+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58234109952
+DIGESTS launcher=sha256sum=github 5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf
+OFFICIAL v2.4.5 AppImage https://github.com/EasyTier/EasyTier/releases/download/v2.4.5/easytier-gui_2.4.5_amd64.AppImage bytes=95020224 sha256=5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 2, minor: 4, patch: 5 }) Launcher "/home/qa/Applications/easytier-gui_2.4.5_amd64.AppImage"
+FILE /home/qa/Applications/easytier-gui_2.4.5_amd64.AppImage version=2.4.5 bytes=95020224 sha256=5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf
+PASS easytier install 4703 ms "EasyTier installed: 2.4.5"
+total 92804
+drwxr-xr-x  2 qa qa     4096 Nov 29 19:29 .
+drwxr-x--- 11 qa qa     4096 Nov 29 19:29 ..
+-rwxr-xr-x  1 qa qa 95020224 Nov 29 19:29 easytier-gui_2.4.5_amd64.AppImage
+DIGESTS launcher=sha256sum=github 5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf
+OFFICIAL v2.4.5 AppImage https://github.com/EasyTier/EasyTier/releases/download/v2.4.5/easytier-gui_2.4.5_amd64.AppImage bytes=95020224 sha256=5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf
+DETECTED before open-old: Some("2.4.5") Some((Launcher, "/home/qa/Applications/easytier-gui_2.4.5_amd64.AppImage"))
+PASS easytier open-old 4259 ms "Launch request accepted"
+FAIL no window open-old

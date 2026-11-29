@@ -1,0 +1,6 @@
+title=CodeNomad
+WM_CLASS(STRING) = "codenomad-tauri", "Codenomad-tauri"
+WM_NAME(STRING) = "CodeNomad"
+_NET_WM_PID(CARDINAL) = 13473
+  Width: 1400
+  Height: 900

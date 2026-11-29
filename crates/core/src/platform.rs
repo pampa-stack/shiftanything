@@ -422,6 +422,22 @@ fn receipted_package<'a>(
     Some(kinds.contains(&kind).then(|| release.assets.iter().find(|asset| receipted(repo, release, asset)).map(|asset| (asset, kind))).flatten())
 }
 
+/// For an app of the AX42 lot (`crate::linux_lot`) on Linux x86_64, its package with a receipt in `release`: a
+/// third-party Debian package or AppImage, only that file (docs/install-sources.md). `None` when the app or the
+/// platform is not the lot's, so every other system goes by the rule it had.
+fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if platform != (Platform { os: Os::Linux, arch: Arch::X64 }) {
+        return None;
+    }
+    let recipe = crate::linux_lot::recipe(stems)?;
+    Some(
+        kinds
+            .contains(&recipe.kind)
+            .then(|| release.assets.iter().find(|asset| crate::linux_lot::asset_matches(recipe, release, asset)).map(|asset| (asset, recipe.kind)))
+            .flatten(),
+    )
+}
+
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -434,6 +450,9 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
 
     if !recipe_platform_verified(stems, platform) {
         return None;
+    }
+    if let Some(picked) = lot_package(release, stems, platform, kinds) {
+        return picked;
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return umi_ocr_archive(release, kinds);
@@ -779,6 +798,7 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
         Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
         Os::Linux => {
             crate::release::qualified_linux_appimage_recipe(stems).is_some()
+                || (platform.arch == Arch::X64 && crate::linux_lot::recipe(stems).is_some())
                 || (platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()))
         }
         Os::FreeBsd => false,
@@ -811,6 +831,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return platform == linux_x64;
+    }
+    // A package with a receipt is verified on Linux x86_64; every other system keeps the rules below.
+    if platform == linux_x64 && crate::linux_lot::recipe(stems).is_some() {
+        return true;
     }
     if platform.os == Os::MacOs && [crate::curated::RUFFLE.id, crate::curated::SIGIL.id].iter().any(|id| stems.contains(id)) {
         return platform == mac_arm64;

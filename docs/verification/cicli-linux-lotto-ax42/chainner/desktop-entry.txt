@@ -1,0 +1,12 @@
+== /usr/share/applications/chainner.desktop
+[Desktop Entry]
+Name=chaiNNer
+Comment=A flowchart-based image processing GUI
+GenericName=Image Processing GUI
+Exec=chainner %U
+Icon=chainner
+Type=Application
+StartupNotify=true
+Categories=Graphics;
+MimeType=application/json;
+

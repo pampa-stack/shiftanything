@@ -59,6 +59,22 @@ def png_con_pallini(larghezza=900, altezza=600, centri_y=(22, 22, 22), passo=40,
     return b"\x89PNG\r\n\x1a\n" + testa + chunk(b"IDAT", zlib.compress(b"".join(righe), 6)) + chunk(b"IEND", b"")
 
 
+def png_a_tavolozza(larghezza=900, altezza=600) -> bytes:
+    """Come `png_con_pallini` ma a 8 bit con tavolozza (come lo salvano pngquant e TinyPNG)."""
+    tavolozza = bytes((245, 245, 245) + (255, 95, 87) + (254, 188, 46) + (40, 200, 64))
+    righe = []
+    for y in range(altezza):
+        riga = bytearray(larghezza)
+        for numero in range(3):
+            cx, cy = 30 + numero * 40, 22
+            for x in range(cx - 12, cx + 13):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= 144:
+                    riga[x] = 1 + numero
+        righe.append(b"\0" + bytes(riga))
+    testa = chunk(b"IHDR", struct.pack(">IIBBBBB", larghezza, altezza, 8, 3, 0, 0, 0))
+    return b"\x89PNG\r\n\x1a\n" + testa + chunk(b"PLTE", tavolozza) + chunk(b"IDAT", zlib.compress(b"".join(righe), 6)) + chunk(b"IEND", b"")
+
+
 def profilo(costruttore=b"appl", piattaforma=b"APPL", descrizione=b"Display P3") -> bytes:
     testa = bytearray(128)
     testa[4:8], testa[40:44], testa[48:52] = costruttore, piattaforma, costruttore
@@ -119,6 +135,11 @@ class ClassificaTests(unittest.TestCase):
         elenco = cc.Elenco(scusate={hashlib.sha256(immagine).hexdigest(): {"schermo"}})
         self.assertEqual(regole(cc.classifica("docs/verification/x/vm.png", immagine, elenco)), {"macos"})
 
+    def test_a_macos_screenshot_name_or_a_mac_screen_size_is_refused_even_in_third_party_folders(self):
+        self.assertEqual(regole(cc.classifica("crates/core/tests/fixtures/Screenshot 2026-11-29 at 10.21.33.png", png(1111, 650))), {"nome"})
+        self.assertEqual(regole(cc.classifica("assets/x.png", png(2940, 1912))), {"macos"})
+        self.assertEqual(cc.classifica("assets/loop-macos-logo.png", png(128, 128)), [])
+
     def test_third_party_media_folders_are_not_checked_except_for_a_full_screen_image_with_signs_of_macos(self):
         self.assertEqual(cc.classifica("assets/catalog-media/x.png", png(1111, 650, iccp=("Display P3", profilo()))), [])
         self.assertEqual(cc.classifica("assets/catalog-media/x.png", png(1440, 900)), [])
@@ -140,6 +161,30 @@ class ClassificaTests(unittest.TestCase):
         trovate = cc.classifica("docs/verification/x/finestra.png", png_con_pallini())
         self.assertEqual(regole(trovate), {"macos"})
         self.assertIn("pallini", trovate[0].motivo)
+
+    def test_a_few_stray_pixels_of_the_same_colours_do_not_hide_the_window_buttons(self):
+        # nel Terminal di un Mac c'è testo verde e rosso accanto ai pallini: le macchie estranee non annullano il riconoscimento
+        immagine = png_con_pallini()
+        dati = zlib.decompress(immagine[immagine.index(b"IDAT") + 4:immagine.index(b"IEND") - 8])
+        riga = 1 + 900 * 3
+        modificati = bytearray(dati)
+        for x in range(150, 160):
+            for y in range(46, 52):
+                modificati[y * riga + 1 + x * 3:y * riga + 4 + x * 3] = bytes((40, 200, 64))
+        testa = immagine[:immagine.index(b"IDAT") - 4]
+        trovate = cc.classifica("docs/x/a.png", testa + chunk(b"IDAT", zlib.compress(bytes(modificati))) + chunk(b"IEND", b""))
+        self.assertEqual(regole(trovate), {"macos"})
+
+    def test_the_window_buttons_are_found_in_a_palette_png_too(self):
+        self.assertEqual(regole(cc.classifica("docs/x/a.png", png_a_tavolozza())), {"macos"})
+
+    def test_a_declared_huge_width_does_not_make_the_check_allocate_gigabytes(self):
+        larghezza = 1 << 21
+        testa = chunk(b"IHDR", struct.pack(">IIBBBBB", larghezza, 64, 8, 2, 0, 0, 0))
+        bomba = b"\x89PNG\r\n\x1a\n" + testa + chunk(b"IDAT", zlib.compress(b"\0" * (64 * (1 + larghezza * 3)), 9)) + chunk(b"IEND", b"")
+        inizio = time.monotonic()
+        cc.classifica("docs/x/a.png", bomba)
+        self.assertLess(time.monotonic() - inizio, 10)
 
     def test_three_coloured_dots_that_are_not_a_row_of_window_buttons_pass(self):
         self.assertEqual(cc.classifica("docs/verification/x/a.png", png_con_pallini(centri_y=(22, 60, 22))), [])
@@ -175,6 +220,20 @@ class ClassificaTests(unittest.TestCase):
                 "mappa.bmp": b"BM" + b"\0" * 60, "foto.heic": b"\0\0\0\x18ftypheic" + b"\0" * 20, "foto.jpg": b"\xff\xd8\xff\xe0\x00\x02"}
         for nome, dati in casi.items():
             self.assertIn("sconosciuta", regole(cc.classifica(f"docs/x/{nome}", dati)), nome)
+
+    def test_text_that_only_looks_like_a_signature_is_not_an_image(self):
+        for dati in (b"BMI,eta\n1,2\n", b"BMW is a car", b"\xff\x0a text"):
+            self.assertEqual(cc.classifica("docs/x/dati.csv", dati), [])
+
+    def test_linux_tools_that_say_screenshot_or_words_that_contain_apple_are_not_macos(self):
+        testi = [chunk(b"tEXt", b"Software\0gnome-screenshot"), chunk(b"tEXt", b"Title\0Screenshot from 2026-11-29 10-00-00"),
+                 chunk(b"tEXt", b"Comment\0pineapple and quartz countertop")]
+        self.assertEqual(cc.classifica("docs/x/a.png", png(1111, 650, extra=testi)), [])
+        self.assertEqual(regole(cc.classifica("docs/x/a.png", png(1111, 650, extra=[chunk(b"tEXt", b"Make\0Apple")]))), {"macos"})
+
+    def test_a_wide_and_low_banner_with_the_width_of_a_screen_is_not_a_screen(self):
+        self.assertEqual(cc.classifica("docs/x/banner.png", png(1280, 640)), [])
+        self.assertEqual(regole(cc.classifica("docs/x/quasi-schermo.png", png(1280, 700))), {"schermo"})
 
     def test_an_extension_that_lies_is_reported(self):
         self.assertIn("sconosciuta", regole(cc.classifica("docs/x/a.jpg", png(1111, 650))))
@@ -299,7 +358,7 @@ class ElencoTests(unittest.TestCase):
         # L'elenco per SHA-256 vale solo per le immagini che c'erano prima del controllo (#108). Una cattura nuova con la misura di uno
         # schermo passa con la provenienza (media-provenance.json), non con una riga qui: chi allarga l'elenco deve cambiare questo numero in revisione.
         elenco = cc.carica_elenco(cc.ELENCO)
-        self.assertLessEqual(len(elenco.scusate), 665)
+        self.assertLessEqual(len(elenco.scusate), 614)  # SHA-256 distinti (665 voci: alcune immagini compaiono con più nomi)
 
 
 class TreeAndPushTests(unittest.TestCase):
@@ -427,6 +486,36 @@ class TreeAndPushTests(unittest.TestCase):
         self.git(copia, "commit", "-q", "-m", "immagine e provenienza")
         ok = self.spingi(copia, "origin", "f/prove2")
         self.assertEqual(ok.returncode, 0, ok.stderr)
+
+    def test_after_a_rebase_onto_a_newer_base_the_commits_of_the_base_are_not_checked_again(self):
+        copia = self.repo_con_remoto()
+        self.git(copia, "checkout", "-q", "-b", "f/x")
+        self.scrivi(copia, "docs/verification/p/finestra.png", png(1111, 650))
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "mia")
+        self.assertEqual(self.spingi(copia, "origin", "f/x").returncode, 0)
+        self.installa(copia)
+        # un altro mette sul ramo principale un'immagine a schermo intero (senza hook), poi f/x si rifonda sopra
+        self.git(copia, "checkout", "-q", "main")
+        self.scrivi(copia, "docs/verification/q/altrui.png", png(1440, 900))
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "di un altro, senza hook")
+        self.git(copia, "push", "-q", "--no-verify", "origin", "main")
+        self.git(copia, "checkout", "-q", "f/x")
+        self.git(copia, "rebase", "-q", "main")
+        forzato = self.spingi(copia, "--force", "origin", "f/x")
+        self.assertEqual(forzato.returncode, 0, forzato.stderr)
+
+    def test_a_path_that_looks_like_git_metadata_does_not_confuse_the_listing(self):
+        copia = self.repo_con_remoto()
+        self.installa(copia)
+        self.git(copia, "checkout", "-q", "-b", "f/strano")
+        self.scrivi(copia, "docs/verification/p/:100644 100644 deadbeef.png", png(1440, 900))
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "nome strano")
+        fermo = self.spingi(copia, "origin", "f/strano")
+        self.assertNotEqual(fermo.returncode, 0)
+        self.assertIn("schermo", fermo.stderr)
 
     def test_the_hook_works_in_a_linked_worktree_and_uses_the_installed_file_of_the_clone(self):
         copia = self.repo_con_remoto()

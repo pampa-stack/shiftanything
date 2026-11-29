@@ -21,6 +21,7 @@ import re
 import resource
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 CONTEXT = "vps/catture"
@@ -78,12 +79,25 @@ def due(statuses: list[dict]) -> bool:
         return True
     if mine[0].get("state") in ("success", "failure"):
         return False
-    return sum(1 for item in mine if item.get("state") in ("pending", "error")) < MAX_ATTEMPTS
+    # come `controlli_pr.decide`: ogni giro lascia un `pending` e poi un `error`, quindi si conta il più numeroso dei due, non la somma
+    return max(sum(1 for item in mine if item.get("state") == state) for state in ("pending", "error")) < MAX_ATTEMPTS
 
 
 def safe_description(text: str) -> str:
     text = re.sub(r"[^\w .,:/()\[\]`'+×-]", "?", text)
     return text if len(text) <= MAX_DESCRIPTION else text[:MAX_DESCRIPTION - 1] + "…"
+
+
+def json_pages(text: str) -> list:
+    """`gh api --paginate` scrive una lista JSON dopo l'altra (una per pagina), senza separatore: le si legge una per una e si uniscono."""
+    decoder, position, found = json.JSONDecoder(), 0, []
+    text = text.strip()
+    while position < len(text):
+        page, position = decoder.raw_decode(text, position)
+        found += page if isinstance(page, list) else [page]
+        while position < len(text) and text[position].isspace():
+            position += 1
+    return found
 
 
 def limits() -> None:
@@ -122,18 +136,16 @@ class Runner:
         if self.dry_run:
             return ""
         try:
-            path = Path(os.environ.get("TMPDIR", "/tmp")) / f"catture-pr-{number}-{sha[:7]}.log"
-            path.write_text(text, encoding="utf-8")
-            try:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / f"catture-pr-{number}-{sha[:7]}.log"
+                path.write_text(text, encoding="utf-8")
                 result = subprocess.run(["gh", "gist", "create", str(path)], capture_output=True, text=True, timeout=120, check=False)
-            finally:
-                path.unlink(missing_ok=True)
             return result.stdout.strip().splitlines()[-1] if result.returncode == 0 and result.stdout.strip() else ""
         except (OSError, subprocess.TimeoutExpired):
             return ""
 
     def pulls(self) -> list[dict]:
-        found = json.loads(gh_api([f"repos/{self.repo}/pulls?state=open&per_page=100&sort=updated&direction=desc"]) or "[]")
+        found = json_pages(gh_api(["--paginate", f"repos/{self.repo}/pulls?state=open&per_page=100&sort=updated&direction=desc"]))
         chosen = [item for item in (eligible(pull, self.repo, self.authors) for pull in found) if item]
         return [item for item in chosen if self.only is None or item["number"] == self.only]
 
@@ -168,8 +180,8 @@ class Runner:
         if code == 0:
             self.post(sha, "success", "nessuna immagine vietata nei commit della PR")
             return "ok"
-        if code == 1:
-            rows = [line.strip() for line in output.splitlines() if FINDING.match(line)]
+        rows = [line.strip() for line in output.splitlines() if FINDING.match(line)]
+        if code == 1 and rows:  # un'uscita 1 senza nessuna riga di segnalazione non è «immagini vietate»: è un guasto del controllo
             self.post(sha, "failure", f"{len(rows)} immagini vietate o da classificare, per esempio {rows[0] if rows else '?'}", url)
             return "rosso"
         self.post(sha, "error", f"controllo non eseguito (uscita {code}): {output.splitlines()[-1] if output else ''}", url)

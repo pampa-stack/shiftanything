@@ -18,7 +18,8 @@ main() {
     esac
   done
   top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "Non sono in un repo git" >&2; exit 2; }
-  dir=$(git -C "$top" config --get core.hooksPath || true)
+  dir=$(git -C "$top" config --type=path --get core.hooksPath || true)
+  if [ -n "$dir" ]; then echo "Nota: core.hooksPath punta a $dir: l'hook va lì, e vale per ogni repo che lo usa." >&2; fi
   if [ -z "$dir" ]; then dir=$(git -C "$top" rev-parse --git-path hooks); fi
   case "$dir" in /*) ;; *) dir="$top/$dir" ;; esac
   sorgente="$top/tools/hooks/pre-push"
@@ -32,7 +33,8 @@ main() {
   if [ -e "$destinazione" ] && ! grep -q "$MARCA" "$destinazione"; then
     if [ "$forza" != 1 ]; then
       echo "C'è già un pre-push che non è il nostro: $destinazione" >&2
-      echo "Richiama il nostro dal tuo (legge lo stesso stdin):   \"$sorgente\" \"\$@\" || exit 1" >&2
+      echo "Per tenere anche il tuo, nel tuo pre-push salva lo stdin e passalo a tutti e due (il primo che lo legge lo consuma):" >&2
+      echo "    in=\$(cat); printf '%s\\n' \"\$in\" | <il tuo comando> \"\$@\" || exit 1; printf '%s\\n' \"\$in\" | \"$sorgente\" \"\$@\" || exit 1" >&2
       echo "oppure rilancia con --forza (lo sostituisce e tiene $destinazione.prima)." >&2
       exit 1
     fi

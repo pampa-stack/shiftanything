@@ -34,7 +34,7 @@ Tabella «pezzo → repo che lo fa già»: in `spec.md`. Nostro codice nuovo = c
 - **Falsi positivi sulle dimensioni** (una finestra 1440 di larghezza per davvero): si scusa con una riga e un motivo. Le catture nuove si ritagliano più strette dello schermo, quindi passano senza.
 - **Firme e dimensioni di macOS cambiano** con le versioni: l'elenco è una costante in cima al modulo, e `sconosciuta` ferma quel che non si sa leggere.
 - **Hook non installato / `--no-verify`**: il controllo c'è anche nei controlli PR (albero), ma solo su PR di autori ammessi e sull'albero in cima.
-- **Il controllo legge byte di terzi** (PNG di una PR): solo intestazioni, decompressione con tetto, nessun codice eseguito; sul VPS gira nel contenitore senza rete.
+- **Il controllo legge byte di terzi** (PNG di una PR): solo intestazioni, decompressione con tetto per file, nessun codice eseguito. Nel test sull'albero gira nel contenitore senza rete; `vps/catture` lo lancia sull'host della copia dedicata con limiti di memoria (2 GiB) e di CPU (300 s) e un ambiente ridotto, senza segreti.
 
 ## Dopo la critica (versione 2)
 

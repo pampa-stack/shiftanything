@@ -35,11 +35,12 @@ SCHERMI_BASE = (
     (1280, 800), (1440, 900), (1470, 956), (1512, 982), (1728, 1117), (2560, 1600), (2880, 1800), (2940, 1912), (3024, 1964),
     (3456, 2234), (1920, 1080), (2560, 1440), (3840, 2160),
     (1710, 1107), (1680, 1050), (2560, 1664), (2240, 1260), (5120, 2880), (3420, 2214),
+    (1920, 1200), (2048, 1280), (1792, 1120), (2304, 1440), (3072, 1920), (6016, 3384),
 )
 SCHERMI = frozenset({(w * k, h * k) for w, h in SCHERMI_BASE for k in (1, 2)})
 LARGHEZZE = frozenset(w for w, _ in SCHERMI)
 # Misure esatte che hanno solo i Mac (portatili e iMac, anche raddoppiate): una cattura così blocca sempre, anche con la provenienza.
-SCHERMI_DI_MAC = frozenset({(w * k, h * k) for w, h in ((1470, 956), (1512, 982), (1728, 1117), (1710, 1107), (2560, 1664), (2240, 1260)) for k in (1, 2)}
+SCHERMI_DI_MAC = frozenset({(w * k, h * k) for w, h in ((1470, 956), (1512, 982), (1728, 1117), (1710, 1107), (2560, 1664), (2240, 1260), (1792, 1120), (2304, 1440), (3072, 1920), (6016, 3384)) for k in (1, 2)}
                            | {(2880, 1800), (3024, 1964), (3456, 2234)})
 
 # La provenienza che fa passare una misura da schermo: un file `media-provenance.json` nella cartella dell'immagine (o in una sopra) con
@@ -57,12 +58,15 @@ CARTELLE_DI_TERZI = (
 CARTELLE_SALTATE = frozenset({".git", "target", "node_modules", ".claude", "__pycache__"})
 
 ESTENSIONI = frozenset({".png", ".jpg", ".jpeg", ".jpe", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".avif", ".jxl"})
-VIDEO = frozenset({".mov", ".mp4", ".m4v", ".webm", ".mkv", ".avi"})  # una cattura può essere un filmato: non si sa leggere, si segnala
+VIDEO = frozenset({".mov", ".mp4", ".m4v", ".webm", ".mkv", ".avi", ".pdf", ".psd", ".jp2"})  # una cattura può essere un filmato o un PDF: non si sa leggere, si segnala
 REGOLE_SCUSABILI = frozenset({"schermo", "sconosciuta"})  # `nome` non si scusa mai; `macos` solo per grafica di terzi con fonte
 
 # Segni di macOS nei metadati. Si cerca nel testo (EXIF, XMP, chunk di testo, commenti; anche UTF-16) e nell'intestazione dell'ICC.
-SEGNI_TESTO = (b"com.apple", b"apple inc", b"apple computer", b"macos", b"mac os x", b"coregraphics", b"quartz", b"screenshot",
+# Parole intere (`apple` non è `pineapple`). `screenshot` conta solo dentro EXIF e XMP, dove lo scrive `screencapture`: nei chunk di testo
+# lo scrivono anche gli strumenti di Linux (`gnome-screenshot`).
+SEGNI_TESTO = (b"com.apple", b"apple inc", b"apple computer", b"macos", b"mac os x", b"coregraphics", b"quartz pdfcontext",
                b"display p3", b"color lcd", b"apple")
+SEGNI_SOLO_EXIF = (b"screenshot",)
 SEGNI_ICC = (b"Display P3", b"Color LCD", b"Apple")
 PEZZI_DI_NOME = frozenset({"mac", "macos", "macbook", "macbookair", "macbookpro", "osx", "darwin", "apple"})
 NOME_CATTURA_MAC = re.compile(r"(screen ?shot|schermata|captura de pantalla|capture d.écran|bildschirmfoto)[^/]*\d[.:]\d\d[.:]\d\d", re.I)
@@ -76,7 +80,7 @@ ANGOLO = (200, 64)  # colonne e righe lette in alto a sinistra: bastano per i pa
 TETTO_DECOMPRESSIONE = 4 << 20  # in totale per file: oltre, l'immagine è «da classificare»
 TETTO_FILE = 64 << 20  # un'immagine più grande non si legge
 FIRME = (
-    (b"\x89PNG\r\n\x1a\n", "png"), (b"\xff\xd8\xff", "jpeg"), (b"GIF87a", "gif"), (b"GIF89a", "gif"), (b"BM", "bmp"),
+    (b"\x89PNG\r\n\x1a\n", "png"), (b"\xff\xd8\xff", "jpeg"), (b"GIF87a", "gif"), (b"GIF89a", "gif"),
     (b"II*\x00", "tiff"), (b"MM\x00*", "tiff"),
 )
 NON_LETTI = frozenset({"bmp", "tiff", "heic", "avif", "jxl"})
@@ -145,15 +149,22 @@ def formato_da_firma(dati: bytes) -> str:
         return "heic"
     if dati[4:8] == b"ftyp" and dati[8:12] in (b"avif", b"avis"):
         return "avif"
-    if dati.startswith((b"\xff\x0a", b"\x00\x00\x00\x0cJXL ")):
+    if dati[:2] == b"BM" and len(dati) >= 18 and dati[6:10] == b"\0\0\0\0" and struct.unpack("<I", dati[14:18])[0] in (12, 40, 52, 56, 64, 108, 124):
+        return "bmp"
+    if dati.startswith(b"\x00\x00\x00\x0cJXL "):
         return "jxl"
     return ""
 
 
-def segni_nel_testo(testo: bytes) -> list[str]:
+def parola_intera(segno: bytes, testo: bytes) -> bool:
+    return re.search(rb"(?<![a-z0-9])" + re.escape(segno) + rb"(?![a-z0-9])", testo) is not None
+
+
+def segni_nel_testo(testo: bytes, exif: bool = False) -> list[str]:
     """I segni di macOS in un blocco di testo. Un commento EXIF in UTF-16 ha un byte nullo fra le lettere: si cerca anche senza i nulli."""
     cercato = {testo.lower(), testo.replace(b"\0", b"").lower()}
-    return sorted({segno.decode() for segno in SEGNI_TESTO if any(segno in pezzo for pezzo in cercato)})
+    segni = SEGNI_TESTO + (SEGNI_SOLO_EXIF if exif else ())
+    return sorted({segno.decode() for segno in segni if any(parola_intera(segno, pezzo) for pezzo in cercato)})
 
 
 def segni_icc(profilo: bytes, nome: str = "") -> list[str]:
@@ -162,14 +173,14 @@ def segni_icc(profilo: bytes, nome: str = "") -> list[str]:
     trovati = []
     if len(profilo) >= 128 and (profilo[4:8] == b"appl" or profilo[48:52] == b"appl"):
         trovati.append("profilo colore di Apple")
-    trovati += [f"profilo colore «{segno.decode()}»" for segno in SEGNI_ICC if segno in profilo]
+    trovati += [f"profilo colore «{segno.decode()}»" for segno in SEGNI_ICC if parola_intera(segno.lower(), profilo.lower())]
     if nome.strip().lower() == "icc profile" and not trovati:
         trovati.append("profilo «ICC Profile» (CoreGraphics)")
     return sorted(set(trovati))
 
 
-def testo_dei_metadati(immagine: Immagine, corpo: bytes) -> None:
-    immagine.segni += [f"testo «{segno}» nei metadati" for segno in segni_nel_testo(corpo)]
+def testo_dei_metadati(immagine: Immagine, corpo: bytes, exif: bool = False) -> None:
+    immagine.segni += [f"testo «{segno}» nei metadati" for segno in segni_nel_testo(corpo, exif)]
 
 
 def leggi_png(dati: bytes, immagine: Immagine, budget: Budget) -> None:
@@ -177,7 +188,7 @@ def leggi_png(dati: bytes, immagine: Immagine, budget: Budget) -> None:
         immagine.problemi.append("PNG senza IHDR")
         return
     immagine.larghezza, immagine.altezza = struct.unpack(">II", dati[16:24])
-    posizione, finito, idat = 8, False, []
+    posizione, finito, idat, tavolozza = 8, False, [], b""
     while posizione + 8 <= len(dati):
         (lunghezza,) = struct.unpack(">I", dati[posizione:posizione + 4])
         tipo = dati[posizione + 4:posizione + 8]
@@ -186,6 +197,8 @@ def leggi_png(dati: bytes, immagine: Immagine, budget: Budget) -> None:
             break
         if tipo == b"IDAT":
             idat.append(corpo)
+        elif tipo == b"PLTE":
+            tavolozza = corpo
         elif tipo == b"iCCP":
             fine_nome = corpo.find(b"\0")
             profilo = budget.decomprimi(corpo[fine_nome + 2:]) if fine_nome >= 0 else None
@@ -195,7 +208,7 @@ def leggi_png(dati: bytes, immagine: Immagine, budget: Budget) -> None:
                 immagine.segni += segni_icc(profilo, corpo[:fine_nome].decode("latin-1"))
             immagine.segni += [f"profilo di nome «{segno}»" for segno in segni_nel_testo(corpo[:max(fine_nome, 0)])]
         elif tipo == b"eXIf":
-            testo_dei_metadati(immagine, corpo)
+            testo_dei_metadati(immagine, corpo, exif=True)
         elif tipo == b"zTXt":
             fine = corpo.find(b"\0")
             pieno = budget.decomprimi(corpo[fine + 2:]) if fine >= 0 else None
@@ -206,13 +219,14 @@ def leggi_png(dati: bytes, immagine: Immagine, budget: Budget) -> None:
             campi = corpo.split(b"\0", 1)
             resto = campi[1] if len(campi) == 2 else b""
             testo = corpo
+            xmp = corpo.startswith(b"XML:com.adobe.xmp")
             if resto[:1] == b"\x01":  # testo compresso: dopo metodo, lingua e parola tradotta
                 pezzi = resto[2:].split(b"\0", 2)
                 pieno = budget.decomprimi(pezzi[2]) if len(pezzi) == 3 else None
                 if pieno is None:
                     immagine.problemi.append("chunk iTXt che non si decomprime")
                 testo = campi[0] + b"\0" + (pieno or b"")
-            testo_dei_metadati(immagine, testo)
+            testo_dei_metadati(immagine, testo, exif=xmp)
         elif tipo == b"tEXt":
             testo_dei_metadati(immagine, corpo)
         if tipo == b"IEND":
@@ -221,8 +235,8 @@ def leggi_png(dati: bytes, immagine: Immagine, budget: Budget) -> None:
         posizione += 12 + lunghezza
     if not finito:
         immagine.problemi.append("PNG troncato (manca IEND)")
-    righe = angolo_png(dati[16:29], b"".join(idat)) if idat else None
-    if righe and ci_sono_i_pallini(righe, 3 if dati[25] == 2 else 4):
+    angolo = angolo_png(dati[16:29], b"".join(idat), tavolozza) if idat else None
+    if angolo and ci_sono_i_pallini(*angolo):
         immagine.segni.append("i tre pallini colorati di una finestra macOS in alto a sinistra")
 
 
@@ -251,7 +265,7 @@ def leggi_jpeg(dati: bytes, immagine: Immagine) -> None:
         elif marcatore == 0xE2 and corpo.startswith(b"ICC_PROFILE\0") and len(corpo) > 14:
             icc_pezzi[corpo[12]] = corpo[14:]
         elif 0xE0 <= marcatore <= 0xEF or marcatore == 0xFE:
-            testo_dei_metadati(immagine, corpo)
+            testo_dei_metadati(immagine, corpo, exif=marcatore == 0xE1)
         if marcatore == 0xDA:  # inizio dei dati: i metadati stanno prima
             break
         posizione += 2 + lunghezza
@@ -282,7 +296,7 @@ def leggi_webp(dati: bytes, immagine: Immagine) -> None:
         elif tipo == b"ICCP":
             immagine.segni += segni_icc(corpo)
         elif tipo in (b"EXIF", b"XMP "):
-            testo_dei_metadati(immagine, corpo)
+            testo_dei_metadati(immagine, corpo, exif=True)
         posizione += 8 + lunghezza + (lunghezza & 1)
     if not immagine.larghezza:
         immagine.problemi.append("WebP senza dimensioni leggibili")
@@ -327,14 +341,20 @@ def riga_filtrata(filtro: int, riga: bytearray, prima: bytearray, bpp: int) -> b
     return riga
 
 
-def angolo_png(intestazione: bytes, idat: bytes) -> list[bytearray] | None:
-    """Le prime righe, limitate alle prime colonne, di un PNG a 8 bit RGB o RGBA non interlacciato; None se è un altro tipo."""
+TETTO_ANGOLO = 8 << 20  # byte decompressi per guardare l'angolo: una larghezza dichiarata enorme non fa crescere la memoria
+
+
+def angolo_png(intestazione: bytes, idat: bytes, tavolozza: bytes = b"") -> tuple[list[bytearray], int] | None:
+    """Le prime righe, limitate alle prime colonne, come righe RGB o RGBA, di un PNG a 8 bit (RGB, RGBA o a tavolozza) non interlacciato;
+    None se è un altro tipo o se la misura dichiarata chiederebbe troppa memoria. Dà anche i byte per pixel."""
     larghezza, altezza, profondita, tipo, _, _, interlaccio = struct.unpack(">IIBBBBB", intestazione[:13])
-    if profondita != 8 or tipo not in (2, 6) or interlaccio or not larghezza or not altezza:
+    if profondita != 8 or tipo not in (2, 3, 6) or interlaccio or not larghezza or not altezza or (tipo == 3 and not tavolozza):
         return None
-    bpp = 3 if tipo == 2 else 4
+    bpp = {2: 3, 3: 1, 6: 4}[tipo]
     lunga = 1 + larghezza * bpp
     righe = min(ANGOLO[1], altezza)
+    if lunga * righe > TETTO_ANGOLO:
+        return None
     try:
         bruto = zlib.decompressobj().decompress(idat, lunga * righe)
     except zlib.error:
@@ -347,17 +367,42 @@ def angolo_png(intestazione: bytes, idat: bytes) -> list[bytearray] | None:
         fatta = riga_filtrata(pezzo[0], bytearray(pezzo[1:1 + colonne]), prima, bpp)
         if fatta is None:
             return None
-        fuori.append(fatta)
         prima = fatta
-    return fuori
+        if tipo == 3:
+            rgb = bytearray()
+            for indice in fatta:
+                rgb += tavolozza[indice * 3:indice * 3 + 3].ljust(3, b"\0")
+            fatta = rgb
+        fuori.append(fatta)
+    return fuori, (3 if tipo == 3 else bpp)
 
 
 INTERVALLI = tuple(tuple((c - PALLINI_TOLLERANZA, c + PALLINI_TOLLERANZA) for c in colore) for colore in PALLINI)
 
 
+def macchie(punti: set) -> list[tuple[float, float, int, int, int]]:
+    """Le componenti connesse di un insieme di pixel: (centro x, centro y, larghezza, altezza, pixel). Pixel estranei non rovinano le altre."""
+    visti, trovate = set(), []
+    for inizio in sorted(punti):
+        if inizio in visti:
+            continue
+        pila, gruppo = [inizio], []
+        visti.add(inizio)
+        while pila:
+            x, y = pila.pop()
+            gruppo.append((x, y))
+            for vicino in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1), (x + 1, y + 1), (x - 1, y - 1), (x + 1, y - 1), (x - 1, y + 1)):
+                if vicino in punti and vicino not in visti:
+                    visti.add(vicino)
+                    pila.append(vicino)
+        xs, ys = [p[0] for p in gruppo], [p[1] for p in gruppo]
+        trovate.append(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(xs) - min(xs) + 1, max(ys) - min(ys) + 1, len(gruppo)))
+    return trovate
+
+
 def ci_sono_i_pallini(righe: list[bytearray], bpp: int) -> bool:
-    """Tre gruppi di pixel rosso, giallo e verde della misura di un pallino, con i centri sulla stessa riga e a distanza uguale."""
-    gruppi: list[list[tuple[int, int]]] = [[], [], []]
+    """Tre macchie rosso, giallo e verde della misura di un pallino, con i centri sulla stessa riga e a distanza uguale."""
+    gruppi: list[set] = [set(), set(), set()]
     for y, riga in enumerate(righe):
         for x in range(0, len(riga) - bpp + 1, bpp):
             r, g, b = riga[x], riga[x + 1], riga[x + 2]
@@ -365,20 +410,17 @@ def ci_sono_i_pallini(righe: list[bytearray], bpp: int) -> bool:
                 continue
             for indice, ((r0, r1), (g0, g1), (b0, b1)) in enumerate(INTERVALLI):
                 if r0 <= r <= r1 and g0 <= g <= g1 and b0 <= b <= b1:
-                    gruppi[indice].append((x // bpp, y))
+                    gruppi[indice].add((x // bpp, y))
                     break
-    centri = []
-    for punti in gruppi:
-        if len(punti) < 40:
-            return False
-        xs, ys = [p[0] for p in punti], [p[1] for p in punti]
-        larghezza, altezza = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
-        if not (8 <= larghezza <= 32 and 8 <= altezza <= 32):
-            return False
-        centri.append(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
-    (x1, y1), (x2, y2), (x3, y3) = centri
-    passo1, passo2 = x2 - x1, x3 - x2
-    return abs(y1 - y2) <= 2 and abs(y2 - y3) <= 2 and 10 <= passo1 <= 64 and abs(passo1 - passo2) <= max(2.0, passo1 * 0.15)
+    candidati = [[m for m in macchie(punti) if 8 <= m[2] <= 32 and 8 <= m[3] <= 32 and m[4] >= 40] for punti in gruppi]
+    for rosso in candidati[0]:
+        for giallo in candidati[1]:
+            for verde in candidati[2]:
+                passo1, passo2 = giallo[0] - rosso[0], verde[0] - giallo[0]
+                if (abs(rosso[1] - giallo[1]) <= 2 and abs(giallo[1] - verde[1]) <= 2 and 10 <= passo1 <= 64
+                        and abs(passo1 - passo2) <= max(2.0, passo1 * 0.15)):
+                    return True
+    return False
 
 
 def leggi_immagine(dati: bytes) -> Immagine:
@@ -549,7 +591,9 @@ class ProvenienzaGit(Provenienza):
             return None
         percorso = f"{cartella}/{FILE_PROVENIENZA}" if cartella else FILE_PROVENIENZA
         risultato = subprocess.run(["git", "-C", str(self.radice), "show", f"{commit}:{percorso}"], capture_output=True, check=False)
-        return risultato.stdout.decode("utf-8", "replace") if risultato.returncode == 0 else None
+        if risultato.returncode != 0 or len(risultato.stdout) > 1 << 20:  # una provenienza da più di 1 MiB non è una provenienza
+            return None
+        return risultato.stdout.decode("utf-8", "replace")
 
 
 def classifica(percorso: str, dati: bytes, elenco: Elenco | None = None, commit: str = "", provenienza: Provenienza | None = None) -> list[Segnalazione]:
@@ -568,14 +612,18 @@ def classifica(percorso: str, dati: bytes, elenco: Elenco | None = None, commit:
     if sotto in VIDEO:
         if di_terzi(percorso):
             return []
-        return [Segnalazione(percorso, "sconosciuta", "filmato: il controllo non lo sa leggere (una cattura può essere un filmato)", sha, commit)]
+        return [Segnalazione(percorso, "sconosciuta", "filmato, PDF o formato che il controllo non sa leggere (una cattura può essere anche questo)", sha, commit)]
     if sotto not in ESTENSIONI and not formato:
         return []
     immagine = leggi_immagine(dati)
     trovate: list[tuple[str, str]] = []
     if di_terzi(percorso):
         # media di terzi: non si controlla, tranne la cattura a schermo intero con segni di macOS
-        if (immagine.larghezza, immagine.altezza) in SCHERMI and immagine.segni:
+        if NOME_CATTURA_MAC.search(percorso):
+            trovate.append(("nome", "il nome è quello che macOS dà a una cattura (anche in una cartella di media di terzi)"))
+        if (immagine.larghezza, immagine.altezza) in SCHERMI_DI_MAC:
+            trovate.append(("macos", f"{immagine.larghezza}×{immagine.altezza} è la misura di uno schermo di Mac, in una cartella di media di terzi"))
+        elif (immagine.larghezza, immagine.altezza) in SCHERMI and immagine.segni:
             trovate.append(("macos", f"{immagine.larghezza}×{immagine.altezza} a schermo intero con segni di macOS ({immagine.segni[0]}), in una cartella di media di terzi"))
     else:
         nome = nome_sospetto(percorso)
@@ -590,7 +638,7 @@ def classifica(percorso: str, dati: bytes, elenco: Elenco | None = None, commit:
             trovate.append(("macos", f"{dimensioni[0]}×{dimensioni[1]} è la misura di uno schermo di Mac: con questa misura non c'è provenienza che tenga"))
         elif dimensioni in SCHERMI:
             trovate.append(("schermo", f"{dimensioni[0]}×{dimensioni[1]} è la misura di uno schermo intero comune"))
-        elif immagine.larghezza in LARGHEZZE:
+        elif immagine.larghezza in LARGHEZZE and immagine.altezza * 2 > immagine.larghezza:  # un banner largo e basso (1280×640) non è uno schermo
             trovate.append(("schermo", f"larghezza {immagine.larghezza} uguale a quella di uno schermo intero ({dimensioni[0]}×{dimensioni[1]})"))
     scusate = set(elenco.scusate.get(sha, set()))
     if provenienza is not None and any(regola == "schermo" for regola, _ in trovate) and provenienza.trova(percorso, sha, commit):
@@ -635,15 +683,15 @@ def git(*argomenti: str, radice: Path = ROOT) -> bytes:
 
 
 def da_escludere(remoto_sha: str, nome_remoto: str, radice: Path) -> list[str]:
-    """Cosa il remoto ha già, come argomenti per `rev-list --not`: la sua punta se la conosciamo; altrimenti (ramo nuovo, o punta mai
-    scaricata) tutti i rami remoti di quel remoto, o di tutti. Si controlla di più, mai di meno."""
-    if remoto_sha and set(remoto_sha) != {"0"}:
+    """Cosa il remoto ha già, come argomenti per `rev-list --not`: la punta del ramo se la conosciamo, e **sempre** anche tutti i rami remoti di
+    quel remoto (o di tutti, se non ne conosciamo il nome): dopo un rebase la punta vecchia non basta, e i commit del ramo base sono già su
+    GitHub. Si controlla di più solo quando la copia locale dei rami remoti è vecchia, mai di meno."""
+    escludi = ["--remotes=" + nome_remoto] if nome_remoto and re.fullmatch(r"[A-Za-z0-9._-]+", nome_remoto) else ["--remotes"]
+    if remoto_sha and set(remoto_sha) != {"0"} and re.fullmatch(r"[0-9a-f]{40}", remoto_sha):
         conosciuto = subprocess.run(["git", "-C", str(radice), "cat-file", "-e", f"{remoto_sha}^{{commit}}"], capture_output=True, check=False)
         if conosciuto.returncode == 0:
-            return [remoto_sha]
-    if nome_remoto and re.fullmatch(r"[A-Za-z0-9._-]+", nome_remoto):
-        return [f"--remotes={nome_remoto}"]
-    return ["--remotes"]
+            escludi.append(remoto_sha)
+    return escludi
 
 
 def oggetti_da_mandare(locale: str, escludi: list[str], radice: Path = ROOT) -> list[tuple[str, str, str]]:
@@ -653,13 +701,15 @@ def oggetti_da_mandare(locale: str, escludi: list[str], radice: Path = ROOT) -> 
     trovati: list[tuple[str, str, str]] = []
     commit, meta = "", None
     for pezzo in uscita.split(b"\0"):
-        if pezzo.startswith(b"\x01"):
-            commit, meta = pezzo[1:].decode(), None
-        elif pezzo.lstrip(b"\n").startswith(b":"):
-            meta = pezzo.lstrip(b"\n").split()
-        elif meta is not None and pezzo:
-            trovati.append((commit, meta[3].decode(), pezzo.decode("utf-8", "replace")))
+        if meta is not None:  # dopo la riga dei metadati viene il percorso, qualunque cosa contenga
+            trovati.append((commit, meta, pezzo.decode("utf-8", "replace")))
             meta = None
+        elif re.fullmatch(rb"\x01[0-9a-f]{40}", pezzo):
+            commit = pezzo[1:].decode()
+        else:
+            riga = re.fullmatch(rb"\n?:[0-7]{6} [0-7]{6} [0-9a-f]{40} ([0-9a-f]{40}) [AM]", pezzo)
+            if riga:
+                meta = riga.group(1).decode()
     visti = {sha for _, sha, _ in trovati}
     for riga in git("rev-list", "--objects", locale, "--not", *escludi, radice=radice).decode("utf-8", "replace").splitlines():
         sha, _, percorso = riga.partition(" ")
@@ -822,8 +872,8 @@ def main(argv: list[str] | None = None) -> int:
     argomenti = parse(argv)
     try:
         return argomenti.esegui(argomenti)
-    except (ElencoNonValido, RuntimeError, OSError) as errore:
-        print(f"controllo delle immagini: {errore}", file=sys.stderr)
+    except Exception as errore:  # noqa: BLE001 - un guasto del controllo è un'uscita 2, mai un «immagine vietata» (1) né un «passa» (0)
+        print(f"controllo delle immagini: {type(errore).__name__}: {errore}", file=sys.stderr)
         return 2
 
 

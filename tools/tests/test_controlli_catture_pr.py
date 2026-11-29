@@ -1,5 +1,6 @@
 """Offline: il controllo delle catture sulle PR (`tools/controlli_catture_pr.py`) con un `gh` finto e un remoto git locale."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -62,7 +63,16 @@ class EligibilityTests(unittest.TestCase):
         self.assertFalse(runner.due([{"context": runner.CONTEXT, "state": "failure"}, {"context": runner.CONTEXT, "state": "pending"}]))
         self.assertTrue(runner.due([{"context": runner.CONTEXT, "state": "error"}]))
         self.assertFalse(runner.due([{"context": runner.CONTEXT, "state": "error"}] * 3))
+        # ogni giro lascia un `pending` e un `error`: due giri non sono sei tentativi
+        self.assertTrue(runner.due([{"context": runner.CONTEXT, "state": s} for s in ("error", "pending", "error", "pending")]))
+        self.assertFalse(runner.due([{"context": runner.CONTEXT, "state": s} for s in ("error", "pending") * 3]))
         self.assertTrue(runner.due([{"context": "vps/controlli", "state": "success"}]))
+
+
+class PaginationTests(unittest.TestCase):
+    def test_pages_written_one_after_the_other_are_joined(self):
+        self.assertEqual(runner.json_pages('[{"a":1}][{"a":2}]\n[]'), [{"a": 1}, {"a": 2}])
+        self.assertEqual(runner.json_pages(""), [])
 
 
 class RunnerTests(unittest.TestCase):
@@ -143,9 +153,13 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual([item["state"] for item in scritti if item["state"] != "pending"], ["failure"])
 
     def test_a_pr_cannot_excuse_its_own_image_by_changing_the_list_it_carries(self):
-        sha = "b" * 64
-        info = self.pr(4, immagini=[("docs/verification/x/intera.png", png(1440, 900))],
-                       toccare_elenco={"gruppi": [{"motivo": "motivo abbastanza lungo", "file": {"docs/verification/x/intera.png": sha}}]})
+        immagine = png(1440, 900)
+        sha = hashlib.sha256(immagine).hexdigest()
+        info = self.pr(4, immagini=[("docs/verification/x/intera.png", immagine)],
+                       toccare_elenco={"gruppi": [{"motivo": "motivo abbastanza lungo", "regole": ["schermo"], "file": {"docs/verification/x/intera.png": sha}}]})
+        # prova che l'elenco della PR, se fosse usato, scuserebbe davvero l'immagine
+        self.assertEqual(runner.sys.modules["controllo_catture"].classifica("docs/verification/x/intera.png", immagine,
+                         runner.sys.modules["controllo_catture"].carica_elenco(self.lavoro / "tools" / "catture-eccezioni.json")), [])
         # l'elenco della PR scusa tutto ciò che vuole, ma il giro usa quello del ramo principale della copia dedicata
         _, scritti = self.esegui([info])
         self.assertEqual([item["state"] for item in scritti if item["state"] != "pending"], ["failure"])
@@ -184,6 +198,31 @@ class RunnerTests(unittest.TestCase):
 
 
 class ScriptTests(unittest.TestCase):
+    def prova(self, principale, catture):
+        """Lancia deploy/controlli-pr.sh con due script finti (`catture` None = il ramo non ce l'ha); dà (uscita, stdout)."""
+        with tempfile.TemporaryDirectory() as cartella:
+            base = Path(cartella)
+            seme, copia, stato = base / "seme", base / "copia", base / "stato"
+            (seme / "tools").mkdir(parents=True)
+            (seme / "deploy" / "controlli-pr").mkdir(parents=True)
+            (seme / "tools" / "controlli_pr.py").write_text(f"#!/usr/bin/env python3\nimport sys\nprint('PRINCIPALE')\nsys.exit({principale})\n", encoding="utf-8")
+            if catture is not None:
+                (seme / "tools" / "controlli_catture_pr.py").write_text(f"#!/usr/bin/env python3\nimport sys\nprint('CATTURE')\nsys.exit({catture})\n", encoding="utf-8")
+            (seme / "deploy" / "controlli-pr" / "Dockerfile").write_text("FROM ubuntu:24.04\n", encoding="utf-8")
+            subprocess.run([*GIT, "init", "-q", "-b", "f/prova", str(seme)], check=True)
+            subprocess.run([*GIT, "-C", str(seme), "add", "-A"], check=True)
+            subprocess.run([*GIT, "-C", str(seme), "commit", "-q", "-m", "ramo"], check=True)
+            subprocess.run([*GIT, "clone", "-q", str(seme), str(copia)], check=True, capture_output=True)
+            ambiente = {**os.environ, "CONTROLLI_COPIA": str(copia), "CONTROLLI_STATO": str(stato), "CONTROLLI_RAMO": "f/prova"}
+            risultato = subprocess.run([str(ROOT / "deploy" / "controlli-pr.sh")], env=ambiente, capture_output=True, text=True, timeout=60, check=False)
+            return risultato.returncode, risultato.stdout
+
+    def test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine(self):
+        self.assertEqual(self.prova(0, 7), (7, "PRINCIPALE\nCATTURE\n"))
+        self.assertEqual(self.prova(0, 0), (0, "PRINCIPALE\nCATTURE\n"))
+        self.assertEqual(self.prova(0, None), (0, "PRINCIPALE\n"))
+        self.assertEqual(self.prova(3, 7), (3, "PRINCIPALE\nCATTURE\n"))
+
     def test_the_deploy_script_runs_the_catture_step_after_the_main_one_and_keeps_the_exit_code_of_the_first(self):
         with tempfile.TemporaryDirectory() as cartella:
             base = Path(cartella)

@@ -144,7 +144,11 @@ async def main():
             print(f"PASS sh*fter stdio: {len(all_profiles)} profiles; explicit/manual selection and evidence reuse")
             print(f"PASS stdio MCP: {filters['total']} apps, combined filters, unknown/deferred IDs rejected, exactly 6 read-only tools")
 
+    await bridge_checks(root, params)
+    await packaged_checks(expected_total)
 
+
+async def bridge_checks(root, params):
     with tempfile.TemporaryDirectory(prefix=".mcp-proof-", dir=root) as folder:
         bridge = Path(folder)
         app = dict(id="handy", detected=True, installed=False, compatible=True, installable=True, update_available=False, job=None)
@@ -153,13 +157,23 @@ async def main():
             state["updated_at"] = int(time.time())
             (bridge / "snapshot.json").write_text(json.dumps(state))
         publish()
-        params.args += ["--bridge-root", folder]
+        params = params.model_copy(update={"args": [*params.args, "--bridge-root", folder]})
         async with stdio_client(params) as (reader, writer):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 async def call(name, **args):
-                    result = await session.call_tool(name, args)
-                    assert not result.isError, result
+                    # The server calls a snapshot older than 10 s stale. The real launcher republishes it all the time; a fixture
+                    # stamping it once failed whenever an earlier call stalled (an fsync on a busy disk took 18 s: #94). So the
+                    # snapshot is republished before every call, and a call the server refused as stale (a stall between the
+                    # stamp and the server's read) is made again, at most 3 times. The server checks staleness before it does
+                    # anything, so repeating is safe; no other answer is repeated, and no assertion below expects "stale".
+                    for _ in range(3):
+                        publish()
+                        result = await session.call_tool(name, args)
+                        assert not result.isError, result
+                        if (result.structuredContent or {}).get("error") != "launcher_unavailable_or_stale":
+                            break
+                    assert (result.structuredContent or {}).get("error") != "launcher_unavailable_or_stale", "snapshot still stale after 3 tries"
                     return result.structuredContent
                 for op in ["update", "update_all", "open", "remove", "cancel"]:
                     assert (await call("request_action", operation=op, app_ids=["handy"]))["error"] == "invalid_native_state"
@@ -214,6 +228,8 @@ async def main():
                     (bridge / "request.json").unlink()
                 print("PASS stdio action bridge with explicit temporary IPC fixtures: state rejection, bounded queue, cancellation, unknown IDs/tasks, outcomes, symlink rejection and complete publications")
 
+
+async def packaged_checks(expected_total):
     if len(sys.argv) > 1:
         config = json.loads(Path(sys.argv[1]).read_text())["mcpServers"]["shiftanything"]
         packaged = StdioServerParameters(command=config["command"], args=config["args"])

@@ -1720,27 +1720,6 @@ pub const ZULIP: crate::CraftApp = crate::CraftApp {
     mac_team: Some("66KHCWMEYB"),
 };
 
-pub const NORMCAP: crate::CraftApp = crate::CraftApp {
-    id: "normcap",
-    name: "NormCap",
-    tagline: "Copy text from a screen region with local OCR",
-    repo: "dynobo/normcap",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [70, 120, 200],
-    ink_light: [36, 74, 140],
-    ink_dark: [150, 190, 245],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "dynobo",
-    msi_publisher: None,
-    bundle: None,
-    site: Some("https://dynobo.github.io/normcap/"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const LOCALLY_UNCENSORED: crate::CraftApp = crate::CraftApp {
     id: "locally-uncensored",
     name: "Locally Uncensored",
@@ -3929,7 +3908,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     QALCULATE,
     PDFARRANGER,
     SCREENTOGIF,
-    NORMCAP,
     LOCALLY_UNCENSORED,
     JASP,
     AIDER_DESK,

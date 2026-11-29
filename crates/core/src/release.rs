@@ -1773,7 +1773,6 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "meetily" => WindowsMsiRecipe { display_names: &["meetily"], ..publisher(c::MEETILY.repo, &["Meetily", "meetily"]) },
         "vscodium" => WindowsMsiRecipe { display_prefix: Some("VSCodium "), exes: &["VSCodium.exe"], ..publisher(c::VSCODIUM.repo, &["VSCodium"]) },
         "anki" => publisher(c::ANKI.repo, &["Damien Elmes"]),
-        "sniffnet" => publisher(c::SNIFFNET.repo, &["Giuliano Bellini"]),
         "audacity" => WindowsMsiRecipe {
             display_names: &["Audacity 4.0"],
             folders: &["Audacity 4"],
@@ -1811,7 +1810,6 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         },
         "openpencil" => publisher(c::OPEN_PENCIL.repo, &["dannote"]),
         "screentogif" => publisher(c::SCREENTOGIF.repo, &["Nicke Manarin"]),
-        "normcap" => WindowsMsiRecipe { exes: &["NormCap.exe"], ..publisher(c::NORMCAP.repo, &["dynobo"]) },
         "locally-uncensored" => WindowsMsiRecipe { exes: &["locally-uncensored.exe"], ..publisher(c::LOCALLY_UNCENSORED.repo, &["PurpleDoubleD"]) },
         "jasp" => WindowsMsiRecipe {
             display_names: &["JASP Statistical Software"],
@@ -2452,14 +2450,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("dyad-darwin-arm64-1.24.0.zip", 130_496_464, "edd4dd227fd00d33350f5a25b8c1ca7ff7d67c2b44f637d03e8eef1e8785dbcb"),
             ("dyad_1.24.0_x86_64.AppImage", 144_435_704, "541e17691fe0bd342ac4ecf099b1d10fd0c7c9b7ebf0f26fc951882401e4c2f2"),
         ],
-        ("GyulyVGC/sniffnet", "v1.5.1") => &[
-            ("Sniffnet_LinuxAppImage_amd64.AppImage", 21_002_744, "04f209d5e45157c57a6fdf34acf82359df88be36046af247fa55693beda7722f"),
-            ("Sniffnet_Windows_x64.msi", 21_233_664, "3f4dacf273b0e5270d4055a6561c5b0e1e0747ef6530f984cc42389ebc401700"),
-        ],
-        ("GyulyVGC/sniffnet", "v1.6.0") => &[
-            ("Sniffnet_LinuxAppImage_amd64.AppImage", 18_721_272, "0d03ede587bd60f8d1aa84b007476aa8c88e63dd65c9e437fd70ab6ebc494d65"),
-            ("Sniffnet_Windows_x64.msi", 18_268_160, "37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00"),
-        ],
+        ("GyulyVGC/sniffnet", "v1.5.1") => {
+            &[("Sniffnet_LinuxAppImage_amd64.AppImage", 21_002_744, "04f209d5e45157c57a6fdf34acf82359df88be36046af247fa55693beda7722f")]
+        }
+        ("GyulyVGC/sniffnet", "v1.6.0") => {
+            &[("Sniffnet_LinuxAppImage_amd64.AppImage", 18_721_272, "0d03ede587bd60f8d1aa84b007476aa8c88e63dd65c9e437fd70ab6ebc494d65")]
+        }
         ("johnste/finicky", "v4.2.1") => &[("Finicky.dmg", 28_569_559, "4b6008735a2885d0ae6135ba0eaefa3e0fc4e8d84d0b6166bd79cc732e6091cc")],
         ("johnste/finicky", "v4.2.2") => &[("Finicky.dmg", 28_569_676, "5f0020782c9075d27411d6083d7be8663891e3146c86eafad118c44acc12208f")],
         ("Hammerspoon/hammerspoon", "1.1.0") => {
@@ -2950,9 +2946,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("PurpleDoubleD/locally-uncensored", "v3.1.2") => {
             &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")]
-        }
-        ("dynobo/normcap", "v0.6.0") => {
-            &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")]
         }
         ("jasp-stats/jasp-desktop", "v0.99.0") => {
             &[("JASP-0.99.0-Community.msi", 1_281_368_064, "5c5d6d0edac993bfb759aeff4b8be7f5a3b65bcdd7b280a66786791d249d800c")]

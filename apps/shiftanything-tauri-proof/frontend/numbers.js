@@ -53,15 +53,17 @@
       missing_signature: 'file online senza firma', bad_signature: 'firma del file online non valida', malformed: 'file online non leggibile',
       unsupported_format: 'file online più nuovo di questa versione', older: 'il file online è più vecchio', same_sequence_different_bytes: 'il file online non coincide con quello già visto',
       count_mismatch: 'file online con conteggi sbagliati', too_large: 'file online troppo grande', invalid_date: 'file online non valido',
-      too_many_entries: 'file online non valido', invalid_id: 'file online non valido', no_storage: 'cartella dati non disponibile'},
+      too_many_entries: 'file online non valido', invalid_id: 'file online non valido', no_storage: 'cartella dati non disponibile', isolated_profile: 'profilo di prova: nessun download'},
     en: {key_not_configured: 'online updates not active yet', network: 'network unreachable', not_published: 'no online list yet',
       missing_signature: 'online file has no signature', bad_signature: 'online file signature is not valid', malformed: 'online file is not readable',
       unsupported_format: 'online file is newer than this version', older: 'the online file is older', same_sequence_different_bytes: 'the online file differs from the one already seen',
       count_mismatch: 'online file counts do not match', too_large: 'online file is too large', invalid_date: 'online file is not valid',
-      too_many_entries: 'online file is not valid', invalid_id: 'online file is not valid', no_storage: 'data folder not available'},
+      too_many_entries: 'online file is not valid', invalid_id: 'online file is not valid', no_storage: 'data folder not available', isolated_profile: 'verification profile: no download'},
   };
   const catalogSources = {it: {remote: 'scaricato ora', cache: 'copia salvata', bundled: 'incorporato nell’app'}, en: {remote: 'downloaded now', cache: 'saved copy', bundled: 'built into the app'}};
-  function catalogLine(info, system, language = document.documentElement.lang) {
+  const systemNames = {MacOs: 'macOS', Linux: 'Linux', Windows: 'Windows', FreeBsd: 'FreeBSD'};
+  function catalogLine(info, os, language = document.documentElement.lang) {
+    const system = systemNames[os] || os;
     if (!info || typeof info.date !== 'string' || !catalogSources.en[info.source]) return '';
     const key = /^it\b/i.test(language) ? 'it' : 'en';
     const day = new Date(`${info.date}T00:00:00Z`);

@@ -11,7 +11,8 @@ scarica all'avvio, così una nuova verifica arriva a tutti senza una nuova uscit
    `pampa-stack/shiftanything`. Una richiesta, un solo salto verso il CDN delle release GitHub.
 2. Usa il file valido più nuovo; altrimenti la copia salvata; altrimenti l'elenco incorporato
    (`verified-platforms.json` + `catalog-edition.json`). Lo stato vale per tutto il processo.
-3. La barra di stato dice la data dell'elenco, quante app verificate per questo sistema e da dove
+3. Due avvii nello stesso istante possono scrivere la copia salvata uno dopo l'altro: l'app rilegge la copia subito prima di scrivere e non la fa mai tornare indietro per effetto dell'ultimo scrittore, ma una corsa strettissima può lasciare per un'esecuzione una sequenza più bassa; l'avvio dopo la ripara (non c'è un blocco sul file).
+4. La barra di stato dice la data dell'elenco, quante app verificate per questo sistema e da dove
    viene («scaricato ora», «copia salvata», «incorporato nell'app» con il motivo), e avvisa se
    l'elenco ha più di 30 giorni.
 
@@ -93,7 +94,7 @@ SHIFT_CATALOG_TEST_BASE=http://127.0.0.1:8099/ SHIFT_CATALOG_TEST_PUBLIC_KEY_FIL
   cargo run -p shiftanything-tauri-proof --features catalog-test-endpoint
 ```
 
-In un profilo di verifica isolato l'app usa sempre l'elenco incorporato, tranne con questa feature (cartella dati del profilo). Il server serve `shift-catalog-v1.signed` firmato con la chiave di prova. Con una firma rotta
+In un profilo di verifica isolato l'app usa sempre l'elenco incorporato (la barra dice «profilo di prova: nessun download»), tranne con questa feature e con entrambe le variabili impostate (cartella dati del profilo). Il server serve `shift-catalog-v1.signed` firmato con la chiave di prova. Con una firma rotta
 l'app mostra l'elenco incorporato e il motivo.
 
 Il catalogo del launcher egui (getartcraft.com) è un altro file: vedi [hosted-catalog.md](hosted-catalog.md).

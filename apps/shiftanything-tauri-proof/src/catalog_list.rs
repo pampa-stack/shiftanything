@@ -46,24 +46,28 @@ fn bundled_only(reason: Option<Reject>) -> Active {
 fn build(paths: &Paths) -> Active {
     let names = platform_names(Platform::current());
     let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
-    let bundled = bundled();
-    #[cfg(feature = "catalog-test-endpoint")]
-    if let Some(active) = test_endpoint(paths, &bundled, platform) {
-        return active;
-    }
-    shift_catalog::load_at_startup(paths, &bundled, platform, shift_catalog::today(), has_recipe)
+    shift_catalog::load_at_startup(paths, &bundled(), platform, shift_catalog::today(), has_recipe)
 }
 
-/// Reads the list once, at start-up. A verification profile (isolated) never touches the network or
-/// the user's saved copy: it uses the list built into the app, so a proof gives the same result on
-/// every machine (the test build may download, into the profile's own folder). Tests do not call
-/// this: they see the list built into the app.
+/// Reads the list once, at start-up. A verification profile (isolated) never downloads from GitHub
+/// and never touches the user's saved copy: it uses the list built into the app, so a proof gives
+/// the same result on every machine. Only the test build, with both test variables set, may
+/// download, from its loopback server and into the profile's own folder. Tests do not call this:
+/// they see the list built into the app.
 pub fn init(isolated: bool, root: &std::path::Path) {
-    ACTIVE.get_or_init(|| match (isolated, Paths::new()) {
-        (true, _) if cfg!(feature = "catalog-test-endpoint") => build(&Paths::under(root)),
-        (true, _) => bundled_only(None),
-        (false, Ok(paths)) => build(&paths),
-        (false, Err(_)) => bundled_only(Some(Reject::NoStorage)),
+    ACTIVE.get_or_init(|| {
+        if isolated {
+            #[cfg(feature = "catalog-test-endpoint")]
+            if let Some(active) = test_endpoint(&Paths::under(root)) {
+                return active;
+            }
+            let _ = root;
+            return bundled_only(Some(Reject::IsolatedProfile));
+        }
+        match Paths::new() {
+            Ok(paths) => build(&paths),
+            Err(_) => bundled_only(Some(Reject::NoStorage)),
+        }
     });
 }
 
@@ -84,7 +88,7 @@ pub fn verified(platform: Option<Platform>) -> &'static BTreeSet<String> {
 /// Test builds only: a loopback server and a public key from a file, to prove the whole path
 /// (download, signature, fallback) on a real window. Both variables must be set, or nothing changes.
 #[cfg(feature = "catalog-test-endpoint")]
-fn test_endpoint(paths: &Paths, bundled: &Catalog, platform: Option<(&str, &str)>) -> Option<Active> {
+fn test_endpoint(paths: &Paths) -> Option<Active> {
     use artcraft_launcher_core::shift_catalog::{MAX_BODY_BYTES, key_from_pem};
     let base = std::env::var("SHIFT_CATALOG_TEST_BASE").ok()?;
     let key_file = std::env::var_os("SHIFT_CATALOG_TEST_PUBLIC_KEY_FILE")?;
@@ -99,7 +103,9 @@ fn test_endpoint(paths: &Paths, bundled: &Catalog, platform: Option<(&str, &str)
     let budget = shift_catalog::STARTUP_BUDGET;
     let fetch: shift_catalog::Fetch =
         Box::new(move || artcraft_launcher_native::http::Http::new()?.get_release_asset(&url, &base, MAX_BODY_BYTES + 129, budget));
-    let (catalog, source, reason) = shift_catalog::choose(&shift_catalog::cache_path(paths), bundled, key, Some(fetch), budget);
+    let names = platform_names(Platform::current());
+    let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
+    let (catalog, source, reason) = shift_catalog::choose(&shift_catalog::cache_path(paths), &bundled(), key, Some(fetch), budget);
     Some(Active::new(&catalog, source, reason, platform, shift_catalog::today(), has_recipe))
 }
 

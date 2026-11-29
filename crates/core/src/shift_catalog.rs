@@ -54,6 +54,8 @@ pub enum Reject {
     InvalidId,
     /// No folder to keep the saved copy in.
     NoStorage,
+    /// A verification profile: it never downloads, so a proof gives the same result everywhere.
+    IsolatedProfile,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -455,7 +457,9 @@ mod tests {
         #[derive(Deserialize)]
         struct Edition {
             sequence: u64,
+            date: String,
             content_sha256: String,
+            file_sha256: String,
         }
         let list = include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json");
         let edition = include_str!("../../../apps/shiftanything-tauri-proof/catalog-edition.json");
@@ -466,6 +470,17 @@ mod tests {
         assert_eq!(
             format!("{:x}", Sha256::digest(canonical.as_bytes())),
             edition.content_sha256,
+            "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
+        );
+        // The exact bytes of the edition's file (the app compares an online file of the same
+        // sequence with this hash): the script writes the same compact JSON with sorted keys, then `\n`.
+        let counts: BTreeMap<_, BTreeMap<_, _>> = parsed.iter().map(|(s, a)| (s, a.iter().map(|(arch, ids)| (arch, ids.len())).collect())).collect();
+        let document =
+            serde_json::json!({"format": 1, "sequence": edition.sequence, "date": edition.date, "verified_platforms": parsed, "counts": counts});
+        let file = format!("{document}\n");
+        assert_eq!(
+            format!("{:x}", Sha256::digest(file.as_bytes())),
+            edition.file_sha256,
             "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
         );
         assert!(edition.sequence >= 1);

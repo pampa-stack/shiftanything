@@ -97,7 +97,8 @@ def render(edition, verified):
         "verified_platforms": verified,
         "counts": counts_of(verified),
     }
-    data = (json.dumps(document, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
+    # Chiavi ordinate: lo stesso testo lo ricostruisce il test Rust dell'edizione incorporata (BTreeMap).
+    data = (json.dumps(document, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
     if len(data) > MAX_BYTES:
         raise Refused(f"il file è {len(data)} byte: il tetto è {MAX_BYTES}")
     return data

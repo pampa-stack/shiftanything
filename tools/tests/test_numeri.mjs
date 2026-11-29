@@ -99,6 +99,14 @@ test('on load the page and every app detail template are rewritten', () => {
   assert.equal(inTemplate.textContent, '★ 12,3k');
 });
 
+test('the footer line writes the system by its name and one app in the singular', () => {
+  const {catalogLine} = load('en');
+  const info = {source: 'bundled', sequence: 1, date: '2026-11-29', platform_count: 1, needs_update: 0, age_days: 0, stale: false, reason: 'isolated_profile'};
+  assert.equal(catalogLine(info, 'MacOs', 'en'), 'Verified list of 29 Nov 2026 · 1 app for macOS · built into the app (verification profile: no download)');
+  assert.equal(load('it').catalogLine({...info, reason: 'no_storage'}, 'Windows', 'it'),
+    'Elenco verificato del 29 nov 2026 · 1 app per Windows · incorporato nell’app (cartella dati non disponibile)');
+});
+
 test('the footer line names the date, the count for this system, the source and the reason a newer list was not used', () => {
   const {catalogLine} = load('en');
   const base = {source: 'remote', sequence: 4, date: '2026-12-04', platform_count: 282, needs_update: 0, age_days: 3, stale: false, reason: null};

@@ -20,7 +20,7 @@ fn dispatch(app_id: &str, target: &str, opener: impl FnOnce(&std::ffi::OsStr) ->
 fn allowed(app: &App, target: &str) -> bool {
     let repo = app.repo.trim_end_matches('/');
     [app.repo.as_str(), &app.website, &app.license_url].contains(&target)
-        || app.agent.source.as_deref() == Some(target)
+        || app.agent.iter().any(|entry| entry.source() == target || entry.repo() == Some(target))
         || app.media_source.as_str() == Some(target)
         || app.review.as_ref().is_some_and(|review| review.source.as_deref() == Some(target) || review.sources.iter().any(|source| source == target))
         || app.stars.as_ref().is_some_and(|stars| stars.source == target || target == format!("{repo}/stargazers"))

@@ -131,9 +131,25 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path) -> Result<(), String> {
     // Folders last, so a read-only mode doesn't stop their children from being written.
     directories.sort_by(|a, b| b.path_bytes().cmp(&a.path_bytes()));
     for mut dir in directories {
+        let name = dir.path().map_err(|e| e.to_string())?.into_owned();
         dir.unpack_in(staged).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+        make_owner_writable(&staged.join(name))?;
     }
     Ok(())
+}
+
+/// Gives the owner full access to a folder the archive unpacked. Without it a folder the archive
+/// marks read-only (0o555) cannot be emptied, so an update, a removal and the cleanup of the
+/// staging copy would all fail on it.
+fn make_owner_writable(dir: &Path) -> Result<(), String> {
+    let meta = std::fs::symlink_metadata(dir).map_err(|e| format!("couldn't read an archive folder ({e})"))?;
+    if !meta.is_dir() {
+        return Ok(());
+    }
+    let mode = meta.permissions().mode() | 0o700;
+    // The last component is not a link (checked above), and every link in the archive points at a
+    // plain sibling name (`plain_relative`), so the chmod stays inside our own staging folder.
+    std::fs::set_permissions(dir, std::fs::Permissions::from_mode(mode)).map_err(|e| format!("couldn't prepare an archive folder ({e})")) // NOSONAR
 }
 
 /// Copies the user's settings files from the installed copy into the staged one.
@@ -316,6 +332,30 @@ mod tests {
         remove(&app(), &LAYOUT, &paths).unwrap();
         assert!(!paths.apps().join("umi-ocr").exists());
         assert!(remove(&app(), &LAYOUT, &paths).unwrap_err().contains("isn't installed"));
+    }
+
+    fn with_read_only_folders(version: &str) -> Vec<Item<'static>> {
+        let mut items = demo(version, "default");
+        items.push(Item::Dir("demo/lib/", 0o555));
+        items.push(Item::Dir("demo/lib/deep/", 0o500));
+        items.push(Item::File("demo/lib/deep/data.bin", b"deep", 0o444));
+        items
+    }
+
+    #[test]
+    fn folders_that_are_read_only_in_the_archive_still_update_and_remove() {
+        let (root, paths) = setup();
+        let folder = paths.apps().join("umi-ocr");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &with_read_only_folders("1")), &LAYOUT, &paths).unwrap();
+        for relative in ["lib", "lib/deep"] {
+            let mode = std::fs::metadata(folder.join(relative)).unwrap().permissions().mode();
+            assert_eq!(mode & 0o700, 0o700, "{relative} must stay writable by its owner");
+        }
+        let entry = install(&app(), &archive(root.path(), "v2.tar.xz", &with_read_only_folders("2")), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(entry).unwrap().contains("echo 2"));
+        assert!(!paths.apps().join(".umi-ocr.new").exists(), "staging is cleaned up");
+        remove(&app(), &LAYOUT, &paths).unwrap();
+        assert_eq!(tree_files(&folder), [PathBuf::from("data/.settings")]);
     }
 
     fn tree_files(root: &Path) -> Vec<PathBuf> {

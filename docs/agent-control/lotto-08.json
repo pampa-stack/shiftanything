@@ -1,0 +1,524 @@
+{
+  "lot": 8,
+  "apps": {
+    "bleachbit": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.bleachbit.org/doc/command-line-interface.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "guacamole": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://guacamole.apache.org/api-documentation/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "easytier": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/EasyTier/EasyTier",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "outline-vpn": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/OutlineFoundation/outline-server/blob/master/src/shadowbox/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "trayscale": [
+      {
+        "kind": "none",
+        "source": "https://github.com/DeedleFake/trayscale",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "tailscale-linux": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://tailscale.com/kb/1080/cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://tailscale.com/docs/reference/tailscale-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/HexSleeves/tailscale-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/HexSleeves/tailscale-mcp",
+        "stars": 156,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/YawLabs/tailscale-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/YawLabs/tailscale-mcp",
+        "stars": 39,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/jaxxstorm/tailscale-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/jaxxstorm/tailscale-mcp",
+        "stars": 36,
+        "license": "NOASSERTION"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/tailscale-mcp/tailscale-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/tailscale-mcp/tailscale-mcp",
+        "stars": 21,
+        "license": "Apache-2.0"
+      }
+    ],
+    "gui-for-singbox": [
+      {
+        "kind": "none",
+        "source": "https://gui-for-cores.github.io/guide/gfs/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "v2raya": [
+      {
+        "kind": "none",
+        "source": "https://github.com/v2rayA/v2rayA",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "sniffnet": [
+      {
+        "kind": "none",
+        "source": "https://sniffnet.app/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "termix": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.termix.site/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.termix.site/cli",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "simplewall": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/henrypp/simplewall#command-line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "karing": [
+      {
+        "kind": "none",
+        "source": "https://karing.app/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "zoraxy": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tobychui/zoraxy/wiki",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "graphite": [
+      {
+        "kind": "none",
+        "source": "https://graphite.art/learn/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "ardour": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://manual.ardour.org/lua-scripting/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://manual.ardour.org/lua-scripting/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://manual.ardour.org/using-control-surfaces/controlling-ardour-with-osc/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "euro-office": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://euro-office.github.io/documentation/configuration/commands/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "novnc": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/novnc/noVNC/blob/master/docs/API.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "ultravnc": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://uvnc.com/docs/ultravnc-server/51-ultravnc-server-commandline-parameters.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://uvnc.com/docs/ultravnc-viewer/52-ultravnc-viewer-commandline-parameters.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "deskreen": [
+      {
+        "kind": "none",
+        "source": "https://github.com/pavlobu/deskreen",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "moonlight": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/moonlight-stream/moonlight-qt/blob/master/app/cli/commandlineparser.cpp",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "sunshine": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2api.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "utm": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.getutm.app/scripting/scripting/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.getutm.app/scripting/scripting/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/michaelbarry/utm_mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/michaelbarry/utm_mcp",
+        "stars": 5,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/neverprepared/mcp-utm",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/neverprepared/mcp-utm",
+        "stars": 5,
+        "license": "NOASSERTION"
+      }
+    ],
+    "monitorcontrol": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MonitorControl/MonitorControl",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "rectangle": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/rxhanson/Rectangle#execute-an-action-by-url",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "ice": [
+      {
+        "kind": "none",
+        "source": "https://icemenubar.app",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "aerospace": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://nikitabobko.github.io/AeroSpace/commands",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "codeedit": [
+      {
+        "kind": "none",
+        "source": "https://codeedit.app",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "coteditor": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://coteditor.com/cot",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "karabiner-elements": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://karabiner-elements.pqrs.org/docs/manual/misc/command-line-interface/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "maccy": [
+      {
+        "kind": "none",
+        "source": "https://maccy.app",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "aerial": [
+      {
+        "kind": "none",
+        "source": "https://aerialscreensaver.github.io/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "background-music": [
+      {
+        "kind": "none",
+        "source": "https://github.com/kyleneideck/BackgroundMusic",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "iterm2": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://iterm2.com/python-api/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "xbar": [
+      {
+        "kind": "none",
+        "source": "https://github.com/matryer/xbar",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "alttab": [
+      {
+        "kind": "none",
+        "source": "https://alt-tab.app",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "hammerspoon": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.hammerspoon.org/docs/hs.ipc.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.hammerspoon.org/docs/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "amethyst": [
+      {
+        "kind": "none",
+        "source": "https://ianyh.com/amethyst/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "hidden-bar": [
+      {
+        "kind": "none",
+        "source": "https://d.foundation/opensource",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "easydict": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/tisfeng/Easydict/blob/dev/docs/user-docs/en/GUIDE.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "sketchybar": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://felixkratz.github.io/SketchyBar/config/events",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "playcover": [
+      {
+        "kind": "none",
+        "source": "https://docs.playcover.io/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "loop-macos": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/mrkai77/Loop#the-loop-command",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "boring-notch": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TheBoredTeam/boring.notch",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "netnewswire": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Ranchero-Software/NetNewsWire/blob/main/Mac/Resources/NetNewsWire.sdef",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/jellllly420/netnewswire-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/jellllly420/netnewswire-mcp",
+        "stars": 74,
+        "license": "NOASSERTION"
+      }
+    ],
+    "pock": [
+      {
+        "kind": "none",
+        "source": "https://pock.app/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "eul": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gao-sun/eul",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "sloth": [
+      {
+        "kind": "none",
+        "source": "https://sveinbjorn.org/sloth",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "clipy": [
+      {
+        "kind": "none",
+        "source": "https://clipy-app.com",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "virtualbuddy": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/insidegui/VirtualBuddy/blob/main/Documentation/CommandLine.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "wwdc": [
+      {
+        "kind": "none",
+        "source": "https://wwdc.io",
+        "verified_at": "2026-11-28"
+      }
+    ]
+  }
+}

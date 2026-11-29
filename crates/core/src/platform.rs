@@ -857,7 +857,7 @@ mod tests {
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-        for (app, tags) in [(OPENSCREEN, ["v2.3.0", "v2.4.0"]), (NEOVIDE, ["0.17.3", "0.17.4"])] {
+        for (app, tags) in [(OPENSCREEN, &["v2.3.0", "v2.4.0"][..]), (NEOVIDE, &["0.17.3", "0.17.4", "0.17.5"])] {
             for tag in tags {
                 let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
                 assert!(pick_asset(&release, &[app.id], mac, &[PackageKind::Dmg]).is_some());
@@ -894,45 +894,52 @@ mod tests {
 
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         for (id, releases) in [
-            ("lightcraft", [("v0.21.0", "lightcraft-0.21.0-windows-x64.msi"), ("v0.21.1", "lightcraft-0.21.1-windows-x64.msi")]),
-            ("photocraft", [("v0.23.0", "photocraft-0.23.0-windows-x64.msi"), ("v0.23.1", "photocraft-0.23.1-windows-x64.msi")]),
-            ("soundcraft", [("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
-            ("texturecraft", [("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
-            ("wordcraft", [("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
-            ("keepassxc", [("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
-            ("drawio", [("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
-            ("cadcraft", [("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),
-            ("craft-anything", [("v0.6.0", "craft-anything-0.6.0-windows-x64.msi"), ("v0.6.1", "craft-anything-0.6.1-windows-x64.msi")]),
-            ("deckcraft", [("v0.18.1", "deckcraft-0.18.1-windows-x64.msi"), ("v0.19.1", "deckcraft-0.19.1-windows-x64.msi")]),
-            ("designcraft", [("v0.20.1", "designcraft-0.20.1-windows-x64.msi"), ("v0.21.1", "designcraft-0.21.1-windows-x64.msi")]),
-            ("effectcraft", [("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
-            ("figcraft", [("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
-            ("filmcraft", [("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
-            ("gridcraft", [("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"), ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi")]),
-            ("pdfcraft", [("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
-            ("vectorcraft", [("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
-            ("solidcraft", [("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
-            ("handy", [("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
-            ("naps2", [("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
-            ("onionshare", [("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
-            ("rapidraw", [("v1.6.9", "01_RapidRAW_v1.6.9_windows_x64.msi"), ("v1.7.0", "01_RapidRAW_v1.7.0_windows_x64.msi")]),
-            ("rustdesk", [("1.5.1", "rustdesk-1.5.1-x86_64.msi"), ("1.5.3", "rustdesk-1.5.3-x86_64.msi")]),
-            ("bruno", [("v4.3.0", "bruno_4.3.0_x64_win.msi"), ("v4.4.0", "bruno_4.4.0_x64_win.msi")]),
-            ("zulip", [("v5.14.2", "Zulip-5.14.2-x64.msi"), ("v5.14.3", "Zulip-5.14.3-x64.msi")]),
-            ("termix", [("v26.11.2", "termix_windows_x64_msi.msi"), ("v26.11.3", "termix_windows_x64_msi.msi")]),
-            ("cryptomator", [("1.19.6", "Cryptomator-1.19.6-x64.msi"), ("1.19.7", "Cryptomator-1.19.7-x64.msi")]),
-            ("onlyoffice", [("v9.3.1", "DesktopEditors_x64.msi"), ("v9.4.0", "DesktopEditors_x64.msi")]),
-            ("deskreen", [("v3.2.15", "deskreen-ce-3.2.15-x64.msi"), ("v3.2.16", "deskreen-ce-3.2.16-x64.msi")]),
-            ("simplex-chat", [("v7.1.4", "simplex-desktop-windows-x86_64.msi"), ("v7.1.5", "simplex-desktop-windows-x86_64.msi")]),
-            ("epicenter-whispering", [("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
-            ("meetily", [("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
-            ("vscodium", [("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
+            (
+                "lightcraft",
+                &[
+                    ("v0.21.0", "lightcraft-0.21.0-windows-x64.msi"),
+                    ("v0.21.1", "lightcraft-0.21.1-windows-x64.msi"),
+                    ("v0.22.0", "lightcraft-0.22.0-windows-x64.msi"),
+                ][..],
+            ),
+            ("photocraft", &[("v0.23.0", "photocraft-0.23.0-windows-x64.msi"), ("v0.23.1", "photocraft-0.23.1-windows-x64.msi")]),
+            ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
+            ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
+            ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
+            ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
+            ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
+            ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),
+            ("craft-anything", &[("v0.6.0", "craft-anything-0.6.0-windows-x64.msi"), ("v0.6.1", "craft-anything-0.6.1-windows-x64.msi")]),
+            ("deckcraft", &[("v0.18.1", "deckcraft-0.18.1-windows-x64.msi"), ("v0.19.1", "deckcraft-0.19.1-windows-x64.msi")]),
+            ("designcraft", &[("v0.20.1", "designcraft-0.20.1-windows-x64.msi"), ("v0.21.1", "designcraft-0.21.1-windows-x64.msi")]),
+            ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
+            ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
+            ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
+            ("gridcraft", &[("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"), ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi")]),
+            ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
+            ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
+            ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
+            ("handy", &[("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
+            ("naps2", &[("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
+            ("onionshare", &[("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
+            ("rapidraw", &[("v1.6.9", "01_RapidRAW_v1.6.9_windows_x64.msi"), ("v1.7.0", "01_RapidRAW_v1.7.0_windows_x64.msi")]),
+            ("rustdesk", &[("1.5.1", "rustdesk-1.5.1-x86_64.msi"), ("1.5.3", "rustdesk-1.5.3-x86_64.msi")]),
+            ("bruno", &[("v4.3.0", "bruno_4.3.0_x64_win.msi"), ("v4.4.0", "bruno_4.4.0_x64_win.msi")]),
+            ("zulip", &[("v5.14.2", "Zulip-5.14.2-x64.msi"), ("v5.14.3", "Zulip-5.14.3-x64.msi")]),
+            ("termix", &[("v26.11.2", "termix_windows_x64_msi.msi"), ("v26.11.3", "termix_windows_x64_msi.msi")]),
+            ("cryptomator", &[("1.19.6", "Cryptomator-1.19.6-x64.msi"), ("1.19.7", "Cryptomator-1.19.7-x64.msi")]),
+            ("onlyoffice", &[("v9.3.1", "DesktopEditors_x64.msi"), ("v9.4.0", "DesktopEditors_x64.msi")]),
+            ("deskreen", &[("v3.2.15", "deskreen-ce-3.2.15-x64.msi"), ("v3.2.16", "deskreen-ce-3.2.16-x64.msi")]),
+            ("simplex-chat", &[("v7.1.4", "simplex-desktop-windows-x86_64.msi"), ("v7.1.5", "simplex-desktop-windows-x86_64.msi")]),
+            ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
+            ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
+            ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {
                 pick_asset(release, &[id], platform, kinds).map(|(asset, kind)| (asset.clone(), kind))
             };
-            for (tag, name) in releases {
+            for &(tag, name) in releases {
                 let mut release = release_from_sums(repo, tag, &[]);
                 let (verified, kind) = select(&release, windows, &[PackageKind::PortableZip, PackageKind::Msi]).unwrap();
                 assert_eq!(kind, PackageKind::Msi);
@@ -999,13 +1006,58 @@ mod tests {
     }
 
     #[test]
+    fn magpie_macos_takes_any_stable_build_of_the_fixed_file_with_a_digest_under_the_size_ceiling() {
+        use crate::curated::MAGPIE;
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let selects = |release: &Release, platform| pick_asset(release, &[MAGPIE.id], platform, &[PackageKind::Dmg]).is_some();
+        let dmg = |tag: &str| Asset {
+            name: "magpie-darwin-arm64.dmg".into(),
+            size: 47_765_247,
+            url: format!("https://github.com/yetone/magpie/releases/download/{tag}/magpie-darwin-arm64.dmg"),
+            sha256: Some("a1a341681060c6673ae2137dac0d8c27795ee77b3d915b440963f6307c50942c".into()),
+        };
+        // A build newer than every receipt.
+        let mut release = crate::release::release_from_sums(MAGPIE.repo, "v0.1.5063", &[]);
+        release.assets = vec![dmg("v0.1.5063")];
+        assert!(selects(&release, mac));
+        assert!(!selects(&release, Platform { arch: Arch::X64, ..mac }));
+        assert!(!selects(&release, Platform { os: Os::Linux, arch: Arch::X64 }));
+
+        let mut prerelease = release.clone();
+        prerelease.prerelease = true;
+        assert!(!selects(&prerelease, mac));
+        let good = dmg("v0.1.5063");
+        for substituted in [
+            Asset { sha256: None, ..good.clone() },
+            Asset { sha256: Some("not a digest".into()), ..good.clone() },
+            Asset { size: 0, ..good.clone() },
+            Asset { size: 96 * 1024 * 1024 + 1, ..good.clone() },
+            Asset { name: "magpie-darwin-amd64.dmg".into(), url: good.url.replace("arm64", "amd64"), ..good.clone() },
+            Asset { url: good.url.replace("yetone/magpie", "other/magpie"), ..good.clone() },
+            Asset { url: good.url.replace("v0.1.5063", "v0.1.5062"), ..good.clone() },
+        ] {
+            let mut untrusted = release.clone();
+            untrusted.assets = vec![substituted];
+            assert!(!selects(&untrusted, mac));
+        }
+
+        // A receipt, where one exists, still binds that release's size and digest.
+        let mut reviewed = crate::release::release_from_sums(MAGPIE.repo, "v0.1.5061", &[]);
+        reviewed.assets.retain(|asset| asset.name.ends_with(".dmg"));
+        assert!(selects(&reviewed, mac));
+        reviewed.assets[0].sha256 = Some("a".repeat(64));
+        assert!(!selects(&reviewed, mac));
+    }
+
+    #[test]
     fn super_productivity_macos_requires_stable_tag_and_official_arm64_asset() {
         use crate::curated::SUPER_PRODUCTIVITY;
         use crate::release::release_from_sums;
 
         let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let select = |release: &Release, target| pick_asset(release, &[SUPER_PRODUCTIVITY.id], target, &[PackageKind::Dmg]).is_some();
-        for tag in ["v20.0.0", "v20.1.0"] {
+        for tag in ["v20.0.0", "v20.1.0", "v20.2.0"] {
             let mut release = release_from_sums(SUPER_PRODUCTIVITY.repo, tag, &[]);
             assert!(select(&release, platform));
             assert!(!select(&release, Platform { arch: Arch::X64, ..platform }));
@@ -1055,77 +1107,77 @@ mod tests {
     fn qualified_mac_dmg_matches_only_the_exact_reviewed_apple_silicon_artifact() {
         let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags) in [
-            (crate::curated::OPENCLAW, ["v2026.11.9", "v2026.11.10"]),
-            (crate::curated::PLAYCOVER, ["3.0.0", "3.1.0"]),
-            (crate::curated::MATERIAL_MAKER, ["1.7", "1.8"]),
-            (crate::curated::MULLVAD_BROWSER, ["16.0.2", "16.0.3"]),
-            (crate::curated::OPENBOARD, ["v1.7.6", "v1.7.7"]),
-            (crate::curated::MARKEDIT, ["v1.37.0", "v1.37.1"]),
-            (crate::curated::CAPSO, ["v1.2.10", "v1.2.11"]),
-            (crate::curated::VORSSAINT, ["v3.4.4", "v3.4.5"]),
-            (crate::curated::ONIONSHARE, ["v2.7.2", "v2.7.3"]),
-            (crate::curated::ZULIP, ["v5.14.2", "v5.14.3"]),
-            (crate::curated::AIDER_DESK, ["v0.92.0", "v0.93.0"]),
-            (crate::curated::RUSTDESK, ["1.5.1", "1.5.3"]),
-            (crate::curated::DESKREEN, ["v3.2.15", "v3.2.16"]),
-            (crate::curated::MOONLIGHT, ["v6.1.0", "v6.2.0"]),
-            (crate::curated::SUNSHINE, ["v2026.906.222525", "v2026.914.233613"]),
-            (crate::curated::OPENTTD, ["15.2", "15.3"]),
-            (crate::curated::GNUCASH, ["5.16", "5.17"]),
-            (crate::curated::FLOORP, ["v12.21.1", "v12.21.2"]),
-            (crate::curated::JELLYFIN_DESKTOP, ["v1.11.1", "v1.12.0"]),
-            (crate::curated::RECTANGLE, ["v2.0.4", "v2.0.5"]),
-            (crate::curated::CODEEDIT, ["v0.3.5", "v0.3.6"]),
-            (crate::curated::BLENDER, ["5.2.5", "5.3.0"]),
-            (crate::curated::GIMP, ["3.2.6", "3.2.8"]),
-            (crate::curated::KRITA, ["5.3.4.1", "5.3.5"]),
-            (crate::curated::VLC, ["3.0.23", "3.0.24"]),
-            (crate::curated::INKSCAPE, ["1.4.3", "1.4.4"]),
-            (crate::curated::KDENLIVE, ["26.08.2", "26.08.3"]),
-            (crate::curated::SUBTITLE_EDIT, ["v5.3.0", "v5.4.0"]),
-            (crate::curated::DEEPCHAT, ["v1.1.3", "v1.1.4"]),
-            (crate::curated::EASYDICT, ["2.25.0", "2.26.0"]),
-            (crate::curated::UTM, ["v5.0.8", "v5.0.9-2"]),
-            (crate::curated::OPENMTP, ["v3.2.25", "v3.3.0"]),
-            (crate::curated::INVOKE_COMMUNITY, ["v1.8.4", "v1.8.5"]),
-            (crate::curated::MIST, ["v0.30", "v0.40"]),
-            (crate::curated::COTEDITOR, ["7.1.3", "7.2.0"]),
-            (crate::curated::MACSHOT, ["v4.3.0", "v4.4.0"]),
-            (crate::curated::FREEPLANE, ["release-1.13.3", "release-1.13.5"]),
-            (crate::curated::DOCKDOOR, ["1.42.4", "1.42.5"]),
-            (crate::curated::MACVIM, ["release-183", "release-184"]),
-            (crate::curated::OPEN_PENCIL, ["v0.16.0", "v0.17.0"]),
-            (crate::curated::OPEN_WHISPR, ["v1.12.1", "v1.12.2"]),
-            (crate::curated::OPENCODE, ["v2.4.1", "v2.4.2"]),
-            (crate::curated::LINEAR_MOUSE, ["v0.12.0", "v0.13.0"]),
-            (crate::curated::FINICKY, ["v4.2.1", "v4.2.2"]),
-            (crate::curated::VIRTUALBUDDY, ["2.2", "2.2.1"]),
-            (crate::curated::OLLAMA, ["v0.40.17", "v0.40.18"]),
-            (crate::curated::SIYUAN, ["v3.8.11", "v3.8.12"]),
-            (crate::curated::MAGPIE, ["v0.1.4969", "v0.1.4971"]),
-            (crate::curated::GHOST_DOWNLOADER, ["v4.5.11", "v4.6.1"]),
-            (crate::curated::KANDO, ["v3.0.0", "v3.0.1"]),
-            (crate::curated::TRILIUM, ["v0.106.1", "v0.107.0"]),
-            (crate::curated::RECORDLY, ["v1.3.3", "v1.4.0"]),
-            (crate::curated::VSCODIUM, ["1.143.17183", "1.143.17232"]),
-            (crate::curated::OPENCHAMBER, ["v2.8.0", "v2.8.1"]),
-            (crate::curated::OSAURUS, ["1.0.12", "1.0.13"]),
-            (crate::curated::ZEN, ["1.24.2b", "1.24.3b"]),
-            (crate::curated::HEADLAMP, ["v0.45.0", "v0.46.0"]),
-            (crate::curated::KAP, ["v3.5.5", "v3.6.0"]),
-            (crate::curated::SIMPLEX_CHAT, ["v7.1.3", "v7.1.4"]),
-            (crate::curated::LOCALAI, ["v5.0.0", "v5.0.1"]),
-            (crate::curated::UPSCAYL, ["v2.11.5", "v2.15.0"]),
-            (crate::curated::LOSSLESSCUT, ["v3.70.1", "v3.70.2"]),
-            (crate::curated::BRUNO, ["v4.3.0", "v4.4.0"]),
-            (crate::curated::ONLYOFFICE, ["v9.4.0", "v10.0.0"]),
-            (crate::curated::AIONUI, ["v2.2.1", "v2.2.2"]),
-            (crate::curated::SCUMMVM, ["v2026.3.0", "v2026.4.0"]),
-            (crate::curated::ANYTHING_LLM, ["v1.19.0", "v1.20.0"]),
-            (crate::curated::T3_CODE, ["v0.1.12", "v0.1.13"]),
-            (crate::curated::VOICE_STUDIO, ["v0.5.7", "v0.5.8"]),
-            (crate::curated::CLASH_VERGE_REV, ["v2.5.9", "v2.5.10"]),
-            (crate::curated::ORCA, ["v1.4.279", "v1.4.280"]),
+            (crate::curated::OPENCLAW, &["v2026.11.9", "v2026.11.10"][..]),
+            (crate::curated::PLAYCOVER, &["3.0.0", "3.1.0"]),
+            (crate::curated::MATERIAL_MAKER, &["1.7", "1.8"]),
+            (crate::curated::MULLVAD_BROWSER, &["16.0.2", "16.0.3"]),
+            (crate::curated::OPENBOARD, &["v1.7.6", "v1.7.7"]),
+            (crate::curated::MARKEDIT, &["v1.37.0", "v1.37.1"]),
+            (crate::curated::CAPSO, &["v1.2.10", "v1.2.11"]),
+            (crate::curated::VORSSAINT, &["v3.4.4", "v3.4.5"]),
+            (crate::curated::ONIONSHARE, &["v2.7.2", "v2.7.3"]),
+            (crate::curated::ZULIP, &["v5.14.2", "v5.14.3"]),
+            (crate::curated::AIDER_DESK, &["v0.92.0", "v0.93.0"]),
+            (crate::curated::RUSTDESK, &["1.5.1", "1.5.3"]),
+            (crate::curated::DESKREEN, &["v3.2.15", "v3.2.16"]),
+            (crate::curated::MOONLIGHT, &["v6.1.0", "v6.2.0"]),
+            (crate::curated::SUNSHINE, &["v2026.906.222525", "v2026.914.233613"]),
+            (crate::curated::OPENTTD, &["15.2", "15.3"]),
+            (crate::curated::GNUCASH, &["5.16", "5.17"]),
+            (crate::curated::FLOORP, &["v12.21.1", "v12.21.2"]),
+            (crate::curated::JELLYFIN_DESKTOP, &["v1.11.1", "v1.12.0"]),
+            (crate::curated::RECTANGLE, &["v2.0.4", "v2.0.5"]),
+            (crate::curated::CODEEDIT, &["v0.3.5", "v0.3.6"]),
+            (crate::curated::BLENDER, &["5.2.5", "5.3.0"]),
+            (crate::curated::GIMP, &["3.2.6", "3.2.8"]),
+            (crate::curated::KRITA, &["5.3.4.1", "5.3.5"]),
+            (crate::curated::VLC, &["3.0.23", "3.0.24"]),
+            (crate::curated::INKSCAPE, &["1.4.3", "1.4.4"]),
+            (crate::curated::KDENLIVE, &["26.08.2", "26.08.3"]),
+            (crate::curated::SUBTITLE_EDIT, &["v5.3.0", "v5.4.0"]),
+            (crate::curated::DEEPCHAT, &["v1.1.3", "v1.1.4"]),
+            (crate::curated::EASYDICT, &["2.25.0", "2.26.0"]),
+            (crate::curated::UTM, &["v5.0.8", "v5.0.9-2"]),
+            (crate::curated::OPENMTP, &["v3.2.25", "v3.3.0"]),
+            (crate::curated::INVOKE_COMMUNITY, &["v1.8.4", "v1.8.5"]),
+            (crate::curated::MIST, &["v0.30", "v0.40"]),
+            (crate::curated::COTEDITOR, &["7.1.3", "7.2.0"]),
+            (crate::curated::MACSHOT, &["v4.3.0", "v4.4.0"]),
+            (crate::curated::FREEPLANE, &["release-1.13.3", "release-1.13.5"]),
+            (crate::curated::DOCKDOOR, &["1.42.4", "1.42.5"]),
+            (crate::curated::MACVIM, &["release-183", "release-184"]),
+            (crate::curated::OPEN_PENCIL, &["v0.16.0", "v0.17.0"]),
+            (crate::curated::OPEN_WHISPR, &["v1.12.1", "v1.12.2"]),
+            (crate::curated::OPENCODE, &["v2.4.1", "v2.4.2"]),
+            (crate::curated::LINEAR_MOUSE, &["v0.12.0", "v0.13.0"]),
+            (crate::curated::FINICKY, &["v4.2.1", "v4.2.2"]),
+            (crate::curated::VIRTUALBUDDY, &["2.2", "2.2.1"]),
+            (crate::curated::OLLAMA, &["v0.40.17", "v0.40.18", "v0.40.19"]),
+            (crate::curated::SIYUAN, &["v3.8.11", "v3.8.12"]),
+            (crate::curated::MAGPIE, &["v0.1.4969", "v0.1.4971", "v0.1.5061"]),
+            (crate::curated::GHOST_DOWNLOADER, &["v4.5.11", "v4.6.1"]),
+            (crate::curated::KANDO, &["v3.0.0", "v3.0.1"]),
+            (crate::curated::TRILIUM, &["v0.106.1", "v0.107.0"]),
+            (crate::curated::RECORDLY, &["v1.3.3", "v1.4.0"]),
+            (crate::curated::VSCODIUM, &["1.143.17183", "1.143.17232"]),
+            (crate::curated::OPENCHAMBER, &["v2.8.0", "v2.8.1"]),
+            (crate::curated::OSAURUS, &["1.0.12", "1.0.13", "1.0.14"]),
+            (crate::curated::ZEN, &["1.24.2b", "1.24.3b"]),
+            (crate::curated::HEADLAMP, &["v0.45.0", "v0.46.0"]),
+            (crate::curated::KAP, &["v3.5.5", "v3.6.0"]),
+            (crate::curated::SIMPLEX_CHAT, &["v7.1.3", "v7.1.4", "v7.1.5"]),
+            (crate::curated::LOCALAI, &["v5.0.0", "v5.0.1"]),
+            (crate::curated::UPSCAYL, &["v2.11.5", "v2.15.0"]),
+            (crate::curated::LOSSLESSCUT, &["v3.70.1", "v3.70.2"]),
+            (crate::curated::BRUNO, &["v4.3.0", "v4.4.0"]),
+            (crate::curated::ONLYOFFICE, &["v9.4.0", "v10.0.0"]),
+            (crate::curated::AIONUI, &["v2.2.1", "v2.2.2"]),
+            (crate::curated::SCUMMVM, &["v2026.3.0", "v2026.4.0"]),
+            (crate::curated::ANYTHING_LLM, &["v1.19.0", "v1.20.0"]),
+            (crate::curated::T3_CODE, &["v0.1.12", "v0.1.13"]),
+            (crate::curated::VOICE_STUDIO, &["v0.5.7", "v0.5.8"]),
+            (crate::curated::CLASH_VERGE_REV, &["v2.5.9", "v2.5.10"]),
+            (crate::curated::ORCA, &["v1.4.279", "v1.4.280", "v1.4.281"]),
         ] {
             let selects = |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::Dmg]).is_some();
             for tag in tags {
@@ -1422,10 +1474,13 @@ mod tests {
         for (app, version, filename) in [
             (crate::curated::OPENCODE, "2.4.2", "opencode-desktop-linux-x86_64.AppImage"),
             (crate::curated::ORCA, "1.4.280", "orca-linux.AppImage"),
+            (crate::curated::ORCA, "1.4.281", "orca-linux.AppImage"),
+            (crate::curated::TERMIX, "26.11.4", "termix_linux_x64_appimage.AppImage"),
             (PENCIL2D, "0.7.2", "pencil2d-linux-amd64-v0.7.2.AppImage"),
             (OPENSHOT, "4.1.1", "OpenShot-v4.1.1-x86_64.AppImage"),
             (MUSESCORE, "4.7.7", "MuseScore-Studio-4.7.7.261109195-x86_64.AppImage"),
             (ORCA_SLICER, "2.5.2", "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage"),
+            (ORCA_SLICER, "2.5.3", "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage"),
             (LOSSLESSCUT, "3.70.2", "LosslessCut-linux-x86_64.AppImage"),
             (ZETTLR, "4.11.0", "Zettlr-4.11.0-x86_64.AppImage"),
             (ONLYOFFICE, "10.0.0", "DesktopEditors-x86_64.AppImage"),
@@ -1455,6 +1510,49 @@ mod tests {
             release.assets[0].sha256 = None;
             assert!(!select(&release, linux));
         }
+    }
+
+    #[test]
+    fn a_new_termix_release_is_offered_only_with_the_same_asset() {
+        let termix = &crate::curated::TERMIX;
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let name = "termix_linux_x64_appimage.AppImage";
+        let release = |tag: &str, asset_name: &str, url_tag: &str, sha256: Option<&str>| Release {
+            tag: tag.into(),
+            version: crate::release::release_tag_version(termix.repo, tag),
+            assets: vec![Asset {
+                name: asset_name.into(),
+                size: 270_000_000,
+                url: format!("{}{url_tag}/{asset_name}", crate::release::download_prefix(termix.repo)),
+                sha256: sha256.map(Into::into),
+            }],
+            ..Release::default()
+        };
+        let digest = "b".repeat(64);
+        let offered = |release: &Release| pick_asset(release, &[termix.id], linux, &[PackageKind::AppImage]).map(|(asset, _)| asset.name.clone());
+        // Releases published after the two the lifecycle proof ran on.
+        for tag in ["v26.11.4", "v26.12.0"] {
+            assert_eq!(offered(&release(tag, name, tag, Some(&digest))).as_deref(), Some(name), "{tag}");
+        }
+        // Anything that is not the same file of the same stable release stays out.
+        for (label, candidate) in [
+            ("another file", release("v26.11.4", "termix_linux_arm64_appimage.AppImage", "v26.11.4", Some(&digest))),
+            ("a signature file", release("v26.11.4", "termix_linux_x64_appimage.AppImage.sig", "v26.11.4", Some(&digest))),
+            ("a file of another release", release("v26.11.4", name, "v26.11.3", Some(&digest))),
+            ("no digest", release("v26.11.4", name, "v26.11.4", None)),
+            ("a malformed digest", release("v26.11.4", name, "v26.11.4", Some("not-a-digest"))),
+            ("a pre-release tag", release("v26.11.4-rc1", name, "v26.11.4-rc1", Some(&digest))),
+            ("a tag without the v", release("26.11.4", name, "26.11.4", Some(&digest))),
+            ("a tag that isn't a version", release("nightly", name, "nightly", Some(&digest))),
+        ] {
+            assert_eq!(offered(&candidate), None, "{label}");
+        }
+        let mut flagged = release("v26.11.4", name, "v26.11.4", Some(&digest));
+        flagged.prerelease = true;
+        assert_eq!(offered(&flagged), None);
+        let mut other_repo = release("v26.11.4", name, "v26.11.4", Some(&digest));
+        other_repo.assets[0].url = other_repo.assets[0].url.replace(termix.repo, "someone-else/fork");
+        assert_eq!(offered(&other_repo), None);
     }
 
     #[test]
@@ -1507,6 +1605,7 @@ mod tests {
             ("anomalyco/opencode", "v2.4.2", "opencode-desktop-linux-x86_64.AppImage", 325_566_590),
             ("stablyai/orca", "v1.4.279", "orca-linux.AppImage", 287_088_086),
             ("stablyai/orca", "v1.4.280", "orca-linux.AppImage", 285_631_432),
+            ("stablyai/orca", "v1.4.281", "orca-linux.AppImage", 287_697_368),
             ("pencil2d/pencil", "v0.7.1", "pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800),
             ("pencil2d/pencil", "v0.7.2", "pencil2d-linux-amd64-v0.7.2.AppImage", 60_471_800),
             ("OpenShot/openshot-qt", "v4.1.0", "OpenShot-v4.1.0-x86_64.AppImage", 258_708_672),
@@ -1517,6 +1616,7 @@ mod tests {
             ("mifi/lossless-cut", "v3.70.2", "LosslessCut-linux-x86_64.AppImage", 221_357_823),
             ("OrcaSlicer/OrcaSlicer", "v2.5.1", "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.1.AppImage", 201_116_152),
             ("OrcaSlicer/OrcaSlicer", "v2.5.2", "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage", 201_034_232),
+            ("OrcaSlicer/OrcaSlicer", "v2.5.3", "OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage", 201_165_304),
             ("audacity/audacity", "Audacity-4.0.1", "audacity-linux-4.0.1-x86_64.AppImage", 73_755_128),
             ("audacity/audacity", "Audacity-4.0.2", "audacity-linux-4.0.2-x86_64.AppImage", 73_726_456),
             ("jgraph/drawio-desktop", "v32.6.10", "drawio-x86_64-32.6.10.AppImage", 152_706_651),

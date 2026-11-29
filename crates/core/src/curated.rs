@@ -1,4 +1,5 @@
 //! Editorial metadata only. Presence here never grants an installation capability.
+use crate::agent_control::{AgentControl, AgentEntry, control};
 use serde::Deserialize;
 use std::sync::OnceLock;
 #[derive(Debug, Deserialize)]
@@ -20,7 +21,8 @@ pub struct App {
     pub media_source: serde_json::Value,
     #[serde(default)]
     pub review: Option<Review>,
-    pub agent: Agent,
+    /// `[]` not checked yet; one `none` entry checked, nothing found; else the controls found.
+    pub agent: Vec<AgentEntry>,
     pub release: Option<Release>,
     pub stars: Option<Stars>,
     pub popularity: Option<Popularity>,
@@ -57,6 +59,9 @@ pub struct DownloadSize<'a> {
     pub source: &'a str,
 }
 impl App {
+    pub fn agent_control(&self) -> AgentControl<'_> {
+        control(&self.agent)
+    }
     pub fn explicitly_unsupported_on(&self, os: crate::Os) -> bool {
         let key = match os {
             crate::Os::MacOs => "macos",
@@ -102,11 +107,6 @@ impl App {
 pub struct Description {
     pub en: String,
     pub it: String,
-}
-#[derive(Debug, Deserialize)]
-pub struct Agent {
-    pub kind: String,
-    pub source: Option<String>,
 }
 #[derive(Debug, Deserialize)]
 pub struct Release {

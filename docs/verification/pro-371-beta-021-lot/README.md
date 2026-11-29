@@ -4,7 +4,7 @@ Obiettivo: portare `python3 packaging/release-notes.py HEAD --previous db42c75` 
 
 Il manifest sale solo con la prova del ciclo nello stesso commit: log, PNG letti, hash. I cicli chiusi sono nella sezione [Cicli eseguiti](#cicli-eseguiti).
 
-Le ricette esistono già come codice spento in `crates/core/src/pending.rs`, fuori da ogni tabella viva (`flathub::RECIPES`, elenco AppImage verificate, `COMMUNITY_RECIPES`, formati predefiniti di Linux). Un test fallisce se un candidato compare in una tabella viva o nel manifest Linux prima del tempo.
+Le ricette esistono già come codice spento in `crates/core/src/pending.rs`, fuori da ogni tabella viva (`flathub::RECIPES`, elenco AppImage verificate, `COMMUNITY_RECIPES`, formati predefiniti di Linux). Un test fallisce se un candidato compare in una tabella viva o nel manifest Linux prima del tempo. Termix, che ha già la sua prova ed è acceso, usa il cancello generico delle AppImage e non ha più una ricevuta per versione.
 
 ## Perché serve un lotto nuovo
 
@@ -16,7 +16,7 @@ Tutte le 217 ricette Flatpak del codice (`crates/core/src/flathub.rs`) sono già
 |---|---|---|---|
 | Bruno, Cutter, Trayscale, Angry IP Scanner, OpenTabletDriver, OpenUtau | Flatpak su Flathub, firma Flathub | `pending::FLATPAK`: ID Flathub legato all'indirizzo del repository del catalogo | una riga in `RECIPES` e una in `approved_catalog_identity` di `flathub.rs`, via da `pending::FLATPAK`, riga in `candidates.tsv`, riga nel manifest |
 | Umi-OCR | archivio ufficiale `.tar.xz` | `PackageKind::TarXz`, `install/archive_tree.rs`, ricevute 2.1.4 e 2.1.5, cancello `pending::umi_ocr_asset`, `curated::UMI_OCR` | ricetta in `COMMUNITY_RECIPES`, scelta del pacchetto in `platform.rs`, rilevamento della cartella installata, riga nel manifest |
-| Termix | AppImage ufficiale 26.11.2 → 26.11.3 | ricevute e cancello `pending::termix_appimage_asset` | `TERMIX` in `qualified_linux_appimage_recipe` e il cancello in `qualified_linux_appimage_asset` di `release.rs`, riga nel manifest |
+| Termix | AppImage ufficiale 26.11.2 → 26.11.3 | cancello generico `qualified_linux_appimage_asset` (stesso file `termix_linux_x64_appimage.AppImage` di una release stabile, con digest); `pending::TERMIX_APPIMAGES` conserva solo le due ricevute della prova | già fatto: `TERMIX` è in `qualified_linux_appimage_recipe`, il cancello è in `qualified_linux_appimage_asset` di `release.rs` e la riga è nel manifest |
 
 Riserve, nell'ordine: eSearch, OpenWhispr, Restic Browser. Dettagli di pacchetto, dimensioni e stelle sono in [lot.tsv](lot.tsv).
 

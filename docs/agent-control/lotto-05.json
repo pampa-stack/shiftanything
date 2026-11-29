@@ -1,0 +1,936 @@
+{
+  "lot": 5,
+  "apps": {
+    "kooha": [
+      {
+        "kind": "none",
+        "source": "https://github.com/SeaDve/Kooha/blob/main/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "easyeffects": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/wwmm/easyeffects/wiki/Command-Line-Options",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://wwmm.github.io/easyeffects/user_interface/local_server.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/kaushikgunasekaren/easyeffects-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/kaushikgunasekaren/easyeffects-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "umi-ocr": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/hiroi-sora/Umi-OCR/blob/main/docs/http/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/hiroi-sora/Umi-OCR/blob/main/docs/README_CLI.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/QinLuza/Umi-OCR-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/QinLuza/Umi-OCR-MCP",
+        "stars": 1,
+        "license": "NOASSERTION"
+      }
+    ],
+    "esearch": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/xushengfeng/eSearch/blob/master/docs/use/main.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "openrefine": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/FiquemSabendo/openrefine_mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/FiquemSabendo/openrefine_mcp",
+        "stars": 9,
+        "license": "MIT"
+      }
+    ],
+    "memos": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/usememos/memos/blob/main/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/usememos/memos/blob/main/server/mcp/service.go",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "ezbookkeeping": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://ezbookkeeping.mayswind.net/httpapi/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://ezbookkeeping.mayswind.net/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://ezbookkeeping.mayswind.net/command_line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "gatus": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/TwiN/gatus/master/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/adambenhassen/gatus-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/adambenhassen/gatus-mcp",
+        "stars": 1,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/nicholaswilde/gatus-mcp-rs",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/nicholaswilde/gatus-mcp-rs",
+        "stars": 0,
+        "license": "Apache-2.0"
+      }
+    ],
+    "everywhere": [
+      {
+        "kind": "none",
+        "source": "https://everywhere.sylinko.com/en/docs/chat-tools",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "live-captions": [
+      {
+        "kind": "none",
+        "source": "https://github.com/abb128/LiveCaptions/blob/main/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "chainner": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/chaiNNer-org/chaiNNer/blob/main/docs/05--CLI.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "ghost-downloader-3": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/README.md#features",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "mister-download-manager": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/anefzaoui/misterdownloadmanager/blob/main/docs/command-line.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/anefzaoui/misterdownloadmanager/blob/main/docs/command-line.md#the-automation-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/anefzaoui/misterdownloadmanager/blob/main/docs/ai-assistants.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "clash-verge-rev": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/cdxiaodong/clash-verge-mcp-pro",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/cdxiaodong/clash-verge-mcp-pro",
+        "stars": 6,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/sujushit-code/clash-verge-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/sujushit-code/clash-verge-mcp",
+        "stars": 3,
+        "license": "MIT"
+      }
+    ],
+    "filee": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://filee.sh/cli/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "karakeep": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.karakeep.com/integrations/command-line",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.karakeep.com/api/karakeep-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.karakeep.com/integrations/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "open-notebook": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/lfnovo/open-notebook/blob/main/docs/7-DEVELOPMENT/api-reference.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/lfnovo/open-notebook/blob/main/docs/5-CONFIGURATION/mcp-integration.md",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/Epochal-dev/open-notebook-mcp",
+        "stars": 51,
+        "license": "MIT"
+      }
+    ],
+    "deeptutor": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.deeptutor.info/cli/commands/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.deeptutor.info/cli/server-api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Suyutao/DeepTutor-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/Suyutao/DeepTutor-MCP",
+        "stars": 1,
+        "license": "Apache-2.0"
+      }
+    ],
+    "openmaic": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/THU-MAIC/OpenMAIC/blob/main/skills/openmaic/references/generate-flow.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "weknora": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://weknora.weixin.qq.com/docs/04-api/01-api-overview",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Tencent/WeKnora/blob/main/cli/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://weknora.weixin.qq.com/docs/03-features/08-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "odysseus": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/odysseus-dev/odysseus/blob/dev/integrations/claude/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/odysseus-dev/odysseus/blob/dev/scripts/odysseus",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "invoke-community": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://invoke.ai/development/guides/workflow-api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/coinstax/invokeai-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/coinstax/invokeai-mcp-server",
+        "stars": 5,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/sandraschi/invokeai-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/sandraschi/invokeai-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "backrest": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://garethgeorge.github.io/backrest/docs/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/TadMSTR/backrest-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/TadMSTR/backrest-mcp",
+        "stars": 0,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/DasRed/backrest-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/DasRed/backrest-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "aiderdesk": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://aiderdesk.dev/docs/integrations/rest-api",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://aiderdesk.dev/docs/advanced/cli-run",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://aiderdesk.dev/docs/integrations/aider-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "apache-superset": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://superset.apache.org/developer-docs/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://superset.apache.org/admin-docs/configuration/mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/aptro/superset-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/aptro/superset-mcp",
+        "stars": 195,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/bintocher/mcp-superset",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/bintocher/mcp-superset",
+        "stars": 66,
+        "license": "MIT"
+      }
+    ],
+    "audiobookshelf": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://api.audiobookshelf.org/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/michaeldvinci/audiobookshelf-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/michaeldvinci/audiobookshelf-mcp",
+        "stars": 11,
+        "license": "GPL-3.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/sierikov/audiobookshelf-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/sierikov/audiobookshelf-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "bespoke-synth": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/dams4682/bespoke-synth-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/dams4682/bespoke-synth-mcp",
+        "stars": 0,
+        "license": "GPL-3.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Wolvend/Bespoke-Synth-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Wolvend/Bespoke-Synth-MCP",
+        "stars": 0,
+        "license": "NOASSERTION"
+      }
+    ],
+    "beszel": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://beszel.dev/guide/rest-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Red5d/beszel-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/Red5d/beszel-mcp",
+        "stars": 7,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/maxbth/beszel-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/maxbth/beszel-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "bolt-diy": [
+      {
+        "kind": "none",
+        "source": "https://stackblitz-labs.github.io/bolt.diy/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "calibre-web": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/acato/calibre-web-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/acato/calibre-web-mcp",
+        "stars": 0,
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/daedalus-sh/calibre-web-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/daedalus-sh/calibre-web-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "cardinal": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://cardinal.kx.studio/osc-remote-control",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/akx/cardinal-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/akx/cardinal-mcp",
+        "stars": 1,
+        "license": "NOASSERTION"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Lijiahong77/cardinal-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Lijiahong77/cardinal-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "carla": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/agrathwohl/carla-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/agrathwohl/carla-mcp-server",
+        "stars": 13,
+        "license": "GPL-3.0"
+      }
+    ],
+    "chartdb": [
+      {
+        "kind": "none",
+        "source": "https://docs.chartdb.io/docs",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "codenomad": [
+      {
+        "kind": "none",
+        "source": "https://neuralnomadsai.github.io/CodeNomad/en/server.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "coolify": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://coolify.io/docs/api-reference/authorization",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://coolify.io/docs/cli/what-is-the-coolify-cli",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://coolify.io/docs/mcp/how-mcp-works",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/StuMason/coolify-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/StuMason/coolify-mcp",
+        "stars": 632,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/wrediam/coolify-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/wrediam/coolify-mcp-server",
+        "stars": 45,
+        "license": "MIT"
+      }
+    ],
+    "cryptomator": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/cryptomator/cli",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "cryptpad": [
+      {
+        "kind": "none",
+        "source": "https://docs.cryptpad.org/en/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "documenso": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.documenso.com/developers/public-api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/askmojood/documenso-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/askmojood/documenso-mcp",
+        "stars": 0,
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/MohamedBenDaamar/documenso-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "oauth",
+        "repo": "https://github.com/MohamedBenDaamar/documenso-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "docuseal": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.docuseal.com/docs/api",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/docusealco/docuseal-cli",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://www.docuseal.com/guides/integrate-with-ai-agents-using-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://www.docuseal.com/ai",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "dozzle": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://dozzle.dev/guide/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      }
+    ],
+    "drawdb": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://www.drawdb.app/docs/pro/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "drawpile": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.drawpile.net/help/server/dedicatedserver",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "duplicati": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.duplicati.com/automation-and-integration/using-duplicati-with-ai-agents-mcp.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.duplicati.com/duplicati-programs/command-line-interface-cli.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.duplicati.com/duplicati-programs/command-line-interface-cli-1/serverutil.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "dust3d": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/huxingyi/dust3d/blob/master/CHANGELOGS",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "dyad": [
+      {
+        "kind": "none",
+        "source": "https://www.dyad.sh/docs",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "enchanted-llm": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gluonfield/enchanted/blob/main/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "etherpad": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.etherpad.org/api/http_api.html",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/ether/etherpad/blob/develop/doc/cli.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/ether/ep_ai_mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "excalidraw": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/excalidraw/excalidraw-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://plus.excalidraw.com/docs/sdk/excalidraw/api/props/excalidraw-api",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/yctimlin/mcp_excalidraw",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/yctimlin/mcp_excalidraw",
+        "stars": 2696,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+        "stars": 164,
+        "license": "MIT"
+      }
+    ],
+    "flow-launcher": [
+      {
+        "kind": "none",
+        "source": "https://www.flowlauncher.com/docs/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "freshrss": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://freshrss.github.io/FreshRSS/en/developers/06_GoogleReader_API.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/FreshRSS/FreshRSS/blob/edge/cli/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/rakeshgangwar/freshrss-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/rakeshgangwar/freshrss-mcp-server",
+        "stars": 10,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/ChrisLAS/freshrss-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/ChrisLAS/freshrss-mcp",
+        "stars": 8,
+        "license": "MIT"
+      }
+    ]
+  }
+}

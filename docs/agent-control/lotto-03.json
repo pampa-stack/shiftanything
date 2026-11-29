@@ -1,0 +1,686 @@
+{
+  "lot": 3,
+  "apps": {
+    "dosbox-x": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/joncampbell123/dosbox-x/wiki/DOSBox%E2%80%90X%E2%80%99s-Command%E2%80%90Line-Options",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/md0-code/dosbox-x-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/md0-code/dosbox-x-mcp",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "openttd": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/OpenTTD/OpenTTD/blob/master/docs/admin_network.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/OVER99K/openttd-directorate-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/OVER99K/openttd-directorate-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "openra": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/OpenRA/OpenRA/wiki/Utility",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/yxc20089/OpenRA-RL",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/yxc20089/OpenRA-RL",
+        "stars": 164,
+        "license": "GPL-3.0"
+      }
+    ],
+    "gnucash": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://wiki.gnucash.org/wiki/Python_Bindings",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://wiki.gnucash.org/wiki/GnuCash_on_the_Command_Line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/ninetails-io/gnucash-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/ninetails-io/gnucash-mcp",
+        "stars": 91,
+        "license": "MIT"
+      }
+    ],
+    "homebank": [
+      {
+        "kind": "none",
+        "source": "https://launchpad.net/homebank",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "qgis": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/index.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.qgis.org/latest/en/docs/user_manual/processing/standalone.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/nkarasiak/qgis-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/nkarasiak/qgis-mcp",
+        "stars": 464,
+        "license": "GPL-2.0"
+      }
+    ],
+    "stellarium": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://stellarium.org/doc/head/remoteControlApi.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://stellarium.org/doc/head/scripting.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Alfredao/stellarium-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Alfredao/stellarium-mcp",
+        "stars": 3,
+        "license": "MIT"
+      }
+    ],
+    "wxmaxima": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://manpages.debian.org/testing/wxmaxima/wxmaxima.1",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "scilab": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://help.scilab.org/startup_options",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://help.scilab.org/docs/6.1.1/en_US/call_scilab.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "frescobaldi": [
+      {
+        "kind": "none",
+        "source": "https://github.com/frescobaldi/frescobaldi",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "kid3": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.kde.org/trunk_kf6/en/kid3/kid3/kid3-cli.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.kde.org/trunk_kf6/en/kid3/kid3/dbus-api.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "hydrus": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://hydrusnetwork.github.io/hydrus/developer_api.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/TheElo/HydrusMCPServer",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/TheElo/HydrusMCPServer",
+        "stars": 17,
+        "license": "GPL-3.0"
+      }
+    ],
+    "gromit": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/bk138/gromit-mpx",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "geany": [
+      {
+        "kind": "none",
+        "source": "https://www.geany.org/manual/reference/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "dolphin": [
+      {
+        "kind": "none",
+        "source": "https://docs.kde.org/trunk_kf6/en/dolphin/dolphin/command-reference.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "libresprite": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/LibreSprite/LibreSprite/blob/master/SCRIPTING.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/LibreSprite/LibreSprite/blob/master/SCRIPTING.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Snehil-Shah/LibreSprite-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Snehil-Shah/LibreSprite-MCP",
+        "stars": 50,
+        "license": "GPL-2.0"
+      }
+    ],
+    "dosbox-staging": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.dosbox-staging.org/0.83/manual/using-dosbox-staging/command-line/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.dosbox-staging.org/0.83/manual/http-api/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "openrgb": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://gitlab.com/CalcProgrammer1/OpenRGB/-/raw/master/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://gitlab.com/CalcProgrammer1/OpenRGB/-/raw/master/Documentation/OpenRGBSDK.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/PurimDEVY/openrgb-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/PurimDEVY/openrgb-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "opentabletdriver": [
+      {
+        "kind": "none",
+        "source": "https://opentabletdriver.net/Wiki/Documentation/CommandLine",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "blockbench": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/jasonjgardner/blockbench-mcp-plugin",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/jasonjgardner/blockbench-mcp-plugin",
+        "stars": 644,
+        "license": "GPL-3.0"
+      }
+    ],
+    "bazaar": [
+      {
+        "kind": "none",
+        "source": "https://usebazaar.org/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "mesh-lab": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://pymeshlab.readthedocs.io/en/latest/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Georges999/MeshLab-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/Georges999/MeshLab-mcp",
+        "stars": 5,
+        "license": "MIT"
+      }
+    ],
+    "headlamp": [
+      {
+        "kind": "none",
+        "source": "https://headlamp.dev/docs/latest/development/plugins/functionality",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "lapce": [
+      {
+        "kind": "none",
+        "source": "https://docs.lapce.dev/development/plugin-development",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "notepadnext": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dail8859/NotepadNext",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "zim": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://zim-wiki.org/manual/Help/Commandline_Options.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "abiword": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://manpages.debian.org/testing/abiword/abiword.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "lazpaint": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://wiki.freepascal.org/LazPaint_Command_line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "freac": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://freac.org/manual/en/howto.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "subtitlecomposer": [
+      {
+        "kind": "none",
+        "source": "https://subtitlecomposer.kde.org/2023/11/06/subtitle-composer-0.8.0-released.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "famistudio": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://famistudio.org/doc/cmdline/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "jami": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.jami.net/developer/new-developers/apis-of-jami.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "mumble": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.mumble.info/documentation/mumble-server/scripting/ice/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "liferea": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://lzone.de/liferea/dbus.htm",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "angryip": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/angryip/ipscan/master/CHANGELOG",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "virt-manager": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/virt-manager/virt-manager/blob/main/man/virt-install.rst",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/virt-manager/virt-manager/blob/main/man/virt-xml.rst",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/KubeRl/MCP-Server-For-VirtManager-AI",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/KubeRl/MCP-Server-For-VirtManager-AI",
+        "stars": 0,
+        "license": "GPL-2.0"
+      }
+    ],
+    "seamly": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://wiki.seamly.io/wiki/Command_Line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "goxel": [
+      {
+        "kind": "none",
+        "source": "https://raw.githubusercontent.com/guillaumechereau/goxel/master/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "kstars": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://kstars-docs.kde.org/en/user_manual/ekos-mcp.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://kstars-docs.kde.org/en/user_manual/tool-scriptbuilder.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "jasp": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/jasp-stats/jasp-desktop/blob/development/Docs/development/jasp-syntax-guide.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "qalculate": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://qalculate.github.io/manual/qalc.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://qalculate.github.io/reference/index.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/aturki/qalc-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/aturki/qalc-mcp",
+        "stars": 3,
+        "license": "MIT"
+      }
+    ],
+    "gnome-connections": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/Connections",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "rssguard": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://rssguard.readthedocs.io/en/stable/features/cli.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "plane": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://developers.plane.so/api-reference/introduction",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://developers.plane.so/dev-tools/mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      }
+    ],
+    "appflowy": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/AppFlowy-IO/documentations/blob/main/documentation/appflowy-cloud/openapi/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/weironz/appflowy_mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/weironz/appflowy_mcp",
+        "stars": 10,
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/rahulk644/appflowy-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/rahulk644/appflowy-mcp-server",
+        "stars": 9,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/careemer/appflowy-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/careemer/appflowy-mcp",
+        "stars": 8,
+        "license": "MIT"
+      }
+    ],
+    "onlyoffice": [
+      {
+        "kind": "none",
+        "source": "https://api.onlyoffice.com/docs/plugin-and-macros/get-started/overview/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "saber": [
+      {
+        "kind": "none",
+        "source": "https://github.com/saber-notes/saber",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "logseq": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/logseq/docs/master/pages/Local%20Http%20server.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/logseq/logseq/blob/master/docs/cli/logseq-cli.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/ergut/mcp-logseq",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/ergut/mcp-logseq",
+        "stars": 352,
+        "license": "MIT"
+      }
+    ],
+    "super-productivity": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://super-productivity.com/docs/reference/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://super-productivity.com/docs/reference/api/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "zettlr": [
+      {
+        "kind": "none",
+        "source": "https://docs.zettlr.com/en/",
+        "verified_at": "2026-11-28"
+      }
+    ]
+  }
+}

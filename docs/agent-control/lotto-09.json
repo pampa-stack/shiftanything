@@ -1,0 +1,186 @@
+{
+  "lot": 9,
+  "apps": {
+    "dozer": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Mortennn/Dozer",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gifski": [
+      {
+        "kind": "none",
+        "source": "https://sindresorhus.com/gifski",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "macvim": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://macvim.org/docs/gui_mac.txt.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "linearmouse": [
+      {
+        "kind": "none",
+        "source": "https://github.com/linearmouse/linearmouse",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "openinterminal": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Ji4n1ng/OpenInTerminal",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "dockdoor": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://dockdoor.net/docs#cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "meetingbar": [
+      {
+        "kind": "none",
+        "source": "https://github.com/leits/MeetingBar",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "mist": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/ninxsoft/mist-cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "finicky": [
+      {
+        "kind": "none",
+        "source": "https://github.com/johnste/finicky",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "swiftbar": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/swiftbar/SwiftBar#url-scheme",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "macshot": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sw33tLie/macshot",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "itsycal": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.mowglii.com/itsycal/help/#url_scheme",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "pika-color": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/superhighfives/pika#url-triggers",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "syncthing-macos": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.syncthing.net/dev/rest.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.syncthing.net/users/syncthing.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "freeplane": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.freeplane.org/ai/model-context-protocol-server.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.freeplane.org/getting-started/Command-line_options_and_configuration.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "deskflow": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/deskflow/deskflow/wiki/Command-Line",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "openmtp": [
+      {
+        "kind": "none",
+        "source": "https://openmtp.ganeshrvel.com/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "parabolic": [
+      {
+        "kind": "none",
+        "source": "https://nickvision.org/parabolic.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "markedit": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/MarkEdit-app/MarkEdit/wiki/Manual#using-url-schemes",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "capso": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lzhgus/Capso",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "vorssaint": [
+      {
+        "kind": "none",
+        "source": "https://vorssaint.com/",
+        "verified_at": "2026-11-28"
+      }
+    ]
+  }
+}

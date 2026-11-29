@@ -2,6 +2,7 @@
   const invoke = window.__TAURI__.core.invoke;
   const language = document.documentElement.lang;
   const it = language === 'it';
+  const {shiftFormat} = window;
   const label = value => value?.[language] || value?.en || '';
   const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const showEvent = 'shiftanything:surface';
@@ -22,6 +23,25 @@
     const result = node('button', value, className);
     result.type = 'button';
     if (action) result.addEventListener('click', action);
+    return result;
+  }
+
+  const icons = {
+    ranking: 'M3 13V8M8 13V3M13 13V6',
+    expand: 'M3 6l5 5 5-5',
+  };
+  // Commands (not filters) share the accent colour, an icon and their own place in the layout.
+  function command(value, icon, action) {
+    const result = button('', action, 'btn btn-command');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', icons[icon]);
+    svg.append(path);
+    const text = node('span', value);
+    result.append(svg, text);
+    result.label = text;
     return result;
   }
 
@@ -106,7 +126,6 @@
       ['linux', 'Linux', 'brand/linux.png'],
       ['freebsd', 'FreeBSD'],
     ];
-    const compact = new Intl.NumberFormat(language, {notation:'compact', maximumFractionDigits:1});
     const fullNumber = new Intl.NumberFormat(language);
     const content = node('div', '', 'find-content');
     find.classList.add('find-panel');
@@ -150,13 +169,13 @@
       logo.dataset.findLogo = app.id;
       const summary = node('div', '', 'find-app-summary');
       const byline = node('div', '', 'find-byline');
-      byline.append(node('span', app.author));
+      byline.append(node('span', shiftFormat.author(app.author, language)));
       if (app.stars?.count) {
-        const stars = node('span', `★ ${compact.format(app.stars.count)}`, 'star-count');
+        const stars = node('span', `★ ${shiftFormat.count(app.stars.count)}`, 'star-count');
         stars.title = `${fullNumber.format(app.stars.count)} · ${it?'Stelle GitHub':'GitHub stars'}`;
         byline.append(stars);
       } else if (app.popularity?.kind === 'flathub_installs') {
-        byline.append(node('span', `${compact.format(app.popularity.count)} Flathub`, 'star-count'));
+        byline.append(node('span', `${shiftFormat.count(app.popularity.count)} Flathub`, 'star-count'));
       }
       if (app.repo?.startsWith('https://github.com/')) byline.append(source('GitHub', app.id, app.repo));
       const description = node('p', label(app.description), 'find-description');
@@ -196,10 +215,10 @@
     const moreExamples = node('div', '', 'find-more-examples');
     moreExamples.id = 'find-more-examples';
     moreExamples.hidden = true;
-    const more = button(it ? 'Altri esempi' : 'More examples', () => {
+    const more = command(it ? 'Altri esempi' : 'More examples', 'expand', () => {
       moreExamples.hidden = !moreExamples.hidden;
       more.setAttribute('aria-expanded', String(!moreExamples.hidden));
-      more.textContent = moreExamples.hidden ? (it ? 'Altri esempi' : 'More examples') : (it ? 'Meno esempi' : 'Fewer examples');
+      more.label.textContent = moreExamples.hidden ? (it ? 'Altri esempi' : 'More examples') : (it ? 'Meno esempi' : 'Fewer examples');
     });
     more.setAttribute('aria-controls', moreExamples.id);
     more.setAttribute('aria-expanded', 'false');
@@ -247,7 +266,8 @@
     const paidHeading = it ? 'Software con piani a pagamento' : 'Software with paid plans';
     const freeHeading = it ? 'Alternative open source' : 'Open-source alternatives';
     const rankingHeading = it ? 'Classifica' : 'Rankings';
-    const compact = new Intl.NumberFormat(language, {notation:'compact', maximumFractionDigits:1});
+    const confirmedTitle = it ? 'Alternative libere confermate' : 'Confirmed open source alternatives';
+    const confirmedMetric = it ? 'Alternative confermate' : 'Confirmed alternatives';
     const percentage = new Intl.NumberFormat(language, {style:'percent', maximumFractionDigits:1});
     const detailLabel = it ? 'Scheda' : 'App details';
     kits.classList.add('kits-panel');
@@ -258,7 +278,11 @@
     feedback.setAttribute('role', 'status');
     const picked = node('span');
     picked.setAttribute('aria-live', 'polite');
-    const compare = id => button(it?'Confronta in SH*FTER':'Compare in SH*FTER', () => window.dispatchEvent(new CustomEvent('shiftanything:compare', {detail:id})));
+    const compare = (id, paid) => {
+      const result = button(it?'Confronta in SH*FTER':'Compare in SH*FTER', () => window.dispatchEvent(new CustomEvent('shiftanything:compare', {detail:id})));
+      result.setAttribute('aria-label', `${result.textContent} · ${paid}`);
+      return result;
+    };
     let choices = [];
     let currentKit;
     let requesting = false;
@@ -331,8 +355,8 @@
       logo.setAttribute('aria-hidden', 'true');
       logo.dataset.kitLogo = app.id;
       identity.append(logo, node('strong', app.name));
-      if (app.stars?.count) identity.append(node('span', `★ ${compact.format(app.stars.count)}`, 'kit-popularity'));
-      else if (app.popularity?.kind === 'flathub_installs') identity.append(node('span', `${compact.format(app.popularity.count)} Flathub`, 'kit-popularity'));
+      if (app.stars?.count) identity.append(node('span', `★ ${shiftFormat.count(app.stars.count)}`, 'kit-popularity'));
+      else if (app.popularity?.kind === 'flathub_installs') identity.append(node('span', `${shiftFormat.count(app.popularity.count)} Flathub`, 'kit-popularity'));
       return identity;
     }
     function appDetails(app) {
@@ -370,8 +394,13 @@
       const rows = kit.steps.map(step => {
         const phase = node('th', label(step.name));
         phase.scope = 'row';
-        const paid = node('td', step.paid.join(' · '));
-        if (step.compare) paid.append(compare(step.compare));
+        const paid = node('td');
+        for (const link of step.paid_links) {
+          const item = node('div', '', 'kit-paid');
+          item.append(node('span', link.paid));
+          if (link.compare) item.append(compare(link.compare, link.paid));
+          paid.append(item);
+        }
         const alternatives = node('td');
         const options = node('div', '', 'kit-apps');
         for (const option of step.options) {
@@ -385,27 +414,37 @@
       updateSelection();
       steps.dispatchEvent(new CustomEvent('kit-logos-rendered', {bubbles:true}));
     }
+    function rankingRow(entry, metric) {
+      const paid = node('th', entry.paid);
+      paid.scope = 'row';
+      if (entry.compare) paid.append(compare(entry.compare, entry.paid));
+      const value = node('td', metric, 'kit-metric');
+      const alternatives = node('td');
+      const options = node('div', '', 'kit-rank-apps');
+      for (const id of entry.apps) {
+        const app = catalog.get(id);
+        if (!app) continue;
+        const item = node('span');
+        item.append(summary(app), appDetails(app));
+        options.append(item);
+      }
+      alternatives.append(options);
+      return [paid, value, alternatives];
+    }
     function renderRanking(sample) {
       const intro = node('p', label(sample.scope), 'kit-intro');
       intro.append(' ', source(sample.publisher, 'survey:'+sample.id, sample.source));
-      const rows = sample.entries.map(entry => {
-        const paid = node('th', entry.paid);
-        paid.scope = 'row';
-        if (entry.compare) paid.append(compare(entry.compare));
-        const value = node('td', percentage.format(entry.value / 100), 'kit-metric');
-        const alternatives = node('td');
-        const options = node('div', '', 'kit-rank-apps');
-        for (const id of entry.apps) {
-          const app = catalog.get(id);
-          if (!app) continue;
-          const item = node('span');
-          item.append(summary(app), appDetails(app));
-          options.append(item);
-        }
-        alternatives.append(options);
-        return [paid, value, alternatives];
-      });
+      const rows = sample.entries.map(entry => rankingRow(entry, percentage.format(entry.value / 100)));
       rankingTable.replaceChildren(intro, table([paidHeading, label(sample.metric), freeHeading], rows));
+      rankingTable.dispatchEvent(new CustomEvent('kit-logos-rendered', {bubbles:true}));
+    }
+    // Generated from the SH*FTER profiles: it counts documented alternatives, not popularity or quality.
+    function renderConfirmed() {
+      const intro = node('p', it
+        ? `Una riga per ogni software a pagamento dello SH*FTER. Conta le app del catalogo con almeno una funzione confermata da una fonte: non misura popolarità né qualità. Fonti controllate il ${work.confirmed.checked_on}.`
+        : `One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality. Evidence checked on ${work.confirmed.checked_on}.`, 'kit-intro');
+      const rows = work.confirmed.rows.map(entry => rankingRow(entry, String(entry.apps.length)));
+      rankingTable.replaceChildren(intro, table([paidHeading, confirmedMetric, freeHeading], rows));
       rankingTable.dispatchEvent(new CustomEvent('kit-logos-rendered', {bubbles:true}));
     }
     function addTab(group, name, activate) {
@@ -418,8 +457,18 @@
       return tab;
     }
     const roles = node('div', '', 'kit-tabs');
+    const ranking = command(rankingHeading, 'ranking', () => {
+      for (const item of roles.children) item.setAttribute('aria-pressed', 'false');
+      ranking.setAttribute('aria-pressed', 'true');
+      rolePanel.hidden = true;
+      rankings.hidden = false;
+    });
+    ranking.setAttribute('aria-pressed', 'false');
+    rankings.id = 'kit-rankings';
+    ranking.setAttribute('aria-controls', rankings.id);
     const roleTabs = work.kits.map(kit => {
       const tab = addTab(roles, label(kit.name), () => {
+        ranking.setAttribute('aria-pressed', 'false');
         rankings.hidden = true;
         rolePanel.hidden = false;
         renderKit(kit);
@@ -427,7 +476,7 @@
       const searchable = [kit.name, kit.description, ...kit.steps.map(step => step.name)].flatMap(value => [value.it, value.en]);
       return {tab, fields:searchable.map(value => ' ' + normalize(value))};
     });
-    addTab(roles, rankingHeading, () => { rolePanel.hidden = true; rankings.hidden = false; });
+    addTab(studies, confirmedTitle, renderConfirmed);
     for (const sample of work.rankings) addTab(studies, label(sample.name), () => renderRanking(sample));
     const kitSearch = node('input');
     kitSearch.type = 'search';
@@ -439,7 +488,7 @@
     kitSearchLabel.htmlFor = kitSearch.id;
     kitSearchLabel.append(kitSearch);
     const kitControls = node('div', '', 'discovery-controls kit-controls');
-    kitControls.append(kitSearchLabel);
+    kitControls.append(kitSearchLabel, ranking);
     const noKits = node('p', it?'Nessun kit corrispondente.':'No matching kits.', 'discovery-feedback');
     noKits.setAttribute('role', 'status');
     noKits.hidden = true;

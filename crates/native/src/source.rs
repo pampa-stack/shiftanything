@@ -17,8 +17,8 @@ use std::collections::BTreeMap;
 use std::sync::{Mutex, PoisonError};
 
 use artcraft_launcher_core::curated::{
-    BLENDER, ELEMENT, ENTE_AUTH, FIREFOX, GIMP, INKSCAPE, ITERM2, ITSYCAL, KDENLIVE, KRITA, LIBREOFFICE, NETNEWSWIRE, OPENCODE, SIGNAL_DESKTOP,
-    TERMIX, VLC, ZOTERO,
+    BLENDER, ELEMENT, ENTE_AUTH, FIREFOX, GIMP, INKSCAPE, ITERM2, ITSYCAL, KDENLIVE, KRITA, LIBREOFFICE, MAGPIE, NETNEWSWIRE, OPENCODE,
+    SIGNAL_DESKTOP, TERMIX, VLC, ZOTERO,
 };
 use artcraft_launcher_core::protocol::{LatestRelease, Source};
 use artcraft_launcher_core::release::{self, Release, ReleaseQuery};
@@ -464,7 +464,15 @@ impl GitHubSource {
         if let Some(e) = self.entry(query, false)
             && let Some(r) = e.release.as_ref().filter(|r| {
                 r.tag == tag
-                    && r.assets.iter().any(|asset| if repo == TERMIX.repo { release::termix_mac_asset(r, asset) } else { asset.name != manifest })
+                    && r.assets.iter().any(|asset| {
+                        if repo == TERMIX.repo {
+                            release::termix_mac_asset(r, asset)
+                        } else if repo == MAGPIE.repo {
+                            release::magpie_mac_asset(r, asset)
+                        } else {
+                            asset.name != manifest
+                        }
+                    })
             })
         {
             return Ok(Answer { latest: LatestRelease::Found(r.clone()), source: Source::GitHubPages });
@@ -476,6 +484,9 @@ impl GitHubSource {
         let mut r = release::release_from_sums(repo, &tag, &sums);
         if repo == TERMIX.repo {
             complete_termix_package(&mut r, |url| self.http.github_asset_size(url))?;
+        }
+        if repo == MAGPIE.repo {
+            complete_magpie_package(&mut r, |url| self.http.github_asset_size(url))?;
         }
         if !release::ordinary_release_allowed(&r) {
             return Err("The latest release is a Nightly of the separate developer channel, not an ordinary release.".into());
@@ -521,6 +532,16 @@ fn latest_redirect_tag(location: &str, repo: &str) -> Option<String> {
         release::opencode_desktop_version(&tag).filter(|version| version.pre.is_empty() && version.build.is_empty())?;
     }
     Some(tag)
+}
+
+/// Magpie's Apple Silicon DMG, like Termix's: digest from SHA256SUMS, length from the CDN.
+fn complete_magpie_package(release: &mut Release, size: impl FnOnce(&str) -> Result<u64, String>) -> Result<(), String> {
+    let url = release::magpie_mac_package_url(&release.tag).ok_or("Invalid Magpie release tag")?;
+    let asset = release.assets.iter_mut().find(|asset| asset.url == url).ok_or("Magpie's Mac package is missing from SHA256SUMS")?;
+    if asset.size == 0 {
+        asset.size = size(&url)?;
+    }
+    Ok(())
 }
 
 /// SHA256SUMS doesn't include lengths. Keep the original GitHub URL for recipe validation
@@ -1081,6 +1102,39 @@ mod tests {
         assert_eq!(latest_redirect_tag(&page("v1.19.6"), repo), None);
         assert_eq!(latest_redirect_tag(&page("v2.4.9-rc.1"), repo), None);
         assert_eq!(latest_redirect_tag(&page("v2.4.2"), repo).as_deref(), Some("v2.4.2"));
+    }
+
+    #[test]
+    fn magpie_release_pages_complete_the_mac_package_from_sha256sums_and_its_length() {
+        use artcraft_launcher_core::{Arch, Os, PackageKind, Platform, release::Asset};
+
+        fn pick(release: &Release) -> Option<(&Asset, PackageKind)> {
+            let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+            artcraft_launcher_core::platform::pick_asset(release, &[MAGPIE.id], platform, &[PackageKind::Dmg])
+        }
+        // A build newer than every receipt, as github.com's release pages describe it.
+        let (repo, tag) = (MAGPIE.repo, "v0.1.5063");
+        let digest = "a1a341681060c6673ae2137dac0d8c27795ee77b3d915b440963f6307c50942c";
+        let manifest = format!("{}  magpie-darwin-amd64.dmg\n{digest}  magpie-darwin-arm64.dmg\n", "b".repeat(64));
+        let mut release = release::release_from_sums(repo, tag, &release::parse_sha256sums(&manifest));
+        assert_eq!(release.sums_asset().unwrap().name, "SHA256SUMS");
+        assert!(pick(&release).is_none(), "no length yet");
+        assert!(complete_magpie_package(&mut release, |_| Err("length unavailable".into())).is_err());
+        assert!(pick(&release).is_none());
+        complete_magpie_package(&mut release, |url| {
+            assert_eq!(url, format!("https://github.com/{repo}/releases/download/{tag}/magpie-darwin-arm64.dmg"));
+            Ok(47_765_247)
+        })
+        .unwrap();
+        let (asset, kind) = pick(&release).unwrap();
+        assert_eq!(kind, PackageKind::Dmg);
+        assert_eq!((asset.sha256.as_deref(), asset.size), (Some(digest), 47_765_247));
+
+        let mut oversized = release::release_from_sums(repo, tag, &release::parse_sha256sums(&manifest));
+        complete_magpie_package(&mut oversized, |_| Ok(200 * 1024 * 1024)).unwrap();
+        assert!(pick(&oversized).is_none());
+        let mut unsummed = release::release_from_sums(repo, tag, &[]);
+        assert!(complete_magpie_package(&mut unsummed, |_| panic!("must not probe a package without a digest")).is_err());
     }
 
     #[test]

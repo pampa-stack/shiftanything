@@ -1578,7 +1578,7 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 return Err(format!("{} isn't where it was installed ({})", app.name, path.display()));
             }
             if let Some(flag) = crate::desktop_entry::appimage_runtime_flag(app, path)
-                && !args.first().is_some_and(|arg| arg == flag)
+                && args.first().is_none_or(|arg| arg != flag)
             {
                 let args: Vec<String> = std::iter::once(flag.to_owned()).chain(args.iter().cloned()).collect();
                 process::launch_binary_with_env(path, &args, &env)

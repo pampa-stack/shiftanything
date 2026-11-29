@@ -495,8 +495,8 @@ impl Adapter {
         validate_paths(paths)?;
         if record.kind != self.kind()
             || record.needs_root
-            || !artcraft_launcher_core::version::parse(&record.version)
-                .is_some_and(|version| version.pre.as_str().split('.').next() == Some("nightly"))
+            || artcraft_launcher_core::version::parse(&record.version)
+                .is_none_or(|version| version.pre.as_str().split('.').next() != Some("nightly"))
         {
             return Err("The saved copy is not a private nightly portable installation.".into());
         }

@@ -99,3 +99,11 @@
 {"app": "plane", "cella": "asana/dependencies: partial | unverified"}
 {"app": "plane", "cella": "jira/jql: partial | supported"}
 {"app": "surge-xt", "cella": "serum/oscillators: partial | supported"}
+{"app": "ardour", "cella": "pro-tools/mix-automation: unverified | supported"}
+{"app": "blender", "cella": "adobe-after-effects/motion-tracking: unverified | supported"}
+{"app": "blender", "cella": "autodesk-maya/skinning: scartata | supported"}
+{"app": "codeedit", "cella": "jetbrains-ides/debugger: supported | partial"}
+{"app": "formbricks", "cella": "typeform/branching: supported | unverified"}
+{"app": "joplin", "cella": "evernote/web-clipper: partial | supported"}
+{"app": "kdenlive", "cella": "descript/captions: scartata | supported"}
+{"app": "zed", "cella": "jetbrains-ides/git: supported | scartata"}

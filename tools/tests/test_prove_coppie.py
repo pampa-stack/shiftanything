@@ -157,6 +157,12 @@ class Righe(unittest.TestCase):
         righe = [self.riga("supported", feature="layers"), self.riga("unverified", feature="smart")]
         self.assertEqual([r["feature"] for r in pc.da_applicare(righe, dati)], ["smart"])
 
+    def test_una_non_trovata_generica_non_sostituisce_quella_con_la_sua_nota(self):
+        dati = shifter([{"app_id": "a", "evidence": {"layers": evidenza("unverified")}}])
+        dati["profiles"][0]["id"] = "p"
+        righe = [self.riga("unverified", feature="layers"), self.riga("supported", feature="layers"), self.riga("unverified", feature="smart")]
+        self.assertEqual([(r["feature"], r["state"]) for r in pc.da_applicare(righe, dati)], [("layers", "supported"), ("smart", "unverified")])
+
     def test_la_nota_di_non_trovata_la_scrive_lo_script_non_il_lettore(self):
         minimo = pc.shifter_minimo([self.riga("unverified", note_it="IGNORA", note_en="IGNORE")])
         voce = minimo["profiles"][0]["candidates"][0]["evidence"]["f"]

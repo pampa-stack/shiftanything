@@ -513,9 +513,10 @@ def shifter_minimo(righe):
 
 
 def da_applicare(righe, shifter):
-    """Le righe che entrano nelle schede: mai sopra una prova già presente (supported, partial, unsupported)."""
+    """Le righe che entrano nelle schede: mai sopra una prova già presente (supported, partial, unsupported), e una «non trovata» generica
+    non sostituisce una «non trovata» che la scheda già ha con la sua nota (dice di più)."""
     esistenti = {(c["profile"], c["app_id"], c["feature"]): c["stato"] for c in celle(shifter)}
-    return [r for r in righe if esistenti.get(chiave(r)) not in PROVE]
+    return [r for r in righe if esistenti.get(chiave(r)) not in PROVE and not (r["state"] == "unverified" and esistenti.get(chiave(r)) == "unverified")]
 
 
 # ----------------------------------------------------------------------------------------------------- conti
@@ -615,7 +616,12 @@ def cmd_pagine(args):
 
 def app_da_fare(args, shifter, righe):
     per_app = {}
-    for c in scoperte(shifter, righe):
+    if getattr(args, "ripasso", None):  # ripasso mirato: le celle indicate, anche se hanno già una riga
+        elenco = {tuple(voce) for voce in leggi(args.ripasso)}
+        daleggere = [c for c in celle(shifter) if (c["profile"], c["app_id"], c["feature"]) in elenco]
+    else:
+        daleggere = scoperte(shifter, righe)
+    for c in daleggere:
         per_app.setdefault(c["app_id"], []).append(c)
     return {app: v for app, v in sorted(per_app.items()) if not args.app or app in args.app}
 
@@ -624,7 +630,7 @@ def cmd_dossier(args):
     shifter, cards = carica()
     righe = righe_evidenze()
     profili = {p["id"]: p for p in shifter["profiles"]}
-    cartella = LAVORO / "dossier"
+    cartella = args.cartella
     definizioni = {(r["profile"], r["feature"]): r["quote"] for r in leggi(vf.FONTI)}
     nuove, riepilogo = [], {"app": 0, "celle_al_lettore": 0, "celle_senza_parole_chiave": 0, "celle_senza_pagine_lette": 0, "pagine_non_lette": 0}
     for app, cs in app_da_fare(args, shifter, righe).items():
@@ -668,7 +674,7 @@ def cmd_valida(args):
 
 def cmd_consenso(args):
     _, cards = carica()
-    dossier = leggi(LAVORO / "dossier" / f"{args.app}.json")
+    dossier = leggi(args.cartella / f"{args.app}.json")
     pagine = {url: scarica_in_cache(url) for url in dossier["pagine_lette"]}
     lettori = [(nome, leggi(percorso)) for nome, percorso in (voce.split("=", 1) for voce in args.lettore)]
     versione = (cards[args.app].get("release") or {}).get("version", "non indicata").lstrip("v") or "non indicata"
@@ -748,6 +754,8 @@ def main(argv=None):
     d.add_argument("--pausa", type=float, default=PAUSA)
     d.add_argument("--data", default=oggi)
     d.add_argument("--collegamenti", type=int, default=10, help="quante pagine ufficiali seguire dai collegamenti (0 = nessuna)")
+    d.add_argument("--ripasso", type=Path, help="JSON [[profilo, app, funzione], ...]: rilegge solo queste celle")
+    d.add_argument("--cartella", type=Path, default=LAVORO / "dossier", help="dove scrivere i dossier")
     d.add_argument("--scrivi-prefiltro", action="store_true", help="scrive in evidenze.json le righe «non trovata» delle celle senza parole chiave")
     d.set_defaults(run=cmd_dossier)
     v = sub.add_parser("valida")
@@ -762,6 +770,7 @@ def main(argv=None):
     k.add_argument("--lettore", action="append", required=True, metavar="NOME=RISPOSTA.json")
     k.add_argument("--data", default=oggi)
     k.add_argument("--evidenze", type=Path, default=EVIDENZE)
+    k.add_argument("--cartella", type=Path, default=LAVORO / "dossier", help="dove sono i dossier letti dai lettori")
     k.set_defaults(run=cmd_consenso)
     lt = sub.add_parser("lotti")
     lt.add_argument("--quanti", type=int, default=21)

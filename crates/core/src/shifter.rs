@@ -339,8 +339,11 @@ mod tests {
         let all: Vec<String> = loom.features.iter().map(|feature| feature.id.clone()).collect();
         assert_eq!(loom.default_selection(), all);
         assert!(
-            loom.features.iter().any(|feature| !loom.candidates.iter().any(|candidate| candidate.evidence.contains_key(&feature.id))),
-            "Loom still has a feature with no proof"
+            loom.features.iter().any(|feature| !loom
+                .candidates
+                .iter()
+                .any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))),
+            "Loom still has a feature with no proof (an explicit \"not found\" entry is not a proof)"
         );
         // The value the comparison showed before the work (83 % for openscreen); it moves only when new Loom evidence is written.
         let openscreen = loom.compare(&loom.default_selection(), &[]).unwrap().into_iter().find(|score| score.app_id == "openscreen").unwrap();

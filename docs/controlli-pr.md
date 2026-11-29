@@ -76,5 +76,5 @@ I numeri del primo giro a freddo e del secondo a caldo sono nella descrizione de
 - Il confronto col ramo base usa righe-chiave dell'output (nome del test, messaggio di clippy senza riga). Un test già rotto sul base che ora fallisce per un motivo nuovo non si vede.
 - Gli status `vps/*` li può scrivere chiunque abbia lo stesso token: non sono un controllo obbligatorio affidabile (e il ramo base non ne richiede).
 - Il confine di fiducia è l'elenco degli autori: `pampa-stack` è anche l'identità degli agenti.
-- La cache di cargo è condivisa fra le PR; dopo ogni giro dei passi si cancellano i sorgenti già estratti delle dipendenze, così uno sporcato da una PR non passa alla prossima.
+- La cache di cargo (`registry` e `git`) è condivisa fra le PR; dopo ogni giro dei passi si cancellano i sorgenti già estratti delle dipendenze, così uno sporcato da una PR non passa alla prossima. `CARGO_HOME` (con `bin` e `config.toml`) sta in memoria e muore col contenitore.
 - Il test Windows non viene eseguito: compila, passa da clippy e collega, e basta.

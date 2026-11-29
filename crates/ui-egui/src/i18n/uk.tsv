@@ -454,6 +454,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Copy for Codex (TOML)	Копіювати для Codex (TOML)
 	Copy for OpenCode	Копіювати для OpenCode
 	Copy for VS Code	Копіювати для VS Code
+	While this is on, AI apps that use MCP, such as Claude, Cursor or LM Studio, can work with every installed Craft app through one entry. While it is off, no agent can reach them, and the entries added here are removed.	Поки це ввімкнено, ШІ-застосунки з підтримкою MCP, як-от Claude, Cursor або LM Studio, можуть працювати з кожним установленим застосунком Craft через один запис. Поки вимкнено, жоден агент не має до них доступу, а додані тут записи видаляються.
 	Copy the configuration and paste it into the client's MCP settings.	Скопіюйте конфігурацію та вставте її в налаштування MCP клієнта.
 	Downloads running together share your connection, so each one is slower.	Одночасні завантаження ділять пропускну здатність з’єднання, тому кожне з них повільніше.
 	Let AI agents use Craft apps	Дозволити ШІ-агентам використовувати застосунки Craft
@@ -463,6 +464,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Remove	Видалити
 	Restart {client}	Перезапустити {client}
 	Restarting {client}…	Перезапуск {client}…
+	{client} loads its MCP servers only when it starts, so the Craft apps appear after a restart. Restarting closes {client}, including a reply it is still writing.	{client} завантажує свої MCP-сервери лише під час запуску, тому застосунки Craft з’являться після перезапуску. Перезапуск закриє {client}, зокрема відповідь, яку він ще пише.
 	Simultaneous downloads	Одночасні завантаження
 	The Craft gateway (craft-ai-mcp) is not installed beside the launcher.	Шлюз Craft (craft-ai-mcp) не встановлено поруч із лаунчером.
 	Waiting for another download…	Очікування іншого завантаження…
@@ -653,6 +655,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	No apps selected	No apps selected
 	Remove feature	Remove feature
 	Reuse a documented feature	Reuse a documented feature
+	No alternatives have documented full support for any selected feature.	Жодна альтернатива не має документально підтвердженої повної підтримки жодної з вибраних функцій.
 
 	Open-source alternatives	Open-source alternatives
 	Sources / details	Sources / details

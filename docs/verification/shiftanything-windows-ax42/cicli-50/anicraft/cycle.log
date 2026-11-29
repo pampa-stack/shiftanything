@@ -7,7 +7,7 @@ RELEASE_JSON C:/sq/w50/releases\anicraft-v0.2.1.json
 OFFICIAL https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-windows-x64.msi bytes=15982592 sha256=835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92
 AFTER version=0.2.1 source=Msi location=C:\Program Files\ArtCraft\AniCraft\anicraft.exe package={99E5F344-06A0-4F7E-9966-3C3515616342}
 VERIFIED anicraft-0.2.1-windows-x64.msi v0.2.1 bytes=15982592 sha256=835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92
-PASS install 1.9s: AniCraft installed: 0.2.1
+PASS install 1.3s: AniCraft installed: 0.2.1
 EXIT=0
 ### marker
 MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\anicraft.txt
@@ -19,7 +19,7 @@ EXIT=0
 
 Name       Id MainWindowTitle     FileVersion
 ----       -- ---------------     -----------
-anicraft 3376 AniCraft — Untitled 0.2.1      
+anicraft 2200 AniCraft — Untitled 0.2.1      
 
 
 
@@ -30,7 +30,7 @@ RELEASE_JSON C:/sq/w50/releases\anicraft-v0.3.0.json
 OFFICIAL https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-windows-x64.msi bytes=29470720 sha256=b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb
 AFTER version=0.3.0 source=Msi location=C:\Program Files\ArtCraft\AniCraft\anicraft.exe package={F258A23A-BF02-45F2-96EA-379E42A8DA2C}
 VERIFIED anicraft-0.3.0-windows-x64.msi v0.3.0 bytes=29470720 sha256=b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb
-PASS update 3.3s: AniCraft updated to 0.3.0
+PASS update 4.1s: AniCraft updated to 0.3.0
 EXIT=0
 ### launch new
 BEFORE version=0.3.0 source=Msi location=C:\Program Files\ArtCraft\AniCraft\anicraft.exe package={F258A23A-BF02-45F2-96EA-379E42A8DA2C}
@@ -38,9 +38,9 @@ PASS launch 0.1s: Launch request accepted
 EXIT=0
 ### kill new
 
-Name        Id MainWindowTitle     FileVersion
-----        -- ---------------     -----------
-anicraft 11160 AniCraft — Untitled 0.3.0      
+Name       Id MainWindowTitle     FileVersion
+----       -- ---------------     -----------
+anicraft 3740 AniCraft — Untitled 0.3.0      
 
 
 
@@ -48,7 +48,7 @@ KILLED 1
 ### uninstall
 BEFORE version=0.3.0 source=Msi location=C:\Program Files\ArtCraft\AniCraft\anicraft.exe package={F258A23A-BF02-45F2-96EA-379E42A8DA2C}
 AFTER none
-PASS uninstall 1.1s: AniCraft was removed
+PASS uninstall 5.7s: AniCraft was removed
 EXIT=0
 ### check
 MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\anicraft.txt

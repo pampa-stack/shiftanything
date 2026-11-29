@@ -21,9 +21,10 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 - Deskreen CE ha aperto la richiesta di Windows Firewall «Do you want to allow public and private networks to access this app?». La finestra di Windows è rimasta aperta dopo la rimozione di Deskreen e si vede sopra le catture di SimpleX, Whispering, Meetily e VSCodium; l'app è dietro e il processo con la sua finestra è nel log. Da quel punto il passo di chiusura chiude anche questa richiesta.
 - Flameshot non apre una finestra: parte nell'area di notifica di Windows. Le sue catture mostrano solo il desktop con il collegamento Flameshot; la prova che l'app gira è il processo `flameshot.exe` con `FileVersion` 14.0.0 e poi 15.0.0 nel log.
 - Da QOwnNotes in poi si vede dietro le app la prima schermata di Microsoft Edge, aperta da Windows durante il lotto. Non copre le finestre delle app, che sono davanti; il ciclo di Flameshot è stato rifatto con Edge chiuso.
-- Le prime catture di ScreenToGif e AniCraft erano nere perché lo schermo del guest era andato in standby. Lo standby è stato spento e i due cicli rifatti da capo. Per svegliare lo schermo il runner premeva Maiusc, e Windows ha aperto il dialogo «Sticky Keys» davanti ad AniCraft, Locally Uncensored e NormCap; le app sono dietro, aperte, e il processo con la sua `FileVersion` è nel log.
-- NormCap ha una sola release con MSI Windows x64 (v0.6.0): il suo ciclo è installazione, apertura e rimozione, senza aggiornamento. Il log lo dice nella riga `NO_UPDATE`.
-- Licenze: Locally Uncensored è AGPL-3.0 e NormCap GPL-3.0-or-later. Il launcher scarica e installa i loro MSI ufficiali; il loro codice sorgente non è stato letto.
+- Le prime catture di ScreenToGif e AniCraft erano nere perché lo schermo del guest era andato in standby. Lo standby è stato spento e i due cicli rifatti da capo.
+- Licenze: Locally Uncensored è AGPL-3.0 e JASP AGPL-3.0-or-later. Il launcher scarica e installa i loro MSI ufficiali; il loro codice sorgente non è stato letto.
+- JASP pesa 1,3 GB per versione e il suo aggiornamento con Windows Installer dura 935 secondi. Il primo tentativo ha superato il limite di 15 minuti del runner: il limite ora si sceglie con `SHIFT_WINDOWS_MSI_JOB_SECS` (nei cicli 3600), JASP è stato rimosso e il ciclo rifatto da capo.
+- Le catture di AniCraft, Locally Uncensored e NormCap sono state rifatte con il dialogo «Sticky Keys» di Windows disattivato nel profilo di prova.
 
 ## Risultati
 
@@ -70,9 +71,10 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 | ScreenToGif | 2.43.1 → 2.43.2 | `ScreenToGif.2.43.2.Setup.x64.msi` 75.137.024 byte | N-Tech | `C:\Program Files\ScreenToGif` | 2.43.1 / 2.43.2 | [prima](screentogif/open-old.png) · [dopo](screentogif/open-new.png) · [log](screentogif/cycle.log) |
 | AniCraft | v0.2.1 → v0.3.0 | `anicraft-0.3.0-windows-x64.msi` 29.470.720 byte | Learning Machines Inc | `C:\Program Files\ArtCraft\AniCraft` | 0.2.1 / 0.3.0 | [prima](anicraft/open-old.png) · [dopo](anicraft/open-new.png) · [log](anicraft/cycle.log) |
 | Locally Uncensored | v3.1.2 → v3.1.3 | `Locally.Uncensored_3.1.3_x64_en-US.msi` 44.494.848 byte | non firmato | `C:\Program Files\Locally Uncensored` | 3.1.2 / 3.1.3 | [prima](locally-uncensored/open-old.png) · [dopo](locally-uncensored/open-new.png) · [log](locally-uncensored/cycle.log) |
-| NormCap | v0.6.0 | `NormCap-0.6.0-x86_64-Windows.msi` 118.881.634 byte | non firmato | `C:\Program Files\NormCap` | 0.6.0 | [aperta](normcap/open.png) · [log](normcap/cycle.log) |
+| JASP | v0.98.8 → v0.99.0 | `JASP-0.99.0-Community.msi` 1.281.368.064 byte | JASP Services B.V. | `C:\Program Files\JASP` | versione dal registro | [prima](jasp/open-old.png) · [dopo](jasp/open-new.png) · [log](jasp/cycle.log) |
 
 ## App escluse
 
 - **Sniffnet** 1.5.1 → 1.6.0: installazione, aggiornamento e rimozione dal motore sono riuscite, ma dopo `Launch` nessun processo Sniffnet era in esecuzione e nessuna finestra si è aperta, in nessuna delle due versioni. Non entra nel manifest. [Log](sniffnet-escluso.log)
 - **Deskflow** 1.26.0: il suo MSI si ferma con l'errore 1603 perché richiede Microsoft Visual C++ Redistributable 14.50 già installato («Microsoft Visual C++ Redistributable v14.50 or later is required»). Un Windows appena installato non lo ha e il launcher non lo installa. Ricetta e ricevute tolte. [Log](deskflow-escluso.log)
+- **NormCap** 0.6.0: installazione, apertura e rimozione dal motore sono riuscite, ma ha una sola release con MSI Windows x64, quindi l'aggiornamento non si può provare. Come OpenUtau su Linux, non entra nel manifest. [Prove](normcap/)

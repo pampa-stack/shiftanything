@@ -7,7 +7,7 @@ RELEASE_JSON C:/sq/w50/releases\normcap-v0.6.0.json
 OFFICIAL https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-x86_64-Windows.msi bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
 AFTER version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
 VERIFIED NormCap-0.6.0-x86_64-Windows.msi v0.6.0 bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
-PASS install 9.7s: NormCap installed: 0.6.0
+PASS install 8.3s: NormCap installed: 0.6.0
 EXIT=0
 ### marker
 MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\normcap.txt
@@ -19,7 +19,7 @@ EXIT=0
 
 Name      Id MainWindowTitle         FileVersion
 ----      -- ---------------         -----------
-NormCap 8204 Introduction to NormCap 0.6.0      
+NormCap 1504 Introduction to NormCap 0.6.0      
 
 
 

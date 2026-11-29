@@ -7,7 +7,7 @@ RELEASE_JSON C:/sq/w50/releases\locally-uncensored-v3.1.2.json
 OFFICIAL https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.2/Locally.Uncensored_3.1.2_x64_en-US.msi bytes=42520576 sha256=628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd
 AFTER version=3.1.2 source=Msi location=C:\Program Files\Locally Uncensored\locally-uncensored.exe package={E771B980-9C03-4254-A50A-E5C36D0E5F0E}
 VERIFIED Locally.Uncensored_3.1.2_x64_en-US.msi v3.1.2 bytes=42520576 sha256=628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd
-PASS install 3.0s: Locally Uncensored installed: 3.1.2
+PASS install 2.0s: Locally Uncensored installed: 3.1.2
 EXIT=0
 ### marker
 MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\locally-uncensored.txt
@@ -19,7 +19,7 @@ EXIT=0
 
 Name                 Id MainWindowTitle FileVersion
 ----                 -- --------------- -----------
-locally-uncensored 9560 LU              3.1.2      
+locally-uncensored 2832 LU              3.1.2      
 
 
 
@@ -30,7 +30,7 @@ RELEASE_JSON C:/sq/w50/releases\locally-uncensored-v3.1.3.json
 OFFICIAL https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/Locally.Uncensored_3.1.3_x64_en-US.msi bytes=44494848 sha256=77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df
 AFTER version=3.1.3 source=Msi location=C:\Program Files\Locally Uncensored\locally-uncensored.exe package={DF51782F-0C32-4795-9D9A-D3B32D37CBF1}
 VERIFIED Locally.Uncensored_3.1.3_x64_en-US.msi v3.1.3 bytes=44494848 sha256=77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df
-PASS update 4.0s: Locally Uncensored updated to 3.1.3
+PASS update 4.5s: Locally Uncensored updated to 3.1.3
 EXIT=0
 ### launch new
 BEFORE version=3.1.3 source=Msi location=C:\Program Files\Locally Uncensored\locally-uncensored.exe package={DF51782F-0C32-4795-9D9A-D3B32D37CBF1}
@@ -40,7 +40,7 @@ EXIT=0
 
 Name                 Id MainWindowTitle FileVersion
 ----                 -- --------------- -----------
-locally-uncensored 2412 LU              3.1.3      
+locally-uncensored 5928 LU              3.1.3      
 
 
 
@@ -48,7 +48,7 @@ KILLED 1
 ### uninstall
 BEFORE version=3.1.3 source=Msi location=C:\Program Files\Locally Uncensored\locally-uncensored.exe package={DF51782F-0C32-4795-9D9A-D3B32D37CBF1}
 AFTER none
-PASS uninstall 1.6s: Locally Uncensored was removed
+PASS uninstall 1.8s: Locally Uncensored was removed
 EXIT=0
 ### check
 MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\locally-uncensored.txt

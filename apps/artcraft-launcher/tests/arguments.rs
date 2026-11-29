@@ -15,7 +15,10 @@ fn launcher() -> Command {
     Command::new(env!("CARGO_BIN_EXE_artcraft-launcher"))
 }
 
-const VERSION_LINE: &str = concat!("artcraft-launcher ", env!("CARGO_PKG_VERSION"), "\n");
+/// The product name, not the crate name: `--version` prints `shiftanything <version>` here and in
+/// the Tauri app, and `packaging/macos/local-app.sh` and `check-bundle.sh` compare against exactly
+/// that line.
+const VERSION_LINE: &str = concat!("shiftanything ", env!("CARGO_PKG_VERSION"), "\n");
 
 #[test]
 fn the_version_is_printed_with_arguments_the_desktop_adds() {

@@ -45,12 +45,15 @@ architetture, id di 80 caratteri, firma 128 byte.
 
 ## Chiave
 
-Una chiave Ed25519 nuova, solo di Sh*ftAnything (non quella di getartcraft.com). La privata sta
-in 1Password e non entra mai nella repo, nei log o in argv. La pubblica va in
-`crates/core/assets/shift-catalog-public-key.pem` (blocco `-----BEGIN PUBLIC KEY-----`). Finché
-quel file non contiene una chiave, l'app non scarica niente e usa l'elenco incorporato.
+Una chiave Ed25519 nuova, solo di Sh*ftAnything (non quella di getartcraft.com). **La chiave di
+produzione esiste dal 29 nov 2026**: la privata sta in 1Password (cassaforte Promptica, voce
+«Sh*ftAnything — firma catalogo») e la firma la fa la regia sul Pro con `op`; non entra mai nella
+repo, nei log o in argv. La pubblica è in `crates/core/assets/shift-catalog-public-key.pem`. Se quel
+file torna a non contenere un blocco `-----BEGIN PUBLIC KEY-----`, l'app non scarica niente e usa
+l'elenco incorporato (motivo «aggiornamento online non ancora attivo»). Finché la release
+`catalogo` non ha il file, l'app mostra «nessun elenco online ancora» e usa quello incorporato.
 
-Creazione (una volta, su una macchina fidata): la privata passa da un pipe direttamente in
+Se serve una chiave nuova (rotazione, che richiede una nuova uscita dell'app): una volta, su una macchina fidata: la privata passa da un pipe direttamente in
 1Password e non tocca mai il disco.
 
 ```sh

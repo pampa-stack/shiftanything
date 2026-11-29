@@ -1,4 +1,4 @@
-"""Le spiegazioni di EE (#120): una voce per app, due livelli, ogni affermazione con file e commit.
+"""Le spiegazioni di Explain (#120): una voce per app, due livelli, ogni affermazione con file e commit.
 
 Formato, tetti e regole: docs/spiegazioni-ee.md e specs/ee-spiegazioni-120/spec.md. Stessa firma del
 catalogo remoto (`tools/catalogo_remoto.py`: riga di firma Ed25519 in base64, poi i byte firmati),

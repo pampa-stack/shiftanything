@@ -633,5 +633,5 @@ fn evidence_cell(ui: &mut Ui, evidence: Option<&shifter::Evidence>, language: &s
 
 /// "To verify: 3": the selected features no proof was found for. They are not in the coverage denominator.
 fn to_verify(count: usize) -> String {
-    crate::i18n::fmt(&tl!("To verify: {n}"), &[("n", &count.to_string())])
+    crate::i18n::fmt(tl!("To verify: {n}"), &[("n", &count.to_string())])
 }

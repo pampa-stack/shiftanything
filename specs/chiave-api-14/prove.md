@@ -10,8 +10,8 @@ Fase 8/9, 29 novembre 2026. Catture in `docs/verification/chiave-api-14/` (nessu
 | AX42 | `cargo test -p shiftanything-tauri-proof --no-fail-fast` | 51 su 51 prima della revisione; dopo, 54 su 55: il rosso è il test nuovo sui permessi 0500, che come root non può fallire |
 | AX42 come root | `cargo test -p artcraft-launcher-native --no-fail-fast` | 677 su 681: i 4 rossi sono le prove dei permessi 0500, che con root non possono fallire (lo dice il test, `backend_nightly_review_tests.rs:50`); ripetuti sull'Air |
 | Air, macOS, utente normale | `cargo test -p shiftanything-tauri-proof -p artcraft-launcher-native --no-fail-fast` | 669 su 669 prima della revisione; 675 su 675 dopo le correzioni e l'unione di 6b726dad (7 ignorati) |
-| VM Windows 11, Rust 1.95 | test dei due crate con `--features windows-lifecycle --no-fail-fast` | tutti verdi tranne `windows_msi_context::uncertain_msi_updates_do_not_download_or_start_an_installer` (file e percorso non toccati da questo ramo) |
-| VM Windows, Rust 1.95 | clippy | rosso solo per 4 avvisi `nonminimal_bool`/`collapsible_match` in `crates/native/src/{http,install,nightly_profile,nightly_transaction}.rs`, non toccati; gli stessi con 1.95 su Linux, verdi con la stable |
+| VM Windows 11, Rust 1.95, prima dell'unione di 6b726dad | clippy e test dei due crate | rossi solo per il #64 (4 avvisi in file di native non toccati e `windows_msi_context`), già corretto sulla base |
+| VM Windows 11, Rust 1.95, codice finale | `cargo clippy ... --features shiftanything-tauri-proof/windows-lifecycle --all-targets -- -D warnings`; test dei due crate con `--no-fail-fast` | verdi: native 599 + 45 nei test d'integrazione, app Tauri verde |
 
 ### I test falliscono senza i controlli
 
@@ -59,9 +59,9 @@ Seconda chiave «agente-installa» (lettura, installare, togliere): curl chiede 
 
 Sull'Air mancano i permessi di registrazione schermo e di assistenza per guidare la finestra via ssh, quindi lo stesso binario arm64 è girato sul Pro guidato con `orca computer`. Nel profilo isolato (home finta con `CFFIXED_USER_HOME`) il Keychain non si raggiunge: l'app mostra «System keyring unavailable: … A default keychain could not be found» e non salva niente, come deve. Prova in modalità portatile (dati propri, home vera): chiave «agente-mac» nel Keychain di login (`security find-generic-password`), catalogo e inventario 200, installare 403, senza chiave 401, Host estraneo 421, Origin 403, indirizzo di rete nessuna risposta; revoca → 401 e voce sparita dal Keychain (cattura mac-1). Ricerca del segreto nella cartella portatile e in `~/Library/{Caches,Logs,Saved Application State,WebKit,HTTPStorages}`: 0 file. Una ricerca su tutta la home del Pro è stata fermata dopo 30 minuti senza finire.
 
-### Windows
+### Windows (VM Windows 11 dell'AX42, codice finale)
 
-Build dell'app verde nella VM. Prova dal vivo da completare quando la release 0.22 libera la VM.
+Build debug con `windows-lifecycle`, avvio in modalità portatile (cartella dati propria), finestra guidata con mouse e tastiera virtuali via QMP (la porta di debug di WebView2 non si è aperta né con la variabile d'ambiente né con la chiave di registro). API accesa, chiave «agente-win» con sola lettura, copiata con «Copy key»: l'agente (curl nel guest) la prende dagli appunti. La chiave sta nella Gestione credenziali (`cmdkey`: `de0bede3dc7a9f7b.ShiftAnything local API`). Catalogo e inventario 200, installare 403, senza chiave 401, Host estraneo 421, Origin 403, indirizzo di rete della VM nessuna risposta; ascolto solo su `127.0.0.1:47615` (`netstat`). Ricerca del segreto nella cartella portatile, `%LOCALAPPDATA%`, `%APPDATA%`, `%TEMP%`: 0 file. Revoca dalla finestra: «Key revoked: agente-win», poi 401, credenziale sparita, elenco vuoto (cattura windows-1). VM lasciata pulita.
 
 ## Revisione ufficiale
 

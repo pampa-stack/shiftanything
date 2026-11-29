@@ -13,9 +13,6 @@
   <a href="README.md">English</a>
 </p>
 
-<!-- Screenshots captured from the published Sh*ftAnything 0.21.0 macOS app. -->
-![Catalogo di Sh*ftAnything con anteprime, filtri e pulsanti di installazione](docs/screenshots/shiftanything-catalog-it.webp)
-
 ## Scarica
 
 | Piattaforma | Pacchetto |
@@ -37,22 +34,6 @@ Scarica il pacchetto dalla [landing di Sh*ftAnything](https://promptica.it/shift
 - **Trova app** — Parti da quello che vuoi fare, ad esempio «Voglio scrivere in ogni app dettando». La ricerca usa in locale un insieme di attività e sinonimi curati.
 - **Kit di lavoro** — Scopri gli strumenti per ogni fase di un mestiere, dal ritocco alla prototipazione, e scegli quali installare.
 - **Collega agente** — Collega un coding agent con MCP locale. La configurazione usa Python tramite `uv` e le azioni di gestione richiedono conferma nel launcher.
-
-### Gestisci le app installate
-
-![Le mie app mostra le versioni installate, il controllo aggiornamenti e i pulsanti per aprire le app](docs/screenshots/shiftanything-my-apps-it.webp)
-
-### Confronta le funzioni con SH\*FTER
-
-![SH*FTER confronta quattro alternative a Photoshop con copertura documentata e fonti](docs/screenshots/shiftanything-shifter-it.webp)
-
-### Descrivi quello che vuoi fare
-
-![Trova app suggerisce programmi di dettatura per macOS](docs/screenshots/shiftanything-find-apps-it.webp)
-
-### Parti da un Kit di lavoro
-
-![Il Kit Designer raggruppa alternative open source per fase, dal ritocco alla prototipazione](docs/screenshots/shiftanything-workflow-kits-it.webp)
 
 ## Contribuisci
 

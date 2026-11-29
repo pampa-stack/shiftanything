@@ -4,5 +4,5 @@ Il 27 novembre 2026 Playwright ha aperto il frontend Tauri in Chromium a 1440 ×
 
 Il kit Produzione video mostra cinque fasi e le alternative agli strumenti a pagamento. La selezione del kit è stata provata in entrambe le lingue. Questa prova copre la navigazione e il rendering dei dati.
 
-- [Trova app, italiano](find-it.png)
-- [Workflow Kits, inglese](kit-en.png)
+- Trova app, italiano
+- Workflow Kits, inglese

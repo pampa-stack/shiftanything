@@ -12,17 +12,17 @@ Strumenti: [shift55-cycle.rs](macos/shift55-cycle.rs) (da copiare in `crates/nat
 
 | App | Versioni | Team | Cosa mostra la cattura |
 |---|---|---|---|
-| Blockbench | 5.2.2 → 5.2.3 | `5QMG7G7462` | [Configurazione rapida](macos/blockbench/open-new.png) |
-| LightCraft | 0.21.1 → 0.22.0 | `DJ6XS33FX8` | [Libreria d'esempio e avviso «disco quasi pieno»](macos/lightcraft/open-new.png) (sull'Air restavano 14,6 GB) |
-| Magpie | 0.1.5062 → 0.1.5063 | `LY7MVTUDZG` | [Get started](macos/magpie/open-new.png), con il cancello senza ricevuta (sotto) |
-| Neovide | 0.17.4 → 0.17.5 | `X8CNW77992` | [Editor vuoto](macos/neovide/open-new.png), con Neovim 0.12.6 ufficiale passato come `--neovim-bin` |
-| Ollama | 0.40.18 → 0.40.19 | `3MU9H2V9Y9` | [Dialogo «Move to Applications?» di Ollama](macos/ollama/open-new.png) (ritaglio dello schermo: Ollama vive nella barra dei menu e non apre una finestra) |
-| OpenMausBot | 0.1.184 → 0.1.186 | `993D98NH4J` | [Avvio «Opening your workspace»](macos/openmausbot/open-new.png) |
-| Orca | 1.4.280 → 1.4.281 | `6CX3WHS9HZ` | **Non provata a vista**: [finestra aperta ma nera](macos/orca/open-new.png), vedi sotto |
-| OrcaSlicer | 2.5.2 → 2.5.3 | `XQK7C38HH5` | [Schermata iniziale](macos/orca-slicer/open-new.png) |
-| Osaurus | 1.0.13 → 1.0.14 | `4W8QF9VR2F` | [Richiesta del portachiavi «device-key»](macos/osaurus/open-new.png): vedi sotto |
-| SimpleX Chat | 7.1.4 → 7.1.5 | `5NN7GUYB6T` | [Benvenuto](macos/simplex-chat/open-new.png) |
-| Super Productivity | 20.1.0 → 20.2.0 | `363FAFK383` | [Oggi](macos/super-productivity/open-new.png) |
+| Blockbench | 5.2.2 → 5.2.3 | `5QMG7G7462` | Configurazione rapida |
+| LightCraft | 0.21.1 → 0.22.0 | `DJ6XS33FX8` | Libreria d'esempio e avviso «disco quasi pieno» (sull'Air restavano 14,6 GB) |
+| Magpie | 0.1.5062 → 0.1.5063 | `LY7MVTUDZG` | Get started, con il cancello senza ricevuta (sotto) |
+| Neovide | 0.17.4 → 0.17.5 | `X8CNW77992` | Editor vuoto, con Neovim 0.12.6 ufficiale passato come `--neovim-bin` |
+| Ollama | 0.40.18 → 0.40.19 | `3MU9H2V9Y9` | Dialogo «Move to Applications?» di Ollama (ritaglio dello schermo: Ollama vive nella barra dei menu e non apre una finestra) |
+| OpenMausBot | 0.1.184 → 0.1.186 | `993D98NH4J` | Avvio «Opening your workspace» |
+| Orca | 1.4.280 → 1.4.281 | `6CX3WHS9HZ` | **Non provata a vista**: finestra aperta ma nera, vedi sotto |
+| OrcaSlicer | 2.5.2 → 2.5.3 | `XQK7C38HH5` | Schermata iniziale |
+| Osaurus | 1.0.13 → 1.0.14 | `4W8QF9VR2F` | Richiesta del portachiavi «device-key»: vedi sotto |
+| SimpleX Chat | 7.1.4 → 7.1.5 | `5NN7GUYB6T` | Benvenuto |
+| Super Productivity | 20.1.0 → 20.2.0 | `363FAFK383` | Oggi |
 
 Log di ogni ciclo: `macos/<app>/cycle.log`.
 

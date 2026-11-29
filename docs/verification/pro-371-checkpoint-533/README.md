@@ -4,7 +4,7 @@
 
 ## Mac Apple Silicon
 
-`ShiftAnything-0.20.3-macos-arm64-tauri-local.dmg`, SHA-256 `4d17ae29c9137fb1283d87c89f90c19d2bcc5b3cabc9385523f76c6ed6bc0b0a`. Verificati firma ad hoc, mount in sola lettura, bundle, licenze e versione. Finestra a 1440 × 900 aperta dalla copia estratta, in italiano con profilo temporaneo. Il confronto Photoshop mostra il marchio Adobe nella selezione e nell'intestazione, e i loghi di Krita, PhotoCraft, GIMP, PhotoDemon, Drawpile e Pinta in tabella. [Schermata SH*FTER](macos-shifter-photoshop-it.png)
+`ShiftAnything-0.20.3-macos-arm64-tauri-local.dmg`, SHA-256 `4d17ae29c9137fb1283d87c89f90c19d2bcc5b3cabc9385523f76c6ed6bc0b0a`. Verificati firma ad hoc, mount in sola lettura, bundle, licenze e versione. Finestra a 1440 × 900 aperta dalla copia estratta, in italiano con profilo temporaneo. Il confronto Photoshop mostra il marchio Adobe nella selezione e nell'intestazione, e i loghi di Krita, PhotoCraft, GIMP, PhotoDemon, Drawpile e Pinta in tabella. Schermata SH*FTER
 
 Termix ha passato installazione, aggiornamento e rimozione dal motore nativo su Apple Silicon. La ricerca della release 26.11.3 è riuscita anche con l’API GitHub bloccata. Apertura di Termix e Dock rimangono da provare. [Ciclo, fonti e condizioni della prova](../pro-371-macos-termix/README.md)
 

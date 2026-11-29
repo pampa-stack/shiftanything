@@ -55,7 +55,7 @@ On 28 November 2026, the native backend installed [Floorp 12.21.1](https://githu
 
 On 28 November 2026, the native backend downloaded and installed the [official GnuCash 5.16 DMG](https://github.com/Gnucash/gnucash/releases/tag/5.16), updated it to [5.17](https://github.com/Gnucash/gnucash/releases/tag/5.17) and moved it to the private Trash on Apple Silicon with macOS 26.4. Both archives matched the GitHub SHA-256 and passed strict signature and notarization checks for bundle `org.gnucash.Gnucash`, team `Y9EHT5WMK7`. The installed versions `5.16-3` and `5.17-1` map to the upstream release versions. The profile and downloads were stored on T7, and the synthetic data marker survived. GnuCash is GPL-2.0-or-later. GUI launch and Intel installation were outside the test. [Native cycle](gnucash.log) · [5.16 preflight](gnucash-5.16.log) · [5.17 preflight](gnucash-5.17.log)
 
-The Tauri binary reported an installable GnuCash 5.17 with a 180,289,229-byte download in a fresh profile. Chromium rendered that native snapshot and showed the enabled catalog button and macOS download size in [Italian](gnucash-catalog-it.png) and [English](gnucash-catalog-en.png). This catalog check did not fetch preview media.
+The Tauri binary reported an installable GnuCash 5.17 with a 180,289,229-byte download in a fresh profile. Chromium rendered that native snapshot and showed the enabled catalog button and macOS download size in Italian and English. This catalog check did not fetch preview media.
 
 ### MonitorControl
 

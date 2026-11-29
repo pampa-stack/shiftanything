@@ -9,6 +9,6 @@ SH*FTER include ora Power BI e Site24x7, per un totale di 21 profili. Il motore 
 - Contratto Rust e MCP: 22.227 combinazioni di funzionalità e requisiti obbligatori con lo stesso risultato.
 - Chromium a 1440×900 in italiano e inglese: i 67 esempi di ricerca, i 21 profili, i 17 kit e tutte le rispettive attività. Il test usa i risultati calcolati da Rust per SH*FTER e simula il bridge Tauri, i media remoti e le operazioni native.
 
-![Kit Gestione server in italiano](kits-server-it.png)
 
-![Trova app per il monitoraggio dei job in inglese](find-scheduled-job-en.png)
+
+

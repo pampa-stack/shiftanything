@@ -95,4 +95,4 @@ Misurate sulle 20 voci di `ee/spiegazioni/` (29 nov 2026, modello `claude-haiku-
 | Indice per 591 voci | circa 206 KB |
 | Revisione a mano | 5 voci, 95 affermazioni: 91 vere, 4 parziali, 0 false ([revisione](../specs/ee-spiegazioni-120/revisione.md)) |
 
-Le app con le stelle più alte (openclaw, hermes-agent, langflow, orca, godot) non sono tra le prime 20 perché il clone supera 1,5 GB o la licenza non è permissiva; `scegli` le salta.
+Cinque app con licenza MIT e molte stelle non sono tra le prime 20 perché la dimensione del repo indicata da GitHub (storia compresa) supera 1,5 GB: openclaw (395.300 stelle, 18,7 GB), hermes-agent (266.378, 1,6 GB), langflow (156.975, 1,8 GB), orca (140.072, 3,9 GB), godot-engine (120.881, 2,0 GB). Il clone con `--depth 1` è molto più piccolo della storia, quindi il tetto è prudente: si possono fare nel lotto successivo dopo aver misurato un clone vero e alzato il tetto (`MAX_CLONE_KB`). Le app con licenza GPL, LGPL o AGPL sono nel modo `docs`, non in questo elenco.

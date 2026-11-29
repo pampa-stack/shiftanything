@@ -323,9 +323,9 @@ fn complete_catalogs_translate_every_row_unless_kept_in_english() {
                 continue;
             }
             let (source, translation) = (unescape(source), unescape(translation));
-            let kept = KEPT_IN_ENGLISH.iter().position(|(langs, c, s, _)| {
-                *c == context && *s == source && (*langs == "*" || langs.split(',').any(|code| code == lang.code))
-            });
+            let kept = KEPT_IN_ENGLISH
+                .iter()
+                .position(|(langs, c, s, _)| *c == context && *s == source && (*langs == "*" || langs.split(',').any(|code| code == lang.code)));
             if copies_english(context, &source, &translation) {
                 match kept {
                     Some(entry) => {

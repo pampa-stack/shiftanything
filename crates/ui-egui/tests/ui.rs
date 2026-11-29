@@ -5429,7 +5429,11 @@ fn kits_and_shifter_fit_the_window_in_every_complete_language() {
     let inside = |h: &Harness<'_, Option<LauncherUi>>, code: &str, page: &str| {
         for button in h.query_all_by_role(egui::accesskit::Role::Button) {
             let rect = button.rect();
-            assert!(rect.left() >= 0.0 && rect.right() <= WIDTH, "{code} {page}: a button leaves the window: {:?} {rect:?}", button.accesskit_node().label());
+            assert!(
+                rect.left() >= 0.0 && rect.right() <= WIDTH,
+                "{code} {page}: a button leaves the window: {:?} {rect:?}",
+                button.accesskit_node().label()
+            );
         }
     };
     let open_kits = |code: &str, kits: &str| {
@@ -5441,11 +5445,18 @@ fn kits_and_shifter_fit_the_window_in_every_complete_language() {
         h.run_steps(5);
         h
     };
+    let mut checked = 0;
     for info in LANGUAGES.iter().filter(|l| l.complete_menus) {
         let code = info.code;
         let lang = lang_from_tag(code).expect("a registered language");
         let (kits, ranking, compare) = (tr(lang, "Workflow Kits"), tr(lang, "Ranking"), tr(lang, "Compare in SH*FTER"));
         assert_ne!(kits, "Workflow Kits", "{code}: the Kits tab is translated");
+        if lang.needs_cjk_font() && !artcraft_launcher_ui_egui::theme::cjk_font_available(lang) {
+            // Without a system font the UI stays in English (see `traditional_chinese.rs`).
+            eprintln!("{code}: no system font on this machine, skipped");
+            continue;
+        }
+        checked += 1;
         let mut h = open_kits(code, kits);
         h.check_accessibility();
         inside(&h, code, "kits");
@@ -5464,4 +5475,6 @@ fn kits_and_shifter_fit_the_window_in_every_complete_language() {
         inside(&h, code, "SH*FTER");
         snapshot(&mut h, &format!("shifter-photoshop-{code}"));
     }
+    // The ten languages in Latin and Cyrillic script need no system font, so they always run.
+    assert!(checked >= 10, "only {checked} languages were checked");
 }

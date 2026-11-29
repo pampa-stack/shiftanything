@@ -154,6 +154,10 @@ class SigningTests(Workspace):
 
 
 class RealDataTests(unittest.TestCase):
+    def test_the_committed_edition_matches_the_verified_platforms(self):
+        # Fails when verified-platforms.json changes without `python3 tools/catalogo_remoto.py build --out DIR`.
+        tool.check_edition()
+
     def test_the_repository_data_passes_the_input_checks(self):
         tool.check_inputs(tool.read_json(tool.CARDS), tool.read_json(tool.VERIFIED))
 

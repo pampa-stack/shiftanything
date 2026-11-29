@@ -49,7 +49,7 @@ critica della fase 4: vedi `critica.md`.)
 ## Cosa il file può e non può fare (da leggere con attenzione)
 
 - **Può** aggiungere o togliere id dall'elenco delle verificate di una piattaforma. L'app lo applica
-  solo agli id che hanno una ricetta compilata (`NATIVE_APPS`); un id senza ricetta si ignora e
+  solo agli id che hanno una ricetta compilata (stessa regola di `automation::Request::validate`: ricetta nativa, o identità Flathub approvata per la scheda); un id senza ricetta si ignora e
   conta «richiede una nuova versione». Poi valgono ancora, uno per uno, gli stessi controlli di
   oggi: ricetta e asset adatti alla piattaforma (`compatible_asset`), checksum del pacchetto,
   firma del produttore su Mac e Windows.

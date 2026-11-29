@@ -2304,7 +2304,7 @@
         "official": true,
         "source": "https://github.com/getpaseo/paseo/blob/main/README.md#cli",
         "verified_at": "2026-11-29",
-        "auth": "key"
+        "auth": "none"
       },
       {
         "kind": "api",
@@ -31161,7 +31161,7 @@
         "official": true,
         "source": "https://docs.netbird.io/get-started/cli",
         "verified_at": "2026-11-29",
-        "auth": "key"
+        "auth": "oauth"
       },
       {
         "kind": "mcp",

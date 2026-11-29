@@ -17,7 +17,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parents[1]
 REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/?")
 # `release.source` di una scheda GitHub: la release letta nel repo che la pubblica, che può non essere quello del codice (#136).
-SOURCE_TAG = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/releases/tag/([\w.+-]+)")
+SOURCE_TAG = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/releases/tag/([^\s?#]+)")
 FLATPAK = re.compile(r"https://flathub\.org/apps/([\w.-]+)")
 VERSION = re.compile(r"(?:[vV]|release-)?(\d+(?:\.\d+)*)(?:\+[\w.-]+)?")
 GODOT_REPO = "godotengine/godot"
@@ -293,12 +293,20 @@ def missing_tag(app):
     """(repo, tag) se la scheda indica una release GitHub che non esiste nel repo della sua fonte, altrimenti None.
 
     Il tag si cerca dove la fonte lo pubblica (`release.source`), non nel `repo` della scheda: invoke-community
-    ha il codice in invoke-ai/InvokeAI e i pacchetti in invoke-ai/launcher (v1.8.5 esiste solo lì). Un 404 vuol
-    dire «non esiste»; ogni altro errore di rete o di GitHub alza ValueError e non vale come assenza."""
+    ha il codice in invoke-ai/InvokeAI e i pacchetti in invoke-ai/launcher (v1.8.5 esiste solo lì). Un 404 della
+    release non basta: la pagina `/releases/tag/<tag>` esiste per ogni tag git, quindi si guarda anche il tag.
+    Ogni altro errore di rete o di GitHub alza ValueError e non vale come assenza. Si guardano solo le fonti
+    `https://github.com/<repo>/releases/tag/<tag>`: Flathub, GitLab e le pagine `/tree/...` restano fuori."""
     found = SOURCE_TAG.fullmatch((app.get("release") or {}).get("source") or "")
-    if not found or github(found[1], tag=found[2]):
+    if not found:
         return None
-    return found[1], found[2]
+    repo, tag = found[1], unquote(found[2])
+    if github(repo, tag=tag):
+        return None
+    refs = github_api(f"repos/{repo}/git/matching-refs/tags/{quote(tag, safe='/@+')}")
+    if any(isinstance(ref, dict) and ref.get("ref") == f"refs/tags/{tag}" for ref in refs):
+        return None
+    return repo, tag
 
 
 def notes_baseline(document):

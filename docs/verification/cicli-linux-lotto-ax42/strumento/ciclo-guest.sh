@@ -41,7 +41,7 @@ run install
 if [[ $pkg != - ]]; then
     dpkg -L "$pkg" | sort > "$out/package-files.txt"
     dpkg-query -W -f='${Package} ${Version} ${Architecture}\n' "$pkg" > "$out/package-installed-old.txt"
-    grep '\.desktop$' "$out/package-files.txt" | while IFS= read -r f; do printf '== %s\n' "$f"; cat -- "$f"; done > "$out/desktop-entry.txt"
+    grep '\.desktop$' "$out/package-files.txt" | while IFS= read -r f; do if [[ -f $f ]]; then printf '== %s\n' "$f"; cat -- "$f"; fi; done > "$out/desktop-entry.txt"
 else
     ls -la "$HOME/Applications" | tee "$out/applications-old.txt"
     for f in "$HOME"/.local/share/applications/*.desktop; do printf '== %s\n' "$f"; cat -- "$f"; done > "$out/desktop-entry.txt"

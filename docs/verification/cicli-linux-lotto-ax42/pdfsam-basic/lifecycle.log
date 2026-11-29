@@ -1,0 +1,55 @@
+2026-11-29T20:29:23+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=57914703872
+DIGESTS launcher=sha256sum=github 484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+OFFICIAL v6.0.10 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic_6.0.10-1_amd64.deb bytes=99564780 sha256=484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED pdfsam-basic refuse-install 3201 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+OFFICIAL v6.0.10 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic_6.0.10-1_amd64.deb bytes=99564780 sha256=484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+DETECTED before install: None None
+Use 'apt autoremove' to remove them.
+0 upgraded, 1 newly installed, 0 to remove and 74 not upgraded.
+No services need to be restarted.
+DETECTED after install: Some(Version { major: 6, minor: 0, patch: 10 }) Deb "/usr/bin/pdfsam"
+DPKG pdfsam-basic 6.0.10-1 pdfsam-basic_6.0.10-1_amd64.deb bytes=99564780 sha256=484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+PASS pdfsam-basic install 13960 ms "PDFsam Basic installed: 6.0.10"
+DIGESTS launcher=sha256sum=github 484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+OFFICIAL v6.0.10 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic_6.0.10-1_amd64.deb bytes=99564780 sha256=484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+DETECTED before open-old: Some("6.0.10") Some((Deb, "/usr/bin/pdfsam"))
+PASS pdfsam-basic open-old 5059 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=947860 non_blank=1 identical_in_a_row=4
+GUI open-old window=6291459 title=PDFsam Basic - Home
+DIGESTS launcher=sha256sum=github 31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+OFFICIAL v6.0.11 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic_6.0.11-1_amd64.deb bytes=99754854 sha256=31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+DIGESTS launcher=sha256sum=github 484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+OFFICIAL v6.0.10 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic_6.0.10-1_amd64.deb bytes=99564780 sha256=484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+DETECTED before refuse-update: Some("6.0.10") Some((Deb, "/usr/bin/pdfsam"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED pdfsam-basic refuse-update 3941 ms still Some("6.0.10"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+OFFICIAL v6.0.11 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic_6.0.11-1_amd64.deb bytes=99754854 sha256=31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+DIGESTS launcher=sha256sum=github 484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+OFFICIAL v6.0.10 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic_6.0.10-1_amd64.deb bytes=99564780 sha256=484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85
+DETECTED before update: Some("6.0.10") Some((Deb, "/usr/bin/pdfsam"))
+Use 'apt autoremove' to remove them.
+1 upgraded, 0 newly installed, 0 to remove and 74 not upgraded.
+No services need to be restarted.
+DETECTED after update: Some(Version { major: 6, minor: 0, patch: 11 }) Deb "/usr/bin/pdfsam"
+DPKG pdfsam-basic 6.0.11-1 pdfsam-basic_6.0.11-1_amd64.deb bytes=99754854 sha256=31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+PASS pdfsam-basic update 13698 ms "PDFsam Basic updated to 6.0.11"
+DIGESTS launcher=sha256sum=github 31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+OFFICIAL v6.0.11 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic_6.0.11-1_amd64.deb bytes=99754854 sha256=31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+DETECTED before open-new: Some("6.0.11") Some((Deb, "/usr/bin/pdfsam"))
+PASS pdfsam-basic open-new 5057 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=947860 non_blank=1 identical_in_a_row=4
+GUI open-new window=6291459 title=PDFsam Basic - Home
+DIGESTS launcher=sha256sum=github 31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+OFFICIAL v6.0.11 Deb https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic_6.0.11-1_amd64.deb bytes=99754854 sha256=31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7
+DETECTED before remove: Some("6.0.11") Some((Deb, "/usr/bin/pdfsam"))
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 1 to remove and 74 not upgraded.
+Removing pdfsam-basic (6.0.11-1) ...
+PASS pdfsam-basic remove 3533 ms "PDFsam Basic was removed"
+find: ‘/home/qa/.dbus’: Permission denied

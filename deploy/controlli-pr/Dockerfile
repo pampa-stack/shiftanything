@@ -4,6 +4,10 @@
 # stabile e i pacchetti restano aggiornati.
 FROM ubuntu:24.04
 
+# Un server dei pacchetti che non risponde non deve fermare la ricostruzione per ore (29 nov 2026: apt-get update senza
+# risposta per 32 minuti): tempo massimo di 30 secondi per richiesta e 3 tentativi.
+RUN printf 'Acquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nAcquire::Retries "3";\n' > /etc/apt/apt.conf.d/80-controlli
+
 # Gli stessi pacchetti della CI (.github/workflows/ci.yml), quelli che Tauri 2 chiede su Ubuntu
 # (https://v2.tauri.app/start/prerequisites/#linux) e il compilatore incrociato per Windows.
 RUN apt-get update \

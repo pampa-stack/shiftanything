@@ -436,7 +436,7 @@ class Checker:
             self.say("Immagine da costruire o aggiornare")
             old_id = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"], check=False).stdout.strip()
             build = run_tool(["docker", "build", "--pull", "--no-cache", "--label", f"dockerfile.sha256={digest}", "--label", f"built.epoch={int(time.time())}",
-                              "-t", IMAGE, str(dockerfile.parent)], timeout=3600, check=False)
+                              "-t", IMAGE, str(dockerfile.parent)], timeout=1800, check=False)
             if build.returncode != 0:
                 if not have:
                     raise Stop(8, f"Immagine {IMAGE} non costruita: {build.stderr.strip()[-300:]}")

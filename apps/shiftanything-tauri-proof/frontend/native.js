@@ -696,6 +696,10 @@
         tab.setAttribute('aria-disabled', 'true');
         tab.setAttribute('aria-describedby', 'section-ai-note');
         tab.title = aiNotice;
+        const off = document.createElement('em');
+        off.className = 'soon-tag';
+        off.textContent = it ? 'Non disponibile' : 'Unavailable';
+        tab.append(off);
       }
     }
 

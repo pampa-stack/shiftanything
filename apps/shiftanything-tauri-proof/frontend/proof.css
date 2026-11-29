@@ -113,7 +113,7 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .sections .section-tab[aria-current="page"] { color:var(--tx); font-weight:700; border-bottom-color:var(--acc); }
 .sections .section-tab[aria-disabled="true"] { cursor:default; }
 .sections .section-sep { width:1px; margin:13px 8px; background:var(--bd2); }
-.sections .section-tab:focus-visible, .bar .seg .soon-tab:focus-visible, .catalog-filters .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
+.sections .section-tab:focus-visible, .bar .seg .soon-tab:focus-visible, .app[data-section="ai"] .catalog-filters .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
 .soon-tag { font:600 9px var(--mono); font-style:normal; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); border:1px dashed var(--bd2); border-radius:3px; padding:1px 5px; }
 .bar .seg .soon-tab[aria-disabled="true"] { color:var(--dim); cursor:default; display:inline-flex; align-items:center; gap:7px; }
 [data-only-section][hidden], .rail .cat[hidden], .category-group[hidden] { display:none !important; }
@@ -124,7 +124,7 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .explain .seg button.on { background:var(--tx); color:#090a0b; }
 .explain .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
 .explain-label { font:9.5px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase; color:var(--dim); }
-.ai-explain { height:auto; min-height:134px; padding:12px; box-sizing:border-box; cursor:default; overflow:visible; }
+.ai-explain { height:134px; padding:12px; box-sizing:border-box; cursor:default; overflow-y:auto; }
 .ai-explain:hover { border-color:var(--bd); }
 .ai-explain p { margin:0; font-size:12.5px; line-height:1.5; color:var(--tx); }
 .app[data-section="ai"] .catalog-filters select, .app[data-section="ai"] .bar .inp { border-color:#5f6672; }

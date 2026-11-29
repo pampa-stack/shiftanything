@@ -1,4 +1,4 @@
-"""Le pagine Tauri con le sezioni App e AI (#115): id, tasti Installa, Creator assente, pagine e catalog.js aggiornati."""
+"""Le pagine Tauri con le sezioni App · AI · Explain · Creator | Prompticraft (#115): id, tasti Installa, voci spente, pagine e catalog.js aggiornati."""
 
 import json
 import re

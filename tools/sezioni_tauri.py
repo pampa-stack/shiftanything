@@ -121,13 +121,12 @@ def barra_sezioni(lingua):
 
 
 def schede_ai_in_arrivo(lingua):
-    nota = f'<span id="tab-soon-note" class="sr-only" data-only-section="ai" hidden>{escape(t("in_arrivo_nota_scheda", lingua))}</span>'
     bottoni = "".join(
         f'<button type="button" class="soon-tab" data-only-section="ai" hidden data-ai-soon="{identificativo}" aria-disabled="true" '
         f'aria-describedby="tab-soon-note">{escape(nomi[lingua])}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         for identificativo, nomi in SCHEDE_IN_ARRIVO
     )
-    return pezzo("schede", bottoni + nota)
+    return pezzo("schede", bottoni)
 
 
 def selettore_spiegazioni(lingua):
@@ -297,7 +296,11 @@ def apply(pagina, lingua, app, ai, programmi):
     )
     pagina = pagina.replace(
         '<div class="body">',
-        pezzo("annuncio", f'<div class="sr-only" role="status" aria-live="polite" data-section-status {annunci}></div>')
+        pezzo(
+            "annuncio",
+            f'<div class="sr-only" role="status" aria-live="polite" data-section-status {annunci}></div>'
+            f'<span id="tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>',
+        )
         + '<div class="body">',
         1,
     )
@@ -321,6 +324,10 @@ RIGA_CATEGORIE = "  const categories = new Map([...category.options].map(option 
 MODIFICHE_JS = (
     ("  const catalogTitle = title.textContent;", "  let catalogTitle = title.textContent;"),
     ("  const emptyFilters = empty.textContent;", "  let emptyFilters = empty.textContent;"),
+    (
+        "      if (event.target.closest('.seg > button, [data-view=\"manage\"]')) closeDetail(false);\n",
+        "      if (event.target.closest('.seg > button, [data-view=\"manage\"]') && !event.target.closest('[aria-disabled=\"true\"]')) closeDetail(false);\n",
+    ),
     (
         "      return (level === 'all_apps' || data.level === level)\n",
         "      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))\n",
@@ -359,7 +366,7 @@ MODIFICHE_JS = (
     ),
     (
         "  catalog.addEventListener('favorites-changed', () => render());",
-        "  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') setSection(tab.dataset.sectionTab); });\n"
+        "  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') { setSection(tab.dataset.sectionTab); tab.focus({preventScroll: true}); } });\n"
         "  for (const tab of [...sectionTabs, ...soonTabs]) tab.addEventListener('keydown', event => moveInSections(event, tab));\n"
         "  for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });\n"
         "  for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));\n"
@@ -474,6 +481,8 @@ SEZIONE_JS = f"""  {MARCA_JS}
   function setSection(next) {{
     if (next === section || !sectionText[next]) return;
     if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
+    // From the view of a panel (My apps, SH*FTER, Find apps, Kits) go back to the catalog first: the panel belongs to the App section.
+    if (document.querySelector('.body').hidden || catalog.hidden) catalogButton.click();
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;

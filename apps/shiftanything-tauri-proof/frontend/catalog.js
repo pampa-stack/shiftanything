@@ -91,7 +91,7 @@
 
     back.addEventListener('click', () => closeDetail(true));
     toolbar.addEventListener('click', event => {
-      if (event.target.closest('.seg > button, [data-view="manage"]')) closeDetail(false);
+      if (event.target.closest('.seg > button, [data-view="manage"]') && !event.target.closest('[aria-disabled="true"]')) closeDetail(false);
     }, true);
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || event.defaultPrevented || detail.hidden
@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 7932247c9b
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) c94ef51e80
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -254,6 +254,8 @@
   function setSection(next) {
     if (next === section || !sectionText[next]) return;
     if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
+    // From the view of a panel (My apps, SH*FTER, Find apps, Kits) go back to the catalog first: the panel belongs to the App section.
+    if (document.querySelector('.body').hidden || catalog.hidden) catalogButton.click();
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;
@@ -397,7 +399,7 @@
     catalog.scrollTop = 0;
     render();
   }
-  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') setSection(tab.dataset.sectionTab); });
+  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') { setSection(tab.dataset.sectionTab); tab.focus({preventScroll: true}); } });
   for (const tab of [...sectionTabs, ...soonTabs]) tab.addEventListener('keydown', event => moveInSections(event, tab));
   for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });
   for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));

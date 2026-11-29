@@ -124,6 +124,7 @@ test.after(async () => {
   if (profile) rmSync(profile, {recursive: true, force: true, maxRetries: 10, retryDelay: 300});
 });
 
+if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
 const collator = language => new Intl.Collator(language, {sensitivity: 'base', numeric: true});
 
@@ -177,8 +178,15 @@ for (const language of ['it', 'en']) {
     const page = await openPage(language);
     try {
       const ids = ai.entries.map(entry => entry.id);
+      // da un pannello (Le mie app) un clic su AI porta al catalogo AI: il pannello è della sezione App
+      await page.run(click('button[data-view="manage"]'));
+      await settle();
+      assert.equal(await page.run("document.querySelector('.body').hidden"), true, 'il pannello Le mie app è aperto');
       await page.run(click('[data-section-tab="ai"]'));
       await settle();
+      assert.equal(await page.run("document.querySelector('.body').hidden"), false, 'il catalogo è tornato');
+      assert.equal(await page.run("document.querySelector('.native-apps')?.hidden ?? true"), true);
+      assert.equal(await page.run("document.activeElement === document.querySelector('[data-section-tab=ai]')"), true, 'il fuoco resta sulla voce premuta');
       assert.equal(await page.run("document.querySelector('[data-section-tab=ai]').getAttribute('aria-current')"), 'page');
       assert.equal(await page.run("document.querySelector('[data-section-tab=app]').hasAttribute('aria-current')"), false);
       same(await page.run(visible), ids, 'tutte le voci AI');
@@ -209,9 +217,13 @@ for (const language of ['it', 'en']) {
         assert.ok(cards[entry.id].tag.includes(categories.find(c => c.id === entry.category).name[language]), entry.id);
       }
 
-      // Spiegazioni: tutte le schede insieme cambiano testo, le schede visibili no
+      // Spiegazioni: tutte le schede insieme cambiano testo, le schede visibili no; l'altezza dei riquadri e delle schede non cambia
+      const heights = () => page.run("[...document.querySelectorAll('.catalog-grid .cell[data-section=\"ai\"]')].slice(0, 30).map(c => [Math.round(c.getBoundingClientRect().height), Math.round(c.querySelector('.ai-explain').getBoundingClientRect().height)])");
+      const beginnerHeights = await heights();
+      assert.ok(beginnerHeights.every(([, box]) => box === 134), 'il riquadro è alto 134 px come l\'anteprima');
       await page.run(click('[data-explain="expert"]'));
       await settle();
+      assert.deepEqual(await heights(), beginnerHeights, 'passando a Esperto le altezze non cambiano');
       const expert = await page.run("Object.fromEntries([...document.querySelectorAll('.cell[data-section=\"ai\"] .ai-explain p')].map(p => [p.closest('.cell').dataset.app, p.textContent]))");
       for (const entry of ai.entries) assert.equal(expert[entry.id], entry.text.expert[language], entry.id);
       assert.deepEqual(await page.run("[...document.querySelectorAll('[data-explain]')].map(b => b.getAttribute('aria-pressed'))"), ['false', 'true']);
@@ -220,6 +232,21 @@ for (const language of ['it', 'en']) {
       await page.run(click('[data-explain="beginner"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.cell[data-section=ai] .ai-explain p').textContent"), ai.entries[0].text.beginner[language]);
+      // un clic su una scheda spenta non fa niente: il dettaglio aperto resta aperto
+      await page.run("document.querySelector('.cell[data-section=ai] [data-app-detail]').click()");
+      await settle();
+      assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false);
+      await page.run(click('[data-ai-soon="starter"]'));
+      await settle();
+      assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false, 'una scheda spenta non chiude il dettaglio');
+      assert.equal(await page.run("document.querySelector('[data-ai-soon=starter]').hasAttribute('aria-pressed')"), false, 'una scheda spenta non diventa un tasto a due stati');
+      // il cambio di sezione con il dettaglio aperto porta il fuoco sulla voce premuta, non sul corpo della pagina
+      await page.run(click('[data-section-tab="app"]'));
+      await sleep(900);
+      assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), true);
+      assert.equal(await page.run("document.activeElement === document.querySelector('[data-section-tab=app]')"), true);
+      await page.run(click('[data-section-tab="ai"]'));
+      await sleep(900);
 
     } finally {
       await page.close();

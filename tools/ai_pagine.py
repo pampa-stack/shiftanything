@@ -122,6 +122,8 @@ def applica(design, ai, lingua, programmi):
         voce = voci[app["id"]]
         i = lingua_indice(lang)
         html = html.replace(design.local(lang, "alternatives"), ETICHETTE["ai_compatibile"][i], 1)
+        # the reserve of the detail page («not tested with this entry») is also on the card, as the tooltip of the line
+        html = html.replace('<div class="c-alt">', f'<div class="c-alt" title="{escape(ETICHETTE["ai_compatibile_nota"][i])}">', 1)
         html = html.replace(design.local(lang, "last_updated"), ETICHETTE["ai_ultimo_commit"][i], 1)
         html = html.replace(design.local(lang, "package_size"), ETICHETTE["ai_licenza"][i], 1)
         html = re.sub(

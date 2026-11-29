@@ -65,6 +65,13 @@ impl AppEntry {
     /// isn't one its repository updates (whose own latest the release feed doesn't know).
     pub fn newer_out_of_reach(&self, platform: Option<Platform>) -> Option<String> {
         let installed = self.installed.as_ref().filter(|i| !i.externally_managed)?;
+        // The newest release has no package here, so an older one stands in for it (#105).
+        if let Some(newer) = self.release()?.newer_without_package.as_ref() {
+            let behind = artcraft_launcher_core::version::parse(newer)
+                .zip(installed.version.as_ref())
+                .is_some_and(|(newer, installed)| artcraft_launcher_core::version::is_update(&newer, installed));
+            return behind.then(|| newer.clone());
+        }
         let newer =
             self.release()?.version.as_ref().zip(installed.version.as_ref()).is_some_and(|(l, i)| artcraft_launcher_core::version::is_update(l, i));
         (newer && !self.installs_here(platform)).then(|| self.latest_label()).flatten()

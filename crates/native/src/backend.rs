@@ -2542,7 +2542,12 @@ fn sweep(
                     let (latest, from, used) = match mirror {
                         Some(_) => mirror_chosen(app, feed, now, track),
                         None if *track != VersionTrack::Stable => track_answer(app, track, feed, source.as_ref(), shared, force, now),
-                        None => latest_for(app, feed, fallback, source.as_ref(), shared, options.prereleases, force, now),
+                        None => {
+                            let (latest, from, used) = latest_for(app, feed, fallback, source.as_ref(), shared, options.prereleases, force, now);
+                            let latest = latest
+                                .map(|answer| with_package_here(app, answer, platform, feed, source.as_ref(), shared, options.prereleases, force));
+                            (latest, from, used)
+                        }
                     };
                     let latest = if shared.channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
                         latest.map(|answer| match (answer, http, platform) {
@@ -2797,6 +2802,41 @@ impl Shared {
         *last = Some(now);
         true
     }
+}
+
+/// `latest`, or, when it has no package the launcher takes for `app` on `platform`, the newest
+/// older stable release that has one, marked with `latest`'s label (#105). An app verified on this
+/// system then still gets its updates when a publisher's newest release skips the system (OpenClaw
+/// 2026.11.12 had only Linux packages) or isn't verified there yet (#104). The version list costs
+/// one GitHub request an hour at most, and only for such an app; when it can't be read, `latest`
+/// stands. Stable channel and track only: a chosen version is never swapped.
+#[allow(clippy::too_many_arguments)]
+fn with_package_here(
+    app: &CraftApp,
+    latest: LatestRelease,
+    platform: Option<Platform>,
+    feed: Option<&Feed>,
+    source: &dyn ReleaseSource,
+    shared: &Shared,
+    prereleases: bool,
+    force: bool,
+) -> LatestRelease {
+    let (LatestRelease::Found(release), Some(platform)) = (&latest, platform) else { return latest };
+    let stems: Vec<&str> = app.stems().collect();
+    if app.id == LAUNCHER_ID
+        || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
+        || routes_to_flathub(app.id, Some(platform), shared.channel)
+        || !artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform)
+        || artcraft_launcher_core::platform::has_package_for(app, release, platform)
+    {
+        return latest;
+    }
+    let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
+    let Ok(releases) = source.versions(&query) else { return latest };
+    artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
+        artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
+    })
+    .map_or(latest, LatestRelease::Found)
 }
 
 /// The release a pinned or nightly `track` follows. A pinned version is saved once (see
@@ -4127,6 +4167,56 @@ mod tests {
             _ => None,
         });
         assert_eq!(answered.as_deref(), Some("v0.5.0"), "the pinned release, not the newer one");
+    }
+
+    /// #105: OpenClaw 2026.11.12 has only Linux packages. On a Mac the check offers 2026.11.11,
+    /// the newest release with a reviewed disk image, and says which release it stands in for.
+    #[test]
+    fn a_latest_release_without_a_package_here_gives_way_to_the_newest_one_with_one() {
+        struct Published;
+        impl ReleaseSource for Published {
+            fn latest(&self, _query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
+                crate::source::Answer { latest: LatestRelease::Found(linux_only()), source: Source::GitHubApi }
+            }
+            fn versions(&self, query: &ReleaseQuery) -> Result<Vec<Release>, String> {
+                let with_dmg = |tag| artcraft_launcher_core::release::release_from_sums(&query.repo, tag, &[]);
+                Ok(vec![linux_only(), with_dmg("v2026.11.11"), with_dmg("v2026.11.10")])
+            }
+            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        fn linux_only() -> Release {
+            let repo = artcraft_launcher_core::curated::OPENCLAW.repo;
+            let mut release = artcraft_launcher_core::release::release_from_sums(repo, "v2026.11.12", &[]);
+            let name = "OpenClaw-2026.11.12-x86_64.AppImage";
+            release.assets = vec![Asset {
+                name: name.into(),
+                size: 250_000_000,
+                url: format!("{}v2026.11.12/{name}", artcraft_launcher_core::release::download_prefix(repo)),
+                sha256: Some("c".repeat(64)),
+            }];
+            release
+        }
+        let app = CraftApp::by_id("openclaw").unwrap();
+        let mac = Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
+        let dir = tempfile::tempdir().unwrap();
+        let mut backend = backend(dir.path(), mac, None);
+        let source: Arc<dyn ReleaseSource> = Arc::new(Published);
+        let pressed = Fallback { trust_feed: false, github_every: GITHUB_FALLBACK_EVERY };
+        let queue = Mutex::new(vec![app]);
+        sweep(&queue, &None, None, pressed, &source, &backend.shared, &backend.paths, (Some(mac), &BackendOptions::default()), true, NOW, None);
+        let offered = backend.poll().into_iter().find_map(|event| match event {
+            Event::Latest { app, latest: LatestRelease::Found(release), .. } if app == "openclaw" => Some(release),
+            _ => None,
+        });
+        let offered = offered.expect("the check answered for OpenClaw");
+        assert_eq!((offered.tag.as_str(), offered.newer_without_package.as_deref()), ("v2026.11.11", Some("2026.11.12")));
+        assert_eq!(backend.shared.latest.lock().unwrap().get("openclaw").map(|r| r.tag.as_str()), Some("v2026.11.11"), "an install takes it too");
     }
 
     #[test]

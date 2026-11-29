@@ -429,6 +429,12 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         let kind = *kinds.iter().find(|&&kind| kind == PackageKind::Msi)?;
         return release.assets.iter().find(|asset| crate::release::reviewed_windows_msi_asset(repo, release, asset)).map(|asset| (asset, kind));
     }
+    if platform.os == Os::MacOs
+        && let Some(repo) = stems.iter().find_map(|id| crate::release::mac_receipt_repo(id))
+    {
+        let kind = *kinds.iter().find(|&&kind| kind == PackageKind::Dmg)?;
+        return release.assets.iter().find(|asset| crate::release::reviewed_mac_receipt_asset(repo, release, asset)).map(|asset| (asset, kind));
+    }
     if platform.os == Os::Linux
         && let Some(app) = crate::release::qualified_linux_appimage_recipe(stems)
             .or_else(|| [crate::curated::GHOST_DOWNLOADER, crate::curated::HANDY].iter().find(|app| stems.contains(&app.id)))
@@ -735,6 +741,15 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
         }
     }
     None
+}
+
+/// Whether `release` has a package the launcher takes for `app` on `platform`, in any format the
+/// app installs there. When the newest release has none, the check offers the newest one that
+/// has (#105).
+pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
+    let stems: Vec<&str> = app.stems().collect();
+    let kinds: Vec<PackageKind> = platform.download_kinds().iter().chain(&[PackageKind::TarXz]).copied().filter(|kind| app.installs(*kind)).collect();
+    pick_asset(release, &stems, platform, &kinds).is_some()
 }
 
 /// Recipe validation is separate from the publisher's list of supported platforms.
@@ -1123,6 +1138,36 @@ mod tests {
         latest.version = crate::version::parse("3.13.0");
         latest.tag = "v3.13.0".into();
         assert!(!select(&latest, platform));
+    }
+
+    /// #104: on macOS GridCraft takes only a disk image with a receipt, even when the release's
+    /// `SHA256SUMS.txt` vouches for a newer one; Linux keeps the checksum manifest.
+    #[test]
+    fn gridcraft_on_macos_installs_only_a_version_with_a_receipt() {
+        use crate::release::{Asset, release_from_sums};
+
+        let app = crate::CraftApp::by_id("gridcraft").unwrap();
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let receipted = release_from_sums(app.repo, "v0.20.0", &[]);
+        assert_eq!(
+            pick_asset(&receipted, &["gridcraft"], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.name.as_str()),
+            Some("gridcraft-0.20.0-macos-universal.dmg")
+        );
+        let mut changed = receipted.clone();
+        changed.assets.iter_mut().filter(|asset| asset.name.ends_with(".dmg")).for_each(|asset| asset.size += 1);
+        assert!(!has_package_for(app, &changed, mac), "an image unlike its receipt is refused");
+
+        let newer = |name: &str| Asset {
+            name: name.into(),
+            size: 110_000_000,
+            url: format!("{}v0.21.0/{name}", crate::release::download_prefix(app.repo)),
+            sha256: Some("b".repeat(64)),
+        };
+        let mut untested = release_from_sums(app.repo, "v0.21.0", &[]);
+        untested.assets = vec![newer("gridcraft-0.21.0-macos-universal.dmg"), newer("gridcraft-0.21.0-linux-x86_64.AppImage")];
+        assert!(!has_package_for(app, &untested, mac), "no receipt, no Mac package");
+        assert!(has_package_for(app, &untested, linux), "Linux still goes by the checksum manifest");
     }
 
     #[test]

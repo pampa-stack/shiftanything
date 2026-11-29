@@ -52,6 +52,10 @@ pub struct InventoryEntry {
     pub can_remove: Option<bool>,
     pub installed_version: Option<String>,
     pub latest_version: Option<String>,
+    /// The newer release `latest_version` stands in for, when that one has no package the
+    /// launcher takes on this system (#105).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub newer_without_package: Option<String>,
     pub job: Option<String>,
 }
 impl Request {

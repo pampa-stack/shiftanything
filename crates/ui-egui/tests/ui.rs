@@ -1812,7 +1812,7 @@ fn the_actual_open_button_launches_once_across_a_discarded_pass() {
     assert_eq!(launcher.settings.launches.values().copied().sum::<u32>(), before + 1, "the launch count increments once");
 }
 
-/// What the Open half beside PhotoCraft's update reads out (0.4.1 installed, 0.5.0 out).
+/// What the Open half beside PhotoCraft's update reads out (0.23.0 installed, 0.23.1 out).
 const KEEP_PHOTOCRAFT: &str = "Open 0.23.0 without updating. 0.23.1 stays available.";
 
 /// The commands `sent` holds for `app`: how many launches and how many installs, counting a

@@ -8,10 +8,13 @@
 //! the last receipt is not installed, and the check offers the newest release whose image has one and
 //! says which newer release has none yet (#105).
 //!
-//! The image is still checked against the publisher's digest or the release's `SHA256SUMS.txt`
-//! when it is downloaded: the receipt adds to that check and does not replace it.
+//! A release's image is taken only when its listed SHA-256 is the receipt's, and the downloaded
+//! file is checked against that SHA-256. The receipt applies on Intel Macs too, which take the same
+//! universal image; the cycles ran on Apple Silicon only.
 
-use crate::release::{Asset, Release, download_prefix, release_tag_version};
+use crate::release::{Asset, download_prefix};
+#[cfg(test)]
+use crate::release::{Release, release_tag_version};
 
 /// One reviewed disk image: exact repository, release tag, file name, size and SHA-256.
 pub struct MacReceipt {
@@ -50,6 +53,10 @@ pub const EXEMPT: &[(&str, &str)] = &[
     (
         "filmcraft",
         "Not cycled: its Info.plist asks for the microphone (NSMicrophoneUsageDescription, audio-input entitlement) in 0.20.1 and 0.21.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",
+    ),
+    (
+        "drawio",
+        "A third-party app verified on macOS whose generic `drawio-<version>-macos-arm64.dmg` name the generic rule also reads; its macOS cycle is not part of #123, which covers the Craft apps and SolidCraft (docs/verification/ricevute-altre-app-123/perimetro.md lists it with the other 36).",
     ),
     (
         "handy",
@@ -249,15 +256,6 @@ pub fn asset_of(receipt: &MacReceipt) -> Asset {
     }
 }
 
-/// Whether `asset` is the reviewed disk image of `release` of `repo`.
-pub fn reviewed(repo: &str, release: &Release, asset: &Asset) -> bool {
-    !release.prerelease
-        && release.version.is_some()
-        && release_tag_version(repo, &release.tag) == release.version
-        && asset.name.ends_with(".dmg")
-        && RECEIPTS.iter().any(|receipt| receipt.repo == repo && receipt.tag == release.tag && &asset_of(receipt) == asset)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -295,7 +293,8 @@ mod tests {
             }
             let new = unreviewed(app, "99.0.0");
             assert!(picked(app, &new).is_none(), "{id} takes a version nobody has cycled");
-            // An Intel Mac takes the same universal image, so the same rule applies there.
+            // An Intel Mac takes the same universal image, so a version nobody cycled is refused
+            // there too (the receipted one is taken there without a cycle of its own).
             let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
             assert!(pick_asset(&new, &app.stems().collect::<Vec<_>>(), intel, &[app.mac_package_kind()]).is_none(), "{id} on Intel");
         }
@@ -378,7 +377,16 @@ mod tests {
             if !(verified(app.id) || app.repo.starts_with("storytold/")) {
                 continue;
             }
-            if picked(app, &unreviewed(app, "9.8.7")).is_some() {
+            // Every Mac file name the generic rule reads, under every name the app went by.
+            let takes = app.stems().any(|stem| {
+                ["universal", "arm64", "aarch64"].iter().any(|token| {
+                    let name = format!("{stem}-9.8.7-macos-{token}.dmg");
+                    let url = format!("{}v9.8.7/{name}", download_prefix(app.repo));
+                    let release = release_of(app.repo, "v9.8.7", vec![Asset { name, size: 40_000_000, url, sha256: Some("ab".repeat(32)) }]);
+                    picked(app, &release).is_some()
+                })
+            });
+            if takes {
                 taking.push(app.id);
             }
         }
@@ -398,6 +406,7 @@ mod tests {
         for (id, repo) in APPS {
             let log = std::fs::read_to_string(root.join(id).join("cycle.log")).unwrap_or_else(|err| panic!("{id}: no cycle log ({err})"));
             assert!(log.contains(&format!("PASS NATIVE CYCLE {id}, private Trash and synthetic data preserved")), "{id}: the cycle did not pass");
+            assert!(log.contains("OUTSIDE THE WORKTREE nothing"), "{id}: the cycle left something outside its profile");
             for receipt in RECEIPTS.iter().filter(|receipt| receipt.repo == *repo) {
                 assert!(
                     log.contains(&format!("DMG {} bytes={} sha256={}", receipt.name, receipt.size, receipt.sha256)),

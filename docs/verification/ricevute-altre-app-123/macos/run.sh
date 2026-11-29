@@ -150,7 +150,8 @@ check_plist() {
         [[ -e "$bundle/Contents/$dir" ]] && extras="$extras $dir"
     done
     printf 'BUNDLE helpers:%s\n' "${extras:- none}"
-    if grep -qE 'NSAppleEventsUsageDescription|NSCameraUsageDescription|NSMicrophoneUsageDescription|NSScreenCaptureUsageDescription|NSSystemExtensionUsageDescription|SMPrivilegedExecutables' <<<"$keys" || [[ -n "$extras" ]]; then
+    # Any usage description is a permission the app may ask for: none is opened here.
+    if grep -qE 'UsageDescription|SMPrivilegedExecutables' <<<"$keys" || [[ -n "$extras" ]]; then
         printf 'NOT OPENED ON THIS MAC %s: its Info.plist asks for a protected resource\n' "$1"
         exit 5
     fi
@@ -172,7 +173,8 @@ open_and_read() {
     printf 'PROCESSES %s\n' "$(pgrep -fl "^$profile/Applications/" | clean | cut -c1-200 | tr '\n' ';')"
     printf 'VERSION WHILE OPEN %s\n' "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$(bundle_of)/Contents/Info.plist")"
     # The window as text, through the accessibility tree; no screenshot is taken.
-    pid=$(pgrep -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/" | awk 'NR==1')
+    pid=$(pgrep -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/" | awk 'NR==1' || true)
+    [[ -n "$pid" ]] || { echo "FAIL the app exited before its window was read"; exit 1; }
     orca computer list-windows --app "pid:$pid" 2>&1 | clean | sed 's/^/WINDOWS /' | head -5 || true
     orca computer get-app-state --app "pid:$pid" --no-screenshot --max-elements 25 2>&1 | clean | sed 's/^/TEXT /' | head -40 || true
     check_prompts "$1"
@@ -212,5 +214,6 @@ leftovers=$(find "$HOME/Library/Application Support" "$HOME/Library/Caches" "$HO
     "$HOME/Library/HTTPStorages" "$HOME/Library/WebKit" "$HOME/Library/Logs" "$(getconf DARWIN_USER_CACHE_DIR)" "$(getconf DARWIN_USER_TEMP_DIR)" \
     -maxdepth 1 -newer "$stamp" \( "${names[@]}" \) 2>/dev/null | clean | tr '\n' ' ' || true)
 printf 'OUTSIDE THE WORKTREE %s\n' "${leftovers:-nothing}"
+[[ -z "$leftovers" ]] || { echo "FAIL the cycle left files outside the worktree"; exit 6; }
 rm -f "$stamp"
 printf 'PASS NATIVE CYCLE %s, private Trash and synthetic data preserved\n' "$id"

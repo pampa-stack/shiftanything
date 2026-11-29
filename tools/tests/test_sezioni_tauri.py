@@ -103,6 +103,10 @@ class Pagine(unittest.TestCase):
             self.assertEqual(sorted((a, b) for a, b, _ in riquadri), sorted(attesi))
             self.assertTrue(all(a == c for a, _, c in riquadri), "all'inizio si vede il testo da principiante")
 
+    def test_il_tasto_della_scheda_di_una_voce_ai_non_dice_app(self):
+        self.assertEqual(re.findall(r'<button[^>]*data-app-detail="ai-[^"]*"[^>]*>View app</button>', PAGES["en"]), [])
+        self.assertEqual(len(re.findall(r'<button[^>]*data-app-detail="ai-[^"]*"[^>]*>View details</button>', PAGES["en"])), 2 * len(AI_IDS))
+
     def test_index_e_la_pagina_italiana(self):
         self.assertEqual(PAGES["index"], PAGES["it"])
 

@@ -301,6 +301,9 @@ def apply(pagina, lingua, app, ai, programmi):
         + '<div class="body">',
         1,
     )
+    # il tasto della scheda di una voce AI: «View app» (inglese di Doop) non è una app
+    if lingua == "en":
+        pagina = re.sub(r'(<button[^>]*data-app-detail="ai-[^"]*"[^>]*>)View app(</button>)', r"\1View details\2", pagina)
     return pagina
 
 

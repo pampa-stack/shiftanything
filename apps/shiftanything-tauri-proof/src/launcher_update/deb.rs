@@ -18,6 +18,17 @@ const MAX_DEB_BYTES: u64 = 256 * 1024 * 1024;
 /// Only root can create entries here, unlike `/tmp`, so the copy's folder can't be pre-made by anyone else.
 const ROOT_PARENT: &str = "/run";
 
+/// What the root half exits with when the package changed before it was copied: the bytes no longer match the
+/// signed SHA-256, so nothing was installed. `EX_DATAERR` from `sysexits.h`. It must differ from the codes
+/// `pkexec` itself uses (126 dismissed, 127 failed) and from the launcher's restart code (75).
+pub(crate) const PACKAGE_CHANGED_EXIT_CODE: i32 = 65;
+
+/// The exit code a failure of the root half is reported with, when it has a code of its own. Every other
+/// failure exits as before, with the generic code.
+pub(crate) fn dedicated_exit_code(error: &str) -> Option<i32> {
+    (error == "package_changed").then_some(PACKAGE_CHANGED_EXIT_CODE)
+}
+
 /// The programs root runs on the copy.
 pub(super) struct Tools<'a> {
     pub dpkg_deb: &'a Path,
@@ -113,7 +124,7 @@ pub(crate) fn run_elevated(source: &Path, sha256: &str, version: &str) -> Result
 
 #[cfg(test)]
 mod tests {
-    use super::{Tools, install_checked, sha256_hex};
+    use super::{PACKAGE_CHANGED_EXIT_CODE, Tools, dedicated_exit_code, install_checked, sha256_hex};
     use std::fs;
     use std::os::unix::fs::{OpenOptionsExt, symlink};
     use std::path::{Path, PathBuf};
@@ -199,8 +210,10 @@ mod tests {
     fn a_package_swapped_before_the_copy_is_not_installed() {
         let session = Session::new("0.22.0", |_| String::new());
         fs::write(&session.source, SWAPPED).unwrap();
-        assert!(session.install(&sha256_hex(SIGNED)).is_err());
-        assert!(session.installed().is_none());
+        let error = session.install(&sha256_hex(SIGNED)).unwrap_err();
+        assert_eq!(error, "package_changed");
+        assert_eq!(dedicated_exit_code(error), Some(PACKAGE_CHANGED_EXIT_CODE));
+        assert!(session.installed().is_none(), "the installer never ran");
         assert_eq!(session.leftovers(), 0);
     }
 
@@ -255,7 +268,9 @@ mod tests {
     #[test]
     fn a_failing_installer_is_an_error() {
         let session = Session::new("0.22.0", |_| "exit 100".into());
-        assert!(session.install(&sha256_hex(SIGNED)).is_err());
+        let error = session.install(&sha256_hex(SIGNED)).unwrap_err();
+        assert_eq!(error, "installation_failed");
+        assert_eq!(dedicated_exit_code(error), None, "a broken apt keeps the generic exit code");
         assert_eq!(session.leftovers(), 0);
     }
 }

@@ -25,6 +25,12 @@ pub(crate) fn install_update_deb(source: &std::path::Path, sha256: &str, version
     deb::run_elevated(source, sha256, version)
 }
 
+/// The exit code the root half uses for `error`, when it has one of its own (see `deb::dedicated_exit_code`).
+#[cfg(target_os = "linux")]
+pub(crate) fn elevated_exit_code(error: &str) -> Option<i32> {
+    deb::dedicated_exit_code(error)
+}
+
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Status {

@@ -1,0 +1,100 @@
+// Run: node --test tools/tests/test_numeri.mjs
+// Counts and author names shown in Find apps and Work kits come from one function (frontend/numbers.js).
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const root = new URL('../../apps/shiftanything-tauri-proof/frontend/', import.meta.url);
+
+function load(language) {
+  const window = {};
+  const document = {documentElement: {lang: language}};
+  vm.runInNewContext(readFileSync(new URL('numbers.js', root), 'utf8'), {window, document, Intl, Number, Math});
+  return window.shiftFormat;
+}
+
+// The catalog pages hold each count as written by the page generator: `title="12,277 · …">★ 12.3k`.
+function catalogCounts(language) {
+  const html = readFileSync(new URL(`${language}.html`, root), 'utf8');
+  return [...html.matchAll(/<a class="star-count"[^>]* title="(\d{1,3}(?:,\d{3})*) · [^"]*"[^>]*>([^<]*)<\/a>/g)]
+    .map(match => ({count: Number(match[1].replace(/,/g, '')), text: match[2]}));
+}
+
+test('the formatter writes every count the English catalog shows as the catalog does', () => {
+  const {count} = load('en');
+  const shown = catalogCounts('en');
+  assert.ok(shown.length > 1000, `read ${shown.length} counts from en.html`);
+  const ties = new Set();
+  for (const {count: value, text} of shown) {
+    const suffix = text.endsWith(' Flathub') ? ' Flathub' : '';
+    const prefix = text.startsWith('★ ') ? '★ ' : '';
+    const written = prefix + count(value, 'en') + suffix;
+    if (written === text) continue;
+    // The page generator rounds an exact half (6,250 → 6.2k) down to even; the formatter rounds it up (6.3k).
+    // The catalog is rewritten with the formatter on load, so the page and Find apps agree either way.
+    assert.equal(value % 100, 50, `${value}: ${written} against ${text}`);
+    ties.add(value);
+  }
+  assert.ok(ties.size <= 5, `${[...ties]} are exact halves the generated text rounds the other way`);
+});
+
+test('the same count changes only its decimal separator between Italian and English', () => {
+  const {count} = load('it');
+  for (const value of [1021, 12277, 40336, 156975, 2934786]) {
+    assert.equal(count(value, 'it').replace(',', '.'), count(value, 'en'));
+  }
+  assert.equal(count(40336, 'it'), '40,3k');
+  assert.equal(count(40336, 'en'), '40.3k');
+  assert.equal(count(2934786, 'it'), '2,9M');
+});
+
+test('counts at the edges of a unit are written in the next unit up, never as 1000.0k', () => {
+  const {count} = load('en');
+  assert.deepEqual([0, 999, 1000, 1049, 1050, 999949, 999950, 999999, 1000000, 9999999].map(value => count(value, 'en')),
+    ['0', '999', '1.0k', '1.0k', '1.1k', '999.9k', '1.0M', '1.0M', '1.0M', '10.0M']);
+});
+
+test('a missing or broken count is written as nothing, not NaN', () => {
+  const {count} = load('en');
+  for (const value of [undefined, null, NaN, Infinity, -5, '12']) assert.equal(count(value, 'en'), '');
+});
+
+test('Italian author names lose their English "contributors"; other names stay as they are', () => {
+  const {author} = load('it');
+  assert.equal(author('OpenWhispr contributors', 'it'), 'Collaboratori di OpenWhispr');
+  assert.equal(author('Casdoor Contributors', 'it'), 'Collaboratori di Casdoor');
+  assert.equal(author('Jeremy Hu and contributors', 'it'), 'Jeremy Hu e collaboratori');
+  assert.equal(author('Christoph Haas & contributors', 'it'), 'Christoph Haas e collaboratori');
+  assert.equal(author('abb128 / contributors', 'it'), 'abb128 e collaboratori');
+  for (const name of ['HandBrake Team', 'Hendrik Erz e collaboratori', 'Milind Soni e contributori', 'storytold']) {
+    assert.equal(author(name, 'it'), name);
+  }
+  assert.equal(author('OpenWhispr contributors', 'en'), 'OpenWhispr contributors');
+});
+
+test('the catalog links are rewritten in the active language and keep their meaning', () => {
+  const {localizeCatalog} = load('it');
+  const attributes = {title: '40,336 · Stelle GitHub · 2026-11-27', 'aria-label': '40,336 · Stelle GitHub · 2026-11-27'};
+  const link = {children: [], textContent: '★ 40.3k', getAttribute: name => attributes[name], setAttribute: (name, value) => { attributes[name] = value; }};
+  localizeCatalog({querySelectorAll: () => [link]}, 'it');
+  assert.equal(link.textContent, '★ 40,3k');
+  assert.equal(attributes.title, '40.336 · Stelle GitHub · 2026-11-27');
+  assert.equal(attributes['aria-label'], attributes.title);
+});
+
+test('on load the page and every app detail template are rewritten', () => {
+  const fake = text => {
+    const attributes = {title: '12,277 · GitHub stars · 2026-11-27'};
+    return {children: [], textContent: text, getAttribute: name => attributes[name], setAttribute: (name, value) => { attributes[name] = value; }};
+  };
+  const inPage = fake('★ 12.3k');
+  const inTemplate = fake('★ 12.3k');
+  const document = {
+    documentElement: {lang: 'it'},
+    querySelectorAll: selector => selector === 'template' ? [{content: {querySelectorAll: () => [inTemplate]}}] : [inPage],
+  };
+  vm.runInNewContext(readFileSync(new URL('numbers.js', root), 'utf8'), {window: {}, document, Intl, Number, Math});
+  assert.equal(inPage.textContent, '★ 12,3k');
+  assert.equal(inTemplate.textContent, '★ 12,3k');
+});

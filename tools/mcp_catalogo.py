@@ -282,7 +282,9 @@ def configure_bridge(root: Path):
 
     @server.tool(annotations=READ_ONLY, structured_output=True)
     def get_inventory() -> dict[str, Any]:
-        """Read native versions, jobs and observed outcomes. A stale snapshot is not current state."""
+        """Read native versions, jobs and observed outcomes. A stale snapshot is not current state.
+        `launcher_update` is the launcher's own update: `last_check.outcome` is `up_to_date`, `available` or `failed` (then
+        `reason` is `network`, `server`, `release` or `other`); it is absent until a first check ends."""
         return snapshot()
 
     @server.tool(annotations=READ_ONLY, structured_output=True)

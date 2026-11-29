@@ -12,6 +12,14 @@ use tauri::{AppHandle, Emitter, Manager, State, Wry};
 const EVENT: &str = "shift-launcher-update";
 pub(crate) const RESTART_EXIT_CODE: i32 = 75;
 
+/// Why a check did not work: `code` is the launcher's error (`check_failed`, `release_invalid`, `channel_invalid`) and
+/// `reason` the word the window and the agents get (`network`, `server`, `release`, `other`).
+#[cfg(signed_updates)]
+pub(crate) struct CheckError {
+    pub(crate) code: &'static str,
+    pub(crate) reason: &'static str,
+}
+
 pub(crate) fn check_packaged_channel() -> Result<(), &'static str> {
     #[cfg(signed_updates)]
     return signed::check_packaged_channel();
@@ -31,7 +39,7 @@ pub(crate) fn elevated_exit_code(error: &str) -> Option<i32> {
     deb::dedicated_exit_code(error)
 }
 
-#[derive(Clone, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Status {
     Idle,
@@ -44,10 +52,49 @@ enum Status {
     Error,
 }
 
+/// What a finished check changes: how it went (`outcome`, `reason`) and where the launcher stands (`status`, `error`).
+/// The one place that turns the check's result into those words, so a test can read it.
+#[cfg(signed_updates)]
+fn check_result<T>(result: &Result<Option<T>, CheckError>) -> (&'static str, Option<&'static str>, Status, Option<&'static str>) {
+    match result {
+        Ok(Some(_)) => ("available", None, Status::Available, None),
+        Ok(None) => ("up_to_date", None, Status::Idle, None),
+        Err(error) => ("failed", Some(error.reason), Status::Error, Some(error.code)),
+    }
+}
+
+impl Status {
+    /// The word `serde` writes for it, the same one the window and the agents read.
+    fn code(&self) -> &'static str {
+        match self {
+            Status::Idle => "idle",
+            Status::Checking => "checking",
+            Status::Available => "available",
+            Status::Downloading => "downloading",
+            Status::Ready => "ready",
+            Status::RestartPending => "restart_pending",
+            Status::Restarting => "restarting",
+            Status::Error => "error",
+        }
+    }
+}
+
 #[derive(Clone, Serialize)]
 struct Available {
     version: String,
     notes: String,
+}
+
+/// How the last finished check went. It stays through downloads and restarts, and the next check replaces it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+struct LastCheck {
+    /// `up_to_date`, `available` or `failed`.
+    outcome: &'static str,
+    /// Only for `failed`: `network`, `server`, `release` or `other`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    reason: Option<&'static str>,
+    /// Unix seconds.
+    at: i64,
 }
 
 #[derive(Clone, Serialize)]
@@ -57,6 +104,30 @@ pub(crate) struct Snapshot {
     status: Status,
     #[serde(skip_serializing_if = "Option::is_none")]
     error: Option<&'static str>,
+    /// Absent until a check ends. `error` alone could not tell «the check failed» from «never checked».
+    #[serde(skip_serializing_if = "Option::is_none")]
+    last_check: Option<LastCheck>,
+}
+
+impl Snapshot {
+    fn record_check(&mut self, outcome: &'static str, reason: Option<&'static str>, at: i64) {
+        self.last_check = Some(LastCheck { outcome, reason, at });
+    }
+
+    /// The same state, for the agents' inventory.
+    fn for_agents(&self) -> artcraft_launcher_core::automation::LauncherUpdate {
+        artcraft_launcher_core::automation::LauncherUpdate {
+            current: self.current.clone(),
+            status: self.status.code().to_owned(),
+            error: self.error.map(str::to_owned),
+            available_version: self.available.as_ref().map(|available| available.version.clone()),
+            last_check: self.last_check.as_ref().map(|check| artcraft_launcher_core::automation::UpdateCheck {
+                outcome: check.outcome.to_owned(),
+                reason: check.reason.map(str::to_owned),
+                at: check.at,
+            }),
+        }
+    }
 }
 
 struct Inner {
@@ -90,7 +161,13 @@ pub(crate) fn configure(context: &mut tauri::Context<Wry>, isolated: bool) -> La
     let _ = isolated;
     LauncherUpdater {
         inner: Mutex::new(Inner {
-            snapshot: Snapshot { current: context.package_info().version.to_string(), available: None, status: Status::Idle, error: None },
+            snapshot: Snapshot {
+                current: context.package_info().version.to_string(),
+                available: None,
+                status: Status::Idle,
+                error: None,
+                last_check: None,
+            },
             #[cfg(signed_updates)]
             pending: None,
             #[cfg(signed_updates)]
@@ -117,6 +194,13 @@ pub(crate) fn start(app: &AppHandle) -> tauri::Result<()> {
     #[cfg(not(signed_updates))]
     let _ = app;
     Ok(())
+}
+
+impl LauncherUpdater {
+    /// The state for `/v1/inventory` and the MCP `get_inventory`. A poisoned lock tells nothing rather than something wrong.
+    pub(crate) fn agent_view(&self) -> Option<artcraft_launcher_core::automation::LauncherUpdate> {
+        self.inner.lock().ok().map(|inner| inner.snapshot.for_agents())
+    }
 }
 
 #[tauri::command]
@@ -151,22 +235,16 @@ fn check(app: &AppHandle) -> Result<Snapshot, String> {
             let result = signed::check(&handle, channel).await;
             let state = handle.state::<LauncherUpdater>();
             if let Ok(mut inner) = state.inner.lock() {
-                match result {
-                    Ok(Some(update)) => {
-                        inner.snapshot.available = Some(Available {
-                            version: update.version.clone(),
-                            notes: update.body.as_deref().unwrap_or_default().chars().take(4_000).collect(),
-                        });
-                        inner.pending = Some(update);
-                        inner.change(&handle, Status::Available, None);
-                    }
-                    Ok(None) => {
-                        inner.change(&handle, Status::Idle, None);
-                    }
-                    Err(error) => {
-                        inner.change(&handle, Status::Error, Some(error));
-                    }
+                let (outcome, reason, status, error) = check_result(&result);
+                inner.snapshot.record_check(outcome, reason, artcraft_launcher_native::now());
+                if let Ok(Some(update)) = result {
+                    inner.snapshot.available = Some(Available {
+                        version: update.version.clone(),
+                        notes: update.body.as_deref().unwrap_or_default().chars().take(4_000).collect(),
+                    });
+                    inner.pending = Some(update);
                 }
+                inner.change(&handle, status, error);
             }
         });
         Ok(snapshot)
@@ -273,4 +351,71 @@ fn restart_when_idle(handle: AppHandle) {
             std::thread::sleep(std::time::Duration::from_millis(350));
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn snapshot() -> Snapshot {
+        Snapshot { current: "0.22.0".into(), available: None, status: Status::Idle, error: None, last_check: None }
+    }
+
+    #[test]
+    fn a_check_that_found_nothing_is_not_told_like_one_that_failed() {
+        let mut state = snapshot();
+        // Never checked: nothing to say, which is not the same as «it worked».
+        assert!(state.last_check.is_none());
+        assert!(state.for_agents().last_check.is_none());
+
+        state.record_check("up_to_date", None, 100);
+        let worked = serde_json::to_value(&state).unwrap();
+        assert_eq!(worked["last_check"], serde_json::json!({"outcome": "up_to_date", "at": 100}));
+
+        state.status = Status::Error;
+        state.error = Some("check_failed");
+        state.record_check("failed", Some("network"), 200);
+        let failed = serde_json::to_value(&state).unwrap();
+        assert_eq!(failed["last_check"], serde_json::json!({"outcome": "failed", "reason": "network", "at": 200}));
+        assert_ne!(worked["last_check"], failed["last_check"]);
+        // The newest check replaces the older one.
+        assert_eq!(state.last_check, Some(LastCheck { outcome: "failed", reason: Some("network"), at: 200 }));
+    }
+
+    #[cfg(signed_updates)]
+    #[test]
+    fn each_result_of_a_check_leaves_its_own_outcome_and_state() {
+        let failed = |code, reason| Err(CheckError { code, reason });
+        assert_eq!(check_result(&Ok(Some(()))), ("available", None, Status::Available, None));
+        assert_eq!(check_result::<()>(&Ok(None)), ("up_to_date", None, Status::Idle, None));
+        assert_eq!(check_result::<()>(&failed("check_failed", "network")), ("failed", Some("network"), Status::Error, Some("check_failed")));
+        assert_eq!(check_result::<()>(&failed("release_invalid", "release")), ("failed", Some("release"), Status::Error, Some("release_invalid")));
+        assert_eq!(check_result::<()>(&failed("channel_invalid", "other")), ("failed", Some("other"), Status::Error, Some("channel_invalid")));
+    }
+
+    #[test]
+    fn the_agents_get_the_state_the_window_gets() {
+        let mut state = snapshot();
+        state.status = Status::Error;
+        state.error = Some("check_failed");
+        state.record_check("failed", Some("server"), 300);
+        let seen = state.for_agents();
+        assert_eq!((seen.current.as_str(), seen.status.as_str(), seen.error.as_deref()), ("0.22.0", "error", Some("check_failed")));
+        let check = seen.last_check.unwrap();
+        assert_eq!((check.outcome.as_str(), check.reason.as_deref(), check.at), ("failed", Some("server"), 300));
+        // The window reads `status` as serde writes it: both sides must agree on every word.
+        for status in [
+            Status::Idle,
+            Status::Checking,
+            Status::Available,
+            Status::Downloading,
+            Status::Ready,
+            Status::RestartPending,
+            Status::Restarting,
+            Status::Error,
+        ] {
+            let code = status.code();
+            assert_eq!(serde_json::to_value(&status).unwrap(), serde_json::json!(code));
+        }
+    }
 }

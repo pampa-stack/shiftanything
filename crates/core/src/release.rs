@@ -915,6 +915,10 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
         netnewswire_mac_version(tag)
     } else if repo == crate::curated::PICARD.repo {
         picard_version(tag)
+    } else if repo == crate::curated::PDF4QT.repo {
+        pdf4qt_version(tag)
+    } else if repo == crate::curated::SONIC_VISUALISER.repo {
+        version::parse(tag.strip_prefix("sv_")?)
     } else if repo == crate::curated::ANKI.repo {
         anki_date_version(tag).or_else(|| version::parse(tag))
     } else if repo == crate::curated::UTM.repo && tag == "v5.0.9-2" {
@@ -932,6 +936,12 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
     } else {
         version::parse(tag)
     }
+}
+
+/// PDF4QT tags its releases with a fourth number that is always 0 (`v1.7.1.0`).
+fn pdf4qt_version(tag: &str) -> Option<Version> {
+    let version = version::parse(tag.strip_prefix('v')?.strip_suffix(".0")?)?;
+    (version.pre.is_empty() && version.build.is_empty() && tag == format!("v{version}.0")).then_some(version)
 }
 
 /// PrusaSlicer's stable release and bundle metadata contain the same numeric version.
@@ -1857,6 +1867,22 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["JASPDesktop.exe"],
             ..publisher(c::JASP.repo, &["JASP Services B.V."])
         },
+        // The 3.13.0 package registers itself as 3.13.99, newer than 3.13.1: it has no receipt.
+        "db-browser-for-sqlite" => {
+            WindowsMsiRecipe { exes: &["DB Browser for SQLite.exe"], ..publisher(c::DB_BROWSER_SQLITE.repo, &["DB Browser for SQLite Team"]) }
+        }
+        "lapce" => publisher(c::LAPCE.repo, &["Lapce"]),
+        "transmission" => WindowsMsiRecipe {
+            display_prefix: Some("Transmission "),
+            exes: &["transmission-qt.exe"],
+            ..publisher(c::TRANSMISSION.repo, &["Transmission Project"])
+        },
+        "neovide" => publisher(c::NEOVIDE.repo, &["Neovide"]),
+        "frescobaldi" => WindowsMsiRecipe { exes: &["Frescobaldi.exe"], ..publisher(c::FRESCOBALDI.repo, &["Wilbert Berendsen"]) },
+        "ksnip" => WindowsMsiRecipe { display_names: &["ksnip"], folders: &["ksnip"], ..publisher(c::KSNIP.repo, &["ksnip"]) },
+        // The x64 package installs below Program Files (x86) and registers 1.7.1.0 for v1.7.1.0.
+        "pdf4qt" => WindowsMsiRecipe { exes: &["Pdf4QtEditor.exe"], four_part_version: true, ..publisher(c::PDF4QT.repo, &["Jakub Melka"]) },
+        "sonic-visualiser" => WindowsMsiRecipe { exes: &["Sonic Visualiser.exe"], ..publisher(c::SONIC_VISUALISER.repo, &["sonicvisualiser.org"]) },
         _ => return None,
     })
 }
@@ -2076,12 +2102,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("kopia/kopia", "v0.23.1") => {
             &[("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c")]
         }
-        ("transmission/transmission", "4.1.3") => {
-            &[("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a")]
-        }
-        ("transmission/transmission", "4.1.4") => {
-            &[("Transmission-4.1.4.dmg", 11_545_854, "495c5d21d515c8deb859b0db6692fd5606644a1613c2cac87c1d3e7672755a59")]
-        }
+        ("transmission/transmission", "4.1.3") => &[
+            ("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a"),
+            ("transmission-4.1.3-x64.msi", 23_326_720, "c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8"),
+        ],
+        ("transmission/transmission", "4.1.4") => &[
+            ("Transmission-4.1.4.dmg", 11_545_854, "495c5d21d515c8deb859b0db6692fd5606644a1613c2cac87c1d3e7672755a59"),
+            ("transmission-4.1.4-x64.msi", 23_457_792, "cf51e5772f39a3ead3c8f763b689399b9b4b8b016a4c0ca68ab5d6c634be2e1c"),
+        ],
         ("iina/iina", "v1.5.0") => &[("IINA.v1.5.0.dmg", 113_048_935, "8fad50479b10e09645053457cec46bd53d054ced2242cfe68f74586735a20dc7")],
         ("iina/iina", "v1.5.1") => &[("IINA.v1.5.1.dmg", 113_092_405, "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd")],
         ("iina/iina", "v1.5.2") => &[("IINA.v1.5.2.dmg", 112_444_318, "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17")],
@@ -2240,12 +2268,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             &[(SUPER_PRODUCTIVITY_MAC_DMG, 149_020_330, "a7903af515c1edffdaf03e1a34b7c79c5580b460a986b47fe0f7c67f2f981de3")]
         }
         // These older release assets do not carry an API digest: https://download.sqlitebrowser.org/SHA256SUMS.txt
-        ("sqlitebrowser/sqlitebrowser", "v3.12.2") => {
-            &[(DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8")]
-        }
-        ("sqlitebrowser/sqlitebrowser", "v3.13.1") => {
-            &[("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e")]
-        }
+        ("sqlitebrowser/sqlitebrowser", "v3.12.2") => &[
+            (DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8"),
+            ("DB.Browser.for.SQLite-3.12.2-win64.msi", 18_038_784, "723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae"),
+        ],
+        ("sqlitebrowser/sqlitebrowser", "v3.13.1") => &[
+            ("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"),
+            ("DB.Browser.for.SQLite-v3.13.1-win64.msi", 19_857_408, "d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688"),
+        ],
         ("storytold/craft-anything", "v0.6.0") => &[
             ("craft-anything-0.6.0-macos-universal.dmg", 133_747_537, "c88b5b128eb2e827d232a910c026c7b23bb4c7002cf0e2d32fff48fbb675d8b5"),
             ("craft-anything-0.6.0-windows-x64.msi", 57_507_840, "a650c94819e6f8f6edccb2bbd804130413a273148a746edaff07e3590c75d042"),
@@ -2729,8 +2759,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ],
         ("solvespace/solvespace", "v3.2") => &[(SOLVESPACE_MAC_DMG, 13_333_565, "714ca23cc6989c1fd842b353412ef9ba24a23eb2f17446c1bc91740d79869b51")],
         ("solvespace/solvespace", "v3.3") => &[(SOLVESPACE_MAC_DMG, 13_136_637, "9a83620fb2a34dd26961e35a8054a2ee68f36e3dfeaaefb443d3308c9cfc1f11")],
-        ("lapce/lapce", "v0.4.5") => &[(LAPCE_MAC_DMG, 46_084_234, "354e7e5b89e9f9eb1c08d32fa08906b9230b825c0dcc70624585c4e026fd13b8")],
-        ("lapce/lapce", "v0.4.6") => &[(LAPCE_MAC_DMG, 45_483_653, "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5")],
+        ("lapce/lapce", "v0.4.5") => &[
+            (LAPCE_MAC_DMG, 46_084_234, "354e7e5b89e9f9eb1c08d32fa08906b9230b825c0dcc70624585c4e026fd13b8"),
+            ("Lapce-windows.msi", 20_660_224, "c7ef946790da78656669433e2e99b259e42d67cbb190133f9b84b40dda02fbf0"),
+        ],
+        ("lapce/lapce", "v0.4.6") => &[
+            (LAPCE_MAC_DMG, 45_483_653, "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5"),
+            ("Lapce-windows.msi", 20_393_984, "1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b"),
+        ],
         ("keycastr/keycastr", "v0.11.0") => &[(KEYCASTR_MAC_ZIP, 2_628_593, "00cc656a786012bcbdb5b203b1a56604727ad2ced5e4f5c1d189296f62881033")],
         ("keycastr/keycastr", "v0.11.1") => &[(KEYCASTR_MAC_ZIP, 2_714_588, "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c")],
         ("metabrainz/picard", "release-3.0.4") => {
@@ -2746,10 +2782,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("neovide/neovide", "0.17.4") => &[
             (NEOVIDE_MAC_DMG, 12_338_261, "5a4647cce0703552906552ae1d0d955e221f3153af832fa6739ffc0592774e2a"),
             ("neovide.AppImage", 13_511_160, "70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6"),
+            ("neovide.msi", 13_053_952, "ed0f84226a911e3bd4d73613a549554b8576672f31a6e20cd83ed2545ad7735d"),
         ],
         ("neovide/neovide", "0.17.5") => &[
             (NEOVIDE_MAC_DMG, 12_357_734, "290dc7c4a8f4c0d9acf5846b4c63ad9ab088d8619ff3cf09484156f0424710ef"),
             ("neovide.AppImage", 13_511_160, "972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b"),
+            ("neovide.msi", 13_066_240, "5a96379380603a3a72c9115189f84498e10356056f280b9aa5ec7eb527296533"),
         ],
         ("Termix-SSH/Termix", "v26.11.2") => &[
             (TERMIX_MAC_DMG, 254_640_116, "c9b8eda86bf88f85ab2f2aa295e76fe1409805f65b3ab3c69a0cd7186c7cac5e"),
@@ -3028,6 +3066,26 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("jasp-stats/jasp-desktop", "v0.98.8") => {
             &[("JASP-0.98.8-Community.msi", 1_368_403_968, "0eb7c1a4088cb948fa2ce87a9bafcc4ec7dbc77e7952e7ec3b4dfe12acd420bf")]
+        }
+        ("frescobaldi/frescobaldi", "v4.0.7") => {
+            &[("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889")]
+        }
+        ("frescobaldi/frescobaldi", "v4.0.6") => {
+            &[("Frescobaldi-4.0.6.msi", 208_830_656, "173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917")]
+        }
+        ("ksnip/ksnip", "v1.10.1") => &[("ksnip-1.10.1.msi", 15_753_216, "bc7b586f3094b5d762a92f8f36cf267f38d99be5ccf65c3a0dcc221b26cfb110")],
+        ("ksnip/ksnip", "v1.10.0") => &[("ksnip-1.10.0.msi", 15_704_064, "8e23535f7fbebd3f2a63add6490524bc76d4774284938de8f83a3ed084d6aaca")],
+        ("JakubMelka/PDF4QT", "v1.7.1.0") => {
+            &[("JakubMelka.PDF4QT_1.7.1.0.msi", 54_390_784, "8d2fe1b0fe7d8eda1023fcf1aaa8a59ba69469aaf0420557ba5ede6847364ef8")]
+        }
+        ("JakubMelka/PDF4QT", "v1.7.0.0") => {
+            &[("JakubMelka.PDF4QT_1.7.0.0.msi", 54_239_232, "30503892c8a83b0e4841488d18e697f70830f02ec33bd2d0e9e18b475b4390da")]
+        }
+        ("sonic-visualiser/sonic-visualiser", "sv_v5.2.1") => {
+            &[("sonic-visualiser-5.2.1-win64.msi", 22_614_016, "fb421363db474de2161ef5e73d5a5a1f548d2df0624d811ad0713e76bdae43b1")]
+        }
+        ("sonic-visualiser/sonic-visualiser", "sv_v5.2") => {
+            &[("sonic-visualiser-5.2-win64.msi", 22_614_016, "6bd8158a658e275abce5648050bf40ee0534734f6e698ecc828b0bd4d85b469b")]
         }
         _ => &[],
     };

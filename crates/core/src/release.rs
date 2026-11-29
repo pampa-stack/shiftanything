@@ -1960,6 +1960,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             ..publisher(c::LINUX_COMMAND_LIBRARY.repo, &["Unknown"])
         },
         "mouzi" => WindowsMsiRecipe { ..publisher(c::MOUZI.repo, &["mouzi"]) },
+        "hula" => WindowsMsiRecipe { ..publisher(c::HULA.repo, &["hula"]) },
         _ => return None,
     })
 }
@@ -3314,6 +3315,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("hsr88/mouzi", "v0.2.0") => &[("Mouzi_0.2.0_x64_en-US.msi", 6_836_224, "47d7a7a43b1cfdc0a97f8338a1433c22096afa9dd26f0ea809b7c3dd47ff4283")],
         ("hsr88/mouzi", "v0.2.1") => &[("Mouzi_0.2.1_x64_en-US.msi", 6_848_512, "9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88")],
+        ("HuLaSpark/HuLa", "v3.0.8") => {
+            &[("HuLa_3.0.8_x64_zh-CN.msi", 35_237_888, "21360570949b9813b3d3318a12810ea08a6699915ef0a079ed9829ae7b4e6729")]
+        }
+        ("HuLaSpark/HuLa", "v3.0.9") => {
+            &[("HuLa_3.0.9_x64_zh-CN.msi", 35_225_600, "4d6d962a88b3de30991fdf21f235a479155d8df2a763f64bf446d136817c2ff5")]
+        }
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

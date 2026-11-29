@@ -52694,5 +52694,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "hula",
+    "name": "HuLa",
+    "repo": "https://github.com/HuLaSpark/HuLa",
+    "author": "HuLa project",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Messaggistica istantanea per il desktop, leggera e veloce, per conversazioni singole e di gruppo",
+      "en": "Lightweight, fast instant messaging for the desktop, for one-to-one and group conversations"
+    },
+    "alternatives": [
+      "WeChat"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/HuLaSpark/HuLa/blob/master/LICENSE",
+    "website": "https://hulaspark.com",
+    "releases": "https://github.com/HuLaSpark/HuLa/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/HuLaSpark/HuLa#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/HuLaSpark/HuLa/master/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/HuLaSpark/HuLa/blob/master/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/HuLaSpark/HuLa/blob/master/README.md"
+    },
+    "stars": {
+      "count": 7885,
+      "source": "https://github.com/HuLaSpark/HuLa/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v3.0.9",
+      "date": "2026-01-19",
+      "source": "https://github.com/HuLaSpark/HuLa/releases/tag/v3.0.9",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 35225600,
+          "size_max": 35225600
+        }
+      ]
+    }
   }
 ]

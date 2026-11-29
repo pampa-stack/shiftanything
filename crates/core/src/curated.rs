@@ -2294,6 +2294,27 @@ pub const MOUZI: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const HULA: crate::CraftApp = crate::CraftApp {
+    id: "hula",
+    name: "HuLa",
+    tagline: "Chat and message in a lightweight desktop app",
+    repo: "HuLaSpark/HuLa",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [34, 170, 130],
+    ink_light: [17, 85, 65],
+    ink_dark: [167, 221, 205],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "HuLa project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://hulaspark.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4509,6 +4530,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     GAME_SAVE_MANAGER,
     LINUX_COMMAND_LIBRARY,
     MOUZI,
+    HULA,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

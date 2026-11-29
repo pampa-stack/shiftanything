@@ -158,6 +158,11 @@ class CitazioniTests(Fixture):
         with self.assertRaises(cr.Refused):
             ee.check_entry(self.entry(sections), self.clone, readme=README)
 
+    def test_il_nome_del_file_citato_si_puo_mettere_tra_apici(self):
+        sections = good_sections()
+        sections["design"]["advanced"] = [claim("src/tema.css", "1-3", "--colore-primario: #336699;", "Il file `tema.css` ha una variabile.", "The `tema.css` file has a variable.")]
+        ee.check_entry(self.entry(sections), self.clone, readme=README)
+
     def test_symlink_non_si_segue(self):
         sections = good_sections()
         sections["code"]["advanced"] = [claim(path="src/link.txt", lines="1", quote="/etc/passwd/etc-passwd")]
@@ -318,6 +323,26 @@ class CloneTests(Fixture):
         for url in ("http://github.com/a/b", "git@github.com:a/b", "https://gitlab.com/a/b", "https://github.com/a/b/c", "https://u:p@github.com/a/b", "https://github.com/a/b?x=1", "https://github.com/../b", "/tmp/x", "file:///tmp/x"):
             with self.subTest(url=url), self.assertRaises(cr.Refused):
                 ee.repo_parts(url)
+
+    def test_prepara_crea_la_cartella_di_lavoro_e_non_esce(self):
+        card = {"id": "alfa", "name": "Alfa", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            args = [str(self.origin) if a == "https://github.com/esempio/alfa" else a for a in args]
+            kw["protocols"] = ("file",)
+            return real(args, *more, **kw)
+
+        with mock.patch.object(ee, "run_git", local):
+            meta = ee.prepara(card, self.root / "nuova" / "lavoro")
+        work = self.root / "nuova" / "lavoro" / "alfa"
+        self.assertEqual(meta["commit"], self.first)
+        self.assertEqual(meta["excluded"], ["vendor/cosa"])
+        self.assertFalse((work / "repo" / "vendor" / "cosa").exists())
+        prompt = (work / "prompt.md").read_text()
+        self.assertIn(self.first, prompt)
+        self.assertNotIn("vendor/cosa/x.c", prompt)
+        self.assertIn("src/tema.css", prompt)
 
     def test_id_che_esce_dalla_cartella_rifiutato(self):
         for bad in ("..", "../x", "a/b", ".nascosto", "", "A", "a" * 81):

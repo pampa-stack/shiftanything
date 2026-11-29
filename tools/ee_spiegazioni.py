@@ -357,10 +357,11 @@ def check_claim(claim, where, level, clone, commit, excluded, readme_shingles, s
         cited_all.append(cited)
     if clone is not None and not errors:
         corpus = squash("\n".join(cited_all))
+        named = squash("\n".join(cite["path"] for cite in cites))
         if level == "advanced":
             for lang in ("it", "en"):
                 for name in re.findall(r"`([^`\n]{1,80})`", texts[lang]):
-                    if squash(name) not in corpus:
+                    if squash(name) not in corpus and squash(name) not in named:
                         errors.append(f"{where}.{lang}: `{name}` non compare nelle righe citate")
         if isinstance(texts.get("en"), str):
             copied = shingles(texts["en"]) & (readme_shingles | shingles(corpus))
@@ -619,7 +620,7 @@ Il codice è già scaricato in `./repo` (solo lettura). Leggi solo dentro `./rep
 ## Cosa scrivere
 Tre sezioni: `logic` (cosa fa l'app e come ragiona), `code` (come è fatto il codice: parti, flusso, dati), `design` (design system: colori, token, componenti, temi).
 Ogni sezione ha due livelli: `base` (per chi non è tecnico: frasi semplici, niente sigle, un esempio concreto) e `advanced` (tecnico: nomi di moduli e funzioni tra apici inversi).
-Da 3 a 6 affermazioni per livello (massimo 8). Se l'app non ha un'interfaccia o un design system, metti `design.base` e `design.advanced` come liste vuote e aggiungi `design_none` con `it` ed `en` che dicono perché.
+Da 3 a 4 affermazioni per livello (massimo 8), ognuna su un fatto solo. Se l'app non ha un'interfaccia o un design system, metti `design.base` e `design.advanced` come liste vuote e aggiungi `design_none` con `it` ed `en` che dicono perché.
 
 Formato esatto:
 ```
@@ -631,7 +632,7 @@ CLAIM = {{"text": {{"it": "…", "en": "…"}}, "cites": [{{"path": "src/main.rs
 - Ogni affermazione ha da 1 a 4 citazioni. `path` è relativo alla radice di `./repo`, di un file che esiste (non una cartella).
 - `lines` è `N` o `N-M`, al massimo 200 righe, dentro il file.
 - `quote` è una frase **copiata alla lettera** da una riga di quelle righe, da 12 a 160 caratteri. Non parafrasarla.
-- Ogni nome tra apici inversi nel testo `advanced` deve comparire nelle righe citate della stessa affermazione.
+- Ogni nome tra apici inversi nel testo `advanced` deve comparire nelle righe citate della stessa affermazione (o nel nome del file citato).
 - `it` ed `en` sono due versioni della stessa frase, fino a 600 caratteri ciascuna. Niente link, niente `<` o `>`, niente percorsi del tuo computer. Non copiare frasi del README: riscrivile con parole tue.
 - Non affermare ciò che non puoi provare con una riga di codice o di documentazione citata. Meglio meno affermazioni, tutte vere.
 
@@ -677,7 +678,8 @@ def prepara(card, lavoro, protocols=("https",)):
     work = (root / id_).resolve()
     if work.parent != root:
         raise Refused("la cartella di lavoro esce da quella indicata")
-    if shutil.disk_usage(root.parent if not root.exists() else root).free < MIN_FREE_BYTES:
+    root.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(root).free < MIN_FREE_BYTES:
         raise Refused("meno di 8 GiB liberi sul disco: non si clona")
     last = None
     for tag in tag_candidates(card):

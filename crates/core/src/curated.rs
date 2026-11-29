@@ -5840,7 +5840,7 @@ mod recipe_tests {
 
     #[test]
     fn handy_recipe_pins_exact_official_asset_and_only_admits_verified_host() {
-        let json = serde_json::json!({"tag_name":"v0.10.2", "assets":[{"name":"Handy_0.10.2_aarch64.dmg", "browser_download_url":"https://github.com/cjpais/Handy/releases/download/v0.10.2/Handy_0.10.2_aarch64.dmg"}]}).to_string();
+        let json = serde_json::json!({"tag_name":"v0.10.2", "assets":[{"name":"Handy_0.10.2_aarch64.dmg", "size":14_979_688, "browser_download_url":"https://github.com/cjpais/Handy/releases/download/v0.10.2/Handy_0.10.2_aarch64.dmg"}]}).to_string();
         let release = crate::release::parse_github_release(&json, "cjpais/Handy").expect("official package");
         assert!(release.assets[0].sha256.is_some());
         let arm = crate::Platform { os: crate::Os::MacOs, arch: crate::Arch::Arm64 };

@@ -1,0 +1,88 @@
+{
+ "catture": [
+  {
+   "file": "en-1-app.png",
+   "sha256": "1b91f20808424198b7e53a8427f7f2d8891ddfeb7e154a2f296946dfe7fcdf88",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "en-2-ai-schede-principiante.png",
+   "sha256": "4cf0697bfb712de2fd906e891e281c8db7ac38ac7c6a5b13acb15f430e566182",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "en-3-ai-schede-esperto.png",
+   "sha256": "0b4be044df01e7465c8685112f5291fe24576a0f42bfdb876872e1e482790847",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "en-4-ai-tabella.png",
+   "sha256": "d3757fad3079ebde035438825a8711e249241ba6a1a2e9e5ffd0e4877531ba9e",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "en-5-ai-filtri.png",
+   "sha256": "617dd6b52004dac1d2839ae9fb4623c50f3851ae63f9ccdf8b4f217722e38cbb",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "en-6-ai-dettaglio.png",
+   "sha256": "fddd4b2c6c829ec5541c818a009d78328487d0f1dfcd333eacaceba3ff052929",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "it-1-app.png",
+   "sha256": "08b99cc188a2adaddcf08ca8efa38d4bda62480be6f45b8b7b5488970d7261e0",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "it-2-ai-schede-principiante.png",
+   "sha256": "3a75341449c5efd5a007aff941d4bd2e68d38116440c79236d8a2af48c2fbeca",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "it-3-ai-schede-esperto.png",
+   "sha256": "f6844af9afe53d7a41d44d3a748ce155524092fdc2d948cca416710a3dd82e48",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "it-4-ai-tabella.png",
+   "sha256": "aeee2d5ce7d76d074d06e053cabed35ae4f8c0c847efaa9c4d421b1057fcefa3",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "it-5-ai-filtri.png",
+   "sha256": "515c79497279260c828c81627ff40858c018063a6c67e1580e57700d16ea760d",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  },
+  {
+   "file": "it-6-ai-dettaglio.png",
+   "sha256": "98fc9f5b587234b81dab688f3f9f2406f58b5d8ec8892dc1ddd22011035dda36",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri di debug"
+  }
+ ]
+}

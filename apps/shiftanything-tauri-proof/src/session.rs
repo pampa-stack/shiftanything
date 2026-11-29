@@ -305,6 +305,7 @@ impl NativeState {
                     can_remove: naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none())),
                     installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
+                    newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
                 }
             })
@@ -324,6 +325,7 @@ impl NativeState {
                     can_remove: Some(state.can_remove),
                     installed_version: state.installed_version_label,
                     latest_version: None,
+                    newer_without_package: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
@@ -789,6 +791,7 @@ mod tests {
             can_remove: None,
             installed_version: None,
             latest_version: Some("33.0.3".into()),
+            newer_without_package: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -805,6 +808,7 @@ mod tests {
                 can_remove: Some(true),
                 installed_version: Some("33.0.2".into()),
                 latest_version: None,
+                newer_without_package: None,
                 job: None,
             },
         );

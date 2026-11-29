@@ -265,21 +265,31 @@
     }
     if (datesChanged) document.querySelector('[data-catalog]').dispatchEvent(new Event('releases-changed'));
   }
+  // The newest release has no verified package for this system, so an older one is offered (#105).
+  function standInNote(snapshot, app) {
+    const newer = app?.newer_without_package;
+    const offered = app?.latest_version;
+    if (!newer || !offered || app.installed_version === newer) return undefined;
+    const system = platformLabels[snapshot.platform?.os] || (it?'questo sistema':'this system');
+    return it ? `La ${newer} non ha ancora un pacchetto verificato per ${system}: qui la più recente è la ${offered}.`
+      : `${newer} has no verified package for ${system} yet; ${offered} is the newest here.`;
+  }
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
     const platform = snapshot.platform?.os?.toLowerCase();
     if (app?.job) return {label:it?'In corso…':'Working…', enabled:false, busy:true};
+    const standIn = standInNote(snapshot, app);
     if (app?.installed) {
       const available = app.detected && snapshot.lifecycle_enabled;
-      if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update'};
-      return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open'};
+      if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update', reason:standIn};
+      return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open', reason:standIn};
     }
     if (platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
       && !entry.release?.packages?.some(pkg => pkg.platform === platform)
       && !entry.distribution?.some(channel => channel.platform === platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
     }
-    if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install'};
+    if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
     if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {
       return {label:it?'Apri nel browser':'Open in browser', target:entry.website};
     }

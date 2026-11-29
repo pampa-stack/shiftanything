@@ -1,0 +1,383 @@
+{
+ "checked": {
+  "commit": "f55221789d0f39a1157de2e4728b5538cb916d33",
+  "content_sha256": "700ab9d3844926ca5d1e073396da3b70f7866117fa484ee9d5088d46b5b625a4"
+ },
+ "commit": "f55221789d0f39a1157de2e4728b5538cb916d33",
+ "generated_at": "2026-11-29",
+ "id": "coolify",
+ "model": "claude-haiku-5-5",
+ "release": "v4.7.10",
+ "repo": "https://github.com/coollabsio/coolify",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e5d56bf8ce0eb371d5882c6424658aeb3a951aba",
+       "lines": "20",
+       "path": "composer.json",
+       "quote": "\"laravel/framework\": \"^12.74.0\""
+      }
+     ],
+     "text": {
+      "en": "The backend is Laravel 12, declared as `laravel/framework` in the composer.json file.",
+      "it": "Il backend è Laravel 12, dichiarato come `laravel/framework` nel file composer.json."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2e8eac50b64a0d650f901c91a936069586a492c",
+       "lines": "19",
+       "path": "app/Livewire/Dashboard.php",
+       "quote": "class Dashboard extends Component"
+      }
+     ],
+     "text": {
+      "en": "The class `Dashboard` extends `Component` from Livewire and lives in app/Livewire.",
+      "it": "La classe `Dashboard` estende `Component` di Livewire e sta in app/Livewire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eee898823d50c521893fbb0d8ae68d9c8a4fb173",
+       "lines": "5-11",
+       "path": "app/Enums/BuildPackTypes.php",
+       "quote": "enum BuildPackTypes: string"
+      },
+      {
+       "blob": "eee898823d50c521893fbb0d8ae68d9c8a4fb173",
+       "lines": "5-11",
+       "path": "app/Enums/BuildPackTypes.php",
+       "quote": "case RAILPACK = 'railpack';"
+      }
+     ],
+     "text": {
+      "en": "The `BuildPackTypes` enum lists the 5 build methods as values, for example `nixpacks` and `railpack`.",
+      "it": "L'enum `BuildPackTypes` elenca i 5 metodi di build come valori, per esempio `nixpacks` e `railpack`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c4fc1233a6081ef26f88e399017498c6b9aa305b",
+       "lines": "17",
+       "path": "docker-compose.yml",
+       "quote": "image: postgres:15-alpine"
+      },
+      {
+       "blob": "c4fc1233a6081ef26f88e399017498c6b9aa305b",
+       "lines": "23",
+       "path": "docker-compose.yml",
+       "quote": "image: redis:7-alpine"
+      }
+     ],
+     "text": {
+      "en": "The `docker-compose.yml` file defines the `postgres` database and the `redis` service, with fixed image versions.",
+      "it": "Il file `docker-compose.yml` definisce il database `postgres` e il servizio `redis`, con immagini a versione fissa."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e5d56bf8ce0eb371d5882c6424658aeb3a951aba",
+       "lines": "14",
+       "path": "composer.json",
+       "quote": "\"php\": \"^8.4\""
+      },
+      {
+       "blob": "e5d56bf8ce0eb371d5882c6424658aeb3a951aba",
+       "lines": "20",
+       "path": "composer.json",
+       "quote": "\"laravel/framework\": \"^12.74.0\""
+      }
+     ],
+     "text": {
+      "en": "Coolify is written in PHP with the Laravel framework.",
+      "it": "Coolify è scritto in PHP con il framework Laravel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c4fc1233a6081ef26f88e399017498c6b9aa305b",
+       "lines": "3",
+       "path": "docker-compose.yml",
+       "quote": "container_name: coolify"
+      },
+      {
+       "blob": "c4fc1233a6081ef26f88e399017498c6b9aa305b",
+       "lines": "18",
+       "path": "docker-compose.yml",
+       "quote": "container_name: coolify-db"
+      },
+      {
+       "blob": "c4fc1233a6081ef26f88e399017498c6b9aa305b",
+       "lines": "24",
+       "path": "docker-compose.yml",
+       "quote": "container_name: coolify-redis"
+      }
+     ],
+     "text": {
+      "en": "Coolify runs in three Docker containers: the app, the Postgres database and the Redis service.",
+      "it": "Coolify gira in tre contenitori Docker: l'app, il database Postgres e il servizio Redis."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a2e8eac50b64a0d650f901c91a936069586a492c",
+       "lines": "19",
+       "path": "app/Livewire/Dashboard.php",
+       "quote": "class Dashboard extends Component"
+      },
+      {
+       "blob": "e5d56bf8ce0eb371d5882c6424658aeb3a951aba",
+       "lines": "33",
+       "path": "composer.json",
+       "quote": "\"livewire/livewire\": \"^3.8.12\""
+      }
+     ],
+     "text": {
+      "en": "The main screen, Dashboard, is a Livewire component.",
+      "it": "La schermata principale, Dashboard, è un componente Livewire."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "60",
+       "path": "DESIGN.md",
+       "quote": "--ui-canvas: oklch(98.5% 0 0);"
+      },
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "103",
+       "path": "DESIGN.md",
+       "quote": "--ui-canvas: #0a0a0a;"
+      }
+     ],
+     "text": {
+      "en": "Colors are CSS variables such as `--ui-canvas`, with one value for the light theme and one for the dark theme.",
+      "it": "I colori sono variabili CSS come `--ui-canvas`, con un valore per il tema chiaro e uno per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "81",
+       "path": "DESIGN.md",
+       "quote": "--ui-accent: oklch(49.65% 0.2709 289.33);"
+      },
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "124",
+       "path": "DESIGN.md",
+       "quote": "--ui-accent: #6b16ed;"
+      }
+     ],
+     "text": {
+      "en": "The accent color is `--ui-accent`: purple as oklch in light mode and as #6b16ed in dark mode.",
+      "it": "Il colore d'accento è `--ui-accent`: viola in chiaro come oklch e in scuro come #6b16ed."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "11",
+       "path": "DESIGN.md",
+       "quote": "Livewire + Blade + Alpine + Tailwind v4 frontend"
+      },
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "537",
+       "path": "DESIGN.md",
+       "quote": "This part defines how Coolify applies the design language"
+      }
+     ],
+     "text": {
+      "en": "Part 2 of the file describes the implementation with Livewire, Blade, Alpine and Tailwind v4.",
+      "it": "La parte 2 del file descrive l'implementazione con Livewire, Blade, Alpine e Tailwind v4."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "34",
+       "path": "DESIGN.md",
+       "quote": "Dark gray, not black."
+      },
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "103",
+       "path": "DESIGN.md",
+       "quote": "--ui-canvas: #0a0a0a;"
+      }
+     ],
+     "text": {
+      "en": "In dark mode the page is near-black gray, not pure black.",
+      "it": "In modalità scura la pagina è grigio quasi nero, non nero pieno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "37",
+       "path": "DESIGN.md",
+       "quote": "Coolify purple in both themes"
+      },
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "39",
+       "path": "DESIGN.md",
+       "quote": "is only for real warnings."
+      }
+     ],
+     "text": {
+      "en": "The main color is purple, and yellow is reserved for real warnings.",
+      "it": "Il colore principale è il viola e il giallo è riservato agli avvisi veri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73d5cf74db0f124e164ec4816c09bff54b0576f0",
+       "lines": "44",
+       "path": "DESIGN.md",
+       "quote": "No em dashes in UI copy."
+      }
+     ],
+     "text": {
+      "en": "The interface text has no em dashes.",
+      "it": "I testi dell'interfaccia non usano trattini lunghi."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "aa13e7a75135e90068f62af0b295ac5abdfb54c3",
+       "lines": "477-494",
+       "path": "app/Jobs/ApplicationDeploymentJob.php",
+       "quote": "public function handle(): void"
+      },
+      {
+       "blob": "aa13e7a75135e90068f62af0b295ac5abdfb54c3",
+       "lines": "477-494",
+       "path": "app/Jobs/ApplicationDeploymentJob.php",
+       "quote": "$this->validateDeploymentEnvironmentVariableKeys();"
+      }
+     ],
+     "text": {
+      "en": "The deploy work is the class `ApplicationDeploymentJob`: the `handle` method runs the checks before the build.",
+      "it": "Il lavoro di deploy è la classe `ApplicationDeploymentJob`: il metodo `handle` esegue i controlli prima della build."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45aaf6f9fa77298fe2faa171ac862917561eee09",
+       "lines": "10",
+       "path": "app/Helpers/SshRetryHandler.php",
+       "quote": "class SshRetryHandler"
+      },
+      {
+       "blob": "45aaf6f9fa77298fe2faa171ac862917561eee09",
+       "lines": "30",
+       "path": "app/Helpers/SshRetryHandler.php",
+       "quote": "public static function retry(callable $callback"
+      }
+     ],
+     "text": {
+      "en": "The `retry` method of the class `SshRetryHandler` retries a call and accepts a maximum of `maxAttempts` attempts.",
+      "it": "Il metodo `retry` della classe `SshRetryHandler` riprova una chiamata e accetta un massimo di `maxAttempts` tentativi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa13e7a75135e90068f62af0b295ac5abdfb54c3",
+       "lines": "3951",
+       "path": "app/Jobs/ApplicationDeploymentJob.php",
+       "quote": "$sshCommand = gitSshCommand("
+      }
+     ],
+     "text": {
+      "en": "To read the Git repository, the deploy builds an SSH command with `gitSshCommand`.",
+      "it": "Per leggere il repository Git, il deploy costruisce un comando SSH con `gitSshCommand`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d14ee0b18af8d14923cfb087814a2663e6e31720",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "Coolify is an open-source, self-hostable platform for deploying"
+      }
+     ],
+     "text": {
+      "en": "Coolify is an open source platform that you install on your own servers to publish apps, databases and services.",
+      "it": "Coolify è una piattaforma open source che installi sui tuoi server per pubblicare app, database e servizi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eee898823d50c521893fbb0d8ae68d9c8a4fb173",
+       "lines": "5-11",
+       "path": "app/Enums/BuildPackTypes.php",
+       "quote": "enum BuildPackTypes: string"
+      },
+      {
+       "blob": "eee898823d50c521893fbb0d8ae68d9c8a4fb173",
+       "lines": "5-11",
+       "path": "app/Enums/BuildPackTypes.php",
+       "quote": "case NIXPACKS = 'nixpacks';"
+      }
+     ],
+     "text": {
+      "en": "Each app is built with one of 5 supported methods: Nixpacks, static site, Dockerfile, Docker Compose or Railpack.",
+      "it": "Ogni app si costruisce con uno dei 5 metodi previsti: Nixpacks, sito statico, Dockerfile, Docker Compose o Railpack."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa13e7a75135e90068f62af0b295ac5abdfb54c3",
+       "lines": "55",
+       "path": "app/Jobs/ApplicationDeploymentJob.php",
+       "quote": "class ApplicationDeploymentJob implements ShouldBeEncrypted, ShouldQueue"
+      }
+     ],
+     "text": {
+      "en": "Each deploy is a job placed in a queue and run in the background, not on the page you are using.",
+      "it": "Ogni deploy è un lavoro messo in coda e eseguito in background, non nella pagina che stai usando."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.7.10"
+}

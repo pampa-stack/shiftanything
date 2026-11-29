@@ -150,7 +150,9 @@ mod windows {
         backend.send(command);
         let mut transferred = None;
         let owned = id.to_owned();
-        let result = wait_for(&mut backend, Duration::from_secs(900), |event| match event {
+        // Packages over a gigabyte can take longer than 15 minutes to download inside the VM.
+        let limit = std::env::var("SHIFT_WINDOWS_MSI_JOB_SECS").ok().and_then(|secs| secs.parse().ok()).unwrap_or(900);
+        let result = wait_for(&mut backend, Duration::from_secs(limit), |event| match event {
             Event::Progress { app, phase: JobPhase::Downloading { done, total } } if app == owned && done == total => {
                 transferred = Some(total);
                 None

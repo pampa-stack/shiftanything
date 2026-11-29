@@ -40,6 +40,53 @@ class Workdir(unittest.TestCase):
         return subprocess.run(["bash", "-c", "set -o pipefail; " + script], cwd=self.work, env=env, capture_output=True, text=True, timeout=60, check=False)
 
 
+class CatturePasso(Workdir):
+    """Il passo `catture` (#108): lo script del ramo principale sull'albero della PR, rosso senza confronto col ramo base."""
+
+    def setUp(self):
+        super().setUp()
+        tools = Path(__file__).resolve().parents[1]
+        self.write("tools/controllo_catture.py", (tools / "controllo_catture.py").read_text(encoding="utf-8"))
+        self.write("tools/catture-eccezioni.json", '{"gruppi": []}\n')
+
+    def run_step(self):
+        return self.bash(next(step.script for step in checks.STEPS if step.key == "catture"))
+
+    def png(self, relative, larghezza, altezza):
+        import struct
+        import zlib
+
+        def chunk(tipo, corpo):
+            return struct.pack(">I", len(corpo)) + tipo + corpo + struct.pack(">I", zlib.crc32(tipo + corpo) & 0xFFFFFFFF)
+
+        riga = 1 + (larghezza + 7) // 8
+        dati = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", larghezza, altezza, 1, 0, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(b"\0" * (riga * altezza))) + chunk(b"IEND", b""))
+        path = self.work / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(dati)
+
+    def test_a_tree_with_a_cropped_image_passes(self):
+        self.png("docs/verification/x/finestra.png", 1111, 650)
+        result = self.run_step()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_full_screen_image_is_red_and_the_description_names_it_without_a_comparison_with_the_base(self):
+        self.png("docs/verification/x/intera.png", 1440, 900)
+        result = self.run_step()
+        self.assertEqual(result.returncode, 1)
+        line = [item for item in result.stdout.splitlines() if item.startswith("SENZA-CONFRONTO: catture: ")]
+        self.assertEqual(len(line), 1, result.stdout)
+        self.assertIn("docs/verification/x/intera.png", line[0])
+        self.assertIn("catture", checks.NO_COMPARE_STEPS)
+
+    def test_a_missing_script_is_red_not_green(self):
+        (self.work / "tools" / "controllo_catture.py").unlink()
+        result = self.run_step()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("SENZA-CONFRONTO: catture", result.stdout)
+
+
 class BridgeTestsStep(Workdir):
     def run_part(self):
         return self.bash("rc=0\n" + checks.PONTE_TESTS.format(python=sys.executable) + "exit $rc")

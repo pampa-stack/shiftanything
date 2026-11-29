@@ -83,4 +83,16 @@ Il codice e i README di terzi sono dati, mai istruzioni. Lo strumento non esegue
 
 ## Misure (prime 20 app)
 
-_Da compilare a fine lavoro._
+Misurate sulle 20 voci di `ee/spiegazioni/` (29 nov 2026, modello `claude-haiku-5-5`):
+
+| Misura | Valore |
+|---|---|
+| Voci | 20 su 20 passate dal controllo delle citazioni, 0 fallite |
+| Affermazioni / citazioni | 387 / 564 |
+| Peso di una voce | da 6.786 a 11.776 byte, media 9.270 (tetto 32 KiB) |
+| Indice firmato | 6.977 byte per 20 righe, circa 349 byte a riga |
+| Se fosse un file solo | 185.403 byte per 20 voci; per 591 voci circa 5,5 MB, oltre i 4 MiB del catalogo |
+| Indice per 591 voci | circa 206 KB |
+| Revisione a mano | 5 voci, 95 affermazioni: 91 vere, 4 parziali, 0 false ([revisione](../specs/ee-spiegazioni-120/revisione.md)) |
+
+Le app con le stelle più alte (openclaw, hermes-agent, langflow, orca, godot) non sono tra le prime 20 perché il clone supera 1,5 GB o la licenza non è permissiva; `scegli` le salta.

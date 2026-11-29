@@ -465,6 +465,7 @@
       "anki",
       "atomic-chat",
       "audacity",
+      "blinko",
       "bruno",
       "cadcraft",
       "craft-anything",
@@ -483,6 +484,7 @@
       "frescobaldi",
       "gridcraft",
       "handy",
+      "headlamp",
       "jasp",
       "keepassxc",
       "ksnip",
@@ -490,7 +492,10 @@
       "libreoffice",
       "lightcraft",
       "locally-uncensored",
+      "logseq",
+      "mattermost",
       "meetily",
+      "mumble",
       "musescore",
       "naps2",
       "neovide",
@@ -518,6 +523,8 @@
       "vectorcraft",
       "vscodium",
       "wordcraft",
+      "yubico-authenticator",
+      "zeal",
       "zulip"
     ]
   }

@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {"id": "ai-codice", "name": {"it": "Programmare con l'AI", "en": "Coding with AI"}},
+    {"id": "ai-skill", "name": {"it": "Pacchetti di skill e metodi", "en": "Skill packs and workflows"}},
+    {"id": "ai-framework", "name": {"it": "Agenti e piattaforme", "en": "Agents and platforms"}},
+    {"id": "ai-memoria", "name": {"it": "Memoria e conoscenza", "en": "Memory and knowledge"}},
+    {"id": "ai-web", "name": {"it": "Browser, ricerca e web", "en": "Browser, search and web"}},
+    {"id": "ai-dati", "name": {"it": "Dati e database", "en": "Data and databases"}},
+    {"id": "ai-doc", "name": {"it": "Documenti e file", "en": "Documents and files"}},
+    {"id": "ai-lavoro", "name": {"it": "Strumenti di lavoro", "en": "Work tools"}},
+    {"id": "ai-cloud", "name": {"it": "Cloud e infrastruttura", "en": "Cloud and infrastructure"}},
+    {"id": "ai-design", "name": {"it": "Design, diagrammi e media", "en": "Design, diagrams and media"}},
+    {"id": "ai-sicurezza", "name": {"it": "Sicurezza e analisi", "en": "Security and analysis"}},
+    {"id": "ai-guide", "name": {"it": "Guide ed elenchi", "en": "Guides and directories"}}
+  ]
+}

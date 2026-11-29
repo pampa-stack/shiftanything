@@ -2,11 +2,13 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -27,8 +29,30 @@ case "$*" in
   api\\ repos/*/issues\\?*) echo "[]" ;;
   "issue create"*) cat > "$FAKE_BODY"; echo https://github.com/o/r/issues/1 ;;
   "label create"*) ;;
+  "api graphql"*) if [ -n "${FAKE_GRAPHQL:-}" ]; then python3 "$FAKE_GRAPHQL" "$@"; else echo '{"data":{}}'; fi ;;
   *) echo "gh: HTTP 404 (HTTP 404)" >&2; exit 1 ;;
 esac
+"""
+
+
+# Risponde come GitHub per le voci AI: ogni repo chiesto esiste con i dati del file, tranne quelli in FAKE_GONE (non trovati).
+FAKE_GRAPHQL_PY = r"""
+import json, os, re, sys
+voci = {v["repo"].removeprefix("https://github.com/").lower(): v for v in json.load(open(os.environ["FAKE_AI"]))["entries"]}
+gone = {n.lower() for n in os.environ.get("FAKE_GONE", "").split(",") if n}
+query = sys.argv[-1]
+dati, errori = {}, []
+for alias, owner, name in re.findall(r'(r\d+): repository\(owner:"([^"]+)",name:"([^"]+)"\)', query):
+    chiave = f"{owner}/{name}".lower()
+    voce = voci.get(chiave)
+    if voce is None or chiave in gone:
+        dati[alias] = None
+        errori.append({"type": "NOT_FOUND", "path": [alias]})
+        continue
+    dati[alias] = {"nameWithOwner": f"{owner}/{name}", "stargazerCount": voce["stars"]["count"], "isArchived": False, "isFork": False,
+                   "description": "", "licenseInfo": {"spdxId": voce["license"]["spdx"]} if voce["license"]["spdx"] else None,
+                   "repositoryTopics": {"nodes": []}, "defaultBranchRef": {"target": {"committedDate": os.environ["FAKE_TODAY"] + "T00:00:00Z"}}}
+print(json.dumps({"data": dati, **({"errors": errori} if errori else {})}))
 """
 
 
@@ -70,6 +94,55 @@ class DailyCommandTests(unittest.TestCase):
             cwd=self.root, env=env, capture_output=True, text=True, timeout=60, check=False)
         log = (self.root / "gh.log").read_text(encoding="utf-8") if (self.root / "gh.log").exists() else ""
         return result, log
+
+    def seed_ai_files(self):
+        (self.seed / "crates" / "core").mkdir(parents=True)
+        for name in ("ai.json", "ai-testi.json", "ai-programmi.json", "ai-categorie.json"):
+            shutil.copyfile(ROOT / "crates" / "core" / name, self.seed / "crates" / "core" / name)
+        today = datetime.now(timezone.utc).date().isoformat()  # the weekly discovery is not due: it would need the lists
+        (self.seed / "tools" / "ai-baseline.json").write_text(json.dumps({"last_discovery": today, "link_per_lista": {}}), encoding="utf-8")
+        self.git(self.seed, "add", "-A")
+        self.git(self.seed, "commit", "-q", "-m", "voci AI")
+        fake = self.root / "graphql.py"
+        fake.write_text(FAKE_GRAPHQL_PY, encoding="utf-8")
+        return {"FAKE_GRAPHQL": str(fake), "FAKE_AI": str(ROOT / "crates" / "core" / "ai.json"), "FAKE_TODAY": today}
+
+    def test_the_ai_entries_are_checked_when_the_branch_carries_their_files(self):
+        # #115: three entries are gone for the (fake) API, so the issue says they leave the filter.
+        voci = json.loads((ROOT / "crates" / "core" / "ai.json").read_text(encoding="utf-8"))["entries"]
+        gone = [voce["repo"].removeprefix("https://github.com/") for voce in voci[:3]]
+        flags = self.seed_ai_files()
+        result, log = self.run_command(self.observed, FAKE_GONE=",".join(gone), **flags)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("voci AI cambiate: 3", result.stdout)
+        body = (self.root / "body.md").read_text(encoding="utf-8")
+        self.assertIn("esce dal filtro", body)
+        self.assertIn(voci[0]["id"], body)
+
+    def test_a_broken_ai_answer_does_not_stop_the_app_releases(self):
+        # An empty GitHub answer for the AI entries must not hide the release of the apps (the issue still opens).
+        flags = self.seed_ai_files()
+        flags.pop("FAKE_GRAPHQL")  # the default fake answers {"data":{}}
+        result, log = self.run_command({**self.observed, "version": "v0.4.0", "date": "2026-10-01"}, **flags)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("voci AI saltate", result.stdout)
+        self.assertIn("voci AI cambiate: 0", result.stdout)
+        self.assertIn("meetily", (self.root / "body.md").read_text(encoding="utf-8"))
+
+    def test_every_array_that_can_be_empty_is_expanded_the_way_bash_3_2_accepts(self):
+        # macOS ships bash 3.2: under `set -u` "${nome[@]}" of an empty array is "unbound variable" there (fixed in bash 4.4).
+        # No bash 3.2 here, so the script text is checked: arrays started empty must use ${nome[@]+"${nome[@]}"}.
+        text = COMMAND.read_text(encoding="utf-8")
+        empty = re.findall(r"local (\w+)=\(\)", text)
+        self.assertIn("ai_flags", empty)
+        for name in empty:
+            self.assertIsNone(re.search(r'(?<!\+)"\$\{%s\[@\]\}"' % name, text), name)  # the bare form, not the one after "+"
+            self.assertIn('${%s[@]+"${%s[@]}"}' % (name, name), text, name)
+
+    def test_the_ai_check_is_skipped_when_the_branch_lacks_its_files(self):
+        result, log = self.run_command(self.observed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("voci AI cambiate: 0", result.stdout)
 
     def test_nothing_changed_exits_zero_even_if_an_app_is_skipped_and_writes_nothing(self):
         result, log = self.run_command(self.observed)

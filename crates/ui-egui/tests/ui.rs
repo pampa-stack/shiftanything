@@ -5433,7 +5433,10 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         // The first tab is generated from SH*FTER, so paid software without a survey still has a row.
         let confirmed = if language == "it" { "Alternative libere confermate" } else { "Confirmed open source alternatives" };
         assert!(h.get_all_by_label(confirmed).count() >= 2, "tab and heading name what is counted");
-        h.get_by_label(&format!("{compare} · Adobe Acrobat Pro"));
+        // The table builds only the rows on screen, so look for the first row of the ranking, whatever product SH*FTER ranks first.
+        let data = artcraft_launcher_core::shifter::data().unwrap();
+        let first = data.confirmed_alternatives().into_iter().next().map(|(profile, _)| profile.name.clone()).unwrap();
+        h.get_by_label(&format!("{compare} · {first}"));
         snapshot(&mut h, &format!("kits-confirmed-{language}"));
         h.get_by_label(if language == "it" { "Design · Italia" } else { "Design · Italy" }).click_accesskit();
         h.run_steps(3);
@@ -5463,6 +5466,10 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         h.run_steps(4);
         assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter);
         h.get_by_label("LibreCAD");
+        // AutoCAD has more functions than it has evidence for: only the proven one is checked, so FreeCAD and LibreCAD keep
+        // the coverage they had (1 of 1), and the functions without proof are listed but unchecked.
+        assert!(h.get_all_by_label("1/1").count() >= 2, "{language}: proven function only");
+        assert!(h.query_by_label("1/4").is_none(), "{language}: unproven functions are not counted by default");
         snapshot(&mut h, &format!("shifter-autocad-{language}"));
     }
 }

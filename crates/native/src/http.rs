@@ -532,6 +532,62 @@ impl Http {
         }
     }
 
+    /// One small file of the project's own release, within `budget` for everything (both requests).
+    /// `url` must be `prefix` plus a plain file name. A redirect is followed once, and only to
+    /// GitHub's release CDN (a loopback fixture may redirect to loopback). Nothing here follows a
+    /// link a server chooses freely, and nothing sends credentials.
+    pub fn get_release_asset(&self, url: &str, prefix: &str, max: usize, budget: Duration) -> Result<Option<Vec<u8>>, String> {
+        let name = url.strip_prefix(prefix).unwrap_or_default();
+        if name.is_empty() || !name.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_')) || name.starts_with('.') {
+            return Err("release asset URL is outside the fixed release".into());
+        }
+        let started = std::time::Instant::now();
+        let loopback = is_loopback(url);
+        let agent = |left: Duration| {
+            let tls = ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build();
+            ureq::Agent::config_builder()
+                .tls_config(tls)
+                .proxy(if loopback { None } else { crate::proxy::pick() })
+                .timeout_global(Some(left.max(Duration::from_millis(100))))
+                .http_status_as_error(false)
+                .max_redirects(0)
+                .max_redirects_will_error(false)
+                .user_agent(USER_AGENT)
+                .build()
+                .new_agent()
+        };
+        let mut resp = agent(budget).get(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
+        let status = resp.status().as_u16();
+        if (300..400).contains(&status) {
+            let target =
+                resp.headers().get("location").and_then(|v| v.to_str().ok()).map(str::to_string).ok_or("release redirect has no Location")?;
+            if !(github_release_cdn(&target) || (loopback && is_loopback(&target))) {
+                return Err("release asset redirected outside GitHub's release CDN".into());
+            }
+            let left = budget.saturating_sub(started.elapsed());
+            resp = agent(left).get(&target).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(&target)))?;
+        }
+        match resp.status().as_u16() {
+            200 => {
+                let too_big = || format!("{} sent more than {max} bytes", host(url));
+                if resp
+                    .headers()
+                    .get("content-length")
+                    .and_then(|v| v.to_str().ok())
+                    .and_then(|v| v.parse::<u64>().ok())
+                    .is_some_and(|n| n > max as u64)
+                {
+                    return Err(too_big());
+                }
+                read_bytes_capped(&mut resp, max)
+                    .map(Some)
+                    .map_err(|e| if e.contains("larger than") { too_big() } else { format!("unreadable answer ({e})") })
+            }
+            404 => Ok(None),
+            s => Err(format!("{} answered HTTP {s}", host(url))),
+        }
+    }
+
     /// Where `url` redirects to, without following it.
     pub fn redirect_target(&self, url: &str) -> Result<Option<String>, String> {
         let resp = self.no_redirect.head(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;

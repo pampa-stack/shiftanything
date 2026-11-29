@@ -3,3 +3,6 @@
 # The real release signature fixture is checked over its exact bytes.
 /crates/native/tests/fixtures/linux-release-signed/* -text
 /crates/native/assets/linux-release-signing-key.asc -text
+# Signed with a throwaway test key made by tools/catalogo_prova_locale.py (the private key was never saved); verified byte for byte.
+/crates/core/tests/fixtures/shift-catalog-v1.python-* -text
+/crates/core/tests/fixtures/shift-catalog-test-public-key.pem -text

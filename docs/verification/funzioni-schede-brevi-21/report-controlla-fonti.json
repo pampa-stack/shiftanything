@@ -1,0 +1,2529 @@
+[
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "ocr",
+    "source": "https://pdf.abbyy.com/how-to/digitize-paper/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "pdf-text-edit",
+    "source": "https://help.abbyy.com/en-us/finereader/16/user_guide/edittext/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "compare-documents",
+    "source": "https://pdf.abbyy.com/how-to/compare-documents/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "convert-word-excel",
+    "source": "https://pdf.abbyy.com/how-to/create-and-convert-pdfs/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "maps",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/mapping/map-authoring/maps.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "geoprocessing",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/geoprocessing/basics/what-is-geoprocessing-.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "layouts",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/layouts/layouts-in-arcgis-pro.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "editing",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/editing/overview-of-desktop-editing.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "markups",
+    "source": "https://support.bluebeam.com/user-manual/menus/window/markups-list.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "studio-sessions",
+    "source": "https://support.bluebeam.com/user-manual/menus/window/attend-studio-session.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "page-scale",
+    "source": "https://support.bluebeam.com/revu/how-to/set-the-page-scale-on-drawing.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "compare",
+    "source": "https://support.bluebeam.com/revu/features/compare-documents-vs-overlay-pages.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "descript",
+    "feature": "clip",
+    "source": "https://help.descript.com/repurpose/create-clips-from-your-content",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "descript",
+    "feature": "captions",
+    "source": "https://help.descript.com/visuals/captions",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "descript",
+    "feature": "text-editing",
+    "source": "https://help.descript.com/getting-started/edit-like-a-doc",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "descript",
+    "feature": "studio-sound",
+    "source": "https://help.descript.com/effects-animations-transitions/studio-sound",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "campaigns",
+    "source": "https://knowledge.hubspot.com/campaigns/create-campaigns",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "workflows",
+    "source": "https://knowledge.hubspot.com/workflows/create-workflows",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "marketing-email",
+    "source": "https://knowledge.hubspot.com/marketing-email/create-and-send-marketing-emails",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "forms",
+    "source": "https://knowledge.hubspot.com/forms/create-and-edit-forms",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "email",
+    "source": "https://mailchimp.com/help/create-and-send-regular-email/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "segments",
+    "source": "https://mailchimp.com/help/getting-started-with-segments/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "automation-flows",
+    "source": "https://mailchimp.com/help/create-customer-journey/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "landing-pages",
+    "source": "https://mailchimp.com/help/about-landing-pages/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "record",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=890",
+    "esito": "non-leggibile",
+    "motivo": "contenuto non di testo (application/pdf)"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "elastic-audio",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1438",
+    "esito": "non-leggibile",
+    "motivo": "contenuto non di testo (application/pdf)"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "mix-automation",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1672",
+    "esito": "non-leggibile",
+    "motivo": "contenuto non di testo (application/pdf)"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "midi",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=110",
+    "esito": "non-leggibile",
+    "motivo": "contenuto non di testo (application/pdf)"
+  },
+  {
+    "profile": "trello",
+    "feature": "board",
+    "source": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "trello",
+    "feature": "automation",
+    "source": "https://support.atlassian.com/trello/docs/automation-overview/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "trello",
+    "feature": "calendar-view",
+    "source": "https://support.atlassian.com/trello/docs/calendar-view/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "trello",
+    "feature": "checklists",
+    "source": "https://support.atlassian.com/trello/docs/adding-checklists-to-cards/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "encoding",
+    "source": "https://support.apple.com/guide/compressor/built-in-presets-cpsr4c5ffdc9/6.0/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "watch-folders",
+    "source": "https://support.apple.com/guide/compressor/use-watch-folders-cpsra6b76395/6.0/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "effects",
+    "source": "https://support.apple.com/guide/compressor/add-and-remove-effects-cpsrb72504ce/6.0/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "hdr-color-space",
+    "source": "https://support.apple.com/guide/compressor/modify-color-space-and-hdr-metadata-cpsr6b7c489e/6.0/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "input",
+    "source": "https://docs.folivora.ai/docs/keyboard-shortcuts/low-level-remap/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "clipboard-manager",
+    "source": "https://docs.folivora.ai/docs/actions/clipboard-manager/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "trackpad-gestures",
+    "source": "https://docs.folivora.ai/docs/trackpad-mouse/magic-mouse-trackpad/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "window-snapping",
+    "source": "https://docs.folivora.ai/docs/window-snapping/basic-setup/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datagrip",
+    "feature": "database",
+    "source": "https://www.jetbrains.com/help/datagrip/run-a-query.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datagrip",
+    "feature": "data-editor",
+    "source": "https://www.jetbrains.com/help/datagrip/data-editor-and-viewer.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datagrip",
+    "feature": "export-data",
+    "source": "https://www.jetbrains.com/help/datagrip/export-data.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datagrip",
+    "feature": "schema-comparison",
+    "source": "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "calendar",
+    "source": "https://help.hootsuite.com/s/article/create-and-schedule",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "bulk-scheduling",
+    "source": "https://help.hootsuite.com/s/article/bulk-schedule",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "streams",
+    "source": "https://help.hootsuite.com/s/article/overview-streams",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "inbox-analytics",
+    "source": "https://help.hootsuite.com/s/article/inbox-analytics-report",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "magnet",
+    "feature": "windows",
+    "source": "https://apps.apple.com/us/app/magnet/id441258766",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "magnet",
+    "feature": "spaces",
+    "source": "https://magnet.crowdcafe.com/faq.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "magnet",
+    "feature": "snap-edges",
+    "source": "https://magnet.crowdcafe.com/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "procreate",
+    "feature": "illustration",
+    "source": "https://help.procreate.com/procreate/handbook/brushes/brush-studio",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "procreate",
+    "feature": "layer-masks",
+    "source": "https://help.procreate.com/procreate/handbook/layers/layers-mask",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "procreate",
+    "feature": "animation",
+    "source": "https://help.procreate.com/procreate/handbook/animation/animation-interface",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "procreate",
+    "feature": "liquify",
+    "source": "https://help.procreate.com/procreate/handbook/adjustments/adjustments-liquify",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tableau",
+    "feature": "dashboard",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/dashboards.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tableau",
+    "feature": "publish-workbook",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tableau",
+    "feature": "joins",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tableau",
+    "feature": "calculated-fields",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "midi",
+    "source": "https://www.ableton.com/en/live-manual/12/editing-midi/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "audio-warping",
+    "source": "https://www.ableton.com/en/live-manual/12/audio-clips-tempo-and-warping/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "recording-clips",
+    "source": "https://www.ableton.com/en/live-manual/12/recording-new-clips/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "mixer",
+    "source": "https://www.ableton.com/en/live-manual/12/mixing/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "archicad",
+    "feature": "bim",
+    "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/040_ElementsVB/040_ElementsVB-6.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "archicad",
+    "feature": "schedules",
+    "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/055_InteractiveSchedule/055_InteractiveSchedule-1.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "archicad",
+    "feature": "teamwork",
+    "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/080_Collaboration/080_Collaboration-2.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "archicad",
+    "feature": "ifc",
+    "source": "https://help.graphisoft.com/AC/30/INT/Topics/121_IFC/121_IFC-5.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "ebooks",
+    "source": "https://docs.bookfusion.com/docs/Smart%20Queries%20&%20Smart%20Shelves/Smart%20Shelves/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "reading-sync",
+    "source": "https://docs.bookfusion.com/docs/reading/reading-across-devices",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "calibre",
+    "source": "https://docs.bookfusion.com/docs/Calibre/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "text-to-speech",
+    "source": "https://docs.bookfusion.com/docs/text-to-speech-&-audio/overview",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "storage",
+    "source": "https://help.dropbox.com/organize/team-folders",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "version-history",
+    "source": "https://help.dropbox.com/delete-restore/version-history-overview",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "online-only",
+    "source": "https://help.dropbox.com/desktop-web/smart-sync",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "file-requests",
+    "source": "https://help.dropbox.com/share/create-file-request",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "system",
+    "source": "https://bjango.com/help/istatmenus7/welcome/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "processes",
+    "source": "https://bjango.com/help/istatmenus7/memory/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "fans",
+    "source": "https://bjango.com/help/istatmenus7/fans/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "smart",
+    "source": "https://bjango.com/help/istatmenus7/smart/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "storage",
+    "source": "https://support.microsoft.com/en-us/onedrive/share-files-and-folders-in-microsoft-onedrive",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "files-on-demand",
+    "source": "https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "version-history",
+    "source": "https://support.microsoft.com/en-us/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "restore-onedrive",
+    "source": "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "revision",
+    "source": "https://help.quizlet.com/hc/en-us/articles/48324742264077-Studying-with-Spaced-Repetition",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "flashcards",
+    "source": "https://help.quizlet.com/hc/en-us/articles/360030988091-Studying-with-Flashcards",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "study-path",
+    "source": "https://help.quizlet.com/hc/en-us/articles/360048314692-Setting-up-a-study-path",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "test",
+    "source": "https://help.quizlet.com/hc/en-us/articles/360030642972-Studying-with-Test",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "typeform",
+    "feature": "feedback",
+    "source": "https://help.typeform.com/hc/en-us/articles/4418779919508-How-to-create-a-net-promoter-score-survey",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "typeform",
+    "feature": "branching",
+    "source": "https://help.typeform.com/hc/en-us/articles/360029116392-What-is-branching-logic",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "typeform",
+    "feature": "export",
+    "source": "https://help.typeform.com/hc/en-us/articles/360029253572-Export-your-responses",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "typeform",
+    "feature": "calculations",
+    "source": "https://help.typeform.com/hc/en-us/articles/360054424131-Add-a-price-or-score-calculation-to-your-form",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "motion",
+    "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-basics/animation-basics.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "composite",
+    "source": "https://helpx.adobe.com/after-effects/desktop/work-with-transparency-and-compositing/compositing-in-after-effects/compositing-transparency-overview-resources.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "expressions",
+    "source": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "motion-tracking",
+    "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "asana",
+    "feature": "board",
+    "source": "https://developers.asana.com/reference/sections",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "asana",
+    "feature": "custom-fields",
+    "source": "https://developers.asana.com/docs/custom-fields-guide",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "asana",
+    "feature": "dependencies",
+    "source": "https://developers.asana.com/reference/adddependenciesfortask",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "buffer",
+    "feature": "calendar",
+    "source": "https://support.buffer.com/articles/scheduling-posts-4Qdld7giAZ",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "buffer",
+    "feature": "calendar-view",
+    "source": "https://support.buffer.com/articles/how-to-use-buffers-calendar-feature-FSSKbH32DN",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "buffer",
+    "feature": "insights",
+    "source": "https://support.buffer.com/articles/using-insights-in-buffer-x4gLauQU5a",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "buffer",
+    "feature": "approvals",
+    "source": "https://support.buffer.com/articles/managing-and-approving-draft-posts-57li7M8tDA",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "endnote",
+    "feature": "sources",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/05groups_and_tags/the_groups_panel.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "endnote",
+    "feature": "full-text",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/07searchingonline/how_tofind_retrvefulltext.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "endnote",
+    "feature": "duplicates",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/04search/finding_duplicaterefs.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "endnote",
+    "feature": "cite-while-you-write",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/09word/the_cwyw_cmmnds_word-win.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "editor",
+    "source": "https://www.jetbrains.com/help/idea/auto-completing-code.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "refactoring",
+    "source": "https://www.jetbrains.com/help/idea/refactoring-source-code.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "debugger",
+    "source": "https://www.jetbrains.com/help/idea/debugging-code.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "git",
+    "source": "https://www.jetbrains.com/help/idea/commit-and-push-changes.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "slides",
+    "source": "https://support.microsoft.com/en-us/powerpoint/training/create-a-presentation-in-powerpoint",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "transitions",
+    "source": "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "animations",
+    "source": "https://support.microsoft.com/en-us/powerpoint/change-remove-or-turn-off-animation-effects-in-powerpoint",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "slide-master",
+    "source": "https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "sync",
+    "source": "https://help.resilio.com/hc/en-us/articles/204754939-Comprehensive-guide-to-syncing-Desktop-Desktop",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "one-way",
+    "source": "https://help.resilio.com/hc/en-us/articles/204754279-Is-one-way-synchronization-possible",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "selective-sync",
+    "source": "https://help.resilio.com/hc/en-us/articles/205458095-Selective-Sync",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "archive",
+    "source": "https://help.resilio.com/hc/en-us/articles/204754239-Using-Archive-for-file-versioning-and-restoring-deleted-files",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "unity",
+    "feature": "prototype",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-scenes/creating-scenes",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unity",
+    "feature": "delivery",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-settings",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unity",
+    "feature": "prefabs",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-gameobjects/prefabs",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unity",
+    "feature": "animation",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/animation-section",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "analytics",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/components/metrics/page-views",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "analysis-workspace",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/home",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "segments",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "attribution",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/panels/attribution",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "aseprite",
+    "feature": "pixel",
+    "source": "https://www.aseprite.org/docs/animation/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "aseprite",
+    "feature": "onion-skinning",
+    "source": "https://www.aseprite.org/docs/onion-skinning/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "aseprite",
+    "feature": "sprite-sheet",
+    "source": "https://www.aseprite.org/docs/sprite-sheet/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "aseprite",
+    "feature": "indexed-palette",
+    "source": "https://www.aseprite.org/docs/color-mode/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "camtasia",
+    "feature": "captions",
+    "source": "https://www.techsmith.com/learn/tutorials/camtasia/add-closed-captions/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "camtasia",
+    "feature": "screen-recording",
+    "source": "https://support.techsmith.com/hc/en-us/articles/39968968889101-How-to-Record-Audio-and-Video-with-Camtasia-Editor",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "camtasia",
+    "feature": "annotations",
+    "source": "https://www.techsmith.com/learn/tutorials/camtasia/annotations/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "camtasia",
+    "feature": "transitions",
+    "source": "https://www.techsmith.com/learn/tutorials/camtasia/video-transitions/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "enscape",
+    "feature": "render",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/841777180/Single+Rendering",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "enscape",
+    "feature": "materials",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/841023490/Materials",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "enscape",
+    "feature": "asset-library",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/841810013/Cosmos+Asset+Library",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "enscape",
+    "feature": "video-editor",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/842235911/Video+in+Enscape",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "jira",
+    "feature": "issues",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-an-issue/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jira",
+    "feature": "sprints",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-sprint/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jira",
+    "feature": "boards",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-jira-software-board/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "jira",
+    "feature": "jql",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "planning",
+    "source": "https://support.microsoft.com/en-us/project/how-project-schedules-tasks-behind-the-scenes",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "critical-path",
+    "source": "https://support.microsoft.com/en-us/project/show-the-critical-path-of-your-project-in-project",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "baseline",
+    "source": "https://support.microsoft.com/en-us/project/set-and-save-a-baseline",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "resource-leveling",
+    "source": "https://support.microsoft.com/en-us/project/distribute-project-work-evenly-level-resource-assignments",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "revit",
+    "feature": "bim",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-GetStarted/files/GUID-D8835F8E-1330-4DBC-8A55-AF5941056C58.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "revit",
+    "feature": "families",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-6DDC1D52-E847-4835-8F9A-466531E5FD29.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "revit",
+    "feature": "worksharing",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Collaborate/files/GUID-6ED32B4D-4BDE-4AB0-83A8-C2D284AD0950.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "revit",
+    "feature": "schedules",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-73090B70-8A13-4E12-909C-F25D724D5BA7.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "prototype",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/level-editor-in-unreal-engine",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "blueprints",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "nanite",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "lumen",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "music",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000050829-how-to-add-or-remove-my-music-in-audirv%C4%81na-",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "smart-playlist",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000050836-how-to-create-a-smart-playlist-",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "upsampling",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000050818-how-to-setup-upsampling-in-audirv%C4%81na-",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "audio-plugins",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000051049-how-to-use-plugins-for-eq-or-acoustic-correction-in-audirv%C4%81na-",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "bim",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00579/controlling-wall-floor-and-ceiling-heights.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "framing",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00465/general-framing-guidelines.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "layout-templates",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00737/creating-and-using-layout-templates.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "dwg-export",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00013/converting-plan-files-to-dwg-or-dxf.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "evernote",
+    "feature": "notes",
+    "source": "https://help.evernote.com/hc/en-us/articles/208314478-Take-notes",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "evernote",
+    "feature": "web-clipper",
+    "source": "https://help.evernote.com/hc/en-us/articles/209125877-Evernote-Web-Clipper-Quick-Start-Guide",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "evernote",
+    "feature": "notebooks",
+    "source": "https://help.evernote.com/hc/en-us/articles/209005637-Organize-with-notebooks",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "evernote",
+    "feature": "annotate",
+    "source": "https://help.evernote.com/hc/en-us/articles/209005587-Annotate-images-and-PDFs",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "layout",
+    "source": "https://helpx.adobe.com/indesign/using/creating-documents.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "parent-pages",
+    "source": "https://helpx.adobe.com/indesign/using/parent-pages.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "text-styles",
+    "source": "https://helpx.adobe.com/indesign/using/paragraph-character-styles.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "pdf-export",
+    "source": "https://helpx.adobe.com/indesign/using/exporting-publishing-pdf.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "keyshot",
+    "feature": "presentation",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/configurator.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "keyshot",
+    "feature": "environment-lighting",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/environments.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "keyshot",
+    "feature": "animation",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/working-with-animations.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "keyshot",
+    "feature": "depth-of-field",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "miro",
+    "feature": "diagrams",
+    "source": "https://help.miro.com/hc/en-us/articles/4403634496402-Miro-for-mapping-diagramming",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "miro",
+    "feature": "shapes",
+    "source": "https://help.miro.com/hc/en-us/articles/360017730713-Shapes",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "miro",
+    "feature": "connection-lines",
+    "source": "https://help.miro.com/hc/en-us/articles/360017730733-Connection-lines",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "miro",
+    "feature": "mermaid",
+    "source": "https://help.miro.com/hc/en-us/articles/7004628130962-Create-Mermaid-diagrams",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "riverside",
+    "feature": "record",
+    "source": "https://support.riverside.com/hc/en-us/articles/5286767295133-Start-and-stop-a-recording",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "riverside",
+    "feature": "invite-guests",
+    "source": "https://support.riverside.com/hc/en-us/articles/5252390112413-Invite-participants-to-record-in-your-studio",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "riverside",
+    "feature": "local-tracks",
+    "source": "https://support.riverside.com/hc/en-us/articles/5599382543389-Glossary",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "riverside",
+    "feature": "in-person",
+    "source": "https://support.riverside.com/hc/en-us/articles/30009945147165-Record-in-person-and-hybrid-sessions",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "warp",
+    "feature": "terminal",
+    "source": "https://docs.warp.dev/terminal/sessions/session-restoration/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "warp",
+    "feature": "blocks",
+    "source": "https://docs.warp.dev/terminal/blocks/block-basics/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "warp",
+    "feature": "synchronized-inputs",
+    "source": "https://docs.warp.dev/terminal/entry/synchronized-inputs/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "warp",
+    "feature": "completions",
+    "source": "https://docs.warp.dev/terminal/command-completions/completions/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "convert",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/encode-export-video-audio.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "watch-folders",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/overview-media-encoder-user-interface.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "custom-presets",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/custom-encoding-presets.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "export-settings",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autocad",
+    "feature": "draft",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-6B8B7254-94CD-42DB-8F27-1339CAECE9ED.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autocad",
+    "feature": "layers",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-FA005756-B8F5-4A78-988F-31335A68D77C.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autocad",
+    "feature": "dimensions",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-9810D35D-E975-49E2-88EA-51FE4ACC92DB.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autocad",
+    "feature": "layouts",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-DF5C5E9A-113E-456E-AFC4-4CEDAEE60A78.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "https",
+    "source": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "dns",
+    "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "cache",
+    "source": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "waf-custom-rules",
+    "source": "https://developers.cloudflare.com/waf/custom-rules/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "eztitles",
+    "feature": "subtitles",
+    "source": "https://eztitles.com/Webhelp/EZTitles/check_subtitles_ct.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "eztitles",
+    "feature": "timecode",
+    "source": "https://eztitles.com/Webhelp/EZTitles/enter_and_modify_timecode.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "eztitles",
+    "feature": "shot-changes",
+    "source": "https://eztitles.com/Webhelp/EZTitles/shot_change_detection.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "eztitles",
+    "feature": "export-ebu-stl",
+    "source": "https://eztitles.com/Webhelp/EZTitles/export_subtitles_ebu.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "mix",
+    "source": "https://support.apple.com/guide/logicpro/mixing-overview-lgcpbc219818/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "automation",
+    "source": "https://support.apple.com/guide/logicpro/choose-automation-modes-lgcpb1a6ab26/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "piano-roll",
+    "source": "https://support.apple.com/guide/logicpro/overview-lgcpa9111b0d/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "flex-time",
+    "source": "https://support.apple.com/guide/logicpro/flex-time-and-pitch-overview-lgcp15968647/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "transcribe",
+    "source": "https://help.otter.ai/hc/en-us/articles/360048269733-Record-a-conversation",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "import-file",
+    "source": "https://help.otter.ai/hc/en-us/articles/360047733574-Import-an-audio-or-video-file",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "export-srt",
+    "source": "https://help.otter.ai/hc/en-us/articles/360047733634-Export-conversations",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "meeting-transcription",
+    "source": "https://help.otter.ai/hc/en-us/articles/1500001857021-Otter-Chrome-extension",
+    "esito": "non-leggibile",
+    "motivo": "HTTP 403"
+  },
+  {
+    "profile": "serum",
+    "feature": "design",
+    "source": "https://xferrecords.com/web-manual/serum-2/creating-a-new-sound",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "serum",
+    "feature": "oscillators",
+    "source": "https://xferrecords.com/web-manual/serum-2/exploring-sound-design-in-serum",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "serum",
+    "feature": "filters-routing",
+    "source": "https://xferrecords.com/web-manual/serum-2/routing-an-oscillator-or-filter",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "serum",
+    "feature": "modulation",
+    "source": "https://xferrecords.com/web-manual/serum-2/exploring-serum",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "witch",
+    "feature": "switch",
+    "source": "https://manytricks.com/witch/help/actions.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "witch",
+    "feature": "search",
+    "source": "https://manytricks.com/witch/help/advanced.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "witch",
+    "feature": "window-keys",
+    "source": "https://manytricks.com/witch/help/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "witch",
+    "feature": "appearance",
+    "source": "https://manytricks.com/witch/help/appear.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "transfer",
+    "source": "https://www.airdroid.com/personal/file-transfer-management/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "remote-control",
+    "source": "https://www.airdroid.com/personal/remote-control-android-devices/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "screen-mirroring",
+    "source": "https://www.airdroid.com/personal/screen-mirroring/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "notifications-sms",
+    "source": "https://www.airdroid.com/personal/sms-notification-call-on-pc/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "model",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Modeling/files/GUID-C8EC81A1-46B2-498C-A759-7DC304D8B687.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "keyframe-animation",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Animation/files/GUID-6D38EAEA-6032-471E-BD0E-54A74D4443C0.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "skinning",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharacterAnimation/files/GUID-8DBA9E62-3854-4348-A0AD-1F981ECEA54F.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "ncloth",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharEffEnvBuild/files/GUID-ED791F1C-8412-4785-829F-9925F2604E8A.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cronitor",
+    "feature": "scheduled-jobs",
+    "source": "https://cronitor.io/docs/telemetry-api",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cronitor",
+    "feature": "heartbeat",
+    "source": "https://cronitor.io/docs/heartbeat-monitoring",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cronitor",
+    "feature": "uptime-checks",
+    "source": "https://cronitor.io/docs/uptime-monitoring",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cronitor",
+    "feature": "status-pages",
+    "source": "https://cronitor.io/docs/status-pages",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "editing",
+    "source": "https://support.apple.com/guide/final-cut-pro/intro-to-the-magnetic-timeline-verb8fcfc133/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "multicam",
+    "source": "https://support.apple.com/guide/final-cut-pro/intro-to-multicam-editing-ver23c76439/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "color-correction",
+    "source": "https://support.apple.com/guide/final-cut-pro/intro-to-color-correction-effects-verca9e937d/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "proxy-media",
+    "source": "https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verb8e5f6fd/mac",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "diagrams",
+    "source": "https://help.lucid.co/hc/en-us/articles/16300314888724-Create-a-flowchart-in-Lucidchart",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "import-files",
+    "source": "https://help.lucid.co/hc/en-us/articles/16389149809428-Import-files-into-Lucidchart",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "collaboration",
+    "source": "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "data-linking",
+    "source": "https://help.lucid.co/hc/en-us/articles/16493391394068-Link-data-to-a-Lucidchart-document",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "films",
+    "source": "https://support.plex.tv/articles/200392226-plex-web-app-player/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "dvr",
+    "source": "https://support.plex.tv/articles/225877347-live-tv-dvr/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "hw-transcoding",
+    "source": "https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "mobile-downloads",
+    "source": "https://support.plex.tv/articles/download-ios-android/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "slice",
+    "source": "https://www.simplify3d.com/resources/articles/3d-printing-gcode-tutorial/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "supports",
+    "source": "https://www.simplify3d.com/resources/articles/adding-and-modifying-support-structures/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "variable-settings",
+    "source": "https://www.simplify3d.com/resources/articles/different-settings-for-different-regions-of-a-model/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "multi-extruder",
+    "source": "https://www.simplify3d.com/resources/articles/printing-with-multiple-extruders/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "board",
+    "source": "https://www.altium.com/documentation/altium-designer/pcb",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "interactive-routing",
+    "source": "https://www.altium.com/documentation/altium-designer/pcb/routing/interactive",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "design-rule-check",
+    "source": "https://www.altium.com/documentation/altium-designer/pcb/drc",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "schematic-validation",
+    "source": "https://www.altium.com/documentation/altium-designer/schematic/design-validation",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "mesh",
+    "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/clip_delete_points.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "auto-registration",
+    "source": "https://help.autodesk.com/cloudhelp/2018/ENU/Reality-Capture/files/GUID-F863ED13-20A7-4873-AE42-2AAFDDF02295.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "ground-classification",
+    "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/Classifications/auto_ground_classification.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "export-formats",
+    "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/project_save_export.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "storage",
+    "source": "https://daisydiskapp.com/guide/4/en/DisksOverview/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "disk-map",
+    "source": "https://daisydiskapp.com/guide/4/en/UnderstandingSunburst/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "collector",
+    "source": "https://daisydiskapp.com/guide/4/en/DeletingFiles/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "quick-look",
+    "source": "https://daisydiskapp.com/guide/4/en/Previewing/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "rhythm",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "piano-roll",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "mixer",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "playlist",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lumion",
+    "feature": "render",
+    "source": "https://support.lumion.com/hc/en-us/articles/360003456634",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lumion",
+    "feature": "ray-tracing",
+    "source": "https://support.lumion.com/hc/en-us/articles/7442305609628",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lumion",
+    "feature": "effects",
+    "source": "https://support.lumion.com/hc/en-us/articles/18454762855452",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lumion",
+    "feature": "model-import",
+    "source": "https://support.lumion.com/hc/en-us/articles/360003455174",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "docker-stacks",
+    "source": "https://docs.portainer.io/user/docker/stacks/add",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "kubernetes",
+    "source": "https://docs.portainer.io/user/kubernetes/applications",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "access-control",
+    "source": "https://docs.portainer.io/advanced/docker-roles-and-permissions",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "app-templates",
+    "source": "https://docs.portainer.io/user/docker/templates/deploy-stack",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sip",
+    "feature": "color",
+    "source": "https://docs.sipapp.io/picker",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sip",
+    "feature": "color-formats",
+    "source": "https://docs.sipapp.io/color-formats",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sip",
+    "feature": "palettes",
+    "source": "https://docs.sipapp.io/palettes",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sip",
+    "feature": "contrast-checker",
+    "source": "https://docs.sipapp.io/contrast-checker",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "anydesk",
+    "feature": "remote",
+    "source": "https://support.anydesk.com/docs/connect-to-a-remote-client",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "anydesk",
+    "feature": "unattended-access",
+    "source": "https://support.anydesk.com/docs/unattended-access",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "anydesk",
+    "feature": "file-transfer",
+    "source": "https://support.anydesk.com/docs/file-manager-and-file-transfer",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "anydesk",
+    "feature": "session-recording",
+    "source": "https://support.anydesk.com/docs/session-recording",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "backup",
+    "source": "https://www.backblaze.com/computer-backup/docs/supported-backup-data",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "restore",
+    "source": "https://www.backblaze.com/computer-backup/docs/create-a-restore",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "version-history",
+    "source": "https://www.backblaze.com/computer-backup/docs/version-history",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "exclusions",
+    "source": "https://www.backblaze.com/computer-backup/docs/back-up-select-folders",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datadog",
+    "feature": "server-metrics",
+    "source": "https://www.datadoghq.com/product/infrastructure-monitoring/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datadog",
+    "feature": "dashboards",
+    "source": "https://www.datadoghq.com/product/platform/dashboards/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datadog",
+    "feature": "log-management",
+    "source": "https://www.datadoghq.com/product/log-management/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "datadog",
+    "feature": "apm-tracing",
+    "source": "https://www.datadoghq.com/product/apm/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "invoice",
+    "source": "https://www.freshbooks.com/features/invoicing",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "time-tracking",
+    "source": "https://www.freshbooks.com/features/time-tracking",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "expenses",
+    "source": "https://www.freshbooks.com/features/expense-management",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "profit-loss-report",
+    "source": "https://www.freshbooks.com/financial-reporting",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "monitor",
+    "source": "https://github.com/alin23/Lunar",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "sync-mode",
+    "source": "https://lunar.fyi/pro",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "light-sensor",
+    "source": "https://lunar.fyi/sensor",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "shortcuts",
+    "source": "https://lunar.fyi/shortcuts",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "postman",
+    "feature": "api",
+    "source": "https://learning.postman.com/docs/use/send-requests/create-requests/create-requests/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "postman",
+    "feature": "collections",
+    "source": "https://learning.postman.com/docs/use/use-collections/overview/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "postman",
+    "feature": "test-scripts",
+    "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "postman",
+    "feature": "mock-servers",
+    "source": "https://learning.postman.com/docs/design-apis/mock-apis/mock-servers/overview/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "softplan",
+    "feature": "bim",
+    "source": "https://ww2.softplan.com/?page_id=12634",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "softplan",
+    "feature": "rendering-3d",
+    "source": "https://ww2.softplan.com/?page_id=12565",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "softplan",
+    "feature": "materials-list",
+    "source": "https://ww2.softplan.com/?page_id=188",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "softplan",
+    "feature": "review-viewer",
+    "source": "https://ww2.softplan.com/?page_id=677",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "conductor",
+    "feature": "workspace-git-worktree",
+    "source": "https://docs.conductor.build/concepts/git-worktrees",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "conductor",
+    "feature": "diff-viewer",
+    "source": "https://docs.conductor.build/reference/diff-viewer",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "conductor",
+    "feature": "checkpoint",
+    "source": "https://docs.conductor.build/reference/checkpoints",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "conductor",
+    "feature": "script-setup-progetto",
+    "source": "https://docs.conductor.build/configure-your-project",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "progetti",
+    "source": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "memoria",
+    "source": "https://help.openai.com/en/articles/8590148-memory-faq",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "ricerca-approfondita",
+    "source": "https://help.openai.com/en/articles/10500283-deep-research",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "analisi-dati",
+    "source": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "selezioni-multiple",
+    "source": "https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "sistemi-di-build",
+    "source": "https://www.sublimetext.com/docs/build_systems.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "indicizzazione-simboli",
+    "source": "https://www.sublimetext.com/docs/indexing.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "progetti",
+    "source": "https://www.sublimetext.com/docs/projects.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "fonti-del-notebook",
+    "source": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "chat-con-citazioni",
+    "source": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "panoramica-audio",
+    "source": "https://support.google.com/gemininotebook/answer/16212820?hl=en",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "mappe-mentali",
+    "source": "https://support.google.com/gemininotebook/answer/16212283?hl=en",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "okta",
+    "feature": "sso",
+    "source": "https://help.okta.com/oie/en-us/content/topics/apps/apps-about-sso.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "okta",
+    "feature": "mfa",
+    "source": "https://help.okta.com/en-us/content/topics/security/mfa/about-mfa.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "okta",
+    "feature": "provisioning-utenti",
+    "source": "https://help.okta.com/en-us/content/topics/provisioning/lcm/con-okta-prov.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "okta",
+    "feature": "workflows",
+    "source": "https://help.okta.com/wf/en-us/content/topics/workflows/learn/learn-workflows.htm",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "compilazione-moduli",
+    "source": "https://helpx.adobe.com/reader/desktop/fill-forms.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "firma-pdf",
+    "source": "https://helpx.adobe.com/reader/desktop/sign-pdfs.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "copia-contenuti",
+    "source": "https://helpx.adobe.com/reader/desktop/copy-content-pdfs.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "ricerca-nel-pdf",
+    "source": "https://helpx.adobe.com/reader/desktop/save-view-search-pdfs.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "snagit",
+    "feature": "cattura-scorrevole",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/scrolling-capture/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "snagit",
+    "feature": "registrazione-video",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/how-to-capture-video/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "snagit",
+    "feature": "estrazione-testo-ocr",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/edit-image-text/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "snagit",
+    "feature": "oscura-informazioni",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/hide-sensitive-information/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "textsniper",
+    "feature": "cattura-testo-da-schermo",
+    "source": "https://textsniper.app/support",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "textsniper",
+    "feature": "lingue-di-riconoscimento",
+    "source": "https://textsniper.app/release-notes",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "textsniper",
+    "feature": "lettura-codici-qr",
+    "source": "https://apps.apple.com/us/app/textsniper-pdf-image-ocr/id1528890965",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "tab-completion",
+    "source": "https://cursor.com/docs/tab/overview",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://cursor.com/docs/agent/overview",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "rules",
+    "source": "https://cursor.com/docs/context/rules",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://cursor.com/docs/context/mcp",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://lmstudio.ai/docs/app/basics/download-model",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://lmstudio.ai/docs/app/basics/rag",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://lmstudio.ai/docs/app/mcp",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://lmstudio.ai/docs/developer/core/server",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "playback",
+    "source": "https://support.apple.com/guide/quicktime-player/open-and-play-a-file-qtp6cee0761b/10.5/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "screen-recording",
+    "source": "https://support.apple.com/guide/quicktime-player/record-your-screen-qtp97b08e666/10.5/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "trim",
+    "source": "https://support.apple.com/guide/quicktime-player/trim-a-movie-or-clip-qtpf2115f6fd/10.5/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "export",
+    "source": "https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/10.5/mac/27",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "pipelines",
+    "source": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "activity-logging",
+    "source": "https://knowledge.hubspot.com/records/manually-log-activities-on-records",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "tasks",
+    "source": "https://knowledge.hubspot.com/tasks/create-tasks",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "record-views-filters",
+    "source": "https://knowledge.hubspot.com/records/view-and-filter-records",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "obsidian",
+    "feature": "internal-links",
+    "source": "https://obsidian.md/help/links",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "backlinks",
+    "source": "https://obsidian.md/help/plugins/backlinks",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "graph-view",
+    "source": "https://obsidian.md/help/plugins/graph",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "canvas",
+    "source": "https://obsidian.md/help/plugins/canvas",
+    "esito": "non-leggibile",
+    "motivo": "pagina quasi vuota (costruita con JavaScript?)"
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "import-profile",
+    "source": "https://openvpn.net/connect-docs/import-profile/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "mfa-totp",
+    "source": "https://openvpn.net/connect-docs/mfa/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "pkcs12-certificates",
+    "source": "https://openvpn.net/connect-docs/import-a-certificate/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "command-line",
+    "source": "https://openvpn.net/connect-docs/command-line/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tailscale",
+    "feature": "exit-nodes",
+    "source": "https://tailscale.com/docs/features/exit-nodes",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tailscale",
+    "feature": "subnet-routers",
+    "source": "https://tailscale.com/docs/features/subnet-routers",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tailscale",
+    "feature": "magicdns",
+    "source": "https://tailscale.com/docs/features/magicdns",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "tailscale",
+    "feature": "tailscale-ssh",
+    "source": "https://tailscale.com/docs/features/tailscale-ssh",
+    "esito": "letta",
+    "motivo": ""
+  }
+]

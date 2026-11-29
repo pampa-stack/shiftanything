@@ -1,0 +1,451 @@
+{
+ "checked": {
+  "commit": "cd4cb8f45f144d5a9209f496ee09b60ad136b5b3",
+  "content_sha256": "58de80fdea59034f100ea9d7a1223de0e148c071dde75645058ae76463946f2b"
+ },
+ "commit": "cd4cb8f45f144d5a9209f496ee09b60ad136b5b3",
+ "faq": [
+  {
+   "answer": {
+    "en": "It runs old Flash content on a computer or in a browser.",
+    "it": "Serve a far girare i vecchi contenuti Flash sul computer o nel browser."
+   },
+   "cites": [
+    {
+     "blob": "e48776dd91be199a296d27cbec2da76c8e6bdbcd",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Ruffle targets both the desktop and the web using WebAssembly."
+    }
+   ],
+   "question": {
+    "en": "What is Ruffle for?",
+    "it": "A cosa serve Ruffle?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The simplest way is to open the demo page in the browser and choose a Flash file from your computer.",
+    "it": "La strada più semplice è aprire la pagina demo nel browser e scegliere un file Flash dal tuo computer."
+   },
+   "cites": [
+    {
+     "blob": "e48776dd91be199a296d27cbec2da76c8e6bdbcd",
+     "lines": "48",
+     "path": "README.md",
+     "quote": "The easiest way to try out Ruffle is to visit the"
+    },
+    {
+     "blob": "e48776dd91be199a296d27cbec2da76c8e6bdbcd",
+     "lines": "48",
+     "path": "README.md",
+     "quote": "click the \"Select File\" button to load a SWF file of your choice."
+    }
+   ],
+   "question": {
+    "en": "How can I try it?",
+    "it": "Come posso provarla?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It is a file with animations and programs from old Flash, which Ruffle reads in order to show them.",
+    "it": "È un file con animazioni e programmi del vecchio Flash, che Ruffle legge per mostrarli."
+   },
+   "cites": [
+    {
+     "blob": "5863b847e382d397d162f8a0ab7fdf044861dba7",
+     "lines": "3",
+     "path": "swf/src/lib.rs",
+     "quote": "Library for reading and writing Adobe Flash SWF files."
+    }
+   ],
+   "question": {
+    "en": "What is a Flash file?",
+    "it": "Cos'è un file Flash?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "ruffle",
+ "model": "claude-haiku-5-5",
+ "release": "0.8.0",
+ "repo": "https://github.com/ruffle-rs/ruffle",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "258ffba01d040360b33da7a8428da172a9ad7331",
+       "lines": "28",
+       "path": "swf/src/read.rs",
+       "quote": "pub fn parse_swf(swf_buf: &SwfBuf) -> Result<Swf<'_>> {"
+      },
+      {
+       "blob": "258ffba01d040360b33da7a8428da172a9ad7331",
+       "lines": "18",
+       "path": "swf/src/read.rs",
+       "quote": "Parse a decompressed SWF."
+      }
+     ],
+     "text": {
+      "en": "`parse_swf` takes an already decompressed `SwfBuf` and returns a `Swf` with a header and a list of tags.",
+      "it": "`parse_swf` prende un `SwfBuf` già decompresso e restituisce `Swf`, con header e lista di tag."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "258ffba01d040360b33da7a8428da172a9ad7331",
+       "lines": "16",
+       "path": "swf/src/read.rs",
+       "quote": "const MAX_DATA_CAPACITY: u32 = 128 * 1024 * 1024; // 128 MiB"
+      },
+      {
+       "blob": "258ffba01d040360b33da7a8428da172a9ad7331",
+       "lines": "15",
+       "path": "swf/src/read.rs",
+       "quote": "Prevents large allocations in case the SWF has a malformed length."
+      }
+     ],
+     "text": {
+      "en": "`MAX_DATA_CAPACITY` caps reading buffers at 128 MiB, so a wrong length cannot trigger huge allocations.",
+      "it": "`MAX_DATA_CAPACITY` limita a 128 MiB la memoria per leggere un file, così una lunghezza sbagliata non causa allocazioni enormi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b2e5d0370d473ac007e98fc0ec2377d2c9ba233f",
+       "lines": "60",
+       "path": "web/src/lib.rs",
+       "quote": "static INSTANCES: RefCell<SlotMap<RuffleHandle, RefCell<RuffleInstance>>> = RefCell::new(SlotMap::with_key());"
+      },
+      {
+       "blob": "b2e5d0370d473ac007e98fc0ec2377d2c9ba233f",
+       "lines": "58",
+       "path": "web/src/lib.rs",
+       "quote": "This gives us a clear boundary between the JS side and Rust side, avoiding"
+      },
+      {
+       "blob": "b2e5d0370d473ac007e98fc0ec2377d2c9ba233f",
+       "lines": "53",
+       "path": "web/src/lib.rs",
+       "quote": "pub struct RuffleHandle;"
+      }
+     ],
+     "text": {
+      "en": "In the web frontend, `INSTANCES` is a pool of instances keyed by `RuffleHandle`, so the JavaScript side talks to instances through handles.",
+      "it": "Nel frontend web, `INSTANCES` è una pool di istanze indicate da `RuffleHandle`, così il lato JavaScript parla con le istanze tramite questi identificatori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91bdb52df526dbb0dbbcad9d1c179667ff629fce",
+       "lines": "27",
+       "path": "core/src/frame_lifecycle.rs",
+       "quote": "pub enum FramePhase {"
+      },
+      {
+       "blob": "91bdb52df526dbb0dbbcad9d1c179667ff629fce",
+       "lines": "23",
+       "path": "core/src/frame_lifecycle.rs",
+       "quote": "AVM2 frames exist in one of four phases:"
+      }
+     ],
+     "text": {
+      "en": "`FramePhase` lists the AVM2 frame phases: `Enter`, `Construct`, FrameScripts, Exit, plus Idle for rendering and events.",
+      "it": "`FramePhase` elenca le fasi di un frame AVM2: `Enter`, `Construct`, FrameScripts, Exit, più Idle per rendering ed eventi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5863b847e382d397d162f8a0ab7fdf044861dba7",
+       "lines": "7",
+       "path": "swf/src/lib.rs",
+       "quote": "This library consists of a `read` module for decoding SWF data"
+      }
+     ],
+     "text": {
+      "en": "The part that reads Flash files is separate: it only reads and writes the file format.",
+      "it": "La parte che legge i file Flash è separata: serve a leggere e scrivere il formato dei file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2713e047c98c024c5f621c1a44f5d231c45bdfb",
+       "lines": "53",
+       "path": "core/src/lib.rs",
+       "quote": "pub mod backend;"
+      }
+     ],
+     "text": {
+      "en": "The engine that runs Flash content is in the core part, and it uses external modules to talk to the computer or browser.",
+      "it": "Il motore che esegue i contenuti Flash sta nella parte core, e per parlare con il computer o il browser usa moduli esterni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b2e5d0370d473ac007e98fc0ec2377d2c9ba233f",
+       "lines": "22",
+       "path": "web/src/lib.rs",
+       "quote": "use ruffle_core::{FloatDuration, Player, PlayerEvent, StaticCallstack, ViewportDimensions};"
+      }
+     ],
+     "text": {
+      "en": "The browser version is a separate part that uses the engine inside the web page.",
+      "it": "La versione per il browser è una parte separata che usa il motore dentro la pagina web."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "22",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "pub struct ThemeController(Arc<Mutex<ThemeControllerData>>);"
+      },
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "113",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "async fn set_theme_preference(&self, theme_preference: ThemePreference) {"
+      }
+     ],
+     "text": {
+      "en": "`ThemeController` keeps the `theme_preference` and applies it with `set_theme_preference`.",
+      "it": "`ThemeController` mantiene la `theme_preference` e la applica con `set_theme_preference`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "4",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "use egui::Context;"
+      },
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "143",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "window.set_theme(Some(theme));"
+      }
+     ],
+     "text": {
+      "en": "The theme reaches `egui` through `set_theme`; on Linux the window is also updated through `set_theme`.",
+      "it": "Il tema arriva a `egui` tramite `set_theme`; su Linux anche la finestra viene aggiornata con `set_theme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42c33b597fd8466245123a41abc9f3cc6120e201",
+       "lines": "13",
+       "path": "desktop/assets/Assets.xcassets/RuffleBlue.colorset/Contents.json",
+       "quote": "\"green\": 0.3203125,"
+      },
+      {
+       "blob": "42c33b597fd8466245123a41abc9f3cc6120e201",
+       "lines": "17",
+       "path": "desktop/assets/Assets.xcassets/RuffleBlue.colorset/Contents.json",
+       "quote": "\"color-space\": \"srgb\""
+      }
+     ],
+     "text": {
+      "en": "Colors are stored as red, green, blue and alpha components from 0 to 1, with the `color-space` set to srgb.",
+      "it": "I colori sono salvati come componenti rosso, verde, blu e alfa da 0 a 1, con spazio `color-space` srgb."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "42c33b597fd8466245123a41abc9f3cc6120e201",
+       "lines": "12",
+       "path": "desktop/assets/Assets.xcassets/RuffleBlue.colorset/Contents.json",
+       "quote": "\"red\": 0.21484375,"
+      },
+      {
+       "blob": "a0b40530d46532e58768d412528fbe1ae6dae614",
+       "lines": "12",
+       "path": "desktop/assets/Assets.xcassets/RuffleOrange.colorset/Contents.json",
+       "quote": "\"red\": 0.94921875,"
+      }
+     ],
+     "text": {
+      "en": "The Apple asset files define two named colors: a blue and an orange.",
+      "it": "Nei file dell'app per Apple ci sono due colori con nome: un blu e un arancione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "182",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "pub enum ThemePreference {"
+      },
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "126",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "ThemePreference::Light => Theme::Light,"
+      }
+     ],
+     "text": {
+      "en": "The app offers three theme choices: follow the system, light, or dark.",
+      "it": "L'app prevede tre scelte per il tema: quello del sistema, chiaro e scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "79c5916f805a8ec620d067ef16534fd4789392e9",
+       "lines": "107",
+       "path": "desktop/src/gui/theme.rs",
+       "quote": "// Cannot change theme when there's a preference."
+      }
+     ],
+     "text": {
+      "en": "If you pick a fixed theme, system changes are ignored.",
+      "it": "Se scegli un tema fisso, il cambio del sistema viene ignorato."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e2713e047c98c024c5f621c1a44f5d231c45bdfb",
+       "lines": "66",
+       "path": "core/src/lib.rs",
+       "quote": "pub use player::{Player, PlayerBuilder, PlayerMode, PlayerRuntime, StaticCallstack};"
+      },
+      {
+       "blob": "5566a440e9b8763ed5de176e46c0d699e327348e",
+       "lines": "1",
+       "path": "core/src/player.rs",
+       "quote": "use crate::DEFAULT_PLAYER_VERSION;"
+      }
+     ],
+     "text": {
+      "en": "The engine is `Player`, built with `PlayerBuilder` and exported by the `player` module.",
+      "it": "Il motore è `Player`, costruito con `PlayerBuilder` e reso pubblico dal modulo `player`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9342f2bfb81d826a358432b042185e86dae8aa24",
+       "lines": "1",
+       "path": "core/src/avm1.rs",
+       "quote": "ActionScript Virtual Machine 1 (AS1 & AS2) support."
+      },
+      {
+       "blob": "7b6ae06e70f9fc12de4edf1fd548861b62aa9326",
+       "lines": "1",
+       "path": "core/src/avm2.rs",
+       "quote": "ActionScript Virtual Machine 2 (AS3) support"
+      }
+     ],
+     "text": {
+      "en": "The two ActionScript virtual machines are `avm1` for AS1 and AS2 and `avm2` for AS3, in separate modules.",
+      "it": "Le due macchine virtuali per ActionScript sono `avm1` per AS1 e AS2 e `avm2` per AS3, in moduli separati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1a5f47ceadd9428c121266c450f5495f4f96145",
+       "lines": "4",
+       "path": "core/src/backend.rs",
+       "quote": "pub mod navigator;"
+      },
+      {
+       "blob": "f1a5f47ceadd9428c121266c450f5495f4f96145",
+       "lines": "5",
+       "path": "core/src/backend.rs",
+       "quote": "pub mod storage;"
+      },
+      {
+       "blob": "b2e5d0370d473ac007e98fc0ec2377d2c9ba233f",
+       "lines": "9",
+       "path": "web/src/lib.rs",
+       "quote": "mod navigator;"
+      },
+      {
+       "blob": "b2e5d0370d473ac007e98fc0ec2377d2c9ba233f",
+       "lines": "10",
+       "path": "web/src/lib.rs",
+       "quote": "mod storage;"
+      }
+     ],
+     "text": {
+      "en": "The core defines the `navigator` and `storage` modules of the `backend`; the web frontend has its own versions in its own modules.",
+      "it": "Il core definisce i moduli `navigator` e `storage` del `backend`; il frontend web ha le sue versioni in moduli propri."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e48776dd91be199a296d27cbec2da76c8e6bdbcd",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "Ruffle is an Adobe Flash Player emulator written in the Rust programming language."
+      }
+     ],
+     "text": {
+      "en": "Ruffle is an emulator of Adobe Flash Player written in Rust: it runs old Flash content in place of the original program.",
+      "it": "Ruffle è un emulatore di Adobe Flash Player scritto in Rust: fa girare i vecchi contenuti Flash al posto del programma originale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e48776dd91be199a296d27cbec2da76c8e6bdbcd",
+       "lines": "44",
+       "path": "README.md",
+       "quote": "Ruffle supports ActionScript 1, 2 and 3 pretty well"
+      }
+     ],
+     "text": {
+      "en": "The program is still in development: it runs the old scripting languages of Flash content well, but it is not complete.",
+      "it": "Il programma è ancora in sviluppo: fa girare bene i vecchi linguaggi di script dei contenuti Flash, ma non è completo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e48776dd91be199a296d27cbec2da76c8e6bdbcd",
+       "lines": "48",
+       "path": "README.md",
+       "quote": "click the \"Select File\" button to load a SWF file of your choice."
+      }
+     ],
+     "text": {
+      "en": "Example: on the demo page you click the button to choose a Flash file from your computer and watch it start.",
+      "it": "Esempio: nella pagina demo clicchi il pulsante per scegliere un file Flash dal tuo computer e lo vedi partire."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.8.0"
+}

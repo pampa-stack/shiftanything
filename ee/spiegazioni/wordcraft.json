@@ -1,0 +1,413 @@
+{
+ "checked": {
+  "commit": "5d658dc033f3139926839bffd6ae0eef558c210c",
+  "content_sha256": "68ece1e016e9d78ce72e8beb934438c6d263e7117b4c54788c391ca692fc40f6"
+ },
+ "commit": "5d658dc033f3139926839bffd6ae0eef558c210c",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for writing and laying out documents, with styles, tables, tracked changes, references and mail merge.",
+    "it": "Serve a scrivere e impaginare documenti, con stili, tabelle, revisioni, riferimenti e stampa unione."
+   },
+   "cites": [
+    {
+     "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "tables, track changes, references and mail merge."
+    }
+   ],
+   "question": {
+    "en": "What is WordCraft for?",
+    "it": "A cosa serve WordCraft?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the desktop app, documents are ordinary files that you open and save where you choose. The program log never contains document text.",
+    "it": "Nell'app desktop i documenti sono normali file che apri e salvi dove scegli. Il registro del programma non contiene il testo dei documenti."
+   },
+   "cites": [
+    {
+     "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+     "lines": "99",
+     "path": "README.md",
+     "quote": "Opens and saves .docx (OOXML), and also .odt, .rtf, .html, .md, .tex (LaTeX), .txt"
+    },
+    {
+     "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+     "lines": "231",
+     "path": "README.md",
+     "quote": "Document text is never logged; a panic message leaves out"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You download the program from the GitHub releases page, or open the web version in a modern browser.",
+    "it": "Scarichi il programma dalla pagina delle release su GitHub, oppure apri la versione web in un browser moderno."
+   },
+   "cites": [
+    {
+     "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+     "lines": "268",
+     "path": "README.md",
+     "quote": "**Download WordCraft** from GitHub"
+    },
+    {
+     "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+     "lines": "395",
+     "path": "README.md",
+     "quote": "Runs in a modern browser; host it on any static server"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "wordcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.19.1",
+ "repo": "https://github.com/storytold/wordcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "43",
+       "path": "docs/architecture.md",
+       "quote": "`engine::io` picks a reader by extension"
+      },
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "44",
+       "path": "docs/architecture.md",
+       "quote": "produces a `doc::Document`"
+      }
+     ],
+     "text": {
+      "en": "`engine::io` selects the reader or writer by file extension and produces a `doc::Document`.",
+      "it": "`engine::io` sceglie il lettore o lo scrittore dall'estensione del file e produce un `doc::Document`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "47",
+       "path": "docs/architecture.md",
+       "quote": "snapshots for undo (blocks are `Arc`-shared, so snapshots are cheap)"
+      }
+     ],
+     "text": {
+      "en": "Session::run takes an undo snapshot before each command, and because blocks are shared the snapshot is cheap.",
+      "it": "Session::run salva un'istantanea per l'annullamento prima di ogni comando; i blocchi sono `Arc` condivisi, quindi la copia costa poco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "49",
+       "path": "docs/architecture.md",
+       "quote": "`layout` turns the document into pages of positioned glyphs"
+      },
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "50",
+       "path": "docs/architecture.md",
+       "quote": "an edit relayouts only what changed"
+      }
+     ],
+     "text": {
+      "en": "The `layout` module works incrementally: an edit only relayouts what changed, producing pages of positioned glyphs.",
+      "it": "Il modulo `layout` lavora in modo incrementale: una modifica ricalcola solo le parti cambiate, producendo pagine di glifi posizionati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "35",
+       "path": "docs/architecture.md",
+       "quote": "Front end: ribbon, keytips, mini-toolbar, Backstage, canvas, rulers"
+      },
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "49",
+       "path": "docs/architecture.md",
+       "quote": "`layout` turns the document into pages of positioned glyphs"
+      }
+     ],
+     "text": {
+      "en": "The app is split into separate parts: one reads and writes files, one lays out text on the page, one draws the window.",
+      "it": "L'app è divisa in parti separate: una legge e scrive i file, una dispone il testo sulla pagina, una disegna la finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "43",
+       "path": "docs/architecture.md",
+       "quote": "`engine::io` picks a reader by extension"
+      },
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "54",
+       "path": "docs/architecture.md",
+       "quote": "`engine::io` picks a writer by extension."
+      }
+     ],
+     "text": {
+      "en": "When you open a file the program reads it into a document; when you save, it writes that document back out in the chosen format.",
+      "it": "Quando apri un file, il programma lo legge e crea il documento; quando salvi, lo scrive di nuovo nel formato scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "every user-visible action is a command id run through"
+      }
+     ],
+     "text": {
+      "en": "Every edit goes through a single entry point, and the program remembers earlier states so changes can be undone.",
+      "it": "Ogni modifica passa da un solo punto di ingresso, e il programma ricorda lo stato precedente per poter annullare."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "274",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "344",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn light() -> Self {"
+      }
+     ],
+     "text": {
+      "en": "`Tokens` holds every interface colour as a Color32, and `light` and dark build the two palettes.",
+      "it": "`Tokens` raccoglie ogni colore usato dall'interfaccia come Color32, e `light` e dark costruiscono le due palette."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "908",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn apply(ctx: &egui::Context, appearance: Appearance) {"
+      },
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "16",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum Appearance {"
+      }
+     ],
+     "text": {
+      "en": "`apply` registers both palettes with egui, and the theme setting decides which one is used.",
+      "it": "`apply` registra le due palette in egui, e l'impostazione del tema decide quale usare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ed81eba3d145a0741dc2bd417b261db889fc0643",
+       "lines": "279",
+       "path": "crates/ui-egui/src/colors.rs",
+       "quote": "pub fn palette(ui: &mut Ui, theme: &[Rgb]) -> Option<Pick> {"
+      },
+      {
+       "blob": "ed81eba3d145a0741dc2bd417b261db889fc0643",
+       "lines": "21",
+       "path": "crates/ui-egui/src/colors.rs",
+       "quote": "pub const RECENT_MAX: usize = 10;"
+      }
+     ],
+     "text": {
+      "en": "`palette` in `colors.rs` shows the theme colours, recent colours (up to `RECENT_MAX`) and the More Colors item.",
+      "it": "`palette` in `colors.rs` mostra i colori del tema, i colori recenti (fino a `RECENT_MAX`) e la voce Altri colori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "272",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Every colour the UI uses; widgets never hard-code colours."
+      }
+     ],
+     "text": {
+      "en": "All interface colours are kept in one place, so buttons and menus stay consistent with each other.",
+      "it": "Tutti i colori dell'interfaccia stanno in un unico posto, così pulsanti e menu restano coerenti tra loro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "12",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "dark palette, or `System`, which follows the OS light/dark appearance live (#115)."
+      }
+     ],
+     "text": {
+      "en": "There is a light and a dark theme; you can fix one or let the app follow the system setting.",
+      "it": "C'è un tema chiaro e un tema scuro; puoi fissarne uno oppure lasciare che segua quello del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "8",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const APP_COLOR: Color32 = Color32::from_rgb(0x3B, 0x5B, 0xDB);"
+      },
+      {
+       "blob": "25a342141f5108c4ddf774567b5ed90805b64b5e",
+       "lines": "361",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: APP_COLOR,"
+      }
+     ],
+     "text": {
+      "en": "WordCraft's main colour is a blue, used for highlighted parts of the interface.",
+      "it": "Il colore principale di WordCraft è un blu, usato per gli elementi in evidenza dell'interfaccia."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+       "lines": "248",
+       "path": "README.md",
+       "quote": "session, undo, 422 commands, document feature catalog"
+      }
+     ],
+     "text": {
+      "en": "The `wordcraft-engine` crate handles the session, undo, the 422 commands and the feature catalog.",
+      "it": "Il motore `wordcraft-engine` gestisce la sessione, l'annullamento, i 422 comandi e il catalogo delle funzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+       "lines": "105",
+       "path": "README.md",
+       "quote": "Every action is a command with an id."
+      },
+      {
+       "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+       "lines": "106",
+       "path": "README.md",
+       "quote": "ribbon, keyboard shortcuts, the command search, a command-line tool"
+      }
+     ],
+     "text": {
+      "en": "Each action is a command with an identifier; the ribbon, shortcuts and command search all use it in the same way.",
+      "it": "Ogni azione è un comando con un identificativo; barra, scorciatoie e ricerca dei comandi lo usano tutte allo stesso modo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "every user-visible action is a command id run through"
+      },
+      {
+       "blob": "20362b09a2216bc9cc52894c6888cf5f82887e6e",
+       "lines": "47",
+       "path": "docs/architecture.md",
+       "quote": "snapshots for undo (blocks are `Arc`-shared, so snapshots are cheap)"
+      }
+     ],
+     "text": {
+      "en": "Edits go through `Session::run`, which takes an undo snapshot before each command runs.",
+      "it": "Il ciclo di modifica passa da `Session::run`, che salva uno stato per l'annullamento prima di ogni comando."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "A fast, open-source word processor with a familiar workflow"
+      }
+     ],
+     "text": {
+      "en": "WordCraft is a program for writing and laying out documents, with open source code.",
+      "it": "WordCraft è un programma per scrivere e impaginare documenti, con il codice aperto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+       "lines": "99",
+       "path": "README.md",
+       "quote": "Opens and saves .docx (OOXML), and also .odt, .rtf, .html, .md, .tex (LaTeX), .txt"
+      }
+     ],
+     "text": {
+      "en": "It opens and saves Word documents and other common formats such as plain text and web pages.",
+      "it": "Apre e salva documenti nel formato di Word e in altri formati comuni, come testo semplice e pagine web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee41a08d2deaf659392db23033317c5ed6b903cb",
+       "lines": "108",
+       "path": "README.md",
+       "quote": "Spelling, grammar and everything else work offline."
+      }
+     ],
+     "text": {
+      "en": "Spelling and grammar checks work even without an internet connection.",
+      "it": "Il controllo ortografico e della grammatica funziona anche senza connessione internet."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.19.1"
+}

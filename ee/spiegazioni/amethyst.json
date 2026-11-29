@@ -1,0 +1,383 @@
+{
+ "checked": {
+  "commit": "0d20cf14a97486129dbf073c397bbf1b0e316baa",
+  "content_sha256": "a339c2b2349e69244a65b2938fb0fcc9f03288c8034864a3bec92f33aa1d9cb9"
+ },
+ "commit": "0d20cf14a97486129dbf073c397bbf1b0e316baa",
+ "design_none": {
+  "en": "Amethyst is a window management utility without its own design system: the files I read contain no tokens, custom colors or themes, so this section has nothing to describe.",
+  "it": "Amethyst è un programma di gestione delle finestre senza un design system proprio: nei file che ho letto non compaiono token, colori personalizzati o temi, quindi questa sezione non ha nulla da descrivere."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It arranges the windows open on the Mac screen in an orderly way, controlled from the keyboard.",
+    "it": "Serve a disporre le finestre aperte sullo schermo del Mac in modo ordinato, controllandole con la tastiera."
+   },
+   "cites": [
+    {
+     "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "Tiling window manager for macOS along the lines of"
+    },
+    {
+     "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+     "lines": "127",
+     "path": "README.md",
+     "quote": "Amethyst allows you to cycle among several different window layouts."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Amethyst says it collects no personal data and sends nothing over the network. Settings stay on the Mac, either in the app's own preferences or in an optional text file in your home folder.",
+    "it": "Amethyst dichiara di non raccogliere dati personali e di non inviarne in rete. Le impostazioni restano sul Mac, nelle preferenze interne dell'app o in un file di testo opzionale nella cartella personale."
+   },
+   "cites": [
+    {
+     "blob": "c0c0a669e59acd9186a609ada6690707b2d0fe44",
+     "lines": "4",
+     "path": "privacy-policy.md",
+     "quote": "does not transmit any information over a network"
+    },
+    {
+     "blob": "08fc172565efb2a24f6f3dc119447fb3fdf4e75f",
+     "lines": "34",
+     "path": "Amethyst/Preferences/UserConfiguration.swift",
+     "quote": "extension UserDefaults: ConfigurationStorage {"
+    },
+    {
+     "blob": "97e2f32cc303699c3e9f01db35594f15812d0809",
+     "lines": "3",
+     "path": "docs/configuration-files.md",
+     "quote": "Amethyst will pick up a config file located at"
+    }
+   ],
+   "question": {
+    "en": "Where does my data stay?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac running macOS 10.15 or later, and the accessibility permission granted to Amethyst in the privacy and security settings.",
+    "it": "Un Mac con macOS 10.15 o successivo, e il permesso di accessibilità concesso ad Amethyst nelle impostazioni di privacy e sicurezza."
+   },
+   "cites": [
+    {
+     "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Note: that Amethyst now is only supported on macOS 10.15+."
+    },
+    {
+     "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "Amethyst must be given permissions to use the accessibility APIs"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "amethyst",
+ "model": "claude-haiku-5-5",
+ "release": "v0.25.1",
+ "repo": "https://github.com/ianyh/Amethyst",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "08fc172565efb2a24f6f3dc119447fb3fdf4e75f",
+       "lines": "23",
+       "path": "Amethyst/Preferences/UserConfiguration.swift",
+       "quote": "protocol ConfigurationStorage {"
+      },
+      {
+       "blob": "08fc172565efb2a24f6f3dc119447fb3fdf4e75f",
+       "lines": "34",
+       "path": "Amethyst/Preferences/UserConfiguration.swift",
+       "quote": "extension UserDefaults: ConfigurationStorage {"
+      }
+     ],
+     "text": {
+      "en": "`UserConfiguration` reads and writes preferences through `UserDefaults`, via the extension that links it to `ConfigurationStorage`.",
+      "it": "`UserConfiguration` legge e scrive le preferenze tramite `UserDefaults`, grazie all'estensione che lo collega a `ConfigurationStorage`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08fc172565efb2a24f6f3dc119447fb3fdf4e75f",
+       "lines": "64",
+       "path": "Amethyst/Preferences/UserConfiguration.swift",
+       "quote": "enum ConfigurationKey: String {"
+      },
+      {
+       "blob": "08fc172565efb2a24f6f3dc119447fb3fdf4e75f",
+       "lines": "72",
+       "path": "Amethyst/Preferences/UserConfiguration.swift",
+       "quote": "case windowMargins = \"window-margins\""
+      }
+     ],
+     "text": {
+      "en": "`ConfigurationKey` is a string-backed enum, with keys such as layouts and `window-margins`.",
+      "it": "`ConfigurationKey` è un enum di tipo stringa, con chiavi come layouts e `window-margins`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e531a889d7a9842c264a1a69c3830fccfc4d37cd",
+       "lines": "63",
+       "path": "Amethyst/Managers/LayoutType.swift",
+       "quote": "case custom(key: String)"
+      },
+      {
+       "blob": "e531a889d7a9842c264a1a69c3830fccfc4d37cd",
+       "lines": "206",
+       "path": "Amethyst/Managers/LayoutType.swift",
+       "quote": "return .custom(key: key)"
+      }
+     ],
+     "text": {
+      "en": "`LayoutType` handles unrecognized keys with the `custom` case, which carries a text key.",
+      "it": "`LayoutType` gestisce le chiavi non riconosciute con il caso `custom`, che porta con sé una chiave di testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7db8fd290cc3a944d5239b5d02431544e124f7ec",
+       "lines": "16",
+       "path": "Amethyst/Layout/Layout.swift",
+       "quote": "Specific layouts must subclass and override the following properties and methods:"
+      },
+      {
+       "blob": "7db8fd290cc3a944d5239b5d02431544e124f7ec",
+       "lines": "33",
+       "path": "Amethyst/Layout/Layout.swift",
+       "quote": "class var layoutName: String { fatalError(\"Must be implemented by subclass\") }"
+      }
+     ],
+     "text": {
+      "en": "`Layout` is a base class: each subclass must define `layoutName` and layoutKey.",
+      "it": "`Layout` è una classe base: ogni sottoclasse deve definire `layoutName` e layoutKey."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "18",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "class AppDelegate: NSObject, NSApplicationDelegate {"
+      },
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "89",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)"
+      }
+     ],
+     "text": {
+      "en": "The program is written in Swift and shows an icon in the menu bar, with its own menu of commands.",
+      "it": "Il programma è scritto in Swift e mostra un'icona nella barra dei menu, con un proprio menu di comandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "48",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "UserConfiguration.shared.load()"
+      },
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "78",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "hotKeyManager?.setUpWithWindowManager(resolvedWindowManager"
+      }
+     ],
+     "text": {
+      "en": "At startup the program reads the settings and then activates the keyboard shortcuts.",
+      "it": "All'avvio il programma legge le impostazioni, poi attiva le scorciatoie da tastiera."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "97e2f32cc303699c3e9f01db35594f15812d0809",
+       "lines": "3",
+       "path": "docs/configuration-files.md",
+       "quote": "Amethyst will pick up a config file located at"
+      }
+     ],
+     "text": {
+      "en": "Settings can live in a text file in your home folder, such as ~/.amethyst.yml.",
+      "it": "Le impostazioni possono stare in un file di testo nella cartella personale, come ~/.amethyst.yml."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ba6c9749137b9d8d8e16b8fa07f32ce38e18b42e",
+       "lines": "34",
+       "path": "Amethyst/Managers/WindowManager.swift",
+       "quote": "final class WindowManager<Application: ApplicationType>: NSObject, Codable {"
+      },
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "119",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "let encodedWindowManager = try encoder.encode(windowManager)"
+      }
+     ],
+     "text": {
+      "en": "`WindowManager` is a generic class that implements `Codable`, so it can be serialized.",
+      "it": "`WindowManager` è una classe generica che implementa `Codable`, quindi può essere serializzata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "69",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "UserConfiguration.shared.restoreLayoutsOnLaunch()"
+      },
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "74",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "let resolvedWindowManager = windowManager ?? WindowManager(userConfiguration: UserConfiguration.shared)"
+      },
+      {
+       "blob": "0ade91570074b794bec512c09e2ce5850bf60254",
+       "lines": "120",
+       "path": "Amethyst/AppDelegate.swift",
+       "quote": "UserDefaults.standard.set(encodedWindowManager, forKey: AppDelegate.windowManagerEncodingKey)"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` restores the `WindowManager` saved in `UserDefaults` when `restoreLayoutsOnLaunch` is enabled, otherwise it creates a new one.",
+      "it": "`AppDelegate` ripristina il `WindowManager` salvato in `UserDefaults` se `restoreLayoutsOnLaunch` è attivo, altrimenti ne crea uno nuovo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "154c0d10ca0126a3ad58161bfa23cb52a46bfe16",
+       "lines": "72",
+       "path": "Amethyst/Events/HotKeyManager.swift",
+       "quote": "constructCommandWithCommandKey(CommandKey.cycleLayoutForward.rawValue) {"
+      },
+      {
+       "blob": "154c0d10ca0126a3ad58161bfa23cb52a46bfe16",
+       "lines": "74",
+       "path": "Amethyst/Events/HotKeyManager.swift",
+       "quote": "screenManager?.cycleLayoutForward()"
+      }
+     ],
+     "text": {
+      "en": "`HotKeyManager` uses `CommandKey` to register the forward layout cycle command, which calls `cycleLayoutForward` on ScreenManager.",
+      "it": "`HotKeyManager` usa `CommandKey` per registrare il comando di cambio layout in avanti, che chiama `cycleLayoutForward` su ScreenManager."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "Tiling window manager for macOS along the lines of"
+      }
+     ],
+     "text": {
+      "en": "Amethyst is a tiling window manager for macOS: it arranges the open windows on the screen in orderly layouts.",
+      "it": "Amethyst è un gestore di finestre a mosaico per macOS: dispone le finestre aperte sullo schermo in disposizioni ordinate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "Amethyst must be given permissions to use the accessibility APIs"
+      }
+     ],
+     "text": {
+      "en": "It needs the accessibility permission, which must be granted in the privacy and security settings of macOS.",
+      "it": "Per funzionare ha bisogno del permesso di accessibilità, che va concesso nelle impostazioni di privacy e sicurezza di macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+       "lines": "57",
+       "path": "README.md",
+       "quote": "| `mod1` | `option + shift` |"
+      },
+      {
+       "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+       "lines": "69",
+       "path": "README.md",
+       "quote": "Expand the main pane"
+      }
+     ],
+     "text": {
+      "en": "Pressing option, shift and the letter l together enlarges the main part of the active layout.",
+      "it": "Con option, shift e la lettera l premuti insieme si allarga la parte principale della disposizione attiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+       "lines": "127",
+       "path": "README.md",
+       "quote": "Amethyst allows you to cycle among several different window layouts."
+      },
+      {
+       "blob": "82cd222508c1547cbdd633e9e1cc4863a3387553",
+       "lines": "66",
+       "path": "README.md",
+       "quote": "Cycle layout forward"
+      }
+     ],
+     "text": {
+      "en": "A shortcut cycles through the available layouts, moving to the next one.",
+      "it": "Una scorciatoia fa scorrere le disposizioni disponibili, passando alla successiva."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.25.1"
+}

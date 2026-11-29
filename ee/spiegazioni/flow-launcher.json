@@ -1,0 +1,647 @@
+{
+ "checked": {
+  "commit": "9fe822b398ad9541a1a35fb1c688a006a27f2f9d",
+  "content_sha256": "1762fdc022fc759e667887597929531f8d78f8b9f210196252e71e361d08582b"
+ },
+ "commit": "9fe822b398ad9541a1a35fb1c688a006a27f2f9d",
+ "faq": [
+  {
+   "answer": {
+    "en": "Flow Launcher is a Windows program that quickly searches files and apps. It can also use plugins, which are extensions made by others.",
+    "it": "Flow Launcher è un programma per Windows che cerca in fretta file e app. Può anche usare plugin, cioè estensioni create da altri."
+   },
+   "cites": [
+    {
+     "blob": "a1a5107412c3617ec4ac516402c32f338ed67960",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "A quick file search and app launcher for Windows with community-made plugins"
+    },
+    {
+     "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+     "lines": "24",
+     "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+     "quote": "public static class PluginManager"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "If there is a UserData folder in the program folder, the data goes there. Otherwise it goes to the data folder of your Windows profile, inside FlowLauncher.",
+    "it": "Se nella cartella del programma c'è una cartella UserData, i dati vanno lì. Altrimenti vanno nella cartella dati del tuo profilo Windows, dentro FlowLauncher."
+   },
+   "cites": [
+    {
+     "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+     "lines": "8",
+     "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+     "quote": "PortableFolderName = \"UserData\";"
+    },
+    {
+     "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+     "lines": "11",
+     "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+     "quote": "Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)"
+    },
+    {
+     "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+     "lines": "14",
+     "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+     "quote": "if (PortableDataLocationInUse())"
+    },
+    {
+     "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+     "lines": "17",
+     "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+     "quote": "return RoamingDataPath;"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Windows. The project documentation gives the installation for Windows 10 and later versions.",
+    "it": "Serve un computer con Windows. La documentazione indica l'installazione per Windows 10 e versioni successive."
+   },
+   "cites": [
+    {
+     "blob": "a1a5107412c3617ec4ac516402c32f338ed67960",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "A quick file search and app launcher for Windows"
+    },
+    {
+     "blob": "a1a5107412c3617ec4ac516402c32f338ed67960",
+     "lines": "59",
+     "path": "README.md",
+     "quote": "Windows 10+ Installer"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "flow-launcher",
+ "model": "claude-haiku-5-5",
+ "release": "v2.1.4",
+ "repo": "https://github.com/Flow-Launcher/Flow.Launcher",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "28",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "ConcurrentDictionary<string, PluginPair> _allLoadedPlugins"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "30",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "ConcurrentDictionary<string, PluginPair> _initFailedPlugins"
+      }
+     ],
+     "text": {
+      "en": "`PluginManager` keeps several `ConcurrentDictionary` collections of `PluginPair`, such as `_allLoadedPlugins` and `_initFailedPlugins`.",
+      "it": "`PluginManager` tiene vari dizionari `ConcurrentDictionary` di `PluginPair`, come `_allLoadedPlugins` e `_initFailedPlugins`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "423",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "results = await pair.Plugin.QueryAsync(query, token)"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "430",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "metadata.QueryCount += 1;"
+      }
+     ],
+     "text": {
+      "en": "QueryForPluginAsync calls the plugin's `QueryAsync` and then updates `QueryCount`.",
+      "it": "QueryForPluginAsync chiama `QueryAsync` del plugin e poi aggiorna `QueryCount`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "857490badd26b98979e13ceb9bdcb1fbcbc1017b",
+       "lines": "11",
+       "path": "Flow.Launcher.Infrastructure/Storage/FlowLauncherJsonStorage.cs",
+       "quote": "public class FlowLauncherJsonStorage<T> : JsonStorage<T>, ISavable"
+      },
+      {
+       "blob": "857490badd26b98979e13ceb9bdcb1fbcbc1017b",
+       "lines": "21",
+       "path": "Flow.Launcher.Infrastructure/Storage/FlowLauncherJsonStorage.cs",
+       "quote": "FilePath = Path.Combine(DirectoryPath,"
+      }
+     ],
+     "text": {
+      "en": "`FlowLauncherJsonStorage` derives from `JsonStorage` and builds `FilePath` from `DirectoryPath`.",
+      "it": "`FlowLauncherJsonStorage` deriva da `JsonStorage` e costruisce `FilePath` a partire da `DirectoryPath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "14",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "if (PortableDataLocationInUse())"
+      },
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "22",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "if (Directory.Exists(PortableDataPath) &&"
+      },
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "23",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "!File.Exists(Path.Combine(PortableDataPath, DeletionIndicatorFile)))"
+      },
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "17",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "return RoamingDataPath;"
+      }
+     ],
+     "text": {
+      "en": "`DataLocation` uses `PortableDataPath` only if the folder exists and does not contain `DeletionIndicatorFile`, otherwise `RoamingDataPath`.",
+      "it": "`DataLocation` usa `PortableDataPath` solo se la cartella esiste e non contiene `DeletionIndicatorFile`, altrimenti `RoamingDataPath`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "19",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "namespace Flow.Launcher.Core.Plugin"
+      },
+      {
+       "blob": "410a6a9b8753cb3063e7891850569b8972da1fbb",
+       "lines": "5",
+       "path": "Flow.Launcher.Infrastructure/Constant.cs",
+       "quote": "namespace Flow.Launcher.Infrastructure"
+      }
+     ],
+     "text": {
+      "en": "The code is split into several projects: one holds the core logic and another the support tools.",
+      "it": "Il codice è diviso in più progetti: uno contiene la logica centrale e un altro gli strumenti di supporto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "306",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "AddPluginToLists(pair);"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "343",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "if (pair.Plugin is IContextMenu)"
+      }
+     ],
+     "text": {
+      "en": "Once a plugin is ready, it is added to the right lists, for example the context menu list.",
+      "it": "Quando un plugin è pronto, lo si inserisce nelle liste giuste, per esempio quella dei menu contestuali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "857490badd26b98979e13ceb9bdcb1fbcbc1017b",
+       "lines": "11",
+       "path": "Flow.Launcher.Infrastructure/Storage/FlowLauncherJsonStorage.cs",
+       "quote": "public class FlowLauncherJsonStorage<T> : JsonStorage<T>, ISavable"
+      },
+      {
+       "blob": "857490badd26b98979e13ceb9bdcb1fbcbc1017b",
+       "lines": "17",
+       "path": "Flow.Launcher.Infrastructure/Storage/FlowLauncherJsonStorage.cs",
+       "quote": "DirectoryPath = Path.Combine(DataLocation.DataDirectory(),"
+      },
+      {
+       "blob": "857490badd26b98979e13ceb9bdcb1fbcbc1017b",
+       "lines": "24",
+       "path": "Flow.Launcher.Infrastructure/Storage/FlowLauncherJsonStorage.cs",
+       "quote": "public new void Save()"
+      }
+     ],
+     "text": {
+      "en": "Data saved by the app goes through the FlowLauncherJsonStorage class, which writes it to the data folder.",
+      "it": "I dati salvati dall'app passano dalla classe FlowLauncherJsonStorage, che li scrive nella cartella dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "10",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "Path.Combine(Constant.ProgramDirectory, PortableFolderName);"
+      },
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "14",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "if (PortableDataLocationInUse())"
+      },
+      {
+       "blob": "82f83b11ac274cde942fd0a15323f71f3976dbb6",
+       "lines": "22",
+       "path": "Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs",
+       "quote": "if (Directory.Exists(PortableDataPath) &&"
+      }
+     ],
+     "text": {
+      "en": "The data folder is chosen by checking whether a UserData folder exists next to the program.",
+      "it": "La cartella dei dati si sceglie controllando se esiste una cartella UserData accanto al programma."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "369",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "foreach (string themeDirectory in _themeDirectories)"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "371",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "string path = Path.Combine(themeDirectory, themeName + Extension);"
+      }
+     ],
+     "text": {
+      "en": "`Theme` looks up a theme file with GetThemePath, looping over `_themeDirectories`.",
+      "it": "`Theme` cerca il file di un tema con GetThemePath, scorrendo `_themeDirectories`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "106",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "Application.Current.Resources.MergedDictionaries.Add(dictionaryToUpdate);"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "113",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "Application.Current.Resources.MergedDictionaries.Remove(_oldResource);"
+      }
+     ],
+     "text": {
+      "en": "UpdateResourceDictionary adds the new dictionary to `MergedDictionaries` and removes the previous one.",
+      "it": "UpdateResourceDictionary aggiunge il nuovo dizionario a `MergedDictionaries` e rimuove quello precedente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "146",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "private void ApplyFontSettings(ResourceDictionary dict)"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "156",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "SetFontProperties(queryBoxStyle, fontFamily, fontStyle, fontWeight, fontStretch, true);"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "192",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "private static void SetFontProperties(Style style"
+      }
+     ],
+     "text": {
+      "en": "`ApplyFontSettings` passes `queryBoxStyle` to `SetFontProperties`, which updates the style's fonts.",
+      "it": "`ApplyFontSettings` passa `queryBoxStyle` a `SetFontProperties`, che aggiorna i font dello stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "671",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "if (!BlurEnabled)"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "673",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "backdropType = BackdropTypes.None;"
+      }
+     ],
+     "text": {
+      "en": "GetActualValue sets the backdrop type to None when `BlurEnabled` is false.",
+      "it": "GetActualValue imposta il tipo di backdrop al valore None quando `BlurEnabled` è falso."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "371",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "string path = Path.Combine(themeDirectory, themeName + Extension);"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "254",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "Source = new Uri(uri, UriKind.Absolute)"
+      }
+     ],
+     "text": {
+      "en": "Each theme is a style file: the app looks for it in the theme folders and loads it as a set of styles.",
+      "it": "Ogni tema è un file di stile: l'app lo cerca nelle cartelle dei temi e lo carica come insieme di stili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "58",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "_themeDirectories.Add(DirectoryPath);"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "59",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "_themeDirectories.Add(UserDirectoryPath);"
+      }
+     ],
+     "text": {
+      "en": "There are two theme folders: the one included with the program and the one in the user's data.",
+      "it": "Le cartelle dei temi sono due: quella inclusa nel programma e quella dei dati dell'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "410a6a9b8753cb3063e7891850569b8972da1fbb",
+       "lines": "43",
+       "path": "Flow.Launcher.Infrastructure/Constant.cs",
+       "quote": "public const string DefaultTheme = \"Win11Light\";"
+      }
+     ],
+     "text": {
+      "en": "The default theme is named Win11Light.",
+      "it": "Il tema predefinito si chiama Win11Light."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "31",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "private const string ThemeMetadataNamePrefix"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "32",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "private const string ThemeMetadataIsDarkPrefix"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "33",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "private const string ThemeMetadataHasBlurPrefix"
+      },
+      {
+       "blob": "45758a0042b4bdda0d01baba944ed5c9b77b7b20",
+       "lines": "340",
+       "path": "Flow.Launcher.Core/Resource/Theme.cs",
+       "quote": "if (reader.NodeType is not XmlNodeType.Comment)"
+      }
+     ],
+     "text": {
+      "en": "The comment at the top of a theme file can state its name, whether it is dark, and whether it uses blur.",
+      "it": "Il commento in testa a un file di tema può indicare il nome, se il tema è scuro e se usa lo sfondo sfocato."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "202",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "var metadatas = PluginConfig.Parse(Directories);"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "47",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "Constant.PreinstalledDirectory, DataLocation.PluginsDirectory"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "255",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "public static async Task InitializePluginsAsync(IResultUpdateRegister register)"
+      }
+     ],
+     "text": {
+      "en": "`PluginManager` reads plugin metadata with PluginConfig.Parse from the `Directories` folders, then `InitializePluginsAsync` initializes them.",
+      "it": "`PluginManager` legge i metadati dei plugin con PluginConfig.Parse sulle cartelle `Directories`, poi `InitializePluginsAsync` li inizializza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "366",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "public static ICollection<PluginPair> ValidPluginsForQuery(Query query, bool dialogJump)"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "371",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "if (!_nonGlobalPlugins.TryGetValue(query.ActionKeyword, out var plugin))"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "385",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "return [plugin];"
+      }
+     ],
+     "text": {
+      "en": "`ValidPluginsForQuery` picks the plugins to query: the one linked to the action keyword, or the global plugins if the keyword is not registered.",
+      "it": "`ValidPluginsForQuery` sceglie i plugin da interrogare: quello collegato alla parola d'avvio, oppure i plugin globali se la parola non è registrata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "444",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "Title = Localize.pluginFailedToRespond(metadata.Name),"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "452",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "Action = _ => { throw new FlowPluginException(metadata, e);}"
+      }
+     ],
+     "text": {
+      "en": "QueryForPluginAsync catches plugin exceptions and adds a result whose action rethrows `FlowPluginException`.",
+      "it": "QueryForPluginAsync intercetta le eccezioni del plugin e aggiunge un risultato la cui azione rilancia `FlowPluginException`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "926",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "var installDirectory = !defaultPluginIDs.Any(x => x == plugin.ID)"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "927",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "? DataLocation.PluginsDirectory"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "928",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "Constant.PreinstalledDirectory;"
+      }
+     ],
+     "text": {
+      "en": "InstallPlugin picks the target folder using `defaultPluginIDs`: plugins in that list go to `PreinstalledDirectory`, others to `PluginsDirectory`.",
+      "it": "InstallPlugin sceglie la cartella di destinazione con `defaultPluginIDs`: i plugin nella lista vanno in `PreinstalledDirectory`, gli altri in `PluginsDirectory`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a1a5107412c3617ec4ac516402c32f338ed67960",
+       "lines": "19",
+       "path": "README.md",
+       "quote": "A quick file search and app launcher for Windows with community-made plugins"
+      }
+     ],
+     "text": {
+      "en": "Flow Launcher is a Windows program that quickly searches files and apps.",
+      "it": "Flow Launcher è un programma per Windows che cerca in fretta file e app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "371",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "if (!_nonGlobalPlugins.TryGetValue(query.ActionKeyword, out var plugin))"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "376",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "return [.. GetGlobalPlugins().Where(p => !PluginModified(p.Metadata.ID))];"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "385",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "return [plugin];"
+      }
+     ],
+     "text": {
+      "en": "When you type a start word, the search goes only to the plugin linked to that word. If no plugin uses that word, the search goes to the global plugins.",
+      "it": "Quando scrivi una parola d'avvio, la ricerca va solo al plugin collegato a quella parola. Se nessun plugin usa quella parola, la ricerca va ai plugin globali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "444",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "Title = Localize.pluginFailedToRespond(metadata.Name),"
+      }
+     ],
+     "text": {
+      "en": "If a plugin fails during a search, the bar shows a line saying that plugin did not respond.",
+      "it": "Se un plugin va in errore durante una ricerca, la barra mostra una riga che dice che quel plugin non ha risposto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "1042",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "Marked for deletion. Will be deleted on next start up"
+      },
+      {
+       "blob": "b808e2a7fbdc5f84409b84e930decbefb98c8c8a",
+       "lines": "1043",
+       "path": "Flow.Launcher.Core/Plugin/PluginManager.cs",
+       "quote": "File.CreateText(Path.Combine(plugin.PluginDirectory"
+      }
+     ],
+     "text": {
+      "en": "When you uninstall a plugin, it is marked for deletion and removed at the next start.",
+      "it": "Quando disinstalli un plugin, viene segnato per la cancellazione e tolto al prossimo avvio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.1.4"
+}

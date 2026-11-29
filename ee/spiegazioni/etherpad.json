@@ -1,0 +1,535 @@
+{
+ "checked": {
+  "commit": "6fd6a8715c1a196087fb21859135e67a0e9125ec",
+  "content_sha256": "605c107ae80fa37873354eb00d5e5740d8ce22ce32a6b775584200131ddb048f"
+ },
+ "commit": "6fd6a8715c1a196087fb21859135e67a0e9125ec",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets several people write a document together in real time, keeping track of who wrote what.",
+    "it": "Serve a scrivere documenti insieme in tempo reale, tenendo traccia di chi ha scritto cosa."
+   },
+   "cites": [
+    {
+     "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "Every keystroke is attributed to its author."
+    }
+   ],
+   "question": {
+    "en": "What is Etherpad for?",
+    "it": "A cosa serve Etherpad?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On the server where you install Etherpad, in the database chosen in the settings.json file.",
+    "it": "Sul server dove installi Etherpad, nel database scelto nelle impostazioni settings.json."
+   },
+   "cites": [
+    {
+     "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "Etherpad runs on your server, under your governance."
+    },
+    {
+     "blob": "1e6c456cdd7bf1364c588e5512e787560eb2252e",
+     "lines": "3",
+     "path": "src/node/utils/Settings.ts",
+     "quote": "The Settings module reads the settings out of settings.json and provides"
+    },
+    {
+     "blob": "ce9468ff86285bc594178af61ca0e5b4c48ae8a5",
+     "lines": "42",
+     "path": "src/node/db/DB.ts",
+     "quote": "exports.db = new Database(settings.dbType as DatabaseType, settings.dbSettings, null, logger);"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Git and Node.js version 24 or newer for the installation; when the installer finishes, the server can be started.",
+    "it": "Git e Node.js in versione 24 o superiore per l'installazione; al termine l'installer avvia il server."
+   },
+   "cites": [
+    {
+     "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+     "lines": "67",
+     "path": "README.md",
+     "quote": "Requires `git` and Node.js >= 24."
+    },
+    {
+     "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+     "lines": "82",
+     "path": "README.md",
+     "quote": "build the frontend. When the installer finishes, run:"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "etherpad",
+ "model": "claude-haiku-5-5",
+ "release": "v3.3.22",
+ "repo": "https://github.com/ether/etherpad",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ce9468ff86285bc594178af61ca0e5b4c48ae8a5",
+       "lines": "39",
+       "path": "src/node/db/DB.ts",
+       "quote": "exports.init = async () => {"
+      },
+      {
+       "blob": "ce9468ff86285bc594178af61ca0e5b4c48ae8a5",
+       "lines": "50",
+       "path": "src/node/db/DB.ts",
+       "quote": "for (const fn of ['get', 'set', 'findKeys', 'findKeysPaged', 'getSub', 'setSub', 'remove']) {"
+      }
+     ],
+     "text": {
+      "en": "`init` in src/node/db/DB.ts creates a Database from ueberdb2 and checks that the `get` and `set` methods exist.",
+      "it": "`init` in src/node/db/DB.ts crea un Database di ueberdb2 e controlla che i metodi `get` e `set` esistano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a6eb327d6cc056f94360e592e5cbd4c1049b110b",
+       "lines": "190",
+       "path": "src/node/db/Pad.ts",
+       "quote": "private atext: AText;"
+      },
+      {
+       "blob": "a6eb327d6cc056f94360e592e5cbd4c1049b110b",
+       "lines": "218",
+       "path": "src/node/db/Pad.ts",
+       "quote": "static normalizePadSettings(rawPadSettings: any = {}): PadSettings {"
+      }
+     ],
+     "text": {
+      "en": "`Pad` in src/node/db/Pad.ts keeps the text in `atext`, and `normalizePadSettings` applies default values to the settings.",
+      "it": "`Pad` in src/node/db/Pad.ts tiene il testo in `atext`, e `normalizePadSettings` applica i valori di default alle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e6c456cdd7bf1364c588e5512e787560eb2252e",
+       "lines": "38",
+       "path": "src/node/utils/Settings.ts",
+       "quote": "import {parse as parseJsonc, printParseErrorCode, ParseError} from 'jsonc-parser';"
+      },
+      {
+       "blob": "1e6c456cdd7bf1364c588e5512e787560eb2252e",
+       "lines": "37",
+       "path": "src/node/utils/Settings.ts",
+       "quote": "import {argv} from './Cli'"
+      }
+     ],
+     "text": {
+      "en": "`parseJsonc` reads settings.json in the module src/node/utils/Settings.ts, which imports `argv` from the command line module.",
+      "it": "`parseJsonc` legge settings.json nel modulo src/node/utils/Settings.ts, che importa `argv` dalla riga di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a6eb327d6cc056f94360e592e5cbd4c1049b110b",
+       "lines": "84",
+       "path": "src/node/db/Pad.ts",
+       "quote": "const PLUGIN_KEY_MAX_BYTES = 64 * 1024;"
+      },
+      {
+       "blob": "a6eb327d6cc056f94360e592e5cbd4c1049b110b",
+       "lines": "80",
+       "path": "src/node/db/Pad.ts",
+       "quote": "Per-key serialized JSON size cap"
+      }
+     ],
+     "text": {
+      "en": "`PLUGIN_KEY_MAX_BYTES` caps the size of each plugin setting value saved with the pad at 64 KB.",
+      "it": "`PLUGIN_KEY_MAX_BYTES` limita a 64 KB la dimensione di ogni valore di impostazione che un plugin salva nel pad."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1707ac553c414501bd735d317ece05b0a4a803cc",
+       "lines": "4",
+       "path": "src/node/server.ts",
+       "quote": "This module is started with src/bin/run.sh. It sets up a Express HTTP and a Socket.IO Server."
+      },
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "3",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "The MessageHandler handles all Messages that comes from Socket.IO and controls the sessions"
+      },
+      {
+       "blob": "ce9468ff86285bc594178af61ca0e5b4c48ae8a5",
+       "lines": "39",
+       "path": "src/node/db/DB.ts",
+       "quote": "exports.init = async () => {"
+      }
+     ],
+     "text": {
+      "en": "The server receives requests from the browser, passes them to a handler that decides what to do, and stores the data in a database.",
+      "it": "Il server riceve le richieste dal browser, le passa a un gestore che decide cosa fare e salva i dati in un database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e6c456cdd7bf1364c588e5512e787560eb2252e",
+       "lines": "3",
+       "path": "src/node/utils/Settings.ts",
+       "quote": "The Settings module reads the settings out of settings.json and provides"
+      },
+      {
+       "blob": "ce9468ff86285bc594178af61ca0e5b4c48ae8a5",
+       "lines": "42",
+       "path": "src/node/db/DB.ts",
+       "quote": "exports.db = new Database(settings.dbType as DatabaseType, settings.dbSettings, null, logger);"
+      }
+     ],
+     "text": {
+      "en": "Settings are read from settings.json, and the database type is chosen there, without changing the code.",
+      "it": "Le impostazioni si leggono da settings.json, e lì si sceglie anche il tipo di database, senza modificare il codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "197",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "Processes one task at a time per channel."
+      },
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "246",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "A changeset queue per pad that is processed by handleUserChanges()"
+      }
+     ],
+     "text": {
+      "en": "When several people write in the same pad, their changes are queued per pad, so they are applied in order.",
+      "it": "Quando più persone scrivono nello stesso pad, le modifiche vengono messe in fila per pad, così sono applicate in ordine."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "37",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "--primary-color: #64d29b;"
+      },
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "43",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "--text-color: var(--super-dark-color);"
+      }
+     ],
+     "text": {
+      "en": "`--primary-color` is #64d29b, and `--super-dark-color` sets the main text colour through `--text-color` in pad.css.",
+      "it": "`--primary-color` vale #64d29b, e `--super-dark-color` fissa il testo principale tramite `--text-color` in pad.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f3834d2f050ce1c90a46e64985f23a0805eb089",
+       "lines": "14",
+       "path": "src/static/skins/colibris/src/pad-variants.css",
+       "quote": ".light-toolbar .toolbar, .light-toolbar .popup-content, .light-toolbar #pad_title {"
+      },
+      {
+       "blob": "1f3834d2f050ce1c90a46e64985f23a0805eb089",
+       "lines": "19",
+       "path": "src/static/skins/colibris/src/pad-variants.css",
+       "quote": "--bg-color: var(--light-color);"
+      }
+     ],
+     "text": {
+      "en": "`light-toolbar` in pad-variants.css redefines `--bg-color` and the other variables for the toolbar.",
+      "it": "`light-toolbar` in pad-variants.css ridefinisce `--bg-color` e le altre variabili per la barra degli strumenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "9",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "src/components/chat.css"
+      }
+     ],
+     "text": {
+      "en": "The colibris skin imports pad.css and style modules, for example chat.css, from a single folder.",
+      "it": "La skin colibris importa pad.css e i moduli di stile, per esempio chat.css, da una sola cartella."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "37",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "--primary-color: #64d29b;"
+      }
+     ],
+     "text": {
+      "en": "The main colour of the Colibris skin is a light green.",
+      "it": "Il colore principale della skin Colibris è un verde chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "29",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "If you want to change main colors, please replace following CSS variables"
+      },
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "34",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "--super-dark-color: #485365;"
+      }
+     ],
+     "text": {
+      "en": "The editor colours can be changed in one place, because they are gathered in a few variables.",
+      "it": "I colori dell'editor si cambiano in un solo punto, perché sono raccolti in poche variabili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f3834d2f050ce1c90a46e64985f23a0805eb089",
+       "lines": "12",
+       "path": "src/static/skins/colibris/src/pad-variants.css",
+       "quote": "/* === Light Toolbar === */"
+      },
+      {
+       "blob": "1f3834d2f050ce1c90a46e64985f23a0805eb089",
+       "lines": "22",
+       "path": "src/static/skins/colibris/src/pad-variants.css",
+       "quote": "/* === Super Dark Toolbar === */"
+      }
+     ],
+     "text": {
+      "en": "The toolbar comes in light and dark variants.",
+      "it": "La barra degli strumenti esiste in varianti chiare e scure."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "54",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "--editor-horizontal-padding: 40px;"
+      },
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "58",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "@media (max-width:1000px) {"
+      },
+      {
+       "blob": "a12bec385cbc36008f554e0d5ffa8729a62d0495",
+       "lines": "60",
+       "path": "src/static/skins/colibris/pad.css",
+       "quote": "--editor-horizontal-padding: 0px;"
+      }
+     ],
+     "text": {
+      "en": "The side margins of the editor depend on one variable, which becomes smaller on narrow screens.",
+      "it": "I margini laterali dell'editor dipendono da una sola variabile, che diventa più piccola sugli schermi stretti."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1707ac553c414501bd735d317ece05b0a4a803cc",
+       "lines": "4",
+       "path": "src/node/server.ts",
+       "quote": "This module is started with src/bin/run.sh. It sets up a Express HTTP and a Socket.IO Server."
+      },
+      {
+       "blob": "1707ac553c414501bd735d317ece05b0a4a803cc",
+       "lines": "91",
+       "path": "src/node/server.ts",
+       "quote": "exports.start = async () => {"
+      }
+     ],
+     "text": {
+      "en": "The module src/node/server.ts presents itself as an Express HTTP and Socket.IO server, and the `start` function launches it.",
+      "it": "Il modulo src/node/server.ts si presenta come server Express HTTP e Socket.IO, e la funzione `start` lo avvia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "269",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "exports.handleConnect = (socket:any) => {"
+      },
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "130",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "const sessioninfos:MapArrayType<any> = {};"
+      }
+     ],
+     "text": {
+      "en": "`handleConnect` creates an empty entry in `sessioninfos` for each newly connected socket.",
+      "it": "`handleConnect` crea una voce vuota in `sessioninfos` per ogni socket appena connesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "199",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "class Channels {"
+      },
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "197",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "Processes one task at a time per channel."
+      },
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "246",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "A changeset queue per pad that is processed by handleUserChanges()"
+      }
+     ],
+     "text": {
+      "en": "`Channels` queues changes per pad, and `handleUserChanges` applies them one at a time on the same channel.",
+      "it": "`Channels` accoda le modifiche per pad, e `handleUserChanges` le applica una alla volta sullo stesso canale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "261",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "exports.setSocketIO = (socket_io:any) => {"
+      },
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "134",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "return socketio ? socketio.engine.clientsCount : 0;"
+      }
+     ],
+     "text": {
+      "en": "`setSocketIO` stores the Socket.IO instance, and getTotalActiveUsers uses it to count connected clients.",
+      "it": "`setSocketIO` memorizza l'istanza Socket.IO, e getTotalActiveUsers la usa per contare i client connessi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Etherpad is a real-time collaborative editor for documents that matter."
+      }
+     ],
+     "text": {
+      "en": "Etherpad is a shared text editor: several people write the same document at the same moment from the browser.",
+      "it": "Etherpad è un editor di testo condiviso: più persone scrivono lo stesso documento nello stesso momento dal browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "Every keystroke is attributed to its author."
+      }
+     ],
+     "text": {
+      "en": "Every piece of inserted text carries the name of the person who wrote it, so you can see who wrote what.",
+      "it": "Ogni testo inserito porta con sé il nome di chi l'ha scritto, quindi si vede chi ha scritto cosa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85da21e07572633d5b42e12cf2ef7e82aa89fc44",
+       "lines": "3",
+       "path": "src/node/handler/PadMessageHandler.ts",
+       "quote": "The MessageHandler handles all Messages that comes from Socket.IO and controls the sessions"
+      }
+     ],
+     "text": {
+      "en": "When someone types, the text reaches the others almost at once, thanks to an always-open connection between browser and server.",
+      "it": "Quando una persona scrive, il testo arriva agli altri collegati quasi subito, grazie a una connessione sempre aperta tra browser e server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "The timeslider lets you scrub through a document's entire history, character by character."
+      },
+      {
+       "blob": "200790dfc7b17726b41229340d95fd0d5e7786f2",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "Every revision is preserved."
+      }
+     ],
+     "text": {
+      "en": "Every revision stays saved, so you can scroll through the document history and go back.",
+      "it": "Ogni revisione resta salvata, quindi si può scorrere la cronologia del documento e tornare indietro."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.3.22"
+}

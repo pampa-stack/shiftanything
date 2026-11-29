@@ -23,7 +23,9 @@ La sezione Explain spiega un'app a due livelli: **base** (per chi non è tecnico
 
 ## La voce
 
-Campi: `id`, `repo`, `release`, `tag`, `commit` (40 esadecimali, il commit a cui punta il tag, mai l'oggetto del tag annotato), `generated_at`, `model`, `mode`, `sections`, `checked`; facoltativi: `design_none` (se l'app non ha un'interfaccia: obbligatorio quando la sezione design è vuota) e `faq`.
+Campi: `id`, `repo`, `release`, `tag`, `commit` (40 esadecimali, il commit a cui punta il tag, mai l'oggetto del tag annotato), `generated_at`, `model`, `mode`, `sections`, `checked`; facoltativi: `design_none` (se l'app non ha un'interfaccia: obbligatorio quando la sezione design è vuota) e `faq`, `hand_edited`.
+
+**`hand_edited`** (facoltativo): l'elenco delle affermazioni o domande che una persona ha riscritto a mano dopo la risposta del modello, nella forma `logic.advanced[1]` o `faq[2]` (numeri da 1, da 1 a 12 voci, ognuna deve esistere nella voce). Fa parte del sigillo: toglierlo o cambiarlo dopo il controllo invalida la voce. Una frase riscritta a mano senza questo segno non è ammessa nei lotti.
 
 **`faq`** (facoltativo, per ExplainCraft): esattamente 3 domande che farebbe un non tecnico, ciascuna `{ "question": {it, en}, "answer": {it, en}, "cites": [ ... ] }`. La risposta ha gli stessi controlli di un'affermazione di livello `base` (stesse citazioni, stesse regole del testo); la domanda al massimo 200 caratteri, senza link né caratteri invisibili. Una faq senza una citazione vera fa rifiutare l'intera voce.
 

@@ -1167,6 +1167,27 @@ class ParalleliTests(Fixture):
                 ee.run_batch([], {}, self.root, lambda card: {}, paralleli=bad)
 
 
+class HandEditedTests(Fixture):
+    """`hand_edited`: le frasi riscritte a mano si segnano nella voce, e il segno fa parte del sigillo."""
+
+    def test_un_segno_valido_passa_ed_e_nel_sigillo(self):
+        entry = self.filled(self.entry(hand_edited=["logic.advanced[1]", "design.base[1]"]))
+        self.assertEqual(entry["hand_edited"], ["logic.advanced[1]", "design.base[1]"])
+        ee.check_entry(entry, self.clone, readme=README, stored=True)
+        entry["hand_edited"] = ["logic.base[1]"]  # tolto o cambiato dopo il controllo: il sigillo non torna
+        with self.assertRaises(cr.Refused) as why:
+            ee.check_entry(entry, self.clone, readme=README, stored=True)
+        self.assertIn("controllo delle citazioni", str(why.exception))
+
+    def test_segni_sbagliati_rifiutati(self):
+        for bad in (["logic.advanced[9]"], ["faq[1]"], ["codice.base[1]"], ["logic.base[0]"], ["logic.base[1]", "logic.base[1]"], [], "logic.base[1]", [3]):
+            with self.subTest(bad=bad), self.assertRaises(cr.Refused):
+                ee.check_entry(self.entry(hand_edited=bad), self.clone, readme=README)
+
+    def test_senza_il_segno_la_voce_passa_come_prima(self):
+        ee.check_entry(self.entry(), self.clone, readme=README)
+
+
 class ScegliTests(unittest.TestCase):
     def card(self, id, stars, license="MIT", repo=None, release=True):
         return {

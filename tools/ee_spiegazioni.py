@@ -600,13 +600,41 @@ def check_claim(claim, where, level, ctx):
     return errors
 
 
+HAND_EDITED_RULE = re.compile(r"(logic|code|design)\.(base|advanced)\[([1-9][0-9]?)\]|faq\[([1-3])\]")
+
+
+def hand_edited_errors(entry):
+    """`hand_edited`: l'elenco (facoltativo) delle affermazioni o domande che una persona ha riscritto a mano dopo la risposta del modello,
+    nella forma `logic.advanced[1]` o `faq[2]` (numeri da 1). Ognuna deve esistere nella voce."""
+    listed = entry.get("hand_edited")
+    if listed is None:
+        return []
+    if not isinstance(listed, list) or not 1 <= len(listed) <= 12 or len(set(map(str, listed))) != len(listed):
+        return ["hand_edited: serve un elenco di 1-12 voci, senza ripetizioni"]
+    errors = []
+    sections = entry.get("sections") if isinstance(entry.get("sections"), dict) else {}
+    for item in listed:
+        found = HAND_EDITED_RULE.fullmatch(item) if isinstance(item, str) else None
+        if not found:
+            errors.append(f"hand_edited: {str(item)[:40]!r} non è nella forma sezione.livello[n] o faq[n]")
+            continue
+        if found.group(4):
+            ok = isinstance(entry.get("faq"), list) and int(found.group(4)) <= len(entry["faq"])
+        else:
+            level = (sections.get(found.group(1)) or {}).get(found.group(2))
+            ok = isinstance(level, list) and int(found.group(3)) <= len(level)
+        if not ok:
+            errors.append(f"hand_edited: {item} non esiste nella voce")
+    return errors
+
+
 def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=None):
     """Tutte le regole di una voce. Con `clone` (modo code) o `fetch` (modo docs) controlla anche ogni citazione. Alza Refused con tutti gli errori."""
     errors = []
     if not isinstance(entry, dict):
         raise Refused("la voce non è un oggetto")
     required = {"id", "repo", "release", "tag", "commit", "generated_at", "model", "sections"}
-    errors += key_errors(entry, required, {"mode", "checked", "design_none", "faq"}, "voce")
+    errors += key_errors(entry, required, {"mode", "checked", "design_none", "faq", "hand_edited"}, "voce")
     if errors:
         raise Refused("; ".join(errors))
     try:
@@ -693,6 +721,7 @@ def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=No
                 errors += text_errors(none.get(lang), f"design_none.{lang}")
     elif none is not None:
         errors.append("design_none solo se la sezione design è vuota")
+    errors += hand_edited_errors(entry)
     if stored:
         errors += seal_errors(entry)
     if errors:

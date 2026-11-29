@@ -1,0 +1,766 @@
+#!/usr/bin/env python3
+"""I controlli delle PR su VPS al posto delle GitHub Actions (spec: specs/controlli-pr-su-vps/spec.md).
+
+Per ogni PR aperta con ramo dello stesso repo, autore in elenco e testa senza esito, estrae la testa, prepara le
+dipendenze (rete accesa, nessun codice della PR), fa girare i passi in contenitori Docker senza rete e senza segreti,
+li confronta col punto da cui la PR è partita e scrive commit status con il link al log.
+
+Si lancia da `deploy/controlli-pr.sh`, che tiene il blocco e porta la copia dedicata al ramo principale. Solo libreria
+standard; `gh`, `git` e `docker` sono programmi esterni, mai lanciati con una shell.
+Uscite: 0 giro finito (anche con PR rosse), 6 poco spazio su disco, 7 `gh` o `docker` non utilizzabili, 8 immagine mancante.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+SUMMARY = "vps/controlli"
+IMAGE = "shiftanything-controlli-pr"
+LABEL = "controlli-pr"
+MAX_ATTEMPTS = 3
+GB = 2**30
+LOG_DISK_LIMIT = 64 * 2**20
+LOG_STEP_LIMIT = 120_000
+MAX_DESCRIPTION = 140
+IMAGE_MAX_AGE = 7 * 24 * 3600
+SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
+SAFE_SHA = re.compile(r"^[0-9a-f]{40}$")
+SAFE_PIN = re.compile(r"^[A-Za-z0-9_.-]+==[A-Za-z0-9_.!+-]+$")
+SAFE_PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
+ALLOWED_SOURCES = ("registry+https://github.com/rust-lang/crates.io-index", "git+https://github.com/storytold/")
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+CONTAINER_PATHS = ((re.compile(r"/cargo/registry/src/[^/]+/"), "registry/"), (re.compile(r"/cargo/git/checkouts/"), "git/"),
+                   (re.compile(r"/work/"), ""), (re.compile(r"/target/"), "target/"))
+
+
+class Stop(Exception):
+    """Fine del giro con un codice di uscita."""
+
+    def __init__(self, code: int, message: str):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
+@dataclass(frozen=True)
+class Step:
+    key: str
+    kind: str
+    script: str
+    needs: tuple[str, ...] = ()
+
+    @property
+    def context(self) -> str:
+        return f"vps/{self.key}"
+
+
+CLIPPY = "cargo clippy --workspace --all-targets --locked --message-format=short -- -D warnings"
+WINDOWS = "--features windows-lifecycle --target x86_64-pc-windows-gnu --locked"
+STEPS = (
+    Step("test-python", "unittest", "python3 -m unittest discover -s tools/tests -p 'test_*.py'"),
+    Step("verifica-mcp", "plain", 'python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --no-index --find-links /wheels --quiet $CONTROLLI_PINS'
+         " && /tmp/venv/bin/python tools/verify_mcp.py", ("wheels",)),
+    Step("rust-fmt", "fmt", "cargo fmt --all --check", ("cargo",)),
+    Step("rust-clippy", "cargo", CLIPPY, ("cargo",)),
+    Step("rust-test", "cargo", "cargo test --workspace --locked --no-fail-fast --message-format=short", ("cargo",)),
+    Step("wasm", "cargo", "rc=0; cargo xtask wasm || rc=1; cargo clippy -p artcraft-launcher-core -p artcraft-launcher-web "
+         "--target wasm32-unknown-unknown --locked --message-format=short -- -D warnings || rc=1; exit $rc", ("cargo",)),
+    Step("windows", "cargo", f"rc=0; cargo clippy -p shiftanything-tauri-proof --all-targets {WINDOWS} --message-format=short -- -D warnings || rc=1; "
+         f"cargo test -p shiftanything-tauri-proof --no-run {WINDOWS} --message-format=short || rc=1; exit $rc", ("cargo",)),
+    Step("windows-clippy", "cargo", "cargo clippy --workspace --all-targets --target x86_64-pc-windows-gnu --locked --message-format=short -- -D warnings",
+         ("cargo",)),
+)
+
+
+# ---------------------------------------------------------------- funzioni pure
+
+def clean_text(text: str) -> str:
+    """Toglie i codici ANSI e i percorsi interni al contenitore (il log si pubblica)."""
+    text = ANSI.sub("", text).replace("\r\n", "\n").replace("\r", "\n")
+    for pattern, replacement in CONTAINER_PATHS:
+        text = pattern.sub(replacement, text)
+    return text
+
+
+def extract_keys(kind: str, text: str) -> Counter:
+    """Le righe che dicono cosa è rotto, contate. Niente righe e colonne: si spostano quando cambia il file."""
+    keys: Counter = Counter()
+    lines = clean_text(text).split("\n")
+    if kind == "unittest":
+        for line in lines:
+            if re.match(r"^(FAIL|ERROR): ", line):
+                keys[line.strip()] += 1
+    elif kind == "fmt":
+        for line in lines:
+            match = re.match(r"^Diff in (.+?)(?::\d+)?:?$", line)
+            if match:
+                keys[f"fmt: {match.group(1)}"] += 1
+    elif kind == "cargo":
+        for index, line in enumerate(lines):
+            short = re.match(r"^(\S[^:]*?):\d+:\d+: error(?:\[[^\]]+\])?: (.*)$", line)
+            if short:
+                keys[f"{short.group(1)}: {short.group(2).strip()}"] += 1
+                continue
+            long = re.match(r"^error(?:\[[^\]]+\])?: (.*)$", line)
+            if long and not long.group(1).startswith(("could not compile", "test failed", "process didn't exit")):
+                where = next((re.match(r"^\s+--> (.+?):\d+:\d+", item) for item in lines[index + 1:index + 4] if "-->" in item), None)
+                keys[f"{where.group(1) if where else '?'}: {long.group(1).strip()}"] += 1
+                continue
+            compile_error = re.match(r"^error: could not compile (`[^`]+`) \(([^)]*)\)", line)
+            if compile_error:
+                keys[f"non compila: {compile_error.group(1)} ({compile_error.group(2)})"] += 1
+                continue
+            failed = re.match(r"^test (.+) \.\.\. FAILED$", line)
+            if failed:
+                keys[f"test {failed.group(1)}"] += 1
+                continue
+            abnormal = re.search(r"process didn't exit successfully: `([^`]*)` \(([^)]*)\)", line)
+            if abnormal:
+                binary = re.sub(r"-[0-9a-f]{12,}$", "", Path(abnormal.group(1).split()[0]).name)
+                keys[f"uscita anomala: {binary} ({abnormal.group(2)})"] += 1
+    return keys
+
+
+def unittest_count(text: str) -> int | None:
+    match = re.search(r"^Ran (\d+) tests?", clean_text(text), re.M)
+    return int(match.group(1)) if match else None
+
+
+def safe_description(text: str) -> str:
+    text = re.sub(r"[^\w .,:/()\[\]`'+-]", "?", text)
+    return text if len(text) <= MAX_DESCRIPTION else text[:MAX_DESCRIPTION - 1] + "…"
+
+
+@dataclass
+class Run:
+    """L'esito di un passo: `ok`, `fail` (il passo dice che qualcosa è rotto) o `error` (non si sa: infrastruttura)."""
+
+    status: str
+    seconds: float = 0.0
+    reason: str = ""
+    keys: Counter = field(default_factory=Counter)
+    log: str = ""
+
+
+def judge(head: Run, base: Run | None) -> tuple[str, str]:
+    """Stato e descrizione di un passo, col confronto con il punto da cui la PR è partita."""
+    if head.status == "ok":
+        return "success", f"ok in {format_seconds(head.seconds)}"
+    if head.status == "error":
+        return "error", head.reason or "non eseguito"
+    if head.reason:
+        return "failure", head.reason
+    if not head.keys:
+        return "failure", "fallisce" + (", anche sul ramo base" if base and base.status == "fail" else "") + ", nessun dettaglio da confrontare"
+    if base is None or base.status == "error":
+        return "failure", f"{sum(head.keys.values())} errori; ramo base non confrontabile"
+    new = head.keys - (base.keys if base.status == "fail" else Counter())
+    if not new:
+        return "success", f"già rotto sul ramo base: {sum(head.keys.values())}"
+    first = sorted(new)[0]
+    return "failure", f"{sum(new.values())} nuovi, per esempio: {first}"
+
+
+def summarize(results: dict[str, tuple[str, str]]) -> tuple[str, str]:
+    states = [state for state, _ in results.values()]
+    failed = [key for key, (state, _) in results.items() if state == "failure"]
+    errors = [key for key, (state, _) in results.items() if state == "error"]
+    known = sum(1 for state, text in results.values() if state == "success" and text.startswith("già rotto"))
+    state = "failure" if failed else "error" if errors else "success"
+    parts = [f"{states.count('success')} su {len(states)} ok"]
+    if known:
+        parts.append(f"{known} già rotti sul ramo base")
+    if failed:
+        parts.append("falliti: " + " ".join(failed))
+    if errors:
+        parts.append("non eseguiti: " + " ".join(errors))
+    return state, ", ".join(parts)
+
+
+def format_seconds(seconds: float) -> str:
+    minutes, rest = divmod(int(seconds), 60)
+    return f"{minutes} min {rest} s" if minutes else f"{rest} s"
+
+
+def eligible(pull: dict, repo: str, authors: frozenset[str]) -> dict | None:
+    """Una PR si controlla solo se il ramo è dello stesso repo (mai fork) e l'autore è in elenco."""
+    head, base = pull.get("head") or {}, pull.get("base") or {}
+    head_repo, base_repo = head.get("repo") or {}, base.get("repo") or {}
+    if pull.get("state") != "open" or not head_repo or not base_repo:
+        return None
+    if head_repo.get("id") != base_repo.get("id") or head_repo.get("fork") or str(base_repo.get("full_name", "")).lower() != repo.lower():
+        return None
+    if (pull.get("user") or {}).get("login") not in authors:
+        return None
+    if not SAFE_SHA.match(str(head.get("sha", ""))) or not SAFE_REF.match(str(base.get("ref", ""))) or not isinstance(pull.get("number"), int):
+        return None
+    return {"number": pull["number"], "sha": head["sha"], "base_ref": base["ref"], "updated": str(pull.get("updated_at", ""))}
+
+
+def decide(statuses: list[dict]) -> str:
+    """`fatto`, `fare` o `troppi` guardando gli status della testa (il più recente per primo)."""
+    summary = [item for item in statuses if item.get("context") == SUMMARY]
+    if not summary:
+        return "fare"
+    latest = summary[0].get("state")
+    if latest in ("success", "failure"):
+        return "fatto"
+    attempts = max(sum(1 for item in summary if item.get("state") == state) for state in ("pending", "error"))
+    if attempts >= MAX_ATTEMPTS:
+        return "troppi" if latest == "pending" else "fatto"
+    return "fare"
+
+
+def lock_problems(lock_text: str) -> list[str]:
+    """Sorgenti di `Cargo.lock` che non sono crates.io né storytold: non si scaricano mai."""
+    bad = {match.group(1) for match in re.finditer(r'^source = "([^"]+)"', lock_text, re.M)
+           if not match.group(1).startswith(ALLOWED_SOURCES)}
+    return sorted(re.sub(r"^(\w+\+https?://[^/?#]+).*$", r"\1", item) for item in bad)
+
+
+def read_pins(source: Path) -> list[str]:
+    """Le ruote Python fissate nell'intestazione di `tools/verify_mcp.py`: solo `nome==versione`."""
+    path = source / "tools" / "verify_mcp.py"
+    if not path.is_file():
+        return []
+    match = re.search(r"^# dependencies = \[(.*?)\]\s*$", path.read_text(encoding="utf-8", errors="replace"), re.M)
+    pins = re.findall(r'"([^"]*)"', match.group(1)) if match else []
+    for pin in pins:
+        if not SAFE_PIN.match(pin):
+            raise ValueError(f"ruota non ammessa in verify_mcp.py: {pin[:40]}")
+    return pins
+
+
+def trim_log(text: str, limit: int = LOG_STEP_LIMIT) -> str:
+    if len(text) <= limit:
+        return text
+    return text[:limit // 3] + f"\n[... {len(text) - limit} caratteri tolti ...]\n" + text[-(limit - limit // 3):]
+
+
+# ---------------------------------------------------------------- configurazione
+
+@dataclass(frozen=True)
+class Config:
+    repo: str
+    copy: Path
+    state: Path
+    authors: frozenset[str]
+    max_prs: int = 4
+    only: int | None = None
+    force: bool = False
+    dry_run: bool = False
+    step_timeout: int = 45 * 60
+    pr_timeout: int = 2 * 3600
+    cycle_timeout: int = 3 * 3600
+    min_free_data: int = 10 * GB
+    min_free_root: int = 6 * GB
+    abort_free_data: int = 4 * GB
+    target_cap: int = 15 * GB
+    cargo_cap: int = 6 * GB
+    memory: str = "8g"
+    cpus: str = "4"
+    branch: str = "f/pro-371-next-verification"
+
+
+def env_int(name: str, default: int) -> int:
+    value = os.environ.get(name, "")
+    return int(value) if value.isdigit() else default
+
+
+def config_from(args: argparse.Namespace) -> Config:
+    state = Path(args.stato)
+    if not SAFE_PATH.match(str(state)) or not SAFE_PATH.match(str(Path(args.copia))):
+        raise Stop(2, "i percorsi di copia e stato devono essere assoluti e senza caratteri speciali")
+    return Config(
+        repo=args.repo, copy=Path(args.copia), state=state,
+        authors=frozenset(args.autori.split()), max_prs=args.max_pr, only=args.solo, force=args.forza, dry_run=args.dry_run,
+        step_timeout=env_int("CONTROLLI_TEMPO_PASSO", 45 * 60), pr_timeout=env_int("CONTROLLI_TEMPO_PR", 2 * 3600),
+        cycle_timeout=env_int("CONTROLLI_TEMPO_GIRO", 3 * 3600),
+        min_free_data=env_int("CONTROLLI_LIBERO_DATI_GB", 10) * GB, min_free_root=env_int("CONTROLLI_LIBERO_RADICE_GB", 6) * GB,
+        abort_free_data=env_int("CONTROLLI_LIBERO_STOP_GB", 4) * GB,
+        target_cap=env_int("CONTROLLI_TETTO_TARGET_GB", 15) * GB, cargo_cap=env_int("CONTROLLI_TETTO_CARGO_GB", 6) * GB,
+        memory=os.environ.get("CONTROLLI_MEMORIA", "8g"), cpus=os.environ.get("CONTROLLI_CPU", "4"), branch=args.ramo)
+
+
+# ---------------------------------------------------------------- programmi esterni
+
+def tool_env() -> dict[str, str]:
+    """Ambiente ridotto per docker e git: niente token, niente variabili della sessione."""
+    keep = ("PATH", "HOME", "DOCKER_HOST", "DOCKER_CONFIG", "XDG_RUNTIME_DIR", "LANG", "LC_ALL")
+    return {key: os.environ[key] for key in keep if key in os.environ}
+
+
+def run_tool(command: list[str], *, timeout: int = 300, env: dict[str, str] | None = None, cwd: Path | None = None,
+             check: bool = True) -> subprocess.CompletedProcess:
+    result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, env=env if env is not None else tool_env(),
+                            cwd=cwd, check=False)
+    if check and result.returncode != 0:
+        raise RuntimeError(f"{command[0]} {' '.join(command[1:3])}: {result.stderr.strip()[:300]}")
+    return result
+
+
+def gh_api(args: list[str], *, timeout: int = 120) -> str:
+    result = subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=timeout, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"gh api {args[-1][:80]}: {result.stderr.strip()[:300]}")
+    return result.stdout
+
+
+def git(copy: Path, *args: str, env_extra: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess:
+    env = {**tool_env(), "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null", "GIT_TERMINAL_PROMPT": "0", **(env_extra or {})}
+    return run_tool(["git", "-C", str(copy), *args], env=env, check=check, timeout=900)
+
+
+def free_bytes(path: Path) -> int:
+    return shutil.disk_usage(path).free
+
+
+def dir_bytes(path: Path) -> int:
+    if not path.exists():
+        return 0
+    result = subprocess.run(["du", "-sk", str(path)], capture_output=True, text=True, check=False, env=tool_env())
+    try:
+        return int(result.stdout.split()[0]) * 1024
+    except (IndexError, ValueError):
+        return 0
+
+
+# ---------------------------------------------------------------- il giro
+
+class Checker:
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+        self.started = time.monotonic()
+        self.work = cfg.state / "lavoro"
+        self.cargo = cfg.state / "cargo"
+        self.logs = cfg.state / "log"
+        self.image_id = ""
+        self.counter = 0
+
+    # --- preparazione dell'ambiente
+    def say(self, text: str) -> None:
+        print(text, flush=True)
+
+    def ensure_image(self) -> None:
+        dockerfile = self.cfg.copy / "deploy" / "controlli-pr" / "Dockerfile"
+        digest = hashlib.sha256(dockerfile.read_bytes()).hexdigest()
+        inspect = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{index .Config.Labels \"dockerfile.sha256\"}} {{index .Config.Labels \"built.epoch\"}} {{.Id}}"],
+                           check=False)
+        have = inspect.stdout.split() if inspect.returncode == 0 else []
+        fresh = len(have) == 3 and have[0] == digest and have[1].isdigit() and time.time() - int(have[1]) < IMAGE_MAX_AGE
+        if not fresh:
+            self.say("Immagine da costruire o aggiornare")
+            build = run_tool(["docker", "build", "--pull", "--label", f"dockerfile.sha256={digest}", "--label", f"built.epoch={int(time.time())}",
+                              "-t", IMAGE, str(dockerfile.parent)], timeout=3600, check=False)
+            if build.returncode != 0:
+                if not have:
+                    raise Stop(8, f"Immagine {IMAGE} non costruita: {build.stderr.strip()[-300:]}")
+                self.say("Immagine non aggiornata, si usa quella che c'è: " + build.stderr.strip()[-200:])
+        inspect = run_tool(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"], check=False)
+        if inspect.returncode != 0:
+            raise Stop(8, f"Immagine {IMAGE} assente")
+        self.image_id = inspect.stdout.strip().replace("sha256:", "")[:12]
+
+    def guard_disk(self) -> None:
+        self.cfg.state.mkdir(parents=True, exist_ok=True)
+        data, root = free_bytes(self.cfg.state), free_bytes(Path("/var/lib/docker") if Path("/var/lib/docker").exists() else Path("/"))
+        if data < self.cfg.min_free_data or root < self.cfg.min_free_root:
+            raise Stop(6, f"Poco spazio: {data // GB} GB liberi sullo stato (servono {self.cfg.min_free_data // GB}), "
+                          f"{root // GB} GB sulla radice di Docker (servono {self.cfg.min_free_root // GB})")
+
+    def remove_orphans(self) -> None:
+        found = run_tool(["docker", "ps", "-aq", "--filter", f"label={LABEL}"], check=False).stdout.split()
+        if found:
+            run_tool(["docker", "rm", "-f", *found], check=False)
+            self.say(f"Contenitori rimasti da un giro morto: {len(found)}, tolti")
+
+    # --- GitHub
+    def list_prs(self) -> list[dict]:
+        pages = json.loads(gh_api(["--paginate", "--slurp", f"repos/{self.cfg.repo}/pulls?state=open&per_page=100"]) or "[]")
+        pulls = [item for page in pages for item in (page if isinstance(page, list) else [page])]
+        found = [info for info in (eligible(pull, self.cfg.repo, self.cfg.authors) for pull in pulls) if info]
+        return sorted(found, key=lambda info: info["updated"], reverse=True)
+
+    def statuses(self, sha: str) -> list[dict]:
+        return json.loads(gh_api([f"repos/{self.cfg.repo}/commits/{sha}/statuses?per_page=100"]) or "[]")
+
+    def post(self, sha: str, context: str, state: str, description: str, url: str = "") -> None:
+        description = safe_description(description)
+        if self.cfg.dry_run:
+            self.say(f"[prova] {sha[:7]} {context} {state}: {description} {url}")
+            return
+        args = ["-X", "POST", f"repos/{self.cfg.repo}/statuses/{sha}", "-f", f"state={state}", "-f", f"context={context}", "-f", f"description={description}"]
+        if url:
+            args += ["-f", f"target_url={url}"]
+        try:
+            gh_api(args)
+        except RuntimeError as error:
+            self.say(f"Status non scritto ({context}): {error}")
+
+    def upload_log(self, number: int, sha: str, text: str) -> str:
+        self.logs.mkdir(parents=True, exist_ok=True)
+        path = self.logs / f"pr-{number}-{sha[:7]}.log"
+        path.write_text(text, encoding="utf-8")
+        for old in sorted(self.logs.glob("pr-*.log"), key=lambda item: item.stat().st_mtime)[:-30]:
+            old.unlink()
+        if self.cfg.dry_run:
+            return ""
+        result = subprocess.run(["gh", "gist", "create", "--desc", f"Controlli della PR {number} su {sha[:7]}", str(path)],
+                                capture_output=True, text=True, timeout=120, check=False)
+        lines = result.stdout.strip().split("\n")
+        return lines[-1] if result.returncode == 0 and lines[-1].startswith("https://") else ""
+
+    # --- contenitori
+    def container_command(self, name: str, *, network: bool, mounts: list[tuple[Path, str, bool]], env: dict[str, str], script: str) -> list[str]:
+        command = ["docker", "run", "--rm", "--init", "--name", name, "--label", LABEL, "--log-driver", "none", "--user", f"{os.getuid()}:{os.getgid()}",
+                   "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", self.cfg.memory, "--memory-swap", self.cfg.memory,
+                   "--cpus", self.cfg.cpus, "--cpu-shares", "128", "--pids-limit", "4096", "--oom-score-adj", "1000", "--stop-timeout", "5",
+                   "--read-only", "--tmpfs", "/tmp:rw,exec,size=3g", "-w", "/work"]
+        if not network:
+            command += ["--network", "none"]
+        for source, target, readonly in mounts:
+            if not SAFE_PATH.match(str(source)):
+                raise ValueError(f"percorso non ammesso: {source}")
+            command += ["--mount", f"type=bind,src={source},dst={target}" + (",readonly" if readonly else "")]
+        for key, value in env.items():
+            command += ["-e", f"{key}={value}"]
+        return command + [IMAGE, "bash", "-c", "set -o pipefail; " + script]
+
+    def container_env(self, step_key: str, role: str, pins: list[str]) -> dict[str, str]:
+        return {"HOME": "/tmp", "CARGO_HOME": "/cargo", "RUSTUP_TOOLCHAIN": "stable", "CARGO_TARGET_DIR": "/target", "CARGO_NET_OFFLINE": "true",
+                "CARGO_INCREMENTAL": "0", "CARGO_TERM_COLOR": "never", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
+                "NO_COLOR": "1", "TERM": "dumb", "PYTHONDONTWRITEBYTECODE": "1", "CONTROLLI_STEP": step_key, "CONTROLLI_ROLE": role,
+                "CONTROLLI_PINS": " ".join(pins)}
+
+    def run_container(self, command: list[str], name: str, timeout: float, log_path: Path) -> tuple[int | None, str]:
+        """Lancia il contenitore, scrive il log (con tetto), controlla tempo e spazio. Restituisce (uscita, motivo di errore)."""
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=tool_env())
+
+        def drain() -> None:
+            written = 0
+            with log_path.open("wb") as handle:
+                for chunk in iter(lambda: process.stdout.read(65536), b""):
+                    if written < LOG_DISK_LIMIT:
+                        handle.write(chunk[:LOG_DISK_LIMIT - written])
+                        written += len(chunk)
+
+        reader = threading.Thread(target=drain, daemon=True)
+        reader.start()
+        deadline, reason = time.monotonic() + timeout, ""
+        poll = float(os.environ.get("CONTROLLI_SONDA", "20"))
+        while process.poll() is None:
+            try:
+                process.wait(timeout=poll)
+            except subprocess.TimeoutExpired:
+                pass
+            if process.poll() is not None:
+                break
+            if time.monotonic() > deadline:
+                reason = "tempo scaduto"
+            elif free_bytes(self.cfg.state) < self.cfg.abort_free_data:
+                reason = "disco quasi pieno"
+            if reason:
+                run_tool(["docker", "kill", name], check=False, timeout=60)
+                break
+        try:
+            code = process.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            code = process.wait()
+        reader.join(timeout=30)
+        if not reason and code == 137:
+            reason = "fermato dal sistema (memoria esaurita?)"
+        if not reason and code in (125, 126, 127):
+            reason = f"docker non ha lanciato il passo (uscita {code})"
+        return code, reason
+
+    def budget(self, pr_deadline: float) -> float:
+        now = time.monotonic()
+        return min(self.cfg.step_timeout, pr_deadline - now, self.started + self.cfg.cycle_timeout - now)
+
+    def prepare(self, role: str, base: Path, pins: list[str], pr_deadline: float, fetch_cargo: bool = True) -> str:
+        """Rete accesa, nessun codice della PR: scarica dipendenze Rust e ruote Python. Restituisce il motivo del fallimento, o vuoto."""
+        self.cargo.mkdir(parents=True, exist_ok=True)
+        wheels = base / "wheels"
+        wheels.mkdir(exist_ok=True)
+        parts = (["cargo fetch --locked"] if fetch_cargo else []) + (
+            ["python3 -m pip download --quiet --only-binary=:all: --dest /wheels " + " ".join(pins)] if pins else [])
+        if not parts:
+            return ""
+        script = " && ".join(parts)
+        mounts = [(base / "src", "/work", True), (self.cargo, "/cargo", False), (wheels, "/wheels", False)]
+        env = {**self.container_env("prepare", role, pins), "CARGO_NET_OFFLINE": "false"}
+        self.counter += 1
+        name = f"controlli-{os.getpid()}-{self.counter}"
+        timeout = self.budget(pr_deadline)
+        if timeout <= 0:
+            return "tempo del giro scaduto"
+        code, reason = self.run_container(self.container_command(name, network=True, mounts=mounts, env=env, script=script), name, timeout, base / "prepare.log")
+        if reason or code != 0:
+            return reason or "preparazione delle dipendenze fallita: " + clean_text((base / "prepare.log").read_text(errors="replace"))[-200:].replace("\n", " ")
+        return ""
+
+    def run_step(self, role: str, step: Step, base: Path, pins: list[str], pr_deadline: float, prepared: dict[str, str]) -> Run:
+        for need in step.needs:
+            if prepared.get(need):
+                return Run("error", reason=prepared[need][:100])
+        timeout = self.budget(pr_deadline)
+        if timeout <= 0:
+            return Run("error", reason="tempo del giro scaduto")
+        target = self.cfg.state / "target" / role
+        target.mkdir(parents=True, exist_ok=True)
+        mounts = [(base / "src", "/work", False), (self.cargo, "/cargo", False), (target, "/target", False), (base / "wheels", "/wheels", True)]
+        self.counter += 1
+        name = f"controlli-{os.getpid()}-{self.counter}"
+        log_path = base / f"{step.key}.log"
+        started = time.monotonic()
+        code, reason = self.run_container(self.container_command(name, network=False, mounts=mounts, env=self.container_env(step.key, role, pins), script=step.script),
+                                          name, timeout, log_path)
+        seconds = time.monotonic() - started
+        text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
+        if reason:
+            return Run("error", seconds, reason, log=text)
+        count = unittest_count(text) if step.kind == "unittest" else None
+        if code == 0 and count == 0:
+            return Run("fail", seconds, keys=Counter({"nessun test eseguito": 1}), log=text)
+        if code == 0:
+            return Run("ok", seconds, log=text)
+        return Run("fail", seconds, keys=extract_keys(step.kind, text), log=text)
+
+    def purge_sources(self) -> None:
+        """Cancella i sorgenti già estratti delle dipendenze: una PR non può lasciarli sporchi alla prossima."""
+        for name in ("registry/src", "git/checkouts"):
+            shutil.rmtree(self.cargo / name, ignore_errors=True)
+
+    # --- estrazione
+    def extract(self, sha: str, dest: Path) -> None:
+        shutil.rmtree(dest.parent, ignore_errors=True)
+        (dest).mkdir(parents=True)
+        index = dest.parent / "index"
+        env = {"GIT_INDEX_FILE": str(index)}
+        git(self.cfg.copy, "read-tree", sha, env_extra=env)
+        git(self.cfg.copy, "checkout-index", "-a", "-f", f"--prefix={dest}/", env_extra=env)
+        index.unlink(missing_ok=True)
+        shutil.rmtree(dest / ".cargo", ignore_errors=True)
+        trusted = self.cfg.copy / ".cargo"
+        if trusted.is_dir():
+            shutil.copytree(trusted, dest / ".cargo")
+        for folder, _, files in os.walk(dest):
+            for name in files:
+                if name.startswith("rust-toolchain"):
+                    (Path(folder) / name).unlink()
+
+    def fetch_head(self, number: int, sha: str) -> bool:
+        git(self.cfg.copy, "fetch", "--quiet", "origin", f"+refs/pull/{number}/head:refs/controlli/pr/{number}")
+        return git(self.cfg.copy, "rev-parse", f"refs/controlli/pr/{number}").stdout.strip() == sha
+
+    def merge_base(self, number: int, sha: str, base_ref: str) -> str:
+        git(self.cfg.copy, "fetch", "--quiet", "origin", f"+refs/heads/{base_ref}:refs/controlli/base/{number}")
+        tip = git(self.cfg.copy, "rev-parse", f"refs/controlli/base/{number}").stdout.strip()
+        found = git(self.cfg.copy, "merge-base", sha, tip, check=False)
+        return found.stdout.strip() if found.returncode == 0 and SAFE_SHA.match(found.stdout.strip()) else tip
+
+    # --- cache dei risultati del ramo base
+    def cache_path(self, base_sha: str, step: Step) -> Path:
+        return self.cfg.state / "base" / f"{self.image_id}-{base_sha[:16]}" / f"{step.key}.json"
+
+    def cache_read(self, base_sha: str, step: Step) -> Run | None:
+        path = self.cache_path(base_sha, step)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return Run(data["status"], data["seconds"], keys=Counter(data["keys"]))
+        except (OSError, ValueError, KeyError):
+            return None
+
+    def cache_write(self, base_sha: str, step: Step, run: Run) -> None:
+        if run.status == "error":
+            return
+        path = self.cache_path(base_sha, step)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"status": run.status, "seconds": run.seconds, "keys": dict(run.keys)}), encoding="utf-8")
+        entries = sorted(path.parent.parent.iterdir(), key=lambda item: item.stat().st_mtime)
+        for old in entries[:-40]:
+            shutil.rmtree(old, ignore_errors=True)
+
+    # --- una PR
+    def check_pr(self, info: dict) -> str:
+        number, sha = info["number"], info["sha"]
+        started = time.monotonic()
+        pr_deadline = started + self.cfg.pr_timeout
+        head_dir = self.work / f"pr-{number}"
+        try:
+            if not self.fetch_head(number, sha):
+                self.say(f"PR {number}: la testa è cambiata durante il giro, si salta")
+                return "saltata"
+            self.say(f"PR {number} ({sha[:7]}): inizio")
+            for step in STEPS:
+                self.post(sha, step.context, "pending", "in corso")
+            self.post(sha, SUMMARY, "pending", "in corso")
+            self.extract(sha, head_dir / "src")
+            runs = self.head_runs(head_dir, pr_deadline)
+            self.purge_sources()
+            failing = [step for step in STEPS if runs[step.key].status == "fail" and not runs[step.key].reason]
+            bases = self.base_runs(info, failing, pr_deadline) if failing else {}
+            self.purge_sources()
+            return self.publish(number, sha, runs, bases, started)
+        except Exception as error:  # un guasto di una PR non ferma le altre
+            self.say(f"PR {number}: errore interno: {error}")
+            self.post(sha, SUMMARY, "error", f"errore interno del giro: {type(error).__name__}")
+            return "error"
+        finally:
+            shutil.rmtree(head_dir, ignore_errors=True)
+            shutil.rmtree(self.work / f"base-{number}", ignore_errors=True)
+
+    def head_runs(self, head_dir: Path, pr_deadline: float) -> dict[str, Run]:
+        source = head_dir / "src"
+        lock = source / "Cargo.lock"
+        problems = lock_problems(lock.read_text(encoding="utf-8", errors="replace")) if lock.is_file() else []
+        prepared: dict[str, str] = {}
+        pins: list[str] = []
+        try:
+            pins = read_pins(source)
+        except ValueError as error:
+            prepared["wheels"] = str(error)
+        if problems:
+            prepared["cargo"] = "Cargo.lock: sorgente non ammessa: " + " ".join(problems)
+        reason = self.prepare("head", head_dir, pins, pr_deadline, fetch_cargo=not problems)
+        if reason:
+            if not problems:
+                prepared["cargo"] = reason
+            prepared.setdefault("wheels", reason)
+        runs: dict[str, Run] = {}
+        for step in STEPS:
+            if step.needs == ("cargo",) and problems:
+                runs[step.key] = Run("fail", reason=prepared["cargo"])
+            else:
+                runs[step.key] = self.run_step("head", step, head_dir, pins, pr_deadline, prepared)
+            self.say(f"  {step.key}: {runs[step.key].status} {format_seconds(runs[step.key].seconds)}")
+        return runs
+
+    def base_runs(self, info: dict, failing: list[Step], pr_deadline: float) -> dict[str, Run]:
+        number = info["number"]
+        base_sha = self.merge_base(number, info["sha"], info["base_ref"])
+        results: dict[str, Run] = {}
+        missing = []
+        for step in failing:
+            cached = self.cache_read(base_sha, step)
+            if cached:
+                results[step.key] = cached
+            else:
+                missing.append(step)
+        if missing:
+            base_dir = self.work / f"base-{number}"
+            self.extract(base_sha, base_dir / "src")
+            try:
+                base_pins = read_pins(base_dir / "src")
+            except ValueError:
+                base_pins = []
+            reason = self.prepare("base", base_dir, base_pins, pr_deadline)
+            prepared = {"cargo": reason, "wheels": reason} if reason else {}
+            for step in missing:
+                results[step.key] = self.run_step("base", step, base_dir, base_pins, pr_deadline, prepared)
+                self.cache_write(base_sha, step, results[step.key])
+                self.say(f"  base {step.key}: {results[step.key].status}")
+        return results
+
+    def publish(self, number: int, sha: str, runs: dict[str, Run], bases: dict[str, Run], started: float) -> str:
+        verdicts = {step.key: judge(runs[step.key], bases.get(step.key)) for step in STEPS}
+        state, text = summarize(verdicts)
+        parts = [f"Controlli della PR {number} sulla testa {sha}\n"]
+        for step in STEPS:
+            parts.append(f"\n===== {step.context}: {verdicts[step.key][0]} · {verdicts[step.key][1]} =====\n{trim_log(clean_text(runs[step.key].log))}")
+            if step.key in bases and bases[step.key].log:
+                parts.append(f"\n----- stesso passo sul ramo base ({bases[step.key].status}) -----\n{trim_log(clean_text(bases[step.key].log))}")
+        url = self.upload_log(number, sha, "".join(parts))
+        for step in STEPS:
+            self.post(sha, step.context, verdicts[step.key][0], verdicts[step.key][1], url)
+        self.post(sha, SUMMARY, state, text + f" ({format_seconds(time.monotonic() - started)})", url)
+        self.say(f"PR {number}: {state}: {text}")
+        return state
+
+    def enforce_caps(self, hostile: bool) -> None:
+        for role in ("head", "base"):
+            folder = self.cfg.state / "target" / role
+            if (hostile and role == "head") or dir_bytes(folder) > self.cfg.target_cap:
+                self.say(f"target {role} svuotato")
+                shutil.rmtree(folder, ignore_errors=True)
+        if dir_bytes(self.cargo) > self.cfg.cargo_cap:
+            self.say("cache di cargo svuotata")
+            shutil.rmtree(self.cargo, ignore_errors=True)
+
+    # --- il giro intero
+    def cycle(self) -> int:
+        if shutil.which("gh") is None or shutil.which("docker") is None or shutil.which("git") is None:
+            raise Stop(7, "servono gh, git e docker")
+        if run_tool(["docker", "info", "--format", "{{.ServerVersion}}"], check=False).returncode != 0:
+            raise Stop(7, "il demone Docker non risponde")
+        self.guard_disk()
+        self.ensure_image()
+        self.remove_orphans()
+        shutil.rmtree(self.work, ignore_errors=True)
+        todo = []
+        for info in self.list_prs():
+            if self.cfg.only is not None and info["number"] != self.cfg.only:
+                continue
+            verdict = "fare" if self.cfg.force else decide(self.statuses(info["sha"]))
+            if verdict == "troppi":
+                self.post(info["sha"], SUMMARY, "error", f"troppi tentativi ({MAX_ATTEMPTS}) senza un esito: serve un nuovo commit")
+            elif verdict == "fare":
+                todo.append(info)
+        self.say(f"PR da controllare: {len(todo)} (se ne fanno al massimo {self.cfg.max_prs})")
+        hostile = False
+        for info in todo[:self.cfg.max_prs]:
+            if time.monotonic() - self.started > self.cfg.cycle_timeout:
+                self.say("Tempo del giro finito: le altre PR al prossimo giro")
+                break
+            try:
+                self.guard_disk()
+            except Stop as stop:
+                self.say(stop.message)
+                return stop.code
+            hostile = self.check_pr(info) == "error"
+            self.enforce_caps(hostile)
+        return 0
+
+
+def parse(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "pampa-stack/shiftanything"))
+    parser.add_argument("--copia", default=os.environ.get("CONTROLLI_COPIA", "/mnt/dati/lavori/shiftanything-controlli"))
+    parser.add_argument("--stato", default=os.environ.get("CONTROLLI_STATO", "/mnt/dati/lavori/controlli-pr-stato"))
+    parser.add_argument("--autori", default=os.environ.get("CONTROLLI_AUTORI", "pampa-stack dependabot[bot]"))
+    parser.add_argument("--ramo", default=os.environ.get("CONTROLLI_RAMO", "f/pro-371-next-verification"))
+    parser.add_argument("--max-pr", type=int, default=env_int("CONTROLLI_MAX_PR", 4))
+    parser.add_argument("--solo", type=int, help="controlla solo questa PR")
+    parser.add_argument("--forza", action="store_true", help="controlla anche se la testa ha già un esito")
+    parser.add_argument("--dry-run", action="store_true", help="non scrive status né gist")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        checker = Checker(config_from(parse(sys.argv[1:] if argv is None else argv)))
+        return checker.cycle()
+    except Stop as stop:
+        print(stop.message, file=sys.stderr)
+        return stop.code
+    except (RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as error:
+        print(f"Giro interrotto: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

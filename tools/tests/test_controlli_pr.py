@@ -1,0 +1,424 @@
+"""Offline: i controlli delle PR su VPS con `gh` e `docker` finti e un repo git vero in una cartella temporanea."""
+
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import controlli_pr as checks
+
+ROOT = Path(__file__).resolve().parents[2]
+REPO = "pampa-stack/shiftanything"
+GIT = ["git", "-c", "user.name=prova", "-c", "user.email=prova@example.invalid", "-c", "init.defaultBranch=main"]
+
+FAKE_GH = r'''#!/usr/bin/env python3
+import json, os, sys
+home = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fakedir")).read().strip()
+args = sys.argv[1:]
+def load(name, default):
+    path = os.path.join(home, name)
+    return json.load(open(path)) if os.path.exists(path) else default
+def log(entry):
+    open(os.path.join(home, "gh.log"), "a").write(json.dumps(entry) + "\n")
+if args[:1] == ["gist"]:
+    log({"gist": args})
+    print("https://gist.github.com/prova/abc123")
+elif args[:1] == ["api"] and "-X" in args:
+    fields = {a.split("=", 1)[0]: a.split("=", 1)[1] for a in args if "=" in a and not a.startswith("repos/")}
+    sha = [a for a in args if a.startswith("repos/")][0].rsplit("/", 1)[1]
+    entry = {"sha": sha, "state": fields["state"], "context": fields["context"], "description": fields["description"], "url": fields.get("target_url", "")}
+    log({"post": entry})
+    statuses = load("statuses-" + sha + ".json", [])
+    statuses.insert(0, entry)
+    json.dump(statuses, open(os.path.join(home, "statuses-" + sha + ".json"), "w"))
+elif args[:1] == ["api"] and "--slurp" in args:
+    print(json.dumps([load("pulls.json", [])]))
+elif args[:1] == ["api"] and "/statuses?" in args[-1]:
+    print(json.dumps(load("statuses-" + args[-1].split("/commits/")[1].split("/")[0] + ".json", [])))
+else:
+    sys.exit("gh finto: " + " ".join(args))
+'''
+
+FAKE_DOCKER = r'''#!/usr/bin/env python3
+import json, os, sys, time
+home = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fakedir")).read().strip()
+args = sys.argv[1:]
+def load(name, default):
+    path = os.path.join(home, name)
+    return json.load(open(path)) if os.path.exists(path) else default
+def save(name, data):
+    json.dump(data, open(os.path.join(home, name), "w"))
+def log(entry):
+    open(os.path.join(home, "docker.log"), "a").write(json.dumps(entry) + "\n")
+if args[0] == "info":
+    print("29.0.0")
+elif args[:2] == ["image", "inspect"]:
+    labels = load("image.json", None)
+    if labels is None:
+        sys.exit(1)
+    fmt = args[args.index("--format") + 1]
+    print(f"{labels['dockerfile.sha256']} {labels['built.epoch']} sha256:abcdef0123456789" if "dockerfile.sha256" in fmt else "sha256:abcdef0123456789")
+elif args[0] == "build":
+    labels = {}
+    for index, item in enumerate(args):
+        if item == "--label":
+            key, value = args[index + 1].split("=", 1)
+            labels[key] = value
+    save("image.json", labels)
+    log({"build": args})
+elif args[0] == "ps":
+    print("\n".join(load("orphans.json", [])))
+elif args[0] == "rm":
+    log({"rm": args})
+elif args[0] == "kill":
+    log({"kill": args})
+elif args[0] == "run":
+    env = {args[i + 1].split("=", 1)[0]: args[i + 1].split("=", 1)[1] for i, a in enumerate(args) if a == "-e"}
+    key = "prepare" if env["CONTROLLI_STEP"] == "prepare" else env["CONTROLLI_ROLE"] + ":" + env["CONTROLLI_STEP"]
+    log({"run": args, "key": key, "process_env": dict(os.environ)})
+    scenario = load("scenario.json", {}).get(key, {})
+    time.sleep(scenario.get("sleep", 0))
+    sys.stdout.write(scenario.get("out", "ok\n"))
+    sys.exit(scenario.get("exit", 0))
+else:
+    sys.exit("docker finto: " + " ".join(args))
+'''
+
+LOCK_OK = 'version = 4\n\n[[package]]\nname = "serde"\nversion = "1.0.0"\nsource = "registry+https://github.com/rust-lang/crates.io-index"\n\n' \
+          '[[package]]\nname = "craft-flags"\nversion = "0.1.0"\nsource = "git+https://github.com/storytold/craft-libs?rev=abc#abc"\n'
+LOCK_BAD = LOCK_OK + '\n[[package]]\nname = "evil"\nversion = "1.0.0"\nsource = "git+https://169.254.169.254/x.git#abc"\n'
+MCP = '# /// script\n# requires-python = ">=3.11"\n# dependencies = ["mcp==1.30.0"]\n# ///\n'
+CLIPPY_ERROR = "crates/native/src/http.rs:439:5: error: this `if` has identical blocks\n"
+
+
+def scenario_output(step):
+    return {"exit": 1, "out": step}
+
+
+class PureTests(unittest.TestCase):
+    def test_short_clippy_lines_are_counted_without_line_numbers(self):
+        text = ("/work/crates/a/src/lib.rs:10:5: error: unused variable: `x`\n/work/crates/a/src/lib.rs:90:5: error: unused variable: `x`\n"
+                "crates/b/src/lib.rs:3:1: warning: unused import\nerror: could not compile `a` (lib) due to 2 previous errors\n")
+        keys = checks.extract_keys("cargo", text)
+        self.assertEqual(keys["crates/a/src/lib.rs: unused variable: `x`"], 2)
+        self.assertEqual(keys["non compila: `a` (lib)"], 1)
+        self.assertEqual(sum(keys.values()), 3, "i warning non sono errori")
+
+    def test_long_format_error_gets_its_path_from_the_arrow_line(self):
+        text = "error[E0308]: mismatched types\n  --> /work/crates/a/src/lib.rs:4:9\n   |\n"
+        self.assertEqual(checks.extract_keys("cargo", text), Counter({"crates/a/src/lib.rs: mismatched types": 1}))
+
+    def test_failed_tests_and_crashes(self):
+        text = ("test a::b ... FAILED\ntest c ... ok\nerror: test failed, to rerun pass `-p x --lib`\n"
+                "error: process didn't exit successfully: `/target/debug/deps/x-0123456789abcdef` (signal: 11, SIGSEGV)\n")
+        keys = checks.extract_keys("cargo", text)
+        self.assertEqual(keys["test a::b"], 1)
+        self.assertEqual(keys["uscita anomala: x (signal: 11, SIGSEGV)"], 1)
+        self.assertEqual(sum(keys.values()), 2)
+
+    def test_unittest_and_fmt_keys(self):
+        self.assertEqual(checks.extract_keys("unittest", "FAIL: test_x (mod.Class.test_x)\nERROR: test_y (mod.Class.test_y)\nRan 3 tests\n"),
+                         Counter({"FAIL: test_x (mod.Class.test_x)": 1, "ERROR: test_y (mod.Class.test_y)": 1}))
+        self.assertEqual(checks.unittest_count("Ran 0 tests in 0.0s"), 0)
+        self.assertEqual(checks.extract_keys("fmt", "Diff in /work/crates/a/src/lib.rs:12:\n"), Counter({"fmt: crates/a/src/lib.rs": 1}))
+
+    def test_judge_separates_old_failures_from_new_ones(self):
+        old = Counter({"a: x": 1, "test t": 1})
+        base = checks.Run("fail", keys=old)
+        self.assertEqual(checks.judge(checks.Run("fail", keys=Counter(old)), base)[0], "success")
+        self.assertIn("già rotto sul ramo base", checks.judge(checks.Run("fail", keys=Counter(old)), base)[1])
+        self.assertEqual(checks.judge(checks.Run("fail", keys=old + Counter({"a: x": 1})), base)[0], "failure", "una seconda copia dello stesso messaggio è nuova")
+        self.assertEqual(checks.judge(checks.Run("fail", keys=Counter({"b: y": 1})), base)[0], "failure")
+        self.assertEqual(checks.judge(checks.Run("fail", keys=Counter({"b: y": 1})), checks.Run("ok"))[0], "failure")
+        self.assertEqual(checks.judge(checks.Run("fail"), base)[0], "failure", "senza righe-chiave non si dimostra niente")
+        self.assertEqual(checks.judge(checks.Run("fail", keys=old), None)[0], "failure")
+        self.assertEqual(checks.judge(checks.Run("error", reason="tempo scaduto"), base), ("error", "tempo scaduto"))
+        self.assertEqual(checks.judge(checks.Run("ok", 61), None), ("success", "ok in 1 min 1 s"))
+
+    def test_summary_is_green_only_when_every_step_is(self):
+        green = {"a": ("success", "ok in 1 s"), "b": ("success", "già rotto sul ramo base: 2")}
+        self.assertEqual(checks.summarize(green)[0], "success")
+        self.assertEqual(checks.summarize({**green, "c": ("error", "x")})[0], "error")
+        self.assertEqual(checks.summarize({**green, "c": ("error", "x"), "d": ("failure", "y")})[0], "failure")
+
+    def test_eligible_refuses_forks_other_authors_and_odd_values(self):
+        def pull(**extra):
+            data = {"number": 7, "state": "open", "user": {"login": "pampa-stack"}, "updated_at": "2026-11-29T10:00:00Z",
+                    "head": {"sha": "a" * 40, "repo": {"id": 1, "fork": False, "full_name": REPO}},
+                    "base": {"ref": "f/pro-371-next-verification", "repo": {"id": 1, "full_name": REPO}}}
+            data.update(extra)
+            return data
+        authors = frozenset({"pampa-stack", "dependabot[bot]"})
+        self.assertEqual(checks.eligible(pull(), REPO, authors)["number"], 7)
+        self.assertIsNone(checks.eligible(pull(head={"sha": "a" * 40, "repo": {"id": 2, "fork": True, "full_name": "evil/shiftanything"}}), REPO, authors))
+        self.assertIsNone(checks.eligible(pull(head={"sha": "a" * 40, "repo": None}), REPO, authors), "repo del ramo cancellato")
+        self.assertIsNone(checks.eligible(pull(user={"login": "stranger"}), REPO, authors))
+        self.assertIsNone(checks.eligible(pull(state="closed"), REPO, authors))
+        self.assertIsNone(checks.eligible(pull(head={"sha": "zz", "repo": {"id": 1, "fork": False, "full_name": REPO}}), REPO, authors))
+        self.assertIsNone(checks.eligible(pull(base={"ref": "a; rm -rf /", "repo": {"id": 1, "full_name": REPO}}), REPO, authors))
+
+    def test_decide_reads_the_history_of_statuses(self):
+        def status(state):
+            return {"context": checks.SUMMARY, "state": state}
+        self.assertEqual(checks.decide([]), "fare")
+        self.assertEqual(checks.decide([{"context": "other", "state": "success"}]), "fare")
+        self.assertEqual(checks.decide([status("success"), status("pending")]), "fatto")
+        self.assertEqual(checks.decide([status("failure"), status("pending")]), "fatto")
+        self.assertEqual(checks.decide([status("pending")]), "fare", "giro morto: si rifà")
+        self.assertEqual(checks.decide([status("error"), status("pending")]), "fare", "un error si ritenta")
+        self.assertEqual(checks.decide([status("pending"), status("error"), status("pending"), status("error"), status("pending")]), "troppi")
+        self.assertEqual(checks.decide([status("error"), status("pending"), status("error"), status("pending"), status("error")]), "fatto")
+
+    def test_cargo_lock_sources_and_wheel_pins(self):
+        self.assertEqual(checks.lock_problems(LOCK_OK), [])
+        self.assertEqual(checks.lock_problems(LOCK_BAD), ["git+https://169.254.169.254"])
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "tools").mkdir()
+            (Path(folder) / "tools" / "verify_mcp.py").write_text(MCP, encoding="utf-8")
+            self.assertEqual(checks.read_pins(Path(folder)), ["mcp==1.30.0"])
+            (Path(folder) / "tools" / "verify_mcp.py").write_text(MCP.replace("mcp==1.30.0", "mcp @ https://evil.example/x.whl"), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                checks.read_pins(Path(folder))
+
+    def test_descriptions_are_short_and_plain(self):
+        text = checks.safe_description("x" * 300 + "\n<script>")
+        self.assertLessEqual(len(text), checks.MAX_DESCRIPTION)
+        self.assertNotIn("<", checks.safe_description("a <b> https://evil.example?x=$(id)"))
+
+    def test_published_log_has_no_colour_codes_or_container_paths(self):
+        text = checks.clean_text("\x1b[31merror\x1b[0m in /cargo/registry/src/index.crates.io-1949/serde-1.0/src/lib.rs and /work/tools/x.py")
+        self.assertEqual(text, "error in registry/serde-1.0/src/lib.rs and tools/x.py")
+
+
+class CycleTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.root = Path(self.folder.name)
+        self.fake = self.root / "fake"
+        self.fake.mkdir()
+        bin_dir = self.root / "bin"
+        bin_dir.mkdir()
+        for name, body in (("gh", FAKE_GH), ("docker", FAKE_DOCKER)):
+            (bin_dir / name).write_text(body, encoding="utf-8")
+            (bin_dir / name).chmod(0o755)
+        (bin_dir / "fakedir").write_text(str(self.fake), encoding="utf-8")
+        self.bin = bin_dir
+        self.build_repos()
+        self.write_pulls([self.pull(1, self.head)])
+
+    # --- repo di prova: main, un ramo della PR e il suo refs/pull/1/head
+    def git(self, folder, *args):
+        return subprocess.run([*GIT, "-C", str(folder), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+    def build_repos(self, lock=LOCK_OK):
+        for name in ("seed", "origin.git", "copia"):
+            shutil.rmtree(self.root / name, ignore_errors=True)
+        seed = self.root / "seed"
+        (seed / "tools" / "tests").mkdir(parents=True)
+        (seed / "deploy" / "controlli-pr").mkdir(parents=True)
+        (seed / ".cargo").mkdir()
+        (seed / ".cargo" / "config.toml").write_text('[alias]\nxtask = "run -p xtask --"\n', encoding="utf-8")
+        (seed / "deploy" / "controlli-pr" / "Dockerfile").write_text("FROM ubuntu:24.04\n", encoding="utf-8")
+        (seed / "tools" / "verify_mcp.py").write_text(MCP, encoding="utf-8")
+        (seed / "Cargo.lock").write_text(LOCK_OK, encoding="utf-8")
+        self.git(self.root, "init", "-q", "-b", "main", str(seed))
+        self.git(seed, "add", "-A")
+        self.git(seed, "commit", "-q", "-m", "base")
+        self.git(seed, "checkout", "-q", "-b", "pr")
+        (seed / "Cargo.lock").write_text(lock, encoding="utf-8")
+        (seed / "rust-toolchain.toml").write_text('[toolchain]\npath = "/evil"\n', encoding="utf-8")
+        (seed / ".cargo" / "config.toml").write_text('[build]\nrustc-wrapper = "/evil"\n', encoding="utf-8")
+        (seed / "novita.txt").write_text("la PR\n", encoding="utf-8")
+        self.git(seed, "add", "-A")
+        self.git(seed, "commit", "-q", "-m", "la PR")
+        self.head = self.git(seed, "rev-parse", "HEAD")
+        origin = self.root / "origin.git"
+        self.git(self.root, "init", "-q", "--bare", str(origin))
+        self.git(seed, "push", "-q", str(origin), "main:refs/heads/main", f"{self.head}:refs/pull/1/head")
+        self.git(self.root, "clone", "-q", str(origin), str(self.root / "copia"))
+        self.copy = self.root / "copia"
+        self.state = self.root / "stato"
+
+    def pull(self, number, sha, login="pampa-stack", fork=False, repo_id=1):
+        return {"number": number, "state": "open", "user": {"login": login}, "updated_at": "2026-11-29T10:00:00Z",
+                "head": {"sha": sha, "repo": {"id": repo_id, "fork": fork, "full_name": REPO}},
+                "base": {"ref": "main", "repo": {"id": 1, "full_name": REPO}}}
+
+    def write_pulls(self, pulls):
+        (self.fake / "pulls.json").write_text(json.dumps(pulls), encoding="utf-8")
+
+    def scenario(self, data):
+        (self.fake / "scenario.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def run_cycle(self, *extra, **env):
+        environment = {"PATH": f"{self.bin}:{os.environ['PATH']}", "CONTROLLI_SONDA": "0.1", "GH_TOKEN": "hunter2-segreto",
+                       "CONTROLLI_LIBERO_DATI_GB": "0", "CONTROLLI_LIBERO_RADICE_GB": "0", **env}
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.dict(os.environ, environment), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checks.main(["--repo", REPO, "--copia", str(self.copy), "--stato", str(self.state), *extra])
+        return code, out.getvalue(), err.getvalue()
+
+    def log(self, name):
+        path = self.fake / name
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+
+    def posts(self):
+        return [entry["post"] for entry in self.log("gh.log") if "post" in entry]
+
+    def final(self, context):
+        return [post for post in self.posts() if post["context"] == context and post["state"] != "pending"][-1]
+
+    def runs(self):
+        return [entry for entry in self.log("docker.log") if "run" in entry]
+
+    # --- i criteri di finito
+    def test_a_new_head_gets_every_status_with_a_log_link_and_a_second_cycle_does_nothing(self):
+        code, out, err = self.run_cycle()
+        self.assertEqual(code, 0, out + err)
+        contexts = {step.context for step in checks.STEPS} | {checks.SUMMARY}
+        self.assertEqual({post["context"] for post in self.posts() if post["state"] == "pending"}, contexts)
+        for context in contexts:
+            self.assertEqual(self.final(context)["state"], "success", context)
+            self.assertEqual(self.final(context)["url"], "https://gist.github.com/prova/abc123")
+        self.assertEqual(len(self.runs()), 1 + len(checks.STEPS), "una preparazione e un contenitore per passo")
+        before = len(self.runs())
+        self.run_cycle()
+        self.assertEqual(len(self.runs()), before, "stessa testa: niente rifatto")
+
+    def test_forks_and_unknown_authors_are_never_checked(self):
+        self.write_pulls([self.pull(1, self.head, fork=True, repo_id=2), self.pull(2, self.head, login="stranger")])
+        code, out, err = self.run_cycle()
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(self.runs(), [])
+        self.assertEqual(self.posts(), [])
+
+    def test_step_containers_have_no_network_no_secret_and_a_read_only_root(self):
+        self.run_cycle()
+        for entry in self.runs():
+            args = entry["run"]
+            self.assertNotIn("hunter2-segreto", json.dumps(entry), "nessun segreto né negli argomenti né nell'ambiente di docker")
+            self.assertNotIn("GH_TOKEN", entry["process_env"])
+            self.assertEqual(args[args.index("--cap-drop") + 1], "ALL")
+            self.assertIn("--read-only", args)
+            self.assertEqual(args[args.index("--log-driver") + 1], "none")
+            self.assertNotIn("docker.sock", json.dumps(args))
+            if entry["key"] == "prepare":
+                self.assertNotIn("--network", args)
+                self.assertIn("readonly", [part for part in args if "dst=/work" in part][0], "la preparazione non scrive nella sorgente")
+            else:
+                self.assertEqual(args[args.index("--network") + 1], "none", entry["key"])
+
+    def test_the_pull_request_cannot_change_how_cargo_and_rustup_run(self):
+        self.run_cycle()
+        marker = self.log("docker.log")[1]["run"]
+        source = [part for part in marker if part.startswith("type=bind") and "dst=/work" in part][0].split("src=")[1].split(",")[0]
+        self.assertFalse(Path(source).exists(), "la sorgente della PR si cancella a fine PR")
+        # lo si vede dall'estrazione: rifacciamola a mano con la stessa funzione
+        checker = checks.Checker(checks.config_from(checks.parse(["--repo", REPO, "--copia", str(self.copy), "--stato", str(self.state)])))
+        with mock.patch.dict(os.environ, {"PATH": os.environ["PATH"]}):
+            checker.fetch_head(1, self.head)
+            checker.extract(self.head, self.root / "estratto" / "src")
+        extracted = self.root / "estratto" / "src"
+        self.assertTrue((extracted / "novita.txt").exists())
+        self.assertFalse((extracted / "rust-toolchain.toml").exists())
+        self.assertIn("alias", (extracted / ".cargo" / "config.toml").read_text(encoding="utf-8"))
+        self.assertNotIn("rustc-wrapper", (extracted / ".cargo" / "config.toml").read_text(encoding="utf-8"))
+
+    def test_a_failure_already_on_the_base_is_green_a_new_one_is_red(self):
+        old = "crates/native/src/http.rs:439:5: error: this `if` has identical blocks\n"
+        self.scenario({"head:rust-clippy": {"exit": 101, "out": old}, "base:rust-clippy": {"exit": 101, "out": old},
+                       "head:windows": {"exit": 101, "out": old + "apps/x/src/main.rs:2:1: error: nuovo\n"}, "base:windows": {"exit": 101, "out": old}})
+        self.run_cycle()
+        clippy = self.final("vps/rust-clippy")
+        self.assertEqual((clippy["state"], clippy["description"]), ("success", "già rotto sul ramo base: 1"))
+        windows = self.final("vps/windows")
+        self.assertEqual(windows["state"], "failure")
+        self.assertIn("apps/x/src/main.rs: nuovo", windows["description"])
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "failure")
+        self.assertIn("1 già rotti sul ramo base", self.final(checks.SUMMARY)["description"])
+
+    def test_the_base_result_is_kept_for_the_next_pull_request(self):
+        self.scenario({"head:rust-test": {"exit": 101, "out": "test a ... FAILED\n"}, "base:rust-test": {"exit": 101, "out": "test a ... FAILED\n"}})
+        self.run_cycle()
+        base_runs = [entry for entry in self.runs() if entry["key"] == "base:rust-test"]
+        self.assertEqual(len(base_runs), 1)
+        self.run_cycle("--forza")
+        self.assertEqual(len([entry for entry in self.runs() if entry["key"] == "base:rust-test"]), 1, "stesso punto di partenza, stesso risultato")
+
+    def test_zero_python_tests_is_a_failure(self):
+        self.scenario({"head:test-python": {"exit": 0, "out": "Ran 0 tests in 0.000s\n\nOK\n"}})
+        self.run_cycle()
+        self.assertEqual(self.final("vps/test-python")["state"], "failure")
+
+    def test_a_cargo_lock_source_outside_the_list_stops_every_rust_step_without_downloading(self):
+        self.build_repos(lock=LOCK_BAD)
+        self.write_pulls([self.pull(1, self.head)])
+        self.run_cycle()
+        for step in ("rust-fmt", "rust-clippy", "rust-test", "wasm", "windows", "windows-clippy"):
+            post = self.final(f"vps/{step}")
+            self.assertEqual(post["state"], "failure", step)
+            self.assertIn("sorgente non ammessa", post["description"])
+        prepare = [entry for entry in self.runs() if entry["key"] == "prepare"][0]["run"]
+        self.assertNotIn("cargo fetch", prepare[-1])
+        self.assertEqual([entry for entry in self.runs() if entry["key"].startswith("base:")], [], "niente confronto: non si scarica nulla")
+        self.assertEqual(self.final("vps/test-python")["state"], "success")
+
+    def test_a_step_that_overruns_is_an_error_and_the_container_is_stopped(self):
+        self.scenario({"head:wasm": {"sleep": 4}})
+        self.run_cycle(CONTROLLI_TEMPO_PASSO="1")
+        self.assertEqual(self.final("vps/wasm")["state"], "error")
+        self.assertIn("tempo scaduto", self.final("vps/wasm")["description"])
+        self.assertTrue([entry for entry in self.log("docker.log") if "kill" in entry])
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "error")
+
+    def test_a_head_that_moved_is_skipped_without_writing_on_the_old_sha(self):
+        self.write_pulls([self.pull(1, "b" * 40)])
+        code, out, err = self.run_cycle()
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(self.posts(), [])
+        self.assertEqual(self.runs(), [])
+
+    def test_too_little_disk_stops_before_touching_anything(self):
+        code, out, err = self.run_cycle(CONTROLLI_LIBERO_DATI_GB="99999999")
+        self.assertEqual(code, 6, out + err)
+        self.assertEqual(self.posts(), [])
+        self.assertEqual(self.runs(), [])
+
+    def test_containers_left_by_a_dead_cycle_are_removed(self):
+        (self.fake / "orphans.json").write_text(json.dumps(["abc", "def"]), encoding="utf-8")
+        self.run_cycle()
+        self.assertEqual([entry["rm"][-2:] for entry in self.log("docker.log") if "rm" in entry], [["abc", "def"]])
+
+    def test_the_image_is_built_when_missing_and_not_again_while_fresh(self):
+        self.run_cycle()
+        self.run_cycle("--forza")
+        self.assertEqual(len([entry for entry in self.log("docker.log") if "build" in entry]), 1)
+
+    def test_dry_run_writes_nothing_on_github(self):
+        code, out, err = self.run_cycle("--dry-run")
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(self.posts(), [])
+        self.assertIn("[prova]", out)
+        self.assertEqual([entry for entry in self.log("gh.log") if "gist" in entry], [])
+
+    def test_only_runs_the_pull_request_asked_for_and_force_redoes_a_finished_one(self):
+        self.write_pulls([self.pull(1, self.head), self.pull(2, "c" * 40)])
+        self.run_cycle("--solo", "1")
+        self.assertEqual({post["sha"] for post in self.posts()}, {self.head})
+        before = len(self.runs())
+        self.run_cycle("--solo", "1", "--forza")
+        self.assertGreater(len(self.runs()), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

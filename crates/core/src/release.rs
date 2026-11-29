@@ -817,7 +817,11 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
                         .to_string();
                     let sha256 = a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).filter(|h| is_hex64(h)).map(str::to_ascii_lowercase);
                     // Reviewed package bytes, tied to this exact official repository/tag/name.
-                    let sha256 = reviewed_assets(repo, &tag).find(|asset| asset.name == name).and_then(|asset| asset.sha256).or(sha256);
+                    let sha256 = reviewed_assets(repo, &tag)
+                        .find(|asset| asset.name == name)
+                        .and_then(|asset| asset.sha256)
+                        .or_else(|| crate::pending::reviewed_archive_digest(repo, &tag, &name).map(str::to_string))
+                        .or(sha256);
                     Some(Asset { name, size: a["size"].as_u64().unwrap_or(0), url, sha256 })
                 })
                 .collect()

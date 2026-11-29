@@ -1,9 +1,14 @@
-//! Recipes written but switched off, for the beta 0.21 lot (`docs/verification/pro-371-beta-021-lot`).
+//! Recipes written for the beta 0.21 lot (`docs/verification/pro-371-beta-021-lot`).
 //!
-//! Nothing in the Flathub and Umi-OCR tables below reaches the installer: release selection,
-//! [`crate::flathub::supported`] and the verified Linux AppImage list do not read them. An entry
+//! Nothing in the Flathub table below reaches the installer: release selection,
+//! [`crate::flathub::supported`] and the verified Linux AppImage list do not read it. An entry
 //! moves into the live tables in the same commit that adds its lifecycle proof (install, open,
 //! update, reopen, remove, synthetic data kept) to `verified-platforms.json`, and not before.
+//!
+//! Umi-OCR is live on Linux x64 since its cycle (issue #11, `docs/verification/umi-ocr-linux-11`):
+//! release selection reads [`umi_ocr_asset`], the download reads [`reviewed_archive_digest`] and
+//! the installer reads [`archive_layout`]. Its receipts and layout stay in this file so that moving
+//! them is a change of its own.
 //!
 //! Termix is already live: its Linux AppImage is checked by the generic gate in
 //! [`crate::release::qualified_linux_appimage_asset`], so a new stable release with the same file
@@ -147,6 +152,15 @@ fn reviewed(app: &crate::CraftApp, receipts: &'static [Receipt], release: &Relea
         && asset.sha256.as_deref() == Some(receipt.sha256)
 }
 
+/// The SHA-256 of a reviewed archive, for the exact repository, tag and file name of its receipt.
+/// GitHub publishes no digest for these files, so the download is checked against this one.
+pub fn reviewed_archive_digest(repo: &str, tag: &str, name: &str) -> Option<&'static str> {
+    if repo != crate::curated::UMI_OCR.repo {
+        return None;
+    }
+    UMI_OCR_ARCHIVES.iter().find(|receipt| receipt.tag == tag && receipt.name == name).map(|receipt| receipt.sha256)
+}
+
 /// Whether `asset` is the reviewed Umi-OCR Linux archive of `release`.
 pub fn umi_ocr_asset(release: &Release, asset: &Asset) -> bool {
     reviewed(&crate::curated::UMI_OCR, &UMI_OCR_ARCHIVES, release, asset)
@@ -201,12 +215,6 @@ mod tests {
             assert!(!crate::flathub::supported(candidate.id, linux), "{} is live", candidate.id);
             assert!(!crate::flathub::RECIPES.iter().any(|(id, flatpak)| *id == candidate.id || *flatpak == candidate.flatpak));
         }
-        let umi_ocr = &crate::curated::UMI_OCR;
-        assert!(crate::release::qualified_linux_appimage_recipe(&[umi_ocr.id]).is_none(), "Umi-OCR has a live AppImage recipe");
-        assert!(!crate::curated::verified_linux_appimage(umi_ocr, linux), "Umi-OCR is verified on Linux");
-        assert!(!crate::curated::NATIVE_APPS.iter().any(|app| app.id == crate::curated::UMI_OCR.id));
-        assert!(!linux.default_kinds().contains(&crate::PackageKind::TarXz));
-        assert!(!linux.download_kinds().contains(&crate::PackageKind::TarXz));
     }
 
     #[test]
@@ -214,8 +222,7 @@ mod tests {
         let manifest: serde_json::Value =
             serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap();
         let linux: Vec<&str> = manifest["linux"]["x64"].as_array().unwrap().iter().filter_map(|id| id.as_str()).collect();
-        let mut waiting: Vec<&str> = FLATPAK.iter().map(|candidate| candidate.id).collect();
-        waiting.push(crate::curated::UMI_OCR.id);
+        let waiting: Vec<&str> = FLATPAK.iter().map(|candidate| candidate.id).collect();
         for id in waiting {
             assert!(!linux.contains(&id), "{id} is in the Linux manifest: move it out of pending.rs in the same commit as its proof");
         }
@@ -265,6 +272,69 @@ mod tests {
             unknown.version = release_tag_version(app.repo, "v0.0.1");
             assert!(!gate(&unknown, &asset));
         }
+    }
+
+    /// GitHub's own answer for a release, which carries no digest for these archives.
+    fn github_release(app: &crate::CraftApp, receipt: &Receipt, size: u64) -> Release {
+        let asset = |name: &str, size: u64| {
+            serde_json::json!({"name": name, "size": size, "browser_download_url": format!("{}{}/{name}", download_prefix(app.repo), receipt.tag)})
+        };
+        let json = serde_json::json!({
+            "tag_name": receipt.tag,
+            "assets": [asset(receipt.name, size), asset(&format!("Umi-OCR_Paddle_{}.7z.exe", receipt.tag), 1_000_000)],
+        });
+        crate::release::parse_github_release(&json.to_string(), app.repo).unwrap()
+    }
+
+    #[test]
+    fn umi_ocr_installs_its_reviewed_archive_on_linux_x64_and_nowhere_else() {
+        use crate::platform::pick_asset;
+        use crate::{Arch, PackageKind};
+        let app = &crate::curated::UMI_OCR;
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let linux_kinds = [PackageKind::AppImage, PackageKind::TarGz, PackageKind::TarXz];
+        for receipt in &UMI_OCR_ARCHIVES {
+            let release = github_release(app, receipt, receipt.size);
+            // The digest comes from the receipt, so the download can be checked.
+            let picked = pick_asset(&release, &[app.id], linux, &linux_kinds).map(|(asset, kind)| (asset.name.clone(), asset.sha256.clone(), kind));
+            assert_eq!(picked, Some((receipt.name.to_string(), Some(receipt.sha256.to_string()), PackageKind::TarXz)), "{}", receipt.tag);
+            assert!(pick_asset(&release, &[app.id], linux, &[PackageKind::AppImage, PackageKind::TarGz]).is_none());
+            // A file of another size is not the reviewed one.
+            assert!(pick_asset(&github_release(app, receipt, receipt.size - 1), &[app.id], linux, &linux_kinds).is_none());
+            for platform in [
+                Platform { os: Os::Linux, arch: Arch::Arm64 },
+                Platform { os: Os::Windows, arch: Arch::X64 },
+                Platform { os: Os::MacOs, arch: Arch::Arm64 },
+            ] {
+                let mut kinds = platform.download_kinds().to_vec();
+                kinds.push(PackageKind::TarXz);
+                assert!(pick_asset(&release, &[app.id], platform, &kinds).is_none(), "{platform:?}");
+            }
+        }
+        // Another repository's file of the same name gets no digest from the receipts.
+        assert_eq!(reviewed_archive_digest("someone-else/Umi-OCR", UMI_OCR_ARCHIVES[0].tag, UMI_OCR_ARCHIVES[0].name), None);
+    }
+
+    #[test]
+    fn no_other_app_is_installed_from_a_tar_xz() {
+        use crate::platform::pick_asset;
+        use crate::{Arch, PackageKind};
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = crate::CraftApp::by_id("photocraft").unwrap();
+        let name = "photocraft-0.6.0-linux-x86_64.tar.xz";
+        let release = Release {
+            tag: "v0.6.0".into(),
+            version: crate::version::parse("0.6.0"),
+            assets: vec![Asset {
+                name: name.into(),
+                size: 1_000,
+                url: format!("{}v0.6.0/{name}", download_prefix(app.repo)),
+                sha256: Some("a".repeat(64)),
+            }],
+            ..Release::default()
+        };
+        assert_eq!(crate::platform::parse_asset_name(name, &[app.id]).map(|parsed| parsed.kind), Some(PackageKind::TarXz));
+        assert!(pick_asset(&release, &[app.id], linux, &[PackageKind::TarXz]).is_none());
     }
 
     #[test]

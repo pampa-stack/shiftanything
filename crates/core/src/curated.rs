@@ -787,7 +787,7 @@ pub const TERMIX: crate::CraftApp = crate::CraftApp {
     mac_team: Some("2CPC5YZYFN"),
 };
 
-/// Written but not in [`COMMUNITY_RECIPES`]: see [`crate::pending`].
+/// Linux x64 only: the reviewed `.tar.xz` app folder ([`crate::pending::UMI_OCR_ARCHIVES`]).
 pub const UMI_OCR: crate::CraftApp = crate::CraftApp {
     id: "umi-ocr",
     name: "Umi-OCR",
@@ -4057,6 +4057,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     STELLARIUM,
     MACSHOT,
     FREEPLANE,
+    UMI_OCR,
 ];
 
 const fn native_apps() -> [crate::CraftApp; crate::SUITE.len() + COMMUNITY_RECIPES.len()] {

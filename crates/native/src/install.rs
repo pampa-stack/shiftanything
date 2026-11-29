@@ -711,7 +711,10 @@ fn install_at_with_profile(
         PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
         #[cfg(target_os = "linux")]
         PackageKind::TarXz => match artcraft_launcher_core::pending::archive_layout(app.id) {
-            Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+            Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| {
+                let files = linux::integrate(app, &path, &[], previous);
+                Some(record(&version, kind, path, files, false))
+            }),
             None => Err("This archive has not been verified for this system.".into()),
         },
         other => Err(format!("{} isn't supported on this system", other.label())),
@@ -1497,7 +1500,7 @@ pub fn uninstall(
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarXz) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
-                Some(layout) => archive_tree::remove(app, layout, paths),
+                Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
                 None => Err("the launcher has no recipe for this archive".into()),
             }
         }
@@ -1557,12 +1560,17 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
         // launcher's or the host's home folder.
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if path.starts_with(paths.apps()) => {
-            let home = paths.app_home(app.id);
-            prepare_home(&home);
             let mut cmd = process::command(path);
             cmd.args(args);
-            for (name, value) in home_env(&home) {
-                cmd.env(name, value);
+            // An app folder from a reviewed archive keeps its settings inside itself and runs with
+            // the user's home, as its menu entry does: a home inside the folder would be replaced
+            // by the next update, with whatever the app saved there.
+            if artcraft_launcher_core::pending::archive_layout(app.id).is_none() {
+                let home = paths.app_home(app.id);
+                prepare_home(&home);
+                for (name, value) in home_env(&home) {
+                    cmd.env(name, value);
+                }
             }
             // Its data folder now points inside its own home, so this is the only way it finds
             // the real version-choice file.
@@ -1942,6 +1950,11 @@ pub(crate) mod linux {
         }
         if !kinds.contains(&PackageKind::AppImage) {
             kinds.push(PackageKind::AppImage);
+        }
+        // A reviewed app folder (`archive_tree`) runs on the host with the host's libraries, so it
+        // is never offered inside the sandbox. Release selection picks it for no other app.
+        if !is_flatpak {
+            kinds.push(PackageKind::TarXz);
         }
         kinds
     }
@@ -5751,6 +5764,14 @@ mod tests {
         assert_eq!(kinds, [PackageKind::TarGz, PackageKind::AppImage]);
         for (appimage, flatpak) in [(true, true), (false, false), (false, true)] {
             assert!(!order_available_kinds(false, appimage, flatpak, true, true, false).contains(&PackageKind::TarGz));
+        }
+
+        // The reviewed app folder runs on the host: offered outside the sandbox, after the others.
+        for (appimage, flatpak, deb) in [(true, true, true), (false, false, false), (false, true, false)] {
+            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarXz));
+        }
+        for flatpak in [true, false] {
+            assert!(!order_available_kinds(true, false, flatpak, false, false, false).contains(&PackageKind::TarXz));
         }
     }
 

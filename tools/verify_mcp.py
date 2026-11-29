@@ -110,10 +110,11 @@ async def main():
             assert all((row["coverage"] or 0) > 0 for row in manual["results"])
 
             # A catalog-wide comparison returns only alternatives with positive coverage, so a profile with no `supported`
-            # evidence yet (the new products of #21 whose evidence is not written) answers with an empty list.
+            # evidence answers with an empty list. Since #85 every profile has at least one `supported` proof, so that case
+            # is no longer in the real data (it stays covered by the rule below: results exist exactly for the proven profiles).
             shifter_data = json.loads((root / "crates/core/shifter.json").read_text())
             proven = {p["id"] for p in shifter_data["profiles"] if any(e["state"] == "supported" for c in p["candidates"] for e in c["evidence"].values())}
-            assert proven and len(proven) < len(shifter_data["profiles"])
+            assert proven and len(proven) <= len(shifter_data["profiles"])
             for profile in all_profiles:
                 selected = [feature["id"] for feature in profile["features"]]
                 result = await comparison(profile_id=profile["id"], selected_features=selected, required_features=selected)

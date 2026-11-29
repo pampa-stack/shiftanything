@@ -7,7 +7,7 @@ Prova del 29 novembre 2026 su VPS2 (Ubuntu 24.04 x86_64). «Prima» = commit `07
 - `evidenze.json`: una riga per cella (profilo, app, funzione), 1.072 in tutto. `supported`, `partial`, `unsupported` hanno pagina ufficiale dell'app, frase alla lettera, versione, data, impronta SHA-256 della pagina e chi l'ha letta (`haiku+sonnet`, con `second_source` e `second_quote` del secondo lettore). `unverified` («non trovata») ha le pagine ufficiali lette (`pages_read`, `page_sha256`), nessuna frase, e `read_by` = `doppio-lettore` (i due lettori non hanno concordato su una prova) o `script-prefiltro` (nessuna parola della funzione in nessuna pagina letta).
 - `log-disaccordi.jsonl`: le celle dove un lettore ha dato una prova e l'altro no o uno stato diverso (109 righe; diventano «non trovata»). Le due letture complete stanno nelle risposte dei lettori, non nel repo.
 - `coperture-cambiate.md`: le coperture mostrate nell'app che cambiano, una per una, con il motivo.
-- `report-controlla-evidenze.json`: esito di `tools/verifica_fonti_funzioni.py controlla` sulle righe (riscarica le pagine e cerca la frase).
+- `report-controlla-evidenze.json`: esito di `tools/verifica_fonti_funzioni.py controlla` sulle righe (riscarica le pagine e cerca la frase; una «non trovata» è `letta` se ogni sua pagina si riscarica con oltre 400 caratteri): 1.072 righe, 1.072 `letta`, 0 `frase-assente`. Al primo giro 23 righe erano `non-leggibile` per HTTP 503 e pagine non scaricate (GitHub sotto carico): ritentate, tutte `letta` (campo `nota`).
 
 ## Come si rifà
 

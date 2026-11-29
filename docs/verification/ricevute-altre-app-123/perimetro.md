@@ -7,7 +7,7 @@ Misurato il 29 novembre 2026 (rifatto dopo l’unione con il ramo base d3785a14:
 | Sistema | Accettano una versione mai provata | Entrano con questa PR | Restano fuori |
 |---|---|---|---|
 | Linux x64, AppImage | 38 (18 + 20) | 18 con ricevuta e ciclo (solo per l'AppImage: i loro `.deb`, `.rpm`, Flatpak e tarball restano sulla regola generica) | 20 (+ MaterialCraft, vedi sotto) |
-| macOS arm64 | 51 (15 + 36) | 0 | 51: i cicli si fanno sull'Air |
+| macOS arm64 | 51 (15 + 36) | 11 con ricevuta e ciclo sul MacBook Pro (il DMG; vale anche su Mac Intel, senza ciclo) | 40: 4 Craft non provate sul Pro (sotto) e 36 di terzi |
 
 Non misurabili (l'ultima release vera non ha un pacchetto per il sistema, quindi non c'è nulla da aumentare): su Linux 14 app (tra cui Ghost Downloader, che ha un cancello senza ricevute, `ghost_downloader_linux_asset`: accetta ogni versione con nome, URL e digest giusti; resta fuori come le altre del gruppo).
 
@@ -31,13 +31,15 @@ Ognuna ha un cancello suo in `pick_asset`, diverso dalla regola generica; nessun
 | Handy | `handy_linux_asset`: nome, tag, digest |
 | LocalSend | `parse_asset_name` con il suo nome a trattino (`linux-x86-64`) e il digest dell'editore |
 
-## macOS: nessun cambio di codice, 51 da fare sull'Air
+## macOS: 11 entrano, 4 Craft e 36 di terzi restano fuori
 
-Mettere le app in `mac_receipt_repo` senza ricevute bloccherebbe l'installazione su Mac di ognuna finché l'Air non ha fatto i cicli; un'app entra in `mac_receipt_repo` nel cambio che porta il suo log Mac e le sue ricevute, come GridCraft in #104. I cicli Mac si fanno sull'Air a solo testo e **non sono stati fatti da questo lavoro**.
+I cicli Mac si sono fatti il 29 novembre 2026 sul MacBook Pro, a solo testo ([README](README.md#macos), log in [macos/](macos/)). Un'app entra in `mac_receipt_repo` nel cambio che porta il suo log Mac e le sue ricevute, come GridCraft in #104; metterla prima bloccherebbe la sua installazione su Mac.
 
-- **15 sulla regola generica, partenza pronta**: AniCraft, CadCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, FilmCraft, LightCraft, PDFCraft, PhotoCraft, SoundCraft, TextureCraft, VectorCraft, WordCraft e SolidCraft. Per ognuna il DMG di partenza e di arrivo con nome, dimensione e digest di GitHub: [mac-da-fare-sull-air.tsv](mac-da-fare-sull-air.tsv). Strumento: quello di [mac-testo-105-104](../mac-testo-105-104/) (`shift105-cycle.rs`, `run.sh`). Dopo il ciclo, in un solo cambio: le righe del DMG in `reviewed_assets`, l'app in `mac_receipt_repo`, il log. PhotoCraft ha già due DMG in `reviewed_assets`, ma il suo cancello Mac è quello generico. MaterialCraft ha un DMG `materialcraft-<versione>-macos-universal.dmg` e non è nelle verificate su Mac: non ha cicli e non è in questo elenco.
+- **11 con ricevute e ciclo** (`crates/core/src/mac_receipts.rs`): AniCraft, CADCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, PDFCraft, PhotoCraft, TextureCraft, VectorCraft, WordCraft. DMG di partenza e di arrivo con nome, dimensione, digest di GitHub e stato: [mac-cicli.tsv](mac-cicli.tsv).
+- **4 Craft sulla regola generica, non provate sul Pro**, in `mac_receipts::EXEMPT` col motivo: SoundCraft e FilmCraft (l'Info.plist chiede il microfono), LightCraft (chiede di controllare altre app), SolidCraft (alla prima apertura una finestra di sistema, CoreServicesUIAgent; il ciclo si è fermato senza toccarla). Per loro serve un Mac dove un permesso o una finestra di sistema non disturbano nessuno.
 - **Già coperte da ricevute Mac**: GridCraft (#104) e Craft Anything (`qualified_mac_dmg_recipe`).
-- **36 di terzi, ciascuna col suo cancello di nome e digest**: Handy, LocalSend, OBS, Kopia, Transmission, IINA, HandBrake, Meetily, Rizzo PII, Audacity, KeePassXC, Joplin, Shotcut, Pinta, Zed, draw.io, Stats, Whispering, Cryptomator, ActivityWatch, Godot, Termix, Neovide, KeyCastr, MusicBrainz Picard, Lapce, Vorta, Vibe, OpenScreen, SolveSpace, Actual, AppFlowy, Blockbench, DOSBox Staging, Super Productivity e Magpie. Il ciclo sull'Air è un lavoro per app e per versione. Magpie dichiara un'altra garanzia (firma Apple dell'autore, #59), non una ricevuta.
+- **MaterialCraft** ha un DMG `materialcraft-<versione>-macos-universal.dmg` e non è nelle verificate su Mac: è l'app d'esempio senza ricevute dei test (anche in `EXEMPT`).
+- **36 di terzi, ciascuna col suo cancello di nome e digest**: Handy, LocalSend, OBS, Kopia, Transmission, IINA, HandBrake, Meetily, Rizzo PII, Audacity, KeePassXC, Joplin, Shotcut, Pinta, Zed, draw.io, Stats, Whispering, Cryptomator, ActivityWatch, Godot, Termix, Neovide, KeyCastr, MusicBrainz Picard, Lapce, Vorta, Vibe, OpenScreen, SolveSpace, Actual, AppFlowy, Blockbench, DOSBox Staging, Super Productivity e Magpie. Il ciclo è un lavoro per app e per versione. Magpie dichiara un'altra garanzia (firma Apple dell'autore, #59), non una ricevuta. Handy prende anche il nome generico `handy-<versione>-macos-universal.dmg` del suo repository (la guardia del Mac la vede): è in `EXEMPT` con questo motivo.
 
 ## Come rifare la misura
 

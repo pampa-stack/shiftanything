@@ -1,0 +1,15 @@
+# 29 novembre 2026, MacBook Pro: reviewed_mac_receipt_asset con 'if asset.name.ends_with(".dmg") { return true; }' in testa (filtro tolto), solo in questa prova.
+# cargo test -p artcraft-launcher-core --lib mac_receipts
+test mac_receipts::tests::receipts_belong_to_the_apps_they_name ... ok
+test mac_receipts::tests::a_release_without_a_receipt_is_refused_and_one_with_a_receipt_is_taken ... FAILED
+test mac_receipts::tests::a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has ... FAILED
+test mac_receipts::tests::a_receipt_is_exact ... FAILED
+test mac_receipts::tests::no_app_verified_on_macos_takes_a_never_cycled_disk_image_without_a_reason ... FAILED
+test mac_receipts::tests::every_receipt_has_the_log_of_its_cycle ... ok
+thread 'mac_receipts::tests::a_release_without_a_receipt_is_refused_and_one_with_a_receipt_is_taken' (34130659) panicked at crates/core/src/mac_receipts.rs:297:13:
+anicraft takes a version nobody has cycled
+thread 'mac_receipts::tests::a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has' (34130657) panicked at crates/core/src/mac_receipts.rs:344:13:
+thread 'mac_receipts::tests::a_receipt_is_exact' (34130658) panicked at crates/core/src/mac_receipts.rs:326:17:
+anicraft: a changed receipt file was taken: Asset { name: "anicraft-0.3.0-macos-universal.dmg", size: 68429995, url: "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-macos-universal.dmg", sha256: Some("4f49f9a2a19d7ef870c6d18f3043fee90801322207e199094deb91d74825824e") }
+thread 'mac_receipts::tests::no_app_verified_on_macos_takes_a_never_cycled_disk_image_without_a_reason' (34130661) panicked at crates/core/src/mac_receipts.rs:386:9:
+test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 341 filtered out; finished in 0.00s

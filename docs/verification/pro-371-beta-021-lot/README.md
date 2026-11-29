@@ -4,7 +4,7 @@ Obiettivo: portare `python3 packaging/release-notes.py HEAD --previous db42c75` 
 
 Il manifest sale solo con la prova del ciclo nello stesso commit: log, PNG letti, hash. I cicli chiusi sono nella sezione [Cicli eseguiti](#cicli-eseguiti).
 
-Le ricette esistono già come codice spento in `crates/core/src/pending.rs`, fuori da ogni tabella viva (`flathub::RECIPES`, elenco AppImage verificate, `COMMUNITY_RECIPES`, formati predefiniti di Linux). Un test fallisce se un candidato compare in una tabella viva o nel manifest Linux prima del tempo. Termix, che ha già la sua prova ed è acceso, usa il cancello generico delle AppImage e non ha più una ricevuta per versione.
+Al 28 novembre le ricette esistono già come codice spento in `crates/core/src/pending.rs`, fuori da ogni tabella viva (`flathub::RECIPES`, elenco AppImage verificate, `COMMUNITY_RECIPES`, formati predefiniti di Linux). Un test fallisce se un candidato compare in una tabella viva o nel manifest Linux prima del tempo. Termix, che ha già la sua prova ed è acceso, usa il cancello generico delle AppImage e non ha più una ricevuta per versione.
 
 ## Perché serve un lotto nuovo
 
@@ -46,10 +46,10 @@ Scritta il 28 novembre, con 7 test in `archive_tree.rs` e 6 in `pending.rs`:
 - `archive_tree::install` accetta solo file, cartelle e link verso un nome vicino; rifiuta `..`, percorsi assoluti, hard link, dispositivi, più cartelle in cima e uno script d'avvio mancante o che è un link. Limiti: 50.000 voci e 2 GiB (l'archivio Umi-OCR ha 6.007 voci e 1,1 GB). Un download troncato o rifiutato lascia intatta la copia installata.
 - L'aggiornamento porta nella copia nuova i dati dell'utente che la documentazione di Umi-OCR indica (v2.1.5, 29 novembre): `UmiOCR-data/.settings`, `.pre_settings`, `themes.json` e i plugin aggiunti in `UmiOCR-data/plugins` (tutti tranne il motore incluso, `linux_x64_PaddleOCR-json_v141`). La rimozione cancella tutto il resto e lascia quei file e quelle cartelle. Fuori: `logs/` (diagnostica). Correzione di #31, prima erano solo i primi due file.
 - Il cancello prima del download (`install_at_with_profile`) lascia passare solo l'archivio Umi-OCR con dimensione e SHA-256 delle ricevute, su Linux x86-64.
-- Avvio: lo script `umi-ocr.sh` nella cartella estratta, con `DISPLAY` impostato. Servono i 7 pacchetti Ubuntu elencati sopra (`pending::UMI_OCR_UBUNTU_PACKAGES`).
-- Archivi con ricevuta: v2.1.4 (277.414.412 byte, SHA-256 `0dae3a93eb4fc8da23097944f403d143430ec27a91ce3fa563ac5d363b69246e`) e v2.1.5. Le versioni dalla 2.1.3 in giù non hanno un archivio Linux.
+- Avvio: lo script `umi-ocr.sh` nella cartella estratta, con `DISPLAY` impostato. Servono i 7 pacchetti Ubuntu elencati sopra (`pending::UMI_OCR_LIBRARIES`).
+- Archivi con ricevuta: v2.1.4 (277.414.412 byte, SHA-256 `0dae3a93eb4fc8da23097944f403d143430ec27a91ce3fa563ac5d363b69246e`) e v2.1.5. La v2.1.3 ha un archivio con un altro nome (`Umi-OCR_Debian_x64_Paddle_2.1.3.tar.xz`), senza ricevuta; dalla v2.1.2 in giù non c'è un archivio Linux (elenco delle release letto il 29 novembre).
 
-Manca per accenderla: la scelta del pacchetto (nessun asset diventa `TarXz` oggi), il rilevamento della cartella installata e la voce di menu, che il ciclo reale deve provare.
+Mancava per accenderla, al 28 novembre: la scelta del pacchetto (nessun asset diventava `TarXz`), il rilevamento della cartella installata e la voce di menu, che il ciclo reale deve provare.
 
 ## Come si eseguono i cicli
 
@@ -62,7 +62,7 @@ Manca per accenderla: la scelta del pacchetto (nessun asset diventa `TarXz` oggi
 
 ## Stato dell'ambiente
 
-Il 28 novembre i cicli sono girati su AX42, nel guest descritto sotto. Risultato: `python3 packaging/release-notes.py HEAD --previous db42c75` passa con 21 verifiche nuove (Mac con chip Apple +6, Linux x64 +15). Sette cicli chiusi: Bruno, Cutter, Trayscale, OpenTabletDriver, Angry IP Scanner, Termix e la riserva OpenWhispr. OpenUtau è scartato: su Flathub la sua storia ha una sola revisione, quindi l'aggiornamento non si può provare, e la ricetta resta in `pending::FLATPAK`. Umi-OCR resta spento: manca ancora il codice per scegliere l'archivio, riconoscere la cartella installata e creare la voce di menu.
+Il 28 novembre i cicli sono girati su AX42, nel guest descritto sotto. Risultato: `python3 packaging/release-notes.py HEAD --previous db42c75` passa con 21 verifiche nuove (Mac con chip Apple +6, Linux x64 +15). Sette cicli chiusi: Bruno, Cutter, Trayscale, OpenTabletDriver, Angry IP Scanner, Termix e la riserva OpenWhispr. OpenUtau è scartato: su Flathub la sua storia ha una sola revisione, quindi l'aggiornamento non si può provare, e la ricetta resta in `pending::FLATPAK`. Umi-OCR, spento al 28 novembre, è stato acceso il 29 novembre con il codice e il ciclo di [umi-ocr-linux-11](../umi-ocr-linux-11/README.md).
 
 Controlli nel guest sul codice finale: `cargo fmt --all --check` verde; `cargo clippy -D warnings` su core, native e `shiftanything-tauri-proof` verde; test di core 187 passati e 1 ignorato, di native 654 passati e 4 ignorati, di `shiftanything-tauri-proof` 23 passati. Gli ignorati c'erano già. Un primo giro dei test di native, lanciato mentre giravano i cicli, aveva dato 2 fallimenti che il log sovrascritto non conserva; i due giri successivi sono verdi.
 

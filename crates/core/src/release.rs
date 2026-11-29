@@ -797,6 +797,17 @@ pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool)
     Ok(best)
 }
 
+/// Gives each asset of `repo`'s release `tag` that has a reviewed archive receipt the receipt's
+/// SHA-256 ([`crate::pending::reviewed_archive_digest`]), whatever GitHub said. GitHub publishes
+/// no digest for these files; a release saved before the receipt existed gets it here too.
+pub fn add_reviewed_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
+    for asset in assets {
+        if let Some(digest) = crate::pending::reviewed_archive_digest(repo, tag, &asset.name) {
+            asset.sha256 = Some(digest.to_string());
+        }
+    }
+}
+
 fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, String> {
     if let Some(msg) = v["message"].as_str() {
         return Err(if msg == "Not Found" { "no releases yet".into() } else { format!("GitHub says: {}", truncate(msg, 200)) });
@@ -830,6 +841,7 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
             assets.push(asset);
         }
     }
+    add_reviewed_digests(repo, &tag, &mut assets);
     Ok(Release {
         version: release_tag_version(repo, &tag),
         name: v["name"].as_str().map(|n| truncate(n, 120)).filter(|n| !n.is_empty()).unwrap_or_else(|| tag.clone()),

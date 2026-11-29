@@ -464,6 +464,8 @@ pub fn app_icon_png(id: &str) -> Option<&'static [u8]> {
         "cadcraft" => include_bytes!("../../../assets/app-icons/cadcraft.png"),
         "soundcraft" => include_bytes!("../../../assets/app-icons/soundcraft.png"),
         "figcraft" => include_bytes!("../../../assets/app-icons/figcraft.png"),
+        // A community recipe: the signed catalog's row (and its icon) is never read for it.
+        "umi-ocr" => include_bytes!("../../../assets/app-icons/umi-ocr.png"),
         _ => return None,
     })
 }

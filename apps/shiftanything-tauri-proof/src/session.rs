@@ -3,7 +3,7 @@ use crate::app_restart::{self, OpenBundles};
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
     automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
-    curated::{NAPS2, verified_linux_appimage},
+    curated::{NAPS2, UMI_OCR, verified_linux_appimage},
     platform::{pick_asset, recipe_platform_verified},
     protocol::{
         Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
@@ -105,6 +105,7 @@ fn verified_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
 fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
     let allowed = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
+        Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
         Os::Linux => return None,
         _ => platform.download_kinds(),
@@ -751,6 +752,22 @@ mod tests {
         let catalog = artcraft_launcher_core::curated::apps();
         for id in verified_installs(Some(mac)).iter().chain(verified_installs(Some(linux))).chain(verified_installs(Some(windows))) {
             assert!(catalog.iter().any(|app| &app.id == id), "verification refers to unknown app {id}");
+        }
+    }
+
+    #[test]
+    fn the_window_offers_umi_ocrs_reviewed_archive_on_linux_x64_only() {
+        let receipt = &artcraft_launcher_core::pending::UMI_OCR_ARCHIVES[1];
+        let url = format!("https://github.com/{}/releases/download/{}/{}", UMI_OCR.repo, receipt.tag, receipt.name);
+        let json =
+            serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": receipt.name, "size": receipt.size, "browser_download_url": url}]});
+        let release = artcraft_launcher_core::release::parse_github_release(&json.to_string(), UMI_OCR.repo).unwrap();
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        assert_eq!(compatible_asset(&UMI_OCR, linux, &release).map(|asset| asset.name.as_str()), Some(receipt.name));
+        for platform in
+            [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::MacOs, arch: Arch::Arm64 }, Platform { os: Os::Windows, arch: Arch::X64 }]
+        {
+            assert!(compatible_asset(&UMI_OCR, platform, &release).is_none(), "{platform:?}");
         }
     }
 

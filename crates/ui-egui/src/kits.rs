@@ -1,10 +1,9 @@
 //! Role kits reuse curated details, comparison evidence and the guarded native bulk installer.
-use std::collections::{BTreeMap, BTreeSet};
-use std::sync::OnceLock;
+use std::collections::BTreeSet;
 
 use artcraft_launcher_core::{
     automation::{Operation, Request},
-    curated, kits, shifter,
+    classifica, curated, kits, shifter,
 };
 use egui::{RichText, Ui};
 use egui_extras::{Column, TableBuilder};
@@ -53,7 +52,7 @@ impl LauncherUi {
             });
             ui.add_space(12.0);
             if self.kits.ranking {
-                self.kit_rankings(ui, data, language);
+                self.kit_rankings(ui, language);
                 return;
             }
             let Some(kit) = data.kits.get(self.kits.role) else { return };
@@ -175,22 +174,28 @@ impl LauncherUi {
         }
     }
 
-    fn kit_rankings(&mut self, ui: &mut Ui, data: &kits::Dataset, language: &str) {
-        // Tab 0 is generated from the SH*FTER profiles; the published surveys follow it.
-        ui.horizontal_wrapped(|ui| {
-            ui.selectable_value(&mut self.kits.survey, 0, tl!("Confirmed open source alternatives"));
-            for (index, survey) in data.rankings.iter().enumerate() {
-                ui.selectable_value(&mut self.kits.survey, index + 1, survey.name.in_language(language));
-            }
-        });
-        let Some(index) = self.kits.survey.checked_sub(1) else {
-            self.kit_confirmed_ranking(ui);
+    fn kit_rankings(&mut self, ui: &mut Ui, language: &str) {
+        // The same report the agent tool serves: ranking 0 is generated from the SH*FTER profiles, the surveys follow it.
+        let Ok(report) = classifica::report() else {
+            ui.label(tl!("Comparison data unavailable"));
             return;
         };
-        let Some(survey) = data.rankings.get(index) else { return };
-        ui.heading(survey.name.in_language(language));
-        ui.label(survey.scope.in_language(language));
-        ui.hyperlink_to(&survey.publisher, &survey.source);
+        ui.horizontal_wrapped(|ui| {
+            for (index, ranking) in report.rankings.iter().enumerate() {
+                let name = if ranking.kind == classifica::Kind::Computed { tl!("Confirmed open source alternatives") } else { ranking.name.in_language(language) };
+                ui.selectable_value(&mut self.kits.survey, index, name);
+            }
+        });
+        let Some(ranking) = report.rankings.get(self.kits.survey) else { return };
+        if ranking.kind == classifica::Kind::Computed {
+            self.kit_confirmed_ranking(ui, report, ranking);
+            return;
+        }
+        ui.heading(ranking.name.in_language(language));
+        ui.label(ranking.scope.in_language(language));
+        if let (Some(publisher), Some(source)) = (&ranking.publisher, &ranking.source) {
+            ui.hyperlink_to(publisher, source);
+        }
         ui.add_space(12.0);
         let width = ui.available_width();
         TableBuilder::new(ui)
@@ -200,18 +205,18 @@ impl LauncherUi {
             .column(Column::exact(width * 0.18))
             .column(Column::remainder())
             .header(30.0, |mut header| {
-                for label in [tl!("Paid software"), survey.metric.in_language(language), tl!("Open source alternatives")] {
+                for label in [tl!("Paid software"), ranking.metric.in_language(language), tl!("Open source alternatives")] {
                     header.col(|ui| {
                         ui.strong(label);
                     });
                 }
             })
             .body(|mut body| {
-                for entry in &survey.entries {
+                for entry in &ranking.rows {
                     body.row((entry.apps.len() as f32 * 48.0).max(85.0), |mut row| {
                         row.col(|ui| {
                             ui.label(&entry.paid);
-                            self.compare_button(ui, &entry.paid, entry.compare.as_deref().or_else(|| shifter_profile(&entry.paid)));
+                            self.compare_button(ui, &entry.paid, entry.compare_profile.as_deref());
                         });
                         row.col(|ui| {
                             let value = format!("{}%", entry.value);
@@ -229,16 +234,13 @@ impl LauncherUi {
             });
     }
 
-    fn kit_confirmed_ranking(&mut self, ui: &mut Ui) {
-        let (Ok(data), Some(rows)) = (shifter::data(), confirmed_rows()) else {
-            ui.label(tl!("Comparison data unavailable"));
-            return;
-        };
+    fn kit_confirmed_ranking(&mut self, ui: &mut Ui, report: &'static classifica::Report, ranking: &'static classifica::Ranking) {
+        let rows = &ranking.rows;
         ui.heading(tl!("Confirmed open source alternatives"));
         ui.label(tl!(
             "One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality."
         ));
-        ui.label(format!("{} · {}", tl!("Evidence checked"), data.checked_on));
+        ui.label(format!("{} · {}", tl!("Evidence checked"), report.shifter_checked_on));
         ui.add_space(12.0);
         let width = ui.available_width();
         TableBuilder::new(ui)
@@ -256,23 +258,23 @@ impl LauncherUi {
             })
             .body(|body| {
                 // Only visible rows are built, so off-screen app pictures are not requested.
-                body.heterogeneous_rows(rows.iter().map(|(_, apps)| (apps.len() as f32 * 48.0).max(85.0)), |mut row| {
-                    let (profile, apps) = &rows[row.index()];
+                body.heterogeneous_rows(rows.iter().map(|row| (row.apps.len() as f32 * 48.0).max(85.0)), |mut row| {
+                    let entry = &rows[row.index()];
                     row.col(|ui| {
-                        ui.label(&profile.name);
-                        self.compare_button(ui, &profile.name, Some(&profile.id));
+                        ui.label(&entry.paid);
+                        self.compare_button(ui, &entry.paid, entry.compare_profile.as_deref());
                     });
                     row.col(|ui| {
-                        ui.label(apps.len().to_string()).accessible_name(format!(
+                        ui.label(entry.apps.len().to_string()).accessible_name(format!(
                             "{} · {}: {}",
-                            profile.name,
+                            entry.paid,
                             tl!("Confirmed alternatives"),
-                            apps.len()
+                            entry.apps.len()
                         ));
                     });
                     row.col(|ui| {
-                        ui.push_id(&profile.id, |ui| {
-                            for id in apps {
+                        ui.push_id(entry.compare_profile.as_deref().unwrap_or(&entry.paid), |ui| {
+                            for id in &entry.apps {
                                 self.kit_option(ui, id, None);
                             }
                         });
@@ -310,22 +312,7 @@ impl LauncherUi {
     }
 }
 fn shifter_profile(paid: &str) -> Option<&'static str> {
-    static NAMES: OnceLock<BTreeMap<String, &'static str>> = OnceLock::new();
-    let names = NAMES.get_or_init(|| {
-        let Ok(data) = shifter::data() else { return BTreeMap::new() };
-        data.profiles
-            .iter()
-            .flat_map(|profile| {
-                std::iter::once(&profile.name).chain(&profile.aliases).map(move |name| (shifter::normalize(name), profile.id.as_str()))
-            })
-            .collect()
-    });
-    names.get(&shifter::normalize(paid)).copied()
-}
-type RankedRows = Vec<(&'static shifter::Profile, Vec<&'static str>)>;
-fn confirmed_rows() -> Option<&'static RankedRows> {
-    static ROWS: OnceLock<Option<RankedRows>> = OnceLock::new();
-    ROWS.get_or_init(|| shifter::data().ok().map(shifter::Dataset::confirmed_alternatives)).as_ref()
+    shifter::data().ok()?.profile_named(paid).map(|profile| profile.id.as_str())
 }
 fn compact_count(count: u64) -> String {
     if count >= 1_000_000 {

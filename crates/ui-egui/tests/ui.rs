@@ -5467,6 +5467,61 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
     }
 }
 
+/// The window and the agent tool must show the same ranking: `classifica.json` is what `kit_rankings` serves.
+/// This reads what is on screen (labels and their positions) and fails on another number, a missing row or another order.
+#[test]
+fn the_ranking_window_shows_what_the_agent_tool_serves() {
+    let served: serde_json::Value = serde_json::from_str(include_str!("../../core/classifica.json")).unwrap();
+    let rankings = served["rankings"].as_array().unwrap();
+    assert!(rankings.len() >= 2 && rankings[0]["id"] == "confirmed");
+    for (language, kits, ranking_tab) in [("en", "Workflow Kits", "Ranking"), ("it", "Kit di lavoro", "Classifica")] {
+        let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
+        // Tall enough for every row: the table only builds the rows that are on screen.
+        h.set_size(egui::vec2(1440.0, 16000.0));
+        h.state_mut().as_mut().unwrap().settings.language = language.into();
+        h.run_steps(4);
+        h.get_by_role_and_label(egui::accesskit::Role::Button, kits).click_accesskit();
+        h.run_steps(4);
+        h.get_by_label(ranking_tab).click_accesskit();
+        h.run_steps(4);
+        for (index, ranking) in rankings.iter().enumerate() {
+            let name = ranking["name"][language].as_str().unwrap();
+            if index > 0 {
+                h.get_by_label(name).click_accesskit();
+                h.run_steps(4);
+            }
+            let rows = ranking["rows"].as_array().unwrap();
+            let percent = ranking["unit"] == "percent";
+            let mut tops = vec![];
+            for row in rows {
+                let paid = row["paid"].as_str().unwrap();
+                let figure = row["value"].as_f64().unwrap().to_string();
+                let figure = match (percent, language) {
+                    (false, _) => figure,
+                    (true, "it") => format!("{figure}%").replace('.', ","),
+                    (true, _) => format!("{figure}%"),
+                };
+                let paid_nodes: Vec<_> = h.query_all_by_label(paid).map(|node| (node.rect().top(), node.rect().left())).collect();
+                let top = h
+                    .query_all_by_label(&figure)
+                    .map(|node| (node.rect().top(), node.rect().left()))
+                    .find(|(top, left)| paid_nodes.iter().any(|(paid_top, paid_left)| (paid_top - top).abs() < 3.0 && left > paid_left))
+                    .unwrap_or_else(|| panic!("{language}/{name}: no row shows {paid} with {figure}"))
+                    .0;
+                tops.push(top);
+            }
+            assert!(tops.windows(2).all(|pair| pair[0] < pair[1]), "{language}/{name}: rows are not in the served order");
+            let compare = if language == "it" { "Confronta in SH*FTER · " } else { "Compare in SH*FTER · " };
+            let buttons = h.query_all_by_label_contains(compare).count();
+            let with_profile = rows.iter().filter(|row| !row["compare_profile"].is_null()).count();
+            assert_eq!(buttons, with_profile, "{language}/{name}: every row with a profile has its compare button, and only those");
+            if percent {
+                assert_eq!(h.query_all_by_label_contains("%").count(), rows.len(), "{language}/{name}: no other figure on screen");
+            }
+        }
+    }
+}
+
 /// Kits and SH*FTER in every complete language: their buttons stay inside the window, and the
 /// comparison opens SH*FTER with its own translated heading. With `ARTCRAFT_LAUNCHER_SNAPSHOTS`
 /// set, each language's Kits tab, ranking and SH*FTER page are saved as PNGs to look at.

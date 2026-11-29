@@ -7,6 +7,14 @@ use std::time::Duration;
 use tauri::{AppHandle, Context, Url, Wry};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
+/// A download is cut when no byte arrives for this long, so a slow line that is still alive finishes.
+const DOWNLOAD_IDLE: Duration = Duration::from_secs(30);
+/// Time to reach the server before the first byte; the same for the check and the download.
+const CONNECT_LIMIT: Duration = Duration::from_secs(15);
+/// The longest a whole download may take, however alive the line is. It bounds time, not memory:
+/// the updater keeps the file in memory, and its size is the one the signed release announces.
+const DOWNLOAD_TOTAL: Duration = Duration::from_secs(30 * 60);
+
 const ENDPOINT: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_ENDPOINT");
 const PUBLIC_KEY: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY");
 #[cfg(target_os = "macos")]
@@ -63,6 +71,12 @@ fn plugin_config(public_key: &str) -> serde_json::Value {
     })
 }
 
+/// The limits on every request of the updater, the download included: how long to reach the server and
+/// how long a connection may be silent. The caller sets `https_only` before this.
+fn limits(client: reqwest::ClientBuilder, idle: Duration) -> reqwest::ClientBuilder {
+    client.connect_timeout(CONNECT_LIMIT).read_timeout(idle)
+}
+
 pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Update>, &'static str> {
     let updater = app
         .updater_builder()
@@ -70,7 +84,7 @@ pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Up
         .map_err(|_| "channel_invalid")?
         .timeout(Duration::from_secs(15))
         .target(TARGET)
-        .configure_client(|client| client.https_only(true))
+        .configure_client(|client| limits(client.https_only(true), DOWNLOAD_IDLE))
         .build()
         .map_err(|_| "channel_invalid")?;
     let mut update = updater.check().await.map_err(|_| "check_failed")?;
@@ -78,7 +92,7 @@ pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Up
         if !trusted_url(&update.download_url) || update.signature.trim().is_empty() {
             return Err("release_invalid");
         }
-        update.timeout = Some(Duration::from_secs(180));
+        update.timeout = Some(DOWNLOAD_TOTAL);
     }
     Ok(update)
 }
@@ -237,7 +251,8 @@ fn elevated_error(code: Option<i32>) -> &'static str {
 mod tests {
     #[cfg(target_os = "linux")]
     use super::elevated_error;
-    use super::{channel, plugin_config, trusted_url};
+    use super::{Duration, STANDARD, channel, limits, plugin_config, trusted_url};
+    use base64::Engine as _;
 
     #[cfg(target_os = "linux")]
     #[test]
@@ -256,10 +271,21 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn the_interface_has_a_text_in_both_languages_for_a_changed_package() {
+    fn the_interface_explains_in_both_languages_every_error_the_user_can_act_on() {
         let script = include_str!("../../frontend/native.js");
-        let line = script.lines().find(|line| line.trim_start().starts_with("package_changed:")).expect("native.js explains package_changed");
-        assert_eq!(line.matches('\'').count(), 4, "one Italian and one English text: {line}");
+        let codes = [elevated_error(Some(126)), elevated_error(Some(127)), elevated_error(super::super::deb::dedicated_exit_code("package_changed"))];
+        assert_eq!(codes, ["installation_cancelled", "installation_permissions", "package_changed"]);
+        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed"]) {
+            let line = script
+                .lines()
+                .find(|line| line.trim_start().starts_with(&format!("{code}:")))
+                .unwrap_or_else(|| panic!("native.js has no text for {code}"));
+            let inside =
+                line.split_once('[').and_then(|(_, rest)| rest.rsplit_once(']')).map(|(inside, _)| inside).expect("a pair of texts in brackets");
+            let (italian, english) = inside.split_once("', '").unwrap_or_else(|| panic!("{code} has two texts: {line}"));
+            let (italian, english) = (italian.trim_start_matches('\''), english.trim_end_matches('\''));
+            assert!(!italian.is_empty() && !english.is_empty() && italian != english, "{code}: {line}");
+        }
     }
 
     #[test]
@@ -270,16 +296,42 @@ mod tests {
         assert!(!config.allow_downgrades);
     }
 
+    const URL: &str = "https://example.invalid/latest.json";
+
+    /// The public key of the minisign-verify test suite: a real key, valid as a channel's key.
+    fn real_key() -> String {
+        STANDARD.encode("untrusted comment: minisign public key E7620F1842B4E81F\nRWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3\n")
+    }
+
     #[test]
     fn channel_fails_closed_for_partial_and_invalid_configurations() {
-        for (endpoint, key) in [
-            (None, None),
-            (Some("https://example.invalid/latest.json"), None),
-            (None, Some("bad key")),
-            (Some("https://example.invalid/latest.json"), Some("bWluaXNpZ24=")),
-        ] {
-            assert!(channel(endpoint, key).is_err());
+        let key = real_key();
+        let not_utf8 = STANDARD.encode([0xff, 0xfe]);
+        // Neither half set is the one way to say "no channel"; anything else half-set is a broken build.
+        assert_eq!(channel(None, None).err(), Some("channel_disabled"));
+        let invalid = [
+            (Some(URL), None),
+            (None, Some(key.as_str())),
+            (Some(URL), Some("bad key")),
+            (Some(URL), Some("bWluaXNpZ24=")),
+            (Some(URL), Some(not_utf8.as_str())),
+            (Some("http://example.invalid/latest.json"), Some(key.as_str())),
+            (Some("https://example.invalid/latest.json?channel=beta"), Some(key.as_str())),
+            (Some("https://user:pass@example.invalid/latest.json"), Some(key.as_str())),
+            (Some("not a url"), Some(key.as_str())),
+        ];
+        for (endpoint, key) in invalid {
+            assert_eq!(channel(endpoint, key).err(), Some("channel_invalid"), "{endpoint:?} {key:?}");
         }
+    }
+
+    #[test]
+    fn a_complete_configuration_opens_the_channel_on_its_endpoint_and_trims_the_key() {
+        let key = real_key();
+        let padded = format!("  {key}\n");
+        let (channel, accepted) = channel(Some(URL), Some(&padded)).unwrap();
+        assert_eq!(channel.endpoint.as_str(), URL);
+        assert_eq!(accepted, key);
     }
 
     #[test]
@@ -293,5 +345,60 @@ mod tests {
         ] {
             assert_eq!(trusted_url(&url.parse().unwrap()), expected);
         }
+    }
+
+    /// A server on a free local port that sends `chunks` pieces of 10 bytes, `gap` apart; with
+    /// `silent_after`, it goes quiet for 5 seconds after that many pieces.
+    fn serve(chunks: usize, gap: Duration, silent_after: Option<usize>) -> std::net::SocketAddr {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            let Ok((mut socket, _)) = listener.accept() else { return };
+            let mut request = [0u8; 1024];
+            let _ = socket.read(&mut request);
+            let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", chunks * 10);
+            let _ = socket.write_all(head.as_bytes());
+            for sent in 0..chunks {
+                if silent_after == Some(sent) {
+                    std::thread::sleep(Duration::from_secs(5));
+                }
+                if socket.write_all(&[b'x'; 10]).and_then(|()| socket.flush()).is_err() {
+                    return;
+                }
+                std::thread::sleep(gap);
+            }
+        });
+        address
+    }
+
+    fn fetch(client: reqwest::ClientBuilder, address: std::net::SocketAddr) -> Result<usize, reqwest::Error> {
+        // The updater plugin installs this when it builds its client; a client built here needs it too.
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        tauri::async_runtime::block_on(async {
+            let mut response = client.build()?.get(format!("http://{address}/")).send().await?;
+            let mut received = 0;
+            while let Some(chunk) = response.chunk().await? {
+                received += chunk.len();
+            }
+            Ok(received)
+        })
+    }
+
+    #[test]
+    fn a_slow_line_that_keeps_sending_finishes_where_a_total_limit_would_have_cut_it() {
+        let (idle, total) = (Duration::from_secs(2), Duration::from_millis(700));
+        // 10 pieces, 100 ms apart: about a second in all, longer than the total limit below.
+        let cut = fetch(reqwest::Client::builder().timeout(total), serve(10, Duration::from_millis(100), None));
+        assert!(cut.is_err_and(|error| error.is_timeout()), "the download must outlast the total limit for this test to mean anything");
+        assert_eq!(fetch(limits(reqwest::Client::builder(), idle), serve(10, Duration::from_millis(100), None)).unwrap(), 100);
+    }
+
+    #[test]
+    fn a_line_that_goes_silent_is_cut_after_the_idle_time_not_the_total_time() {
+        let started = std::time::Instant::now();
+        let result = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2)));
+        assert!(result.is_err_and(|error| error.is_timeout()));
+        assert!(started.elapsed() < Duration::from_secs(4), "it waited for the silence to end instead of cutting it");
     }
 }

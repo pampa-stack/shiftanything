@@ -430,6 +430,7 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         return release.assets.iter().find(|asset| crate::release::reviewed_windows_msi_asset(repo, release, asset)).map(|asset| (asset, kind));
     }
     if platform.os == Os::Linux
+        && (platform.arch == Arch::X64 || !crate::release::linux_lot_appimage(stems))
         && let Some(app) = crate::release::qualified_linux_appimage_recipe(stems)
             .or_else(|| [crate::curated::GHOST_DOWNLOADER, crate::curated::HANDY].iter().find(|app| stems.contains(&app.id)))
     {
@@ -762,6 +763,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform == linux_x64;
     }
+    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
     if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
         return true;
     }

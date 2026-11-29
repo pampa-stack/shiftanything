@@ -1,0 +1,5 @@
+-00  2026-11-29 15:49:58.266724 37 WARNING SecureStorageUtils write exception PlatformException(KeyringLocked, KeyringLocked, null, null) 
+-00  2026-11-29 15:50:21.026544 37 WARNING launch 1.2.26.2933 /tmp/appimage_extracted_32c4dd4c9f6ce5cfd47027d7b06b416a/karing, [], /tmp/appimage_extracted_32c4dd4c9f6ce5cfd47027d7b06b416a, /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/data/com.nebula.karing 
+-00  2026-11-29 15:50:21.057753 37 WARNING FastCachedImageConfig.init() exception: MissingPlatformDirectoryException(Unable to get application documents directory) 
+-00  2026-11-29 15:50:24.065470 37 WARNING SecureStorageUtilsSecureStorageUtils read exception PlatformException(KeyringLocked, KeyringLocked, null, null) 
+-00  2026-11-29 15:50:24.088364 37 WARNING SecureStorageUtils write exception PlatformException(KeyringLocked, KeyringLocked, null, null) 

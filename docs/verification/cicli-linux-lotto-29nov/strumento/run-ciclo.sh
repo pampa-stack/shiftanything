@@ -47,6 +47,9 @@ show() {
 cleanup() {
     # Profile and downloads are disposable; only the proof folder stays.
     chmod -R u+rwX "$home" "$w/tmp" 2>/dev/null || true
+    # What the launcher logged about each opening, kept for the proof before the profile goes.
+    rm -rf "$proof/launcher-logs"
+    cp -r "$home/data/shiftanything/logs" "$proof/launcher-logs" 2>/dev/null || true
     rm -rf "$home" "$w/tmp" "$w/dl"
     rm -rf "$w"/tmp-*
     say "profile removed"
@@ -69,5 +72,6 @@ comm -23 "$proof/config-after-open-old.txt" "$proof/config-after-remove.txt" | t
 test ! -s "$proof/config-lost.txt"
 (cd "$home" && find . -path ./config -prune -o -path ./cache -prune -o -path ./state -prune -o -path ./runtime -prune -o -print | sort) > "$proof/left-after-remove.txt"
 ls "$home/Applications" | wc -l | grep -qx 0
-ls "$desktop" 2>/dev/null | wc -l | grep -qx 0
+# The launcher's own menu entry is gone; an app may have written entries of its own (a URL handler).
+! grep -rlF 'X-ArtCraft-Launcher=true' "$desktop" 2>/dev/null
 say "PASS NATIVE APPIMAGE CYCLE $id; DATA KEPT"

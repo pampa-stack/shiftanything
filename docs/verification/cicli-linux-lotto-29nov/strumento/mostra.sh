@@ -1,10 +1,15 @@
 #!/bin/bash
 # Runs INSIDE the container (Ubuntu 24.04, Xvfb + xfwm4, no network): opens the installed app through
-# the launcher's `Launch` command, waits, and saves one capture of the app's own window.
+# the launcher's `Launch` command, waits for its window to settle, and saves one capture of the
+# app's own window (not the screen).
 # Usage: mostra.sh <id> <phase open-old|open-new> <settle seconds>
+# Env: PROBE (the cycle tool), OUT (proof folder), LOTTO_MIN_AREA (smallest window that counts as the
+# app's main window, default 100000 px: splash screens are smaller), LOTTO_STABLE (identical captures in
+# a row, 4 s apart, default 6).
 set -uo pipefail
 id=$1 phase=$2 settle=${3:-20}
 probe=${PROBE:?} out=${OUT:?}
+min_area=${LOTTO_MIN_AREA:-100000} need=${LOTTO_STABLE:-6}
 export DISPLAY=:88 APPIMAGE_EXTRACT_AND_RUN=1 LIBGL_ALWAYS_SOFTWARE=1 LC_ALL=C.UTF-8
 mkdir -p "$out"
 Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp -ac > "$out/$phase-xvfb.log" 2>&1 &
@@ -12,30 +17,50 @@ for ((n=0;n<50;n++)); do xdotool getdisplaygeometry >/dev/null 2>&1 && break; sl
 xfwm4 --compositor=off > "$out/$phase-wm.log" 2>&1 &
 sleep 1
 "$probe" "$id" "$phase" || { echo "FAIL probe $phase"; exit 40; }
-window=''
-for ((n=0;n<$((settle*2+240));n++)); do
-    best=0
+
+# The largest visible top-level window: prints "<id> <area>", or nothing.
+largest() {
+    local best=0 pick='' candidate area
     for candidate in $(xdotool search --onlyvisible --name '.' 2>/dev/null); do
         area=$(xwininfo -id "$candidate" 2>/dev/null | awk '/Width:/{w=$2} /Height:/{h=$2} END{print w*h+0}')
-        if (( area > best && area > 200*150 && area < 1280*800*2 )); then best=$area; window=$candidate; fi
+        if (( area > best && area > 200*150 && area < 1280*800*2 )); then best=$area pick=$candidate; fi
     done
-    [[ -n $window ]] && break
+    [[ -n $pick ]] && echo "$pick $best"
+}
+
+window='' area=0
+for ((n=0;n<$((settle*2+840));n++)); do
+    read -r window area < <(largest) && break
     sleep .5
 done
 [[ -n $window ]] || { echo "FAIL no window $phase"; xwininfo -root -tree > "$out/$phase-tree.txt"; ps aux > "$out/$phase-ps.txt"; exit 41; }
 sleep "$settle"
-# The window may have been replaced while the app settled (splash, then main window): take the largest again.
-best=0
-for candidate in $(xdotool search --onlyvisible --name '.' 2>/dev/null); do
-    area=$(xwininfo -id "$candidate" 2>/dev/null | awk '/Width:/{w=$2} /Height:/{h=$2} END{print w*h+0}')
-    if (( area > best && area > 200*150 && area < 1280*800*2 )); then best=$area; window=$candidate; fi
+
+# Capture the largest window every 4 s. The capture counts when the window is big enough to be the
+# main one, not blank, and identical to the one before; it is kept once it has stayed that way
+# `need` times in a row (a splash screen or a loading state does not last that long), for at most 6
+# minutes. If that never happens the last capture is kept and the log says so.
+prev='' same=0 spread=0 sum=''
+for ((n=0;n<90;n++)); do
+    if read -r candidate area < <(largest); then window=$candidate; else sleep 4; continue; fi
+    if xwd -silent -id "$window" > "$out/$phase.xwd" 2>/dev/null && convert "xwd:$out/$phase.xwd" "png:$out/$phase.png" 2>/dev/null; then
+        sum=$(sha256sum "$out/$phase.png" | cut -d' ' -f1)
+        spread=$(convert "$out/$phase.png" -format '%[fx:standard_deviation>0.005?1:0]' info:)
+        if [[ $sum == "$prev" && $spread == 1 && $area -ge $min_area ]]; then same=$((same+1)); else same=0; fi
+        prev=$sum
+        (( same >= need )) && break
+    else
+        same=0
+    fi
+    sleep 4
 done
+rm -f "$out/$phase.xwd"
+echo "CAPTURE $phase attempts=$((n+1)) area=$area non_blank=$spread identical_in_a_row=$same"
 {
     echo "title=$(xdotool getwindowname "$window" 2>/dev/null)"
     xprop -id "$window" WM_CLASS WM_NAME _NET_WM_PID 2>/dev/null
     xwininfo -id "$window" | grep -E 'Width|Height'
 } > "$out/$phase-window.txt"
-xwd -silent -id "$window" | convert xwd:- "png:$out/$phase.png"
 echo "GUI $phase window=$window $(head -1 "$out/$phase-window.txt")"
 # The app's own small log files: they often name the version that was running.
 mkdir -p "$out/$phase-logs"
@@ -43,3 +68,4 @@ find "$HOME" -type f -name '*.log' -size -300k -not -path "$HOME/data/shiftanyth
     cp -- "$log" "$out/$phase-logs/$(echo "${log#"$HOME"/}" | tr '/' '_')" 2>/dev/null || true
 done
 ps -eo pid,args --sort=pid | grep -v -E 'ps -eo|grep' > "$out/$phase-ps.txt"
+(( same >= need ))

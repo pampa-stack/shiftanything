@@ -30617,24 +30617,24 @@
       "windows": "https://github.com/yetone/magpie/releases/tag/v0.1.4915"
     },
     "release": {
-      "version": "v0.1.5074",
+      "version": "v0.1.5076",
       "date": "2026-11-29",
-      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5074",
+      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5076",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 95481312,
-          "size_max": 103348792
+          "size_min": 95485408,
+          "size_max": 103361080
         },
         {
           "platform": "macos",
-          "size_min": 42767221,
-          "size_max": 52308679
+          "size_min": 42771627,
+          "size_max": 52324214
         },
         {
           "platform": "windows",
-          "size_min": 99813376,
-          "size_max": 108622848
+          "size_min": 99821568,
+          "size_max": 108632576
         }
       ]
     }
@@ -43464,7 +43464,7 @@
       {
         "kind": "cli",
         "official": true,
-        "source": "https://docs.frappe.io/helpdesk/ai-agents",
+        "source": "https://github.com/frappe/frappectl#readme",
         "verified_at": "2026-11-29",
         "auth": "oauth"
       }

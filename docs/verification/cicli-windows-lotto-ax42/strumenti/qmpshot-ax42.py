@@ -18,6 +18,9 @@ time.sleep(1)
 data = open(ppm, 'rb').read(); os.remove(ppm)
 parts = data.split(b'\n', 3); w, h = map(int, parts[1].split()); px = parts[3]
 l, t, r, b = max(0, l), max(0, t), min(w, r), min(h, b)
+# A window taller than the work area is drawn under the taskbar: leave the taskbar's 48 rows out (not for a full-screen window).
+if t >= 0 and b > h - 48:
+    b = h - 48
 if r - l < 50 or b - t < 50:
     print(f'WINDOW_TOO_SMALL {l} {t} {r} {b}'); sys.exit(1)
 raw = b''.join(b'\x00' + px[(y * w + l) * 3:(y * w + r) * 3] for y in range(t, b))

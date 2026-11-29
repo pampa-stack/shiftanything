@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install v5.4.5
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\solomd-v5.4.5.json
+OFFICIAL https://github.com/zhitongblog/solomd/releases/download/v5.4.5/SoloMD_5.4.5_x64_en-US.msi bytes=15257600 sha256=f6dad4003e57b7f469fa04f189b791a35419e067d69f6dbdc533bd5d7e8c5910
+PINNED v5.4.5 from GitHub
+AFTER version=5.4.5 source=Msi location=C:\Program Files\SoloMD\solomd.exe package={5D94D812-F743-4653-90E6-0023E23BF90D}
+VERIFIED SoloMD_5.4.5_x64_en-US.msi v5.4.5 bytes=15257600 sha256=f6dad4003e57b7f469fa04f189b791a35419e067d69f6dbdc533bd5d7e8c5910
+PASS install 14.4s: SoloMD installed: 5.4.5
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\solomd.txt
+### launch
+BEFORE version=5.4.5 source=Msi location=C:\Program Files\SoloMD\solomd.exe package={5D94D812-F743-4653-90E6-0023E23BF90D}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name     Id MainWindowTitle     FileVersion Path                              
+----     -- ---------------     ----------- ----                              
+SoloMD 5184 Welcome.md — SoloMD 5.4.5       C:\Program Files\SoloMD\solomd.exe
+
+
+
+### window
+WINDOW 39 0 1257 784 Welcome.md — SoloMD
+### close
+
+Name     Id MainWindowTitle     FileVersion Path                              
+----     -- ---------------     ----------- ----                              
+SoloMD 5184 Welcome.md — SoloMD 5.4.5       C:\Program Files\SoloMD\solomd.exe
+
+
+
+CLOSED 1
+### update v5.4.6
+BEFORE version=5.4.5 source=Msi location=C:\Program Files\SoloMD\solomd.exe package={5D94D812-F743-4653-90E6-0023E23BF90D}
+RELEASE_JSON C:\sq\wax\releases\solomd-v5.4.6.json
+OFFICIAL https://github.com/zhitongblog/solomd/releases/download/v5.4.6/SoloMD_5.4.6_x64_en-US.msi bytes=15261696 sha256=ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22
+AFTER version=5.4.6 source=Msi location=C:\Program Files\SoloMD\solomd.exe package={387847D8-91C6-45C1-AD47-A5495EB4D15C}
+VERIFIED SoloMD_5.4.6_x64_en-US.msi v5.4.6 bytes=15261696 sha256=ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22
+PASS update 3.5s: SoloMD updated to 5.4.6
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\SoloMD\SoloMD.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=5.4.6 source=Msi location=C:\Program Files\SoloMD\solomd.exe package={387847D8-91C6-45C1-AD47-A5495EB4D15C}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name      Id MainWindowTitle     FileVersion Path                              
+----      -- ---------------     ----------- ----                              
+SoloMD 15016 Welcome.md — SoloMD 5.4.6       C:\Program Files\SoloMD\solomd.exe
+
+
+
+### window
+WINDOW 39 0 1257 784 Welcome.md — SoloMD
+### close
+
+Name      Id MainWindowTitle     FileVersion Path                              
+----      -- ---------------     ----------- ----                              
+SoloMD 15016 Welcome.md — SoloMD 5.4.6       C:\Program Files\SoloMD\solomd.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=5.4.6 source=Msi location=C:\Program Files\SoloMD\solomd.exe package={387847D8-91C6-45C1-AD47-A5495EB4D15C}
+AFTER none
+PASS uninstall 2.3s: SoloMD was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\solomd.txt
+EXE_PRESENT C:\Program Files\SoloMD\SoloMD.exe = False
+UNINSTALL_ENTRIES_LEFT=0

@@ -16,7 +16,7 @@ Dieci voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `
 | Voce | Cosa fa | Limite |
 |---|---|---|
 | `test-python` | `unittest discover` su `tools/tests` | con 0 test eseguiti è rosso; i test `.mjs` non girano (niente Node) |
-| `verifica-mcp` | `tools/verify_mcp.py` con le ruote fissate nel file, poi `tools/tests/test_verify_mcp_ponte.py` nello stesso venv (#99) | rosso se un test fallisce o **salta** (nel venv `mcp` c'è, quindi non deve saltare); se la PR non ha quel file, non succede niente |
+| `verifica-mcp` | `tools/verify_mcp.py` con le ruote fissate nel file, poi `tools/tests/test_verify_mcp_ponte.py` nello stesso venv (#99) | rosso se un test fallisce, **salta** o è segnato «atteso come rotto» (nel venv `mcp` c'è, quindi non deve saltare); se la PR non ha quel file, non succede niente |
 | `rust-fmt`, `rust-clippy`, `rust-test` | `fmt --check`, clippy `-D warnings`, test con `--no-fail-fast`, su tutto il workspace (Linux) | |
 | `wasm` | `cargo xtask wasm` e clippy per `wasm32` come il job `web` | non fa `packaging/web/package.sh` (serve `trunk`) |
 | `windows` | clippy e `cargo test --no-run` del crate Tauri con `windows-lifecycle` per `x86_64-pc-windows-gnu` (ticket #20) | compila e collega, **non esegue** i test Windows; `gnu`, non `msvc` |
@@ -25,7 +25,7 @@ Dieci voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `
 
 ### L'edizione e il ramo base che si muove
 
-La descrizione di `vps/edizione` comincia con `unione con <12 caratteri>:`, la punta del ramo base usata. Se dopo l'esito il ramo base si muove (come il 29 novembre: la #88 è entrata prima della #80, e la #80 era verde contro un ramo base senza la #88), al giro dopo si rifà **solo** `edizione` per ogni PR già finita (dopo le PR nuove, nei limiti di `CONTROLLI_MAX_PR`), si riscrive il suo status con la punta nuova e si ricalcola `vps/controlli` con gli esiti già scritti degli altri passi (il link del riassunto resta quello del giro intero, quello dell'edizione è un log a parte). Non si scrive mai `pending` sul riassunto. Se l'edizione finisce in `error` (tempo, disco) si ritenta al massimo 3 volte per la stessa punta e il riassunto non cambia.
+La descrizione di `vps/edizione` comincia con `unione con <12 caratteri>:`, la punta del ramo base usata. Se dopo l'esito il ramo base si muove (come il 29 novembre: la #88 è entrata prima della #80, e la #80 era verde contro un ramo base senza la #88), al giro dopo si rifà **solo** `edizione` per ogni PR già finita (dopo le PR nuove, nei limiti di `CONTROLLI_MAX_PR`), si riscrive il suo status con la punta nuova e si ricalcola `vps/controlli` con gli esiti già scritti degli altri passi (il link del riassunto resta quello del giro intero, quello dell'edizione è un log a parte). Non si scrive mai `pending` sul riassunto. Se l'edizione finisce in `error` (tempo, disco, un guasto del ricontrollo) il riassunto diventa rosso («non eseguiti: edizione»: un verde non verificato sulla punta nuova non c'è) e si ritenta da sola al massimo 3 volte per la stessa punta, senza rifare la PR intera. Se il guasto avviene dopo i passi sulla testa di un giro intero, i loro esiti si pubblicano lo stesso e l'edizione è `error`. Serve git 2.38 o più (`git merge-tree --write-tree`): sotto, il giro esce con codice 7.
 
 Non c'è: macOS, FreeBSD, Nix, SonarCloud, la prova PowerShell del file firmato, il controllo dei `.rs` non raggiunti da un `mod`.
 
@@ -102,6 +102,7 @@ Tetti: 45 minuti per passo, 2 ore per PR, 3 ore per giro (`CONTROLLI_TEMPO_PASSO
 ## Limiti da conoscere
 
 - `vps/edizione` e i test del ponte MCP non si confrontano col ramo base: se il ramo base è rosso per l'edizione, ogni PR aperta diventa rossa finché non entra la correzione (una PR che la porta diventa verde).
+- Due PR con la stessa testa e basi diverse si pestano lo status `vps/edizione` (è uno per commit): la punta scritta cambia a ogni giro e l'edizione si rifà a ogni giro.
 - Se una PR cancella `test_verify_mcp_ponte.py` il passo non lo nota (senza file non succede niente); si vede nel diff e la regola 31 di `AGENTS.md` lo vieta.
 - Nell'immagine non c'è il pacchetto `cryptography`: i test di firma di `test_catalogo_remoto.py` (`SigningTests`) si saltano in silenzio, quelli sui dati veri (`RealDataTests`) no.
 - Ogni ricontrollo dell'edizione compila `core`: con il ramo base che si muove spesso e molte PR aperte costa una compilazione per PR a ogni mossa.

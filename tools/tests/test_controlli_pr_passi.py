@@ -17,6 +17,7 @@ PASSING = "import unittest\nclass T(unittest.TestCase):\n    def test_ok(self):\
 SKIPPED = "import unittest\n@unittest.skip('manca mcp')\nclass T(unittest.TestCase):\n    def test_ok(self):\n        pass\n"
 FAILING = "import unittest\nclass T(unittest.TestCase):\n    def test_rotto(self):\n        self.fail('rotto')\n"
 EMPTY = "import unittest\n"
+EXPECTED_FAILURE = "import unittest\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_rotto(self):\n        self.fail('rotto')\n"
 
 
 class Workdir(unittest.TestCase):
@@ -63,6 +64,10 @@ class BridgeTestsStep(Workdir):
         result = self.run_part()
         self.assertEqual(result.returncode, 1)
         self.assertIn("SENZA-CONFRONTO: test_verify_mcp_ponte falliti", result.stdout)
+
+    def test_a_test_marked_as_expected_to_fail_cannot_hide_a_broken_bridge(self):
+        self.write("tools/tests/test_verify_mcp_ponte.py", EXPECTED_FAILURE)
+        self.assertEqual(self.run_part().returncode, 1)
 
     def test_a_file_with_no_tests_fails(self):
         self.write("tools/tests/test_verify_mcp_ponte.py", EMPTY)

@@ -652,16 +652,80 @@ class CycleTests(unittest.TestCase):
             self.run_cycle(CONTROLLI_TEMPO_PASSO="1")
         runs = [entry for entry in self.runs() if entry["key"] == "head:edizione"]
         self.assertEqual(len(runs), 1 + checks.MAX_ATTEMPTS)
-        self.assertEqual(self.final(checks.SUMMARY)["state"], "success", "un error dell'edizione non cambia il riassunto: niente giro intero")
         self.assertEqual(self.final("vps/edizione")["state"], "error")
+        summary = self.final(checks.SUMMARY)
+        self.assertEqual(summary["state"], "failure", "un'edizione non eseguita non lascia un verde non verificato, e non fa rifare la PR intera (sarebbe `error`)")
+        self.assertIn("non eseguiti: edizione", summary["description"])
+        self.assertEqual(len([entry for entry in self.runs() if entry["key"] == "head:test-python"]), 1)
 
     def test_new_pull_requests_go_before_the_edition_rechecks(self):
         self.run_cycle()
+        seed = self.root / "seed"
+        self.git(seed, "checkout", "-q", "-b", "pr2", "main")
+        (seed / "altra-pr.txt").write_text("un'altra PR\n", encoding="utf-8")
+        self.git(seed, "add", "-A")
+        self.git(seed, "commit", "-q", "-m", "un'altra PR")
+        head2 = self.git(seed, "rev-parse", "HEAD")
+        self.git(seed, "push", "-q", str(self.root / "origin.git"), f"{head2}:refs/pull/2/head")
         self.advance_base()
-        self.write_pulls([self.pull(1, self.head), self.pull(2, self.head)])
+        self.write_pulls([self.pull(1, self.head), self.pull(2, head2)])
+        before = len(self.posts())
         self.run_cycle(CONTROLLI_MAX_PR="1")
-        # la PR 2 ha la stessa testa della 1 (già con esito): niente di nuovo; con una sola casella si fa il ricontrollo
-        self.assertEqual([entry["key"] for entry in self.runs() if entry["key"] == "head:edizione"].count("head:edizione"), 2)
+        new = self.posts()[before:]
+        self.assertTrue(new and all(post["sha"] == head2 for post in new), "con una sola casella si controlla la PR nuova, non si ricontrolla la vecchia")
+        self.assertEqual(self.final(checks.SUMMARY)["sha"], head2)
+        self.run_cycle(CONTROLLI_MAX_PR="1")
+        self.assertEqual(self.posts()[-1]["sha"], self.head, "il giro dopo, con la casella libera, tocca il ricontrollo")
+
+    def test_a_rechecked_edition_recomputes_the_summary_even_when_another_step_ended_in_error(self):
+        broken = {"head:rust-test": {"exit": 101, "out": "test nuovo ... FAILED\n"}, "head:wasm": {"sleep": 60}}
+        self.scenario({**broken, "head:edizione": {"exit": 1, "out": "SENZA-CONFRONTO: catalogo_remoto.py check\n"}})
+        self.run_cycle(CONTROLLI_TEMPO_PASSO="1")
+        first = self.final(checks.SUMMARY)
+        self.assertEqual(first["state"], "failure")
+        self.assertIn("falliti: rust-test edizione", first["description"])
+        self.assertIn("non eseguiti: wasm", first["description"])
+        self.scenario(broken)
+        self.advance_base()
+        self.run_cycle(CONTROLLI_TEMPO_PASSO="1")
+        self.assertEqual(self.final("vps/edizione")["state"], "success")
+        again = self.final(checks.SUMMARY)
+        self.assertIn("(edizione rifatta)", again["description"], "il riassunto è stato riscritto anche con un passo in `error`")
+        self.assertIn("falliti: rust-test, non eseguiti: wasm", again["description"], "l'edizione ora verde non è più fra i falliti")
+
+    def test_an_exception_while_rechecking_the_edition_counts_as_an_attempt_and_stops_after_three(self):
+        self.run_cycle()
+        self.advance_base()
+        with mock.patch.object(checks.Checker, "merge_run", side_effect=RuntimeError("guasto")):
+            for _ in range(5):
+                self.run_cycle()
+        errors = [post for post in self.posts_of("vps/edizione") if post["state"] == "error"]
+        self.assertEqual(len(errors), checks.MAX_ATTEMPTS)
+        self.assertTrue(all(post["description"].startswith("unione con ") for post in errors))
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "failure")
+
+    def test_a_failure_to_read_the_base_after_the_head_steps_does_not_lose_their_results(self):
+        with mock.patch.object(checks.Checker, "base_tip", side_effect=RuntimeError("fetch fallito")):
+            self.run_cycle()
+        self.assertEqual(self.final("vps/test-python")["state"], "success")
+        self.assertEqual(self.final("vps/edizione")["state"], "error")
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "error")
+
+    def test_the_base_tip_is_the_branch_asked_for_and_not_one_that_ends_with_the_same_name(self):
+        seed = self.root / "seed"
+        self.git(seed, "checkout", "-q", "-b", "a/main", "pr")
+        self.git(seed, "push", "-q", str(self.root / "origin.git"), "a/main:refs/heads/a/main")
+        main_tip = self.git(self.root / "origin.git", "rev-parse", "refs/heads/main")
+        checker = checks.Checker(checks.config_from(checks.parse(["--repo", REPO, "--copia", str(self.copy), "--stato", str(self.state)])))
+        self.assertEqual(checker.remote_tip("main"), main_tip)
+        self.assertEqual(checker.remote_tip("non-esiste"), "")
+
+    def test_only_the_two_guard_steps_can_skip_the_comparison_with_the_base(self):
+        out = "test a ... FAILED\nSENZA-CONFRONTO: finto\n"
+        self.scenario({"head:rust-test": {"exit": 101, "out": out}, "base:rust-test": {"exit": 101, "out": "test a ... FAILED\n"}})
+        self.run_cycle()
+        self.assertEqual(self.final("vps/rust-test")["state"], "success")
+        self.assertIn("già rotto sul ramo base", self.final("vps/rust-test")["description"])
 
     def test_a_skipped_or_failed_bridge_test_is_red_and_never_compared_with_the_base(self):
         out = "test_verify_mcp_ponte: 2 saltati\nSENZA-CONFRONTO: test_verify_mcp_ponte saltati o assenti\n"

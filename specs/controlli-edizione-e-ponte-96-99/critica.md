@@ -23,3 +23,20 @@ Data: 29 novembre 2026. Piano criticato: `plan.md` della prima stesura.
 | 9 | Riassunto ricalcolato dagli status | media | **Accolto.** Ultimo status per contesto, solo se tutti i passi sono finiti; log dell'edizione a parte, link del riassunto invariato. |
 | 10 | `judge` per i passi sull'unione; conflitti senza nomi | bassa | **Accolto.** Motivo senza confronto; `--name-only` per i file in conflitto. |
 | 11 | `refs/pull/N/merge` di GitHub come alternativa | bassa | **Scartato:** si aggiorna in ritardo e non dice la punta usata. |
+
+## Revisione del codice (fase 7)
+
+Claude, sessione nuova in sola lettura, sul codice finito. Nessun problema grave. 10 punti, 9 accolti:
+
+| # | Problema | Decisione |
+|---|---|---|
+| 1 | Ricontrollo: se un altro passo è `error` il riassunto non si ricalcola e resta un rosso falso | **Accolto.** Il riassunto si ricalcola anche con passi in `error`. |
+| 2 | Un guasto di `base_tip` dopo 40 minuti di passi manda tutto in `error` e svuota `target/head` | **Accolto.** Solo l'edizione va in `error`; i risultati sulla testa si pubblicano. |
+| 3 | Eccezione nel ricontrollo: nessuno status, tentativi non contati, `target/head` svuotato | **Accolto.** Scrive `error` con la punta, conta come tentativo, nessuno svuotamento. |
+| 4 | Test «le PR nuove vanno prima» non lo provava | **Accolto.** Riscritto con una PR nuova vera. |
+| 5 | Due PR con la stessa testa si pestano gli status | **Accolto in parte.** Status riletti prima di decidere; il caso a basi diverse resta un limite scritto. |
+| 6 | `ls-remote` con un nome che finisce uguale restituisce il ramo sbagliato | **Accolto.** Si accetta solo il nome esatto. Test con un ramo `a/main`. |
+| 7 | Riga morta in `edition_due`; edizione in `error` lascia il riassunto verde | **Accolto.** Riga tolta; l'edizione non eseguita rende il riassunto rosso. |
+| 8 | `expectedFailure` nasconde un ponte rotto; cancellare il file del ponte toglie il controllo | **Accolto il primo**, il secondo è un limite scritto. |
+| 9 | `SENZA-CONFRONTO` vale per ogni passo | **Accolto.** Solo `verifica-mcp` e `edizione`. |
+| 10 | `merge-tree --write-tree` richiede git 2.38 | **Accolto.** Controllo a inizio giro (uscita 7). |

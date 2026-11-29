@@ -70,6 +70,7 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
         "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
+        "localai" => ("Development;", Some("local-ai-launcher")),
         _ => ("Graphics;", None),
     }
 }

@@ -762,7 +762,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform == linux_x64;
     }
-    if crate::release::qualified_linux_appimage_recipe(stems).is_some() {
+    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
+        return true;
+    }
+    if crate::release::qualified_linux_appimage_recipe(stems).is_some() && !crate::release::linux_lot_appimage(stems) {
         return platform == linux_x64
             || (platform == mac_arm64
                 && ([crate::curated::DYAD.id, NEOVIDE.id, crate::curated::OPENSCREEN.id, crate::curated::TERMIX.id]

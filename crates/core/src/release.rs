@@ -1014,7 +1014,16 @@ pub fn qualified_linux_appimage_recipe(stems: &[&str]) -> Option<&'static crate:
         ULTIMAKER_CURA,
         VOICE_STUDIO,
     ];
-    RECIPES.iter().find(|app| stems.contains(&app.id))
+    RECIPES.iter().chain(LINUX_LOT_APPIMAGES).find(|app| stems.contains(&app.id))
+}
+
+/// AppImage recipes added with the 29 November Linux lot (`docs/verification/cicli-linux-lotto-29nov`).
+/// They are Linux x86_64 only: other systems keep the rules they had before the lot.
+const LINUX_LOT_APPIMAGES: &[crate::CraftApp] = &[crate::curated::LOCALAI];
+
+/// Whether one of `stems` is an app whose AppImage recipe belongs to the 29 November lot.
+pub fn linux_lot_appimage(stems: &[&str]) -> bool {
+    LINUX_LOT_APPIMAGES.iter().any(|app| stems.contains(&app.id))
 }
 
 pub fn qualified_linux_appimage_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
@@ -2365,8 +2374,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("simplex-desktop-windows-x86_64.msi", 265_969_664, "3979dda4c44f67e7bfcb5c8fd2378537b72af6e7e3c73118344935a2e5c31b0b"),
         ],
         ("mudler/LocalAI", "v5.0.0") => &[("LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62")],
-        ("mudler/LocalAI", "v5.0.1") => &[("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85")],
-        ("mudler/LocalAI", "v5.1.0") => &[("LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0")],
+        ("mudler/LocalAI", "v5.0.1") => &[
+            ("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85"),
+            ("LocalAI-Launcher-x86_64.AppImage", 137_495_923, "5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c"),
+        ],
+        ("mudler/LocalAI", "v5.1.0") => &[
+            ("LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0"),
+            ("LocalAI-Launcher-x86_64.AppImage", 137_541_102, "e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e"),
+        ],
         ("HKUDS/DeepTutor", "v1.7.3") => {
             &[("Open-DeepTutor-MacOS-Apple-Silicon-v1.7.3.dmg", 504_015_269, "cc48aa2dd80a78856233cfbf23d8934f2aebea9d1e69012a13923d59c5030699")]
         }
@@ -3432,6 +3447,48 @@ mod tests {
                 release.assets = vec![other_edition];
                 assert_eq!(pick(&release, mac), None, "{edition}");
             }
+        }
+    }
+
+    /// The 29 November lot (`docs/verification/cicli-linux-lotto-29nov`): each app offers only the
+    /// AppImage whose name, size and SHA-256 are in `reviewed_assets`, on Linux x86_64, and no other
+    /// system's rules moved.
+    #[test]
+    fn linux_lot_selects_only_reviewed_appimages() {
+        use crate::{
+            Arch, Os, PackageKind, Platform,
+            curated::LOCALAI,
+            platform::{pick_asset, recipe_platform_verified},
+        };
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        // (app, tags with a receipt, a later tag with none)
+        for (app, tags, next) in [(LOCALAI, &["v5.0.1", "v5.1.0"][..], "v5.1.1")] {
+            assert!(linux_lot_appimage(&[app.id]) && recipe_platform_verified(&[app.id], linux));
+            let pick =
+                |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::AppImage]).map(|(asset, _)| asset.clone());
+            for tag in tags {
+                let expected = reviewed_assets(app.repo, tag).find(|asset| asset.name.ends_with(".AppImage")).unwrap();
+                assert!(expected.size > 0 && is_hex64(expected.sha256.as_deref().unwrap()), "{tag}");
+                let api = |size: u64| serde_json::json!({"tag_name": tag, "assets": [{"name": expected.name, "size": size, "browser_download_url": expected.url}]});
+                let mut release = parse_github_release(&api(expected.size).to_string(), app.repo).unwrap();
+                assert_eq!(pick(&release, linux), Some(expected.clone()), "{tag}");
+                assert_eq!(pick(&release_from_sums(app.repo, tag, &[]), linux), Some(expected.clone()), "{tag}");
+                // A file of another size, another hash or another name is not the reviewed one.
+                let other_size = parse_github_release(&api(expected.size + 1).to_string(), app.repo).unwrap();
+                assert_eq!(pick(&other_size, linux), None, "{tag}");
+                let mut other_hash = release.clone();
+                other_hash.assets[0].sha256 = Some("a".repeat(64));
+                assert_eq!(pick(&other_hash, linux), None, "{tag}");
+                let mut other_name = release.clone();
+                other_name.assets[0].name = format!("x-{}", expected.name);
+                assert_eq!(pick(&other_name, linux), None, "{tag}");
+                assert_eq!(pick(&release, Platform { arch: Arch::Arm64, ..linux }), None, "{tag}");
+                assert_eq!(pick(&release, Platform { os: Os::Windows, arch: Arch::X64 }), None, "{tag}");
+                release.prerelease = true;
+                assert_eq!(pick(&release, linux), None, "{tag}");
+            }
+            assert_eq!(pick(&release_from_sums(app.repo, next, &[]), linux), None, "{next} has no receipt");
         }
     }
 

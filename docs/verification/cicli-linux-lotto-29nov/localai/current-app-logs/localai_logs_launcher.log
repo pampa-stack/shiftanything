@@ -1,0 +1,20 @@
+2026-11-29T15:21:47.365Z INFO config: no file, using defaults
+2026-11-29T15:21:47.366Z INFO secrets: session
+2026-11-29T15:21:47.366Z INFO launcher 5.0.1 starting
+2026-11-29T15:21:47.367Z INFO sandbox: unsandboxed-restricted
+2026-11-29T15:21:47.447Z INFO auto-start skipped: the server is not installed
+2026-11-29T15:21:47.568Z INFO server install: checking
+2026-11-29T15:21:47.590Z WARN release redirect failed (getaddrinfo EAI_AGAIN github.com); trying the API
+2026-11-29T15:21:48.597Z WARN release redirect failed (getaddrinfo EAI_AGAIN github.com); trying the API
+2026-11-29T15:21:50.602Z WARN release redirect failed (getaddrinfo EAI_AGAIN github.com); trying the API
+2026-11-29T15:21:50.606Z ERROR server install: failed (network): release lookup failed: getaddrinfo EAI_AGAIN api.github.com (redirect: getaddrinfo EAI_AGAIN github.com)
+2026-11-29T15:23:14.868Z INFO config: no file, using defaults
+2026-11-29T15:23:14.869Z INFO secrets: session
+2026-11-29T15:23:14.869Z INFO launcher 5.1.0 starting
+2026-11-29T15:23:14.870Z INFO sandbox: unsandboxed-restricted
+2026-11-29T15:23:14.951Z INFO auto-start skipped: the server is not installed
+2026-11-29T15:23:15.103Z INFO server install: checking
+2026-11-29T15:23:15.123Z WARN release redirect failed (getaddrinfo EAI_AGAIN github.com); trying the API
+2026-11-29T15:23:16.129Z WARN release redirect failed (getaddrinfo EAI_AGAIN github.com); trying the API
+2026-11-29T15:23:18.133Z WARN release redirect failed (getaddrinfo EAI_AGAIN github.com); trying the API
+2026-11-29T15:23:18.137Z ERROR server install: failed (network): release lookup failed: getaddrinfo EAI_AGAIN api.github.com (redirect: getaddrinfo EAI_AGAIN github.com)

@@ -13,6 +13,7 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 |---|---|---|---|---|
 | Filee | v2.4.1 → v2.5.0 | 132.047.012 → 146.489.623 | `2d4fd69e9227…` → `ada7ee9cbb00…` | In basso a sinistra «Version 2.4.1» e poi «Version 2.5.0» ([prima](filee/previous.png), [dopo](filee/current.png)); sopra le due versioni la domanda di primo avvio dell'app. |
 | Task Explorer | v2.0.1 → v2.1.0 | 33.871.448 → 33.317.086 | `68b20f34395f…` → `56da2dc1a360…` | La finestra principale con i grafici e l'albero dei processi del guest ([prima](taskexplorer/previous.png), [dopo](taskexplorer/current.png)); la versione sta nel titolo della finestra, non nell'immagine ([prima](taskexplorer/previous-window.txt), [dopo](taskexplorer/current-window.txt): «TaskExplorer v2.0.1», «TaskExplorer v2.1»). |
+| OpenRefine | 3.10.0 → 3.10.1 | 148.771.610 → 148.777.227 | `bb6eb316f21f…` → `806e38e41592…` | La pagina di OpenRefine nel browser del guest (Epiphany): «Version 3.10.0 [TRUNK]» e poi «Version 3.10-SNAPSHOT [TRUNK]», l'etichetta che l'app dà alla 3.10.1 ([prima](openrefine/previous.png), [dopo](openrefine/current.png)). |
 
 ### Filee
 
@@ -52,6 +53,23 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 - **Versione.** Dal titolo della finestra e dall'SHA-256 del programma `TaskExplorer` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni.
 - **Cattura.** La finestra ha grafici che cambiano di continuo: la prova è la prima cattura non vuota dopo 15 secondi (`ARCHIVI_STABLE=0`), non tre uguali di fila. Nell'albero dei processi si vede il guest, non la macchina di prova (un solo contenitore).
 
+### OpenRefine
+
+- **Che cos'è qui.** Un server web locale avviato dallo script `refine`: la «finestra» è la pagina che apre nel browser predefinito (`xdg-open`). Nel guest il browser è Epiphany (`Dockerfile.openrefine`,
+  strumento di prova, non requisito); la cattura è della finestra del browser, classe `epiphany` ([prima](openrefine/previous-window.txt)), con la pagina di OpenRefine dentro. Nella seconda cattura il browser mostra due schede perché
+  il profilo del browser è lo stesso nelle due aperture.
+- **Cosa chiede al sistema.** Java 11 o più recente e `curl` o `wget` (lo script controlla che il server risponda: senza, esce con un errore). Né Java né `curl`/`wget` sono nello stock di Ubuntu 24.04 desktop:
+  la ricetta li dichiara (`programs`: `java` → `default-jre`, `curl|wget` → `curl`) e l'installazione è **rifiutata prima del download** se mancano. Prova negativa sulla macchina di prova (ha `curl` e `wget`, non ha Java):
+  [refusa.log](openrefine/refusa.log) — «OpenRefine needs programs that aren't installed: java. On Ubuntu or Debian install them with: sudo apt install default-jre», nessuna cartella né voce di menu scritte.
+  Install, update e remove del ciclo girano nel guest (`ARCHIVI_PROBE_IN_GUEST=1`), che ha `default-jre` e `curl`.
+- **Dove tiene i dati.** I progetti e le estensioni in `~/.local/share/openrefine`, fuori dalla cartella ([scritture.txt](openrefine/scritture.txt)). `refine.ini` (porta, memoria, indirizzo) è l'unico file della cartella che
+  l'utente modifica: sta in `keep`. Il ciclo lo modifica (una riga di commento) dopo la prima apertura e ha lo stesso SHA-256 dopo l'aggiornamento e la rimozione
+  ([prima](openrefine/user-data-before.txt), [prima della rimozione](openrefine/user-data-before-remove.txt), [cosa resta](openrefine/left-after-remove.txt)): al posto del `refine.ini` della versione nuova resta quello dell'utente.
+- **Percorso con spazi.** `refine` entra nella propria cartella con `cd` sul risultato di `dirname $0` senza virgolette: se la cartella dei dati del launcher ha uno spazio l'installazione è rifiutata prima del download (`plain_path_only`, come Umi-OCR; coperto da un test, non dal ciclo).
+- **Aggiornamento con l'app aperta.** Il processo è un `java` con il percorso relativo (`-cp server/classes:server/target/lib/*`): nella riga di comando non c'è né il programma d'avvio né la cartella. Per queste app il launcher cerca un processo
+  il cui programma o la cui cartella di lavoro è dentro la cartella dell'app (`/proc/<pid>/exe` e `cwd`), non il testo nella riga di comando (test con un processo vero). Non è stato provato con OpenRefine aperto nel ciclo.
+- **Versione.** Dall'etichetta nella pagina e dall'SHA-256 di `webapp/WEB-INF/lib/openrefine-main.jar` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni. L'etichetta «3.10-SNAPSHOT» della 3.10.1 è quella che l'app dichiara da sola: il launcher legge la versione dal tag della release (3.10.1) e ha riletto 3.10.1 dopo l'aggiornamento.
+
 ## Come sono stati fatti i cicli
 
 Ambiente: contenitore Docker Ubuntu 24.04 ([Dockerfile.min](ambiente/Dockerfile.min)) con Xvfb, xfwm4 e **solo pacchetti dello stock desktop**
@@ -79,7 +97,7 @@ confronta gli hash dei dati dell'utente. La cattura aspetta che la finestra più
   (`java`/`python` non hanno il programma d'avvio nel comando), voce di menu con categorie, classe della finestra e icona dell'archivio.
 - La cartella d'installazione scelta dalla persona vale per gli AppImage: non deve impedire l'installazione di un'app che ha solo la cartella
   (`destination`, `planned_asset_on`). Vale oggi per le ricette di questo modulo, non per Umi-OCR.
-- `verified-platforms.json`: `filee`, `taskexplorer` (283 → 285).
+- `verified-platforms.json`: `filee`, `taskexplorer`, `openrefine` (283 → 286).
 
 ## Limiti
 

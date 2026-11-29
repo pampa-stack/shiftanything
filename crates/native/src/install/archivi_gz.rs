@@ -21,7 +21,7 @@ pub fn check_system(app: &CraftApp, recipe: &ArchiveRecipe, paths: &Paths) -> Re
     if missing.is_empty() {
         return Ok(());
     }
-    let names: Vec<&str> = missing.iter().map(|program| program.name).collect();
+    let names: Vec<String> = missing.iter().map(|program| program.name.replace('|', " or ")).collect();
     let packages: Vec<&str> = missing.iter().map(|program| program.debian_package).collect();
     Err(format!(
         "{} needs programs that aren't installed: {}. On Ubuntu or Debian install them with: sudo apt install {}",
@@ -37,9 +37,10 @@ fn missing_programs<'a>(recipe: &'a ArchiveRecipe, dirs: &[PathBuf]) -> Vec<&'a 
         .programs
         .iter()
         .filter(|program| {
-            !dirs
-                .iter()
-                .any(|dir| std::fs::metadata(dir.join(program.name)).is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0))
+            // `a|b` names alternatives: any one of them is enough.
+            !program.name.split('|').any(|name| {
+                dirs.iter().any(|dir| std::fs::metadata(dir.join(name)).is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0))
+            })
         })
         .collect()
 }
@@ -50,14 +51,23 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
 
-/// What `process::is_running` looks for: for these apps the folder, because the process that
-/// holds the app is often not the entry (a `java` or `python` started by it, an Electron binary).
-/// The trailing slash keeps `…/apps/filee` from matching `…/apps/filee-two`. Any other app: its entry.
-pub fn running_target(app: &CraftApp, entry: &Path) -> PathBuf {
-    match (artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo), entry.parent()) {
-        (Some(_), Some(folder)) => PathBuf::from(format!("{}/", folder.display())),
-        _ => entry.to_path_buf(),
-    }
+/// The folder of an installed app of this module, from the entry it starts from; `None` for any other app.
+pub fn app_folder(app: &CraftApp, entry: &Path) -> Option<PathBuf> {
+    artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo)?;
+    entry.parent().map(Path::to_path_buf)
+}
+
+/// Whether a process of this machine runs from `folder`: its program is inside it, or its working
+/// folder is (a `java` or `python` started by the app's script has neither the entry nor the folder
+/// in its command line). Read from `/proc`; a process that can't be read counts as not running.
+pub fn folder_in_use(folder: &Path) -> bool {
+    let Ok(processes) = std::fs::read_dir("/proc") else {
+        return false;
+    };
+    processes
+        .flatten()
+        .filter(|entry| entry.file_name().to_str().is_some_and(|name| name.bytes().all(|b| b.is_ascii_digit())))
+        .any(|entry| ["exe", "cwd"].iter().any(|link| std::fs::read_link(entry.path().join(link)).is_ok_and(|target| target.starts_with(folder))))
 }
 
 #[cfg(test)]
@@ -75,7 +85,7 @@ mod tests {
         wm_class: None,
         programs: &[
             SystemProgram { name: "shift-proof-java", debian_package: "default-jre" },
-            SystemProgram { name: "shift-proof-tool", debian_package: "some-tool" },
+            SystemProgram { name: "shift-proof-tool|shift-proof-tool-b", debian_package: "some-tool" },
         ],
         limits: Limits { entries: 10, bytes: 10 },
         flat: false,
@@ -102,6 +112,11 @@ mod tests {
         assert_eq!(names(&dirs), ["some-tool"]);
         program(two.path(), "shift-proof-tool", 0o755);
         assert!(names(&dirs).is_empty());
+        // Either alternative is enough: only the second one of the name is there.
+        let four = tempfile::tempdir().unwrap();
+        program(four.path(), "shift-proof-tool-b", 0o755);
+        let only_b = vec![four.path().to_path_buf(), one.path().to_path_buf()];
+        assert!(names(&only_b).is_empty());
         // A folder with a program of the same name that is a folder is not it either.
         let three = tempfile::tempdir().unwrap();
         std::fs::create_dir(three.path().join("shift-proof-java")).unwrap();
@@ -109,16 +124,29 @@ mod tests {
     }
 
     #[test]
-    fn a_running_copy_is_looked_for_by_folder_for_these_apps_and_by_entry_for_the_others() {
+    fn a_running_copy_is_found_by_the_folder_it_runs_from_and_only_for_these_apps() {
         let recipe = &RECIPES[0];
         let app = artcraft_launcher_core::CraftApp::by_id(recipe.id).unwrap();
         let entry = Path::new("/data/shiftanything/apps").join(recipe.id).join(recipe.layout.entry);
-        let folder = running_target(app, &entry);
-        assert_eq!(folder, Path::new(&format!("/data/shiftanything/apps/{}/", recipe.id)));
-        // Not the folder of an app that merely starts with the same letters.
-        assert!(!format!("/data/shiftanything/apps/{}-two/{}", recipe.id, recipe.layout.entry).starts_with(folder.to_str().unwrap()));
+        assert_eq!(app_folder(app, &entry).as_deref(), Some(Path::new(&format!("/data/shiftanything/apps/{}", recipe.id))));
         let umi = artcraft_launcher_core::CraftApp::by_id("umi-ocr").unwrap();
-        let umi_entry = Path::new("/data/shiftanything/apps/umi-ocr/umi-ocr.sh");
-        assert_eq!(running_target(umi, umi_entry), umi_entry);
+        assert_eq!(app_folder(umi, Path::new("/data/shiftanything/apps/umi-ocr/umi-ocr.sh")), None);
+        // A program started from the folder, with nothing of the folder in its command line, counts; one started from a
+        // sibling folder with a similar name does not; once it ends the folder is free.
+        let root = tempfile::tempdir().unwrap();
+        let folder = root.path().join("app");
+        let sibling = root.path().join("app-two");
+        std::fs::create_dir(&folder).unwrap();
+        std::fs::create_dir(&sibling).unwrap();
+        assert!(!folder_in_use(&folder));
+        let mut other = std::process::Command::new("sleep").arg("30").current_dir(&sibling).spawn().unwrap();
+        assert!(!folder_in_use(&folder), "a sibling folder with the same beginning is not the folder");
+        let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        assert!(folder_in_use(&folder));
+        child.kill().unwrap();
+        child.wait().unwrap();
+        assert!(!folder_in_use(&folder));
+        other.kill().unwrap();
+        other.wait().unwrap();
     }
 }

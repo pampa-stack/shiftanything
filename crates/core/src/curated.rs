@@ -4021,6 +4021,7 @@ pub const FREEPLANE: crate::CraftApp = crate::CraftApp {
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     crate::archivi_linux::FILEE,
     crate::archivi_linux::TASKEXPLORER,
+    crate::archivi_linux::OPENREFINE,
     AIONUI,
     RUFFLE,
     SIGIL,

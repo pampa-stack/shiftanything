@@ -103,6 +103,28 @@ pub const TASKEXPLORER: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of OpenRefine.
+pub const OPENREFINE: crate::CraftApp = crate::CraftApp {
+    id: "openrefine",
+    name: "OpenRefine",
+    tagline: "Clean, transform and reconcile tabular data in a local browser page",
+    repo: "OpenRefine/OpenRefine",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 125, 190],
+    ink_light: [28, 80, 132],
+    ink_dark: [156, 200, 240],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "OpenRefine contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://openrefine.org/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 // ARCHIVE-IDENTITIES-END
 
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
@@ -166,6 +188,35 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "TaskExplorer-master-linux-x86_64.tar.gz",
                 size: 33_317_086,
                 sha256: "56da2dc1a3609aa773ba888e91110ad0e739df2df5dd854ecc802b494ba71c95",
+            },
+        ],
+    },
+    // OpenRefine is a local web server started by the `refine` script: it needs a Java 11+ runtime and `curl` or `wget`
+    // (the script checks that its server answers) from the system, and opens the page in the default browser. Its
+    // workspace is in `~/.local/share/openrefine`, outside the folder; `refine.ini` (port, memory, host) is the one file in
+    // the folder that the user edits. The script `cd`s to its folder without quoting it.
+    ArchiveRecipe {
+        id: "openrefine",
+        repo: "OpenRefine/OpenRefine",
+        layout: ArchiveLayout { entry: "refine", keep: &["refine.ini"], user_folders: &[], libraries: &NO_LIBRARIES, plain_path_only: true },
+        icon: None,
+        categories: "Utility;Office;",
+        wm_class: None,
+        programs: &[SystemProgram { name: "java", debian_package: "default-jre" }, SystemProgram { name: "curl|wget", debian_package: "curl" }],
+        limits: Limits { entries: 1000, bytes: 220_000_000 },
+        flat: false,
+        receipts: &[
+            Receipt {
+                tag: "3.10.0",
+                name: "openrefine-linux-3.10.0.tar.gz",
+                size: 148_771_610,
+                sha256: "bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173",
+            },
+            Receipt {
+                tag: "3.10.1",
+                name: "openrefine-linux-3.10.1.tar.gz",
+                size: 148_777_227,
+                sha256: "806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba",
             },
         ],
     },
@@ -289,14 +340,10 @@ mod tests {
             );
             assert!(recipe.icon.is_none_or(inside), "{}", recipe.id);
             assert!(recipe.limits.entries > 0 && recipe.limits.bytes > 0, "{}", recipe.id);
-            // The user's data are named by folder in `user_folders`; a `keep` entry is one file, so no
-            // path is on both lists.
+            // A kept file is one file: no `keep` path is also the path of a user folder (a folder in `keep` is skipped
+            // without a word by the installer, which would lose the user's data).
             for kept in layout.keep {
-                assert!(
-                    !layout.user_folders.iter().any(|folder| std::path::Path::new(kept).starts_with(folder.path)),
-                    "{} keeps {kept} twice",
-                    recipe.id
-                );
+                assert!(!layout.user_folders.iter().any(|folder| folder.path == *kept), "{} keeps the folder {kept}", recipe.id);
             }
         }
     }

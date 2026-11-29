@@ -1,0 +1,16 @@
+## inside the app folder, newer than the install
+## in the profile, outside the app folder and the launcher's own data
+./data/epiphany/.migrated
+./data/epiphany/bookmarks.gvdb
+./data/epiphany/cookies.sqlite
+./data/epiphany/ephy-history.db
+./data/epiphany/ephy-history.db-shm
+./data/epiphany/ephy-history.db-wal
+./data/epiphany/itp/observations.db
+./data/epiphany/itp/observations.db-shm
+./data/epiphany/itp/observations.db-wal
+./data/epiphany/mediakeys/v1/salt
+./data/epiphany/session_state.xml
+./data/epiphany/storage/salt
+./data/openrefine/dbextension/.saved-db-connections.json
+./runtime/dconf/user

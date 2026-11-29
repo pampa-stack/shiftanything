@@ -295,18 +295,17 @@ struct Failure {
     put_back: Option<PutBack>,
 }
 
-/// What `process::is_running` looks for: the entry of the installed copy, or its folder for an
-/// app folder from a `.tar.gz` (see `archivi_gz::running_target`).
-fn running_target(app: &CraftApp, entry: &Path) -> PathBuf {
+/// Whether `app`, installed with `entry` as its program, is running. For an app folder from a `.tar.gz`
+/// a process that runs from the folder counts (see `archivi_gz::folder_in_use`), not only one with the
+/// entry in its command line: the app's script often ends in a `java` or `python`.
+fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     #[cfg(target_os = "linux")]
-    {
-        archivi_gz::running_target(app, entry)
+    if let Some(folder) = archivi_gz::app_folder(app, entry) {
+        return archivi_gz::folder_in_use(&folder);
     }
     #[cfg(not(target_os = "linux"))]
-    {
-        let _ = app;
-        entry.to_path_buf()
-    }
+    let _ = app;
+    process::is_running(entry)
 }
 
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
@@ -492,7 +491,7 @@ fn install_at_with_profile(
     let destination = msi_update_folder(app, kind, existing, destination);
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
-        && process::is_running(&running_target(app, Path::new(&inst.location)))
+        && is_app_running(app, Path::new(&inst.location))
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -1514,7 +1513,7 @@ pub fn uninstall(
         return Err(msg);
     }
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
-        && process::is_running(&running_target(app, &path))
+        && is_app_running(app, &path)
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }

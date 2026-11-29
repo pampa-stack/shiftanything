@@ -1,0 +1,359 @@
+{
+ "checked": {
+  "commit": "8ae8acb81afba9c3c67adf08190964eb7d1207ef",
+  "content_sha256": "5a1d12ea904f9db15cfbfa4cf8ba42e01e82e1005a744a697df3bea82c1ad7ac"
+ },
+ "commit": "8ae8acb81afba9c3c67adf08190964eb7d1207ef",
+ "generated_at": "2026-11-29",
+ "id": "ollama",
+ "model": "claude-haiku-5-5",
+ "release": "v0.40.19",
+ "repo": "https://github.com/ollama/ollama",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "650e03a63b381018722e120cc05651f1b89431b3",
+       "lines": "11-12",
+       "path": "main.go",
+       "quote": "cobra.CheckErr(cmd.NewCLI().ExecuteContext(context.Background()))"
+      },
+      {
+       "blob": "14fa855f1ff4d3efdf62b4e58cd419e04d589724",
+       "lines": "2546",
+       "path": "cmd/cmd.go",
+       "quote": "func NewCLI() *cobra.Command {"
+      }
+     ],
+     "text": {
+      "en": "`main` calls `cmd.NewCLI` and runs the command with an empty context, meaning no deadline and no cancellation.",
+      "it": "`main` chiama `cmd.NewCLI` ed esegue il comando con un contesto vuoto, cioè senza scadenze né annullamenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "38-45",
+       "path": "server/routes.go",
+       "quote": "\"github.com/ollama/ollama/llm\""
+      }
+     ],
+     "text": {
+      "en": "`server/routes.go` imports the packages `envconfig`, `llm` and `manifest`, so the server reads configuration, models and manifests from the same modules.",
+      "it": "`server/routes.go` importa i pacchetti `envconfig`, `llm` e `manifest`, quindi il server legge configurazione, modelli e manifest dagli stessi moduli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "119ffe79c4894dfb53e0d3b5058c77f33fa1e6cd",
+       "lines": "113-123",
+       "path": "envconfig/config.go",
+       "quote": "if s := Var(\"OLLAMA_MODELS\"); s != \"\" {"
+      }
+     ],
+     "text": {
+      "en": "`Models` in `envconfig` picks the models folder: it uses the `OLLAMA_MODELS` variable if set, otherwise the user's personal folder.",
+      "it": "`Models` in `envconfig` sceglie la cartella dei modelli: usa la variabile `OLLAMA_MODELS` se presente, altrimenti la cartella personale dell'utente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "650e03a63b381018722e120cc05651f1b89431b3",
+       "lines": "12",
+       "path": "main.go",
+       "quote": "cobra.CheckErr(cmd.NewCLI().ExecuteContext(context.Background()))"
+      },
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "38-45",
+       "path": "server/routes.go",
+       "quote": "\"github.com/ollama/ollama/llm\""
+      }
+     ],
+     "text": {
+      "en": "The program has three parts: the command you use in the terminal, the server that answers requests, and the part that runs the models.",
+      "it": "Il programma ha tre parti: il comando che usi nel terminale, il server che risponde alle richieste e la parte che fa girare i modelli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "650e03a63b381018722e120cc05651f1b89431b3",
+       "lines": "11-12",
+       "path": "main.go",
+       "quote": "cobra.CheckErr(cmd.NewCLI().ExecuteContext(context.Background()))"
+      }
+     ],
+     "text": {
+      "en": "The startup file is very short: it creates the main command and runs it.",
+      "it": "Il file di avvio è molto corto: crea il comando principale e lo esegue."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "119ffe79c4894dfb53e0d3b5058c77f33fa1e6cd",
+       "lines": "112-123",
+       "path": "envconfig/config.go",
+       "quote": "Default is $HOME/.ollama/models"
+      }
+     ],
+     "text": {
+      "en": "Downloaded models end up in a folder on the computer, which by default is the user's personal folder.",
+      "it": "I modelli scaricati finiscono in una cartella del computer, che di norma è quella personale dell'utente."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f41e0bc99423f603d506751bf8a3f9fb93c6b7a5",
+       "lines": "1",
+       "path": "app/ui/app/src/index.css",
+       "quote": "@import \"tailwindcss\";"
+      },
+      {
+       "blob": "de616085d3ce334b9d9393b69eef27d4411377e3",
+       "lines": "75",
+       "path": "app/ui/app/package.json",
+       "quote": "\"tailwindcss\": \"^4.1.9\","
+      }
+     ],
+     "text": {
+      "en": "Styling uses Tailwind CSS 4, loaded with `@import` in `index.css`, as declared in the package dependencies.",
+      "it": "Lo stile usa Tailwind CSS 4, caricato con `@import` in `index.css`, come dichiarato nelle dipendenze del pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f41e0bc99423f603d506751bf8a3f9fb93c6b7a5",
+       "lines": "13-14",
+       "path": "app/ui/app/src/index.css",
+       "quote": "--font-sans: ui-sans-serif, system-ui, \"Segoe UI\", sans-serif;"
+      }
+     ],
+     "text": {
+      "en": "Colours and fonts are tokens in the `@theme` block of `index.css`, for example `--font-sans`.",
+      "it": "I colori e i font sono token nel blocco `@theme` di `index.css`, per esempio `--font-sans`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "175a8283996113c156f010cac2ddc547417c6a3d",
+       "lines": "170-181",
+       "path": "app/ui/app/src/components/ui/button.tsx",
+       "quote": "clsx(styles.solid, styles.colors[color ?? \"dark/zinc\"])"
+      }
+     ],
+     "text": {
+      "en": "`Button` in `button.tsx` composes the classes with `clsx` and picks the style from the `styles.colors` table.",
+      "it": "`Button` in `button.tsx` compone le classi con `clsx` e sceglie lo stile dalla tabella `styles.colors`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "175a8283996113c156f010cac2ddc547417c6a3d",
+       "lines": "61",
+       "path": "app/ui/app/src/components/ui/button.tsx",
+       "quote": "[--btn-bg:var(--color-zinc-900)] [--btn-border:var(--color-zinc-950)]/90"
+      }
+     ],
+     "text": {
+      "en": "Button colours are CSS variables such as `--btn-bg`, so each variant sets only its own values.",
+      "it": "I colori dei pulsanti sono variabili CSS come `--btn-bg`, così ogni variante imposta solo i propri valori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "175a8283996113c156f010cac2ddc547417c6a3d",
+       "lines": "9",
+       "path": "app/ui/app/src/components/ui/button.tsx",
+       "quote": "relative isolate inline-flex items-baseline justify-center gap-x-2 rounded-lg border text-base/6 font-medium"
+      }
+     ],
+     "text": {
+      "en": "All buttons start from the same style base, with rounded corners and centred text.",
+      "it": "Tutti i pulsanti partono dalla stessa base di stile, con bordi arrotondati e testo centrato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "175a8283996113c156f010cac2ddc547417c6a3d",
+       "lines": "37",
+       "path": "app/ui/app/src/components/ui/button.tsx",
+       "quote": "data-active:after:bg-(--btn-hover-overlay) data-hover:after:bg-(--btn-hover-overlay)"
+      }
+     ],
+     "text": {
+      "en": "When you move the mouse over a button, a light veil appears over the button colour.",
+      "it": "Quando passi il mouse su un pulsante, compare una velatura chiara sopra il colore del pulsante."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "175a8283996113c156f010cac2ddc547417c6a3d",
+       "lines": "207-213",
+       "path": "app/ui/app/src/components/ui/button.tsx",
+       "quote": "Expand the hit area to at least 44×44px on touch devices"
+      }
+     ],
+     "text": {
+      "en": "On phones the touch area of buttons reaches about 44 pixels, even when the drawn button is smaller.",
+      "it": "Sui telefoni l'area da toccare dei pulsanti arriva a circa 44 pixel, anche se il pulsante disegnato è più piccolo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f41e0bc99423f603d506751bf8a3f9fb93c6b7a5",
+       "lines": "5-6",
+       "path": "app/ui/app/src/index.css",
+       "quote": "@media (prefers-color-scheme: dark) {"
+      }
+     ],
+     "text": {
+      "en": "The program follows the light or dark theme set in the operating system.",
+      "it": "Il programma segue il tema chiaro o scuro impostato nel sistema operativo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "2482-2484",
+       "path": "server/routes.go",
+       "quote": "slog.Info(\"server config\", \"env\", envconfig.Values())"
+      }
+     ],
+     "text": {
+      "en": "`Serve` takes a network listener and first writes the active configuration to the log through `envconfig`.",
+      "it": "`Serve` riceve un listener di rete e, prima di tutto, scrive nel log la configurazione attiva con `envconfig`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "119ffe79c4894dfb53e0d3b5058c77f33fa1e6cd",
+       "lines": "21-25",
+       "path": "envconfig/config.go",
+       "quote": "s := strings.TrimSpace(Var(\"OLLAMA_HOST\"))"
+      }
+     ],
+     "text": {
+      "en": "`Host` reads the `OLLAMA_HOST` variable; if it is empty or incomplete it uses 127.0.0.1 with the default port 11434.",
+      "it": "`Host` legge la variabile `OLLAMA_HOST`; se è vuota o incompleta usa 127.0.0.1 con la porta di default 11434."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "2438",
+       "path": "server/routes.go",
+       "quote": "r.POST(\"/api/chat\", s.withInferenceRequestLogging(\"/api/chat\", s.ChatHandler)...)"
+      }
+     ],
+     "text": {
+      "en": "The `/api/chat` route is registered to `s.ChatHandler` inside the `withInferenceRequestLogging` wrapper, which logs inference requests.",
+      "it": "La route `/api/chat` è registrata verso `s.ChatHandler` dentro il wrapper `withInferenceRequestLogging`, che registra le richieste di inferenza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "2499-2501",
+       "path": "server/routes.go",
+       "quote": "slog.Warn(\"corrupt manifests detected, skipping prune operation.  Re-pull or delete to clear\", \"error\", err)"
+      }
+     ],
+     "text": {
+      "en": "At startup, if `envconfig.NoPrune` is not set, `manifest.Manifests` checks the manifests and reports corrupt ones, skipping the prune step.",
+      "it": "All'avvio, se `envconfig.NoPrune` non è attivo, `manifest.Manifests` controlla i manifest e segnala quelli corrotti saltando la potatura."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "119ffe79c4894dfb53e0d3b5058c77f33fa1e6cd",
+       "lines": "20-21",
+       "path": "envconfig/config.go",
+       "quote": "Default is scheme \"http\" and host \"127.0.0.1:11434\""
+      }
+     ],
+     "text": {
+      "en": "When you start Ollama, it listens on your own computer, by default at 127.0.0.1 on port 11434.",
+      "it": "Quando avvii Ollama, il programma resta in ascolto sul tuo computer, di norma all'indirizzo 127.0.0.1 sulla porta 11434."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "2401-2402",
+       "path": "server/routes.go",
+       "quote": "r.GET(\"/\", func(c *gin.Context) { c.String(http.StatusOK, \"Ollama is running\") })"
+      }
+     ],
+     "text": {
+      "en": "If someone checks that the program is running, Ollama answers with the phrase Ollama is running.",
+      "it": "Se qualcuno controlla che il programma sia acceso, Ollama risponde con la frase Ollama is running."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "2411",
+       "path": "server/routes.go",
+       "quote": "r.POST(\"/api/pull\", s.PullHandler)"
+      }
+     ],
+     "text": {
+      "en": "When you ask it to download a model, Ollama downloads it from its library and keeps it on your computer.",
+      "it": "Quando gli chiedi di scaricare un modello, Ollama lo scarica dal suo archivio e lo tiene sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2225902ed233df6572106363f1ea2ccc2d49175b",
+       "lines": "2438",
+       "path": "server/routes.go",
+       "quote": "r.POST(\"/api/chat\", s.withInferenceRequestLogging(\"/api/chat\", s.ChatHandler)...)"
+      }
+     ],
+     "text": {
+      "en": "When you write a message, Ollama passes it to the model and sends the answer back to you.",
+      "it": "Quando scrivi un messaggio, Ollama lo passa al modello e ti rimanda la risposta."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.40.19"
+}

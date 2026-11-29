@@ -44,12 +44,14 @@ DATA_DIR = ROOT / "ee" / "spiegazioni"
 EDITION = ROOT / "ee" / "edizione.json"
 LAVORO = ROOT / "ee" / "lavoro"
 PUBLIC_KEY = cr.PUBLIC_KEY
-KIND = "shift-explanations"
-FORMAT = 1
-FILE_NAME = "shift-explanations-v1.json"
-MAX_BYTES = 8 << 20
+KIND = "shift-explanations-index"
+FORMAT = 2
+FILE_NAME = "shift-explanations-v2.json"
+MAX_BYTES = 1 << 20  # l'indice firmato; ogni voce è un file a parte
 MAX_ENTRY_BYTES = 32 << 10
-MAX_ENTRIES = 256
+MAX_ENTRIES = 2000
+MODES = ("code", "docs")
+MAX_PAGE = 1 << 20
 MAX_CLAIMS = 8
 MAX_CITES = 4
 MAX_TEXT = 600
@@ -65,6 +67,9 @@ ID_RULE = re.compile(r"[a-z0-9][a-z0-9._-]{0,79}")
 MODEL_RULE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,63}")
 TAG_RULE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/+@-]{0,99}")
 SHA_RULE = re.compile(r"[0-9a-f]{40}")
+SHA256_RULE = re.compile(r"[0-9a-f]{64}")
+ENTRY_FILE_RULE = re.compile(r"ee-([a-z0-9][a-z0-9._-]{0,79})-([0-9a-f]{16})\.json")
+DOC_PATH = re.compile(r"[^?#]*\.(?:md|mdx|rst|txt|adoc)", re.IGNORECASE)
 REPO_RULE = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9._-]{0,38})/([A-Za-z0-9._-]{1,100})")
 LINES_RULE = re.compile(r"([0-9]{1,7})(?:-([0-9]{1,7}))?")
 BAD_TEXT = re.compile(r"https?://|www\.|javascript:|data:text", re.IGNORECASE)
@@ -340,7 +345,88 @@ def cite_errors(cite, clone, commit, excluded, stored):
     return errors, cited
 
 
-def check_claim(claim, where, level, clone, commit, excluded, readme_shingles, stored):
+def strip_page(raw):
+    """Testo visibile di una pagina: senza script, stili e tag, spazi ridotti."""
+    import html
+
+    text = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", raw)
+    text = re.sub(r"(?s)<!--.*?-->", " ", text)
+    return squash(html.unescape(re.sub(r"(?s)<[^>]+>", " ", text)))
+
+
+def docs_hosts(card):
+    """I siti ufficiali del progetto: quelli scritti nella scheda (sito, repo, fonti delle release e dell'agente)."""
+    from urllib.parse import urlsplit
+
+    urls = [card.get("website"), card.get("repo"), (card.get("release") or {}).get("source")]
+    urls += [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
+    hosts = {urlsplit(u).hostname for u in urls if isinstance(u, str) and u.startswith("https://")}
+    return {h for h in hosts if h}
+
+
+def docs_cite_errors(cite, ctx):
+    """Citazione di una pagina di documentazione: URL https di un sito ufficiale, frase letterale, sha256 del testo."""
+    from urllib.parse import urlsplit
+
+    url = cite.get("url") if isinstance(cite, dict) else None
+    if not isinstance(url, str) or not url.startswith("https://") or len(url) > 500 or any(ord(c) < 33 or ord(c) == 127 for c in url):
+        return [f"{str(url)[:80]!r}: URL non valido (solo https)"], ""
+    parts = urlsplit(url)
+    errors = []
+    if parts.username or parts.password or parts.port not in (None, 443):
+        errors.append(f"{url}: URL con credenziali o porta")
+    if ctx["hosts"] is not None and parts.hostname not in ctx["hosts"]:
+        errors.append(f"{url}: il sito non è tra quelli ufficiali della scheda")
+    if parts.hostname == "raw.githubusercontent.com" and not DOC_PATH.fullmatch(parts.path):
+        errors.append(f"{url}: da GitHub si leggono solo file di documentazione (.md, .rst, .txt), mai codice")
+    quote = cite.get("quote")
+    if not isinstance(quote, str) or not QUOTE_MIN <= len(quote) <= QUOTE_MAX or SECRET_QUOTE.search(quote):
+        errors.append(f"{url}: la citazione letterale deve avere da {QUOTE_MIN} a {QUOTE_MAX} caratteri")
+    digest = cite.get("sha256")
+    if ctx["stored"] and not (isinstance(digest, str) and SHA256_RULE.fullmatch(digest)):
+        errors.append(f"{url}: manca lo sha256 del testo della pagina")
+    if errors or ctx["fetch"] is None:
+        return errors, ""
+    try:
+        page = strip_page(ctx["fetch"](url))
+    except Refused as why:
+        return [f"{url}: {why}"], ""
+    if digest is not None and digest != hashlib.sha256(page.encode("utf-8")).hexdigest():
+        errors.append(f"{url}: la pagina è cambiata dopo la spiegazione (sha256 diverso)")
+    if isinstance(quote, str) and squash(quote) not in page:
+        errors.append(f"{url}: la citazione non compare alla lettera nella pagina")
+    return errors, page
+
+
+def fetch_page(url, hosts):
+    """Scarica una pagina ufficiale: https, solo dai siti ammessi (anche dopo i rinvii), al massimo 1 MiB, 20 secondi."""
+    import urllib.error
+    import urllib.request
+    from urllib.parse import urlsplit
+
+    class Guard(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            parts = urlsplit(newurl)
+            if parts.scheme != "https" or parts.hostname not in hosts:
+                raise Refused(f"rinvio verso un sito non ufficiale: {newurl[:100]}")
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    opener = urllib.request.build_opener(Guard)
+    request = urllib.request.Request(url, headers={"User-Agent": "shiftanything-ee/1", "Accept": "text/html,text/plain,text/markdown"})
+    try:
+        with opener.open(request, timeout=20) as response:
+            kind = response.headers.get("Content-Type", "")
+            if not re.match(r"text/(html|plain|markdown|x-markdown)", kind):
+                raise Refused(f"tipo di contenuto non ammesso: {kind[:40]}")
+            raw = response.read(MAX_PAGE + 1)
+    except (urllib.error.URLError, OSError, ValueError) as why:
+        raise Refused(f"pagina non scaricabile: {why}") from None
+    if len(raw) > MAX_PAGE:
+        raise Refused("pagina oltre 1 MiB")
+    return raw.decode("utf-8", "replace")
+
+
+def check_claim(claim, where, level, ctx):
     if not isinstance(claim, dict) or not isinstance(claim.get("text"), dict):
         return [f"{where}: affermazione non valida"]
     errors = []
@@ -352,26 +438,29 @@ def check_claim(claim, where, level, clone, commit, excluded, readme_shingles, s
         return [*errors, f"{where}: servono da 1 a {MAX_CITES} citazioni"]
     cited_all = []
     for number, cite in enumerate(cites, 1):
-        found, cited = cite_errors(cite, clone, commit, excluded, stored)
+        if ctx["mode"] == "docs":
+            found, cited = docs_cite_errors(cite, ctx)
+        else:
+            found, cited = cite_errors(cite, ctx["clone"], ctx["commit"], ctx["excluded"], ctx["stored"])
         errors += [f"{where} citazione {number}: {e}" for e in found]
         cited_all.append(cited)
-    if clone is not None and not errors:
+    if ctx["verifying"] and not errors:
         corpus = squash("\n".join(cited_all))
-        named = squash("\n".join(cite["path"] for cite in cites))
+        named = squash("\n".join(str(cite.get("path") or cite.get("url")) for cite in cites))
         if level == "advanced":
             for lang in ("it", "en"):
                 for name in re.findall(r"`([^`\n]{1,80})`", texts[lang]):
                     if squash(name) not in corpus and squash(name) not in named:
-                        errors.append(f"{where}.{lang}: `{name}` non compare nelle righe citate")
+                        errors.append(f"{where}.{lang}: `{name}` non compare nelle righe o nella pagina citate")
         if isinstance(texts.get("en"), str):
-            copied = shingles(texts["en"]) & (readme_shingles | shingles(corpus))
+            copied = shingles(texts["en"]) & (ctx["readme_shingles"] | shingles(corpus))
             if copied:
-                errors.append(f"{where}.en: 10 parole di fila copiate dal README o dal codice")
+                errors.append(f"{where}.en: 10 parole di fila copiate dal README, dalla pagina o dal codice")
     return errors
 
 
-def check_entry(entry, clone=None, readme="", stored=False):
-    """Tutte le regole di una voce. Con `clone` controlla anche ogni citazione sul commit. Alza Refused con tutti gli errori."""
+def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=None):
+    """Tutte le regole di una voce. Con `clone` (modo code) o `fetch` (modo docs) controlla anche ogni citazione. Alza Refused con tutti gli errori."""
     errors = []
     if not isinstance(entry, dict):
         raise Refused("la voce non è un oggetto")
@@ -399,14 +488,22 @@ def check_entry(entry, clone=None, readme="", stored=False):
         raise Refused("; ".join([*errors, f"le sezioni devono essere {', '.join(SECTIONS)}"]))
     if len(json.dumps(entry, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_ENTRY_BYTES:
         errors.append(f"la voce supera {MAX_ENTRY_BYTES} byte")
+    mode = entry.get("mode", "code")
+    if mode not in MODES:
+        errors.append(f"mode deve essere {' o '.join(MODES)}")
+        mode = "code"
     excluded = []
-    if clone is not None:
+    if mode == "code" and clone is not None:
         try:
             run_git(["cat-file", "-e", f"{commit}^{{commit}}"], cwd=clone, protocols=())
         except Refused:
             raise Refused("; ".join([*errors, "il commit non è nel clone"])) from None
         excluded = excluded_dirs(clone, commit)
     readme_shingles = shingles(readme)
+    ctx = {
+        "mode": mode, "clone": clone, "commit": commit, "excluded": excluded, "readme_shingles": readme_shingles, "stored": stored,
+        "fetch": fetch, "hosts": hosts, "verifying": (clone is not None) if mode == "code" else (fetch is not None),
+    }
     design_empty = False
     for name in SECTIONS:
         section = sections[name]
@@ -422,7 +519,7 @@ def check_entry(entry, clone=None, readme="", stored=False):
                 errors.append(f"{name}.{level}: da 1 a {MAX_CLAIMS} affermazioni (ce ne sono {count})")
                 continue
             for number, claim in enumerate(section[level], 1):
-                errors += check_claim(claim, f"{name}.{level}[{number}]", level, clone, commit, excluded, readme_shingles, stored)
+                errors += check_claim(claim, f"{name}.{level}[{number}]", level, ctx)
     none = entry.get("design_none")
     if design_empty:
         if not isinstance(none, dict):
@@ -543,6 +640,24 @@ def importa(card, raw, model, work, clone=None, readme=None, today=None):
     return entry
 
 
+def genera(card, modello, comando, lavoro, rounds=3, protocols=("https",)):
+    """prepara, poi il modello, poi importa; se il controllo rifiuta, rimanda al modello gli errori (fino a `rounds` giri)."""
+    prepara(card, lavoro, protocols=protocols)
+    work = Path(lavoro).resolve() / card["id"]
+    original = (work / "prompt.md").read_text(encoding="utf-8")
+    last = None
+    for number in range(1, rounds + 1):
+        raw = run_model(comando, modello, work)
+        (work / f"risposta-{number}.txt").write_text(raw, encoding="utf-8")
+        try:
+            return importa(card, raw, modello, work)
+        except Refused as why:
+            last = why
+            note = f"\n\n## Correzione (giro {number + 1})\nIl controllo automatico ha rifiutato la tua risposta per questi errori:\n{why}\n\nRiscrivi tutto il JSON correggendo questi punti: rileggi i file e copia le frasi alla lettera.\n"
+            (work / "prompt.md").write_text(original + note, encoding="utf-8")
+    raise Refused(f"rifiutata dopo {rounds} giri: {last}")
+
+
 # ───────────────────────── sentinella e scelta ─────────────────────────
 
 
@@ -570,8 +685,9 @@ def license_permissive(license_text):
     return bool(parts) and all(part in PERMISSIVE for part in parts)
 
 
-def scegli(cards, n, size_kb=None):
-    """Le prime n schede per stelle con repo GitHub, release, licenza permissiva e clone sotto il tetto."""
+def scegli(cards, n, size_kb=None, modo="code"):
+    """Le prime n schede per stelle con repo GitHub e release. Modo `code`: licenza permissiva e clone sotto il tetto (si legge il codice).
+    Modo `docs`: licenza GPL, LGPL, AGPL o non dichiarata (si spiega solo dalla documentazione pubblica)."""
     rows = []
     for card in cards:
         stars = (card.get("stars") or {}).get("count")
@@ -580,7 +696,7 @@ def scegli(cards, n, size_kb=None):
             repo_parts(card.get("repo"))
         except Refused:
             continue
-        if not isinstance(stars, int) or not release.get("version") or not license_permissive(card.get("license")):
+        if not isinstance(stars, int) or not release.get("version") or license_permissive(card.get("license")) != (modo == "code"):
             continue
         rows.append(card)
     rows.sort(key=lambda c: (-c["stars"]["count"], c["id"]))
@@ -588,7 +704,7 @@ def scegli(cards, n, size_kb=None):
     for card in rows:
         if len(chosen) >= n:
             break
-        size = size_kb(card) if size_kb else None
+        size = size_kb(card) if size_kb and modo == "code" else None
         if size is not None and size > MAX_CLONE_KB:
             continue
         chosen.append(card)
@@ -721,11 +837,24 @@ def load_edition():
     return cr.read_json(EDITION) if EDITION.exists() else {"sequence": 0, "date": "1970-01-01", "content_sha256": "", "file_sha256": ""}
 
 
-def render(edition, entries):
-    document = {"kind": KIND, "format": FORMAT, "sequence": edition["sequence"], "date": edition["date"], "entries": entries}
+def render_entry(entry):
+    """I byte del file di una voce: l'indice firmato ne fissa lo sha256."""
+    return (json.dumps(entry, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+
+
+def index_row(entry, data):
+    digest = hashlib.sha256(data).hexdigest()
+    return {
+        "id": entry["id"], "release": entry["release"], "repo": entry["repo"], "commit": entry["commit"], "mode": entry.get("mode", "code"),
+        "model": entry["model"], "generated_at": entry["generated_at"], "file": f"ee-{entry['id']}-{digest[:16]}.json", "sha256": digest, "size": len(data),
+    }
+
+
+def render(edition, rows):
+    document = {"kind": KIND, "format": FORMAT, "sequence": edition["sequence"], "date": edition["date"], "entries": rows}
     data = (json.dumps(document, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
     if len(data) > MAX_BYTES:
-        raise Refused(f"il file è {len(data)} byte: il tetto è {MAX_BYTES}")
+        raise Refused(f"l'indice è {len(data)} byte: il tetto è {MAX_BYTES}")
     return data
 
 
@@ -739,30 +868,67 @@ def check_card_match(entries, cards):
             raise Refused(f"{entry['id']}: il repo della scheda è cambiato")
 
 
-def check_document(data):
-    """Il file è davvero quello che l'app accetterà: tipo, formato, tetti, voci sigillate."""
+ROW_FIELDS = {"id", "release", "repo", "commit", "mode", "model", "generated_at", "file", "sha256", "size"}
+
+
+def check_row(row):
+    if not isinstance(row, dict) or set(row) != ROW_FIELDS:
+        raise Refused("riga dell'indice con campi diversi da quelli del formato")
+    check_id(row["id"])
+    repo_parts(row["repo"])
+    check_model(row["model"])
+    if row["mode"] not in MODES or not isinstance(row["release"], str) or not 1 <= len(row["release"]) <= 100:
+        raise Refused(f"{row['id']}: mode o release non validi")
+    if not isinstance(row["commit"], str) or not SHA_RULE.fullmatch(row["commit"]):
+        raise Refused(f"{row['id']}: commit non valido")
+    if not isinstance(row["sha256"], str) or not SHA256_RULE.fullmatch(row["sha256"]):
+        raise Refused(f"{row['id']}: sha256 non valido")
+    if not isinstance(row["size"], int) or not 1 <= row["size"] <= MAX_ENTRY_BYTES + 1:
+        raise Refused(f"{row['id']}: dimensione fuori dal tetto di {MAX_ENTRY_BYTES} byte")
+    if row["file"] != f"ee-{row['id']}-{row['sha256'][:16]}.json" or not ENTRY_FILE_RULE.fullmatch(row["file"]):
+        raise Refused(f"{row['id']}: nome del file non valido")
+    try:
+        datetime.strptime(row["generated_at"], "%Y-%m-%d")
+    except (ValueError, TypeError):
+        raise Refused(f"{row['id']}: data non valida") from None
+
+
+def check_document(data, directory=None):
+    """L'indice è davvero quello che l'app accetterà: tipo, formato, tetti, righe. Con `directory` controlla anche ogni file di voce."""
     if len(data) > MAX_BYTES:
-        raise Refused("il file supera il tetto")
+        raise Refused("l'indice supera il tetto")
     try:
         document = json.loads(data.decode("utf-8"))
     except ValueError:
         raise Refused("il file non è JSON") from None
     if not isinstance(document, dict) or document.get("kind") != KIND:
-        raise Refused("non è un file di spiegazioni (kind)")
+        raise Refused("non è un indice di spiegazioni (kind)")
     if document.get("format") != FORMAT or not isinstance(document.get("sequence"), int) or document["sequence"] < 1:
         raise Refused("formato o sequenza non validi")
     try:
         datetime.strptime(document.get("date", ""), "%Y-%m-%d")
     except (ValueError, TypeError):
         raise Refused("data non valida") from None
-    entries = document.get("entries")
-    if not isinstance(entries, list) or len(entries) > MAX_ENTRIES:
+    rows = document.get("entries")
+    if not isinstance(rows, list) or len(rows) > MAX_ENTRIES:
         raise Refused(f"le voci devono essere una lista di al massimo {MAX_ENTRIES}")
-    ids = [entry.get("id") if isinstance(entry, dict) else None for entry in entries]
+    for row in rows:
+        check_row(row)
+    ids = [row["id"] for row in rows]
     if len(set(ids)) != len(ids) or ids != sorted(ids):
         raise Refused("id doppi o non in ordine")
-    for entry in entries:
-        check_entry(entry, stored=True)
+    if directory is not None:
+        for row in rows:
+            path = Path(directory) / row["file"]
+            if not path.is_file():
+                raise Refused(f"{row['id']}: manca il file {row['file']}")
+            body = path.read_bytes()
+            if len(body) != row["size"] or hashlib.sha256(body).hexdigest() != row["sha256"]:
+                raise Refused(f"{row['id']}: il file non è quello fissato dall'indice (dimensione o sha256)")
+            entry = json.loads(body.decode("utf-8"))
+            check_entry(entry, stored=True)
+            if index_row(entry, body) != row:
+                raise Refused(f"{row['id']}: i campi dell'indice non coincidono con quelli della voce")
     return document
 
 
@@ -773,32 +939,44 @@ def build(out_dir, today=None, recheck=False):
         raise Refused(f"{len(entries)} voci: il tetto è {MAX_ENTRIES}")
     for entry in entries:
         check_entry(entry, stored=True)
-    check_card_match(entries, cr.read_json(CARDS))
+    cards = cr.read_json(CARDS)
+    check_card_match(entries, cards)
     if recheck:
+        by_id = {card["id"]: card for card in cards}
         for entry in entries:
-            recheck_entry(entry)
+            recheck_entry(entry, card=by_id[entry["id"]])
+    files = {entry["id"]: render_entry(entry) for entry in entries}
+    rows = [index_row(entry, files[entry["id"]]) for entry in entries]
     edition = load_edition()
-    digest = hashlib.sha256(json.dumps(entries, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
     changed = digest != edition["content_sha256"]
     if changed:
         day = (today or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
         edition = {"sequence": edition["sequence"] + 1, "date": day, "content_sha256": digest}
-        edition["file_sha256"] = hashlib.sha256(render(edition, entries)).hexdigest()
-    data = render(edition, entries)
+        edition["file_sha256"] = hashlib.sha256(render(edition, rows)).hexdigest()
+    data = render(edition, rows)
     if hashlib.sha256(data).hexdigest() != edition["file_sha256"]:
-        raise Refused("il file prodotto non ha l'hash registrato nell'edizione")
-    check_document(data)
+        raise Refused("l'indice prodotto non ha l'hash registrato nell'edizione")
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for stale in out.glob("ee-*.json"):
+        stale.unlink()
+    for row in rows:
+        (out / row["file"]).write_bytes(files[row["id"]])
+    (out / FILE_NAME).write_bytes(data)
+    check_document(data, out)
     if changed:
         EDITION.parent.mkdir(parents=True, exist_ok=True)
         EDITION.write_text(json.dumps(edition, indent=2) + "\n", encoding="utf-8")
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    (out / FILE_NAME).write_bytes(data)
     return edition
 
 
-def recheck_entry(entry, clone=None):
-    """La prova vera: rifà il clone al commit della voce e ricontrolla ogni citazione."""
+def recheck_entry(entry, clone=None, card=None):
+    """La prova vera. Modo code: rifà il clone al commit della voce e ricontrolla ogni citazione. Modo docs: riscarica le pagine."""
+    if entry.get("mode", "code") == "docs":
+        hosts = docs_hosts(card or find_card(entry["id"]))
+        check_entry(entry, stored=True, fetch=lambda url: fetch_page(url, hosts), hosts=hosts)
+        return
     temp = None
     if clone is None:
         temp = LAVORO / f"_controllo-{check_id(entry['id'])}"
@@ -818,7 +996,7 @@ def check_edition_matches(data):
     document = json.loads(data.decode("utf-8"))
     edition = load_edition()
     if (document["sequence"], document["date"], hashlib.sha256(data).hexdigest()) != (edition["sequence"], edition["date"], edition["file_sha256"]):
-        raise Refused("il file non è quello dell'edizione registrata: lancia `build`")
+        raise Refused("l'indice non è quello dell'edizione registrata: lancia `build`")
 
 
 def check_test_key(key):
@@ -832,10 +1010,10 @@ def check_test_key(key):
             raise Refused("la chiave di prova è quella di produzione: la firma di prova non si fa con quella")
 
 
-def sign(data, key, public_pem):
-    """Il file pubblicato: riga di firma, poi i byte firmati (stesso formato del catalogo)."""
+def sign(data, key, public_pem, directory=None):
+    """L'indice pubblicato: riga di firma, poi i byte firmati (stesso formato del catalogo)."""
     cr.check_public_key(key, public_pem)
-    check_document(data)
+    check_document(data, directory)
     check_edition_matches(data)
     line = base64.b64encode(key.sign(data)) + b"\n"
     if len(line) > cr.MAX_SIGNATURE_BYTES:
@@ -844,7 +1022,7 @@ def sign(data, key, public_pem):
     return line + data
 
 
-def verify(signed, public_pem):
+def verify(signed, public_pem, directory=None):
     from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
     line, newline, data = signed.partition(b"\n")
@@ -855,7 +1033,7 @@ def verify(signed, public_pem):
     except ValueError:
         raise Refused("la riga di firma non è base64") from None
     load_pem_public_key(public_pem).verify(raw, data)
-    return check_document(data)
+    return check_document(data, directory)
 
 
 # ───────────────────────── riga di comando ─────────────────────────
@@ -882,6 +1060,7 @@ def main(argv=None):
     pick = commands.add_parser("scegli")
     pick.add_argument("--n", type=int, default=20)
     pick.add_argument("--senza-rete", action="store_true")
+    pick.add_argument("--modo", choices=MODES, default="code")
     for name in ("prepara", "genera", "importa", "controlla", "pulisci"):
         sub = commands.add_parser(name)
         sub.add_argument("--id", required=True)
@@ -892,6 +1071,13 @@ def main(argv=None):
             sub.add_argument("--comando", default="claude", help="nome (claude, codex) o comando con {modello} e {repo}")
         if name == "importa":
             sub.add_argument("--risposta", required=True)
+    batch = commands.add_parser("lotto", help="genera una app per volta, cancella il clone dopo ognuna, continua se una fallisce")
+    batch.add_argument("--ids", help="id separati da virgola (altrimenti le prime --n di `scegli`)")
+    batch.add_argument("--n", type=int, default=20)
+    batch.add_argument("--modello", required=True)
+    batch.add_argument("--comando", default="claude")
+    batch.add_argument("--lavoro", default=str(LAVORO))
+    batch.add_argument("--ricomincia", action="store_true", help="rifà anche le app già spiegate alla release attuale")
     tell = commands.add_parser("rifare")
     tell.add_argument("--rete", action="store_true")
     build_cmd = commands.add_parser("build")
@@ -902,14 +1088,16 @@ def main(argv=None):
     sign_cmd.add_argument("--out", required=True)
     sign_cmd.add_argument("--prova", action="store_true")
     sign_cmd.add_argument("--public-key")
+    sign_cmd.add_argument("--dir", help="cartella dei file delle voci (predefinita: quella dell'indice)")
     verify_cmd = commands.add_parser("verify")
     verify_cmd.add_argument("--in", dest="source", required=True)
     verify_cmd.add_argument("--public-key", required=True)
+    verify_cmd.add_argument("--dir", help="cartella dei file delle voci: se manca si controlla solo l'indice")
     args = parser.parse_args(argv)
     try:
         if args.command == "scegli":
             cards = cr.read_json(CARDS)
-            for card in scegli(cards, args.n, None if args.senza_rete else github_size_kb):
+            for card in scegli(cards, args.n, None if args.senza_rete else github_size_kb, args.modo):
                 print(f"{card['id']}\t{card['stars']['count']}\t{card['license']}\t{card['release']['version']}\t{card['repo']}")
         elif args.command == "prepara":
             lavoro = inside_root(args.lavoro)
@@ -918,10 +1106,7 @@ def main(argv=None):
         elif args.command == "genera":
             lavoro = inside_root(args.lavoro)
             card = find_card(args.id)
-            prepara(card, lavoro)
-            raw = run_model(args.comando, args.modello, lavoro / args.id)
-            (lavoro / args.id / "risposta.txt").write_text(raw, encoding="utf-8")
-            importa(card, raw, args.modello, lavoro / args.id)
+            genera(card, args.modello, args.comando, lavoro)
             print(f"scritta {DATA_DIR / (args.id + '.json')}")
         elif args.command == "importa":
             lavoro = inside_root(args.lavoro)
@@ -936,6 +1121,29 @@ def main(argv=None):
             seal(entry)
             write_entry(entry)
             print("citazioni verificate a quel commit")
+        elif args.command == "lotto":
+            lavoro = inside_root(args.lavoro)
+            cards = cr.read_json(CARDS)
+            by_id = {card["id"]: card for card in cards}
+            chosen = [find_card(i) for i in args.ids.split(",")] if args.ids else scegli(cards, args.n, github_size_kb)
+            done = load_entries()
+            failed = 0
+            for card in chosen:
+                have = done.get(card["id"])
+                if have and have["release"] == card["release"]["version"] and not args.ricomincia:
+                    print(f"SALTATA {card['id']}: già spiegata alla {have['release']}", flush=True)
+                    continue
+                try:
+                    entry = genera(by_id[card["id"]], args.modello, args.comando, lavoro)
+                    print(f"OK {card['id']} {entry['release']} ({len(json.dumps(entry))} byte)", flush=True)
+                except Refused as why:
+                    failed += 1
+                    print(f"FALLITA {card['id']}: {str(why)[:400]}", flush=True)
+                finally:
+                    target = (lavoro / card["id"]).resolve()
+                    if target.parent == lavoro and target.exists() and "--tieni" not in sys.argv:
+                        shutil.rmtree(target, ignore_errors=True)
+            return 1 if failed else 0
         elif args.command == "pulisci":
             lavoro = inside_root(args.lavoro)
             target = (lavoro / check_id(args.id)).resolve()
@@ -965,11 +1173,11 @@ def main(argv=None):
             else:
                 key = cr.private_key("SHIFT_EXPLANATIONS_SIGNING_KEY")
                 public = Path(PUBLIC_KEY).read_bytes()
-            Path(args.out).write_bytes(sign(data, key, public))
+            Path(args.out).write_bytes(sign(data, key, public, Path(args.dir) if args.dir else Path(args.source).parent))
             print(f"firmato: {args.out}")
         else:
-            document = verify(Path(args.source).read_bytes(), Path(args.public_key).read_bytes())
-            print(f"firma e voci valide: {len(document['entries'])} voci, sequenza {document['sequence']}")
+            document = verify(Path(args.source).read_bytes(), Path(args.public_key).read_bytes(), Path(args.dir) if args.dir else None)
+            print(f"firma e indice validi: {len(document['entries'])} voci, sequenza {document['sequence']}")
     except Refused as why:
         print(f"RIFIUTATO: {why}", file=sys.stderr)
         return 1

@@ -398,6 +398,35 @@ class ModelloTests(Fixture):
         ee.check_model("claude-haiku-5-5")
         ee.check_model("glm-5.1")
 
+    def test_se_il_controllo_rifiuta_il_modello_riceve_gli_errori_e_riprova(self):
+        script = self.root / "sbaglia_poi_corregge.py"
+        good = self.root / "buona.json"
+        good.write_text(json.dumps(good_sections()))
+        bad = good_sections()
+        bad["logic"]["base"][0]["cites"][0]["path"] = "src/inventato.rs"
+        wrong = self.root / "sbagliata.json"
+        wrong.write_text(json.dumps(bad))
+        script.write_text(textwrap.dedent(f'''
+            import json, sys
+            prompt = sys.stdin.read()
+            source = {str(good)!r} if "inventato.rs" in prompt and "Correzione" in prompt else {str(wrong)!r}
+            print(json.dumps({{"sections": json.load(open(source))}}))
+        '''))
+        card = {"id": "alfa", "name": "Alfa", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            args = [str(self.origin) if a == "https://github.com/esempio/alfa" else a for a in args]
+            kw["protocols"] = ("file",)
+            return real(args, *more, **kw)
+
+        with mock.patch.object(ee, "run_git", local):
+            entry = ee.genera(card, "m-finto", f"{sys.executable} {script}", self.root / "lav")
+        self.assertEqual(entry["model"], "m-finto")
+        self.assertTrue((self.root / "lav" / "alfa" / "risposta-2.txt").exists())
+        with mock.patch.object(ee, "run_git", local), self.assertRaises(cr.Refused):
+            ee.genera(card, "m-finto", f"{sys.executable} {script}", self.root / "lav2", rounds=1)
+
     def test_risposta_senza_json_rifiutata(self):
         with self.assertRaises(cr.Refused):
             ee.extract_json("niente di utile qui")
@@ -424,6 +453,66 @@ class ModelloTests(Fixture):
         self.assertEqual(stored["sections"]["logic"]["base"][0]["cites"][0]["blob"], git(self.origin, "rev-parse", f"{self.first}:src/main.rs"))
 
 
+class ModoDocumentazioneTests(Fixture):
+    """Le app con licenza GPL, LGPL o AGPL si spiegano solo dalla documentazione pubblica (`mode: docs`)."""
+
+    PAGE = "<html><script>x=1</script><body><h1>Guida</h1><p>Il programma   salva i dati in una cartella locale.</p></body></html>"
+
+    def doc_claim(self, url="https://alfa.example.org/guida", quote="salva i dati in una cartella locale", **extra):
+        return {"text": {"it": "I dati restano sul computer.", "en": "Data stays on the computer."}, "cites": [{"url": url, "quote": quote, **extra}]}
+
+    def docs_entry(self, claim=None):
+        level = {"base": [claim or self.doc_claim()], "advanced": [claim or self.doc_claim()]}
+        sections = {"logic": copy.deepcopy(level), "code": copy.deepcopy(level), "design": {"base": [], "advanced": []}}
+        return self.entry(sections, mode="docs", design_none={"it": "Nessuna interfaccia.", "en": "No interface."})
+
+    def fetch(self, url):
+        return self.PAGE
+
+    HOSTS = {"alfa.example.org"}
+
+    def test_citazione_di_pagina_vera_passa_e_ha_lo_sha256(self):
+        entry = self.docs_entry()
+        ee.check_entry(entry, fetch=self.fetch, hosts=self.HOSTS)
+        page = ee.strip_page(self.PAGE)
+        import hashlib
+        digest = hashlib.sha256(page.encode()).hexdigest()
+        ee.check_entry(self.docs_entry(self.doc_claim(sha256=digest)), fetch=self.fetch, hosts=self.HOSTS)
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.docs_entry(self.doc_claim(sha256="0" * 64)), fetch=self.fetch, hosts=self.HOSTS)
+
+    def test_frase_che_non_sta_nella_pagina_rifiutata(self):
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.docs_entry(self.doc_claim(quote="frase inventata dal modello")), fetch=self.fetch, hosts=self.HOSTS)
+
+    def test_script_della_pagina_non_conta_come_testo(self):
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.docs_entry(self.doc_claim(quote="x=1 Guida il programma")), fetch=self.fetch, hosts=self.HOSTS)
+
+    def test_solo_https_e_siti_ufficiali(self):
+        for url in ("http://alfa.example.org/guida", "https://altro.example.net/guida", "https://u:p@alfa.example.org/", "https://alfa.example.org:8443/x", "ftp://alfa.example.org/x", "https://raw.githubusercontent.com/esempio/alfa/main/src/main.rs"):
+            with self.subTest(url=url), self.assertRaises(cr.Refused):
+                ee.check_entry(self.docs_entry(self.doc_claim(url=url)), fetch=self.fetch, hosts=self.HOSTS | {"raw.githubusercontent.com"})
+        ee.check_entry(self.docs_entry(self.doc_claim(url="https://raw.githubusercontent.com/esempio/alfa/main/docs/guida.md")), fetch=self.fetch, hosts=self.HOSTS | {"raw.githubusercontent.com"})
+
+    def test_siti_ufficiali_dalla_scheda(self):
+        card = {"website": "https://alfa.example.org/", "repo": "https://github.com/esempio/alfa", "release": {"source": "https://github.com/esempio/alfa/releases/tag/v1"}, "agent": [{"source": "https://docs.example.org/mcp"}, {"source": "http://insicuro.example.org/"}]}
+        self.assertEqual(ee.docs_hosts(card), {"alfa.example.org", "github.com", "docs.example.org"})
+
+    def test_in_modo_docs_una_citazione_di_file_non_basta(self):
+        entry = self.docs_entry(claim())
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(entry, fetch=self.fetch, hosts=self.HOSTS)
+
+    def test_il_modo_finisce_nell_indice_e_uno_sconosciuto_si_rifiuta(self):
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(mode="altro"), self.clone, readme=README)
+        entry = self.docs_entry(self.doc_claim(sha256="1" * 64))
+        entry["checked"] = None
+        row = ee.index_row(ee.seal(entry), ee.render_entry(entry))
+        self.assertEqual(row["mode"], "docs")
+
+
 class ScegliTests(unittest.TestCase):
     def card(self, id, stars, license="MIT", repo=None, release=True):
         return {
@@ -439,6 +528,11 @@ class ScegliTests(unittest.TestCase):
         ]
         self.assertEqual([c["id"] for c in ee.scegli(cards, 10)], ["grande", "doppia", "mpl", "piccola"])
         self.assertEqual([c["id"] for c in ee.scegli(cards, 2)], ["grande", "doppia"])
+
+    def test_modo_docs_prende_le_licenze_che_non_si_leggono(self):
+        cards = [self.card("gpl", 900, "GPL-3.0"), self.card("agpl", 800, "AGPL-3.0"), self.card("mit", 950), self.card("ignota", 700, "NOASSERTION"), self.card("gitlab", 600, "GPL-3.0", repo="https://gitlab.com/x/g")]
+        self.assertEqual([c["id"] for c in ee.scegli(cards, 10, modo="docs")], ["gpl", "agpl", "ignota"])
+        self.assertEqual([c["id"] for c in ee.scegli(cards, 10, modo="code")], ["mit"])
 
     def test_dimensione_oltre_il_tetto_salta_la_scheda(self):
         cards = [self.card("enorme", 900), self.card("normale", 800)]
@@ -465,16 +559,17 @@ class FirmaTests(Fixture):
 
     def built(self):
         ee.build(self.out, today=None)
-        return (self.out / "shift-explanations-v1.json").read_bytes()
+        return (self.out / ee.FILE_NAME).read_bytes()
 
     def signed(self):
-        return ee.sign(self.built(), self.key, self.public)
+        return ee.sign(self.built(), self.key, self.public, directory=self.out)
 
     def test_firma_e_verifica(self):
         signed = self.signed()
         ee.verify(signed, self.public)
         line, _, body = signed.partition(b"\n")
-        self.assertEqual(json.loads(body)["kind"], "shift-explanations")
+        self.assertEqual(json.loads(body)["kind"], "shift-explanations-index")
+        ee.verify(signed, self.public, directory=self.out)
         self.assertLessEqual(len(line), cr.MAX_SIGNATURE_BYTES)
 
     def test_un_byte_cambiato_o_un_altra_chiave_rifiutati(self):
@@ -495,6 +590,39 @@ class FirmaTests(Fixture):
             ee.verify(signed, self.public)
         self.assertIn("kind", str(why.exception))
         ee.verify(base64.b64encode(self.key.sign(self.built())) + b"\n" + self.built(), self.public)
+
+    def test_un_file_di_voce_cambiato_dopo_la_build_rifiutato(self):
+        index = self.built()
+        row = json.loads(index)["entries"][0]
+        path = self.out / row["file"]
+        path.write_bytes(path.read_bytes().replace(b"modello-finto", b"modello-fintx"))
+        with self.assertRaises(cr.Refused) as why:
+            ee.check_document(index, self.out)
+        self.assertIn("sha256", str(why.exception))
+        with self.assertRaises(cr.Refused):
+            ee.verify(self.signed_with(index), self.public, directory=self.out)
+        ee.check_document(index)  # il solo indice non lo vede: per questo `verify --dir`
+
+    def signed_with(self, index):
+        return base64.b64encode(self.key.sign(index)) + b"\n" + index
+
+    def test_file_mancante_o_nome_che_esce_dalla_cartella_rifiutati(self):
+        index = self.built()
+        row = json.loads(index)["entries"][0]
+        (self.out / row["file"]).unlink()
+        with self.assertRaises(cr.Refused):
+            ee.check_document(index, self.out)
+        document = json.loads(index)
+        document["entries"][0]["file"] = "../ee-alfa-0000000000000000.json"
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(document).encode())
+
+    def test_riga_dell_indice_che_non_coincide_con_la_voce_rifiutata(self):
+        self.built()
+        document = json.loads((self.out / ee.FILE_NAME).read_bytes())
+        document["entries"][0]["model"] = "un-altro"
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(document).encode(), self.out)
 
     def test_id_doppi_nel_file_rifiutati(self):
         document = json.loads(self.built())
@@ -523,7 +651,7 @@ class FirmaTests(Fixture):
             ee.build(self.out)
 
     def test_oltre_il_tetto_rifiutato(self):
-        with mock.patch.object(ee, "MAX_BYTES", 500), self.assertRaises(cr.Refused):
+        with mock.patch.object(ee, "MAX_BYTES", 100), self.assertRaises(cr.Refused):
             self.built()
         with mock.patch.object(ee, "MAX_ENTRIES", 0), self.assertRaises(cr.Refused):
             self.built()
@@ -545,7 +673,7 @@ class FirmaTests(Fixture):
         production = self.root / "produzione.pem"
         production.write_bytes(self.public)
         self.built()
-        built = self.out / "shift-explanations-v1.json"
+        built = self.out / ee.FILE_NAME
         args = ["sign", "--prova", "--public-key", str(production), "--in", str(built), "--out", str(self.out / "p.signed")]
         with mock.patch.dict(os.environ, {"SHIFT_EXPLANATIONS_TEST_KEY": self.pem}), mock.patch.object(ee, "PUBLIC_KEY", production):
             self.assertEqual(ee.main(args), 1)
@@ -556,7 +684,7 @@ class FirmaTests(Fixture):
 
     def test_il_comando_firma_di_produzione_non_legge_la_variabile_di_prova(self):
         env = {"SHIFT_EXPLANATIONS_TEST_KEY": self.pem}
-        built = self.out / "shift-explanations-v1.json"
+        built = self.out / ee.FILE_NAME
         self.built()
         with mock.patch.dict(os.environ, env, clear=False):
             os.environ.pop("SHIFT_EXPLANATIONS_SIGNING_KEY", None)

@@ -1,0 +1,40 @@
+2026-11-29T19:25:48+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58261307392
+DIGESTS launcher=sha256sum=github 67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+OFFICIAL v1.1.3 AppImage https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.3/DeepChat-1.1.3-linux-x86_64.AppImage bytes=408276328 sha256=67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 1, patch: 3 }) Launcher "/home/qa/Applications/DeepChat-1.1.3-linux-x86_64.AppImage"
+FILE /home/qa/Applications/DeepChat-1.1.3-linux-x86_64.AppImage version=1.1.3 bytes=408276328 sha256=67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+PASS deepchat install 12957 ms "DeepChat installed: 1.1.3"
+total 398716
+drwxr-xr-x  2 qa qa      4096 Nov 29 19:26 .
+drwxr-x--- 10 qa qa      4096 Nov 29 19:26 ..
+-rwxr-xr-x  1 qa qa 408276328 Nov 29 19:26 DeepChat-1.1.3-linux-x86_64.AppImage
+DIGESTS launcher=sha256sum=github 67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+OFFICIAL v1.1.3 AppImage https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.3/DeepChat-1.1.3-linux-x86_64.AppImage bytes=408276328 sha256=67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+DETECTED before open-old: Some("1.1.3") Some((Launcher, "/home/qa/Applications/DeepChat-1.1.3-linux-x86_64.AppImage"))
+PASS deepchat open-old 5038 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=584752 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194320 title=DeepChat
+DIGESTS launcher=sha256sum=github d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+OFFICIAL v1.1.4 AppImage https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-linux-x86_64.AppImage bytes=401749554 sha256=d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+DIGESTS launcher=sha256sum=github 67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+OFFICIAL v1.1.3 AppImage https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.3/DeepChat-1.1.3-linux-x86_64.AppImage bytes=408276328 sha256=67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86
+DETECTED before update: Some("1.1.3") Some((Launcher, "/home/qa/Applications/DeepChat-1.1.3-linux-x86_64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 1, patch: 4 }) Launcher "/home/qa/Applications/DeepChat-1.1.4-linux-x86_64.AppImage"
+FILE /home/qa/Applications/DeepChat-1.1.4-linux-x86_64.AppImage version=1.1.4 bytes=401749554 sha256=d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+PASS deepchat update 12740 ms "DeepChat updated to 1.1.4"
+total 392344
+drwxr-xr-x  2 qa qa      4096 Nov 29 19:27 .
+drwxr-x--- 10 qa qa      4096 Nov 29 19:26 ..
+-rwxr-xr-x  1 qa qa 401749554 Nov 29 19:27 DeepChat-1.1.4-linux-x86_64.AppImage
+DIGESTS launcher=sha256sum=github d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+OFFICIAL v1.1.4 AppImage https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-linux-x86_64.AppImage bytes=401749554 sha256=d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+DETECTED before open-new: Some("1.1.4") Some((Launcher, "/home/qa/Applications/DeepChat-1.1.4-linux-x86_64.AppImage"))
+PASS deepchat open-new 5038 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=576000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194315 title=DeepChat
+DIGESTS launcher=sha256sum=github d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+OFFICIAL v1.1.4 AppImage https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-linux-x86_64.AppImage bytes=401749554 sha256=d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721
+DETECTED before remove: Some("1.1.4") Some((Launcher, "/home/qa/Applications/DeepChat-1.1.4-linux-x86_64.AppImage"))
+PASS deepchat remove 639 ms "DeepChat was removed"
+2026-11-29T19:28:37+00:00	PASS NATIVE CYCLE deepchat; DATA KEPT

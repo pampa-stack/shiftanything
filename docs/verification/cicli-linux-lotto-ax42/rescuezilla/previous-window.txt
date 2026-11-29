@@ -1,0 +1,6 @@
+title=Rescuezilla
+WM_CLASS(STRING) = "rescuezillapy", "Rescuezillapy"
+WM_NAME(STRING) = "Rescuezilla"
+_NET_WM_PID(CARDINAL) = 79947
+  Width: 961
+  Height: 766

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "998286dddb976f558bb36297d4ba4738ef62a540",
-  "content_sha256": "b793df11ee3fd2b4323215eb4869272b3d8d7c607e11e5a6fdab2fee40e4f076"
+  "content_sha256": "c1511db223f1525e64a7099402d4dd635e1da55587e0f8fec1c340271aeeb917"
  },
  "commit": "998286dddb976f558bb36297d4ba4738ef62a540",
  "faq": [
@@ -25,8 +25,8 @@
   },
   {
    "answer": {
-    "en": "The app writes to local folders: models, voices, temporary files and the audiobooks folder, on your computer or inside the Docker container.",
-    "it": "L'app scrive in cartelle locali: modelli, voci, file temporanei e la cartella degli audiolibri, sul tuo computer o nel contenitore Docker."
+    "en": "The app writes to local folders: models, voices, temporary files and the audiobooks folder, on your computer or inside the Docker container. By default it also sends anonymous crash reports to an external server; they are turned off by setting the variable DO_NOT_TRACK=1. With the --share option it also creates a public gradio link.",
+    "it": "L'app scrive in cartelle locali: modelli, voci, file temporanei e la cartella degli audiolibri, sul tuo computer o nel contenitore Docker. Di default invia anche segnalazioni di crash anonime a un server esterno; si spengono impostando la variabile DO_NOT_TRACK=1. Con l'opzione --share si crea anche un link pubblico di gradio."
    },
    "cites": [
     {
@@ -36,10 +36,22 @@
      "quote": "for path in (models_dir, voices_dir, tmp_dir, os.path.abspath('audiobooks')):"
     },
     {
-     "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
-     "lines": "466",
-     "path": "lib/core.py",
-     "quote": "os.makedirs(session['audiobooks_dir'], exist_ok=True)"
+     "blob": "0ec59141f93669240999becd060d64557ca0e446",
+     "lines": "456",
+     "path": "lib/conf.py",
+     "quote": "# automatic anonymized crash/exception reports (DO_NOT_TRACK=1 also disables)"
+    },
+    {
+     "blob": "0ec59141f93669240999becd060d64557ca0e446",
+     "lines": "457",
+     "path": "lib/conf.py",
+     "quote": "# https endpoint receiving the JSON bug report (POST), empty disables the reporter"
+    },
+    {
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "394",
+     "path": "app.py",
+     "quote": "Enable a public shareable Gradio link."
     }
    ],
    "question": {
@@ -49,21 +61,21 @@
   },
   {
    "answer": {
-    "en": "You need Python between 3.10 and 3.12 if you install it by hand; otherwise there is a Docker image to build.",
-    "it": "Serve Python tra 3.10 e 3.12 se si installa a mano; in alternativa c'è un'immagine Docker da costruire."
+    "en": "Python alone is not enough: if app.py is started directly, the app stops with a launcher required error. The launcher in the folder prepares the environment by itself; otherwise there is a Docker image to build.",
+    "it": "Non basta Python: se app.py viene lanciato direttamente, l'app si ferma con un errore che chiede il launcher. Il launcher della cartella prepara da solo l'ambiente; in alternativa c'è un'immagine Docker da costruire."
    },
    "cites": [
     {
-     "blob": "0ec59141f93669240999becd060d64557ca0e446",
-     "lines": "55",
-     "path": "lib/conf.py",
-     "quote": "min_python_version = (3,10)"
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "80",
+     "path": "app.py",
+     "quote": "# the launcher writes .provisioned once python_env is fully installed: before that, app.py cannot run on its own"
     },
     {
-     "blob": "0ec59141f93669240999becd060d64557ca0e446",
-     "lines": "56",
-     "path": "lib/conf.py",
-     "quote": "max_python_version = (3,12)"
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "90",
+     "path": "app.py",
+     "quote": "# app.py started directly with a python outside python_env: e2a is not installed, or not run with its own python"
     },
     {
      "blob": "a90a63077a0b5826f6e24557a8d776a1ed0229a4",
@@ -265,11 +277,17 @@
        "lines": "29",
        "path": "lib/classes/tts_manager.py",
        "quote": "result = self.engine.convert(sentence_file, sentence, **kwargs)"
+      },
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "31",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "return tuple(result)"
       }
      ],
      "text": {
-      "en": "Each sentence goes through the chosen engine, which always answers with either a success or an error.",
-      "it": "Ogni frase passa dal motore scelto, che risponde sempre con un esito di riuscita oppure con un errore."
+      "en": "Each sentence is passed to the chosen engine; TTSManager then turns the answer into a pair of result and error, even when the engine returns another form.",
+      "it": "Ogni frase viene passata al motore scelto; TTSManager poi riporta la risposta a una coppia esito ed errore, anche se il motore ne restituisce un'altra forma."
      }
     }
    ]
@@ -286,20 +304,26 @@
       },
       {
        "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
-       "lines": "17",
+       "lines": "98",
        "path": "lib/conf_themes.py",
-       "quote": "# common to the dark themes: recessed inputs, solid buttons, no shadow"
+       "quote": "'classic': dict("
       },
       {
-       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
-       "lines": "103",
-       "path": "lib/conf_themes.py",
-       "quote": "'graphite': dict("
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "26",
+       "path": "lib/gradio.py",
+       "quote": "if conf['mode'] is None:"
+      },
+      {
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "17",
+       "path": "lib/gradio.py",
+       "quote": "def build_themes_head()->str:"
       }
      ],
      "text": {
-      "en": "`themes` in conf_themes.py is a dictionary with five entries; each theme has `primary`, `secondary` and `neutral` with eleven shades from 50 to 950, and themes_dark_set is the shared set of dark variables.",
-      "it": "`themes` in conf_themes.py è un dizionario con cinque voci; ogni tema ha `primary`, `secondary` e `neutral` con undici tonalità da 50 a 950, e themes_dark_set è il gruppo di variabili scure condiviso."
+      "en": "`themes` in conf_themes.py is a dictionary with five entries; custom themes have `primary`, `secondary` and `neutral` with eleven shades from 50 to 950, while `classic` has only label and `mode` and `build_themes_head` skips it; themes_dark_set is the shared set of dark variables.",
+      "it": "`themes` in conf_themes.py è un dizionario con cinque voci; i temi personalizzati hanno `primary`, `secondary` e `neutral` con undici tonalità da 50 a 950, mentre `classic` ha solo label e `mode` e `build_themes_head` lo salta; themes_dark_set è il gruppo di variabili scure condiviso."
      }
     },
     {
@@ -396,7 +420,7 @@
        "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
        "lines": "2",
        "path": "lib/conf_themes.py",
-       "quote": "'classic' is the gradio theme of lib/gradio.py with lib/header.css as is"
+       "quote": "it follows the gradio light/dark mode"
       },
       {
        "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
@@ -406,8 +430,8 @@
       }
      ],
      "text": {
-      "en": "The Classic theme follows the light or dark mode of the system; the other four have a fixed mode and flat surfaces, with a single muted accent color.",
-      "it": "Il tema Classic segue la modalità chiara o scura del sistema; gli altri quattro hanno una modalità fissa e superfici piatte, con un solo colore d'accento."
+      "en": "The Classic theme follows the light or dark mode of gradio, usually the one of the system; the other four have a fixed mode and flat surfaces, with a single muted accent color.",
+      "it": "Il tema Classic segue la modalità chiaro o scuro di gradio, di solito quella del sistema; gli altri quattro hanno una modalità fissa e superfici piatte, con un solo colore d'accento."
      }
     },
     {

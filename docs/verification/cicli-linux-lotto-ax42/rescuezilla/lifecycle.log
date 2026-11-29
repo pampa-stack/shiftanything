@@ -1,0 +1,110 @@
+2026-11-29T21:37:51+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=54674448384
+DIGESTS launcher=sha256sum=github add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+OFFICIAL 2.6.1 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.1/rescuezilla_2.6.1-1_all.deb bytes=544874 sha256=add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED rescuezilla refuse-install 775 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+OFFICIAL 2.6.1 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.1/rescuezilla_2.6.1-1_all.deb bytes=544874 sha256=add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+DETECTED before install: None None
+Use 'apt autoremove' to remove them.
+Suggested packages:
+  smart-notifier mailx | mailutils
+0 upgraded, 87 newly installed, 0 to remove and 65 not upgraded.
+/var/lib/smartmontools/drivedb/drivedb.h 7.3/5528 newly installed (NOT VERIFIED)
+smartd.service is a disabled or a static unit, not starting it.
+update-alternatives: using /usr/bin/lzip.plzip to provide /usr/bin/lzip (lzip) in auto mode
+update-alternatives: using /usr/bin/lzip.plzip to provide /usr/bin/lzip-compressor (lzip-compressor) in auto mode
+update-alternatives: using /usr/bin/lzip.plzip to provide /usr/bin/lzip-decompressor (lzip-decompressor) in auto mode
+
+Creating config file /etc/samba/smb.conf with new version
+
+Creating config file /etc/nbd-server/config with new version
+info: Selecting UID from range 100 to 999 ...
+
+info: Selecting GID from range 100 to 999 ...
+info: Adding system user `nbd' (UID 110) ...
+info: Adding new group `nbd' (GID 112) ...
+info: Adding new user `nbd' (UID 110) with group `nbd' ...
+info: Not creating home directory `/etc/nbd-server'.
+Removing 'diversion of /lib/x86_64-linux-gnu/libparted-fs-resize.so.0 to /lib/x86_64-linux-gnu/libparted-fs-resize.so.0.usr-is-merged by libparted-fs-resize0t64'
+Removing 'diversion of /lib/x86_64-linux-gnu/libparted-fs-resize.so.0.0.5 to /lib/x86_64-linux-gnu/libparted-fs-resize.so.0.0.5.usr-is-merged by libparted-fs-resize0t64'
+update-initramfs: deferring update (trigger activated)
+update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults
+update-alternatives: using /usr/lib/x86_64-linux-gnu/cifs-utils/idmapwb.so to provide /etc/cifs-utils/idmap-plugin (idmap-plugin) in auto mode
+
+Creating config file /etc/idmapd.conf with new version
+
+Creating config file /etc/nfs.conf with new version
+info: Selecting UID from range 100 to 999 ...
+
+info: Adding system user `statd' (UID 111) ...
+info: Adding new user `statd' (UID 111) with group `nogroup' ...
+info: Not creating home directory `/var/lib/nfs'.
+auth-rpcgss-module.service is a disabled or a static unit, not starting it.
+nfs-idmapd.service is a disabled or a static unit, not starting it.
+nfs-utils.service is a disabled or a static unit, not starting it.
+proc-fs-nfsd.mount is a disabled or a static unit, not starting it.
+rpc-gssd.service is a disabled or a static unit, not starting it.
+rpc-statd-notify.service is a disabled or a static unit, not starting it.
+rpc-statd.service is a disabled or a static unit, not starting it.
+rpc-svcgssd.service is a disabled or a static unit, not starting it.
+update-initramfs: Generating /boot/initrd.img-6.8.0-147-generic
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+User sessions running outdated binaries:
+ qa @ session #415: chainner[41738,41741]
+ qa @ session #417: chainner[42347,42352,43666,43674], python3.11[42460,43705]
+ qa @ session #582: chainner[53985,53989,56154,56167], python3.11[54068,56198]
+ qa @ user manager service: at-spi-bus-laun[41525], python3.11[41768], systemd[38858]
+DETECTED after install: Some(Version { major: 2, minor: 6, patch: 1 }) Deb "/usr/sbin/rescuezilla"
+DPKG rescuezilla 2.6.1-1 rescuezilla_2.6.1-1_all.deb bytes=544874 sha256=add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+PASS rescuezilla install 65848 ms "Rescuezilla installed: 2.6.1"
+DIGESTS launcher=sha256sum=github add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+OFFICIAL 2.6.1 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.1/rescuezilla_2.6.1-1_all.deb bytes=544874 sha256=add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+DETECTED before open-old: Some("2.6.1") Some((Deb, "/usr/sbin/rescuezilla"))
+PASS rescuezilla open-old 5017 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=736126 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194308 title=Rescuezilla
+A connection to the bus can't be made
+DIGESTS launcher=sha256sum=github 5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+OFFICIAL 2.6.2 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla_2.6.2-1_all.deb bytes=571846 sha256=5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+DIGESTS launcher=sha256sum=github add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+OFFICIAL 2.6.1 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.1/rescuezilla_2.6.1-1_all.deb bytes=544874 sha256=add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+DETECTED before refuse-update: Some("2.6.1") Some((Deb, "/usr/sbin/rescuezilla"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED rescuezilla refuse-update 857 ms still Some("2.6.1"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+OFFICIAL 2.6.2 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla_2.6.2-1_all.deb bytes=571846 sha256=5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+DIGESTS launcher=sha256sum=github add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+OFFICIAL 2.6.1 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.1/rescuezilla_2.6.1-1_all.deb bytes=544874 sha256=add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664
+DETECTED before update: Some("2.6.1") Some((Deb, "/usr/sbin/rescuezilla"))
+Use 'apt autoremove' to remove them.
+1 upgraded, 0 newly installed, 0 to remove and 65 not upgraded.
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+User sessions running outdated binaries:
+ qa @ session #415: chainner[41738,41741]
+ qa @ session #417: chainner[42347,42352,43666,43674], python3.11[42460,43705]
+ qa @ session #582: chainner[53985,53989,56154,56167], python3.11[54068,56198]
+ qa @ user manager service: at-spi-bus-laun[41525], python3.11[41768], systemd[38858]
+DETECTED after update: Some(Version { major: 2, minor: 6, patch: 2 }) Deb "/usr/sbin/rescuezilla"
+DPKG rescuezilla 2.6.2-1 rescuezilla_2.6.2-1_all.deb bytes=571846 sha256=5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+PASS rescuezilla update 5566 ms "Rescuezilla updated to 2.6.2"
+DIGESTS launcher=sha256sum=github 5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+OFFICIAL 2.6.2 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla_2.6.2-1_all.deb bytes=571846 sha256=5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+DETECTED before open-new: Some("2.6.2") Some((Deb, "/usr/sbin/rescuezilla"))
+PASS rescuezilla open-new 5045 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=736126 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194308 title=Rescuezilla
+A connection to the bus can't be made
+DIGESTS launcher=sha256sum=github 5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+OFFICIAL 2.6.2 Deb https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla_2.6.2-1_all.deb bytes=571846 sha256=5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b
+DETECTED before remove: Some("2.6.2") Some((Deb, "/usr/sbin/rescuezilla"))
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 1 to remove and 65 not upgraded.
+Removing rescuezilla (2.6.2-1) ...
+PASS rescuezilla remove 4046 ms "Rescuezilla was removed"
+find: ‘/home/qa/.dbus’: Permission denied

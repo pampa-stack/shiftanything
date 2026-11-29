@@ -1,0 +1,11 @@
+== /usr/share/applications/vibe.desktop
+[Desktop Entry]
+Categories=
+Comment=Vibe
+Exec=vibe
+StartupWMClass=vibe
+Icon=vibe
+Name=vibe
+Terminal=false
+Type=Application
+MimeType=x-scheme-handler/vibe

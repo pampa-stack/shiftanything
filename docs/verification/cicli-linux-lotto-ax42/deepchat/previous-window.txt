@@ -1,0 +1,6 @@
+title=DeepChat
+WM_CLASS(STRING) = "deepchat", "deepchat"
+WM_NAME(UTF8_STRING) = "DeepChat"
+_NET_WM_PID(CARDINAL) = 2956
+  Width: 908
+  Height: 644

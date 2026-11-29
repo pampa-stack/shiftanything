@@ -1,0 +1,4 @@
+total 224020
+drwxr-xr-x  2 qa qa      4096 Nov 29 19:47 .
+drwxr-x--- 13 qa qa      4096 Nov 29 19:46 ..
+-rwxr-xr-x  1 qa qa 229386744 Nov 29 19:47 CodeNomad-Tauri-linux-x64-1.2.0.AppImage

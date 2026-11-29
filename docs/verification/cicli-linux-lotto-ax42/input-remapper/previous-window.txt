@@ -1,0 +1,6 @@
+title=Input Remapper
+WM_CLASS(STRING) = "input-remapper-gtk", "Input-remapper-gtk"
+WM_NAME(STRING) = "Input Remapper"
+_NET_WM_PID(CARDINAL) = 72447
+  Width: 1010
+  Height: 700

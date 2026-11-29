@@ -1,0 +1,10 @@
+== /home/qa/.local/share/applications/com.wefonk.deepchat.desktop
+[Desktop Entry]
+Type=Application
+Name=DeepChat
+Comment=Chat with local and cloud models from your desktop
+Exec="/home/qa/Applications/DeepChat-1.1.3-linux-x86_64.AppImage" %F
+Terminal=false
+Categories=Graphics;
+StartupWMClass=com.wefonk.deepchat
+X-ArtCraft-Launcher=true

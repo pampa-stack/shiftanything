@@ -3758,9 +3758,8 @@ pub mod windows {
     use artcraft_launcher_core::protocol::{CANCELLED, PERMISSION_DECLINED};
 
     use super::{
-        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain, explain_asked, msi_batch, msi_command, msi_downgrade,
-        msi_folder_argument,
-        msi_log, msi_scope_arguments, msi_session, process, turn,
+        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain_asked, msi_batch, msi_command, msi_downgrade,
+        msi_folder_argument, msi_log, msi_scope_arguments, msi_session, process, turn,
     };
 
     pub(super) fn msiexec() -> PathBuf {

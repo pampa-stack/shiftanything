@@ -5,7 +5,9 @@ use artcraft_launcher_core::{
     automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, verified_linux_appimage},
     platform::{pick_asset, recipe_platform_verified},
-    protocol::{Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED},
+    protocol::{
+        Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
+    },
     release::{Asset, Release},
     status::Installed,
 };

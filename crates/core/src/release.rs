@@ -1979,14 +1979,15 @@ pub fn reviewed_windows_msi_asset(repo: &str, release: &Release, asset: &Asset) 
 }
 
 /// The repository of an app that, on macOS, installs only a release with a receipt for its disk
-/// image (#104). The rule for apps checked with `SHA256SUMS.txt` is in docs/install-sources.md:
+/// image (#104; the other apps' receipts are in [`crate::mac_receipts`], #123). The rule for apps
+/// checked with `SHA256SUMS.txt` is in docs/install-sources.md:
 /// a version counts as verified on a system only once its cycle there (install, open, update,
 /// remove) has passed, and the receipt (name, size, SHA-256) is added in the change that records
 /// that cycle. Until then the check offers the newest release that has one (#105).
 pub fn mac_receipt_repo(id: &str) -> Option<&'static str> {
     match id {
         "gridcraft" => Some("storytold/gridcraft"),
-        _ => None,
+        _ => crate::mac_receipts::repo_of(id),
     }
 }
 
@@ -3313,7 +3314,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         _ => &[],
     };
-    receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).filter_map(move |(name, size, sha256)| {
+    let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));
+    receipts.filter_map(move |(name, size, sha256)| {
         let url = if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {

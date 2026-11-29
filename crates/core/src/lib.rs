@@ -16,6 +16,7 @@ pub mod feed;
 pub mod flathub;
 pub mod hosted_catalog;
 pub mod linux_receipts;
+pub mod mac_receipts;
 pub mod mcp_config;
 pub mod nightly;
 pub mod notices;

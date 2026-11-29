@@ -2,7 +2,7 @@ $App = 'game-save-manager'; $Proc = 'rgsm'; $Exes = @('C:\Program Files\RGSM\rgs
 . C:\sq\wax\common-ax42.ps1
 Close-App
 V update, 'v1.8.0'
-"### signature"; foreach ($x in $Exes) { if (Test-Path $x) { Get-AuthenticodeSignature $x | Select-Object Path, Status, @{n='Signer';e={$_.SignerCertificate.Subject}} | Format-List | Out-String -Width 250 } }
+"### signature"; foreach ($x in $Exes) { if (Test-Path $x) { $s = Get-AuthenticodeSignature $x; $o = if ($s.SignerCertificate -and $s.SignerCertificate.Subject -match '(?:^|, )O=([^,]+)') { $Matches[1] } else { $null }; "SIGNATURE $x status=$($s.Status) signer=$(if ($o -and $o -ne 'Open Source Developer') { $o } elseif ($s.SignerCertificate) { '(persona fisica, omesso)' } else { 'nessuno' })" } }
 V launch
 Start-Sleep 25
 "### open new"; Procs

@@ -17,7 +17,7 @@ for a in apps:
         "\"### marker\"; New-Item -ItemType Directory -Force (Split-Path $marker) | Out-Null; 'synthetic user data' | Set-Content $marker; \"MARKER_WRITTEN $marker\"\n"
         "V launch\nStart-Sleep 25\n\"### open old\"; Procs\nWin\n")
     b_job = head + ("Close-App\n" f"V update, {q(a['new'])}\n"
-        "\"### signature\"; foreach ($x in $Exes) { if (Test-Path $x) { Get-AuthenticodeSignature $x | Select-Object Path, Status, @{n='Signer';e={$_.SignerCertificate.Subject}} | Format-List | Out-String -Width 250 } }\n"
+        "\"### signature\"; foreach ($x in $Exes) { if (Test-Path $x) { $s = Get-AuthenticodeSignature $x; $o = if ($s.SignerCertificate -and $s.SignerCertificate.Subject -match '(?:^|, )O=([^,]+)') { $Matches[1] } else { $null }; \"SIGNATURE $x status=$($s.Status) signer=$(if ($o -and $o -ne 'Open Source Developer') { $o } elseif ($s.SignerCertificate) { '(persona fisica, omesso)' } else { 'nessuno' })\" } }\n"
         "V launch\nStart-Sleep 25\n\"### open new\"; Procs\nWin\n")
     c_job = head + "Close-App\nV uninstall\nCheck\n"
     for suffix, text in (('a', a_job), ('b', b_job), ('c', c_job)):

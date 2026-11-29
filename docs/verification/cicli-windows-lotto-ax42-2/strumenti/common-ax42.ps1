@@ -46,6 +46,10 @@ function Win {
 function Close-App {
   "### close"; Procs
   $p = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if ($p.Count) { $p | Stop-Process -Force }; "CLOSED $($p.Count)"
+  # Helpers the app started from its own folder (a server, a tunnel client) keep the folder busy after the app is gone: stop them too.
+  $dirs = @($Exes | ForEach-Object { Split-Path $_ })
+  $h = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $p = $null; try { $p = $_.Path } catch {}; $p -and ($dirs | Where-Object { $p.StartsWith($_ + '\', [StringComparison]::OrdinalIgnoreCase) }) })
+  if ($h.Count) { $h | Stop-Process -Force }; "CLOSED_HELPERS $($h.Count)"
   # Windows' firewall prompt ("Do you want to allow public and private networks to access this app?") stays on the screen after its app is closed.
   $f = @(Get-Process -Name PickerHost -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'Windows Security' }); if ($f.Count) { $f | Stop-Process -Force }; "CLOSED_FIREWALL_PROMPT $($f.Count)"
   Start-Sleep 3
@@ -54,6 +58,9 @@ function Check {
   "### check"
   if ((Get-Content $marker -ErrorAction SilentlyContinue) -eq 'synthetic user data') { "MARKER_PRESERVED $marker" } else { 'MARKER_CHANGED' }
   foreach ($x in $Exes) { "EXE_PRESENT $x = $(Test-Path $x)" }
+  foreach ($x in $Exes) { "FOLDER_LEFT $(Split-Path $x) = $(Test-Path (Split-Path $x))" }
+  $dirs = @($Exes | ForEach-Object { Split-Path $_ })
+  "PROCESSES_LEFT=$(@(Get-Process -ErrorAction SilentlyContinue | Where-Object { $p = $null; try { $p = $_.Path } catch {}; $p -and ($dirs | Where-Object { $p.StartsWith($_ + '\', [StringComparison]::OrdinalIgnoreCase) }) }).Count)"
   "UNINSTALL_ENTRIES_LEFT=$(@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $Names -contains $_.DisplayName -or ($Prefix -and "$($_.DisplayName)".StartsWith($Prefix)) }).Count)"
   Remove-Item -Recurse -Force (Split-Path $marker)
 }

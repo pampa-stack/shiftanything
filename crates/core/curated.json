@@ -52466,5 +52466,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "capptivo",
+    "name": "Capptivo",
+    "repo": "https://github.com/SECHAK-AG/capptivo",
+    "author": "Capptivo project",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Registra lo schermo e rifinisci la demo: zoom automatico che segue il cursore e sui clic, con modifiche e preset nella stessa app",
+      "en": "Record your screen and polish the demo: automatic zoom that follows the cursor and the clicks, with editing and presets in the same app"
+    },
+    "alternatives": [
+      "Screen Studio"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/SECHAK-AG/capptivo/blob/main/LICENSE",
+    "website": "https://capptivo.com",
+    "releases": "https://github.com/SECHAK-AG/capptivo/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/SECHAK-AG/capptivo#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/SECHAK-AG/capptivo/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/SECHAK-AG/capptivo/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/SECHAK-AG/capptivo/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1193,
+      "source": "https://github.com/SECHAK-AG/capptivo/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v1.0.4",
+      "date": "2026-10-13",
+      "source": "https://github.com/SECHAK-AG/capptivo/releases/tag/v1.0.4",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 82460672,
+          "size_max": 82460672
+        }
+      ]
+    }
   }
 ]

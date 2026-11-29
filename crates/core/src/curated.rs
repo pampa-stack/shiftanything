@@ -2210,6 +2210,27 @@ pub const DASHBEAM: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const CAPPTIVO: crate::CraftApp = crate::CraftApp {
+    id: "capptivo",
+    name: "Capptivo",
+    tagline: "Record your screen with automatic zoom on the cursor",
+    repo: "SECHAK-AG/capptivo",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [110, 80, 235],
+    ink_light: [55, 40, 118],
+    ink_dark: [197, 185, 247],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Capptivo project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://capptivo.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4421,6 +4442,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     CLYPRA,
     WASABI_WALLET,
     DASHBEAM,
+    CAPPTIVO,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

@@ -1946,6 +1946,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             WindowsMsiRecipe { folders: &["WasabiWallet"], exes: &["wassabee.exe"], ..publisher(c::WASABI_WALLET.repo, &["zkSNACKs"]) }
         }
         "dashbeam" => WindowsMsiRecipe { ..publisher(c::DASHBEAM.repo, &["dashbeam"]) },
+        "capptivo" => WindowsMsiRecipe { exes: &["desktop.exe"], ..publisher(c::CAPPTIVO.repo, &["capptivo"]) },
         _ => return None,
     })
 }
@@ -3279,6 +3280,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("tonyantony300/dashbeam", "v0.7.2") => {
             &[("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac")]
+        }
+        ("SECHAK-AG/capptivo", "v1.0.3") => {
+            &[("Capptivo_1.0.3_x64_en-US.msi", 120_619_008, "fb2345131452d441981fb693c96bf40e55af97bba128e09647d8681206149363")]
+        }
+        ("SECHAK-AG/capptivo", "v1.0.4") => {
+            &[("Capptivo_1.0.4_x64_en-US.msi", 82_460_672, "bba18d4d6739c9e8fb29757c7f3343d79fee4a4f445e597fd7f5364a4d11575f")]
         }
         _ => &[],
     };

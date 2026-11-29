@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "84dd025d4c0b3974e63f8687421fc4a28e24c0d9",
-  "content_sha256": "5adc94488230b895a1daf470acff79a265e1fbfa1c4a30daafd961f13dc4acef"
+  "content_sha256": "f39f3e2d2d9195a753426621e645184dc1ef6d360f999e1db517d1e8a97c309f"
  },
  "commit": "84dd025d4c0b3974e63f8687421fc4a28e24c0d9",
  "faq": [
@@ -31,27 +31,27 @@
   },
   {
    "answer": {
-    "en": "With local transcription the audio stays on your device. With OpenWhispr Cloud, data goes to the app's servers for transcription, sync and the agent, and updates come from GitHub. The model list is also downloaded online, but you can turn that off in the settings.",
-    "it": "Con la trascrizione locale l'audio resta sul dispositivo. Con OpenWhispr Cloud i dati passano dai server dell'app per trascrizione, sincronizzazione e agente, e gli aggiornamenti arrivano da GitHub. Anche la lista dei modelli viene scaricata online, ma puoi disattivarla nelle impostazioni."
+    "en": "With local transcription, audio stays on your device. OpenWhispr Cloud is the default after setup: then data goes to OpenWhispr servers and, for streaming, to outside providers such as Deepgram, OpenAI, AssemblyAI and Gemini. Updates come from GitHub. Other outside connections, such as your own API keys, Google Calendar, importing from a URL or YouTube, and local models downloaded from HuggingFace and GitHub, depend on your choices and are listed in docs/network-allowlist.md.",
+    "it": "Con la trascrizione locale l'audio resta sul dispositivo. Il Cloud di OpenWhispr è la scelta predefinita dopo la configurazione iniziale: in quel caso i dati passano per i server di OpenWhispr e, per lo streaming, per fornitori esterni come Deepgram, OpenAI, AssemblyAI e Gemini. Gli aggiornamenti arrivano da GitHub. Altri collegamenti esterni, come le chiavi API proprie, il calendario Google, l'import da URL o YouTube e i modelli locali scaricati da HuggingFace e GitHub, dipendono dalle tue scelte e sono elencati in docs/network-allowlist.md."
    },
    "cites": [
     {
      "blob": "936ffa613c7638852e673ed5c69511d090bf78a3",
-     "lines": "17",
+     "lines": "12",
      "path": "docs/network-allowlist.md",
-     "quote": "Cloud API: transcription, sync, agent reasoning, settings, usage."
+     "quote": "Contacted by every install using OpenWhispr Cloud"
+    },
+    {
+     "blob": "936ffa613c7638852e673ed5c69511d090bf78a3",
+     "lines": "33",
+     "path": "docs/network-allowlist.md",
+     "quote": "OpenWhispr Cloud routes streaming sessions through one of four providers."
     },
     {
      "blob": "936ffa613c7638852e673ed5c69511d090bf78a3",
      "lines": "19",
      "path": "docs/network-allowlist.md",
      "quote": "Application auto-update (release artifacts via electron-updater, GitHub provider)."
-    },
-    {
-     "blob": "936ffa613c7638852e673ed5c69511d090bf78a3",
-     "lines": "23",
-     "path": "docs/network-allowlist.md",
-     "quote": "Contacted by every install unless turned off in Settings"
     },
     {
      "blob": "0e2c040d7b7b01ab0fb3f49776ecdd4c3ee826bb",
@@ -310,14 +310,20 @@
       },
       {
        "blob": "278212cb93e2daf6edcac224274757b0b26c362d",
-       "lines": "30",
+       "lines": "14",
        "path": "src/index.css",
-       "quote": "--color-ring: #4577e9;"
+       "quote": "These are the light-mode defaults; .dark overrides them below."
+      },
+      {
+       "blob": "278212cb93e2daf6edcac224274757b0b26c362d",
+       "lines": "150",
+       "path": "src/index.css",
+       "quote": "--color-primary: oklch(0.65 0.2 260);"
       }
      ],
      "text": {
-      "en": "The desktop app's main color is a blue, #4577e9, also assigned to the outline rings.",
-      "it": "Il colore principale dell'app desktop è un blu, #4577e9, assegnato anche agli anelli di contorno."
+      "en": "The main color in light mode is a blue, #4577e9. The file says the .dark class redefines these values, and the dark main color is set in oklch.",
+      "it": "Il colore principale del tema chiaro è un blu, #4577e9. Il file dice che il tema scuro, con la classe .dark, ridefinisce questi valori, e il colore principale scuro è definito in oklch."
      }
     },
     {
@@ -443,11 +449,23 @@
        "lines": "68",
        "path": "preload.js",
        "quote": "getModelRegistry: () => ipcRenderer.invoke(\"get-model-registry\"),"
+      },
+      {
+       "blob": "c70df259123ff80b95baf9855d85206a60b948b1",
+       "lines": "78",
+       "path": "preload.js",
+       "quote": "permissionGuideAction: (action) => ipcRenderer.send("
+      },
+      {
+       "blob": "c70df259123ff80b95baf9855d85206a60b948b1",
+       "lines": "69",
+       "path": "preload.js",
+       "quote": "onModelRegistryUpdated: registerListener("
       }
      ],
      "text": {
-      "en": "`preload.js` exposes the `electronAPI` object to the renderer through `contextBridge` and forwards methods with `ipcRenderer.invoke`.",
-      "it": "`preload.js` espone l'oggetto `electronAPI` al renderer tramite `contextBridge` e inoltra i metodi con `ipcRenderer.invoke`."
+      "en": "`preload.js` exposes the `electronAPI` object to the renderer through `contextBridge` and forwards many methods with `invoke`; others use `send` and listeners.",
+      "it": "`preload.js` espone l'oggetto `electronAPI` al renderer tramite `contextBridge` e inoltra molti metodi con `invoke`; altri usano `send` e listener."
      }
     }
    ],
@@ -493,11 +511,17 @@
        "lines": "55",
        "path": "README.md",
        "quote": "live speaker diarization"
+      },
+      {
+       "blob": "0e2c040d7b7b01ab0fb3f49776ecdd4c3ee826bb",
+       "lines": "41",
+       "path": "README.md",
+       "quote": "On Intel Macs, live speaker identification and voice fingerprinting are unavailable"
       }
      ],
      "text": {
-      "en": "During meetings the app detects Zoom, Teams and FaceTime calls and tells apart who is speaking.",
-      "it": "Durante le riunioni l'app riconosce le chiamate di Zoom, Teams e FaceTime e distingue chi parla."
+      "en": "During meetings the app detects Zoom, Teams and FaceTime calls and tells apart who is speaking; on Intel Macs speaker identification is not available.",
+      "it": "Durante le riunioni l'app riconosce le chiamate di Zoom, Teams e FaceTime e distingue chi parla; sui Mac Intel il riconoscimento di chi parla non è disponibile."
      }
     },
     {

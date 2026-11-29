@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "f4922aa7ac99a4f6d56fc68a83a44945207ec610",
-  "content_sha256": "9ce1933a5697671ce043c022ee3dd41b1fffaae4d368b0db24a9689937d7477a"
+  "content_sha256": "1d6035c17780df1301232631fd9fefa661f3efa02455ecde6df14a7c0d9f4863"
  },
  "commit": "f4922aa7ac99a4f6d56fc68a83a44945207ec610",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "The save format is documented and JSON-based, with the extension .vectorcraft. The app checks for updates at startup and on request, and that check goes to an external service. The cited code does not show your drawings being sent to online services, and the README lists generative AI features among the missing ones. An agent using the program can be limited to the folders you choose.",
-    "it": "Il formato di salvataggio è documentato e basato su JSON, con estensione .vectorcraft. Il programma controlla gli aggiornamenti all'avvio e a mano: questa verifica esce verso un servizio esterno. Tra le parti citate non si vede l'invio dei tuoi disegni a servizi online, e il README elenca le funzioni di IA generativa tra quelle che mancano. Un agente che usa il programma può essere limitato alle cartelle che scegli."
+    "en": "The save format is JSON, with the extension .vectorcraft. An assistant program connected to it can read and write only in the folders you point it to. The update check asks for a newer version at startup, if turned on, and when you request it: that request leaves your computer for an external service, whose address lives in the craft_update library.",
+    "it": "Il formato di salvataggio è JSON, con estensione .vectorcraft. Un programma-assistente collegato può leggere e scrivere solo nelle cartelle che gli indichi. Il controllo aggiornamenti chiede una versione più nuova all'avvio, se attivato, e quando lo chiedi tu: quella richiesta esce dal computer verso un servizio esterno, il cui indirizzo è nella libreria craft_update."
    },
    "cites": [
     {
@@ -42,33 +42,33 @@
      "quote": "A documented native format (`.vectorcraft`, JSON)"
     },
     {
-     "blob": "b733a0f3b95ad32dd9a55f25f6d3b025d863b394",
-     "lines": "25",
-     "path": "Cargo.toml",
-     "quote": "app-specific pretend versions apply to startup and manual checks"
+     "blob": "77a00c33a5f24ae652523fac48ef8c3c9fcdae61",
+     "lines": "55",
+     "path": "crates/ui-egui/src/updates_ui.rs",
+     "quote": "Whether the app asks for a newer release when it starts"
     },
     {
-     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
-     "lines": "262",
-     "path": "README.md",
-     "quote": "generative AI features."
+     "blob": "77a00c33a5f24ae652523fac48ef8c3c9fcdae61",
+     "lines": "95",
+     "path": "crates/ui-egui/src/updates_ui.rs",
+     "quote": "rt.updater.check_at_start(ctx);"
     },
     {
-     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
-     "lines": "222",
-     "path": "README.md",
-     "quote": "give it folders to read and write"
+     "blob": "bb94bad1cc51f433c38e22a870a6c74f14bc19e5",
+     "lines": "20",
+     "path": "apps/vectorcraft/src/main.rs",
+     "quote": "files its requests read and write"
     }
    ],
    "question": {
-    "en": "Where does my data go?",
-    "it": "Dove stanno i miei dati?"
+    "en": "Where does it send things?",
+    "it": "Dove va?"
    }
   },
   {
    "answer": {
-    "en": "A computer running Windows, macOS, Linux or FreeBSD, or a recent browser: download the version for your system and open it.",
-    "it": "Un computer con Windows, macOS, Linux o FreeBSD, oppure un browser recente: scarichi la versione adatta al tuo sistema e la apri."
+    "en": "For the desktop version you need Windows, macOS, Linux or FreeBSD, and you download the package for it. The web version is a static site you publish on a server, and it needs a browser with WebAssembly SIMD, such as Chrome or Edge 91, Firefox 89, Safari 16.4 or newer.",
+    "it": "Per la versione desktop serve un computer con Windows, macOS, Linux o FreeBSD: scarichi il pacchetto adatto. Per la versione web serve un sito statico da pubblicare su un server, e un browser con WebAssembly SIMD, come Chrome o Edge 91, Firefox 89, Safari 16.4 o successivi."
    },
    "cites": [
     {
@@ -82,6 +82,12 @@
      "lines": "320",
      "path": "README.md",
      "quote": "Runs in a browser with WebAssembly SIMD"
+    },
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "320",
+     "path": "README.md",
+     "quote": "host it on any static server"
     }
    ],
    "question": {
@@ -176,8 +182,8 @@
       }
      ],
      "text": {
-      "en": "The project is a Rust workspace: packages live in the crates, apps and xtask folders.",
-      "it": "Il progetto è un workspace Rust: i pacchetti stanno nelle cartelle crates, apps e xtask."
+      "en": "The program is made of many pieces of code, sorted into folders: crates for the internal parts, apps for the finished programs, xtask for developer tools.",
+      "it": "Il programma è fatto di tanti pezzi di codice, ordinati in cartelle: crates per le parti interne, apps per i programmi finali, xtask per gli strumenti dei programmatori."
      }
     },
     {
@@ -236,8 +242,8 @@
       }
      ],
      "text": {
-      "en": "Files use a documented JSON-based format, and an agent can be limited to chosen folders.",
-      "it": "I file usano un formato documentato in JSON, e un agente può essere limitato alle cartelle scelte."
+      "en": "Files use a documented format, written as orderly text (called JSON). An assistant program can be limited to the folders you point it to.",
+      "it": "I file usano un formato documentato, scritto come testo ordinato (si chiama JSON). Un programma-assistente può essere limitato alle cartelle che gli indichi."
      }
     }
    ]
@@ -447,15 +453,21 @@
     {
      "cites": [
       {
-       "blob": "b733a0f3b95ad32dd9a55f25f6d3b025d863b394",
-       "lines": "25",
-       "path": "Cargo.toml",
-       "quote": "app-specific pretend versions apply to startup and manual checks"
+       "blob": "77a00c33a5f24ae652523fac48ef8c3c9fcdae61",
+       "lines": "95",
+       "path": "crates/ui-egui/src/updates_ui.rs",
+       "quote": "rt.updater.check_at_start(ctx);"
+      },
+      {
+       "blob": "77a00c33a5f24ae652523fac48ef8c3c9fcdae61",
+       "lines": "93",
+       "path": "crates/ui-egui/src/updates_ui.rs",
+       "quote": "rt.updater.check_now(ctx);"
       }
      ],
      "text": {
-      "en": "The update check goes through the `craft-update` dependency, which runs at startup and on request.",
-      "it": "Il controllo degli aggiornamenti passa dalla dipendenza `craft-update`, che lavora all'avvio e a mano."
+      "en": "The update check uses the craft_update library: at startup, if turned on, and when the user asks for it from a menu.",
+      "it": "Il controllo degli aggiornamenti usa la libreria craft_update: all'avvio, se attivato, e quando l'utente lo chiede dal menu."
      }
     }
    ],
@@ -530,8 +542,8 @@
       }
      ],
      "text": {
-      "en": "Assistants such as Claude can use the program in place of a person: draw, edit and export.",
-      "it": "Assistenti come Claude possono usare il programma al posto di una persona: disegnare, modificare ed esportare."
+      "en": "An assistant program such as Claude can use VectorCraft in place of a person, to draw, edit and export.",
+      "it": "Un programma-assistente come Claude può usare VectorCraft al posto di una persona, per disegnare, modificare ed esportare."
      }
     }
    ]

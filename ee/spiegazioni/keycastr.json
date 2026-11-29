@@ -1,14 +1,14 @@
 {
  "checked": {
   "commit": "1e552a150afdf8f73fa4a12ba3cca1bbf09eb6ab",
-  "content_sha256": "5a68a2344e6b7006766b8e9ff62b8fd7fce4e5b68a6c2d4a2d7a7310517ae4c5"
+  "content_sha256": "d5df21ab1c7b0ffd4d1f7582122f81d67672a03fdea22afb23737990008fef23"
  },
  "commit": "1e552a150afdf8f73fa4a12ba3cca1bbf09eb6ab",
  "faq": [
   {
    "answer": {
-    "en": "It shows on screen the keys you press and your mouse clicks, which helps when recording videos or giving a presentation.",
-    "it": "Serve a mostrare sullo schermo i tasti che premi e i clic del mouse, utile quando registri video o fai una presentazione."
+    "en": "It shows on screen the keys you press and can also show mouse clicks; it is useful when recording videos or giving a presentation.",
+    "it": "Serve a mostrare sullo schermo i tasti che premi e può mostrare anche i clic del mouse; è utile quando registri video o fai una presentazione."
    },
    "cites": [
     {
@@ -16,6 +16,12 @@
      "lines": "7",
      "path": "README.md",
      "quote": "KeyCastr enables you to share your keystrokes when creating screencasts"
+    },
+    {
+     "blob": "b46f04e9e9502c9c7c486b5d75139b7a67abb890",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "there is also an option to include mouse clicks"
     }
    ],
    "question": {
@@ -196,8 +202,8 @@
       }
      ],
      "text": {
-      "en": "The code has three parts: one captures keys and mouse, the controller decides what to forward, and the chosen visualizer draws the result on screen.",
-      "it": "Il codice ha tre parti: una cattura tasti e mouse, il controller decide cosa inoltrare, e il visualizzatore scelto disegna il risultato sullo schermo."
+      "en": "The code has three parts: one captures keys and mouse, the controller decides what to forward only while capture is on, and the chosen visualizer draws the result on screen.",
+      "it": "Il codice ha tre parti: una cattura tasti e mouse, il controller decide cosa inoltrare solo se la cattura è attiva, e il visualizzatore scelto disegna il risultato sullo schermo."
      }
     },
     {
@@ -222,8 +228,8 @@
       }
      ],
      "text": {
-      "en": "When you press a key, the listening part passes it to the controller, which checks whether it is the shortcut; if not, it sends it to the visualizer.",
-      "it": "Quando premi un tasto, la parte che ascolta macOS lo passa al controller, che controlla se è la scorciatoia; se non lo è, lo manda al visualizzatore."
+      "en": "When you press a key, the listening part passes it to the controller, which checks whether it is the shortcut; if it is not and capture is on, it sends it to the visualizer.",
+      "it": "Quando premi un tasto, la parte che ascolta macOS lo passa al controller, che controlla se è la scorciatoia; se non lo è e la cattura è attiva, lo manda al visualizzatore."
      }
     },
     {
@@ -354,14 +360,20 @@
       },
       {
        "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "244",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "[self setMovableByWindowBackground:YES];"
+      },
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
        "lines": "534",
        "path": "keycastr/KCDefaultVisualizer.m",
        "quote": "[NSFont systemFontOfSize:[ud floatForKey:"
       }
      ],
      "text": {
-      "en": "The text size comes from preferences, while the box height is fixed at 32 points and its width follows the screen.",
-      "it": "La dimensione del testo arriva dalle preferenze, mentre l'altezza del riquadro è fissa a 32 punti e la larghezza segue lo schermo."
+      "en": "The text size comes from preferences; the window starts with an initial frame 32 points high and nearly as wide as the screen, and it can be dragged.",
+      "it": "Il testo prende la dimensione dalle preferenze; la finestra parte con una cornice iniziale alta 32 punti e larga quasi quanto lo schermo, e si può trascinare."
      }
     },
     {
@@ -470,28 +482,34 @@
       }
      ],
      "text": {
-      "en": "The key-receiving method compares the event with `toggleCastingShortcut` and, if it is not the shortcut, forwards it to `noteKeyEvent` of the current visualizer.",
-      "it": "Il metodo che riceve i tasti confronta `toggleCastingShortcut` e, se non è la scorciatoia, inoltra l'evento a `noteKeyEvent` del visualizzatore corrente."
+      "en": "The key-receiving method compares the event with `toggleCastingShortcut` and, if it is not the shortcut and _isCapturing is true, forwards it to `noteKeyEvent` of the current visualizer.",
+      "it": "Il metodo che riceve i tasti confronta `toggleCastingShortcut` e, se non è la scorciatoia e _isCapturing è vero, inoltra l'evento a `noteKeyEvent` del visualizzatore corrente."
      }
     },
     {
      "cites": [
       {
        "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
-       "lines": "330",
+       "lines": "227",
        "path": "keycastr/KCAppController.m",
-       "quote": "[KCVisualizer loadPluginsFromDirectory:[[NSBundle mainBundle] builtInPlugInsPath]];"
+       "quote": "- (void)registerDefaults"
       },
       {
        "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
        "lines": "246",
        "path": "keycastr/KCAppController.m",
        "quote": "[defaults addEntriesFromDictionary:[(Class<KCVisualizer>)visualizerClass visualizerDefaults]];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "330",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[KCVisualizer loadPluginsFromDirectory:[[NSBundle mainBundle] builtInPlugInsPath]];"
       }
      ],
      "text": {
-      "en": "`KCVisualizer` loads plugins from the bundle's built-in folder with `loadPluginsFromDirectory` and collects default values through `visualizerDefaults`.",
-      "it": "`KCVisualizer` carica i plugin dalla cartella integrata del bundle con `loadPluginsFromDirectory` e raccoglie i valori predefiniti tramite `visualizerDefaults`."
+      "en": "`KCAppController` gathers default values in `registerDefaults` by calling `visualizerDefaults` on each factory, and loads plugins from the built-in folder with `loadPluginsFromDirectory`.",
+      "it": "`KCAppController` raccoglie i valori predefiniti in `registerDefaults`, chiamando `visualizerDefaults` su ogni factory, e carica i plugin dalla cartella integrata con `loadPluginsFromDirectory`."
      }
     }
    ],
@@ -505,21 +523,21 @@
        "quote": "KeyCastr enables you to share your keystrokes when creating screencasts"
       },
       {
+       "blob": "b46f04e9e9502c9c7c486b5d75139b7a67abb890",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "there is also an option to include mouse clicks"
+      },
+      {
        "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
        "lines": "267",
        "path": "keycastr/KCAppController.m",
        "quote": "[currentVisualizer noteKeyEvent:keystroke];"
-      },
-      {
-       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
-       "lines": "297",
-       "path": "keycastr/KCAppController.m",
-       "quote": "[mouseEventVisualizer noteMouseEvent:mouseEvent];"
       }
      ],
      "text": {
-      "en": "KeyCastr shows on screen the keys you press and your mouse clicks while you record or present, so viewers can follow what you do.",
-      "it": "KeyCastr mostra sullo schermo i tasti che premi e i clic del mouse mentre registri o presenti, così chi guarda segue cosa fai."
+      "en": "KeyCastr shows on screen the keys you press and can also show your mouse clicks, so viewers can follow what you do.",
+      "it": "KeyCastr mostra sullo schermo i tasti che premi e può mostrare anche i clic del mouse, così chi guarda segue cosa fai."
      }
     },
     {
@@ -572,14 +590,20 @@
       },
       {
        "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "158",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[currentVisualizer noteKeyUpEvent:nil];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
        "lines": "129",
        "path": "keycastr/KCAppController.m",
        "quote": "NSWorkspaceDidActivateApplicationNotification"
       }
      ],
      "text": {
-      "en": "When the active application changes, KeyCastr sends the visualizer an empty key release so that a key does not stay stuck.",
-      "it": "Quando cambia l'applicazione attiva, KeyCastr manda al visualizzatore un rilascio vuoto per evitare che un tasto resti bloccato."
+      "en": "When the active application changes, KeyCastr sends an empty key release to the visualizer only if it provides the key-release method, to avoid a stuck key.",
+      "it": "Quando cambia l'applicazione attiva, KeyCastr manda un rilascio vuoto al visualizzatore solo se questo prevede il metodo per il rilascio dei tasti, per evitare un tasto bloccato."
      }
     }
    ]

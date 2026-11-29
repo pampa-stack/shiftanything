@@ -839,6 +839,8 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             artcraft_launcher_core::curated::ONLYOFFICE.id,
             artcraft_launcher_core::curated::GHOST_DOWNLOADER.id,
             artcraft_launcher_core::curated::ZETTLR.id,
+            artcraft_launcher_core::curated::MUSESCORE.id,
+            artcraft_launcher_core::curated::ORCA_SLICER.id,
         ]
         .contains(&app.id)
             || asset.name.ends_with(".dmg"))
@@ -4116,6 +4118,25 @@ mod tests {
             if tag == "v4.11.0" {
                 let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
                 assert!(bind_artifact_version(&app, &release, mac).is_ok());
+                let no_checksum = Asset { sha256: None, ..mac.clone() };
+                assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
+            }
+        }
+    }
+
+    #[test]
+    fn orca_slicer_and_musescore_bind_both_reviewed_platform_packages() {
+        use artcraft_launcher_core::curated::{MUSESCORE, ORCA_SLICER};
+
+        for (app, tags) in [(ORCA_SLICER, ["v2.5.2", "v2.5.3"]), (MUSESCORE, ["v4.7.6", "v4.7.7"])] {
+            for tag in tags {
+                let release = release::release_from_sums(app.repo, tag, &[]);
+                let linux = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).unwrap();
+                assert!(bind_artifact_version(&app, &release, linux).is_ok(), "{} {tag}", app.id);
+                let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
+                assert!(bind_artifact_version(&app, &release, mac).is_ok(), "{} {tag}", app.id);
+                let other_release = Asset { url: linux.url.replace(tag, "v1.0.0"), ..linux.clone() };
+                assert!(bind_artifact_version(&app, &release, &other_release).is_err());
                 let no_checksum = Asset { sha256: None, ..mac.clone() };
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }

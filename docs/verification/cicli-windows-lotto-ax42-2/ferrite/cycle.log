@@ -1,0 +1,24 @@
+ERROR: STEP_FAILED install v0.3.0 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\ferrite-v0.3.0.json
+OFFICIAL https://github.com/OlaProeis/Ferrite/releases/download/v0.3.0/ferrite-windows-x64.msi bytes=14336000 
+sha256=8164e7627d3c92d512eecd2e0bdf877d4aa1d2aef607d839eb5d08870d9080a1
+PINNED v0.3.0 from GitHub
+AFTER version=0.2.8 source=Msi location=C:\Program Files\Ferrite\ferrite.exe 
+package={D0646331-8BBB-4763-A02C-188C2CE22324}
+Error: "installed copy differs from the official package: transferred=Some(14336000)"
+At C:\sq\wax\common-ax42.ps1:32 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED ins...Some(14336000)":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED install v0.3.0 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\ferrite-v0.3.0.json
+    OFFICIAL https://github.com/OlaProeis/Ferrite/releases/download/v0.3.0/ferrite-windows-x64.msi bytes=14336000 sha2 
+   56=8164e7627d3c92d512eecd2e0bdf877d4aa1d2aef607d839eb5d08870d9080a1
+PINNED v0.3.0 from GitHub
+    AFTER version=0.2.8 source=Msi location=C:\Program Files\Ferrite\ferrite.exe package={D0646331-8BBB-4763-A02C-188C 
+   2CE22324}
+Error: "installed copy differs from the official package: transferred=Some(14336000)"
+ 
+CYCLE_STOPPED ferrite at a

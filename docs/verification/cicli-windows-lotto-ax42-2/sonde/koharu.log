@@ -1,0 +1,18 @@
+CURL_EXIT=0
+FILE koharu_0.102.2_x64_en-US.msi bytes=240676864 sha256=b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780
+PROP UpgradeCode={9EDB2399-2BD5-5B0C-A8FA-279971DBD365}
+PROP ALLUSERS=1
+PROP Manufacturer=Koharu
+PROP ProductCode={023C6F56-A521-497B-8E07-4EEBDEF4A8D3}
+PROP ProductName=koharu
+PROP ProductVersion=0.102.2
+MSIEXEC_INSTALL_EXIT=0
+REG {023C6F56-A521-497B-8E07-4EEBDEF4A8D3} | DisplayName=koharu | Publisher=Koharu | DisplayVersion=0.102.2 | InstallLocation=C:\Program Files\koharu\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\koharu
+EXE bootstrap.exe FileVersion=156.0.30+g6028375+chromium-156.0.8078.96 Signed=NotSigned
+EXE bootstrapc.exe FileVersion=156.0.30+g6028375+chromium-156.0.8078.96 Signed=NotSigned
+EXE koharu.exe FileVersion=0.102.2 Signed=NotSigned
+LNK koharu.lnk -> C:\Program Files\koharu\koharu.exe
+LNK koharu.lnk -> C:\Program Files\koharu\koharu.exe
+MSIEXEC_REMOVE {023C6F56-A521-497B-8E07-4EEBDEF4A8D3} EXIT=0
+LEFT 0 uninstall records

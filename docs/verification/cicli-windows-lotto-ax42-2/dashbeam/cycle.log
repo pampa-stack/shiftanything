@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.7.1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\dashbeam-v0.7.1.json
+OFFICIAL https://github.com/tonyantony300/dashbeam/releases/download/v0.7.1/DashBeam_0.7.1_x64_en-US.msi bytes=15818752 sha256=624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4
+PINNED v0.7.1 from GitHub
+AFTER version=0.7.1 source=Msi location=C:\Program Files\DashBeam\dashbeam.exe package={0793725F-F688-413C-AE61-730EDC6A1EC7}
+VERIFIED DashBeam_0.7.1_x64_en-US.msi v0.7.1 bytes=15818752 sha256=624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4
+PASS install 19.1s: DashBeam installed: 0.7.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\dashbeam.txt
+### launch
+BEFORE version=0.7.1 source=Msi location=C:\Program Files\DashBeam\dashbeam.exe package={0793725F-F688-413C-AE61-730EDC6A1EC7}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+DashBeam 1016 DashBeam        0.7.1       C:\Program Files\DashBeam\dashbeam.exe
+
+
+
+### window
+WINDOW 127 20 1153 732 DashBeam
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+DashBeam 1016 DashBeam        0.7.1       C:\Program Files\DashBeam\dashbeam.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v0.7.2
+BEFORE version=0.7.1 source=Msi location=C:\Program Files\DashBeam\dashbeam.exe package={0793725F-F688-413C-AE61-730EDC6A1EC7}
+RELEASE_JSON C:\sq\wax\releases\dashbeam-v0.7.2.json
+OFFICIAL https://github.com/tonyantony300/dashbeam/releases/download/v0.7.2/DashBeam_0.7.2_x64_en-US.msi bytes=15388672 sha256=a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac
+AFTER version=0.7.2 source=Msi location=C:\Program Files\DashBeam\dashbeam.exe package={8F58498D-E6CC-4D04-A822-80629B99BEAE}
+VERIFIED DashBeam_0.7.2_x64_en-US.msi v0.7.2 bytes=15388672 sha256=a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac
+PASS update 3.6s: DashBeam updated to 0.7.2
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\DashBeam\DashBeam.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=0.7.2 source=Msi location=C:\Program Files\DashBeam\dashbeam.exe package={8F58498D-E6CC-4D04-A822-80629B99BEAE}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+DashBeam 7876 DashBeam        0.7.2       C:\Program Files\DashBeam\dashbeam.exe
+
+
+
+### window
+WINDOW 127 20 1153 732 DashBeam
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+DashBeam 7876 DashBeam        0.7.2       C:\Program Files\DashBeam\dashbeam.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=0.7.2 source=Msi location=C:\Program Files\DashBeam\dashbeam.exe package={8F58498D-E6CC-4D04-A822-80629B99BEAE}
+AFTER none
+PASS uninstall 2.0s: DashBeam was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\dashbeam.txt
+EXE_PRESENT C:\Program Files\DashBeam\DashBeam.exe = False
+FOLDER_LEFT C:\Program Files\DashBeam = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

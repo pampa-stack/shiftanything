@@ -12,6 +12,8 @@ workspace = true
 [features]
 default = []
 windows-lifecycle = []
+# Test builds only (a debug build; a release build refuses it): download the verified-apps list from a loopback server.
+catalog-test-endpoint = []
 
 [dependencies]
 artcraft-launcher-core.workspace = true

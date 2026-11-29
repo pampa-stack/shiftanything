@@ -78,3 +78,6 @@ all accepted entries, activation and icon hashes. Normal CI stays offline.
 
 Announcements and alerts use the same key and checks from their own signed file: see
 [announcements.md](announcements.md).
+
+L'elenco delle app verificate di Sh*ftAnything è un altro file, con un'altra chiave: vedi
+[catalogo-remoto.md](catalogo-remoto.md).

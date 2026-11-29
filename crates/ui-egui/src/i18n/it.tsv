@@ -262,4 +262,30 @@
 	Favorites	Preferiti
 	Add to favorites	Aggiungi ai preferiti
 	Remove from favorites	Rimuovi dai preferiti
+
+	Checked {ago}	Controllato {ago}
+	Checked {ago} · using {sources}	Controllato {ago} · tramite {sources}
+	{a} and {b}	{a} e {b}
+	Next GitHub check at {time}	Prossimo controllo GitHub alle {time}
+	Next check at {time}	Prossimo controllo alle {time}
+	just now	adesso
+	yesterday	ieri
+	{month} {day}, {year}	{day} {month} {year}
+month	Jan	gen
+month	Feb	feb
+month	Mar	mar
+month	Apr	apr
+month	May	mag
+month	Jun	giu
+month	Jul	lug
+month	Aug	ago
+month	Sep	set
+month	Oct	ott
+month	Nov	nov
+month	Dec	dic
+
+@plural	{n} min ago|{n} min ago	{n} min fa|{n} min fa
+@plural	{n} h ago|{n} h ago	{n} h fa|{n} h fa
+@plural	{n} day ago|{n} days ago	{n} giorno fa|{n} giorni fa
+
 	Cancelled: Windows didn't get permission. Nothing was changed.	Annullata: Windows non ha avuto il permesso. Nulla è cambiato.

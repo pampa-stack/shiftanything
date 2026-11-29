@@ -20,7 +20,7 @@ async def main():
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             tools = (await session.list_tools()).tools
-            assert {tool.name for tool in tools} == {"catalog_filters", "search_apps", "get_app", "comparison_profiles", "compare_apps"}
+            assert {tool.name for tool in tools} == {"catalog_filters", "search_apps", "get_app", "comparison_profiles", "compare_apps", "kit_rankings"}
             assert all(tool.annotations.readOnlyHint for tool in tools)
             filters = (await session.call_tool("catalog_filters", {})).structuredContent
             assert filters["total"] == expected_total
@@ -115,8 +115,29 @@ async def main():
                 assert result["results"], profile["id"]
                 assert all((row["coverage"] or 0) > 0 for row in result["results"]), profile["id"]
                 assert all(sum(row[k] for k in ["supported", "partial", "unsupported", "unverified"]) == len(selected) for row in result["results"])
+            # The Kits ranking: the tool serves the file the core generated, and the launcher's window is tested against that same file.
+            served = json.loads((root / "crates/core/classifica.json").read_text())
+            first = (await session.call_tool("kit_rankings", {})).structuredContent
+            assert first["ranking"] == served["rankings"][0] and first["ranking"]["id"] == "confirmed" and first["ranking"]["kind"] == "computed"
+            assert first["shifter_checked_on"] == served["shifter_checked_on"] and first["kits_checked_on"] == served["kits_checked_on"]
+            assert [item["id"] for item in first["available"]] == [item["id"] for item in served["rankings"]]
+            counts = [row["value"] for row in first["ranking"]["rows"]]
+            assert counts == sorted(counts, reverse=True) and counts[0] > 0 and len(counts) == len(all_profiles)
+            assert [row["position"] for row in first["ranking"]["rows"]] == list(range(1, len(counts) + 1))
+            assert all(row["compare_profile"] in {p["id"] for p in all_profiles} for row in first["ranking"]["rows"])
+            for item in served["rankings"][1:]:
+                survey = (await session.call_tool("kit_rankings", {"ranking": item["id"]})).structuredContent["ranking"]
+                assert survey == item and survey["kind"] == "published" and survey["source"].startswith("https://") and survey["publisher"], item["id"]
+            unknown = (await session.call_tool("kit_rankings", {"ranking": "nope"})).structuredContent
+            assert unknown["error"] == "unknown_ranking" and len(unknown["available"]) == len(served["rankings"])
+            top = first["ranking"]["rows"][0]
+            assert await comparison(profile_id=top["compare_profile"]) is not None
+            for row in first["ranking"]["rows"][:5]:
+                for app_id in row["apps"]:
+                    assert "app" in (await session.call_tool("get_app", {"app_id": app_id})).structuredContent, app_id
+            print(f"PASS kit_rankings stdio: {len(served['rankings'])} rankings, {len(counts)} confirmed rows, identical to classifica.json")
             print(f"PASS sh*fter stdio: {len(all_profiles)} profiles; explicit/manual selection and evidence reuse")
-            print(f"PASS stdio MCP: {filters['total']} apps, combined filters, unknown/deferred IDs rejected, exactly 5 read-only tools")
+            print(f"PASS stdio MCP: {filters['total']} apps, combined filters, unknown/deferred IDs rejected, exactly 6 read-only tools")
 
 
     with tempfile.TemporaryDirectory(prefix=".mcp-proof-", dir=root) as folder:

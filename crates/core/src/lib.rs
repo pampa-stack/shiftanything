@@ -22,6 +22,7 @@ pub mod platform;
 pub mod protocol;
 pub mod release;
 pub mod rollback;
+pub mod shift_catalog;
 pub mod status;
 pub mod time;
 pub mod version;
@@ -38,6 +39,8 @@ pub mod automation;
 pub mod shifter;
 
 pub mod kits;
+
+pub mod classifica;
 
 #[cfg(test)]
 mod funzioni;

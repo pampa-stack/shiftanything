@@ -358,11 +358,13 @@ version = "0.22.0"
 dependencies = [
  "artcraft-launcher-core",
  "artcraft-launcher-ui-egui",
+ "base64 0.22.1",
  "craft-ai-agents",
  "craft-flags",
  "craft-update",
  "dirs 6.0.0",
  "dunce",
+ "ed25519-dalek",
  "egui",
  "egui_kittest",
  "flate2",

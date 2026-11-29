@@ -3,6 +3,7 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod app_restart;
 mod catalog_links;
+mod catalog_list;
 mod discovery;
 mod favorites;
 mod github_stats;
@@ -231,6 +232,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let isolated = launch.isolated;
     let capture_window = launch.capture_window;
     let lifecycle = launch.lifecycle;
+    // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
+    catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
     let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle)?);
     let api_at_start = api.clone();

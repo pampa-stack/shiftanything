@@ -35,7 +35,7 @@ pub struct Feature {
     #[serde(default)]
     pub added: Option<String>,
 }
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Text {
     pub it: String,
     pub en: String,

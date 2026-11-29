@@ -16,7 +16,6 @@ use serde::Serialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::{Path, PathBuf},
-    sync::OnceLock,
     time::{Duration, Instant},
 };
 
@@ -73,6 +72,7 @@ pub struct Snapshot {
     inventory: Inventory,
     release_assets: BTreeMap<String, ReleaseAsset>,
     verified_installs: &'static BTreeSet<String>,
+    catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
     install_checks_pending: BTreeSet<String>,
     pending: Option<Request>,
     offer_open_after_install: bool,
@@ -82,24 +82,10 @@ pub struct Snapshot {
     favorites: std::collections::BTreeSet<String>,
 }
 
-/// Completed package cycles, distinct from today's package availability.
+/// Completed package cycles, distinct from today's package availability. The list is the one built
+/// into the app or a newer signed one chosen at start-up (see `catalog_list`).
 fn verified_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
-    type Evidence = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
-    static EVIDENCE: OnceLock<Option<Evidence>> = OnceLock::new();
-    static NONE: BTreeSet<String> = BTreeSet::new();
-    let Some(platform) = platform else { return &NONE };
-    let evidence = EVIDENCE.get_or_init(|| match serde_json::from_str(include_str!("../verified-platforms.json")) {
-        Ok(evidence) => Some(evidence),
-        Err(error) => {
-            eprintln!("Invalid embedded package verification evidence: {error}");
-            None
-        }
-    });
-    evidence
-        .as_ref()
-        .and_then(|evidence| evidence.get(&platform.os.label().to_ascii_lowercase()))
-        .and_then(|architectures| architectures.get(&platform.arch.label().to_ascii_lowercase()))
-        .unwrap_or(&NONE)
+    crate::catalog_list::verified(platform)
 }
 
 fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
@@ -434,6 +420,7 @@ impl NativeState {
             platform,
             release_assets,
             verified_installs: verified,
+            catalog: crate::catalog_list::info(),
             install_checks_pending,
             detected: self.detected.clone(),
             lifecycle_enabled: self.enabled,

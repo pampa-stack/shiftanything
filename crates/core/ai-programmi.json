@@ -1,0 +1,48 @@
+{
+  "verified_on": "2026-11-29",
+  "note": "Un programma è qui solo se la sua documentazione ufficiale dice che supporta quel tipo di voce. Non vuol dire provato con ogni voce. Windsurf non c'è: le sue pagine ufficiali sono passate a Devin Desktop e non confermano Cascade (29 nov 2026).",
+  "programs": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "mcp": "https://code.claude.com/docs/en/mcp",
+      "skill": "https://code.claude.com/docs/en/skills"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "mcp": "https://developers.openai.com/codex/mcp",
+      "skill": "https://developers.openai.com/codex/skills"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "mcp": "https://cursor.com/docs/mcp",
+      "skill": "https://cursor.com/docs/skills"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "mcp": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+      "skill": "https://code.visualstudio.com/docs/agent-customization/agent-skills"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "mcp": "https://opencode.ai/docs/mcp-servers/",
+      "skill": null
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "mcp": "https://zed.dev/docs/ai/mcp",
+      "skill": "https://zed.dev/docs/ai/skills"
+    },
+    {
+      "id": "jetbrains",
+      "name": "JetBrains (AI Assistant, Junie)",
+      "mcp": "https://www.jetbrains.com/help/ai-assistant/mcp.html",
+      "skill": "https://junie.jetbrains.com/docs/agent-skills.html"
+    }
+  ]
+}

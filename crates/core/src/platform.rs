@@ -801,9 +801,28 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
     // the route they had before, Flathub on Linux and none on macOS.
-    if [crate::curated::KSNIP.id, crate::curated::FRESCOBALDI.id, crate::curated::PDF4QT.id, crate::curated::SONIC_VISUALISER.id]
-        .iter()
-        .any(|id| stems.contains(id))
+    if [
+        crate::curated::KSNIP.id,
+        crate::curated::FRESCOBALDI.id,
+        crate::curated::PDF4QT.id,
+        crate::curated::SONIC_VISUALISER.id,
+        crate::curated::MUMBLE.id,
+        crate::curated::LOGSEQ.id,
+        crate::curated::MATTERMOST.id,
+        crate::curated::ROCKET_CHAT.id,
+        crate::curated::ZEAL.id,
+        crate::curated::YUBICO_AUTHENTICATOR.id,
+        crate::curated::BLINKO.id,
+        crate::curated::LAP.id,
+        crate::curated::LRCGET.id,
+        crate::curated::SOLOMD.id,
+        crate::curated::OPENDECK.id,
+        crate::curated::BEEKEEPER_STUDIO.id,
+        crate::curated::CLYPRA.id,
+        crate::curated::WASABI_WALLET.id,
+    ]
+    .iter()
+    .any(|id| stems.contains(id))
     {
         return false;
     }
@@ -965,7 +984,26 @@ mod tests {
 
     #[test]
     fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
-        for id in ["ksnip", "frescobaldi", "pdf4qt", "sonic-visualiser"] {
+        for id in [
+            "ksnip",
+            "frescobaldi",
+            "pdf4qt",
+            "sonic-visualiser",
+            "mumble",
+            "logseq",
+            "mattermost",
+            "rocketchat",
+            "zeal",
+            "yubico-authenticator",
+            "blinko",
+            "lap",
+            "lrcget",
+            "solomd",
+            "opendeck",
+            "beekeeper-studio",
+            "clypra",
+            "wasabi-wallet",
+        ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
@@ -1039,6 +1077,21 @@ mod tests {
             ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
             ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
             ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
+            ("mumble", &[("v1.5.634", "mumble_client-1.5.634.x64.msi"), ("v1.5.735", "mumble_client-1.5.735.x64.msi")]),
+            ("headlamp", &[("v0.45.0", "Headlamp-0.45.0-win-x64.msi"), ("v0.46.0", "Headlamp-0.46.0-win-x64.msi")]),
+            ("logseq", &[("0.10.14", "Logseq-win-x64-0.10.14.msi"), ("0.10.15", "Logseq-win-x64-0.10.15.msi")]),
+            ("mattermost", &[("v6.3.2", "mattermost-desktop-6.3.2-win-x64.msi"), ("v6.4.0", "mattermost-desktop-6.4.0-win-x64.msi")]),
+            ("rocketchat", &[("4.19.3", "rocketchat-4.19.3-win-x64.msi"), ("4.19.4", "rocketchat-4.19.4-win-x64.msi")]),
+            ("zeal", &[("v0.9.1", "zeal-0.9.1-windows-x64.msi"), ("v0.9.2", "zeal-0.9.2-windows-x64.msi")]),
+            ("yubico-authenticator", &[("7.5.0", "yubico-authenticator-7.5.0-win-x64.msi"), ("7.5.1", "yubico-authenticator-7.5.1-win-x64.msi")]),
+            ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
+            ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
+            ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
+            ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi")]),
+            ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
+            ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
+            ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
+            ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

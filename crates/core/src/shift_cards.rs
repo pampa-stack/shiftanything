@@ -331,6 +331,14 @@ fn patch_of(base: &Value, merged: &Value) -> Value {
             patch.insert((*name).to_string(), value.clone());
         }
     }
+    if patch.contains_key("description") || patch.contains_key("alternatives") {
+        // The text the page searches in: name, author, alternatives and both descriptions, as the page generator wrote it.
+        let parts = [text(merged, "name"), text(merged, "author")].into_iter().flatten().map(str::to_string);
+        let alternatives = merged["alternatives"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string);
+        let descriptions = ["it", "en"].into_iter().filter_map(|language| text(get_path(merged, "description"), language)).map(str::to_string);
+        let search: Vec<String> = parts.chain(alternatives).chain(descriptions).collect();
+        patch.insert("search".into(), Value::String(search.join(" ")));
+    }
     Value::Object(patch)
 }
 

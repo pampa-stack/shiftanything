@@ -1,6 +1,8 @@
 //! Profile-local favorites. No installer or backend command is reachable from this store.
 use std::{collections::BTreeSet, io::Read, path::PathBuf};
 
+const MAX_FILE: u64 = 65_536;
+
 pub struct Favorites {
     path: PathBuf,
     ids: BTreeSet<String>,
@@ -13,20 +15,22 @@ impl Favorites {
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => BTreeSet::new(),
             Err(error) => return Err(error.to_string()),
             Ok(metadata) => {
-                if !metadata.is_file() || metadata.file_type().is_symlink() || metadata.len() > 16_384 {
+                if !metadata.is_file() || metadata.file_type().is_symlink() || metadata.len() > MAX_FILE {
                     return Err("Invalid favorites file".into());
                 }
                 let mut bytes = Vec::new();
                 std::fs::File::open(&path)
                     .map_err(|error| error.to_string())?
-                    .take(16_385)
+                    .take(MAX_FILE + 1)
                     .read_to_end(&mut bytes)
                     .map_err(|error| error.to_string())?;
-                if bytes.len() > 16_384 {
+                if bytes.len() as u64 > MAX_FILE {
                     return Err("Favorites file is too large".into());
                 }
                 let ids: BTreeSet<String> = serde_json::from_slice(&bytes).map_err(|error| error.to_string())?;
-                ids.into_iter().filter(|id| known(id)).collect()
+                // An id the app does not know now stays, unseen: a card that came from the signed file is a favorite
+                // again as soon as the file is there. Only well-formed ids are kept.
+                ids.into_iter().filter(|id| known(id) || artcraft_launcher_core::shift_catalog::id_ok(id)).collect()
             }
         };
         Ok(Self { path, ids })
@@ -68,6 +72,9 @@ mod tests {
         assert!(super::Favorites::load(second.path())?.ids().is_empty());
         assert!(store.set("unknown-app".into(), true).is_err());
         assert_eq!(super::Favorites::load(first.path())?.ids().len(), 1);
+        std::fs::write(first.path().join("favorites.json"), r#"["handy","card-from-the-file","Bad Id!"]"#).map_err(|error| error.to_string())?;
+        let kept: Vec<_> = super::Favorites::load(first.path())?.ids().iter().cloned().collect();
+        assert_eq!(kept, ["card-from-the-file", "handy"], "a favorite whose card is not here today stays; a malformed id does not");
         store.set("handy".into(), false)?;
         assert!(super::Favorites::load(first.path())?.ids().is_empty());
         Ok(())

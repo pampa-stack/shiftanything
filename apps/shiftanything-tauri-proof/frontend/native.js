@@ -649,7 +649,10 @@
     const [catalog, firstSnapshot] = await Promise.all([catalogData, invoke('native_snapshot'), listenersReady]);
     for (const app of catalog) catalogById.set(app.id, app);
     const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]')].map(node => node.dataset.app));
-    if (catalog.length !== ids.size || catalog.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
+    // A card from the signed file that could not be drawn (cards.js) is left out of the comparison: it must not stop the installs of the others.
+    const undrawn = new Set(window.__shiftCardsDrawn?.failed || []);
+    const expected = catalog.filter(app => !undrawn.has(app.id));
+    if (expected.length !== ids.size || expected.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
 
     // The verified-apps list in use: its date, count for this system and where it came from (#10).
     const catalogInfo = document.createElement('span');
@@ -657,7 +660,7 @@
     catalogInfo.setAttribute('role', 'status');
     status.after(catalogInfo);
     function paintCatalogInfo(snapshot) {
-      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '') || '');
+      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '', undefined, undrawn.size) || '');
     }
 
     // The status bar is the live region: a newly declined or failed operation is announced there once,

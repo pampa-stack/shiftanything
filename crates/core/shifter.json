@@ -207,6 +207,23 @@
           }
         },
         {
+          "app_id": "pinta",
+          "evidence": {
+            "layers": {
+              "state": "partial",
+              "source": "https://www.pinta-project.com/user-guide/layersoverview/",
+              "note": {
+                "it": "Livelli raster ordinabili con opacità e fusione. Questa guida documenta il lavoro sui livelli.",
+                "en": "Reorderable raster layers support opacity and blending. This guide documents layer operations."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "upscayl",
+          "evidence": {}
+        },
+        {
           "app_id": "drawpile",
           "evidence": {
             "layers": {
@@ -244,19 +261,6 @@
               "note": {
                 "it": "Apre e salva PSD con livelli raster e metodi di fusione. La compatibilità dipende dagli elementi del documento.",
                 "en": "Opens and saves PSD with raster layers and blend modes. Compatibility depends on the document’s features."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "pinta",
-          "evidence": {
-            "layers": {
-              "state": "partial",
-              "source": "https://www.pinta-project.com/user-guide/layersoverview/",
-              "note": {
-                "it": "Livelli raster ordinabili con opacità e fusione. Questa guida documenta il lavoro sui livelli.",
-                "en": "Reorderable raster layers support opacity and blending. This guide documents layer operations."
               }
             }
           }
@@ -344,6 +348,35 @@
           }
         },
         {
+          "app_id": "filmcraft",
+          "evidence": {
+            "timeline": {
+              "state": "supported",
+              "source": "https://github.com/storytold/filmcraft#readme",
+              "note": {
+                "it": "Sequenze con tracce video e audio.",
+                "en": "Sequences with video and audio tracks."
+              }
+            },
+            "captions": {
+              "state": "supported",
+              "source": "https://github.com/storytold/filmcraft#readme",
+              "note": {
+                "it": "Importazione ed esportazione SRT documentate.",
+                "en": "SRT import and export are documented."
+              }
+            },
+            "avc": {
+              "state": "supported",
+              "source": "https://github.com/storytold/filmcraft#readme",
+              "note": {
+                "it": "Codifica H.264 ed esportazione MP4.",
+                "en": "H.264 encoding and MP4 export."
+              }
+            }
+          }
+        },
+        {
           "app_id": "shotcut",
           "evidence": {
             "timeline": {
@@ -381,35 +414,6 @@
           }
         },
         {
-          "app_id": "filmcraft",
-          "evidence": {
-            "timeline": {
-              "state": "supported",
-              "source": "https://github.com/storytold/filmcraft#readme",
-              "note": {
-                "it": "Sequenze con tracce video e audio.",
-                "en": "Sequences with video and audio tracks."
-              }
-            },
-            "captions": {
-              "state": "supported",
-              "source": "https://github.com/storytold/filmcraft#readme",
-              "note": {
-                "it": "Importazione ed esportazione SRT documentate.",
-                "en": "SRT import and export are documented."
-              }
-            },
-            "avc": {
-              "state": "supported",
-              "source": "https://github.com/storytold/filmcraft#readme",
-              "note": {
-                "it": "Codifica H.264 ed esportazione MP4.",
-                "en": "H.264 encoding and MP4 export."
-              }
-            }
-          }
-        },
-        {
           "app_id": "openshot-video-editor",
           "evidence": {
             "timeline": {
@@ -437,6 +441,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "olive",
+          "evidence": {}
         },
         {
           "app_id": "flowblade",
@@ -525,6 +533,27 @@
       ],
       "candidates": [
         {
+          "app_id": "soundcraft",
+          "evidence": {
+            "audio_multitrack": {
+              "state": "supported",
+              "source": "https://github.com/storytold/soundcraft#what-it-does",
+              "note": {
+                "it": "La finestra Edit consente il montaggio multitraccia e la finestra Mix gestisce il missaggio.",
+                "en": "The Edit window supports multitrack editing and the Mix window handles mixing."
+              }
+            },
+            "audio_mixdown": {
+              "state": "supported",
+              "source": "https://github.com/storytold/soundcraft#what-it-does",
+              "note": {
+                "it": "Il bounce esporta il mix in WAV, AIFF o FLAC.",
+                "en": "Bounce exports the mix to WAV, AIFF or FLAC."
+              }
+            }
+          }
+        },
+        {
           "app_id": "audacity",
           "evidence": {
             "audio_multitrack": {
@@ -565,27 +594,6 @@
               "note": {
                 "it": "L’esportazione dell’intero progetto combina le tracce in un file.",
                 "en": "Full-project export combines the tracks in one file."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "soundcraft",
-          "evidence": {
-            "audio_multitrack": {
-              "state": "supported",
-              "source": "https://github.com/storytold/soundcraft#what-it-does",
-              "note": {
-                "it": "La finestra Edit consente il montaggio multitraccia e la finestra Mix gestisce il missaggio.",
-                "en": "The Edit window supports multitrack editing and the Mix window handles mixing."
-              }
-            },
-            "audio_mixdown": {
-              "state": "supported",
-              "source": "https://github.com/storytold/soundcraft#what-it-does",
-              "note": {
-                "it": "Il bounce esporta il mix in WAV, AIFF o FLAC.",
-                "en": "Bounce exports the mix to WAV, AIFF or FLAC."
               }
             }
           }
@@ -706,46 +714,30 @@
       ],
       "candidates": [
         {
-          "app_id": "openscreen",
+          "app_id": "obs",
           "evidence": {
             "screen_voice": {
               "state": "supported",
-              "source": "https://github.com/getopenscreen/openscreen#core-features",
+              "source": "https://obsproject.com/kb/quick-start-guide",
               "note": {
-                "it": "Registra schermo o finestra insieme a microfono e audio di sistema.",
-                "en": "Records a display or a window with microphone and system audio."
+                "it": "Aggiungi una sorgente schermo e seleziona il microfono nelle impostazioni audio.",
+                "en": "Add a display source and select the microphone in the audio settings."
               }
             },
             "webcam_overlay": {
               "state": "supported",
-              "source": "https://github.com/getopenscreen/openscreen#core-features",
+              "source": "https://obsproject.com/kb/video-capture-sources",
               "note": {
-                "it": "La webcam si può mostrare in un riquadro nel video.",
-                "en": "The webcam can be shown as a picture-in-picture tile."
-              }
-            },
-            "trim_recording": {
-              "state": "supported",
-              "source": "https://github.com/getopenscreen/openscreen#core-features",
-              "note": {
-                "it": "La timeline supporta tagli e regolazioni di velocità per segmento.",
-                "en": "The timeline supports trims and per-segment speed changes."
-              }
-            },
-            "auto_captions": {
-              "state": "supported",
-              "source": "https://github.com/getopenscreen/openscreen#core-features",
-              "note": {
-                "it": "Genera sottotitoli sul dispositivo e consente di correggere la trascrizione.",
-                "en": "Generates captions on-device and lets you edit the transcript."
+                "it": "Una sorgente webcam si può posizionare sopra lo schermo nella stessa scena.",
+                "en": "A webcam source can be positioned over the display in the same scene."
               }
             },
             "video_mp4": {
               "state": "supported",
-              "source": "https://github.com/getopenscreen/openscreen#core-features",
+              "source": "https://obsproject.com/kb/standard-recording-output-guide",
               "note": {
-                "it": "Esporta in MP4 o GIF in diverse risoluzioni.",
-                "en": "Exports MP4 or GIF at different resolutions."
+                "it": "Registra e converti il contenitore video in MP4 dal menu File.",
+                "en": "Record and remux the recording to MP4 from the File menu."
               }
             }
           }
@@ -788,30 +780,46 @@
           }
         },
         {
-          "app_id": "obs",
+          "app_id": "openscreen",
           "evidence": {
             "screen_voice": {
               "state": "supported",
-              "source": "https://obsproject.com/kb/quick-start-guide",
+              "source": "https://github.com/getopenscreen/openscreen#core-features",
               "note": {
-                "it": "Aggiungi una sorgente schermo e seleziona il microfono nelle impostazioni audio.",
-                "en": "Add a display source and select the microphone in the audio settings."
+                "it": "Registra schermo o finestra insieme a microfono e audio di sistema.",
+                "en": "Records a display or a window with microphone and system audio."
               }
             },
             "webcam_overlay": {
               "state": "supported",
-              "source": "https://obsproject.com/kb/video-capture-sources",
+              "source": "https://github.com/getopenscreen/openscreen#core-features",
               "note": {
-                "it": "Una sorgente webcam si può posizionare sopra lo schermo nella stessa scena.",
-                "en": "A webcam source can be positioned over the display in the same scene."
+                "it": "La webcam si può mostrare in un riquadro nel video.",
+                "en": "The webcam can be shown as a picture-in-picture tile."
+              }
+            },
+            "trim_recording": {
+              "state": "supported",
+              "source": "https://github.com/getopenscreen/openscreen#core-features",
+              "note": {
+                "it": "La timeline supporta tagli e regolazioni di velocità per segmento.",
+                "en": "The timeline supports trims and per-segment speed changes."
+              }
+            },
+            "auto_captions": {
+              "state": "supported",
+              "source": "https://github.com/getopenscreen/openscreen#core-features",
+              "note": {
+                "it": "Genera sottotitoli sul dispositivo e consente di correggere la trascrizione.",
+                "en": "Generates captions on-device and lets you edit the transcript."
               }
             },
             "video_mp4": {
               "state": "supported",
-              "source": "https://obsproject.com/kb/standard-recording-output-guide",
+              "source": "https://github.com/getopenscreen/openscreen#core-features",
               "note": {
-                "it": "Registra e converti il contenitore video in MP4 dal menu File.",
-                "en": "Record and remux the recording to MP4 from the File menu."
+                "it": "Esporta in MP4 o GIF in diverse risoluzioni.",
+                "en": "Exports MP4 or GIF at different resolutions."
               }
             }
           }
@@ -987,72 +995,6 @@
       ],
       "candidates": [
         {
-          "app_id": "plane",
-          "evidence": {
-            "issues": {
-              "state": "supported",
-              "source": "https://github.com/makeplane/plane#readme",
-              "note": {
-                "it": "Le attività fanno parte del progetto Community.",
-                "en": "Work items are part of the Community project."
-              }
-            },
-            "cycles": {
-              "state": "supported",
-              "source": "https://github.com/makeplane/plane#readme",
-              "note": {
-                "it": "Cicli inclusi nella versione Community.",
-                "en": "Cycles are included in Community."
-              }
-            },
-            "board": {
-              "state": "supported",
-              "source": "https://docs.plane.so/core-concepts/issues/layouts",
-              "note": {
-                "it": "La vista Board raggruppa le attività per stato.",
-                "en": "The Board layout groups work items by state."
-              }
-            },
-            "github_sync": {
-              "state": "unsupported",
-              "source": "https://docs.plane.so/integrations/github",
-              "note": {
-                "it": "La sincronizzazione GitHub richiede il piano Pro.",
-                "en": "GitHub sync requires the Pro plan."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "openproject",
-          "evidence": {
-            "issues": {
-              "state": "supported",
-              "source": "https://www.openproject.org/docs/user-guide/work-packages/",
-              "note": {
-                "it": "I work package supportano assegnazioni e stati.",
-                "en": "Work packages support assignees and states."
-              }
-            },
-            "cycles": {
-              "state": "supported",
-              "source": "https://www.openproject.org/blog/openproject-17-3-release/",
-              "note": {
-                "it": "Backlog e pianificazione sprint documentati.",
-                "en": "Backlogs and sprint planning are documented."
-              }
-            },
-            "board": {
-              "state": "supported",
-              "source": "https://www.openproject.org/docs/user-guide/agile-boards/",
-              "note": {
-                "it": "Bacheche Agile incluse nell’edizione Community.",
-                "en": "Agile boards are included in Community."
-              }
-            }
-          }
-        },
-        {
           "app_id": "kaneo",
           "evidence": {
             "issues": {
@@ -1090,6 +1032,47 @@
           }
         },
         {
+          "app_id": "plane",
+          "evidence": {
+            "issues": {
+              "state": "supported",
+              "source": "https://github.com/makeplane/plane#readme",
+              "note": {
+                "it": "Le attività fanno parte del progetto Community.",
+                "en": "Work items are part of the Community project."
+              }
+            },
+            "cycles": {
+              "state": "supported",
+              "source": "https://github.com/makeplane/plane#readme",
+              "note": {
+                "it": "Cicli inclusi nella versione Community.",
+                "en": "Cycles are included in Community."
+              }
+            },
+            "board": {
+              "state": "supported",
+              "source": "https://docs.plane.so/core-concepts/issues/layouts",
+              "note": {
+                "it": "La vista Board raggruppa le attività per stato.",
+                "en": "The Board layout groups work items by state."
+              }
+            },
+            "github_sync": {
+              "state": "unsupported",
+              "source": "https://docs.plane.so/integrations/github",
+              "note": {
+                "it": "La sincronizzazione GitHub richiede il piano Pro.",
+                "en": "GitHub sync requires the Pro plan."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "vibe-kanban",
+          "evidence": {}
+        },
+        {
           "app_id": "leantime",
           "evidence": {
             "issues": {
@@ -1114,6 +1097,35 @@
               "note": {
                 "it": "La bacheca Kanban organizza le attività per stato e permette di spostarle tra colonne.",
                 "en": "The Kanban board groups tasks by status and supports moving them between columns."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "openproject",
+          "evidence": {
+            "issues": {
+              "state": "supported",
+              "source": "https://www.openproject.org/docs/user-guide/work-packages/",
+              "note": {
+                "it": "I work package supportano assegnazioni e stati.",
+                "en": "Work packages support assignees and states."
+              }
+            },
+            "cycles": {
+              "state": "supported",
+              "source": "https://www.openproject.org/blog/openproject-17-3-release/",
+              "note": {
+                "it": "Backlog e pianificazione sprint documentati.",
+                "en": "Backlogs and sprint planning are documented."
+              }
+            },
+            "board": {
+              "state": "supported",
+              "source": "https://www.openproject.org/docs/user-guide/agile-boards/",
+              "note": {
+                "it": "Bacheche Agile incluse nell’edizione Community.",
+                "en": "Agile boards are included in Community."
               }
             }
           }
@@ -1204,38 +1216,30 @@
       ],
       "candidates": [
         {
-          "app_id": "inks",
+          "app_id": "libreoffice",
           "evidence": {
             "bezier": {
               "state": "supported",
-              "source": "https://media.inkscape.org/dl/resources/file/How_to_Draw_a_Line.pdf",
+              "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
               "note": {
-                "it": "Strumento Bézier per segmenti e curve.",
-                "en": "Bézier tool for segments and curves."
+                "it": "Draw disegna e modifica nodi e punti di controllo dei tracciati Bézier.",
+                "en": "Draw creates Bézier paths and edits their nodes and control points."
               }
             },
             "svg": {
-              "state": "supported",
-              "source": "https://wiki.inkscape.org/wiki/AnnouncePlanning091",
+              "state": "partial",
+              "source": "https://books.libreoffice.org/en/DG262/DG26206-EditingImages.html",
               "note": {
-                "it": "SVG è un formato nativo.",
-                "en": "SVG is a native format."
+                "it": "Draw gestisce SVG tra i formati grafici di inserimento ed esportazione.",
+                "en": "Draw handles SVG as a graphics format for inserting and exporting images."
               }
             },
             "vector_pdf": {
               "state": "supported",
-              "source": "https://wiki.inkscape.org/wiki/Inkscape_for_Adobe_Illustrator_users",
+              "source": "https://books.libreoffice.org/en/DG262/DG26210-PrintExportEmail.html",
               "note": {
-                "it": "Il documento può essere esportato in PDF.",
-                "en": "Documents can be exported as PDF."
-              }
-            },
-            "illustrator_file": {
-              "state": "partial",
-              "source": "https://wiki.inkscape.org/wiki/Inkscape_for_Adobe_Illustrator_users",
-              "note": {
-                "it": "Importa file AI compatibili con PDF. Il flusso di ritorno passa da SVG.",
-                "en": "Imports PDF-compatible AI files. The return workflow uses SVG."
+                "it": "Draw esporta disegni vettoriali in PDF senza doverli convertire prima in immagini raster.",
+                "en": "Draw exports vector drawings to PDF without first converting them to raster images."
               }
             }
           }
@@ -1278,33 +1282,45 @@
           }
         },
         {
-          "app_id": "libreoffice",
+          "app_id": "inks",
           "evidence": {
             "bezier": {
               "state": "supported",
-              "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+              "source": "https://media.inkscape.org/dl/resources/file/How_to_Draw_a_Line.pdf",
               "note": {
-                "it": "Draw disegna e modifica nodi e punti di controllo dei tracciati Bézier.",
-                "en": "Draw creates Bézier paths and edits their nodes and control points."
+                "it": "Strumento Bézier per segmenti e curve.",
+                "en": "Bézier tool for segments and curves."
               }
             },
             "svg": {
-              "state": "partial",
-              "source": "https://books.libreoffice.org/en/DG262/DG26206-EditingImages.html",
+              "state": "supported",
+              "source": "https://wiki.inkscape.org/wiki/AnnouncePlanning091",
               "note": {
-                "it": "Draw gestisce SVG tra i formati grafici di inserimento ed esportazione.",
-                "en": "Draw handles SVG as a graphics format for inserting and exporting images."
+                "it": "SVG è un formato nativo.",
+                "en": "SVG is a native format."
               }
             },
             "vector_pdf": {
               "state": "supported",
-              "source": "https://books.libreoffice.org/en/DG262/DG26210-PrintExportEmail.html",
+              "source": "https://wiki.inkscape.org/wiki/Inkscape_for_Adobe_Illustrator_users",
               "note": {
-                "it": "Draw esporta disegni vettoriali in PDF senza doverli convertire prima in immagini raster.",
-                "en": "Draw exports vector drawings to PDF without first converting them to raster images."
+                "it": "Il documento può essere esportato in PDF.",
+                "en": "Documents can be exported as PDF."
+              }
+            },
+            "illustrator_file": {
+              "state": "partial",
+              "source": "https://wiki.inkscape.org/wiki/Inkscape_for_Adobe_Illustrator_users",
+              "note": {
+                "it": "Importa file AI compatibili con PDF. Il flusso di ritorno passa da SVG.",
+                "en": "Imports PDF-compatible AI files. The return workflow uses SVG."
               }
             }
           }
+        },
+        {
+          "app_id": "graphite",
+          "evidence": {}
         }
       ]
     },
@@ -1383,6 +1399,75 @@
         }
       ],
       "candidates": [
+        {
+          "app_id": "lightcraft",
+          "evidence": {
+            "raw_edit": {
+              "state": "supported",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/roadmap.md",
+              "note": {
+                "it": "Sviluppo DNG e vari RAW documentato. La compatibilità dipende dal corpo macchina.",
+                "en": "Documents development for DNG and several RAW formats. Support depends on the camera."
+              }
+            },
+            "batch_photo": {
+              "state": "supported",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/roadmap.md",
+              "note": {
+                "it": "Esportazione con coda batch, con alcune sottofunzioni in corso.",
+                "en": "Batch export queue, with some subfeatures still in progress."
+              }
+            },
+            "photo_masks": {
+              "state": "supported",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/ai-masks.md",
+              "note": {
+                "it": "Maschere locali, anche senza il modello opzionale di segmentazione.",
+                "en": "Local masks work without the optional segmentation model."
+              }
+            },
+            "color_labels": {
+              "state": "supported",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/parity-checklist.md",
+              "note": {
+                "it": "Etichette assegnabili da griglia, menu e scorciatoie.",
+                "en": "Labels can be set from the grid, menu and shortcuts."
+              }
+            },
+            "lens_profiles": {
+              "state": "partial",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/target-app-parity.md",
+              "note": {
+                "it": "Correzioni disponibili. La mappa di parità segnala la banca dati incompleta.",
+                "en": "Corrections are available. The parity assessment identifies the missing lens database."
+              }
+            },
+            "tethered_capture": {
+              "state": "unsupported",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/roadmap.md",
+              "note": {
+                "it": "Lo scatto collegato è ancora nella roadmap.",
+                "en": "Tethered shooting remains on the roadmap."
+              }
+            },
+            "icc_soft_proof": {
+              "state": "supported",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/parity-checklist.md",
+              "note": {
+                "it": "Anteprima con profili ICC per carta e stampante.",
+                "en": "Preview using paper and printer ICC profiles."
+              }
+            },
+            "face_groups": {
+              "state": "partial",
+              "source": "https://github.com/storytold/lightcraft/blob/main/docs/faces.md",
+              "note": {
+                "it": "Vista Persone e volti XMP. Il riconoscimento automatico richiede un modello esterno opzionale.",
+                "en": "People view and XMP face names are available. Automatic recognition requires an optional external model."
+              }
+            }
+          }
+        },
         {
           "app_id": "darktable",
           "evidence": {
@@ -1493,75 +1578,6 @@
               "note": {
                 "it": "Anteprima con profilo ICC della combinazione carta e stampante.",
                 "en": "Preview with the paper and printer ICC profile."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "lightcraft",
-          "evidence": {
-            "raw_edit": {
-              "state": "supported",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/roadmap.md",
-              "note": {
-                "it": "Sviluppo DNG e vari RAW documentato. La compatibilità dipende dal corpo macchina.",
-                "en": "Documents development for DNG and several RAW formats. Support depends on the camera."
-              }
-            },
-            "batch_photo": {
-              "state": "supported",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/roadmap.md",
-              "note": {
-                "it": "Esportazione con coda batch, con alcune sottofunzioni in corso.",
-                "en": "Batch export queue, with some subfeatures still in progress."
-              }
-            },
-            "photo_masks": {
-              "state": "supported",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/ai-masks.md",
-              "note": {
-                "it": "Maschere locali, anche senza il modello opzionale di segmentazione.",
-                "en": "Local masks work without the optional segmentation model."
-              }
-            },
-            "color_labels": {
-              "state": "supported",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/parity-checklist.md",
-              "note": {
-                "it": "Etichette assegnabili da griglia, menu e scorciatoie.",
-                "en": "Labels can be set from the grid, menu and shortcuts."
-              }
-            },
-            "lens_profiles": {
-              "state": "partial",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/target-app-parity.md",
-              "note": {
-                "it": "Correzioni disponibili. La mappa di parità segnala la banca dati incompleta.",
-                "en": "Corrections are available. The parity assessment identifies the missing lens database."
-              }
-            },
-            "tethered_capture": {
-              "state": "unsupported",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/roadmap.md",
-              "note": {
-                "it": "Lo scatto collegato è ancora nella roadmap.",
-                "en": "Tethered shooting remains on the roadmap."
-              }
-            },
-            "icc_soft_proof": {
-              "state": "supported",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/parity-checklist.md",
-              "note": {
-                "it": "Anteprima con profili ICC per carta e stampante.",
-                "en": "Preview using paper and printer ICC profiles."
-              }
-            },
-            "face_groups": {
-              "state": "partial",
-              "source": "https://github.com/storytold/lightcraft/blob/main/docs/faces.md",
-              "note": {
-                "it": "Vista Persone e volti XMP. Il riconoscimento automatico richiede un modello esterno opzionale.",
-                "en": "People view and XMP face names are available. Automatic recognition requires an optional external model."
               }
             }
           }
@@ -1702,6 +1718,10 @@
       ],
       "candidates": [
         {
+          "app_id": "rizzo-pii",
+          "evidence": {}
+        },
+        {
           "app_id": "pdfcraft",
           "evidence": {
             "merge_pdf": {
@@ -1739,59 +1759,27 @@
           }
         },
         {
-          "app_id": "pdfsam-basic",
+          "app_id": "okular",
           "evidence": {
-            "merge_pdf": {
+            "annotate": {
               "state": "supported",
-              "source": "https://pdfsam.org/pdfsam-basic/",
+              "source": "https://docs.kde.org/stable_kf6/en/okular/okular/annotations.html",
               "note": {
-                "it": "Modulo gratuito di unione con scelta degli intervalli.",
-                "en": "Free merge module with page ranges."
-              }
-            },
-            "split_pdf": {
-              "state": "supported",
-              "source": "https://pdfsam.org/pdfsam-basic/",
-              "note": {
-                "it": "Divisione per numero di pagina, dimensione o segnalibri.",
-                "en": "Splits by page number, size, or bookmarks."
-              }
-            },
-            "ocr_pdf": {
-              "state": "unsupported",
-              "source": "https://pdfsam.org/download-pdfsam-basic/",
-              "note": {
-                "it": "Il sito rimanda all’edizione separata Enhanced per OCR.",
-                "en": "The project directs OCR users to the separate Enhanced edition."
-              }
-            },
-            "pdf_existing_text": {
-              "state": "unsupported",
-              "source": "https://pdfsam.org/download-pdfsam-basic/",
-              "note": {
-                "it": "L’editor dei contenuti è nell’edizione separata Enhanced.",
-                "en": "Content editing is in the separate Enhanced edition."
+                "it": "Evidenzia brani di testo e aggiungi note o commenti nel lettore.",
+                "en": "Highlight text and add notes or comments in the reader."
               }
             }
           }
         },
         {
-          "app_id": "naps2",
+          "app_id": "xournal",
           "evidence": {
-            "merge_pdf": {
+            "annotate": {
               "state": "supported",
-              "source": "https://www.naps2.com/doc/saving",
+              "source": "https://xournalpp.github.io/guide/pdfs/",
               "note": {
-                "it": "Importa pagine da più documenti e salvale in un PDF.",
-                "en": "Import pages from multiple documents and save them to one PDF."
-              }
-            },
-            "ocr_pdf": {
-              "state": "supported",
-              "source": "https://www.naps2.com/doc/ocr",
-              "note": {
-                "it": "Aggiunge testo ricercabile ai PDF importati.",
-                "en": "Adds searchable text to imported PDFs."
+                "it": "Scrivi o evidenzia sulle pagine del PDF con la penna e poi esportale.",
+                "en": "Write or highlight on PDF pages with a stylus and then export them."
               }
             }
           }
@@ -1813,6 +1801,27 @@
               "note": {
                 "it": "Divide PDF ed esporta le pagine selezionate in documenti separati.",
                 "en": "Splits PDFs and exports selected pages to separate documents."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "naps2",
+          "evidence": {
+            "merge_pdf": {
+              "state": "supported",
+              "source": "https://www.naps2.com/doc/saving",
+              "note": {
+                "it": "Importa pagine da più documenti e salvale in un PDF.",
+                "en": "Import pages from multiple documents and save them to one PDF."
+              }
+            },
+            "ocr_pdf": {
+              "state": "supported",
+              "source": "https://www.naps2.com/doc/ocr",
+              "note": {
+                "it": "Aggiunge testo ricercabile ai PDF importati.",
+                "en": "Adds searchable text to imported PDFs."
               }
             }
           }
@@ -1847,27 +1856,38 @@
           }
         },
         {
-          "app_id": "okular",
+          "app_id": "pdfsam-basic",
           "evidence": {
-            "annotate": {
+            "merge_pdf": {
               "state": "supported",
-              "source": "https://docs.kde.org/stable_kf6/en/okular/okular/annotations.html",
+              "source": "https://pdfsam.org/pdfsam-basic/",
               "note": {
-                "it": "Evidenzia brani di testo e aggiungi note o commenti nel lettore.",
-                "en": "Highlight text and add notes or comments in the reader."
+                "it": "Modulo gratuito di unione con scelta degli intervalli.",
+                "en": "Free merge module with page ranges."
               }
-            }
-          }
-        },
-        {
-          "app_id": "xournal",
-          "evidence": {
-            "annotate": {
+            },
+            "split_pdf": {
               "state": "supported",
-              "source": "https://xournalpp.github.io/guide/pdfs/",
+              "source": "https://pdfsam.org/pdfsam-basic/",
               "note": {
-                "it": "Scrivi o evidenzia sulle pagine del PDF con la penna e poi esportale.",
-                "en": "Write or highlight on PDF pages with a stylus and then export them."
+                "it": "Divisione per numero di pagina, dimensione o segnalibri.",
+                "en": "Splits by page number, size, or bookmarks."
+              }
+            },
+            "ocr_pdf": {
+              "state": "unsupported",
+              "source": "https://pdfsam.org/download-pdfsam-basic/",
+              "note": {
+                "it": "Il sito rimanda all’edizione separata Enhanced per OCR.",
+                "en": "The project directs OCR users to the separate Enhanced edition."
+              }
+            },
+            "pdf_existing_text": {
+              "state": "unsupported",
+              "source": "https://pdfsam.org/download-pdfsam-basic/",
+              "note": {
+                "it": "L’editor dei contenuti è nell’edizione separata Enhanced.",
+                "en": "Content editing is in the separate Enhanced edition."
               }
             }
           }
@@ -1950,6 +1970,80 @@
       ],
       "candidates": [
         {
+          "app_id": "pika-backup",
+          "evidence": {
+            "backup_local": {
+              "state": "supported",
+              "source": "https://apps.gnome.org/app/org.gnome.World.PikaBackup/",
+              "note": {
+                "it": "Backup dei dati personali su dischi locali.",
+                "en": "Backs up personal data to local drives."
+              }
+            },
+            "backup_encrypt": {
+              "state": "supported",
+              "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/setup-remote.html",
+              "note": {
+                "it": "Opzione di cifratura dei backup integrata.",
+                "en": "Built-in option to encrypt backups."
+              }
+            },
+            "backup_restore_file": {
+              "state": "supported",
+              "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/recovery-pika.html",
+              "note": {
+                "it": "La voce di ripristino apre l’archivio e permette di recuperare un singolo file con il file manager.",
+                "en": "Restoring opens the archive so individual files can be recovered through the file manager."
+              }
+            },
+            "backup_schedule_ui": {
+              "state": "supported",
+              "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/feature-schedule.html",
+              "note": {
+                "it": "Nell’app si programmano backup ricorrenti, da mensili a orari.",
+                "en": "The app schedules regular backups from monthly down to hourly."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "d-j-dup-backups",
+          "evidence": {
+            "backup_local": {
+              "state": "supported",
+              "source": "https://apps.gnome.org/en//DejaDup/",
+              "note": {
+                "it": "Consente di selezionare un disco locale come destinazione.",
+                "en": "A local drive can be selected as the backup destination."
+              }
+            },
+            "backup_encrypt": {
+              "state": "supported",
+              "source": "https://help.gnome.org/deja-dup/prefs.html",
+              "note": {
+                "it": "L’app supporta la cifratura dei backup.",
+                "en": "The app supports backup encryption."
+              }
+            },
+            "backup_restore_file": {
+              "state": "supported",
+              "source": "https://apps.gnome.org/en//DejaDup/",
+              "note": {
+                "it": "Il ripristino permette di copiare i file dal backup con il file manager.",
+                "en": "The restore view lets you copy individual files out using the file manager."
+              }
+            },
+            "backup_schedule_ui": {
+              "state": "supported",
+              "source": "https://apps.gnome.org/en//DejaDup/",
+              "note": {
+                "it": "L’app pianifica backup automatici.",
+                "en": "The app schedules automatic backups."
+              }
+            }
+          }
+        },
+        {
           "app_id": "kopia",
           "evidence": {
             "backup_local": {
@@ -2014,75 +2108,6 @@
               "note": {
                 "it": "Richiede un bucket con Object Lock abilitato e configurazione da terminale.",
                 "en": "Requires a bucket with Object Lock enabled and CLI configuration."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "backrest",
-          "evidence": {
-            "backup_local": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "La dashboard gestisce anche repository su disco locale.",
-                "en": "The dashboard also manages local disk repositories."
-              }
-            },
-            "backup_encrypt": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#overview",
-              "note": {
-                "it": "I backup usano repository restic cifrati.",
-                "en": "Backups use encrypted restic repositories."
-              }
-            },
-            "backup_restore_file": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "Puoi sfogliare le istantanee e ripristinare singoli file dalla dashboard.",
-                "en": "Browse snapshots and restore individual files from the dashboard."
-              }
-            },
-            "backup_schedule_ui": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "Permette di configurare backup e manutenzione pianificati.",
-                "en": "Configure scheduled backups and maintenance."
-              }
-            },
-            "backup_retention": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "Le operazioni di manutenzione includono la rimozione delle istantanee fuori dalle regole di conservazione.",
-                "en": "Maintenance includes forgetting snapshots outside retention rules."
-              }
-            },
-            "backup_s3": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "Supporta repository su Amazon S3 e storage compatibile.",
-                "en": "Supports repositories on Amazon S3 and compatible storage."
-              }
-            },
-            "backup_sftp": {
-              "state": "supported",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "Supporta repository su server SFTP.",
-                "en": "Supports repositories on SFTP servers."
-              }
-            },
-            "backup_s3_lock": {
-              "state": "unverified",
-              "source": "https://github.com/garethgeorge/backrest#key-features",
-              "note": {
-                "it": "Le fonti disponibili non verificano il flusso con Object Lock.",
-                "en": "The available sources do not verify the Object Lock workflow."
               }
             }
           }
@@ -2157,6 +2182,75 @@
           }
         },
         {
+          "app_id": "backrest",
+          "evidence": {
+            "backup_local": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "La dashboard gestisce anche repository su disco locale.",
+                "en": "The dashboard also manages local disk repositories."
+              }
+            },
+            "backup_encrypt": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#overview",
+              "note": {
+                "it": "I backup usano repository restic cifrati.",
+                "en": "Backups use encrypted restic repositories."
+              }
+            },
+            "backup_restore_file": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "Puoi sfogliare le istantanee e ripristinare singoli file dalla dashboard.",
+                "en": "Browse snapshots and restore individual files from the dashboard."
+              }
+            },
+            "backup_schedule_ui": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "Permette di configurare backup e manutenzione pianificati.",
+                "en": "Configure scheduled backups and maintenance."
+              }
+            },
+            "backup_retention": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "Le operazioni di manutenzione includono la rimozione delle istantanee fuori dalle regole di conservazione.",
+                "en": "Maintenance includes forgetting snapshots outside retention rules."
+              }
+            },
+            "backup_s3": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "Supporta repository su Amazon S3 e storage compatibile.",
+                "en": "Supports repositories on Amazon S3 and compatible storage."
+              }
+            },
+            "backup_sftp": {
+              "state": "supported",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "Supporta repository su server SFTP.",
+                "en": "Supports repositories on SFTP servers."
+              }
+            },
+            "backup_s3_lock": {
+              "state": "unverified",
+              "source": "https://github.com/garethgeorge/backrest#key-features",
+              "note": {
+                "it": "Le fonti disponibili non verificano il flusso con Object Lock.",
+                "en": "The available sources do not verify the Object Lock workflow."
+              }
+            }
+          }
+        },
+        {
           "app_id": "duplicati",
           "evidence": {
             "backup_local": {
@@ -2226,78 +2320,12 @@
           }
         },
         {
-          "app_id": "pika-backup",
-          "evidence": {
-            "backup_local": {
-              "state": "supported",
-              "source": "https://apps.gnome.org/app/org.gnome.World.PikaBackup/",
-              "note": {
-                "it": "Backup dei dati personali su dischi locali.",
-                "en": "Backs up personal data to local drives."
-              }
-            },
-            "backup_encrypt": {
-              "state": "supported",
-              "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/setup-remote.html",
-              "note": {
-                "it": "Opzione di cifratura dei backup integrata.",
-                "en": "Built-in option to encrypt backups."
-              }
-            },
-            "backup_restore_file": {
-              "state": "supported",
-              "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/recovery-pika.html",
-              "note": {
-                "it": "La voce di ripristino apre l’archivio e permette di recuperare un singolo file con il file manager.",
-                "en": "Restoring opens the archive so individual files can be recovered through the file manager."
-              }
-            },
-            "backup_schedule_ui": {
-              "state": "supported",
-              "source": "https://world.pages.gitlab.gnome.org/pika-backup/help/C/feature-schedule.html",
-              "note": {
-                "it": "Nell’app si programmano backup ricorrenti, da mensili a orari.",
-                "en": "The app schedules regular backups from monthly down to hourly."
-              }
-            }
-          }
+          "app_id": "plakar-community",
+          "evidence": {}
         },
         {
-          "app_id": "d-j-dup-backups",
-          "evidence": {
-            "backup_local": {
-              "state": "supported",
-              "source": "https://apps.gnome.org/en//DejaDup/",
-              "note": {
-                "it": "Consente di selezionare un disco locale come destinazione.",
-                "en": "A local drive can be selected as the backup destination."
-              }
-            },
-            "backup_encrypt": {
-              "state": "supported",
-              "source": "https://help.gnome.org/deja-dup/prefs.html",
-              "note": {
-                "it": "L’app supporta la cifratura dei backup.",
-                "en": "The app supports backup encryption."
-              }
-            },
-            "backup_restore_file": {
-              "state": "supported",
-              "source": "https://apps.gnome.org/en//DejaDup/",
-              "note": {
-                "it": "Il ripristino permette di copiare i file dal backup con il file manager.",
-                "en": "The restore view lets you copy individual files out using the file manager."
-              }
-            },
-            "backup_schedule_ui": {
-              "state": "supported",
-              "source": "https://apps.gnome.org/en//DejaDup/",
-              "note": {
-                "it": "L’app pianifica backup automatici.",
-                "en": "The app schedules automatic backups."
-              }
-            }
-          }
+          "app_id": "restic-browser",
+          "evidence": {}
         }
       ]
     },
@@ -2375,70 +2403,14 @@
       ],
       "candidates": [
         {
-          "app_id": "figcraft",
+          "app_id": "drawio",
           "evidence": {
             "canvas": {
               "state": "supported",
-              "source": "https://getartcraft.com/apps/figcraft",
+              "source": "https://www.drawio.com/docs/manual/layers/",
               "note": {
-                "it": "Frame, livelli, testo e strumenti vettoriali nell’editor desktop, anche offline.",
-                "en": "Frames, layers, text and vector tools in the desktop editor, including offline."
-              }
-            },
-            "auto_layout": {
-              "state": "supported",
-              "source": "https://getartcraft.com/apps/figcraft",
-              "note": {
-                "it": "Auto layout in riga e colonna con wrap e griglie.",
-                "en": "Row and column auto layout with wrap and grids."
-              }
-            },
-            "components": {
-              "state": "supported",
-              "source": "https://getartcraft.com/apps/figcraft",
-              "note": {
-                "it": "Istanze con override, proprietà e set di varianti.",
-                "en": "Instances with overrides, properties and variant sets."
-              }
-            },
-            "tokens": {
-              "state": "supported",
-              "source": "https://getartcraft.com/apps/figcraft",
-              "note": {
-                "it": "Stili e variabili con modalità come chiaro e scuro.",
-                "en": "Styles and variables with modes such as light and dark."
-              }
-            },
-            "prototypes": {
-              "state": "supported",
-              "source": "https://getartcraft.com/apps/figcraft",
-              "note": {
-                "it": "Connessioni, trigger, transizioni e modalità di presentazione.",
-                "en": "Connections, triggers, transitions and presentation mode."
-              }
-            },
-            "collaboration": {
-              "state": "partial",
-              "source": "https://github.com/storytold/figcraft#readme",
-              "note": {
-                "it": "Sessioni live ospitate dall’app o da un server proprio. La documentazione le presenta come anteprima senza team e account cloud.",
-                "en": "Live sessions hosted by the app or your own server. The documentation describes a preview without cloud teams or accounts."
-              }
-            },
-            "handoff": {
-              "state": "supported",
-              "source": "https://getartcraft.com/apps/figcraft",
-              "note": {
-                "it": "Dev Mode con misure, annotazioni ed esempi di codice CSS, HTML e React.",
-                "en": "Dev Mode with measurements, annotations and CSS, HTML and React code samples."
-              }
-            },
-            "migration": {
-              "state": "partial",
-              "source": "https://github.com/storytold/figcraft#readme",
-              "note": {
-                "it": "Apre file .fig con compatibilità parziale. Prova un file rappresentativo prima di migrare.",
-                "en": "Opens .fig files on a best-effort basis. Try a representative file before moving."
+                "it": "Canvas di diagrammi con forme, gruppi, livelli separati e ordine di sovrapposizione, adatto a wireframe.",
+                "en": "Diagram canvas with shapes, groups, separate layers and stacking order, useful for wireframes."
               }
             }
           }
@@ -2513,70 +2485,70 @@
           }
         },
         {
-          "app_id": "openpencil",
+          "app_id": "figcraft",
           "evidence": {
             "canvas": {
               "state": "supported",
-              "source": "https://openpencil.dev/",
+              "source": "https://getartcraft.com/apps/figcraft",
               "note": {
-                "it": "Editor per livelli, forme vettoriali e testo.",
-                "en": "Editor for layers, vector shapes and text."
+                "it": "Frame, livelli, testo e strumenti vettoriali nell’editor desktop, anche offline.",
+                "en": "Frames, layers, text and vector tools in the desktop editor, including offline."
               }
             },
             "auto_layout": {
               "state": "supported",
-              "source": "https://openpencil.dev/",
+              "source": "https://getartcraft.com/apps/figcraft",
               "note": {
-                "it": "Layout automatico e vincoli modificabili nel pannello di design.",
-                "en": "Editable auto layout and constraints in the design panel."
+                "it": "Auto layout in riga e colonna con wrap e griglie.",
+                "en": "Row and column auto layout with wrap and grids."
               }
             },
             "components": {
               "state": "supported",
-              "source": "https://openpencil.dev/",
+              "source": "https://getartcraft.com/apps/figcraft",
               "note": {
-                "it": "Componenti riutilizzabili con istanze, slot e varianti.",
-                "en": "Reusable components with instances, slots and variants."
+                "it": "Istanze con override, proprietà e set di varianti.",
+                "en": "Instances with overrides, properties and variant sets."
               }
             },
             "tokens": {
               "state": "supported",
-              "source": "https://openpencil.dev/",
+              "source": "https://getartcraft.com/apps/figcraft",
               "note": {
-                "it": "Token di design organizzati in collezioni con più modalità.",
-                "en": "Design tokens in collections with multiple modes."
+                "it": "Stili e variabili con modalità come chiaro e scuro.",
+                "en": "Styles and variables with modes such as light and dark."
               }
             },
             "prototypes": {
-              "state": "partial",
-              "source": "https://openpencil.dev/",
+              "state": "supported",
+              "source": "https://getartcraft.com/apps/figcraft",
               "note": {
-                "it": "L’anteprima documenta controlli e stati interattivi dei componenti.",
-                "en": "The preview documents interactive controls and component states."
+                "it": "Connessioni, trigger, transizioni e modalità di presentazione.",
+                "en": "Connections, triggers, transitions and presentation mode."
               }
             },
             "collaboration": {
-              "state": "supported",
-              "source": "https://openpencil.dev/",
+              "state": "partial",
+              "source": "https://github.com/storytold/figcraft#readme",
               "note": {
-                "it": "Modifica in tempo reale peer-to-peer con link, cursori e commenti.",
-                "en": "Peer-to-peer live editing with share links, cursors and comments."
+                "it": "Sessioni live ospitate dall’app o da un server proprio. La documentazione le presenta come anteprima senza team e account cloud.",
+                "en": "Live sessions hosted by the app or your own server. The documentation describes a preview without cloud teams or accounts."
               }
             },
             "handoff": {
               "state": "supported",
-              "source": "https://openpencil.dev/",
+              "source": "https://getartcraft.com/apps/figcraft",
               "note": {
-                "it": "Esporta componenti Vue, React e Storybook e codice HTML o Tailwind.",
-                "en": "Exports Vue, React and Storybook components and HTML or Tailwind code."
+                "it": "Dev Mode con misure, annotazioni ed esempi di codice CSS, HTML e React.",
+                "en": "Dev Mode with measurements, annotations and CSS, HTML and React code samples."
               }
             },
             "migration": {
-              "state": "supported",
-              "source": "https://openpencil.dev/",
+              "state": "partial",
+              "source": "https://github.com/storytold/figcraft#readme",
               "note": {
-                "it": "Apre e salva file .fig con livelli, componenti, variabili e layout modificabili.",
-                "en": "Opens and saves .fig files with editable layers, components, variables and layout."
+                "it": "Apre file .fig con compatibilità parziale. Prova un file rappresentativo prima di migrare.",
+                "en": "Opens .fig files on a best-effort basis. Try a representative file before moving."
               }
             }
           }
@@ -2651,19 +2623,6 @@
           }
         },
         {
-          "app_id": "drawio",
-          "evidence": {
-            "canvas": {
-              "state": "supported",
-              "source": "https://www.drawio.com/docs/manual/layers/",
-              "note": {
-                "it": "Canvas di diagrammi con forme, gruppi, livelli separati e ordine di sovrapposizione, adatto a wireframe.",
-                "en": "Diagram canvas with shapes, groups, separate layers and stacking order, useful for wireframes."
-              }
-            }
-          }
-        },
-        {
           "app_id": "excalidraw",
           "evidence": {
             "canvas": {
@@ -2680,6 +2639,75 @@
               "note": {
                 "it": "La versione web libera permette di modificare insieme la stessa lavagna e condividere un link in sola lettura.",
                 "en": "The free web app supports live co-editing on the same board and read-only sharing links."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "openpencil",
+          "evidence": {
+            "canvas": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Editor per livelli, forme vettoriali e testo.",
+                "en": "Editor for layers, vector shapes and text."
+              }
+            },
+            "auto_layout": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Layout automatico e vincoli modificabili nel pannello di design.",
+                "en": "Editable auto layout and constraints in the design panel."
+              }
+            },
+            "components": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Componenti riutilizzabili con istanze, slot e varianti.",
+                "en": "Reusable components with instances, slots and variants."
+              }
+            },
+            "tokens": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Token di design organizzati in collezioni con più modalità.",
+                "en": "Design tokens in collections with multiple modes."
+              }
+            },
+            "prototypes": {
+              "state": "partial",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "L’anteprima documenta controlli e stati interattivi dei componenti.",
+                "en": "The preview documents interactive controls and component states."
+              }
+            },
+            "collaboration": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Modifica in tempo reale peer-to-peer con link, cursori e commenti.",
+                "en": "Peer-to-peer live editing with share links, cursors and comments."
+              }
+            },
+            "handoff": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Esporta componenti Vue, React e Storybook e codice HTML o Tailwind.",
+                "en": "Exports Vue, React and Storybook components and HTML or Tailwind code."
+              }
+            },
+            "migration": {
+              "state": "supported",
+              "source": "https://openpencil.dev/",
+              "note": {
+                "it": "Apre e salva file .fig con livelli, componenti, variabili e layout modificabili.",
+                "en": "Opens and saves .fig files with editable layers, components, variables and layout."
               }
             }
           }
@@ -2879,43 +2907,6 @@
       ],
       "candidates": [
         {
-          "app_id": "lulu",
-          "evidence": {
-            "outbound_alert": {
-              "state": "supported",
-              "source": "https://objective-see.org/products/lulu.html",
-              "note": {
-                "it": "Su macOS chiede se consentire o bloccare una connessione in uscita sconosciuta.",
-                "en": "On macOS, prompts to allow or deny an unknown outbound connection."
-              }
-            },
-            "per_app_rules": {
-              "state": "supported",
-              "source": "https://objective-see.org/products/lulu.html",
-              "note": {
-                "it": "Gestisce regole per processo e permette di creare profili con regole separate.",
-                "en": "Manages per-process rules and can keep separate rules in profiles."
-              }
-            },
-            "connection_monitor": {
-              "state": "partial",
-              "source": "https://objective-see.org/products/lulu.html",
-              "note": {
-                "it": "Apre Netiquette, il monitor incluso per le connessioni correnti.",
-                "en": "Opens the included Netiquette monitor to view current connections."
-              }
-            },
-            "remote_blocklists": {
-              "state": "supported",
-              "source": "https://objective-see.org/products/lulu.html",
-              "note": {
-                "it": "Ricarica le liste da URL ogni giorno. Il filtro per hostname dipende da come l’app apre la connessione.",
-                "en": "Refreshes URL-based lists daily. Hostname filtering depends on how each app connects."
-              }
-            }
-          }
-        },
-        {
           "app_id": "opensnitch",
           "evidence": {
             "outbound_alert": {
@@ -2988,6 +2979,43 @@
               }
             }
           }
+        },
+        {
+          "app_id": "lulu",
+          "evidence": {
+            "outbound_alert": {
+              "state": "supported",
+              "source": "https://objective-see.org/products/lulu.html",
+              "note": {
+                "it": "Su macOS chiede se consentire o bloccare una connessione in uscita sconosciuta.",
+                "en": "On macOS, prompts to allow or deny an unknown outbound connection."
+              }
+            },
+            "per_app_rules": {
+              "state": "supported",
+              "source": "https://objective-see.org/products/lulu.html",
+              "note": {
+                "it": "Gestisce regole per processo e permette di creare profili con regole separate.",
+                "en": "Manages per-process rules and can keep separate rules in profiles."
+              }
+            },
+            "connection_monitor": {
+              "state": "partial",
+              "source": "https://objective-see.org/products/lulu.html",
+              "note": {
+                "it": "Apre Netiquette, il monitor incluso per le connessioni correnti.",
+                "en": "Opens the included Netiquette monitor to view current connections."
+              }
+            },
+            "remote_blocklists": {
+              "state": "supported",
+              "source": "https://objective-see.org/products/lulu.html",
+              "note": {
+                "it": "Ricarica le liste da URL ogni giorno. Il filtro per hostname dipende da come l’app apre la connessione.",
+                "en": "Refreshes URL-based lists daily. Hostname filtering depends on how each app connects."
+              }
+            }
+          }
         }
       ]
     },
@@ -3035,43 +3063,6 @@
       ],
       "candidates": [
         {
-          "app_id": "vaultwarden",
-          "evidence": {
-            "vault": {
-              "state": "supported",
-              "source": "https://github.com/dani-garcia/vaultwarden/wiki#supported-features",
-              "note": {
-                "it": "Archivio personale cifrato, con interfaccia web sul proprio server.",
-                "en": "Encrypted personal vault with a web interface on your own server."
-              }
-            },
-            "autofill": {
-              "state": "supported",
-              "source": "https://bitwarden.com/help/auto-fill-browser/",
-              "note": {
-                "it": "Richiede l’estensione Bitwarden collegata al proprio server Vaultwarden.",
-                "en": "Requires the Bitwarden browser extension connected to your Vaultwarden server."
-              }
-            },
-            "passkeys": {
-              "state": "supported",
-              "source": "https://bitwarden.com/help/storing-passkeys/",
-              "note": {
-                "it": "Le estensioni Bitwarden compatibili salvano e usano le passkey.",
-                "en": "Compatible Bitwarden extensions save and use passkeys."
-              }
-            },
-            "shared-vault": {
-              "state": "supported",
-              "source": "https://github.com/dani-garcia/vaultwarden/wiki#supported-features",
-              "note": {
-                "it": "Organizzazioni e raccolte condivise con controllo degli accessi.",
-                "en": "Organizations and shared collections with access controls."
-              }
-            }
-          }
-        },
-        {
           "app_id": "keepassxc",
           "evidence": {
             "vault": {
@@ -3117,6 +3108,43 @@
               "note": {
                 "it": "Archivio KeePass cifrato con interfaccia desktop GNOME.",
                 "en": "Encrypted KeePass vault with a GNOME desktop interface."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "vaultwarden",
+          "evidence": {
+            "vault": {
+              "state": "supported",
+              "source": "https://github.com/dani-garcia/vaultwarden/wiki#supported-features",
+              "note": {
+                "it": "Archivio personale cifrato, con interfaccia web sul proprio server.",
+                "en": "Encrypted personal vault with a web interface on your own server."
+              }
+            },
+            "autofill": {
+              "state": "supported",
+              "source": "https://bitwarden.com/help/auto-fill-browser/",
+              "note": {
+                "it": "Richiede l’estensione Bitwarden collegata al proprio server Vaultwarden.",
+                "en": "Requires the Bitwarden browser extension connected to your Vaultwarden server."
+              }
+            },
+            "passkeys": {
+              "state": "supported",
+              "source": "https://bitwarden.com/help/storing-passkeys/",
+              "note": {
+                "it": "Le estensioni Bitwarden compatibili salvano e usano le passkey.",
+                "en": "Compatible Bitwarden extensions save and use passkeys."
+              }
+            },
+            "shared-vault": {
+              "state": "supported",
+              "source": "https://github.com/dani-garcia/vaultwarden/wiki#supported-features",
+              "note": {
+                "it": "Organizzazioni e raccolte condivise con controllo degli accessi.",
+                "en": "Organizations and shared collections with access controls."
               }
             }
           }
@@ -3302,46 +3330,14 @@
       ],
       "candidates": [
         {
-          "app_id": "macshot",
+          "app_id": "normcap",
           "evidence": {
-            "crop": {
-              "state": "supported",
-              "source": "https://github.com/sw33tLie/macshot#readme",
-              "note": {
-                "it": "Seleziona la regione o l’intero schermo.",
-                "en": "Select a region or capture the full screen."
-              }
-            },
-            "annotate": {
-              "state": "supported",
-              "source": "https://github.com/sw33tLie/macshot#readme",
-              "note": {
-                "it": "Disegna frecce, forme, testo e sfocature.",
-                "en": "Draw arrows, shapes, text and blur."
-              }
-            },
-            "scroll": {
-              "state": "supported",
-              "source": "https://github.com/sw33tLie/macshot#readme",
-              "note": {
-                "it": "Unisce scorrimenti verticali o orizzontali.",
-                "en": "Stitches vertical and horizontal scrolling captures."
-              }
-            },
             "ocr": {
               "state": "supported",
-              "source": "https://github.com/sw33tLie/macshot#readme",
+              "source": "https://github.com/dynobo/normcap#readme",
               "note": {
-                "it": "Riconosce il testo della schermata con OCR.",
-                "en": "Recognizes text from a screenshot with OCR."
-              }
-            },
-            "record": {
-              "state": "supported",
-              "source": "https://github.com/sw33tLie/macshot#readme",
-              "note": {
-                "it": "Registra un’area o tutto lo schermo in MP4 o GIF.",
-                "en": "Record an area or the full screen to MP4 or GIF."
+                "it": "Copia il testo riconosciuto da una regione selezionata.",
+                "en": "Copy recognized text from a selected screen region."
               }
             }
           }
@@ -3389,17 +3385,53 @@
           }
         },
         {
-          "app_id": "normcap",
+          "app_id": "macshot",
           "evidence": {
+            "crop": {
+              "state": "supported",
+              "source": "https://github.com/sw33tLie/macshot#readme",
+              "note": {
+                "it": "Seleziona la regione o l’intero schermo.",
+                "en": "Select a region or capture the full screen."
+              }
+            },
+            "annotate": {
+              "state": "supported",
+              "source": "https://github.com/sw33tLie/macshot#readme",
+              "note": {
+                "it": "Disegna frecce, forme, testo e sfocature.",
+                "en": "Draw arrows, shapes, text and blur."
+              }
+            },
+            "scroll": {
+              "state": "supported",
+              "source": "https://github.com/sw33tLie/macshot#readme",
+              "note": {
+                "it": "Unisce scorrimenti verticali o orizzontali.",
+                "en": "Stitches vertical and horizontal scrolling captures."
+              }
+            },
             "ocr": {
               "state": "supported",
-              "source": "https://github.com/dynobo/normcap#readme",
+              "source": "https://github.com/sw33tLie/macshot#readme",
               "note": {
-                "it": "Copia il testo riconosciuto da una regione selezionata.",
-                "en": "Copy recognized text from a selected screen region."
+                "it": "Riconosce il testo della schermata con OCR.",
+                "en": "Recognizes text from a screenshot with OCR."
+              }
+            },
+            "record": {
+              "state": "supported",
+              "source": "https://github.com/sw33tLie/macshot#readme",
+              "note": {
+                "it": "Registra un’area o tutto lo schermo in MP4 o GIF.",
+                "en": "Record an area or the full screen to MP4 or GIF."
               }
             }
           }
+        },
+        {
+          "app_id": "capso",
+          "evidence": {}
         }
       ]
     },
@@ -3466,19 +3498,6 @@
           }
         },
         {
-          "app_id": "loop-macos",
-          "evidence": {
-            "tile": {
-              "state": "supported",
-              "source": "https://github.com/MrKai77/Loop#readme",
-              "note": {
-                "it": "Ridimensiona le finestre con azioni da scorciatoia.",
-                "en": "Resize windows with keyboard-triggered actions."
-              }
-            }
-          }
-        },
-        {
           "app_id": "amethyst",
           "evidence": {
             "tile": {
@@ -3487,6 +3506,19 @@
               "note": {
                 "it": "Distribuisce le finestre nel layout con scorciatoie.",
                 "en": "Arrange windows in layouts using keyboard shortcuts."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "loop-macos",
+          "evidence": {
+            "tile": {
+              "state": "supported",
+              "source": "https://github.com/MrKai77/Loop#readme",
+              "note": {
+                "it": "Ridimensiona le finestre con azioni da scorciatoia.",
+                "en": "Resize windows with keyboard-triggered actions."
               }
             }
           }
@@ -3544,6 +3576,19 @@
       ],
       "candidates": [
         {
+          "app_id": "gnome-boxes",
+          "evidence": {
+            "vm": {
+              "state": "supported",
+              "source": "https://apps.gnome.org/Boxes/",
+              "note": {
+                "it": "Crea e avvia macchine virtuali da immagini di sistema su Linux.",
+                "en": "Create and start virtual machines from system images on Linux."
+              }
+            }
+          }
+        },
+        {
           "app_id": "utm",
           "evidence": {
             "windows": {
@@ -3581,19 +3626,6 @@
               "note": {
                 "it": "Esegue distribuzioni Linux compatibili come guest su Apple Silicon.",
                 "en": "Runs compatible Linux distributions as guests on Apple Silicon."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "gnome-boxes",
-          "evidence": {
-            "vm": {
-              "state": "supported",
-              "source": "https://apps.gnome.org/Boxes/",
-              "note": {
-                "it": "Crea e avvia macchine virtuali da immagini di sistema su Linux.",
-                "en": "Create and start virtual machines from system images on Linux."
               }
             }
           }
@@ -3644,6 +3676,27 @@
       ],
       "candidates": [
         {
+          "app_id": "copyq",
+          "evidence": {
+            "history": {
+              "state": "supported",
+              "source": "https://copyq.readthedocs.io/en/latest/",
+              "note": {
+                "it": "Registra le modifiche recenti agli appunti.",
+                "en": "Records recent clipboard changes."
+              }
+            },
+            "search": {
+              "state": "supported",
+              "source": "https://copyq.readthedocs.io/en/latest/",
+              "note": {
+                "it": "Permette di cercare e recuperare un elemento.",
+                "en": "Search for and retrieve a previous item."
+              }
+            }
+          }
+        },
+        {
           "app_id": "maccy",
           "evidence": {
             "history": {
@@ -3689,27 +3742,6 @@
               "note": {
                 "it": "Gli snippet riutilizzabili si gestiscono a parte.",
                 "en": "Manage reusable snippets separately."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "copyq",
-          "evidence": {
-            "history": {
-              "state": "supported",
-              "source": "https://copyq.readthedocs.io/en/latest/",
-              "note": {
-                "it": "Registra le modifiche recenti agli appunti.",
-                "en": "Records recent clipboard changes."
-              }
-            },
-            "search": {
-              "state": "supported",
-              "source": "https://copyq.readthedocs.io/en/latest/",
-              "note": {
-                "it": "Permette di cercare e recuperare un elemento.",
-                "en": "Search for and retrieve a previous item."
               }
             }
           }
@@ -3768,6 +3800,19 @@
       ],
       "candidates": [
         {
+          "app_id": "libreoffice",
+          "evidence": {
+            "visualizations": {
+              "state": "supported",
+              "source": "https://help.libreoffice.org/latest/en-US/text/schart/main0000.html",
+              "note": {
+                "it": "Crea grafici di confronto o andamento a partire da intervalli di un foglio Calc.",
+                "en": "Make comparison or trend charts from Calc cell ranges."
+              }
+            }
+          }
+        },
+        {
           "app_id": "apache-superset",
           "evidence": {
             "sql": {
@@ -3821,19 +3866,6 @@
               "note": {
                 "it": "Organizza grafici e indicatori in un pannello collegato a fonti dati esistenti.",
                 "en": "Organize charts and indicators in a dashboard connected to existing data sources."
-              }
-            }
-          }
-        },
-        {
-          "app_id": "libreoffice",
-          "evidence": {
-            "visualizations": {
-              "state": "supported",
-              "source": "https://help.libreoffice.org/latest/en-US/text/schart/main0000.html",
-              "note": {
-                "it": "Crea grafici di confronto o andamento a partire da intervalli di un foglio Calc.",
-                "en": "Make comparison or trend charts from Calc cell ranges."
               }
             }
           }
@@ -4017,6 +4049,14 @@
           }
         },
         {
+          "app_id": "wordcraft",
+          "evidence": {}
+        },
+        {
+          "app_id": "abiword",
+          "evidence": {}
+        },
+        {
           "app_id": "onlyoffice",
           "evidence": {
             "docx": {
@@ -4154,51 +4194,6 @@
           }
         },
         {
-          "app_id": "onlyoffice",
-          "evidence": {
-            "xlsx": {
-              "state": "supported",
-              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet_editor/about.aspx",
-              "note": {
-                "it": "Desktop Editors apre, modifica e salva fogli XLSX.",
-                "en": "Desktop Editors opens, edits and saves XLSX spreadsheets."
-              }
-            },
-            "csv": {
-              "state": "supported",
-              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet_editor/about.aspx",
-              "note": {
-                "it": "L’editor apre e salva fogli di calcolo in formato CSV.",
-                "en": "The editor opens and saves spreadsheets in CSV format."
-              }
-            },
-            "pivot": {
-              "state": "supported",
-              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet-editor/editing-rows-columns/pivot-tables",
-              "note": {
-                "it": "Il pannello pivot raggruppa e riepiloga un intervallo di celle.",
-                "en": "The pivot panel groups and summarizes a range of cells."
-              }
-            },
-            "charts": {
-              "state": "supported",
-              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet-editor/operations-on-objects/insert-chart",
-              "note": {
-                "it": "L’editor crea grafici a colonne, a linee e a torta.",
-                "en": "The editor creates column, line and pie charts."
-              }
-            },
-            "vba": {
-              "state": "unsupported",
-              "source": "https://api.onlyoffice.com/docs/macros/guides/converting-vba-macros",
-              "note": {
-                "it": "Le macro di Excel devono essere convertite in JavaScript.",
-                "en": "Excel macros need to be converted to JavaScript."
-              }
-            }
-          }
-        },
-        {
           "app_id": "gridcraft",
           "evidence": {
             "xlsx": {
@@ -4239,6 +4234,51 @@
               "note": {
                 "it": "L’app conserva il progetto VBA di un file XLSM senza eseguirlo.",
                 "en": "The app preserves the VBA project in an XLSM file without running it."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "onlyoffice",
+          "evidence": {
+            "xlsx": {
+              "state": "supported",
+              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet_editor/about.aspx",
+              "note": {
+                "it": "Desktop Editors apre, modifica e salva fogli XLSX.",
+                "en": "Desktop Editors opens, edits and saves XLSX spreadsheets."
+              }
+            },
+            "csv": {
+              "state": "supported",
+              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet_editor/about.aspx",
+              "note": {
+                "it": "L’editor apre e salva fogli di calcolo in formato CSV.",
+                "en": "The editor opens and saves spreadsheets in CSV format."
+              }
+            },
+            "pivot": {
+              "state": "supported",
+              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet-editor/editing-rows-columns/pivot-tables",
+              "note": {
+                "it": "Il pannello pivot raggruppa e riepiloga un intervallo di celle.",
+                "en": "The pivot panel groups and summarizes a range of cells."
+              }
+            },
+            "charts": {
+              "state": "supported",
+              "source": "https://helpcenter.onlyoffice.com/docs/userguides/spreadsheet-editor/operations-on-objects/insert-chart",
+              "note": {
+                "it": "L’editor crea grafici a colonne, a linee e a torta.",
+                "en": "The editor creates column, line and pie charts."
+              }
+            },
+            "vba": {
+              "state": "unsupported",
+              "source": "https://api.onlyoffice.com/docs/macros/guides/converting-vba-macros",
+              "note": {
+                "it": "Le macro di Excel devono essere convertite in JavaScript.",
+                "en": "Excel macros need to be converted to JavaScript."
               }
             }
           }
@@ -4301,6 +4341,35 @@
       ],
       "candidates": [
         {
+          "app_id": "element",
+          "evidence": {
+            "group-video": {
+              "state": "supported",
+              "source": "https://element.io/blog/operator-i-need-an-exit-from-big-tech-calls/",
+              "note": {
+                "it": "Element Call integra le chiamate video di gruppo su Matrix.",
+                "en": "Element Call provides group video calls in Matrix."
+              }
+            },
+            "screenshare": {
+              "state": "supported",
+              "source": "https://element.io/blog/operator-i-need-an-exit-from-big-tech-calls/",
+              "note": {
+                "it": "Element Call condivide lo schermo. L’audio condiviso dipende dalla piattaforma.",
+                "en": "Element Call shares the screen. Sharing system audio depends on platform."
+              }
+            },
+            "meeting-chat": {
+              "state": "supported",
+              "source": "https://element.io/blog/operator-i-need-an-exit-from-big-tech-calls/",
+              "note": {
+                "it": "Element Call integra la chat durante la chiamata.",
+                "en": "Element Call includes in-call chat."
+              }
+            }
+          }
+        },
+        {
           "app_id": "jitsi-meet",
           "evidence": {
             "group-video": {
@@ -4338,33 +4407,8 @@
           }
         },
         {
-          "app_id": "element",
-          "evidence": {
-            "group-video": {
-              "state": "supported",
-              "source": "https://element.io/blog/operator-i-need-an-exit-from-big-tech-calls/",
-              "note": {
-                "it": "Element Call integra le chiamate video di gruppo su Matrix.",
-                "en": "Element Call provides group video calls in Matrix."
-              }
-            },
-            "screenshare": {
-              "state": "supported",
-              "source": "https://element.io/blog/operator-i-need-an-exit-from-big-tech-calls/",
-              "note": {
-                "it": "Element Call condivide lo schermo. L’audio condiviso dipende dalla piattaforma.",
-                "en": "Element Call shares the screen. Sharing system audio depends on platform."
-              }
-            },
-            "meeting-chat": {
-              "state": "supported",
-              "source": "https://element.io/blog/operator-i-need-an-exit-from-big-tech-calls/",
-              "note": {
-                "it": "Element Call integra la chat durante la chiamata.",
-                "en": "Element Call includes in-call chat."
-              }
-            }
-          }
+          "app_id": "jami",
+          "evidence": {}
         }
       ]
     },
@@ -4419,6 +4463,19 @@
       ],
       "candidates": [
         {
+          "app_id": "joplin",
+          "evidence": {
+            "rich-text": {
+              "state": "supported",
+              "source": "https://joplinapp.org/help/apps/rich_text_editor/",
+              "note": {
+                "it": "L’editor visuale permette di scrivere note formattate.",
+                "en": "The visual editor supports formatted notes."
+              }
+            }
+          }
+        },
+        {
           "app_id": "appflowy",
           "evidence": {
             "rich-text": {
@@ -4456,17 +4513,8 @@
           }
         },
         {
-          "app_id": "joplin",
-          "evidence": {
-            "rich-text": {
-              "state": "supported",
-              "source": "https://joplinapp.org/help/apps/rich_text_editor/",
-              "note": {
-                "it": "L’editor visuale permette di scrivere note formattate.",
-                "en": "The visual editor supports formatted notes."
-              }
-            }
-          }
+          "app_id": "siyuan",
+          "evidence": {}
         },
         {
           "app_id": "logseq",
@@ -4493,6 +4541,18 @@
               }
             }
           }
+        },
+        {
+          "app_id": "docmost",
+          "evidence": {}
+        },
+        {
+          "app_id": "wiki-js",
+          "evidence": {}
+        },
+        {
+          "app_id": "silverbullet",
+          "evidence": {}
         }
       ]
     },
@@ -4538,6 +4598,27 @@
         }
       ],
       "candidates": [
+        {
+          "app_id": "remmina",
+          "evidence": {
+            "remote-desktop": {
+              "state": "supported",
+              "source": "https://remmina.org/",
+              "note": {
+                "it": "Il client desktop per Linux supporta RDP, VNC e altri protocolli.",
+                "en": "The Linux desktop client supports RDP, VNC, and other protocols."
+              }
+            },
+            "file-transfer": {
+              "state": "supported",
+              "source": "https://remmina.org/",
+              "note": {
+                "it": "Il progetto documenta la condivisione di file tramite il client.",
+                "en": "The project documents file sharing through the client."
+              }
+            }
+          }
+        },
         {
           "app_id": "rustdesk",
           "evidence": {
@@ -4648,27 +4729,6 @@
               }
             }
           }
-        },
-        {
-          "app_id": "remmina",
-          "evidence": {
-            "remote-desktop": {
-              "state": "supported",
-              "source": "https://remmina.org/",
-              "note": {
-                "it": "Il client desktop per Linux supporta RDP, VNC e altri protocolli.",
-                "en": "The Linux desktop client supports RDP, VNC, and other protocols."
-              }
-            },
-            "file-transfer": {
-              "state": "supported",
-              "source": "https://remmina.org/",
-              "note": {
-                "it": "Il progetto documenta la condivisione di file tramite il client.",
-                "en": "The project documents file sharing through the client."
-              }
-            }
-          }
         }
       ]
     },
@@ -4769,14 +4829,18 @@
       ],
       "candidates": [
         {
-          "app_id": "friction",
+          "app_id": "effectcraft",
+          "evidence": {}
+        },
+        {
+          "app_id": "blender",
           "evidence": {
-            "motion": {
+            "composite": {
               "state": "supported",
-              "source": "https://github.com/friction2d/friction#readme",
+              "source": "https://flathub.org/apps/org.blender.Blender",
               "note": {
-                "it": "Anima forme vettoriali e livelli su una timeline.",
-                "en": "Animate vector shapes and layers on a timeline."
+                "it": "Combina render e immagini con il compositore a nodi.",
+                "en": "Combine renders and images with the node compositor."
               }
             }
           }
@@ -4795,14 +4859,18 @@
           }
         },
         {
-          "app_id": "blender",
+          "app_id": "glaxnimate",
+          "evidence": {}
+        },
+        {
+          "app_id": "friction",
           "evidence": {
-            "composite": {
+            "motion": {
               "state": "supported",
-              "source": "https://flathub.org/apps/org.blender.Blender",
+              "source": "https://github.com/friction2d/friction#readme",
               "note": {
-                "it": "Combina render e immagini con il compositore a nodi.",
-                "en": "Combine renders and images with the node compositor."
+                "it": "Anima forme vettoriali e livelli su una timeline.",
+                "en": "Animate vector shapes and layers on a timeline."
               }
             }
           }
@@ -4868,6 +4936,19 @@
       ],
       "candidates": [
         {
+          "app_id": "designcraft",
+          "evidence": {
+            "layout": {
+              "state": "supported",
+              "source": "https://github.com/storytold/designcraft#readme",
+              "note": {
+                "it": "Impaginazione con testo e immagini. È un’app di ArtCraft.",
+                "en": "Page layout with text and images. Part of the ArtCraft suite."
+              }
+            }
+          }
+        },
+        {
           "app_id": "scribus",
           "evidence": {
             "layout": {
@@ -4881,17 +4962,8 @@
           }
         },
         {
-          "app_id": "designcraft",
-          "evidence": {
-            "layout": {
-              "state": "supported",
-              "source": "https://github.com/storytold/designcraft#readme",
-              "note": {
-                "it": "Impaginazione con testo e immagini. È un’app di ArtCraft.",
-                "en": "Page layout with text and images. Part of the ArtCraft suite."
-              }
-            }
-          }
+          "app_id": "sigil",
+          "evidence": {}
         }
       ]
     },
@@ -4922,6 +4994,14 @@
               }
             }
           }
+        },
+        {
+          "app_id": "losslesscut",
+          "evidence": {}
+        },
+        {
+          "app_id": "shutter-encoder",
+          "evidence": {}
         }
       ]
     },
@@ -4982,6 +5062,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "librepcb",
+          "evidence": {}
         }
       ]
     },
@@ -5001,6 +5085,19 @@
       ],
       "candidates": [
         {
+          "app_id": "remmina",
+          "evidence": {
+            "remote": {
+              "state": "supported",
+              "source": "https://flathub.org/apps/org.remmina.Remmina",
+              "note": {
+                "it": "Accedi da Linux a desktop RDP e VNC autorizzati.",
+                "en": "Access authorized RDP and VNC desktops from Linux."
+              }
+            }
+          }
+        },
+        {
           "app_id": "rustdesk",
           "evidence": {
             "remote": {
@@ -5014,17 +5111,12 @@
           }
         },
         {
-          "app_id": "remmina",
-          "evidence": {
-            "remote": {
-              "state": "supported",
-              "source": "https://flathub.org/apps/org.remmina.Remmina",
-              "note": {
-                "it": "Accedi da Linux a desktop RDP e VNC autorizzati.",
-                "en": "Access authorized RDP and VNC desktops from Linux."
-              }
-            }
-          }
+          "app_id": "meshcentral",
+          "evidence": {}
+        },
+        {
+          "app_id": "ultravnc",
+          "evidence": {}
         }
       ]
     },
@@ -5055,6 +5147,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "shutter-encoder",
+          "evidence": {}
         }
       ]
     },
@@ -5085,6 +5181,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "grass-gis",
+          "evidence": {}
         }
       ]
     },
@@ -5134,6 +5234,18 @@
       ],
       "candidates": [
         {
+          "app_id": "kaneo",
+          "evidence": {}
+        },
+        {
+          "app_id": "plane",
+          "evidence": {}
+        },
+        {
+          "app_id": "leantime",
+          "evidence": {}
+        },
+        {
           "app_id": "kanboard",
           "evidence": {
             "board": {
@@ -5145,6 +5257,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "wekan",
+          "evidence": {}
         },
         {
           "app_id": "vikunja",
@@ -5177,19 +5293,6 @@
       ],
       "candidates": [
         {
-          "app_id": "libresprite",
-          "evidence": {
-            "pixel": {
-              "state": "supported",
-              "source": "https://flathub.org/apps/com.github.libresprite.LibreSprite",
-              "note": {
-                "it": "Disegna sprite e prepara sequenze di animazione.",
-                "en": "Draw sprites and create animation sequences."
-              }
-            }
-          }
-        },
-        {
           "app_id": "pixelorama",
           "evidence": {
             "pixel": {
@@ -5198,6 +5301,19 @@
               "note": {
                 "it": "Crea sprite e animazioni a fotogrammi.",
                 "en": "Create sprites and frame-by-frame animations."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "libresprite",
+          "evidence": {
+            "pixel": {
+              "state": "supported",
+              "source": "https://flathub.org/apps/com.github.libresprite.LibreSprite",
+              "note": {
+                "it": "Disegna sprite e prepara sequenze di animazione.",
+                "en": "Draw sprites and create animation sequences."
               }
             }
           }
@@ -5250,17 +5366,8 @@
       ],
       "candidates": [
         {
-          "app_id": "librecad",
-          "evidence": {
-            "draft": {
-              "state": "supported",
-              "source": "https://docs.librecad.org/en/latest/",
-              "note": {
-                "it": "Piante quotate e disegni 2D. Controlla gli scambi DWG.",
-                "en": "Dimensioned plans and 2D drawings. Check DWG interchange."
-              }
-            }
-          }
+          "app_id": "cadcraft",
+          "evidence": {}
         },
         {
           "app_id": "free",
@@ -5274,6 +5381,23 @@
               }
             }
           }
+        },
+        {
+          "app_id": "librecad",
+          "evidence": {
+            "draft": {
+              "state": "supported",
+              "source": "https://docs.librecad.org/en/latest/",
+              "note": {
+                "it": "Piante quotate e disegni 2D. Controlla gli scambi DWG.",
+                "en": "Dimensioned plans and 2D drawings. Check DWG interchange."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "solvespace",
+          "evidence": {}
         }
       ]
     },
@@ -5389,6 +5513,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "dust3d",
+          "evidence": {}
         }
       ]
     },
@@ -5492,6 +5620,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "vorssaint",
+          "evidence": {}
         }
       ]
     },
@@ -5582,6 +5714,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "mixpost-lite",
+          "evidence": {}
         }
       ]
     },
@@ -5601,6 +5737,10 @@
       ],
       "candidates": [
         {
+          "app_id": "screentogif",
+          "evidence": {}
+        },
+        {
           "app_id": "subtitle-edit",
           "evidence": {
             "captions": {
@@ -5612,6 +5752,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "vokoscreenng",
+          "evidence": {}
         }
       ]
     },
@@ -5764,6 +5908,10 @@
           }
         },
         {
+          "app_id": "dozzle",
+          "evidence": {}
+        },
+        {
           "app_id": "grafana",
           "evidence": {
             "server-metrics": {
@@ -5775,6 +5923,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "openobserve",
+          "evidence": {}
         }
       ]
     },
@@ -5794,19 +5946,6 @@
       ],
       "candidates": [
         {
-          "app_id": "dbeaver-ce",
-          "evidence": {
-            "database": {
-              "state": "supported",
-              "source": "https://dbeaver.com/docs/dbeaver/",
-              "note": {
-                "it": "Gestisci connessioni, modifica query ed esplora gli schemi.",
-                "en": "Manage connections, edit queries and browse schemas."
-              }
-            }
-          }
-        },
-        {
           "app_id": "db-browser-for-sqlite",
           "evidence": {
             "database": {
@@ -5815,6 +5954,19 @@
               "note": {
                 "it": "Apri database SQLite locali, esplora le tabelle ed esegui query SQL.",
                 "en": "Open local SQLite databases, browse tables, and run SQL queries."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "dbeaver-ce",
+          "evidence": {
+            "database": {
+              "state": "supported",
+              "source": "https://dbeaver.com/docs/dbeaver/",
+              "note": {
+                "it": "Gestisci connessioni, modifica query ed esplora gli schemi.",
+                "en": "Manage connections, edit queries and browse schemas."
               }
             }
           }
@@ -5848,6 +6000,14 @@
               }
             }
           }
+        },
+        {
+          "app_id": "vibe-transcribe",
+          "evidence": {}
+        },
+        {
+          "app_id": "whisper-webui",
+          "evidence": {}
         }
       ]
     },
@@ -5970,6 +6130,10 @@
           }
         },
         {
+          "app_id": "paperless-ngx",
+          "evidence": {}
+        },
+        {
           "app_id": "trilium",
           "evidence": {
             "notes": {
@@ -5981,6 +6145,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "cherrytree",
+          "evidence": {}
         }
       ]
     },
@@ -6086,6 +6254,10 @@
       ],
       "candidates": [
         {
+          "app_id": "lmms",
+          "evidence": {}
+        },
+        {
           "app_id": "hydrogen",
           "evidence": {
             "rhythm": {
@@ -6115,6 +6287,10 @@
         }
       ],
       "candidates": [
+        {
+          "app_id": "invoiceshelf",
+          "evidence": {}
+        },
         {
           "app_id": "invoiceplane",
           "evidence": {
@@ -6157,6 +6333,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "mixpost-lite",
+          "evidence": {}
         }
       ]
     },
@@ -6225,6 +6405,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "eul",
+          "evidence": {}
         },
         {
           "app_id": "sloth",
@@ -6319,6 +6503,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "openproject",
+          "evidence": {}
         }
       ]
     },
@@ -6409,6 +6597,14 @@
               }
             }
           }
+        },
+        {
+          "app_id": "chartdb",
+          "evidence": {}
+        },
+        {
+          "app_id": "drawdb",
+          "evidence": {}
         },
         {
           "app_id": "excalidraw",
@@ -6514,6 +6710,10 @@
           }
         },
         {
+          "app_id": "amethyst",
+          "evidence": {}
+        },
+        {
           "app_id": "loop-macos",
           "evidence": {
             "windows": {
@@ -6555,6 +6755,14 @@
               }
             }
           }
+        },
+        {
+          "app_id": "keila",
+          "evidence": {}
+        },
+        {
+          "app_id": "sendportal",
+          "evidence": {}
         }
       ]
     },
@@ -6617,6 +6825,10 @@
           }
         },
         {
+          "app_id": "deckcraft",
+          "evidence": {}
+        },
+        {
           "app_id": "onlyoffice",
           "evidence": {
             "slides": {
@@ -6647,19 +6859,6 @@
       ],
       "candidates": [
         {
-          "app_id": "ganttproject",
-          "evidence": {
-            "planning": {
-              "state": "supported",
-              "source": "https://www.ganttproject.biz/free-gantt-chart-software",
-              "note": {
-                "it": "Imposta dipendenze, scadenze e fasi nel diagramma di Gantt.",
-                "en": "Plan dependencies, milestones and stages in a Gantt chart."
-              }
-            }
-          }
-        },
-        {
           "app_id": "openproject",
           "evidence": {
             "planning": {
@@ -6668,6 +6867,19 @@
               "note": {
                 "it": "Organizza pacchetti di lavoro e dipendenze con il diagramma di Gantt.",
                 "en": "Organize work packages and dependencies in the Gantt chart."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "ganttproject",
+          "evidence": {
+            "planning": {
+              "state": "supported",
+              "source": "https://www.ganttproject.biz/free-gantt-chart-software",
+              "note": {
+                "it": "Imposta dipendenze, scadenze e fasi nel diagramma di Gantt.",
+                "en": "Plan dependencies, milestones and stages in a Gantt chart."
               }
             }
           }
@@ -6744,6 +6956,14 @@
               }
             }
           }
+        },
+        {
+          "app_id": "vibe-transcribe",
+          "evidence": {}
+        },
+        {
+          "app_id": "whisper-webui",
+          "evidence": {}
         }
       ]
     },
@@ -6763,19 +6983,6 @@
       ],
       "candidates": [
         {
-          "app_id": "jellyfin",
-          "evidence": {
-            "films": {
-              "state": "supported",
-              "source": "https://jellyfin.org/docs/general/quick-start/",
-              "note": {
-                "it": "Organizza film e serie per libreria e riproducili da un server che gestisci tu.",
-                "en": "Organize films and shows into libraries and stream them from your own server."
-              }
-            }
-          }
-        },
-        {
           "app_id": "vlc",
           "evidence": {
             "films": {
@@ -6784,6 +6991,19 @@
               "note": {
                 "it": "Riproduci un file locale o apri un flusso di rete da un indirizzo.",
                 "en": "Play a local file or open a network stream from its address."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "jellyfin",
+          "evidence": {
+            "films": {
+              "state": "supported",
+              "source": "https://jellyfin.org/docs/general/quick-start/",
+              "note": {
+                "it": "Organizza film e serie per libreria e riproducili da un server che gestisci tu.",
+                "en": "Organize films and shows into libraries and stream them from your own server."
               }
             }
           }
@@ -6814,19 +7034,6 @@
       ],
       "candidates": [
         {
-          "app_id": "portainer-ce",
-          "evidence": {
-            "docker-stacks": {
-              "state": "supported",
-              "source": "https://docs.portainer.io/user/docker/stacks",
-              "note": {
-                "it": "Gestisci gli stack Docker Compose e controlla i servizi da una dashboard self-hosted.",
-                "en": "Manage Docker Compose stacks and inspect services in a self-hosted dashboard."
-              }
-            }
-          }
-        },
-        {
           "app_id": "headlamp",
           "evidence": {
             "kubernetes": {
@@ -6835,6 +7042,19 @@
               "note": {
                 "it": "Esplora le risorse di un cluster Kubernetes usando il tuo kubeconfig.",
                 "en": "Browse a Kubernetes cluster’s resources using your kubeconfig."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "portainer-ce",
+          "evidence": {
+            "docker-stacks": {
+              "state": "supported",
+              "source": "https://docs.portainer.io/user/docker/stacks",
+              "note": {
+                "it": "Gestisci gli stack Docker Compose e controlla i servizi da una dashboard self-hosted.",
+                "en": "Manage Docker Compose stacks and inspect services in a self-hosted dashboard."
               }
             }
           }
@@ -6918,6 +7138,10 @@
         }
       ],
       "candidates": [
+        {
+          "app_id": "soundcraft",
+          "evidence": {}
+        },
         {
           "app_id": "ardour",
           "evidence": {
@@ -7245,6 +7469,10 @@
       ],
       "candidates": [
         {
+          "app_id": "kaneo",
+          "evidence": {}
+        },
+        {
           "app_id": "kanboard",
           "evidence": {
             "board": {
@@ -7256,6 +7484,10 @@
               }
             }
           }
+        },
+        {
+          "app_id": "wekan",
+          "evidence": {}
         },
         {
           "app_id": "vikunja",
@@ -7299,6 +7531,14 @@
               }
             }
           }
+        },
+        {
+          "app_id": "heyform",
+          "evidence": {}
+        },
+        {
+          "app_id": "opnform",
+          "evidence": {}
         }
       ]
     },

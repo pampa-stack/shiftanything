@@ -2,22 +2,23 @@
 
 Prove del 29 novembre 2026 sul ramo `f/nuovo-ciclo-6-app-89`. Ogni ciclo usa il motore nativo del launcher (`NativeBackend`) in un profilo o in una macchina usa e getta: installa la versione già verificata, apre, aggiorna alla nuova, apre, rimuove. Ogni PNG qui sotto è stato aperto e letto.
 
-## Hash e pesi
+## Cosa entra in questa PR e cosa no
 
-I 12 pacchetti sono stati scaricati dalle release ufficiali su GitHub sull'AX42 e misurati sul file: [hashes-computed.tsv](hashes-computed.tsv). Tutti coincidono con il digest che GitHub pubblica per l'asset; per GridCraft anche con il `SHA256SUMS.txt` della release (`sha256sum -c`, 3 file OK per versione). Le ricevute nuove sono in `crates/core/src/release.rs`; le vecchie restano, così l'aggiornamento dalla versione precedente resta provabile.
+| App | Piattaforma | Esito |
+|---|---|---|
+| GridCraft | Windows x64 | v0.20.0 provata: ricevuta MSI nuova in `crates/core/src/release.rs` |
+| GridCraft | Linux x64 | v0.20.0 provata: AppImage con il digest dell'editore e il `SHA256SUMS.txt` della release, nessuna modifica al codice |
+| Floorp | Linux x64 | resta alla 12.21.2: Flathub non ha la 12.21.3 (sotto) |
+| Magpie | macOS arm64 | nessuna modifica: il cancello con la firma Apple della #59 accetta già la v0.1.5076 (sotto) |
+| Floorp, IINA, LocalAI, OpenClaw, GridCraft, Magpie | macOS arm64 | **non provate**: lo schermo dell'Air era bloccato. Le ricevute DMG di Floorp v12.21.3, IINA v1.5.2, LocalAI v5.1.0 e OpenClaw v2026.11.11 aspettano il loro ciclo sul ramo `f/nuovo-ciclo-mac-89`; qui non entrano, così nessuna versione Mac diventa installabile senza prova |
 
-| App | Versione nuova | Pacchetto | Byte | SHA-256 |
-|---|---|---|---|---|
-| Floorp | v12.21.3 | `floorp-macOS-universal.dmg` | 263.902.666 | `455a419c…` |
-| IINA | v1.5.2 | `IINA.v1.5.2.dmg` | 112.444.318 | `59f72c0c…` |
-| LocalAI | v5.1.0 | `LocalAI.dmg` | 120.789.395 | `5d80bf4a…` |
-| OpenClaw | v2026.11.11 | `OpenClaw-2026.11.11-arm64.dmg` | 249.192.004 | `7760af34…` |
-| GridCraft | v0.20.0 | `gridcraft-0.20.0-windows-x64.msi` | 50.204.672 | `1c257edf…` |
-| Magpie | v0.1.5076 | `magpie-darwin-arm64.dmg` | 47.767.880 | `54bc967b…` (nessuna ricevuta: vedi sotto) |
+## Hash
 
-**Magpie** non riceve una ricevuta: dalla #59 su Mac la garanzia è la firma Apple dell'autore (`magpie_mac_asset`: file, repository e forma del tag fissi, digest dell'editore, al massimo 96 MiB; a ogni installazione team `LY7MVTUDZG` e notarizzazione). La v0.1.5076 rientra: 47.767.880 byte, tag `v0.1.5076`, digest pubblicato.
+I 12 pacchetti delle 6 app sono stati scaricati dalle release ufficiali su GitHub sull'AX42 e misurati sul file: [hashes-computed.tsv](hashes-computed.tsv). Tutti coincidono con il digest che GitHub pubblica per l'asset; per GridCraft anche con il `SHA256SUMS.txt` della release (`sha256sum -c`, 3 file OK per versione). In questa PR entra solo la ricevuta di `gridcraft-0.20.0-windows-x64.msi` (50.204.672 byte, sha256 `1c257edf…`); la 0.19.1 resta, così l'aggiornamento dalla versione precedente resta provabile.
 
-**GridCraft su Mac e Linux** usa il `SHA256SUMS.txt` della release e il digest dell'editore, senza ricevuta per versione: nessuna modifica al codice.
+**Magpie** non riceve ricevute: dalla #59 su Mac la garanzia è la firma Apple dell'autore (`magpie_mac_asset`: file, repository e forma del tag fissi, digest dell'editore, al massimo 96 MiB; a ogni installazione team `LY7MVTUDZG` e notarizzazione). La v0.1.5076 rientra in quelle regole: `magpie-darwin-arm64.dmg` di 47.767.880 byte, tag `v0.1.5076`, digest pubblicato `54bc967b…`, uguale al file scaricato. Il ciclo dal vivo su Mac resta da fare con le altre.
+
+**GridCraft su Mac e Linux** usa il `SHA256SUMS.txt` della release e il digest dell'editore, senza ricevuta per versione. Su Mac la v0.20.0 è quindi già accettata dal codice, anche senza ciclo: lo segnalo, il ciclo è nel ramo Mac.
 
 ## Windows x64 (VM Windows 11 sull'AX42)
 
@@ -45,11 +46,8 @@ GridCraft AppImage v0.19.1 → v0.20.0. Strumento: [shift89-appimage.rs](linux/s
 
 **Floorp su Linux resta alla 12.21.2.** Il launcher su Linux installa Floorp da Flathub (`one.ablaze.floorp`), e Flathub non ha ancora la 12.21.3: l'ultimo commit firmato di `app/one.ablaze.floorp/x86_64/stable` è del 28 novembre alle 12:54 UTC (PR #200, «tag v12.21.1 → 12.21.2»), letto con `flatpak remote-info --log` nel guest il 29 novembre alle 11:13 UTC; il manifesto su GitHub scarica `v12.21.2/floorp-linux-x86_64.tar.xz`. Nessun ciclo nuovo possibile, come Blockbench nella #59.
 
-## Mac Apple Silicon (MacBook Air)
-
-MACOS_PENDING
-
 ## Cosa non è provato
 
+- Tutto il lato Mac (sopra).
 - Funzioni delle app oltre l'apertura.
 - Intel Mac, Linux ARM, Windows ARM.

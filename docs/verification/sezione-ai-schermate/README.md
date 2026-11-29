@@ -2,12 +2,12 @@
 
 Fatta il 29 nov 2026 sull'AX42 (Linux x86_64): app Tauri di debug (`cargo build --locked -p shiftanything-tauri-proof`, WebKitGTK 2.52.6) in un profilo isolato (`<cartella> it|en`), dentro uno Xvfb 1440×900 (preso dai pacchetti Ubuntu e usato da una cartella di lavoro, niente
 installato nel sistema). Catture con `xwd` della sola finestra (la finestra riempie lo schermo), convertite in PNG; click con `xdotool`.
-Le catture dell'app sono della testa `5f259f5f`; dopo, la revisione ha portato correzioni (altezza fissa del riquadro, schede spente inerti, nota fuori dalla barra) che a 1440 px non cambiano niente di visibile; i test nel browser sono stati rilanciati dopo le correzioni (11 su 11). Tutte le catture vengono da Linux: nessuna immagine di un Mac. Ogni cattura è stata guardata prima del commit; qui sotto cosa si vede.
+Le catture dell'app sono **rifatte con un binario costruito sulla testa `67ec50e2`**, dopo l'ultima unione del base (603 app, 294 app per Linux: la barra in basso dice «RUST 603» e «294 APP PER LINUX»; una prima serie, fatta con un binario costruito prima di quell'unione, diceva 591 e 283 perché `verified-platforms.json` è incorporato a compilazione, e non è nel repo). Dopo, solo documenti e provenienza; i test nel browser sono stati rilanciati dopo le correzioni della revisione (11 su 11). Tutte le catture vengono da Linux: nessuna immagine di un Mac. Ogni cattura è stata guardata prima del commit; qui sotto cosa si vede.
 macOS e Windows non provati.
 
 | Cattura | Cosa si vede |
 |---|---|
-| `it-1-app.png` | Sezione App: barra App · AI · Explain · Creator \| Prompticraft, App attiva (grassetto e linea); Explain, Creator e Prompticraft spente con «IN ARRIVO»; schede Catalogo, Preferiti, Le mie app, SH*FTER, Trova app, Kit di lavoro; 591 app come prima. |
+| `it-1-app.png` | Sezione App: barra App · AI · Explain · Creator \| Prompticraft, App attiva (grassetto e linea); Explain, Creator e Prompticraft spente con «IN ARRIVO»; schede Catalogo, Preferiti, Le mie app, SH*FTER, Trova app, Kit di lavoro; 603 app come prima. |
 | `it-2-ai-schede-principiante.png` | Sezione AI: 150 voci a schede; segmento Tutto · Repo · MCP · Skill; Autore, Categorie, Stelle, Livello, Programma supportato, Ordina per (Più stelle); colonna «Funzione o abilità»; riquadro di spiegazione al posto dell'anteprima; etichette Strumento AI, tipo e livello; «Funziona con»; Installa spento «IN ARRIVO»; Installati, Starter kit e Classifica spente. |
 | `it-3-ai-schede-esperto.png` | Con «Esperto» tutti i riquadri cambiano testo insieme; le schede visibili sono le stesse. |
 | `it-4-ai-tabella.png` | Vista a tabella: Voce, Autore, Tipo, Licenza, Popolarità, con cuore, Installa spento e Vedi scheda. |

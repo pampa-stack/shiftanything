@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate every packaged app icon of the launcher from the Sh*ftAnything icon, assets/shiftanything/icon.png
-# (original Promptica artwork, ATTRIBUTION.md). Nothing here is drawn from the ArtCraft "A" mark: that mark is
+# (the Promptica mark supplied by the operator, ATTRIBUTION.md). Nothing here is drawn from the ArtCraft "A" mark: that mark is
 # an ArtCraft trademark that docs/brand/LICENSE-brand.txt allows only unmodified and only in ArtCraft Launcher
 # itself, so no package we publish may carry an icon made from it (#138). tools/tests/test_icone_marchio.py
 # checks the result.
@@ -69,10 +69,13 @@ cp "$TMP/mac-1024.png" "$DIR/artcraft-launcher-1024.png"
 
 # Linux scalable entry: the 512 px PNG inside an SVG.
 mkdir -p "$DIR/hicolor/scalable/apps"
-{
-  printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">\n'
-  printf '<image width="512" height="512" xlink:href="data:image/png;base64,%s"/>\n</svg>\n' "$(base64 -w0 "$TMP/flat-512.png")"
-} >"$DIR/hicolor/scalable/apps/$ID.svg"
+python3 - "$TMP/flat-512.png" "$DIR/hicolor/scalable/apps/$ID.svg" <<'PY'
+import base64, sys
+png = base64.b64encode(open(sys.argv[1], "rb").read()).decode()
+open(sys.argv[2], "w", encoding="utf-8").write(
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">\n'
+    f'<image width="512" height="512" xlink:href="data:image/png;base64,{png}"/>\n</svg>\n')
+PY
 
 # Windows .ico.
 ICO_PNGS=()

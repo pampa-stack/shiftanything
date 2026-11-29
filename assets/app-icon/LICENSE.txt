@@ -2,6 +2,6 @@ Launcher app icon (every file in this directory except LICENSE.txt and README.md
 
 These files are renders of the Sh*ftAnything icon, assets/shiftanything/icon.png, made by
 packaging/icons.sh: the same artwork resized, rounded for the macOS grid and packed into .ico and
-.icns. The artwork is original Promptica work (see ATTRIBUTION.md) and carries the same terms as that
-file. Nothing here comes from the ArtCraft "A" mark, which is an ArtCraft trademark (docs/brand/LICENSE-brand.txt)
+.icns. The artwork is the Promptica Sh*ftAnything mark supplied by the operator (ATTRIBUTION.md records its
+source; it records no licence text for it, issue #151). Nothing here comes from the ArtCraft "A" mark, which is an ArtCraft trademark (docs/brand/LICENSE-brand.txt)
 that no package we publish may use as its icon.

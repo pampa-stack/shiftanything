@@ -1,7 +1,7 @@
 # Launcher app icon
 
 The app icon of every package is the **Sh*ftAnything icon**, [`assets/shiftanything/icon.png`](../shiftanything/icon.png)
-(original Promptica artwork, recorded in `ATTRIBUTION.md`). It is **not** the ArtCraft "A" mark: that mark is an
+(the Promptica mark supplied by the operator, recorded in `ATTRIBUTION.md`). It is **not** the ArtCraft "A" mark: that mark is an
 ArtCraft trademark and [`docs/brand/LICENSE-brand.txt`](../../docs/brand/LICENSE-brand.txt) does not let a
 modified version of the launcher carry it (#138).
 

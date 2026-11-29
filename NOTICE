@@ -8,6 +8,7 @@ They are NOT open source and are NOT covered by the MIT or Apache-2.0 license ab
 everywhere ArtCraft Launcher shows them: the ArtCraft logo in the window header and the "A" mark
 (docs/brand/). The app icon of the packages (assets/app-icon/) and the tray icon are NOT the ArtCraft mark
 since #138: they are made from the Sh*ftAnything icon (assets/shiftanything/icon.png, ATTRIBUTION.md).
+Other ArtCraft marks remain in the egui packages (DMG background, MSI art, in-app logo): issue #151.
 Their terms are in docs/brand/LICENSE-brand.txt; forks and modified versions must remove them.
 
 Third-party material

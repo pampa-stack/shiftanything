@@ -93,6 +93,33 @@ class IconeMarchioTests(unittest.TestCase):
             self.assertNotIn("docs/brand", riga)
             self.assertNotIn("artcraft-mark", riga)
 
+    def test_the_artcraft_marks_left_in_the_packages_are_the_known_ones(self):
+        """Sfondo DMG, arte MSI e logo nell'app sono ancora ArtCraft (issue #151): qualunque altro punto che
+        nomina i file del marchio in packaging/, nei manifest delle app o in un include_* fa fallire il test."""
+        noti = {
+            "packaging/macos/dmg/README.md",
+            "packaging/macos/dmg/background.svg",
+            "packaging/windows/package.ps1",
+            "crates/ui-egui/src/icons.rs",
+        }
+        marchio = re.compile(r"artcraft-mark|artcraft-logo")
+        trovati = set()
+        cartelle = [ROOT / "packaging", ROOT / "apps", ROOT / "crates", ROOT / ".github", ROOT / "xtask"]
+        for cartella in cartelle:
+            for percorso in cartella.rglob("*"):
+                if not percorso.is_file() or percorso.suffix in {".png", ".tiff", ".ico", ".icns", ".DS_Store", ".ttf", ".lock"} or "target" in percorso.parts:
+                    continue
+                try:
+                    testo = percorso.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    continue
+                if marchio.search(testo):
+                    trovati.add(str(percorso.relative_to(ROOT)))
+        # icons.sh nomina il marchio solo nelle righe di commento (e il suo test sopra lo verifica).
+        trovati.discard("packaging/icons.sh")
+        trovati.discard("tools/tests/test_icone_marchio.py")
+        self.assertEqual(trovati, noti)
+
     def test_the_registry_would_catch_the_old_icons(self):
         """Il registro non e' vuoto e copre l'icona del Windows exe com'era (frame da 256 px compreso)."""
         self.assertIn("assets/app-icon/artcraft-launcher.ico", VIETATE["file"])

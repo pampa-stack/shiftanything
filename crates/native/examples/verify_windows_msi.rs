@@ -175,11 +175,14 @@ mod windows {
         tag.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-._~".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
     }
 
-    /// Cache the official release so the ordinary Install command selects it.
+    /// Cache the official release so the ordinary Install command selects it, and save it as the
+    /// app's version list, which a pinned `tag` is then read from instead of GitHub's API.
     fn seed(paths: &paths::Paths, repo: &str, release: &Release) -> Result<(), String> {
-        let cache = serde_json::json!({"entries": {repo: {
-            "release": release, "etag": null, "prereleases": false, "fetched_at": artcraft_launcher_native::now()
-        }}});
+        let now = artcraft_launcher_native::now();
+        let cache = serde_json::json!({
+            "entries": {repo: {"release": release, "etag": null, "prereleases": false, "fetched_at": now}},
+            "versions": {repo: [now, [release]]},
+        });
         paths::write_atomic(&paths.release_cache(), &serde_json::to_vec(&cache).map_err(|error| error.to_string())?)
     }
 
@@ -252,14 +255,19 @@ mod windows {
         }
         if let Some(tag) = &plan.pinned {
             // InstallChosen refuses a release the backend hasn't read yet, so wait for it.
+            let mut other = None;
             let pinned = wait_for(&mut backend, Duration::from_secs(120), |event| match event {
                 Event::Latest { app, latest: LatestRelease::Found(release), from } if app == id && release.tag == *tag => {
                     println!("PINNED {} from {from:?}", release.tag);
                     Some(())
                 }
+                Event::Latest { app, latest, .. } if app == id => {
+                    other = Some(latest);
+                    None
+                }
                 _ => None,
             });
-            pinned.map_err(|error| format!("pinned release {tag} never arrived: {error}"))?;
+            pinned.map_err(|error| format!("pinned release {tag} never arrived: {error}; the backend said {other:?}"))?;
         }
         backend.send(plan.work);
         let mut transferred = None;

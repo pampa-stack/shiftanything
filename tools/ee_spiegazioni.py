@@ -21,6 +21,7 @@ che clona, e legge i file solo dall'albero del commit (`git ls-tree`, `git cat-f
 
 import argparse
 import base64
+import contextlib
 import hashlib
 import json
 import os
@@ -42,6 +43,7 @@ ROOT = cr.ROOT
 CARDS = cr.CARDS
 DATA_DIR = ROOT / "ee" / "spiegazioni"
 EDITION = ROOT / "ee" / "edizione.json"
+SOURCES = ROOT / "ee" / "sorgenti.json"
 LAVORO = ROOT / "ee" / "lavoro"
 PUBLIC_KEY = cr.PUBLIC_KEY
 KIND = "shift-explanations-index"
@@ -122,6 +124,79 @@ def tag_candidates(card):
     if found:
         return [unquote(found.group(1))]
     return [version] if version.startswith("v") else [version, "v" + version]
+
+
+def source_row(card):
+    """La riga scritta a mano in `ee/sorgenti.json` per questa scheda, o `{}`: il repo del codice e la regola del tag quando non bastano quelli della scheda (#150)."""
+    try:
+        rows = json.loads(SOURCES.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as why:
+        raise Refused(f"ee/sorgenti.json illeggibile: {why}") from None
+    row = rows.get(card.get("id")) if isinstance(rows, dict) else None
+    return row if isinstance(row, dict) else {}
+
+
+def code_repo(card):
+    """Il repo da cui si legge il codice: quello della scheda, salvo una riga di `ee/sorgenti.json` (plausible-ce: la scheda porta il repo di deploy)."""
+    owner, name = repo_parts(source_row(card).get("repo") or card.get("repo"))
+    return f"https://github.com/{owner}/{name}"
+
+
+VERSION_TAG = re.compile(r"v?([0-9]+)\.([0-9]+)\.([0-9]+)")
+
+
+def list_tags(url, protocols=("https",)):
+    out = run_git(["ls-remote", "--tags", url], protocols=protocols).decode()
+    names = set()
+    for line in out.splitlines():
+        ref = line.partition("\t")[2]
+        if ref.startswith("refs/tags/"):
+            names.add(ref[len("refs/tags/"):].removesuffix("^{}"))
+    return sorted(names)
+
+
+def tag_with_version(tags, version):
+    """Il tag che finisce con la versione della scheda dopo un separatore (`release_xt_1.3.4` per `1.3.4`). Più di uno: si rifiuta, mai una scelta a caso."""
+    core = version.lstrip("vV")
+    pattern = re.compile(r"(?:^|[-_/])[vV]?" + re.escape(core) + r"$")
+    found = [tag for tag in tags if pattern.search(tag)]
+    if len(found) > 1:
+        raise Refused(f"più di un tag finisce con la versione {version}: {', '.join(found[:5])}")
+    return found[0] if found else None
+
+
+def latest_stable_tag(tags):
+    """L'ultimo tag `vN.N.N` senza suffisso: niente beta, rc o tag con altri nomi."""
+    stable = [(tuple(int(n) for n in m.groups()), tag) for tag in tags if (m := VERSION_TAG.fullmatch(tag))]
+    return max(stable)[1] if stable else None
+
+
+def resolve_source(card, protocols=("https",)):
+    """Repo, tag e commit da spiegare. Il tag si cerca solo nel repo del codice: prima i nomi della scheda, poi un tag che finisce con la versione,
+    poi, solo se la riga di `ee/sorgenti.json` lo dice, l'ultima release stabile (la versione della scheda è quella del programma di avvio)."""
+    url = code_repo(card)
+    last = None
+    for tag in tag_candidates(card):
+        try:
+            return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "nome"}
+        except Refused as why:
+            last = why
+    tags = list_tags(url, protocols=protocols)
+    tag, rule = tag_with_version(tags, card["release"]["version"]), "suffisso"
+    if tag is None and source_row(card).get("tag") == "ultima-stabile":
+        tag, rule = latest_stable_tag(tags), "ultima-stabile"
+    if tag is None:
+        raise Refused(f"nessun tag trovato per {card.get('id')} in {url}: {last}")
+    return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": rule}
+
+
+def tag_note(meta, card):
+    """Una riga in testa al prompt quando il tag non porta il nome della versione della scheda."""
+    if meta.get("tag_rule") == "ultima-stabile":
+        return f"Nota: la versione `{meta['release']}` della scheda è quella del programma di avvio; il codice è alla sua ultima release stabile, tag `{meta['tag']}`. Spiega il codice di quel tag.\n\n"
+    return ""
 
 
 # ───────────────────────── git (mai esegue il contenuto del repo) ─────────────────────────
@@ -427,6 +502,8 @@ def docs_hosts(card):
     from urllib.parse import urlsplit
 
     urls = [card.get("website"), card.get("repo"), (card.get("release") or {}).get("source")]
+    with contextlib.suppress(Refused):
+        urls.append(code_repo(card))
     urls += [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
     hosts = {urlsplit(u).hostname for u in urls if isinstance(u, str) and u.startswith("https://")}
     if "github.com" in hosts:
@@ -878,7 +955,7 @@ def extract_json(raw):
 def entry_from_response(raw, card, meta, model, today):
     data = extract_json(raw)
     entry = {
-        "id": card["id"], "repo": card["repo"], "release": meta.get("release") or card["release"]["version"], "tag": meta["tag"], "commit": meta["commit"],
+        "id": card["id"], "repo": meta.get("repo") or code_repo(card), "release": meta.get("release") or card["release"]["version"], "tag": meta["tag"], "commit": meta["commit"],
         "generated_at": today, "model": check_model(model), "sections": data["sections"],
     }
     if "design_none" in data:
@@ -986,7 +1063,7 @@ def rifare(cards, entries, resolver=None, pages=None):
             report["senza_scheda"].append(id_)
         elif not (card.get("release") or {}).get("version"):
             report["senza_release"].append(id_)
-        elif card["release"]["version"] != entry["release"] or card.get("repo") != entry["repo"]:
+        elif card["release"]["version"] != entry["release"] or code_repo(card) != entry["repo"]:
             report["da_rifare"].append({"id": id_, "prima": entry["release"], "dopo": card["release"]["version"], "motivo": "release nuova"})
         elif resolver is not None and resolver(entry["repo"], entry["tag"]) != entry["commit"]:
             report["da_rifare"].append({"id": id_, "prima": entry["release"], "dopo": entry["release"], "motivo": "il tag punta a un altro commit"})
@@ -1031,7 +1108,7 @@ def scegli(cards, n, modo="code"):
         stars = (card.get("stars") or {}).get("count")
         release = card.get("release") or {}
         try:
-            repo_parts(card.get("repo"))
+            code_repo(card)
         except Refused:
             continue
         if not isinstance(stars, int) or not release.get("version") or license_permissive(card.get("license")) != (modo == "code"):
@@ -1119,8 +1196,6 @@ def prepara(card, lavoro, protocols=("https",)):
     id_ = check_id(card["id"])
     if not license_permissive(card.get("license")):
         raise Refused(f"{id_}: licenza {card.get('license')!r} non permissiva: il codice non si legge (AGENTS.md punto 23), usa --modo docs")
-    owner, name = repo_parts(card["repo"])
-    url = f"https://github.com/{owner}/{name}"
     root = Path(lavoro).resolve()
     work = (root / id_).resolve()
     if work.parent != root:
@@ -1128,15 +1203,8 @@ def prepara(card, lavoro, protocols=("https",)):
     root.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(root).free < MIN_FREE_BYTES:
         raise Refused("meno di 8 GiB liberi sul disco: non si clona")
-    last = None
-    for tag in tag_candidates(card):
-        try:
-            commit = resolve_commit(url, tag, protocols=protocols)
-            break
-        except Refused as why:
-            last = why
-    else:
-        raise Refused(f"nessun tag trovato per {id_}: {last}")
+    source = resolve_source(card, protocols=protocols)
+    url, tag, commit = source["repo"], source["tag"], source["commit"]
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
@@ -1146,9 +1214,11 @@ def prepara(card, lavoro, protocols=("https",)):
         raise Refused("la licenza alla radice del repo è GPL, LGPL o AGPL: non si legge (AGENTS.md punto 23)")
     remove_excluded(work / "repo", excluded)
     strip_instruction_files(work / "repo")
-    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "commit": commit, "excluded": excluded}
+    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "tag_rule": source["rule"], "commit": commit, "excluded": excluded}
     (work / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    (work / "prompt.md").write_text(build_prompt(card, meta, list_tree(work / "repo", commit), read_readme(work / "repo", commit), str(work / "repo")), encoding="utf-8")
+    (work / "prompt.md").write_text(
+        tag_note(meta, card) + build_prompt(card, meta, list_tree(work / "repo", commit), read_readme(work / "repo", commit), str(work / "repo")), encoding="utf-8"
+    )
     return meta
 
 
@@ -1223,12 +1293,12 @@ def pick_doc_files(names):
 def docs_page_urls(card, commit, names):
     from urllib.parse import quote
 
-    owner, name = repo_parts(card["repo"])
+    owner, name = repo_parts(code_repo(card))
     hosts = docs_hosts(card)
     urls = [f"https://raw.githubusercontent.com/{owner}/{name}/{commit}/{quote(path)}" for path in pick_doc_files(names)]
     extra = [card.get("website")] + [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
     for url in extra:
-        if isinstance(url, str) and url not in urls and docs_url_error(url, hosts, card["repo"]) is None and "/blob/" not in url:
+        if isinstance(url, str) and url not in urls and docs_url_error(url, hosts, code_repo(card)) is None and "/blob/" not in url:
             urls.append(url)
     return urls[:MAX_DOC_PAGES]
 
@@ -1236,23 +1306,15 @@ def docs_page_urls(card, commit, names):
 def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
     """Modo docs: trova il commit del tag, scarica le pagine di documentazione ufficiali (mai il codice) e scrive il prompt."""
     id_ = check_id(card["id"])
-    owner, name = repo_parts(card["repo"])
-    url = f"https://github.com/{owner}/{name}"
     fetch = fetch or fetch_page
     tree = tree or github_tree_names
     root = Path(lavoro).resolve()
     work = (root / id_).resolve()
     if work.parent != root:
         raise Refused("la cartella di lavoro esce da quella indicata")
-    last = None
-    for tag in tag_candidates(card):
-        try:
-            commit = resolve_commit(url, tag, protocols=protocols)
-            break
-        except Refused as why:
-            last = why
-    else:
-        raise Refused(f"nessun tag trovato per {id_}: {last}")
+    source = resolve_source(card, protocols=protocols)
+    url, tag, commit = source["repo"], source["tag"], source["commit"]
+    owner, name = repo_parts(url)
     hosts = docs_hosts(card)
     pages, skipped, total = [], [], 0
     urls = docs_page_urls(card, commit, tree(owner, name, commit))
@@ -1261,7 +1323,7 @@ def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
     (work / "pagine").mkdir(parents=True)
     for address in urls:
         try:
-            raw = fetch(address, hosts, card["repo"])
+            raw = fetch(address, hosts, url)
         except Refused as why:
             skipped.append(f"{address}: {why}")
             continue
@@ -1278,10 +1340,11 @@ def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
         raise Refused(f"{id_}: nessuna pagina di documentazione utilizzabile ({'; '.join(skipped)[:300]})")
     index = "\n".join(f"{row['n']:02d}.txt = {row['url']} ({row['chars']} caratteri)" for row in pages)
     (work / "pagine" / "indice.txt").write_text(index + "\n", encoding="utf-8")
-    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "commit": commit, "excluded": [], "mode": "docs", "pages": pages, "skipped": skipped}
+    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "tag_rule": source["rule"], "commit": commit, "excluded": [], "mode": "docs", "pages": pages, "skipped": skipped}
     (work / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     (work / "prompt.md").write_text(
-        PROMPT_DOCS.format(name=card.get("name", id_), id=id_, release=meta["release"], tag=tag, commit=commit, pages_dir=str(work / "pagine"), index=index), encoding="utf-8"
+        tag_note(meta, card)
+        + PROMPT_DOCS.format(name=card.get("name", id_), id=id_, release=meta["release"], tag=tag, commit=commit, pages_dir=str(work / "pagine"), index=index), encoding="utf-8"
     )
     return meta
 
@@ -1330,8 +1393,8 @@ def check_card_match(entries, cards):
         card = by_id.get(entry["id"])
         if card is None:
             raise Refused(f"{entry['id']}: nessuna scheda con questo id")
-        if card.get("repo") != entry["repo"]:
-            raise Refused(f"{entry['id']}: il repo della scheda è cambiato")
+        if code_repo(card) != entry["repo"]:
+            raise Refused(f"{entry['id']}: il repo del codice della scheda è cambiato")
 
 
 ROW_FIELDS = {"id", "release", "repo", "commit", "mode", "model", "generated_at", "file", "sha256", "size"}

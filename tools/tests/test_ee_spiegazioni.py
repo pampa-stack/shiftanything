@@ -623,6 +623,131 @@ class CloneTests(Fixture):
         ee.check_id("a.b_c-d")
 
 
+class SorgenteDelCodiceTests(unittest.TestCase):
+    """#150: il tag si cerca nel repo del codice, mai in quello del programma di avvio o dei pacchetti."""
+
+    CODICE, PACCHETTI, DEPLOY, ANALYTICS = (f"https://github.com/esempio/{n}" for n in ("codice", "pacchetti", "deploy", "analytics"))
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.root = Path(self.dir.name)
+        self.sha = {}
+        self.local = {
+            self.CODICE: self.repo("codice", ["release_xt_1.3.4", "v6.9.0", "v6.14.4", "v7.0.0-beta.3", "version_0.9", "v.2.3.1-rc1", "win-arm64-wheels-v1"]),
+            self.PACCHETTI: self.repo("pacchetti", ["1.3.4", "v1.8.5"]),
+            self.DEPLOY: self.repo("deploy", []),
+            self.ANALYTICS: self.repo("analytics", ["v3.2.1", "v3.2.2"]),
+        }
+        sources = self.root / "sorgenti.json"
+        sources.write_text("{}")
+        patch = mock.patch.object(ee, "SOURCES", sources)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.sources = sources
+
+    def repo(self, name, tags):
+        path = self.root / name
+        git(self.root, "init", "-q", name)
+        (path / "README.md").write_text(name)
+        git(path, "add", "-A")
+        git(path, "commit", "-q", "-m", "uno")
+        for tag in tags:
+            (path / "f.txt").write_text(tag)
+            git(path, "add", "-A")
+            git(path, "commit", "-q", "-m", tag)
+            git(path, "tag", tag)
+            self.sha[(name, tag)] = git(path, "rev-parse", "HEAD")
+        return str(path)
+
+    def resolve(self, card):
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            kw["protocols"] = ("file",)
+            return real([self.local.get(a, a) for a in args], *more, **kw)
+
+        with mock.patch.object(ee, "run_git", local):
+            return ee.resolve_source(card)
+
+    def card(self, repo, version, source, id_="alfa"):
+        return {"id": id_, "repo": repo, "release": {"version": version, "source": source}}
+
+    def write_sources(self, rows):
+        self.sources.write_text(json.dumps(rows))
+
+    def test_il_tag_con_lo_stesso_nome_nel_repo_del_codice_va_come_prima(self):
+        found = self.resolve(self.card(self.CODICE, "v6.14.4", self.CODICE + "/releases/tag/v6.14.4"))
+        self.assertEqual((found["repo"], found["tag"], found["commit"]), (self.CODICE, "v6.14.4", self.sha[("codice", "v6.14.4")]))
+
+    def test_il_tag_dei_pacchetti_si_traduce_nel_tag_del_codice_che_finisce_con_la_versione(self):
+        # surge-xt: la scheda dice 1.3.4 (repo dei pacchetti), nel codice il tag è release_xt_1.3.4
+        found = self.resolve(self.card(self.CODICE, "1.3.4", self.PACCHETTI + "/releases/tag/1.3.4"))
+        self.assertEqual((found["repo"], found["tag"]), (self.CODICE, "release_xt_1.3.4"))
+        self.assertEqual(found["commit"], self.sha[("codice", "release_xt_1.3.4")])
+        self.assertNotEqual(found["commit"], self.sha[("pacchetti", "1.3.4")])
+
+    def test_piu_tag_che_finiscono_con_la_versione_si_rifiutano(self):
+        (Path(self.local[self.CODICE]) / "g.txt").write_text("x")
+        git(self.local[self.CODICE], "add", "-A")
+        git(self.local[self.CODICE], "commit", "-q", "-m", "altro")
+        git(self.local[self.CODICE], "tag", "altro_1.3.4")
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(self.card(self.CODICE, "1.3.4", self.PACCHETTI + "/releases/tag/1.3.4"))
+        self.assertIn("più di un tag", str(why.exception))
+
+    def test_la_versione_del_programma_di_avvio_non_diventa_un_tag_del_codice_senza_una_riga_scritta(self):
+        # invoke-community: v1.8.5 esiste solo nel repo del programma di avvio, che qui è proprio quello da non usare
+        card = self.card(self.CODICE, "v1.8.5", self.PACCHETTI + "/releases/tag/v1.8.5")
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(card)
+        self.assertIn("nessun tag", str(why.exception))
+        self.write_sources({"alfa": {"tag": "ultima-stabile", "motivo": "la scheda segue il programma di avvio"}})
+        found = self.resolve(card)
+        self.assertEqual((found["repo"], found["tag"]), (self.CODICE, "v6.14.4"))  # non v7.0.0-beta.3, non i tag strani
+        self.assertEqual(found["commit"], self.sha[("codice", "v6.14.4")])
+
+    def test_la_riga_di_sorgenti_cambia_il_repo_del_codice(self):
+        # plausible-ce: la scheda porta il repo di deploy (nessun tag), il codice sta altrove
+        card = self.card(self.DEPLOY, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+        self.write_sources({"beta": {"repo": self.ANALYTICS, "motivo": "la scheda porta il repo di deploy"}})
+        self.assertEqual(ee.code_repo(card), self.ANALYTICS)
+        found = self.resolve(card)
+        self.assertEqual((found["repo"], found["tag"], found["commit"]), (self.ANALYTICS, "v3.2.2", self.sha[("analytics", "v3.2.2")]))
+
+    def test_senza_fonte_con_tag_si_provano_versione_e_v_versione(self):
+        found = self.resolve(self.card(self.CODICE, "6.14.4", "https://flathub.org/apps/x"))
+        self.assertEqual(found["tag"], "v6.14.4")
+
+    def test_il_repo_della_voce_e_quello_del_codice_per_confronto_e_sentinella(self):
+        card = self.card(self.DEPLOY, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
+        self.write_sources({"beta": {"repo": self.ANALYTICS, "motivo": "la scheda porta il repo di deploy"}})
+        entry = {"id": "beta", "repo": self.ANALYTICS, "release": "v3.2.2", "tag": "v3.2.2", "commit": "a" * 40}
+        ee.check_card_match([entry], [card])  # non solleva
+        self.assertEqual(ee.rifare([card], {"beta": entry})["aggiornate"], ["beta"])
+        card_cambiata = self.card(self.CODICE, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
+        self.write_sources({})
+        with self.assertRaises(cr.Refused):
+            ee.check_card_match([entry], [card_cambiata])
+
+    def test_le_righe_scritte_nel_repo_sono_valide_e_riguardano_schede_vere(self):
+        real = json.loads((ee.ROOT / "ee" / "sorgenti.json").read_text(encoding="utf-8"))
+        schede = {card["id"]: card for card in json.loads(ee.CARDS.read_text(encoding="utf-8"))}
+        self.assertEqual(set(real), {"invoke-community", "plausible-ce"})
+        for id_, row in real.items():
+            self.assertIn(id_, schede)
+            self.assertLessEqual(set(row), {"repo", "tag", "motivo"})
+            self.assertGreater(len(row["motivo"]), 20)
+            if "repo" in row:
+                ee.repo_parts(row["repo"])
+            if "tag" in row:
+                self.assertEqual(row["tag"], "ultima-stabile")
+        self.assertEqual(real["plausible-ce"]["repo"], "https://github.com/plausible/analytics")
+        self.assertNotIn("repo", real["invoke-community"])  # il codice di InvokeAI è già il repo della scheda
+
+
 class ModelloTests(Fixture):
     def runner(self):
         script = self.root / "finto.py"

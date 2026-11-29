@@ -807,6 +807,12 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return false;
     }
+    // JASP's reviewed GitHub recipe is the Windows x64 MSI (receipts for v0.98.8 and v0.99.0, #103).
+    // Linux x64 stays verified because its Flathub route is what the catalog verified there; the
+    // interface gates the install button on this answer. Every other system has no recipe (#129).
+    if stems.contains(&crate::curated::JASP.id) {
+        return platform == linux_x64;
+    }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
         .any(|id| stems.contains(id))
@@ -971,6 +977,17 @@ mod tests {
                     let platform = Platform { os, arch };
                     assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn jasp_is_offered_only_where_it_has_a_recipe_and_a_proof() {
+        for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+            for arch in [Arch::X64, Arch::Arm64] {
+                let platform = Platform { os, arch };
+                let proven = arch == Arch::X64 && matches!(os, Os::Windows | Os::Linux);
+                assert_eq!(recipe_platform_verified(&["jasp"], platform), proven, "jasp on {platform:?}");
             }
         }
     }

@@ -66,8 +66,6 @@ def apply(page, agents, language):
 
     def card(match):
         app_id = card_app_id(page, match.start())
-        if app_id not in agents:  # an entry of the AI section (#115): its badge is the type of entry, drawn by Doop
-            return match[0]
         body, label = match["body"], agent_label(agents[app_id])
         old = re.findall(BADGE, body)
         assert len(old) <= 1, f"{app_id}: {len(old)} agent badges on the card"
@@ -80,14 +78,10 @@ def apply(page, agents, language):
         return match["lead"] + body + match["end"]
 
     def row(match):
-        if match["id"] not in agents:
-            return match[0]
         label = agent_label(agents[match["id"]])
         return match["lead"] + (badge(label, language) if label else "") + match["end"]
 
     def detail(match):
-        if match["id"] not in agents:
-            return match[0]
         label = agent_label(agents[match["id"]])
         if label is None:
             return match["lead"]

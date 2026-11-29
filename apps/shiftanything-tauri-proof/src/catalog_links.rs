@@ -7,8 +7,6 @@ pub fn open(app_id: &str, target: &str) -> Result<(), String> {
 fn dispatch(app_id: &str, target: &str, opener: impl FnOnce(&std::ffi::OsStr) -> Result<(), String>) -> Result<(), String> {
     let trusted = if let Some(id) = app_id.strip_prefix("survey:") {
         artcraft_launcher_core::kits::data().is_ok_and(|data| data.rankings.iter().any(|ranking| ranking.id == id && ranking.source == target))
-    } else if let Some(entry) = artcraft_launcher_core::ai_catalog::entry(app_id) {
-        entry.allows_link(target)
     } else {
         apps().iter().find(|app| app.id == app_id).is_some_and(|app| allowed(app, target))
     };
@@ -52,13 +50,6 @@ mod tests {
             assert_eq!(dispatch("doop", url, |_| Ok(())), Ok(()));
             assert!(dispatch("handy", url, |_| unreachable!()).is_err());
         }
-        // An AI card opens its repo, its stars page and the official pages of its programs, and nothing else.
-        let entry = &artcraft_launcher_core::ai_catalog::catalog().unwrap().entries[0];
-        for url in [entry.repo.as_str(), entry.stars.source.as_str()] {
-            assert_eq!(dispatch(&entry.id, url, |_| Ok(())), Ok(()), "{url}");
-        }
-        assert!(dispatch(&entry.id, "https://github.com/cjpais/Handy", |_| unreachable!()).is_err());
-        assert!(dispatch("handy", &entry.repo, |_| unreachable!()).is_err());
         for (id, url) in [
             ("handy", "https://github.com/storytold/photocraft"),
             ("missing", "https://github.com/cjpais/Handy"),

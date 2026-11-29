@@ -104,10 +104,3 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .cell .bdg[data-agent-label="community_mcp"] { letter-spacing:.03em; padding:2px 4px; }
 /* In a list row the badge wraps inside its column, so a community MCP with its licence or "No API, CLI or MCP found" does not run over the licence column. */
 .catalog-row .bdg[data-agent-label] { white-space:normal; max-width:100%; box-sizing:border-box; overflow-wrap:break-word; }
-
-/* Sections App · AI (#115): the same segmented control as the toolbar, in the header; elements of one section only. */
-.top .seg button { border:0; border-right:1px solid var(--bd2); padding:5px 12px; background:transparent; color:var(--dim); font-family:var(--mono); font-size:9.5px; letter-spacing:.11em; text-transform:uppercase; cursor:pointer; }
-.top .seg button:last-child { border-right:0; }
-.top .seg button.on { background:var(--tx); color:#08090A; font-weight:700; }
-.top .seg button:focus-visible { outline:2px solid #e9ff74; outline-offset:-2px; }
-[data-only-section][hidden], .rail .cat[hidden], .category-group[hidden] { display:none !important; }

@@ -33,18 +33,8 @@ fn check_catalog() {
     println!("cargo:rerun-if-changed={catalog_path}");
     let catalog = fs::read_to_string(catalog_path).expect("read Rust catalog");
     let apps = serde_json::from_str::<Vec<serde_json::Value>>(&catalog).expect("parse Rust catalog");
-    let mut ids: BTreeSet<_> = apps.iter().map(|app| app["id"].as_str().expect("app ID")).collect();
+    let ids: BTreeSet<_> = apps.iter().map(|app| app["id"].as_str().expect("app ID")).collect();
     assert_eq!(ids.len(), apps.len(), "duplicate app ID in Rust catalog");
-    // The AI section (#115) is drawn into the same pages: its entries have a card, a row and a detail template too.
-    let ai_path = "../../crates/core/ai.json";
-    println!("cargo:rerun-if-changed={ai_path}");
-    let ai = fs::read_to_string(ai_path).expect("read AI catalog");
-    let ai = serde_json::from_str::<serde_json::Value>(&ai).expect("parse AI catalog");
-    let ai_entries = ai["entries"].as_array().expect("AI entries");
-    let ai_ids: Vec<&str> = ai_entries.iter().map(|entry| entry["id"].as_str().expect("AI entry ID")).collect();
-    for id in &ai_ids {
-        assert!(ids.insert(*id), "AI entry {id} has the ID of an app or of another entry");
-    }
 
     for name in ["index", "it", "en"] {
         let path = format!("frontend/{name}.html");

@@ -119,11 +119,9 @@ class TauriPageTests(unittest.TestCase):
             rows = {m["id"]: self.shown(m["badge"] or "") for m in tauri.ROW.finditer(page)}
             details = {m["id"]: self.shown(m["badge"] or "") for m in tauri.DETAIL.finditer(page)}
             ids = {app["id"] for app in CATALOG}
-            # The entries of the AI section (#115) have no agent-control badge: their badge is the type of entry, drawn by Doop.
-            ai = {voce["id"] for voce in json.loads((tauri.ROOT / "crates/core/ai.json").read_text(encoding="utf-8"))["entries"]}
-            self.assertEqual(set(cards) - ai, ids)
-            self.assertEqual(set(rows) - ai, ids)
-            self.assertEqual(set(details) - ai, ids)
+            self.assertEqual(set(cards), ids)
+            self.assertEqual(set(rows), ids)
+            self.assertEqual(set(details), ids)
             for app in CATALOG:
                 where = f"{language}/{app['id']}"
                 self.assertEqual(cards[app["id"]], self.expected(app, language, full=False), where)

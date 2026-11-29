@@ -3,6 +3,20 @@
 Mandato di Pampa del 29 nov 2026. Questo passo fa **solo** catalogo e schede: niente installazione
 (passi 2-4 della #114). Pipeline a 9 fasi, lavoro grande.
 
+## Due PR (decisione di Pampa, 29 nov, dopo la prima versione di questa spec)
+
+Prima il design (`specs/sezioni-nuove/DESIGN.md`, ticket #119): la parte a schermo aspetta.
+
+- **PR 1 («Refs #115»): i dati.** Punti 2-7 qui sotto (catalogo, programmi, testi, script con i filtri, sentinella) e il punto 9 per
+  le parole che non sono a schermo. Criteri di finito: 1, 2, 3, 4, 9 e 11, più «ogni voce genera la sua scheda» provato sui dati e
+  sul generatore di Regia (`tools/tests/test_ai_scheda.py`), senza cambiare nessuna pagina e senza toccare i file di design.
+- **PR 2: le schermate**, seguendo DESIGN.md (barra App · AI · EE · Creator | Prompticraft, schede, cinque filtri, Preferiti,
+  tasto Installa disattivato «in arrivo»). Punti 1 e 8 e criteri 5, 6, 7, 8 e 10 (prova dal vivo su Xvfb in IT ed EN). Una bozza
+  funzionante è sul ramo `f/sezione-ai-schermate-115` (selettore nell'intestazione, filtri per sezione, test nel browser): si
+  rifà sul ramo base aggiornato e su DESIGN.md.
+
+I punti 1 e 8 e i criteri 5-8 e 10 sono quindi scritti qui per la PR 2.
+
 ## Vincolo di Pampa (29 nov, commento sulla #115)
 
 La sezione AI ha lo **stesso design e la stessa logica** della sezione App: stesse schede, vista a

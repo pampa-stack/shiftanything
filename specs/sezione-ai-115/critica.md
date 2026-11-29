@@ -43,3 +43,11 @@ Versione 2 della spec e del piano: questo file elenca ogni problema, la decision
   passa alla successiva per stelle.
 - Un repo rinominato (opendevin → OpenHands) torna con il nome nuovo: l'id si calcola dal nome
   canonico dell'API, e i doppioni dopo la rinomina si fondono.
+
+## Dopo la critica: la decisione di Pampa del 29 nov (due PR)
+
+Mentre si costruiva è arrivata la decisione di fare prima il design (DESIGN.md, #119) e di tenere questa PR ai soli dati. Il
+lavoro già fatto sulle schermate (selettore di sezione, filtri per sezione, `native.js`, test nel browser) è sul ramo
+`f/sezione-ai-schermate-115` e si rifà sul ramo base aggiornato quando DESIGN.md c'è (è unito, PR #121). Nella PR 1 non cambia
+nessuna pagina e nessun file di design: per la prova «ogni voce genera la sua scheda» si usa la cartella di Regia in sola
+lettura, senza copiarla.

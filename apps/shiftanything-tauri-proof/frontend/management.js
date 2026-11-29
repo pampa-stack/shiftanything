@@ -34,7 +34,6 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.view = 'manage';
-      if (node.dataset.onlySection) button.dataset.onlySection = node.dataset.onlySection;
       button.setAttribute('aria-pressed','false');
       button.textContent = node.textContent;
       node.replaceWith(button);

@@ -1,9 +1,9 @@
 # La sezione AI del catalogo (#114, #115)
 
-In alto, nell'intestazione, ci sono le sezioni **App** e **AI** (**Creator** è nell'elenco ma spenta: nelle pagine non c'è).
-La sezione AI elenca 150 repo, server MCP e skill per l'AI con le stesse schede, la stessa vista a tabella e a card, la stessa
-ricerca, gli stessi ordinamenti e gli stessi Preferiti della sezione App: sono gli stessi componenti con altri dati. Questo
-passo (#115) fa solo catalogo e schede: il tasto Installa c'è, disattivato, con scritto «in arrivo» (passi 2-4 della #114).
+La sezione AI elenca 150 repo, server MCP e skill per l'AI, con le stesse schede della sezione App (stessi componenti, altri dati).
+Questa è la **parte dati** del passo 1 (#115): catalogo, programmi, testi, script con i filtri, sentinella e il test che ogni voce
+genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a schermo, tasto Installa «in arrivo») seguono
+`specs/sezioni-nuove/DESIGN.md` e arrivano con la seconda PR; nessuna pagina cambia in questa.
 
 ## File
 
@@ -42,15 +42,12 @@ python3 tools/ai_catalogo.py scopri --out /tmp/candidati.json     # legge le tre
 python3 tools/ai_catalogo.py costruisci --candidati /tmp/candidati.json   # unisce fatti e testi, scrive ai.json, dà il rapporto
 python3 tools/ai_catalogo.py aggiorna                              # solo stelle, commit e licenza delle voci che ci sono
 python3 tools/ai_catalogo.py check                                 # le stesse regole del modulo Rust
-# pagine: servono i file di design di Regia (doop_build.py, doop_catalogo.py, doop_catalogo.js, in una cartella)
-python3 tools/export_tauri_proof.py <cartella-design> --catalog-only
-python3 tools/sezioni_tauri.py [--check]
+python3 -m unittest tools/tests/test_ai_scheda.py                  # ogni voce genera la sua scheda (con i file di design, se ci sono)
 ```
 
-`export_tauri_proof.py` unisce le schede di `curated.json` e le voci AI e le fa disegnare dal generatore di Regia (`ai_scheda.py`
-porta le voci nella forma di app che il generatore già conosce); `sezioni_tauri.py` aggiunge il selettore di sezione, i due
-filtri nuovi (stelle, compatibile con) e la logica di `catalog.js`. Le pagine del 29 nov 2026 sono state generate con
-`doop_catalogo.py` 010db000… (i tre hash sono in `media-provenance.json`).
+`tools/ai_scheda.py` porta una voce nella forma di app che il generatore delle pagine di Regia già conosce. I file di design
+(`doop_build.py`, `doop_catalogo.py`, `doop_catalogo.js`) non sono nella repo: il test li legge da `SHIFT_DOOP_DIR` o da
+`/mnt/dati/lavori/doop-design` e, se non ci sono, salta la prova sul generatore e lo dice.
 
 ## La sentinella
 
@@ -61,5 +58,5 @@ stelle dell'ultima voce. Le stelle che cambiano da sole non sono un cambio. Come
 
 ## Cosa non c'è ancora
 
-Installa, aggiorna, elimina (passo 2); gli installati già presenti (passo 3); Starter kit (passo 4); le voci AI nel tool MCP
-`search_apps` e nel catalogo firmato remoto; la Classifica AI (serve una misura decisa da Pampa); il launcher egui.
+Le schermate (PR 2); Installa, aggiorna, elimina (passo 2); gli installati già presenti (passo 3); Starter kit (passo 4); le voci AI
+nel tool MCP `search_apps` e nel catalogo firmato remoto; la Classifica AI (serve una misura decisa da Pampa); il launcher egui.

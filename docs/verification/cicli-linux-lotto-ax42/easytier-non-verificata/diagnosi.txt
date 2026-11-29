@@ -1,0 +1,9 @@
+6473  execve("./usr/bin/easytier-gui", ["./usr/bin/easytier-gui"], 0x7ffcba53f568 /* 18 vars */) = 0
+6474  execve("/bin/pkexec", ["/bin/pkexec", "--disable-internal-agent", "env", "DISPLAY=:77", "HOME=/home/qa", "./usr/bin/easytier-gui"], 0x7ffcd0a38e18 /* 18 vars */ <unfinished ...>
+6474  <... execve resumed>)             = 0
+---
+
+** (easytier-gui:6770): ERROR **: 19:35:06.682: Unable to spawn a new child process: Failed to spawn child process “././/lib/x86_64-linux-gnu/webkit2gtk-4.1/WebKitNetworkProcess” (No such file or directory)
+timeout: the monitored command dumped core
+---
+--- 2.6.4 (AppImage started directly, same guest): a window 'Easytier GUI: v2.6.4' 800x600 opened; the previous stable 2.4.5 never shows one.

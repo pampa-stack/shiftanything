@@ -138,7 +138,18 @@ pub fn candidate_names(app: &CraftApp, manager: InstallSource) -> Vec<String> {
         InstallSource::Pacman => {
             app.stems().flat_map(|s| [s.to_string(), format!("{s}-bin"), format!("{s}-git")]).chain(std::iter::once(app.bundle_id())).collect()
         }
-        InstallSource::Deb | InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).collect(),
+        // A third-party package keeps the name its publisher gave it (`clash-verge` for `clash-verge-rev`).
+        InstallSource::Deb => app
+            .stems()
+            .map(str::to_string)
+            .chain(std::iter::once(app.bundle_id()))
+            .chain(
+                artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
+                    .filter(|recipe| !recipe.package.is_empty())
+                    .map(|recipe| recipe.package.to_string()),
+            )
+            .collect(),
+        InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).collect(),
         _ => app.stems().map(str::to_string).collect(),
     }
 }
@@ -239,6 +250,39 @@ mod tests {
             installation: None,
         });
         assert_eq!(find(sc, &installed, &[InstallSource::Flatpak]).map(|p| (p.name.as_str(), p.user)), Some(("io.tangencylabs.solidcraft", true)));
+    }
+
+    /// A third-party Debian package keeps its own name, which detection must look for, and only for the
+    /// reviewed repository: an app with the same id from elsewhere does not claim the package.
+    #[test]
+    fn a_reviewed_debian_package_is_found_under_its_own_name() {
+        use artcraft_launcher_core::PackageKind;
+        use artcraft_launcher_core::linux_lot::RECIPES;
+
+        for recipe in RECIPES.iter().filter(|recipe| recipe.kind == PackageKind::Deb) {
+            let app = CraftApp::by_id(recipe.id).unwrap();
+            assert!(candidate_names(app, InstallSource::Deb).contains(&recipe.package.to_string()), "{}", recipe.id);
+            assert_eq!(candidate_names(app, InstallSource::Rpm).contains(&recipe.package.to_string()), recipe.package == recipe.id, "{}", recipe.id);
+            let installed = vec![Package {
+                manager: InstallSource::Deb,
+                name: recipe.package.into(),
+                version: "1.2.3-1".into(),
+                user: false,
+                origin: None,
+                installation: None,
+            }];
+            let found = find(app, &installed, &[InstallSource::Deb]).unwrap();
+            assert_eq!(version_of(found).unwrap().to_string(), "1.2.3");
+            // A package named like the app's id (`rescuezilla`) is a candidate for any app of that id; one with its own name
+            // (`clash-verge`) only for the reviewed repository.
+            let impostor = CraftApp { repo: "elsewhere/repository", ..*app };
+            assert_eq!(
+                candidate_names(&impostor, InstallSource::Deb).contains(&recipe.package.to_string()),
+                recipe.package == recipe.id,
+                "{}",
+                recipe.id
+            );
+        }
     }
 
     #[test]

@@ -4732,6 +4732,69 @@ pub const OPENHANDS_CANVAS: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const CODENOMAD: crate::CraftApp = crate::CraftApp {
+    id: "codenomad",
+    name: "CodeNomad",
+    tagline: "Run OpenCode sessions in parallel with Git worktrees",
+    repo: "NeuralNomadsAI/CodeNomad",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [76, 118, 224],
+    ink_light: [36, 70, 168],
+    ink_dark: [160, 190, 255],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Neural Nomads",
+    msi_publisher: None,
+    bundle: Some("codenomad"),
+    site: Some("https://neuralnomadsai.github.io/CodeNomad/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const CHAINNER: crate::CraftApp = crate::CraftApp {
+    id: "chainner",
+    name: "chaiNNer",
+    tagline: "Process and upscale images with node graphs",
+    repo: "chaiNNer-org/chaiNNer",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [58, 104, 186],
+    ink_light: [28, 64, 132],
+    ink_dark: [150, 184, 250],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "chaiNNer contributors",
+    msi_publisher: None,
+    bundle: Some("chainner"),
+    site: Some("https://chaiNNer.app"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
+    id: "rescuezilla",
+    name: "Rescuezilla",
+    tagline: "Back up and restore disks with a graphical wizard",
+    repo: "rescuezilla/rescuezilla",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [64, 136, 98],
+    ink_light: [26, 88, 56],
+    ink_dark: [150, 220, 178],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Rescuezilla",
+    msi_publisher: None,
+    bundle: Some("rescuezilla"),
+    site: Some("https://rescuezilla.com/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     AIONUI,
     RUFFLE,
@@ -4881,6 +4944,9 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     RAWTHERAPEE,
     BOLT_DIY,
     OPENHANDS_CANVAS,
+    CODENOMAD,
+    CHAINNER,
+    RESCUEZILLA,
     OPEN_PENCIL,
     OPEN_WHISPR,
     FREECAD,
@@ -4970,6 +5036,9 @@ pub fn verified_linux_appimage(app: &crate::CraftApp, platform: crate::Platform)
         return false;
     }
     if crate::release::qualified_linux_appimage_recipe(&[app.id]).is_some_and(|recipe| recipe.repo == app.repo) {
+        return true;
+    }
+    if crate::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == crate::PackageKind::AppImage) {
         return true;
     }
     if [
@@ -5292,7 +5361,9 @@ mod recipe_tests {
             assert!(!super::verified_linux_appimage(&app, arm));
             assert!(!super::verified_linux_appimage(&CraftApp { repo: "unrelated/repository", ..app }, linux));
         }
-        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 70);
+        // The 70 before the AX42 lot, plus the AppImage recipes of `linux_lot`.
+        let lot = crate::linux_lot::RECIPES.iter().filter(|recipe| recipe.kind == crate::PackageKind::AppImage).count();
+        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 70 + lot);
     }
 
     #[test]

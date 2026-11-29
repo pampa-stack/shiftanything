@@ -1,0 +1,56 @@
+/home/qa/.codenomad
+/home/qa/.codenomad/client-state
+/home/qa/.codenomad/client-state/v2
+/home/qa/.config
+/home/qa/.config/chaiNNer
+/home/qa/.config/chaiNNer/Cookies
+/home/qa/.config/chaiNNer/Cookies-journal
+/home/qa/.config/chaiNNer/Crashpad
+/home/qa/.config/chaiNNer/DIPS
+/home/qa/.config/chaiNNer/DIPS-wal
+/home/qa/.config/chaiNNer/DawnGraphiteCache
+/home/qa/.config/chaiNNer/DawnWebGPUCache
+/home/qa/.config/chaiNNer/Dictionaries
+/home/qa/.config/chaiNNer/Local State
+/home/qa/.config/chaiNNer/Network Persistent State
+/home/qa/.config/chaiNNer/Preferences
+/home/qa/.config/chaiNNer/SharedStorage
+/home/qa/.config/chaiNNer/SharedStorage-wal
+/home/qa/.config/chaiNNer/TransportSecurity
+/home/qa/.config/chaiNNer/Trust Tokens
+/home/qa/.config/chaiNNer/Trust Tokens-journal
+/home/qa/.config/chaiNNer/electron-log-preload.js
+/home/qa/.config/chaiNNer/logs
+/home/qa/.config/chaiNNer/python
+/home/qa/.config/shift-synthetic
+/home/qa/.config/shift-synthetic/settings.json
+/home/qa/.config/xfce4
+/home/qa/.config/xfce4/xfconf
+/home/qa/.config/xfce4/xfwm4
+/home/qa/.dbus
+/home/qa/.deepchat
+/home/qa/.deepchat/skills
+/home/qa/.deepchat/skills/algorithmic-art
+/home/qa/.deepchat/skills/code-review
+/home/qa/.deepchat/skills/deepchat-settings
+/home/qa/.deepchat/skills/doc-coauthoring
+/home/qa/.deepchat/skills/docx
+/home/qa/.deepchat/skills/frontend-design
+/home/qa/.deepchat/skills/git-commit
+/home/qa/.deepchat/skills/infographic-syntax-creator
+/home/qa/.deepchat/skills/mcp-builder
+/home/qa/.deepchat/skills/memory-management
+/home/qa/.deepchat/skills/pdf
+/home/qa/.deepchat/skills/pptx
+/home/qa/.deepchat/skills/skill-creator
+/home/qa/.deepchat/skills/xlsx
+/home/qa/.java
+/home/qa/.java/.userPrefs
+/home/qa/.java/.userPrefs/.user.lock.qa
+/home/qa/.java/.userPrefs/.userRootModFile.qa
+/home/qa/.java/.userPrefs/org
+/home/qa/.local
+/home/qa/.local/share
+/home/qa/.local/share/ArtCraft
+/home/qa/.local/share/pki
+/home/qa/synthetic.txt

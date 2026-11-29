@@ -111,11 +111,13 @@ Copy-Item (Join-Path $Bin $GatewayExe) $Stage
 # The setup wizard's art, drawn here (System.Drawing) in getartcraft.com's style so the MSI shows
 # ArtCraft rather than WiX's stock bitmaps. Both must be 24-bit BMPs:
 #   - dialog, 493x312: the Welcome and Finish pages' backdrop. Their text sits on the right, so
-#     that stays white; the left panel is ours: the blue ArtCraft mark, the white wordmark, a mono
-#     "Launcher" label and the Craft apps' icons in a hairline grid.
+#     that stays white; the left panel is ours: the launcher icon (assets/app-icon, the Sh*ftAnything
+#     icon since #138), the white ArtCraft wordmark, a mono "Launcher" label and the Craft apps' icons
+#     in a hairline grid.
 #   - banner, 493x58: across the top of the inner pages. The page title is drawn over its left
-#     side, so that stays white; the right end is a dark cell with the mark.
-# The ArtCraft mark and wordmark are drawn as supplied (docs/brand/LICENSE-brand.txt).
+#     side, so that stays white; the right end is a dark cell with the icon.
+# The ArtCraft wordmark is drawn as supplied (docs/brand/LICENSE-brand.txt); it is one of the
+# ArtCraft surfaces still in the egui packages, tracked in issue #151.
 function New-InstallerArt([string] $BannerOut, [string] $DialogOut) {
   Add-Type -AssemblyName System.Drawing
   $ink = [System.Drawing.ColorTranslator]::FromHtml('#121316')

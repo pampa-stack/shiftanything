@@ -7,6 +7,8 @@ set -euo pipefail
 umask 077
 root="$(cd "$(dirname "$0")" && pwd -P)"
 id=$1
+# shellcheck source=permission-keys.sh
+source "$root/permission-keys.sh"
 [[ $(uname -m) == arm64 && "$(basename "$root")" == proof && "$(basename "$(dirname "$root")")" == .prova && -O "$root" && -f "$root/.shift-owned" && -f "$root/$id.tsv" ]]
 # Only in the background: the person must have been away from keyboard and mouse for 5 minutes.
 idle=$(ioreg -c IOHIDSystem | awk '/HIDIdleTime/ && !seen {print int($NF/1000000000); seen=1}')
@@ -85,6 +87,8 @@ check_bundle() {
     printf 'BUNDLE VERSION %s\n' "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$bundle/Contents/Info.plist")"
     (( rc == 0 )) || return 1
     printf 'PASS ARCHITECTURE SIGNATURE GATEKEEPER %s\n' "$1"
+    # Never opened when it carries a permission macOS could ask about, even one used only later.
+    permission_keys "$bundle" || { echo "FAIL permission keys: the app is not opened"; return 1; }
 }
 run_phase install 2>&1 | sed "s|$profile|<profile>|g"
 check_bundle install
@@ -105,6 +109,13 @@ done
 [[ -n "$pids" ]] || { echo "FAIL no process"; exit 1; }
 sleep "${SHIFT89_SETTLE:-8}"
 printf 'PROCESSES %s\n' "$(pgrep -fl "^$profile/Applications/" | sed "s|$profile|<profile>|g" | cut -c1-200 | tr '\n' ';')"
+# A system permission window left open by the app is read as text and never answered.
+for agent in UserNotificationCenter SecurityAgent universalAccessAuthWarn; do
+    if pgrep -x "$agent" >/dev/null && timeout 20 orca computer get-app-state --app "pid:$(pgrep -x "$agent" | head -n 1)" --no-screenshot --max-elements 12 2>/dev/null | grep -q 'Window:'; then
+        echo "FAIL system permission window from $agent: not answered, the app is closed"
+        exit 1
+    fi
+done
 main=$(pgrep -o -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/")
 printf 'WINDOWS %s\n' "$(timeout 20 orca computer list-windows --app "pid:$main" 2>&1 | tr '\n' ' ' | head -c 400)" || true
 timeout 30 orca computer get-app-state --app "pid:$main" --no-screenshot --max-elements 25 2>&1 | sed "s|$profile|<profile>|g" | cut -c1-160 | sed 's/^/A11Y /' || true

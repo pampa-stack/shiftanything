@@ -102,6 +102,20 @@ impl Profile {
     pub fn evidence(&self, app_id: &str, feature: &str) -> Option<&Evidence> {
         self.candidates.iter().find(|candidate| candidate.app_id == app_id)?.evidence.get(feature)
     }
+    /// The features a comparison opens with: the ones some catalog app has evidence for. A feature with no evidence for any app
+    /// (not yet read, so "not verified") starts unchecked, because checking it would lower every coverage without proving
+    /// anything; the user can still tick it.
+    pub fn default_selection(&self) -> Vec<String> {
+        self.features
+            .iter()
+            .filter(|feature| {
+                self.candidates
+                    .iter()
+                    .any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))
+            })
+            .map(|feature| feature.id.clone())
+            .collect()
+    }
     pub fn compare(&self, selected: &[String], required: &[String]) -> Result<Vec<Score>, String> {
         let allowed: BTreeSet<_> = self.features.iter().map(|feature| feature.id.as_str()).collect();
         let selected_set: BTreeSet<_> = selected.iter().map(String::as_str).collect();
@@ -275,6 +289,36 @@ mod tests {
         let scores = zoom.compare(&selected, &selected).unwrap();
         assert!(scores.iter().any(|score| score.app_id == "jitsi-meet" && score.coverage == Some(100) && score.missing_required.is_empty()));
         assert!(scores.iter().any(|score| score.app_id == "element" && score.supported == 0 && !score.missing_required.is_empty()));
+    }
+
+    #[test]
+    fn a_comparison_opens_with_the_features_that_have_evidence_so_todays_coverage_does_not_drop() {
+        let data = data().unwrap();
+        let mut some_unchecked = false;
+        for profile in &data.profiles {
+            let selected = profile.default_selection();
+            for feature in &profile.features {
+                let has_evidence = profile
+                    .candidates
+                    .iter()
+                    .any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified));
+                assert_eq!(selected.contains(&feature.id), has_evidence, "{}/{}", profile.id, feature.id);
+                some_unchecked |= !has_evidence;
+            }
+        }
+        assert!(some_unchecked, "the rule is only tested if some feature has no evidence");
+        // AutoCAD gained three features with no evidence for any app: opened with its default selection, FreeCAD and LibreCAD
+        // keep the full coverage they had with the single feature they were proven on.
+        let autocad = data.profile_named("AutoCAD").unwrap();
+        assert!(autocad.features.len() >= 3 && autocad.default_selection().len() < autocad.features.len());
+        let scores = autocad.compare(&autocad.default_selection(), &[]).unwrap();
+        for app in ["free", "librecad"] {
+            assert_eq!(scores.iter().find(|score| score.app_id == app).and_then(|score| score.coverage), Some(100), "{app}");
+        }
+        // Ticking everything is still possible and honest: the unproven features count as not verified.
+        let all: Vec<_> = autocad.features.iter().map(|feature| feature.id.clone()).collect();
+        let scores = autocad.compare(&all, &[]).unwrap();
+        assert!(scores.iter().find(|score| score.app_id == "free").and_then(|score| score.coverage).is_some_and(|coverage| coverage < 100));
     }
 
     #[test]

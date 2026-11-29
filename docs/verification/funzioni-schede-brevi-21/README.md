@@ -24,10 +24,20 @@ Le pagine vere `it.html` e `en.html` dell'app Tauri (cartella `frontend/` di cia
 | LM Studio | confronto manuale, 0 app | 4 funzioni; 8 app: Jan, LocalAI Desktop e textgen 100 %, Atomic Chat, GPT4All e Osaurus 75 %, Ollama 50 %, Alpaca 25 % |
 | AutoCAD | 1 funzione («Disegno 2D»); FreeCAD e LibreCAD 100 % | 4 funzioni; FreeCAD e LibreCAD 25 % (1 su 4) |
 
-Il dato che cambia per chi già usava SH*FTER: dove un prodotto passa da 1 a 4 funzioni e si selezionano tutte, la copertura delle alternative già note scende (AutoCAD: da 100 % a 25 %), perché le 3 funzioni nuove sono «non verificate» per quelle app e la copertura divide per tutte le funzioni scelte. Non è un'alternativa che ha perso qualcosa: manca la prova. Le evidenze per le altre 73 coppie nuove e per le funzioni nuove delle schede arricchite restano da scrivere (ticket a parte).
+### Il calo di copertura e la correzione
+
+Con tutte e 4 le funzioni di AutoCAD selezionate, la copertura di FreeCAD e LibreCAD scende da 100 % a 25 % (1 su 4): le 3 funzioni nuove sono «non verificate» per quelle app e la copertura divide per tutte le funzioni scelte. Nell'app desktop (egui) il confronto si apriva con tutte le funzioni spuntate, quindi chi apriva AutoCAD vedeva 25 % invece di 100 %. Correzione (commit successivo a `84320afe`): `Profile::default_selection()` in `crates/core/src/shifter.rs` preseleziona solo le funzioni per cui almeno un'app ha una prova; le altre restano nell'elenco, non spuntate, e si possono spuntare (allora la copertura scende in modo onesto). Nell'app Tauri non cambia niente: il confronto si apre già senza funzioni spuntate.
+
+Catture dell'app desktop vera (egui, test `work_kits_surveys_details_and_comparison_work_in_both_languages` con `ARTCRAFT_LAUNCHER_SNAPSHOTS`), in `catture-egui/`:
+
+| | Senza la correzione (`84320afe`) | Con la correzione |
+| --- | --- | --- |
+| AutoCAD, IT e EN | 4 funzioni spuntate, FreeCAD e LibreCAD 25 % (1/4) | solo «Disegno 2D» spuntata, FreeCAD e LibreCAD 100 % (1/1), come prima del lavoro; le altre 3 funzioni elencate, non spuntate |
+
+Il test `a_comparison_opens_with_the_features_that_have_evidence_so_todays_coverage_does_not_drop` (core) e le asserzioni nuove nel test egui (almeno due righe «1/1», nessuna «1/4») la tengono ferma. Le prove delle altre 73 coppie nuove e delle funzioni nuove sono nel ticket #85.
 
 ## Cosa non è provato dal vivo
 
 - La finestra Tauri vera (WebKitGTK) e le catture su macOS e Windows.
-- Letti i 16 PNG `confronto` e 2 PNG `digitato` (after-it-cursor, before-en-cursor); gli altri 14 `digitato` sono prodotti dallo stesso script e non aperti.
+- Letti i 16 PNG `confronto` e 2 PNG `digitato` del Tauri simulato e i 4 PNG `shifter-autocad` dell'app egui (after-it-cursor, before-en-cursor); gli altri 14 `digitato` sono prodotti dallo stesso script e non aperti.
 - Trova app e Kit non cambiano (confronto dei file generati: 133 coppie e 167 opzioni, identici), quindi non sono ricatturati.

@@ -1965,6 +1965,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "mimi" => WindowsMsiRecipe { display_names: &["mimi"], folders: &["mimi"], ..publisher(c::MIMI.repo, &["yuxino"]) },
         "readany" => WindowsMsiRecipe { exes: &["app.exe"], ..publisher(c::READANY.repo, &["readany"]) },
         "open-dronelog" => WindowsMsiRecipe { ..publisher(c::OPEN_DRONELOG.repo, &["drone-logbook"]) },
+        "koharu" => WindowsMsiRecipe { display_names: &["koharu"], folders: &["koharu"], ..publisher(c::KOHARU.repo, &["Koharu"]) },
         _ => return None,
     })
 }
@@ -3344,6 +3345,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("arpanghosh8453/open-dronelog", "3.4.0") => {
             &[("Open.DroneLog_3.4.0_x64_en-US.msi", 17_829_888, "807df3cd90faf1c7aa9a2a3b30c547c08f32463ef0d1ce36ad8444938fa775ab")]
+        }
+        ("koharu-rs/koharu", "0.102.1") => {
+            &[("koharu_0.102.1_x64_en-US.msi", 240_660_480, "aa377a7383e5b184189a9a37a4d74f2f6705e1b74c7f6a2a82add26625eae7b5")]
+        }
+        ("koharu-rs/koharu", "0.102.2") => {
+            &[("koharu_0.102.2_x64_en-US.msi", 240_676_864, "b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780")]
         }
         _ => &[],
     };

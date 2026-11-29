@@ -145,19 +145,6 @@
   ]
  },
  {
-  "id": "ferrite",
-  "repo": "OlaProeis/Ferrite",
-  "old": "v0.3.0",
-  "new": "v0.3.1",
-  "proc": "ferrite",
-  "exes": [
-   "C:\\Program Files\\Ferrite\\ferrite.exe"
-  ],
-  "names": [
-   "Ferrite"
-  ]
- },
- {
   "id": "kensaku",
   "repo": "yjid/kensaku",
   "old": "v1.0.19",
@@ -194,6 +181,19 @@
   ],
   "names": [
    "Frpc-Desktop"
+  ]
+ },
+ {
+  "id": "koharu",
+  "repo": "koharu-rs/koharu",
+  "old": "0.102.1",
+  "new": "0.102.2",
+  "proc": "koharu",
+  "exes": [
+   "C:\\Program Files\\koharu\\koharu.exe"
+  ],
+  "names": [
+   "koharu"
   ]
  }
 ]

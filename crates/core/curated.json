@@ -52981,5 +52981,64 @@
         }
       ]
     }
+  },
+  {
+    "id": "koharu",
+    "name": "Koharu",
+    "repo": "https://github.com/koharu-rs/koharu",
+    "author": "Koharu project",
+    "level": "avanz",
+    "category": "design",
+    "description": {
+      "it": "Traduce i manga sul tuo computer: riconosce testo e balloon, traduce con modelli locali o servizi in rete e ricompone la pagina",
+      "en": "Translates manga on your own computer: detects text and speech bubbles, translates with local models or online services, and re-sets the page"
+    },
+    "alternatives": [
+      "DeepL"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/koharu-rs/koharu/blob/main/LICENSE-APACHE",
+    "website": "https://koharu.rs",
+    "releases": "https://github.com/koharu-rs/koharu/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://koharu.rs/agent/setup",
+        "verified_at": "2026-11-29",
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/koharu-rs/koharu/main/crates/koharu/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/koharu-rs/koharu/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/koharu-rs/koharu/blob/main/README.md"
+    },
+    "stars": {
+      "count": 6884,
+      "source": "https://github.com/koharu-rs/koharu/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "0.102.2",
+      "date": "2026-11-27",
+      "source": "https://github.com/koharu-rs/koharu/releases/tag/0.102.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 240676864,
+          "size_max": 240676864
+        }
+      ]
+    }
   }
 ]

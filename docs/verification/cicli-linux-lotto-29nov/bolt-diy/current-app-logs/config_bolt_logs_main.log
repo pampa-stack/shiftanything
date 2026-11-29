@@ -1,0 +1,735 @@
+[2026-11-29 18:37:39.727] [debug] main: import.meta.env: {
+  BASE_URL: '/',
+  DEV: false,
+  MODE: 'production',
+  PROD: true,
+  SSR: false,
+  VITE_GITHUB_ACCESS_TOKEN: '',
+  VITE_GITHUB_TOKEN_TYPE: '',
+  VITE_GITLAB_ACCESS_TOKEN: '',
+  VITE_GITLAB_TOKEN_TYPE: 'personal-access-token',
+  VITE_GITLAB_URL: 'https://gitlab.com',
+  VITE_LOG_LEVEL: '',
+  VITE_NETLIFY_ACCESS_TOKEN: '',
+  VITE_SUPABASE_ACCESS_TOKEN: '',
+  VITE_SUPABASE_ANON_KEY: '',
+  VITE_SUPABASE_URL: '',
+  VITE_VERCEL_ACCESS_TOKEN: ''
+}
+[2026-11-29 18:37:39.731] [info]  main: isDev: false
+[2026-11-29 18:37:39.731] [info]  NODE_ENV: undefined
+[2026-11-29 18:37:39.731] [info]  isPackaged: true
+[2026-11-29 18:37:39.732] [info]  no given APP_PATH_ROOT or VITE_APP_PATH_ROOT. default path is used.
+[2026-11-29 18:37:39.732] [info]  appPath: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar
+[2026-11-29 18:37:39.732] [info]  home: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile
+[2026-11-29 18:37:39.733] [info]  appData: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config
+[2026-11-29 18:37:39.733] [info]  userData: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config/bolt
+[2026-11-29 18:37:39.733] [info]  sessionData: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config/bolt
+[2026-11-29 18:37:39.734] [info]  logs: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config/bolt/logs
+[2026-11-29 18:37:39.734] [info]  temp: /tmp
+[2026-11-29 18:37:39.734] [info]  start whenReady
+[2026-11-29 18:37:39.736] [info]  Update config path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/electron-update.yml
+[2026-11-29 18:37:39.736] [info]  Checking for updates. Current version: 1.0.0
+[2026-11-29 18:37:39.736] [info]  Checking for update
+[2026-11-29 18:37:39.737] [info]  checking-for-update...
+[2026-11-29 18:37:39.800] [info]  App is ready
+[2026-11-29 18:37:39.809] [info]  Loading server build... path is /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/server/index.js
+[2026-11-29 18:37:40.507] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  AmazonBedrock
+[2026-11-29 18:37:40.507] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Anthropic
+[2026-11-29 18:37:40.507] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Cerebras
+[2026-11-29 18:37:40.508] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Cohere
+[2026-11-29 18:37:40.508] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Deepseek
+[2026-11-29 18:37:40.508] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Fireworks
+[2026-11-29 18:37:40.508] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Github
+[2026-11-29 18:37:40.509] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Google
+[2026-11-29 18:37:40.509] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Groq
+[2026-11-29 18:37:40.509] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  HuggingFace
+[2026-11-29 18:37:40.509] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Hyperbolic
+[2026-11-29 18:37:40.510] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  LMStudio
+[2026-11-29 18:37:40.510] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Mistral
+[2026-11-29 18:37:40.510] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Moonshot
+[2026-11-29 18:37:40.510] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Ollama
+[2026-11-29 18:37:40.510] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  OpenAILike
+[2026-11-29 18:37:40.511] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  OpenAI
+[2026-11-29 18:37:40.511] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  OpenRouter
+[2026-11-29 18:37:40.511] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Perplexity
+[2026-11-29 18:37:40.511] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Together
+[2026-11-29 18:37:40.511] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  xAI
+[2026-11-29 18:37:40.512] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Z.ai
+[2026-11-29 18:37:40.694] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LockedFiles [39m[49m Cleared locked items cache
+[2026-11-29 18:37:40.694] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m FilesStore [39m[49m No locked items found for chat ID: default
+[2026-11-29 18:37:40.696] [error] indexedDB is not available in this environment.
+[2026-11-29 18:37:40.697] [info]  Netlify store: envToken loaded: [NO_TOKEN]
+[2026-11-29 18:37:40.701] [info]  Server build loaded successfully
+[2026-11-29 18:37:40.711] [info]  Using renderer URL: http://localhost:5173
+[2026-11-29 18:37:40.712] [info]  Creating window with URL: http://localhost:5173
+[2026-11-29 18:37:40.713] [info]  restored bounds: undefined
+[2026-11-29 18:37:40.759] [info]  Window created, loading URL...
+[2026-11-29 18:37:40.763] [info]  end whenReady
+[2026-11-29 18:37:40.825] [info]  Handling request for: http://localhost:5173/
+[2026-11-29 18:37:40.825] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/
+[2026-11-29 18:37:40.826] [info]  Not a file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/
+[2026-11-29 18:37:40.833] [info]  Generated new staging user ID: 2709ecb9-57ff-5624-a93d-e366d279ce69
+[2026-11-29 18:37:40.844] [error] Error: Error: net::ERR_INTERNET_DISCONNECTED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:1:137811)
+    at SimpleURLLoaderWrapper.emit (node:events:514:28)
+[2026-11-29 18:37:40.844] [error] Failed to check for updates: Error: net::ERR_INTERNET_DISCONNECTED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:1:137811)
+    at SimpleURLLoaderWrapper.emit (node:events:514:28)
+[2026-11-29 18:40:59.482] [info]  Handling request with server build: http://localhost:5173/
+[2026-11-29 18:40:59.597] [info]  Handling request for: http://localhost:5173/assets/entry.client-cNDUYB5B.js
+[2026-11-29 18:40:59.598] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/entry.client-cNDUYB5B.js
+[2026-11-29 18:40:59.599] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.601] [info]  Served asset: http://localhost:5173/assets/entry.client-cNDUYB5B.js
+[2026-11-29 18:40:59.605] [info]  Handling request for: http://localhost:5173/assets/rolldown-runtime-C0FnF6B9.js
+[2026-11-29 18:40:59.605] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/rolldown-runtime-C0FnF6B9.js
+[2026-11-29 18:40:59.606] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.606] [info]  Served asset: http://localhost:5173/assets/rolldown-runtime-C0FnF6B9.js
+[2026-11-29 18:40:59.608] [info]  Handling request for: http://localhost:5173/assets/dist-CZ_f6czE.js
+[2026-11-29 18:40:59.609] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dist-CZ_f6czE.js
+[2026-11-29 18:40:59.609] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.609] [info]  Served asset: http://localhost:5173/assets/dist-CZ_f6czE.js
+[2026-11-29 18:40:59.611] [info]  Handling request for: http://localhost:5173/assets/react-DOx5edft.js
+[2026-11-29 18:40:59.611] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/react-DOx5edft.js
+[2026-11-29 18:40:59.611] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.611] [info]  Served asset: http://localhost:5173/assets/react-DOx5edft.js
+[2026-11-29 18:40:59.612] [info]  Handling request for: http://localhost:5173/assets/react-dom-D1QbrdaD.js
+[2026-11-29 18:40:59.612] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/react-dom-D1QbrdaD.js
+[2026-11-29 18:40:59.613] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.613] [info]  Served asset: http://localhost:5173/assets/react-dom-D1QbrdaD.js
+[2026-11-29 18:40:59.614] [info]  Handling request for: http://localhost:5173/assets/components-DzmaFjV0.js
+[2026-11-29 18:40:59.614] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/components-DzmaFjV0.js
+[2026-11-29 18:40:59.614] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.615] [info]  Served asset: http://localhost:5173/assets/components-DzmaFjV0.js
+[2026-11-29 18:40:59.620] [info]  Handling request for: http://localhost:5173/assets/errorBoundaries-DhX40dFm.js
+[2026-11-29 18:40:59.620] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/errorBoundaries-DhX40dFm.js
+[2026-11-29 18:40:59.621] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.621] [info]  Served asset: http://localhost:5173/assets/errorBoundaries-DhX40dFm.js
+[2026-11-29 18:40:59.622] [info]  Handling request for: http://localhost:5173/assets/jsx-runtime-BdxMnOeJ.js
+[2026-11-29 18:40:59.622] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/jsx-runtime-BdxMnOeJ.js
+[2026-11-29 18:40:59.623] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.623] [info]  Served asset: http://localhost:5173/assets/jsx-runtime-BdxMnOeJ.js
+[2026-11-29 18:40:59.624] [info]  Handling request for: http://localhost:5173/assets/preload-helper-DjzSQ1t3.js
+[2026-11-29 18:40:59.625] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/preload-helper-DjzSQ1t3.js
+[2026-11-29 18:40:59.625] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.625] [info]  Served asset: http://localhost:5173/assets/preload-helper-DjzSQ1t3.js
+[2026-11-29 18:40:59.626] [info]  Handling request for: http://localhost:5173/assets/root-BI6QQrlP.js
+[2026-11-29 18:40:59.627] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/root-BI6QQrlP.js
+[2026-11-29 18:40:59.627] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.627] [info]  Served asset: http://localhost:5173/assets/root-BI6QQrlP.js
+[2026-11-29 18:40:59.628] [info]  Handling request for: http://localhost:5173/assets/webcontainer-McyfEI-G.js
+[2026-11-29 18:40:59.628] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/webcontainer-McyfEI-G.js
+[2026-11-29 18:40:59.629] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.629] [info]  Served asset: http://localhost:5173/assets/webcontainer-McyfEI-G.js
+[2026-11-29 18:40:59.630] [info]  Handling request for: http://localhost:5173/assets/dist-Cmw-iXzl.js
+[2026-11-29 18:40:59.630] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dist-Cmw-iXzl.js
+[2026-11-29 18:40:59.631] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.633] [info]  Served asset: http://localhost:5173/assets/dist-Cmw-iXzl.js
+[2026-11-29 18:40:59.634] [info]  Handling request for: http://localhost:5173/assets/logs-C6GDdIZk.js
+[2026-11-29 18:40:59.634] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/logs-C6GDdIZk.js
+[2026-11-29 18:40:59.635] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.635] [info]  Served asset: http://localhost:5173/assets/logs-C6GDdIZk.js
+[2026-11-29 18:40:59.636] [info]  Handling request for: http://localhost:5173/assets/react-BfioL7fU.js
+[2026-11-29 18:40:59.636] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/react-BfioL7fU.js
+[2026-11-29 18:40:59.637] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.637] [info]  Served asset: http://localhost:5173/assets/react-BfioL7fU.js
+[2026-11-29 18:40:59.638] [info]  Handling request for: http://localhost:5173/assets/dist-RBhH707t.js
+[2026-11-29 18:40:59.638] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dist-RBhH707t.js
+[2026-11-29 18:40:59.638] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.639] [info]  Served asset: http://localhost:5173/assets/dist-RBhH707t.js
+[2026-11-29 18:40:59.639] [info]  Handling request for: http://localhost:5173/assets/client-only-BVwnM-Cj.js
+[2026-11-29 18:40:59.640] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/client-only-BVwnM-Cj.js
+[2026-11-29 18:40:59.640] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.640] [info]  Served asset: http://localhost:5173/assets/client-only-BVwnM-Cj.js
+[2026-11-29 18:40:59.641] [info]  Handling request for: http://localhost:5173/assets/theme-YWK3m6XJ.js
+[2026-11-29 18:40:59.641] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/theme-YWK3m6XJ.js
+[2026-11-29 18:40:59.642] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.642] [info]  Served asset: http://localhost:5173/assets/theme-YWK3m6XJ.js
+[2026-11-29 18:40:59.643] [info]  Handling request for: http://localhost:5173/assets/stripIndent-DVVE0SXL.js
+[2026-11-29 18:40:59.643] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/stripIndent-DVVE0SXL.js
+[2026-11-29 18:40:59.643] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.644] [info]  Served asset: http://localhost:5173/assets/stripIndent-DVVE0SXL.js
+[2026-11-29 18:40:59.645] [info]  Handling request for: http://localhost:5173/assets/constants-00liA905.js
+[2026-11-29 18:40:59.645] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/constants-00liA905.js
+[2026-11-29 18:40:59.646] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.647] [info]  Served asset: http://localhost:5173/assets/constants-00liA905.js
+[2026-11-29 18:40:59.648] [info]  Handling request for: http://localhost:5173/assets/logger-BQiR_4Ub.js
+[2026-11-29 18:40:59.648] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/logger-BQiR_4Ub.js
+[2026-11-29 18:40:59.648] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.648] [info]  Served asset: http://localhost:5173/assets/logger-BQiR_4Ub.js
+[2026-11-29 18:40:59.649] [info]  Handling request for: http://localhost:5173/assets/_index-C0_WIK5n.js
+[2026-11-29 18:40:59.649] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/_index-C0_WIK5n.js
+[2026-11-29 18:40:59.650] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.650] [info]  Served asset: http://localhost:5173/assets/_index-C0_WIK5n.js
+[2026-11-29 18:40:59.651] [info]  Handling request for: http://localhost:5173/assets/db-DZ9oXK8x.js
+[2026-11-29 18:40:59.651] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/db-DZ9oXK8x.js
+[2026-11-29 18:40:59.652] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.652] [info]  Served asset: http://localhost:5173/assets/db-DZ9oXK8x.js
+[2026-11-29 18:40:59.653] [info]  Handling request for: http://localhost:5173/assets/Chat.client-DiBIy4Pb.js
+[2026-11-29 18:40:59.653] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/Chat.client-DiBIy4Pb.js
+[2026-11-29 18:40:59.653] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.654] [info]  Served asset: http://localhost:5173/assets/Chat.client-DiBIy4Pb.js
+[2026-11-29 18:40:59.654] [info]  Handling request for: http://localhost:5173/assets/formatSize-DJ6hOxzc.js
+[2026-11-29 18:40:59.655] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/formatSize-DJ6hOxzc.js
+[2026-11-29 18:40:59.655] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.655] [info]  Served asset: http://localhost:5173/assets/formatSize-DJ6hOxzc.js
+[2026-11-29 18:40:59.656] [info]  Handling request for: http://localhost:5173/assets/plugins-Cdq-EgOw.js
+[2026-11-29 18:40:59.656] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/plugins-Cdq-EgOw.js
+[2026-11-29 18:40:59.656] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.657] [info]  Served asset: http://localhost:5173/assets/plugins-Cdq-EgOw.js
+[2026-11-29 18:40:59.657] [info]  Handling request for: http://localhost:5173/assets/Button-CeEeJwzl.js
+[2026-11-29 18:40:59.657] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/Button-CeEeJwzl.js
+[2026-11-29 18:40:59.658] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.658] [info]  Served asset: http://localhost:5173/assets/Button-CeEeJwzl.js
+[2026-11-29 18:40:59.659] [info]  Handling request for: http://localhost:5173/assets/Dialog-BjStglUv.js
+[2026-11-29 18:40:59.659] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/Dialog-BjStglUv.js
+[2026-11-29 18:40:59.659] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.659] [info]  Served asset: http://localhost:5173/assets/Dialog-BjStglUv.js
+[2026-11-29 18:40:59.660] [info]  Handling request for: http://localhost:5173/assets/BackgroundRays-C3DSdBPk.js
+[2026-11-29 18:40:59.660] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/BackgroundRays-C3DSdBPk.js
+[2026-11-29 18:40:59.660] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.661] [info]  Served asset: http://localhost:5173/assets/BackgroundRays-C3DSdBPk.js
+[2026-11-29 18:40:59.662] [info]  Handling request for: http://localhost:5173/assets/workbench-FgDr1V-l.js
+[2026-11-29 18:40:59.662] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/workbench-FgDr1V-l.js
+[2026-11-29 18:40:59.662] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.662] [info]  Served asset: http://localhost:5173/assets/workbench-FgDr1V-l.js
+[2026-11-29 18:40:59.663] [info]  Handling request for: http://localhost:5173/assets/createLucideIcon-HY3gUV1O.js
+[2026-11-29 18:40:59.663] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/createLucideIcon-HY3gUV1O.js
+[2026-11-29 18:40:59.663] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.664] [info]  Served asset: http://localhost:5173/assets/createLucideIcon-HY3gUV1O.js
+[2026-11-29 18:40:59.667] [info]  Handling request for: http://localhost:5173/assets/dist-qn2IZhj3.js
+[2026-11-29 18:40:59.668] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dist-qn2IZhj3.js
+[2026-11-29 18:40:59.668] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.668] [info]  Served asset: http://localhost:5173/assets/dist-qn2IZhj3.js
+[2026-11-29 18:40:59.669] [info]  Handling request for: http://localhost:5173/assets/easings-Cc-qJqRd.js
+[2026-11-29 18:40:59.669] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/easings-Cc-qJqRd.js
+[2026-11-29 18:40:59.669] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.670] [info]  Served asset: http://localhost:5173/assets/easings-Cc-qJqRd.js
+[2026-11-29 18:40:59.671] [info]  Handling request for: http://localhost:5173/assets/ExpoQrModal-DkwqTF7m.js
+[2026-11-29 18:40:59.671] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/ExpoQrModal-DkwqTF7m.js
+[2026-11-29 18:40:59.672] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.672] [info]  Served asset: http://localhost:5173/assets/ExpoQrModal-DkwqTF7m.js
+[2026-11-29 18:40:59.673] [info]  Handling request for: http://localhost:5173/assets/os-B0QxjohL.js
+[2026-11-29 18:40:59.674] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/os-B0QxjohL.js
+[2026-11-29 18:40:59.674] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.674] [info]  Served asset: http://localhost:5173/assets/os-B0QxjohL.js
+[2026-11-29 18:40:59.675] [info]  Handling request for: http://localhost:5173/assets/ccount-CPXTEH_6.js
+[2026-11-29 18:40:59.675] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/ccount-CPXTEH_6.js
+[2026-11-29 18:40:59.675] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.676] [info]  Served asset: http://localhost:5173/assets/ccount-CPXTEH_6.js
+[2026-11-29 18:40:59.718] [info]  Handling request for: http://localhost:5173/assets/bundle-full-9FZ85ndy.js
+[2026-11-29 18:40:59.719] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/bundle-full-9FZ85ndy.js
+[2026-11-29 18:40:59.719] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.720] [info]  Served asset: http://localhost:5173/assets/bundle-full-9FZ85ndy.js
+[2026-11-29 18:40:59.725] [info]  Handling request for: http://localhost:5173/assets/ripgrepClient-vz-ALMF_.js
+[2026-11-29 18:40:59.725] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/ripgrepClient-vz-ALMF_.js
+[2026-11-29 18:40:59.725] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.726] [info]  Served asset: http://localhost:5173/assets/ripgrepClient-vz-ALMF_.js
+[2026-11-29 18:40:59.726] [info]  Handling request for: http://localhost:5173/assets/debounce-Dy1HeZ3g.js
+[2026-11-29 18:40:59.727] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/debounce-Dy1HeZ3g.js
+[2026-11-29 18:40:59.727] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.727] [info]  Served asset: http://localhost:5173/assets/debounce-Dy1HeZ3g.js
+[2026-11-29 18:40:59.728] [info]  Handling request for: http://localhost:5173/assets/streaming-ptRpOM9b.js
+[2026-11-29 18:40:59.728] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/streaming-ptRpOM9b.js
+[2026-11-29 18:40:59.728] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.728] [info]  Served asset: http://localhost:5173/assets/streaming-ptRpOM9b.js
+[2026-11-29 18:40:59.729] [info]  Handling request for: http://localhost:5173/assets/gitlabApiService-CNY5ujsV.js
+[2026-11-29 18:40:59.729] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/gitlabApiService-CNY5ujsV.js
+[2026-11-29 18:40:59.729] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.729] [info]  Served asset: http://localhost:5173/assets/gitlabApiService-CNY5ujsV.js
+[2026-11-29 18:40:59.742] [info]  Handling request for: http://localhost:5173/assets/chat-home-D1OzXts4.js
+[2026-11-29 18:40:59.742] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/chat-home-D1OzXts4.js
+[2026-11-29 18:40:59.743] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:40:59.743] [info]  Served asset: http://localhost:5173/assets/chat-home-D1OzXts4.js
+[2026-11-29 18:40:59.744] [info]  Handling request for: http://localhost:5173/assets/root-CFbYKRfY.css
+[2026-11-29 18:40:59.744] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/root-CFbYKRfY.css
+[2026-11-29 18:40:59.744] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.745] [info]  Served asset: http://localhost:5173/assets/root-CFbYKRfY.css
+[2026-11-29 18:40:59.745] [info]  Handling request for: http://localhost:5173/assets/ReactToastify-qcT314-W.css
+[2026-11-29 18:40:59.746] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/ReactToastify-qcT314-W.css
+[2026-11-29 18:40:59.746] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.746] [info]  Served asset: http://localhost:5173/assets/ReactToastify-qcT314-W.css
+[2026-11-29 18:40:59.748] [info]  Handling request for: http://localhost:5173/assets/tailwind-compat-DvFO9ENU.css
+[2026-11-29 18:40:59.749] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/tailwind-compat-DvFO9ENU.css
+[2026-11-29 18:40:59.749] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.749] [info]  Served asset: http://localhost:5173/assets/tailwind-compat-DvFO9ENU.css
+[2026-11-29 18:40:59.750] [info]  Handling request for: http://localhost:5173/assets/index-BBcN4NVK.css
+[2026-11-29 18:40:59.750] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/index-BBcN4NVK.css
+[2026-11-29 18:40:59.751] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.751] [info]  Served asset: http://localhost:5173/assets/index-BBcN4NVK.css
+[2026-11-29 18:40:59.752] [info]  Handling request for: http://localhost:5173/assets/xterm-B5LH8GIb.css
+[2026-11-29 18:40:59.752] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/xterm-B5LH8GIb.css
+[2026-11-29 18:40:59.753] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.753] [info]  Served asset: http://localhost:5173/assets/xterm-B5LH8GIb.css
+[2026-11-29 18:40:59.754] [info]  Handling request for: http://localhost:5173/assets/Chat-Bsc-5ZXr.css
+[2026-11-29 18:40:59.754] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/Chat-Bsc-5ZXr.css
+[2026-11-29 18:40:59.754] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.754] [info]  Served asset: http://localhost:5173/assets/Chat-Bsc-5ZXr.css
+[2026-11-29 18:40:59.755] [info]  Handling request for: http://localhost:5173/assets/BackgroundRays-CZyJbp49.css
+[2026-11-29 18:40:59.755] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/BackgroundRays-CZyJbp49.css
+[2026-11-29 18:40:59.755] [info]  Serving file with mime type: text/css
+[2026-11-29 18:40:59.755] [info]  Served asset: http://localhost:5173/assets/BackgroundRays-CZyJbp49.css
+[2026-11-29 18:41:09.756] [info]  Handling request for: http://localhost:5173/assets/debugLogger-DiCy4gWb.js
+[2026-11-29 18:41:09.758] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/debugLogger-DiCy4gWb.js
+[2026-11-29 18:41:09.758] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:41:09.759] [info]  Served asset: http://localhost:5173/assets/debugLogger-DiCy4gWb.js
+[2026-11-29 18:41:09.761] [info]  Handling request for: http://localhost:5173/assets/mobile-BBpCJNyz.js
+[2026-11-29 18:41:09.762] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/mobile-BBpCJNyz.js
+[2026-11-29 18:41:09.762] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:41:09.762] [info]  Served asset: http://localhost:5173/assets/mobile-BBpCJNyz.js
+[2026-11-29 18:41:09.854] [info]  Failed to load: -106 ERR_INTERNET_DISCONNECTED
+[2026-11-29 18:41:09.856] [error] (node:44) electron: Failed to load URL: https://stackblitz.com/headless?coep=credentialless&version=1.6.5-internal.2 with error: ERR_INTERNET_DISCONNECTED
+(Use `bolt --trace-warnings ...` to show where the warning was created)
+[2026-11-29 18:41:09.860] [info]  Window finished loading
+[2026-11-29 18:41:09.904] [info]  Handling request for: http://localhost:5173/api/configured-providers
+[2026-11-29 18:41:09.905] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/configured-providers
+[2026-11-29 18:41:09.905] [info]  Failed to stat file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/configured-providers Error: ENOENT, build/client/api/configured-providers not found in /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar
+    at createError (node:electron/js2c/node_init:1:3024)
+    at Object.lstat (node:electron/js2c/node_init:1:6235)
+    at node:electron/js2c/node_init:1:6646
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+[2026-11-29 18:41:09.905] [info]  Not a file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/configured-providers
+[2026-11-29 18:41:09.907] [info]  Handling request with server build: http://localhost:5173/api/configured-providers
+[2026-11-29 18:43:20.600] [info]  Handling request for: http://localhost:5173/assets/shellscript-BiGZg9Om.js
+[2026-11-29 18:43:20.601] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/shellscript-BiGZg9Om.js
+[2026-11-29 18:43:20.601] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.602] [info]  Served asset: http://localhost:5173/assets/shellscript-BiGZg9Om.js
+[2026-11-29 18:43:20.603] [info]  Handling request for: http://localhost:5173/assets/shellscript-CqHdAlCp.js
+[2026-11-29 18:43:20.604] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/shellscript-CqHdAlCp.js
+[2026-11-29 18:43:20.604] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.604] [info]  Served asset: http://localhost:5173/assets/shellscript-CqHdAlCp.js
+[2026-11-29 18:43:20.605] [info]  Handling request for: http://localhost:5173/assets/wasm-BnjxR4X6.js
+[2026-11-29 18:43:20.606] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/wasm-BnjxR4X6.js
+[2026-11-29 18:43:20.606] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.606] [info]  Served asset: http://localhost:5173/assets/wasm-BnjxR4X6.js
+[2026-11-29 18:43:20.607] [info]  Handling request for: http://localhost:5173/assets/light-plus-DVQuIRkW.js
+[2026-11-29 18:43:20.607] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/light-plus-DVQuIRkW.js
+[2026-11-29 18:43:20.608] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.608] [info]  Served asset: http://localhost:5173/assets/light-plus-DVQuIRkW.js
+[2026-11-29 18:43:20.609] [info]  Handling request for: http://localhost:5173/assets/dark-plus-Cs2F2srj.js
+[2026-11-29 18:43:20.609] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dark-plus-Cs2F2srj.js
+[2026-11-29 18:43:20.609] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.610] [info]  Served asset: http://localhost:5173/assets/dark-plus-Cs2F2srj.js
+[2026-11-29 18:43:20.693] [info]  Handling request for: http://localhost:5173/assets/json-CaljABEy.js
+[2026-11-29 18:43:20.694] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/json-CaljABEy.js
+[2026-11-29 18:43:20.694] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.694] [info]  Served asset: http://localhost:5173/assets/json-CaljABEy.js
+[2026-11-29 18:43:20.695] [info]  Handling request for: http://localhost:5173/assets/json-B88Oqtu5.js
+[2026-11-29 18:43:20.696] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/json-B88Oqtu5.js
+[2026-11-29 18:43:20.696] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:20.696] [info]  Served asset: http://localhost:5173/assets/json-B88Oqtu5.js
+[2026-11-29 18:43:20.770] [info]  Handling request for: http://localhost:5173/logo-light-styled.png
+[2026-11-29 18:43:20.771] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/logo-light-styled.png
+[2026-11-29 18:43:20.771] [info]  Serving file with mime type: image/png
+[2026-11-29 18:43:20.772] [info]  Served asset: http://localhost:5173/logo-light-styled.png
+[2026-11-29 18:43:20.773] [info]  Handling request for: http://localhost:5173/logo-dark-styled.png
+[2026-11-29 18:43:20.773] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/logo-dark-styled.png
+[2026-11-29 18:43:20.773] [info]  Serving file with mime type: image/png
+[2026-11-29 18:43:20.774] [info]  Served asset: http://localhost:5173/logo-dark-styled.png
+[2026-11-29 18:43:21.198] [info]  Handling request for: http://localhost:5173/assets/ControlPanel-hxnmrUD4.js
+[2026-11-29 18:43:21.198] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/ControlPanel-hxnmrUD4.js
+[2026-11-29 18:43:21.199] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:21.199] [info]  Served asset: http://localhost:5173/assets/ControlPanel-hxnmrUD4.js
+[2026-11-29 18:43:21.202] [info]  Handling request for: http://localhost:5173/assets/typeof-B5XbjTb1.js
+[2026-11-29 18:43:21.203] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/typeof-B5XbjTb1.js
+[2026-11-29 18:43:21.203] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:21.204] [info]  Served asset: http://localhost:5173/assets/typeof-B5XbjTb1.js
+[2026-11-29 18:43:21.230] [info]  Handling request for: http://localhost:5173/assets/Workbench.client-DhdGDI9-.js
+[2026-11-29 18:43:21.231] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/Workbench.client-DhdGDI9-.js
+[2026-11-29 18:43:21.232] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:21.232] [info]  Served asset: http://localhost:5173/assets/Workbench.client-DhdGDI9-.js
+[2026-11-29 18:43:21.234] [info]  Handling request for: http://localhost:5173/assets/getLanguageFromExtension-qEz8yQMf.js
+[2026-11-29 18:43:21.234] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/getLanguageFromExtension-qEz8yQMf.js
+[2026-11-29 18:43:21.234] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:21.234] [info]  Served asset: http://localhost:5173/assets/getLanguageFromExtension-qEz8yQMf.js
+[2026-11-29 18:43:21.235] [info]  Handling request for: http://localhost:5173/assets/dist-DSOFldyv.js
+[2026-11-29 18:43:21.236] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dist-DSOFldyv.js
+[2026-11-29 18:43:21.236] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:21.237] [info]  Served asset: http://localhost:5173/assets/dist-DSOFldyv.js
+[2026-11-29 18:43:21.237] [info]  Handling request for: http://localhost:5173/assets/dist-B4FPJowD.js
+[2026-11-29 18:43:21.238] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/assets/dist-B4FPJowD.js
+[2026-11-29 18:43:21.239] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:43:21.239] [info]  Served asset: http://localhost:5173/assets/dist-B4FPJowD.js
+[2026-11-29 18:43:21.349] [info]  Handling request for: http://localhost:5173/api/models/OpenRouter
+[2026-11-29 18:43:21.350] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/models/OpenRouter
+[2026-11-29 18:43:21.351] [info]  Failed to stat file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/models/OpenRouter Error: ENOENT, build/client/api/models/OpenRouter not found in /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar
+    at createError (node:electron/js2c/node_init:1:3024)
+    at Object.lstat (node:electron/js2c/node_init:1:6235)
+    at node:electron/js2c/node_init:1:6646
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+[2026-11-29 18:43:21.351] [info]  Not a file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/models/OpenRouter
+[2026-11-29 18:43:21.352] [info]  Handling request for: http://localhost:5173/api/check-env-key?provider=OpenRouter
+[2026-11-29 18:43:21.352] [info]  Serving asset, path: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/check-env-key
+[2026-11-29 18:43:21.352] [info]  Failed to stat file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/check-env-key Error: ENOENT, build/client/api/check-env-key not found in /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar
+    at createError (node:electron/js2c/node_init:1:3024)
+    at Object.lstat (node:electron/js2c/node_init:1:6235)
+    at node:electron/js2c/node_init:1:6646
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+[2026-11-29 18:43:21.353] [info]  Not a file: /tmp/appimage_extracted_9cb11b062ca9682adf00fadaf50fcca2/resources/app.asar/build/client/api/check-env-key
+[2026-11-29 18:44:06.083] [debug] main: import.meta.env: {
+  BASE_URL: '/',
+  DEV: false,
+  MODE: 'production',
+  PROD: true,
+  SSR: false,
+  VITE_GITHUB_ACCESS_TOKEN: '',
+  VITE_GITHUB_TOKEN_TYPE: '',
+  VITE_GITLAB_ACCESS_TOKEN: '',
+  VITE_GITLAB_TOKEN_TYPE: 'personal-access-token',
+  VITE_GITLAB_URL: 'https://gitlab.com',
+  VITE_LOG_LEVEL: '',
+  VITE_NETLIFY_ACCESS_TOKEN: '',
+  VITE_SUPABASE_ACCESS_TOKEN: '',
+  VITE_SUPABASE_ANON_KEY: '',
+  VITE_SUPABASE_URL: '',
+  VITE_VERCEL_ACCESS_TOKEN: ''
+}
+[2026-11-29 18:44:06.087] [info]  main: isDev: false
+[2026-11-29 18:44:06.087] [info]  NODE_ENV: undefined
+[2026-11-29 18:44:06.087] [info]  isPackaged: true
+[2026-11-29 18:44:06.088] [info]  no given APP_PATH_ROOT or VITE_APP_PATH_ROOT. default path is used.
+[2026-11-29 18:44:06.088] [info]  appPath: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar
+[2026-11-29 18:44:06.088] [info]  home: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile
+[2026-11-29 18:44:06.088] [info]  appData: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config
+[2026-11-29 18:44:06.089] [info]  userData: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config/bolt
+[2026-11-29 18:44:06.089] [info]  sessionData: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config/bolt
+[2026-11-29 18:44:06.089] [info]  logs: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/config/bolt/logs
+[2026-11-29 18:44:06.089] [info]  temp: /tmp
+[2026-11-29 18:44:06.090] [info]  start whenReady
+[2026-11-29 18:44:06.091] [info]  Update config path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/electron-update.yml
+[2026-11-29 18:44:06.091] [info]  Checking for updates. Current version: 1.0.3
+[2026-11-29 18:44:06.092] [info]  Checking for update
+[2026-11-29 18:44:06.092] [info]  checking-for-update...
+[2026-11-29 18:44:06.158] [info]  App is ready
+[2026-11-29 18:44:06.160] [info]  Loading server build... path is /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/server/index.js
+[2026-11-29 18:44:06.794] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  AmazonBedrock
+[2026-11-29 18:44:06.794] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Anthropic
+[2026-11-29 18:44:06.794] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Cerebras
+[2026-11-29 18:44:06.795] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Cohere
+[2026-11-29 18:44:06.795] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Deepseek
+[2026-11-29 18:44:06.795] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Fireworks
+[2026-11-29 18:44:06.795] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Github
+[2026-11-29 18:44:06.796] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Google
+[2026-11-29 18:44:06.796] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Groq
+[2026-11-29 18:44:06.796] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  HuggingFace
+[2026-11-29 18:44:06.796] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Hyperbolic
+[2026-11-29 18:44:06.796] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  LMStudio
+[2026-11-29 18:44:06.797] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Mistral
+[2026-11-29 18:44:06.797] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Moonshot
+[2026-11-29 18:44:06.797] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Ollama
+[2026-11-29 18:44:06.797] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  OpenAILike
+[2026-11-29 18:44:06.797] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  OpenAI
+[2026-11-29 18:44:06.798] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  OpenRouter
+[2026-11-29 18:44:06.798] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Perplexity
+[2026-11-29 18:44:06.798] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Together
+[2026-11-29 18:44:06.798] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  xAI
+[2026-11-29 18:44:06.799] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LLMManager [39m[49m Registering Provider:  Z.ai
+[2026-11-29 18:44:06.971] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m LockedFiles [39m[49m Cleared locked items cache
+[2026-11-29 18:44:06.972] [info]  [48;2;19;137;253m[38;2;255;255;255m INFO [39m[49m [48;2;119;130;141m[38;2;255;255;255m FilesStore [39m[49m No locked items found for chat ID: default
+[2026-11-29 18:44:06.974] [error] indexedDB is not available in this environment.
+[2026-11-29 18:44:06.975] [info]  Netlify store: envToken loaded: [NO_TOKEN]
+[2026-11-29 18:44:06.979] [info]  Server build loaded successfully
+[2026-11-29 18:44:08.804] [info]  Using renderer URL: http://localhost:5173
+[2026-11-29 18:44:08.805] [info]  Creating window with URL: http://localhost:5173
+[2026-11-29 18:44:08.806] [info]  restored bounds: undefined
+[2026-11-29 18:44:08.882] [info]  Window created, loading URL...
+[2026-11-29 18:44:08.886] [info]  end whenReady
+[2026-11-29 18:44:08.947] [info]  Handling request for: http://localhost:5173/
+[2026-11-29 18:44:08.948] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/
+[2026-11-29 18:44:08.949] [info]  Not a file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/
+[2026-11-29 18:44:09.057] [error] Error: Error: net::ERR_INTERNET_DISCONNECTED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:1:137811)
+    at SimpleURLLoaderWrapper.emit (node:events:514:28)
+[2026-11-29 18:44:09.057] [error] Failed to check for updates: Error: net::ERR_INTERNET_DISCONNECTED
+    at SimpleURLLoaderWrapper.<anonymous> (node:electron/js2c/browser_init:1:137811)
+    at SimpleURLLoaderWrapper.emit (node:events:514:28)
+[2026-11-29 18:44:09.105] [info]  Handling request with server build: http://localhost:5173/
+[2026-11-29 18:44:09.189] [info]  Handling request for: http://localhost:5173/assets/entry.client-cNDUYB5B.js
+[2026-11-29 18:44:09.190] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/entry.client-cNDUYB5B.js
+[2026-11-29 18:44:09.191] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.193] [info]  Served asset: http://localhost:5173/assets/entry.client-cNDUYB5B.js
+[2026-11-29 18:44:09.197] [info]  Handling request for: http://localhost:5173/assets/rolldown-runtime-C0FnF6B9.js
+[2026-11-29 18:44:09.197] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/rolldown-runtime-C0FnF6B9.js
+[2026-11-29 18:44:09.197] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.197] [info]  Served asset: http://localhost:5173/assets/rolldown-runtime-C0FnF6B9.js
+[2026-11-29 18:44:09.200] [info]  Handling request for: http://localhost:5173/assets/dist-CZ_f6czE.js
+[2026-11-29 18:44:09.200] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dist-CZ_f6czE.js
+[2026-11-29 18:44:09.200] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.201] [info]  Served asset: http://localhost:5173/assets/dist-CZ_f6czE.js
+[2026-11-29 18:44:09.202] [info]  Handling request for: http://localhost:5173/assets/react-DOx5edft.js
+[2026-11-29 18:44:09.202] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/react-DOx5edft.js
+[2026-11-29 18:44:09.202] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.203] [info]  Served asset: http://localhost:5173/assets/react-DOx5edft.js
+[2026-11-29 18:44:09.203] [info]  Handling request for: http://localhost:5173/assets/react-dom-D1QbrdaD.js
+[2026-11-29 18:44:09.204] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/react-dom-D1QbrdaD.js
+[2026-11-29 18:44:09.204] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.204] [info]  Served asset: http://localhost:5173/assets/react-dom-D1QbrdaD.js
+[2026-11-29 18:44:09.205] [info]  Handling request for: http://localhost:5173/assets/components-DzmaFjV0.js
+[2026-11-29 18:44:09.205] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/components-DzmaFjV0.js
+[2026-11-29 18:44:09.205] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.206] [info]  Served asset: http://localhost:5173/assets/components-DzmaFjV0.js
+[2026-11-29 18:44:09.206] [info]  Handling request for: http://localhost:5173/assets/errorBoundaries-DhX40dFm.js
+[2026-11-29 18:44:09.207] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/errorBoundaries-DhX40dFm.js
+[2026-11-29 18:44:09.207] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.207] [info]  Served asset: http://localhost:5173/assets/errorBoundaries-DhX40dFm.js
+[2026-11-29 18:44:09.208] [info]  Handling request for: http://localhost:5173/assets/jsx-runtime-BdxMnOeJ.js
+[2026-11-29 18:44:09.208] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/jsx-runtime-BdxMnOeJ.js
+[2026-11-29 18:44:09.209] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.210] [info]  Served asset: http://localhost:5173/assets/jsx-runtime-BdxMnOeJ.js
+[2026-11-29 18:44:09.211] [info]  Handling request for: http://localhost:5173/assets/preload-helper-DjzSQ1t3.js
+[2026-11-29 18:44:09.211] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/preload-helper-DjzSQ1t3.js
+[2026-11-29 18:44:09.211] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.212] [info]  Served asset: http://localhost:5173/assets/preload-helper-DjzSQ1t3.js
+[2026-11-29 18:44:09.212] [info]  Handling request for: http://localhost:5173/assets/root-BI6QQrlP.js
+[2026-11-29 18:44:09.213] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/root-BI6QQrlP.js
+[2026-11-29 18:44:09.213] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.213] [info]  Served asset: http://localhost:5173/assets/root-BI6QQrlP.js
+[2026-11-29 18:44:09.214] [info]  Handling request for: http://localhost:5173/assets/webcontainer-McyfEI-G.js
+[2026-11-29 18:44:09.214] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/webcontainer-McyfEI-G.js
+[2026-11-29 18:44:09.214] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.214] [info]  Served asset: http://localhost:5173/assets/webcontainer-McyfEI-G.js
+[2026-11-29 18:44:09.215] [info]  Handling request for: http://localhost:5173/assets/dist-Cmw-iXzl.js
+[2026-11-29 18:44:09.215] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dist-Cmw-iXzl.js
+[2026-11-29 18:44:09.215] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.216] [info]  Served asset: http://localhost:5173/assets/dist-Cmw-iXzl.js
+[2026-11-29 18:44:09.217] [info]  Handling request for: http://localhost:5173/assets/logs-C6GDdIZk.js
+[2026-11-29 18:44:09.217] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/logs-C6GDdIZk.js
+[2026-11-29 18:44:09.217] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.217] [info]  Served asset: http://localhost:5173/assets/logs-C6GDdIZk.js
+[2026-11-29 18:44:09.218] [info]  Handling request for: http://localhost:5173/assets/react-BfioL7fU.js
+[2026-11-29 18:44:09.218] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/react-BfioL7fU.js
+[2026-11-29 18:44:09.218] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.218] [info]  Served asset: http://localhost:5173/assets/react-BfioL7fU.js
+[2026-11-29 18:44:09.221] [info]  Handling request for: http://localhost:5173/assets/dist-RBhH707t.js
+[2026-11-29 18:44:09.221] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dist-RBhH707t.js
+[2026-11-29 18:44:09.221] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.222] [info]  Served asset: http://localhost:5173/assets/dist-RBhH707t.js
+[2026-11-29 18:44:09.222] [info]  Handling request for: http://localhost:5173/assets/client-only-BVwnM-Cj.js
+[2026-11-29 18:44:09.222] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/client-only-BVwnM-Cj.js
+[2026-11-29 18:44:09.223] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.223] [info]  Served asset: http://localhost:5173/assets/client-only-BVwnM-Cj.js
+[2026-11-29 18:44:09.223] [info]  Handling request for: http://localhost:5173/assets/theme-YWK3m6XJ.js
+[2026-11-29 18:44:09.224] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/theme-YWK3m6XJ.js
+[2026-11-29 18:44:09.224] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.224] [info]  Served asset: http://localhost:5173/assets/theme-YWK3m6XJ.js
+[2026-11-29 18:44:09.225] [info]  Handling request for: http://localhost:5173/assets/stripIndent-DVVE0SXL.js
+[2026-11-29 18:44:09.225] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/stripIndent-DVVE0SXL.js
+[2026-11-29 18:44:09.225] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.225] [info]  Served asset: http://localhost:5173/assets/stripIndent-DVVE0SXL.js
+[2026-11-29 18:44:09.226] [info]  Handling request for: http://localhost:5173/assets/constants-00liA905.js
+[2026-11-29 18:44:09.226] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/constants-00liA905.js
+[2026-11-29 18:44:09.227] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.227] [info]  Served asset: http://localhost:5173/assets/constants-00liA905.js
+[2026-11-29 18:44:09.227] [info]  Handling request for: http://localhost:5173/assets/logger-BQiR_4Ub.js
+[2026-11-29 18:44:09.228] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/logger-BQiR_4Ub.js
+[2026-11-29 18:44:09.228] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.228] [info]  Served asset: http://localhost:5173/assets/logger-BQiR_4Ub.js
+[2026-11-29 18:44:09.229] [info]  Handling request for: http://localhost:5173/assets/_index-C0_WIK5n.js
+[2026-11-29 18:44:09.229] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/_index-C0_WIK5n.js
+[2026-11-29 18:44:09.229] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.229] [info]  Served asset: http://localhost:5173/assets/_index-C0_WIK5n.js
+[2026-11-29 18:44:09.230] [info]  Handling request for: http://localhost:5173/assets/db-DZ9oXK8x.js
+[2026-11-29 18:44:09.230] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/db-DZ9oXK8x.js
+[2026-11-29 18:44:09.231] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.231] [info]  Served asset: http://localhost:5173/assets/db-DZ9oXK8x.js
+[2026-11-29 18:44:09.231] [info]  Handling request for: http://localhost:5173/assets/Chat.client-DiBIy4Pb.js
+[2026-11-29 18:44:09.231] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/Chat.client-DiBIy4Pb.js
+[2026-11-29 18:44:09.232] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.232] [info]  Served asset: http://localhost:5173/assets/Chat.client-DiBIy4Pb.js
+[2026-11-29 18:44:09.233] [info]  Handling request for: http://localhost:5173/assets/formatSize-DJ6hOxzc.js
+[2026-11-29 18:44:09.233] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/formatSize-DJ6hOxzc.js
+[2026-11-29 18:44:09.233] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.233] [info]  Served asset: http://localhost:5173/assets/formatSize-DJ6hOxzc.js
+[2026-11-29 18:44:09.234] [info]  Handling request for: http://localhost:5173/assets/plugins-Cdq-EgOw.js
+[2026-11-29 18:44:09.234] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/plugins-Cdq-EgOw.js
+[2026-11-29 18:44:09.234] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.234] [info]  Served asset: http://localhost:5173/assets/plugins-Cdq-EgOw.js
+[2026-11-29 18:44:09.235] [info]  Handling request for: http://localhost:5173/assets/Button-CeEeJwzl.js
+[2026-11-29 18:44:09.235] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/Button-CeEeJwzl.js
+[2026-11-29 18:44:09.236] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.236] [info]  Served asset: http://localhost:5173/assets/Button-CeEeJwzl.js
+[2026-11-29 18:44:09.236] [info]  Handling request for: http://localhost:5173/assets/Dialog-BjStglUv.js
+[2026-11-29 18:44:09.237] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/Dialog-BjStglUv.js
+[2026-11-29 18:44:09.237] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.237] [info]  Served asset: http://localhost:5173/assets/Dialog-BjStglUv.js
+[2026-11-29 18:44:09.238] [info]  Handling request for: http://localhost:5173/assets/BackgroundRays-C3DSdBPk.js
+[2026-11-29 18:44:09.238] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/BackgroundRays-C3DSdBPk.js
+[2026-11-29 18:44:09.238] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.238] [info]  Served asset: http://localhost:5173/assets/BackgroundRays-C3DSdBPk.js
+[2026-11-29 18:44:09.239] [info]  Handling request for: http://localhost:5173/assets/workbench-FgDr1V-l.js
+[2026-11-29 18:44:09.239] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/workbench-FgDr1V-l.js
+[2026-11-29 18:44:09.239] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.240] [info]  Served asset: http://localhost:5173/assets/workbench-FgDr1V-l.js
+[2026-11-29 18:44:09.240] [info]  Handling request for: http://localhost:5173/assets/createLucideIcon-HY3gUV1O.js
+[2026-11-29 18:44:09.240] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/createLucideIcon-HY3gUV1O.js
+[2026-11-29 18:44:09.241] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.241] [info]  Served asset: http://localhost:5173/assets/createLucideIcon-HY3gUV1O.js
+[2026-11-29 18:44:09.241] [info]  Handling request for: http://localhost:5173/assets/dist-qn2IZhj3.js
+[2026-11-29 18:44:09.242] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dist-qn2IZhj3.js
+[2026-11-29 18:44:09.242] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.242] [info]  Served asset: http://localhost:5173/assets/dist-qn2IZhj3.js
+[2026-11-29 18:44:09.243] [info]  Handling request for: http://localhost:5173/assets/easings-Cc-qJqRd.js
+[2026-11-29 18:44:09.243] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/easings-Cc-qJqRd.js
+[2026-11-29 18:44:09.243] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.243] [info]  Served asset: http://localhost:5173/assets/easings-Cc-qJqRd.js
+[2026-11-29 18:44:09.244] [info]  Handling request for: http://localhost:5173/assets/ExpoQrModal-DkwqTF7m.js
+[2026-11-29 18:44:09.244] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/ExpoQrModal-DkwqTF7m.js
+[2026-11-29 18:44:09.244] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.245] [info]  Served asset: http://localhost:5173/assets/ExpoQrModal-DkwqTF7m.js
+[2026-11-29 18:44:09.245] [info]  Handling request for: http://localhost:5173/assets/os-B0QxjohL.js
+[2026-11-29 18:44:09.246] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/os-B0QxjohL.js
+[2026-11-29 18:44:09.246] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.246] [info]  Served asset: http://localhost:5173/assets/os-B0QxjohL.js
+[2026-11-29 18:44:09.247] [info]  Handling request for: http://localhost:5173/assets/ccount-CPXTEH_6.js
+[2026-11-29 18:44:09.247] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/ccount-CPXTEH_6.js
+[2026-11-29 18:44:09.247] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.247] [info]  Served asset: http://localhost:5173/assets/ccount-CPXTEH_6.js
+[2026-11-29 18:44:09.250] [info]  Handling request for: http://localhost:5173/assets/bundle-full-9FZ85ndy.js
+[2026-11-29 18:44:09.250] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/bundle-full-9FZ85ndy.js
+[2026-11-29 18:44:09.251] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.251] [info]  Served asset: http://localhost:5173/assets/bundle-full-9FZ85ndy.js
+[2026-11-29 18:44:09.252] [info]  Handling request for: http://localhost:5173/assets/ripgrepClient-vz-ALMF_.js
+[2026-11-29 18:44:09.252] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/ripgrepClient-vz-ALMF_.js
+[2026-11-29 18:44:09.252] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.252] [info]  Served asset: http://localhost:5173/assets/ripgrepClient-vz-ALMF_.js
+[2026-11-29 18:44:09.253] [info]  Handling request for: http://localhost:5173/assets/debounce-Dy1HeZ3g.js
+[2026-11-29 18:44:09.253] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/debounce-Dy1HeZ3g.js
+[2026-11-29 18:44:09.253] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.254] [info]  Served asset: http://localhost:5173/assets/debounce-Dy1HeZ3g.js
+[2026-11-29 18:44:09.254] [info]  Handling request for: http://localhost:5173/assets/streaming-ptRpOM9b.js
+[2026-11-29 18:44:09.255] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/streaming-ptRpOM9b.js
+[2026-11-29 18:44:09.255] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.255] [info]  Served asset: http://localhost:5173/assets/streaming-ptRpOM9b.js
+[2026-11-29 18:44:09.257] [info]  Handling request for: http://localhost:5173/assets/gitlabApiService-CNY5ujsV.js
+[2026-11-29 18:44:09.257] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/gitlabApiService-CNY5ujsV.js
+[2026-11-29 18:44:09.257] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.257] [info]  Served asset: http://localhost:5173/assets/gitlabApiService-CNY5ujsV.js
+[2026-11-29 18:44:09.258] [info]  Handling request for: http://localhost:5173/assets/chat-home-D1OzXts4.js
+[2026-11-29 18:44:09.258] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/chat-home-D1OzXts4.js
+[2026-11-29 18:44:09.258] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.259] [info]  Served asset: http://localhost:5173/assets/chat-home-D1OzXts4.js
+[2026-11-29 18:44:09.259] [info]  Handling request for: http://localhost:5173/assets/root-CFbYKRfY.css
+[2026-11-29 18:44:09.259] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/root-CFbYKRfY.css
+[2026-11-29 18:44:09.260] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.260] [info]  Served asset: http://localhost:5173/assets/root-CFbYKRfY.css
+[2026-11-29 18:44:09.260] [info]  Handling request for: http://localhost:5173/assets/ReactToastify-qcT314-W.css
+[2026-11-29 18:44:09.261] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/ReactToastify-qcT314-W.css
+[2026-11-29 18:44:09.261] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.261] [info]  Served asset: http://localhost:5173/assets/ReactToastify-qcT314-W.css
+[2026-11-29 18:44:09.262] [info]  Handling request for: http://localhost:5173/assets/tailwind-compat-DvFO9ENU.css
+[2026-11-29 18:44:09.262] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/tailwind-compat-DvFO9ENU.css
+[2026-11-29 18:44:09.262] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.263] [info]  Served asset: http://localhost:5173/assets/tailwind-compat-DvFO9ENU.css
+[2026-11-29 18:44:09.263] [info]  Handling request for: http://localhost:5173/assets/index-BBcN4NVK.css
+[2026-11-29 18:44:09.264] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/index-BBcN4NVK.css
+[2026-11-29 18:44:09.264] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.264] [info]  Served asset: http://localhost:5173/assets/index-BBcN4NVK.css
+[2026-11-29 18:44:09.265] [info]  Handling request for: http://localhost:5173/assets/xterm-B5LH8GIb.css
+[2026-11-29 18:44:09.265] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/xterm-B5LH8GIb.css
+[2026-11-29 18:44:09.265] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.265] [info]  Served asset: http://localhost:5173/assets/xterm-B5LH8GIb.css
+[2026-11-29 18:44:09.266] [info]  Handling request for: http://localhost:5173/assets/Chat-Bsc-5ZXr.css
+[2026-11-29 18:44:09.266] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/Chat-Bsc-5ZXr.css
+[2026-11-29 18:44:09.266] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.267] [info]  Served asset: http://localhost:5173/assets/Chat-Bsc-5ZXr.css
+[2026-11-29 18:44:09.267] [info]  Handling request for: http://localhost:5173/assets/BackgroundRays-CZyJbp49.css
+[2026-11-29 18:44:09.268] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/BackgroundRays-CZyJbp49.css
+[2026-11-29 18:44:09.268] [info]  Serving file with mime type: text/css
+[2026-11-29 18:44:09.268] [info]  Served asset: http://localhost:5173/assets/BackgroundRays-CZyJbp49.css
+[2026-11-29 18:44:09.809] [info]  Handling request for: http://localhost:5173/assets/debugLogger-DiCy4gWb.js
+[2026-11-29 18:44:09.885] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/debugLogger-DiCy4gWb.js
+[2026-11-29 18:44:09.885] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.885] [info]  Served asset: http://localhost:5173/assets/debugLogger-DiCy4gWb.js
+[2026-11-29 18:44:09.897] [info]  Handling request for: http://localhost:5173/assets/mobile-BBpCJNyz.js
+[2026-11-29 18:44:09.898] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/mobile-BBpCJNyz.js
+[2026-11-29 18:44:09.899] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:09.900] [info]  Served asset: http://localhost:5173/assets/mobile-BBpCJNyz.js
+[2026-11-29 18:44:09.926] [info]  Failed to load: -106 ERR_INTERNET_DISCONNECTED
+[2026-11-29 18:44:09.927] [error] (node:50) electron: Failed to load URL: https://stackblitz.com/headless?coep=credentialless&version=1.6.5-internal.2 with error: ERR_INTERNET_DISCONNECTED
+(Use `bolt --trace-warnings ...` to show where the warning was created)
+[2026-11-29 18:44:09.934] [info]  Handling request for: http://localhost:5173/api/configured-providers
+[2026-11-29 18:44:09.935] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/configured-providers
+[2026-11-29 18:44:09.935] [info]  Failed to stat file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/configured-providers Error: ENOENT, build/client/api/configured-providers not found in /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar
+    at createError (node:electron/js2c/node_init:1:3024)
+    at Object.lstat (node:electron/js2c/node_init:1:6235)
+    at node:electron/js2c/node_init:1:6646
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+[2026-11-29 18:44:09.935] [info]  Not a file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/configured-providers
+[2026-11-29 18:44:09.936] [info]  Handling request with server build: http://localhost:5173/api/configured-providers
+[2026-11-29 18:44:09.941] [info]  Window finished loading
+[2026-11-29 18:44:43.676] [info]  Handling request for: http://localhost:5173/assets/shellscript-BiGZg9Om.js
+[2026-11-29 18:44:47.568] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/shellscript-BiGZg9Om.js
+[2026-11-29 18:44:47.569] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.570] [info]  Served asset: http://localhost:5173/assets/shellscript-BiGZg9Om.js
+[2026-11-29 18:44:47.572] [info]  Handling request for: http://localhost:5173/assets/shellscript-CqHdAlCp.js
+[2026-11-29 18:44:47.572] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/shellscript-CqHdAlCp.js
+[2026-11-29 18:44:47.572] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.573] [info]  Served asset: http://localhost:5173/assets/shellscript-CqHdAlCp.js
+[2026-11-29 18:44:47.574] [info]  Handling request for: http://localhost:5173/assets/wasm-BnjxR4X6.js
+[2026-11-29 18:44:47.574] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/wasm-BnjxR4X6.js
+[2026-11-29 18:44:47.574] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.575] [info]  Served asset: http://localhost:5173/assets/wasm-BnjxR4X6.js
+[2026-11-29 18:44:47.576] [info]  Handling request for: http://localhost:5173/assets/light-plus-DVQuIRkW.js
+[2026-11-29 18:44:47.576] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/light-plus-DVQuIRkW.js
+[2026-11-29 18:44:47.577] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.577] [info]  Served asset: http://localhost:5173/assets/light-plus-DVQuIRkW.js
+[2026-11-29 18:44:47.578] [info]  Handling request for: http://localhost:5173/assets/dark-plus-Cs2F2srj.js
+[2026-11-29 18:44:47.578] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dark-plus-Cs2F2srj.js
+[2026-11-29 18:44:47.578] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.578] [info]  Served asset: http://localhost:5173/assets/dark-plus-Cs2F2srj.js
+[2026-11-29 18:44:47.661] [info]  Handling request for: http://localhost:5173/assets/json-CaljABEy.js
+[2026-11-29 18:44:47.662] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/json-CaljABEy.js
+[2026-11-29 18:44:47.662] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.663] [info]  Served asset: http://localhost:5173/assets/json-CaljABEy.js
+[2026-11-29 18:44:47.665] [info]  Handling request for: http://localhost:5173/assets/json-B88Oqtu5.js
+[2026-11-29 18:44:47.665] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/json-B88Oqtu5.js
+[2026-11-29 18:44:47.665] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.666] [info]  Served asset: http://localhost:5173/assets/json-B88Oqtu5.js
+[2026-11-29 18:44:47.725] [info]  Handling request for: http://localhost:5173/logo-light-styled.png
+[2026-11-29 18:44:47.726] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/logo-light-styled.png
+[2026-11-29 18:44:47.727] [info]  Serving file with mime type: image/png
+[2026-11-29 18:44:47.727] [info]  Served asset: http://localhost:5173/logo-light-styled.png
+[2026-11-29 18:44:47.729] [info]  Handling request for: http://localhost:5173/logo-dark-styled.png
+[2026-11-29 18:44:47.729] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/logo-dark-styled.png
+[2026-11-29 18:44:47.729] [info]  Serving file with mime type: image/png
+[2026-11-29 18:44:47.730] [info]  Served asset: http://localhost:5173/logo-dark-styled.png
+[2026-11-29 18:44:47.773] [info]  Handling request for: http://localhost:5173/assets/ControlPanel-hxnmrUD4.js
+[2026-11-29 18:44:47.774] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/ControlPanel-hxnmrUD4.js
+[2026-11-29 18:44:47.774] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.774] [info]  Served asset: http://localhost:5173/assets/ControlPanel-hxnmrUD4.js
+[2026-11-29 18:44:47.776] [info]  Handling request for: http://localhost:5173/assets/typeof-B5XbjTb1.js
+[2026-11-29 18:44:47.776] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/typeof-B5XbjTb1.js
+[2026-11-29 18:44:47.776] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.778] [info]  Served asset: http://localhost:5173/assets/typeof-B5XbjTb1.js
+[2026-11-29 18:44:47.798] [info]  Handling request for: http://localhost:5173/assets/Workbench.client-DhdGDI9-.js
+[2026-11-29 18:44:47.799] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/Workbench.client-DhdGDI9-.js
+[2026-11-29 18:44:47.799] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.800] [info]  Served asset: http://localhost:5173/assets/Workbench.client-DhdGDI9-.js
+[2026-11-29 18:44:47.807] [info]  Handling request for: http://localhost:5173/assets/getLanguageFromExtension-qEz8yQMf.js
+[2026-11-29 18:44:47.808] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/getLanguageFromExtension-qEz8yQMf.js
+[2026-11-29 18:44:47.808] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.809] [info]  Served asset: http://localhost:5173/assets/getLanguageFromExtension-qEz8yQMf.js
+[2026-11-29 18:44:47.814] [info]  Handling request for: http://localhost:5173/assets/dist-DSOFldyv.js
+[2026-11-29 18:44:47.815] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dist-DSOFldyv.js
+[2026-11-29 18:44:47.815] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.815] [info]  Served asset: http://localhost:5173/assets/dist-DSOFldyv.js
+[2026-11-29 18:44:47.816] [info]  Handling request for: http://localhost:5173/assets/dist-B4FPJowD.js
+[2026-11-29 18:44:47.816] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/assets/dist-B4FPJowD.js
+[2026-11-29 18:44:47.817] [info]  Serving file with mime type: text/javascript
+[2026-11-29 18:44:47.817] [info]  Served asset: http://localhost:5173/assets/dist-B4FPJowD.js
+[2026-11-29 18:44:47.894] [info]  Handling request for: http://localhost:5173/api/models/OpenRouter
+[2026-11-29 18:44:47.895] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/models/OpenRouter
+[2026-11-29 18:44:47.895] [info]  Failed to stat file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/models/OpenRouter Error: ENOENT, build/client/api/models/OpenRouter not found in /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar
+    at createError (node:electron/js2c/node_init:1:3024)
+    at Object.lstat (node:electron/js2c/node_init:1:6235)
+    at node:electron/js2c/node_init:1:6646
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+[2026-11-29 18:44:47.896] [info]  Not a file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/models/OpenRouter
+[2026-11-29 18:44:47.897] [info]  Handling request for: http://localhost:5173/api/check-env-key?provider=OpenRouter
+[2026-11-29 18:44:47.897] [info]  Serving asset, path: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/check-env-key
+[2026-11-29 18:44:47.897] [info]  Failed to stat file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/check-env-key Error: ENOENT, build/client/api/check-env-key not found in /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar
+    at createError (node:electron/js2c/node_init:1:3024)
+    at Object.lstat (node:electron/js2c/node_init:1:6235)
+    at node:electron/js2c/node_init:1:6646
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+[2026-11-29 18:44:47.898] [info]  Not a file: /tmp/appimage_extracted_c9711fbe4b4bd2fc6c21be93ff4ac5b0/resources/app.asar/build/client/api/check-env-key

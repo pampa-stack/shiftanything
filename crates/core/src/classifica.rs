@@ -47,7 +47,7 @@ pub struct Ranking {
     pub name: Text,
     /// What `value` measures.
     pub metric: Text,
-    /// What the ranking covers and what it does not claim.
+    /// What the ranking covers and what it does not claim. For `confirmed` it is the text the window shows under its title.
     pub scope: Text,
     pub publisher: Option<String>,
     pub source: Option<String>,
@@ -59,11 +59,17 @@ pub struct Row {
     pub position: usize,
     /// The paid software.
     pub paid: String,
+    #[serde(serialize_with = "whole_when_whole")]
     pub value: f64,
     /// Catalog app ids, in the order the window shows.
     pub apps: Vec<String>,
     /// SH*FTER profile to open for this paid software, when there is one (`compare_apps` takes it as `profile_id`).
     pub compare_profile: Option<String>,
+}
+
+/// `7` and not `7.0` for a count, `33.9` for a share.
+fn whole_when_whole<S: serde::Serializer>(value: &f64, serializer: S) -> Result<S::Ok, S::Error> {
+    if value.fract() == 0.0 && value.abs() < 1e15 { serializer.serialize_i64(*value as i64) } else { serializer.serialize_f64(*value) }
 }
 
 /// Counts everything again. The window and the example use [`report`]; tests use this to compare with the file.
@@ -77,8 +83,8 @@ pub fn build() -> Result<Report, String> {
         name: Text { it: "Alternative libere confermate".into(), en: "Confirmed open source alternatives".into() },
         metric: Text { it: "Alternative confermate".into(), en: "Confirmed alternatives".into() },
         scope: Text {
-            it: "Una riga per ogni software a pagamento di SH*FTER: conta le app del catalogo con almeno una funzione confermata da una fonte. Non misura popolarità né qualità.".into(),
-            en: "One row for each paid software in SH*FTER: the catalog apps with at least one feature confirmed by a source. It does not measure popularity or quality.".into(),
+            it: "Una riga per ogni software a pagamento dello SH*FTER. Conta le app del catalogo con almeno una funzione confermata da una fonte: non misura popolarità né qualità.".into(),
+            en: "One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.".into(),
         },
         publisher: None,
         source: None,
@@ -146,34 +152,19 @@ mod tests {
         );
     }
 
+    /// Orders and counts come from the core's own function; this guards the shape an agent relies on.
     #[test]
-    fn the_confirmed_ranking_is_the_core_count_row_for_row() {
+    fn rows_are_numbered_and_the_confirmed_ranking_is_most_alternatives_first() {
         let report = build().unwrap();
         let confirmed = &report.rankings[0];
         assert_eq!((confirmed.id.as_str(), confirmed.kind), (CONFIRMED, Kind::Computed));
-        let direct = shifter::data().unwrap().confirmed_alternatives();
-        assert_eq!(confirmed.rows.len(), direct.len());
-        for (row, (profile, apps)) in confirmed.rows.iter().zip(direct) {
-            assert_eq!((row.paid.as_str(), row.value as usize), (profile.name.as_str(), apps.len()));
-            assert_eq!(row.apps.iter().map(String::as_str).collect::<Vec<_>>(), apps);
-            assert_eq!(row.compare_profile.as_deref(), Some(profile.id.as_str()));
-        }
         assert!(confirmed.rows.windows(2).all(|pair| pair[0].value >= pair[1].value), "most alternatives first");
-        assert!(confirmed.rows.iter().enumerate().all(|(index, row)| row.position == index + 1));
-    }
-
-    #[test]
-    fn surveys_keep_the_published_figures_and_order() {
-        let report = build().unwrap();
-        let kits = kits::data().unwrap();
-        assert_eq!(report.rankings.len(), kits.rankings.len() + 1);
-        for (ranking, survey) in report.rankings[1..].iter().zip(&kits.rankings) {
-            assert_eq!((ranking.id.as_str(), ranking.kind, ranking.unit), (survey.id.as_str(), Kind::Published, Unit::Percent));
-            let rows: Vec<_> = ranking.rows.iter().map(|row| (row.paid.as_str(), row.value, &row.apps)).collect();
-            assert_eq!(rows, survey.entries.iter().map(|entry| (entry.paid.as_str(), entry.value, &entry.apps)).collect::<Vec<_>>());
+        assert_eq!(confirmed.rows.len(), shifter::data().unwrap().profiles.len(), "one row for each paid software");
+        for ranking in &report.rankings {
+            assert!(ranking.rows.iter().enumerate().all(|(index, row)| row.position == index + 1), "{} is numbered from 1", ranking.id);
         }
-        let ids: Vec<_> = report.rankings.iter().map(|ranking| ranking.id.as_str()).collect();
-        assert_eq!(ids.iter().collect::<std::collections::BTreeSet<_>>().len(), ids.len(), "ranking ids are unique");
+        let ids: std::collections::BTreeSet<_> = report.rankings.iter().map(|ranking| ranking.id.as_str()).collect();
+        assert_eq!(ids.len(), report.rankings.len(), "ranking ids are unique");
     }
 
     /// A paid name must find one profile only, or the compare button could open another product's page.

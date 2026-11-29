@@ -5474,7 +5474,11 @@ fn the_ranking_window_shows_what_the_agent_tool_serves() {
     let served: serde_json::Value = serde_json::from_str(include_str!("../../core/classifica.json")).unwrap();
     let rankings = served["rankings"].as_array().unwrap();
     assert!(rankings.len() >= 2 && rankings[0]["id"] == "confirmed");
-    for (language, kits, ranking_tab) in [("en", "Workflow Kits", "Ranking"), ("it", "Kit di lavoro", "Classifica")] {
+    let catalog: Vec<serde_json::Value> = serde_json::from_str(include_str!("../../core/curated.json")).unwrap();
+    let app_name = |id: &str| catalog.iter().find(|app| app["id"] == id).map(|app| app["name"].as_str().unwrap().to_string());
+    for (language, kits, ranking_tab, details) in
+        [("en", "Workflow Kits", "Ranking", "App details"), ("it", "Kit di lavoro", "Classifica", "Vedi scheda")]
+    {
         let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
         // Tall enough for every row: the table only builds the rows that are on screen.
         h.set_size(egui::vec2(1440.0, 16000.0));
@@ -5489,6 +5493,10 @@ fn the_ranking_window_shows_what_the_agent_tool_serves() {
             if index > 0 {
                 h.get_by_label(name).click_accesskit();
                 h.run_steps(4);
+            } else {
+                // The text under the title of the generated ranking is what the tool says it does and does not count.
+                assert!(h.query_all_by_label(name).count() >= 2, "{language}: tab and heading carry the served name");
+                assert!(h.query_all_by_label(ranking["scope"][language].as_str().unwrap()).count() == 1, "{language}: the served scope is on screen");
             }
             let rows = ranking["rows"].as_array().unwrap();
             let percent = ranking["unit"] == "percent";
@@ -5511,6 +5519,25 @@ fn the_ranking_window_shows_what_the_agent_tool_serves() {
                 tops.push(top);
             }
             assert!(tops.windows(2).all(|pair| pair[0] < pair[1]), "{language}/{name}: rows are not in the served order");
+            // The apps of each row, in the served order, between this row's figure and the next one's.
+            for (position, row) in rows.iter().enumerate() {
+                let (from, to) = (tops[position] - 3.0, tops.get(position + 1).map_or(f32::MAX, |next| next - 3.0));
+                let expected: Vec<String> = row["apps"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter_map(|id| app_name(id.as_str().unwrap()))
+                    .map(|app| format!("{details} · {app}"))
+                    .collect();
+                let mut shown: Vec<_> = h
+                    .query_all_by_label_contains(&format!("{details} · "))
+                    .filter(|node| (from..to).contains(&node.rect().top()))
+                    .map(|node| (node.rect().top(), node.accesskit_node().label().unwrap_or_default().to_string()))
+                    .collect();
+                shown.sort_by(|a, b| a.0.total_cmp(&b.0));
+                let shown: Vec<_> = shown.into_iter().map(|(_, label)| label).collect();
+                assert_eq!(shown, expected, "{language}/{name}: apps of {}", row["paid"]);
+            }
             let compare = if language == "it" { "Confronta in SH*FTER · " } else { "Compare in SH*FTER · " };
             let buttons = h.query_all_by_label_contains(compare).count();
             let with_profile = rows.iter().filter(|row| !row["compare_profile"].is_null()).count();

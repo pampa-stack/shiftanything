@@ -54,13 +54,15 @@ ID_VOCE = re.compile(r"^ai-[a-z0-9]+(?:-+[a-z0-9]+)*$")
 SENZA_LICENZA = {None, "", "NOASSERTION", "NONE", "OTHER"}
 
 
-class Errore(Exception):
+class Errore(ValueError):
     """Un controllo non passa: la riga comincia con il codice della regola."""
 
 
 # ---------------------------------------------------------------- regole pure
 
 def data_iso(testo):
+    if not isinstance(testo, str) or len(testo) != 10:
+        raise ValueError(testo)
     return datetime.date.fromisoformat(testo)
 
 
@@ -307,6 +309,20 @@ def gh(argomenti, entrata=None):
     return risultato.stdout
 
 
+def gh_graphql(argomenti):
+    """Come `gh`, ma un repo cancellato o rinominato (NOT_FOUND) non è un errore: `gh` esce con 1 e lascia i dati sull'uscita."""
+    risultato = subprocess.run(["gh", *argomenti], capture_output=True, text=True, timeout=180, check=False)
+    if risultato.returncode:
+        try:
+            risposta = json.loads(risultato.stdout)
+        except ValueError:
+            risposta = None
+        errori = (risposta or {}).get("errors") or []
+        if not risposta or not risposta.get("data") or not errori or any(e.get("type") != "NOT_FOUND" for e in errori):
+            raise Errore("E_RETE: gh api graphql: " + risultato.stderr.strip()[:200])
+    return risultato.stdout
+
+
 def leggi_elenco(repo):
     """Il README completo dal blob git: l'API «raw» taglia a 512.000 byte e quello di punkpeye ne ha 1,8 milioni."""
     info = json.loads(gh(["api", "--hostname", "github.com", "-X", "GET", f"repos/{repo}/contents/README.md"]))
@@ -330,12 +346,14 @@ def query_lotto(nomi):
 
 def fatti_github(nomi, esegui=None):
     """Fatti di ogni repo che esiste ancora. Un lotto che non risponde ferma tutto: niente dati a metà."""
-    esegui = esegui or gh
+    esegui = esegui or gh_graphql
     risolti = {}
     nomi = sorted(nomi)
     for inizio in range(0, len(nomi), LOTTO):
         lotto = nomi[inizio:inizio + LOTTO]
         risposta = json.loads(esegui(["api", "graphql", "-f", "query=" + query_lotto(lotto)]))
+        if any(errore.get("type") != "NOT_FOUND" for errore in risposta.get("errors") or []):
+            raise Errore("E_RETE: errore di GitHub in una risposta")
         dati = risposta.get("data") or {}
         for posizione, nome in enumerate(lotto):
             repo = dati.get(f"r{posizione}")
@@ -403,6 +421,45 @@ def aggiorna(ai, programmi, categorie, app_curate, oggi, esegui=None):
     risultato = {**ai, "checked_on": oggi.isoformat(), "entries": nuove}
     controlla(risultato, programmi, categorie, app_curate)
     return risultato, {"usciti": usciti, "licenza_cambiata": cambi}
+
+
+# ---------------------------------------------------------------- sentinella
+
+GIORNI_SCOPERTA = 7
+
+
+def cambi_sentinella(ai, programmi, categorie, app_curate, testi, oggi, baseline=None, esegui=None, leggi=leggi_elenco):
+    """Cosa è cambiato per le voci AI, per la issue della sentinella. Non scrive niente.
+
+    Ogni notte: voci che escono dal filtro (stelle, ultimo commit, archiviato) e licenze cambiate. Una volta ogni 7 giorni
+    (data nella baseline) anche la scoperta: repo nuovi sopra la soglia di stelle dell'ultima voce, senza testi nostri.
+    Le stelle che cambiano da sole non sono un cambio. Ritorna (cambi, nuova_baseline)."""
+    _, rapporto = aggiorna(ai, programmi, categorie, app_curate, oggi, esegui)
+    cambi = [{"id": id_voce(nome), "tipo": "uscita", "repo": f"https://github.com/{nome}"} for nome in rapporto["usciti"]]
+    cambi += [
+        {"id": id_voce(c["repo"]), "tipo": "licenza", "prima": c["prima"], "dopo": c["dopo"], "repo": f"https://github.com/{c['repo']}"}
+        for c in rapporto["licenza_cambiata"]
+    ]
+    baseline = dict(baseline or {})
+    ultima = baseline.get("last_discovery")
+    dovuta = not ultima or (oggi - data_iso(ultima)).days >= GIORNI_SCOPERTA
+    if dovuta:
+        trovati = scopri(oggi, leggi=leggi, esegui=esegui)
+        minimo = min((voce["stars"]["count"] for voce in ai["entries"]), default=MIN_STELLE)
+        presenti = {voce["repo"].lower() for voce in ai["entries"]}
+        esclusi = {chiave.lower() for chiave in testi.get("esclusi", {})}
+        repo_app = {repo.lower().rstrip("/") for _, repo in app_curate}
+        for nome, fatti in sorted(trovati["candidati"].items()):
+            repo = f"https://github.com/{nome}"
+            if repo.lower() in presenti or nome.lower() in esclusi or repo.lower() in repo_app or fatti["stelle"] < minimo:
+                continue
+            cambi.append({"id": id_voce(nome), "tipo": "nuovo", "repo": repo, "stelle": fatti["stelle"]})
+        for lista, quanti in trovati["link_per_lista"].items():
+            prima = (baseline.get("link_per_lista") or {}).get(lista)
+            if prima and quanti < prima * 0.5:
+                raise Errore(f"E_ELENCO: {lista} dà {quanti} link, prima {prima}: la forma dell'elenco è cambiata")
+        baseline = {"last_discovery": oggi.isoformat(), "link_per_lista": trovati["link_per_lista"]}
+    return cambi, baseline
 
 
 # ---------------------------------------------------------------- file

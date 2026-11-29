@@ -58,7 +58,12 @@ main() {
   author="$(gh api user --jq .login 9>&-)"
   work="$(mktemp -d)"
 
-  python3 "$copy/tools/aggiorna_release.py" --docs-baseline "$copy/tools/doc-hashes.json" \
+  # Le voci AI (#115) si guardano se la baseline c'è già nel ramo letto: prima dell'unione il timer gira come prima.
+  local ai_flags=()
+  if [ -f "$copy/tools/ai-baseline.json" ] && [ -f "$copy/tools/ai_catalogo.py" ]; then
+    ai_flags=(--ai-baseline "$copy/tools/ai-baseline.json")
+  fi
+  python3 "$copy/tools/aggiorna_release.py" --docs-baseline "$copy/tools/doc-hashes.json" "${ai_flags[@]}" \
     --output "$work/snapshot" "$@" > "$work/release-watch.log" 9>&-
   python3 - "$work/snapshot/release-report.json" 9>&- <<'PY'
 import json
@@ -68,7 +73,8 @@ report = json.load(open(sys.argv[1], encoding="utf-8"))
 if not report["checked"]:
     sys.exit("Nessuna release letta: rete o GitHub non raggiungibili")
 print(f"Release lette: {len(report['checked'])}, app saltate: {len(report['skipped'])}, "
-      f"pagine cambiate: {len(report.get('doc_changes', []))}, pagine saltate: {len(report.get('doc_skipped', []))}")
+      f"pagine cambiate: {len(report.get('doc_changes', []))}, pagine saltate: {len(report.get('doc_skipped', []))}, "
+      f"voci AI cambiate: {len(report.get('ai_changes', []))}")
 reasons = {}
 for item in report["skipped"] + report.get("doc_skipped", []):
     reasons.setdefault(item["reason"], []).append(item["id"])

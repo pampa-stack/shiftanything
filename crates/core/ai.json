@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "checked_on": "2026-11-29",
+  "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": 150},
+  "sources": [],
+  "entries": []
+}

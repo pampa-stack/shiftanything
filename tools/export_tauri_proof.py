@@ -32,12 +32,26 @@ design.APPS = json.loads((root / 'crates/core/curated.json').read_text())
 # The page generator reads agent as {kind, source}; the catalog now keeps a list of entries.
 sys.path.append(str(root / 'tools'))
 import agente_schema
+import ai_scheda
 import etichette_tauri
+import sezioni_tauri
 # Doop draws one {kind, source} per card; the real badge (official MCP, community MCP with stars and licence, none found) is set afterwards.
 agents = etichette_tauri.agents_from_catalog()
 for app in design.APPS:
     app['agent'] = agente_schema.legacy_view(app['agent'])
 design.BY_ID = {app['id']: app for app in design.APPS}
+# The AI section (#115): its entries are drawn by the same Doop components, for each language, with its own categories and words.
+curated_apps = list(design.APPS)
+ai_file, ai_programs, ai_categories = ai_scheda.carica()
+ai_scheda.etichette(design)
+ai_scheda.categorie(design, ai_categories)
+
+
+def with_ai(language):
+    design.APPS = curated_apps + [ai_scheda.come_app(entry, language, ai_programs) for entry in ai_file['entries']]
+    design.BY_ID = {app['id']: app for app in design.APPS}
+
+
 manifest = []
 for name in ['Archivo', 'Inter', 'GeistMono']:
     if catalog_only:
@@ -85,6 +99,8 @@ def action(lang, app):
     reason = 'Prova di sola lettura' if lang == 'it' else 'Read-only proof'
     return f'<button class="btn" type="button" data-native-app="{app["id"]}" disabled title="{reason}">{label}</button>'
 design.action = action
+ai_scheda.applica(design, ai_file, 'it', ai_programs)  # after the read-only action above: the AI button is its own
+
 
 def decorate_names(page):
     for app in design.APPS:
@@ -103,6 +119,7 @@ if catalog_only:
         end = '<dialog class="catalog-detail"'
         existing_start = page.index(begin)
         existing_end = page.index("\n<!-- app-detail-templates-end -->", existing_start)
+        with_ai(language)
         rendered = design.listing(language, 'all_apps')
         rendered_start = rendered.index(begin)
         fragment = decorate_names(rendered[rendered_start:rendered.index(end, rendered_start)])
@@ -112,9 +129,10 @@ if catalog_only:
             fragment,
         )
         fragment = "\n".join(line.rstrip() for line in fragment.split("\n"))
-        document.write_text(etichette_tauri.apply(page[:existing_start] + fragment + page[existing_end:], agents, language))
+        page = etichette_tauri.apply(page[:existing_start] + fragment + page[existing_end:], agents, language)
+        document.write_text(sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs))
     (out / 'index.html').write_text((out / 'it.html').read_text())
-    print(f'Refreshed the IT/EN catalog with {len(design.APPS)} apps')
+    print(f'Refreshed the IT/EN catalog with {len(curated_apps)} apps and {len(ai_file["entries"])} AI entries')
     sys.exit(0)
 
 def native_catalog_script(script):
@@ -152,6 +170,7 @@ def native_catalog_script(script):
 """ + script[end:]
 
 for language in ['it', 'en']:
+    with_ai(language)
     page = design.listing(language, 'all_apps')
     styles = '\n'.join(re.findall(r'<style>(.*?)</style>', page, re.S))
     styles = styles.replace(build.FONT_ROOT + '/', 'fonts/')
@@ -170,9 +189,10 @@ for language in ['it', 'en']:
     page = page.replace('</span></footer>', '<a href="https://discord.gg/Xrg2kksz2m" target="_blank" rel="noopener noreferrer" aria-label="Discord · Promptica" title="Discord · Promptica"><svg width="13" height="13" aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><title>Discord</title><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>' + '</span></footer>', 1)
     page = '\n'.join(line.rstrip() for line in page.splitlines()) + '\n'
     page = etichette_tauri.apply(page, agents, language)
+    page = sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs)
     (out / f'{language}.html').write_text(page)
     (out / 'design.css').write_text(styles)
-    (out / 'catalog.js').write_text(native_catalog_script(scripts[0]))
+    (out / 'catalog.js').write_text(sezioni_tauri.patch_catalog_js(native_catalog_script(scripts[0])))
 (out / 'index.html').write_text((out / 'it.html').read_text())
 (root / 'apps/shiftanything-tauri-proof/media-provenance.json').write_text(json.dumps(dict(
     design={name: hashlib.sha256((source/name).read_bytes()).hexdigest() for name in ['doop_build.py', 'doop_catalogo.py', 'doop_catalogo.js']},

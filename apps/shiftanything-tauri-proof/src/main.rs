@@ -66,6 +66,19 @@ fn catalog_snapshot() -> Result<serde_json::Value, String> {
     eprintln!("Native catalog requested");
     serde_json::from_str(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/core/curated.json"))).map_err(|e| e.to_string())
 }
+/// The AI section's entries, the programs they are compatible with and the categories (#115). Read-only, no argument.
+/// A broken `ai.json` is an error the page shows in the section, never an empty list.
+#[tauri::command]
+fn ai_snapshot() -> Result<serde_json::Value, String> {
+    use artcraft_launcher_core::ai_catalog;
+    let catalog = ai_catalog::catalog().map_err(str::to_owned)?;
+    Ok(serde_json::json!({
+        "checked_on": catalog.checked_on,
+        "entries": catalog.entries,
+        "programs": ai_catalog::programs().map_err(str::to_owned)?.programs,
+        "categories": ai_catalog::categories().map_err(str::to_owned)?.categories,
+    }))
+}
 #[tauri::command]
 fn discovery_data() -> Result<serde_json::Value, String> {
     discovery::data()
@@ -205,10 +218,13 @@ struct VisualReport {
 // A bounded diagnostic write to one fixed file in this proof's private profile. No path argument.
 #[tauri::command]
 fn record_visual_metrics(report: VisualReport, state: tauri::State<'_, Mutex<NativeState>>) -> Result<(), String> {
-    if report.cards.len() > artcraft_launcher_core::curated::apps().len()
+    let ai = artcraft_launcher_core::ai_catalog::catalog().map(|catalog| catalog.entries.len()).unwrap_or(0);
+    if report.cards.len() > artcraft_launcher_core::curated::apps().len() + ai
         || report.navigation.len() > 8
         || report.navigation.iter().any(|s| s.len() > 80)
-        || report.cards.iter().any(|card| !artcraft_launcher_core::curated::apps().iter().any(|app| app.id == card.id))
+        || report.cards.iter().any(|card| {
+            !artcraft_launcher_core::curated::apps().iter().any(|app| app.id == card.id) && artcraft_launcher_core::ai_catalog::entry(&card.id).is_none()
+        })
     {
         return Err("Invalid visual report".into());
     }
@@ -256,6 +272,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(api)
         .invoke_handler(tauri::generate_handler![
             catalog_snapshot,
+            ai_snapshot,
             media::fetch_catalog_media,
             discovery_data,
             github_stats::project_stats,

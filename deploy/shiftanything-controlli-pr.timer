@@ -1,0 +1,9 @@
+[Unit]
+Description=Controlli delle PR di Sh*ftAnything: 5 minuti dopo l'avvio e poi 10 minuti dopo la fine di ogni giro
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target

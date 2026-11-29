@@ -165,6 +165,7 @@
 	Stop waiting; the update can be started again later	Dejar de esperar; la actualización se puede volver a iniciar más tarde
 	Download again	Volver a descargar
 	Install cancelled	Instalación cancelada
+	Cancelled: Windows didn't get permission. Nothing was changed.	Cancelado: Windows no obtuvo permiso. No se cambió nada.
 	Install cancelled. The download is kept for the next try.	Instalación cancelada. La descarga se guarda para el próximo intento.
 	Update cancelled	Actualización cancelada
 	Uninstall cancelled	Desinstalación cancelada

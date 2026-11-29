@@ -166,6 +166,7 @@
 	Stop waiting; the update can be started again later	Megszakítja a várakozást. A frissítést később újra elindíthatod.
 	Download again	Újbóli letöltés
 	Install cancelled	Telepítés megszakítva
+	Cancelled: Windows didn't get permission. Nothing was changed.	Megszakítva: a Windows nem kapott engedélyt. Semmi sem változott.
 	Install cancelled. The download is kept for the next try.	Telepítés megszakítva. A letöltött fájl megmarad a következő próbálkozáshoz.
 	Update cancelled	Frissítés megszakítva
 	Uninstall cancelled	Eltávolítás megszakítva

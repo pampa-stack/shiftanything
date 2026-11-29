@@ -71,11 +71,14 @@ fn a_failed_install_puts_the_previous_version_back_and_says_so() {
 
 #[test]
 fn a_refused_prompt_also_puts_the_previous_version_back() {
-    let (result, ran) = downgrade(Ok(()), Err(CANCELLED), Ok(()));
-    assert_eq!(ran, ["remove", "install chosen", "put back"]);
-    let message = result.unwrap_err().error;
-    assert!(message.contains("permission wasn't given"), "{message}");
-    assert!(!message.contains(CANCELLED), "{message}");
+    // msiexec's own prompt, declined, ends as PERMISSION_DECLINED; a cancel as CANCELLED.
+    for refused in [CANCELLED, PERMISSION_DECLINED] {
+        let (result, ran) = downgrade(Ok(()), Err(refused), Ok(()));
+        assert_eq!(ran, ["remove", "install chosen", "put back"]);
+        let message = result.unwrap_err().error;
+        assert!(message.contains("permission wasn't given"), "{message}");
+        assert!(!message.contains(refused), "{message}");
+    }
 }
 
 #[test]
@@ -116,8 +119,8 @@ fn the_session_exit_code_says_which_step_stopped_it() {
 fn each_outcome_tells_the_person_what_is_installed_now() {
     let report = |e| report(e, "FilmCraft", "0.13.0", "0.14.0");
     assert_eq!(report(Ended::Done), Ok(()));
-    // A refused prompt is an ordinary cancel: nothing ran.
-    assert_eq!(report(Ended::Declined), Err(Failed::without_put_back(CANCELLED.to_string())));
+    // A refused prompt changed nothing, and the person is told Windows didn't get permission (#66).
+    assert_eq!(report(Ended::Declined), Err(Failed::without_put_back(PERMISSION_DECLINED.to_string())));
     let removal = report(Ended::RemovalFailed(1603)).unwrap_err();
     let message = &removal.error;
     assert!(message.contains("FilmCraft 0.14.0 couldn't be removed") && message.contains("nothing was changed"), "{message}");

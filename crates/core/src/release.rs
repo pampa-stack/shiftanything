@@ -1911,7 +1911,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "lrcget" => WindowsMsiRecipe { ..publisher(c::LRCGET.repo, &["lrclib"]) },
         "solomd" => WindowsMsiRecipe { ..publisher(c::SOLOMD.repo, &["zhitong"]) },
         "opendeck" => WindowsMsiRecipe { ..publisher(c::OPENDECK.repo, &["Aman Khanna (nekename)"]) },
-        "beekeeper-studio" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::BEEKEEPER_STUDIO.repo, &["Beekeeper Studio Team"]) },
+        "beekeeper-studio" => WindowsMsiRecipe { exes: &["Beekeeper Studio.exe"], four_part_version: true, ..publisher(c::BEEKEEPER_STUDIO.repo, &["Beekeeper Studio Team"]) },
         "clypra" => WindowsMsiRecipe { ..publisher(c::CLYPRA.repo, &["AIEraDev"]) },
         "wasabi-wallet" => {
             WindowsMsiRecipe { folders: &["WasabiWallet"], exes: &["wassabee.exe"], ..publisher(c::WASABI_WALLET.repo, &["zkSNACKs"]) }

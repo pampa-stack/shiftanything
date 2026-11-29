@@ -13,6 +13,7 @@ non viene mai eseguito né seguito. Esce con 1 se una frase è assente o se la c
 
 import argparse
 import html
+import http.client
 import ipaddress
 import json
 import re
@@ -177,6 +178,8 @@ def scarica_con_collegamenti(url):
                 raise ValueError(f"HTTP {error.code}") from error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise ValueError(f"rete: {getattr(error, 'reason', error)}") from error
+        except http.client.HTTPException as error:  # indirizzo con caratteri non validi, risposta malformata
+            raise ValueError(f"rete: {error}") from error
     raise ValueError("pagina non letta")
 
 

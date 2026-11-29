@@ -46,6 +46,7 @@ PROVE = ("supported", "partial", "unsupported")
 STATI = PROVE + ("unverified",)
 MIN_TESTO = 400  # sotto, la pagina conta come non letta (costruita con JavaScript, bloccata)
 FRASE_MIN, FRASE_MAX, PAROLE_MIN = 25, 600, 5
+PASSAGGI_PER_CELLA = 8
 # Frase di un `unsupported`: deve dire che la funzione non c'è oggi (negazione) o che non è ancora uscita.
 NEGAZIONI = ("not supported", "not available", "not currently", "not yet", "does not", "doesn't", "do not", "don't", "cannot", "can't", "isn't",
              "is not", "are not", "aren't", "no support", "unsupported", "unavailable", "without", "planned", "future release", "roadmap", "coming soon",
@@ -201,7 +202,7 @@ def pagine_app(card):
 
 
 ESTENSIONI_NO = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".zip", ".gz", ".xz", ".dmg", ".exe", ".msi", ".deb", ".rpm", ".apk",
-                 ".appimage", ".pdf", ".mp4", ".webm", ".css", ".js", ".json", ".xml", ".rss")
+                 ".appimage", ".pkg", ".tar", ".bz2", ".7z", ".iso", ".whl", ".pdf", ".mp4", ".webm", ".css", ".js", ".json", ".xml", ".rss")
 PERCORSI_NO = ("/login", "/signin", "/sign-in", "/signup", "/cart", "/checkout", "/download", "/releases", "/issues", "/pull", "/commit", "/stargazers",
                "/search", "/tag/", "/tags", "/author", "/feed", "/cdn-cgi", "/privacy", "/terms", "/cookie", "/careers", "/jobs", "/news", "/changelog")
 
@@ -217,7 +218,7 @@ def segui_collegamenti(card, pagine, radici, massimo=10):
             url = senza_frammento(url)
             parti = urllib.parse.urlsplit(url)
             percorso = parti.path.lower()
-            if vf.chiave_pagina(url) in noti or parti.query or percorso.endswith(ESTENSIONI_NO) or any(n in percorso for n in PERCORSI_NO):
+            if re.search(r"[\s\x00-\x1f]", url) or vf.chiave_pagina(url) in noti or parti.query or percorso.endswith(ESTENSIONI_NO) or any(n in percorso for n in PERCORSI_NO):
                 continue
             if not ufficiale(url, card):
                 continue
@@ -302,7 +303,12 @@ def minuscolo_di(testo):
 
 
 def passaggi(testo, radici, massimo=6, prima=220, dopo=320, minuscolo=None):
-    """Finestre di testo attorno alle radici trovate, le più ricche (più radici diverse) per prime."""
+    """Finestre di testo attorno alle radici trovate, le più ricche (più radici diverse) per prime: [(posizione, testo)]."""
+    return [(inizio, pezzo) for inizio, pezzo, _ in passaggi_con_punteggio(testo, radici, massimo, prima, dopo, minuscolo)]
+
+
+def passaggi_con_punteggio(testo, radici, massimo=6, prima=220, dopo=320, minuscolo=None):
+    """Come `passaggi`, con il numero di radici diverse trovate in ogni finestra: [(posizione, testo, punteggio)]."""
     minuscolo = minuscolo if minuscolo is not None else minuscolo_di(testo)
     inizio_parola = {radice: re.compile(r"(?<![^\W_])" + re.escape(radice)) for radice in radici}  # la radice apre una parola: «line» non è in «online»
     posizioni = sorted({m.start() for modello in inizio_parola.values() for m in modello.finditer(minuscolo)})
@@ -320,7 +326,7 @@ def passaggi(testo, radici, massimo=6, prima=220, dopo=320, minuscolo=None):
         punteggio = sum(1 for modello in inizio_parola.values() if modello.search(minuscolo, inizio, fine))
         candidati.append((-punteggio, inizio, pezzo))
     candidati.sort()
-    return [(inizio, pezzo) for _, inizio, pezzo in candidati[:massimo]]
+    return [(inizio, pezzo, -meno) for meno, inizio, pezzo in candidati[:massimo]]
 
 
 # ----------------------------------------------------------------------------------------------------- dossier
@@ -355,17 +361,21 @@ def costruisci_dossier(app_id, card, profili, scoperte_app, pagine, definizioni=
         profilo = profili[cella["profile"]]
         funzione = next(f for f in profilo["features"] if f["id"] == cella["feature"])
         radici = parole_chiave(funzione)
+        candidati = []
+        for ordine, (url, pagina) in enumerate(leggibili.items()):
+            for inizio, pezzo, punteggio in passaggi_con_punteggio(pagina["text"], radici, massimo=3, minuscolo=minuscole[url]):
+                candidati.append((-punteggio, ordine, inizio, url, pezzo))
+        candidati.sort()
         trovati = []
-        for url, pagina in leggibili.items():
-            for _, pezzo in passaggi(pagina["text"], radici, minuscolo=minuscole[url]):
-                chiave_pezzo = (url, pezzo)
-                if chiave_pezzo not in sigle:
-                    sigle[chiave_pezzo] = f"p{len(sigle) + 1}"
-                    testi_passaggi[sigle[chiave_pezzo]] = {"source": url, "text": pezzo}
-                trovati.append(sigle[chiave_pezzo])
+        for _, _, _, url, pezzo in candidati[:PASSAGGI_PER_CELLA]:  # solo i migliori entrano nel dossier
+            chiave_pezzo = (url, pezzo)
+            if chiave_pezzo not in sigle:
+                sigle[chiave_pezzo] = f"p{len(sigle) + 1}"
+                testi_passaggi[sigle[chiave_pezzo]] = {"source": url, "text": pezzo}
+            trovati.append(sigle[chiave_pezzo])
         voce = {"profile": cella["profile"], "profile_name": profilo["name"], "feature": cella["feature"], "name_it": funzione["name"]["it"],
                 "name_en": funzione["name"]["en"], "definizione": (definizioni or {}).get((cella["profile"], cella["feature"]), ""),
-                "radici": radici, "passaggi": trovati[:8]}
+                "radici": radici, "passaggi": trovati}
         (celle_lettore if trovati else celle_script).append(voce)
     return {"app_id": app_id, "app_name": card["name"], "description": card.get("description", {}), "istruzioni": ISTRUZIONI,
             "pagine": elenco_pagine, "passaggi": testi_passaggi, "celle": celle_lettore,

@@ -117,6 +117,18 @@ class DatiVeri(unittest.TestCase):
     def test_fonti_json_coincide_con_funzioni_json(self):
         self.assertEqual(vf.coerenza(self.difese, self.righe), [])
 
+    def test_ogni_evidenza_di_evidenze_json_e_nella_scheda_con_stato_e_fonte_uguali(self):
+        import json
+
+        schede = {c["id"]: c for c in json.loads(vf.ROOT.joinpath("crates/core/curated.json").read_text(encoding="utf-8"))}
+        righe = json.loads(vf.FONTI.with_name("evidenze.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(righe), 0)
+        for riga in righe:
+            self.assertIn(riga["state"], ("supported", "partial"))
+            voci = {e["profile"]: e["evidence"] for e in schede[riga["app_id"]]["functions"]["compare"]}
+            prova = voci[riga["profile"]][riga["feature"]]
+            self.assertEqual((prova["state"], prova["source"]), (riga["state"], riga["source"]), riga)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -20,16 +20,15 @@ andato bene o no.
 
 1. **Ogni controllo lascia un esito**: `last_check { outcome, reason, at }`. `outcome` = `up_to_date`
    (riuscito, nessuna novità), `available` (riuscito, novità) o `failed`. `reason` solo se `failed`:
-   `network` (non raggiunge il server: DNS, connessione, tempo scaduto), `signature` (firma o versione
-   firmata non valide), `server` (il server risponde con un errore, un file che non si legge o senza la
+   `network` (non raggiunge il server: DNS, connessione, tempo scaduto), `release` (il file della release non è valido: firma mancante o pacchetto da un indirizzo non fidato), `server` (il server risponde con un errore, un file che non si legge o senza la
    nostra piattaforma: per noi GitHub), `other`. `at` = secondi Unix. Nessun testo libero né indirizzo:
    solo codici.
 2. **Barra in basso**: una riga nuova accanto a quella dell'elenco, `role=status`, senza toccare
    né nascondere le altre.
-   - fallito: «Controllo aggiornamenti non riuscito · rete non raggiungibile» (o «firma non valida»,
-     «GitHub non risponde», senza motivo per `other`); EN «Update check failed · network unreachable»,
-     «invalid signature», «GitHub is not responding».
-   - riuscito senza novità: «Aggiornamenti controllati alle 14:32 · nessuna novità» / «Update check at 14:32 · nothing new».
+   - fallito: «Controllo aggiornamenti non riuscito · rete non raggiungibile» (o «GitHub non risponde»,
+     «pacchetto non valido», senza motivo per `other`); EN «Update check failed · network unreachable»,
+     «GitHub is not responding», «invalid package».
+   - riuscito senza novità: «Aggiornamenti controllati · nessuna novità» / «Update check done · nothing new»; l'ora del controllo sta nel `title` (non nel testo: la regione `status` non annuncia ogni ora).
    - novità disponibile: nessuna riga (c'è già la fascia con «Installa»).
    - mai controllato, controllo in corso la prima volta, canale non attivo o installazione non supportata
      (build di sviluppo, profilo di prova): nessuna riga, perché non c'è niente da dire.

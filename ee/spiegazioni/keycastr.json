@@ -1,0 +1,589 @@
+{
+ "checked": {
+  "commit": "1e552a150afdf8f73fa4a12ba3cca1bbf09eb6ab",
+  "content_sha256": "5a68a2344e6b7006766b8e9ff62b8fd7fce4e5b68a6c2d4a2d7a7310517ae4c5"
+ },
+ "commit": "1e552a150afdf8f73fa4a12ba3cca1bbf09eb6ab",
+ "faq": [
+  {
+   "answer": {
+    "en": "It shows on screen the keys you press and your mouse clicks, which helps when recording videos or giving a presentation.",
+    "it": "Serve a mostrare sullo schermo i tasti che premi e i clic del mouse, utile quando registri video o fai una presentazione."
+   },
+   "cites": [
+    {
+     "blob": "b46f04e9e9502c9c7c486b5d75139b7a67abb890",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "KeyCastr enables you to share your keystrokes when creating screencasts"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings stay saved in the app's preferences on your computer. The README states the app uses no network except for updates.",
+    "it": "Le impostazioni restano salvate nelle preferenze dell'app sul tuo computer. Il README dichiara che l'app non usa la rete, tranne per gli aggiornamenti."
+   },
+   "cites": [
+    {
+     "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+     "lines": "401",
+     "path": "keycastr/KCAppController.m",
+     "quote": "[[NSUserDefaults standardUserDefaults] setObject:visualizerName forKey:kKCPrefSelectedVisualizer];"
+    },
+    {
+     "blob": "b46f04e9e9502c9c7c486b5d75139b7a67abb890",
+     "lines": "72",
+     "path": "README.md",
+     "quote": "does not employ any networking mechanisms other than that included with the ubiquitous"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need to give KeyCastr permission to receive events in macOS settings; without it, recording does not start.",
+    "it": "Serve dare a KeyCastr il permesso di ricevere gli eventi nelle impostazioni di macOS; senza permesso la registrazione non parte."
+   },
+   "cites": [
+    {
+     "blob": "b46f04e9e9502c9c7c486b5d75139b7a67abb890",
+     "lines": "25",
+     "path": "README.md",
+     "quote": "KeyCastr requires your permission to receive events from macOS"
+    },
+    {
+     "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+     "lines": "136",
+     "path": "keycastr/KCAppController.m",
+     "quote": "if (![self installTap]) {"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "keycastr",
+ "model": "claude-haiku-5-5",
+ "release": "v0.11.1",
+ "repo": "https://github.com/keycastr/keycastr",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "126",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "-(BOOL) installTapWithError:(NSError **)error {"
+      },
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "143",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "if (keyEventTap == NULL) {"
+      },
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "150",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "mouseAndFlagsEventTap = CGEventTapCreate(kCGSessionEventTap,"
+      }
+     ],
+     "text": {
+      "en": "`installTapWithError` creates the key tap first and, if that fails, returns NO before creating the mouse and modifier tap.",
+      "it": "`installTapWithError` crea prima la tap dei tasti e, se fallisce, restituisce NO prima di creare quella di mouse e modificatori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "293",
+       "path": "keycastr/KCAppController.m",
+       "quote": "if (!_isCapturing && !isMouseUp) {"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "297",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[mouseEventVisualizer noteMouseEvent:mouseEvent];"
+      }
+     ],
+     "text": {
+      "en": "`noteMouseEvent` always lets mouse-button releases through, even when `_isCapturing` is false.",
+      "it": "`noteMouseEvent` lascia sempre passare il rilascio del mouse, anche quando `_isCapturing` è falso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "419",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[oldVisualizer deactivateVisualizer:self];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "422",
+       "path": "keycastr/KCAppController.m",
+       "quote": "currentVisualizer = newVisualizer;"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "423",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[newVisualizer showVisualizer:self];"
+      }
+     ],
+     "text": {
+      "en": "setCurrentVisualizer calls `deactivateVisualizer` on the previous one, sets `currentVisualizer` to the new one, and calls `showVisualizer` on it.",
+      "it": "setCurrentVisualizer chiama `deactivateVisualizer` sul precedente, imposta `currentVisualizer` sul nuovo e chiama `showVisualizer` su di esso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8caeffa1ca8170277a886d83262771ddcce5c12a",
+       "lines": "69",
+       "path": "keycastr/KCVisualizer.h",
+       "quote": "+ (void)loadPluginsFromDirectory:(NSString *)path;"
+      },
+      {
+       "blob": "8caeffa1ca8170277a886d83262771ddcce5c12a",
+       "lines": "72",
+       "path": "keycastr/KCVisualizer.h",
+       "quote": "+ (NSArray *)availableVisualizerFactories;"
+      }
+     ],
+     "text": {
+      "en": "`KCVisualizer` exposes `loadPluginsFromDirectory` and `availableVisualizerFactories` to load and list the available visualizers.",
+      "it": "`KCVisualizer` espone `loadPluginsFromDirectory` e `availableVisualizerFactories` per caricare e elencare i visualizzatori disponibili."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "52",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "CGEventRef keyEventTapCallback("
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "267",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[currentVisualizer noteKeyEvent:keystroke];"
+      },
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "60",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "-(void) drawRect:(NSRect)rect"
+      }
+     ],
+     "text": {
+      "en": "The code has three parts: one captures keys and mouse, the controller decides what to forward, and the chosen visualizer draws the result on screen.",
+      "it": "Il codice ha tre parti: una cattura tasti e mouse, il controller decide cosa inoltrare, e il visualizzatore scelto disegna il risultato sullo schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "230",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "[_delegate eventTap:self noteKeystroke:keystroke];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "256",
+       "path": "keycastr/KCAppController.m",
+       "quote": "keystroke.keyCode == self.toggleCastingShortcut.keyCode"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "267",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[currentVisualizer noteKeyEvent:keystroke];"
+      }
+     ],
+     "text": {
+      "en": "When you press a key, the listening part passes it to the controller, which checks whether it is the shortcut; if not, it sends it to the visualizer.",
+      "it": "Quando premi un tasto, la parte che ascolta macOS lo passa al controller, che controlla se è la scorciatoia; se non lo è, lo manda al visualizzatore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "251",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[userDefaults registerDefaults:defaults];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "401",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[[NSUserDefaults standardUserDefaults] setObject:visualizerName forKey:kKCPrefSelectedVisualizer];"
+      }
+     ],
+     "text": {
+      "en": "App settings are registered with starting values at launch, and the chosen visualizer is saved in the preferences.",
+      "it": "Le impostazioni dell'app vengono registrate con valori di partenza all'avvio, e la scelta del visualizzatore viene salvata nelle preferenze."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "182",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "+ (NSDictionary<NSString *, NSObject *> *)visualizerDefaults"
+      },
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "189",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "@\"default.bezelColor\": [NSKeyedArchiver archivedDataWithRootObject:"
+      }
+     ],
+     "text": {
+      "en": "`visualizerDefaults` returns a dictionary of Default visualizer values, including `default.bezelColor` stored as archived data.",
+      "it": "`visualizerDefaults` restituisce un dizionario con i valori del visualizzatore Default, tra cui `default.bezelColor` archiviato come dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9285757edce51dfa08fc4329304003ac1d5e1cf5",
+       "lines": "32",
+       "path": "keycastr/KCColorValueTransformer.m",
+       "quote": "+ (NSArray<Class> *)allowedTopLevelClasses {"
+      },
+      {
+       "blob": "9285757edce51dfa08fc4329304003ac1d5e1cf5",
+       "lines": "33",
+       "path": "keycastr/KCColorValueTransformer.m",
+       "quote": "return @[NSColor.class];"
+      }
+     ],
+     "text": {
+      "en": "`KCColorValueTransformer` declares `NSColor` as the only class allowed at the top level, through `allowedTopLevelClasses`.",
+      "it": "`KCColorValueTransformer` dichiara `NSColor` come unica classe ammessa al primo livello, tramite `allowedTopLevelClasses`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "63",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "[[NSColor clearColor] setFill];"
+      },
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "68",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "[[NSColor colorWithCalibratedWhite:0 alpha:0.85] setFill];"
+      },
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "70",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "[bp appendRoundedRect:frame radius:16];"
+      }
+     ],
+     "text": {
+      "en": "SvelteVisualizerView first fills the background with transparency, then draws a black, 85 percent opaque rounded rectangle of radius 16 with `appendRoundedRect:`.",
+      "it": "SvelteVisualizerView prima riempie il fondo di trasparente, poi disegna in nero all'85 per cento un rettangolo arrotondato di raggio 16 con `appendRoundedRect:`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "189",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "[NSColor colorWithCalibratedWhite:0 alpha:0.8]"
+      },
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "192",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "[NSColor colorWithCalibratedWhite:1 alpha:1]"
+      }
+     ],
+     "text": {
+      "en": "The Default visualizer background is black at about 80 percent opacity and the text is solid white, so the box is dark and easy to read.",
+      "it": "Lo sfondo del visualizzatore Default è nero all'80 per cento circa e il testo è bianco pieno, così il riquadro è scuro e ben leggibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "41",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "static const CGFloat kKCDefaultBezelHeight = 32.0;"
+      },
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "202",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "CGFloat width = NSWidth(NSScreen.mainScreen.frame)"
+      },
+      {
+       "blob": "32614cc1e2c24299ae7e99cffe21e299c7ad085e",
+       "lines": "534",
+       "path": "keycastr/KCDefaultVisualizer.m",
+       "quote": "[NSFont systemFontOfSize:[ud floatForKey:"
+      }
+     ],
+     "text": {
+      "en": "The text size comes from preferences, while the box height is fixed at 32 points and its width follows the screen.",
+      "it": "La dimensione del testo arriva dalle preferenze, mentre l'altezza del riquadro è fissa a 32 punti e la larghezza segue lo schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "68",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "[[NSColor colorWithCalibratedWhite:0 alpha:0.85] setFill];"
+      },
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "73",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "[bp appendBezierPathWithRect:NSMakeRect(oneQuarter*2,0,1,30)];"
+      }
+     ],
+     "text": {
+      "en": "The Svelte version draws a dark bar at the bottom, split into four parts for Shift, Control, Option and Command.",
+      "it": "La versione Svelte disegna una barra scura in basso, divisa in quattro parti per i tasti Shift, Control, Option e Command."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "97",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "if (_flags & NSEventModifierFlagShift)"
+      },
+      {
+       "blob": "b1a02b96e0f2d0dc57a967791a6b5a900c43dfc9",
+       "lines": "118",
+       "path": "keycastr/SvelteVisualizer.m",
+       "quote": "if (_flags & NSEventModifierFlagCommand)"
+      }
+     ],
+     "text": {
+      "en": "In the Svelte bar each modifier key is checked separately and its symbol changes color depending on whether it is pressed.",
+      "it": "Nella barra Svelte ogni tasto modificatore viene controllato separatamente e il suo simbolo cambia colore in base allo stato premuto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "134",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "keyEventTap = CGEventTapCreate(kCGSessionEventTap,"
+      },
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "150",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "mouseAndFlagsEventTap = CGEventTapCreate(kCGSessionEventTap,"
+      }
+     ],
+     "text": {
+      "en": "`KCEventTap` creates two event taps with `CGEventTapCreate`: one for keys and one for mouse and modifier events.",
+      "it": "`KCEventTap` crea due tap di eventi con `CGEventTapCreate`: uno per i tasti e uno per mouse e modificatori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "52",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "CGEventRef keyEventTapCallback("
+      },
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "62",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "[eventTap _noteKeyEvent:event];"
+      },
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "93",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "case kCGEventFlagsChanged:"
+      }
+     ],
+     "text": {
+      "en": "The `keyEventTapCallback` callback passes keys to `_noteKeyEvent`, while mouseAndFlagsEventTapCallback handles mouse events and the `kCGEventFlagsChanged` case.",
+      "it": "Il callback `keyEventTapCallback` passa i tasti a `_noteKeyEvent`, mentre mouseAndFlagsEventTapCallback gestisce i mouse e il caso `kCGEventFlagsChanged`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "256",
+       "path": "keycastr/KCAppController.m",
+       "quote": "keystroke.keyCode == self.toggleCastingShortcut.keyCode"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "267",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[currentVisualizer noteKeyEvent:keystroke];"
+      }
+     ],
+     "text": {
+      "en": "The key-receiving method compares the event with `toggleCastingShortcut` and, if it is not the shortcut, forwards it to `noteKeyEvent` of the current visualizer.",
+      "it": "Il metodo che riceve i tasti confronta `toggleCastingShortcut` e, se non è la scorciatoia, inoltra l'evento a `noteKeyEvent` del visualizzatore corrente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "330",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[KCVisualizer loadPluginsFromDirectory:[[NSBundle mainBundle] builtInPlugInsPath]];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "246",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[defaults addEntriesFromDictionary:[(Class<KCVisualizer>)visualizerClass visualizerDefaults]];"
+      }
+     ],
+     "text": {
+      "en": "`KCVisualizer` loads plugins from the bundle's built-in folder with `loadPluginsFromDirectory` and collects default values through `visualizerDefaults`.",
+      "it": "`KCVisualizer` carica i plugin dalla cartella integrata del bundle con `loadPluginsFromDirectory` e raccoglie i valori predefiniti tramite `visualizerDefaults`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b46f04e9e9502c9c7c486b5d75139b7a67abb890",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "KeyCastr enables you to share your keystrokes when creating screencasts"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "267",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[currentVisualizer noteKeyEvent:keystroke];"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "297",
+       "path": "keycastr/KCAppController.m",
+       "quote": "[mouseEventVisualizer noteMouseEvent:mouseEvent];"
+      }
+     ],
+     "text": {
+      "en": "KeyCastr shows on screen the keys you press and your mouse clicks while you record or present, so viewers can follow what you do.",
+      "it": "KeyCastr mostra sullo schermo i tasti che premi e i clic del mouse mentre registri o presenti, così chi guarda segue cosa fai."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "234",
+       "path": "keycastr/KCAppController.m",
+       "quote": "keyCombo.flags = NSEventModifierFlagControl | NSEventModifierFlagOption | NSEventModifierFlagCommand;"
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "256",
+       "path": "keycastr/KCAppController.m",
+       "quote": "keystroke.keyCode == self.toggleCastingShortcut.keyCode"
+      }
+     ],
+     "text": {
+      "en": "You start or stop recording with a keyboard shortcut; by default it combines Control, Option and Command with one other key.",
+      "it": "Per avviare o fermare la registrazione si usa una scorciatoia da tastiera: di default combina Control, Option e Command con un altro tasto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "136",
+       "path": "keycastr/KCAppController.m",
+       "quote": "if (![self installTap]) {"
+      },
+      {
+       "blob": "62748e5106aac42ebf9b92915541487d2bbf9750",
+       "lines": "145",
+       "path": "keycastr/KCEventTap.m",
+       "quote": "Could not create key event tap! Permissions needed..."
+      }
+     ],
+     "text": {
+      "en": "If macOS does not grant KeyCastr permission to receive events, recording does not start, and the internal error says permissions are needed.",
+      "it": "Se macOS non concede a KeyCastr il permesso di ricevere gli eventi, la registrazione non parte e l'errore interno dice proprio che servono permessi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "156",
+       "path": "keycastr/KCAppController.m",
+       "quote": "Send an optional nil keyUp event to avoid a stuck key."
+      },
+      {
+       "blob": "f1e123a9c1fa45b363497957e5f30a960191d8f5",
+       "lines": "129",
+       "path": "keycastr/KCAppController.m",
+       "quote": "NSWorkspaceDidActivateApplicationNotification"
+      }
+     ],
+     "text": {
+      "en": "When the active application changes, KeyCastr sends the visualizer an empty key release so that a key does not stay stuck.",
+      "it": "Quando cambia l'applicazione attiva, KeyCastr manda al visualizzatore un rilascio vuoto per evitare che un tasto resti bloccato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.11.1"
+}

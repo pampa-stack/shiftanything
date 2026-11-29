@@ -1,6 +1,6 @@
 # Le spiegazioni di EE (#120)
 
-La sezione EE · Explain Everything spiega un'app a due livelli: **base** (per chi non è tecnico) e **avanzato** (tecnico), in tre parti: logica, come funziona il codice, design system. Ogni frase cita il file (o la pagina) da cui viene, con la versione e il commit del repo. Questo documento descrive il **formato**, il **file firmato** e lo **strumento** che li produce. Nessuna schermata: le interfacce aspettano `specs/sezioni-nuove/DESIGN.md` (#119). Specifica completa: [specs/ee-spiegazioni-120](../specs/ee-spiegazioni-120/spec.md).
+La sezione EE spiega un'app a due livelli: **base** (per chi non è tecnico) e **avanzato** (tecnico), in tre parti: logica, come funziona il codice, design system. Ogni frase cita il file (o la pagina) da cui viene, con la versione e il commit del repo. Questo documento descrive il **formato**, il **file firmato** e lo **strumento** che li produce. Nessuna schermata: le interfacce aspettano `specs/sezioni-nuove/DESIGN.md` (#119). Specifica completa: [specs/ee-spiegazioni-120](../specs/ee-spiegazioni-120/spec.md).
 
 ## Cosa c'è
 

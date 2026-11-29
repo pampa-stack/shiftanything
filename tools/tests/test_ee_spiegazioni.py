@@ -253,10 +253,13 @@ class RevisioneTests(Fixture):
             ee.check_entry(self.entry(good_sections(), comando="rm -rf"), self.clone, readme=README)
 
     def test_identificatore_che_sta_solo_nel_percorso_rifiutato(self):
-        for name in ("src", "a", "main"):
+        for name in ("sr", "a", "rs", "inventata", "other/main.rs"):
             with self.subTest(name=name), self.assertRaises(cr.Refused):
                 ee.check_entry(self.with_claim(it=f"Usa `{name}` qui.", en=f"Uses `{name}` here."), self.clone, readme=README)
         ee.check_entry(self.with_claim(it="Il file `main.rs` è l'ingresso.", en="The `main.rs` file is the entry."), self.clone, readme=README)
+        ee.check_entry(self.with_claim(it="Il file `src/main.rs` è l'ingresso.", en="The `src/main.rs` file is the entry."), self.clone, readme=README)
+        ee.check_entry(self.with_claim(it="La cartella `src` contiene l'ingresso.", en="The `src` folder holds the entry."), self.clone, readme=README)
+        ee.check_entry(self.with_claim(it="Il modulo `main` è l'ingresso.", en="The `main` module is the entry."), self.clone, readme=README)
         ee.check_entry(self.with_claim(it="La funzione `passo_1` esiste.", en="The `passo_1` function exists."), self.clone, readme=README)
 
     def test_il_modello_non_riceve_le_chiavi(self):
@@ -754,6 +757,24 @@ class FirmaTests(Fixture):
         document["entries"][0]["model"] = "un-altro"
         with self.assertRaises(cr.Refused):
             ee.check_document(json.dumps(document).encode(), self.out)
+
+    def test_il_ricontrollo_elenca_tutte_le_voci_che_non_passano(self):
+        second = json.loads((self.data / "alfa.json").read_text())
+        second["id"] = "beta"
+        ee.seal(second)
+        (self.data / "beta.json").write_text(json.dumps(second))
+        cards = self.root / "cards.json"
+        cards.write_text(json.dumps([self.card, {**self.card, "id": "beta"}]))
+        calls = []
+
+        def failing(entry, clone=None, card=None):
+            calls.append(entry["id"])
+            raise cr.Refused("citazione falsa")
+
+        with mock.patch.object(ee, "CARDS", cards), mock.patch.object(ee, "recheck_entry", failing), self.assertRaises(cr.Refused) as why:
+            ee.build(self.out, recheck=True)
+        self.assertEqual(calls, ["alfa", "beta"])
+        self.assertIn("2 voci su 2", str(why.exception))
 
     def test_id_doppi_nel_file_rifiutati(self):
         document = json.loads(self.built())

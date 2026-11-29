@@ -552,7 +552,18 @@ def check_claim(claim, where, level, ctx):
         cited_all.append(cited)
     if ctx["verifying"] and not errors:
         corpus = squash("\n".join(cited_all))
-        names = {str(cite.get(("path" if ctx["mode"] == "code" else "url")) or "").rsplit("/", 1)[-1] for cite in cites}
+        names = set()
+        for cite in cites:
+            where_from = str(cite.get("path" if ctx["mode"] == "code" else "url") or "")
+            parts = [part for part in where_from.split("/") if part]
+            names.add(where_from)  # il percorso intero
+            if parts:
+                names.add(parts[-1])  # il nome del file
+                stem = parts[-1].rsplit(".", 1)[0]
+                if len(stem) >= 4:
+                    names.add(stem)  # il nome senza estensione
+            names.update(part for part in parts[:-1] if len(part) >= 3)  # le cartelle del percorso
+            names.update("/".join(parts[i:]) for i in range(len(parts) - 1))  # un pezzo finale del percorso, da una cartella in poi
         if level == "advanced":
             for lang in ("it", "en"):
                 for name in re.findall(r"`([^`\n]{1,80})`", texts[lang]):
@@ -1073,8 +1084,14 @@ def build(out_dir, today=None, recheck=False):
     check_card_match(entries, cards)
     if recheck:
         by_id = {card["id"]: card for card in cards}
+        failures = []
         for entry in entries:
-            recheck_entry(entry, card=by_id[entry["id"]])
+            try:
+                recheck_entry(entry, card=by_id[entry["id"]])
+            except Refused as why:
+                failures.append(f"{entry['id']}: {why}")
+        if failures:
+            raise Refused(f"{len(failures)} voci su {len(entries)} non passano il ricontrollo:\n" + "\n".join(failures))
     files = {entry["id"]: render_entry(entry) for entry in entries}
     rows = [index_row(entry, files[entry["id"]]) for entry in entries]
     edition = load_edition()

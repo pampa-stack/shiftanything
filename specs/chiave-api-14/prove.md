@@ -51,6 +51,10 @@ Profilo isolato con `--lifecycle`. Con l'API spenta la porta non risponde. Acces
 
 Seconda chiave «agente-installa» (lettura, installare, togliere): curl chiede di installare LocalSend → la finestra chiede l'approvazione (cattura 2) → approvata → LocalSend 1.19.0 installata; poi curl chiede di toglierla → approvazione (cattura 3) → tolta. Revoca dalla finestra → 401 per entrambe; 0 voci nel portachiavi; `keys.json` vuoto. Ricerca del segreto in `/home`, `/tmp`, `/var/log` e cartella runtime: 0 file.
 
+### Linux, codice finale (dopo la revisione, commit 69269a7)
+
+40 connessioni senza chiave che annunciano un corpo di 8.000 byte e ne mandano 1: tutte rifiutate subito con 401; una richiesta con chiave subito dopo risponde 200 in 8 ms. Senza chiave 401, Host estraneo 421, Origin 403, installare con la sola lettura 403. Revoca dalla finestra: «Chiave revocata: agente-finale» nella regione viva (cattura linux-6), poi 401, 0 voci nel portachiavi, 0 file con la chiave.
+
 ### macOS (Pro, binario compilato sull'Air)
 
 Sull'Air mancano i permessi di registrazione schermo e di assistenza per guidare la finestra via ssh, quindi lo stesso binario arm64 è girato sul Pro guidato con `orca computer`. Nel profilo isolato (home finta con `CFFIXED_USER_HOME`) il Keychain non si raggiunge: l'app mostra «System keyring unavailable: … A default keychain could not be found» e non salva niente, come deve. Prova in modalità portatile (dati propri, home vera): chiave «agente-mac» nel Keychain di login (`security find-generic-password`), catalogo e inventario 200, installare 403, senza chiave 401, Host estraneo 421, Origin 403, indirizzo di rete nessuna risposta; revoca → 401 e voce sparita dal Keychain (cattura mac-1). Ricerca del segreto nella cartella portatile e in `~/Library/{Caches,Logs,Saved Application State,WebKit,HTTPStorages}`: 0 file. Una ricerca su tutta la home del Pro è stata fermata dopo 30 minuti senza finire.

@@ -151,7 +151,7 @@ impl LauncherUi {
                                 }
                             });
                             ui.label(&app.author);
-                            agent_control(ui, app, false);
+                            agent_control(ui, app, false, TABLE_AGENT_WIDTH);
                             ui.hyperlink_to(&app.license, &app.license_url);
                             ui.horizontal(|ui| {
                                 if let Some(stars) = &app.stars {
@@ -270,6 +270,16 @@ impl LauncherUi {
         if response.clicked() {
             self.curated.detail = Some(app.id.clone());
         }
+        // This layout places the first item at the right edge.
+        let platforms: Vec<_> = [
+            ("linux", "Linux", egui::include_image!("../../../assets/shiftanything/linux.png")),
+            ("windows", "Windows", egui::include_image!("../../../assets/shiftanything/windows.png")),
+            ("macos", "macOS", egui::include_image!("../../../assets/shiftanything/macos.svg")),
+        ]
+        .into_iter()
+        .filter_map(|(platform, label, image)| app.platform_source(platform).map(|source| (label, image, source)))
+        .collect();
+        let mut label_below = false;
         ui.horizontal(|ui| {
             ui.label(match app.delivery.as_str() {
                 "self-hosted" => tl!("Self-hosted"),
@@ -277,21 +287,29 @@ impl LauncherUi {
                 _ => tl!("Desktop app"),
             });
             ui.hyperlink_to(&app.license, &app.license_url);
-            agent_control(ui, app, true);
+            // The label gets what the platform icons leave; on a narrow card next to a long licence that is too
+            // little, and the label goes on the line below instead of under the icons.
+            let icons = platforms.len() as f32 * (PLATFORM_ICON + ui.spacing().item_spacing.x);
+            let room = ui.available_width() - icons - ui.spacing().item_spacing.x;
+            // A short label stays on the row when it fits whole; a long one needs at least a table column's width.
+            let needed = agent_words(app, true).map_or(0.0, |words| {
+                egui::WidgetText::from(words).into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, egui::TextStyle::Body).size().x
+            });
+            if room >= needed.min(TABLE_AGENT_WIDTH) {
+                agent_control(ui, app, true, room);
+            } else {
+                label_below = true;
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                for (platform, label, image) in [
-                    // This layout places the first item at the right edge.
-                    ("linux", "Linux", egui::include_image!("../../../assets/shiftanything/linux.png")),
-                    ("windows", "Windows", egui::include_image!("../../../assets/shiftanything/windows.png")),
-                    ("macos", "macOS", egui::include_image!("../../../assets/shiftanything/macos.svg")),
-                ] {
-                    if let Some(source) = app.platform_source(platform) {
-                        ui.add(egui::Image::new(image).fit_to_exact_size(egui::vec2(15.0, 15.0)).alt_text(label))
-                            .on_hover_text(format!("{label}\n{source}"));
-                    }
+                for (label, image, source) in &platforms {
+                    ui.add(egui::Image::new(image.clone()).fit_to_exact_size(egui::vec2(PLATFORM_ICON, PLATFORM_ICON)).alt_text(*label))
+                        .on_hover_text(format!("{label}\n{source}"));
                 }
             });
         });
+        if label_below {
+            ui.horizontal(|ui| agent_control(ui, app, true, ui.available_width()));
+        }
         if !app.alternatives.is_empty() {
             ui.label(format!("{} · {}", tl!("Alternative to"), app.alternatives.join(", ")));
         }
@@ -491,44 +509,55 @@ fn agent_entry_line(entry: &AgentEntry) -> Option<String> {
 /// How an AI agent can control the app. Not checked and nothing found read differently; the label
 /// and link come from the best entry (official MCP, community MCP from 5 stars, CLI, API) and every entry with a label is in the hover text.
 /// A label with stars and a licence is long: it wraps inside a width of its own, so it does not widen the
-/// table column (`short_mcp` is the card). On a card narrower than about 300 points the platform icons may still
-/// crowd it: the live check on the real app looks at that.
-fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
-    let width = if short_mcp { (ui.available_width() - 75.0).max(110.0) } else { TABLE_AGENT_WIDTH };
+/// table column or push the platform icons off a card (`short_mcp` is the card, `width` the room it has).
+fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool, width: f32) {
+    let Some(words) = agent_words(app, short_mcp) else {
+        // No label (only a community MCP under 5 stars): an empty cell, so a table row keeps its columns.
+        ui.allocate_space(egui::Vec2::ZERO);
+        return;
+    };
     match app.agent_control() {
         AgentControl::Unchecked => {
-            ui.label(tl!("Control unverified"));
+            ui.label(words);
         }
         AgentControl::NoneFound(found) => {
-            wrapped(ui, width, |ui| {
-                ui.hyperlink_to(tl!("No API, CLI or MCP found"), &found.source).on_hover_text(&found.verified_at);
-            });
+            wrapped_link(ui, width, words, &found.source).on_hover_text(&found.verified_at);
         }
         AgentControl::Found(entries) => {
-            if let Some((best, label)) = best_label(entries) {
+            if let Some((best, _)) = best_label(entries) {
                 let hover = entries.iter().filter_map(agent_entry_line).collect::<Vec<_>>().join("\n");
-                wrapped(ui, width, |ui| {
-                    ui.hyperlink_to(agent_label_text(label, short_mcp), best.source()).on_hover_text(hover);
-                });
-            } else {
-                // No label (only a community MCP under 5 stars): an empty cell, so a table row keeps its columns.
-                ui.allocate_space(egui::Vec2::ZERO);
+                wrapped_link(ui, width, words, best.source()).on_hover_text(hover);
             }
         }
     }
 }
 
-/// `add_contents` in a column of at most `width` points whose text wraps, even inside a row that does not.
-fn wrapped(ui: &mut egui::Ui, width: f32, add_contents: impl FnOnce(&mut egui::Ui)) {
-    ui.vertical(|ui| {
-        ui.set_max_width(width);
-        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
-        add_contents(ui);
-    });
+/// The words of an app's agent control label, or none when it has no label.
+fn agent_words(app: &curated::App, short_mcp: bool) -> Option<String> {
+    match app.agent_control() {
+        AgentControl::Unchecked => Some(tl!("Control unverified").to_owned()),
+        AgentControl::NoneFound(_) => Some(tl!("No API, CLI or MCP found").to_owned()),
+        AgentControl::Found(entries) => best_label(entries).map(|(_, label)| agent_label_text(label, short_mcp)),
+    }
 }
 
-/// The width of the agent control cell in the table, in points.
+/// A link at most `width` points wide whose text wraps, even inside a row that does not. It is laid out once to
+/// learn its size and then placed as one widget of that size, so the row centres it like the text beside it.
+fn wrapped_link(ui: &mut egui::Ui, width: f32, text: impl Into<egui::WidgetText>, url: impl ToString) -> egui::Response {
+    let text = text.into();
+    let size = text.clone().into_galley(ui, Some(egui::TextWrapMode::Wrap), width, egui::TextStyle::Body).size();
+    ui.scope(|ui| {
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+        // One point more than the text, so rounding does not wrap it a line earlier than measured.
+        ui.add_sized(size + egui::vec2(1.0, 0.0), egui::Hyperlink::from_label_and_url(text, url))
+    })
+    .inner
+}
+
+/// The width of the agent control cell in the table, in points, and the least a card gives it beside the platform icons.
 const TABLE_AGENT_WIDTH: f32 = 110.0;
+/// The side of a platform icon on a card, in points.
+const PLATFORM_ICON: f32 = 15.0;
 
 #[cfg(test)]
 mod tests {
@@ -562,7 +591,7 @@ mod tests {
                 marks.clear();
                 egui::Grid::new("table").show(ui, |ui| {
                     for app in [with, without] {
-                        agent_control(ui, app, false);
+                        agent_control(ui, app, false, TABLE_AGENT_WIDTH);
                         marks.push(ui.label("next column").rect.left());
                         ui.end_row();
                     }

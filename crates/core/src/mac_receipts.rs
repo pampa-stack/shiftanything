@@ -55,14 +55,6 @@ pub const EXEMPT: &[(&str, &str)] = &[
         "Not cycled: its Info.plist asks for the microphone (NSMicrophoneUsageDescription, audio-input entitlement) in 0.20.1 and 0.21.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",
     ),
     (
-        "drawio",
-        "A third-party app verified on macOS whose generic `drawio-<version>-macos-arm64.dmg` name the generic rule also reads; its macOS cycle is not part of #123, which covers the Craft apps and SolidCraft (docs/verification/ricevute-altre-app-123/perimetro.md lists it with the other 36).",
-    ),
-    (
-        "handy",
-        "A third-party app verified on macOS whose disk image the generic rule also reads; its macOS cycle is not part of #123, which covers the Craft apps and SolidCraft (docs/verification/ricevute-altre-app-123/perimetro.md lists it with the other 36).",
-    ),
-    (
         "lightcraft",
         "Not cycled: its Info.plist asks to control other apps (NSAppleEventsUsageDescription, apple-events entitlement) in 0.21.1 and 0.22.0, and the Mac the cycles ran on is a person's own, where opening it could put a permission prompt on their screen.",
     ),

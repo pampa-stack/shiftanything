@@ -1023,6 +1023,74 @@ mod tests {
         assert!(recipe_platform_verified(&lu, Platform { os: Os::FreeBsd, arch: Arch::X64 }));
     }
 
+    /// Handy and draw.io on macOS (#164): a disk image is taken only when its name and digest are a receipt's
+    /// (`reviewed_assets`); a release with the right name and any other digest, or none, is not.
+    #[test]
+    fn handy_and_drawio_take_a_mac_disk_image_only_with_its_receipt() {
+        use crate::curated::{DRAWIO, HANDY};
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let fake = |repo: &str, tag: &str, name: &str, sha256: Option<&str>| {
+            let mut release = crate::release::release_from_sums(repo, tag, &[]);
+            release.assets = vec![crate::release::Asset {
+                name: name.to_string(),
+                url: format!("{}{tag}/{name}", crate::release::download_prefix(repo)),
+                size: 1_000_000,
+                sha256: sha256.map(str::to_string),
+            }];
+            release
+        };
+        let picked = |app: &crate::CraftApp, release: &Release| {
+            let stems: Vec<&str> = app.stems().collect();
+            pick_asset(release, &stems, mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.name.clone())
+        };
+        let random = "c".repeat(64);
+        // The names the generic rule reads, and the publishers' real ones, on a release nobody reviewed.
+        for (app, tag, version, names) in [
+            (HANDY, "v9.8.7", "9.8.7", ["handy-9.8.7-macos-universal.dmg", "handy-9.8.7-macos-arm64.dmg", "Handy_9.8.7_aarch64.dmg"]),
+            (DRAWIO, "v9.8.7", "9.8.7", ["draw.io-9.8.7-macos-arm64.dmg", "draw.io-9.8.7-macos-universal.dmg", "draw.io-arm64-9.8.7.dmg"]),
+        ] {
+            assert_eq!(release_version(&fake(app.repo, tag, names[0], None)), Some(version.to_string()));
+            for name in names {
+                for digest in [Some(random.as_str()), None] {
+                    let release = fake(app.repo, tag, name, digest);
+                    assert_eq!(picked(&app, &release), None, "{} takes {name} with digest {digest:?} and no receipt", app.id);
+                }
+            }
+        }
+        // A receipt's release is still taken, with its own asset; one changed digit or byte of size is not.
+        for (app, tag) in [(HANDY, "v0.10.2"), (DRAWIO, "v32.7.4")] {
+            let release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let name = picked(&app, &release).unwrap_or_else(|| panic!("{} lost its receipt's disk image", app.id));
+            // Only Apple Silicon takes it, and a newer release without a receipt falls back to this one (#105).
+            let intel = Platform { arch: Arch::X64, ..mac };
+            let stems: Vec<&str> = app.stems().collect();
+            assert!(pick_asset(&release, &stems, intel, &[PackageKind::Dmg]).is_none(), "{} on an Intel Mac", app.id);
+            assert!(reviewed_recipe_on(&stems, mac), "{} is not on the macOS list the fallback reads", app.id);
+            let receipt = release.assets.iter().find(|asset| asset.name == name).unwrap();
+            let mut wrong_digest = release.clone();
+            wrong_digest.assets.iter_mut().find(|asset| asset.name == name).unwrap().sha256 = Some(random.clone());
+            assert_eq!(picked(&app, &wrong_digest), None, "{}: the receipt's name with another digest", app.id);
+            let mut wrong_size = release.clone();
+            wrong_size.assets.iter_mut().find(|asset| asset.name == name).unwrap().size = receipt.size + 1;
+            assert_eq!(picked(&app, &wrong_size), None, "{}: the receipt's name with another size", app.id);
+            let mut fork = release.clone();
+            fork.assets.iter_mut().find(|asset| asset.name == name).unwrap().url =
+                format!("https://github.com/someone/{}/releases/download/{tag}/{name}", app.id);
+            assert_eq!(picked(&app, &fork), None, "{}: the receipt's file from another repository", app.id);
+            let mut prerelease = release.clone();
+            prerelease.prerelease = true;
+            assert_eq!(picked(&app, &prerelease), None, "{}: a pre-release with the receipt's file", app.id);
+            let mut moved = release.clone();
+            moved.version = Some(crate::version::Version::new(9, 9, 9));
+            assert_eq!(picked(&app, &moved), None, "{}: the receipt's file under another version", app.id);
+        }
+    }
+
+    fn release_version(release: &Release) -> Option<String> {
+        release.version.as_ref().map(ToString::to_string)
+    }
+
     #[test]
     fn openscreen_and_neovide_route_only_reviewed_appimages_on_linux_x64() {
         use crate::curated::{NEOVIDE, OPENSCREEN};

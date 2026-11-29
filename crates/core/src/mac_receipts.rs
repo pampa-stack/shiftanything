@@ -28,6 +28,7 @@ pub const APPS: &[(&str, &str)] = &[
     ("anicraft", "storytold/anicraft"),
     ("cadcraft", "storytold/cadcraft"),
     ("deckcraft", "storytold/deckcraft"),
+    ("designcraft", "storytold/designcraft"),
     ("effectcraft", "storytold/effectcraft"),
     ("figcraft", "storytold/figcraft"),
     ("pdfcraft", "storytold/pdfcraft"),
@@ -42,7 +43,6 @@ pub const APPS: &[(&str, &str)] = &[
 /// fails when an app that takes a never-reviewed release is in neither list, or when an entry here
 /// is not such an app any more.
 pub const EXEMPT: &[(&str, &str)] = &[
-    ("designcraft", "Its cycle on this branch is still to run (#123); it leaves this list in the change that brings its log."),
     ("solidcraft", "Its cycle on this branch is still to run (#123); it leaves this list in the change that brings its log."),
     (
         "filmcraft",
@@ -110,6 +110,20 @@ pub const RECEIPTS: &[MacReceipt] = &[
         name: "deckcraft-0.19.1-macos-universal.dmg",
         size: 114_480_941,
         sha256: "a5233f28b031b74edc4a07df2a0068d43b82ccadfdac865f145765d28b2ce746",
+    },
+    MacReceipt {
+        repo: "storytold/designcraft",
+        tag: "v0.22.0",
+        name: "designcraft-0.22.0-macos-universal.dmg",
+        size: 277_520_533,
+        sha256: "46ad9c9826ec5915d4682d22b5add6dab96e34b4b1ae77bdaec2284412dd3443",
+    },
+    MacReceipt {
+        repo: "storytold/designcraft",
+        tag: "v0.21.1",
+        name: "designcraft-0.21.1-macos-universal.dmg",
+        size: 276_940_818,
+        sha256: "9964d13556c7e0f03abf6f4ab20bde8a9d6c9db744d4d3cc6c67753862064f00",
     },
     MacReceipt {
         repo: "storytold/effectcraft",

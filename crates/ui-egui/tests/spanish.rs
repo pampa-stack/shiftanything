@@ -120,7 +120,7 @@ fn spanish_ui_translates_labels_dates_and_messages() {
     snapshot(&mut h, "grid-es-dark");
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
-    h.get_by_label("My apps");
+    h.get_by_label("Mis aplicaciones");
     h.get_by_label("Edición de imágenes");
     h.get_by_label("Actualizar a 0.5.0");
     h.get_by_label_contains("Verificando la suma de comprobación…");

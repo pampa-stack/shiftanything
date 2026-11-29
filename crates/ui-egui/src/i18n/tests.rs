@@ -2,6 +2,7 @@
 //! lookups.
 
 use std::collections::{BTreeSet, HashSet};
+use std::io::Write;
 
 use super::catalog::{Catalog, unescape};
 use super::lang::{name_sort_key, plural_bosnian, plural_czech, plural_east_slavic, plural_polish};
@@ -223,6 +224,232 @@ fn complete_catalogs_cover_every_ui_literal() {
         gaps.extend(plurals.iter().filter(|k| lang.catalog().plural(k, 0).is_none()).map(|k| format!("{}: @plural {k}", lang.code())));
     }
     assert!(gaps.is_empty(), "{} rows missing from complete catalogs: {gaps:#?}", gaps.len());
+}
+
+/// Rows a complete catalog keeps identical to the English source on purpose, as
+/// (languages, context, English source, why). `*` means every language. Anything not listed here
+/// must differ from English, so a phrase copied over without translating fails the test.
+const KEPT_IN_ENGLISH: &[(&str, &str, &str, &str)] = &[
+    ("*", "", "Launcher", "product name"),
+    ("*", "", "Craft App Suite", "product name"),
+    ("*", "", "Discord", "product name"),
+    ("*", "", "GitHub", "product name"),
+    ("*", "", "ArtCraft", "product name"),
+    ("*", "", "ArtCraft Launcher", "product name"),
+    ("*", "", "ArtCraft Launcher {version}", "product name and a number"),
+    ("*", "", "{name} {version}", "only placeholders, no words"),
+    ("bs,de,pl,pt-BR", "", "Status", "the language uses the same word"),
+    ("bs", "", "Tarball (.tar.gz)", "name of a file format"),
+    ("cs,de,fr,hu,ja,ka,pl,pt-BR", "", "OK", "the same button word in the language"),
+    ("de", "", "Updates", "German uses the same word"),
+    ("de", "", "Name", "German uses the same word"),
+    ("de", "", "Website", "German uses the same word"),
+    ("de", "", "Community", "German uses the same word"),
+    ("de", "", "App", "German uses the same word"),
+    ("de", "column", "App", "German uses the same word"),
+    ("de", "", "Apps", "German uses the same word"),
+    ("de", "", "Name (A–Z)", "German uses the same word"),
+    ("de", "", "Name (Z–A)", "German uses the same word"),
+    ("de", "", "Nightly", "German uses the same word"),
+    ("de,pl,pt-BR", "", "Offline", "the language uses the same word"),
+    ("de,fr", "", "Version", "the language uses the same word"),
+    ("de,fr", "column", "Version", "the language uses the same word"),
+    ("de,fr", "", "Version {version}", "the language uses the same word"),
+    ("de,fr", "", "Version {latest}", "the language uses the same word"),
+    ("fr", "", "Auto", "French uses the same word"),
+    ("fr", "", "Stable", "French uses the same word"),
+    ("fr", "", "Documentation", "French uses the same word"),
+    ("fr", "", "Contact", "French uses the same word"),
+    ("fr", "", "Absent", "French uses the same word"),
+    ("fr", "", "Source", "French uses the same word"),
+    ("fr", "", "Installable", "French uses the same word"),
+    ("fr,cs,pl,pt-BR", "", "E-commerce", "the language uses the same word"),
+    ("pl", "", "Ranking", "Polish uses the same word"),
+    ("fr", "", "Sources", "French uses the same word"),
+    ("pl,pt-BR", "", "link", "the language uses the same word"),
+];
+
+/// Can `c` appear in text written in `lang`'s own script? `None` for the Latin-script languages,
+/// where a cognate can legitimately look like the English word.
+fn in_own_script(lang: &str, c: char) -> Option<bool> {
+    Some(match lang {
+        "ru" | "uk" => ('\u{0400}'..='\u{04ff}').contains(&c),
+        "ka" => ('\u{10a0}'..='\u{10ff}').contains(&c),
+        "ja" => ('\u{3040}'..='\u{30ff}').contains(&c) || ('\u{4e00}'..='\u{9fff}').contains(&c),
+        "zh-CN" | "zh-TW" => ('\u{4e00}'..='\u{9fff}').contains(&c),
+        _ => return None,
+    })
+}
+
+/// Sources whose translation keeps a Latin name on purpose (a file format).
+const LATIN_BY_NAME: &[&str] = &["Tarball (.tar.gz)"];
+
+/// Does `translation` have words, none of them in `lang`'s own script? Placeholders such as
+/// `{day}` are not words.
+fn written_in_another_script(lang: &str, translation: &str) -> bool {
+    let mut words = String::new();
+    let mut in_placeholder = false;
+    for c in translation.chars() {
+        match c {
+            '{' => in_placeholder = true,
+            '}' => in_placeholder = false,
+            _ if !in_placeholder => words.push(c),
+            _ => {}
+        }
+    }
+    let letters: Vec<char> = words.chars().filter(|c| c.is_alphabetic()).collect();
+    !letters.is_empty() && letters.iter().all(|c| in_own_script(lang, *c) == Some(false))
+}
+
+/// A row that is the English text over again.
+fn copies_english(context: &str, source: &str, translation: &str) -> bool {
+    if context == "@plural" {
+        // Forms are checked one by one: a language with 1 or 3 forms never equals the English pair.
+        let english: Vec<&str> = source.split('|').collect();
+        translation.split('|').any(|form| english.contains(&form))
+    } else {
+        source == translation
+    }
+}
+
+/// What the scan of the complete catalogs found, for the report below.
+#[derive(Default)]
+struct Findings {
+    /// Rows that are still the English text and aren't in `KEPT_IN_ENGLISH`.
+    copied: Vec<String>,
+    /// Rows with words, none of them in the language's own script.
+    wrong_script: Vec<String>,
+    /// `KEPT_IN_ENGLISH` entries that no longer match a row identical to English.
+    stale: Vec<String>,
+}
+
+impl Findings {
+    fn count(&self) -> usize {
+        self.copied.len() + self.wrong_script.len() + self.stale.len()
+    }
+}
+
+/// Scan every complete catalog for rows left in English.
+fn scan(complete: &[&LangInfo]) -> Findings {
+    let mut found = Findings::default();
+    let mut seen = HashSet::new();
+    for lang in complete {
+        for (line, context, source, translation) in rows(lang) {
+            if context == "@id" {
+                continue;
+            }
+            let (source, translation) = (unescape(source), unescape(translation));
+            let kept = KEPT_IN_ENGLISH
+                .iter()
+                .position(|(langs, c, s, _)| *c == context && *s == source && (*langs == "*" || langs.split(',').any(|code| code == lang.code)));
+            if copies_english(context, &source, &translation) {
+                match kept {
+                    Some(entry) => {
+                        seen.insert((entry, lang.code));
+                    }
+                    None => found.copied.push(format!("{}: {context:?} {source:?} (line {line})", lang.code)),
+                }
+            } else if kept.is_none() && !LATIN_BY_NAME.contains(&source.as_str()) && written_in_another_script(lang.code, &translation) {
+                found.wrong_script.push(format!("{}: {translation:?} is not in the language's own script (line {line})", lang.code));
+            }
+        }
+    }
+    for (entry, (langs, context, source, _)) in KEPT_IN_ENGLISH.iter().enumerate() {
+        for lang in complete {
+            if (*langs == "*" || langs.split(',').any(|code| code == lang.code)) && !seen.contains(&(entry, lang.code)) {
+                found.stale.push(format!("{}: KEPT_IN_ENGLISH {context:?} {source:?} matches no row identical to English", lang.code));
+            }
+        }
+    }
+    found
+}
+
+/// Rows left in English are a warning, not a failure: a feature PR adds English only and the
+/// translations follow (AGENTS.md rule 16). The warning is cut to its first rows; with `strict`
+/// they fail instead, for the check before a release, and the error lists every row.
+fn gate(found: &Findings, strict: bool) -> Result<Option<String>, String> {
+    const SHOWN: usize = 60;
+    if found.count() == 0 {
+        return Ok(None);
+    }
+    let all: Vec<&String> = found.copied.iter().chain(&found.wrong_script).chain(&found.stale).collect();
+    let shown = if strict { all.len() } else { all.len().min(SHOWN) };
+    let mut message = format!("{} catalog rows are not translated (list them in KEPT_IN_ENGLISH if English is right):\n", all.len());
+    for row in all.iter().take(shown) {
+        message.push_str(&format!("  {row}\n"));
+    }
+    if all.len() > shown {
+        message.push_str(&format!("  ... and {} more; run with SHIFT_REQUIRE_TRANSLATIONS=1 for the whole list\n", all.len() - shown));
+    }
+    if strict { Err(message) } else { Ok(Some(message)) }
+}
+
+/// Before a release: `SHIFT_REQUIRE_TRANSLATIONS=1 cargo test -p artcraft-launcher-ui-egui --lib
+/// i18n::tests::complete_catalogs_translate_every_row_unless_kept_in_english` (see `README.md`).
+#[test]
+fn complete_catalogs_translate_every_row_unless_kept_in_english() {
+    let complete: Vec<&LangInfo> = LANGUAGES.iter().filter(|l| l.complete_menus).collect();
+    for (langs, _, source, why) in KEPT_IN_ENGLISH {
+        assert!(!why.is_empty(), "{source:?} needs a reason");
+        for code in langs.split(',').filter(|code| *code != "*") {
+            assert!(complete.iter().any(|l| l.code == code), "KEPT_IN_ENGLISH names {code}, which is not a complete catalog");
+        }
+    }
+    let strict = std::env::var("SHIFT_REQUIRE_TRANSLATIONS").is_ok_and(|v| v == "1");
+    match gate(&scan(&complete), strict) {
+        Err(message) => panic!("{message}"),
+        // Straight to stderr: the test harness would hide an `eprintln!` from a passing test.
+        Ok(Some(warning)) => drop(writeln!(std::io::stderr().lock(), "warning: {warning}")),
+        Ok(None) => {}
+    }
+}
+
+#[test]
+fn rows_left_in_english_warn_by_default_and_fail_when_translations_are_required() {
+    let none = Findings::default();
+    assert!(matches!(gate(&none, false), Ok(None)) && matches!(gate(&none, true), Ok(None)), "nothing to report passes either way");
+    for found in [
+        Findings { copied: vec!["fr: \"\" \"Search\" (line 1)".into()], ..Findings::default() },
+        Findings { wrong_script: vec!["ru: \"Settings\" (line 2)".into()], ..Findings::default() },
+        Findings { stale: vec!["de: KEPT_IN_ENGLISH \"\" \"Name\"".into()], ..Findings::default() },
+    ] {
+        let warning = gate(&found, false).expect("a missing translation never blocks a PR").expect("but it is reported");
+        assert!(warning.starts_with("1 catalog rows"), "{warning}");
+        let message = gate(&found, true).expect_err("required translations fail");
+        assert!(message.starts_with("1 catalog rows"), "{message}");
+    }
+}
+
+#[test]
+fn the_warning_is_cut_short_but_the_required_error_lists_every_row() {
+    let many = Findings { copied: (0..100).map(|i| format!("fr: row {i}")).collect(), ..Findings::default() };
+    let warning = gate(&many, false).expect("no failure").expect("reported");
+    assert!(
+        warning.starts_with("100 catalog rows")
+            && warning.contains("fr: row 59")
+            && !warning.contains("fr: row 60")
+            && warning.contains("and 40 more"),
+        "{warning}"
+    );
+    let error = gate(&many, true).expect_err("required translations fail");
+    assert!(error.contains("fr: row 0\n") && error.contains("fr: row 99\n") && !error.contains("more;"), "{error}");
+}
+
+#[test]
+fn a_row_in_the_wrong_script_is_caught_but_placeholders_are_not_words() {
+    assert!(written_in_another_script("ru", "Settings"));
+    assert!(written_in_another_script("ja", "Back"));
+    assert!(!written_in_another_script("ru", "Открыть на GitHub"));
+    assert!(!written_in_another_script("ru", "{day}.{month}.{year}"));
+    assert!(!written_in_another_script("de", "Einstellungen"));
+}
+
+#[test]
+fn a_plural_row_copied_from_english_is_caught() {
+    assert!(copies_english("@plural", "{n} app|{n} apps", "{n} apps"));
+    assert!(copies_english("@plural", "{n} app|{n} apps", "{n} app|{n} apps"));
+    assert!(!copies_english("@plural", "{n} app|{n} apps", "{n} приложение|{n} приложения|{n} приложений"));
+    assert!(!copies_english("", "Search", "Suche"));
 }
 
 #[test]

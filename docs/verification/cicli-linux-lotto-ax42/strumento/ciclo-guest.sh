@@ -27,9 +27,10 @@ run() { timeout 1500 "$probe" "$id" "$1"; }
 # steps (install, update, remove) keep the network.
 show() {
     local status=0
-    sudo iptables -I OUTPUT 1 -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT
+    # SHIFT_LOT_NET=1 keeps the network for an app that cannot show a window without it (chaiNNer downloads its Python first).
+    if [[ ${SHIFT_LOT_NET:-0} != 1 ]]; then sudo iptables -I OUTPUT 1 -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT; fi
     OUT=$out PROBE=$probe timeout 1500 dbus-run-session -- bash "$here/mostra.sh" "$id" "$1" "$settle" "$pattern" || status=$?
-    sudo iptables -D OUTPUT -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT
+    if [[ ${SHIFT_LOT_NET:-0} != 1 ]]; then sudo iptables -D OUTPUT -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT; fi
     return "$status"
 }
 # The system refusing the permission (polkit says no): the job must fail, nothing may change, nothing may be

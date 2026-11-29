@@ -1,0 +1,88 @@
+{
+  "catture": [
+    {
+      "file": "chainner/current.png",
+      "sha256": "7c65a56be1fe5e1b41ffdb88b8f4b5f855901ce5402e2d0fb7d73866efec94fb",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "chainner/previous.png",
+      "sha256": "823c3b22b35f81379b89e9306e9aa71f2d22062b6324c7dda538413650c048ac",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "clash-verge-rev/current.png",
+      "sha256": "ceeeb9444ebcff815f696b9927dbd4ae970663e626b863df7717824c29b9ddb0",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "clash-verge-rev/previous.png",
+      "sha256": "f7d7c7d9680a190ffe19d3c013ab05d9c27bb5653e1c8194e66e6b8b01e64609",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "codenomad/current.png",
+      "sha256": "aa8a9220bbc69b06f6428d7170c042d45dfda076a0db9f605396ec8ef9fbc91f",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "codenomad/previous.png",
+      "sha256": "5eeffe05c43ce5f2f854882e9d452de929ca704ab27cecdf65e614875c10accc",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "deepchat/current.png",
+      "sha256": "df1e392286613d3ac587054f5ff1b0384489fefef66a40cac1064b09bcbdd45e",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "deepchat/previous.png",
+      "sha256": "b530008cf9d7a84ff2da92d78aad35bacf7cafa3da63516fafd22a274c381bf8",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "pdfsam-basic/current.png",
+      "sha256": "ea4e64ed1f050c5839182b706bc8c5e6c3d017dc07bbad2aed4f57cf3c10b7b4",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "pdfsam-basic/previous.png",
+      "sha256": "ea4e64ed1f050c5839182b706bc8c5e6c3d017dc07bbad2aed4f57cf3c10b7b4",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "vibe-transcribe/current.png",
+      "sha256": "c8e539ebab7769bca34d4458a96012552323eb28d2a544326d6f94bdac0ab63e",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "vibe-transcribe/previous.png",
+      "sha256": "d1630ad909b8d199cabbd71c539b236728937aef15c605871763c7580f4f8517",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    }
+  ]
+}

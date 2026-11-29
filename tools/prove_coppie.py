@@ -440,6 +440,16 @@ def valida_risposta(app_id, risposta, dossier, pagine, data, versione, letto_da=
     return righe, scartate
 
 
+def dividi_in_lotti(dimensioni, quanti):
+    """Lotti di app di peso simile: le app più grandi per prime, ognuna nel lotto più leggero. `dimensioni`: {app: byte}. Ritorna [[app]]."""
+    lotti = [[0, []] for _ in range(quanti)]
+    for app, peso in sorted(dimensioni.items(), key=lambda voce: (-voce[1], voce[0])):
+        lotto = min(lotti, key=lambda voce: (voce[0], len(voce[1])))
+        lotto[0] += peso
+        lotto[1].append(app)
+    return [sorted(voce[1]) for voce in lotti if voce[1]]
+
+
 def risposte_date(risposta):
     return {(r.get("profile"), r.get("feature")) for r in risposta.get("rows", []) if isinstance(r, dict)} if isinstance(risposta, dict) else set()
 
@@ -663,6 +673,10 @@ def cmd_consenso(args):
     lettori = [(nome, leggi(percorso)) for nome, percorso in (voce.split("=", 1) for voce in args.lettore)]
     versione = (cards[args.app].get("release") or {}).get("version", "non indicata").lstrip("v") or "non indicata"
     nuove, senza_risposta, disaccordi = consenso(args.app, dossier, pagine, args.data, lettori)
+    if disaccordi:  # le letture dei due lettori, per chi rivede
+        with open(LAVORO / "log-disaccordi.jsonl", "a", encoding="utf-8") as log:
+            for voce in disaccordi:
+                log.write(json.dumps({"app": args.app, "cella": voce}, ensure_ascii=False) + "\n")
     for riga in nuove:
         riga["version"] = versione
     if nuove:
@@ -670,6 +684,15 @@ def cmd_consenso(args):
     stati = {s: sum(1 for r in nuove if r["state"] == s) for s in STATI}
     print(json.dumps({"app": args.app, "scritte": stati, "senza_risposta": senza_risposta, "disaccordi": disaccordi}, ensure_ascii=False))
     return 1 if senza_risposta else 0
+
+
+def cmd_lotti(args):
+    """Divide in `--quanti` lotti le app con celle scoperte e dossier pronto; scrive `.prove-85/lotti.json`."""
+    dimensioni = {f.stem: f.stat().st_size for f in (LAVORO / "dossier").glob("*.json")}
+    lotti = dividi_in_lotti(dimensioni, args.quanti)
+    scrivi_json(LAVORO / "lotti.json", lotti)
+    print(json.dumps([{"lotto": i + 1, "app": len(l), "byte": sum(dimensioni[a] for a in l)} for i, l in enumerate(lotti)]))
+    return 0
 
 
 def cmd_applica(args):
@@ -740,6 +763,9 @@ def main(argv=None):
     k.add_argument("--data", default=oggi)
     k.add_argument("--evidenze", type=Path, default=EVIDENZE)
     k.set_defaults(run=cmd_consenso)
+    lt = sub.add_parser("lotti")
+    lt.add_argument("--quanti", type=int, default=21)
+    lt.set_defaults(run=cmd_lotti)
     sub.add_parser("applica").set_defaults(run=cmd_applica)
     vs = sub.add_parser("verifica-selezioni")
     vs.add_argument("rust", type=Path, help="JSON stampato da `cargo run -p artcraft-launcher-core --example default_selections`")

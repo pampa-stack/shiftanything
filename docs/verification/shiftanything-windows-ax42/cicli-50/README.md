@@ -75,9 +75,9 @@ Il log completo di ogni app (`cycle.log`) riporta URL ufficiale, byte e SHA-256 
 
 ## App escluse
 
-- **Sniffnet** 1.5.1 → 1.6.0: installazione, aggiornamento e rimozione dal motore sono riuscite, ma dopo `Launch` nessun processo Sniffnet era in esecuzione e nessuna finestra si è aperta, in nessuna delle due versioni. Non entra nel manifest. [Log](sniffnet-escluso.log)
+- **Sniffnet** 1.5.1 → 1.6.0: installazione, aggiornamento e rimozione dal motore sono riuscite, ma dopo `Launch` nessun processo Sniffnet era in esecuzione e nessuna finestra si è aperta, in nessuna delle due versioni. Non entra nel manifest e la sua ricetta MSI Windows è tolta. [Log](sniffnet-escluso.log)
 - **Deskflow** 1.26.0: il suo MSI si ferma con l'errore 1603 perché richiede Microsoft Visual C++ Redistributable 14.50 già installato («Microsoft Visual C++ Redistributable v14.50 or later is required»). Un Windows appena installato non lo ha e il launcher non lo installa. Ricetta e ricevute tolte. [Log](deskflow-escluso.log)
-- **NormCap** 0.6.0: installazione, apertura e rimozione dal motore sono riuscite, ma ha una sola release con MSI Windows x64, quindi l'aggiornamento non si può provare. Come OpenUtau su Linux, non entra nel manifest. [Prove](normcap/)
+- **NormCap** 0.6.0: installazione, apertura e rimozione dal motore sono riuscite, ma ha una sola release con MSI Windows x64, quindi l'aggiornamento non si può provare. Come OpenUtau su Linux, non entra nel manifest e la sua ricetta MSI Windows è tolta. [Prove](normcap/)
 
 ## Utente standard
 

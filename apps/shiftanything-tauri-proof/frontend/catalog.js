@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) ce23d5ba34
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 7932247c9b
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -402,7 +402,7 @@
   for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });
   for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));
   // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.
-  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { tab.removeAttribute('aria-pressed'); tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});
+  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed'); if (tab.classList.contains('on')) tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});
   filterOptions();
   for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());
   catalog.addEventListener('favorites-changed', () => render());

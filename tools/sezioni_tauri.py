@@ -361,7 +361,7 @@ MODIFICHE_JS = (
         "  for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });\n"
         "  for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));\n"
         "  // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.\n"
-        "  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { tab.removeAttribute('aria-pressed'); tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});\n"
+        "  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed'); if (tab.classList.contains('on')) tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});\n"
         "  filterOptions();\n"
         "  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());\n"
         "  catalog.addEventListener('favorites-changed', () => render());",

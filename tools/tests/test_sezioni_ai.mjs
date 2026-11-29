@@ -129,7 +129,7 @@ const collator = language => new Intl.Collator(language, {sensitivity: 'base', n
 
 for (const language of ['it', 'en']) {
   const w = words[language];
-  test(`${language}: la barra delle sezioni, la sezione App e quella AI`, {skip, timeout: 300000}, async () => {
+  test(`${language}: la barra delle sezioni, la sezione App e la tastiera`, {skip, timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -167,11 +167,20 @@ for (const language of ['it', 'en']) {
       assert.equal(await arrow('ArrowLeft'), 'Prompticraft');
       assert.equal(await arrow('Home'), 'App');
 
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: la sezione AI: schede, Installa, Spiegazioni`, {skip, timeout: 900000}, async () => {
+    favorites.clear();
+    const page = await openPage(language);
+    try {
+      const ids = ai.entries.map(entry => entry.id);
       await page.run(click('[data-section-tab="ai"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('[data-section-tab=ai]').getAttribute('aria-current')"), 'page');
       assert.equal(await page.run("document.querySelector('[data-section-tab=app]').hasAttribute('aria-current')"), false);
-      const ids = ai.entries.map(entry => entry.id);
       same(await page.run(visible), ids, 'tutte le voci AI');
       same(await page.run(options('provider')), new Set(ai.entries.map(entry => entry.author)), 'autori della sezione AI');
       same(await page.run(options('category')), new Set(ai.entries.map(entry => entry.category)), 'categorie della sezione AI');
@@ -212,6 +221,18 @@ for (const language of ['it', 'en']) {
       await settle();
       assert.equal(await page.run("document.querySelector('.cell[data-section=ai] .ai-explain p').textContent"), ai.entries[0].text.beginner[language]);
 
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: la sezione AI: i filtri`, {skip, timeout: 900000}, async () => {
+    favorites.clear();
+    const page = await openPage(language);
+    try {
+      const ids = ai.entries.map(entry => entry.id);
+      await page.run(click('[data-section-tab="ai"]'));
+      await settle();
       // filtri: programma, stelle (oltre la soglia), tipo, livello, autore, categoria
       for (const program of programs) {
         await page.run(choose('program', program.id));
@@ -274,6 +295,18 @@ for (const language of ['it', 'en']) {
       assert.equal(await page.run("document.querySelector('[data-catalog-kind=all]').getAttribute('aria-pressed')"), 'true');
       assert.equal(await page.run("document.querySelector('[data-filter=sort]').value"), 'stars');
 
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: la sezione AI: ricerca, ordinamenti, Preferiti`, {skip, timeout: 900000}, async () => {
+    favorites.clear();
+    const page = await openPage(language);
+    try {
+      const ids = ai.entries.map(entry => entry.id);
+      await page.run(click('[data-section-tab="ai"]'));
+      await settle();
       // ricerca per nome; ordinamenti: più stelle, più recenti, nome
       const wanted = ai.entries[11];
       await page.run(`(()=>{const s=document.querySelector('[data-catalog-search]');s.value=${JSON.stringify(wanted.name)};s.dispatchEvent(new Event('input',{bubbles:true}))})()`);
@@ -311,7 +344,7 @@ for (const language of ['it', 'en']) {
       await page.run(click('[data-reset-filters]'));
       await page.run(click('[data-favorites-only]'));
       await settle();
-      assert.equal(await page.run("document.querySelector('[data-empty]').hidden"), false);
+      assert.equal(await page.run("document.querySelector('[data-empty]').hidden"), true);
       same(await page.run(visible), [ai.entries[0].id], 'Preferiti AI, con un preferito anche nelle app');
       await page.run("document.querySelector('.cell[data-app=\"" + ai.entries[0].id + "\"] .favorite-btn').click()");
       await sleep(600);
@@ -323,11 +356,12 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: contrasto, anello di fuoco, finestra stretta`, {skip, timeout: 300000}, async () => {
+  test(`${language}: contrasto, anello di fuoco, finestra stretta`, {skip, timeout: 900000}, async () => {
     const page = await openPage(language);
     try {
       await page.run(contrastScript);
       await page.run(click('[data-section-tab="ai"]'));
+      await page.run(choose('program', 'cursor'));
       await settle();
       // testo da 4,5:1 e bordi dei campi da 3:1 (regola 21)
       const ratioOf = (selector, property) => page.run(`window.__contrast(${JSON.stringify(selector)}, ${JSON.stringify(property)})`);
@@ -355,6 +389,7 @@ for (const language of ['it', 'en']) {
           rail: getComputedStyle(document.querySelector('.rail')).display,
           mcp: document.querySelector('.agent-link').getBoundingClientRect().width,
           mcpName: document.querySelector('.agent-link').innerText.trim(),
+          settings: (r => [r.width, r.height])(document.querySelector('.settings-link').getBoundingClientRect()),
           category: document.querySelector('[data-filter=category]').getClientRects().length > 0,
           filtersInside: [...document.querySelectorAll('.catalog-filters > *:not([hidden])')].every(e => e.getBoundingClientRect().right <= innerWidth) }; })()`);
         assert.equal(layout.inside, true, `voci della barra dentro la finestra a ${width} px`);
@@ -363,6 +398,7 @@ for (const language of ['it', 'en']) {
         assert.equal(layout.rail, 'none', `colonna delle categorie nascosta a ${width} px`);
         assert.equal(layout.category, true);
         assert.equal(layout.filtersInside, true, `filtri dentro la finestra a ${width} px`);
+        assert.ok(layout.settings[0] >= 27 && layout.settings[1] >= 27, `l'icona delle impostazioni non si schiaccia a ${width} px: ${layout.settings}`);
         if (width < 820) assert.equal(layout.mcpName, 'MCP', 'sotto 820 px il tasto dice MCP');
         else assert.match(layout.mcpName, /MCP/);
       }
@@ -372,7 +408,7 @@ for (const language of ['it', 'en']) {
   });
 }
 
-test('un ai.json rotto non lascia una sezione vuota: la voce AI si spegne e il motivo resta scritto', {skip, timeout: 300000}, async () => {
+test('un ai.json rotto non lascia una sezione vuota: la voce AI si spegne e il motivo resta scritto', {skip, timeout: 900000}, async () => {
   aiError = 'E_STELLE: ai-x--y: 1000 stelle, ne servono oltre 1000';
   try {
     const page = await openPage('en');

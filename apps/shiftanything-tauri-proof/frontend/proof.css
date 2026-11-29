@@ -137,6 +137,7 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
   .app[data-section="ai"] .catalog-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
   .app[data-section="ai"] .catalog-filters select { min-width:0; max-width:none; width:100%; }
   .app[data-section="ai"] .catalog-filters .seg { grid-column:1 / -1; justify-self:start; }
+  .app[data-section="ai"]:not(:has(> .launcher-update:not([hidden]))) { grid-template-rows:46px auto minmax(0,1fr) 26px; }
   .app[data-section="ai"] .bar { flex-wrap:wrap; height:auto; min-height:46px; row-gap:6px; padding-block:6px; }
   .app[data-section="ai"] .bar .seg { flex-wrap:wrap; }
   .app[data-section="ai"] .bar .inp { min-width:0; flex:1 1 180px; }

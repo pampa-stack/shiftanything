@@ -1427,6 +1427,10 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::WWDC,
         crate::curated::PIKA_COLOR,
         crate::curated::LOGSEQ_DB,
+        crate::curated::GEANY,
+        crate::curated::FREAC,
+        crate::curated::JITSI_MEET,
+        crate::curated::LOCALLY_UNCENSORED,
         crate::curated::OPENMTP,
         crate::curated::INVOKE_COMMUNITY,
         crate::curated::MIST,
@@ -1486,9 +1490,15 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 version.patch == 0 && release.tag == format!("{}.{}", version.major, version.minor)
             } else if (app.id, app.repo) == (crate::curated::MIST.id, crate::curated::MIST.repo) {
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
-            } else if [crate::curated::PIKA_COLOR, crate::curated::LOGSEQ_DB, crate::curated::PLAYCOVER, crate::curated::MULLVAD_BROWSER]
-                .iter()
-                .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo))
+            } else if [
+                crate::curated::PIKA_COLOR,
+                crate::curated::GEANY,
+                crate::curated::LOGSEQ_DB,
+                crate::curated::PLAYCOVER,
+                crate::curated::MULLVAD_BROWSER,
+            ]
+            .iter()
+            .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo))
             {
                 release.tag == version.to_string()
             } else if [crate::curated::VIRTUALBUDDY, crate::curated::WWDC, crate::curated::MATERIAL_MAKER]
@@ -2487,6 +2497,20 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
+        ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
+        ("enzo1982/freac", "v1.1.6") => {
+            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
+        }
+        ("enzo1982/freac", "v1.1.7") => {
+            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
+        }
+        ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
+            &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
+        }
+        ("jitsi/jitsi-meet-electron", "v2026.10.0") => {
+            &[("jitsi-meet.dmg", 227_227_387, "6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f")]
+        }
         ("superhighfives/pika", "2.0.3") => &[("Pika-2.0.3.dmg", 8_613_124, "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f")],
         ("Sigil-Ebook/Sigil", "2.8.1") => {
             &[("Sigil.app-2.8.1-Mac-arm64.txz", 129_467_312, "285addb9abee1d69c913d6a6b504240946b5274fd2193942ed59697536279afe")]
@@ -3150,10 +3174,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("PurpleDoubleD/locally-uncensored", "v3.1.3") => &[
             ("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df"),
             ("Locally.Uncensored_3.1.3_amd64.AppImage", 133_315_064, "cac43d46a06ef96aab1519a2244e3b3f6902389f41020094447d438069527cdb"),
+            ("LU_3.1.3_aarch64.dmg", 34_061_898, "ac011b24f685d5f7d517883df27b1beabcbd4478951ca046b6cf44e10c90a6e3"),
         ],
         ("PurpleDoubleD/locally-uncensored", "v3.1.2") => &[
             ("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd"),
             ("Locally.Uncensored_3.1.2_amd64.AppImage", 131_381_752, "16bc7d7fa67385a1104e62ad3e62e04c388baf24ec322db053ac2a2869252efd"),
+            ("LU_3.1.2_aarch64.dmg", 33_050_189, "8f95bfc3875762f972fc7d48e05f3f36c1f8e043224d4831bb95efe02870bc08"),
         ],
         ("jasp-stats/jasp-desktop", "v0.99.0") => {
             &[("JASP-0.99.0-Community.msi", 1_281_368_064, "5c5d6d0edac993bfb759aeff4b8be7f5a3b65bcdd7b280a66786791d249d800c")]
@@ -3423,6 +3449,58 @@ mod tests {
         assert_eq!(stand_in_with_package(&latest, &list, true, |r| r.prerelease).unwrap().tag, "v2026.11.12-beta.1");
         assert!(stand_in_with_package(&latest, &list, false, |r| r.tag == "v2026.11.13").is_none());
     }
+    #[test]
+    fn the_text_lot_apps_use_only_their_reviewed_apple_silicon_disk_images() {
+        use crate::{Arch, Os, PackageKind, Platform, curated};
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, tags, next) in [
+            (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
+            (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
+            (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
+            (curated::LOCALLY_UNCENSORED, ["v3.1.2", "v3.1.3"], "v3.1.4"),
+        ] {
+            // The chosen package and its kind, from the whole release (MSI and AppImage included).
+            let select = |release: &Release, platform: Platform| {
+                crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(asset, kind)| (asset.name.clone(), kind))
+            };
+            let mut reviewed = None;
+            for tag in tags {
+                let release = release_from_sums(app.repo, tag, &[]);
+                let dmgs: Vec<_> = release.assets.iter().filter(|asset| asset.name.ends_with(".dmg")).collect();
+                assert_eq!(dmgs.len(), 1, "{} {tag}", app.id);
+                let dmg = dmgs[0].name.clone();
+                assert_eq!(select(&release, mac), Some((dmg.clone(), PackageKind::Dmg)), "{} {tag}", app.id);
+                assert_eq!(select(&release, Platform { arch: Arch::X64, ..mac }), None, "{} {tag}", app.id);
+                let at = release.assets.iter().position(|asset| asset.name == dmg).unwrap();
+                let mut untrusted = release.clone();
+                untrusted.prerelease = true;
+                assert_eq!(select(&untrusted, mac), None);
+                for change in [
+                    (|asset: &mut Asset| asset.size += 1) as fn(&mut Asset),
+                    |asset| asset.sha256 = None,
+                    |asset| asset.url = asset.url.replace(".dmg", "-x64.dmg"),
+                    |asset| asset.name = asset.name.replace(".dmg", "-x64.dmg"),
+                ] {
+                    untrusted = release.clone();
+                    change(&mut untrusted.assets[at]);
+                    assert_eq!(select(&untrusted, mac), None, "{} {tag}", app.id);
+                }
+                reviewed = Some(release);
+            }
+            // The same file under the next tag is not a reviewed package.
+            let mut later = reviewed.unwrap();
+            let last = tags[1];
+            later.tag = next.to_string();
+            later.version = release_tag_version(app.repo, next);
+            for asset in &mut later.assets {
+                asset.url = asset.url.replace(&format!("/download/{last}/"), &format!("/download/{next}/"));
+            }
+            assert!(later.version.is_some(), "{next}");
+            assert_eq!(select(&later, mac), None, "{}", app.id);
+        }
+    }
+
     #[test]
     fn pika_uses_only_the_reviewed_apple_silicon_disk_images() {
         use crate::{Arch, Os, PackageKind, Platform, curated::PIKA_COLOR};

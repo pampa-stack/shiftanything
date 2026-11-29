@@ -863,6 +863,10 @@ pub mod linux {
 
     /// Where a package put the app's binary: on `PATH`, else `/usr/bin/<id>`.
     fn binary_on_path(id: &str) -> String {
+        // A package that keeps its program outside `PATH` (`/usr/sbin/rescuezilla`) names the full path.
+        if Path::new(id).is_absolute() {
+            return id.to_string();
+        }
         crate::process::which(id).unwrap_or_else(|| PathBuf::from("/usr/bin").join(id)).display().to_string()
     }
 
@@ -927,7 +931,11 @@ pub mod linux {
         let order = [InstallSource::Deb, InstallSource::Rpm, InstallSource::Pacman, InstallSource::Flatpak];
         if let Some(p) = packages::find(app, &snapshot.packages, &order) {
             // A Flatpak runs under the id it was found under, which may be an older one.
-            let location = if p.manager == InstallSource::Flatpak { p.name.clone() } else { binary_on_path(artcraft_launcher_core::linux_lot::executable(app.id)) };
+            let location = if p.manager == InstallSource::Flatpak {
+                p.name.clone()
+            } else {
+                binary_on_path(artcraft_launcher_core::linux_lot::executable(app.id))
+            };
             let externally_managed = p.manager == InstallSource::Flatpak
                 && p.origin.as_deref().is_none_or(|origin| {
                     if packages::is_flatpark_origin(origin) {

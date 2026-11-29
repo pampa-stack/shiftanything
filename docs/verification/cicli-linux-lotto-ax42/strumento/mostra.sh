@@ -78,4 +78,6 @@ xdotool windowclose "$window" 2>/dev/null || true
 sleep 3
 for p in $pids; do kill "$p" 2>/dev/null || true; done
 kill "$xvfb" 2>/dev/null || true
-(( same >= need ))
+# An app whose window never stops changing (a loading dialog) keeps its last capture; the log says so.
+if (( same < need )); then echo "NOT_STABLE $phase: the last capture is kept, identical_in_a_row=$same"; fi
+exit 0

@@ -38,9 +38,32 @@ impl LotRecipe {
 
 /// Apps that completed install, launch, update and removal from their official package on Linux x86_64.
 pub const RECIPES: &[LotRecipe] = &[
-    LotRecipe { id: "clash-verge-rev", repo: "clash-verge-rev/clash-verge-rev", kind: PackageKind::Deb, package: "clash-verge", executable: "clash-verge" },
+    LotRecipe {
+        id: "clash-verge-rev",
+        repo: "clash-verge-rev/clash-verge-rev",
+        kind: PackageKind::Deb,
+        package: "clash-verge",
+        executable: "clash-verge",
+    },
     LotRecipe { id: "deepchat", repo: "ThinkInAIXYZ/deepchat", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "codenomad", repo: "NeuralNomadsAI/CodeNomad", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "vibe-transcribe", repo: "thewh1teagle/vibe", kind: PackageKind::Deb, package: "vibe", executable: "vibe" },
+    LotRecipe { id: "pdfsam-basic", repo: "torakiki/pdfsam", kind: PackageKind::Deb, package: "pdfsam-basic", executable: "pdfsam" },
+    LotRecipe { id: "chainner", repo: "chaiNNer-org/chaiNNer", kind: PackageKind::Deb, package: "chainner", executable: "chainner" },
+    LotRecipe {
+        id: "input-remapper",
+        repo: "sezanzeb/input-remapper",
+        kind: PackageKind::Deb,
+        package: "input-remapper",
+        executable: "input-remapper-gtk",
+    },
+    LotRecipe {
+        id: "rescuezilla",
+        repo: "rescuezilla/rescuezilla",
+        kind: PackageKind::Deb,
+        package: "rescuezilla",
+        executable: "/usr/sbin/rescuezilla",
+    },
     // LOT-APPS-END
 ];
 
@@ -62,34 +85,10 @@ pub fn executable(id: &str) -> &str {
 /// `(app id, tag, file name, bytes, SHA-256)` of every package that has completed its cycle. The hash is
 /// that of the file the launcher downloaded, measured with `sha256sum` on a separate download too.
 const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
-    (
-        "clash-verge-rev",
-        "v2.5.9",
-        "Clash.Verge_2.5.9_amd64.deb",
-        103_358_910,
-        "f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261",
-    ),
-    (
-        "clash-verge-rev",
-        "v2.5.10",
-        "Clash.Verge_2.5.10_amd64.deb",
-        103_408_266,
-        "add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf",
-    ),
-    (
-        "deepchat",
-        "v1.1.3",
-        "DeepChat-1.1.3-linux-x86_64.AppImage",
-        408_276_328,
-        "67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86",
-    ),
-    (
-        "deepchat",
-        "v1.1.4",
-        "DeepChat-1.1.4-linux-x86_64.AppImage",
-        401_749_554,
-        "d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721",
-    ),
+    ("clash-verge-rev", "v2.5.9", "Clash.Verge_2.5.9_amd64.deb", 103_358_910, "f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261"),
+    ("clash-verge-rev", "v2.5.10", "Clash.Verge_2.5.10_amd64.deb", 103_408_266, "add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf"),
+    ("deepchat", "v1.1.3", "DeepChat-1.1.3-linux-x86_64.AppImage", 408_276_328, "67b9065aecd8c9d4f88fc85dd2f78f47c8d67f1c86c52077cd0280b476ef9d86"),
+    ("deepchat", "v1.1.4", "DeepChat-1.1.4-linux-x86_64.AppImage", 401_749_554, "d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721"),
     (
         "codenomad",
         "v1.1.0",
@@ -104,6 +103,16 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
         229_386_744,
         "385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08",
     ),
+    ("vibe-transcribe", "v3.3.5", "vibe_3.3.5_amd64.deb", 35_838_562, "37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79"),
+    ("vibe-transcribe", "v3.3.8", "vibe_3.3.8_amd64.deb", 35_774_670, "1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be"),
+    ("pdfsam-basic", "v6.0.10", "pdfsam-basic_6.0.10-1_amd64.deb", 99_564_780, "484106b1b87f7d0747c2f6486cdbb6776d9f99a186cf712aa98f0b48d5e2ba85"),
+    ("pdfsam-basic", "v6.0.11", "pdfsam-basic_6.0.11-1_amd64.deb", 99_754_854, "31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7"),
+    ("chainner", "v0.26.0", "chaiNNer_0.26.0-x64-linux-debian.deb", 105_398_956, "8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44"),
+    ("chainner", "v0.26.1", "chaiNNer_0.26.1-x64-linux-debian.deb", 105_493_614, "1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315"),
+    ("input-remapper", "2.2.0", "input-remapper-2.2.0.deb", 486_522, "f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2"),
+    ("input-remapper", "2.2.1", "input-remapper-2.2.1.deb", 222_972, "6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2"),
+    ("rescuezilla", "2.6.1", "rescuezilla_2.6.1-1_all.deb", 544_874, "add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664"),
+    ("rescuezilla", "2.6.2", "rescuezilla_2.6.2-1_all.deb", 571_846, "5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b"),
     // LOT-RECEIPTS-END
 ];
 

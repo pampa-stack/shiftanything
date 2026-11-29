@@ -59,6 +59,7 @@ function Check {
   if ((Get-Content $marker -ErrorAction SilentlyContinue) -eq 'synthetic user data') { "MARKER_PRESERVED $marker" } else { 'MARKER_CHANGED' }
   foreach ($x in $Exes) { "EXE_PRESENT $x = $(Test-Path $x)" }
   foreach ($x in $Exes) { "FOLDER_LEFT $(Split-Path $x) = $(Test-Path (Split-Path $x))" }
+  foreach ($x in $Exes) { $d = Split-Path $x; if (Test-Path $d) { Get-ChildItem $d -Recurse -Force -File -ErrorAction SilentlyContinue | ForEach-Object { "LEFT_FILE $($_.FullName) $($_.Length) bytes" } } }
   $dirs = @($Exes | ForEach-Object { Split-Path $_ })
   "PROCESSES_LEFT=$(@(Get-Process -ErrorAction SilentlyContinue | Where-Object { $p = $null; try { $p = $_.Path } catch {}; $p -and ($dirs | Where-Object { $p.StartsWith($_ + '\', [StringComparison]::OrdinalIgnoreCase) }) }).Count)"
   "UNINSTALL_ENTRIES_LEFT=$(@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $Names -contains $_.DisplayName -or ($Prefix -and "$($_.DisplayName)".StartsWith($Prefix)) }).Count)"

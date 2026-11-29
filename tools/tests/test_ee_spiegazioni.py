@@ -553,6 +553,21 @@ class CloneTests(Fixture):
         with self.assertRaises(cr.Refused):
             ee.fetch_commit(str(self.origin), "0" * 40, self.root / "x", protocols=("file",))
 
+    def test_la_dimensione_dell_albero_si_legge_senza_checkout(self):
+        names = git(self.origin, "ls-tree", "-r", "--name-only", self.first).splitlines()
+        expected = sum(int(git(self.origin, "cat-file", "-s", f"{self.first}:{name}")) for name in names)
+        self.assertEqual(ee.tree_size_kb(self.clone, self.first), -(-expected // 1024))
+
+    def test_albero_oltre_il_tetto_si_rifiuta_dopo_il_fetch_e_si_cancella(self):
+        dest = self.root / "grande"
+        with self.assertRaises(cr.Refused) as why:
+            ee.fetch_commit(str(self.origin), self.first, dest, protocols=("file",), max_kb=0)
+        self.assertIn("tetto", str(why.exception))
+        self.assertFalse(dest.exists())  # niente clone lasciato sul disco
+        ok = ee.fetch_commit(str(self.origin), self.first, self.root / "normale", protocols=("file",))  # il tetto predefinito lascia passare un albero piccolo
+        self.assertEqual(ok, self.first)
+        self.assertTrue((self.root / "normale" / "README.md").exists())
+
     def test_candidati_del_tag(self):
         card = {"release": {"version": "1.2", "source": "https://github.com/a/b/releases/tag/rel%2F1.2"}}
         self.assertEqual(ee.tag_candidates(card)[0], "rel/1.2")
@@ -995,6 +1010,22 @@ class ControllaTests(Fixture):
         with mock.patch.object(ee, "fetch_commit", local), mock.patch.object(ee, "LAVORO", self.root / "lavoro"), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
             return ee.main(["controlla", "--id", "alfa"])
 
+    def test_controlla_usa_la_cartella_di_lavoro_indicata(self):
+        entry = self.filled()
+        ee.write_entry(entry)
+        real, seen = ee.fetch_commit, []
+
+        def local(url, commit, dest, protocols=("https",)):
+            seen.append(Path(dest))
+            return real(str(self.origin), commit, dest, protocols=("file",))
+
+        mio = self.root / "mio-lavoro"
+        with mock.patch.object(ee, "fetch_commit", local), mock.patch.object(ee, "LAVORO", self.root / "lavoro-globale"), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
+            self.assertEqual(ee.main(["controlla", "--id", "alfa", "--lavoro", str(mio)]), 0)
+        self.assertEqual(len(seen), 1)
+        self.assertIn(mio, seen[0].parents)
+        self.assertFalse((self.root / "lavoro-globale").exists())
+
     def test_voce_sigillata_e_valida_passa(self):
         entry = self.filled()
         ee.write_entry(entry)
@@ -1053,7 +1084,7 @@ class ParalleliTests(Fixture):
             print(json.dumps({{"sections": json.load(open(propria if propria.exists() else {str(self.sections)!r}))}}))
         '''))
 
-    def lancia(self, ids, paralleli, modo):
+    def lancia(self, ids, paralleli, modo, extra=()):
         real = ee.run_git
 
         def local(args, *more, **kw):
@@ -1067,7 +1098,7 @@ class ParalleliTests(Fixture):
         (lavoro / "altro" / "resta.txt").write_text("non si tocca")
         command = f"{sys.executable} {self.script} {modo}"
         with mock.patch.object(ee, "run_git", local), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
-            code = ee.main(["lotto", "--ids", ids, "--modello", "m-finto", "--comando", command, "--lavoro", str(lavoro), "--paralleli", str(paralleli)])
+            code = ee.main(["lotto", "--ids", ids, "--modello", "m-finto", "--comando", command, "--lavoro", str(lavoro), "--paralleli", str(paralleli), *extra])
         return code, lavoro
 
     def intervallo(self, nome):
@@ -1086,6 +1117,13 @@ class ParalleliTests(Fixture):
             self.assertFalse((lavoro / nome).exists())  # ognuna ha tolto solo la propria cartella
         self.assertEqual((lavoro / "altro" / "resta.txt").read_text(), "non si tocca")
         self.assertEqual(self.edition.read_text(), '{"sequence": 1}\n')
+
+    def test_tieni_conserva_la_cartella_di_lavoro_di_ogni_app(self):
+        code, lavoro = self.lancia("alfa,beta", 1, "dorme", extra=("--tieni",))
+        self.assertEqual(code, 0)
+        for nome in ("alfa", "beta"):
+            self.assertTrue((lavoro / nome / "prompt.md").exists())
+            self.assertTrue((lavoro / nome / "risposta-1.txt").exists())
 
     def test_con_uno_solo_le_app_non_si_sovrappongono(self):
         code, _ = self.lancia("alfa,beta", 1, "dorme")
@@ -1149,11 +1187,6 @@ class ScegliTests(unittest.TestCase):
         cards = [self.card("gpl", 900, "GPL-3.0"), self.card("agpl", 800, "AGPL-3.0"), self.card("mit", 950), self.card("ignota", 700, "NOASSERTION"), self.card("gitlab", 600, "GPL-3.0", repo="https://gitlab.com/x/g")]
         self.assertEqual([c["id"] for c in ee.scegli(cards, 10, modo="docs")], ["gpl", "agpl", "ignota"])
         self.assertEqual([c["id"] for c in ee.scegli(cards, 10, modo="code")], ["mit"])
-
-    def test_dimensione_oltre_il_tetto_salta_la_scheda(self):
-        cards = [self.card("enorme", 900), self.card("normale", 800)]
-        sizes = {"enorme": 3_000_000, "normale": 1000}
-        self.assertEqual([c["id"] for c in ee.scegli(cards, 5, size_kb=lambda c: sizes[c["id"]])], ["normale"])
 
 
 @unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography")

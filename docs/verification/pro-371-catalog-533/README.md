@@ -1,5 +1,7 @@
 # Cinque nuove app Avanzate
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Catalogo del 27 novembre 2026. Totale 533 schede, con 45 nella sicurezza difensiva, 18 in VPN e accesso remoto e 21 in rete. Ogni nuova scheda usa il repository canonico e una release stabile. Le stelle sono quelle lette da GitHub il 27 novembre.
 
 | App | Stelle | Licenza | Versione e piattaforme documentate | Interfaccia |
@@ -24,5 +26,5 @@ Catalogo del 27 novembre 2026. Totale 533 schede, con 45 nella sicurezza difensi
 ## Build e prove
 
 - Test Rust, 129 passati in core e 12 in Tauri, con un test core ignorato già in precedenza. Trasporto MCP stdio passato su 533 schede e 11 profili SH*FTER, più verifica del bridge con un profilo temporaneo.
-- Prova Chromium a 1440 × 900, in italiano e inglese, con bridge simulato e immagini ricevute dal backend nativo. Ricerca e apertura di tutte e cinque le schede, loghi e anteprime, versione e licenza. simplewall mostra il lucchetto su macOS. [Sniffnet IT](sniffnet-it.png) · [simplewall EN](simplewall-en.png)
+- Prova Chromium a 1440 × 900, in italiano e inglese, con bridge simulato e immagini ricevute dal backend nativo. Ricerca e apertura di tutte e cinque le schede, loghi e anteprime, versione e licenza. simplewall mostra il lucchetto su macOS. Sniffnet IT · simplewall EN
 - DMG Apple Silicon locale `ShiftAnything-0.20.3-macos-arm64-tauri-local.dmg`, SHA-256 `fb284c8fa19f43fce0bdb8c2eecbb036d5b4a8b51c850bf521eb96715be1e49c`. Verificati mount in sola lettura, firma ad hoc del bundle, architettura, versione e licenze. La verifica di questa build sul desktop macOS resta da fare.

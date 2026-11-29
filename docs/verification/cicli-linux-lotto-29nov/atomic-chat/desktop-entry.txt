@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Atomic Chat
+Comment=Local AI models in a desktop chat
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/atomic-chat/profile/Applications/Atomic.Chat_2.4.7_amd64.AppImage" %F
+Terminal=false
+Categories=Network;
+StartupWMClass=Atomic-Chat
+X-ArtCraft-Launcher=true

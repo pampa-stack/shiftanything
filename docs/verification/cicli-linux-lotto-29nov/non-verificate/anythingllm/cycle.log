@@ -1,0 +1,4 @@
+PASS anythingllm install 97215 ms AnythingLLM installed: 1.19.0
+PASS anythingllm open-old 5038 ms Launch request accepted
+FAIL no window open-old
+2026-11-29T18:35:46+00:00	CONTAINER open-old exit=41

@@ -1,0 +1,7 @@
+# CPU of this machine
+model name	: Intel Core Processor (Haswell, no TSX)
+avx avx2 
+# AVX-512 instructions (zmm) in usr/bin/whispering of Whispering_7.11.0_amd64.AppImage
+36109
+usr/bin/whispering exit=132 (132 = SIGILL, illegal instruction)
+bash: line 1:    11 Illegal instruction     timeout 20 usr/bin/whispering > /dev/null 2>&1

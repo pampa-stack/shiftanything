@@ -70,7 +70,9 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
         return macos::read_bundle(app, &rec.path);
     }
     Some(Installed {
-        version: version::parse(&rec.version),
+        // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
+        version: version::parse(&rec.version)
+            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,
@@ -1199,6 +1201,41 @@ mod tests {
     use artcraft_launcher_core::SUITE;
 
     use super::*;
+
+    /// Karing's records keep four version numbers; reading them back is what lets an update to
+    /// the next revision be recognised as an update.
+    #[test]
+    fn a_launcher_record_with_karing_four_numbers_reads_back_as_that_version() {
+        let dir = std::env::temp_dir().join(format!("karing-record-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("karing.AppImage");
+        std::fs::write(&file, b"x").unwrap();
+        let record = |version: &str| crate::manifest::Record {
+            version: version.into(),
+            kind: artcraft_launcher_core::PackageKind::AppImage,
+            path: file.clone(),
+            installed_at: 0,
+            files: Vec::new(),
+            needs_root: false,
+        };
+        let karing = artcraft_launcher_core::curated::KARING;
+        let read = |version: &str| {
+            let mut manifest = Manifest::default();
+            manifest.apps.insert(karing.id.into(), record(version));
+            from_manifest(&karing, &manifest).and_then(|found| found.version)
+        };
+        let two = read("1.2.26.2933").unwrap();
+        let three = read("1.2.26.2934").unwrap();
+        assert_eq!(artcraft_launcher_core::version::label(&two), "1.2.26.2933");
+        assert!(artcraft_launcher_core::version::is_newer(&three, &two));
+        // Only Karing's records are read this way.
+        let mut other = Manifest::default();
+        other.apps.insert("dbeaver-ce".into(), record("26.2.5.2"));
+        let dbeaver = artcraft_launcher_core::curated::DBEAVER_CE;
+        assert!(from_manifest(&dbeaver, &other).and_then(|found| found.version).is_none());
+        assert!(read("not a version").is_none());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     /// A release candidate the launcher installed through Windows Installer, which registered it
     /// as `0.24.0`, reads as the candidate again; any other copy keeps what Windows reports.

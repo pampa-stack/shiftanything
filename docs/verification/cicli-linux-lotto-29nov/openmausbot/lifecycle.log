@@ -1,0 +1,53 @@
+2026-11-29T18:14:11+00:00	HOST Linux x86_64 disk-avail-bytes=52905721856
+DIGESTS launcher=sha256sum=github 7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+OFFICIAL v0.1.186 https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.186/OpenMausBot-0.1.186-x86_64.AppImage bytes=332858372 sha256=7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openmausbot/profile/Applications/OpenMausBot-0.1.186-x86_64.AppImage version=0.1.186 bytes=332858372 sha256=7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+PASS openmausbot install 60289 ms OpenMausBot installed: 0.1.186
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openmausbot/profile/Applications:
+total 325068
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 18:15 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 18:14 ..
+-rwxr-xr-x 1 ubuntu ubuntu 332858372 Nov 29 18:15 OpenMausBot-0.1.186-x86_64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openmausbot/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 18:15 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 18:15 ..
+-rw------- 1 ubuntu ubuntu  347 Nov 29 18:15 com.openmausbot.app.desktop
+[Desktop Entry]
+Type=Application
+Name=OpenMausBot
+Comment=Chat with a team of AI assistants
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openmausbot/profile/Applications/OpenMausBot-0.1.186-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=com.openmausbot.app
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+OFFICIAL v0.1.186 https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.186/OpenMausBot-0.1.186-x86_64.AppImage bytes=332858372 sha256=7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+PASS openmausbot open-old 5018 ms Launch request accepted
+dbus-run-session: ignoring unknown child process 25
+CAPTURE open-old attempts=1 area=132000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=OpenMausBot
+2026-11-29T18:20:55+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+OFFICIAL v0.1.187 https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.187/OpenMausBot-0.1.187-x86_64.AppImage bytes=333075149 sha256=d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+DIGESTS launcher=sha256sum=github 7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+OFFICIAL v0.1.186 https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.186/OpenMausBot-0.1.186-x86_64.AppImage bytes=332858372 sha256=7000e6cbec895cdea34d62b0f327f7a2b9c44d33b109fe688b4079d99852eaee
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openmausbot/profile/Applications/OpenMausBot-0.1.187-x86_64.AppImage version=0.1.187 bytes=333075149 sha256=d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+PASS openmausbot update 31679 ms OpenMausBot updated to 0.1.187
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+OFFICIAL v0.1.187 https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.187/OpenMausBot-0.1.187-x86_64.AppImage bytes=333075149 sha256=d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+PASS openmausbot open-new 5037 ms Launch request accepted
+CAPTURE open-new attempts=9 area=132000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=OpenMausBot
+2026-11-29T18:24:29+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+OFFICIAL v0.1.187 https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.187/OpenMausBot-0.1.187-x86_64.AppImage bytes=333075149 sha256=d6a0271dedc8ae66865c63085f9de41a58f02484c07188541300df9697f476cd
+PASS openmausbot remove 484 ms OpenMausBot was removed
+2026-11-29T18:24:32+00:00	PASS NATIVE APPIMAGE CYCLE openmausbot; DATA KEPT
+2026-11-29T18:24:33+00:00	profile removed

@@ -23,6 +23,8 @@ VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,39}")
 HASH = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 URL_SAFE = re.compile(r"[A-Za-z0-9._~%:+=,/!$()*#?-]{1,300}")
 TRUSTED_AUTHOR = "github-actions[bot]"
+LICENSE = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]{0,39}")
+AI_KINDS = {"uscita": "esce dal filtro", "licenza": "licenza cambiata", "nuovo": "nuovo sopra la soglia", "rinominato": "repo rinominato"}
 ABSENT = "n/d"
 MAX_APPS = 200
 
@@ -74,13 +76,32 @@ def entries(report):
         apps.setdefault(app_id, {})["docs"] = (
             (clean(change.get("before"), HASH), clean(change.get("after"), HASH), clean_url(change.get("source"))),
             [change.get("before"), change.get("after"), change.get("source")])
-    return [(app_id, apps[app_id]) for app_id in sorted(apps)][:MAX_APPS]
+    # Voci della sezione AI (#115): solo id, tipo di cambio, licenza o stelle e l'indirizzo del repo, ognuno da una lista di caratteri.
+    for change in report.get("ai_changes") or []:
+        if not isinstance(change, dict):
+            continue
+        app_id = clean(change.get("id"), APP_ID)
+        kind = change.get("tipo")
+        if app_id == ABSENT or kind not in AI_KINDS:
+            continue
+        if kind == "licenza":
+            detail = f"{clean(change.get('prima'), LICENSE)} → {clean(change.get('dopo'), LICENSE)}"
+        elif kind == "nuovo":
+            stars = change.get("stelle")
+            detail = f"{stars} stelle" if isinstance(stars, int) and not isinstance(stars, bool) and 0 <= stars < 10**7 else ABSENT
+        else:
+            detail = ABSENT
+        apps.setdefault(app_id, {})["ai"] = (
+            (AI_KINDS[kind], detail, clean_url(change.get("repo"))),
+            [change.get("tipo"), change.get("prima"), change.get("dopo"), change.get("stelle"), change.get("repo")])
+    # Le release e la documentazione delle app vengono prima delle voci AI: se l'elenco si taglia, si taglia sulle AI.
+    return sorted(apps.items(), key=lambda item: (set(item[1]) == {"ai"}, item[0]))
 
 
 def lines(found):
     result = []
     for app_id, kinds in found:
-        for kind, label in (("release", "release"), ("docs", "documentazione")):
+        for kind, label in (("release", "release"), ("docs", "documentazione"), ("ai", "AI")):
             if kind in kinds:
                 before, after, url = kinds[kind][0]
                 result.append(f"- `{app_id}` · {label} · {before} → {after} · {url}")
@@ -88,10 +109,13 @@ def lines(found):
 
 
 def body(report):
-    found = entries(report)
+    every = entries(report)
+    found = every[:MAX_APPS]
     shown = lines(found)
     if not shown:
         return None
+    if len(every) > MAX_APPS:
+        shown.append(f"- … altre {len(every) - MAX_APPS} voci non mostrate (oltre {MAX_APPS}): si leggono nel rapporto dello snapshot")
     raw = json.dumps([[app_id, {kind: value[1] for kind, value in kinds.items()}] for app_id, kinds in found],
                      sort_keys=True, default=str)
     digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()

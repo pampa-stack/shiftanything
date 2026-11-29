@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install 2.2.1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\lrcget-2.2.1.json
+OFFICIAL https://github.com/tranxuanthang/lrcget/releases/download/2.2.1/LRCGET_2.2.1_x64_en-US.msi bytes=80355328 sha256=14b610cca59cb16ab6e3ccaaff3278d43b89fb93b208ba2484330ab5e4c6c4c4
+PINNED 2.2.1 from GitHub
+AFTER version=2.2.1 source=Msi location=C:\Program Files\LRCGET\lrcget.exe package={E1335BF9-1B6A-4F25-B59E-1E91583AE46F}
+VERIFIED LRCGET_2.2.1_x64_en-US.msi 2.2.1 bytes=80355328 sha256=14b610cca59cb16ab6e3ccaaff3278d43b89fb93b208ba2484330ab5e4c6c4c4
+PASS install 18.6s: LRCGET installed: 2.2.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\lrcget.txt
+### launch
+BEFORE version=2.2.1 source=Msi location=C:\Program Files\LRCGET\lrcget.exe package={E1335BF9-1B6A-4F25-B59E-1E91583AE46F}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+LRCGET 12768 LRCGET          2.2.1       C:\Program Files\LRCGET\lrcget.exe
+
+
+
+### window
+WINDOW 137 0 1163 800 LRCGET
+### close
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+LRCGET 12768 LRCGET          2.2.1       C:\Program Files\LRCGET\lrcget.exe
+
+
+
+CLOSED 1
+### update 2.2.2
+BEFORE version=2.2.1 source=Msi location=C:\Program Files\LRCGET\lrcget.exe package={E1335BF9-1B6A-4F25-B59E-1E91583AE46F}
+RELEASE_JSON C:\sq\wax\releases\lrcget-2.2.2.json
+OFFICIAL https://github.com/tranxuanthang/lrcget/releases/download/2.2.2/LRCGET_2.2.2_x64_en-US.msi bytes=80347136 sha256=67dcea83ea0cecf20172839d4a1a95cab00867ad53c017870e3c95fec6292f77
+AFTER version=2.2.2 source=Msi location=C:\Program Files\LRCGET\lrcget.exe package={93261E45-40A2-4DEB-99FB-6E48E9270CB4}
+VERIFIED LRCGET_2.2.2_x64_en-US.msi 2.2.2 bytes=80347136 sha256=67dcea83ea0cecf20172839d4a1a95cab00867ad53c017870e3c95fec6292f77
+PASS update 10.1s: LRCGET updated to 2.2.2
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\LRCGET\LRCGET.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=2.2.2 source=Msi location=C:\Program Files\LRCGET\lrcget.exe package={93261E45-40A2-4DEB-99FB-6E48E9270CB4}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name     Id MainWindowTitle FileVersion Path                              
+----     -- --------------- ----------- ----                              
+LRCGET 3284 LRCGET          2.2.2       C:\Program Files\LRCGET\lrcget.exe
+
+
+
+### window
+WINDOW 85 0 1111 800 LRCGET
+### close
+
+Name     Id MainWindowTitle FileVersion Path                              
+----     -- --------------- ----------- ----                              
+LRCGET 3284 LRCGET          2.2.2       C:\Program Files\LRCGET\lrcget.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=2.2.2 source=Msi location=C:\Program Files\LRCGET\lrcget.exe package={93261E45-40A2-4DEB-99FB-6E48E9270CB4}
+AFTER none
+PASS uninstall 1.9s: LRCGET was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\lrcget.txt
+EXE_PRESENT C:\Program Files\LRCGET\LRCGET.exe = False
+UNINSTALL_ENTRIES_LEFT=0

@@ -1,0 +1,6 @@
+title=OpenHands Agent Canvas
+WM_CLASS(STRING) = "openhands-agent-canvas", "openhands-agent-canvas"
+WM_NAME(UTF8_STRING) = "OpenHands Agent Canvas"
+_NET_WM_PID(CARDINAL) = 248
+  Width: 460
+  Height: 360

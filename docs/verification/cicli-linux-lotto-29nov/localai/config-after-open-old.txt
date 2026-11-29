@@ -1,0 +1,3 @@
+LocalAI Launcher
+shift-synthetic
+xfce4

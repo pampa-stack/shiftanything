@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install 7.5.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\yubico-authenticator-7.5.0.json
+OFFICIAL https://github.com/Yubico/yubioath-flutter/releases/download/7.5.0/yubico-authenticator-7.5.0-win-x64.msi bytes=21700608 sha256=2a90a6ba3ce651baf58ffb9ca5a4e404b48daef1e0600089ae733dc58328d401
+PINNED 7.5.0 from GitHub
+AFTER version=7.5.0 source=Msi location=C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe package={1D113587-8B5A-4502-B8C2-6786F8019003}
+VERIFIED yubico-authenticator-7.5.0-win-x64.msi 7.5.0 bytes=21700608 sha256=2a90a6ba3ce651baf58ffb9ca5a4e404b48daef1e0600089ae733dc58328d401
+PASS install 13.3s: Yubico Authenticator installed: 7.5.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\yubico-authenticator.txt
+### launch
+BEFORE version=7.5.0 source=Msi location=C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe package={1D113587-8B5A-4502-B8C2-6786F8019003}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name            Id MainWindowTitle      FileVersion Path                                                          
+----            -- ---------------      ----------- ----                                                          
+authenticator 7808 Yubico Authenticator 7.5.0       C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe
+
+
+
+### window
+WINDOW 17 10 1103 703 Yubico Authenticator
+### close
+
+Name            Id MainWindowTitle      FileVersion Path                                                          
+----            -- ---------------      ----------- ----                                                          
+authenticator 7808 Yubico Authenticator 7.5.0       C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe
+
+
+
+CLOSED 1
+### update 7.5.1
+BEFORE version=7.5.0 source=Msi location=C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe package={1D113587-8B5A-4502-B8C2-6786F8019003}
+RELEASE_JSON C:\sq\wax\releases\yubico-authenticator-7.5.1.json
+OFFICIAL https://github.com/Yubico/yubioath-flutter/releases/download/7.5.1/yubico-authenticator-7.5.1-win-x64.msi bytes=21909504 sha256=1412e29174f84eadfc3c5e38adbdbfc3a03c45ef7f183a0c51a8e1285c977e10
+AFTER version=7.5.1 source=Msi location=C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe package={0F5EC26E-3167-476E-B354-BEDA5374624E}
+VERIFIED yubico-authenticator-7.5.1-win-x64.msi 7.5.1 bytes=21909504 sha256=1412e29174f84eadfc3c5e38adbdbfc3a03c45ef7f183a0c51a8e1285c977e10
+PASS update 8.3s: Yubico Authenticator updated to 7.5.1
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe
+Status : Valid
+Signer : CN=Yubico AB, O=Yubico AB, L=STOCKHOLM, S=Stockholms län, C=SE
+
+
+
+
+### launch
+BEFORE version=7.5.1 source=Msi location=C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe package={0F5EC26E-3167-476E-B354-BEDA5374624E}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open new
+
+Name             Id MainWindowTitle      FileVersion Path                                                          
+----             -- ---------------      ----------- ----                                                          
+authenticator 12908 Yubico Authenticator 7.5.1       C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe
+
+
+
+### window
+WINDOW 17 10 1103 703 Yubico Authenticator
+### close
+
+Name             Id MainWindowTitle      FileVersion Path                                                          
+----             -- ---------------      ----------- ----                                                          
+authenticator 12908 Yubico Authenticator 7.5.1       C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=7.5.1 source=Msi location=C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe package={0F5EC26E-3167-476E-B354-BEDA5374624E}
+AFTER none
+PASS uninstall 3.5s: Yubico Authenticator was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\yubico-authenticator.txt
+EXE_PRESENT C:\Program Files\Yubico\Yubico Authenticator\authenticator.exe = False
+UNINSTALL_ENTRIES_LEFT=0

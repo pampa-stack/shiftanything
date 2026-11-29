@@ -52,12 +52,18 @@ impl Release {
     pub fn sums_asset(&self) -> Option<&Asset> {
         self.assets.iter().find(|asset| {
             asset.name == "SHA256SUMS.txt"
-                || [crate::curated::KOPIA.repo, crate::curated::TERMIX.repo, crate::curated::OPENCODE.repo, crate::curated::OPEN_PENCIL.repo]
-                    .iter()
-                    .any(|repo| {
-                        let manifest = checksum_manifest_name(repo);
-                        asset.name == manifest && asset.url == format!("{}{}/{manifest}", download_prefix(repo), self.tag)
-                    })
+                || [
+                    crate::curated::KOPIA.repo,
+                    crate::curated::TERMIX.repo,
+                    crate::curated::OPENCODE.repo,
+                    crate::curated::OPEN_PENCIL.repo,
+                    crate::curated::MAGPIE.repo,
+                ]
+                .iter()
+                .any(|repo| {
+                    let manifest = checksum_manifest_name(repo);
+                    asset.name == manifest && asset.url == format!("{}{}/{manifest}", download_prefix(repo), self.tag)
+                })
         })
     }
 }
@@ -66,7 +72,9 @@ impl Release {
 pub fn checksum_manifest_name(repo: &str) -> &'static str {
     if repo == crate::curated::KOPIA.repo {
         "checksums.txt"
-    } else if [crate::curated::TERMIX.repo, crate::curated::OPENCODE.repo, crate::curated::OPEN_PENCIL.repo].contains(&repo) {
+    } else if [crate::curated::TERMIX.repo, crate::curated::OPENCODE.repo, crate::curated::OPEN_PENCIL.repo, crate::curated::MAGPIE.repo]
+        .contains(&repo)
+    {
         "SHA256SUMS"
     } else {
         "SHA256SUMS.txt"
@@ -1216,20 +1224,23 @@ const MAGPIE_MAC_DMG: &str = "magpie-darwin-arm64.dmg";
 /// About twice the 47.7 MB package of v0.1.5061.
 const MAGPIE_MAC_DMG_MAX_BYTES: u64 = 96 * 1024 * 1024;
 
+/// The Apple Silicon DMG of a stable `v<version>` Magpie tag.
+pub fn magpie_mac_package_url(tag: &str) -> Option<String> {
+    let repo = crate::curated::MAGPIE.repo;
+    let version = release_tag_version(repo, tag)?;
+    (version.pre.is_empty() && version.build.is_empty() && tag == format!("v{version}"))
+        .then(|| format!("{}{tag}/{MAGPIE_MAC_DMG}", download_prefix(repo)))
+}
+
 /// Magpie publishes a stable build about every 20 minutes, faster than a receipt per version.
 /// The gate fixes the file, repository, tag shape and a size ceiling and needs the publisher's
 /// digest. The installer still requires Magpie's Developer ID team and notarization each time.
 pub fn magpie_mac_asset(release: &Release, asset: &Asset) -> bool {
     let repo = crate::curated::MAGPIE.repo;
     !release.prerelease
-        && release.version.as_ref().is_some_and(|version| {
-            version.pre.is_empty()
-                && version.build.is_empty()
-                && release.tag == format!("v{version}")
-                && release_tag_version(repo, &release.tag).as_ref() == Some(version)
-        })
+        && release.version.as_ref().is_some_and(|version| release_tag_version(repo, &release.tag).as_ref() == Some(version))
         && asset.name == MAGPIE_MAC_DMG
-        && asset.url == format!("{}{}/{MAGPIE_MAC_DMG}", download_prefix(repo), release.tag)
+        && magpie_mac_package_url(&release.tag).as_deref() == Some(asset.url.as_str())
         && (1..=MAGPIE_MAC_DMG_MAX_BYTES).contains(&asset.size)
         && asset.sha256.as_deref().is_some_and(is_hex64)
         && reviewed_assets(repo, &release.tag)

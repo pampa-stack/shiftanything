@@ -1,5 +1,6 @@
 //! Drive the desktop backend through one reviewed Windows x64 MSI lifecycle in a disposable VM.
-//! See docs/verification/shiftanything-windows-ax42/cicli-50/README.md for the VM and evidence.
+//! See docs/verification/shiftanything-windows-ax42/cicli-50/README.md for the VM and evidence, and
+//! docs/verification/cicli-windows-103/README.md for how `install <tag>` and the VERIFIED line work.
 //!
 //! `verify_windows_msi <app> install <tag>` installs the reviewed MSI of `tag`,
 //! `verify_windows_msi <app> update <tag>` updates the installed copy to the reviewed MSI of `tag`,

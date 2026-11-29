@@ -2462,6 +2462,27 @@ pub const KENSAKU: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const GMPUBLISHER: crate::CraftApp = crate::CraftApp {
+    id: "gmpublisher",
+    name: "gmpublisher",
+    tagline: "Publish addons to the Garry's Mod Workshop",
+    repo: "WilliamVenner/gmpublisher",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 150, 200],
+    ink_light: [30, 75, 100],
+    ink_dark: [177, 213, 233],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "gmpublisher project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/WilliamVenner/gmpublisher"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4685,6 +4706,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     KOHARU,
     UELI,
     KENSAKU,
+    GMPUBLISHER,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

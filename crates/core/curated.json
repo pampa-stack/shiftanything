@@ -53154,5 +53154,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "gmpublisher",
+    "name": "gmpublisher",
+    "repo": "https://github.com/WilliamVenner/gmpublisher",
+    "author": "gmpublisher project",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Pubblica e aggiorna gli addon di Garry's Mod sul Workshop di Steam, ed estrai o crea i file GMA",
+      "en": "Publish and update Garry's Mod addons on the Steam Workshop, and extract or build GMA files"
+    },
+    "alternatives": [
+      "Steam Workshop Uploader"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/WilliamVenner/gmpublisher/blob/master/LICENSE",
+    "website": "https://github.com/WilliamVenner/gmpublisher",
+    "releases": "https://github.com/WilliamVenner/gmpublisher/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/WilliamVenner/gmpublisher#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/WilliamVenner/gmpublisher/master/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/WilliamVenner/gmpublisher/blob/master/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/WilliamVenner/gmpublisher/blob/master/README.md"
+    },
+    "stars": {
+      "count": 1297,
+      "source": "https://github.com/WilliamVenner/gmpublisher/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "3.0.0",
+      "date": "2026-11-18",
+      "source": "https://github.com/WilliamVenner/gmpublisher/releases/tag/3.0.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 6795264,
+          "size_max": 6795264
+        }
+      ]
+    }
   }
 ]

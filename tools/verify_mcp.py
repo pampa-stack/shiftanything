@@ -168,7 +168,6 @@ async def bridge_checks(root, params):
                     # stamp and the server's read) is made again, at most 3 times. The server checks staleness before it does
                     # anything, so repeating is safe; no other answer is repeated, and no assertion below expects "stale".
                     for _ in range(3):
-                        publish()
                         result = await session.call_tool(name, args)
                         assert not result.isError, result
                         if (result.structuredContent or {}).get("error") != "launcher_unavailable_or_stale":

@@ -61,8 +61,9 @@ impl Favorites {
     }
 }
 
+/// An app of the catalog or an entry of the AI section (#115): both can be saved as favorites.
 fn known(id: &str) -> bool {
-    artcraft_launcher_core::curated::apps().iter().any(|app| app.id == id)
+    artcraft_launcher_core::curated::apps().iter().any(|app| app.id == id) || artcraft_launcher_core::ai_catalog::entry(id).is_some()
 }
 
 #[cfg(test)]
@@ -83,6 +84,11 @@ mod tests {
         assert_eq!(kept, ["card-from-the-file", "handy"], "a favorite whose card is not here today stays; a malformed id does not");
         store.set("handy".into(), false)?;
         assert!(super::Favorites::load(first.path())?.ids().is_empty());
+        // An AI entry is saved and survives a restart like an app; an id that looks like one but is not in the catalog is refused.
+        let ai = artcraft_launcher_core::ai_catalog::catalog()?.entries[0].id.clone();
+        store.set(ai.clone(), true)?;
+        assert!(super::Favorites::load(first.path())?.ids().contains(&ai));
+        assert!(store.set("ai-nobody--nothing".into(), true).is_err());
         Ok(())
     }
 }

@@ -266,7 +266,7 @@
   {
     "profile": "acrobat",
     "feature": "merge_pdf",
-    "source": "https://man.archlinux.org/man/xournalpp.1.en",
+    "source": "https://raw.githubusercontent.com/xournalpp/xournalpp/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "xournal"
@@ -274,7 +274,7 @@
   {
     "profile": "acrobat",
     "feature": "ocr_pdf",
-    "source": "https://man.archlinux.org/man/xournalpp.1.en",
+    "source": "https://raw.githubusercontent.com/xournalpp/xournalpp/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "xournal"
@@ -282,7 +282,7 @@
   {
     "profile": "acrobat",
     "feature": "pdf_existing_text",
-    "source": "https://man.archlinux.org/man/xournalpp.1.en",
+    "source": "https://raw.githubusercontent.com/xournalpp/xournalpp/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "xournal"
@@ -290,7 +290,7 @@
   {
     "profile": "acrobat",
     "feature": "split_pdf",
-    "source": "https://man.archlinux.org/man/xournalpp.1.en",
+    "source": "https://raw.githubusercontent.com/xournalpp/xournalpp/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "xournal"
@@ -338,7 +338,7 @@
   {
     "profile": "adobe-acrobat-reader",
     "feature": "copia-contenuti",
-    "source": "https://docs.kde.org/stable_kf6/en/okular/okular/annotations.html",
+    "source": "https://okular.kde.org/",
     "esito": "letta",
     "motivo": "",
     "app_id": "okular"
@@ -442,7 +442,7 @@
   {
     "profile": "adobe-acrobat-reader",
     "feature": "firma-pdf",
-    "source": "https://www.sumatrapdfreader.org",
+    "source": "https://www.sumatrapdfreader.org/docs/Sign-a-PDF",
     "esito": "letta",
     "motivo": "",
     "app_id": "sumatrapdf"
@@ -450,7 +450,7 @@
   {
     "profile": "adobe-acrobat-reader",
     "feature": "ricerca-nel-pdf",
-    "source": "https://www.sumatrapdfreader.org",
+    "source": "https://www.sumatrapdfreader.org/docs/Command-line-for-scripts-and-AI-agents",
     "esito": "letta",
     "motivo": "",
     "app_id": "sumatrapdf"
@@ -474,7 +474,7 @@
   {
     "profile": "adobe-after-effects",
     "feature": "motion-tracking",
-    "source": "https://docs.blender.org/manual/en/4.5/addons/import_export/curve_svg.html",
+    "source": "https://flathub.org/apps/org.blender.Blender",
     "esito": "letta",
     "motivo": "",
     "app_id": "blender"
@@ -501,8 +501,7 @@
     "source": "https://getartcraft.com/apps/effectcraft",
     "esito": "letta",
     "motivo": "",
-    "app_id": "effectcraft",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "effectcraft"
   },
   {
     "profile": "adobe-after-effects",
@@ -510,8 +509,7 @@
     "source": "https://getartcraft.com/apps/effectcraft",
     "esito": "letta",
     "motivo": "",
-    "app_id": "effectcraft",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "effectcraft"
   },
   {
     "profile": "adobe-after-effects",
@@ -604,7 +602,7 @@
   {
     "profile": "adobe-analytics",
     "feature": "attribution",
-    "source": "https://matomo.org",
+    "source": "https://matomo.org/docs/multi-channel-conversion-attribution/",
     "esito": "letta",
     "motivo": "",
     "app_id": "matomo"
@@ -620,7 +618,7 @@
   {
     "profile": "adobe-analytics",
     "feature": "analysis-workspace",
-    "source": "https://github.com/getsentry/plausible-mcp",
+    "source": "https://github.com/plausible/analytics",
     "esito": "letta",
     "motivo": "",
     "app_id": "plausible-ce"
@@ -628,7 +626,7 @@
   {
     "profile": "adobe-analytics",
     "feature": "attribution",
-    "source": "https://github.com/getsentry/plausible-mcp",
+    "source": "https://github.com/plausible/analytics",
     "esito": "letta",
     "motivo": "",
     "app_id": "plausible-ce"
@@ -636,7 +634,7 @@
   {
     "profile": "adobe-analytics",
     "feature": "segments",
-    "source": "https://github.com/getsentry/plausible-mcp",
+    "source": "https://plausible.io/docs/funnel-analysis",
     "esito": "letta",
     "motivo": "",
     "app_id": "plausible-ce"
@@ -692,7 +690,7 @@
   {
     "profile": "adobe-indesign",
     "feature": "layout",
-    "source": "https://github.com/SanNw/Sigil-ebook-editor-MCP",
+    "source": "https://raw.githubusercontent.com/Sigil-Ebook/Sigil/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "sigil"
@@ -700,7 +698,7 @@
   {
     "profile": "adobe-indesign",
     "feature": "parent-pages",
-    "source": "https://github.com/SanNw/Sigil-ebook-editor-MCP",
+    "source": "https://raw.githubusercontent.com/Sigil-Ebook/Sigil/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "sigil"
@@ -708,7 +706,7 @@
   {
     "profile": "adobe-indesign",
     "feature": "pdf-export",
-    "source": "https://github.com/SanNw/Sigil-ebook-editor-MCP",
+    "source": "https://raw.githubusercontent.com/Sigil-Ebook/Sigil/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "sigil"
@@ -716,7 +714,7 @@
   {
     "profile": "adobe-indesign",
     "feature": "text-styles",
-    "source": "https://github.com/SanNw/Sigil-ebook-editor-MCP",
+    "source": "https://raw.githubusercontent.com/Sigil-Ebook/Sigil/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "sigil"
@@ -844,7 +842,7 @@
   {
     "profile": "altium-designer",
     "feature": "interactive-routing",
-    "source": "https://docs.kicad.org/master/en/cli/cli.html",
+    "source": "https://www.kicad.org/",
     "esito": "letta",
     "motivo": "",
     "app_id": "kicad"
@@ -852,7 +850,7 @@
   {
     "profile": "altium-designer",
     "feature": "schematic-validation",
-    "source": "https://docs.kicad.org/master/en/cli/cli.html",
+    "source": "https://docs.kicad.org/master/en/eeschema/eeschema.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "kicad"
@@ -900,7 +898,7 @@
   {
     "profile": "anydesk",
     "feature": "remote",
-    "source": "https://docs.meshcentral.com/meshcentral/",
+    "source": "https://github.com/Ylianst/MeshCentral",
     "esito": "letta",
     "motivo": "",
     "app_id": "meshcentral"
@@ -956,7 +954,7 @@
   {
     "profile": "anydesk",
     "feature": "session-recording",
-    "source": "https://github.com/rustdesk/rustdesk",
+    "source": "https://rustdesk.com/docs/en/self-host/client-configuration/advanced-settings/",
     "esito": "letta",
     "motivo": "",
     "app_id": "rustdesk"
@@ -980,7 +978,7 @@
   {
     "profile": "anydesk",
     "feature": "remote",
-    "source": "https://raw.githubusercontent.com/ultravnc/UltraVNC/HEAD/README.md",
+    "source": "https://uvnc.com/",
     "esito": "letta",
     "motivo": "",
     "app_id": "ultravnc"
@@ -1116,7 +1114,7 @@
   {
     "profile": "archicad",
     "feature": "ifc",
-    "source": "https://flathub.org/apps/org.freecad.FreeCAD",
+    "source": "https://wiki.freecad.org/Feature_list",
     "esito": "letta",
     "motivo": "",
     "app_id": "free"
@@ -1228,7 +1226,7 @@
   {
     "profile": "arq",
     "feature": "backup_restore_file",
-    "source": "https://plakar.io/",
+    "source": "https://plakar.io/docs/community/v1.1.0/references/commands/",
     "esito": "letta",
     "motivo": "",
     "app_id": "plakar-community"
@@ -1236,7 +1234,7 @@
   {
     "profile": "arq",
     "feature": "backup_retention",
-    "source": "https://plakar.io/",
+    "source": "https://plakar.io/docs/community/v1.1.0/references/commands/",
     "esito": "letta",
     "motivo": "",
     "app_id": "plakar-community"
@@ -1396,10 +1394,11 @@
   {
     "profile": "asana",
     "feature": "board",
-    "source": "https://github.com/Leantime/",
+    "source": "https://github.com/Leantime/docs/blob/master/using-leantime/task-management.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "leantime"
+    "app_id": "leantime",
+    "nota": "secondo tentativo: il primo giro dava HTTP 503"
   },
   {
     "profile": "asana",
@@ -1407,7 +1406,8 @@
     "source": "https://github.com/Leantime/docs/blob/master/using-leantime/task-management.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "leantime"
+    "app_id": "leantime",
+    "nota": "secondo tentativo: il primo giro dava HTTP 503"
   },
   {
     "profile": "asana",
@@ -1415,7 +1415,8 @@
     "source": "https://github.com/Leantime/",
     "esito": "letta",
     "motivo": "",
-    "app_id": "leantime"
+    "app_id": "leantime",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "asana",
@@ -1431,12 +1432,13 @@
     "source": "https://developers.plane.so/api-reference/customer/link-work-items-to-customer",
     "esito": "letta",
     "motivo": "",
-    "app_id": "plane"
+    "app_id": "plane",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "asana",
     "feature": "dependencies",
-    "source": "https://developers.plane.so/api-reference/customer/link-work-items-to-customer",
+    "source": "https://docs.plane.so/core-concepts/issues/layouts",
     "esito": "letta",
     "motivo": "",
     "app_id": "plane"
@@ -1471,7 +1473,8 @@
     "source": "https://github.com/wekan/wekan/blob/main/docs/Features/Cards/Card-Fields.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wekan"
+    "app_id": "wekan",
+    "nota": "secondo tentativo: il primo giro dava HTTP 503"
   },
   {
     "profile": "asana",
@@ -1503,7 +1506,8 @@
     "source": "https://flathub.org/apps/com.github.libresprite.LibreSprite",
     "esito": "letta",
     "motivo": "",
-    "app_id": "libresprite"
+    "app_id": "libresprite",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "aseprite",
@@ -1524,7 +1528,7 @@
   {
     "profile": "aseprite",
     "feature": "sprite-sheet",
-    "source": "https://flathub.org/apps/com.orama_interactive.Pixelorama",
+    "source": "https://pixelorama.org/",
     "esito": "letta",
     "motivo": "",
     "app_id": "pixelorama"
@@ -1532,7 +1536,7 @@
   {
     "profile": "audirvana-origin",
     "feature": "audio-plugins",
-    "source": "https://github.com/Blakeem/Navidrome-MCP",
+    "source": "https://raw.githubusercontent.com/navidrome/navidrome/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "navidrome"
@@ -1548,7 +1552,7 @@
   {
     "profile": "audirvana-origin",
     "feature": "upsampling",
-    "source": "https://github.com/Blakeem/Navidrome-MCP",
+    "source": "https://raw.githubusercontent.com/navidrome/navidrome/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "navidrome"
@@ -1615,7 +1619,8 @@
     "source": "https://getartcraft.com/apps/effectcraft",
     "esito": "letta",
     "motivo": "",
-    "app_id": "soundcraft"
+    "app_id": "soundcraft",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "audition",
@@ -1623,7 +1628,8 @@
     "source": "https://getartcraft.com/apps/effectcraft",
     "esito": "letta",
     "motivo": "",
-    "app_id": "soundcraft"
+    "app_id": "soundcraft",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "audition",
@@ -1631,7 +1637,8 @@
     "source": "https://getartcraft.com/apps/effectcraft",
     "esito": "letta",
     "motivo": "",
-    "app_id": "soundcraft"
+    "app_id": "soundcraft",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "audition",
@@ -1751,7 +1758,8 @@
     "source": "https://github.com/solvespace/solvespace/blob/master/exposed/DOC.txt",
     "esito": "letta",
     "motivo": "",
-    "app_id": "solvespace"
+    "app_id": "solvespace",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "autocad",
@@ -1759,7 +1767,8 @@
     "source": "https://github.com/solvespace/solvespace/blob/master/exposed/DOC.txt",
     "esito": "letta",
     "motivo": "",
-    "app_id": "solvespace"
+    "app_id": "solvespace",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "autocad",
@@ -1767,7 +1776,8 @@
     "source": "https://github.com/solvespace/solvespace/blob/master/exposed/DOC.txt",
     "esito": "letta",
     "motivo": "",
-    "app_id": "solvespace"
+    "app_id": "solvespace",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "autodesk-fusion",
@@ -1804,7 +1814,7 @@
   {
     "profile": "autodesk-fusion",
     "feature": "mechanism-motion",
-    "source": "https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Using_OpenSCAD_in_a_command_line_environment",
+    "source": "https://flathub.org/apps/org.openscad.OpenSCAD",
     "esito": "letta",
     "motivo": "",
     "app_id": "openscad"
@@ -1812,7 +1822,7 @@
   {
     "profile": "autodesk-fusion",
     "feature": "mesh",
-    "source": "https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Using_OpenSCAD_in_a_command_line_environment",
+    "source": "https://flathub.org/apps/org.openscad.OpenSCAD",
     "esito": "letta",
     "motivo": "",
     "app_id": "openscad"
@@ -1852,7 +1862,7 @@
   {
     "profile": "autodesk-maya",
     "feature": "skinning",
-    "source": "https://docs.blender.org/manual/en/4.5/addons/import_export/curve_svg.html",
+    "source": "https://docs.blender.org/manual/en/4.5/animation/armatures/skinning/parenting.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "blender"
@@ -1863,7 +1873,8 @@
     "source": "https://dust3d.org/",
     "esito": "letta",
     "motivo": "",
-    "app_id": "dust3d"
+    "app_id": "dust3d",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "autodesk-maya",
@@ -1879,7 +1890,8 @@
     "source": "https://github.com/huxingyi/dust3d/blob/master/CHANGELOGS",
     "esito": "letta",
     "motivo": "",
-    "app_id": "dust3d"
+    "app_id": "dust3d",
+    "nota": "secondo tentativo: il primo giro dava HTTP 503"
   },
   {
     "profile": "autodesk-maya",
@@ -2116,7 +2128,7 @@
   {
     "profile": "buffer",
     "feature": "approvals",
-    "source": "https://docs.mixpost.app/lite/",
+    "source": "https://mixpost.app",
     "esito": "letta",
     "motivo": "",
     "app_id": "mixpost-lite"
@@ -2140,7 +2152,7 @@
   {
     "profile": "buffer",
     "feature": "insights",
-    "source": "https://docs.mixpost.app/lite/",
+    "source": "https://mixpost.app/x",
     "esito": "letta",
     "motivo": "",
     "app_id": "mixpost-lite"
@@ -2164,7 +2176,7 @@
   {
     "profile": "buffer",
     "feature": "insights",
-    "source": "https://docs.postiz.com/general/where-things-live",
+    "source": "https://postiz.com",
     "esito": "letta",
     "motivo": "",
     "app_id": "postiz"
@@ -2188,7 +2200,7 @@
   {
     "profile": "camtasia",
     "feature": "screen-recording",
-    "source": "https://github.com/NickeManarin/ScreenToGif",
+    "source": "https://github.com/NickeManarin/ScreenToGif/wiki/Help-%E2%96%AA-Recording-%F0%9F%93%B9",
     "esito": "letta",
     "motivo": "",
     "app_id": "screentogif"
@@ -2332,7 +2344,7 @@
   {
     "profile": "chatgpt",
     "feature": "analisi-dati",
-    "source": "https://github.com/ThinkInAIXYZ/deepchat",
+    "source": "https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "deepchat"
@@ -2868,7 +2880,7 @@
   {
     "profile": "conductor",
     "feature": "script-setup-progetto",
-    "source": "https://paseo.sh",
+    "source": "https://paseo.sh/docs/worktrees",
     "esito": "letta",
     "motivo": "",
     "app_id": "paseo"
@@ -2919,8 +2931,7 @@
     "source": "https://github.com/BloopAI/vibe-kanban",
     "esito": "letta",
     "motivo": "",
-    "app_id": "vibe-kanban",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "vibe-kanban"
   },
   {
     "profile": "conductor",
@@ -2949,7 +2960,7 @@
   {
     "profile": "cronitor",
     "feature": "heartbeat",
-    "source": "https://healthchecks.io/",
+    "source": "https://raw.githubusercontent.com/healthchecks/healthchecks/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "healthchecks"
@@ -3277,7 +3288,7 @@
   {
     "profile": "descript",
     "feature": "captions",
-    "source": "https://docs.kdenlive.org/en/compositing.html",
+    "source": "https://docs.kdenlive.org/en/getting_started/introduction.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "kdenlive"
@@ -3381,7 +3392,7 @@
   {
     "profile": "dropbox-business",
     "feature": "version-history",
-    "source": "https://docs.nextcloud.com/server/latest/admin_manual/collectives/index.html",
+    "source": "https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/versions.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "nextcloud-files"
@@ -3389,7 +3400,7 @@
   {
     "profile": "endnote",
     "feature": "cite-while-you-write",
-    "source": "https://github.com/zotero/zotero",
+    "source": "https://www.zotero.org",
     "esito": "letta",
     "motivo": "",
     "app_id": "zotero"
@@ -3440,7 +3451,8 @@
     "source": "https://github.com/giuspen/cherrytree/blob/master/README.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "cherrytree"
+    "app_id": "cherrytree",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "evernote",
@@ -3448,7 +3460,8 @@
     "source": "https://github.com/giuspen/cherrytree/blob/master/README.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "cherrytree"
+    "app_id": "cherrytree",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "evernote",
@@ -3464,7 +3477,8 @@
     "source": "https://github.com/giuspen/cherrytree/blob/master/README.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "cherrytree"
+    "app_id": "cherrytree",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "evernote",
@@ -3629,50 +3643,56 @@
   {
     "profile": "figma",
     "feature": "auto_layout",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "figma",
     "feature": "components",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "figma",
     "feature": "handoff",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "figma",
     "feature": "migration",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "figma",
     "feature": "prototypes",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "figma",
     "feature": "tokens",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "final-cut-pro",
@@ -3693,10 +3713,11 @@
   {
     "profile": "final-cut-pro",
     "feature": "proxy-media",
-    "source": "https://getartcraft.com/apps/filmcraft",
+    "source": "https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "filmcraft"
+    "app_id": "filmcraft",
+    "nota": "secondo tentativo: il primo giro dava HTTP 503"
   },
   {
     "profile": "final-cut-pro",
@@ -3733,7 +3754,7 @@
   {
     "profile": "final-cut-pro",
     "feature": "multicam",
-    "source": "https://github.com/matrodrigs/shotcut-mcp",
+    "source": "https://github.com/mltframework/shotcut/pull/1941",
     "esito": "letta",
     "motivo": "",
     "app_id": "shotcut"
@@ -3741,7 +3762,7 @@
   {
     "profile": "final-cut-pro",
     "feature": "proxy-media",
-    "source": "https://github.com/matrodrigs/shotcut-mcp",
+    "source": "https://www.shotcut.org/features/",
     "esito": "letta",
     "motivo": "",
     "app_id": "shotcut"
@@ -3941,7 +3962,7 @@
   {
     "profile": "hootsuite",
     "feature": "bulk-scheduling",
-    "source": "https://docs.postiz.com/general/where-things-live",
+    "source": "https://postiz.com/channels/x",
     "esito": "letta",
     "motivo": "",
     "app_id": "postiz"
@@ -3997,7 +4018,7 @@
   {
     "profile": "hubspot-crm",
     "feature": "activity-logging",
-    "source": "https://docs.frappe.io/crm/views",
+    "source": "https://frappe.io/crm",
     "esito": "letta",
     "motivo": "",
     "app_id": "frappe-crm"
@@ -4192,7 +4213,8 @@
     "source": "https://github.com/gao-sun/eul",
     "esito": "letta",
     "motivo": "",
-    "app_id": "eul"
+    "app_id": "eul",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "istat-menus",
@@ -4200,7 +4222,8 @@
     "source": "https://github.com/gao-sun/eul",
     "esito": "letta",
     "motivo": "",
-    "app_id": "eul"
+    "app_id": "eul",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "istat-menus",
@@ -4208,7 +4231,8 @@
     "source": "https://github.com/gao-sun/eul",
     "esito": "letta",
     "motivo": "",
-    "app_id": "eul"
+    "app_id": "eul",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "istat-menus",
@@ -4216,7 +4240,8 @@
     "source": "https://github.com/gao-sun/eul",
     "esito": "letta",
     "motivo": "",
-    "app_id": "eul"
+    "app_id": "eul",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "istat-menus",
@@ -4237,7 +4262,7 @@
   {
     "profile": "istat-menus",
     "feature": "fans",
-    "source": "https://github.com/exelban/stats",
+    "source": "https://raw.githubusercontent.com/exelban/stats/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "stats"
@@ -4261,7 +4286,7 @@
   {
     "profile": "jetbrains-ides",
     "feature": "debugger",
-    "source": "https://codeedit.app",
+    "source": "https://github.com/CodeEditApp/CodeEdit",
     "esito": "letta",
     "motivo": "",
     "app_id": "codeedit"
@@ -4293,7 +4318,7 @@
   {
     "profile": "jetbrains-ides",
     "feature": "git",
-    "source": "https://github.com/zed-industries/zed",
+    "source": "https://zed.dev/docs/git.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "zed"
@@ -4301,7 +4326,7 @@
   {
     "profile": "jetbrains-ides",
     "feature": "refactoring",
-    "source": "https://github.com/zed-industries/zed",
+    "source": "https://zed.dev/docs/configuring-languages",
     "esito": "letta",
     "motivo": "",
     "app_id": "zed"
@@ -4349,7 +4374,7 @@
   {
     "profile": "jira",
     "feature": "jql",
-    "source": "https://developers.plane.so/api-reference/customer/link-work-items-to-customer",
+    "source": "https://developers.plane.so/api-reference/issue/advanced-search-work-items",
     "esito": "letta",
     "motivo": "",
     "app_id": "plane"
@@ -4488,7 +4513,8 @@
     "source": "https://github.com/Leantime/",
     "esito": "letta",
     "motivo": "",
-    "app_id": "leantime"
+    "app_id": "leantime",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "linear",
@@ -4512,8 +4538,7 @@
     "source": "https://github.com/BloopAI/vibe-kanban",
     "esito": "letta",
     "motivo": "",
-    "app_id": "vibe-kanban",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "vibe-kanban"
   },
   {
     "profile": "linear",
@@ -4521,8 +4546,7 @@
     "source": "https://github.com/BloopAI/vibe-kanban",
     "esito": "letta",
     "motivo": "",
-    "app_id": "vibe-kanban",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "vibe-kanban"
   },
   {
     "profile": "linear",
@@ -4546,7 +4570,8 @@
     "source": "https://github.com/wekan/wekan/blob/main/docs/Features/All-Boards/Templates.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wekan"
+    "app_id": "wekan",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "lm-studio",
@@ -4703,7 +4728,7 @@
   {
     "profile": "lucidchart",
     "feature": "collaboration",
-    "source": "https://chartdb.io",
+    "source": "https://chartdb.io/features/team-collaboration",
     "esito": "letta",
     "motivo": "",
     "app_id": "chartdb"
@@ -4719,7 +4744,7 @@
   {
     "profile": "lucidchart",
     "feature": "diagrams",
-    "source": "https://chartdb.io",
+    "source": "https://raw.githubusercontent.com/chartdb/chartdb/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "chartdb"
@@ -4751,7 +4776,7 @@
   {
     "profile": "lucidchart",
     "feature": "diagrams",
-    "source": "https://drawdb.app",
+    "source": "https://raw.githubusercontent.com/drawdb-io/drawdb/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "drawdb"
@@ -4799,18 +4824,20 @@
   {
     "profile": "lucidchart",
     "feature": "data-linking",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "lucidchart",
     "feature": "import-files",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "lumion",
@@ -4943,7 +4970,7 @@
   {
     "profile": "mailchimp",
     "feature": "segments",
-    "source": "https://raw.githubusercontent.com/pentacent/keila/HEAD/README.md",
+    "source": "https://www.keila.io/docs/contacts",
     "esito": "letta",
     "motivo": "",
     "app_id": "keila"
@@ -5031,7 +5058,7 @@
   {
     "profile": "microsoft-excel",
     "feature": "charts",
-    "source": "https://github.com/FiquemSabendo/openrefine_mcp",
+    "source": "https://openrefine.org/",
     "esito": "letta",
     "motivo": "",
     "app_id": "openrefine"
@@ -5047,7 +5074,7 @@
   {
     "profile": "microsoft-excel",
     "feature": "pivot",
-    "source": "https://github.com/FiquemSabendo/openrefine_mcp",
+    "source": "https://openrefine.org/",
     "esito": "letta",
     "motivo": "",
     "app_id": "openrefine"
@@ -5055,7 +5082,7 @@
   {
     "profile": "microsoft-excel",
     "feature": "vba",
-    "source": "https://github.com/FiquemSabendo/openrefine_mcp",
+    "source": "https://openrefine.org/",
     "esito": "letta",
     "motivo": "",
     "app_id": "openrefine"
@@ -5087,7 +5114,7 @@
   {
     "profile": "microsoft-onedrive-for-business",
     "feature": "version-history",
-    "source": "https://docs.nextcloud.com/server/latest/admin_manual/collectives/index.html",
+    "source": "https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/versions.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "nextcloud-files"
@@ -5199,7 +5226,7 @@
   {
     "profile": "microsoft-project",
     "feature": "baseline",
-    "source": "https://community.openproject.org/projects/openproject/forums",
+    "source": "https://www.openproject.org/collaboration-software-features/task-management/",
     "esito": "letta",
     "motivo": "",
     "app_id": "openproject"
@@ -5223,7 +5250,7 @@
   {
     "profile": "microsoft-word",
     "feature": "docx",
-    "source": "https://manpages.debian.org/testing/abiword/abiword.1.en.html",
+    "source": "https://gitlab.gnome.org/World/AbiWord/-/raw/HEAD/README",
     "esito": "letta",
     "motivo": "",
     "app_id": "abiword"
@@ -5231,7 +5258,7 @@
   {
     "profile": "microsoft-word",
     "feature": "pdf-export",
-    "source": "https://manpages.debian.org/testing/abiword/abiword.1.en.html",
+    "source": "https://gitlab.gnome.org/World/AbiWord/-/raw/HEAD/README",
     "esito": "letta",
     "motivo": "",
     "app_id": "abiword"
@@ -5239,7 +5266,7 @@
   {
     "profile": "microsoft-word",
     "feature": "table-of-contents",
-    "source": "https://manpages.debian.org/testing/abiword/abiword.1.en.html",
+    "source": "https://gitlab.gnome.org/World/AbiWord/-/raw/HEAD/README",
     "esito": "letta",
     "motivo": "",
     "app_id": "abiword"
@@ -5247,7 +5274,7 @@
   {
     "profile": "microsoft-word",
     "feature": "track-changes",
-    "source": "https://manpages.debian.org/testing/abiword/abiword.1.en.html",
+    "source": "https://gitlab.gnome.org/World/AbiWord/-/raw/HEAD/README",
     "esito": "letta",
     "motivo": "",
     "app_id": "abiword"
@@ -5319,10 +5346,11 @@
   {
     "profile": "miro",
     "feature": "connection-lines",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "miro",
@@ -5335,10 +5363,11 @@
   {
     "profile": "miro",
     "feature": "shapes",
-    "source": "https://github.com/BV-Venky/excalidraw-architect-mcp",
+    "source": "https://github.com/excalidraw/excalidraw",
     "esito": "letta",
     "motivo": "",
-    "app_id": "excalidraw"
+    "app_id": "excalidraw",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "moom",
@@ -5474,17 +5503,15 @@
     "source": "https://github.com/lfnovo/open-notebook",
     "esito": "letta",
     "motivo": "",
-    "app_id": "open-notebook",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "open-notebook"
   },
   {
     "profile": "notebooklm",
     "feature": "fonti-del-notebook",
-    "source": "https://github.com/lfnovo/open-notebook",
+    "source": "https://raw.githubusercontent.com/lfnovo/open-notebook/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "open-notebook",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "open-notebook"
   },
   {
     "profile": "notebooklm",
@@ -5492,8 +5519,7 @@
     "source": "https://github.com/lfnovo/open-notebook",
     "esito": "letta",
     "motivo": "",
-    "app_id": "open-notebook",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "open-notebook"
   },
   {
     "profile": "notebooklm",
@@ -5501,8 +5527,7 @@
     "source": "https://github.com/lfnovo/open-notebook",
     "esito": "letta",
     "motivo": "",
-    "app_id": "open-notebook",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "open-notebook"
   },
   {
     "profile": "notebooklm",
@@ -5622,8 +5647,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "notion",
@@ -5631,8 +5655,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "notion",
@@ -5640,8 +5663,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "notion",
@@ -5649,13 +5671,12 @@
     "source": "https://github.com/logseq/docs/blob/master/db-version.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava HTTP 503"
+    "app_id": "logseq"
   },
   {
     "profile": "notion",
     "feature": "backlinks",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5663,7 +5684,7 @@
   {
     "profile": "notion",
     "feature": "board",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5671,7 +5692,7 @@
   {
     "profile": "notion",
     "feature": "calendar",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5679,7 +5700,7 @@
   {
     "profile": "notion",
     "feature": "rich-text",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5687,7 +5708,7 @@
   {
     "profile": "notion",
     "feature": "structured-table",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5810,8 +5831,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "obsidian",
@@ -5819,8 +5839,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "obsidian",
@@ -5828,8 +5847,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "obsidian",
@@ -5837,8 +5855,7 @@
     "source": "https://blog.logseq.com/about",
     "esito": "letta",
     "motivo": "",
-    "app_id": "logseq",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "logseq"
   },
   {
     "profile": "obsidian",
@@ -5907,7 +5924,7 @@
   {
     "profile": "obsidian",
     "feature": "backlinks",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5915,7 +5932,7 @@
   {
     "profile": "obsidian",
     "feature": "canvas",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://raw.githubusercontent.com/silverbulletmd/silverbullet/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5923,7 +5940,7 @@
   {
     "profile": "obsidian",
     "feature": "graph-view",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5931,7 +5948,7 @@
   {
     "profile": "obsidian",
     "feature": "internal-links",
-    "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+    "source": "https://github.com/silverbulletmd/silverbullet/graphs/contributors",
     "esito": "letta",
     "motivo": "",
     "app_id": "silverbullet"
@@ -5987,7 +6004,7 @@
   {
     "profile": "okta",
     "feature": "sso",
-    "source": "https://raw.githubusercontent.com/authelia/authelia/HEAD/README.md",
+    "source": "https://www.authelia.com/",
     "esito": "letta",
     "motivo": "",
     "app_id": "authelia"
@@ -6011,7 +6028,7 @@
   {
     "profile": "okta",
     "feature": "provisioning-utenti",
-    "source": "https://api.goauthentik.io/",
+    "source": "https://integrations.goauthentik.io/cloud-providers/aws/",
     "esito": "letta",
     "motivo": "",
     "app_id": "authentik-community"
@@ -6123,7 +6140,7 @@
   {
     "profile": "okta",
     "feature": "workflows",
-    "source": "https://github.com/zitadel/zitadel/",
+    "source": "https://zitadel.com/",
     "esito": "letta",
     "motivo": "",
     "app_id": "zitadel"
@@ -6214,8 +6231,7 @@
     "source": "https://github.com/SoftEtherVPN/SoftEtherVPN/blob/master/developer_tools/vpnserver-jsonrpc-clients/README.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "softether-vpn-client",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "softether-vpn-client"
   },
   {
     "profile": "openvpn-connect",
@@ -6223,8 +6239,7 @@
     "source": "https://github.com/SoftEtherVPN/SoftEtherVPN/blob/master/developer_tools/vpnserver-jsonrpc-clients/README.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "softether-vpn-client",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "softether-vpn-client"
   },
   {
     "profile": "openvpn-connect",
@@ -6264,8 +6279,7 @@
     "source": "https://github.com/WireGuard/wireguard-windows/blob/master/docs/enterprise.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wireguard-windows",
-    "nota": "secondo tentativo: il primo giro dava HTTP 503"
+    "app_id": "wireguard-windows"
   },
   {
     "profile": "openvpn-connect",
@@ -6273,8 +6287,7 @@
     "source": "https://github.com/WireGuard/wireguard-windows/blob/master/docs/enterprise.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wireguard-windows",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "wireguard-windows"
   },
   {
     "profile": "openvpn-connect",
@@ -6282,8 +6295,7 @@
     "source": "https://github.com/WireGuard/wireguard-windows/blob/master/docs/enterprise.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wireguard-windows",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "wireguard-windows"
   },
   {
     "profile": "openvpn-connect",
@@ -6291,8 +6303,7 @@
     "source": "https://github.com/WireGuard/wireguard-windows/blob/master/docs/enterprise.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wireguard-windows",
-    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
+    "app_id": "wireguard-windows"
   },
   {
     "profile": "otter-ai",
@@ -6345,7 +6356,7 @@
   {
     "profile": "otter-ai",
     "feature": "transcribe",
-    "source": "https://github.com/thewh1teagle/vibe",
+    "source": "https://raw.githubusercontent.com/thewh1teagle/vibe/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "vibe-transcribe"
@@ -6593,7 +6604,7 @@
   {
     "profile": "plex-pass",
     "feature": "dvr",
-    "source": "https://github.com/AlphaGit/jellyfin-mcp-server",
+    "source": "https://jellyfin.org",
     "esito": "letta",
     "motivo": "",
     "app_id": "jellyfin"
@@ -6601,7 +6612,7 @@
   {
     "profile": "plex-pass",
     "feature": "hw-transcoding",
-    "source": "https://github.com/AlphaGit/jellyfin-mcp-server",
+    "source": "https://jellyfin.org",
     "esito": "letta",
     "motivo": "",
     "app_id": "jellyfin"
@@ -6609,7 +6620,7 @@
   {
     "profile": "plex-pass",
     "feature": "mobile-downloads",
-    "source": "https://github.com/AlphaGit/jellyfin-mcp-server",
+    "source": "https://jellyfin.org",
     "esito": "letta",
     "motivo": "",
     "app_id": "jellyfin"
@@ -6641,7 +6652,7 @@
   {
     "profile": "portainer-business-edition",
     "feature": "access-control",
-    "source": "https://github.com/kinvolk/headlamp/",
+    "source": "https://raw.githubusercontent.com/kubernetes-sigs/headlamp/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "headlamp"
@@ -6713,7 +6724,7 @@
   {
     "profile": "power-bi",
     "feature": "dax",
-    "source": "https://github.com/aptro/superset-mcp",
+    "source": "https://raw.githubusercontent.com/apache/superset/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "apache-superset"
@@ -6780,7 +6791,8 @@
     "source": "https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "filmcraft"
+    "app_id": "filmcraft",
+    "nota": "secondo tentativo: il primo giro dava HTTP 503"
   },
   {
     "profile": "premiere",
@@ -6788,7 +6800,8 @@
     "source": "https://github.com/jliljebl/flowblade",
     "esito": "letta",
     "motivo": "",
-    "app_id": "flowblade"
+    "app_id": "flowblade",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "premiere",
@@ -6796,7 +6809,8 @@
     "source": "https://github.com/jliljebl/flowblade",
     "esito": "letta",
     "motivo": "",
-    "app_id": "flowblade"
+    "app_id": "flowblade",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "premiere",
@@ -6892,12 +6906,13 @@
     "source": "https://getartcraft.com/apps/effectcraft",
     "esito": "letta",
     "motivo": "",
-    "app_id": "soundcraft"
+    "app_id": "soundcraft",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "pro-tools",
     "feature": "midi",
-    "source": "https://getartcraft.com/apps/effectcraft",
+    "source": "https://github.com/storytold/soundcraft",
     "esito": "letta",
     "motivo": "",
     "app_id": "soundcraft"
@@ -7145,7 +7160,7 @@
   {
     "profile": "quicktime-player",
     "feature": "playback",
-    "source": "https://code.videolan.org/videolan/vlc/-/raw/HEAD/README.md",
+    "source": "https://wiki.videolan.org/VLC_media_player/",
     "esito": "letta",
     "motivo": "",
     "app_id": "vlc"
@@ -7153,7 +7168,7 @@
   {
     "profile": "quicktime-player",
     "feature": "screen-recording",
-    "source": "https://code.videolan.org/videolan/vlc/-/raw/HEAD/README.md",
+    "source": "https://wiki.videolan.org/Documentation:Command_line/",
     "esito": "letta",
     "motivo": "",
     "app_id": "vlc"
@@ -7281,7 +7296,7 @@
   {
     "profile": "serum",
     "feature": "oscillators",
-    "source": "https://github.com/surge-synthesizer/surge/tree/main/src/surge-xt/cli",
+    "source": "https://surge-synthesizer.github.io/",
     "esito": "letta",
     "motivo": "",
     "app_id": "surge-xt"
@@ -7377,7 +7392,7 @@
   {
     "profile": "site24x7",
     "feature": "uptime",
-    "source": "https://beszel.dev",
+    "source": "https://beszel.dev/guide/network-monitors",
     "esito": "letta",
     "motivo": "",
     "app_id": "beszel"
@@ -7433,7 +7448,7 @@
   {
     "profile": "site24x7",
     "feature": "cron",
-    "source": "https://github.com/davidfuchs/mcp-uptime-kuma",
+    "source": "https://github.com/louislam/uptime-kuma",
     "esito": "letta",
     "motivo": "",
     "app_id": "uptime"
@@ -7441,7 +7456,7 @@
   {
     "profile": "site24x7",
     "feature": "metrics",
-    "source": "https://github.com/davidfuchs/mcp-uptime-kuma",
+    "source": "https://github.com/louislam/uptime-kuma",
     "esito": "letta",
     "motivo": "",
     "app_id": "uptime"
@@ -7449,7 +7464,7 @@
   {
     "profile": "site24x7",
     "feature": "transactions",
-    "source": "https://github.com/davidfuchs/mcp-uptime-kuma",
+    "source": "https://github.com/louislam/uptime-kuma",
     "esito": "letta",
     "motivo": "",
     "app_id": "uptime"
@@ -7609,7 +7624,7 @@
   {
     "profile": "snagit",
     "feature": "registrazione-video",
-    "source": "https://getsharex.com",
+    "source": "https://raw.githubusercontent.com/ShareX/ShareX/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "sharex"
@@ -7785,7 +7800,7 @@
   {
     "profile": "sublime-text",
     "feature": "selezioni-multiple",
-    "source": "https://docs.lapce.dev/development/plugin-development",
+    "source": "https://docs.lapce.dev/features/multiple-cursor",
     "esito": "letta",
     "motivo": "",
     "app_id": "lapce"
@@ -7913,7 +7928,7 @@
   {
     "profile": "tableau",
     "feature": "publish-workbook",
-    "source": "https://github.com/aptro/superset-mcp",
+    "source": "https://raw.githubusercontent.com/apache/superset/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "apache-superset"
@@ -8057,7 +8072,7 @@
   {
     "profile": "tailscale",
     "feature": "subnet-routers",
-    "source": "https://docs.netbird.io/api",
+    "source": "https://raw.githubusercontent.com/netbirdio/netbird/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "netbird"
@@ -8193,7 +8208,7 @@
   {
     "profile": "textsniper",
     "feature": "cattura-testo-da-schermo",
-    "source": "https://github.com/TheJoeFin/Text-Grab",
+    "source": "https://raw.githubusercontent.com/TheJoeFin/Text-Grab/HEAD/README.md",
     "esito": "letta",
     "motivo": "",
     "app_id": "text-grab"
@@ -8217,7 +8232,7 @@
   {
     "profile": "textsniper",
     "feature": "cattura-testo-da-schermo",
-    "source": "https://github.com/QinLuza/Umi-OCR-MCP",
+    "source": "https://github.com/features/code-quality",
     "esito": "letta",
     "motivo": "",
     "app_id": "umi-ocr"
@@ -8225,7 +8240,7 @@
   {
     "profile": "textsniper",
     "feature": "lettura-codici-qr",
-    "source": "https://github.com/QinLuza/Umi-OCR-MCP",
+    "source": "https://github.com/features/code-quality",
     "esito": "letta",
     "motivo": "",
     "app_id": "umi-ocr"
@@ -8233,7 +8248,7 @@
   {
     "profile": "textsniper",
     "feature": "lingue-di-riconoscimento",
-    "source": "https://github.com/QinLuza/Umi-OCR-MCP",
+    "source": "https://github.com/features/code-quality",
     "esito": "letta",
     "motivo": "",
     "app_id": "umi-ocr"
@@ -8324,7 +8339,8 @@
     "source": "https://github.com/wekan/wekan/blob/main/docs/Features/All-Boards/Templates.md",
     "esito": "letta",
     "motivo": "",
-    "app_id": "wekan"
+    "app_id": "wekan",
+    "nota": "secondo tentativo: il primo giro dava una pagina letta non si riscarica o è qu"
   },
   {
     "profile": "trello",
@@ -8489,7 +8505,7 @@
   {
     "profile": "warp",
     "feature": "completions",
-    "source": "https://iterm2.com/downloads.html",
+    "source": "https://iterm2.com/features.html",
     "esito": "letta",
     "motivo": "",
     "app_id": "iterm2"
@@ -8521,7 +8537,7 @@
   {
     "profile": "witch",
     "feature": "search",
-    "source": "https://alt-tab.app",
+    "source": "https://alt-tab.app/mac-window-switchers",
     "esito": "letta",
     "motivo": "",
     "app_id": "alttab"

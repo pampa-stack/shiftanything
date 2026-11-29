@@ -5,13 +5,17 @@ controllato contro le schede (`crates/core/curated.json`), poi lo firma con Ed25
 non entra mai nella repo né in argv: si legge solo dalla variabile d'ambiente indicata (predefinita
 `SHIFT_CATALOG_SIGNING_KEY`, testo PEM PKCS#8).
 
-    python3 tools/catalogo_remoto.py build --out DIR      # scrive DIR/shift-catalog-v1.json; alza la sequenza solo se i dati sono cambiati
-    python3 tools/catalogo_remoto.py check                # esce 1 se l'edizione incorporata non coincide coi dati
+    python3 tools/catalogo_remoto.py build --out DIR      # scrive DIR/shift-catalog-v1.json e DIR/shift-catalog-v2.json; alza la sequenza solo se i dati sono cambiati
+    python3 tools/catalogo_remoto.py check [--release]    # esce 1 se l'edizione v1 non coincide coi dati o le schede non sono valide; con --release anche l'edizione v2
     python3 tools/catalogo_remoto.py sign --in DIR/shift-catalog-v1.json --out DIR/shift-catalog-v1.signed [--key-env NOME]
+    python3 tools/catalogo_remoto.py sign --in DIR/shift-catalog-v2.json --out DIR/shift-catalog-v2.signed
     python3 tools/catalogo_remoto.py verify --in DIR/shift-catalog-v1.signed --public-key PEM
 
 Il file pubblicato (`shift-catalog-v1.signed`) ha come prima riga la firma in base64 e poi i byte
 firmati, uno stesso file e una sola richiesta per l'app.
+
+Il v2 (`shift-catalog-v2.signed`, #81) porta in più le schede (`cards`, solo le chiavi della scheda) e `card_count`; la sua
+`sequence` è `AAAAMMGGnn` e dice il giorno di `date`. Il v1 resta com'è: la 0.22.0 legge solo quello.
 
 Il formato è letto da `crates/core/src/shift_catalog.rs`; i tetti qui sotto devono restare uguali ai suoi.
 """
@@ -23,7 +27,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +35,14 @@ CARDS = ROOT / "crates" / "core" / "curated.json"
 VERIFIED = ROOT / "apps" / "shiftanything-tauri-proof" / "verified-platforms.json"
 EDITION = ROOT / "apps" / "shiftanything-tauri-proof" / "catalog-edition.json"
 FORMAT = 1
+FORMAT_V2 = 2
+MAX_CARDS = 2000
+# Le chiavi di una scheda che viaggiano nel file (le stesse che `crates/core/src/shift_cards.rs` legge); `functions` resta incorporato.
+CARD_KEYS = (
+    "id name author level delivery category description alternatives license repo website logo screenshots license_url media_source "
+    "review agent release stars popularity platform_support platform_scope_complete distribution releases edition screenshot_credits"
+).split()
+CARD_ID_RULE = re.compile(r"[a-z0-9][a-z0-9-]{1,63}")
 MAX_BYTES = 4 << 20
 MAX_IDS = 2000
 MAX_SYSTEMS = 8
@@ -47,9 +59,17 @@ class Refused(Exception):
     """Un controllo non torna: non si scrive e non si firma."""
 
 
+def no_duplicate_keys(pairs):
+    """Una chiave doppia in un oggetto: serde e Python terrebbero l'ultima in silenzio, qui è un errore."""
+    keys = [key for key, _ in pairs]
+    if len(set(keys)) != len(keys):
+        raise Refused("chiave doppia in un oggetto JSON: " + ", ".join(sorted({k for k in keys if keys.count(k) > 1})))
+    return dict(pairs)
+
+
 def read_json(path):
     with open(path, encoding="utf-8") as handle:
-        return json.load(handle)
+        return json.load(handle, object_pairs_hook=no_duplicate_keys)
 
 
 def counts_of(verified):
@@ -104,38 +124,115 @@ def render(edition, verified):
     return data
 
 
+def card_view(card):
+    """La scheda come viaggia nel file: solo le chiavi della scheda (niente `functions`, che resta incorporato)."""
+    return {key: card[key] for key in CARD_KEYS if key in card}
+
+
+def check_cards(cards):
+    """Forma delle schede del v2. Le regole di merito (link, testi, nomi) le applica l'app alla ricezione."""
+    if not cards or len(cards) > MAX_CARDS:
+        raise Refused(f"{len(cards)} schede: devono essere tra 1 e {MAX_CARDS}")
+    ids = [card.get("id") for card in cards]
+    if any(not isinstance(i, str) or not CARD_ID_RULE.fullmatch(i) for i in ids):
+        raise Refused("un id di scheda non è nella forma ammessa")
+    if len(set(ids)) != len(ids):
+        raise Refused("id duplicato tra le schede")
+
+
+def content_digest_v2(verified, cards):
+    canonical = json.dumps({"verified": verified, "cards": cards}, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def next_sequence_v2(previous, today):
+    """`AAAAMMGGnn`: il primo del giorno dopo l'ultimo già usato."""
+    base = int(today.strftime("%Y%m%d")) * 100
+    return max(previous + 1, base + 1)
+
+
+def date_of_sequence(sequence):
+    digits = str(sequence // 100)
+    return f"{digits[:4]}-{digits[4:6]}-{digits[6:]}"
+
+
+def render_v2(block, verified, cards):
+    document = {
+        "format": FORMAT_V2,
+        "sequence": block["sequence"],
+        "date": block["date"],
+        "verified_platforms": verified,
+        "counts": counts_of(verified),
+        "cards": cards,
+        "card_count": len(cards),
+    }
+    data = (json.dumps(document, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+    if len(data) > MAX_BYTES:
+        raise Refused(f"il file v2 è {len(data)} byte: il tetto è {MAX_BYTES}")
+    return data
+
+
 def build(out_dir, today=None):
     cards, verified, edition = read_json(CARDS), read_json(VERIFIED), load_edition()
     check_inputs(cards, verified)
     digest = content_digest(verified)
+    changed = False
     if digest != edition["content_sha256"]:
         day = (today or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
+        v2 = edition.get("v2")
         edition = {"sequence": edition["sequence"] + 1, "date": day, "content_sha256": digest}
         edition["file_sha256"] = hashlib.sha256(render(edition, verified)).hexdigest()
-        EDITION.write_text(json.dumps(edition, indent=2) + "\n", encoding="utf-8")
+        if v2:
+            edition["v2"] = v2
+        changed = True
     data = render(edition, verified)
     if hashlib.sha256(data).hexdigest() != edition["file_sha256"]:
         raise Refused("il file prodotto non ha l'hash registrato nell'edizione")
+    views = [card_view(card) for card in cards]
+    check_cards(views)
+    v2_digest = content_digest_v2(verified, views)
+    block = edition.get("v2") or {"sequence": 0, "date": "1970-01-01", "content_sha256": ""}
+    if v2_digest != block["content_sha256"]:
+        sequence = next_sequence_v2(block["sequence"], today or datetime.now(timezone.utc))
+        edition["v2"] = {"sequence": sequence, "date": date_of_sequence(sequence), "content_sha256": v2_digest}
+        changed = True
+    if changed:
+        EDITION.write_text(json.dumps(edition, indent=2) + "\n", encoding="utf-8")
+    data_v2 = render_v2(edition["v2"], verified, views)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "shift-catalog-v1.json").write_bytes(data)
+    (out / "shift-catalog-v2.json").write_bytes(data_v2)
     return edition
 
 
-def check_edition():
+def check_edition(release=False):
     cards, verified, edition = read_json(CARDS), read_json(VERIFIED), load_edition()
     check_inputs(cards, verified)
     if content_digest(verified) != edition["content_sha256"]:
         raise Refused("i dati sono cambiati senza una nuova edizione: lancia `build`")
     if hashlib.sha256(render(edition, verified)).hexdigest() != edition["file_sha256"]:
         raise Refused("l'hash del file registrato nell'edizione non coincide: lancia `build`")
+    views = [card_view(card) for card in cards]
+    check_cards(views)
+    render_v2({"sequence": 1, "date": "1970-01-01"}, verified, views)  # il tetto di 4 MiB
+    block = edition.get("v2")
+    if not block or not isinstance(block.get("sequence"), int):
+        raise Refused("manca l'edizione v2: lancia `build`")
+    if date_of_sequence(block["sequence"]) != block["date"]:
+        raise Refused("la sequenza v2 non dice il giorno della sua data")
+    # Le schede cambiano ogni giorno (stelle, uscite): l'edizione v2 si chiede solo all'uscita e alla pubblicazione.
+    if release and content_digest_v2(verified, views) != block["content_sha256"]:
+        raise Refused("le schede sono cambiate dopo l'ultima edizione v2: lancia `build` e committa l'edizione")
 
 
 def check_document(data):
     """Controlli prima di firmare: il file è davvero quello che l'app accetterà."""
     if len(data) > MAX_BYTES:
         raise Refused("il file supera il tetto")
-    document = json.loads(data.decode("utf-8"))
+    document = json.loads(data.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
+    if document.get("format") == FORMAT_V2:
+        return check_document_v2(data, document)
     if document.get("format") != FORMAT or not isinstance(document.get("sequence"), int) or document["sequence"] < 1:
         raise Refused("formato o sequenza non validi")
     check_inputs(read_json(CARDS), document["verified_platforms"])
@@ -144,6 +241,32 @@ def check_document(data):
     edition = load_edition()
     if (document["sequence"], document["date"], hashlib.sha256(data).hexdigest()) != (edition["sequence"], edition["date"], edition["file_sha256"]):
         raise Refused("il file non è quello dell'edizione incorporata: lancia `build`")
+
+
+def utc_today():
+    return datetime.now(timezone.utc).date()
+
+
+def check_document_v2(data, document):
+    sequence = document.get("sequence")
+    if not isinstance(sequence, int) or sequence < 1 or date_of_sequence(sequence) != document.get("date"):
+        raise Refused("la sequenza v2 non dice il giorno della sua data")
+    cards = document.get("cards")
+    if not isinstance(cards, list) or document.get("card_count") != len(cards):
+        raise Refused("le schede e il loro numero non tornano")
+    check_cards(cards)
+    check_inputs(read_json(CARDS), document["verified_platforms"])
+    if document["counts"] != counts_of(document["verified_platforms"]):
+        raise Refused("i conteggi non tornano con gli id elencati")
+    edition = load_edition()
+    block = edition.get("v2") or {}
+    if (sequence, document["date"]) != (block.get("sequence"), block.get("date")):
+        raise Refused("il file v2 non è quello dell'ultima edizione: lancia `build` e committa l'edizione")
+    views = [card_view(card) for card in read_json(CARDS)]
+    if cards != views or content_digest_v2(document["verified_platforms"], cards) != block.get("content_sha256"):
+        raise Refused("le schede del file non sono quelle di `curated.json` (o l'edizione è vecchia): lancia `build`")
+    if datetime.strptime(document["date"], "%Y-%m-%d").date() > utc_today() + timedelta(days=1):
+        raise Refused("la data del file v2 è dopo domani: l'app lo rifiuterebbe")
 
 
 def private_key(env_name):
@@ -194,7 +317,8 @@ def verify(signed, public_pem):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check")
+    check_cmd = commands.add_parser("check")
+    check_cmd.add_argument("--release", action="store_true", help="chiede anche che l'edizione v2 coincida con le schede (all'uscita)")
     build_cmd = commands.add_parser("build")
     build_cmd.add_argument("--out", required=True)
     sign_cmd = commands.add_parser("sign")
@@ -207,7 +331,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
-            check_edition()
+            check_edition(args.release)
         elif args.command == "build":
             edition = build(args.out)
             print(f"edizione {edition['sequence']} del {edition['date']} scritta in {args.out}")

@@ -1,0 +1,10 @@
+test platform::tests::gridcraft_on_macos_installs_only_a_version_with_a_receipt ... FAILED
+thread 'platform::tests::gridcraft_on_macos_installs_only_a_version_with_a_receipt' (79272635) panicked at crates/core/src/platform.rs:1159:9:
+an image unlike its receipt is refused
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 238 filtered out; finished in 0.00s
+test backend::tests::a_latest_release_without_a_package_here_gives_way_to_the_newest_one_with_one ... FAILED
+thread 'backend::tests::a_latest_release_without_a_package_here_gives_way_to_the_newest_one_with_one' (79275895) panicked at crates/native/src/backend.rs:4217:9:
+assertion `left == right` failed
+  left: ("v2026.11.12", None)
+ right: ("v2026.11.11", Some("2026.11.12"))
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 633 filtered out; finished in 0.00s

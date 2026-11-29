@@ -197,6 +197,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         html_url: format!("https://github.com/{repo}/releases/tag/v{v}"),
         notes: "## What's Changed\n* Faster things by @a in https://github.com/storytold/x/pull/1".into(),
         prerelease: false,
+        newer_without_package: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,

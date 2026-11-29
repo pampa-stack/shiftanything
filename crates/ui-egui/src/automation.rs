@@ -176,6 +176,7 @@ impl LauncherUi {
                         .as_ref()
                         .and_then(|installed| installed.version.as_ref().map(artcraft_launcher_core::version::label)),
                     latest_version: entry.release().and_then(|release| release.version.as_ref().map(artcraft_launcher_core::version::label)),
+                    newer_without_package: entry.release().and_then(|release| release.newer_without_package.as_deref().map(str::to_string)),
                     job: entry.job.map(|phase| format!("{phase:?}")),
                     can_open: None,
                     can_remove: None,

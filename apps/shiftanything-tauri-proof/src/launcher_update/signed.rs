@@ -98,13 +98,34 @@ fn limits(client: reqwest::ClientBuilder, idle: Duration) -> reqwest::ClientBuil
     client.connect_timeout(CONNECT_LIMIT).read_timeout(idle)
 }
 
+/// A body that arrived whole but is not what was asked for (not JSON) against one that did not arrive whole: `reqwest` calls
+/// both a decode error, and only the first has the JSON parser's error among its causes.
+fn unreadable_content(error: &reqwest::Error) -> bool {
+    let mut cause = std::error::Error::source(error);
+    while let Some(inner) = cause {
+        if inner.is::<serde_json::Error>() {
+            return true;
+        }
+        cause = inner.source();
+    }
+    false
+}
+
 /// Why a check failed, in a word the window can say to anyone: `network` (no complete answer from the server: nothing
 /// reached, or the line stopped before the answer was whole), `server` (it answered, with an error status, a file that cannot
 /// be read, or none for this platform: for us, GitHub) or `other`. The plugin does not check any signature here: that happens at the download.
 fn classify(error: &tauri_plugin_updater::Error) -> &'static str {
     use tauri_plugin_updater::Error;
     match error {
-        Error::Reqwest(error) if error.is_connect() || error.is_timeout() || error.is_request() || error.is_body() => "network",
+        Error::Reqwest(error)
+            if error.is_connect()
+                || error.is_timeout()
+                || error.is_request()
+                || error.is_body()
+                || (error.is_decode() && !unreadable_content(error)) =>
+        {
+            "network"
+        }
         // The server was reached and what came back is wrong. A client that could not even be built (no certificate store, a bad
         // address) is ours, not GitHub's: it stays `other`.
         Error::Reqwest(error) if error.is_decode() || error.is_status() || error.is_redirect() => "server",
@@ -368,6 +389,7 @@ mod tests {
     use super::elevated_error;
     use super::{
         DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, classify, limits, nsis_setup, plugin_config, trusted_download, trusted_url,
+        unreadable_content,
     };
     use base64::Engine as _;
 
@@ -570,7 +592,8 @@ mod tests {
             });
             fetch(reqwest::Client::builder(), address).unwrap_err()
         };
-        assert!(cut.is_body(), "the premise: a body cut short is a body error");
+        assert!(cut.is_body() || cut.is_decode(), "the premise: a body cut short is a body or decode error, never a connect one");
+        assert!(!unreadable_content(&cut), "the premise: a cut body is not unreadable content");
         assert_eq!(classify(&Error::Reqwest(cut)), "network");
 
         // The server answers 200 with something that is not the release file.

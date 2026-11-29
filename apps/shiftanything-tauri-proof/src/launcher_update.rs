@@ -237,15 +237,12 @@ fn check(app: &AppHandle) -> Result<Snapshot, String> {
             if let Ok(mut inner) = state.inner.lock() {
                 let (outcome, reason, status, error) = check_result(&result);
                 inner.snapshot.record_check(outcome, reason, artcraft_launcher_native::now());
-                match result {
-                    Ok(Some(update)) => {
-                        inner.snapshot.available = Some(Available {
-                            version: update.version.clone(),
-                            notes: update.body.as_deref().unwrap_or_default().chars().take(4_000).collect(),
-                        });
-                        inner.pending = Some(update);
-                    }
-                    Ok(None) | Err(_) => {}
+                if let Ok(Some(update)) = result {
+                    inner.snapshot.available = Some(Available {
+                        version: update.version.clone(),
+                        notes: update.body.as_deref().unwrap_or_default().chars().take(4_000).collect(),
+                    });
+                    inner.pending = Some(update);
                 }
                 inner.change(&handle, status, error);
             }

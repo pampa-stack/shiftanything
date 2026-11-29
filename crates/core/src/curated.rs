@@ -4018,6 +4018,48 @@ pub const FREEPLANE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("CSHVD99Y7K"),
 };
 
+pub const EASYTIER: crate::CraftApp = crate::CraftApp {
+    id: "easytier",
+    name: "EasyTier",
+    tagline: "Connect devices in a private peer-to-peer network",
+    repo: "EasyTier/EasyTier",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [58, 150, 126],
+    ink_light: [18, 96, 76],
+    ink_dark: [142, 226, 200],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "EasyTier Project",
+    msi_publisher: None,
+    bundle: Some("easytier-gui"),
+    site: Some("https://easytier.rs/en/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const CODENOMAD: crate::CraftApp = crate::CraftApp {
+    id: "codenomad",
+    name: "CodeNomad",
+    tagline: "Run OpenCode sessions in parallel with Git worktrees",
+    repo: "NeuralNomadsAI/CodeNomad",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [76, 118, 224],
+    ink_light: [36, 70, 168],
+    ink_dark: [160, 190, 255],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Neural Nomads",
+    msi_publisher: None,
+    bundle: Some("codenomad"),
+    site: Some("https://neuralnomadsai.github.io/CodeNomad/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     AIONUI,
     RUFFLE,
@@ -4136,6 +4178,8 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     ULTIMAKER_CURA,
     DUST3D,
     RAWTHERAPEE,
+    EASYTIER,
+    CODENOMAD,
     OPEN_PENCIL,
     OPEN_WHISPR,
     FREECAD,
@@ -4222,6 +4266,9 @@ pub fn verified_linux_appimage(app: &crate::CraftApp, platform: crate::Platform)
         return false;
     }
     if crate::release::qualified_linux_appimage_recipe(&[app.id]).is_some_and(|recipe| recipe.repo == app.repo) {
+        return true;
+    }
+    if crate::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == crate::PackageKind::AppImage) {
         return true;
     }
     if [

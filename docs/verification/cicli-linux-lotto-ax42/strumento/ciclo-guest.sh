@@ -1,0 +1,50 @@
+#!/bin/bash
+# Runs INSIDE the guest as the unprivileged user: one full cycle of an app through the launcher's
+# NativeBackend (install the previous version, open, update, open, remove) and the synthetic user data
+# check. The guest is disposable; the polkit rule that lets this user run `pkexec` exists only there.
+# Usage: ciclo-guest.sh <id> <debian package, or - for an AppImage> <settle seconds> <window name regex>
+set -euo pipefail
+umask 022
+id=${1:?id} pkg=${2:?package} settle=${3:-20} pattern=${4:-.}
+here=$(cd "$(dirname "$0")" && pwd)
+test "$(hostname)" = shift-launcher-qa
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+out=$here/out/$id
+rm -rf "$out"; mkdir -p "$out"
+exec > >(tee "$out/lifecycle.log") 2>&1
+say() { printf '%s\t%s\n' "$(date -Is)" "$*"; }
+say "HOST $(uname -sm) $(. /etc/os-release; echo "$PRETTY_NAME") disk-avail-bytes=$(df -B1 --output=avail "$HOME" | tail -1)"
+touch "$HOME/.shift-ax42-cycle-proof"
+printf 'Synthetic data should survive\n' > "$HOME/synthetic.txt"
+mkdir -p "$HOME/.config/shift-synthetic"
+printf '{"synthetic":"user setting"}\n' > "$HOME/.config/shift-synthetic/settings.json"
+data() { (cd "$HOME" && sha256sum synthetic.txt .config/shift-synthetic/settings.json); }
+data > "$out/user-data-before.txt"
+probe=$here/linux-cycle
+run() { timeout 1500 "$probe" "$id" "$1"; }
+show() { OUT=$out PROBE=$probe timeout 1500 dbus-run-session -- bash "$here/mostra.sh" "$id" "$1" "$settle" "$pattern"; }
+run install
+if [[ $pkg != - ]]; then
+    dpkg -L "$pkg" | sort > "$out/package-files.txt"
+    dpkg-query -W -f='${Package} ${Version} ${Architecture}\n' "$pkg" > "$out/package-installed-old.txt"
+    grep '\.desktop$' "$out/package-files.txt" | while IFS= read -r f; do printf '== %s\n' "$f"; cat -- "$f"; done > "$out/desktop-entry.txt"
+else
+    ls -la "$HOME/Applications" | tee "$out/applications-old.txt"
+    for f in "$HOME"/.local/share/applications/*.desktop; do printf '== %s\n' "$f"; cat -- "$f"; done > "$out/desktop-entry.txt"
+fi
+show open-old
+data | cmp - "$out/user-data-before.txt"
+run update
+if [[ $pkg != - ]]; then dpkg-query -W -f='${Package} ${Version} ${Architecture}\n' "$pkg" > "$out/package-installed-new.txt"; else ls -la "$HOME/Applications" | tee "$out/applications-new.txt"; fi
+data | cmp - "$out/user-data-before.txt"
+show open-new
+run remove
+data | cmp - "$out/user-data-before.txt"
+# What the app and the package left behind: apt `remove` keeps configuration files, by design.
+if [[ $pkg != - ]]; then
+    while IFS= read -r f; do if [[ -f $f || -L $f ]]; then echo "$f"; fi; done < "$out/package-files.txt" > "$out/package-files-left.txt"
+else
+    ls -A "$HOME/Applications" | wc -l | grep -qx 0
+fi
+find "$HOME" -mindepth 1 -not -path "$HOME/proof*" -not -path "$HOME/out*" -not -path "$HOME/.cache*" -not -path "$HOME/.ssh*" -not -path "$HOME/.local/share/shiftanything*" -not -path "$HOME/.local/state*" -not -path "$HOME/.bash*" -not -path "$HOME/.profile" -not -path "$HOME/.sudo*" -not -path "$HOME/.config/dconf*" -not -name 'linux-cycle' -not -name 'mostra.sh' -not -name 'xwd2png.py' -not -name 'ciclo-guest.sh' -not -name '.shift-ax42-cycle-proof' | sort > "$out/left-in-home-after-remove.txt"
+say "PASS NATIVE CYCLE $id; DATA KEPT"

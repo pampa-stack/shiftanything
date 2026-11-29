@@ -870,6 +870,7 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         }
     }
     add_reviewed_digests(repo, &tag, &mut assets);
+    crate::linux_lot::add_digests(repo, &tag, &mut assets);
     Ok(Release {
         version: release_tag_version(repo, &tag),
         name: v["name"].as_str().map(|n| truncate(n, 120)).filter(|n| !n.is_empty()).unwrap_or_else(|| tag.clone()),

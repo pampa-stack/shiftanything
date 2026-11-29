@@ -841,6 +841,11 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .then_some(())
             .ok_or_else(mismatch);
     }
+    if let Some(recipe) = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
+        && asset.name.ends_with(recipe.suffix())
+    {
+        return artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset).then_some(()).ok_or_else(mismatch);
+    }
     if release::qualified_linux_appimage_recipe(&[app.id]).is_some() && asset.name.ends_with(".AppImage") {
         return release::qualified_linux_appimage_asset(app, release, asset).then_some(()).ok_or_else(mismatch);
     }

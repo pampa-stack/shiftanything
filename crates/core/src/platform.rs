@@ -435,6 +435,15 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
     if !recipe_platform_verified(stems, platform) {
         return None;
     }
+    // A third-party Debian package or AppImage, only on Linux x86_64 and only the one with a receipt (docs/install-sources.md).
+    if platform == (Platform { os: Os::Linux, arch: Arch::X64 })
+        && let Some(recipe) = crate::linux_lot::recipe(stems)
+    {
+        if !kinds.contains(&recipe.kind) {
+            return None;
+        }
+        return release.assets.iter().find(|asset| crate::linux_lot::asset_matches(recipe, release, asset)).map(|asset| (asset, recipe.kind));
+    }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return umi_ocr_archive(release, kinds);
     }
@@ -766,7 +775,7 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
                 || stems.iter().any(|id| crate::release::mac_receipt_repo(id).is_some())
         }
         Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
-        Os::Linux => crate::release::qualified_linux_appimage_recipe(stems).is_some(),
+        Os::Linux => crate::release::qualified_linux_appimage_recipe(stems).is_some() || crate::linux_lot::recipe(stems).is_some(),
         Os::FreeBsd => false,
     }
 }
@@ -791,6 +800,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return platform == linux_x64;
+    }
+    // A package with a receipt is verified on Linux x86_64; every other system keeps the rules below.
+    if platform == linux_x64 && crate::linux_lot::recipe(stems).is_some() {
+        return true;
     }
     if platform.os == Os::MacOs && [crate::curated::RUFFLE.id, crate::curated::SIGIL.id].iter().any(|id| stems.contains(id)) {
         return platform == mac_arm64;

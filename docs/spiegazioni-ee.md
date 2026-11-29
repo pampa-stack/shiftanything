@@ -23,13 +23,15 @@ La sezione EE · Explain Everything spiega un'app a due livelli: **base** (per c
 
 ## La voce
 
-Campi: `id`, `repo`, `release`, `tag`, `commit` (40 esadecimali, il commit a cui punta il tag, mai l'oggetto del tag annotato), `generated_at`, `model`, `mode`, `sections`, `checked`, e `design_none` se l'app non ha un'interfaccia.
+Campi: `id`, `repo`, `release`, `tag`, `commit` (40 esadecimali, il commit a cui punta il tag, mai l'oggetto del tag annotato), `generated_at`, `model`, `mode`, `sections`, `checked`; facoltativi: `design_none` (se l'app non ha un'interfaccia: obbligatorio quando la sezione design è vuota) e `faq`.
+
+**`faq`** (facoltativo, per ExplainCraft): esattamente 3 domande che farebbe un non tecnico, ciascuna `{ "question": {it, en}, "answer": {it, en}, "cites": [ ... ] }`. La risposta ha gli stessi controlli di un'affermazione di livello `base` (stesse citazioni, stesse regole del testo); la domanda al massimo 200 caratteri, senza link né caratteri invisibili. Una faq senza una citazione vera fa rifiutare l'intera voce.
 
 `sections` ha `logic`, `code`, `design`; ognuna `base` e `advanced`, da 1 a 8 affermazioni. Una affermazione è `{ "text": {"it", "en"}, "cites": [ ... ] }`. Il testo è solo testo (mai HTML o Markdown); niente link, `<`, `>`, caratteri invisibili, segreti o percorsi del computer; 600 caratteri al massimo; fino a 4 citazioni.
 
 **Modo `code`** (app con licenza permissiva, 235 su 591): citazione `{ "path", "lines", "quote", "blob" }`. Il file deve esistere **a quel commit**, essere un file normale (mai un link simbolico, mai binario), le righe devono stare nel file (al massimo 200), `quote` deve comparire alla lettera in quelle righe, i nomi tra apici inversi nel testo avanzato devono comparire nelle righe o nel nome del file. Il link per l'utente si costruisce: `<repo>/blob/<commit>/<path>#L10-L40`.
 
-**Modo `docs`** («spiegata dalla documentazione», app con licenza GPL, LGPL o AGPL, 356 su 591, decisione della regia del 29 nov): non si apre il codice sorgente (`AGENTS.md` punto 23). Citazione `{ "url", "quote", "sha256" }`: pagina https di un sito ufficiale scritto nella scheda (sito, repo, fonti), da GitHub solo file `.md`, `.mdx`, `.rst`, `.txt`, `.adoc`; `quote` letterale nel testo visibile; `sha256` del testo della pagina. Il formato e il controllo sono pronti e provati con una pagina finta; la generazione in questo modo si accende dopo la conferma della regia.
+**Modo `docs`** («spiegata dalla documentazione», app con licenza GPL, LGPL o AGPL o senza licenza dichiarata; decisione della regia del 29 nov): non si apre il codice sorgente (`AGENTS.md` punto 23). Citazione `{ "url", "quote", "sha256" }`: pagina https di un sito ufficiale scritto nella scheda (sito, repo, fonti); da GitHub solo la pagina del repo della scheda, wiki, release e file `.md`, `.mdx`, `.rst`, `.txt`, `.adoc`; `quote` letterale nel testo visibile della pagina; `sha256` del testo della pagina (se cambia, la sentinella segna la voce da rifare). Come si genera: `lotto --modo docs` (o `genera --modo docs`): **nessun clone**; lo strumento trova il commit del tag con `git ls-remote`, scarica con `fetch_page` le pagine ufficiali (README e documenti di architettura o guide del repo, solo dai nomi dei file `.md`/`.rst`/`.txt`; sito della scheda; fonti dell'agente; al massimo 12 pagine e 600 KB), le scrive come testo in `ee/lavoro/<id>/pagine/` e il modello legge **solo quei file**, senza web e senza codice. `prepara` e `genera` in modo `code` rifiutano una scheda con licenza non permissiva.
 
 `checked` è un sigillo (`commit` + sha256 del contenuto della voce): dice che la voce è passata da `importa` o da `controlla`; modificarla dopo lo invalida. **Non è una prova**: la prova si rifà con `build --ricontrolla`, che riscarica ogni repo al commit e ricontrolla ogni citazione.
 
@@ -55,8 +57,9 @@ python3 tools/ee_spiegazioni.py lotto --ids opencode,ollama --modello glm-5.1 --
 ```
 
 - `--modello` è un parametro: cambia il modello senza toccare il resto. `--comando` è `claude` (`claude -p` con soli Read, Grep, Glob), `codex`, o un comando qualsiasi: il prompt va su stdin, `{modello}` e `{repo}` si sostituiscono, mai passa da una shell.
+- **Numeri di riga**: li ricava lo strumento cercando la frase citata nel file a quel commit (il modello li sbaglia spesso, la frase quasi mai). Se la frase compare più volte nel file e le righe del modello non ne scelgono una sola, la citazione è rifiutata e il modello deve allungarla. I nomi tra apici inversi nel testo avanzato devono comparire identici nel testo citato (o essere il nome del file o di una sua cartella): `Classe.metodo` è rifiutato se nel codice c'è solo `metodo`; il prompt lo dice.
 - Se il controllo rifiuta la risposta (file inesistente, frase non letterale, …) il modello riceve l'elenco degli errori e riprova, fino a 3 giri; poi l'app risulta `FALLITA` e il lotto continua.
-- **Sentinella**: `rifare` confronta la release di ogni voce con quella della scheda. Release diversa = **da rifare**. Con `--rete` vede anche un tag spostato su un altro commit. Schede senza release o sparite sono elencate a parte.
+- **Sentinella**: `rifare` confronta la release di ogni voce con quella della scheda. Release diversa = **da rifare**. Con `--rete` vede anche un tag spostato su un altro commit e, per le voci in modo `docs`, una pagina citata il cui testo è cambiato (sha256 diverso). Una pagina che non si riesce a scaricare finisce in `non_verificabili`, mai in «da rifare». Schede senza release o sparite sono elencate a parte.
 
 ### Come si sceglie quali app
 

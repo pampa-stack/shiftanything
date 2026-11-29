@@ -1,9 +1,65 @@
 {
  "checked": {
   "commit": "fc31a485317970bcf6be7b431a9830aaef875731",
-  "content_sha256": "948b1619b29e2485b8385bf4b6980da52ad0aae343258b0f0857772366a9bcc6"
+  "content_sha256": "eea203569148529396b2f66c92a527a29be083aaab749b42d11a50afc8029b09"
  },
  "commit": "fc31a485317970bcf6be7b431a9830aaef875731",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps write and check code with the help of artificial intelligence.",
+    "it": "Serve a scrivere e controllare codice con l'aiuto dell'intelligenza artificiale."
+   },
+   "cites": [
+    {
+     "blob": "6f49ca36e1aa168d71db40538feb74575fd9faad",
+     "lines": "4",
+     "path": "package.json",
+     "quote": "\"description\": \"AI-powered development tool\","
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app's database is a file named opencode-next.db, inside the data folder the app points to.",
+    "it": "Il database dell'app è un file chiamato opencode-next.db, dentro la cartella dei dati indicata dall'app."
+   },
+   "cites": [
+    {
+     "blob": "748971782e4efb69ff97887222444adccbf07b2a",
+     "lines": "802",
+     "path": "packages/core/src/database/v1-migration.bun.ts",
+     "quote": "return path.join(data, \"opencode-next.db\")"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need an API key from an AI model provider, saved in the app; alternatively, a connected account via OAuth.",
+    "it": "Serve una chiave API di un fornitore di modelli AI, salvata nell'app; in alternativa un accesso collegato con OAuth."
+   },
+   "cites": [
+    {
+     "blob": "ea5c92d9b9aa7a5382dbf5aa69c41c0faf260496",
+     "lines": "422-423",
+     "path": "packages/core/src/model-resolver.ts",
+     "quote": "if (credential.type === \"key\") return { apiKey: credential.key }"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
  "generated_at": "2026-11-29",
  "id": "opencode",
  "model": "claude-haiku-5-5",
@@ -15,63 +71,49 @@
     {
      "cites": [
       {
-       "blob": "4e32c7778856cedf469e9c2645ebbfa82e638e30",
-       "lines": "39-45",
-       "path": "packages/schema/src/agent.ts",
-       "quote": "permissions: Permission.Ruleset,"
-      }
-     ],
-     "text": {
-      "en": "The `permissions` field has type `Permission.Ruleset`, and the agent is declared as `Agent.Info`.",
-      "it": "Il campo `permissions` ha tipo `Permission.Ruleset`, e l'agente è dichiarato come `Agent.Info`."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "4-5",
-       "path": "packages/core/src/plugin/plan.ts",
-       "quote": "import { Agent } from \"@opencode/schema/agent\""
-      }
-     ],
-     "text": {
-      "en": "The plan file imports `Agent` from `@opencode/schema/agent` and `define` from `@opencode/plugin/effect/plugin`.",
-      "it": "Il file plan importa `Agent` da `@opencode/schema/agent` e `define` da `@opencode/plugin/effect/plugin`."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "5d9b18b1167c479560c0566630a329c708d7b41f",
-       "lines": "4",
-       "path": "packages/core/package.json",
-       "quote": "\"name\": \"@opencode/core\","
+       "blob": "6a2fd06aae82116916eaa801b44d380baff1c5ed",
+       "lines": "36-57",
+       "path": "packages/server/src/handlers.ts",
+       "quote": "export const handlers = Layer.mergeAll("
       },
       {
-       "blob": "5d9b18b1167c479560c0566630a329c708d7b41f",
-       "lines": "133",
-       "path": "packages/core/package.json",
-       "quote": "\"drizzle-orm\": \"catalog:\","
+       "blob": "6a2fd06aae82116916eaa801b44d380baff1c5ed",
+       "lines": "56",
+       "path": "packages/server/src/handlers.ts",
+       "quote": "PermissionHandler,"
       }
      ],
      "text": {
-      "en": "The `@opencode/core` package declares the `drizzle-orm` dependency, an ORM for the database.",
-      "it": "Il pacchetto `@opencode/core` dichiara la dipendenza `drizzle-orm`, un ORM per il database."
+      "en": "`handlers` combines session, message, permission, file and other handlers with `Layer.mergeAll`.",
+      "it": "`handlers` unisce con `Layer.mergeAll` i gestori di sessione, messaggi, permessi, file e altri."
      }
     },
     {
      "cites": [
       {
-       "blob": "c83220676fd95273a9fc4f64cd1adbc9602959df",
-       "lines": "6",
-       "path": "packages/cli-rs/Cargo.toml",
-       "quote": "version = \"0.1.0\""
+       "blob": "c37979e941387faeec2dbccaeb8967b10b49675b",
+       "lines": "14",
+       "path": "packages/server/src/location.ts",
+       "quote": "export class LocationMiddleware extends HttpApiMiddleware.Service"
       }
      ],
      "text": {
-      "en": "In the Cargo.toml file under packages/cli-rs the version is 0.1.0, separate from the 2.4.2 of the main package.",
-      "it": "Nel file Cargo.toml di packages/cli-rs la versione è 0.1.0, separata dalla 2.4.2 del pacchetto principale."
+      "en": "`LocationMiddleware` is an HTTP middleware that provides `LocationServices` to requests.",
+      "it": "`LocationMiddleware` è un middleware HTTP che fornisce i servizi di `LocationServices` alle richieste."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "44a60660616f13344171f27e9b2f3a30e1e836fd",
+       "lines": "132",
+       "path": "packages/server/src/process.ts",
+       "quote": "yield* Effect.forkIn(Context.get(context, Automation.Service).run, applicationScope)"
+      }
+     ],
+     "text": {
+      "en": "Automations run in the background with `Effect.forkIn` on the application scope.",
+      "it": "Le automazioni girano in background con `Effect.forkIn` sullo scope dell'applicazione."
      }
     }
    ],
@@ -79,63 +121,43 @@
     {
      "cites": [
       {
+       "blob": "6f49ca36e1aa168d71db40538feb74575fd9faad",
+       "lines": "36-42",
+       "path": "package.json",
+       "quote": "\"packages/*\","
+      }
+     ],
+     "text": {
+      "en": "The project is split into many smaller parts, called packages, inside the packages and services folders.",
+      "it": "Il progetto è diviso in tante parti più piccole, chiamate pacchetti, dentro le cartelle packages e services."
+     }
+    },
+    {
+     "cites": [
+      {
        "blob": "c940df8fcb1c81c52fd96245759fcc5693dcf906",
-       "lines": "32",
+       "lines": "3",
        "path": "packages/server/package.json",
-       "quote": "\"@opencode/core\": \"workspace:*\","
-      },
+       "quote": "\"name\": \"@opencode/server\","
+      }
+     ],
+     "text": {
+      "en": "The server package is named @opencode/server.",
+      "it": "Il pacchetto del server si chiama @opencode/server."
+     }
+    },
+    {
+     "cites": [
       {
        "blob": "76805760ef78f6dd8e06b59dc9f959e1fa535557",
-       "lines": "88",
+       "lines": "2",
        "path": "packages/app/package.json",
-       "quote": "\"solid-js\": \"catalog:\""
+       "quote": "\"name\": \"@opencode/app\","
       }
      ],
      "text": {
-      "en": "The project has several parts: the server depends on the core, and the web app uses an interface library called Solid.",
-      "it": "Il progetto ha più parti: il server dipende dal core, e l'app web usa una libreria di interfaccia chiamata Solid."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "5d9b18b1167c479560c0566630a329c708d7b41f",
-       "lines": "133-134",
-       "path": "packages/core/package.json",
-       "quote": "\"effect\": \"catalog:\","
-      }
-     ],
-     "text": {
-      "en": "The core of the system uses the effect library to organise operations and dependencies.",
-      "it": "Il cuore del sistema usa la libreria effect per organizzare le operazioni e le dipendenze."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "4e32c7778856cedf469e9c2645ebbfa82e638e30",
-       "lines": "55-58",
-       "path": "packages/schema/src/agent.ts",
-       "quote": "{ action: \"read\", resource: \"*.env\", effect: \"ask\" },"
-      }
-     ],
-     "text": {
-      "en": "Permission rules are lists of action, resource and effect, with three outcomes: allow, ask, deny.",
-      "it": "Le regole dei permessi sono liste di azione, risorsa ed effetto, con tre esiti: consenti, chiedi, nega."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "99825587515298c1637ab0be605b394fca3765f0",
-       "lines": "3-7",
-       "path": "packages/cli/package.json",
-       "quote": "\"name\": \"@opencode/cli\","
-      }
-     ],
-     "text": {
-      "en": "The command line package is called @opencode/cli.",
-      "it": "Il pacchetto da riga di comando si chiama @opencode/cli."
+      "en": "The graphical interface is in the package named @opencode/app.",
+      "it": "L'interfaccia grafica sta nel pacchetto chiamato @opencode/app."
      }
     }
    ]
@@ -146,42 +168,42 @@
      "cites": [
       {
        "blob": "0e6b94800123717ffb9c9a7d3bc194fb11e851df",
-       "lines": "21-25",
+       "lines": "3-25",
        "path": ".opencode/themes/mytheme.json",
-       "quote": "\"primary\": {"
+       "quote": "\"dark\": \"nord8\","
       }
      ],
      "text": {
-      "en": "The `mytheme.json` file has a `theme` block where each entry such as `primary` is an object with `dark` and `light`.",
-      "it": "Il file `mytheme.json` ha un blocco `theme` in cui ogni voce come `primary` vale un oggetto con `dark` e `light`."
+      "en": "The `mytheme.json` file defines colors in `defs` and references them by name inside `theme`, with `dark` and `light` variants.",
+      "it": "Il file `mytheme.json` definisce i colori in `defs` e li richiama per nome dentro `theme`, con varianti `dark` e `light`."
      }
     },
     {
      "cites": [
       {
-       "blob": "0e6b94800123717ffb9c9a7d3bc194fb11e851df",
-       "lines": "3-23",
-       "path": ".opencode/themes/mytheme.json",
-       "quote": "\"nord0\": \"#2E3440\","
+       "blob": "1c1795d1a74759a41e0b88164c6a099b033364f3",
+       "lines": "24-27",
+       "path": "packages/app/public/oc-theme-preload.js",
+       "quote": "\";--text-mix-blend-mode:\" +"
       }
      ],
      "text": {
-      "en": "The `defs` block declares the nord colors as constants, and the theme refers to them by name, for example `nord8`.",
-      "it": "Il blocco `defs` dichiara i colori nord come costanti, e il tema richiama i nomi, per esempio `nord8`."
+      "en": "The startup script sets `--text-mix-blend-mode` to `plus-lighter` in dark mode and `multiply` in light mode.",
+      "it": "Lo script di avvio imposta `--text-mix-blend-mode` su `plus-lighter` in scuro e `multiply` in chiaro."
      }
     },
     {
      "cites": [
       {
        "blob": "0163e3082575bdad46e7877965ba8e7d60ccabc9",
-       "lines": "1-3",
+       "lines": "69-72",
        "path": "packages/app/src/index.css",
-       "quote": "@import \"@opencode/ui/styles/tokens\";"
+       "quote": "inherits: false;"
       }
      ],
      "text": {
-      "en": "The `index.css` sheet imports `@opencode/ui/styles/tokens` after the tailwind and session-ui files.",
-      "it": "Il foglio `index.css` importa `@opencode/ui/styles/tokens` dopo i file tailwind e session-ui."
+      "en": "The `--panel-hold-width` variable has `inherits: false`, so its children do not inherit it.",
+      "it": "La variabile `--panel-hold-width` ha `inherits: false`, quindi i suoi figli non la ereditano."
      }
     }
    ],
@@ -189,35 +211,29 @@
     {
      "cites": [
       {
-       "blob": "0e6b94800123717ffb9c9a7d3bc194fb11e851df",
-       "lines": "3-4",
-       "path": ".opencode/themes/mytheme.json",
-       "quote": "\"nord0\": \"#2E3440\","
-      },
-      {
-       "blob": "0e6b94800123717ffb9c9a7d3bc194fb11e851df",
-       "lines": "18-19",
-       "path": ".opencode/themes/mytheme.json",
-       "quote": "\"nord15\": \"#B48EAD\""
+       "blob": "1c1795d1a74759a41e0b88164c6a099b033364f3",
+       "lines": "2-3",
+       "path": "packages/app/public/oc-theme-preload.js",
+       "quote": "var themeId = localStorage.getItem(key) || \"oc-2\""
       }
      ],
      "text": {
-      "en": "The interface colors come from a palette of 16 colors named nord0 to nord15.",
-      "it": "I colori dell'interfaccia nascono da una tavolozza di 16 colori con nomi da nord0 a nord15."
+      "en": "The starting theme is called oc-2; the chosen theme is read by the browser at startup.",
+      "it": "Il tema iniziale si chiama oc-2; il tema scelto viene letto dal browser all'avvio."
      }
     },
     {
      "cites": [
       {
-       "blob": "0e6b94800123717ffb9c9a7d3bc194fb11e851df",
-       "lines": "21-25",
-       "path": ".opencode/themes/mytheme.json",
-       "quote": "\"dark\": \"nord8\","
+       "blob": "1c1795d1a74759a41e0b88164c6a099b033364f3",
+       "lines": "11",
+       "path": "packages/app/public/oc-theme-preload.js",
+       "quote": "document.documentElement.style.backgroundColor = isDark ? \"#080808\" : \"#fafafa\""
       }
      ],
      "text": {
-      "en": "Each color has a version for the dark background and one for the light background.",
-      "it": "Ogni colore ha una versione per lo sfondo scuro e una per quello chiaro."
+      "en": "The background is nearly black (#080808) in dark mode and nearly white (#fafafa) in light mode.",
+      "it": "Lo sfondo è quasi nero (#080808) in modalità scura e quasi bianco (#fafafa) in modalità chiara."
      }
     },
     {
@@ -230,14 +246,14 @@
       },
       {
        "blob": "0163e3082575bdad46e7877965ba8e7d60ccabc9",
-       "lines": "44",
+       "lines": "37",
        "path": "packages/app/src/index.css",
-       "quote": "font-family: \"IBM Plex Mono\";"
+       "quote": "src: url(\"/assets/Inter.ttf\") format(\"truetype\");"
       }
      ],
      "text": {
-      "en": "The main page loads two fonts: Inter and IBM Plex Mono.",
-      "it": "La pagina principale carica due caratteri: Inter e IBM Plex Mono."
+      "en": "The app loads the Inter font from a file included in its assets.",
+      "it": "L'app carica il carattere Inter da un file incluso nei suoi asset."
      }
     }
    ]
@@ -248,56 +264,60 @@
      "cites": [
       {
        "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "11-27",
+       "lines": "23",
        "path": "packages/core/src/plugin/plan.ts",
-       "quote": "export const Plugin = define({"
+       "quote": "id: \"opencode.plan\","
+      },
+      {
+       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
+       "lines": "27",
+       "path": "packages/core/src/plugin/plan.ts",
+       "quote": "yield* ctx.agent.transform((editor) => {"
+      },
+      {
+       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
+       "lines": "34",
+       "path": "packages/core/src/plugin/plan.ts",
+       "quote": "item.permissions.push({ action: \"edit\", resource: \"*\", effect: \"deny\" })"
       }
      ],
      "text": {
-      "en": "The `plan` plugin is declared with `define` and changes the agent through `ctx.agent.transform`.",
-      "it": "Il plugin `plan` si dichiara con `define` e cambia l'agente tramite `ctx.agent.transform`."
+      "en": "The `opencode.plan` plugin registers the plan agent with `ctx.agent.transform` and denies file edit permission.",
+      "it": "Il plugin `opencode.plan` registra l'agente plan con `ctx.agent.transform` e nega il permesso di modifica dei file."
      }
     },
     {
      "cites": [
       {
-       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "28-35",
-       "path": "packages/core/src/plugin/plan.ts",
-       "quote": "editor.update(plan, (item) => {"
+       "blob": "ea5c92d9b9aa7a5382dbf5aa69c41c0faf260496",
+       "lines": "420-422",
+       "path": "packages/core/src/model-resolver.ts",
+       "quote": "if (credential.type === \"key\") return { apiKey: credential.key }"
       }
      ],
      "text": {
-      "en": "Changes go through `editor.update` and add rules with `item.permissions.push`.",
-      "it": "Le modifiche passano da `editor.update` e aggiungono regole con `item.permissions.push`."
+      "en": "The `nativeCredentialSettings` function passes a saved key to the model as `apiKey`.",
+      "it": "La funzione `nativeCredentialSettings` passa una chiave salvata come `apiKey` al modello."
      }
     },
     {
      "cites": [
       {
-       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "39-46",
-       "path": "packages/core/src/plugin/plan.ts",
-       "quote": "event.error = new ToolFailure({"
-      }
-     ],
-     "text": {
-      "en": "An `execute.after` hook turns the `BlockedError` into a `ToolFailure` with a readable message.",
-      "it": "Un hook `execute.after` trasforma l'errore `BlockedError` in un `ToolFailure` con messaggio leggibile."
-     }
-    },
-    {
-     "cites": [
+       "blob": "44a60660616f13344171f27e9b2f3a30e1e836fd",
+       "lines": "116",
+       "path": "packages/server/src/process.ts",
+       "quote": "const context = yield* Layer.buildWithScope("
+      },
       {
-       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "9-43",
-       "path": "packages/core/src/plugin/plan.ts",
-       "quote": "if (!(event.error.error instanceof Permission.BlockedError)) return Effect.void"
+       "blob": "44a60660616f13344171f27e9b2f3a30e1e836fd",
+       "lines": "136",
+       "path": "packages/server/src/process.ts",
+       "quote": "yield* Ref.set(application, Option.some(Context.get(context, HttpRouter.HttpRouter).asHttpEffect()))"
       }
      ],
      "text": {
-      "en": "The block is recognised with `Permission.BlockedError`, imported from `../permission.js`.",
-      "it": "Il blocco viene riconosciuto con `Permission.BlockedError`, importato da `../permission.js`."
+      "en": "The server builds its services with `Layer.buildWithScope` and registers the HTTP router as `application`.",
+      "it": "Il server costruisce i servizi con `Layer.buildWithScope` e registra il router HTTP come `application`."
      }
     }
    ],
@@ -305,63 +325,49 @@
     {
      "cites": [
       {
+       "blob": "6f49ca36e1aa168d71db40538feb74575fd9faad",
+       "lines": "4",
+       "path": "package.json",
+       "quote": "\"description\": \"AI-powered development tool\","
+      }
+     ],
+     "text": {
+      "en": "OpenCode is a software development tool that uses artificial intelligence.",
+      "it": "OpenCode è uno strumento per lo sviluppo del software che usa l'intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5100b353e11096cb84126f5b48c73c359d09cd5f",
+       "lines": "13",
+       "path": "packages/core/src/agent.ts",
+       "quote": "export const defaultID = ID.make(\"build\")"
+      }
+     ],
+     "text": {
+      "en": "The default behavior is the build agent.",
+      "it": "Il comportamento predefinito è quello dell'agente build."
+     }
+    },
+    {
+     "cites": [
+      {
        "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
        "lines": "30",
        "path": "packages/core/src/plugin/plan.ts",
-       "quote": "Read-only agent for exploring the codebase and planning work before implementation."
-      }
-     ],
-     "text": {
-      "en": "OpenCode has a Plan agent that works read-only: it explores the project and prepares a plan without changing files.",
-      "it": "OpenCode ha un agente Plan che lavora solo in lettura: esplora il progetto e prepara il piano senza cambiare i file."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "4e32c7778856cedf469e9c2645ebbfa82e638e30",
-       "lines": "55-58",
-       "path": "packages/schema/src/agent.ts",
-       "quote": "{ action: \"*\", resource: \"*\", effect: \"allow\" },"
+       "quote": "item.description = \"Read-only agent for exploring the codebase and planning work before implementation.\""
       },
       {
-       "blob": "4e32c7778856cedf469e9c2645ebbfa82e638e30",
-       "lines": "57",
-       "path": "packages/schema/src/agent.ts",
-       "quote": "{ action: \"read\", resource: \"*.env\", effect: \"ask\" },"
-      }
-     ],
-     "text": {
-      "en": "By default an agent can do almost everything, but .env files ask for confirmation first.",
-      "it": "Di base un agente può fare quasi tutto, ma i file .env chiedono prima una conferma."
-     }
-    },
-    {
-     "cites": [
-      {
        "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "39-46",
+       "lines": "34-35",
        "path": "packages/core/src/plugin/plan.ts",
-       "quote": "event.error = new ToolFailure({"
+       "quote": "item.permissions.push({ action: \"edit\", resource: \"*\", effect: \"deny\" })"
       }
      ],
      "text": {
-      "en": "If the Plan agent tries to change a file outside its folder, the tool stops with an error message.",
-      "it": "Se l'agente Plan prova a cambiare un file fuori dalla sua cartella, lo strumento si ferma con un messaggio di errore."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "da0559ee853314d8a9e1b24e90600e29e29694e8",
-       "lines": "33",
-       "path": "packages/core/src/plugin/plan.ts",
-       "quote": "item.permissions.push({ action: \"question\", resource: \"*\", effect: \"allow\" })"
-      }
-     ],
-     "text": {
-      "en": "In Plan mode the agent also gets permission to ask the user questions.",
-      "it": "In modalità Plan l'agente riceve anche il permesso di fare domande all'utente."
+      "en": "The plan agent is for reading and planning: files are not changed, except plans saved in its own folder.",
+      "it": "L'agente plan serve a leggere e pianificare: i file non si modificano, tranne i piani salvati nella sua cartella."
      }
     }
    ]

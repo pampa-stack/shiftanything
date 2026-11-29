@@ -357,6 +357,15 @@ fn complete_catalogs_translate_every_row_unless_kept_in_english() {
 }
 
 #[test]
+fn a_row_in_the_wrong_script_is_caught_but_placeholders_are_not_words() {
+    assert!(written_in_another_script("ru", "Settings"));
+    assert!(written_in_another_script("ja", "Back"));
+    assert!(!written_in_another_script("ru", "Открыть на GitHub"));
+    assert!(!written_in_another_script("ru", "{day}.{month}.{year}"));
+    assert!(!written_in_another_script("de", "Einstellungen"));
+}
+
+#[test]
 fn a_plural_row_copied_from_english_is_caught() {
     assert!(copies_english("@plural", "{n} app|{n} apps", "{n} apps"));
     assert!(copies_english("@plural", "{n} app|{n} apps", "{n} app|{n} apps"));

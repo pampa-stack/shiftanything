@@ -497,7 +497,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	No developer build is available yet.	Попередніх версій поки немає.
 	Only this developer build will be removed. Stable copies and user data are kept.	Буде видалено лише цю попередню версію. Стабільні копії та дані користувача збережуться.
 	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Встановлюються лише перевірені ізольовані збірки. Вимкнення ніколи не видаляє встановлені копії та їхні дані.
-	Open stable	Відкрити стабільну
+	Open stable	Відкрити стабільну версію
 	Developer Builds	Попередні версії
 	Developer Build	Попередня версія
 	Developer builds are off. Installed copies and their data are kept.	Попередні версії вимкнено. Встановлені копії та їхні дані збережуться.
@@ -634,13 +634,13 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Add a feature	Додати функцію
 	All required features confirmed	Усі обов’язкові функції підтверджено
 	Choose catalog apps	Вибрати застосунки з каталогу
-	Choose what matters. Compare documented features.	Оберіть, що важливо. Порівняйте описані функції.
+	Choose what matters. Compare documented features.	Оберіть, що важливо. Порівняйте документовані функції.
 	Compare manually	Порівняти вручну
 	Comparison data unavailable	Дані для порівняння недоступні
-	Complete requirements first, then documented coverage and name.	Спочатку виконані вимоги, потім описане покриття та назва.
+	Complete requirements first, then documented coverage and name.	Спочатку виконані вимоги, потім документоване покриття та назва.
 	Confirmed	Підтверджено
 	Coverage counts confirmed features only. Partial and unverified remain separate.	У покритті враховуються лише підтверджені функції. Часткові та неперевірені враховуються окремо.
-	Documented coverage	Описане покриття
+	Documented coverage	Документоване покриття
 	Evidence checked	Перевірені підтвердження
 	Features to compare	Функції для порівняння
 	Manual comparison: no evidence profile. No percentage is calculated.	Порівняння вручну: профілю підтверджень немає. Відсоток не обчислюється.
@@ -650,15 +650,15 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Required	Обов’язково
 	Required feature not confirmed	Обов’язкову функцію не підтверджено
 	Required features	Обов’язкові функції
-	Select a documented profile or start a manual comparison.	Оберіть описаний профіль або почніть порівняння вручну.
+	Select a documented profile or start a manual comparison.	Оберіть документований профіль або почніть порівняння вручну.
 	Select at least one feature. No percentage is calculated.	Оберіть принаймні одну функцію. Відсоток не обчислюється.
 	Source	Джерело
 	Unverified	Не перевірено
 
-	Manual comparison. Reuse documented features or add your own.	Порівняння вручну. Використайте описані функції повторно або додайте свої.
+	Manual comparison. Reuse documented features or add your own.	Порівняння вручну. Використайте документовані функції повторно або додайте свої.
 	No apps selected	Застосунків не вибрано
 	Remove feature	Прибрати функцію
-	Reuse a documented feature	Використати описану функцію повторно
+	Reuse a documented feature	Використати документовану функцію повторно
 	No alternatives have documented full support for any selected feature.	Жодна альтернатива не має документально підтвердженої повної підтримки жодної з вибраних функцій.
 
 	Open-source alternatives	Альтернативи з відкритим кодом
@@ -673,7 +673,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Open source alternatives	Альтернативи з відкритим кодом
 	Sources checked	Перевірені джерела
 	App unavailable in catalog	Застосунок недоступний у каталозі
-	Documented features	Описані функції
+	Documented features	Документовані функції
 	Installable	Можна встановити
 	Select	Вибрати
 	In progress	У процесі

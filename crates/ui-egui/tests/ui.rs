@@ -5452,7 +5452,12 @@ fn kits_and_shifter_fit_the_window_in_every_complete_language() {
         let (kits, ranking, compare) = (tr(lang, "Workflow Kits"), tr(lang, "Ranking"), tr(lang, "Compare in SH*FTER"));
         assert_ne!(kits, "Workflow Kits", "{code}: the Kits tab is translated");
         if lang.needs_cjk_font() && !artcraft_launcher_ui_egui::theme::cjk_font_available(lang) {
-            // Without a system font the UI stays in English (see `traditional_chinese.rs`).
+            // Without a system font the UI stays in English (see `traditional_chinese.rs`). A runner
+            // that has the fonts sets `ARTCRAFT_REQUIRE_FONTS` so that a skip becomes a failure.
+            assert!(
+                !std::env::var("ARTCRAFT_REQUIRE_FONTS").is_ok_and(|v| !v.is_empty()),
+                "{code}: no system font, but ARTCRAFT_REQUIRE_FONTS is set"
+            );
             eprintln!("{code}: no system font on this machine, skipped");
             continue;
         }

@@ -479,7 +479,7 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	No developer build is available yet.	Predizdanje još nije dostupno.
 	Only this developer build will be removed. Stable copies and user data are kept.	Bit će uklonjeno samo ovo predizdanje. Stabilne kopije i korisnički podaci se zadržavaju.
 	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Mogu se instalirati samo provjerene, izolirane verzije. Isključivanje nikada ne briše instalirane kopije niti njihove podatke.
-	Open stable	Otvori stabilnu
+	Open stable	Otvori stabilnu verziju
 	Developer Builds	Predizdanja
 	Developer Build	Predizdanje
 	Developer builds are off. Installed copies and their data are kept.	Predizdanja su isključena. Instalirane kopije i njihovi podaci se zadržavaju.
@@ -524,15 +524,15 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 
 # Nightly status (translated here; craft-i18n may refine the wording).
 	Previous verified result is stale. Check again before installing.	Prethodni provjereni rezultat je zastario. Provjerite ponovo prije instalacije.
-	Last verified: {ago}	Zadnja provjera: {ago}
-	Last attempt: {ago}	Zadnji pokušaj: {ago}
+	Last verified: {ago}	Posljednja provjera: {ago}
+	Last attempt: {ago}	Posljednji pokušaj: {ago}
 	Retry available in {minutes} min	Ponovni pokušaj moguć za {minutes} min
 	Announcements	Obavještenja
 	No announcements	Nema obavještenja
 @plural	Announcements, {n} unread|Announcements, {n} unread	Obavještenja, {n} nepročitano|Obavještenja, {n} nepročitana|Obavještenja, {n} nepročitanih
 # Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
 	Go back to {version}?	Vratiti se na {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} nije objavljena, pa ako povratak na {chosen} ne uspije, Launcher umjesto toga ponovo instalira {fallback}. To je najvjerovatnije verzija koju imate.
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} nije objavljena, pa ako povratak na {chosen} ne uspije, pokretač umjesto toga ponovo instalira {fallback}. To je najvjerovatnije verzija koju imate.
 	Go back	Vrati se
 	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} više nije objavljena, pa se ne bi mogla vratiti ako povratak ne uspije.
 	Going back to an older version of {app} isn't available for this kind of install yet.	Povratak na stariju verziju aplikacije {app} još nije dostupan za ovu vrstu instalacije.
@@ -555,12 +555,12 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · dostupno {n} ažuriranje|Sh*ftAnything · dostupna {n} ažuriranja|Sh*ftAnything · dostupno {n} ažuriranja
 	Agent request	Zahtjev agenta
-	Approve this action in the launcher	Odobrite ovu radnju u Launcheru
+	Approve this action in the launcher	Odobrite ovu radnju u pokretaču
 	Reject	Odbij
 	Approve	Odobri
 	Connect agent	Poveži agenta
-	Search the catalog and request app actions. Approve each action in this launcher.	Pretražite katalog i zatražite radnje aplikacija. Svaku radnju odobrite u ovom Launcheru.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Zahtijeva uv. Kopirajte ovu konfiguraciju u svoj MCP klijent, pa ostavite Launcher otvoren.
+	Search the catalog and request app actions. Approve each action in this launcher.	Pretražite katalog i zatražite radnje aplikacija. Svaku radnju odobrite u ovom pokretaču.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Zahtijeva uv. Kopirajte ovu konfiguraciju u svoj MCP klijent, pa ostavite pokretač otvoren.
 	Copy configuration	Kopiraj konfiguraciju
 	Preview unavailable	Pregled nije dostupan
 	Media source	Izvor medija
@@ -569,7 +569,7 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Setup unavailable	Postavljanje nije dostupno
 	Check connection	Provjeri vezu
 	Documentation	Dokumentacija
-	Agent contacted this launcher in the last minute	Agent je kontaktirao ovaj Launcher u posljednjoj minuti
+	Agent contacted this launcher in the last minute	Agent je kontaktirao ovaj pokretač u posljednjoj minuti
 	No recent agent call. Ask your client to call get_inventory.	Nema nedavnog poziva agenta. Zamolite svoj klijent da pozove get_inventory.
 	Examples	Primjeri
 	Copy examples	Kopiraj primjere

@@ -550,7 +550,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Nightly status (translated here; craft-i18n may refine the wording).
 	Previous verified result is stale. Check again before installing.	Das frühere Prüfergebnis ist veraltet. Prüfe erneut, bevor du installierst.
-	Last verified: {ago}	Zuletzt bestätigt: {ago}
+	Last verified: {ago}	Zuletzt geprüft: {ago}
 	Last attempt: {ago}	Letzter Versuch: {ago}
 	Retry available in {minutes} min	Erneuter Versuch in {minutes} Min. möglich
 	Announcements	Ankündigungen

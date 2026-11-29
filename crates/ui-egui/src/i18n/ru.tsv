@@ -501,7 +501,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	No developer build is available yet.	Предварительных версий пока нет.
 	Only this developer build will be removed. Stable copies and user data are kept.	Будет удалена только эта предварительная версия. Стабильные копии и данные пользователя сохраняются.
 	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Устанавливаются только проверенные изолированные сборки. Отключение никогда не удаляет установленные копии и их данные.
-	Open stable	Открыть стабильную
+	Open stable	Открыть стабильную версию
 	Developer Builds	Предварительные версии
 	Developer Build	Предварительная версия
 	Developer builds are off. Installed copies and their data are kept.	Предварительные версии отключены. Установленные копии и их данные сохраняются.
@@ -591,7 +591,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Setup unavailable	Настройка недоступна
 	Check connection	Проверить подключение
 	Documentation	Документация
-	Agent contacted this launcher in the last minute	Агент обращался к этому лаунчеру в последнюю минуту
+	Agent contacted this launcher in the last minute	Агент обращался к этому лаунчеру за последнюю минуту
 	No recent agent call. Ask your client to call get_inventory.	Недавних вызовов агента нет. Попросите свой клиент вызвать get_inventory.
 	Examples	Примеры
 	Copy examples	Копировать примеры
@@ -638,13 +638,13 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Add a feature	Добавить функцию
 	All required features confirmed	Все обязательные функции подтверждены
 	Choose catalog apps	Выбрать приложения из каталога
-	Choose what matters. Compare documented features.	Выберите, что важно. Сравните описанные функции.
+	Choose what matters. Compare documented features.	Выберите, что важно. Сравните документированные функции.
 	Compare manually	Сравнить вручную
 	Comparison data unavailable	Данные для сравнения недоступны
-	Complete requirements first, then documented coverage and name.	Сначала выполненные требования, затем описанное покрытие и название.
+	Complete requirements first, then documented coverage and name.	Сначала выполненные требования, затем документированное покрытие и название.
 	Confirmed	Подтверждено
 	Coverage counts confirmed features only. Partial and unverified remain separate.	В покрытии считаются только подтверждённые функции. Частичные и непроверенные учитываются отдельно.
-	Documented coverage	Описанное покрытие
+	Documented coverage	Документированное покрытие
 	Evidence checked	Проверенные подтверждения
 	Features to compare	Функции для сравнения
 	Manual comparison: no evidence profile. No percentage is calculated.	Сравнение вручную: профиля подтверждений нет. Процент не вычисляется.
@@ -654,15 +654,15 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Required	Обязательно
 	Required feature not confirmed	Обязательная функция не подтверждена
 	Required features	Обязательные функции
-	Select a documented profile or start a manual comparison.	Выберите описанный профиль или начните сравнение вручную.
+	Select a documented profile or start a manual comparison.	Выберите документированный профиль или начните сравнение вручную.
 	Select at least one feature. No percentage is calculated.	Выберите хотя бы одну функцию. Процент не вычисляется.
 	Source	Источник
 	Unverified	Не проверено
 
-	Manual comparison. Reuse documented features or add your own.	Сравнение вручную. Используйте описанные функции повторно или добавьте свои.
+	Manual comparison. Reuse documented features or add your own.	Сравнение вручную. Используйте документированные функции повторно или добавьте свои.
 	No apps selected	Приложения не выбраны
 	Remove feature	Убрать функцию
-	Reuse a documented feature	Использовать описанную функцию повторно
+	Reuse a documented feature	Использовать документированную функцию повторно
 	No alternatives have documented full support for any selected feature.	Ни у одной альтернативы нет документально подтверждённой полной поддержки ни одной из выбранных функций.
 
 	Open-source alternatives	Альтернативы с открытым кодом
@@ -677,7 +677,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Open source alternatives	Альтернативы с открытым кодом
 	Sources checked	Проверенные источники
 	App unavailable in catalog	Приложение недоступно в каталоге
-	Documented features	Описанные функции
+	Documented features	Документированные функции
 	Installable	Можно установить
 	Select	Выбрать
 	In progress	В процессе

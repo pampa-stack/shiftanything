@@ -81,6 +81,9 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "epicenter-whispering" => ("AudioVideo;Utility;", Some("Whispering")),
         "karing" => ("Network;", Some("Karing")),
         "localai" => ("Development;", Some("local-ai-launcher")),
+        "deepchat" => ("Network;Chat;", Some("deepchat")),
+        "codenomad" => ("Development;", Some("codenomad-tauri")),
+        // LOT-DESKTOP-END
         _ => ("Graphics;", None),
     }
 }

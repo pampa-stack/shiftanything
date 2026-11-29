@@ -1,0 +1,6 @@
+title=Vibe
+WM_CLASS(STRING) = "vibe", "Vibe"
+WM_NAME(STRING) = "Vibe"
+_NET_WM_PID(CARDINAL) = 27215
+  Width: 800
+  Height: 700

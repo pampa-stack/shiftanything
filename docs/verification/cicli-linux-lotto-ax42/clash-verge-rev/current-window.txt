@@ -1,0 +1,6 @@
+title=Clash Verge
+WM_CLASS(STRING) = "clash-verge", "Clash-verge"
+WM_NAME(STRING) = "Clash Verge"
+_NET_WM_PID(CARDINAL) = 23055
+  Width: 940
+  Height: 700

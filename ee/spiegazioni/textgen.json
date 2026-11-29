@@ -1,0 +1,380 @@
+{
+ "checked": {
+  "commit": "f9df9be98267a79b57617d287d6d0638823116d4",
+  "content_sha256": "6f658521c643b6558d2d11f4cf28fdaf88f1a6c510449981d73c0101487fd3bb"
+ },
+ "commit": "f9df9be98267a79b57617d287d6d0638823116d4",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you run and use language models on your own computer.",
+    "it": "Serve a far girare e usare modelli di linguaggio sul proprio computer."
+   },
+   "cites": [
+    {
+     "quote": "A desktop app for local LLMs.",
+     "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+     "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay on your computer: the program works offline and does not send data or request updates online.",
+    "it": "Restano sul proprio computer: il programma funziona offline e non invia dati né richiede aggiornamenti in rete."
+   },
+   "cites": [
+    {
+     "quote": "100% offline and private, with zero telemetry, external resources, or remote update requests.",
+     "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+     "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data stay?",
+    "it": "Dove restano i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need to download the program from the releases page, then a model file to place in a folder: the program recognizes it by itself.",
+    "it": "Serve scaricare il programma dalla pagina delle release, poi un file del modello da mettere in una cartella: il programma lo riconosce da solo."
+   },
+   "cites": [
+    {
+     "quote": "Place it in the `user_data/models` folder.",
+     "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+     "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+    },
+    {
+     "quote": "Download, unzip, double-click `textgen`. A window opens.",
+     "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+     "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "textgen",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v4.9",
+ "repo": "https://github.com/oobabooga/textgen",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Use ik_llama.cpp instead of upstream llama.cpp.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The alternative backend `ik_llama.cpp` is enabled with the `--ik` flag and needs a dedicated package.",
+      "it": "Il backend alternativo `ik_llama.cpp` si attiva con il flag `--ik` e richiede un pacchetto dedicato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The extensions framework is based on special functions and variables that you can define in `script.py`.",
+       "sha256": "12ef25eaa115aecde170d996730268263eaa735bf928bfc4debe6263ff91a437",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/07%20-%20Extensions.md"
+      }
+     ],
+     "text": {
+      "en": "The extension framework relies on special functions and variables defined in `script.py`, such as `setup()` and `ui()`.",
+      "it": "Il framework delle estensioni si basa su funzioni speciali definite in `script.py`, come `setup()` e `ui()`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "persist them in `user_data/CMD_FLAGS.txt`",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      },
+      {
+       "quote": "To pass extra flags, put each on its own line:",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "Startup flags can be saved in the file `user_data/CMD_FLAGS.txt`, one per line.",
+      "it": "I flag di avvio si possono salvare nel file `user_data/CMD_FLAGS.txt`, uno per riga."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "--api Enable the API server.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `--api` flag turns on the API server.",
+      "it": "Il flag `--api` attiva il server delle API."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Download, unzip, double-click `textgen`. A window opens.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      },
+      {
+       "quote": "The options below run the web UI in your browser instead.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program opens as a window; alternatively you can use the interface in a web browser.",
+      "it": "Il programma si avvia come una finestra; in alternativa si può usare l'interfaccia nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Portable builds for Linux, Windows, and macOS with CUDA, Vulkan, ROCm, and CPU-only options.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "It can be installed in several ways: as a ready-made package, by manual setup, or with Docker.",
+      "it": "Si può installare in più modi: come pacchetto già pronto, con un'installazione manuale o con Docker."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Extensions are defined by files named `script.py` inside subfolders of either:",
+       "sha256": "12ef25eaa115aecde170d996730268263eaa735bf928bfc4debe6263ff91a437",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/07%20-%20Extensions.md"
+      }
+     ],
+     "text": {
+      "en": "Extra features come from extensions: separate files that the program loads at startup when requested.",
+      "it": "Le funzioni aggiuntive arrivano da estensioni: file separati che il programma carica all'avvio, se richiesti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Prompts are automatically formatted with Jinja2 templates.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The text you write is automatically organized into predefined templates before it reaches the model.",
+      "it": "Il testo che si scrive viene organizzato automaticamente secondo modelli predefiniti prima di arrivare al modello."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Each option is a CSS file defined under",
+       "sha256": "37c48288fdee8e787487482698763bd303ae018993fd218fe5b73334536a2bfb",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/01%20-%20Chat%20Tab.md"
+      }
+     ],
+     "text": {
+      "en": "Each chat style is a CSS file such as `textgen/css/chat_style-name.css`, which can be copied and edited.",
+      "it": "Ogni stile della chat è un file CSS, ad esempio `textgen/css/chat_style-name.css`, che si può copiare e modificare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Instruct mode has its separate style defined in",
+       "sha256": "37c48288fdee8e787487482698763bd303ae018993fd218fe5b73334536a2bfb",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/01%20-%20Chat%20Tab.md"
+      }
+     ],
+     "text": {
+      "en": "Instruct mode has its own separate style, defined in `textgen/css/html_instruct_style.css`.",
+      "it": "La modalità instruct ha uno stile separato, definito in `textgen/css/html_instruct_style.css`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Use the legacy Gradio colors, before the December/2024 update.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `--old-colors` flag brings back the Gradio colors used before the December 2024 update.",
+      "it": "Il flag `--old-colors` riporta i colori Gradio della versione precedente all'aggiornamento di dicembre 2024."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "switches between light and dark mode.",
+       "sha256": "eb5b8a711907f6894167ee55eead44206716c6a5712af058c15762284e5437e7",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/06%20-%20Session%20Tab.md"
+      }
+     ],
+     "text": {
+      "en": "The app can use a light or a dark look, switched with a toggle.",
+      "it": "L'app ha uno sfondo chiaro o scuro, che si cambia con un interruttore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "syntax highlighting for code blocks, and LaTeX rendering for mathematical expressions",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "Code blocks are colored to be easier to read, and math formulas are displayed neatly.",
+      "it": "I blocchi di codice sono colorati per essere più leggibili, e le formule matematiche vengono mostrate in modo ordinato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This defines the visual style of the chat UI.",
+       "sha256": "37c48288fdee8e787487482698763bd303ae018993fd218fe5b73334536a2bfb",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/01%20-%20Chat%20Tab.md"
+      }
+     ],
+     "text": {
+      "en": "The visual style of the chat can be picked from several options.",
+      "it": "Lo stile visivo della chat si può scegliere tra più opzioni."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Switch between backends and models without restarting.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The compute engine is chosen among several backends, such as `llama.cpp` or `ExLlamaV3`, and can be switched without restarting.",
+      "it": "Il motore di calcolo si sceglie tra più backend, come `llama.cpp` o `ExLlamaV3`, e si cambia senza riavviare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Chat, Completions, and Messages endpoints with tool-calling support",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program exposes an interface compatible with the OpenAI and Anthropic APIs, with Chat, Completions and Messages endpoints.",
+      "it": "Il programma espone un'interfaccia compatibile con le API di OpenAI e Anthropic, con endpoint Chat, Completions e Messages."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Extensions are defined by files named `script.py` inside subfolders of either:",
+       "sha256": "12ef25eaa115aecde170d996730268263eaa735bf928bfc4debe6263ff91a437",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/07%20-%20Extensions.md"
+      },
+      {
+       "quote": "They are loaded at startup if the folder name is specified after the `--extensions` flag.",
+       "sha256": "12ef25eaa115aecde170d996730268263eaa735bf928bfc4debe6263ff91a437",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/07%20-%20Extensions.md"
+      }
+     ],
+     "text": {
+      "en": "Extensions are `script.py` files inside subfolders, loaded at startup via the `--extensions` flag.",
+      "it": "Le estensioni sono file `script.py` in sottocartelle, caricati all'avvio con il flag `--extensions`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "A desktop app for local LLMs.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "TextGen is a program you install on your own computer that runs language models locally.",
+      "it": "TextGen è un programma da installare sul proprio computer, che fa girare modelli di linguaggio in locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Used to have multi-turn conversations with the model.",
+       "sha256": "37c48288fdee8e787487482698763bd303ae018993fd218fe5b73334536a2bfb",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/01%20-%20Chat%20Tab.md"
+      }
+     ],
+     "text": {
+      "en": "Inside the app you chat with the model: you write a message and the model replies.",
+      "it": "Dentro l'app si chatta con il modello: si scrive un messaggio e il modello risponde."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "when enabled, the model can search the web for information before replying",
+       "sha256": "37c48288fdee8e787487482698763bd303ae018993fd218fe5b73334536a2bfb",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/docs/01%20-%20Chat%20Tab.md"
+      }
+     ],
+     "text": {
+      "en": "The model can look things up on the web before answering, if this option is turned on.",
+      "it": "Il modello può cercare informazioni sul web prima di rispondere, se questa funzione è attivata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The UI will detect it automatically.",
+       "sha256": "ad0c1670d762a40495011d34e9fd7a3f863a78e276c4c8dec04bee08777a077a",
+       "url": "https://raw.githubusercontent.com/oobabooga/textgen/f9df9be98267a79b57617d287d6d0638823116d4/README.md"
+      }
+     ],
+     "text": {
+      "en": "First you need a model file placed in a folder; for example, the program finds it by itself once it is there.",
+      "it": "Per usarlo serve prima un file del modello, messo in una cartella: ad esempio il programma lo trova da solo quando è lì."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.9"
+}

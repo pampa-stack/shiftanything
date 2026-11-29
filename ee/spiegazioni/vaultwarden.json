@@ -1,0 +1,329 @@
+{
+ "checked": {
+  "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
+  "content_sha256": "3cd7a9c9a3fd9fa0b0919b1971d546fc853f06a210f3fa838eac69fd34bd99d4"
+ },
+ "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
+ "design_none": {
+  "en": "The documentation covers the server and its installation but does not declare colors, components or themes; it only names a web client bundled in the containers, with no design system.",
+  "it": "La documentazione descrive il server e la sua installazione, ma non dichiara colori, componenti o temi: nomina solo un client web incluso nei contenitori, senza un design system."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you use the Bitwarden apps with a server you run yourself, instead of the heavier official one.",
+    "it": "Serve a usare le app di Bitwarden con un server che gestisci tu, invece di quello ufficiale più pesante."
+   },
+   "cites": [
+    {
+     "quote": "perfect for self-hosted deployment where running the official resource-heavy service",
+     "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+     "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Vaultwarden for?",
+    "it": "A cosa serve Vaultwarden?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay in a folder you choose on the machine that hosts the server, linked to the container; back them up often, because the authors are not liable for any losses.",
+    "it": "Restano in una cartella scelta da te sul computer che ospita il server, collegata al contenitore; conviene copiarli spesso, perché gli autori non rispondono di eventuali perdite."
+   },
+   "cites": [
+    {
+     "quote": "This will preserve any persistent data under",
+     "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+     "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+    },
+    {
+     "quote": "We highly recommend performing regular backups of your files and database",
+     "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+     "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer or server where a container, such as Docker or Podman, can run, plus an address with an encrypted connection, since the web vault requires it.",
+    "it": "Un computer o server dove far girare un contenitore, come Docker o Podman, e un indirizzo con connessione cifrata, perché la web vault la richiede."
+   },
+   "cites": [
+    {
+     "quote": "The recommended way to install and use Vaultwarden is via our container images",
+     "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+     "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+    },
+    {
+     "quote": "The web-vault requires the use of HTTPS and a secure context for the",
+     "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+     "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "vaultwarden",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "1.37.5",
+ "repo": "https://github.com/dani-garcia/vaultwarden",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "migrations migrations playwright playwright resources resources src src tools tools",
+       "sha256": "11d4ca20a6f865cca2380d9ca328d4e48437f64f4d415120459b0605360d2349",
+       "url": "https://github.com/dani-garcia/vaultwarden"
+      }
+     ],
+     "text": {
+      "en": "The repository contains the folders `src`, `macros`, `migrations`, `playwright`, `resources` and `tools`.",
+      "it": "Nella repository ci sono le cartelle `src`, `macros`, `migrations`, `playwright`, `resources` e `tools`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Cargo.toml Cargo.toml Dockerfile Dockerfile",
+       "sha256": "11d4ca20a6f865cca2380d9ca328d4e48437f64f4d415120459b0605360d2349",
+       "url": "https://github.com/dani-garcia/vaultwarden"
+      },
+      {
+       "quote": "build.rs build.rs diesel.toml diesel.toml",
+       "sha256": "11d4ca20a6f865cca2380d9ca328d4e48437f64f4d415120459b0605360d2349",
+       "url": "https://github.com/dani-garcia/vaultwarden"
+      }
+     ],
+     "text": {
+      "en": "At the root sit `Cargo.toml`, `Dockerfile`, `build.rs` and `diesel.toml`, the build and configuration files.",
+      "it": "Alla radice si trovano `Cargo.toml`, `Dockerfile`, `build.rs` e `diesel.toml`, cioè i file di build e di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "A nearly complete implementation of the Bitwarden Client API is provided",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "The declared parts include `Send`, `Attachments` and `Emergency Access`, along with the Personal Vault and organizations.",
+      "it": "Le parti dichiarate includono `Send`, `Attachments` ed `Emergency Access`, oltre a Personal Vault e alle organizzazioni."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "An alternative server implementation of the Bitwarden Client API, written in Rust",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      },
+      {
+       "quote": "While Vaultwarden is based upon the",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program is written in Rust, a programming language, and uses a ready-made tool for web services.",
+      "it": "Il programma è scritto in Rust, un linguaggio di programmazione, e usa uno strumento già pronto per i servizi web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Alternatively, you can also",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      },
+      {
+       "quote": "The recommended way to install and use Vaultwarden is via our container images",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "It can be installed as a ready-made container, or built from scratch by following the project wiki guides.",
+      "it": "Si può installare come contenitore già pronto, oppure costruire da zero seguendo le guide della wiki del progetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "which can be used, but those might be lagging behind the latest version",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "Packages made by third parties also exist, but they may lag behind the latest version.",
+      "it": "Esistono anche pacchetti creati da terzi, che però possono restare indietro rispetto all'ultima versione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "our recommendation would be that you setup a reverse proxy",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "The project recommends placing it behind a reverse proxy, an intermediary that receives connections on behalf of the server.",
+      "it": "Il progetto consiglia di metterlo dietro un reverse proxy, cioè un intermediario che riceve le connessioni per conto del server."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "While Vaultwarden is based upon the",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      },
+      {
+       "quote": "which has built-in support for TLS",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "Vaultwarden is based on the web framework `Rocket`, which has built-in TLS support.",
+      "it": "Vaultwarden è basato sul framework web `Rocket`, che include supporto TLS integrato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The recommended way to install and use Vaultwarden is via our container images",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      },
+      {
+       "quote": "Bundled within our containers",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "It implements the Bitwarden Client API on the server side; the modified web vault client is bundled in the `docker` containers.",
+      "it": "Implementa l'API del client Bitwarden lato server; il client web modificato è incluso nei contenitori `docker`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Pull the container image and mount a volume from the host for persistent storage",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "The standard method starts the image with `docker` or `podman`, mounting a volume on `/data/` for persistent data.",
+      "it": "Il metodo standard avvia l'immagine con `docker` o `podman`, montando un volume su `/data/` per i dati persistenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The web-vault requires the use of HTTPS and a secure context for the",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      },
+      {
+       "quote": "our recommendation would be that you setup a reverse proxy",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "Browsers only enable the web vault's crypto features over a secure connection, so the server must be reached through an encrypted link; the maintainers suggest putting a proxy in front of it.",
+      "it": "I browser attivano le funzioni crittografiche della web vault solo con una connessione sicura, quindi il server va raggiunto cifrato; il progetto suggerisce un proxy davanti al server."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "An alternative server implementation of the Bitwarden Client API, written in Rust",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "Vaultwarden is an alternative server, designed to work with the official Bitwarden applications.",
+      "it": "Vaultwarden è un server alternativo, pensato per funzionare con le applicazioni ufficiali di Bitwarden."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "perfect for self-hosted deployment where running the official resource-heavy service",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "Its purpose is to run on a server you manage, even a modest one, without the weight of the official service.",
+      "it": "Il suo scopo è girare su un server che gestisci tu, anche modesto, senza il peso del servizio ufficiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "We cannot be held liable for any data loss that may occur while using Vaultwarden",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      },
+      {
+       "quote": "We highly recommend performing regular backups of your files and database",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "Whoever installs it must look after their own data: the authors state they cannot be held responsible for losses and recommend regular backups.",
+      "it": "Chi lo installa deve occuparsi dei propri dati: gli autori dichiarano di non poter essere ritenuti responsabili per le perdite e raccomandano copie di sicurezza regolari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "focusing on serving the self-hosting community, including individuals, families, and small organizations",
+       "sha256": "a28af60135f1d85d7777780996b2ddb5e0a181f5c4ed2f3797e163098157140c",
+       "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/6ed6921cc2b0e03b4d74189574d2a5e71c512e97/README.md"
+      }
+     ],
+     "text": {
+      "en": "The project aims to serve individuals, families and small organizations that want to manage their own server.",
+      "it": "Il progetto mira a servire individui, famiglie e piccole organizzazioni che vogliono gestire il proprio server."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.37.5"
+}

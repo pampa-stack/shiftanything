@@ -1,0 +1,250 @@
+{
+ "checked": {
+  "commit": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+  "content_sha256": "af2aca8fc44c0f43c725d84ac183a714e3cc242db9142e444c2ff886340765fc"
+ },
+ "commit": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+ "design_none": {
+  "en": "The documentation does not describe a design system, colors, components or themes; it covers platforms and features.",
+  "it": "La documentazione non descrive un design system, né colori, componenti o temi dell'interfaccia; parla di piattaforme e funzioni."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you organize documents, projects and teams in one workspace, with artificial intelligence features.",
+    "it": "Serve a organizzare documenti, progetti e squadre in un unico spazio di lavoro, con funzioni di intelligenza artificiale."
+   },
+   "cites": [
+    {
+     "quote": "Bring projects, wikis, and teams together with AI",
+     "sha256": "9d87ae8ba0c010953d71da77aa37def899a8b8689d4a238a0c69480fb5f0270a",
+     "url": "https://appflowy.com"
+    }
+   ],
+   "question": {
+    "en": "What is AppFlowy for?",
+    "it": "A cosa serve AppFlowy?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The project states that your data stays under your control, and you can also install it on your own servers.",
+    "it": "Il progetto dichiara che i dati restano sotto il tuo controllo, e puoi anche installarlo sui tuoi server."
+   },
+   "cites": [
+    {
+     "quote": "Moreover, you have 100% control of your data.",
+     "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+     "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+    },
+    {
+     "quote": "Self-hosting AppFlowy",
+     "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+     "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You just need a computer or a phone where you install the app, as the download pages explain.",
+    "it": "Basta un computer o un telefono su cui installare l'app, come indicato nelle pagine di download."
+   },
+   "cites": [
+    {
+     "quote": "Download AppFlowy Desktop (macOS, Windows, and Linux)",
+     "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+     "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "appflowy",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "0.15.1",
+ "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "a single codebase written in Flutter and Rust supporting multiple platforms",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "The documentation lists `Flutter` and `Rust` as core technologies, with one codebase for several platforms.",
+      "it": "La documentazione elenca `Flutter` e `Rust` come tecnologie di base, con un unico codice per più piattaforme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To add translations, you can manually edit the JSON translation files in",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "Translation files are located in `/frontend/resources/translations` and can be edited manually.",
+      "it": "I file di traduzione si trovano in `/frontend/resources/translations` e sono modificabili a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Special thanks to these amazing projects which help power AppFlowy",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "The README thanks `cargo-make` among the projects that help power AppFlowy.",
+      "it": "Il README ringrazia `cargo-make` tra i progetti che aiutano ad alimentare AppFlowy."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "a single codebase written in Flutter and Rust supporting multiple platforms",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app is written with two main technologies, Flutter and Rust, and one codebase serves several platforms.",
+      "it": "L'app è scritta con due tecnologie principali, Flutter e Rust, e un unico codice serve più piattaforme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To add translations, you can manually edit the JSON translation files in",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app's translations are stored in text files that can be edited by hand or with an online tool.",
+      "it": "Le traduzioni dell'app stanno in file di testo che si possono modificare a mano o con uno strumento online."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Self-hosting AppFlowy",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "The documentation describes a step by step guide for installing your own AppFlowy server.",
+      "it": "La documentazione descrive una guida passo passo per installare il proprio server AppFlowy."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "We decided to achieve this mission by upholding the three most fundamental values",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "The documentation states three guiding values: data privacy first, a reliable native experience, and extensibility driven by the community.",
+      "it": "La documentazione dichiara tre valori guida: privacy dei dati prima di tutto, esperienza nativa affidabile ed estendibilità guidata dalla comunità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "AI Search AI Writing Assistant AI Chatbot AI Research AI Meeting Notes",
+       "sha256": "9d87ae8ba0c010953d71da77aa37def899a8b8689d4a238a0c69480fb5f0270a",
+       "url": "https://appflowy.com"
+      }
+     ],
+     "text": {
+      "en": "The official site lists AI features such as search, writing assistance, a chatbot, research and meeting notes.",
+      "it": "La pagina ufficiale presenta funzioni di ricerca, scrittura assistita, chatbot, ricerca approfondita e note di riunione basate su IA."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "SAML & OIDC SSO, SCIM, LDAP, MCP, and public APIs",
+       "sha256": "9d87ae8ba0c010953d71da77aa37def899a8b8689d4a238a0c69480fb5f0270a",
+       "url": "https://appflowy.com"
+      }
+     ],
+     "text": {
+      "en": "The self-hosted server declares support for `SAML`, `OIDC`, `SCIM` and `LDAP` for login and user management.",
+      "it": "Il server self-hosted dichiara supporto per `SAML`, `OIDC`, `SCIM` e `LDAP` per l'accesso e la gestione degli utenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "AppFlowy is the AI workspace where you achieve more without losing control of your data",
+       "sha256": "e9b178b2f3c42a9fb45039a794003c01dd5f7311fe1fc0cc1143ecd786add7ec",
+       "url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/README.md"
+      }
+     ],
+     "text": {
+      "en": "AppFlowy is a workspace with built-in AI that helps you get more done while keeping control of your data.",
+      "it": "AppFlowy è uno spazio di lavoro con intelligenza artificiale che ti aiuta a ottenere di più senza perdere il controllo dei tuoi dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Your infrastructure. Your data. Your rules.",
+       "sha256": "9d87ae8ba0c010953d71da77aa37def899a8b8689d4a238a0c69480fb5f0270a",
+       "url": "https://appflowy.com"
+      }
+     ],
+     "text": {
+      "en": "You can install AppFlowy on your own servers or infrastructure, so the data stays in your own spaces.",
+      "it": "Puoi installare AppFlowy sui tuoi server o nella tua infrastruttura, così i dati restano nei tuoi spazi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Co-edit in real-time or comment async.",
+       "sha256": "9d87ae8ba0c010953d71da77aa37def899a8b8689d4a238a0c69480fb5f0270a",
+       "url": "https://appflowy.com"
+      }
+     ],
+     "text": {
+      "en": "Several people can work together on the same document, editing it in real time or leaving comments.",
+      "it": "Più persone possono lavorare insieme sullo stesso documento, modificandolo in tempo reale o lasciando commenti."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "0.15.1"
+}

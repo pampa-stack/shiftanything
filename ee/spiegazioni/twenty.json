@@ -1,0 +1,391 @@
+{
+ "checked": {
+  "commit": "6a5ccbf30d98029b5bc01103a432db3be9cc4a5e",
+  "content_sha256": "09e0f7b34c4df2e1bff27772f7d857df39aa699d5d796992aa1af91ea849ce32"
+ },
+ "commit": "6a5ccbf30d98029b5bc01103a432db3be9cc4a5e",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to manage customers, contacts and sales, and to build a tailored program for your company.",
+    "it": "Serve a gestire clienti, contatti e vendite, e a costruire un programma su misura per la propria azienda."
+   },
+   "cites": [
+    {
+     "quote": "Twenty gives technical teams the building blocks for a custom CRM",
+     "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+     "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Twenty for?",
+    "it": "A cosa serve Twenty?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It depends on how you use it: in the cloud Twenty manages them for you; if you install it on your servers, they stay in your own infrastructure.",
+    "it": "Dipende da come la usi: nel cloud Twenty li gestisce per te; se la installi sui tuoi server, restano nella tua infrastruttura."
+   },
+   "cites": [
+    {
+     "quote": "You can self-host to fully own your infrastructure",
+     "sha256": "bd0813df39e23fb0d8e89702d9cdb3e1901e44b2d398b7baf16c4df675a70049",
+     "url": "https://twenty.com"
+    },
+    {
+     "quote": "or run it on our managed cloud for a zero-ops setup",
+     "sha256": "bd0813df39e23fb0d8e89702d9cdb3e1901e44b2d398b7baf16c4df675a70049",
+     "url": "https://twenty.com"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the cloud an account is enough to start in a few minutes; to install it on your own servers you need Docker Compose.",
+    "it": "Nel cloud basta un account per iniziare in pochi minuti; per installarla sui propri server serve Docker Compose."
+   },
+   "cites": [
+    {
+     "quote": "Sign up for Cloud in under a minute and start your 30-day trial",
+     "sha256": "bd0813df39e23fb0d8e89702d9cdb3e1901e44b2d398b7baf16c4df675a70049",
+     "url": "https://twenty.com"
+    },
+    {
+     "quote": "Run Twenty on your own infrastructure with",
+     "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+     "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "twenty",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "twenty/v2.63.0",
+ "repo": "https://github.com/twentyhq/twenty",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "React , with Jotai , Linaria and Lingui",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      },
+      {
+       "quote": "NestJS , with BullMQ , PostgreSQL , Redis",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "The frontend uses `React` with `Jotai`, `Linaria` and `Lingui`; the backend uses `NestJS` with `BullMQ`, `PostgreSQL` and `Redis`.",
+      "it": "Il frontend usa `React` con `Jotai`, `Linaria` e `Lingui`; il backend usa `NestJS` con `BullMQ`, `PostgreSQL` e `Redis`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "/rest/ and /graphql/",
+       "sha256": "c9264ef62112fd00e9910bc3085bfdea79d4a245d4c3de7291dc5b0a1c39f124",
+       "url": "https://docs.twenty.com/developers/extend/api"
+      },
+      {
+       "quote": "/rest/metadata/ and /metadata/",
+       "sha256": "c9264ef62112fd00e9910bc3085bfdea79d4a245d4c3de7291dc5b0a1c39f124",
+       "url": "https://docs.twenty.com/developers/extend/api"
+      }
+     ],
+     "text": {
+      "en": "The Core APIs live at `/rest/` and `/graphql/`, the Metadata API at `/rest/metadata/` and `/metadata/`.",
+      "it": "Le API Core stanno su `/rest/` e `/graphql/`, la Metadata API su `/rest/metadata/` e `/metadata/`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Batch size 60 records per call",
+       "sha256": "c9264ef62112fd00e9910bc3085bfdea79d4a245d4c3de7291dc5b0a1c39f124",
+       "url": "https://docs.twenty.com/developers/extend/api"
+      },
+      {
+       "quote": "Requests 100 per minute",
+       "sha256": "c9264ef62112fd00e9910bc3085bfdea79d4a245d4c3de7291dc5b0a1c39f124",
+       "url": "https://docs.twenty.com/developers/extend/api"
+      }
+     ],
+     "text": {
+      "en": "REST and GraphQL calls accept up to 60 records per request, with a limit of 100 requests per minute.",
+      "it": "Le chiamate REST e GraphQL accettano fino a 60 record per richiesta, con un limite di 100 richieste al minuto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "React , with Jotai , Linaria and Lingui",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      },
+      {
+       "quote": "NestJS , with BullMQ , PostgreSQL , Redis",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app is split in two: the part you see in the browser and the part that works on the server, where data is saved.",
+      "it": "L'app è divisa in due: la parte che si vede nel browser e la parte che lavora sul server, dove si salvano i dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "/rest/ and /graphql/",
+       "sha256": "c9264ef62112fd00e9910bc3085bfdea79d4a245d4c3de7291dc5b0a1c39f124",
+       "url": "https://docs.twenty.com/developers/extend/api"
+      },
+      {
+       "quote": "/rest/metadata/ and /metadata/",
+       "sha256": "c9264ef62112fd00e9910bc3085bfdea79d4a245d4c3de7291dc5b0a1c39f124",
+       "url": "https://docs.twenty.com/developers/extend/api"
+      }
+     ],
+     "text": {
+      "en": "Developers have two channels to connect other programs to the data: one to read and edit records, one to change the structure.",
+      "it": "Gli sviluppatori hanno due canali per collegare altri programmi ai dati: uno per leggere e modificare i record, uno per cambiare la struttura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Run Twenty on your own infrastructure with",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "Twenty can be installed on your own servers with Docker Compose, a tool that starts several services together.",
+      "it": "Twenty si può installare sui propri server con Docker Compose, uno strumento che avvia più servizi insieme."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "exposed through `themeCssVariables` as `--t-*` CSS variables",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      },
+      {
+       "quote": "In twenty-front, style with Linaria and",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      }
+     ],
+     "text": {
+      "en": "Values come from `themeCssVariables`, which exposes them as CSS variables `--t-*`; in `twenty-front` Linaria is used.",
+      "it": "I valori arrivano da `themeCssVariables`, che li espone come variabili CSS `--t-*`; in `twenty-front` si usa Linaria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "In twenty-ui, SCSS modules read the same tokens",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      },
+      {
+       "quote": "Everything sits on a 4px grid",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      }
+     ],
+     "text": {
+      "en": "SCSS styles read the same tokens through `var(--t-spacing-2)`; spacing follows a 4px grid via `spacing[n]`.",
+      "it": "Gli stili SCSS leggono gli stessi token con `var(--t-spacing-2)`; le spaziature seguono una griglia di 4 px tramite `spacing[n]`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Build from existing twenty-ui and twenty-front components",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      },
+      {
+       "quote": "A settings list with a create action",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      }
+     ],
+     "text": {
+      "en": "For a new screen, start from the sibling screen, using `SettingsRolesList` as the reference for settings lists.",
+      "it": "Per una nuova schermata si parte dalla schermata gemella, usando `SettingsRolesList` come riferimento per le liste nelle impostazioni."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Dense but quiet. 13px Inter, neutral grays, one blue accent",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      }
+     ],
+     "text": {
+      "en": "The look is clean and dense: Inter text at 13 pixels, neutral grays and a single blue accent color.",
+      "it": "L'aspetto è pulito e denso: testi in Inter a 13 pixel, grigi neutri e un solo colore di accento, il blu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Pick colors by role, through semantic tokens",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      },
+      {
+       "quote": "Blue means one of four things",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      }
+     ],
+     "text": {
+      "en": "Colors are chosen by purpose, not appearance: blue marks the main action, focus, selection or a changed value.",
+      "it": "I colori si scelgono per funzione e non per aspetto: il blu indica l'azione principale, il focus, la selezione o un valore modificato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Light and dark mode are equal; tokens handle both",
+       "sha256": "0bac4365eeacc11110683fc649d0656eeadcd13c8b36b191c4a1de2fcd806b50",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/DESIGN.md"
+      }
+     ],
+     "text": {
+      "en": "Light and dark themes are equally important, and values come from a set of design tokens.",
+      "it": "Le interfacce hanno tema chiaro e tema scuro di pari importanza, e i valori arrivano da un sistema di token."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "import { defineObject, FieldType } from 'twenty-sdk/define';",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      },
+      {
+       "quote": "Define objects, fields, and views as code",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "Apps are written in TypeScript: objects and fields are described with `defineObject` and `FieldType` from the `twenty-sdk` package.",
+      "it": "Le app si scrivono in TypeScript: oggetti e campi si descrivono con `defineObject` e `FieldType` dal pacchetto `twenty-sdk`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Scaffold a new app with the Twenty CLI",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      },
+      {
+       "quote": "twenty app publish --private",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "The command `twenty app init my-app` scaffolds an app, and `twenty app publish --private` ships it to your workspace.",
+      "it": "Il comando `twenty app init my-app` crea lo scheletro di una app, e `twenty app publish --private` la invia al proprio spazio di lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Every Cloud workspace ships with a native MCP server",
+       "sha256": "bd0813df39e23fb0d8e89702d9cdb3e1901e44b2d398b7baf16c4df675a70049",
+       "url": "https://twenty.com"
+      }
+     ],
+     "text": {
+      "en": "Every Cloud workspace has a built-in MCP server, which AI assistants connect to using OAuth to read and write data.",
+      "it": "Ogni spazio Cloud include un server MCP nativo, a cui gli assistenti AI si collegano con OAuth per leggere e scrivere i dati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "The #1 Open-Source CRM",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "Twenty is a program for managing customers and sales, with its code open to everyone.",
+      "it": "Twenty è un programma per gestire clienti e vendite, con il codice aperto a tutti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "You can self-host to fully own your infrastructure",
+       "sha256": "bd0813df39e23fb0d8e89702d9cdb3e1901e44b2d398b7baf16c4df675a70049",
+       "url": "https://twenty.com"
+      },
+      {
+       "quote": "or run it on our managed cloud for a zero-ops setup",
+       "sha256": "bd0813df39e23fb0d8e89702d9cdb3e1901e44b2d398b7baf16c4df675a70049",
+       "url": "https://twenty.com"
+      }
+     ],
+     "text": {
+      "en": "You can use Twenty in the cloud, without managing servers, or install it on your own servers.",
+      "it": "Si può usare Twenty nel cloud, senza gestire server, oppure installarlo sui propri server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Twenty gives you the building blocks of a modern CRM",
+       "sha256": "7a587ffe97ca22b6e1cdf72ffb79f4ae693bdfdef5b6be76fe75d791424a3ea9",
+       "url": "https://raw.githubusercontent.com/twentyhq/twenty/6a5ccbf30d98029b5bc01103a432db3be9cc4a5e/README.md"
+      }
+     ],
+     "text": {
+      "en": "Twenty provides the parts to build a custom program: data types, views, automations and AI agents, adjustable over time.",
+      "it": "Twenty fornisce i mattoni per costruire un programma su misura: tipi di dati, viste, automazioni e agenti AI, adattabili nel tempo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "twenty/v2.63.0"
+}

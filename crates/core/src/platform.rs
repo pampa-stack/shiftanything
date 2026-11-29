@@ -419,10 +419,6 @@ fn receipted_package<'a>(
         }
         _ => return None,
     };
-    // Handy's and draw.io's receipts are the Apple Silicon image only (#164): no other Mac takes it.
-    if platform.os == Os::MacOs && platform.arch != Arch::Arm64 && [crate::curated::HANDY.repo, crate::curated::DRAWIO.repo].contains(&repo) {
-        return Some(None);
-    }
     Some(kinds.contains(&kind).then(|| release.assets.iter().find(|asset| receipted(repo, release, asset)).map(|asset| (asset, kind))).flatten())
 }
 
@@ -1078,6 +1074,16 @@ mod tests {
             let mut wrong_size = release.clone();
             wrong_size.assets.iter_mut().find(|asset| asset.name == name).unwrap().size = receipt.size + 1;
             assert_eq!(picked(&app, &wrong_size), None, "{}: the receipt's name with another size", app.id);
+            let mut fork = release.clone();
+            fork.assets.iter_mut().find(|asset| asset.name == name).unwrap().url =
+                format!("https://github.com/someone/{}/releases/download/{tag}/{name}", app.id);
+            assert_eq!(picked(&app, &fork), None, "{}: the receipt's file from another repository", app.id);
+            let mut prerelease = release.clone();
+            prerelease.prerelease = true;
+            assert_eq!(picked(&app, &prerelease), None, "{}: a pre-release with the receipt's file", app.id);
+            let mut moved = release.clone();
+            moved.version = Some(crate::version::Version::new(9, 9, 9));
+            assert_eq!(picked(&app, &moved), None, "{}: the receipt's file under another version", app.id);
         }
     }
 

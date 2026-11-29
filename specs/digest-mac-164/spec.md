@@ -24,7 +24,7 @@ Il DMG Mac di Handy e draw.io si sceglie solo se **nome, dimensione e SHA-256** 
 Conseguenze, volute:
 - una release nuova senza ricevuta non si installa; il controllo offre la più recente che ce l'ha e dice quale versione più nuova non ha il pacchetto (#105: `reviewed_recipe_on` per Mac include `mac_receipt_repo`);
 - le due app escono da `mac_receipts::EXEMPT`: la correzione lo permette, perché la guardia (`no_app_verified_on_macos_takes_a_never_cycled_disk_image_without_a_reason`) non le vede più prendere un DMG mai provato;
-- Mac Intel: invariato. Le ricevute sono del solo DMG Apple Silicon e `receipted_package` non guardava l'architettura (la critica ha trovato che draw.io su Intel avrebbe preso il DMG arm64: Handy era già escluso da `recipe_platform_verified`); ora per queste due app un Mac non Apple Silicon non sceglie nulla, test incluso.
+- Mac Intel: invariato (`pick_asset` esce prima, `recipe_platform_verified`; l'avevo creduto un buco e avevo aggiunto un filtro, ma era codice morto: provato togliendolo, e tolto).
 
 ## Non cambia
 

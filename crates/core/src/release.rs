@@ -1406,6 +1406,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::LOGSEQ_DB,
         crate::curated::GEANY,
         crate::curated::FREAC,
+        crate::curated::JITSI_MEET,
         crate::curated::OPENMTP,
         crate::curated::INVOKE_COMMUNITY,
         crate::curated::MIST,
@@ -2422,6 +2423,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("enzo1982/freac", "v1.1.7") => {
             &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
         }
+        ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
+            &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
+        }
+        ("jitsi/jitsi-meet-electron", "v2026.10.0") => {
+            &[("jitsi-meet.dmg", 227_227_387, "6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f")]
+        }
         ("superhighfives/pika", "2.0.3") => &[("Pika-2.0.3.dmg", 8_613_124, "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f")],
         ("Sigil-Ebook/Sigil", "2.8.1") => {
             &[("Sigil.app-2.8.1-Mac-arm64.txz", 129_467_312, "285addb9abee1d69c913d6a6b504240946b5274fd2193942ed59697536279afe")]
@@ -3246,7 +3253,11 @@ mod tests {
         use crate::{Arch, Os, PackageKind, Platform, curated};
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        for (app, tags, next) in [(curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"), (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8")] {
+        for (app, tags, next) in [
+            (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
+            (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
+            (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
+        ] {
             let select = |release: &Release, platform: Platform| {
                 crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(_, kind)| kind)
             };

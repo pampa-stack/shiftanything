@@ -3850,6 +3850,27 @@ pub const FREAC: crate::CraftApp = crate::CraftApp {
     mac_team: Some("EY3MGX8Y96"),
 };
 
+pub const JITSI_MEET: crate::CraftApp = crate::CraftApp {
+    id: "jitsi-meet",
+    name: "Jitsi Meet",
+    tagline: "Secure and simple video meetings",
+    repo: "jitsi/jitsi-meet-electron",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [23, 160, 219],
+    ink_light: [16, 98, 140],
+    ink_dark: [120, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "8x8",
+    msi_publisher: None,
+    bundle: Some("org.jitsi.jitsi-meet"),
+    site: Some("https://jitsi.org"),
+    mac_bundle_name: None,
+    mac_team: Some("FC967L3QRG"),
+};
+
 pub const OPENMTP: crate::CraftApp = crate::CraftApp {
     id: "openmtp",
     name: "OpenMTP",
@@ -4230,6 +4251,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     LOGSEQ_DB,
     GEANY,
     FREAC,
+    JITSI_MEET,
     OPENMTP,
     INVOKE_COMMUNITY,
     MIST,

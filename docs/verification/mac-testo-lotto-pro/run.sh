@@ -32,6 +32,17 @@ cleanup() {
     fi
 }
 trap cleanup EXIT
+# Names only (never contents) of the personal folders an app could write to despite the profile.
+outside() {
+    local d
+    for d in Preferences "Application Support" Caches Containers "Group Containers" "Saved Application State" HTTPStorages Logs WebKit LaunchAgents Cookies; do
+        ls -1A "$HOME/Library/$d" 2>/dev/null | sed "s|^|~/Library/$d/|"
+    done
+    ls -1A "$HOME" | sed 's|^|~/|'
+    ls -1A /Applications | sed 's|^|/Applications/|'
+    security default-keychain -d user | sed 's|^|KEYCHAIN |'
+}
+outside > "$root/out/$id/outside-before.txt"
 printf 'synthetic user data\n' > "$profile/synthetic-user-data.txt"
 mkdir -p "$profile/"{tmp,Applications,.Trash,Library/Caches/ShiftAnything,Library/Keychains}
 # A throwaway Keychain inside the profile, the default only for this profile's preferences.
@@ -81,6 +92,7 @@ run_phase update 2>&1 | sed "s|$profile|<profile>|g"
 check_bundle update
 idle=$(ioreg -c IOHIDSystem | awk '/HIDIdleTime/ && !seen {print int($NF/1000000000); seen=1}')
 (( idle >= 300 )) || { echo "STOP person came back before opening ($idle s idle)"; exit 75; }
+opened=$(date '+%Y-%m-%d %H:%M:%S')
 run_phase open 2>&1 | sed "s|$profile|<profile>|g"
 # Text only (no screen captures of the Mac): processes started from the managed bundle, and the
 # window text read through the accessibility tree by `orca computer`, with no screenshot.
@@ -97,8 +109,43 @@ main=$(pgrep -o -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/")
 printf 'WINDOWS %s\n' "$(timeout 20 orca computer list-windows --app "pid:$main" 2>&1 | tr '\n' ' ' | head -c 400)" || true
 timeout 30 orca computer get-app-state --app "pid:$main" --no-screenshot --max-elements 25 2>&1 | sed "s|$profile|<profile>|g" | cut -c1-160 | sed 's/^/A11Y /' || true
 bundle=$(find "$profile/Applications" -maxdepth 1 -name '*.app' -print -quit)
+# Permission requests (TCC) made by the app since it was opened, from the system log, as text:
+# the service asked for and whether the system showed a prompt. Nothing is ever answered.
+bid=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$bundle/Contents/Info.plist")
+timeout 90 log show --start "$opened" --style compact --predicate 'subsystem == "com.apple.TCC"' 2>/dev/null > "$profile/tmp/tcc.log" || true
+python3 -I - "$bid" "$profile/tmp/tcc.log" <<'PY'
+import re, sys
+bid, path = sys.argv[1:]
+lines = open(path, errors='replace').read().splitlines()
+ours = {m.group(1) for l in lines if 'AUTHREQ_ATTRIBUTION' in l and (f'identifier={bid},' in l)
+        for m in [re.search(r'msgID=([0-9.]+)', l)] if m}
+asked = {}
+for l in lines:
+    m = re.search(r'msgID=([0-9.]+)', l)
+    if not m or m.group(1) not in ours:
+        continue
+    s = re.search(r'service=(kTCCService\w+)', l)
+    if s:
+        check = 'preflight' if 'preflight=yes' in l else 'request'
+        asked.setdefault(m.group(1), [f'{s.group(1)[11:]}:{check}', False])
+    if 'PROMPT' in l.upper() and m.group(1) in asked:
+        asked[m.group(1)][1] = True
+services = sorted({service for service, _ in asked.values()})
+prompted = sorted({service for service, shown in asked.values() if shown})
+print(f'TCC requests={services or "none"} prompted={prompted or "none"}')
+if prompted:
+    print('FAIL permission prompt')
+    sys.exit(1)
+PY
 printf 'VERSION WHILE OPEN %s\n' "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$bundle/Contents/Info.plist")"
 stop_app
 run_phase remove 2>&1 | sed "s|$profile|<profile>|g"
 test "$(cat "$profile/synthetic-user-data.txt")" = 'synthetic user data'
+left=$(outside | diff "$root/out/$id/outside-before.txt" - | grep '^>' || true)
+rm -f "$root/out/$id/outside-before.txt"
+if [[ -n "$left" ]]; then
+    printf 'LEFT OUTSIDE THE PROFILE %s\n' "$(printf '%s' "$left" | tr '\n' ' ')"
+    exit 1
+fi
+printf 'PASS NOTHING LEFT OUTSIDE THE PROFILE\n'
 printf 'PASS NATIVE CYCLE %s, private Trash and synthetic data preserved\n' "$id"

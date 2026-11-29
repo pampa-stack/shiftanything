@@ -7,7 +7,7 @@ Decisione della regia (29 nov): una cella «non trovata» (`unverified`, o nessu
 - Copertura = `(200·supported + c) / (2·c)` (intero, mezzo in su) se `c > 0`, altrimenti nessuna copertura (`None`).
   Un'app con 0 funzioni provate non mostra mai 100 %; `partial` e `unsupported` restano nel denominatore.
 - Mostrato: `«{copertura}% · {supported}/{c}»` e, se `unverified > 0`, «Da verificare: {unverified}» (egui profilo e manuale, Tauri, MCP via `unverified` già presente e testo dello strumento).
-- Ordine: manca-un-requisito, poi copertura (alta prima), poi **meno «da verificare» prima**, poi nome. Così 100 % su 4 funzioni provate sta sopra 100 % su 1 provata.
+- Ordine: manca-un-requisito, poi copertura (alta prima), poi **più `supported` prima**, poi nome. Così 100 % su 4 funzioni confermate sta sopra 100 % su 1 (a parità di copertura e di `supported` anche «da verificare» è uguale: non serve come spareggio).
 - Una app compare se la copertura è > 0 (come prima).
 - `Profile::default_selection`: torna la regola della base (#97: una funzione nuova si spunta se almeno un'app ha una prova). La regola «almeno metà» (b) si toglie: con la (d) una funzione non provata da un'app non la abbassa, quindi la (b) non serve più e nasconderebbe la prova di chi ce l'ha.
 

@@ -53,7 +53,7 @@ def _score_apps(apps, evidence, selected, required):
                             unverified=unverified, coverage=coverage, missing_required=missing_required))
     results.sort(key=lambda row: (len(row['missing_required']),
                                  -(row['coverage'] if row['coverage'] is not None else -1),
-                                 -row['supported'], row['unverified'],
+                                 -row['supported'],
                                  app_names[row['app_id']], row['app_id']))
     return results
 

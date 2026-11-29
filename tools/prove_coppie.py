@@ -48,12 +48,21 @@ MIN_TESTO = 400  # sotto, la pagina conta come non letta (costruita con JavaScri
 FRASE_MIN, FRASE_MAX, PAROLE_MIN = 25, 600, 5
 PASSAGGI_PER_CELLA = 8
 # Frase di un `unsupported`: deve dire che la funzione non c'è oggi (negazione) o che non è ancora uscita.
+def ha_negazione(frase):
+    """La frase dice che la funzione non c'è (o non ancora): una negazione come parola intera, non un pezzo di un'altra parola («is notable»)."""
+    testo = frase.lower().replace("’", "'")
+    return any(re.search(r"(?<![^\W_])" + re.escape(n) + r"(?![^\W_])", testo) for n in NEGAZIONI)
+
+
 NEGAZIONI = ("not supported", "not available", "not currently", "not yet", "does not", "doesn't", "do not", "don't", "cannot", "can't", "isn't",
              "is not", "are not", "aren't", "no support", "unsupported", "unavailable", "without", "planned", "future release", "roadmap", "coming soon",
              "non supporta", "non è", "non sono", "non disponibile", "senza", "in programma")
 # Domini dove chiunque può pubblicare: «stesso dominio» qui non basta, serve lo stesso host.
 OSPITI = {"github.io", "readthedocs.io", "readthedocs.org", "netlify.app", "pages.dev", "vercel.app", "gitlab.io", "web.app", "firebaseapp.com",
           "herokuapp.com", "surge.sh", "onrender.com", "fly.dev", "workers.dev", "wixsite.com", "blogspot.com", "wordpress.com", "medium.com", "notion.site"}
+# Forge e negozi di app: se il «sito» della scheda è lì, non è un sito dell'app ma la sua pagina dentro un sito di tutti.
+SITI_DI_TERZI = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org", "sourceforge.net", "apps.apple.com", "play.google.com", "microsoft.com",
+                 "flathub.org", "snapcraft.io", "chrome.google.com", "addons.mozilla.org"}
 PAUSA = 1.0
 SALTA_PAGINE = ("/releases", "/stargazers", "/blob/", "/actions", "/issues", "/pulls", "/commits", "/security", "/forks", "/network", "/license", "/tags")
 PAROLE_COMUNI = {
@@ -201,8 +210,12 @@ def ufficiale(url, card, citate=()):
         if proprietario and parti.path.lower().startswith(f"/{proprietario.lower()}/"):  # il gruppo o il proprietario, non tutto il sito
             return True
     if sito:
-        host_sito = (urllib.parse.urlsplit(sito).hostname or "").lower()
+        sito_parti = urllib.parse.urlsplit(sito)
+        host_sito = (sito_parti.hostname or "").lower()
         base_sito = dominio_base(host_sito)
+        if host_sito in SITI_DI_TERZI or base_sito in SITI_DI_TERZI:  # la «pagina del sito» è su una forge o un negozio: vale quella pagina e ciò che sta sotto
+            radice = sito_parti.path.rstrip("/").lower()
+            return host == host_sito and radice.count("/") >= 2 and (parti.path.lower() + "/").startswith(radice + "/")
         if dominio_base(host) == base_sito and (base_sito not in OSPITI or host == host_sito):
             return True
     return False
@@ -468,7 +481,7 @@ def valida_risposta(app_id, risposta, dossier, pagine, data, versione, letto_da=
             scartate.append((etichetta, "frase non trovata alla lettera nella pagina")); continue
         if not note_it or not note_en or len(note_it) > 300 or len(note_en) > 300:
             scartate.append((etichetta, "note it/en mancanti o troppo lunghe")); continue
-        if stato == "unsupported" and not any(n in frase.lower().replace("’", "'") for n in NEGAZIONI):
+        if stato == "unsupported" and not ha_negazione(frase):
             scartate.append((etichetta, "unsupported senza una negazione o un «non ancora» nella frase")); continue
         righe.append({"profile": k[0], "app_id": app_id, "feature": k[1], "state": stato, "source": source, "quote": frase,
                       "note_it": note_it, "note_en": note_en, "page_sha256": {source: pagine[source]["sha256"]}, "version": versione,
@@ -494,6 +507,8 @@ def consenso(app_id, dossier, pagine, data, lettori):
     """Due lettori indipendenti (modelli diversi). `lettori`: [(nome, risposta)]. Una prova (`supported`, `partial`, `unsupported`) entra solo se
     entrambi la danno con lo stesso stato e la frase di ciascuno è nella pagina; in ogni altro caso la cella è «non trovata».
     Una cella a cui un lettore non ha risposto resta scoperta (il lavoro si rilancia). Ritorna (righe, senza_risposta, disaccordi)."""
+    if len(lettori) < 2 or len({nome for nome, _ in lettori}) != len(lettori):
+        raise ValueError("servono almeno due lettori con nomi diversi: una sola lettura non è una prova")
     versione = "non indicata"
     valide = []
     for nome, risposta in lettori:
@@ -518,14 +533,17 @@ def consenso(app_id, dossier, pagine, data, lettori):
 
 
 def togli_pagine_non_ufficiali(righe, schede):
-    """Toglie da `pages_read` e `page_sha256` le pagine di agenti di terzi. Ritorna (righe, quante righe cambiate, righe rimaste senza pagine)."""
+    """Toglie da `pages_read` e `page_sha256` le pagine che oggi non risultano ufficiali (agenti di terzi, o fuori dalle regole di `ufficiale`).
+    Ritorna (righe, quante righe cambiate, righe rimaste senza pagine)."""
     risultato, cambiate, senza_pagine = [], 0, []
     for riga in righe:
-        non_ufficiali = pagine_non_ufficiali(schede[riga["app_id"]])
-        if riga["state"] != "unverified" or not non_ufficiali or not riga.get("pages_read"):
+        if riga["state"] != "unverified" or not riga.get("pages_read"):
             risultato.append(riga)
             continue
-        restano = [u for u in riga["pages_read"] if senza_frammento(u) not in non_ufficiali]
+        scheda = schede[riga["app_id"]]
+        non_ufficiali = pagine_non_ufficiali(scheda)
+        citate = {senza_frammento(u) for u in urls_citati(scheda)}
+        restano = [u for u in riga["pages_read"] if senza_frammento(u) not in non_ufficiali and ufficiale(u, scheda, citate)]
         if len(restano) == len(riga["pages_read"]):
             risultato.append(riga)
             continue
@@ -588,7 +606,7 @@ def valida_candidata(riga, funzione, pagina):
     note_it, note_en = str(riga.get("note_it", "")).strip(), str(riga.get("note_en", "")).strip()
     if not note_it or not note_en or len(note_it) > 300 or len(note_en) > 300:
         return "note mancanti"
-    if riga["state"] == "unsupported" and not any(n in frase.lower().replace("’", "'") for n in NEGAZIONI):
+    if riga["state"] == "unsupported" and not ha_negazione(frase):
         return "unsupported senza negazione"
     return None
 
@@ -599,6 +617,8 @@ def candidati_da_risposte(righe, shifter, cartelle, pagina_di=None):
     pagina_di = pagina_di or scarica_in_cache
     funzioni = {(p["id"], f["id"]): f for p in shifter["profiles"] for f in p["features"]}
     da_vedere = {chiave(r) for r in righe if r["state"] == "unverified" and r["read_by"] == "doppio-lettore"}
+    # La pagina di una proposta deve essere una di quelle ufficiali che il dossier ha letto per quella cella: mai un indirizzo scelto dal lettore.
+    pagine_lette = {chiave(r): {senza_frammento(u) for u in r.get("pages_read", [])} for r in righe if chiave(r) in da_vedere}
     proposte = {}
     for cartella in cartelle:
         for file in sorted(Path(cartella).glob("*.json")):
@@ -613,7 +633,7 @@ def candidati_da_risposte(righe, shifter, cartelle, pagina_di=None):
                 if k not in da_vedere or riga.get("state") not in PROVE:
                     continue
                 funzione = funzioni.get((k[0], k[2]))
-                if funzione is None or not isinstance(riga.get("source"), str):
+                if funzione is None or not isinstance(riga.get("source"), str) or senza_frammento(riga["source"]) not in pagine_lette.get(k, set()):
                     continue
                 if valida_candidata(riga, funzione, pagina_di(riga["source"])) is None:
                     proposte.setdefault(k, []).append(riga)
@@ -884,7 +904,11 @@ def cmd_consenso(args):
     _, cards = carica()
     dossier = leggi(args.cartella / f"{args.app}.json")
     pagine = {url: scarica_in_cache(url) for url in dossier["pagine_lette"]}
-    lettori = [(nome, leggi(percorso)) for nome, percorso in (voce.split("=", 1) for voce in args.lettore)]
+    voci = [voce.split("=", 1) for voce in args.lettore]
+    if len(voci) < 2 or len({Path(percorso).resolve() for _, percorso in voci}) != len(voci):
+        print(json.dumps({"errore": "servono almeno due lettori con due file di risposta diversi"}, ensure_ascii=False))
+        return 2
+    lettori = [(nome, leggi(percorso)) for nome, percorso in voci]
     versione = (cards[args.app].get("release") or {}).get("version", "non indicata").lstrip("v") or "non indicata"
     nuove, senza_risposta, disaccordi = consenso(args.app, dossier, pagine, args.data, lettori)
     if disaccordi:  # le letture dei due lettori, per chi rivede
@@ -1038,7 +1062,7 @@ def main(argv=None):
     v.add_argument("risposta", type=Path)
     v.add_argument("--data", default=oggi)
     v.add_argument("--letto-da", default="lettore")
-    v.add_argument("--evidenze", type=Path, default=EVIDENZE, help="dove scrivere le righe (per le prove: un file fuori da docs/)")
+    v.add_argument("--evidenze", type=Path, required=True, help="dove scrivere le righe: un file fuori da docs/, perché una sola lettura non è una prova (le prove entrano con `consenso`)")
     v.set_defaults(run=cmd_valida)
     k = sub.add_parser("consenso", help="due lettori: una prova entra solo se concordano")
     k.add_argument("app")

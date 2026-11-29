@@ -111,8 +111,8 @@ impl Profile {
         self.candidates.iter().find(|candidate| candidate.app_id == app_id)?.evidence.get(feature)
     }
     /// The features a comparison opens with: every feature the profile had before, plus the new ones (`added`) that some catalog
-    /// app has evidence for. A new feature with no evidence for any app (so "not verified") starts unchecked, because checking it
-    /// would lower every coverage already shown without proving anything; the user can still tick it.
+    /// app has evidence for. A new feature with no evidence for any app (so "not verified") starts unchecked: ticking it would only
+    /// add one "to verify" to every app (a feature not found is out of the coverage), so it stays a choice of the user.
     pub fn default_selection(&self) -> Vec<String> {
         let proven = |feature: &Feature| {
             self.candidates.iter().any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))
@@ -165,7 +165,7 @@ fn catalog_sort_names() -> &'static BTreeMap<&'static str, String> {
 fn sort_scores(scores: &mut [Score]) {
     scores.sort_by_key(|score| {
         let (id, name) = catalog_sort_names().get_key_value(score.app_id.as_str()).map_or(("", ""), |(&id, name)| (id, name.as_str()));
-        (score.missing_required.len(), std::cmp::Reverse(score.coverage), std::cmp::Reverse(score.supported), score.unverified, name, id)
+        (score.missing_required.len(), std::cmp::Reverse(score.coverage), std::cmp::Reverse(score.supported), name, id)
     });
 }
 pub struct Software<'a> {
@@ -442,7 +442,7 @@ mod tests {
     }
 
     #[test]
-    fn apps_with_the_same_coverage_are_ordered_by_proven_features_then_by_fewer_to_verify() {
+    fn apps_with_the_same_coverage_are_ordered_by_more_confirmed_features() {
         let proof = |state: &str| serde_json::json!({"state":state,"source":"https://example.org","note":{"it":"x","en":"x"}});
         let profile: Profile = serde_json::from_value(serde_json::json!({
             "id":"fixture", "name":"Fixture", "aliases":[],
@@ -458,7 +458,8 @@ mod tests {
         let scores = profile.compare(&selected, &[]).unwrap();
         let ranked: Vec<_> =
             scores.iter().filter(|score| score.coverage == Some(100)).map(|score| (score.app_id.as_str(), score.unverified)).collect();
-        // All three show 100 %, but the one that proves more functions comes first and "to verify" is the last tie-break before the name.
+        // All three show 100 %, but the one that confirms more functions comes first (with equal coverage and equal confirmed features
+        // the "to verify" count is equal too, so it needs no tie-break of its own).
         assert_eq!(ranked, [("gimp", 0), ("photocraft", 1), ("krita", 2)]);
     }
     #[test]

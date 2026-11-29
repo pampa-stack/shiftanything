@@ -80,8 +80,14 @@ class BuildTests(Workspace):
     def test_over_the_id_or_platform_limits_is_refused(self):
         with mock.patch.object(tool, "MAX_IDS", 1), self.assertRaises(tool.Refused):
             self.build()
-        with mock.patch.object(tool, "MAX_PLATFORMS", 1), self.assertRaises(tool.Refused):
+        with mock.patch.object(tool, "MAX_SYSTEMS", 1), self.assertRaises(tool.Refused):
             self.build()
+        with mock.patch.object(tool, "MAX_ARCHITECTURES", 0), self.assertRaises(tool.Refused):
+            self.build()
+        for bad in ({"Linux": {"x64": ["alpha"]}}, {"linux": {"x64": ["Alpha"]}}, {"linux": {"x64": ["al pha"]}}, {"linux": {"x" * 17: ["alpha"]}}):
+            self.verified.write_text(json.dumps(bad))
+            with self.assertRaises(tool.Refused, msg=str(bad)):
+                self.build()
         with mock.patch.object(tool, "MAX_ID_LEN", 3), self.assertRaises(tool.Refused):
             self.build()
 
@@ -108,10 +114,11 @@ class SigningTests(Workspace):
         self.key = Ed25519PrivateKey.generate()  # chiave di prova: nasce e muore nel test
         self.pem = self.key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption())
         self.public = self.key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+        self.signed = lambda data: tool.sign(data, self.key, self.public)
 
     def test_signed_file_is_a_signature_line_then_the_exact_bytes(self):
         _, data = self.build()
-        signed = tool.sign(data, self.key)
+        signed = self.signed(data)
         line, _, body = signed.partition(b"\n")
         self.assertEqual(len(base64.b64decode(line)), 64)
         self.assertEqual(body, data)
@@ -122,22 +129,22 @@ class SigningTests(Workspace):
         document = json.loads(data)
         document["counts"]["linux"]["x64"] = 3
         with self.assertRaises(tool.Refused):
-            tool.sign(json.dumps(document).encode(), self.key)
+            self.signed(json.dumps(document).encode())
         with self.assertRaises(tool.Refused):
-            tool.sign(data + b" ", self.key)  # byte diversi da quelli dell'edizione
+            self.signed(data + b" ")  # byte diversi da quelli dell'edizione
 
     def test_signing_is_refused_when_the_file_is_not_the_current_edition(self):
         _, data = self.build()
         document = json.loads(data)
         document["sequence"] += 5
         with self.assertRaises(tool.Refused):
-            tool.sign(json.dumps(document).encode(), self.key)
+            self.signed(json.dumps(document).encode())
 
     def test_a_changed_byte_or_another_key_fails_verification(self):
         from cryptography.exceptions import InvalidSignature
 
         _, data = self.build()
-        signed = tool.sign(data, self.key)
+        signed = self.signed(data)
         with self.assertRaises(InvalidSignature):
             tool.verify(signed + b" ", self.public)
         other = Ed25519PrivateKey.generate().public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
@@ -145,6 +152,22 @@ class SigningTests(Workspace):
             tool.verify(signed, other)
         with self.assertRaises(tool.Refused):
             tool.verify(data, self.public)  # senza riga di firma
+
+    def test_signing_is_refused_with_the_wrong_key_or_while_no_public_key_is_configured(self):
+        _, data = self.build()
+        other = Ed25519PrivateKey.generate()
+        with self.assertRaises(tool.Refused):
+            tool.sign(data, other, self.public)
+        with self.assertRaises(tool.Refused):
+            tool.sign(data, self.key, b"nota: nessuna chiave ancora")
+
+    def test_a_signature_line_that_is_not_strict_base64_is_refused(self):
+        _, data = self.build()
+        line, _, body = self.signed(data).partition(b"\n")
+        from cryptography.exceptions import InvalidSignature
+
+        with self.assertRaises((tool.Refused, InvalidSignature, ValueError)):
+            tool.verify(line + b"!!\n" + body, self.public)
 
     def test_the_key_comes_from_the_environment_only(self):
         with mock.patch.dict("os.environ", {"SHIFT_TEST_KEY": self.pem.decode()}):

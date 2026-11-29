@@ -21,6 +21,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,8 +33,13 @@ EDITION = ROOT / "apps" / "shiftanything-tauri-proof" / "catalog-edition.json"
 FORMAT = 1
 MAX_BYTES = 4 << 20
 MAX_IDS = 2000
-MAX_PLATFORMS = 8
+MAX_SYSTEMS = 8
+MAX_ARCHITECTURES = 8
 MAX_ID_LEN = 80
+# The same rules as `id_ok` and `name_ok` in crates/core/src/shift_catalog.rs.
+ID_RULE = re.compile(r"[a-z0-9._-]+")
+NAME_RULE = re.compile(r"[a-z0-9_]{1,16}")
+PUBLIC_KEY = ROOT / "crates" / "core" / "assets" / "shift-catalog-public-key.pem"
 MAX_SIGNATURE_BYTES = 128
 
 
@@ -62,13 +68,15 @@ def check_inputs(cards, verified):
         raise Refused("id duplicato tra le schede")
     if not cards:
         raise Refused("nessuna scheda")
-    if len(verified) > MAX_PLATFORMS:
+    if len(verified) > MAX_SYSTEMS:
         raise Refused("troppi sistemi")
     for os_name, archs in verified.items():
-        if len(archs) > MAX_PLATFORMS:
+        if len(archs) > MAX_ARCHITECTURES:
             raise Refused(f"{os_name}: troppe architetture")
+        if not NAME_RULE.fullmatch(os_name) or not all(NAME_RULE.fullmatch(arch) for arch in archs):
+            raise Refused(f"{os_name}: nome di sistema o architettura non valido")
         for arch, listed in archs.items():
-            if any(not isinstance(i, str) or not i or len(i) > MAX_ID_LEN for i in listed):
+            if any(not isinstance(i, str) or len(i) > MAX_ID_LEN or not ID_RULE.fullmatch(i) for i in listed):
                 raise Refused(f"{os_name}/{arch}: id non valido")
             if len(listed) > MAX_IDS or len(set(listed)) != len(listed):
                 raise Refused(f"{os_name}/{arch}: id doppi o oltre il tetto di {MAX_IDS}")
@@ -150,13 +158,25 @@ def private_key(env_name):
     return key
 
 
-def sign(data, key):
+def check_public_key(key, public_pem):
+    """La chiave che firma deve essere quella che l'app ha incorporato, altrimenti tutte le app rifiuterebbero il file."""
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat, load_pem_public_key
+
+    if b"-----BEGIN PUBLIC KEY-----" not in public_pem:
+        raise Refused("la chiave pubblica nel repo non è ancora configurata: nessuna app accetterebbe il file")
+    wanted = load_pem_public_key(public_pem).public_bytes(Encoding.Raw, PublicFormat.Raw)
+    if key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw) != wanted:
+        raise Refused("la chiave privata non corrisponde alla pubblica incorporata nell'app")
+
+
+def sign(data, key, public_pem):
     """Il file pubblicato: riga di firma, poi i byte firmati."""
+    check_public_key(key, public_pem)
     check_document(data)
     line = base64.b64encode(key.sign(data)) + b"\n"
     if len(line) > MAX_SIGNATURE_BYTES:
         raise Refused("firma troppo lunga")
-    key.public_key().verify(base64.b64decode(line), data)
+    key.public_key().verify(base64.b64decode(line.strip(), validate=True), data)
     return line + data
 
 
@@ -166,7 +186,7 @@ def verify(signed, public_pem):
     line, newline, data = signed.partition(b"\n")
     if not newline or len(line) > MAX_SIGNATURE_BYTES:
         raise Refused("manca la riga di firma")
-    load_pem_public_key(public_pem).verify(base64.b64decode(line.strip()), data)
+    load_pem_public_key(public_pem).verify(base64.b64decode(line.strip(), validate=True), data)
     check_document(data)
 
 
@@ -192,7 +212,7 @@ def main(argv=None):
             print(f"edizione {edition['sequence']} del {edition['date']} scritta in {args.out}")
         elif args.command == "sign":
             data = Path(args.source).read_bytes()
-            Path(args.out).write_bytes(sign(data, private_key(args.key_env)))
+            Path(args.out).write_bytes(sign(data, private_key(args.key_env), PUBLIC_KEY.read_bytes()))
             print(f"firmato: {args.out}")
         else:
             verify(Path(args.source).read_bytes(), Path(args.public_key).read_bytes())

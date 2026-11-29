@@ -49,11 +49,12 @@ in 1Password e non entra mai nella repo, nei log o in argv. La pubblica va in
 `crates/core/assets/shift-catalog-public-key.pem` (blocco `-----BEGIN PUBLIC KEY-----`). Finché
 quel file non contiene una chiave, l'app non scarica niente e usa l'elenco incorporato.
 
-Creazione (una volta, su una macchina fidata; la privata va direttamente in 1Password):
+Creazione (una volta, su una macchina fidata): la privata passa da un pipe direttamente in
+1Password e non tocca mai il disco.
 
 ```sh
-openssl genpkey -algorithm ED25519 -out "$HOME/shift-catalog.pem"   # poi in 1Password e cancellare il file
-openssl pkey -in "$HOME/shift-catalog.pem" -pubout                   # questa è la pubblica da mettere nel file .pem
+openssl genpkey -algorithm ED25519 | op document create - --title "Sh*ftAnything firma catalogo" --vault "<cassaforte>"
+op document get "Sh*ftAnything firma catalogo" --vault "<cassaforte>" | openssl pkey -pubout   # la pubblica da mettere nel file .pem
 ```
 
 ## Pubblicare un nuovo elenco
@@ -62,7 +63,7 @@ Serve `pip install cryptography` (lo script firma con quella). Dalla radice dell
 
 ```sh
 python3 tools/catalogo_remoto.py build --out /tmp/catalogo
-SHIFT_CATALOG_SIGNING_KEY="$(op read 'op://<cassaforte>/<voce>/<campo>')" \
+SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --vault '<cassaforte>')" \
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v1.json --out /tmp/catalogo/shift-catalog-v1.signed
 python3 tools/catalogo_remoto.py verify --in /tmp/catalogo/shift-catalog-v1.signed --public-key crates/core/assets/shift-catalog-public-key.pem
 gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --latest=false --title "Elenco delle app verificate" --notes "File firmato letto dall'app all'avvio. Non è una versione."
@@ -73,7 +74,10 @@ gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed --clobber
   oltre i tetti. Se i dati non sono cambiati non alza la `sequence` e produce lo stesso file.
   Se sono cambiati scrive la nuova edizione in `catalog-edition.json`: **va committato**, perché
   l'app porta con sé l'ultima edizione e rifiuta file più vecchi.
-- `sign` non firma se i conteggi non tornano o se il file non è quello dell'edizione.
+- `sign` non firma se i conteggi non tornano, se il file non è quello dell'edizione, se la chiave
+  pubblica nel repo non è ancora configurata o se la privata non le corrisponde (tutte le app
+  rifiuterebbero il file).
+- Se GitHub cambiasse il dominio del CDN delle release, l'app non scaricherebbe più (motivo mostrato: rete; il log dice «outside GitHub's release CDN»): servirebbe una nuova uscita. Durante `--clobber` il file può rispondere 404 per qualche secondo: l'app usa la copia salvata.
 - La release `catalogo` va creata con `--latest=false`: altrimenti diventerebbe la «latest» che
   l'aggiornamento dell'app legge (`latest.json`).
 - `python3 tools/catalogo_remoto.py check` (e il test `RealDataTests`) fallisce se
@@ -81,7 +85,7 @@ gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed --clobber
 
 ## Prova in locale (build di prova)
 
-La feature `catalog-test-endpoint` (solo build di debug: in rilascio il codice non compila)
+La feature `catalog-test-endpoint` (solo build di debug: in rilascio il codice non compila, e `build.rs` la rifiuta nel profilo release)
 permette un server su 127.0.0.1 e una chiave pubblica da file di prova:
 
 ```sh
@@ -89,7 +93,7 @@ SHIFT_CATALOG_TEST_BASE=http://127.0.0.1:8099/ SHIFT_CATALOG_TEST_PUBLIC_KEY_FIL
   cargo run -p shiftanything-tauri-proof --features catalog-test-endpoint
 ```
 
-Il server serve `shift-catalog-v1.signed` firmato con la chiave di prova. Con una firma rotta
+In un profilo di verifica isolato l'app usa sempre l'elenco incorporato, tranne con questa feature (cartella dati del profilo). Il server serve `shift-catalog-v1.signed` firmato con la chiave di prova. Con una firma rotta
 l'app mostra l'elenco incorporato e il motivo.
 
 Il catalogo del launcher egui (getartcraft.com) è un altro file: vedi [hosted-catalog.md](hosted-catalog.md).

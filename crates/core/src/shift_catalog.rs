@@ -52,8 +52,8 @@ pub enum Reject {
     InvalidDate,
     TooManyEntries,
     InvalidId,
-    /// Another process step already read the list this run.
-    AlreadyInUse,
+    /// No folder to keep the saved copy in.
+    NoStorage,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -421,9 +421,47 @@ mod tests {
     }
 
     #[test]
+    fn too_many_architectures_in_one_system_are_rejected() {
+        let archs: Vec<_> = (0..=MAX_ARCHITECTURES).map(|n| format!("\"a{n}\":[]")).collect();
+        let counts: Vec<_> = (0..=MAX_ARCHITECTURES).map(|n| format!("\"a{n}\":0")).collect();
+        let text = format!(
+            r#"{{"format":1,"sequence":5,"date":"2026-12-04","verified_platforms":{{"linux":{{{}}}}},"counts":{{"linux":{{{}}}}}}}"#,
+            archs.join(","),
+            counts.join(",")
+        );
+        assert_eq!(rejected(&signed(&text), &none()), Reject::TooManyEntries);
+    }
+
+    /// The edition built into the app carries the hash of the list it stands for. If the list is
+    /// edited without `python3 tools/catalogo_remoto.py build`, an older online file with the same
+    /// sequence number would be taken for the same bytes and could bring back a removed app.
+    #[test]
+    fn the_embedded_edition_matches_the_embedded_verified_list() {
+        #[derive(Deserialize)]
+        struct Edition {
+            sequence: u64,
+            content_sha256: String,
+        }
+        let list = include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json");
+        let edition = include_str!("../../../apps/shiftanything-tauri-proof/catalog-edition.json");
+        let edition: Edition = serde_json::from_str(edition).unwrap();
+        let parsed: BTreeMap<String, BTreeMap<String, Vec<String>>> = serde_json::from_str(list).unwrap();
+        // Compact JSON with sorted object keys and the ids in file order: what the script hashes.
+        let canonical = serde_json::to_string(&parsed).unwrap();
+        assert_eq!(
+            format!("{:x}", Sha256::digest(canonical.as_bytes())),
+            edition.content_sha256,
+            "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
+        );
+        assert!(edition.sequence >= 1);
+    }
+
+    #[test]
     fn the_compiled_key_is_a_real_key_or_clearly_missing() {
         match pinned_key() {
-            Ok(_) => assert!(PUBLIC_KEY_PEM.contains("BEGIN PUBLIC KEY")),
+            Ok(_) => {
+                assert!(PUBLIC_KEY_PEM.trim_start().starts_with("-----BEGIN PUBLIC KEY-----"), "a key is accepted from text that is not a PEM block")
+            }
             Err(why) => {
                 assert_eq!(why, Reject::KeyNotConfigured);
                 assert!(!PUBLIC_KEY_PEM.contains("-----BEGIN PUBLIC KEY-----\nM"), "a key is present but unreadable");

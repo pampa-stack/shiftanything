@@ -81,7 +81,9 @@ pub fn choose(
         }
     }
     if let Some((catalog, bytes)) = online {
-        if saved.as_ref().is_none_or(|(old, _)| old.baseline() != catalog.baseline())
+        // Read the saved copy again just before writing: another run may have saved a newer one meanwhile.
+        let current = read_capped(cache, MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1).and_then(|bytes| verify(&bytes, &key, &bundled.baseline()).ok());
+        if current.is_none_or(|current| current.sequence < catalog.sequence)
             && let Err(why) = write_atomic(cache, &bytes)
         {
             log::warn!("could not save the verified-apps list: {why}");
@@ -210,6 +212,24 @@ mod tests {
     }
 
     #[test]
+    fn a_slower_run_does_not_overwrite_a_newer_saved_copy() {
+        let dir = tempfile::tempdir().unwrap();
+        let cache = dir.path().join("list");
+        let ok = key().verifying_key();
+        let newer = signed(7, &["seven"]);
+        let cache_path = cache.clone();
+        let newer_for_race = newer.clone();
+        // This run found sequence 5 online; while it works, another run saves sequence 7.
+        let fetch: Fetch = Box::new(move || {
+            std::fs::write(&cache_path, &newer_for_race).unwrap();
+            Ok(Some(signed(5, &["five"])))
+        });
+        let (catalog, source, _) = choose(&cache, &bundled(1), Ok(ok), Some(fetch), Duration::from_secs(2));
+        assert_eq!((source, ids(&catalog)), (Source::Remote, vec!["five"]));
+        assert_eq!(std::fs::read(&cache).unwrap(), newer, "the newer saved copy stays");
+    }
+
+    #[test]
     fn a_tampered_or_oversized_saved_copy_is_ignored() {
         let dir = tempfile::tempdir().unwrap();
         let cache = dir.path().join("list");
@@ -221,9 +241,11 @@ mod tests {
         let (catalog, source, _) = pick(&cache, &bundled(1), Ok(ok), Err("offline".into()));
         assert_eq!((source, ids(&catalog)), (Source::Bundled, vec!["old"]));
         std::fs::write(&cache, vec![b'a'; MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 2]).unwrap();
-        assert_eq!(pick(&cache, &bundled(1), Ok(ok), Err("offline".into())).1, Source::Bundled);
+        let (catalog, source, _) = pick(&cache, &bundled(1), Ok(ok), Err("offline".into()));
+        assert_eq!((source, ids(&catalog)), (Source::Bundled, vec!["old"]));
         std::fs::write(&cache, b"not a list").unwrap();
-        assert_eq!(pick(&cache, &bundled(1), Ok(ok), Ok(None)).2, Some(Reject::NotPublished));
+        let (catalog, source, reason) = pick(&cache, &bundled(1), Ok(ok), Ok(None));
+        assert_eq!((source, reason, ids(&catalog)), (Source::Bundled, Some(Reject::NotPublished), vec!["old"]));
     }
 
     #[test]

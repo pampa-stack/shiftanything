@@ -232,7 +232,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let capture_window = launch.capture_window;
     let lifecycle = launch.lifecycle;
     // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
-    catalog_list::init();
+    catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
     let catalog_media = media::Media::new(state.catalog_media());
     let project_stats = github_stats::Store::new(&launch.root);

@@ -685,7 +685,8 @@
     catalogInfo.setAttribute('role', 'status');
     status.after(catalogInfo);
     function paintCatalogInfo(snapshot) {
-      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '') || '');
+      const names = {MacOs: 'macOS', Linux: 'Linux', Windows: 'Windows', FreeBsd: 'FreeBSD'};
+      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, names[snapshot.platform?.os] || snapshot.platform?.os || '') || '');
     }
 
     function poll(snapshot) {

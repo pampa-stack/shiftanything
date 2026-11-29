@@ -2,8 +2,7 @@
 //! the signed file downloaded at start-up. Chosen once, before the window, and never changed after.
 use artcraft_launcher_core::{
     Platform,
-    curated::NATIVE_APPS,
-    shift_catalog::{Active, Catalog, CatalogInfo, Source},
+    shift_catalog::{Active, Catalog, CatalogInfo, Reject, Source},
 };
 use artcraft_launcher_native::{paths::Paths, shift_catalog};
 use std::{collections::BTreeSet, sync::OnceLock};
@@ -25,20 +24,29 @@ fn platform_names(platform: Option<Platform>) -> Option<(String, String)> {
     platform.map(|p| (p.os.label().to_ascii_lowercase(), p.arch.label().to_ascii_lowercase()))
 }
 
-/// Only an id with a recipe compiled into this version can be listed as installable: the same test
-/// as `automation::Request::validate` (a native recipe, or an approved Flathub identity for its card).
+/// Only an id with a recipe compiled into this version can be listed as installable: a native
+/// recipe, or an approved Flathub identity for its card. This is a filter on what a signed file can
+/// name, not the install gate: every install request is still checked by
+/// `automation::Request::validate` (which also pins the repository), then by asset, checksum and
+/// publisher checks. (A stricter copy of `validate` here would drop `invoke-community`, whose
+/// recipe downloads from `invoke-ai/launcher` while its card points at `invoke-ai/InvokeAI`.)
 fn has_recipe(id: &str) -> bool {
-    NATIVE_APPS.iter().any(|app| app.id == id)
-        || artcraft_launcher_core::curated::apps()
-            .iter()
-            .any(|card| card.id == id && artcraft_launcher_core::flathub::approved_catalog_identity(card))
+    use artcraft_launcher_core::{curated, flathub};
+    curated::NATIVE_APPS.iter().any(|app| app.id == id)
+        || curated::apps().iter().any(|card| card.id == id && flathub::approved_catalog_identity(card))
 }
 
-fn build(paths: Option<&Paths>) -> Active {
+/// The list built into the app, without looking at the network or at any saved copy.
+fn bundled_only(reason: Option<Reject>) -> Active {
+    let names = platform_names(Platform::current());
+    let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
+    Active::new(&bundled(), Source::Bundled, reason, platform, shift_catalog::today(), has_recipe)
+}
+
+fn build(paths: &Paths) -> Active {
     let names = platform_names(Platform::current());
     let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
     let bundled = bundled();
-    let Some(paths) = paths else { return Active::new(&bundled, Source::Bundled, None, platform, shift_catalog::today(), has_recipe) };
     #[cfg(feature = "catalog-test-endpoint")]
     if let Some(active) = test_endpoint(paths, &bundled, platform) {
         return active;
@@ -46,13 +54,21 @@ fn build(paths: Option<&Paths>) -> Active {
     shift_catalog::load_at_startup(paths, &bundled, platform, shift_catalog::today(), has_recipe)
 }
 
-/// Reads the list once, at start-up. Not called by tests: they see the list built into the app.
-pub fn init() {
-    ACTIVE.get_or_init(|| build(Paths::new().ok().as_ref()));
+/// Reads the list once, at start-up. A verification profile (isolated) never touches the network or
+/// the user's saved copy: it uses the list built into the app, so a proof gives the same result on
+/// every machine (the test build may download, into the profile's own folder). Tests do not call
+/// this: they see the list built into the app.
+pub fn init(isolated: bool, root: &std::path::Path) {
+    ACTIVE.get_or_init(|| match (isolated, Paths::new()) {
+        (true, _) if cfg!(feature = "catalog-test-endpoint") => build(&Paths::under(root)),
+        (true, _) => bundled_only(None),
+        (false, Ok(paths)) => build(&paths),
+        (false, Err(_)) => bundled_only(Some(Reject::NoStorage)),
+    });
 }
 
 fn active() -> &'static Active {
-    ACTIVE.get_or_init(|| build(None))
+    ACTIVE.get_or_init(|| bundled_only(None))
 }
 
 pub fn info() -> &'static CatalogInfo {

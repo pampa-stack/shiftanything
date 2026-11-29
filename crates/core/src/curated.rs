@@ -3808,6 +3808,27 @@ pub const PIKA_COLOR: crate::CraftApp = crate::CraftApp {
     mac_team: Some("TGHU37N6EX"),
 };
 
+pub const GEANY: crate::CraftApp = crate::CraftApp {
+    id: "geany",
+    name: "Geany",
+    tagline: "Fast and lightweight IDE",
+    repo: "geany/geany",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [125, 180, 80],
+    ink_light: [62, 104, 30],
+    ink_dark: [170, 220, 130],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Geany Team",
+    msi_publisher: None,
+    bundle: Some("org.geany.geany"),
+    site: Some("https://geany.org/"),
+    mac_bundle_name: None,
+    mac_team: Some("SJQ2ZZ5SLU"),
+};
+
 pub const OPENMTP: crate::CraftApp = crate::CraftApp {
     id: "openmtp",
     name: "OpenMTP",
@@ -4186,6 +4207,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     WWDC,
     PIKA_COLOR,
     LOGSEQ_DB,
+    GEANY,
     OPENMTP,
     INVOKE_COMMUNITY,
     MIST,

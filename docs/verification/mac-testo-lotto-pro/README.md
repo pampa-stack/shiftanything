@@ -1,0 +1,31 @@
+# Lotto Mac a testo sul MacBook Pro: dieci app in più su Apple Silicon
+
+Prove del 29 novembre 2026 sul MacBook Pro (macOS 26.4, Apple Silicon, Gatekeeper attivo), solo a testo: nessuna cattura dello schermo, nessuna immagine nel repo. L'Air non c'è più, quindi i cicli girano sul Pro, che è il computer personale di Pampa: solo in background, dopo almeno 5 minuti senza tastiera né mouse (`HIDIdleTime`), con ogni app di prova chiusa e tolta appena letto il suo stato.
+
+## Come si prova
+
+Strumento: [lotto-cycle.rs](lotto-cycle.rs) e [run.sh](run.sh), copiati da quelli di [mac-testo-105-104](../mac-testo-105-104) con queste differenze:
+
+- La cartella di prova è dentro il worktree del lavoro (`.prova/proof`, fuori dal repo): profilo usa e getta con `HOME`, `CFFIXED_USER_HOME`, cartella dei dati del launcher, `Applications`, Cestino e un Keychain vuoto creato nel profilo e scelto come predefinito solo per le preferenze del profilo. Il Keychain di Pampa resta quello di prima (controllato prima e dopo con `security default-keychain`).
+- Lo script parte solo con almeno 300 secondi di inattività e lo ricontrolla prima di aprire l'app; se Pampa torna al Mac si ferma senza aprire niente.
+- Al posto della cattura scrive i processi avviati dal bundle e il testo della finestra letto dall'albero di accessibilità con `orca computer list-windows` e `get-app-state --no-screenshot`.
+- Controllo a testo del bundle dopo installazione e aggiornamento: architetture (`lipo`), firma (`codesign --verify --deep --strict`), squadra del produttore, Gatekeeper (`spctl`), versione.
+- Dopo ogni ciclo: nessun processo rimasto, profilo cancellato, e l'elenco dei nomi in `~/Library` (Preferences, Application Support, Caches, Containers, Saved Application State, HTTPStorages, Logs, WebKit, LaunchAgents), in `~` e in `/Applications` uguale a quello di prima.
+
+Il ciclo per ogni app: lista delle versioni (le due release ufficiali messe nella cache del profilo), installa la precedente, controllo normale degli aggiornamenti (`CheckForUpdates`, nessuna versione scelta), aggiorna, apre, legge la finestra, chiude, rimuove nel Cestino del profilo; il file di dati sintetici resta uguale dall'inizio alla fine. Il motore confronta dimensione e SHA-256 di ogni DMG scaricato con la ricevuta della ricetta (`reviewed_assets` in `crates/core/src/release.rs`), scritta dal digest di GitHub quando c'è o da uno scaricamento a parte.
+
+## App verificate
+
+| App | Passi | Firma | Esito |
+|---|---|---|---|
+| Geany | 2.0.0 → controllo normale → 2.1.0 | Developer ID `SJQ2ZZ5SLU` (Jiri Techet), notarizzata, arm64 | DMG di 28.263.619 e 29.839.998 byte con SHA-256 uguali alle ricevute; finestra «senza_nome - Geany» aperta in 2.1; rimossa. [Log](geany/cycle.log) |
+
+## Candidati scartati
+
+Prova di firma a testo sul DMG o sullo zip più recente (montato in sola lettura, senza Finder), prima di scrivere qualsiasi ricetta:
+
+- Senza firma Developer ID valida o rifiutati da Gatekeeper: Dust3D, Nuclear, PeaZip, NotepadNext, Caesium (anche solo Intel), Drawpile, RapidRAW, Xournal++, nomacs, QOwnNotes, FontForge, Pixelorama, Synfig Studio, darktable, Filee, chaiNNer, LeoCAD.
+- Solo Intel (x86_64) pur firmati: OpenRefine 3.10.1; Pencil2D 0.7.2 (la 0.7.1 è arm64: il ciclo si è fermato al controllo dell'architettura dopo l'aggiornamento).
+- DMG con licenza da accettare all'apertura, che il launcher non monta (`hdiutil: attach canceled`): Money Manager Ex 1.9.3, PDFsam Basic 6.0.10.
+- Versione del bundle con un suffisso di build (`2.5.0-HEAD-a6f6ad7`) che il controllo della versione rifiuta: Cutter.
+- Richieste di permesso probabili all'avvio (rete locale, microfono, controllo di altre app): Locally Uncensored, Atomic Chat.

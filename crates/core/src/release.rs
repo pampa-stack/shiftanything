@@ -1404,6 +1404,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::WWDC,
         crate::curated::PIKA_COLOR,
         crate::curated::LOGSEQ_DB,
+        crate::curated::GEANY,
         crate::curated::OPENMTP,
         crate::curated::INVOKE_COMMUNITY,
         crate::curated::MIST,
@@ -1463,9 +1464,15 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 version.patch == 0 && release.tag == format!("{}.{}", version.major, version.minor)
             } else if (app.id, app.repo) == (crate::curated::MIST.id, crate::curated::MIST.repo) {
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
-            } else if [crate::curated::PIKA_COLOR, crate::curated::LOGSEQ_DB, crate::curated::PLAYCOVER, crate::curated::MULLVAD_BROWSER]
-                .iter()
-                .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo))
+            } else if [
+                crate::curated::PIKA_COLOR,
+                crate::curated::GEANY,
+                crate::curated::LOGSEQ_DB,
+                crate::curated::PLAYCOVER,
+                crate::curated::MULLVAD_BROWSER,
+            ]
+            .iter()
+            .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo))
             {
                 release.tag == version.to_string()
             } else if [crate::curated::VIRTUALBUDDY, crate::curated::WWDC, crate::curated::MATERIAL_MAKER]
@@ -2406,6 +2413,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
+        ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
         ("superhighfives/pika", "2.0.3") => &[("Pika-2.0.3.dmg", 8_613_124, "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f")],
         ("Sigil-Ebook/Sigil", "2.8.1") => {
             &[("Sigil.app-2.8.1-Mac-arm64.txz", 129_467_312, "285addb9abee1d69c913d6a6b504240946b5274fd2193942ed59697536279afe")]
@@ -3225,6 +3234,35 @@ mod tests {
         assert_eq!(stand_in_with_package(&latest, &list, true, |r| r.prerelease).unwrap().tag, "v2026.11.12-beta.1");
         assert!(stand_in_with_package(&latest, &list, false, |r| r.tag == "v2026.11.13").is_none());
     }
+    #[test]
+    fn the_text_lot_apps_use_only_their_reviewed_apple_silicon_disk_images() {
+        use crate::{Arch, Os, PackageKind, Platform, curated};
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, tags, next) in [(curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0")] {
+            let select = |release: &Release, platform: Platform| {
+                crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(_, kind)| kind)
+            };
+            for tag in tags {
+                let mut release = release_from_sums(app.repo, tag, &[]);
+                // Some of these releases also carry a reviewed Linux AppImage or Windows MSI.
+                release.assets.retain(|asset| asset.name.ends_with(".dmg"));
+                assert_eq!(release.assets.len(), 1, "{} {tag}", app.id);
+                assert_eq!(select(&release, mac), Some(PackageKind::Dmg), "{} {tag}", app.id);
+                assert_eq!(select(&release, Platform { arch: Arch::X64, ..mac }), None);
+                let mut untrusted = release.clone();
+                untrusted.prerelease = true;
+                assert_eq!(select(&untrusted, mac), None);
+                untrusted = release.clone();
+                untrusted.assets[0].size += 1;
+                assert_eq!(select(&untrusted, mac), None);
+                release.assets[0].sha256 = None;
+                assert_eq!(select(&release, mac), None);
+            }
+            assert_eq!(select(&release_from_sums(app.repo, next, &[]), mac), None, "{}", app.id);
+        }
+    }
+
     #[test]
     fn pika_uses_only_the_reviewed_apple_silicon_disk_images() {
         use crate::{Arch, Os, PackageKind, Platform, curated::PIKA_COLOR};

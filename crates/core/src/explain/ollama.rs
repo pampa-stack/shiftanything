@@ -36,7 +36,7 @@ fn remote_of(value: &Value) -> Option<String> {
 pub fn model_names(tags: &str) -> Result<Vec<String>, String> {
     let tags: Value = serde_json::from_str(tags).map_err(|why| format!("Ollama's list is not JSON: {why}"))?;
     let models = tags.get("models").and_then(Value::as_array).ok_or("Ollama's list has no `models`")?;
-    Ok(models.iter().filter_map(|model| text(model, "name").map(str::to_string)).collect())
+    Ok(models.iter().flat_map(|model| [text(model, "name"), text(model, "model")]).flatten().map(str::to_string).collect())
 }
 
 /// Judges one model from `/api/tags` and, when the model is there, `/api/show` (its `remote_host`).

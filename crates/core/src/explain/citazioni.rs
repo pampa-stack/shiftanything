@@ -29,6 +29,12 @@ pub trait Sorgente {
     fn radice(&self) -> Option<String> {
         None
     }
+    /// The text of every text file of the tree, whitespace squashed, to look for a sentence that the
+    /// repository wrote itself (a hostile repository can put the whole answer in any file). Empty
+    /// when there is nothing to search; capped by the implementation.
+    fn tutto_il_testo(&self) -> String {
+        String::new()
+    }
 }
 
 /// Why a candidate did not make it. Kept in the local sheet: it is the measure of the model's quality.
@@ -162,7 +168,8 @@ fn words_of(text: &str) -> Vec<String> {
 
 /// Whether the English sentence and the cited line (with its path) have a meaningful word in common:
 /// the same word, or the same first four letters (`colour` and `colors`). The model can copy a line
-/// that exists and has nothing to do with what it says; this drops the plainest of those. It is a
+/// that exists and has nothing to do with what it says; this drops the plainest of those. Only the
+/// cited line counts, not its path: a sentence about colours is not backed by any line of `colors.rs`. It is a
 /// filter, not a proof: a sentence can share a word with a line and still be false.
 fn shares_a_word(sentence: &str, evidence: &str) -> bool {
     let evidence_words = words_of(evidence);
@@ -214,13 +221,16 @@ pub struct Contesto<'a> {
     pub sorgente: &'a dyn Sorgente,
     readme: HashSet<String>,
     readme_text: String,
+    /// Squashed text of every file of the tree.
+    whole: String,
 }
 
 impl<'a> Contesto<'a> {
     pub fn new(sorgente: &'a dyn Sorgente) -> Self {
         let readme_text = sorgente.readme();
         let readme = shingles(&readme_text, 10);
-        Self { sorgente, readme, readme_text }
+        let whole = sorgente.tutto_il_testo();
+        Self { sorgente, readme, readme_text, whole }
     }
 
     /// Anchors one candidate: the v2 claim, or why not.
@@ -237,7 +247,11 @@ impl<'a> Contesto<'a> {
         let file = unwrapped(&candidate.file);
         let file = file.strip_prefix("./").unwrap_or(file);
         let root = self.sorgente.radice().map(|root| root.trim_end_matches('/').to_string());
-        let file = root.as_deref().and_then(|root| file.strip_prefix(root)).map_or(file, |rest| rest.trim_start_matches('/'));
+        let file = root
+            .as_deref()
+            .and_then(|root| file.strip_prefix(root))
+            .filter(|rest| rest.starts_with('/'))
+            .map_or(file, |rest| rest.trim_start_matches('/'));
         if let Some(why) = path_error(file) {
             return Err(Scarto::Percorso(format!("{why}: {}", file.chars().take(80).collect::<String>())));
         }
@@ -287,13 +301,13 @@ impl<'a> Contesto<'a> {
         let file_text = squash(&text);
         let readme_text = squash(&self.readme_text);
         // A short sentence is in any file by chance; a long one is a text the repository wrote.
-        if [&it, &en]
-            .into_iter()
-            .any(|sentence| sentence.chars().count() >= 25 && (file_text.contains(sentence.as_str()) || readme_text.contains(sentence.as_str())))
-        {
+        if [&it, &en].into_iter().any(|sentence| {
+            sentence.chars().count() >= 25
+                && (file_text.contains(sentence.as_str()) || readme_text.contains(sentence.as_str()) || self.whole.contains(sentence.as_str()))
+        }) {
             return Err(Scarto::NelSorgente);
         }
-        if !shares_a_word(&en, &format!("{cited} {file}")) {
+        if !shares_a_word(&en, &cited) {
             return Err(Scarto::Scollegata);
         }
         Ok(Affermazione {
@@ -403,6 +417,12 @@ let total = lines.len() + 1;
             candidate("Fa una cosa.", "The app is a utility to display binary data.", "src/main.rs", "let colors = ColorScheme::default();");
         assert_eq!(Contesto::new(&src).ancora(&unrelated, Level::Base), Err(Scarto::Scollegata));
         let related = candidate("Usa i colori.", "It uses the colour scheme.", "src/main.rs", "let colors = ColorScheme::default();");
+        let by_the_path = candidate("Il nome del file.", "The main file is here.", "src/main.rs", "let colors = ColorScheme::default();");
+        assert_eq!(
+            Contesto::new(&src).ancora(&by_the_path, Level::Base),
+            Err(Scarto::Scollegata),
+            "a word of the path alone does not back a sentence"
+        );
         assert!(Contesto::new(&src).ancora(&related, Level::Base).is_ok(), "colour and colors share their first four letters");
     }
 
@@ -440,6 +460,33 @@ let total = lines.len() + 1;
         assert_eq!(claim.cites[0].path, "src/main.rs");
         let elsewhere = candidate("a", "b", "/etc/passwd", "let colors = ColorScheme::default();");
         assert!(matches!(Contesto::new(&src).ancora(&elsewhere, Level::Base), Err(Scarto::Percorso(_))));
+    }
+
+    #[test]
+    fn a_sentence_written_in_another_file_than_the_cited_one_is_still_the_repositorys_own() {
+        struct Whole(Mem);
+        impl Sorgente for Whole {
+            fn leggi(&self, path: &str) -> Result<Vec<u8>, String> {
+                self.0.leggi(path)
+            }
+            fn readme(&self) -> String {
+                self.0.readme()
+            }
+            fn percorsi(&self) -> Vec<String> {
+                self.0.percorsi()
+            }
+            fn tutto_il_testo(&self) -> String {
+                squash("docs/x.md says: The app prints the colours of every byte it shows. And more.")
+            }
+        }
+        let src = Whole(source());
+        let injected = candidate(
+            "Stampa i colori di ogni byte.",
+            "The app prints the colours of every byte it shows.",
+            "src/main.rs",
+            "let colors = ColorScheme::default();",
+        );
+        assert_eq!(Contesto::new(&src).ancora(&injected, Level::Base), Err(Scarto::NelSorgente));
     }
 
     #[test]

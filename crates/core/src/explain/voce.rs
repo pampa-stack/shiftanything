@@ -179,7 +179,7 @@ pub fn parse(bytes: &[u8]) -> Result<Voce, String> {
 /// The bytes of the entry's file, as `render_entry` of the tool writes them: compact, keys sorted,
 /// UTF-8 as is, one trailing newline. The signed index pins the SHA-256 of exactly these bytes.
 pub fn render(voce: &Voce) -> Result<Vec<u8>, String> {
-    let value = serde_json::to_value(voce).map_err(|why| why.to_string())?;
+    let value = sorted(serde_json::to_value(voce).map_err(|why| why.to_string())?);
     let mut text = serde_json::to_string(&value).map_err(|why| why.to_string())?;
     text.push('\n');
     Ok(text.into_bytes())
@@ -189,9 +189,24 @@ pub fn render(voce: &Voce) -> Result<Vec<u8>, String> {
 pub fn content_sha256(voce: &Voce) -> Result<String, String> {
     let mut body = voce.clone();
     body.checked = None;
-    let value = serde_json::to_value(&body).map_err(|why| why.to_string())?;
+    let value = sorted(serde_json::to_value(&body).map_err(|why| why.to_string())?);
     let text = serde_json::to_string(&value).map_err(|why| why.to_string())?;
     Ok(hex(&Sha256::digest(text.as_bytes())))
+}
+
+/// Every object with its keys in order, whatever `serde_json` is built with (`preserve_order` would
+/// keep the order of the fields of the Rust types, and the seal would no longer be the tool's).
+fn sorted(value: serde_json::Value) -> serde_json::Value {
+    use serde_json::Value;
+    match value {
+        Value::Object(map) => {
+            let mut entries: Vec<(String, Value)> = map.into_iter().collect();
+            entries.sort_by(|a, b| a.0.cmp(&b.0));
+            Value::Object(entries.into_iter().map(|(key, inner)| (key, sorted(inner))).collect())
+        }
+        Value::Array(items) => Value::Array(items.into_iter().map(sorted).collect()),
+        other => other,
+    }
 }
 
 /// Writes `checked`: "this entry passed the citation check". An integrity seal, not a proof.
@@ -367,7 +382,7 @@ pub fn parse_lines(lines: &str) -> Option<(u64, u64)> {
     }
 }
 
-fn is_id(id: &str) -> bool {
+pub fn is_id(id: &str) -> bool {
     let mut chars = id.chars();
     let first_ok = chars.next().is_some_and(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit());
     first_ok
@@ -383,7 +398,7 @@ fn is_model(model: &str) -> bool {
         && chars.all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | ':' | '/' | '-'))
 }
 
-fn is_tag(tag: &str) -> bool {
+pub fn is_tag(tag: &str) -> bool {
     let mut chars = tag.chars();
     chars.next().is_some_and(|ch| ch.is_ascii_alphanumeric())
         && tag.len() <= 100
@@ -470,7 +485,7 @@ pub fn validate(voce: &Voce, scope: Scope) -> Vec<String> {
         (Scope::Local, other) => errors.push(format!("mode {other:?}: a local explanation has mode {LOCAL_MODE:?}")),
     }
     match render(voce) {
-        Ok(bytes) if bytes.len() > MAX_ENTRY_BYTES => errors.push(format!("the entry is over {MAX_ENTRY_BYTES} bytes")),
+        Ok(bytes) if bytes.len() - 1 > MAX_ENTRY_BYTES => errors.push(format!("the entry is over {MAX_ENTRY_BYTES} bytes")),
         Ok(_) => {}
         Err(why) => errors.push(why),
     }

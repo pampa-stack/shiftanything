@@ -202,7 +202,7 @@ fn the_engine_starts_with_an_environment_built_from_nothing_and_no_key_on_its_co
     assert!(!looks_like_a_key(&args), "a key in the arguments: {args}");
     assert!(args.contains("--read-root") && args.contains("--allow-model") && args.contains("--ollama-host"), "{args}");
     assert!(args.contains(&setup.ollama.base), "{args}");
-    assert!(!format!("{engine:?}").contains(&health["pid"].to_string()) || !looks_like_a_key(&format!("{engine:?}")));
+    assert!(!looks_like_a_key(&format!("{engine:?}")), "the Debug of an engine does not show its key");
 }
 
 #[test]
@@ -465,4 +465,35 @@ fn one_run_at_a_time_and_forget_waits_for_it() {
     forget(dir.path()).unwrap();
     assert!(!dir.path().join("home").exists() && !dir.path().join("explanations").exists());
     assert!(RunLock::acquire(dir.path()).is_ok(), "the lock is released");
+}
+
+#[test]
+fn a_key_the_engine_echoes_in_an_error_is_not_repeated_and_one_failed_answer_does_not_end_the_run() {
+    let setup = setup("echo-error", &[]);
+    let source = write_source(&setup.sources, "any");
+    let engine = Engine::start(&setup.launch, &no_cancel()).unwrap();
+    engine.prepare(&source, "qwen3:1.7b", Duration::from_secs(30), &no_cancel()).unwrap();
+    let error = engine.ask(&source, "qwen3:1.7b", "q", Duration::from_secs(30)).unwrap_err();
+    let text = error.to_string();
+    assert!(text.contains("HTTP 500") && text.contains("[key]"), "{text}");
+    assert!(!looks_like_a_key(&text), "{text}");
+    // A run whose engine answers every question with an error ends as "nothing verifiable", after
+    // trying each question twice, not as a transport failure at the first one.
+    let source = write_source(&setup.sources, &artcraft_launcher_core::explain::assembla::id_per("sharkdp", "hexyl"));
+    let outcome = explain(&request(&setup, &source), |_| {}, &no_cancel());
+    let Err(Error::Incomplete { esiti, .. }) = outcome else { panic!("{outcome:?}") };
+    assert_eq!(esiti.len(), 9);
+    assert!(esiti.iter().all(|esito| esito.tentativi == 2 && esito.scartate.iter().any(|gone| gone.reason.contains("could not answer"))));
+}
+
+#[test]
+fn an_entry_is_read_back_with_its_sheet_and_not_without_it() {
+    let setup = setup("ok", &advanced_answers());
+    let source = write_source(&setup.sources, &artcraft_launcher_core::explain::assembla::id_per("sharkdp", "hexyl"));
+    let report = explain(&request(&setup, &source), |_| {}, &no_cancel()).unwrap();
+    assert!(report.complete());
+    let (entry, sheet) = artcraft_launcher_native::explain::salva::leggi_completa(&report.saved.voce_path).unwrap();
+    assert_eq!(sheet.entry_sha256, entry.checked.unwrap().content_sha256);
+    std::fs::remove_file(&report.saved.scheda_path).unwrap();
+    assert!(artcraft_launcher_native::explain::salva::leggi_completa(&report.saved.voce_path).is_err());
 }

@@ -15,7 +15,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use super::local_http::{Reply, agent, error_text, excerpt, get, loopback_base, post};
+use super::local_http::{Reply, agent, error_text, excerpt, get, loopback_base, post, post_truncated};
 
 /// How the engine is started. The program and its fixed arguments describe the installed layout
 /// (the engine's own folder, its configuration, the vocabulary of `tiktoken`, the port); the rest is
@@ -277,7 +277,8 @@ impl Engine {
                     }
                 }
                 Err(RecvTimeoutError::Timeout) => {}
-                Err(RecvTimeoutError::Disconnected) => {}
+                // Standard output closed and no ready line: do not spin until the exit shows or the time is up.
+                Err(RecvTimeoutError::Disconnected) => std::thread::sleep(Duration::from_millis(200)),
             }
             if let Some(status) = stopper.exited() {
                 std::thread::sleep(Duration::from_millis(200));
@@ -331,6 +332,11 @@ impl Engine {
     /// The last lines the engine printed (key taken out), for an error message.
     pub fn last_output(&self) -> Vec<String> {
         lock(&self.tail).iter().cloned().collect()
+    }
+
+    /// What the engine said, short, on one line, and without the key if it echoed it.
+    fn said(&self, text: &str) -> String {
+        self.key.redact(&error_text(text))
     }
 
     fn auth(&self) -> String {
@@ -415,7 +421,7 @@ impl Engine {
         if status != 200 {
             let mut text = String::new();
             let _ = std::io::Read::read_to_string(&mut response.body_mut().with_config().limit(1 << 16).reader(), &mut text);
-            return Err(EngineError::Request(format!("indexing was refused (HTTP {status}): {}", error_text(&text))));
+            return Err(EngineError::Request(format!("indexing was refused (HTTP {status}): {}", self.said(&text))));
         }
         let reader = response.body_mut().with_config().limit(1 << 20).reader();
         let mut event = String::new();
@@ -432,7 +438,7 @@ impl Engine {
                         self.touch();
                         return Ok(());
                     }
-                    "error" => return Err(EngineError::Request(format!("the engine could not index the source: {}", error_text(data.trim())))),
+                    "error" => return Err(EngineError::Request(format!("the engine could not index the source: {}", self.said(data.trim())))),
                     _ => self.touch(),
                 }
             }
@@ -445,7 +451,7 @@ impl Engine {
         self.touch();
         let client = agent(timeout);
         let auth = self.auth();
-        let reply: Reply = post(
+        let reply: Reply = post_truncated(
             &client,
             &format!("{}/chat/completions/stream", self.base()),
             &[("Authorization", &auth)],
@@ -457,7 +463,7 @@ impl Engine {
         match reply.status {
             200 => Ok(reply.body),
             425 => Err(EngineError::Request("the source is not indexed yet".into())),
-            status => Err(EngineError::Request(format!("the engine answered HTTP {status}: {}", error_text(&reply.body)))),
+            status => Err(EngineError::Request(format!("the engine answered HTTP {status}: {}", self.said(&reply.body)))),
         }
     }
 }

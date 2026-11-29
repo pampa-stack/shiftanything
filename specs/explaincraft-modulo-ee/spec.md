@@ -34,7 +34,7 @@ Non adottato: i crate `ai-*` di `storytold/craft-ai-integrations` (una dipendenz
 
 ## Il nome in un solo punto
 
-`explain::NAME = "ExplainCraft"` in `crates/core/src/explain/mod.rs`; `explain::ENGINE_ID = "explain-engine"`. Nessun altro file del modulo contiene il nome: i testi per l'interfaccia (quando arriveranno) useranno `{name}`. I messaggi di errore del modulo non lo contengono. Un test lo controlla (nessun sorgente del modulo, a parte la costante, contiene «ExplainCraft»). Il nome del repo, del pacchetto e dei file di rilascio non nasce qui: il controllo del marchio lo fa la regia (decisione 3 del 29 nov).
+`explain::NAME = "ExplainCraft"` in `crates/core/src/explain/mod.rs`; `explain::ENGINE_ID = "explain-engine"`. Nessun altro file del modulo contiene il nome: i testi per l'interfaccia (quando arriveranno) useranno `{name}`. I messaggi di errore del modulo non lo contengono. Un test controlla che i prompt non lo contengano. Il nome del repo, del pacchetto e dei file di rilascio non nasce qui: il controllo del marchio lo fa la regia (decisione 3 del 29 nov).
 
 ## Il contratto con il motore (quello che chiede il modulo)
 
@@ -57,7 +57,7 @@ La guardia rifiuta in ogni caso: provider diverso da `ollama`, un modello fuori 
 
 ## Rilevare
 
-- **Ollama.** Indirizzo di base `http://127.0.0.1:11434`, o quello che l'utente ha detto. **Deve essere loopback** (`is_loopback`): un Ollama su un'altra macchina è codice che esce dal computer, e la decisione («la tua chiave», oppure vietato) è di Pampa (spec del motore, rischio 7, e piano, compito 1). **Qui è vietato**, con l'errore detto: `NotLocal`. Si guarda: Ollama risponde? (`GET /api/tags`, 5 s); per ogni modello fissato (`nomic-embed-text:latest`, `qwen3:1.7b`): c'è? il suo `digest` è quello atteso? `POST /api/show` non ha `remote_host` né `remote_model`? Esiti separati: `Ok`, `Missing`, `WrongDigest`, `Remote`. Un modello che non è `Ok` **blocca il compito**.
+- **Ollama.** Indirizzo di base `http://127.0.0.1:11434`, o quello che l'utente ha detto. **Deve essere loopback** (`is_loopback`): un Ollama su un'altra macchina è codice che esce dal computer, e la decisione («la tua chiave», oppure vietato) è di Pampa (spec del motore, rischio 7, e piano, compito 1). **Qui è vietato**, con l'errore detto: `NotLocal`. Si guarda: Ollama risponde? (`GET /api/tags`, 10 s in tutto); per ogni modello fissato (`nomic-embed-text:latest`, `qwen3:1.7b`): c'è? il suo `digest` è quello atteso? `POST /api/show` non ha `remote_host` né `remote_model`? Esiti separati: `Ok`, `Missing`, `WrongDigest`, `Remote`. Un modello che non è `Ok` **blocca il compito**.
 - **I digest attesi** sono due costanti, lette dal prototipo con `ollama pull` il 29 nov: `nomic-embed-text:latest` = `0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f`, `qwen3:1.7b` = `8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7`. Se la libreria di Ollama aggiorna quel tag, il modulo rifiuta finché non si cambia la costante: è voluto (un modello diverso dà spiegazioni diverse), ma è un costo e va detto all'utente.
 - **Motore.** `engine_present(programma)`: il file esiste, è un file normale (non un link) ed è eseguibile (Unix). La ricetta di installazione del launcher non c'è ancora: il modulo non la presume.
 
@@ -70,7 +70,7 @@ Nove domande, tutte scritte da noi, versionate (`PROMPT_VERSION`), in inglese (l
 | Logica | cosa fa e in che ordine, parole semplici | la catena delle parti e dei passaggi, con i nomi nel codice |
 | Codice | di cosa è fatto, a grandi parti | cartelle, moduli, funzioni principali, dipendenze |
 | Design system | come si presenta (colori, forme, schermate); se non c'è, lo dice | token, temi, file dove si definiscono; se non c'è, lo dice |
-| **Domande frequenti** (solo base, 3) | 1. A cosa serve e a chi? 2. Che cosa serve per usarlo? 3. Manda dati fuori dal computer, o ne salva? | — |
+| **Domande frequenti** (solo base, 3) | 1. A cosa serve e a chi? 2. Che cosa serve per usarlo? 3. Quali file o cartelle legge, scrive o salva? (non «manda dati fuori?»: l'assenza non si prova con una riga) | — |
 
 **Formato di risposta chiesto al modello** (fissato dalla prova di qualità, sotto): blocchi di quattro righe `IT:`, `EN:`, `FILE:`, `LINE:`, separati da una riga vuota, più la riga `NONE: <motivo>` per il design system quando non c'è. Il modello **non** scrive intervalli di righe né citazioni nel senso del v2: scrive il file e **una riga copiata**; il numero di riga lo trova il modulo.
 
@@ -95,7 +95,7 @@ Il v2 (`docs/spiegazioni-ee.md` del lavoro Explain) è rigido: ogni affermazione
 
 **Le domande frequenti stanno nella voce.** La regia ha deciso (29 nov) un formato solo e il lavoro Explain ha aggiunto al v2 il campo `faq` (commit `5045ed84`): esattamente 3 voci `{question: {it,en}, answer: {it,en}, cites}`, con la risposta controllata come un'affermazione di livello base. Il modulo lo scrive (`voce::Faq`) **solo se tutte e tre hanno una citazione vera**; con meno la voce non ha `faq`, la scheda dice quali mancano e `complete` è falso: non si presenta come completa. (Prima di quel commit avevo una scheda con lo stesso schema, tolta.)
 
-**La scheda** `<commit>.local.json` (formato `ee-local-1`, solo per questo computer, mai firmata, mai in un indice) ha solo ciò che il v2 non ha, e nessun contenuto della spiegazione: `engine`, `engine_version`, `prompt_version`, `mode: local`, `ollama_base`, i due modelli con digest, per domanda i tentativi, i secondi, le tenute, le **scartate con il motivo** (senza il testo se scartate per le regole del testo) e la `NONE`; `entry_sha256` (lega la scheda alla voce); `cited_files` (percorso e sha git di ogni file citato, `faq` compresa); `faq_without_answer` e `complete`.
+**La scheda** `<commit>.local.json` (formato `explain-local-1`, solo per questo computer, mai firmata, mai in un indice) ha solo ciò che il v2 non ha, e nessun contenuto della spiegazione: `engine`, `engine_version`, `prompt_version`, `mode: local`, `ollama_base`, i due modelli con digest, per domanda i tentativi, i secondi, le tenute, le **scartate con il motivo** (senza il testo se scartate per le regole del testo) e la `NONE`; `entry_sha256` (lega la scheda alla voce); `cited_files` (percorso e sha git di ogni file citato, `faq` compresa); `faq_without_answer` e `complete`.
 
 **Una spiegazione locale non entra mai in un file firmato né in una PR nostra** (decisione della regia): la voce ha `mode: "local"`, un valore che il v2 non ammette (`MODES = ("code", "docs")`); **provato** con `check_entry` dello strumento al commit `d9c303e7`: la stessa voce con `mode` assente è accettata, con `mode: "local"` è rifiutata («mode deve essere code o docs»). Il modulo la scrive solo sotto `<dati>/explanations/`; un test controlla che `validate(…, Scope::Catalog)` la rifiuti.
 
@@ -106,10 +106,10 @@ Il v2 (`docs/spiegazioni-ee.md` del lavoro Explain) è rigido: ogni affermazione
 ## Sicurezza e limiti
 
 - **Solo loopback.** Un URL di Ollama o del motore che non passa `is_loopback` è un errore prima di ogni richiesta. Gli agenti `ureq` sono costruiti con `proxy(None)`: la chiave non passa da un proxy di sistema. Nessun reindirizzamento (`max_redirects(0)`).
-- **La chiave** sta in un tipo il cui `Debug` non la stampa; nessun messaggio d'errore la contiene (un test lo cerca nel testo di ogni errore e nei log del modulo). `Drop` del motore: chiude lo standard input, aspetta 3 s, poi `kill`. Su Windows e Unix.
-- **Il sorgente è dato.** Prima di ogni domanda il modulo percorre la cartella con `symlink_metadata`: un link, un file speciale o più di 100.000 voci = errore (la guardia lo ripete). I file si leggono solo dopo `symlink_metadata` regolare, con tetto di 1 MiB, dentro la cartella (percorso relativo normalizzato, mai `..`).
+- **La chiave** sta in un tipo il cui `Debug` non la stampa; nessun messaggio d'errore la contiene (l'output del motore e i corpi d'errore si ripuliscono della chiave; un test lo prova con un motore che la ripete nell'errore). `Drop` del motore: chiude lo standard input, aspetta 3 s, poi `kill`. Su Windows e Unix.
+- **Il sorgente è dato.** All'apertura il modulo percorre la cartella con `symlink_metadata`: un link, una giunzione, un file con più nomi (Unix), un file speciale o più di 100.000 voci = errore (la guardia lo ripete). A ogni lettura: `symlink_metadata` regolare, percorso canonico uguale a quello chiesto (stessa grafia, nessun link in mezzo), file aperto con lo stesso dispositivo e inode, nomi di dispositivo e `:` di Windows rifiutati, tetto di 1 MiB. **Resta una finestra** fra il controllo e l'apertura (un link messo in una cartella intermedia nel frattempo): chiuderla vuole `openat` con `O_NOFOLLOW` componente per componente; su Windows i collegamenti fisici non si controllano. Il sorgente lo ha scaricato il nostro codice, non è modificato da un avversario mentre gira: è un limite dichiarato, non una difesa.
 - **Le risposte del modello sono dato.** Non si eseguono, non si seguono link; l'uscita è solo testo (regole del v2), mai HTML.
-- **Tempi.** Le domande durano da 77 a 93 s su hexyl con 2 CPU (spec del motore, prove 4 e 5): 9 domande e l'indicizzazione sono circa 16 minuti per 22 file. Il modulo non mette un tetto di orologio a una domanda più corto di 15 minuti, e riceve un `AtomicBool` per annullare; il motore non si dà per morto per una risposta lenta (piano C4).
+- **Tempi.** Le domande durano da 77 a 93 s su hexyl con 2 CPU (spec del motore, prove 4 e 5): 9 domande e l'indicizzazione sono circa 16 minuti per 22 file. Il chiamante dà `ask_timeout` e `index_timeout` (nessun minimo imposto dal modulo); un `AtomicBool` annulla e ferma il motore, che sblocca la lettura; con 2 tentativi per domanda il caso peggiore è il doppio. Il motore non si dà per morto per una risposta lenta (piano C4). Una risposta oltre 64 KiB si taglia; un errore HTTP del motore su una domanda è un tentativo perso, non la fine delle nove.
 - **Non provato qui:** Windows e macOS, un repo medio o grande, un Ollama con GPU, un modello più grande, la chiave dell'utente e i provider cloud, il passaggio da un programma d'avvio vero (esiste solo il prototipo con un adattatore).
 
 ## Prove per dire «fatto»
@@ -128,3 +128,12 @@ Il v2 (`docs/spiegazioni-ee.md` del lavoro Explain) è rigido: ogni affermazione
 - **Regola 14 e 21 (automazione, accessibilità):** valgono per le schermate; questo lavoro non ne ha. Il modulo non cambia stato del motore da un pannello: espone funzioni che l'interfaccia di automazione potrà registrare.
 - **Regola 26 (licenze):** una dipendenza nuova, `sha1` (MIT OR Apache-2.0).
 - **Regola 17:** nessuna modifica a `.github/workflows/`.
+
+## Come è andata (30 nov)
+
+**Codice e test.** `core`: 39 test del modulo (parser, ancoraggio, assemblaggio con le domande frequenti e `design_none`, regole del v2, sigillo, giudizio sui modelli); **le 20 voci vere del lavoro Explain (commit `d9c303e7`, 3 con `faq`) si leggono, passano le regole del catalogo e riproducono lo stesso `content_sha256`**; tre voci sono fixture (provenienza in `PROVENANCE.md`). `native`: 18 test del contratto con un Ollama finto (risposte registrate) e un motore finto (processo vero): chiave, ambiente, pronto, uscita, guardia, `425`, errore di indicizzazione, annullamento, nipoti, pipe piena, una corsa intera con voce e scheda salvate, e la voce locale rifiutata dalle regole del catalogo. Suite completa di `core` e `native` 1055 test ok; clippy `-D warnings` e fmt puliti; wasm ok; test Python (511, con `jsonschema`) e node ok. Lo strumento di firma al commit `d9c303e7` rifiuta la stessa voce con `mode: "local"` («mode deve essere code o docs»).
+
+**Qualità.** Soglia del 90 % **non raggiunta** con `qwen3:1.7b`: [prova/RISULTATI.md](prova/RISULTATI.md). Su fd (tenuto da parte) 8 tenute: 6 vere, 1 parziale, 1 falsa nel livello base; su css 4 tenute: 1 vera, 1 parziale, 2 false; nessuna voce completa; hexyl peggio. Il modulo scarta ciò che non regge ma una frase falsa con una riga vera e una parola in comune passa: **non è pronto a produrre spiegazioni da solo**. Ticket per rifare il giro con un modello più grande: #155.
+
+**Revisione** (Claude a contesto pulito, GLM in 429): vedi la tabella nella PR.
+

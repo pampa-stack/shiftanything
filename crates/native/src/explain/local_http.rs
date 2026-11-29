@@ -30,7 +30,7 @@ pub(super) fn agent(timeout: Duration) -> ureq::Agent {
         .max_redirects(0)
         .max_redirects_will_error(false)
         .http_status_as_error(false)
-        .user_agent(concat!("ShiftAnything/", env!("CARGO_PKG_VERSION")))
+        .user_agent(crate::http::USER_AGENT)
         .build()
         .new_agent()
 }
@@ -39,6 +39,14 @@ fn read_capped(body: &mut ureq::Body, max: u64) -> Result<String, String> {
     let mut text = String::new();
     body.with_config().limit(max).reader().take(max).read_to_string(&mut text).map_err(|why| format!("unreadable answer ({why})"))?;
     Ok(text)
+}
+
+/// The first `max` bytes of a body, however long it is (a model that does not stop is not an error of
+/// the engine). A cut in the middle of a character is repaired, not refused.
+fn read_truncated(body: &mut ureq::Body, max: u64) -> Result<String, String> {
+    let mut bytes = Vec::new();
+    body.as_reader().take(max).read_to_end(&mut bytes).map_err(|why| format!("unreadable answer ({why})"))?;
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 
 pub(super) fn get(agent: &ureq::Agent, url: &str, headers: &[(&str, &str)], max: u64) -> Result<Reply, String> {
@@ -52,13 +60,23 @@ pub(super) fn get(agent: &ureq::Agent, url: &str, headers: &[(&str, &str)], max:
 }
 
 pub(super) fn post(agent: &ureq::Agent, url: &str, headers: &[(&str, &str)], body: &str, max: u64) -> Result<Reply, String> {
+    post_with(agent, url, headers, body, max, false)
+}
+
+/// Like [`post`], but an answer over `max` bytes is cut there instead of refused.
+pub(super) fn post_truncated(agent: &ureq::Agent, url: &str, headers: &[(&str, &str)], body: &str, max: u64) -> Result<Reply, String> {
+    post_with(agent, url, headers, body, max, true)
+}
+
+fn post_with(agent: &ureq::Agent, url: &str, headers: &[(&str, &str)], body: &str, max: u64, truncate: bool) -> Result<Reply, String> {
     let mut request = agent.post(url).header("Content-Type", "application/json");
     for (name, value) in headers {
         request = request.header(*name, *value);
     }
     let mut response = request.send(body.as_bytes()).map_err(|why| format!("couldn't reach {url} ({why})"))?;
     let status = response.status().as_u16();
-    Ok(Reply { status, body: read_capped(response.body_mut(), max)? })
+    let body = if truncate { read_truncated(response.body_mut(), max)? } else { read_capped(response.body_mut(), max)? };
+    Ok(Reply { status, body })
 }
 
 /// A short, single-line piece of what a server said, for an error message.

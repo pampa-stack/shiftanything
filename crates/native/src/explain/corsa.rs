@@ -96,6 +96,14 @@ pub struct Report {
     pub esiti: Vec<Esito>,
 }
 
+impl Report {
+    /// False when a frequently asked question has no verified answer: the entry is valid and has no
+    /// `faq`; it must not be presented as the whole explanation.
+    pub fn complete(&self) -> bool {
+        self.scheda.complete
+    }
+}
+
 /// The folder the engine indexes by name: `<id>-<commit, 12 characters>`. Two commits, or two
 /// owners with a repository of the same name, never share an index.
 pub fn source_folder_name(id: &str, commit: &str) -> String {
@@ -125,7 +133,16 @@ pub fn ask_question(
         }
         report(attempt);
         esito.tentativi = attempt;
-        let text = engine.ask(dir, TEXT_MODEL.name, &domanda.prompt(), request.ask_timeout)?;
+        // An answer the engine could not give is one attempt lost, not the end of the nine questions; a
+        // dead engine or a cancel is the end.
+        let text = match engine.ask(dir, TEXT_MODEL.name, &domanda.prompt(), request.ask_timeout) {
+            Ok(text) => text,
+            Err(EngineError::Request(why)) => {
+                esito.scartate.push(Scartata::blocco(&format!("the engine could not answer: {why}")));
+                continue;
+            }
+            Err(other) => return Err(other.into()),
+        };
         let read = risposta::leggi(&text);
         esito.scartate.extend(read.scartate.iter().map(|why| Scartata::blocco(why)));
         if esito.none.is_none() {
@@ -136,12 +153,11 @@ pub fn ask_question(
         }
         for candidate in &read.candidate {
             match contesto.ancora(candidate, domanda.level()) {
-                Ok(claim)
-                    if !esito.tenute.iter().any(|kept| kept.text.en.eq_ignore_ascii_case(&claim.text.en)) && esito.tenute.len() < MAX_CLAIMS =>
-                {
-                    esito.tenute.push(claim)
+                Ok(claim) if esito.tenute.iter().any(|kept| kept.text.en.eq_ignore_ascii_case(&claim.text.en)) => {
+                    esito.scartate.push(Scartata::blocco("same text as a claim already kept"))
                 }
-                Ok(_) => esito.scartate.push(Scartata::blocco("same text as a claim already kept")),
+                Ok(_) if esito.tenute.len() >= MAX_CLAIMS => esito.scartate.push(Scartata::blocco("more than 8 claims for this question")),
+                Ok(claim) => esito.tenute.push(claim),
                 Err(scarto) => esito.scartate.push(Scartata::new(&candidate.it, &scarto)),
             }
         }
@@ -165,6 +181,12 @@ pub fn explain(request: &Request, mut progress: impl FnMut(Progress), cancel: &A
         return Err(Error::Request(format!("{url}: only https://github.com/<owner>/<name> is accepted")));
     }
     let id = request.id.clone().unwrap_or_else(|| assembla::id_per(request.owner, request.repo));
+    if !voce::is_id(&id)
+        || request.tag.as_deref().is_some_and(|tag| !voce::is_tag(tag))
+        || request.release.as_deref().is_some_and(|release| release.is_empty() || release.chars().count() > 100)
+    {
+        return Err(Error::Request("the id, the tag or the release is not one the explanation format accepts".into()));
+    }
     let wanted = source_folder_name(&id, request.commit);
     let source_dir: PathBuf = request.source_dir.to_path_buf();
     let _lock = RunLock::acquire(data_dir).map_err(|_| Error::Busy)?;
@@ -258,8 +280,15 @@ fn run_questions(
 }
 
 /// The questions and the entry on an engine somebody else runs (port and key): the quality trial
-/// against the prototype. Ollama is not checked here and the entry is built and saved as in [`explain`].
-pub fn explain_attached(request: &Request, port: u16, key: &str, mut progress: impl FnMut(Progress), cancel: &AtomicBool) -> Result<Report, Error> {
+/// against the prototype. Nothing is saved and no sheet is made: Ollama and the models were not
+/// checked here, and a sheet would say they were.
+pub fn explain_attached(
+    request: &Request,
+    port: u16,
+    key: &str,
+    mut progress: impl FnMut(Progress),
+    cancel: &AtomicBool,
+) -> Result<(Assemblata, Vec<Esito>), Error> {
     let tree = Albero::apri(request.source_dir).map_err(Error::Source)?;
     let has_design_files = tree.percorsi().iter().any(|path| design_like(path));
     let contesto = Contesto::new(&tree);
@@ -275,11 +304,8 @@ pub fn explain_attached(request: &Request, port: u16, key: &str, mut progress: i
         data: today(),
         modello: &TEXT_MODEL,
     };
-    let assemblata = match assembla(&origine, &esiti, has_design_files) {
-        Ok(assemblata) => assemblata,
-        Err(why) => return Err(Error::Incomplete { why, esiti }),
-    };
-    let scheda = Scheda::nuova(request.engine_version, "attached", &esiti, &assemblata);
-    let saved = salva(&request.launch.data_dir, &assemblata, &scheda).map_err(Error::Save)?;
-    Ok(Report { saved, assemblata, scheda, esiti })
+    match assembla(&origine, &esiti, has_design_files) {
+        Ok(assemblata) => Ok((assemblata, esiti)),
+        Err(why) => Err(Error::Incomplete { why, esiti }),
+    }
 }

@@ -10,7 +10,8 @@
 //!   `contains` is in the question;
 //! - `--behavior NAME`: `ok`, `die` (prints the key to standard error and exits before it is ready),
 //!   `no-guard` (accepts anything), `prepare-error`, `never-indexed` (always 425), `noisy` (writes a
-//!   megabyte to standard output at every request), `grandchild` (starts a process that sleeps and
+//!   megabyte to standard output at every request), `echo-error` (answers a question with HTTP 500 and
+//!   the request's own `Authorization` header in the body), `grandchild` (starts a process that sleeps and
 //!   writes its pid to `--pidfile`), `sleeper` (the answer to a question takes a minute);
 //! - `--sleep-forever`: the grandchild itself.
 
@@ -221,6 +222,15 @@ fn main() {
                         .to_string();
                     if let Ok(mut seen) = questions.lock() {
                         seen.push(question.clone());
+                    }
+                    if behavior == "echo-error" {
+                        let auth = header(&request, "authorization").unwrap_or_default().to_string();
+                        return reply(
+                            &mut stream,
+                            500,
+                            "application/json",
+                            &serde_json::json!({ "detail": format!("bad request, headers: {auth}") }).to_string(),
+                        );
                     }
                     if behavior == "sleeper" {
                         std::thread::sleep(std::time::Duration::from_secs(60));

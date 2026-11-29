@@ -10,41 +10,27 @@ use artcraft_launcher_core::explain::assembla::{Assemblata, Scheda};
 use artcraft_launcher_core::explain::voce::{self, Scope, Voce};
 
 /// One run at a time per data folder: two engines would double the memory and write the same files.
+/// An exclusive lock on a file, held open for the whole run: it is released when the run ends, when
+/// the process dies, and never taken over from a run that is still going (a time limit would).
 pub struct RunLock {
-    path: PathBuf,
+    _file: fs::File,
 }
-
-/// A lock older than this is a run that was killed: it is taken over.
-const STALE: std::time::Duration = std::time::Duration::from_secs(3 * 3600);
 
 impl RunLock {
     pub fn acquire(data_dir: &Path) -> Result<RunLock, String> {
         fs::create_dir_all(data_dir).map_err(|why| format!("couldn't create {} ({why})", data_dir.display()))?;
         let path = data_dir.join("run.lock");
-        for _ in 0..2 {
-            match fs::OpenOptions::new().write(true).create_new(true).open(&path) {
-                Ok(mut file) => {
-                    let _ = writeln!(file, "{}", std::process::id());
-                    return Ok(RunLock { path });
-                }
-                Err(why) if why.kind() == std::io::ErrorKind::AlreadyExists => {
-                    let old =
-                        fs::metadata(&path).and_then(|meta| meta.modified()).ok().and_then(|time| time.elapsed().ok()).is_some_and(|age| age > STALE);
-                    if !old {
-                        return Err("another explanation is running".into());
-                    }
-                    let _ = fs::remove_file(&path);
-                }
-                Err(why) => return Err(format!("couldn't take the run lock ({why})")),
-            }
+        let file = fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(&path)
+            .map_err(|why| format!("couldn't open the run lock ({why})"))?;
+        match file.try_lock() {
+            Ok(()) => Ok(RunLock { _file: file }),
+            Err(fs::TryLockError::WouldBlock) => Err("another explanation is running".into()),
+            Err(fs::TryLockError::Error(why)) => Err(format!("couldn't take the run lock ({why})")),
         }
-        Err("another explanation is running".into())
-    }
-}
-
-impl Drop for RunLock {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.path);
     }
 }
 
@@ -77,6 +63,19 @@ pub fn salva(data_dir: &Path, assemblata: &Assemblata, scheda: &Scheda) -> Resul
     sheet.push('\n');
     write_atomic(&scheda_path, sheet.as_bytes())?;
     Ok(Salvata { voce_path, scheda_path })
+}
+
+/// Reads a saved entry and the sheet next to it. The entry alone says nothing about frequently asked
+/// questions it could not carry: the sheet does (`complete`). An entry without its sheet is an error.
+pub fn leggi_completa(voce_path: &Path) -> Result<(Voce, Scheda), String> {
+    let voce = leggi_voce(voce_path)?;
+    let sheet_path = voce_path.with_extension("local.json");
+    let bytes = fs::read(&sheet_path).map_err(|why| format!("the entry has no sheet ({}: {why})", sheet_path.display()))?;
+    let scheda: Scheda = serde_json::from_slice(&bytes).map_err(|why| format!("the sheet is not readable ({why})"))?;
+    if Some(scheda.entry_sha256.as_str()) != voce.checked.as_ref().map(|checked| checked.content_sha256.as_str()) {
+        return Err("the sheet belongs to another version of the entry".into());
+    }
+    Ok((voce, scheda))
 }
 
 /// Reads a saved entry back. It is checked as a local one: a catalog entry is not read from here.

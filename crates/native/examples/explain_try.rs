@@ -6,7 +6,7 @@
 //!     --commit SHA --data DIR [--only logic.base,code.advanced] [--attempts 2]
 //!
 //! With `--only` it asks just those questions and prints what each gave; without, it runs all nine
-//! and, when the entry is complete, saves it under `--data`. The prototype's guard allows
+//! and prints the entry when it is complete (nothing is saved: Ollama is not checked here). The prototype's guard allows
 //! `qwen3-2t` too: the module asks for `qwen3:1.7b`, so the guard must be started with that name.
 
 use std::sync::atomic::AtomicBool;
@@ -79,9 +79,10 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
     match explain_attached(&request, port, key.trim(), |step: Progress| say(format!("{step:?}")), &cancel) {
-        Ok(report) => {
-            say(format!("saved {}", report.saved.voce_path.display()));
-            println!("{}", serde_json::to_string_pretty(&report.scheda).map_err(|why| why.to_string())?);
+        Ok((assemblata, esiti)) => {
+            say(format!("COMPLETE, faq {}", if assemblata.faq_senza_risposta.is_empty() { "all answered" } else { "with answers missing" }));
+            println!("{}", String::from_utf8_lossy(&artcraft_launcher_core::explain::voce::render(&assemblata.voce)?));
+            say(format!("{} questions asked", esiti.len()));
             Ok(())
         }
         Err(Error::Incomplete { why, esiti }) => {

@@ -2,6 +2,8 @@
 
 `artcraft_launcher_core::explain` (pure) and `artcraft_launcher_native::explain` (desktop) ask the explanation engine about a source folder and save what it says in the **v2 explanation format** of the Explain explanations work (`docs/spiegazioni-ee.md` on `f/ee-spiegazioni-120`, commit `d9c303e7`). No screen uses it yet. Full specification: [specs/explaincraft-modulo-ee](../specs/explaincraft-modulo-ee/spec.md).
 
+> **State.** The module works and is tested against a fake Ollama and a fake engine, but with `qwen3:1.7b` it does **not** reach the quality bar we set (90 % of kept claims true, none false at the base level): see [the results](../specs/explaincraft-modulo-ee/prova/RISULTATI.md). It must not be presented as ready to produce explanations on its own.
+
 ## What a run does
 
 1. Checks Ollama (`GET /api/tags`, `POST /api/show`): on this computer only; `nomic-embed-text:latest` and `qwen3:1.7b` present, with the tested digest, not cloud models.
@@ -10,7 +12,7 @@
 4. Checks that the engine refuses a wrong key (401), a request from a web page (403) and a provider that is not Ollama (400) before it sends a source.
 5. Has the engine index the folder, asks nine questions (logic, code, design system at the base and advanced level, three frequently asked questions), keeps only claims whose citation is true in the folder, builds the entry, saves it, stops the engine.
 
-Nothing partial is saved as complete: if a part and level has no verified claim there is no entry, and the error says which question and why.
+If a part and level has no verified claim there is no entry, and the error says which question and why. An entry that could not carry the three frequently asked questions (the v2 needs all three) is saved without `faq`, `Report::complete()` is false and the sheet lists what is missing.
 
 ## What it proves and what it does not
 

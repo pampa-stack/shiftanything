@@ -89,7 +89,10 @@ pub fn id_per(owner: &str, repo: &str) -> String {
             .map(|ch| if ch.is_ascii_lowercase() || ch.is_ascii_digit() || matches!(ch, '.' | '-') { ch } else { '-' })
             .collect::<String>()
     };
-    let full = format!("{}--{}", slug(owner), slug(repo)).replace("..", "-.");
+    let mut full = format!("{}--{}", slug(owner), slug(repo));
+    while full.contains("..") {
+        full = full.replace("..", "-.");
+    }
     if full.len() <= 80 {
         return full;
     }
@@ -275,7 +278,7 @@ impl Scheda {
     /// `local` is the only mode today; a run with the user's own key will say so here.
     pub fn nuova(engine_version: &str, ollama_base: &str, esiti: &[Esito], assemblata: &Assemblata) -> Self {
         Self {
-            format: "ee-local-1".into(),
+            format: "explain-local-1".into(),
             engine: ENGINE_ID.into(),
             engine_version: engine_version.into(),
             prompt_version: PROMPT_VERSION,
@@ -313,4 +316,122 @@ fn cited_files(voce: &Voce) -> Vec<FileCitato> {
     files.sort_by(|a, b| a.path.cmp(&b.path));
     files.dedup();
     files
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::explain::TEXT_MODEL;
+    use crate::explain::voce::Citazione;
+
+    fn claim(tag: &str) -> Affermazione {
+        Affermazione {
+            text: Testo { it: format!("Frase {tag} in italiano."), en: format!("Sentence {tag} in English.") },
+            cites: vec![Citazione {
+                path: "src/main.rs".into(),
+                lines: "1-1".into(),
+                quote: "let colors = ColorScheme::default();".into(),
+                blob: Some("0".repeat(40)),
+            }],
+        }
+    }
+
+    fn esito(domanda: Domanda, claims: usize, none: bool) -> Esito {
+        Esito {
+            domanda,
+            tenute: (0..claims).map(|n| claim(&format!("{}-{n}", domanda.key()))).collect(),
+            scartate: Vec::new(),
+            none: none.then(|| "no".into()),
+            tentativi: 1,
+            secondi: 1.0,
+        }
+    }
+
+    fn origine() -> Origine {
+        Origine {
+            id: None,
+            owner: "sharkdp".into(),
+            repo: "hexyl".into(),
+            commit: "6".repeat(40),
+            tag: None,
+            release: None,
+            data: "2026-11-30".into(),
+            modello: &TEXT_MODEL,
+        }
+    }
+
+    /// Every question answered, except what `change` says.
+    fn run(change: impl Fn(&Domanda) -> (usize, bool), has_design_files: bool) -> Result<Assemblata, Incompleta> {
+        let esiti: Vec<Esito> = Domanda::all()
+            .into_iter()
+            .map(|domanda| {
+                let (claims, none) = change(&domanda);
+                esito(domanda, claims, none)
+            })
+            .collect();
+        assembla(&origine(), &esiti, has_design_files)
+    }
+
+    #[test]
+    fn nine_answered_questions_give_a_valid_local_entry_with_its_three_faq() {
+        let done = run(|_| (1, false), true).expect("complete");
+        assert_eq!(done.voce.faq.as_ref().map(Vec::len), Some(3));
+        assert_eq!(done.voce.mode.as_deref(), Some("local"));
+        assert!(voce::validate(&done.voce, voce::Scope::Local).is_empty());
+        assert!(done.faq_senza_risposta.is_empty());
+    }
+
+    #[test]
+    fn a_missing_faq_answer_leaves_the_entry_without_faq_and_says_it_is_not_complete() {
+        let done = run(|domanda| (usize::from(domanda.key() != "faq.2"), false), true).expect("the six sections are there");
+        assert_eq!(done.voce.faq, None, "the v2 wants all three or none");
+        assert_eq!(done.faq_senza_risposta.len(), 1);
+        let sheet = Scheda::nuova("0", "http://127.0.0.1:1", &[], &done);
+        assert!(!sheet.complete);
+        assert_eq!(sheet.faq_without_answer, done.faq_senza_risposta);
+    }
+
+    #[test]
+    fn a_part_and_level_without_a_verified_claim_gives_no_entry_and_names_it() {
+        let failed = run(|domanda| (usize::from(domanda.key() != "code.base"), false), true).unwrap_err();
+        assert_eq!(failed.vuote, vec!["code.base".to_string()]);
+    }
+
+    #[test]
+    fn no_design_system_is_declared_only_if_both_questions_say_so_and_no_file_looks_like_one() {
+        let nothing = |domanda: &Domanda| if matches!(domanda.kind, Kind::Section(Part::Design, _)) { (0, true) } else { (1, false) };
+        let declared = run(nothing, false).expect("design_none");
+        assert!(declared.voce.design_none.is_some() && declared.voce.sections.design.base.is_empty());
+        assert!(voce::validate(&declared.voce, voce::Scope::Local).is_empty());
+        let with_files = run(nothing, true).unwrap_err();
+        assert_eq!(
+            with_files.vuote,
+            vec!["design.base".to_string(), "design.advanced".to_string()],
+            "a file that looks like design: the model's word is not enough"
+        );
+        let one_only = run(
+            |domanda| {
+                if domanda.key() == "design.base" {
+                    (0, true)
+                } else if domanda.key() == "design.advanced" {
+                    (0, false)
+                } else {
+                    (1, false)
+                }
+            },
+            false,
+        )
+        .unwrap_err();
+        assert!(!one_only.vuote.is_empty());
+    }
+
+    #[test]
+    fn long_names_get_a_hash_and_odd_ones_a_valid_id() {
+        let long = id_per("someone", &"x".repeat(120));
+        assert!(long.len() <= 80 && voce::is_id(&long), "{long}");
+        assert_ne!(long, id_per("someone", &format!("{}y", "x".repeat(119))));
+        for odd in [("A_b", "c...d"), ("o", ".."), ("o", "r__x")] {
+            assert!(voce::is_id(&id_per(odd.0, odd.1)), "{odd:?} -> {}", id_per(odd.0, odd.1));
+        }
+    }
 }

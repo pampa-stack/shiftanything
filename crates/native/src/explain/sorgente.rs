@@ -12,6 +12,8 @@ pub const MAX_ENTRIES: usize = 100_000;
 /// A file read for a citation is at most this big.
 pub const MAX_FILE: u64 = 1 << 20;
 const README_BYTES: u64 = 64 << 10;
+/// The most text read to look for a sentence the repository wrote itself.
+const WHOLE_TEXT_BYTES: usize = 32 << 20;
 
 pub struct Albero {
     root: PathBuf,
@@ -82,7 +84,8 @@ impl Albero {
         let mut tree = Albero { root, readme: String::new(), paths };
         let readme_name = tree.paths.iter().find(|path| !path.contains('/') && path.to_ascii_lowercase().starts_with("readme")).cloned();
         if let Some(name) = readme_name {
-            tree.readme = tree.read_file(&name, README_BYTES).map(|bytes| String::from_utf8_lossy(&bytes).into_owned()).unwrap_or_default();
+            // Only the start of a long README (a long one is not an error, and the check needs its words).
+            tree.readme = tree.read_prefix(&name, README_BYTES).map(|bytes| String::from_utf8_lossy(&bytes).into_owned()).unwrap_or_default();
         }
         Ok(tree)
     }
@@ -90,6 +93,17 @@ impl Albero {
     /// The folder name the engine keys its index by: it must be different for every commit.
     pub fn name(&self) -> Option<&str> {
         self.root.file_name().and_then(|name| name.to_str())
+    }
+
+    fn read_prefix(&self, path: &str, max: u64) -> Result<Vec<u8>, String> {
+        let full = path.split('/').fold(self.root.clone(), |dir, part| dir.join(part));
+        let meta = fs::symlink_metadata(&full).map_err(|why| format!("{path}: {why}"))?;
+        if !is_plain(&meta) || !meta.is_file() {
+            return Err(format!("{path}: not a plain file"));
+        }
+        let mut data = Vec::new();
+        fs::File::open(&full).and_then(|file| file.take(max).read_to_end(&mut data)).map_err(|why| format!("{path}: {why}"))?;
+        Ok(data)
     }
 
     fn read_file(&self, path: &str, max: u64) -> Result<Vec<u8>, String> {
@@ -148,6 +162,22 @@ impl Sorgente for Albero {
 
     fn percorsi(&self) -> Vec<String> {
         self.paths.clone()
+    }
+
+    fn tutto_il_testo(&self) -> String {
+        let mut text = String::new();
+        for path in &self.paths {
+            if text.len() >= WHOLE_TEXT_BYTES {
+                break;
+            }
+            let Ok(data) = self.read_file(path, MAX_FILE) else { continue };
+            if data.contains(&0) {
+                continue;
+            }
+            text.push_str(&String::from_utf8_lossy(&data));
+            text.push('\n');
+        }
+        text.split_whitespace().collect::<Vec<_>>().join(" ")
     }
 
     fn radice(&self) -> Option<String> {

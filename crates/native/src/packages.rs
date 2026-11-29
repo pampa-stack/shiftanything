@@ -262,7 +262,7 @@ mod tests {
         for recipe in RECIPES.iter().filter(|recipe| recipe.kind == PackageKind::Deb) {
             let app = CraftApp::by_id(recipe.id).unwrap();
             assert!(candidate_names(app, InstallSource::Deb).contains(&recipe.package.to_string()), "{}", recipe.id);
-            assert!(!candidate_names(app, InstallSource::Rpm).contains(&recipe.package.to_string()), "{}", recipe.id);
+            assert_eq!(candidate_names(app, InstallSource::Rpm).contains(&recipe.package.to_string()), recipe.package == recipe.id, "{}", recipe.id);
             let installed = vec![Package {
                 manager: InstallSource::Deb,
                 name: recipe.package.into(),
@@ -273,8 +273,15 @@ mod tests {
             }];
             let found = find(app, &installed, &[InstallSource::Deb]).unwrap();
             assert_eq!(version_of(found).unwrap().to_string(), "1.2.3");
+            // A package named like the app's id (`rescuezilla`) is a candidate for any app of that id; one with its own name
+            // (`clash-verge`) only for the reviewed repository.
             let impostor = CraftApp { repo: "elsewhere/repository", ..*app };
-            assert!(!candidate_names(&impostor, InstallSource::Deb).contains(&recipe.package.to_string()), "{}", recipe.id);
+            assert_eq!(
+                candidate_names(&impostor, InstallSource::Deb).contains(&recipe.package.to_string()),
+                recipe.package == recipe.id,
+                "{}",
+                recipe.id
+            );
         }
     }
 

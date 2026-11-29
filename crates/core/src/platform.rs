@@ -422,6 +422,22 @@ fn receipted_package<'a>(
     Some(kinds.contains(&kind).then(|| release.assets.iter().find(|asset| receipted(repo, release, asset)).map(|asset| (asset, kind))).flatten())
 }
 
+/// For an app of the AX42 lot (`crate::linux_lot`) on Linux x86_64, its package with a receipt in `release`: a
+/// third-party Debian package or AppImage, only that file (docs/install-sources.md). `None` when the app or the
+/// platform is not the lot's, so every other system goes by the rule it had.
+fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if platform != (Platform { os: Os::Linux, arch: Arch::X64 }) {
+        return None;
+    }
+    let recipe = crate::linux_lot::recipe(stems)?;
+    Some(
+        kinds
+            .contains(&recipe.kind)
+            .then(|| release.assets.iter().find(|asset| crate::linux_lot::asset_matches(recipe, release, asset)).map(|asset| (asset, recipe.kind)))
+            .flatten(),
+    )
+}
+
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -435,14 +451,8 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
     if !recipe_platform_verified(stems, platform) {
         return None;
     }
-    // A third-party Debian package or AppImage, only on Linux x86_64 and only the one with a receipt (docs/install-sources.md).
-    if platform == (Platform { os: Os::Linux, arch: Arch::X64 })
-        && let Some(recipe) = crate::linux_lot::recipe(stems)
-    {
-        if !kinds.contains(&recipe.kind) {
-            return None;
-        }
-        return release.assets.iter().find(|asset| crate::linux_lot::asset_matches(recipe, release, asset)).map(|asset| (asset, recipe.kind));
+    if let Some(picked) = lot_package(release, stems, platform, kinds) {
+        return picked;
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return umi_ocr_archive(release, kinds);

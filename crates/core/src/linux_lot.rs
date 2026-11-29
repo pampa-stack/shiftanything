@@ -242,7 +242,7 @@ mod tests {
         for recipe in RECIPES {
             assert_eq!(recipe_of(recipe.id, recipe.repo), Some(recipe));
             assert_eq!(recipe_of(recipe.id, "elsewhere/repository"), None);
-            assert_eq!(executable(recipe.id), recipe.executable);
+            assert_eq!(executable(recipe.id), if recipe.executable.is_empty() { recipe.id } else { recipe.executable });
         }
         assert_eq!(executable("photocraft"), "photocraft");
     }

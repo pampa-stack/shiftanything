@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.24.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\effectcraft-v0.24.1.json
+OFFICIAL https://github.com/storytold/effectcraft/releases/download/v0.24.1/effectcraft-0.24.1-windows-x64.msi bytes=64159744 sha256=4bda68bafb4325f96e794b81819a1e6c4b2a42c012c3c82aa2ce8a668b70b295
+AFTER version=0.24.1 source=Msi location=C:\Program Files\ArtCraft\EffectCraft\effectcraft.exe package={C403FFD8-C301-439A-8BB1-DEDBB478F537}
+VERIFIED effectcraft-0.24.1-windows-x64.msi v0.24.1 bytes=64159744 sha256=4bda68bafb4325f96e794b81819a1e6c4b2a42c012c3c82aa2ce8a668b70b295
+PASS install 6.9s: EffectCraft installed: 0.24.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\effectcraft.txt
+### launch old
+BEFORE version=0.24.1 source=Msi location=C:\Program Files\ArtCraft\EffectCraft\effectcraft.exe package={C403FFD8-C301-439A-8BB1-DEDBB478F537}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name          Id MainWindowTitle                       FileVersion
+----          -- ---------------                       -----------
+effectcraft 6248 EffectCraft - Untitled Project.ecproj 0.24.1     
+effectcraft 7476                                       0.24.1     
+
+
+
+KILLED 2
+### update v0.25.1
+BEFORE version=0.24.1 source=Msi location=C:\Program Files\ArtCraft\EffectCraft\effectcraft.exe package={C403FFD8-C301-439A-8BB1-DEDBB478F537}
+RELEASE_JSON C:/sq/w50/releases\effectcraft-v0.25.1.json
+OFFICIAL https://github.com/storytold/effectcraft/releases/download/v0.25.1/effectcraft-0.25.1-windows-x64.msi bytes=70451200 sha256=6dc25ea09779707783c64d74c17234f4f937970ccc5193383ba90c39907becf2
+AFTER version=0.25.1 source=Msi location=C:\Program Files\ArtCraft\EffectCraft\effectcraft.exe package={8F2929E4-8F77-463B-AAA3-B1C7172A0B7B}
+VERIFIED effectcraft-0.25.1-windows-x64.msi v0.25.1 bytes=70451200 sha256=6dc25ea09779707783c64d74c17234f4f937970ccc5193383ba90c39907becf2
+PASS update 4.4s: EffectCraft updated to 0.25.1
+EXIT=0
+### launch new
+BEFORE version=0.25.1 source=Msi location=C:\Program Files\ArtCraft\EffectCraft\effectcraft.exe package={8F2929E4-8F77-463B-AAA3-B1C7172A0B7B}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name          Id MainWindowTitle                       FileVersion
+----          -- ---------------                       -----------
+effectcraft 1860 EffectCraft - Untitled Project.ecproj 0.25.1     
+effectcraft 8136                                       0.25.1     
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=0.25.1 source=Msi location=C:\Program Files\ArtCraft\EffectCraft\effectcraft.exe package={8F2929E4-8F77-463B-AAA3-B1C7172A0B7B}
+AFTER none
+PASS uninstall 1.0s: EffectCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\effectcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

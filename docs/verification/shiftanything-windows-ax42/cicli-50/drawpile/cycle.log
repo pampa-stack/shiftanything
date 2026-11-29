@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install 2.3.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\drawpile-2.3.0.json
+OFFICIAL https://github.com/drawpile/Drawpile/releases/download/2.3.0/Drawpile-2.3.0-x86_64.msi bytes=23859200 sha256=cc3555d0af30ec2081f80af1ee6fc1dab49129cb20e750320c56e1d7a1e29639
+AFTER version=2.3.0 source=Msi location=C:\Program Files\Drawpile\drawpile.exe package={09D7941B-505D-47CF-B388-F8EAB622FE23}
+VERIFIED Drawpile-2.3.0-x86_64.msi 2.3.0 bytes=23859200 sha256=cc3555d0af30ec2081f80af1ee6fc1dab49129cb20e750320c56e1d7a1e29639
+PASS install 5.7s: Drawpile installed: 2.3.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\drawpile.txt
+### launch old
+BEFORE version=2.3.0 source=Msi location=C:\Program Files\Drawpile\drawpile.exe package={09D7941B-505D-47CF-B388-F8EAB622FE23}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name        Id MainWindowTitle     FileVersion
+----        -- ---------------     -----------
+drawpile 10464 Untitled - Drawpile 2.3.0.99   
+
+
+
+KILLED 1
+### update 2.3.1
+BEFORE version=2.3.0 source=Msi location=C:\Program Files\Drawpile\drawpile.exe package={09D7941B-505D-47CF-B388-F8EAB622FE23}
+RELEASE_JSON C:/sq/w50/releases\drawpile-2.3.1.json
+OFFICIAL https://github.com/drawpile/Drawpile/releases/download/2.3.1/Drawpile-2.3.1-x86_64.msi bytes=25268224 sha256=7c3744692c0d21055b752fa959839830c009f8251271560d382b525a760912eb
+AFTER version=2.3.1 source=Msi location=C:\Program Files\Drawpile\drawpile.exe package={F8974227-E32B-473F-8C5E-40F6CD80571F}
+VERIFIED Drawpile-2.3.1-x86_64.msi 2.3.1 bytes=25268224 sha256=7c3744692c0d21055b752fa959839830c009f8251271560d382b525a760912eb
+PASS update 12.9s: Drawpile updated to 2.3.1
+EXIT=0
+### launch new
+BEFORE version=2.3.1 source=Msi location=C:\Program Files\Drawpile\drawpile.exe package={F8974227-E32B-473F-8C5E-40F6CD80571F}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name        Id MainWindowTitle     FileVersion
+----        -- ---------------     -----------
+drawpile 10744 Untitled - Drawpile 2.3.1.99   
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=2.3.1 source=Msi location=C:\Program Files\Drawpile\drawpile.exe package={F8974227-E32B-473F-8C5E-40F6CD80571F}
+AFTER none
+PASS uninstall 6.7s: Drawpile was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\drawpile.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

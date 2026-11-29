@@ -436,7 +436,7 @@ impl Http {
                     let target = header("location").ok_or_else(|| failed("Nightly redirect has no Location".into()))?;
                     let next = nightly_redirect(&current, target).map_err(failed)?;
                     // Production assets stay on TLS; a test fixture may redirect only to loopback HTTP.
-                    if !next.starts_with("https://") && !(is_loopback(&current) && is_loopback(&next)) {
+                    if !(next.starts_with("https://") || (is_loopback(&current) && is_loopback(&next))) {
                         return Err(failed("Nightly redirect must retain HTTPS".into()));
                     }
                     current = next;

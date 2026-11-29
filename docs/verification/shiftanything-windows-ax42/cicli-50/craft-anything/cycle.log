@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.6.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\craft-anything-v0.6.0.json
+OFFICIAL https://github.com/storytold/craft-anything/releases/download/v0.6.0/craft-anything-0.6.0-windows-x64.msi bytes=57507840 sha256=a650c94819e6f8f6edccb2bbd804130413a273148a746edaff07e3590c75d042
+AFTER version=0.6.0 source=Msi location=C:\Program Files\Craft Anything\craft-anything.exe package={886E6E4E-1646-4541-9A9E-3DACEAFB95D5}
+VERIFIED craft-anything-0.6.0-windows-x64.msi v0.6.0 bytes=57507840 sha256=a650c94819e6f8f6edccb2bbd804130413a273148a746edaff07e3590c75d042
+PASS install 2.8s: Craft Anything installed: 0.6.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\craft-anything.txt
+### launch old
+BEFORE version=0.6.0 source=Msi location=C:\Program Files\Craft Anything\craft-anything.exe package={886E6E4E-1646-4541-9A9E-3DACEAFB95D5}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name             Id MainWindowTitle FileVersion
+----             -- --------------- -----------
+craft-anything 4556 Craft Anything  0.6.0      
+
+
+
+KILLED 1
+### update v0.6.1
+BEFORE version=0.6.0 source=Msi location=C:\Program Files\Craft Anything\craft-anything.exe package={886E6E4E-1646-4541-9A9E-3DACEAFB95D5}
+RELEASE_JSON C:/sq/w50/releases\craft-anything-v0.6.1.json
+OFFICIAL https://github.com/storytold/craft-anything/releases/download/v0.6.1/craft-anything-0.6.1-windows-x64.msi bytes=58265600 sha256=e0d4daf96d657f98efda7348b20d399b183f2411cde00aea0116a685e6af2cdd
+AFTER version=0.6.1 source=Msi location=C:\Program Files\Craft Anything\craft-anything.exe package={DC65D4B9-B9F7-41B3-95E5-C7C6A5700C2E}
+VERIFIED craft-anything-0.6.1-windows-x64.msi v0.6.1 bytes=58265600 sha256=e0d4daf96d657f98efda7348b20d399b183f2411cde00aea0116a685e6af2cdd
+PASS update 5.9s: Craft Anything updated to 0.6.1
+EXIT=0
+### launch new
+BEFORE version=0.6.1 source=Msi location=C:\Program Files\Craft Anything\craft-anything.exe package={DC65D4B9-B9F7-41B3-95E5-C7C6A5700C2E}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name             Id MainWindowTitle FileVersion
+----             -- --------------- -----------
+craft-anything 6352 Craft Anything  0.6.1      
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.6.1 source=Msi location=C:\Program Files\Craft Anything\craft-anything.exe package={DC65D4B9-B9F7-41B3-95E5-C7C6A5700C2E}
+AFTER none
+PASS uninstall 1.0s: Craft Anything was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\craft-anything.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

@@ -1683,19 +1683,146 @@ pub fn ente_auth_tag_from_download(location: &str) -> Option<String> {
     (name == format!("ente-{tag}.dmg")).then(|| tag.to_string())
 }
 
+/// How a reviewed official Windows x64 MSI registers itself where that differs from the app's catalog
+/// identity. Empty lists keep the catalog's: its name, its publisher and `<id>.exe` in a folder
+/// named after the app.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WindowsMsiRecipe {
+    /// The repository whose releases carry the reviewed packages.
+    pub repo: &'static str,
+    /// `DisplayName` values the uninstall record may carry.
+    pub display_names: &'static [&'static str],
+    /// A `DisplayName` that also names the version, matched by this prefix (`VSCodium 1.143.17232 (x64)`).
+    pub display_prefix: Option<&'static str>,
+    /// `Publisher` values the uninstall record may carry.
+    pub publishers: &'static [&'static str],
+    /// Install folders below Program Files or the per-user Programs folder.
+    pub folders: &'static [&'static str],
+    /// Executables, relative to the install folder.
+    pub exes: &'static [&'static str],
+    /// The registered `DisplayVersion` adds a fourth number to the release version (`5.14.3.0`).
+    pub four_part_version: bool,
+}
+
+impl WindowsMsiRecipe {
+    const fn catalog(repo: &'static str) -> Self {
+        Self { repo, display_names: &[], display_prefix: None, publishers: &[], folders: &[], exes: &[], four_part_version: false }
+    }
+
+    const fn publisher(repo: &'static str, publishers: &'static [&'static str]) -> Self {
+        Self { publishers, ..Self::catalog(repo) }
+    }
+}
+
+/// The reviewed Windows x64 MSI recipe of an app, if it has one.
+pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
+    use crate::curated as c;
+    let recipe = WindowsMsiRecipe::catalog;
+    let publisher = WindowsMsiRecipe::publisher;
+    Some(match id {
+        "lightcraft" => recipe("storytold/lightcraft"),
+        "photocraft" => recipe("storytold/photocraft"),
+        "anicraft" => recipe("storytold/anicraft"),
+        "soundcraft" => recipe("storytold/soundcraft"),
+        "texturecraft" => recipe("storytold/texturecraft"),
+        "wordcraft" => recipe("storytold/wordcraft"),
+        "cadcraft" => recipe("storytold/cadcraft"),
+        "craft-anything" => recipe("storytold/craft-anything"),
+        "deckcraft" => recipe("storytold/deckcraft"),
+        "designcraft" => recipe("storytold/designcraft"),
+        "effectcraft" => recipe("storytold/effectcraft"),
+        "figcraft" => recipe("storytold/figcraft"),
+        "filmcraft" => recipe("storytold/filmcraft"),
+        "gridcraft" => recipe("storytold/gridcraft"),
+        "pdfcraft" => recipe("storytold/pdfcraft"),
+        "vectorcraft" => recipe("storytold/vectorcraft"),
+        "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "keepassxc" => recipe(c::KEEPASSXC.repo),
+        "drawio" => recipe(c::DRAWIO.repo),
+        "libreoffice" => recipe(c::LIBREOFFICE.repo),
+        "handy" => publisher(c::HANDY.repo, &["pais"]),
+        "naps2" => publisher(c::NAPS2.repo, &["NAPS2 Software"]),
+        "onionshare" => publisher(c::ONIONSHARE.repo, &["Micah Lee, et al."]),
+        "rapidraw" => publisher(c::RAPIDRAW.repo, &["github"]),
+        "rustdesk" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::RUSTDESK.repo, &["Purslane Tech Pte. Ltd."]) },
+        "bruno" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::BRUNO.repo, &["Anoop M D"]) },
+        "zulip" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::ZULIP.repo, &["Kandra Labs, Inc."]) },
+        "termix" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::TERMIX.repo, &["Karmaa"]) },
+        "cryptomator" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::CRYPTOMATOR.repo, &["Skymatic GmbH"]) },
+        "onlyoffice" => WindowsMsiRecipe {
+            display_names: &["ONLYOFFICE"],
+            folders: &["ONLYOFFICE\\DesktopEditors"],
+            exes: &["DesktopEditors.exe"],
+            four_part_version: true,
+            ..publisher(c::ONLYOFFICE.repo, &["Ascensio System SIA"])
+        },
+        "deskreen" => WindowsMsiRecipe {
+            display_names: &["Deskreen CE"],
+            folders: &["deskreen-ce"],
+            exes: &["Deskreen CE.exe"],
+            four_part_version: true,
+            ..publisher(c::DESKREEN.repo, &["deskreen.com"])
+        },
+        "simplex-chat" => WindowsMsiRecipe {
+            display_names: &["SimpleX"],
+            folders: &["SimpleX"],
+            exes: &["SimpleX.exe"],
+            ..publisher(c::SIMPLEX_CHAT.repo, &["Unknown"])
+        },
+        "epicenter-whispering" => WindowsMsiRecipe { exes: &["whispering.exe"], ..publisher(c::WHISPERING.repo, &["Braden Wong"]) },
+        "meetily" => WindowsMsiRecipe { display_names: &["meetily"], ..publisher(c::MEETILY.repo, &["Meetily", "meetily"]) },
+        "vscodium" => WindowsMsiRecipe { display_prefix: Some("VSCodium "), exes: &["VSCodium.exe"], ..publisher(c::VSCODIUM.repo, &["VSCodium"]) },
+        "anki" => publisher(c::ANKI.repo, &["Damien Elmes"]),
+        "audacity" => WindowsMsiRecipe {
+            display_names: &["Audacity 4.0"],
+            folders: &["Audacity 4"],
+            exes: &["bin\\Audacity4.exe"],
+            four_part_version: true,
+            ..publisher(c::AUDACITY.repo, &["Audacity"])
+        },
+        "musescore" => WindowsMsiRecipe {
+            display_names: &["MuseScore Studio 4"],
+            folders: &["MuseScore 4"],
+            exes: &["bin\\MuseScore4.exe"],
+            four_part_version: true,
+            ..publisher(c::MUSESCORE.repo, &["MuseScore Limited"])
+        },
+        "pdfsam-basic" => {
+            WindowsMsiRecipe { exes: &["pdfsam.exe"], four_part_version: true, ..publisher(c::PDFSAM_BASIC.repo, &["Sober Lemur S.r.l."]) }
+        }
+        "atomic-chat" => WindowsMsiRecipe { exes: &["Atomic-Chat.exe"], ..publisher(c::ATOMIC_CHAT.repo, &["Atomic Mail Systems"]) },
+        "qownnotes" => publisher(c::QOWNNOTES.repo, &["Patrizio Bekerle"]),
+        "drawpile" => publisher(c::DRAWPILE.repo, &["Drawpile contributors"]),
+        "flameshot" => WindowsMsiRecipe { exes: &["bin\\flameshot.exe"], ..publisher(c::FLAMESHOT.repo, &["flameshot-org"]) },
+        "nomacs" => {
+            WindowsMsiRecipe { display_names: &["nomacs - Image Lounge"], exes: &["bin\\nomacs.exe"], ..publisher(c::NOMACS.repo, &["TU Wien"]) }
+        }
+        "qalculate" => WindowsMsiRecipe {
+            display_names: &["Qalculate!"],
+            folders: &["Qalculate"],
+            exes: &["qalculate.exe"],
+            ..publisher(c::QALCULATE.repo, &["Hanna Knutsson"])
+        },
+        "pdfarranger" => WindowsMsiRecipe {
+            folders: &["PDF Arranger", "pdfarranger"],
+            exes: &["pdfarranger.exe"],
+            ..publisher(c::PDFARRANGER.repo, &["The PDF Arranger team"])
+        },
+        "openpencil" => publisher(c::OPEN_PENCIL.repo, &["dannote"]),
+        "screentogif" => publisher(c::SCREENTOGIF.repo, &["Nicke Manarin"]),
+        "locally-uncensored" => WindowsMsiRecipe { exes: &["locally-uncensored.exe"], ..publisher(c::LOCALLY_UNCENSORED.repo, &["PurpleDoubleD"]) },
+        "jasp" => WindowsMsiRecipe {
+            display_names: &["JASP Statistical Software"],
+            exes: &["JASPDesktop.exe"],
+            ..publisher(c::JASP.repo, &["JASP Services B.V."])
+        },
+        _ => return None,
+    })
+}
+
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
-    match id {
-        "lightcraft" => Some("storytold/lightcraft"),
-        "photocraft" => Some("storytold/photocraft"),
-        "soundcraft" => Some("storytold/soundcraft"),
-        "texturecraft" => Some("storytold/texturecraft"),
-        "wordcraft" => Some("storytold/wordcraft"),
-        "keepassxc" => Some(crate::curated::KEEPASSXC.repo),
-        "drawio" => Some(crate::curated::DRAWIO.repo),
-        "libreoffice" => Some(crate::curated::LIBREOFFICE.repo),
-        _ => None,
-    }
+    windows_msi_recipe(id).map(|recipe| recipe.repo)
 }
 
 /// Admit only the exact official x64 MSI whose signed package was reviewed.
@@ -1706,7 +1833,8 @@ pub fn reviewed_windows_msi_asset(repo: &str, release: &Release, asset: &Asset) 
             && release.version.as_ref().and_then(libreoffice_windows_msi).as_ref() == Some(asset);
     }
     !release.prerelease
-        && release.version.as_ref().is_some_and(|version| release.tag.strip_prefix('v').unwrap_or(&release.tag) == version.to_string())
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
         && asset.name.ends_with(".msi")
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
@@ -1734,18 +1862,22 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("magiksoft/aider-desk", "v0.93.0") => {
             &[("aider-desk-0.93.0-macos-arm64.dmg", 338_687_954, "b166d37fc423172df8f38e6b2af44baa216d470f82241b0fe8cb4af6c47b25a8")]
         }
-        ("zulip/zulip-desktop", "v5.14.2") => {
-            &[("Zulip-5.14.2-arm64.dmg", 123_295_839, "e54a5e6bcd0150914cf2a2942ccf8ac8df58aa1102039dc66d47af79c6d28776")]
-        }
-        ("zulip/zulip-desktop", "v5.14.3") => {
-            &[("Zulip-5.14.3-arm64.dmg", 123_486_500, "ef1cd8427f54553f828ece1db8eca2acd4f28dc41a298e5aaf33a29db49343f4")]
-        }
-        ("onionshare/onionshare", "v2.7.2") => {
-            &[("OnionShare-2.7.2.dmg", 183_956_471, "1723fc3ffe50208fd6a32e59118f379183881194ebdab351ce69b5e40a1caf0e")]
-        }
-        ("onionshare/onionshare", "v2.7.3") => {
-            &[("OnionShare-2.7.3.dmg", 184_429_470, "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03")]
-        }
+        ("zulip/zulip-desktop", "v5.14.2") => &[
+            ("Zulip-5.14.2-arm64.dmg", 123_295_839, "e54a5e6bcd0150914cf2a2942ccf8ac8df58aa1102039dc66d47af79c6d28776"),
+            ("Zulip-5.14.2-x64.msi", 128_851_968, "f549d0ed26954f866fab358e012191d154a397f526cd57b3f57853e206cbc435"),
+        ],
+        ("zulip/zulip-desktop", "v5.14.3") => &[
+            ("Zulip-5.14.3-arm64.dmg", 123_486_500, "ef1cd8427f54553f828ece1db8eca2acd4f28dc41a298e5aaf33a29db49343f4"),
+            ("Zulip-5.14.3-x64.msi", 128_995_328, "975955cbee2af945e8c4875c99dadddcf9ecc3d7a0a6a3d9ccdfe8c423cffbdc"),
+        ],
+        ("onionshare/onionshare", "v2.7.2") => &[
+            ("OnionShare-2.7.2.dmg", 183_956_471, "1723fc3ffe50208fd6a32e59118f379183881194ebdab351ce69b5e40a1caf0e"),
+            ("OnionShare-win64-2.7.2.msi", 145_768_448, "4844b23ab16e7f78954f185b3fd164aed6c53b81574e05206d6e7278f2acd54d"),
+        ],
+        ("onionshare/onionshare", "v2.7.3") => &[
+            ("OnionShare-2.7.3.dmg", 184_429_470, "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03"),
+            ("OnionShare-win64-2.7.3.msi", 146_554_880, "0a0d3d60511b699ea6a091aef0698331c9d019a51fe69bd65486b46f6ef9fb6e"),
+        ],
         ("MarkEdit-app/MarkEdit", "v1.37.0") => {
             &[("MarkEdit-1.37.0-apple-silicon.dmg", 3_418_554, "d3d576d7066a7ee6ff83de608552d55a0d5f3d3c8c238e222aaf86d8af01cd89")]
         }
@@ -1857,12 +1989,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("freeplane/freeplane", "release-1.13.5") => {
             &[("Freeplane-1.13.5-apple.dmg", 147_343_258, "14e0badf46ac98aa3919503700772c66c02b59c0bba4711c370d149838d6acfb")]
         }
-        ("cjpais/Handy", "v0.10.1") => {
-            &[("Handy_0.10.1_amd64.AppImage", 123_988_472, "f89e267b89983d069a9cbfa74b5e93aa3fa04455702b84fb55a5e6792048395f")]
-        }
+        ("cjpais/Handy", "v0.10.1") => &[
+            ("Handy_0.10.1_amd64.AppImage", 123_988_472, "f89e267b89983d069a9cbfa74b5e93aa3fa04455702b84fb55a5e6792048395f"),
+            ("Handy_0.10.1_x64_en-US.msi", 32_923_648, "249f3d89fd4fbb0ce8ad9acc8d1e611bd09362f04329c0f87813945ce816eb49"),
+        ],
         ("cjpais/Handy", "v0.10.2") => &[
             ("Handy_0.10.2_aarch64.dmg", 14_979_688, "b8b893fbf9e8262abb0e363cb0ac6715cc69eac2fd6ffd8c0785278083a0e3ca"),
             ("Handy_0.10.2_amd64.AppImage", 124_029_432, "17c5f1a4a33f9c4c5c234a084cc0aaf766f3a5b62662e02d70e51161800ace17"),
+            ("Handy_0.10.2_x64_en-US.msi", 32_935_936, "7f42865ed359836a185ec4eabbea339bb7a54dcb1332ce6558e3781ce9927b29"),
         ],
         ("localsend/localsend", "v1.19.0") => &[
             ("LocalSend-1.19.0.dmg", 52_878_051, "5645789cc976298b893267c025f0945d8673baed3bb302a201eb8b96991e43d4"),
@@ -1891,12 +2025,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("HandBrake/HandBrake", "1.11.2") => {
             &[("HandBrake-1.11.2.dmg", 47_978_117, "4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7")]
         }
-        ("Zackriya-Solutions/meetily", "v0.4.1") => {
-            &[("meetily_0.4.1_aarch64.dmg", 47_951_342, "16f84b1769619ba3da93bc43e9c1fa3320ce2b00cc9e99225a3d21302770eaf5")]
-        }
-        ("Zackriya-Solutions/meetily", "v0.5.0") => {
-            &[("meetily_0.5.0_aarch64.dmg", 48_053_942, "c7ac63bf80c4085d95388e6c569c95f9a7bcb1b539f3fe964f4522c63eac2ef3")]
-        }
+        ("Zackriya-Solutions/meetily", "v0.4.1") => &[
+            ("meetily_0.4.1_aarch64.dmg", 47_951_342, "16f84b1769619ba3da93bc43e9c1fa3320ce2b00cc9e99225a3d21302770eaf5"),
+            ("meetily_0.4.1_x64_en-US.msi", 68_653_056, "fe31ec9fb247821de411e95635c43a3399354dd8a2ce9263460412b021a4d72b"),
+        ],
+        ("Zackriya-Solutions/meetily", "v0.5.0") => &[
+            ("meetily_0.5.0_aarch64.dmg", 48_053_942, "c7ac63bf80c4085d95388e6c569c95f9a7bcb1b539f3fe964f4522c63eac2ef3"),
+            ("meetily_0.5.0_x64_en-US.msi", 68_816_896, "34333b28a2f8f5851ee546e5f917e2612dcca36729d1d6989a7854a86ba4d7ba"),
+        ],
         ("Rizzo-AI-Academy/rizzo-pii", "v2.1.0") => {
             &[("Rizzo-PII-2.1.0-macOS-arm64.dmg", 132_561_673, "f94fd21db84e9e355b9bd873c50686ead334e38bebed39ae6daf7f54c336dfe7")]
         }
@@ -1906,10 +2042,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("audacity/audacity", "Audacity-4.0.1") => &[
             ("audacity-linux-4.0.1-x86_64.AppImage", 73_755_128, "ca2f04f172124d1f18ac608749854c5d31f04ab266a758c348190c05d9b2087c"),
             ("audacity-macOS-4.0.1-arm64.dmg", 50_034_126, "278c8647b78c77af7f07dbd5e7d9bfc950bc14168047b65738716b61d12055ec"),
+            ("audacity-win-4.0.1-x86_64.msi", 49_795_072, "efb652bf04168f5d4893f28b7cefaaf5ef385d9251544540ac774e3bf54793a3"),
         ],
         ("audacity/audacity", "Audacity-4.0.2") => &[
             ("audacity-linux-4.0.2-x86_64.AppImage", 73_726_456, "a5f8787aa13cdb500a60fc013403b986776876b960cca962bc6e7fff066172f3"),
             ("audacity-macOS-4.0.2-arm64.dmg", 50_030_766, "fd462da6204cbf9758b44c7ce1c29d5fe5cab4f31ba308d33c125f1b170401c3"),
+            ("audacity-win-4.0.2-x86_64.msi", 49_823_744, "ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22"),
         ],
         ("keepassxreboot/keepassxc", "2.7.12") => &[
             ("KeePassXC-2.7.12-arm64.dmg", 34_360_675, "65f4f63607180c0a15794b4a4068f85e99ed5391c87c1fb9312648f1b36fed40"),
@@ -1955,21 +2093,25 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ],
         ("exelban/stats", "v3.1.0") => &[("Stats.dmg", 8_257_600, "a5f16b6606c8bd1fc847439a3b4a507153837167cb333514954882c2bc31e0e7")],
         ("exelban/stats", "v3.1.1") => &[("Stats.dmg", 8_386_915, "2fbe64690251e5c92102a2091052c76f440561397fcb7e0246821c331386bdd9")],
-        ("EpicenterHQ/epicenter", "v7.9.0") => {
-            &[("Whispering_7.9.0_aarch64.dmg", 15_206_641, "6a0e45d47ecdb2ada6afa8309914dd73c03db896fd153272e0891976867851c7")]
-        }
-        ("EpicenterHQ/epicenter", "v7.11.0") => {
-            &[("Whispering_7.11.0_aarch64.dmg", 15_606_745, "7c15883a5562e594633e2636db5abbc8197b8ae93c4714711bf802b531eaf2d0")]
-        }
+        ("EpicenterHQ/epicenter", "v7.9.0") => &[
+            ("Whispering_7.9.0_aarch64.dmg", 15_206_641, "6a0e45d47ecdb2ada6afa8309914dd73c03db896fd153272e0891976867851c7"),
+            ("Whispering_7.9.0_x64_en-US.msi", 24_821_760, "1c3dca5caf1de50fc476aaab5b1303a971e7d99da856503ca1e86bcc673ab1ab"),
+        ],
+        ("EpicenterHQ/epicenter", "v7.11.0") => &[
+            ("Whispering_7.11.0_aarch64.dmg", 15_606_745, "7c15883a5562e594633e2636db5abbc8197b8ae93c4714711bf802b531eaf2d0"),
+            ("Whispering_7.11.0_x64_en-US.msi", 23_764_992, "e6d56e8503334b5efe8451ccbde31f90505fbe657aa53f36736367e152cc6f9c"),
+        ],
         ("ente/ente", "auth-v4.4.26") => &[("ente-auth-v4.4.26.dmg", 46_193_389, "f063d87dc247feed7dba0ecdae208ffc22f9b5b2de0c58506394a2cae0610ada")],
         ("ente/ente", "auth-v4.4.27") => &[("ente-auth-v4.4.27.dmg", 58_891_715, "9c05d588b612d697f50d5b54cce1677cfac3c38a9aa32910279f68cd81f6c718")],
         ("cryptomator/cryptomator", "1.19.6") => &[
             ("cryptomator-1.19.6-x86_64.AppImage", 59_075_064, "a6167f6ab3c5f161b31726b94bcf0abcb7f78c857b16e485adeb8e5096b74acd"),
             ("Cryptomator-1.19.6-arm64.dmg", 58_714_109, "fdfc8ef50b10baca1078b7a9edf404e330363c8a3a40fda29f86dd5d3a0a0b02"),
+            ("Cryptomator-1.19.6-x64.msi", 53_243_904, "ad416a6dff6ad969c2c346a9050b650e49fe5da9ac30c948148ae6b8412ebbce"),
         ],
         ("cryptomator/cryptomator", "1.19.7") => &[
             ("cryptomator-1.19.7-x86_64.AppImage", 59_075_064, "7f0367d8b83fcda665016e1a907683a9037e61589f2493c4206ea850d55fef4e"),
             ("Cryptomator-1.19.7-arm64.dmg", 58_716_219, "c4818d38cb3f9919bfe276c812714596cc50da4d01a82ac2f22bf2e64b441677"),
+            ("Cryptomator-1.19.7-x64.msi", 53_231_616, "e8079987c521549ed32ca37db2480417f31824ef847771428590f01c9e2442f5"),
         ],
         ("ActivityWatch/activitywatch", "v0.14.2") => &[
             ("activitywatch-v0.14.2-macos-arm64.dmg", 65_835_856, "8341d56b5b43a60ca04ea2a3cc5ffbfb5e661cdb6430145d9ceb0f49dca63d65"),
@@ -2038,12 +2180,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("sqlitebrowser/sqlitebrowser", "v3.13.1") => {
             &[("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e")]
         }
-        ("storytold/craft-anything", "v0.6.0") => {
-            &[("craft-anything-0.6.0-macos-universal.dmg", 133_747_537, "c88b5b128eb2e827d232a910c026c7b23bb4c7002cf0e2d32fff48fbb675d8b5")]
-        }
-        ("storytold/craft-anything", "v0.6.1") => {
-            &[("craft-anything-0.6.1-macos-universal.dmg", 135_621_623, "bbb777d221a4ffe693323c1b6e625f02e71bfa04d74d32a5d50c4542655ed664")]
-        }
+        ("storytold/craft-anything", "v0.6.0") => &[
+            ("craft-anything-0.6.0-macos-universal.dmg", 133_747_537, "c88b5b128eb2e827d232a910c026c7b23bb4c7002cf0e2d32fff48fbb675d8b5"),
+            ("craft-anything-0.6.0-windows-x64.msi", 57_507_840, "a650c94819e6f8f6edccb2bbd804130413a273148a746edaff07e3590c75d042"),
+        ],
+        ("storytold/craft-anything", "v0.6.1") => &[
+            ("craft-anything-0.6.1-macos-universal.dmg", 135_621_623, "bbb777d221a4ffe693323c1b6e625f02e71bfa04d74d32a5d50c4542655ed664"),
+            ("craft-anything-0.6.1-windows-x64.msi", 58_265_600, "e0d4daf96d657f98efda7348b20d399b183f2411cde00aea0116a685e6af2cdd"),
+        ],
         ("storytold/lightcraft", "v0.21.0") => {
             &[("lightcraft-0.21.0-windows-x64.msi", 99_975_168, "e900ac8e70b2212c71b85190e4e1f75111e48c4f776b28d93963eac5c807d7ef")]
         }
@@ -2136,12 +2280,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("Mintplex-Labs/anything-llm", "v1.20.0") => {
             &[("AnythingLLMDesktop-Silicon.dmg", 604_481_437, "eb5d0702d86ba7452660efcb6482141e8da863e397e802498a3884f21404aade")]
         }
-        ("usebruno/bruno", "v4.3.0") => {
-            &[("bruno_4.3.0_arm64_mac.dmg", 167_922_780, "bb4c4d8de817a6f529880627606137fd16346ddece547c6a0862e84bd1cc69bf")]
-        }
-        ("usebruno/bruno", "v4.4.0") => {
-            &[("bruno_4.4.0_arm64_mac.dmg", 183_254_552, "b9e7a4d8a371578116c67c20ae2892e840324d58be5a0407b2623701dd40f2a3")]
-        }
+        ("usebruno/bruno", "v4.3.0") => &[
+            ("bruno_4.3.0_arm64_mac.dmg", 167_922_780, "bb4c4d8de817a6f529880627606137fd16346ddece547c6a0862e84bd1cc69bf"),
+            ("bruno_4.3.0_x64_win.msi", 135_000_064, "551768b18db4232133511d2422c4a407c40f7867dac001368ed8eafb2cee1efa"),
+        ],
+        ("usebruno/bruno", "v4.4.0") => &[
+            ("bruno_4.4.0_arm64_mac.dmg", 183_254_552, "b9e7a4d8a371578116c67c20ae2892e840324d58be5a0407b2623701dd40f2a3"),
+            ("bruno_4.4.0_x64_win.msi", 157_818_880, "c3c8e78d42913d811dbcba3c697d1b0d7df112157c1bd7be257819906fb70848"),
+        ],
         ("iOfficeAI/AionUi", "v2.2.1") => {
             &[("AionUi-2.2.1-mac-arm64.dmg", 289_988_054, "e2fe252c8bee966099413cdb449cc7694429ab9fb48e1e32df135e41d414b648")]
         }
@@ -2195,12 +2341,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("simplex-chat/simplex-chat", "v7.1.3") => {
             &[("simplex-desktop-macos-aarch64.dmg", 281_471_349, "9642c6fc18ba0ea07b83afab92f77a76fb069fd85695313ce3c35496fa0d0644")]
         }
-        ("simplex-chat/simplex-chat", "v7.1.4") => {
-            &[("simplex-desktop-macos-aarch64.dmg", 281_579_270, "d6aae0906b8adf9c18299cb795d7bd5ef79dd007d40ace37912cfb61d3617f7e")]
-        }
-        ("simplex-chat/simplex-chat", "v7.1.5") => {
-            &[("simplex-desktop-macos-aarch64.dmg", 259_033_146, "c4bd1fa156aa5c2d32a14491845734ff3b2bb633a53cca271ddbbf0e97be6e6d")]
-        }
+        ("simplex-chat/simplex-chat", "v7.1.4") => &[
+            ("simplex-desktop-macos-aarch64.dmg", 281_579_270, "d6aae0906b8adf9c18299cb795d7bd5ef79dd007d40ace37912cfb61d3617f7e"),
+            ("simplex-desktop-windows-x86_64.msi", 265_969_664, "3979dda4c44f67e7bfcb5c8fd2378537b72af6e7e3c73118344935a2e5c31b0b"),
+        ],
         ("mudler/LocalAI", "v5.0.0") => &[("LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62")],
         ("mudler/LocalAI", "v5.0.1") => &[("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85")],
         ("HKUDS/DeepTutor", "v1.7.3") => {
@@ -2385,10 +2529,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("open-pencil/open-pencil", "v0.16.0") => &[
             ("OpenPencil_0.16.0_amd64.AppImage", 96_438_776, "a7d893ac35367c8ea000b00890136ce5861a13bf2574b44760f77849cfdf77a2"),
             ("OpenPencil_0.16.0_aarch64.dmg", 16_213_804, "000976fa54233d324f38842203d87976331733f5de68480c66d7fbcf0a877d09"),
+            ("OpenPencil_0.16.0_x64_en-US.msi", 16_080_896, "ae728c37173bec562affd433b797621094cbbdcc4bb0335f9a727e6863801162"),
         ],
         ("open-pencil/open-pencil", "v0.17.0") => &[
             ("OpenPencil_0.17.0_amd64.AppImage", 99_834_360, "43da3dbd7a223a103692dd2d9193a86f8ddcb3db7577bd373949aae8455e94fc"),
             ("OpenPencil_0.17.0_aarch64.dmg", 19_490_106, "72c1332fe713ed97b52cc5f45811f55dc350ec4bd02dbdd8e8db4d54196018ba"),
+            ("OpenPencil_0.17.0_x64_en-US.msi", 19_308_544, "e465f835cedff4c91e6b3a95ec017c7e1d9280703a2f96e0f6c39f46083a3ce2"),
         ],
         ("OpenWhispr/openwhispr", "v1.12.1") => &[
             ("OpenWhispr-1.12.1-arm64.dmg", 362_841_873, "e2484ac2823707732d011fb0a5eee1c592bb1d455b744283676846024c4d2c13"),
@@ -2449,24 +2595,29 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Recordly-arm64.dmg", 187_987_169, "520ee1d5570f2342e126306eda84b95e442c844b6f0e84c6e81c208445be8cc4"),
             ("Recordly-linux-x64.AppImage", 204_317_716, "37b16c416ee9970e0117a9839abe0b7e024f3f02db767f1a6122528b84704a41"),
         ],
-        ("VSCodium/vscodium", "1.143.17183") => {
-            &[("VSCodium.arm64.1.143.17183.dmg", 206_695_167, "b6cb6359484dfdbc1989528ab4e7429c68bf555f3853173801e9293ce282e902")]
-        }
-        ("VSCodium/vscodium", "1.143.17232") => {
-            &[("VSCodium.arm64.1.143.17232.dmg", 206_610_884, "da2d91385ae73594b13208bc9df20cf4d905a94f84796a33bb3e09162481e475")]
-        }
+        ("VSCodium/vscodium", "1.143.17183") => &[
+            ("VSCodium.arm64.1.143.17183.dmg", 206_695_167, "b6cb6359484dfdbc1989528ab4e7429c68bf555f3853173801e9293ce282e902"),
+            ("VSCodium-x64-1.143.17183.msi", 186_109_952, "a42577b0b818663f7d525e05bbebe667c47766939a24cc1f935bafbcd4661ac6"),
+        ],
+        ("VSCodium/vscodium", "1.143.17232") => &[
+            ("VSCodium.arm64.1.143.17232.dmg", 206_610_884, "da2d91385ae73594b13208bc9df20cf4d905a94f84796a33bb3e09162481e475"),
+            ("VSCodium-x64-1.143.17232.msi", 186_118_144, "ba4f95e173f82f09a39b96783f6006cde8b957ef631b73965fce716ae1ae0238"),
+        ],
         ("kovidgoyal/calibre", "v9.18.0") => {
             &[("calibre-9.18.0.dmg", 406_181_327, "b4b8000433b6e4d0fdfb3bd0283cd76b7525c65daf5af027ec4dc1e629ef3d0c")]
         }
-        ("kovidgoyal/calibre", "v9.19.0") => {
-            &[("calibre-9.19.0.dmg", 408_549_188, "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f")]
-        }
-        ("ankitects/anki", "26.09.3") => {
-            &[("anki-26.09.3-mac-apple.dmg", 226_530_103, "b36fe8f6c015a602feaf3ef38f5967c27c8964ee30a5c74ca2532225cf602345")]
-        }
-        ("ankitects/anki", "26.09.4") => {
-            &[("anki-26.09.4-mac-apple.dmg", 228_182_839, "527b968b88d54cb0308d1de7a1ee193109863546e1cb62dcd016bd93bd816684")]
-        }
+        ("kovidgoyal/calibre", "v9.19.0") => &[
+            ("calibre-9.19.0.dmg", 408_549_188, "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f"),
+            ("calibre-64bit-9.19.0.msi", 291_713_024, "241193d5045bdcbc3e7ec000c22ede0b5da1fd2e91e83fa0b17f0e1f67174480"),
+        ],
+        ("ankitects/anki", "26.09.3") => &[
+            ("anki-26.09.3-mac-apple.dmg", 226_530_103, "b36fe8f6c015a602feaf3ef38f5967c27c8964ee30a5c74ca2532225cf602345"),
+            ("anki-26.09.3-win-x64.msi", 201_261_056, "8a45823d1c31017cebb7d3af4493d69b6ae3c185345fcb2390ede4af01e0a950"),
+        ],
+        ("ankitects/anki", "26.09.4") => &[
+            ("anki-26.09.4-mac-apple.dmg", 228_182_839, "527b968b88d54cb0308d1de7a1ee193109863546e1cb62dcd016bd93bd816684"),
+            ("anki-26.09.4-win-x64.msi", 201_621_504, "c35e7b90acf2929a71d70ac755a3dd0685f9fbe1a89d2f9edabb6fe7c0d91cba"),
+        ],
         ("openchamber/openchamber", "v2.8.0") => &[
             ("OpenChamber-2.8.0-mac-arm64.dmg", 172_726_811, "336ca3514797568cd54a37343777e2d2a7ffdfb4abd18569afcd36fb45fc3ae9"),
             ("OpenChamber-2.8.0-linux-x86_64.AppImage", 180_823_904, "215ded1fdf87d610889b27e4f076bc6878f607346bda58cee5e29f548ff5a55c"),
@@ -2499,10 +2650,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("cyanfish/naps2", "v8.6.0") => &[
             ("naps2-8.6.0-mac-arm64.pkg", 27_484_564, "57aeb20a9d1c0601aa5ec50f5171ac2e3ea6d88b9fafc9e13af217a8912503bc"),
             ("naps2-8.6.0-linux-x64.flatpak", 21_105_688, "2169c0a55c1cabbf8053075ab0ad47d992da1d55818489d593a33e9e638b2226"),
+            ("naps2-8.6.0-win-x64.msi", 55_574_528, "37ca3798bfd414aa2d101d64f1f249a05cc6a1710a7f5b90bfe7303ef3537f26"),
         ],
         ("cyanfish/naps2", "v8.6.1") => &[
             ("naps2-8.6.1-mac-arm64.pkg", 27_550_717, "94c53d010c674dd3bfbfecfcb8af8a2cf6b6206196954dcd5181d47446f0e601"),
             ("naps2-8.6.1-linux-x64.flatpak", 21_212_400, "f433399b062b68a87092537667ebce716564faa9967a6dee48b89d4b0d370759"),
+            ("naps2-8.6.1-win-x64.msi", 53_944_320, "db9768a748cc3de5b21a4fbab468deca900eec9acf7b2b52a8d257da996e9aa2"),
         ],
         ("solvespace/solvespace", "v3.2") => &[(SOLVESPACE_MAC_DMG, 13_333_565, "714ca23cc6989c1fd842b353412ef9ba24a23eb2f17446c1bc91740d79869b51")],
         ("solvespace/solvespace", "v3.3") => &[(SOLVESPACE_MAC_DMG, 13_136_637, "9a83620fb2a34dd26961e35a8054a2ee68f36e3dfeaaefb443d3308c9cfc1f11")],
@@ -2528,8 +2681,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             (NEOVIDE_MAC_DMG, 12_357_734, "290dc7c4a8f4c0d9acf5846b4c63ad9ab088d8619ff3cf09484156f0424710ef"),
             ("neovide.AppImage", 13_511_160, "972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b"),
         ],
-        ("Termix-SSH/Termix", "v26.11.2") => &[(TERMIX_MAC_DMG, 254_640_116, "c9b8eda86bf88f85ab2f2aa295e76fe1409805f65b3ab3c69a0cd7186c7cac5e")],
-        ("Termix-SSH/Termix", "v26.11.3") => &[(TERMIX_MAC_DMG, 263_900_889, "a509ba2eebd74b7562f38d5adca342c137e431fab1744af34bdbd07eb9a96f3c")],
+        ("Termix-SSH/Termix", "v26.11.2") => &[
+            (TERMIX_MAC_DMG, 254_640_116, "c9b8eda86bf88f85ab2f2aa295e76fe1409805f65b3ab3c69a0cd7186c7cac5e"),
+            ("termix_windows_x64_msi.msi", 231_743_488, "6dbf40f28ce4320a2cd9dca0bb2d79c4a1dbd85ed1c4b4e77653d43784543e76"),
+        ],
+        ("Termix-SSH/Termix", "v26.11.3") => &[
+            (TERMIX_MAC_DMG, 263_900_889, "a509ba2eebd74b7562f38d5adca342c137e431fab1744af34bdbd07eb9a96f3c"),
+            ("termix_windows_x64_msi.msi", 237_563_904, "b90174cae24c3936a0066c7f922865e979fd921a0a6d37ffc6982341418981a5"),
+        ],
         (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => {
             &[("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9")]
         }
@@ -2551,10 +2710,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("musescore/MuseScore", "v4.7.6") => &[
             ("MuseScore-Studio-4.7.6.261022093.dmg", 207_171_137, "dd78357e652a4df6ec074b9bd63a79e09eedb7c1c9dd6262eb7d9304508dec9c"),
             ("MuseScore-Studio-4.7.6.261022093-x86_64.AppImage", 192_616_952, "5fcbd1f292270eca5c3867d56b767c31a173a155216a415f5caee22553f8e7a6"),
+            ("MuseScore-Studio-4.7.6.261022093-x86_64.msi", 135_020_544, "41c9ca34fbf0b720f229ed3b0c4ff923b5d41a8c24ad9262e1fce390cd5c34e5"),
         ],
         ("musescore/MuseScore", "v4.7.7") => &[
             ("MuseScore-Studio-4.7.7.261109195.dmg", 206_969_738, "16a6b33bb12f4a54cd97dfe8e7bc2f21477b9897e4c503e26fa3e332e4ddf8ad"),
             ("MuseScore-Studio-4.7.7.261109195-x86_64.AppImage", 192_743_928, "8597105814359676483807ce4c4051eaf439bd723ebccaa9160632f56c05a02d"),
+            ("MuseScore-Studio-4.7.7.261109195-x86_64.msi", 135_069_696, "1e54d88c63c20b348f12d23008b3533fd255e1bc88734a9496a46391c4b072a9"),
         ],
         ("mifi/lossless-cut", "v3.70.1") => &[
             ("LosslessCut-mac-arm64.dmg", 165_847_881, "82964e13ca65beeee508fbdb27fe823121701748b8b4023800bdcf701183d2ea"),
@@ -2598,6 +2759,7 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("ONLYOFFICE/DesktopEditors", "v9.4.0") => &[
             ("DesktopEditors-x86_64.AppImage", 625_961_464, "f5faf24552665262fe94486a510b997d2e5a24bde14df94c802c79bf17f9254c"),
             ("ONLYOFFICE-arm.dmg", 542_306_356, "e965be2222609add6b5a70baa2a8cdb599402491fb2925825d9039dcb154beb4"),
+            ("DesktopEditors_x64.msi", 615_632_896, "1db1d01eaeea7c494aca9bc5b853d1aaa376792e05408faf2533e72a5c67eae9"),
         ],
         ("ONLYOFFICE/DesktopEditors", "v10.0.0") => &[
             ("DesktopEditors-x86_64.AppImage", 425_810_424, "3e4668d44f6881d1d8873b38ea9c9fd81b9c77132facdb735bfebfe960edb745"),
@@ -2615,27 +2777,32 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("dail8859/NotepadNext", "v0.15") => {
             &[("NotepadNext-v0.15-x86_64.AppImage", 36_092_408, "33e092fb52fb4f8bdbe57c63ac14104a5e092ce5c614040a1dd322eebc44aa87")]
         }
-        ("CyberTimon/RapidRAW", "v1.7.0") => {
-            &[("03_RapidRAW_v1.7.0_ubuntu-22.04_amd64.AppImage", 114_608_632, "1d5c359f76786f3e2a5e2ae466bf99a6cc0e5e35d63159562f79db50cee4981a")]
-        }
+        ("CyberTimon/RapidRAW", "v1.7.0") => &[
+            ("03_RapidRAW_v1.7.0_ubuntu-22.04_amd64.AppImage", 114_608_632, "1d5c359f76786f3e2a5e2ae466bf99a6cc0e5e35d63159562f79db50cee4981a"),
+            ("01_RapidRAW_v1.7.0_windows_x64.msi", 45_015_040, "bd83ebaca48fd0d7f7814bf049d6614cad7003b96b03d56181db975079f4ea97"),
+        ],
         ("CyberTimon/RapidRAW", "v1.7.1") => {
             &[("03_RapidRAW_v1.7.1_ubuntu-22.04_amd64.AppImage", 117_078_520, "398ca458f2f713eb60fc4b32ff5f178323217e71ff039f9246a8f4e7d1f63a71")]
         }
         ("rustdesk/rustdesk", "1.5.1") => &[
             ("rustdesk-1.5.1-x86_64.AppImage", 88_472_056, "bb8b7ccb3f50a201dccdc89b46385cff90f33e60b4730faeda9fa5504ac4dce6"),
             ("rustdesk-1.5.1-aarch64.dmg", 30_548_457, "1b94182cba2375ea29a196f2c8183f7feaa00588474ecd76c92c2303ffd70d7b"),
+            ("rustdesk-1.5.1-x86_64.msi", 26_718_208, "71069183cbc6124273138684ab4032d2211e83efa035886f9c774fe1d3eba3f0"),
         ],
         ("rustdesk/rustdesk", "1.5.3") => &[
             ("rustdesk-1.5.3-x86_64.AppImage", 88_492_536, "ff7fff208fed218fc9f895457a36cc2dd31fefbfae0461a27b54f3d391204506"),
             ("rustdesk-1.5.3-aarch64.dmg", 31_464_911, "e6d30fa1633d772c48935907c208ca4e555a856fb2038af3aaa87a327c29360b"),
+            ("rustdesk-1.5.3-x86_64.msi", 26_734_592, "27f6bfb48a93d524860dd7f4a79e349be14b6dc71295746cf132a060ba4869c8"),
         ],
         ("pavlobu/deskreen", "v3.2.15") => &[
             ("deskreen-ce-3.2.15-arm64.dmg", 148_740_787, "bfeb75823971706af9a2123a4c212a5244c0a0000f094be703a8125dbdeba3c8"),
             ("deskreen-ce-3.2.15-x86_64.AppImage", 155_298_417, "cbabe91564be48733659675a6876ce869f4fa987d96a16de0fa6a2c2b77b2720"),
+            ("deskreen-ce-3.2.15-x64.msi", 130_162_688, "8a67f5bad4e21be8812e6428e7a01b60109bfc7ffc187550e92fdd74488842eb"),
         ],
         ("pavlobu/deskreen", "v3.2.16") => &[
             ("deskreen-ce-3.2.16-arm64.dmg", 147_505_602, "09a3be94f5fa2afc13e9098b8f6ad1f3285cf41f6f7a0de64a529944398d9177"),
             ("deskreen-ce-3.2.16-x86_64.AppImage", 155_306_590, "25c54a448344587257ce977288c4b3c7e729fc1cc7061ad7471622cd09a47ab2"),
+            ("deskreen-ce-3.2.16-x64.msi", 130_162_688, "9c890626f9a7db5590b9885f862f83f6a8c1526d97ad860e146e8cf7b52ddea6"),
         ],
         ("zotero/zotero", tag) => {
             ZOTERO_DMG_RECEIPTS.iter().find(|&&(reviewed, _)| reviewed == tag).map_or(&[], |(_, receipt)| std::slice::from_ref(receipt))
@@ -2651,6 +2818,140 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("mozilla-firefox/firefox", "161.0") => {
             &[("Firefox-161.0.dmg", 167_399_384, "18f398ada9ba9faa5458dc01c2a68fc7df35517283be2e7a421a0867c5f47f83")]
+        }
+        ("ONLYOFFICE/DesktopEditors", "v9.3.1") => {
+            &[("DesktopEditors_x64.msi", 577_402_880, "46f334aa12fa997dd49d88742a272905e290254148a35c7fed9f59a92d4cba7d")]
+        }
+        ("CyberTimon/RapidRAW", "v1.6.9") => {
+            &[("01_RapidRAW_v1.6.9_windows_x64.msi", 43_773_952, "1dae2d0e16a370f9ec04095329f56569fd6e10df36588a3653dc25144dbe6220")]
+        }
+        ("simplex-chat/simplex-chat", "v7.1.5") => &[
+            ("simplex-desktop-macos-aarch64.dmg", 259_033_146, "c4bd1fa156aa5c2d32a14491845734ff3b2bb633a53cca271ddbbf0e97be6e6d"),
+            ("simplex-desktop-windows-x86_64.msi", 224_718_848, "8a05b66924a6eaa425a0ea3920a4e4d0d7028bb2ed29e2cb009dfd2a6308849a"),
+        ],
+        ("storytold/vectorcraft", "v0.24.1") => {
+            &[("vectorcraft-0.24.1-windows-x64.msi", 130_002_944, "72756c96d8533d7bb347f013e7f24e8be7d91dfe080849bb259fdb9d5cedee62")]
+        }
+        ("storytold/vectorcraft", "v0.24.0") => {
+            &[("vectorcraft-0.24.0-windows-x64.msi", 129_368_064, "76c02477095f5b97c56927edb24b1e04bdeb780c323f3ba532c88d933e73a7ce")]
+        }
+        ("storytold/filmcraft", "v0.20.1") => {
+            &[("filmcraft-0.20.1-windows-x64.msi", 93_388_800, "165c0f333d995ced16c0b0ebc0b29cc9b7ad358bc812c705659d78e59aa25449")]
+        }
+        ("storytold/filmcraft", "v0.20.0") => {
+            &[("filmcraft-0.20.0-windows-x64.msi", 93_343_744, "10d3b7748b609e5a90d07c4f16ff4be9dc579ebc2d6e77fceeb7cf2e7b3a1dc8")]
+        }
+        ("storytold/pdfcraft", "v0.22.0") => {
+            &[("pdfcraft-0.22.0-windows-x64.msi", 107_872_256, "52303376a76c8031c7c23a2f70bbdba65285bdb115c404b2e8d7bc7003879151")]
+        }
+        ("storytold/pdfcraft", "v0.21.1") => {
+            &[("pdfcraft-0.21.1-windows-x64.msi", 99_958_784, "b28c4c8aa88910293f7a09a82e893db74759b9afc7860fc114c0cba56cf0830a")]
+        }
+        ("storytold/effectcraft", "v0.25.1") => {
+            &[("effectcraft-0.25.1-windows-x64.msi", 70_451_200, "6dc25ea09779707783c64d74c17234f4f937970ccc5193383ba90c39907becf2")]
+        }
+        ("storytold/effectcraft", "v0.24.1") => {
+            &[("effectcraft-0.24.1-windows-x64.msi", 64_159_744, "4bda68bafb4325f96e794b81819a1e6c4b2a42c012c3c82aa2ce8a668b70b295")]
+        }
+        ("storytold/designcraft", "v0.21.1") => {
+            &[("designcraft-0.21.1-windows-x64.msi", 108_253_184, "204c0fdc89fcd101f550b2bbd4bcf22b775939fffb255e0c0be0dbff76a45676")]
+        }
+        ("storytold/designcraft", "v0.20.1") => {
+            &[("designcraft-0.20.1-windows-x64.msi", 99_581_952, "358fcfb94311dec9a3fabe5c437ca732de8c46ba7b6fd27a7be3e5dfe017175a")]
+        }
+        ("storytold/figcraft", "v0.18.1") => {
+            &[("figcraft-0.18.1-windows-x64.msi", 81_408_000, "ac443eae9751cb129e030f2d5ee1bf5cc1fbd8c0da1650bbfe590a928a01971e")]
+        }
+        ("storytold/figcraft", "v0.18.0") => {
+            &[("figcraft-0.18.0-windows-x64.msi", 81_408_000, "2cace2cd43a4a0eba989525045a4dfe6077faebfa354dce235a7c0a461993053")]
+        }
+        ("storytold/deckcraft", "v0.19.1") => {
+            &[("deckcraft-0.19.1-windows-x64.msi", 84_463_616, "fdaa2672dab8f9bfa7ef31b60d0f28997f8e3c22f779b16aa2ad123ca75b6b40")]
+        }
+        ("storytold/deckcraft", "v0.18.1") => {
+            &[("deckcraft-0.18.1-windows-x64.msi", 82_989_056, "a8553fc7400c8087d55ace4e17ad00148646ba970c7a4749e718ca2f77384e13")]
+        }
+        ("storytold/cadcraft", "v0.20.1") => {
+            &[("cadcraft-0.20.1-windows-x64.msi", 59_478_016, "a2a179eba42b72f77eb0714fbf5570470a173fb913bc7443dabd536c0f08253c")]
+        }
+        ("storytold/cadcraft", "v0.20.0") => {
+            &[("cadcraft-0.20.0-windows-x64.msi", 59_482_112, "14101fe317298afda535bab21cbfbf8e4e62a73f0a75af20f5aebf29bca1b1ea")]
+        }
+        ("storytold/gridcraft", "v0.19.1") => {
+            &[("gridcraft-0.19.1-windows-x64.msi", 41_926_656, "a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c")]
+        }
+        ("storytold/gridcraft", "v0.19.0") => {
+            &[("gridcraft-0.19.0-windows-x64.msi", 41_930_752, "cdd95bbf515c0477644038d769ecab5adc8b615d2d46307c6514c459e28fa8c9")]
+        }
+        ("tangency-labs/solidcraft", "v0.51.2") => {
+            &[("solidcraft-0.51.2-windows-x64.msi", 182_046_720, "ca18a50274e62f14ef0f2567d22492aea499befd66014f22bdcf3f417b8a6874")]
+        }
+        ("tangency-labs/solidcraft", "v0.51.1") => {
+            &[("solidcraft-0.51.1-windows-x64.msi", 181_358_592, "448645a9032c2f63be557f9cee1fb46b6679c88546baca5083437dbe61f8123f")]
+        }
+        ("torakiki/pdfsam", "v6.0.11") => {
+            &[("pdfsam-basic-6.0.11-windows-x64.msi", 96_948_224, "0367f3afeeeea4b61750c06ded90b9df7059d3cd85b4d457e01cf9cf14689730")]
+        }
+        ("torakiki/pdfsam", "v6.0.10") => {
+            &[("pdfsam-basic-6.0.10-windows-x64.msi", 96_768_000, "b61bc499398d892a3c849fc17e65797aeadb7615e1c624ebca663ad307e413e8")]
+        }
+        ("AtomicBot-ai/Atomic-Chat", "v2.5.2") => {
+            &[("Atomic.Chat_2.5.2_x64_en-US.msi", 257_912_832, "050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539")]
+        }
+        ("AtomicBot-ai/Atomic-Chat", "v2.4.7") => {
+            &[("Atomic.Chat_2.4.7_x64_en-US.msi", 257_335_296, "05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d")]
+        }
+        ("pdfarranger/pdfarranger", "1.14.0") => {
+            &[("pdfarranger-1.14.0-windows-installer.msi", 63_311_360, "33ba1c3028cc81eb364b8eed288389fc8a4869c015ce817b9408a3d31e0e90b0")]
+        }
+        ("pdfarranger/pdfarranger", "1.13.0") => {
+            &[("pdfarranger-1.13.0-windows-installer.msi", 62_694_912, "743ad5fc43b9eddaa4bd1c98678c06cf1d3576905751d1570d1a38ef9a9fcc0e")]
+        }
+        ("Qalculate/qalculate-gtk", "v5.12.0") => {
+            &[("qalculate-5.12.0-x64.msi", 70_448_128, "f677d8c3c63c7757e6efc7bee7d4ccded725437194dce94485fc3fb713692e25")]
+        }
+        ("Qalculate/qalculate-gtk", "v5.11.0") => {
+            &[("qalculate-5.11.0-x64.msi", 70_387_712, "419f9c0e75cad0fd08ac0314294345aadf2358287a08879c5710ce6393de593e")]
+        }
+        ("pbek/QOwnNotes", "v26.11.16") => &[("QOwnNotes.msi", 39_235_584, "76f0868bbe8a2ea21b42c164d0b8cff6cb9b91397d0284523c9dcb2b167dcab7")],
+        ("pbek/QOwnNotes", "v26.11.15") => &[("QOwnNotes.msi", 39_239_680, "377299779f558f0b197db9d7f2bacb2042e35b9fd99a6d43781b76fd279a0f1b")],
+        ("nomacs/nomacs", "3.22.5") => &[("nomacs-setup-x64.msi", 48_074_752, "3ba0af4ca851de8497bc096df835b262653346db4c836c605f344f778d95ccf2")],
+        ("nomacs/nomacs", "3.22.4") => &[("nomacs-setup-x64.msi", 47_542_272, "a6645a9cc94c40e2b5a612580cb3f4038c6b02bd69f6907b7cc6d52293a95504")],
+        ("drawpile/Drawpile", "2.3.1") => {
+            &[("Drawpile-2.3.1-x86_64.msi", 25_268_224, "7c3744692c0d21055b752fa959839830c009f8251271560d382b525a760912eb")]
+        }
+        ("drawpile/Drawpile", "2.3.0") => {
+            &[("Drawpile-2.3.0-x86_64.msi", 23_859_200, "cc3555d0af30ec2081f80af1ee6fc1dab49129cb20e750320c56e1d7a1e29639")]
+        }
+        ("flameshot-org/flameshot", "v15.0.0") => {
+            &[("Flameshot-15.0.0-win64.msi", 19_062_784, "69b8245ab4cb060e70716f493a7b2319e0421649d3e1b194a1b81503f3199a2d")]
+        }
+        ("flameshot-org/flameshot", "v14.0.0") => {
+            &[("Flameshot-14.0.0-win64.msi", 19_030_016, "b3c38680c792410812e787d48ac1825c771fb044380d45789719b9e8373327ea")]
+        }
+        ("NickeManarin/ScreenToGif", "2.43.2") => {
+            &[("ScreenToGif.2.43.2.Setup.x64.msi", 75_137_024, "b494e929ac250d0e09cf2803cd172cc5580d9c35df179b022b451304a06df4a7")]
+        }
+        ("NickeManarin/ScreenToGif", "2.43.1") => {
+            &[("ScreenToGif.2.43.1.Setup.x64.msi", 75_161_600, "3af267374782a40dde9b9b4537e743bdc70e89dde104addcc9c15500c90abe4b")]
+        }
+        ("storytold/anicraft", "v0.3.0") => {
+            &[("anicraft-0.3.0-windows-x64.msi", 29_470_720, "b5aeef74c989811159bef331faac80fb4508307c56b74a139573bb03b1e4cbcb")]
+        }
+        ("storytold/anicraft", "v0.2.1") => {
+            &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")]
+        }
+        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => {
+            &[("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df")]
+        }
+        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => {
+            &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")]
+        }
+        ("jasp-stats/jasp-desktop", "v0.99.0") => {
+            &[("JASP-0.99.0-Community.msi", 1_281_368_064, "5c5d6d0edac993bfb759aeff4b8be7f5a3b65bcdd7b280a66786791d249d800c")]
+        }
+        ("jasp-stats/jasp-desktop", "v0.98.8") => {
+            &[("JASP-0.98.8-Community.msi", 1_368_403_968, "0eb7c1a4088cb948fa2ce87a9bafcc4ec7dbc77e7952e7ec3b4dfe12acd420bf")]
         }
         _ => &[],
     };

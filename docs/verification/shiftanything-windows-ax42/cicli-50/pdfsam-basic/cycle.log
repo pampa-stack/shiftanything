@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install v6.0.10
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\pdfsam-basic-v6.0.10.json
+OFFICIAL https://github.com/torakiki/pdfsam/releases/download/v6.0.10/pdfsam-basic-6.0.10-windows-x64.msi bytes=96768000 sha256=b61bc499398d892a3c849fc17e65797aeadb7615e1c624ebca663ad307e413e8
+AFTER version=6.0.10 source=Msi location=C:\Program Files\PDFsam Basic\pdfsam.exe package={631CF1A4-B3E2-4B0D-A072-2630D790AD63}
+VERIFIED pdfsam-basic-6.0.10-windows-x64.msi v6.0.10 bytes=96768000 sha256=b61bc499398d892a3c849fc17e65797aeadb7615e1c624ebca663ad307e413e8
+PASS install 8.4s: PDFsam Basic installed: 6.0.10
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\pdfsam-basic.txt
+### launch old
+BEFORE version=6.0.10 source=Msi location=C:\Program Files\PDFsam Basic\pdfsam.exe package={631CF1A4-B3E2-4B0D-A072-2630D790AD63}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name     Id MainWindowTitle     FileVersion
+----     -- ---------------     -----------
+pdfsam  592 PDFsam Basic - Home 6.0.10     
+pdfsam 8960                     6.0.10     
+
+
+
+KILLED 2
+### update v6.0.11
+BEFORE version=6.0.10 source=Msi location=C:\Program Files\PDFsam Basic\pdfsam.exe package={631CF1A4-B3E2-4B0D-A072-2630D790AD63}
+RELEASE_JSON C:/sq/w50/releases\pdfsam-basic-v6.0.11.json
+OFFICIAL https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-windows-x64.msi bytes=96948224 sha256=0367f3afeeeea4b61750c06ded90b9df7059d3cd85b4d457e01cf9cf14689730
+AFTER version=6.0.11 source=Msi location=C:\Program Files\PDFsam Basic\pdfsam.exe package={3D8AFCE1-83F0-427D-9C5C-203B74AA9C23}
+VERIFIED pdfsam-basic-6.0.11-windows-x64.msi v6.0.11 bytes=96948224 sha256=0367f3afeeeea4b61750c06ded90b9df7059d3cd85b4d457e01cf9cf14689730
+PASS update 11.9s: PDFsam Basic updated to 6.0.11
+EXIT=0
+### launch new
+BEFORE version=6.0.11 source=Msi location=C:\Program Files\PDFsam Basic\pdfsam.exe package={3D8AFCE1-83F0-427D-9C5C-203B74AA9C23}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name     Id MainWindowTitle     FileVersion
+----     -- ---------------     -----------
+pdfsam 6920                     6.0.11     
+pdfsam 9600 PDFsam Basic - Home 6.0.11     
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=6.0.11 source=Msi location=C:\Program Files\PDFsam Basic\pdfsam.exe package={3D8AFCE1-83F0-427D-9C5C-203B74AA9C23}
+AFTER none
+PASS uninstall 4.5s: PDFsam Basic was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\pdfsam-basic.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

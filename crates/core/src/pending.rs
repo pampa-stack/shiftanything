@@ -72,6 +72,16 @@ pub const TERMIX_APPIMAGES: [Receipt; 2] = [
     },
 ];
 
+/// A folder of the app where the user adds their own entries next to the ones the archive ships.
+pub struct UserFolder {
+    /// Path of the folder, relative to the app folder; never contains `..`.
+    pub path: &'static str,
+    /// Names of the entries directly inside it that the archive ships. Every other entry is the
+    /// user's. Names are added when a release with a new receipt ships another one, and never
+    /// removed: an install made from an older release still holds the old name.
+    pub shipped: &'static [&'static str],
+}
+
 /// How a self-contained app folder in a `.tar.xz` is run and what of it belongs to the user.
 pub struct ArchiveLayout {
     /// Script or binary at the top of the unpacked folder that starts the app.
@@ -79,9 +89,35 @@ pub struct ArchiveLayout {
     /// Files inside the folder that hold the user's settings: carried into an update and left
     /// behind by a removal. Paths are relative to the folder and never contain `..`.
     pub keep: &'static [&'static str],
+    /// Folders whose entries the user added: carried and left behind the same way.
+    pub user_folders: &'static [UserFolder],
 }
 
-pub const UMI_OCR_LAYOUT: ArchiveLayout = ArchiveLayout { entry: "umi-ocr.sh", keep: &["UmiOCR-data/.settings", "UmiOCR-data/.pre_settings"] };
+impl ArchiveLayout {
+    /// Whether `relative` is a path the layout leaves to the user: a kept file, or an entry of a
+    /// user folder that the archive doesn't ship. Anything inside such an entry is the user's too.
+    pub fn is_user_path(&self, relative: &std::path::Path) -> bool {
+        self.keep.iter().any(|kept| relative == std::path::Path::new(kept))
+            || self.user_folders.iter().any(|folder| {
+                relative
+                    .strip_prefix(folder.path)
+                    .ok()
+                    .and_then(|inside| inside.components().next())
+                    .is_some_and(|first| !folder.shipped.iter().any(|name| std::ffi::OsStr::new(name) == first.as_os_str()))
+            })
+    }
+}
+
+/// What Umi-OCR's own documentation (v2.1.5, commit 83173ef) leaves to the user, 29 November 2026:
+/// `.settings` (docs/README_CLI.md), `.pre_settings` (language, port and OpenGL type;
+/// `utils/pre_configs.py`), `themes.json` (the theme file, outside the program; `utils/theme_connector.py`)
+/// and the plugins added to `UmiOCR-data/plugins` (README of Umi-OCR_plugins). `logs/` is diagnostics,
+/// not user data. The OCR engine the archive ships (v2.1.4 and v2.1.5 alike) is replaced by an update.
+pub const UMI_OCR_LAYOUT: ArchiveLayout = ArchiveLayout {
+    entry: "umi-ocr.sh",
+    keep: &["UmiOCR-data/.settings", "UmiOCR-data/.pre_settings", "UmiOCR-data/themes.json"],
+    user_folders: &[UserFolder { path: "UmiOCR-data/plugins", shipped: &["linux_x64_PaddleOCR-json_v141"] }],
+};
 
 /// The layout of a reviewed archive recipe, by catalog id.
 pub fn archive_layout(id: &str) -> Option<&'static ArchiveLayout> {
@@ -195,6 +231,13 @@ mod tests {
                 assert!(receipt.size > 100_000_000, "{}", receipt.name);
             }
         }
+        // Stable: the tag reads as a plain version, with no pre-release or build part.
+        for (app, receipts) in [(&crate::curated::UMI_OCR, &UMI_OCR_ARCHIVES), (&crate::curated::TERMIX, &TERMIX_APPIMAGES)] {
+            for receipt in receipts {
+                let version = release_tag_version(app.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
+                assert!(version.pre.is_empty() && version.build.is_empty(), "{} is not a stable release", receipt.tag);
+            }
+        }
     }
 
     #[test]
@@ -240,9 +283,44 @@ mod tests {
         let layout = &UMI_OCR_LAYOUT;
         assert!(!layout.entry.contains('/'));
         assert!(!layout.keep.is_empty());
+        let plain = |path: &std::path::Path| path.is_relative() && path.components().all(|part| matches!(part, std::path::Component::Normal(_)));
         for path in layout.keep {
             let path = std::path::Path::new(path);
-            assert!(path.is_relative() && path.components().all(|part| matches!(part, std::path::Component::Normal(_))), "{path:?}");
+            assert!(plain(path), "{path:?}");
+        }
+        assert!(!layout.user_folders.is_empty());
+        for folder in layout.user_folders {
+            assert!(plain(std::path::Path::new(folder.path)), "{}", folder.path);
+            assert!(!folder.shipped.is_empty(), "{} names what the archive ships there", folder.path);
+            for name in folder.shipped {
+                let name = std::path::Path::new(name);
+                assert!(plain(name) && name.components().count() == 1, "{name:?} is one name");
+            }
+        }
+    }
+
+    #[test]
+    fn the_user_paths_of_umi_ocr_are_the_documented_data_and_not_what_the_archive_ships() {
+        use std::path::Path;
+        let layout = &UMI_OCR_LAYOUT;
+        for mine in [
+            "UmiOCR-data/.settings",
+            "UmiOCR-data/.pre_settings",
+            "UmiOCR-data/themes.json",
+            "UmiOCR-data/plugins/my_engine",
+            "UmiOCR-data/plugins/my_engine/models/model.bin",
+        ] {
+            assert!(layout.is_user_path(Path::new(mine)), "{mine} is the user's");
+        }
+        for theirs in [
+            "umi-ocr.sh",
+            "UmiOCR-data/plugins",
+            "UmiOCR-data/plugins/linux_x64_PaddleOCR-json_v141",
+            "UmiOCR-data/plugins/linux_x64_PaddleOCR-json_v141/models/ch_PP-OCRv3_det_infer",
+            "UmiOCR-data/logs/log_2026-11-29.jsonl.txt",
+            "UmiOCR-data/py_src/run.py",
+        ] {
+            assert!(!layout.is_user_path(Path::new(theirs)), "{theirs} is the program's");
         }
     }
 }

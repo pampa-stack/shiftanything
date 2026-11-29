@@ -11,7 +11,7 @@ Tabella «pezzo → repo che lo fa già»: in `spec.md`. Qui l'ordine dei lavori
 | `docs/spiegazioni-ee.md` | formato, tetti, misure, come si fa girare, come firma la regia |
 | `ee/spiegazioni/<id>.json` | una voce per app (un file a PR, niente conflitti) |
 | `ee/edizione.json` | sequenza, data, hash dei dati e del file (come `catalog-edition.json`) |
-| `ee/prova/` | `shift-explanations-v1.signed` firmato con chiave di prova + `prova.pub.pem`; la chiave privata di prova **non** entra nella repo |
+| `ee/prova/` | indice `shift-explanations-v2.signed` firmato con chiave di prova, i file delle voci, `prova.pub.pem`; la chiave privata di prova **non** entra nella repo |
 | `ee/lavoro/` | cloni e prompt: in `.gitignore`, si cancella dopo ogni app |
 | `pr-da-aprire/` | testo della PR se l'hook dei ticket Linear blocca `gh pr create` |
 
@@ -21,7 +21,7 @@ Tabella «pezzo → repo che lo fa già»: in `spec.md`. Qui l'ordine dei lavori
 2. `ee_spiegazioni.py` fino al verde. Riusa `catalogo_remoto` senza cambiarne il comportamento.
 3. `scegli --n 20` → elenco in `docs/spiegazioni-ee.md`.
 4. Prova su 1 app (la prima dell'elenco): clone, prompt, sotto-agente Haiku in sola lettura, `importa`. Misura byte e token, correggi il prompt.
-5. Le altre 19, **una per volta**: `prepara` → sotto-agente Haiku (Explore, nessuno strumento di scrittura) → risposta in `ee/lavoro/<id>/risposta.json` → `importa` → cancellazione del clone. Una citazione falsa rimanda al modello l'elenco degli errori (al massimo 2 giri), poi l'app si salta e si scrive perché.
+5. Le altre 17, **una per volta**: `lotto --n 20 --modello claude-haiku-5-5 --comando claude` (prepara → `claude -p` Haiku in sola lettura → importa → cancella il clone). Una citazione falsa rimanda al modello l'elenco degli errori (3 giri), poi l'app fallisce e si prende la successiva dell'elenco.
 6. `build`, firma di prova, `verify`, misura del file.
 7. Revisione a campione: 5 su 20 (scelte con un seme scritto, `random.Random(120)`), ricontrollate a mano leggendo il codice citato.
 8. Unione del ramo base, rilancio di tutti i test e generatori, push, PR con «Refs #120».

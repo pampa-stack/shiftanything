@@ -3695,6 +3695,22 @@ fn explain_asked(code: Option<i32>, asks_permission: bool) -> Result<(), String>
     }
 }
 
+/// Whether a verbose Windows Installer log (UTF-16 with its byte-order mark, or UTF-8) records
+/// error 1730, "you must be an Administrator to remove this application": what a per-machine
+/// removal ends with when its permission prompt is declined. The engine's own note line
+/// (`Note: 1: 1730`) is matched, not the message, which Windows translates.
+#[cfg(any(windows, test))]
+fn administrator_was_needed(log: &[u8]) -> bool {
+    let text = match log {
+        [0xFF, 0xFE, rest @ ..] => {
+            let units: Vec<u16> = rest.chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
+            String::from_utf16_lossy(&units)
+        }
+        _ => String::from_utf8_lossy(log).into_owned(),
+    };
+    text.lines().any(|line| line.split_once("]: Note: 1: ").is_some_and(|(_, note)| note.split_whitespace().next() == Some("1730")))
+}
+
 /// What a Windows Installer exit code means for the job that ran it.
 #[cfg(any(windows, test))]
 fn explain(code: Option<i32>) -> Result<(), String> {
@@ -3758,8 +3774,8 @@ pub mod windows {
     use artcraft_launcher_core::protocol::{CANCELLED, PERMISSION_DECLINED};
 
     use super::{
-        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain_asked, msi_batch, msi_command, msi_downgrade,
-        msi_folder_argument, msi_log, msi_scope_arguments, msi_session, process, turn,
+        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, administrator_was_needed, cancelled, explain_asked, msi_batch, msi_command,
+        msi_downgrade, msi_folder_argument, msi_log, msi_scope_arguments, msi_session, process, turn,
     };
 
     pub(super) fn msiexec() -> PathBuf {
@@ -4008,11 +4024,22 @@ pub mod windows {
             return Err(msi_downgrade::Removal { error: format!("{} isn't registered with the Windows Installer", app.name), partly: false });
         }
         for (removed, m) in installs.iter().enumerate() {
+            let asks_permission = m.scope == MsiScope::PerMachine;
+            // A per-machine removal whose permission prompt is declined ends with 1603 and
+            // error 1730 ("you must be an Administrator"), which only the log tells apart.
+            let log = std::env::temp_dir().join(format!("{}-removal.log", app.id));
             let status = process::command(msiexec())
-                .args(["/x", &m.product_code, "/passive", "/norestart"])
+                .args(["/x", &m.product_code, "/passive", "/norestart", "/l*v"])
+                .arg(&log)
                 .status()
                 .map_err(|e| format!("couldn't start the Windows Installer ({e})"))
-                .and_then(|status| explain_asked(status.code(), m.scope == MsiScope::PerMachine));
+                .and_then(|status| {
+                    let refused = asks_permission
+                        && status.code() == Some(1603)
+                        && std::fs::read(&log).is_ok_and(|text| administrator_was_needed(&text));
+                    if refused { Err(PERMISSION_DECLINED.into()) } else { explain_asked(status.code(), asks_permission) }
+                });
+            let _ = std::fs::remove_file(&log);
             if let Err(error) = status {
                 return Err(msi_downgrade::Removal { error, partly: removed > 0 });
             }
@@ -4466,6 +4493,25 @@ mod tests {
         // Every other outcome reads as before.
         assert_eq!(explain_asked(Some(0), true), Ok(()));
         assert_eq!(explain_asked(Some(1603), true), explain(Some(1603)));
+    }
+
+    #[test]
+    fn a_removal_refused_for_lack_of_permission_is_found_in_its_log() {
+        let utf16 = |text: &str| [0xFF, 0xFE].into_iter().chain(text.encode_utf16().flat_map(u16::to_le_bytes)).collect::<Vec<u8>>();
+        // Lines as a declined per-machine removal writes them (Windows 11, 29 Nov 2026), the
+        // message translated as on an Italian system: only the engine's note is matched.
+        let refused = "MSI (s) (10:9C) [08:33:19:571]: Note: 1: 1730 \r\nErrore 1730. Per rimuovere l'applicazione...\r\n";
+        assert!(administrator_was_needed(&utf16(refused)));
+        assert!(administrator_was_needed(refused.as_bytes()));
+        // Another error, a time of day or a product code with the same digits are not it.
+        for other in [
+            "MSI (s) (10:9C) [08:33:00:498]: Note: 1: 1717 2: NAPS2 \r\n",
+            "MSI (s) (10:9C) [17:30:00:000]: Note: 1: 2205 2:  3: Error \r\n",
+            "MSI (s) (10:9C) [08:33:00:498]: Note: 1: 1402 2: {30145F95-1730-4839} 3: 2 \r\n",
+            "Error 1730. You must be an Administrator to remove this application.\r\n",
+        ] {
+            assert!(!administrator_was_needed(&utf16(other)), "{other}");
+        }
     }
 
     #[cfg(target_os = "linux")]

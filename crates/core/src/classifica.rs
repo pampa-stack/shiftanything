@@ -193,7 +193,11 @@ mod tests {
         let report = build().unwrap();
         for row in report.rankings[1..].iter().flat_map(|ranking| &ranking.rows) {
             if let Some(profile) = &row.compare_profile {
-                assert!(shifter::data().unwrap().profiles.iter().any(|known| &known.id == profile), "{} points at unknown profile {profile}", row.paid);
+                assert!(
+                    shifter::data().unwrap().profiles.iter().any(|known| &known.id == profile),
+                    "{} points at unknown profile {profile}",
+                    row.paid
+                );
             }
         }
         let design = report.rankings.iter().find(|ranking| ranking.id == "design-it").unwrap();

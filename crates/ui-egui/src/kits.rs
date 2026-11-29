@@ -182,7 +182,11 @@ impl LauncherUi {
         };
         ui.horizontal_wrapped(|ui| {
             for (index, ranking) in report.rankings.iter().enumerate() {
-                let name = if ranking.kind == classifica::Kind::Computed { tl!("Confirmed open source alternatives") } else { ranking.name.in_language(language) };
+                let name = if ranking.kind == classifica::Kind::Computed {
+                    tl!("Confirmed open source alternatives")
+                } else {
+                    ranking.name.in_language(language)
+                };
                 ui.selectable_value(&mut self.kits.survey, index, name);
             }
         });

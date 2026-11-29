@@ -1975,6 +1975,9 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         },
         "kensaku" => WindowsMsiRecipe { ..publisher(c::KENSAKU.repo, &["Yash Jangid"]) },
         "gmpublisher" => WindowsMsiRecipe { ..publisher(c::GMPUBLISHER.repo, &["William Venner"]) },
+        "frpc-desktop" => {
+            WindowsMsiRecipe { display_names: &["Frpc-Desktop"], folders: &["Frpc-Desktop"], ..publisher(c::FRPC_DESKTOP.repo, &["liujiawei"]) }
+        }
         _ => return None,
     })
 }
@@ -3378,6 +3381,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("WilliamVenner/gmpublisher", "3.0.0") => {
             &[("gmpublisher_3.0.0_x64_en-US.msi", 6_795_264, "aedd49df741a1904098e9a16509d9fec598eb50919ceed2146a3d8ced1948bb8")]
+        }
+        ("luckjiawei/frpc-desktop", "v2.0.2") => {
+            &[("Frpc-Desktop_2.0.2_x64_en-US.msi", 6_975_488, "d8e27c71ed5884e913645ffc174d12811cf888c3f4e001f3446522cd439e941b")]
+        }
+        ("luckjiawei/frpc-desktop", "v2.0.3") => {
+            &[("Frpc-Desktop_2.0.3_x64_en-US.msi", 7_000_064, "52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b")]
         }
         _ => &[],
     };

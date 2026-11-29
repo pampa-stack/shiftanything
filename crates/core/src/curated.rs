@@ -2483,6 +2483,27 @@ pub const GMPUBLISHER: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const FRPC_DESKTOP: crate::CraftApp = crate::CraftApp {
+    id: "frpc-desktop",
+    name: "Frpc Desktop",
+    tagline: "Expose a local service through an FRP server",
+    repo: "luckjiawei/frpc-desktop",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [50, 160, 120],
+    ink_light: [25, 80, 60],
+    ink_dark: [173, 217, 201],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Frpc Desktop project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://jwinks.com/p/frp/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4707,6 +4728,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     UELI,
     KENSAKU,
     GMPUBLISHER,
+    FRPC_DESKTOP,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

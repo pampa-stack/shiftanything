@@ -53211,5 +53211,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "frpc-desktop",
+    "name": "Frpc Desktop",
+    "repo": "https://github.com/luckjiawei/frpc-desktop",
+    "author": "Frpc Desktop project",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Client grafico per FRP: configura i tunnel per rendere raggiungibile da fuori un servizio della tua rete, senza scrivere file di configurazione",
+      "en": "Graphical FRP client: set up tunnels that make a service on your network reachable from outside, without writing configuration files"
+    },
+    "alternatives": [
+      "ngrok"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/luckjiawei/frpc-desktop/blob/main/LICENSE",
+    "website": "https://jwinks.com/p/frp/",
+    "releases": "https://github.com/luckjiawei/frpc-desktop/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/luckjiawei/frpc-desktop#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/luckjiawei/frpc-desktop/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/luckjiawei/frpc-desktop/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/luckjiawei/frpc-desktop/blob/main/README.md"
+    },
+    "stars": {
+      "count": 6999,
+      "source": "https://github.com/luckjiawei/frpc-desktop/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v2.0.3",
+      "date": "2026-11-17",
+      "source": "https://github.com/luckjiawei/frpc-desktop/releases/tag/v2.0.3",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 7000064,
+          "size_max": 7000064
+        }
+      ]
+    }
   }
 ]

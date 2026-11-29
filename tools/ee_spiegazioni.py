@@ -1506,8 +1506,12 @@ def run_batch(chosen, done, lavoro, make, ricomincia=False, paralleli=1, keep=Fa
         with lock:
             (say or (lambda line: print(line, flush=True)))(text)
 
-    todo = []
+    todo, seen = [], set()
     for card in chosen:
+        if card["id"] in seen:
+            tell(f"SALTATA {card['id']}: id ripetuto nell'elenco")
+            continue
+        seen.add(card["id"])
         have = done.get(card["id"])
         if have and have["release"] == card["release"]["version"] and not ricomincia:
             tell(f"SALTATA {card['id']}: già spiegata alla {have['release']}")
@@ -1522,6 +1526,9 @@ def run_batch(chosen, done, lavoro, make, ricomincia=False, paralleli=1, keep=Fa
         except Refused as why:
             tell(f"FALLITA {card['id']}: {str(why)[:400]}")
             return 1
+        except Exception as why:  # un errore imprevisto di una app non ferma le altre
+            tell(f"FALLITA {card['id']}: errore imprevisto ({type(why).__name__}): {str(why)[:300]}")
+            return 1
         finally:
             target = (Path(lavoro) / check_id(card["id"])).resolve()
             if target.parent == Path(lavoro).resolve() and target.exists() and not keep:
@@ -1530,7 +1537,12 @@ def run_batch(chosen, done, lavoro, make, ricomincia=False, paralleli=1, keep=Fa
     if paralleli == 1:
         return sum(one(card) for card in todo)
     with ThreadPoolExecutor(max_workers=paralleli) as pool:
-        return sum(pool.map(one, todo))
+        futures = [pool.submit(one, card) for card in todo]
+        try:
+            return sum(future.result() for future in futures)
+        except KeyboardInterrupt:  # Ctrl-C: le app non ancora partite non partono
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
 
 
 def find_card(id_):
@@ -1568,7 +1580,7 @@ def main(argv=None):
             sub.add_argument("--env-modello", default="", help="nomi di variabili d'ambiente in più da passare al modello (separate da virgola)")
         if name == "importa":
             sub.add_argument("--risposta", required=True)
-    batch = commands.add_parser("lotto", help="genera una app per volta, cancella il clone dopo ognuna, continua se una fallisce")
+    batch = commands.add_parser("lotto", help="genera le app (una per volta, o fino a --paralleli insieme), cancella il clone dopo ognuna, continua se una fallisce")
     batch.add_argument("--ids", help="id separati da virgola (altrimenti le prime --n di `scegli`)")
     batch.add_argument("--n", type=int, default=20)
     batch.add_argument("--modello", required=True)

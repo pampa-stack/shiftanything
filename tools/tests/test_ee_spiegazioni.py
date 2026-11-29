@@ -5,7 +5,9 @@ cartella con licenza GPL) e un comando-modello finto.
 """
 
 import base64
+import contextlib
 import copy
+import io
 import json
 import os
 import subprocess
@@ -1005,7 +1007,12 @@ class ControllaTests(Fixture):
         entry["sections"]["logic"]["base"][0]["cites"][0]["quote"] = "fn inventata() { non_c_e(); }"
         ee.write_entry(entry)
         before = (self.data / "alfa.json").read_bytes()
-        self.assertEqual(self.run_controlla(), 1)
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = self.run_controlla()
+        self.assertEqual(code, 1)
+        self.assertIn("non compare alla lettera", stderr.getvalue())  # il rifiuto viene dalla citazione, non dal sigillo
+        self.assertNotIn("manca checked", stderr.getvalue())
         self.assertEqual((self.data / "alfa.json").read_bytes(), before)
 
 
@@ -1095,6 +1102,26 @@ class ParalleliTests(Fixture):
         self.assertFalse((self.data / "alfa.json").exists())
         self.assertEqual(json.loads((self.data / "beta.json").read_text())["id"], "beta")
         self.assertFalse((lavoro / "alfa").exists() or (lavoro / "beta").exists())
+
+    def test_un_errore_imprevisto_non_ferma_le_altre_app(self):
+        def make(card):
+            if card["id"] == "alfa":
+                raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "byte non valido")
+            return {"release": "v1", "id": card["id"]}
+
+        said = []
+        for paralleli in (1, 2):
+            said.clear()
+            cards = [{"id": name, "release": {"version": "v1"}} for name in ("alfa", "beta", "gamma")]
+            failed = ee.run_batch(cards, {}, self.root, make, paralleli=paralleli, say=said.append)
+            self.assertEqual(failed, 1)
+            self.assertEqual(sorted(line.split()[0] + " " + line.split()[1] for line in said), ["FALLITA alfa:", "OK beta", "OK gamma"])
+
+    def test_un_id_ripetuto_si_fa_una_volta_sola(self):
+        calls = []
+        card = {"id": "alfa", "release": {"version": "v1"}}
+        failed = ee.run_batch([card, card], {}, self.root, lambda c: calls.append(c["id"]) or {"release": "v1"}, paralleli=2, say=lambda line: None)
+        self.assertEqual((failed, calls), (0, ["alfa"]))
 
     def test_numero_di_paralleli_fuori_misura_rifiutato(self):
         for bad in (0, -1, ee.MAX_PARALLELI + 1):

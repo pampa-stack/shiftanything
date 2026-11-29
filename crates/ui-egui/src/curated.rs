@@ -546,10 +546,11 @@ fn agent_words(app: &curated::App, short_mcp: bool) -> Option<String> {
 fn wrapped_link(ui: &mut egui::Ui, width: f32, text: impl Into<egui::WidgetText>, url: impl ToString) -> egui::Response {
     let text = text.into();
     let size = text.clone().into_galley(ui, Some(egui::TextWrapMode::Wrap), width, egui::TextStyle::Body).size();
-    ui.scope(|ui| {
+    // One point more than the text, so rounding does not wrap it a line earlier than measured. A left-aligned
+    // layout, not `add_sized`: that one justifies the lines of a wrapped label and spreads its letters.
+    ui.allocate_ui_with_layout(size + egui::vec2(1.0, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| {
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
-        // One point more than the text, so rounding does not wrap it a line earlier than measured.
-        ui.add_sized(size + egui::vec2(1.0, 0.0), egui::Hyperlink::from_label_and_url(text, url))
+        ui.add(egui::Hyperlink::from_label_and_url(text, url))
     })
     .inner
 }

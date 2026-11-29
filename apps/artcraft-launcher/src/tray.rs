@@ -157,7 +157,7 @@ mod tests {
             // Left as tray-icon picks it there: "<pid>-<n>".
             assert!(id.as_ref().starts_with(&pid), "{id:?}");
         } else {
-            assert_eq!(id.as_ref(), "artcraft-launcher");
+            assert_eq!(id.as_ref(), "shiftanything");
         }
     }
 }

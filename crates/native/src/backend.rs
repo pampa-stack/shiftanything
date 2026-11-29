@@ -2805,11 +2805,14 @@ impl Shared {
 }
 
 /// `latest`, or, when it has no package the launcher takes for `app` on `platform`, the newest
-/// older stable release that has one, marked with `latest`'s label (#105). An app verified on this
-/// system then still gets its updates when a publisher's newest release skips the system (OpenClaw
-/// 2026.11.12 had only Linux packages) or isn't verified there yet (#104). The version list costs
-/// one GitHub request an hour at most, and only for such an app; when it can't be read, `latest`
-/// stands. Stable channel and track only: a chosen version is never swapped.
+/// older stable release that has one, marked with `latest`'s label (#105). A copy installed here,
+/// or an app with a reviewed recipe for this system, then still gets its updates when a
+/// publisher's newest release skips the system (OpenClaw 2026.11.12 had only Linux packages) or
+/// isn't verified there yet (#104). Other apps aren't asked about: most of the catalog has never
+/// had a package for every system. The version list is GitHub's saved one while it is under an
+/// hour old, else asked for, else the saved one however old; a search that found nothing isn't
+/// repeated for an hour unless the check was pressed. Stable channel and track only: a chosen
+/// version is never swapped.
 #[allow(clippy::too_many_arguments)]
 fn with_package_here(
     app: &CraftApp,
@@ -2827,16 +2830,34 @@ fn with_package_here(
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
         || !artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform)
+        || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
         || artcraft_launcher_core::platform::has_package_for(app, release, platform)
     {
         return latest;
     }
+    let key = format!("{}@stand-in", app.id);
+    let now = crate::now();
+    let tried = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner).get(&key).copied();
+    if !force && tried.is_some_and(|at| (0..crate::source::VERSIONS_FRESH).contains(&(now - at))) {
+        return latest;
+    }
     let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
-    let Ok(releases) = source.versions(&query) else { return latest };
-    artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
-        artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
-    })
-    .map_or(latest, LatestRelease::Found)
+    let stand_in = source.versions(&query).ok().or_else(|| source.saved_versions(&query)).and_then(|releases| {
+        artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
+            artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
+        })
+    });
+    let mut asked = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner);
+    match stand_in {
+        Some(stand_in) => {
+            asked.remove(&key);
+            LatestRelease::Found(stand_in)
+        }
+        None => {
+            asked.insert(key, now);
+            latest
+        }
+    }
 }
 
 /// The release a pinned or nightly `track` follows. A pinned version is saved once (see
@@ -4217,6 +4238,51 @@ mod tests {
         let offered = offered.expect("the check answered for OpenClaw");
         assert_eq!((offered.tag.as_str(), offered.newer_without_package.as_deref()), ("v2026.11.11", Some("2026.11.12")));
         assert_eq!(backend.shared.latest.lock().unwrap().get("openclaw").map(|r| r.tag.as_str()), Some("v2026.11.11"), "an install takes it too");
+    }
+
+    /// #105: the version list is asked for only when a stand-in can help (a copy here, or a
+    /// reviewed recipe for this system), and a search that found nothing waits an hour unless the
+    /// check is pressed.
+    #[test]
+    fn a_stand_in_is_sought_only_where_it_can_help_and_not_again_after_nothing_was_found() {
+        #[derive(Default)]
+        struct NothingForMac(AtomicUsize);
+        impl ReleaseSource for NothingForMac {
+            fn latest(&self, query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
+                let mut release = artcraft_launcher_core::release::release_from_sums(&query.repo, "v2026.11.12", &[]);
+                release.assets.retain(|asset| !asset.name.ends_with(".dmg"));
+                crate::source::Answer { latest: LatestRelease::Found(release), source: Source::GitHubApi }
+            }
+            fn versions(&self, query: &ReleaseQuery) -> Result<Vec<Release>, String> {
+                self.0.fetch_add(1, Ordering::SeqCst);
+                Ok(vec![self.latest(query, false).latest]
+                    .into_iter()
+                    .filter_map(|l| if let LatestRelease::Found(r) = l { Some(r) } else { None })
+                    .collect())
+            }
+            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        let mac = Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
+        let dir = tempfile::tempdir().unwrap();
+        let backend = backend(dir.path(), mac, None);
+        let counting = Arc::new(NothingForMac::default());
+        let source: Arc<dyn ReleaseSource> = counting.clone();
+        let fallback = Fallback { trust_feed: false, github_every: 0 };
+        let check = |id: &str, force: bool| {
+            let queue = Mutex::new(vec![CraftApp::by_id(id).unwrap()]);
+            sweep(&queue, &None, None, fallback, &source, &backend.shared, &backend.paths, (Some(mac), &BackendOptions::default()), force, NOW, None);
+            counting.0.load(Ordering::SeqCst)
+        };
+        assert_eq!(check("photocraft", true), 0, "not installed and no reviewed recipe for macOS: nothing asked");
+        assert_eq!(check("openclaw", false), 1, "a reviewed recipe: the version list is read");
+        assert_eq!(check("openclaw", false), 1, "nothing found: not asked again within the hour");
+        assert_eq!(check("openclaw", true), 2, "a pressed check asks again");
     }
 
     #[test]

@@ -755,6 +755,22 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
     None
 }
 
+/// Whether `stems` install on `platform` through a reviewed recipe (a receipt per version or an
+/// exactly qualified package): an app the launcher was proven to install there. The check looks
+/// for an older release with a package only for these and for copies already installed (#105).
+pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
+    match platform.os {
+        Os::MacOs => {
+            crate::release::qualified_mac_dmg_recipe(stems).is_some()
+                || reviewed_mac_archive(stems).is_some()
+                || stems.iter().any(|id| crate::release::mac_receipt_repo(id).is_some())
+        }
+        Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
+        Os::Linux => crate::release::qualified_linux_appimage_recipe(stems).is_some(),
+        Os::FreeBsd => false,
+    }
+}
+
 /// Whether `release` has a package the launcher takes for `app` on `platform`, in any format the
 /// app installs there. When the newest release has none, the check offers the newest one that
 /// has (#105).

@@ -1784,10 +1784,10 @@ pub const LOCALLY_UNCENSORED: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "PurpleDoubleD and contributors",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("com.purpledoubled.locally-uncensored"),
     site: Some("https://locallyuncensored.com"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("LU"),
+    mac_team: Some("LYJNXS4YGD"),
 };
 
 pub const JASP: crate::CraftApp = crate::CraftApp {
@@ -4102,6 +4102,69 @@ pub const PIKA_COLOR: crate::CraftApp = crate::CraftApp {
     mac_team: Some("TGHU37N6EX"),
 };
 
+pub const GEANY: crate::CraftApp = crate::CraftApp {
+    id: "geany",
+    name: "Geany",
+    tagline: "Fast and lightweight IDE",
+    repo: "geany/geany",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [125, 180, 80],
+    ink_light: [62, 104, 30],
+    ink_dark: [170, 220, 130],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Geany Team",
+    msi_publisher: None,
+    bundle: Some("org.geany.geany"),
+    site: Some("https://geany.org/"),
+    mac_bundle_name: None,
+    mac_team: Some("SJQ2ZZ5SLU"),
+};
+
+pub const FREAC: crate::CraftApp = crate::CraftApp {
+    id: "freac",
+    name: "fre:ac",
+    tagline: "Audio converter and CD ripper",
+    repo: "enzo1982/freac",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 200],
+    ink_light: [30, 80, 150],
+    ink_dark: [150, 190, 240],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Robert Kausch",
+    msi_publisher: None,
+    bundle: Some("org.freac.freac"),
+    site: Some("https://www.freac.org"),
+    mac_bundle_name: Some("freac"),
+    mac_team: Some("EY3MGX8Y96"),
+};
+
+pub const JITSI_MEET: crate::CraftApp = crate::CraftApp {
+    id: "jitsi-meet",
+    name: "Jitsi Meet",
+    tagline: "Secure and simple video meetings",
+    repo: "jitsi/jitsi-meet-electron",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [23, 160, 219],
+    ink_light: [16, 98, 140],
+    ink_dark: [120, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "8x8",
+    msi_publisher: None,
+    bundle: Some("org.jitsi.jitsi-meet"),
+    site: Some("https://jitsi.org"),
+    mac_bundle_name: None,
+    mac_team: Some("FC967L3QRG"),
+};
+
 pub const OPENMTP: crate::CraftApp = crate::CraftApp {
     id: "openmtp",
     name: "OpenMTP",
@@ -4538,6 +4601,9 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     WWDC,
     PIKA_COLOR,
     LOGSEQ_DB,
+    GEANY,
+    FREAC,
+    JITSI_MEET,
     OPENMTP,
     INVOKE_COMMUNITY,
     MIST,

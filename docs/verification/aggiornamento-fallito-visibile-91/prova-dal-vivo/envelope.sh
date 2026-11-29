@@ -19,7 +19,7 @@ timeout --signal=TERM 300s nice -n 10 \
 bwrap --unshare-all "${share[@]}" --die-with-parent --new-session --clearenv \
   --setenv PATH /usr/bin:/bin:/usr/sbin:/sbin --setenv USER proof \
   --setenv LANG "$([[ $lang == it ]] && echo it_IT.UTF-8 || echo en_GB.UTF-8)" \
-  --setenv SHIFT_UPDATE_CHECK_PROOF 1 \
+  --setenv SHIFT_UPDATE_CHECK_PROOF 1 --setenv WIDTH "${WIDTH:-}" \
   --ro-bind /usr /usr --ro-bind /usr/lib/x86_64-linux-gnu /host-libs \
   --ro-bind "$gui/overlay-libs" /usr/lib/x86_64-linux-gnu \
   --ro-bind "$gui/sdk" /opt/tauri-sdk \

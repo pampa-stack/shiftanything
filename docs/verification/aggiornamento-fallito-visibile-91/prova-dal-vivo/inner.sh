@@ -21,6 +21,8 @@ from PIL import ImageGrab
 ImageGrab.grab(xdisplay=os.environ['DISPLAY']).save('screenshots/'+os.environ['CAPTURE']+'.png')"; }
 for t in 20 40 60; do
   sleep 20
+  # A narrow window (WIDTH set): the footer must still show the update check.
+  if [[ -n "${WIDTH:-}" ]]; then xdotool search --onlyvisible --name 'Sh' windowsize "$WIDTH" 900 >/dev/null 2>&1 || true; sleep 2; fi
   capture "t$t" || true
   cp "$XDG_DATA_HOME"/*/automation/snapshot.json "snapshot-t$t.json" 2>/dev/null || find "$HOME" -name snapshot.json -exec cp {} "snapshot-t$t.json" \; 2>/dev/null
 done

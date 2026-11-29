@@ -1962,6 +1962,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "mouzi" => WindowsMsiRecipe { ..publisher(c::MOUZI.repo, &["mouzi"]) },
         "hula" => WindowsMsiRecipe { ..publisher(c::HULA.repo, &["hula"]) },
         "markeron" => WindowsMsiRecipe { ..publisher(c::MARKERON.repo, &["markeron"]) },
+        "mimi" => WindowsMsiRecipe { display_names: &["mimi"], folders: &["mimi"], ..publisher(c::MIMI.repo, &["yuxino"]) },
         _ => return None,
     })
 }
@@ -3328,6 +3329,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("ifer47/markeron", "v2.35.5") => {
             &[("MarkerOn_2.35.5_x64_zh-CN.msi", 4_747_264, "55ce1bff9404ea5551e7baefed71f877bb53a82468b6ca8dd670ee99abb56e61")]
         }
+        ("yuxino/Mimi", "v1.7.10") => &[("mimi_1.7.10_x64_en-US.msi", 5_455_872, "f8855fe157c09d13f7bd4a60c28e89c542948ae13471c86489358d2639f3fb71")],
+        ("yuxino/Mimi", "v1.7.11") => &[("mimi_1.7.11_x64_en-US.msi", 5_459_968, "d34db871054ae93420ae252583170118d20ee81503fc83688450fb2b0310415a")],
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

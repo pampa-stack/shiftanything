@@ -52808,5 +52808,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "mimi",
+    "name": "Mimi",
+    "repo": "https://github.com/yuxino/Mimi",
+    "author": "Mimi project",
+    "level": "base",
+    "category": "voce",
+    "description": {
+      "it": "Sottotitoli tradotti in tempo reale per l'audio del computer o del microfono, con i servizi vocali che colleghi tu",
+      "en": "Live translated subtitles for the sound of your computer or your microphone, using the speech services you connect"
+    },
+    "alternatives": [
+      "Microsoft Live Captions"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/yuxino/Mimi/blob/main/LICENSE",
+    "website": "https://mimi.yuxino.cn",
+    "releases": "https://github.com/yuxino/Mimi/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/yuxino/Mimi#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/yuxino/Mimi/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/yuxino/Mimi/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/yuxino/Mimi/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1020,
+      "source": "https://github.com/yuxino/Mimi/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v1.7.11",
+      "date": "2026-11-27",
+      "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.11",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 5459968,
+          "size_max": 5459968
+        }
+      ]
+    }
   }
 ]

@@ -2336,6 +2336,27 @@ pub const MARKERON: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const MIMI: crate::CraftApp = crate::CraftApp {
+    id: "mimi",
+    name: "Mimi",
+    tagline: "Show live translated subtitles for any sound",
+    repo: "yuxino/Mimi",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [250, 140, 120],
+    ink_light: [125, 70, 60],
+    ink_dark: [253, 209, 201],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Mimi project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://mimi.yuxino.cn"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4553,6 +4574,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     MOUZI,
     HULA,
     MARKERON,
+    MIMI,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

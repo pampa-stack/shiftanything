@@ -827,6 +827,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::MOUZI.id,
         crate::curated::HULA.id,
         crate::curated::MARKERON.id,
+        crate::curated::MIMI.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1017,6 +1018,7 @@ mod tests {
             "mouzi",
             "hula",
             "markeron",
+            "mimi",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1113,6 +1115,7 @@ mod tests {
             ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
             ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
             ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
+            ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

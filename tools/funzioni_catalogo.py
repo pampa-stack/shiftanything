@@ -9,6 +9,7 @@ loro funzioni e fonti, kit e fasi, domande di Trova app, classifiche). I tre fil
     python3 tools/funzioni_catalogo.py verifica          # esce 1 se un file non coincide col catalogo
     python3 tools/funzioni_catalogo.py migra --from-git REV   # una volta: porta i tre file di REV nelle schede
     python3 tools/funzioni_catalogo.py confronta REV     # prima/dopo: cosa cambia rispetto ai file di REV
+    python3 tools/funzioni_catalogo.py senza-profilo     # prodotti in `alternatives` senza profilo SHIFTER
 
 Le regole (ricalcolate in modo indipendente dal test Rust `crates/core/src/funzioni.rs`):
 - SHIFTER: candidata del profilo P ogni app che nomina P in `alternatives` (nome o alias) o che ha
@@ -346,6 +347,23 @@ def cmd_confronta(args):
     return 0
 
 
+def cmd_senza_profilo(args):
+    """I prodotti in `alternatives` senza profilo SHIFTER, con le app che li nominano: da qui parte chi scrive i profili nuovi."""
+    cards = read(args.catalog)
+    rules = Rules([{**card, "functions": card["functions"]} for card in cards], read(args.defs))
+    products = {}
+    for card in cards:
+        for alternative in card["alternatives"]:
+            if normalize(alternative) not in rules.names:
+                entry = products.setdefault(normalize(alternative), {"product": alternative, "apps": []})
+                entry["apps"].append(card["id"])
+    without = [card["id"] for card in cards if card["alternatives"] and not any(normalize(a) in rules.names for a in card["alternatives"])]
+    report = {"apps_con_alternative": sum(1 for card in cards if card["alternatives"]), "apps_solo_prodotti_senza_profilo": len(without),
+              "prodotti_senza_profilo": len(products), "prodotti": sorted(products.values(), key=lambda item: (-len(item["apps"]), item["product"].lower()))}
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--catalog", type=Path, default=CATALOG)
@@ -359,6 +377,7 @@ def main(argv=None):
     where.add_argument("--from-git")
     where.add_argument("--from-dir", type=Path)
     migra.set_defaults(run=cmd_migra)
+    sub.add_parser("senza-profilo").set_defaults(run=cmd_senza_profilo)
     confronta = sub.add_parser("confronta")
     confronta.add_argument("rev")
     confronta.set_defaults(run=cmd_confronta)

@@ -129,6 +129,17 @@ class FunzioniTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fc.genera(fc.read(workspace.catalog), defs)
 
+    def test_products_without_a_profile_are_listed_with_the_apps_that_name_them(self):
+        import contextlib
+        import io
+        workspace = self.migrated()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(workspace.run("senza-profilo"), 0)
+        report = json.loads(out.getvalue())
+        self.assertEqual(report["prodotti"], [{"product": "Unknown Tool", "apps": ["gamma"]}])
+        self.assertEqual((report["apps_con_alternative"], report["apps_solo_prodotti_senza_profilo"]), (3, 0))
+
     def test_the_real_catalog_matches_its_generated_files_and_every_card_has_functions(self):
         self.assertEqual(fc.main(["verifica"]), 0)
         for item in fc.read(fc.CATALOG):

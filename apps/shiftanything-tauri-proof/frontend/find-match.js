@@ -22,12 +22,15 @@
       const replaced = (app.alternatives || []).map(normalize);
       const begins = text => typed.every(word => text.split(' ').some(part => part.startsWith(word)));
       const rank = name === phrase ? 0 : name.startsWith(phrase) ? 1 : begins(name) ? 2 : replaced.some(begins) ? 3 : -1;
-      if (rank >= 0) rows.push({app, rank, name});
+      if (rank < 0) continue;
+      const product = rank === 3 ? app.alternatives[replaced.findIndex(begins)] : '';
+      const reason = product ? {it: `Alternativa a ${product}`, en: `Alternative to ${product}`} : {it: 'Corrisponde al nome', en: 'Matches the name'};
+      rows.push({app, rank, name, reason});
     }
     rows.sort((a, b) => a.rank - b.rank || (b.app.stars?.count ?? 0) - (a.app.stars?.count ?? 0) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     return {
       total: rows.length,
-      found: rows.slice(0, MAX_BY_NAME).map(({app}) => ({id: app.id, reason: app.description, source: app.website || app.repo})),
+      found: rows.slice(0, MAX_BY_NAME).map(({app, reason}) => ({id: app.id, reason, source: app.website || app.repo})),
     };
   }
 

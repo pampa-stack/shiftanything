@@ -71,6 +71,44 @@ pub struct Installed {
     /// The installation scope or name (`user`, `system`, or a named installation), for Flatpak installs.
     #[serde(default)]
     pub installation: Option<String>,
+    /// Why the launcher leaves this system package alone (#161): it comes from a software source or
+    /// its origin can't be told. Such a copy is also `externally_managed`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub left_alone: Option<LeftAlone>,
+}
+
+/// Why the launcher doesn't update, replace or remove an installed system package: it didn't put it
+/// there, or can't say who did. Never a guess presented as a fact: the reasons are different.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum LeftAlone {
+    /// A configured apt source offers exactly the installed version: the distribution's own package
+    /// (or a repository's). `origin` is where, as `suite/component · host`.
+    FromSources { origin: String },
+    /// The launcher can't tell where the package came from.
+    UnknownOrigin(UnknownOrigin),
+}
+
+/// Why a package's origin couldn't be told.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum UnknownOrigin {
+    /// apt has no usable package lists here (`apt update` never ran, or only a third-party list is
+    /// left), so "no source offers this" proves nothing.
+    NoIndex,
+    /// The lists have other versions of this package, not the installed one: an older package of the
+    /// system, one of a repository that lists only its latest, or a file put in by hand.
+    OtherVersion,
+    /// apt didn't answer.
+    NoAnswer,
+}
+
+impl LeftAlone {
+    /// The code agents read (`system_sources`, `origin_unknown`).
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::FromSources { .. } => "system_sources",
+            Self::UnknownOrigin(_) => "origin_unknown",
+        }
+    }
 }
 
 impl Installed {

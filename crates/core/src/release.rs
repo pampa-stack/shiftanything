@@ -2023,6 +2023,10 @@ pub fn reviewed_windows_msi_asset(repo: &str, release: &Release, asset: &Asset) 
 pub fn mac_receipt_repo(id: &str) -> Option<&'static str> {
     match id {
         "gridcraft" => Some("storytold/gridcraft"),
+        // Their disk images (`Handy_<v>_aarch64.dmg`, `draw.io-arm64-<v>.dmg`) carry no digest in the
+        // release, and the generic `<app>-<v>-macos-*.dmg` names don't exist upstream (#164).
+        "handy" => Some(crate::curated::HANDY.repo),
+        "drawio" => Some(crate::curated::DRAWIO.repo),
         _ => crate::mac_receipts::repo_of(id),
     }
 }

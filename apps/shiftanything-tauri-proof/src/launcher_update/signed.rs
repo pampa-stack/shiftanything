@@ -216,15 +216,51 @@ fn apply(exe: &Path, version: &str, bytes: &[u8]) -> Result<(), &'static str> {
         .map_err(|_| "installation_failed")?;
     match result.code() {
         Some(0) if installed_version(version)? => Ok(()),
-        Some(126) => Err("installation_cancelled"),
-        Some(127) => Err("installation_permissions"),
-        _ => Err("installation_failed"),
+        code => Err(elevated_error(code)),
+    }
+}
+
+/// What the interface is told when the root half did not install the update. `pkexec` exits 126 when the
+/// password prompt is dismissed and 127 when it can't ask; the root half has a code of its own for a package
+/// that changed (see `deb::PACKAGE_CHANGED_EXIT_CODE`); everything else is a failed installation.
+#[cfg(target_os = "linux")]
+fn elevated_error(code: Option<i32>) -> &'static str {
+    match code {
+        Some(126) => "installation_cancelled",
+        Some(127) => "installation_permissions",
+        Some(deb::PACKAGE_CHANGED_EXIT_CODE) => "package_changed",
+        _ => "installation_failed",
     }
 }
 
 #[cfg(test)]
 mod tests {
+    #[cfg(target_os = "linux")]
+    use super::elevated_error;
     use super::{channel, plugin_config, trusted_url};
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_codes_of_the_root_half_reach_the_interface_as_different_errors() {
+        use super::super::deb::dedicated_exit_code;
+        assert_eq!(elevated_error(Some(126)), "installation_cancelled");
+        assert_eq!(elevated_error(Some(127)), "installation_permissions");
+        for code in [Some(1), Some(100), Some(2), None] {
+            assert_eq!(elevated_error(code), "installation_failed");
+        }
+        // The error the root half reports for a package that changed is the one the interface is told.
+        let code = dedicated_exit_code("package_changed");
+        assert_eq!(elevated_error(code), "package_changed");
+        assert_ne!(elevated_error(code), elevated_error(dedicated_exit_code("installation_failed")));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_interface_has_a_text_in_both_languages_for_a_changed_package() {
+        let script = include_str!("../../frontend/native.js");
+        let line = script.lines().find(|line| line.trim_start().starts_with("package_changed:")).expect("native.js explains package_changed");
+        assert_eq!(line.matches('\'').count(), 4, "one Italian and one English text: {line}");
+    }
 
     #[test]
     fn the_plugin_reads_the_signed_version_requirement() {

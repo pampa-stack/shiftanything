@@ -2044,6 +2044,38 @@ mod tests {
         assert!(platform_rects.windows(2).all(|pair| pair[0].right() <= pair[1].left()), "platforms read macOS, Windows, Linux from left to right");
     }
 
+    /// On a narrow card (two columns in a window of about 920 points) a community MCP label beside a long licence
+    /// left no room for the platform icons: they were drawn over the label and past the window edge. A short label
+    /// that fits stays on the row, centred like the licence beside it (it used to sit about 5 points higher).
+    #[test]
+    fn a_narrow_card_keeps_its_label_and_platform_icons_apart_and_inside() {
+        use egui_kittest::kittest::Queryable;
+        let searched = |language: &str, width: f32, query: &str| {
+            let mut h = picker_harness(language, width);
+            h.run_steps(3);
+            let search = if language == "it" { "Cerca app, categoria o alternativa" } else { "Search apps" };
+            h.get_by_label(search).focus();
+            h.run_steps(2);
+            h.get_by_label(search).type_text(query);
+            h.run_steps(4);
+            h
+        };
+        for language in ["en", "it"] {
+            for width in [920.0, 960.0, 1000.0] {
+                let h = searched(language, width, "UltiMaker Cura");
+                let label = h.get_by_label_contains(if language == "it" { "MCP della community" } else { "Community MCP" }).rect();
+                for platform in ["macOS", "Windows", "Linux"] {
+                    let icon = h.get_by_label(platform).rect();
+                    assert!(!icon.intersects(label), "{language} {width}: {platform} {icon:?} over the label {label:?}");
+                    assert!(icon.right() <= width, "{language} {width}: {platform} {icon:?} past the window");
+                }
+                let h = searched(language, width, "PhotoCraft");
+                let (short, licence) = (h.get_by_label("MCP").rect(), h.get_by_label("MIT / Apache-2.0").rect());
+                assert!((short.center().y - licence.center().y).abs() < 1.0, "{language} {width}: MCP {short:?} off the licence row {licence:?}");
+            }
+        }
+    }
+
     #[test]
     fn catalog_and_agent_connection_render_in_both_languages() {
         use egui_kittest::kittest::Queryable;

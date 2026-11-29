@@ -596,9 +596,8 @@
         "kind": "cli",
         "official": true,
         "source": "https://orca.dev/docs/cli/overview",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "none"
       }
     ],
     "logo": "https://raw.githubusercontent.com/stablyai/orca/main/resources/build/icon.png",
@@ -730,9 +729,15 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/cli.md",
+        "verified_at": "2026-11-29",
+        "auth": "none"
       }
     ],
     "logo": "https://raw.githubusercontent.com/pingdotgg/t3code/main/assets/prod/t3-black-web-icon-192x192.png",
@@ -2298,9 +2303,15 @@
         "kind": "cli",
         "official": true,
         "source": "https://github.com/getpaseo/paseo/blob/main/README.md#cli",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://paseo.sh/docs/sdk/reference",
+        "verified_at": "2026-11-29",
+        "auth": "key"
       }
     ],
     "logo": "https://raw.githubusercontent.com/getpaseo/paseo/HEAD/packages/desktop/assets/icon.png",
@@ -31142,9 +31153,32 @@
         "kind": "api",
         "official": true,
         "source": "https://docs.netbird.io/api",
-        "verified_at": "2026-11-27",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.netbird.io/get-started/cli",
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.netbird.io/manage/mcp-server",
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/XNet-NGO/mcp-netbird",
+        "verified_at": "2026-11-29",
+        "auth": "key",
+        "repo": "https://github.com/XNet-NGO/mcp-netbird",
+        "stars": 11,
+        "license": "Apache-2.0"
       }
     ],
     "logo": "https://raw.githubusercontent.com/netbirdio/netbird/main/docs/media/logo-full.png",
@@ -35254,9 +35288,29 @@
         "kind": "api",
         "official": true,
         "source": "https://infisical.com/docs/api-reference/overview/introduction",
-        "verified_at": "2026-11-27",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://infisical.com/docs/cli/reference-agents",
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://infisical.com/docs/documentation/platform/mcp-server",
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/Infisical/infisical-mcp-server",
+        "verified_at": "2026-11-29",
+        "auth": "key"
       }
     ],
     "logo": "https://raw.githubusercontent.com/Infisical/infisical/v0.167.16/img/logotransparent.png",
@@ -35309,9 +35363,25 @@
         "kind": "api",
         "official": true,
         "source": "https://docs.opencti.io/latest/reference/api/",
-        "verified_at": "2026-11-27",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.opencti.io/latest/deployment/mcp-server/",
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/zxzinn/opencti-mcp",
+        "verified_at": "2026-11-29",
+        "auth": "key",
+        "repo": "https://github.com/zxzinn/opencti-mcp",
+        "stars": 44,
+        "license": "MIT"
       }
     ],
     "logo": "https://raw.githubusercontent.com/OpenCTI-Platform/opencti/7.261124.0/opencti-platform/opencti-front/public/assets/static/favicon.png",

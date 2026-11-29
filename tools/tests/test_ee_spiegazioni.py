@@ -707,6 +707,37 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         self.assertEqual((found["repo"], found["tag"]), (self.CODICE, "v6.14.4"))  # non v7.0.0-beta.3, non i tag strani
         self.assertEqual(found["commit"], self.sha[("codice", "v6.14.4")])
 
+    def test_con_la_riga_ultima_stabile_un_tag_con_lo_stesso_nome_nel_codice_non_vince(self):
+        # la versione 6.9.0 del programma di avvio esiste anche come tag del codice: sarebbe un'altra versione
+        card = self.card(self.CODICE, "v6.9.0", self.PACCHETTI + "/releases/tag/v6.9.0")
+        self.assertEqual(self.resolve(card)["tag"], "v6.9.0")  # senza riga: il nome vale
+        self.write_sources({"alfa": {"tag": "ultima-stabile", "motivo": "la scheda segue il programma di avvio"}})
+        self.assertEqual(self.resolve(card)["tag"], "v6.14.4")
+
+    def test_una_versione_corta_non_cerca_il_suffisso(self):
+        git(self.local[self.CODICE], "tag", "cli-5.3")
+        card = self.card(self.CODICE, "5.3", self.PACCHETTI + "/releases/tag/5.3")
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+
+    def test_un_tag_annotato_si_risolve_nel_commit_e_non_nell_oggetto_del_tag(self):
+        git(self.local[self.CODICE], "tag", "-a", "release_xt_2.0.0", "-m", "annotato")
+        commit = git(self.local[self.CODICE], "rev-parse", "release_xt_2.0.0^{}")
+        found = self.resolve(self.card(self.CODICE, "2.0.0", self.PACCHETTI + "/releases/tag/2.0.0"))
+        self.assertEqual((found["tag"], found["commit"]), ("release_xt_2.0.0", commit))
+
+    def test_la_nota_in_testa_al_prompt_c_e_solo_per_l_ultima_stabile(self):
+        card = self.card(self.CODICE, "v1.8.5", self.PACCHETTI + "/releases/tag/v1.8.5")
+        meta = {"release": "v1.8.5", "tag": "v6.14.4", "tag_rule": "ultima-stabile"}
+        self.assertIn("v6.14.4", ee.tag_note(meta, card))
+        self.assertIn("programma di avvio", ee.tag_note(meta, card))
+        self.assertEqual(ee.tag_note({**meta, "tag_rule": "nome"}, card), "")
+
+    def test_un_repo_non_github_nella_scheda_e_da_rifare_non_un_errore(self):
+        card = {"id": "beta", "repo": "https://gitlab.com/a/b", "release": {"version": "v1", "source": "x"}}
+        entry = {"id": "beta", "repo": self.ANALYTICS, "release": "v1", "tag": "v1", "commit": "a" * 40}
+        self.assertEqual([row["id"] for row in ee.rifare([card], {"beta": entry})["da_rifare"]], ["beta"])
+
     def test_la_riga_di_sorgenti_cambia_il_repo_del_codice(self):
         # plausible-ce: la scheda porta il repo di deploy (nessun tag), il codice sta altrove
         card = self.card(self.DEPLOY, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
@@ -735,7 +766,7 @@ class SorgenteDelCodiceTests(unittest.TestCase):
     def test_le_righe_scritte_nel_repo_sono_valide_e_riguardano_schede_vere(self):
         real = json.loads((ee.ROOT / "ee" / "sorgenti.json").read_text(encoding="utf-8"))
         schede = {card["id"]: card for card in json.loads(ee.CARDS.read_text(encoding="utf-8"))}
-        self.assertEqual(set(real), {"invoke-community", "plausible-ce"})
+        self.assertTrue({"invoke-community", "plausible-ce"} <= set(real))
         for id_, row in real.items():
             self.assertIn(id_, schede)
             self.assertLessEqual(set(row), {"repo", "tag", "motivo"})

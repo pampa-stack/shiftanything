@@ -159,7 +159,9 @@ def list_tags(url, protocols=("https",)):
 
 def tag_with_version(tags, version):
     """Il tag che finisce con la versione della scheda dopo un separatore (`release_xt_1.3.4` per `1.3.4`). Più di uno: si rifiuta, mai una scelta a caso."""
-    core = version.lstrip("vV")
+    core = re.sub(r"^[vV](?=[0-9])", "", version)
+    if not re.match(r"[0-9]+\.[0-9]+\.[0-9]+", core):
+        return None  # una versione corta («5.3») combacerebbe con il tag di un altro componente
     pattern = re.compile(r"(?:^|[-_/])[vV]?" + re.escape(core) + r"$")
     found = [tag for tag in tags if pattern.search(tag)]
     if len(found) > 1:
@@ -175,21 +177,24 @@ def latest_stable_tag(tags):
 
 def resolve_source(card, protocols=("https",)):
     """Repo, tag e commit da spiegare. Il tag si cerca solo nel repo del codice: prima i nomi della scheda, poi un tag che finisce con la versione,
-    poi, solo se la riga di `ee/sorgenti.json` lo dice, l'ultima release stabile (la versione della scheda è quella del programma di avvio)."""
+    e, solo se la riga di `ee/sorgenti.json` lo dice, soltanto l'ultima release stabile (la versione della scheda è quella del programma di avvio)."""
     url = code_repo(card)
     last = None
+    if source_row(card).get("tag") == "ultima-stabile":
+        # La versione della scheda non è del codice: un tag con lo stesso nome nel repo del codice sarebbe un'altra cosa.
+        tag = latest_stable_tag(list_tags(url, protocols=protocols))
+        if tag is None:
+            raise Refused(f"nessun tag stabile trovato per {card.get('id')} in {url}")
+        return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "ultima-stabile"}
     for tag in tag_candidates(card):
         try:
             return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "nome"}
         except Refused as why:
             last = why
-    tags = list_tags(url, protocols=protocols)
-    tag, rule = tag_with_version(tags, card["release"]["version"]), "suffisso"
-    if tag is None and source_row(card).get("tag") == "ultima-stabile":
-        tag, rule = latest_stable_tag(tags), "ultima-stabile"
+    tag = tag_with_version(list_tags(url, protocols=protocols), card["release"]["version"])
     if tag is None:
         raise Refused(f"nessun tag trovato per {card.get('id')} in {url}: {last}")
-    return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": rule}
+    return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "suffisso"}
 
 
 def tag_note(meta, card):
@@ -978,6 +983,8 @@ def importa(card, raw, model, work, clone=None, readme=None, today=None):
     meta = json.loads((work / "meta.json").read_text(encoding="utf-8"))
     if meta.get("release") and meta["release"] != card["release"]["version"]:
         raise Refused(f"la scheda è passata a {card['release']['version']} dopo la preparazione ({meta['release']}): rifai `prepara`")
+    if meta.get("repo") and meta["repo"] != code_repo(card):
+        raise Refused(f"il repo del codice della scheda è cambiato dopo la preparazione ({meta['repo']}): rifai `prepara`")
     clone = Path(clone) if clone else work / "repo"
     today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     entry = entry_from_response(raw, card, meta, model, today)
@@ -1063,7 +1070,7 @@ def rifare(cards, entries, resolver=None, pages=None):
             report["senza_scheda"].append(id_)
         elif not (card.get("release") or {}).get("version"):
             report["senza_release"].append(id_)
-        elif card["release"]["version"] != entry["release"] or code_repo(card) != entry["repo"]:
+        elif card["release"]["version"] != entry["release"] or card_code_repo(card) != entry["repo"]:
             report["da_rifare"].append({"id": id_, "prima": entry["release"], "dopo": card["release"]["version"], "motivo": "release nuova"})
         elif resolver is not None and resolver(entry["repo"], entry["tag"]) != entry["commit"]:
             report["da_rifare"].append({"id": id_, "prima": entry["release"], "dopo": entry["release"], "motivo": "il tag punta a un altro commit"})
@@ -1385,6 +1392,14 @@ def render(edition, rows):
     if len(data) > MAX_BYTES:
         raise Refused(f"l'indice è {len(data)} byte: il tetto è {MAX_BYTES}")
     return data
+
+
+def card_code_repo(card):
+    """Il repo del codice della scheda, o `None` se non è un repo GitHub ammesso: nella sentinella è «da rifare», non un errore."""
+    try:
+        return code_repo(card)
+    except Refused:
+        return None
 
 
 def check_card_match(entries, cards):

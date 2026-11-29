@@ -98,3 +98,17 @@ test('on load the page and every app detail template are rewritten', () => {
   assert.equal(inPage.textContent, '★ 12,3k');
   assert.equal(inTemplate.textContent, '★ 12,3k');
 });
+
+test('the footer line names the date, the count for this system, the source and the reason a newer list was not used', () => {
+  const {catalogLine} = load('en');
+  const base = {source: 'remote', sequence: 4, date: '2026-12-04', platform_count: 282, needs_update: 0, age_days: 3, stale: false, reason: null};
+  assert.equal(catalogLine(base, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · 282 app for Linux · downloaded now');
+  assert.equal(catalogLine({...base, source: 'bundled', reason: 'bad_signature'}, 'Linux', 'en'),
+    'Verified list of 4 Dec 2026 · 282 app for Linux · built into the app (online file signature is not valid)');
+  assert.equal(catalogLine({...base, source: 'cache', reason: 'network', needs_update: 2, stale: true, age_days: 41}, 'macOS', 'it'),
+    'Elenco verificato del 4 dic 2026 · 282 app per macOS · 2 richiedono una nuova versione · copia salvata (rete non raggiungibile) · vecchio di 41 giorni');
+  // The reason is only for a list that was not the newest online one; a downloaded list never shows one.
+  assert.ok(!catalogLine({...base, reason: 'older'}, 'Linux', 'en').includes('older'));
+  for (const broken of [undefined, null, {}, {...base, source: 'unknown'}, {...base, date: undefined}]) assert.equal(catalogLine(broken, 'Linux', 'en'), '');
+  assert.equal(catalogLine({...base, platform_count: null}, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · downloaded now');
+});

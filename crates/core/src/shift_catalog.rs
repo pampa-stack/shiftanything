@@ -164,7 +164,12 @@ impl Active {
 
 /// The public key compiled in, or why there is none.
 pub fn pinned_key() -> Result<VerifyingKey, Reject> {
-    VerifyingKey::from_public_key_pem(PUBLIC_KEY_PEM).map_err(|_| Reject::KeyNotConfigured)
+    key_from_pem(PUBLIC_KEY_PEM)
+}
+
+/// A public key in PEM (SPKI) form, or `KeyNotConfigured` when the text is not one.
+pub fn key_from_pem(pem: &str) -> Result<VerifyingKey, Reject> {
+    VerifyingKey::from_public_key_pem(pem).map_err(|_| Reject::KeyNotConfigured)
 }
 
 /// Splits the file into the signature line and the signed bytes.

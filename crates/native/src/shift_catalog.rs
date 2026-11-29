@@ -23,6 +23,12 @@ pub fn cache_path(paths: &Paths) -> std::path::PathBuf {
     paths.feed_cache().with_file_name("shift-catalog-v1.signed")
 }
 
+/// Today's civil date (UTC), for the «list is N days old» notice.
+pub fn today() -> Option<Date> {
+    let (year, month, day) = artcraft_launcher_core::time::civil_from_unix(crate::now());
+    Date::new(i16::try_from(year).ok()?, i8::try_from(month).ok()?, i8::try_from(day).ok()?).ok()
+}
+
 /// The real download: the project's `catalogo` release, within `budget`.
 pub fn release_fetch(budget: Duration) -> Fetch {
     Box::new(move || {

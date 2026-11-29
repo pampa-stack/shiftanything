@@ -60,7 +60,12 @@ main() {
 
   # Le voci AI (#115) si guardano se la baseline c'è già nel ramo letto: prima dell'unione il timer gira come prima.
   local ai_flags=()
-  if [ -f "$copy/tools/ai-baseline.json" ] && [ -f "$copy/tools/ai_catalogo.py" ]; then
+  local ai_files=(tools/ai-baseline.json tools/ai_catalogo.py crates/core/ai.json crates/core/ai-testi.json crates/core/ai-programmi.json crates/core/ai-categorie.json)
+  local ai_ready=1 ai_file
+  for ai_file in "${ai_files[@]}"; do
+    [ -f "$copy/$ai_file" ] || ai_ready=0
+  done
+  if [ "$ai_ready" = 1 ]; then
     ai_flags=(--ai-baseline "$copy/tools/ai-baseline.json")
   fi
   python3 "$copy/tools/aggiorna_release.py" --docs-baseline "$copy/tools/doc-hashes.json" "${ai_flags[@]}" \

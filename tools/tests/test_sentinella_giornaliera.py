@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -27,6 +28,7 @@ case "$*" in
   api\\ repos/*/issues\\?*) echo "[]" ;;
   "issue create"*) cat > "$FAKE_BODY"; echo https://github.com/o/r/issues/1 ;;
   "label create"*) ;;
+  "api graphql"*) echo '{"data":{}}' ;;
   *) echo "gh: HTTP 404 (HTTP 404)" >&2; exit 1 ;;
 esac
 """
@@ -70,6 +72,27 @@ class DailyCommandTests(unittest.TestCase):
             cwd=self.root, env=env, capture_output=True, text=True, timeout=60, check=False)
         log = (self.root / "gh.log").read_text(encoding="utf-8") if (self.root / "gh.log").exists() else ""
         return result, log
+
+    def test_the_ai_entries_are_checked_when_the_branch_carries_their_files(self):
+        # #115: the entries are not found by the (fake) API, so every one leaves the filter and the issue says so.
+        (self.seed / "crates" / "core").mkdir(parents=True)
+        for name in ("ai.json", "ai-testi.json", "ai-programmi.json", "ai-categorie.json"):
+            shutil.copyfile(ROOT / "crates" / "core" / name, self.seed / "crates" / "core" / name)
+        today = datetime.now(timezone.utc).date().isoformat()  # the weekly discovery is not due: it would need the lists
+        (self.seed / "tools" / "ai-baseline.json").write_text(json.dumps({"last_discovery": today, "link_per_lista": {}}), encoding="utf-8")
+        self.git(self.seed, "add", "-A")
+        self.git(self.seed, "commit", "-q", "-m", "voci AI")
+        result, log = self.run_command(self.observed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("voci AI cambiate: 150", result.stdout)
+        body = (self.root / "body.md").read_text(encoding="utf-8")
+        self.assertIn("esce dal filtro", body)
+        self.assertIn("ai-obra--superpowers", body)
+
+    def test_the_ai_check_is_skipped_when_the_branch_lacks_its_files(self):
+        result, log = self.run_command(self.observed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("voci AI cambiate: 0", result.stdout)
 
     def test_nothing_changed_exits_zero_even_if_an_app_is_skipped_and_writes_nothing(self):
         result, log = self.run_command(self.observed)

@@ -1,0 +1,44 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.5.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\sniffnet-v1.5.1.json
+OFFICIAL https://github.com/GyulyVGC/sniffnet/releases/download/v1.5.1/Sniffnet_Windows_x64.msi bytes=21233664 sha256=3f4dacf273b0e5270d4055a6561c5b0e1e0747ef6530f984cc42389ebc401700
+AFTER version=1.5.1 source=Msi location=C:\Program Files\Sniffnet\sniffnet.exe package={03272003-B238-460D-88E8-B9922E0A4700}
+VERIFIED Sniffnet_Windows_x64.msi v1.5.1 bytes=21233664 sha256=3f4dacf273b0e5270d4055a6561c5b0e1e0747ef6530f984cc42389ebc401700
+PASS install 2.3s: Sniffnet installed: 1.5.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\sniffnet.txt
+### launch old
+BEFORE version=1.5.1 source=Msi location=C:\Program Files\Sniffnet\sniffnet.exe package={03272003-B238-460D-88E8-B9922E0A4700}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill old
+
+KILLED 0
+### update v1.6.0
+BEFORE version=1.5.1 source=Msi location=C:\Program Files\Sniffnet\sniffnet.exe package={03272003-B238-460D-88E8-B9922E0A4700}
+RELEASE_JSON C:/sq/w50/releases\sniffnet-v1.6.0.json
+OFFICIAL https://github.com/GyulyVGC/sniffnet/releases/download/v1.6.0/Sniffnet_Windows_x64.msi bytes=18268160 sha256=37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00
+AFTER version=1.6.0 source=Msi location=C:\Program Files\Sniffnet\sniffnet.exe package={EEA4E4CC-87EF-4549-9DBD-89C65512FD7A}
+VERIFIED Sniffnet_Windows_x64.msi v1.6.0 bytes=18268160 sha256=37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00
+PASS update 2.9s: Sniffnet updated to 1.6.0
+EXIT=0
+### launch new
+BEFORE version=1.6.0 source=Msi location=C:\Program Files\Sniffnet\sniffnet.exe package={EEA4E4CC-87EF-4549-9DBD-89C65512FD7A}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+KILLED 0
+### uninstall
+BEFORE version=1.6.0 source=Msi location=C:\Program Files\Sniffnet\sniffnet.exe package={EEA4E4CC-87EF-4549-9DBD-89C65512FD7A}
+AFTER none
+PASS uninstall 1.1s: Sniffnet was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\sniffnet.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

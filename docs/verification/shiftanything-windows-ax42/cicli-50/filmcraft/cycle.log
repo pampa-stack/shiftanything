@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.20.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\filmcraft-v0.20.0.json
+OFFICIAL https://github.com/storytold/filmcraft/releases/download/v0.20.0/filmcraft-0.20.0-windows-x64.msi bytes=93343744 sha256=10d3b7748b609e5a90d07c4f16ff4be9dc579ebc2d6e77fceeb7cf2e7b3a1dc8
+AFTER version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\FilmCraft\filmcraft.exe package={261ACF42-1838-4667-95D2-BC00E78CB499}
+VERIFIED filmcraft-0.20.0-windows-x64.msi v0.20.0 bytes=93343744 sha256=10d3b7748b609e5a90d07c4f16ff4be9dc579ebc2d6e77fceeb7cf2e7b3a1dc8
+PASS install 4.0s: FilmCraft installed: 0.20.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\filmcraft.txt
+### launch old
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\FilmCraft\filmcraft.exe package={261ACF42-1838-4667-95D2-BC00E78CB499}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill old
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+filmcraft 7632 FilmCraft       0.20.0     
+
+
+
+KILLED 1
+### update v0.20.1
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\FilmCraft\filmcraft.exe package={261ACF42-1838-4667-95D2-BC00E78CB499}
+RELEASE_JSON C:/sq/w50/releases\filmcraft-v0.20.1.json
+OFFICIAL https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-windows-x64.msi bytes=93388800 sha256=165c0f333d995ced16c0b0ebc0b29cc9b7ad358bc812c705659d78e59aa25449
+AFTER version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\FilmCraft\filmcraft.exe package={D9251F92-7987-4C25-A4B2-55FD054F50CD}
+VERIFIED filmcraft-0.20.1-windows-x64.msi v0.20.1 bytes=93388800 sha256=165c0f333d995ced16c0b0ebc0b29cc9b7ad358bc812c705659d78e59aa25449
+PASS update 4.7s: FilmCraft updated to 0.20.1
+EXIT=0
+### launch new
+BEFORE version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\FilmCraft\filmcraft.exe package={D9251F92-7987-4C25-A4B2-55FD054F50CD}
+PASS launch 5.6s: Launch request accepted
+EXIT=0
+### kill new
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+filmcraft 2396 FilmCraft       0.20.1     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\FilmCraft\filmcraft.exe package={D9251F92-7987-4C25-A4B2-55FD054F50CD}
+AFTER none
+PASS uninstall 1.0s: FilmCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\filmcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

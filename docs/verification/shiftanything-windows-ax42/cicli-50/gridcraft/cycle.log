@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.19.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\gridcraft-v0.19.0.json
+OFFICIAL https://github.com/storytold/gridcraft/releases/download/v0.19.0/gridcraft-0.19.0-windows-x64.msi bytes=41930752 sha256=cdd95bbf515c0477644038d769ecab5adc8b615d2d46307c6514c459e28fa8c9
+AFTER version=0.19.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={45DC4E7C-B0B3-4772-A462-4985070D2936}
+VERIFIED gridcraft-0.19.0-windows-x64.msi v0.19.0 bytes=41930752 sha256=cdd95bbf515c0477644038d769ecab5adc8b615d2d46307c6514c459e28fa8c9
+PASS install 2.7s: GridCraft installed: 0.19.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\gridcraft.txt
+### launch old
+BEFORE version=0.19.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={45DC4E7C-B0B3-4772-A462-4985070D2936}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gridcraft 5892 Book1           0.19.0     
+
+
+
+KILLED 1
+### update v0.19.1
+BEFORE version=0.19.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={45DC4E7C-B0B3-4772-A462-4985070D2936}
+RELEASE_JSON C:/sq/w50/releases\gridcraft-v0.19.1.json
+OFFICIAL https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64.msi bytes=41926656 sha256=a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c
+AFTER version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={350A3C70-D25D-45B0-A442-64A296932257}
+VERIFIED gridcraft-0.19.1-windows-x64.msi v0.19.1 bytes=41926656 sha256=a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c
+PASS update 3.2s: GridCraft updated to 0.19.1
+EXIT=0
+### launch new
+BEFORE version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={350A3C70-D25D-45B0-A442-64A296932257}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gridcraft 7696 Book1           0.19.1     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={350A3C70-D25D-45B0-A442-64A296932257}
+AFTER none
+PASS uninstall 1.2s: GridCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\gridcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

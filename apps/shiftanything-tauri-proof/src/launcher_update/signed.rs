@@ -1,7 +1,10 @@
 #[cfg(target_os = "linux")]
 use super::deb;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use std::path::{Path, PathBuf};
+#[cfg(not(windows))]
+use std::path::Path;
+use std::path::PathBuf;
+#[cfg(not(windows))]
 use std::process::Command;
 use std::time::Duration;
 use tauri::{AppHandle, Context, Url, Wry};
@@ -22,6 +25,8 @@ const PUBLIC_KEY: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY");
 const TARGET: &str = "darwin-aarch64";
 #[cfg(target_os = "linux")]
 const TARGET: &str = "linux-x86_64-deb";
+#[cfg(windows)]
+const TARGET: &str = "windows-x86_64";
 
 #[derive(Clone)]
 pub(super) struct Channel {
@@ -46,6 +51,11 @@ fn channel<'a>(endpoint: Option<&str>, public_key: Option<&'a str>) -> Result<(C
 
 fn trusted_url(url: &Url) -> bool {
     url.scheme() == "https" && url.has_host() && url.username().is_empty() && url.password().is_none() && url.fragment().is_none()
+}
+
+/// Packages come from the same host that serves the signed manifest.
+fn trusted_download(endpoint: &Url, download: &Url) -> bool {
+    trusted_url(download) && download.host_str() == endpoint.host_str() && download.port_or_known_default() == endpoint.port_or_known_default()
 }
 
 pub(super) fn check_packaged_channel() -> Result<(), &'static str> {
@@ -79,9 +89,12 @@ fn limits(client: reqwest::ClientBuilder, idle: Duration) -> reqwest::ClientBuil
 }
 
 pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Update>, &'static str> {
-    let updater = app
-        .updater_builder()
-        .endpoints(vec![channel.endpoint])
+    let builder = app.updater_builder();
+    // Keep the launcher usable if Windows refuses to start the setup; a successful start exits the process.
+    #[cfg(windows)]
+    let builder = builder.on_before_exit(|| {});
+    let updater = builder
+        .endpoints(vec![channel.endpoint.clone()])
         .map_err(|_| "channel_invalid")?
         .timeout(Duration::from_secs(15))
         .target(TARGET)
@@ -90,7 +103,7 @@ pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Up
         .map_err(|_| "channel_invalid")?;
     let mut update = updater.check().await.map_err(|_| "check_failed")?;
     if let Some(update) = &mut update {
-        if !trusted_url(&update.download_url) || update.signature.trim().is_empty() {
+        if !trusted_download(&channel.endpoint, &update.download_url) || update.signature.trim().is_empty() {
             return Err("release_invalid");
         }
         update.timeout = Some(DOWNLOAD_TOTAL);
@@ -98,12 +111,59 @@ pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Up
     Ok(update)
 }
 
-pub(super) async fn install(update: Update) -> Result<(), &'static str> {
-    let path = installed_path().map_err(|_| "installation_unsupported")?;
-    let bytes = update.download(|_, _| {}, || {}).await.map_err(|_| "download_or_signature_failed")?;
-    tauri::async_runtime::spawn_blocking(move || apply(&path, &update.version, &bytes)).await.map_err(|_| "installation_failed")?
+/// A downloaded package whose signature and signed version the updater plugin verified.
+/// macOS and Linux apply it at once; Windows keeps the setup until the launcher is idle.
+pub(super) struct Staged {
+    #[cfg(windows)]
+    update: Update,
+    #[cfg(windows)]
+    bytes: Vec<u8>,
 }
 
+pub(super) async fn install(update: Update) -> Result<Staged, &'static str> {
+    let path = installed_path().map_err(|_| "installation_unsupported")?;
+    let bytes = update.download(|_, _| {}, || {}).await.map_err(|_| "download_or_signature_failed")?;
+    #[cfg(windows)]
+    {
+        let _ = path;
+        if !nsis_setup(&bytes) {
+            return Err("release_invalid");
+        }
+        Ok(Staged { update, bytes })
+    }
+    #[cfg(not(windows))]
+    {
+        tauri::async_runtime::spawn_blocking(move || apply(&path, &update.version, &bytes)).await.map_err(|_| "installation_failed")??;
+        Ok(Staged {})
+    }
+}
+
+/// Starts the updated launcher. Returns only when that could not start.
+pub(super) fn finish(app: &AppHandle, staged: Staged) -> Result<(), &'static str> {
+    #[cfg(windows)]
+    {
+        let _ = app;
+        // The plugin runs the setup with /P /UPDATE /R: it waits for this process, replaces the
+        // installed files and starts the new version. On success the plugin exits this process.
+        staged.update.install(&staged.bytes).map_err(|_| "installation_failed")
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = staged;
+        app.exit(super::RESTART_EXIT_CODE);
+        Ok(())
+    }
+}
+
+#[cfg(any(windows, test))]
+fn nsis_setup(bytes: &[u8]) -> bool {
+    // A PE image carrying the NSIS first-header signature. This only filters the format:
+    // the plugin's minisign check of the signed version is what authenticates the package.
+    const NSIS: &[u8] = b"\xEF\xBE\xAD\xDENullsoftInst";
+    bytes.starts_with(b"MZ") && bytes.windows(NSIS.len()).any(|window| window == NSIS)
+}
+
+#[cfg(not(windows))]
 fn checked_output(binary: &str, args: &[&str], path: &Path) -> Result<String, &'static str> {
     let output = Command::new(binary).args(args).arg(path).output().map_err(|_| "installation_failed")?;
     if !output.status.success() {
@@ -248,11 +308,34 @@ fn elevated_error(code: Option<i32>) -> &'static str {
     }
 }
 
+#[cfg(windows)]
+const UNINSTALL_KEY: &str = concat!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\", env!("SHIFT_WINDOWS_PRODUCT"));
+
+/// Only the per-user NSIS installation registered for this exact executable and version can update itself.
+#[cfg(windows)]
+fn installed_path() -> Result<PathBuf, &'static str> {
+    if !cfg!(target_arch = "x86_64") {
+        return Err("installation_unsupported");
+    }
+    let exe = std::env::current_exe().and_then(std::fs::canonicalize).map_err(|_| "installation_unsupported")?;
+    // Read through the registry API, so no console opens and paths with accented or non-Latin characters compare exactly.
+    // A path that is not valid Unicode cannot be read back as a String and fails safe as installation_unsupported.
+    let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(UNINSTALL_KEY).map_err(|_| "installation_unsupported")?;
+    let value = |name: &str| key.get_value::<String, _>(name).map_err(|_| "installation_unsupported");
+    let folder = PathBuf::from(value("InstallLocation")?.trim_matches('"'));
+    let registered = std::fs::canonicalize(folder.join(value("MainBinaryName")?)).map_err(|_| "installation_unsupported")?;
+    let uninstaller = folder.join("uninstall.exe");
+    if registered != exe || !uninstaller.is_file() || value("DisplayVersion")? != env!("CARGO_PKG_VERSION") {
+        return Err("installation_unsupported");
+    }
+    Ok(exe)
+}
+
 #[cfg(test)]
 mod tests {
     #[cfg(target_os = "linux")]
     use super::elevated_error;
-    use super::{DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, limits, plugin_config, trusted_url};
+    use super::{DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, limits, nsis_setup, plugin_config, trusted_download, trusted_url};
     use base64::Engine as _;
 
     #[cfg(target_os = "linux")]
@@ -348,6 +431,29 @@ mod tests {
         }
     }
 
+    #[test]
+    fn packages_must_come_from_the_manifest_host() {
+        let endpoint = "https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json".parse().unwrap();
+        for (url, expected) in [
+            ("https://github.com/pampa-stack/shiftanything/releases/download/v1.0.0/setup.exe", true),
+            ("https://example.invalid/setup.exe", false),
+            ("https://github.com:8443/setup.exe", false),
+            ("http://github.com/setup.exe", false),
+        ] {
+            assert_eq!(trusted_download(&endpoint, &url.parse().unwrap()), expected, "{url}");
+        }
+    }
+
+    #[test]
+    fn windows_update_must_be_an_nsis_setup() {
+        let mut setup = b"MZ\x90\0".to_vec();
+        setup.extend_from_slice(&[0; 64]);
+        assert!(!nsis_setup(&setup));
+        setup.extend_from_slice(b"\xEF\xBE\xAD\xDENullsoftInst");
+        assert!(nsis_setup(&setup));
+        assert!(!nsis_setup(&setup[2..]));
+    }
+
     /// A server on a free local port that sends `chunks` pieces of 10 bytes, `gap` apart; with
     /// `silent_after`, it goes quiet for 5 seconds after that many pieces.
     fn serve(chunks: usize, gap: Duration, silent_after: Option<usize>) -> std::net::SocketAddr {
@@ -407,10 +513,12 @@ mod tests {
     /// client of every request, and the total limit is the one the download uses.
     #[test]
     fn the_check_applies_the_idle_limit_to_the_client_and_the_total_limit_to_the_download() {
-        let source = include_str!("signed.rs");
+        // A Windows checkout may have CRLF line ends; without this the end is not found and the test would read itself.
+        let source = include_str!("signed.rs").replace("\r\n", "\n");
         let start = source.find("pub(super) async fn check(").expect("check is in this file");
-        let end = source[start..].find("\n}\n").map_or(source.len(), |end| start + end);
+        let end = start + source[start..].find("\n}\n").expect("check ends in this file");
         let check = &source[start..end];
+        assert!(check.contains("on_before_exit"), "Windows must keep the launcher usable when the setup does not start");
         assert!(check.contains("limits(client.https_only(true), DOWNLOAD_IDLE)"), "the idle limit isn't applied to the updater's client");
         assert!(check.contains("update.timeout = Some(DOWNLOAD_TOTAL)"), "the download's total limit isn't the reviewed one");
         assert!(DOWNLOAD_TOTAL > DOWNLOAD_IDLE);

@@ -1,0 +1,68 @@
+### detect
+BEFORE none
+EXIT=0
+### install 1.143.17183
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\vscodium-1.143.17183.json
+OFFICIAL https://github.com/VSCodium/vscodium/releases/download/1.143.17183/VSCodium-x64-1.143.17183.msi bytes=186109952 sha256=a42577b0b818663f7d525e05bbebe667c47766939a24cc1f935bafbcd4661ac6
+AFTER version=1.143.17183 source=Msi location=C:\Program Files\VSCodium\VSCodium.exe package={39C2B6CF-BD62-4EB2-90B3-6333D3F09682}
+VERIFIED VSCodium-x64-1.143.17183.msi 1.143.17183 bytes=186109952 sha256=a42577b0b818663f7d525e05bbebe667c47766939a24cc1f935bafbcd4661ac6
+PASS install 47.4s: VSCodium installed: 1.143.17183
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\vscodium.txt
+### launch old
+BEFORE version=1.143.17183 source=Msi location=C:\Program Files\VSCodium\VSCodium.exe package={39C2B6CF-BD62-4EB2-90B3-6333D3F09682}
+PASS launch 0.5s: Launch request accepted
+EXIT=0
+### kill old
+
+Name        Id MainWindowTitle                    FileVersion
+----        -- ---------------                    -----------
+VSCodium   908 Welcome - VSCodium [Administrator] 1.143.17183
+VSCodium  2036                                    1.143.17183
+VSCodium  3316                                    1.143.17183
+VSCodium  7356                                    1.143.17183
+VSCodium  8732                                    1.143.17183
+VSCodium  9864                                    1.143.17183
+VSCodium 10024                                    1.143.17183
+
+
+
+KILLED 7
+### update 1.143.17232
+BEFORE version=1.143.17183 source=Msi location=C:\Program Files\VSCodium\VSCodium.exe package={39C2B6CF-BD62-4EB2-90B3-6333D3F09682}
+RELEASE_JSON C:/sq/w50/releases\vscodium-1.143.17232.json
+OFFICIAL https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-x64-1.143.17232.msi bytes=186118144 sha256=ba4f95e173f82f09a39b96783f6006cde8b957ef631b73965fce716ae1ae0238
+AFTER version=1.143.17232 source=Msi location=C:\Program Files\VSCodium\VSCodium.exe package={4849689E-D9D9-46FE-9523-1A974270D19B}
+VERIFIED VSCodium-x64-1.143.17232.msi 1.143.17232 bytes=186118144 sha256=ba4f95e173f82f09a39b96783f6006cde8b957ef631b73965fce716ae1ae0238
+PASS update 107.1s: VSCodium updated to 1.143.17232
+EXIT=0
+### launch new
+BEFORE version=1.143.17232 source=Msi location=C:\Program Files\VSCodium\VSCodium.exe package={4849689E-D9D9-46FE-9523-1A974270D19B}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name       Id MainWindowTitle                    FileVersion
+----       -- ---------------                    -----------
+VSCodium 2808 Welcome - VSCodium [Administrator] 1.143.17232
+VSCodium 6064                                    1.143.17232
+VSCodium 8056                                    1.143.17232
+VSCodium 8572                                    1.143.17232
+VSCodium 9288                                    1.143.17232
+VSCodium 9496                                    1.143.17232
+VSCodium 9576                                    1.143.17232
+
+
+
+KILLED 7
+### uninstall
+BEFORE version=1.143.17232 source=Msi location=C:\Program Files\VSCodium\VSCodium.exe package={4849689E-D9D9-46FE-9523-1A974270D19B}
+AFTER none
+PASS uninstall 39.7s: VSCodium was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\vscodium.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

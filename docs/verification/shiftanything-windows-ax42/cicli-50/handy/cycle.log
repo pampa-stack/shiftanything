@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.10.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\handy-v0.10.1.json
+OFFICIAL https://github.com/cjpais/Handy/releases/download/v0.10.1/Handy_0.10.1_x64_en-US.msi bytes=32923648 sha256=249f3d89fd4fbb0ce8ad9acc8d1e611bd09362f04329c0f87813945ce816eb49
+AFTER version=0.10.1 source=Msi location=C:\Program Files\Handy\handy.exe package={E5463A45-1AB6-469D-BBC8-907905172417}
+VERIFIED Handy_0.10.1_x64_en-US.msi v0.10.1 bytes=32923648 sha256=249f3d89fd4fbb0ce8ad9acc8d1e611bd09362f04329c0f87813945ce816eb49
+PASS install 2.8s: Handy installed: 0.10.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\handy.txt
+### launch old
+BEFORE version=0.10.1 source=Msi location=C:\Program Files\Handy\handy.exe package={E5463A45-1AB6-469D-BBC8-907905172417}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name    Id MainWindowTitle FileVersion
+----    -- --------------- -----------
+handy 8588 Handy           0.10.1     
+
+
+
+KILLED 1
+### update v0.10.2
+BEFORE version=0.10.1 source=Msi location=C:\Program Files\Handy\handy.exe package={E5463A45-1AB6-469D-BBC8-907905172417}
+RELEASE_JSON C:/sq/w50/releases\handy-v0.10.2.json
+OFFICIAL https://github.com/cjpais/Handy/releases/download/v0.10.2/Handy_0.10.2_x64_en-US.msi bytes=32935936 sha256=7f42865ed359836a185ec4eabbea339bb7a54dcb1332ce6558e3781ce9927b29
+AFTER version=0.10.2 source=Msi location=C:\Program Files\Handy\handy.exe package={3205A12D-9C40-48DA-B3FA-47E10508CAA4}
+VERIFIED Handy_0.10.2_x64_en-US.msi v0.10.2 bytes=32935936 sha256=7f42865ed359836a185ec4eabbea339bb7a54dcb1332ce6558e3781ce9927b29
+PASS update 4.9s: Handy updated to 0.10.2
+EXIT=0
+### launch new
+BEFORE version=0.10.2 source=Msi location=C:\Program Files\Handy\handy.exe package={3205A12D-9C40-48DA-B3FA-47E10508CAA4}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name    Id MainWindowTitle FileVersion
+----    -- --------------- -----------
+handy 2388 Handy           0.10.2     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.10.2 source=Msi location=C:\Program Files\Handy\handy.exe package={3205A12D-9C40-48DA-B3FA-47E10508CAA4}
+AFTER none
+PASS uninstall 2.8s: Handy was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\handy.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

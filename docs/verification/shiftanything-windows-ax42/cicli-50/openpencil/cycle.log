@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.16.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\openpencil-v0.16.0.json
+OFFICIAL https://github.com/open-pencil/open-pencil/releases/download/v0.16.0/OpenPencil_0.16.0_x64_en-US.msi bytes=16080896 sha256=ae728c37173bec562affd433b797621094cbbdcc4bb0335f9a727e6863801162
+AFTER version=0.16.0 source=Msi location=C:\Program Files\OpenPencil\openpencil.exe package={A00D4EF5-238A-4C21-B6A4-85C76CC640D3}
+VERIFIED OpenPencil_0.16.0_x64_en-US.msi v0.16.0 bytes=16080896 sha256=ae728c37173bec562affd433b797621094cbbdcc4bb0335f9a727e6863801162
+PASS install 1.9s: OpenPencil installed: 0.16.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\openpencil.txt
+### launch old
+BEFORE version=0.16.0 source=Msi location=C:\Program Files\OpenPencil\openpencil.exe package={A00D4EF5-238A-4C21-B6A4-85C76CC640D3}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill old
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+OpenPencil 4904 Software Update 0.16.0     
+
+
+
+KILLED 1
+### update v0.17.0
+BEFORE version=0.16.0 source=Msi location=C:\Program Files\OpenPencil\openpencil.exe package={A00D4EF5-238A-4C21-B6A4-85C76CC640D3}
+RELEASE_JSON C:/sq/w50/releases\openpencil-v0.17.0.json
+OFFICIAL https://github.com/open-pencil/open-pencil/releases/download/v0.17.0/OpenPencil_0.17.0_x64_en-US.msi bytes=19308544 sha256=e465f835cedff4c91e6b3a95ec017c7e1d9280703a2f96e0f6c39f46083a3ce2
+AFTER version=0.17.0 source=Msi location=C:\Program Files\OpenPencil\openpencil.exe package={E9878FEF-49D8-4526-BEDE-7DB0C1692374}
+VERIFIED OpenPencil_0.17.0_x64_en-US.msi v0.17.0 bytes=19308544 sha256=e465f835cedff4c91e6b3a95ec017c7e1d9280703a2f96e0f6c39f46083a3ce2
+PASS update 2.6s: OpenPencil updated to 0.17.0
+EXIT=0
+### launch new
+BEFORE version=0.17.0 source=Msi location=C:\Program Files\OpenPencil\openpencil.exe package={E9878FEF-49D8-4526-BEDE-7DB0C1692374}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+OpenPencil 8208 OpenPencil      0.17.0     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.17.0 source=Msi location=C:\Program Files\OpenPencil\openpencil.exe package={E9878FEF-49D8-4526-BEDE-7DB0C1692374}
+AFTER none
+PASS uninstall 1.3s: OpenPencil was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\openpencil.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

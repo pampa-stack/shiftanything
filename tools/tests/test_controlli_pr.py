@@ -25,6 +25,8 @@ FAKE_GH = r'''#!/usr/bin/env python3
 import json, os, sys
 home = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fakedir")).read().strip()
 args = sys.argv[1:]
+if "--slurp" in args:
+    sys.exit("unknown flag: --slurp")  # gh 2.45 di VPS2 non lo conosce
 def load(name, default):
     path = os.path.join(home, name)
     return json.load(open(path)) if os.path.exists(path) else default

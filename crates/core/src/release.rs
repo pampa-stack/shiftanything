@@ -1987,9 +1987,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("Floorp-Projects/Floorp", "v12.21.2") => {
             &[("floorp-macOS-universal.dmg", 262_628_533, "3a6a7b4b38d300ed1f38a38a42127a4d26502e14e4308713af31ac4af4083c7f")]
         }
-        ("Floorp-Projects/Floorp", "v12.21.3") => {
-            &[("floorp-macOS-universal.dmg", 263_902_666, "455a419cb4d560335fa07ade6ddc6af7a34fa17bd887a73d8916aa54436a565a")]
-        }
         ("Stellarium/stellarium", "v26.2") => {
             &[("Stellarium-26.2-qt6-macOS.zip", 540_774_033, "960cdf1526a2989d213bc2c75f4b5747fd77f5a580345286a4913825ad192978")]
         }
@@ -2034,7 +2031,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("iina/iina", "v1.5.0") => &[("IINA.v1.5.0.dmg", 113_048_935, "8fad50479b10e09645053457cec46bd53d054ced2242cfe68f74586735a20dc7")],
         ("iina/iina", "v1.5.1") => &[("IINA.v1.5.1.dmg", 113_092_405, "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd")],
-        ("iina/iina", "v1.5.2") => &[("IINA.v1.5.2.dmg", 112_444_318, "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17")],
         ("HandBrake/HandBrake", "1.11.1") => {
             &[("HandBrake-1.11.1.dmg", 47_719_592, "0973dcc4ccf53388498fbb35dbf7118b28276f2fe4ecbf08eca8596985f2c684")]
         }
@@ -2245,9 +2241,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("openclaw/openclaw", "v2026.11.10") => {
             &[("OpenClaw-2026.11.10-arm64.dmg", 248_813_181, "e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a")]
         }
-        ("openclaw/openclaw", "v2026.11.11") => {
-            &[("OpenClaw-2026.11.11-arm64.dmg", 249_192_004, "7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574")]
-        }
         ("anomalyco/opencode", "v2.4.1") => &[
             ("opencode-desktop-mac-arm64.dmg", 345_340_005, "0d69386bec754af9a4d933148a47bc21beea85c1d414295a5b295f2e34640cea"),
             ("opencode-desktop-linux-x86_64.AppImage", 325_645_884, "0b68c8f5a6d1ad992815c026bb90a56e43d9e3db37c7fba5ea3f6094080b9a33"),
@@ -2366,7 +2359,6 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ],
         ("mudler/LocalAI", "v5.0.0") => &[("LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62")],
         ("mudler/LocalAI", "v5.0.1") => &[("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85")],
-        ("mudler/LocalAI", "v5.1.0") => &[("LocalAI.dmg", 120_789_395, "5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0")],
         ("HKUDS/DeepTutor", "v1.7.3") => {
             &[("Open-DeepTutor-MacOS-Apple-Silicon-v1.7.3.dmg", 504_015_269, "cc48aa2dd80a78856233cfbf23d8934f2aebea9d1e69012a13923d59c5030699")]
         }

@@ -125,7 +125,84 @@ pub const OPENREFINE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of textgen.
+pub const TEXTGEN: crate::CraftApp = crate::CraftApp {
+    id: "textgen",
+    name: "textgen",
+    tagline: "Chat and analyze images with local models, with controls for the engine and the model settings",
+    repo: "oobabooga/textgen",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [214, 120, 52],
+    ink_light: [140, 70, 20],
+    ink_dark: [248, 190, 140],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "oobabooga and contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/oobabooga/textgen"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 // ARCHIVE-IDENTITIES-END
+
+/// What the archive ships in `user_data/` and in each of its folders: the user adds models, characters, presets, LoRAs,
+/// tools and the like next to these, and the app writes `settings.yaml`, `cache/` and `logs/` there. Listed from the
+/// two receipts' archives (v4.8 and v4.9 ship the same names); a name of a later release is added here with its receipt.
+static TEXTGEN_USER_FOLDERS: [UserFolder; 14] = [
+    UserFolder {
+        path: "user_data",
+        shipped: &[
+            "CMD_FLAGS.txt",
+            "characters",
+            "extensions",
+            "grammars",
+            "image_models",
+            "instruction-templates",
+            "loras",
+            "mmproj",
+            "models",
+            "presets",
+            "tools",
+            "training",
+            "users",
+        ],
+    },
+    UserFolder { path: "user_data/characters", shipped: &["Assistant.yaml", "Example.png", "Example.yaml"] },
+    UserFolder { path: "user_data/extensions", shipped: &["place-your-extensions-here.txt"] },
+    UserFolder {
+        path: "user_data/grammars",
+        shipped: &[
+            "arithmetic.gbnf",
+            "c.gbnf",
+            "chess.gbnf",
+            "json.gbnf",
+            "json_w_trailing_space.gbnf",
+            "list.gbnf",
+            "roleplay.gbnf",
+            "simple_arithmetic.gbnf",
+        ],
+    },
+    UserFolder { path: "user_data/image_models", shipped: &["place-your-models-here.txt"] },
+    UserFolder {
+        path: "user_data/instruction-templates",
+        shipped: &["Alpaca.yaml", "ChatML.yaml", "Llama-v3.yaml", "Mistral.yaml", "Open Assistant.yaml", "Vicuna-v1.1.yaml"],
+    },
+    UserFolder { path: "user_data/loras", shipped: &["place-your-loras-here.txt"] },
+    UserFolder { path: "user_data/mmproj", shipped: &["place-your-mmproj-here.txt"] },
+    UserFolder { path: "user_data/models", shipped: &["place-your-models-here.txt"] },
+    UserFolder { path: "user_data/presets", shipped: &["Creative.yaml", "Deterministic.yaml", "Top-P.yaml"] },
+    UserFolder { path: "user_data/tools", shipped: &["calculate.py", "fetch_webpage.py", "get_datetime.py", "roll_dice.py", "web_search.py"] },
+    UserFolder { path: "user_data/training", shipped: &["datasets"] },
+    UserFolder {
+        path: "user_data/training/datasets",
+        shipped: &["example_messages.json", "example_sharegpt.json", "example_text.json", "put-trainer-datasets-here.txt"],
+    },
+    UserFolder { path: "user_data/users", shipped: &["Default.yaml"] },
+];
 
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
@@ -217,6 +294,42 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "openrefine-linux-3.10.1.tar.gz",
                 size: 148_777_227,
                 sha256: "806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba",
+            },
+        ],
+    },
+    // textgen is an Electron window around a local Python server, both in the folder (Python and its libraries are in
+    // `app/portable_env`, 1,047 links inside it). Everything the user adds or the app writes is under `user_data/`:
+    // models, characters, presets, LoRAs, tools, `settings.yaml`, `cache/`, `logs/`. `CMD_FLAGS.txt` ships with comments
+    // and is the file the user edits to start the server with their flags: it is kept. Only the CPU file is reviewed:
+    // the CUDA, ROCm and Vulkan files are other packages with other needs.
+    ArchiveRecipe {
+        id: "textgen",
+        repo: "oobabooga/textgen",
+        layout: ArchiveLayout {
+            entry: "textgen",
+            keep: &["user_data/CMD_FLAGS.txt"],
+            user_folders: &TEXTGEN_USER_FOLDERS,
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: Some("app/css/icon.png"),
+        categories: "Utility;",
+        wm_class: Some("textgen"),
+        programs: &[],
+        limits: Limits { entries: 26_000, bytes: 1_150_000_000 },
+        flat: false,
+        receipts: &[
+            Receipt {
+                tag: "v4.8",
+                name: "textgen-portable-4.8-linux-cpu.tar.gz",
+                size: 321_536_231,
+                sha256: "668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388",
+            },
+            Receipt {
+                tag: "v4.9",
+                name: "textgen-portable-4.9-linux-cpu.tar.gz",
+                size: 322_350_266,
+                sha256: "b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa",
             },
         ],
     },

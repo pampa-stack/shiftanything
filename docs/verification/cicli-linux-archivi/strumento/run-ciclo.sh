@@ -4,6 +4,7 @@
 # the two opens run in the Docker guest with no network, on the SAME folder at the same path.
 # Usage: run-ciclo.sh <id> [settle seconds]   (after prepara.sh, and `cargo build -p artcraft-launcher-native --bin archivi-ciclo`)
 # Env: ARCHIVI_USER_DIRS  folders inside the app folder where the app keeps the user's data (space separated, default none);
+#      ARCHIVI_HASH_PATHS  files or folders the app writes (hashed only: settings, caches); ARCHIVI_SYNTHETIC  files the cycle adds for the user, next to what the archive ships;
 #      ARCHIVI_KEEP_FILES  files of the app folder the layout keeps (`keep`): edited by the cycle, hashed before and after the update and the removal;
 #      ARCHIVI_LAUNCH_ARGS  arguments of the two opens; ARCHIVI_IMAGE  the guest image (default shift-archivi-min);
 #      ARCHIVI_IDENTITY  the file that differs between the versions (as given to prepara.sh);
@@ -22,6 +23,8 @@ image=${ARCHIVI_IMAGE:-shift-archivi-min}
 proof=$w/proof
 user_dirs=${ARCHIVI_USER_DIRS:-}
 keep_files=${ARCHIVI_KEEP_FILES:-}
+hash_paths=${ARCHIVI_HASH_PATHS:-}
+synthetic=${ARCHIVI_SYNTHETIC:-}
 test -x "$bin" && test -f "$w/old.sha256" && test -f "$w/new.sha256" && test -f "$w/old.entry.sha256"
 home=$w/profile
 folder=$home/data/shiftanything/apps/$id
@@ -83,7 +86,8 @@ trap cleanup EXIT
 snapshot() {
     (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json)
     for d in $user_dirs; do (cd "$folder" && find "$d" -type f -print0 2>/dev/null | sort -z | xargs -0r sha256sum); done
-    for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done
+    for f in $keep_files $synthetic; do (cd "$folder" && sha256sum "$f"); done
+    for d in $hash_paths; do (cd "$folder" && find "$d" -type f -print0 2>/dev/null | sort -z | xargs -0r sha256sum); done
 }
 desktop=$home/data/applications
 probe install
@@ -105,6 +109,8 @@ show open-old
 for d in $user_dirs; do mkdir -p "$folder/$d"; printf 'Synthetic file of the user, kept by the update and the removal\n' > "$folder/$d/synthetic-user.txt"; done
 # A file of the folder that the layout keeps (`keep`): the user edits it, and the update has to carry the edit.
 for f in $keep_files; do printf '\n# synthetic edit by the user, kept by the update and the removal\n' >> "$folder/$f"; done
+# Files the user added next to what the archive ships (a model, a character, a preset): created with a fixed content.
+for f in $synthetic; do mkdir -p "$(dirname "$folder/$f")"; printf 'Synthetic file of the user (%s), kept by the update and the removal\n' "$f" > "$folder/$f"; done
 snapshot > "$proof/user-data-before.txt"
 probe update
 snapshot | cmp - "$proof/user-data-before.txt"

@@ -14,6 +14,7 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 | Filee | v2.4.1 → v2.5.0 | 132.047.012 → 146.489.623 | `2d4fd69e9227…` → `ada7ee9cbb00…` | In basso a sinistra «Version 2.4.1» e poi «Version 2.5.0» ([prima](filee/previous.png), [dopo](filee/current.png)); sopra le due versioni la domanda di primo avvio dell'app. |
 | Task Explorer | v2.0.1 → v2.1.0 | 33.871.448 → 33.317.086 | `68b20f34395f…` → `56da2dc1a360…` | La finestra principale con i grafici e l'albero dei processi del guest ([prima](taskexplorer/previous.png), [dopo](taskexplorer/current.png)); la versione sta nel titolo della finestra, non nell'immagine ([prima](taskexplorer/previous-window.txt), [dopo](taskexplorer/current-window.txt): «TaskExplorer v2.0.1», «TaskExplorer v2.1»). |
 | OpenRefine | 3.10.0 → 3.10.1 | 148.771.610 → 148.777.227 | `bb6eb316f21f…` → `806e38e41592…` | La pagina di OpenRefine nel browser del guest (Epiphany): «Version 3.10.0 [TRUNK]» e poi «Version 3.10-SNAPSHOT [TRUNK]», l'etichetta che l'app dà alla 3.10.1 ([prima](openrefine/previous.png), [dopo](openrefine/current.png)). |
+| textgen | v4.8 → v4.9 | 321.536.231 → 322.350.266 | `668a571315bc…` → `b38b2e09c9d7…` | L'interfaccia di chat nella finestra «TextGen» da 1200×800 ([prima](textgen/previous.png), [dopo](textgen/current.png)); la versione non è scritta nell'immagine: sta nell'SHA-256 di `app/server.py` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni ([prima](textgen/entry-old.sha256), [dopo](textgen/entry-new.sha256)). |
 
 ### Filee
 
@@ -69,6 +70,18 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 - **Aggiornamento con l'app aperta.** Il processo è un `java` con il percorso relativo (`-cp server/classes:server/target/lib/*`): nella riga di comando non c'è né il programma d'avvio né la cartella. Per queste app il launcher cerca un processo
   il cui programma o la cui cartella di lavoro è dentro la cartella dell'app (`/proc/<pid>/exe` e `cwd`), non il testo nella riga di comando (test con un processo vero). Non è stato provato con OpenRefine aperto nel ciclo.
 - **Versione.** Dall'etichetta nella pagina e dall'SHA-256 di `webapp/WEB-INF/lib/openrefine-main.jar` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni. L'etichetta «3.10-SNAPSHOT» della 3.10.1 è quella che l'app dichiara da sola: il launcher legge la versione dal tag della release (3.10.1) e ha riletto 3.10.1 dopo l'aggiornamento.
+
+### textgen
+
+- **Che cos'è qui.** Un'app a finestra (Electron) con un server di chat locale; il pacchetto «portable» CPU è una cartella con il programma `textgen` e `app/`. La finestra ha classe `textgen` ([prima](textgen/previous-window.txt)).
+  Il guest è senza rete: la finestra si apre sulla chat, senza modelli caricati. L'app è AGPL-3.0: per la regola 23 di AGENTS.md non ne abbiamo letto il sorgente; descriviamo solo ciò che si vede e ciò che scrive ([scritture.txt](textgen/scritture.txt)).
+  Una nota onesta: prima di accorgercene abbiamo letto 15 righe dello script di avvio, e nient'altro del codice.
+- **Dove tiene i dati.** Accanto al programma, in `user_data/` (modelli, preset, personaggi, LoRA, log, `settings.yaml`, cache). Sono 14 cartelle dichiarate in `user_folders` con i nomi che l'archivio contiene già (`shipped`):
+  l'aggiornamento le porta nella cartella nuova con collegamenti fisici e non le tocca. `user_data/CMD_FLAGS.txt` sta in `keep`: l'utente lo modifica, e il ciclo ne cambia una riga.
+  Il ciclo scrive file sintetici in `models/`, `characters/`, `presets/`, `loras/` ([prima](textgen/user-data-before.txt), [prima della rimozione](textgen/user-data-before-remove.txt)): gli SHA-256 sono uguali prima dell'aggiornamento, dopo, e dopo la rimozione ([cosa resta](textgen/left-after-remove.txt)).
+  La rimozione toglie il programma e lascia `user_data/`, perché sono dati dell'utente.
+- **Aperture.** Senza argomenti, nel guest senza rete. Le catture sono prese quando 3 immagini di fila, a 4 secondi l'una dall'altra, sono uguali: la prima prova, presa troppo presto, mostrava solo «Loading…».
+- **Dimensioni.** 321 MB l'archivio; limiti di scompattamento della ricetta: 26.000 voci e 1.150.000.000 byte.
 
 ## Come sono stati fatti i cicli
 

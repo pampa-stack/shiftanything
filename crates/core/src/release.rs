@@ -1407,6 +1407,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::GEANY,
         crate::curated::FREAC,
         crate::curated::JITSI_MEET,
+        crate::curated::LOCALLY_UNCENSORED,
         crate::curated::OPENMTP,
         crate::curated::INVOKE_COMMUNITY,
         crate::curated::MIST,
@@ -3078,12 +3079,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("storytold/anicraft", "v0.2.1") => {
             &[("anicraft-0.2.1-windows-x64.msi", 15_982_592, "835ef10e964ae18169cc65bb5189953f5b4894d9725a31739cd16b2221fe8b92")]
         }
-        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => {
-            &[("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df")]
-        }
-        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => {
-            &[("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd")]
-        }
+        ("PurpleDoubleD/locally-uncensored", "v3.1.3") => &[
+            ("Locally.Uncensored_3.1.3_x64_en-US.msi", 44_494_848, "77718f720ca23129289249711d5a469b9a24df912858ce621770e053df1f71df"),
+            ("LU_3.1.3_aarch64.dmg", 34_061_898, "ac011b24f685d5f7d517883df27b1beabcbd4478951ca046b6cf44e10c90a6e3"),
+        ],
+        ("PurpleDoubleD/locally-uncensored", "v3.1.2") => &[
+            ("Locally.Uncensored_3.1.2_x64_en-US.msi", 42_520_576, "628452287453eca1dfca74813ae3d460e940d8ad6206024cd8be87cdf38e37dd"),
+            ("LU_3.1.2_aarch64.dmg", 33_050_189, "8f95bfc3875762f972fc7d48e05f3f36c1f8e043224d4831bb95efe02870bc08"),
+        ],
         ("jasp-stats/jasp-desktop", "v0.99.0") => {
             &[("JASP-0.99.0-Community.msi", 1_281_368_064, "5c5d6d0edac993bfb759aeff4b8be7f5a3b65bcdd7b280a66786791d249d800c")]
         }
@@ -3257,6 +3260,7 @@ mod tests {
             (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
             (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
             (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
+            (curated::LOCALLY_UNCENSORED, ["v3.1.2", "v3.1.3"], "v3.1.4"),
         ] {
             let select = |release: &Release, platform: Platform| {
                 crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(_, kind)| kind)

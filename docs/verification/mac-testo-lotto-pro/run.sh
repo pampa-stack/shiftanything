@@ -36,7 +36,7 @@ trap cleanup EXIT
 outside() {
     local d
     for d in Preferences "Application Support" Caches Containers "Group Containers" "Saved Application State" HTTPStorages Logs WebKit LaunchAgents Cookies; do
-        ls -1A "$HOME/Library/$d" 2>/dev/null | sed "s|^|~/Library/$d/|"
+        { ls -1A "$HOME/Library/$d" 2>/dev/null || true; } | sed "s|^|~/Library/$d/|"
     done
     ls -1A "$HOME" | sed 's|^|~/|'
     ls -1A /Applications | sed 's|^|/Applications/|'

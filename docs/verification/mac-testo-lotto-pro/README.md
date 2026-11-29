@@ -22,6 +22,7 @@ Il ciclo per ogni app: lista delle versioni (le due release ufficiali messe nell
 | Geany | 2.0.0 → controllo normale → 2.1.0 | Developer ID `SJQ2ZZ5SLU` (Jiri Techet), notarizzata, arm64 | DMG di 28.263.619 e 29.839.998 byte con SHA-256 uguali alle ricevute; finestra «senza_nome - Geany» aperta in 2.1; rimossa. [Log](geany/cycle.log) |
 | fre:ac | 1.1.6 → controllo normale → 1.1.7 | Developer ID `EY3MGX8Y96` (Robert Kausch), notarizzata, universale (arm64 e x86_64) | DMG `macos11` di 30.477.632 e 30.827.211 byte con SHA-256 uguali alle ricevute; finestre «fre:ac - free audio converter v1.1.7» e «Suggerimenti» aperte; rimossa. Ha creato due cartelle vuote fuori dal profilo (`~/Library/Preferences/freac`, `~/Library/Caches/freac`), tolte dopo il ciclo. [Log](freac/cycle.log) |
 | Jitsi Meet | 2026.8.0 → controllo normale → 2026.10.0 | Developer ID `FC967L3QRG` (8x8), notarizzata, universale | DMG di 219.563.606 e 227.227.387 byte con SHA-256 uguali alle ricevute; finestra «Jitsi Meet» aperta; nessuna finestra di permesso: all'avvio chiede in silenzio (preflight) se ha accessibilità, registrazione schermo e ascolto degli eventi, senza mostrare richieste; microfono e fotocamera solo in una chiamata, mai aperta. Ha scritto `~/Library/Preferences/org.jitsi.jitsi-meet.plist` fuori dal profilo (tre impostazioni di avvio), tolto dopo il ciclo. [Log](jitsi-meet/cycle.log) |
+| Locally Uncensored | 3.1.2 → controllo normale → 3.1.3 | Developer ID `LYJNXS4YGD` (David Drobnitza), notarizzata, arm64 | DMG di 33.050.189 e 34.061.898 byte con SHA-256 uguali alle ricevute; finestra «LU» con «LU by LU Labs» e il pulsante «Get Started»; nessuna finestra di permesso (solo controlli silenziosi, microfono compreso); niente fuori dal profilo; rimossa. [Log](locally-uncensored/cycle.log) |
 
 ## Candidati scartati
 
@@ -31,4 +32,4 @@ Prova di firma a testo sul DMG o sullo zip più recente (montato in sola lettura
 - Solo Intel (x86_64) pur firmati: OpenRefine 3.10.1; Pencil2D 0.7.2 (la 0.7.1 è arm64: il ciclo si è fermato al controllo dell'architettura dopo l'aggiornamento).
 - DMG con licenza da accettare all'apertura, che il launcher non monta (`hdiutil: attach canceled`): Money Manager Ex 1.9.3, PDFsam Basic 6.0.10.
 - Versione del bundle con un suffisso di build (`2.5.0-HEAD-a6f6ad7`) che il controllo della versione rifiuta: Cutter.
-- Richieste di permesso probabili all'avvio (rete locale, microfono, controllo di altre app): Locally Uncensored, Atomic Chat.
+- Richieste di permesso probabili all'avvio (rete locale, controllo di altre app, cartelle personali): Atomic Chat.

@@ -1784,10 +1784,10 @@ pub const LOCALLY_UNCENSORED: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "PurpleDoubleD and contributors",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("com.purpledoubled.locally-uncensored"),
     site: Some("https://locallyuncensored.com"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("LU"),
+    mac_team: Some("LYJNXS4YGD"),
 };
 
 pub const JASP: crate::CraftApp = crate::CraftApp {

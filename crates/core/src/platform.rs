@@ -1128,6 +1128,7 @@ mod tests {
             (crate::curated::VIRTUALBUDDY, &["2.2", "2.2.1"]),
             (crate::curated::OLLAMA, &["v0.40.17", "v0.40.18", "v0.40.19"]),
             (crate::curated::SIYUAN, &["v3.8.11", "v3.8.12"]),
+            (crate::curated::MAGPIE, &["v0.1.4969", "v0.1.4971", "v0.1.5061"]),
             (crate::curated::GHOST_DOWNLOADER, &["v4.5.11", "v4.6.1"]),
             (crate::curated::KANDO, &["v3.0.0", "v3.0.1"]),
             (crate::curated::TRILIUM, &["v0.106.1", "v0.107.0"]),

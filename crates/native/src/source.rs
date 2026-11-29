@@ -464,7 +464,15 @@ impl GitHubSource {
         if let Some(e) = self.entry(query, false)
             && let Some(r) = e.release.as_ref().filter(|r| {
                 r.tag == tag
-                    && r.assets.iter().any(|asset| if repo == TERMIX.repo { release::termix_mac_asset(r, asset) } else { asset.name != manifest })
+                    && r.assets.iter().any(|asset| {
+                        if repo == TERMIX.repo {
+                            release::termix_mac_asset(r, asset)
+                        } else if repo == MAGPIE.repo {
+                            release::magpie_mac_asset(r, asset)
+                        } else {
+                            asset.name != manifest
+                        }
+                    })
             })
         {
             return Ok(Answer { latest: LatestRelease::Found(r.clone()), source: Source::GitHubPages });
@@ -526,8 +534,6 @@ fn latest_redirect_tag(location: &str, repo: &str) -> Option<String> {
     Some(tag)
 }
 
-/// SHA256SUMS doesn't include lengths. Keep the original GitHub URL for recipe validation
-/// and download; the CDN supplies only the length, never the digest or package choice.
 /// Magpie's Apple Silicon DMG, like Termix's: digest from SHA256SUMS, length from the CDN.
 fn complete_magpie_package(release: &mut Release, size: impl FnOnce(&str) -> Result<u64, String>) -> Result<(), String> {
     let url = release::magpie_mac_package_url(&release.tag).ok_or("Invalid Magpie release tag")?;
@@ -538,6 +544,8 @@ fn complete_magpie_package(release: &mut Release, size: impl FnOnce(&str) -> Res
     Ok(())
 }
 
+/// SHA256SUMS doesn't include lengths. Keep the original GitHub URL for recipe validation
+/// and download; the CDN supplies only the length, never the digest or package choice.
 fn complete_termix_package(release: &mut Release, size: impl FnOnce(&str) -> Result<u64, String>) -> Result<(), String> {
     let url = release::termix_mac_package_url(&release.tag).ok_or("Invalid Termix desktop release tag")?;
     let asset = release.assets.iter_mut().find(|asset| asset.url == url).ok_or("Termix desktop package is missing from SHA256SUMS")?;

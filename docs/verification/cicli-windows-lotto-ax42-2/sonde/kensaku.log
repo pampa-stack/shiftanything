@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE kensaku_1.0.20_x64_en-US.msi bytes=22020096 sha256=e2ee37753fd06a58505174fb2fe14d2fa94934f84813b1841ad485eb238364de
+PROP UpgradeCode={3547905D-C0EF-5B2F-BE90-4666E62EB103}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={80F21E67-624F-4A1A-8C29-37A34E0774DD}
+PROP ProductName=kensaku
+PROP ProductVersion=1.0.20
+MSIEXEC_INSTALL_EXIT=0
+REG {80F21E67-624F-4A1A-8C29-37A34E0774DD} | DisplayName=kensaku | Publisher=(persona fisica, omesso) | DisplayVersion=1.0.20 | InstallLocation=C:\Program Files\kensaku\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\kensaku
+EXE kensaku.exe FileVersion=1.0.20 Signed=UnknownError
+LNK kensaku.lnk -> C:\Program Files\kensaku\kensaku.exe
+LNK kensaku.lnk -> C:\Program Files\kensaku\kensaku.exe
+MSIEXEC_REMOVE {80F21E67-624F-4A1A-8C29-37A34E0774DD} EXIT=0
+LEFT 0 uninstall records

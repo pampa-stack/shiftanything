@@ -1,0 +1,89 @@
+### detect
+BEFORE none
+EXIT=0
+### install v4.9.1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\linux-command-library-v4.9.1.json
+OFFICIAL https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.1/LinuxCommandLibrary-4.9.1-windows.msi bytes=65485381 sha256=4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3
+PINNED v4.9.1 from GitHub
+AFTER version=4.9.1 source=Msi location=C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe package={FC4271D1-28A3-393D-932A-304568B01058}
+VERIFIED LinuxCommandLibrary-4.9.1-windows.msi v4.9.1 bytes=65485381 sha256=4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3
+PASS install 23.7s: Linux Command Library installed: 4.9.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\linux-command-library.txt
+### launch
+BEFORE version=4.9.1 source=Msi location=C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe package={FC4271D1-28A3-393D-932A-304568B01058}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open old
+
+Name                  Id MainWindowTitle       FileVersion Path                                                        
+----                  -- ---------------       ----------- ----                                                        
+LinuxCommandLibrary 2176 Linux Command Library 4.9.1       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+LinuxCommandLibrary 9332                       4.9.1       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+
+
+
+### window
+WINDOW 55 48 941 741 Linux Command Library
+### close
+
+Name                  Id MainWindowTitle       FileVersion Path                                                        
+----                  -- ---------------       ----------- ----                                                        
+LinuxCommandLibrary 2176 Linux Command Library 4.9.1       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+LinuxCommandLibrary 9332                       4.9.1       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+
+
+
+CLOSED 2
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### update v4.9.2
+BEFORE version=4.9.1 source=Msi location=C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe package={FC4271D1-28A3-393D-932A-304568B01058}
+RELEASE_JSON C:\sq\wax\releases\linux-command-library-v4.9.2.json
+OFFICIAL https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.2/LinuxCommandLibrary-4.9.2-windows.msi bytes=66424512 sha256=c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf
+AFTER version=4.9.2 source=Msi location=C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe package={BE6942EE-9240-31F7-B887-618633FE9BEF}
+VERIFIED LinuxCommandLibrary-4.9.2-windows.msi v4.9.2 bytes=66424512 sha256=c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf
+PASS update 28.8s: Linux Command Library updated to 4.9.2
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=4.9.2 source=Msi location=C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe package={BE6942EE-9240-31F7-B887-618633FE9BEF}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name                  Id MainWindowTitle       FileVersion Path                                                        
+----                  -- ---------------       ----------- ----                                                        
+LinuxCommandLibrary 8396                       4.9.2       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+LinuxCommandLibrary 9492 Linux Command Library 4.9.2       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+
+
+
+### window
+WINDOW 55 48 941 741 Linux Command Library
+### close
+
+Name                  Id MainWindowTitle       FileVersion Path                                                        
+----                  -- ---------------       ----------- ----                                                        
+LinuxCommandLibrary 8396                       4.9.2       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+LinuxCommandLibrary 9492 Linux Command Library 4.9.2       C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe
+
+
+
+CLOSED 2
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=4.9.2 source=Msi location=C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe package={BE6942EE-9240-31F7-B887-618633FE9BEF}
+AFTER none
+PASS uninstall 14.0s: Linux Command Library was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\linux-command-library.txt
+EXE_PRESENT C:\Program Files\LinuxCommandLibrary\LinuxCommandLibrary.exe = False
+FOLDER_LEFT C:\Program Files\LinuxCommandLibrary = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

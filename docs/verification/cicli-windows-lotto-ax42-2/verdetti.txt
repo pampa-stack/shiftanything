@@ -1,0 +1,16 @@
+dashbeam: PASS
+capptivo: PASS
+game-save-manager: PASS (cartella rimasta, file elencati)
+hula: PASS
+linux-command-library: PASS
+markeron: PASS
+mimi: PASS
+mouzi: PASS
+open-dronelog: PASS
+readany: PASS
+ueli: PASS
+kensaku: PASS
+gmpublisher: PASS
+frpc-desktop: PASS
+koharu: PASS (cartella rimasta, file elencati)
+15 su 15 cicli passati

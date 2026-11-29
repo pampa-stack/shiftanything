@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install 3.3.3
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\open-dronelog-3.3.3.json
+OFFICIAL https://github.com/arpanghosh8453/open-dronelog/releases/download/3.3.3/Open.DroneLog_3.3.3_x64_en-US.msi bytes=16842752 sha256=7569de6e200d5d449adb7404c00681abaef874ca09a0058b6c2699528ec47a51
+PINNED 3.3.3 from GitHub
+AFTER version=3.3.3 source=Msi location=C:\Program Files\Open DroneLog\open-dronelog.exe package={7E1ACB9D-9FBF-4BBB-9BB3-099BE9066CD3}
+VERIFIED Open.DroneLog_3.3.3_x64_en-US.msi 3.3.3 bytes=16842752 sha256=7569de6e200d5d449adb7404c00681abaef874ca09a0058b6c2699528ec47a51
+PASS install 14.3s: Open DroneLog installed: 3.3.3
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\open-dronelog.txt
+### launch
+BEFORE version=3.3.3 source=Msi location=C:\Program Files\Open DroneLog\open-dronelog.exe package={7E1ACB9D-9FBF-4BBB-9BB3-099BE9066CD3}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name             Id MainWindowTitle FileVersion Path                                            
+----             -- --------------- ----------- ----                                            
+open-dronelog 12512 Open Drone Log  0.1.0       C:\Program Files\Open DroneLog\open-dronelog.exe
+
+
+
+### window
+WINDOW 7 0 1293 813 Open Drone Log
+### close
+
+Name             Id MainWindowTitle FileVersion Path                                            
+----             -- --------------- ----------- ----                                            
+open-dronelog 12512 Open Drone Log  0.1.0       C:\Program Files\Open DroneLog\open-dronelog.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update 3.4.0
+BEFORE version=3.3.3 source=Msi location=C:\Program Files\Open DroneLog\open-dronelog.exe package={7E1ACB9D-9FBF-4BBB-9BB3-099BE9066CD3}
+RELEASE_JSON C:\sq\wax\releases\open-dronelog-3.4.0.json
+OFFICIAL https://github.com/arpanghosh8453/open-dronelog/releases/download/3.4.0/Open.DroneLog_3.4.0_x64_en-US.msi bytes=17829888 sha256=807df3cd90faf1c7aa9a2a3b30c547c08f32463ef0d1ce36ad8444938fa775ab
+AFTER version=3.4.0 source=Msi location=C:\Program Files\Open DroneLog\open-dronelog.exe package={069BAA0A-E57D-40EB-9EFA-691EF417F6AF}
+VERIFIED Open.DroneLog_3.4.0_x64_en-US.msi 3.4.0 bytes=17829888 sha256=807df3cd90faf1c7aa9a2a3b30c547c08f32463ef0d1ce36ad8444938fa775ab
+PASS update 3.7s: Open DroneLog updated to 3.4.0
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\Open DroneLog\open-dronelog.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=3.4.0 source=Msi location=C:\Program Files\Open DroneLog\open-dronelog.exe package={069BAA0A-E57D-40EB-9EFA-691EF417F6AF}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name            Id MainWindowTitle FileVersion Path                                            
+----            -- --------------- ----------- ----                                            
+open-dronelog 3564 Open Drone Log  0.1.0       C:\Program Files\Open DroneLog\open-dronelog.exe
+
+
+
+### window
+WINDOW 7 0 1293 813 Open Drone Log
+### close
+
+Name            Id MainWindowTitle FileVersion Path                                            
+----            -- --------------- ----------- ----                                            
+open-dronelog 3564 Open Drone Log  0.1.0       C:\Program Files\Open DroneLog\open-dronelog.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=3.4.0 source=Msi location=C:\Program Files\Open DroneLog\open-dronelog.exe package={069BAA0A-E57D-40EB-9EFA-691EF417F6AF}
+AFTER none
+PASS uninstall 1.9s: Open DroneLog was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\open-dronelog.txt
+EXE_PRESENT C:\Program Files\Open DroneLog\open-dronelog.exe = False
+FOLDER_LEFT C:\Program Files\Open DroneLog = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

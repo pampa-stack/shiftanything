@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.0.3
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\capptivo-v1.0.3.json
+OFFICIAL https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.3/Capptivo_1.0.3_x64_en-US.msi bytes=120619008 sha256=fb2345131452d441981fb693c96bf40e55af97bba128e09647d8681206149363
+PINNED v1.0.3 from GitHub
+AFTER version=1.0.3 source=Msi location=C:\Program Files\Capptivo\desktop.exe package={6572409A-F94B-40BB-A9C2-29B1FDD3483C}
+VERIFIED Capptivo_1.0.3_x64_en-US.msi v1.0.3 bytes=120619008 sha256=fb2345131452d441981fb693c96bf40e55af97bba128e09647d8681206149363
+PASS install 15.4s: Capptivo installed: 1.0.3
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\capptivo.txt
+### launch
+BEFORE version=1.0.3 source=Msi location=C:\Program Files\Capptivo\desktop.exe package={6572409A-F94B-40BB-A9C2-29B1FDD3483C}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name      Id MainWindowTitle FileVersion Path                                 
+----      -- --------------- ----------- ----                                 
+desktop 1268 Capptivo        1.0.3       C:\Program Files\Capptivo\desktop.exe
+
+
+
+### window
+WINDOW 0 0 1280 752 Capptivo
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                 
+----      -- --------------- ----------- ----                                 
+desktop 1268 Capptivo        1.0.3       C:\Program Files\Capptivo\desktop.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v1.0.4
+BEFORE version=1.0.3 source=Msi location=C:\Program Files\Capptivo\desktop.exe package={6572409A-F94B-40BB-A9C2-29B1FDD3483C}
+RELEASE_JSON C:\sq\wax\releases\capptivo-v1.0.4.json
+OFFICIAL https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.4/Capptivo_1.0.4_x64_en-US.msi bytes=82460672 sha256=bba18d4d6739c9e8fb29757c7f3343d79fee4a4f445e597fd7f5364a4d11575f
+AFTER version=1.0.4 source=Msi location=C:\Program Files\Capptivo\desktop.exe package={2FA3D27B-FCC1-4319-8AB1-6F911B6ECB90}
+VERIFIED Capptivo_1.0.4_x64_en-US.msi v1.0.4 bytes=82460672 sha256=bba18d4d6739c9e8fb29757c7f3343d79fee4a4f445e597fd7f5364a4d11575f
+PASS update 5.8s: Capptivo updated to 1.0.4
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\Capptivo\desktop.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=1.0.4 source=Msi location=C:\Program Files\Capptivo\desktop.exe package={2FA3D27B-FCC1-4319-8AB1-6F911B6ECB90}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name      Id MainWindowTitle FileVersion Path                                 
+----      -- --------------- ----------- ----                                 
+desktop 9552 Capptivo        1.0.4       C:\Program Files\Capptivo\desktop.exe
+
+
+
+### window
+WINDOW 0 0 1280 752 Capptivo
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                 
+----      -- --------------- ----------- ----                                 
+desktop 9552 Capptivo        1.0.4       C:\Program Files\Capptivo\desktop.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=1.0.4 source=Msi location=C:\Program Files\Capptivo\desktop.exe package={2FA3D27B-FCC1-4319-8AB1-6F911B6ECB90}
+AFTER none
+PASS uninstall 1.6s: Capptivo was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\capptivo.txt
+EXE_PRESENT C:\Program Files\Capptivo\desktop.exe = False
+FOLDER_LEFT C:\Program Files\Capptivo = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

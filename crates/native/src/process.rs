@@ -218,7 +218,9 @@ pub(crate) fn check_desktop_start(mut cmd: Command, grace: Duration, log: Option
         cmd.process_group(i32::try_from(relay.id()).unwrap_or(0));
     }
     let spawned = cmd.spawn();
-    // Only the app holds the pipe now: the relay sees its end when the app's last copy closes.
+    // Only the app holds the pipe now (the command keeps its copies until it is dropped): the
+    // relay sees its end when the app's last copy closes.
+    drop(cmd);
     let relay = relay.take().map(|(relay, pipe)| {
         drop(pipe);
         relay
@@ -254,7 +256,8 @@ pub(crate) fn check_desktop_start(mut cmd: Command, grace: Duration, log: Option
 }
 
 /// Starts the process that copies an app's output into `log`: the first [`LAUNCH_LOG_LIMIT`]
-/// bytes, then it keeps reading and discards the rest until the app closes its end. It is a
+/// bytes, each read written at once (`dd`, unlike `head`, doesn't hold them back until it ends),
+/// then it keeps reading and discards the rest until the app closes its end. It is a
 /// separate process, so it outlives the launcher and the app never writes into a closed pipe
 /// (which would kill it) after the launcher quits. Returns it with the pipe's writing end for the
 /// app, or `None` when the log can't be set up: the app then starts without one.
@@ -268,7 +271,7 @@ fn output_relay(log: &Path) -> Option<(std::process::Child, std::io::PipeWriter)
     let (reader, writer) = std::io::pipe().ok()?;
     let mut relay = command("/bin/sh");
     relay
-        .args(["-c", r#"head -c "$1"; exec cat > /dev/null"#, "sh"])
+        .args(["-c", r#"dd bs=4096 count="$1" iflag=count_bytes status=none; exec cat > /dev/null"#, "sh"])
         .arg(LAUNCH_LOG_LIMIT.to_string())
         .stdin(reader)
         .stdout(file)
@@ -329,7 +332,11 @@ fn startup_failure(status: std::process::ExitStatus, said: &[String]) -> String 
         (None, Some(signal)) => format!("signal {signal}"),
         (None, None) => status.to_string(),
     };
-    if said.is_empty() { format!("it {CLOSED_AT_STARTUP} ({how}).") } else { format!("it {CLOSED_AT_STARTUP} ({how}). It said:\n{}", said.join("\n")) }
+    if said.is_empty() {
+        format!("it {CLOSED_AT_STARTUP} ({how}).")
+    } else {
+        format!("it {CLOSED_AT_STARTUP} ({how}). It said:\n{}", said.join("\n"))
+    }
 }
 
 /// Waits up to `timeout` for the process `pid` to exit, and says whether it has. A process that
@@ -1077,7 +1084,10 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let log = dir.path().join("logs/app.log");
         let mut failing = Command::new("/bin/sh");
-        failing.args(["-c", "echo early; echo 'Error: missing libOpenGL.so.0' >&2; echo; echo 'install: libopengl0'; echo 'install: libglvnd' >&2; exit 3"]);
+        failing.args([
+            "-c",
+            "echo early; echo 'Error: missing libOpenGL.so.0' >&2; echo; echo 'install: libopengl0'; echo 'install: libglvnd' >&2; exit 3",
+        ]);
         let error = check_desktop_start(failing, Duration::from_secs(5), Some(&log)).unwrap_err();
         assert!(error.contains(CLOSED_AT_STARTUP), "{error}");
         assert!(error.contains("exit code 3"), "{error}");

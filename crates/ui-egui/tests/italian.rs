@@ -59,7 +59,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
     }
 }
 
-fn events() -> Vec<Event> {
+fn events(checked_at: i64) -> Vec<Event> {
     let mut ev = Vec::new();
     for (i, app) in SUITE.iter().enumerate() {
         let latest = LatestRelease::Found(release(app.id, "0.5.0", NOW - 40 * 86_400 - i as i64 * 600));
@@ -76,13 +76,13 @@ fn events() -> Vec<Event> {
         ev.push(Event::Detected { app: app.id.into(), installed });
     }
     ev.push(Event::Latest { app: "wordcraft".into(), latest: LatestRelease::Found(release("wordcraft", "0.5.0", NOW)), from: Origin::GitHub });
-    ev.push(Event::CheckFinished { at: NOW - 180, source: Source::Feed, rate_limited_until: None });
+    ev.push(Event::CheckFinished { at: checked_at, source: Source::Feed, rate_limited_until: None });
     ev
 }
 
-fn harness(view: ViewMode, language: &str) -> Harness<'static, Option<LauncherUi>> {
+fn harness(view: ViewMode, language: &str, checked_at: i64) -> Harness<'static, Option<LauncherUi>> {
     artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
-    let mut backend = Some(Fake { events: events(), clock: Rc::new(Cell::new(NOW)) });
+    let mut backend = Some(Fake { events: events(checked_at), clock: Rc::new(Cell::new(NOW)) });
     let settings = Settings {
         view,
         notify: false,
@@ -124,7 +124,7 @@ fn footer(h: &Harness<'_, Option<LauncherUi>>, start: &str) -> String {
 // One test: the UI language is process-wide.
 #[test]
 fn the_italian_footer_is_italian_and_names_the_services_that_answered() {
-    let mut it = harness(ViewMode::Grid, "it");
+    let mut it = harness(ViewMode::Grid, "it", NOW - 180);
     it.run_steps(8);
     snapshot(&mut it, "footer-it-dark");
     let italian = footer(&it, "Controllato");
@@ -136,10 +136,42 @@ fn the_italian_footer_is_italian_and_names_the_services_that_answered() {
     assert!(italian.contains("ArtCraft API"), "{italian:?}");
     assert!(italian.contains("GitHub"), "{italian:?}");
 
-    let mut en = harness(ViewMode::Grid, "en");
+    let mut en = harness(ViewMode::Grid, "en", NOW - 180);
     en.run_steps(8);
     snapshot(&mut en, "footer-en-dark");
     let english = footer(&en, "Checked");
-    assert_ne!(italian, english);
     assert!(english.contains("ArtCraft API") && english.contains("GitHub"), "{english:?}");
+
+    // Every way the time is written leaves no English behind: minutes, hours, yesterday, days and
+    // a date with its month.
+    for ago in [90, 3 * 3600, 30 * 3600, 5 * 86_400, 60 * 86_400] {
+        let mut h = harness(ViewMode::Grid, "it", NOW - ago);
+        h.run_steps(8);
+        let line = footer(&h, "Controllato");
+        let english = [
+            "Checked",
+            "using",
+            "min ago",
+            "h ago",
+            "day ago",
+            "days ago",
+            "yesterday",
+            "just now",
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+        ];
+        for word in english {
+            assert!(!line.contains(word), "{word:?} left in English {ago} s after the check: {line:?}");
+        }
+    }
 }

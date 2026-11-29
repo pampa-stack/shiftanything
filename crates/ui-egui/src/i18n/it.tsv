@@ -284,7 +284,6 @@ month	Oct	ott
 month	Nov	nov
 month	Dec	dic
 
-# Plural forms for Italian (one|other)
 @plural	{n} min ago|{n} min ago	{n} min fa|{n} min fa
 @plural	{n} h ago|{n} h ago	{n} h fa|{n} h fa
 @plural	{n} day ago|{n} days ago	{n} giorno fa|{n} giorni fa

@@ -1,0 +1,363 @@
+{
+ "checked": {
+  "commit": "228d5379cfb54e966449e153082c74c66b27c6c9",
+  "content_sha256": "236e867344558c48b176381d970a01da817a05bf84a352a876a5c23a85549f38"
+ },
+ "commit": "228d5379cfb54e966449e153082c74c66b27c6c9",
+ "generated_at": "2026-11-29",
+ "id": "gpt4all",
+ "model": "claude-haiku-5-5",
+ "release": "v3.10.0",
+ "repo": "https://github.com/nomic-ai/gpt4all",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a8c5554da0d3f3e24321b38c92456a1f2ee7b239",
+       "lines": "46-52",
+       "path": "gpt4all-backend/src/llmodel_c.cpp",
+       "quote": "llmodel_model_create2(const char *model_path, const char *backend, const char **error)"
+      },
+      {
+       "blob": "a8c5554da0d3f3e24321b38c92456a1f2ee7b239",
+       "lines": "46-52",
+       "path": "gpt4all-backend/src/llmodel_c.cpp",
+       "quote": "llmodel_set_error(error, e.what());"
+      }
+     ],
+     "text": {
+      "en": "`llmodel_model_create2` calls `construct` and, if it fails, stores the error message with `llmodel_set_error`.",
+      "it": "`llmodel_model_create2` chiama `construct` e, se fallisce, salva il messaggio d'errore con `llmodel_set_error`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e0f24ab70242f088210460e3e0ab8dd15bbfa107",
+       "lines": "25-25",
+       "path": "gpt4all-backend/src/dlhandle.cpp",
+       "quote": "chandle = dlopen(fpath.c_str(), RTLD_LAZY | RTLD_LOCAL);"
+      },
+      {
+       "blob": "e0f24ab70242f088210460e3e0ab8dd15bbfa107",
+       "lines": "38-38",
+       "path": "gpt4all-backend/src/dlhandle.cpp",
+       "quote": "return dlsym(chandle, symbol);"
+      }
+     ],
+     "text": {
+      "en": "Backend libraries are loaded with `dlopen` and their symbols are looked up with `dlsym`.",
+      "it": "Le librerie del backend si caricano con `dlopen` e i simboli si cercano con `dlsym`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21adefcb4e28b617a7b20e13b51b98a21ad19c48",
+       "lines": "499-499",
+       "path": "gpt4all-chat/src/chatmodel.h",
+       "quote": "class ChatModel : public QAbstractListModel"
+      },
+      {
+       "blob": "f4ac654f04bde355f44d07f714b691287c7fd23a",
+       "lines": "26-26",
+       "path": "gpt4all-chat/src/chat.h",
+       "quote": "class Chat : public QObject"
+      }
+     ],
+     "text": {
+      "en": "`ChatModel` inherits from `QAbstractListModel` and `Chat` from `QObject`, the Qt bases for lists and objects.",
+      "it": "`ChatModel` eredita da `QAbstractListModel` e `Chat` da `QObject`, le basi Qt per le liste e per gli oggetti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a8c5554da0d3f3e24321b38c92456a1f2ee7b239",
+       "lines": "27-30",
+       "path": "gpt4all-backend/src/llmodel_c.cpp",
+       "quote": "auto fres = llmodel_model_create2(model_path, \"auto\", &error);"
+      }
+     ],
+     "text": {
+      "en": "The model calculation lives in a separate part, the backend, written in C++.",
+      "it": "Il calcolo del modello sta in una parte separata, il backend, scritta in C++."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f04b6f7c364020b12582cb1227038d4826f497d",
+       "lines": "544-544",
+       "path": "gpt4all-chat/src/server.cpp",
+       "quote": "auto reqObj = requestFromJson(request.body());"
+      }
+     ],
+     "text": {
+      "en": "The local server reads each request as JSON text before answering.",
+      "it": "Il server locale legge ogni richiesta come testo JSON prima di rispondere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f04b6f7c364020b12582cb1227038d4826f497d",
+       "lines": "463-463",
+       "path": "gpt4all-chat/src/server.cpp",
+       "quote": "auto port = MySettings::globalInstance()->networkPort();"
+      }
+     ],
+     "text": {
+      "en": "Settings, such as the server port, are read from a shared object.",
+      "it": "Le impostazioni, come la porta del server, si leggono da un oggetto condiviso."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "9-9",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color black: Qt.hsla(231/360, 0.15, 0.19)"
+      },
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "42-42",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color darkgray0: Qt.hsla(25/360, 0.05, 0.23)"
+      }
+     ],
+     "text": {
+      "en": "Each color is a property color of `Theme`, built with `Qt.hsla` (hue, saturation, lightness).",
+      "it": "Ogni colore è una property color di `Theme`, costruita con `Qt.hsla` (tinta, saturazione, luminosità)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "17-17",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color gray50: Qt.hsla(25/360, 0.05, 0.97)"
+      },
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "27-27",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color gray950: Qt.hsla(25/360, 0.05, 0.15)"
+      }
+     ],
+     "text": {
+      "en": "The light grays go from `gray50` to `gray950`, with lightness falling from 0.97 to 0.15.",
+      "it": "I grigi chiari vanno da `gray50` a `gray950`, con la luminosità che scende da 0.97 a 0.15."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "56-56",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color green50: Qt.hsla(120/360, 0.18, 0.97)"
+      },
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "66-66",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color green950: Qt.hsla(125/360, 0.22, 0.10)"
+      }
+     ],
+     "text": {
+      "en": "The greens go from `green50` to `green950`: lightness drops from 0.97 to 0.10.",
+      "it": "I verdi vanno da `green50` a `green950`: la luminosità scende da 0.97 a 0.10."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "17-17",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color gray50: Qt.hsla(25/360, 0.05, 0.97)"
+      },
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "29-29",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color grayRed0: Qt.hsla(0/360, 0.108, 0.89)"
+      },
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "56-56",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color green50: Qt.hsla(120/360, 0.18, 0.97)"
+      },
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "72-72",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color yellow0: Qt.hsla(47/360, 0.90, 0.99)"
+      }
+     ],
+     "text": {
+      "en": "The theme colors live in a single file and cover grays, light reds, greens and yellows.",
+      "it": "I colori del tema stanno in un file unico e coprono grigi, rossi chiari, verdi e gialli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "42-42",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color darkgray0: Qt.hsla(25/360, 0.05, 0.23)"
+      }
+     ],
+     "text": {
+      "en": "There is a separate set of grays for dark mode, with names starting with darkgray.",
+      "it": "C'è una serie di grigi separata per la modalità scura, con nomi che iniziano per darkgray."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a33bd8c168ce7d36edf3a1d29b6e21206bfc1e4",
+       "lines": "9-9",
+       "path": "gpt4all-chat/qml/Theme.qml",
+       "quote": "property color black: Qt.hsla(231/360, 0.15, 0.19)"
+      }
+     ],
+     "text": {
+      "en": "The color named black is a dark blue-gray, not pure black.",
+      "it": "Il colore chiamato black è un blu-grigio scuro, non un nero puro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "de1305937766cd47276c84578f4f90f2b8791ab2",
+       "lines": "214-221",
+       "path": "gpt4all-backend/src/llmodel.cpp",
+       "quote": "desiredBackends.insert(desiredBackends.end(), DEFAULT_BACKENDS, std::end(DEFAULT_BACKENDS));"
+      },
+      {
+       "blob": "de1305937766cd47276c84578f4f90f2b8791ab2",
+       "lines": "217-217",
+       "path": "gpt4all-backend/src/llmodel.cpp",
+       "quote": "if (backend != \"auto\") {"
+      }
+     ],
+     "text": {
+      "en": "With the `auto` backend, `construct` tries the backends in the `DEFAULT_BACKENDS` list in order.",
+      "it": "Con il backend `auto`, `construct` prova in ordine i backend della lista `DEFAULT_BACKENDS`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "de1305937766cd47276c84578f4f90f2b8791ab2",
+       "lines": "214-241",
+       "path": "gpt4all-backend/src/llmodel.cpp",
+       "quote": "if (backend == \"auto\" && desiredBackend == \"metal\") {"
+      },
+      {
+       "blob": "de1305937766cd47276c84578f4f90f2b8791ab2",
+       "lines": "239-239",
+       "path": "gpt4all-backend/src/llmodel.cpp",
+       "quote": "if (req_mem >= size_t(0.53f * getSystemTotalRAMInBytes())) {"
+      }
+     ],
+     "text": {
+      "en": "With the `auto` backend on ARM Macs, if the required memory reaches 53% of the RAM, `construct` discards `metal` and tries the next backend.",
+      "it": "Con backend `auto` su Mac con processore ARM, se la memoria richiesta arriva al 53% della RAM, `construct` scarta `metal` e prova il backend successivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f04b6f7c364020b12582cb1227038d4826f497d",
+       "lines": "184-184",
+       "path": "gpt4all-chat/src/server.cpp",
+       "quote": "throw InvalidRequestError(\"'stream' is not supported\");"
+      }
+     ],
+     "text": {
+      "en": "The server rejects requests that use the `stream` option with `InvalidRequestError`.",
+      "it": "Il server rifiuta con `InvalidRequestError` le richieste che usano l'opzione `stream`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9d2575c1a6b097efce6b17f1b1d060f36f9a0e7a",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "GPT4All runs large language models (LLMs) privately on everyday desktops & laptops."
+      },
+      {
+       "blob": "9d2575c1a6b097efce6b17f1b1d060f36f9a0e7a",
+       "lines": "15",
+       "path": "README.md",
+       "quote": "No API calls or GPUs required"
+      }
+     ],
+     "text": {
+      "en": "The program runs language models on the user's own computer, without calls to external services.",
+      "it": "Il programma fa girare i modelli di linguaggio sul computer dell'utente, senza chiamate a servizi esterni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f04b6f7c364020b12582cb1227038d4826f497d",
+       "lines": "463-464",
+       "path": "gpt4all-chat/src/server.cpp",
+       "quote": "tcpServer->listen(QHostAddress::LocalHost, port)"
+      },
+      {
+       "blob": "5f04b6f7c364020b12582cb1227038d4826f497d",
+       "lines": "540-540",
+       "path": "gpt4all-chat/src/server.cpp",
+       "quote": "if (!MySettings::globalInstance()->serverChat())"
+      }
+     ],
+     "text": {
+      "en": "The program can answer chat requests from other programs on the same computer, but only when the server option is switched on.",
+      "it": "Il programma può rispondere alle richieste di chat di altri programmi sullo stesso computer, ma solo se l'opzione del server è accesa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f04b6f7c364020b12582cb1227038d4826f497d",
+       "lines": "184-184",
+       "path": "gpt4all-chat/src/server.cpp",
+       "quote": "throw InvalidRequestError(\"'stream' is not supported\");"
+      }
+     ],
+     "text": {
+      "en": "Some request options are not supported yet, and the program rejects them with an error.",
+      "it": "Alcune opzioni delle richieste non sono ancora supportate, e il programma le rifiuta con un errore."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.10.0"
+}

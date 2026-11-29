@@ -1,0 +1,297 @@
+{
+ "checked": {
+  "commit": "eaac3f58c42a56943c9e8e2ed4aedf580d4542dd",
+  "content_sha256": "2a7005864df9e90da327f18359c216f27f92334d3375793694d242e902c2f1ef"
+ },
+ "commit": "eaac3f58c42a56943c9e8e2ed4aedf580d4542dd",
+ "generated_at": "2026-11-29",
+ "id": "penpot",
+ "model": "claude-haiku-5-5",
+ "release": "2.19.5",
+ "repo": "https://github.com/penpot/penpot",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "95-99",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(let [methods (update-vals methods peek)]"
+      }
+     ],
+     "text": {
+      "en": "`make-rpc-handler` receives the command map and keeps the last element of each entry using `peek`.",
+      "it": "`make-rpc-handler` riceve la mappa dei comandi e tiene l'ultimo elemento di ciascuno con `peek`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "70-89",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(if (nil? result)"
+      }
+     ],
+     "text": {
+      "en": "`handle-response` sets status 204 if the result is empty, otherwise 200, unless stated otherwise.",
+      "it": "`handle-response` imposta lo stato 204 se il risultato è vuoto, altrimenti 200, salvo indicazione diversa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "57-62",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(reduce (fn [response transform-fn]"
+      }
+     ],
+     "text": {
+      "en": "`handle-response-transformation` applies in sequence the functions listed in `::response-transform-fns`.",
+      "it": "`handle-response-transformation` applica in sequenza le funzioni elencate in `::response-transform-fns`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "51",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(s/def ::profile-id ::us/uuid)"
+      }
+     ],
+     "text": {
+      "en": "The server is written in Clojure, a programming language.",
+      "it": "Il server è scritto in Clojure, un linguaggio di programmazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "101",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(:method-name path-params)"
+      }
+     ],
+     "text": {
+      "en": "Each command has a name, which is part of the request address.",
+      "it": "Ogni comando ha un nome, che sta nell'indirizzo della richiesta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "70-93",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(defn- handle-response"
+      }
+     ],
+     "text": {
+      "en": "The server prepares the response, then sends it to the browser.",
+      "it": "Il server prepara la risposta, poi la invia al browser."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fd7a96e55f24a15cdaf4231de99c3560b084af63",
+       "lines": "30-40",
+       "path": "common/src/app/common/types/token.cljc",
+       "quote": "(some->> (re-seq"
+      }
+     ],
+     "text": {
+      "en": "`find-token-value-references` extracts the references inside curly braces from token values, without duplicates.",
+      "it": "`find-token-value-references` estrae dai valori dei token i riferimenti tra parentesi graffe, senza duplicati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d0a4a486efc5c5b40ee25c18de88a333d686f2b",
+       "lines": "7",
+       "path": "common/src/app/common/colors.cljc",
+       "quote": "(ns app.common.colors"
+      },
+      {
+       "blob": "8d0a4a486efc5c5b40ee25c18de88a333d686f2b",
+       "lines": "188",
+       "path": "common/src/app/common/colors.cljc",
+       "quote": "(defn valid-hex-color?"
+      }
+     ],
+     "text": {
+      "en": "`app.common.colors` contains `valid-hex-color?`, the function that checks a hexadecimal color.",
+      "it": "`app.common.colors` contiene `valid-hex-color?`, la funzione che verifica un colore esadecimale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd7a96e55f24a15cdaf4231de99c3560b084af63",
+       "lines": "43-49",
+       "path": "common/src/app/common/types/token.cljc",
+       "quote": "(get token-references token-name)"
+      }
+     ],
+     "text": {
+      "en": "`token-value-self-reference?` checks whether a token value refers to its own name, one level deep.",
+      "it": "`token-value-self-reference?` controlla se il valore di un token richiama il suo stesso nome, con un solo livello."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "831eaf8d8a80425af6658b87bc7695043081fe0f",
+       "lines": "42",
+       "path": "README.md",
+       "quote": "provide a single source of truth between design and development"
+      }
+     ],
+     "text": {
+      "en": "Design tokens keep shared values in one place for designers and developers.",
+      "it": "I token di design tengono in un solo punto i valori condivisi tra progettisti e sviluppatori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd7a96e55f24a15cdaf4231de99c3560b084af63",
+       "lines": "34",
+       "path": "common/src/app/common/types/token.cljc",
+       "quote": "Token references are strings delimited by curly braces."
+      }
+     ],
+     "text": {
+      "en": "A token can refer to another token by writing its name inside curly braces.",
+      "it": "Un token può richiamare un altro token scrivendo il suo nome tra parentesi graffe."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d0a4a486efc5c5b40ee25c18de88a333d686f2b",
+       "lines": "266",
+       "path": "common/src/app/common/colors.cljc",
+       "quote": "(defn hex->rgb"
+      },
+      {
+       "blob": "8d0a4a486efc5c5b40ee25c18de88a333d686f2b",
+       "lines": "291",
+       "path": "common/src/app/common/colors.cljc",
+       "quote": "(defn rgb->hex"
+      }
+     ],
+     "text": {
+      "en": "Penpot can convert a color from hexadecimal code, such as #FF0000, to RGB format and back.",
+      "it": "Penpot sa convertire un colore dal codice esadecimale, come #FF0000, al formato RGB e viceversa."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "95-101",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(:method-name path-params)"
+      }
+     ],
+     "text": {
+      "en": "`make-rpc-handler` creates the function that reads the command name from the request path.",
+      "it": "`make-rpc-handler` crea la funzione che legge dal percorso della richiesta il nome del comando da eseguire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "108-110",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(or session-pid"
+      }
+     ],
+     "text": {
+      "en": "`profile-id` is taken from the session, otherwise from the access token, otherwise from the key (`key-id`), if present.",
+      "it": "`profile-id` viene preso dalla sessione, altrimenti dal token di accesso, altrimenti dalla chiave (`key-id`), se presente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5e464c75ecf49774942ff81df5414a6515b4515",
+       "lines": "171-206",
+       "path": "backend/src/app/rpc.clj",
+       "quote": "(ex/raise :type :authentication"
+      }
+     ],
+     "text": {
+      "en": "`wrap-authentication` blocks with `authentication-required` the endpoints that require access and have no valid profile.",
+      "it": "`wrap-authentication` blocca con `authentication-required` gli endpoint che richiedono accesso e non hanno un profilo valido."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "831eaf8d8a80425af6658b87bc7695043081fe0f",
+       "lines": "36",
+       "path": "README.md",
+       "quote": "Penpot is the open-source design platform for teams that build digital products at scale."
+      }
+     ],
+     "text": {
+      "en": "Penpot is an open source design program made for teams that create digital products.",
+      "it": "Penpot è un programma di design open source pensato per i team che creano prodotti digitali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "831eaf8d8a80425af6658b87bc7695043081fe0f",
+       "lines": "38",
+       "path": "README.md",
+       "quote": "Whether used in the **browser or deployed on your own servers**"
+      }
+     ],
+     "text": {
+      "en": "It can be used in the browser or installed on your own servers.",
+      "it": "Si può usare nel browser oppure installare sui propri server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "831eaf8d8a80425af6658b87bc7695043081fe0f",
+       "lines": "72",
+       "path": "README.md",
+       "quote": "You have the choice to enjoy real-time collaboration or play"
+      }
+     ],
+     "text": {
+      "en": "People who design and people who develop can work together in real time, or work alone.",
+      "it": "Chi disegna e chi sviluppa può lavorare insieme in tempo reale, oppure lavorare da solo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2.19.5"
+}

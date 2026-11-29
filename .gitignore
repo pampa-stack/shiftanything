@@ -13,3 +13,6 @@ result
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Cloni e prompt delle spiegazioni EE (si cancellano dopo ogni app)
+ee/lavoro/

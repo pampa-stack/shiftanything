@@ -5,7 +5,7 @@ Le catture mostrano l'interfaccia; versione, firma e origine dei file si leggono
 ## Prima della pubblicazione
 
 - **Linux** (`linux-022-dopo.png`): `dpkg-query -W shiftanything` → `0.22.0`; `/usr/bin/shiftanything --version` → `shiftanything 0.22.0`.
-- **Mac** (`mac-022-dopo-aggiornamento.png`): `CFBundleShortVersionString` → `0.22.0`; `ShiftAnything --version` → `shiftanything 0.22.0`; `spctl -a -vv -t execute` → `source=Notarized Developer ID`, `origin=Developer ID Application: Lorenzo Talamucci (3WAKU8JK5W)`.
+- **Mac** (`mac-022-dopo-aggiornamento.png`): `CFBundleShortVersionString` → `0.22.0`; `ShiftAnything --version` → `shiftanything 0.22.0`; `spctl -a -vv -t execute` → `source=Notarized Developer ID`, team `3WAKU8JK5W`.
 - **Windows, Edge** (`win-01`…`win-04`): setup salvato da Edge con `Zone.Identifier` `ZoneId=3`; SHA-256 `46758013fd4a4ff7f053569b7a3adcbede0a16195b9bcd0e9c6e99fe96ac04aa`, uguale alla ricevuta di `release-nsis.ps1`; `Get-AuthenticodeSignature` → `NotSigned`.
 - **Windows, installazione** (`win-05`): `HKCU\…\Uninstall\ShiftAnything` `DisplayVersion` → `0.22.0`; processo `ShiftAnything.exe` → `0.22.0`.
 - **Windows, aggiornamento** (`win-06`…`win-08`): prima `DisplayVersion` `0.21.0` (setup di prova SHA-256 `1c26904f…`); dopo `DisplayVersion` → `0.22.0`, processo `ShiftAnything.exe` → `0.22.0`.

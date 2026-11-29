@@ -1570,8 +1570,8 @@ def main(argv=None):
             path = DATA_DIR / f"{check_id(args.id)}.json"
             entry = cr.read_json(path)
             entry.pop("checked", None)
+            seal(entry)  # recheck_entry pretende un sigillo coerente: il file si riscrive solo se ogni citazione passa
             recheck_entry(entry)
-            seal(entry)
             write_entry(entry)
             print("citazioni verificate a quel commit")
         elif args.command == "lotto":

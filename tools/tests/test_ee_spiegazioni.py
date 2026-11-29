@@ -981,6 +981,34 @@ class ModoDocumentazioneTests(Fixture):
         self.assertEqual(row["mode"], "docs")
 
 
+class ControllaTests(Fixture):
+    """`controlla --id`: una voce sigillata e vera passa; una con una citazione falsa no e il file non cambia."""
+
+    def run_controlla(self):
+        real = ee.fetch_commit
+
+        def local(url, commit, dest, protocols=("https",)):
+            return real(str(self.origin), commit, dest, protocols=("file",))
+
+        with mock.patch.object(ee, "fetch_commit", local), mock.patch.object(ee, "LAVORO", self.root / "lavoro"), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
+            return ee.main(["controlla", "--id", "alfa"])
+
+    def test_voce_sigillata_e_valida_passa(self):
+        entry = self.filled()
+        ee.write_entry(entry)
+        self.assertEqual(self.run_controlla(), 0)
+        stored = cr.read_json(self.data / "alfa.json")
+        self.assertEqual(stored["checked"]["content_sha256"], ee.content_sha256(stored))
+
+    def test_citazione_falsa_rifiutata_e_voce_invariata(self):
+        entry = self.filled()
+        entry["sections"]["logic"]["base"][0]["cites"][0]["quote"] = "fn inventata() { non_c_e(); }"
+        ee.write_entry(entry)
+        before = (self.data / "alfa.json").read_bytes()
+        self.assertEqual(self.run_controlla(), 1)
+        self.assertEqual((self.data / "alfa.json").read_bytes(), before)
+
+
 class ScegliTests(unittest.TestCase):
     def card(self, id, stars, license="MIT", repo=None, release=True):
         return {

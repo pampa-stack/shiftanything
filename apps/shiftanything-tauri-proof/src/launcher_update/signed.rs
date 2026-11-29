@@ -513,10 +513,12 @@ mod tests {
     /// client of every request, and the total limit is the one the download uses.
     #[test]
     fn the_check_applies_the_idle_limit_to_the_client_and_the_total_limit_to_the_download() {
-        let source = include_str!("signed.rs");
+        // A Windows checkout may have CRLF line ends; without this the end is not found and the test would read itself.
+        let source = include_str!("signed.rs").replace("\r\n", "\n");
         let start = source.find("pub(super) async fn check(").expect("check is in this file");
-        let end = source[start..].find("\n}\n").map_or(source.len(), |end| start + end);
+        let end = start + source[start..].find("\n}\n").expect("check ends in this file");
         let check = &source[start..end];
+        assert!(check.contains("on_before_exit"), "Windows must keep the launcher usable when the setup does not start");
         assert!(check.contains("limits(client.https_only(true), DOWNLOAD_IDLE)"), "the idle limit isn't applied to the updater's client");
         assert!(check.contains("update.timeout = Some(DOWNLOAD_TOTAL)"), "the download's total limit isn't the reviewed one");
         assert!(DOWNLOAD_TOTAL > DOWNLOAD_IDLE);

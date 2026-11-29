@@ -14,7 +14,7 @@ make_bundle() {
 fail=0
 clean=$(make_bundle clean)
 permission_keys "$clean" >/dev/null || { echo "FAIL clean bundle refused"; fail=1; }
-for key in NSAppleEventsUsageDescription NSMicrophoneUsageDescription NSCameraUsageDescription NSScreenCaptureUsageDescription; do
+for key in NSAppleEventsUsageDescription NSMicrophoneUsageDescription NSCameraUsageDescription NSLocalNetworkUsageDescription; do
     app=$(make_bundle "$key")
     /usr/libexec/PlistBuddy -c "Add :$key string why" "$app/Contents/Info.plist" >/dev/null
     out=$(permission_keys "$app") && { echo "FAIL $key accepted"; fail=1; }
@@ -34,5 +34,17 @@ cat > "$tmp/ent.plist" <<'PL'
 PL
 /usr/bin/codesign -f -s - --entitlements "$tmp/ent.plist" "$signed" 2>/dev/null
 permission_keys "$signed" >/dev/null && { echo "FAIL apple-events entitlement accepted"; fail=1; }
-(( fail == 0 )) && echo "PASS permission_keys: 1 clean bundle opened, 6 refused"
+# The App Sandbox entitlement alone is refused: its container lives outside the profile.
+sandboxed=$(make_bundle sandboxed)
+cp /usr/bin/true "$sandboxed/Contents/MacOS/sandboxed"
+/usr/libexec/PlistBuddy -c 'Add :CFBundleExecutable string sandboxed' "$sandboxed/Contents/Info.plist" >/dev/null
+sed 's/automation.apple-events/app-sandbox/' "$tmp/ent.plist" > "$tmp/sandbox.plist"
+/usr/bin/codesign -f -s - --entitlements "$tmp/sandbox.plist" "$sandboxed" 2>/dev/null
+permission_keys "$sandboxed" >/dev/null && { echo "FAIL app-sandbox entitlement accepted"; fail=1; }
+# A usage key in a helper bundle inside the app is refused like one in the app itself.
+nested=$(make_bundle nested)
+mkdir -p "$nested/Contents/Library/Helpers/Helper.app/Contents"
+/usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string why' "$nested/Contents/Library/Helpers/Helper.app/Contents/Info.plist" >/dev/null
+permission_keys "$nested" >/dev/null && { echo "FAIL nested helper key accepted"; fail=1; }
+(( fail == 0 )) && echo "PASS permission_keys: 1 clean bundle opened, 8 refused"
 exit $fail

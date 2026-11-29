@@ -27,14 +27,41 @@ stop_app() {
     [[ -n "$pids" ]] && kill -KILL $pids 2>/dev/null || true
     return 0
 }
+# The person's own Keychain settings, read before anything runs; they must never change.
+real_default=$(security default-keychain -d user)
+real_list=$(security list-keychains -d user)
 cleanup() {
+    local status=$? left
     stop_app
+    if [[ "$(security default-keychain -d user)" != "$real_default" || "$(security list-keychains -d user)" != "$real_list" ]]; then
+        echo "FAIL the person's Keychain settings changed: put back"
+        security default-keychain -d user -s "$(xargs <<<"$real_default")" || true
+        # shellcheck disable=SC2046 # one path per line, quoted by security itself
+        security list-keychains -d user -s $(xargs -n 1 <<<"$real_list") || true
+        status=1
+    fi
+    # Checked on every exit, also after a failure: new top-level names only, never contents.
+    if [[ -f "$out/outside-before.txt" ]]; then
+        left=$(outside | diff "$out/outside-before.txt" - | grep '^>' || true)
+        rm -f "$out/outside-before.txt"
+        if [[ -n "$left" ]]; then
+            printf 'LEFT OUTSIDE THE PROFILE %s\n' "$(printf '%s' "$left" | tr '\n' ' ')"
+            status=1
+        else
+            printf 'PASS NO NEW NAME OUTSIDE THE PROFILE\n'
+        fi
+    fi
     if [[ "$profile" == "$root/profile-$id."* && -f "$profile/.shift89-cycle" ]]; then
         find "$profile" -xdev -depth -delete
     fi
+    if (( status == 0 )); then
+        printf 'PASS NATIVE CYCLE %s, private Trash and synthetic data preserved\n' "$id"
+    fi
+    exit "$status"
 }
 trap cleanup EXIT
-# Names only (never contents) of the personal folders an app could write to despite the profile.
+# Top-level names only (never contents) of the personal folders an app could write to despite
+# the profile: a file added inside an existing folder, or a changed one, is not seen.
 outside() {
     local d
     for d in Preferences "Application Support" Caches Containers "Group Containers" "Saved Application State" HTTPStorages Logs WebKit LaunchAgents Cookies; do
@@ -44,7 +71,7 @@ outside() {
     ls -1A /Applications | sed 's|^|/Applications/|'
     security default-keychain -d user | sed 's|^|KEYCHAIN |'
 }
-outside > "$root/out/$id/outside-before.txt"
+outside > "$out/outside-before.txt"
 printf 'synthetic user data\n' > "$profile/synthetic-user-data.txt"
 mkdir -p "$profile/"{tmp,Applications,.Trash,Library/Caches/ShiftAnything,Library/Keychains}
 # A throwaway Keychain inside the profile, the default only for this profile's preferences.
@@ -53,6 +80,11 @@ penv=(env -i HOME="$profile" CFFIXED_USER_HOME="$profile" TMPDIR="$profile/tmp" 
 "${penv[@]}" security default-keychain -d user -s "$profile/Library/Keychains/login.keychain-db"
 "${penv[@]}" security list-keychains -d user -s "$profile/Library/Keychains/login.keychain-db"
 printf 'KEYCHAIN %s\n' "$("${penv[@]}" security default-keychain -d user | sed "s|$profile|<profile>|")"
+if [[ "$(security default-keychain -d user)" != "$real_default" || "$(security list-keychains -d user)" != "$real_list" ]]; then
+    echo "FAIL the profile's Keychain reached the person's settings"
+    exit 1
+fi
+echo "PASS the person's Keychain settings unchanged"
 # Seed the release list with the two official releases, so listing versions needs no API quota.
 python3 -I - "$id" "$root/$id.tsv" "$root/repos.tsv" "$profile/Library/Caches/ShiftAnything/releases.json" <<'PY'
 from pathlib import Path
@@ -111,19 +143,27 @@ sleep "${SHIFT89_SETTLE:-8}"
 printf 'PROCESSES %s\n' "$(pgrep -fl "^$profile/Applications/" | sed "s|$profile|<profile>|g" | cut -c1-200 | tr '\n' ';')"
 # A system permission window left open by the app is read as text and never answered.
 for agent in UserNotificationCenter SecurityAgent universalAccessAuthWarn; do
-    if pgrep -x "$agent" >/dev/null && timeout 20 orca computer get-app-state --app "pid:$(pgrep -x "$agent" | head -n 1)" --no-screenshot --max-elements 12 2>/dev/null | grep -q 'Window:'; then
+    agent_pid=$(pgrep -x "$agent" || true)
+    [[ -z "$agent_pid" ]] && continue
+    agent_state=$(timeout 20 orca computer get-app-state --app "pid:${agent_pid%%$'\n'*}" --no-screenshot --max-elements 12 2>&1) && read_ok=1 || read_ok=0
+    if [[ $agent_state == *"Window:"* ]]; then
         echo "FAIL system permission window from $agent: not answered, the app is closed"
         exit 1
     fi
+    if (( read_ok == 0 )) && [[ $agent_state != *"has no open window"* ]]; then
+        echo "FAIL could not read the windows of $agent: the app is closed"
+        exit 1
+    fi
 done
-main=$(pgrep -o -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/")
+main=$(pgrep -o -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/") || { echo "FAIL the app exited after opening"; exit 1; }
 printf 'WINDOWS %s\n' "$(timeout 20 orca computer list-windows --app "pid:$main" 2>&1 | tr '\n' ' ' | head -c 400)" || true
 timeout 30 orca computer get-app-state --app "pid:$main" --no-screenshot --max-elements 25 2>&1 | sed "s|$profile|<profile>|g" | cut -c1-160 | sed 's/^/A11Y /' || true
 bundle=$(find "$profile/Applications" -maxdepth 1 -name '*.app' -print -quit)
 # Permission requests (TCC) made by the app since it was opened, from the system log, as text:
 # the service asked for and whether the system showed a prompt. Nothing is ever answered.
 bid=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$bundle/Contents/Info.plist")
-timeout 90 log show --start "$opened" --style compact --predicate 'subsystem == "com.apple.TCC"' 2>/dev/null > "$profile/tmp/tcc.log" || true
+timeout 90 log show --start "$opened" --style compact --predicate 'subsystem == "com.apple.TCC"' > "$profile/tmp/tcc.log" 2>/dev/null || { echo "FAIL system log not read"; exit 1; }
+grep -q "identifier=$bid," "$profile/tmp/tcc.log" || { echo "FAIL no TCC line for $bid in the system log: the check would see nothing"; exit 1; }
 python3 -I - "$bid" "$profile/tmp/tcc.log" <<'PY'
 import re, sys
 bid, path = sys.argv[1:]
@@ -152,11 +192,4 @@ printf 'VERSION WHILE OPEN %s\n' "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleS
 stop_app
 run_phase remove 2>&1 | sed "s|$profile|<profile>|g"
 test "$(cat "$profile/synthetic-user-data.txt")" = 'synthetic user data'
-left=$(outside | diff "$root/out/$id/outside-before.txt" - | grep '^>' || true)
-rm -f "$root/out/$id/outside-before.txt"
-if [[ -n "$left" ]]; then
-    printf 'LEFT OUTSIDE THE PROFILE %s\n' "$(printf '%s' "$left" | tr '\n' ' ')"
-    exit 1
-fi
-printf 'PASS NOTHING LEFT OUTSIDE THE PROFILE\n'
-printf 'PASS NATIVE CYCLE %s, private Trash and synthetic data preserved\n' "$id"
+# The outside check and the final PASS line come from the exit trap.

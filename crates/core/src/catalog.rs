@@ -107,6 +107,9 @@ impl CraftApp {
             ("paseo", "getpaseo/paseo") => "Paseo".to_owned(),
             ("t3code", "pingdotgg/t3code") => "t3code".to_owned(),
             ("voice-studio", "debpalash/VoiceStudio") => "VoiceStudio".to_owned(),
+            // Its Linux cycle ran with the menu entry named after the launcher's default id, before
+            // the macOS recipe gave it the publisher's bundle id: keep the entry it already has.
+            ("locally-uncensored", "PurpleDoubleD/locally-uncensored") => "ai.storyteller.locally-uncensored".to_owned(),
             _ => self.bundle_id(),
         }
     }
@@ -525,6 +528,13 @@ mod tests {
             assert!(app.kind == AppKind::Official && app.repo == repository, "{id} is not the official {repository} app");
             assert!(app.has_separate_nightly_channel(), "{id} is in the roster but not the channel lookup");
         }
+    }
+
+    #[test]
+    fn locally_uncensored_keeps_its_linux_menu_entry_after_the_mac_bundle_id() {
+        let app = crate::curated::LOCALLY_UNCENSORED;
+        assert_ne!(app.bundle_id(), "ai.storyteller.locally-uncensored");
+        assert_eq!(app.linux_desktop_id(), "ai.storyteller.locally-uncensored");
     }
 
     #[test]

@@ -3448,26 +3448,44 @@ mod tests {
             (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
             (curated::LOCALLY_UNCENSORED, ["v3.1.2", "v3.1.3"], "v3.1.4"),
         ] {
+            // The chosen package and its kind, from the whole release (MSI and AppImage included).
             let select = |release: &Release, platform: Platform| {
-                crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(_, kind)| kind)
+                crate::platform::pick_asset(release, &[app.id], platform, platform.default_kinds()).map(|(asset, kind)| (asset.name.clone(), kind))
             };
+            let mut reviewed = None;
             for tag in tags {
-                let mut release = release_from_sums(app.repo, tag, &[]);
-                // Some of these releases also carry a reviewed Linux AppImage or Windows MSI.
-                release.assets.retain(|asset| asset.name.ends_with(".dmg"));
-                assert_eq!(release.assets.len(), 1, "{} {tag}", app.id);
-                assert_eq!(select(&release, mac), Some(PackageKind::Dmg), "{} {tag}", app.id);
-                assert_eq!(select(&release, Platform { arch: Arch::X64, ..mac }), None);
+                let release = release_from_sums(app.repo, tag, &[]);
+                let dmgs: Vec<_> = release.assets.iter().filter(|asset| asset.name.ends_with(".dmg")).collect();
+                assert_eq!(dmgs.len(), 1, "{} {tag}", app.id);
+                let dmg = dmgs[0].name.clone();
+                assert_eq!(select(&release, mac), Some((dmg.clone(), PackageKind::Dmg)), "{} {tag}", app.id);
+                assert_eq!(select(&release, Platform { arch: Arch::X64, ..mac }), None, "{} {tag}", app.id);
+                let at = release.assets.iter().position(|asset| asset.name == dmg).unwrap();
                 let mut untrusted = release.clone();
                 untrusted.prerelease = true;
                 assert_eq!(select(&untrusted, mac), None);
-                untrusted = release.clone();
-                untrusted.assets[0].size += 1;
-                assert_eq!(select(&untrusted, mac), None);
-                release.assets[0].sha256 = None;
-                assert_eq!(select(&release, mac), None);
+                for change in [
+                    (|asset: &mut Asset| asset.size += 1) as fn(&mut Asset),
+                    |asset| asset.sha256 = None,
+                    |asset| asset.url = asset.url.replace(".dmg", "-x64.dmg"),
+                    |asset| asset.name = asset.name.replace(".dmg", "-x64.dmg"),
+                ] {
+                    untrusted = release.clone();
+                    change(&mut untrusted.assets[at]);
+                    assert_eq!(select(&untrusted, mac), None, "{} {tag}", app.id);
+                }
+                reviewed = Some(release);
             }
-            assert_eq!(select(&release_from_sums(app.repo, next, &[]), mac), None, "{}", app.id);
+            // The same file under the next tag is not a reviewed package.
+            let mut later = reviewed.unwrap();
+            let last = tags[1];
+            later.tag = next.to_string();
+            later.version = release_tag_version(app.repo, next);
+            for asset in &mut later.assets {
+                asset.url = asset.url.replace(&format!("/download/{last}/"), &format!("/download/{next}/"));
+            }
+            assert!(later.version.is_some(), "{next}");
+            assert_eq!(select(&later, mac), None, "{}", app.id);
         }
     }
 

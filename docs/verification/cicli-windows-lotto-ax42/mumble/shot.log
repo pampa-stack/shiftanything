@@ -1,6 +1,6 @@
 ### capture open-old.png 2026-11-29T17:59:44Z
 {'return': {}}
-SCREEN 1280x800 CROP 0 0 737 467 PNG 737x467 /home/ubuntu/orca/workspaces/shiftanything/cicli-windows-lotto-ax42/docs/verification/cicli-windows-lotto-ax42/mumble/open-old.png
+SCREEN 1280x800 CROP 0 0 737 467 PNG 737x467 docs/verification/cicli-windows-lotto-ax42/mumble/open-old.png
 ### capture open-new.png 2026-11-29T18:00:25Z
 {'return': {}}
-SCREEN 1280x800 CROP 0 0 737 467 PNG 737x467 /home/ubuntu/orca/workspaces/shiftanything/cicli-windows-lotto-ax42/docs/verification/cicli-windows-lotto-ax42/mumble/open-new.png
+SCREEN 1280x800 CROP 0 0 737 467 PNG 737x467 docs/verification/cicli-windows-lotto-ax42/mumble/open-new.png

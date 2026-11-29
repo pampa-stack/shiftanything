@@ -1,0 +1,50 @@
+2026-11-29T15:20:55+00:00	HOST Linux x86_64 disk-avail-bytes=35702906880
+DIGESTS launcher=sha256sum=github 5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+OFFICIAL v5.0.1 https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI-Launcher-x86_64.AppImage bytes=137495923 sha256=5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/localai/profile/Applications/LocalAI-Launcher-x86_64.AppImage version=5.0.1 bytes=137495923 sha256=5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+PASS localai install 30957 ms LocalAI Desktop installed: 5.0.1
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/localai/profile/Applications:
+total 134284
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 15:21 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 15:20 ..
+-rwxr-xr-x 1 ubuntu ubuntu 137495923 Nov 29 15:21 LocalAI-Launcher-x86_64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/localai/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 15:21 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 15:21 ..
+-rw------- 1 ubuntu ubuntu  330 Nov 29 15:21 io.localai.launcher.desktop
+[Desktop Entry]
+Type=Application
+Name=LocalAI Desktop
+Comment=Run AI models locally
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/localai/profile/Applications/LocalAI-Launcher-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=local-ai-launcher
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+OFFICIAL v5.0.1 https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI-Launcher-x86_64.AppImage bytes=137495923 sha256=5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+PASS localai open-old 5023 ms Launch request accepted
+GUI open-old window=4194306 title=LocalAI Launcher
+2026-11-29T15:22:53+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+OFFICIAL v5.1.0 https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI-Launcher-x86_64.AppImage bytes=137541102 sha256=e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+DIGESTS launcher=sha256sum=github 5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+OFFICIAL v5.0.1 https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI-Launcher-x86_64.AppImage bytes=137495923 sha256=5c6f906900ccf6e646891480447aa6273f39739259e57da07ec4aed51401af8c
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/localai/profile/Applications/LocalAI-Launcher-x86_64.AppImage version=5.1.0 bytes=137541102 sha256=e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+PASS localai update 16468 ms LocalAI Desktop updated to 5.1.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+OFFICIAL v5.1.0 https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI-Launcher-x86_64.AppImage bytes=137541102 sha256=e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+PASS localai open-new 5026 ms Launch request accepted
+GUI open-new window=4194306 title=LocalAI Launcher
+2026-11-29T15:23:58+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+OFFICIAL v5.1.0 https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI-Launcher-x86_64.AppImage bytes=137541102 sha256=e27af109575d6aa1333a043cc9e95b160268c6fc747d7f1de4cc5e3bc29f112e
+PASS localai remove 321 ms LocalAI Desktop was removed
+2026-11-29T15:23:59+00:00	PASS NATIVE APPIMAGE CYCLE localai; DATA KEPT
+2026-11-29T15:23:59+00:00	profile removed

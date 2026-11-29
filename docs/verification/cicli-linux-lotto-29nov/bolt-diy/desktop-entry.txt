@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=bolt.diy
+Comment=Build web apps with prompts and a live preview
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/Applications/bolt-1.0.0-linux-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=bolt-diy
+X-ArtCraft-Launcher=true

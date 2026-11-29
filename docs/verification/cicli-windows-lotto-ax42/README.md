@@ -4,7 +4,7 @@ Prove del 29 novembre 2026 nella VM Windows 11 x64 dell'AX42 (build 26300), la s
 
 ## 1. Cosa passa
 
-15 app: 3 con la scheda già nel catalogo (Mumble, Headlamp, Logseq) e 12 con scheda nuova. Le schede nuove valgono **solo su Windows x64**: su Linux e Mac non hanno ancora una prova (test `apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64`). Il catalogo passa da 591 a 603 schede; `verified-platforms.json` da 58 a 73 voci per `windows.x64`; edizione 4 (`tools/catalogo_remoto.py build`).
+15 app: 3 con la scheda già nel catalogo (Mumble, Headlamp, Logseq) e 12 con scheda nuova. Le schede nuove valgono **solo su Windows x64**: su Linux e Mac non hanno ancora una prova (test `apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64`). Il catalogo passa da 591 a 603 schede; `verified-platforms.json` da 58 a 73 voci per `windows.x64`; edizione 5 (`tools/catalogo_remoto.py build` dopo l'unione con la base, che aveva già la 4 della #139).
 
 ## 2. Come sono state scelte
 
@@ -53,10 +53,10 @@ Ogni passo usa il motore del launcher (`NativeBackend`) tramite l'esempio compil
 - **Zeal**: la 0.9.1 si apre con il suo avviso «Zeal 0.9.2 is available»; la 0.9.2 apre la pagina iniziale. Firmato da una persona fisica: nome e città sono omessi dal log.
 - **Yubico Authenticator**: senza chiave collegata mostra «Insert your YubiKey» (le due catture sono uguali; la versione è nel registro e nel `FileVersion`).
 - **Blinko** è il client di un server Blinko: apre la schermata di accesso a tutto schermo (la finestra copre l'intero schermo; nella cattura c'è il puntatore del mouse). Il `FileVersion` dell'eseguibile è 0.1.0 in entrambe le versioni: la versione si legge dal registro.
-- **Lap**, **LRCGET** e **SoloMD** aprono la schermata iniziale. Le finestre di Lap e LRCGET sono più alte dell'area di lavoro: le prime catture includevano la barra delle applicazioni, ritagliata a 752 righe con [crop-png.py](strumenti/crop-png.py); `qmpshot-ax42.py` ora lascia fuori la barra da solo. SoloMD mostra l'avviso sulla raccolta anonima di dati d'uso che l'app ha al primo avvio (disattivabile).
+- **Lap**, **LRCGET** e **SoloMD** aprono la schermata iniziale. Le finestre di Lap e LRCGET sono più alte dell'area di lavoro: le prime catture includevano la barra delle applicazioni, ritagliata a 752 righe con [crop-png.py](strumenti/crop-png.py); `qmpshot-ax42.py` ora lascia fuori la barra da solo. SoloMD mostra l'avviso sulla raccolta anonima di dati d'uso che l'app ha al primo avvio (disattivabile); le due catture sono uguali, la versione si legge nel `FileVersion` del processo e nel registro.
 - **OpenDeck**: la 2.14.2 mostra come finestra in primo piano il suo avviso «OpenDeck update available», con la finestra principale dietro; la 2.14.3 apre la finestra principale («No devices detected»).
 - **Beekeeper Studio**: la 6.3.2 mostra «Beekeeper Studio 6.3.3 is available. Contact your system administrator to install it.» (l'app non si aggiorna da sola quando è installata per tutto il computer); la 6.3.3 apre la schermata di benvenuto. Versione gratuita (Community Edition).
-- **Clypra**: Windows Firewall mostra «Do you want to allow public and private networks to access this app?» sopra la finestra, in entrambe le catture; la finestra dell'app è dietro: nella prima cattura è oscurata dalla richiesta, nella seconda si legge «v1.7.4». Il passo di chiusura ora chiude anche questa richiesta, che altrimenti resta sullo schermo e copre l'app dopo (la prima cattura di Wasabi Wallet era coperta, rifatta da capo).
+- **Clypra**: l'app dichiara nel suo README un raccoglitore di telemetria sulle prestazioni (modello della GPU, tempi dei fotogrammi). Windows Firewall mostra «Do you want to allow public and private networks to access this app?» sopra la finestra, in entrambe le catture; la finestra dell'app è dietro: nella prima cattura è oscurata dalla richiesta, nella seconda si legge «v1.7.4». Il passo di chiusura ora chiude anche questa richiesta, che altrimenti resta sullo schermo e copre l'app dopo (la prima cattura di Wasabi Wallet era coperta, rifatta da capo).
 - **Wasabi Wallet** si è aperto sulla schermata di benvenuto, senza creare né aprire portafogli.
 
 ## 6. Cosa si è corretto durante il lotto
@@ -71,7 +71,10 @@ Ogni passo usa il motore del launcher (`NativeBackend`) tramite l'esempio compil
 - Il runner gira come Administrator con privilegi elevati: Windows Installer non mostra l'UAC (come nei [cicli verso 50](../shiftanything-windows-ax42/cicli-50/README.md#utente-standard)).
 - La risposta JSON di ogni tag viene presa con `gh api repos/<repo>/releases/tags/<tag>` e passata al runner (`SHIFT_WINDOWS_MSI_RELEASES`); l'MSI viene comunque scaricato dal suo URL ufficiale e misurato.
 - Funzioni delle app oltre l'apertura non provate; le app che chiedono un account o un server mostrano la schermata di accesso. La VM non ha scheda video: Clypra (accelerato dalla GPU) si apre, ma il rendering vero non è provato.
-- Licenze: Zeal, Blinko, Lap, OpenDeck (GPL-3.0), Beekeeper Studio (GPL-3.0 con una cartella commerciale a parte nella repo) sono copyleft. Il launcher scarica e installa i loro MSI ufficiali; il loro codice sorgente non è stato letto, solo il file di licenza.
+- Licenze: Logseq (AGPL-3.0), Zeal, Blinko, Lap, OpenDeck (GPL-3.0), Beekeeper Studio (GPL-3.0 con una cartella commerciale a parte nella repo) sono copyleft. Il launcher scarica e installa i loro MSI ufficiali; il loro codice sorgente non è stato letto, solo il file di licenza.
 - La scheda di Beekeeper Studio dice GPL-3.0: è la licenza che la repo scrive per la Community Edition; il pacchetto installato è la versione gratuita («Free Version»).
 - Un primo commit del ramo aveva il nome della persona che firma Zeal nel log; ora è omesso, ma resta nella cronologia del ramo.
+- **Versioni vecchie offerte.** Il launcher installa solo release con ricevuta (#105): per Mumble offre la v1.5.735 (dicembre 2024) benché esistano release più nuove, solo `.exe`; per Clypra, che pubblica una release nuova quasi ogni giorno, la v1.7.4 (la più nuova provata; la scheda e le ricevute si aggiornano con un nuovo ciclo). La scheda di Mumble, già nel catalogo, riporta ancora la 1.5.939 e i pacchetti `.exe`.
+- **Dati sintetici.** Il file sintetico sta in `%APPDATA%\ShiftQaAx42`, non nella cartella dati di ogni app: la rimozione con dati veri dell'app (per esempio un portafoglio di Wasabi Wallet) non è provata.
+- **MSI non firmati.** Dieci delle 15 app hanno un MSI non firmato (colonna «Firma»): la garanzia è lo SHA-256 della ricevuta, fissato nel codice dopo averlo misurato sul file ufficiale.
 - Il giro dei test del lavoro è nella PR.

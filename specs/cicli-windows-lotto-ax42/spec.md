@@ -34,7 +34,7 @@ La scansione e le 176 candidate fuori dal catalogo sono nel README della PR.
 ## Criteri di finito
 
 1. Per ognuna delle 15 app: `cycle.log` con le righe `VERIFIED` (byte e SHA-256 misurati sul file) e `PASS` di installa, aggiorna, rimuovi; due catture della sola finestra, lette; controllo finale con file sintetico intatto, eseguibile assente, nessuna voce di disinstallazione.
-2. Ricette e ricevute in `crates/core/src/release.rs` solo per le app che hanno passato; `verified-platforms.json` con 73 voci per `windows.x64`; edizione 4 del catalogo (`tools/catalogo_remoto.py build`).
+2. Ricette e ricevute in `crates/core/src/release.rs` solo per le app che hanno passato; `verified-platforms.json` con 73 voci per `windows.x64`; edizione 5 del catalogo (la 4 è della base) (`tools/catalogo_remoto.py build`).
 3. Un test copre le app nuove: scelgono solo gli MSI con ricevuta su Windows x64 e non sono verificate altrove.
 4. App che non passano: tolte con motivo e log, come Sunshine in #126; se ne provano altre fino a 15.
 

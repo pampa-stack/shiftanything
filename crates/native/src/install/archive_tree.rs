@@ -203,7 +203,24 @@ fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<()
     for folder in layout.user_folders {
         let relative = Path::new(folder.path);
         let old_folder = dest.join(relative);
-        if !std::fs::symlink_metadata(&old_folder).is_ok_and(|meta| meta.is_dir()) {
+        let Ok(old_meta) = std::fs::symlink_metadata(&old_folder) else {
+            continue;
+        };
+        if old_meta.file_type().is_symlink() {
+            // The user keeps the whole folder elsewhere (another disk, say): the link replaces the
+            // folder of the new copy, and what it points to is never read or changed.
+            make_parents(top, relative)?;
+            let new = top.join(relative);
+            match std::fs::symlink_metadata(&new) {
+                Ok(meta) if meta.is_dir() => std::fs::remove_dir_all(&new),
+                Ok(_) => std::fs::remove_file(&new),
+                Err(_) => Ok(()),
+            }
+            .and_then(|()| carry_tree(&old_folder, &new, 0))
+            .map_err(|e| format!("couldn't keep {} ({e})", relative.display()))?;
+            continue;
+        }
+        if !old_meta.is_dir() {
             continue;
         }
         let mut mine = Vec::new();
@@ -277,12 +294,16 @@ fn carry_tree_via(old: &Path, new: &Path, depth: usize, link: &dyn Fn(&Path, &Pa
 /// Copies a regular file; a link in its place, put there after the check, is refused by the open.
 fn copy_file_without_links(old: &Path, new: &Path) -> std::io::Result<()> {
     use rustix::fs::{Mode, OFlags};
-    let mut source = std::fs::File::from(rustix::fs::open(old, OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC, Mode::empty())?);
+    // NONBLOCK: a pipe put in the file's place after the check must fail the open, not wait for a writer.
+    let mut source =
+        std::fs::File::from(rustix::fs::open(old, OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC, Mode::empty())?);
     let meta = source.metadata()?;
     if !meta.is_file() {
         return Err(std::io::Error::other("not a regular file"));
     }
-    let mut target = std::fs::OpenOptions::new().write(true).create_new(true).mode(meta.permissions().mode() & 0o777).open(new)?;
+    let mut target = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(new)?;
+    // After the create, so the umask doesn't narrow the mode the user gave the file.
+    target.set_permissions(std::fs::Permissions::from_mode(meta.permissions().mode() & 0o777))?;
     std::io::copy(&mut source, &mut target).map(|_| ())
 }
 
@@ -307,7 +328,10 @@ fn prune(dir: &Path, root: &Path, layout: &ArchiveLayout) -> std::io::Result<boo
     let mut empty = true;
     for entry in std::fs::read_dir(dir)? {
         let path = entry?.path();
-        if path.strip_prefix(root).is_ok_and(|relative| layout.is_user_path(relative)) {
+        let relative = path.strip_prefix(root).unwrap_or(&path);
+        let linked_user_folder =
+            layout.user_folders.iter().any(|folder| Path::new(folder.path) == relative) && std::fs::symlink_metadata(&path)?.file_type().is_symlink();
+        if layout.is_user_path(relative) || linked_user_folder {
             empty = false;
             continue;
         }
@@ -688,8 +712,31 @@ mod tests {
         std::fs::set_permissions(data.join("plugins/mine/locked"), std::fs::Permissions::from_mode(0o555)).unwrap();
         install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
         assert_eq!(std::fs::read_to_string(data.join("plugins/mine/locked/data.bin")).unwrap(), "data");
+        let mode = std::fs::metadata(data.join("plugins/mine/locked")).unwrap().permissions().mode();
+        assert_eq!(mode & 0o700, 0o700, "the carried folder is writable by its owner, so it can be updated and removed later");
         let names: Vec<_> = std::fs::read_dir(paths.apps()).unwrap().map(|entry| entry.unwrap().file_name()).collect();
         assert_eq!(names, [OsStr::new("umi-ocr")], "the replaced copy must be gone, not parked in a backup folder");
+    }
+
+    #[test]
+    fn a_plugins_folder_kept_on_another_disk_stays_a_link_and_its_content_is_never_touched() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        let disk = root.path().join("other-disk-plugins");
+        write(&disk.join("my_engine/model.bin"), "model");
+        write(&disk.join("linux_x64_PaddleOCR-json_v141/run.sh"), "old engine");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        std::fs::remove_dir_all(data.join("plugins")).unwrap();
+        std::os::unix::fs::symlink(&disk, data.join("plugins")).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join("plugins")).unwrap(), disk, "the folder is still where the user put it");
+        assert_eq!(std::fs::read_to_string(disk.join("my_engine/model.bin")).unwrap(), "model");
+        assert_eq!(std::fs::read_to_string(disk.join("linux_x64_PaddleOCR-json_v141/run.sh")).unwrap(), "old engine");
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join("plugins")).unwrap(), disk, "a removal leaves the link");
+        assert_eq!(std::fs::read_to_string(disk.join("my_engine/model.bin")).unwrap(), "model");
+        assert!(data.join("themes.json").exists());
+        assert!(!data.join("py_src").exists() && !paths.apps().join("umi-ocr/umi-ocr.sh").exists(), "the program is gone");
     }
 
     #[test]

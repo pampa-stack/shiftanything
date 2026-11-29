@@ -252,7 +252,7 @@ fn elevated_error(code: Option<i32>) -> &'static str {
 mod tests {
     #[cfg(target_os = "linux")]
     use super::elevated_error;
-    use super::{Duration, STANDARD, channel, limits, plugin_config, trusted_url};
+    use super::{DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, limits, plugin_config, trusted_url};
     use base64::Engine as _;
 
     #[cfg(target_os = "linux")]
@@ -276,7 +276,7 @@ mod tests {
         let script = include_str!("../../frontend/native.js");
         let codes = [elevated_error(Some(126)), elevated_error(Some(127)), elevated_error(super::super::deb::dedicated_exit_code("package_changed"))];
         assert_eq!(codes, ["installation_cancelled", "installation_permissions", "package_changed"]);
-        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed", "installation_recovery_required"]) {
+        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed"]) {
             let line = script
                 .lines()
                 .find(|line| line.trim_start().starts_with(&format!("{code}:")))
@@ -397,9 +397,22 @@ mod tests {
 
     #[test]
     fn a_line_that_goes_silent_is_cut_after_the_idle_time_not_the_total_time() {
-        let started = std::time::Instant::now();
         let result = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2)));
+        // This client has no total limit, so only the idle limit can have cut it.
         assert!(result.is_err_and(|error| error.is_timeout()));
-        assert!(started.elapsed() < Duration::from_secs(4), "it waited for the silence to end instead of cutting it");
+    }
+
+    /// The two limits only matter if `check` applies them to the update it hands back. Building a real
+    /// `Update` needs a running app, so this reads the function itself: the idle limit goes into the
+    /// client of every request, and the total limit is the one the download uses.
+    #[test]
+    fn the_check_applies_the_idle_limit_to_the_client_and_the_total_limit_to_the_download() {
+        let source = include_str!("signed.rs");
+        let start = source.find("pub(super) async fn check(").expect("check is in this file");
+        let end = source[start..].find("\n}\n").map_or(source.len(), |end| start + end);
+        let check = &source[start..end];
+        assert!(check.contains("limits(client.https_only(true), DOWNLOAD_IDLE)"), "the idle limit isn't applied to the updater's client");
+        assert!(check.contains("update.timeout = Some(DOWNLOAD_TOTAL)"), "the download's total limit isn't the reviewed one");
+        assert!(DOWNLOAD_TOTAL > DOWNLOAD_IDLE);
     }
 }

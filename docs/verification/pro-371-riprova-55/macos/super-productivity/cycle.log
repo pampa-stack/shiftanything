@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v20.1.0 Dmg https://github.com/super-productivity/super-productivity/releases/download/v20.1.0/superProductivity-arm64.dmg 148973846 fdfb1625603537f0935209b609ba18fba587057ab01139dfe7098968c9a9748c
+PASS OFFICIAL v20.2.0 Dmg https://github.com/super-productivity/super-productivity/releases/download/v20.2.0/superProductivity-arm64.dmg 149020330 a7903af515c1edffdaf03e1a34b7c79c5580b460a986b47fe0f7c67f2f981de3
+NATIVE ORIGIN super-productivity GitHub
+PASS OFFICIAL v20.1.0 Dmg https://github.com/super-productivity/super-productivity/releases/download/v20.1.0/superProductivity-arm64.dmg 148973846 fdfb1625603537f0935209b609ba18fba587057ab01139dfe7098968c9a9748c
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app
+PASS NATIVE super-productivity install: Super Productivity installed: 20.1.0; package_bytes=148973846; elapsed=33.513s
+Identifier=com.super-productivity.app
+TeamIdentifier=363FAFK383
+/private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Johannes Millan (363FAFK383)
+BUNDLE VERSION 20.1.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN super-productivity GitHub
+PASS OFFICIAL v20.2.0 Dmg https://github.com/super-productivity/super-productivity/releases/download/v20.2.0/superProductivity-arm64.dmg 149020330 a7903af515c1edffdaf03e1a34b7c79c5580b460a986b47fe0f7c67f2f981de3
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app
+PASS NATIVE super-productivity update: Super Productivity updated to 20.2.0; package_bytes=149020330; elapsed=33.589s
+Identifier=com.super-productivity.app
+TeamIdentifier=363FAFK383
+/private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Johannes Millan (363FAFK383)
+BUNDLE VERSION 20.2.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE super-productivity open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app
+PROCESSES 34396 /private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app/Contents/MacOS/Super Productivity;34507 /private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app/Contents/Frameworks/Super Productivity Helper.app/Contents/MacOS/Super Productivity Help;34508 /private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app/Contents/Frameworks/Super Productivity Helper.app/Contents/MacOS/Super Productivity Help;34519 /private/tmp/shift55-mac.MzaKfoFJ/profile-super-productivity.ugjEFjw3/Applications/Super Productivity.app/Contents/Frameworks/Super Productivity Helper (Renderer).app/Contents/MacOS/Super Produc;
+CAPTURE window=9315 PNG image data, 1600 x 1600, 8-bit/color RGBA, non-interlaced
+PASS NATIVE super-productivity remove: Super Productivity was removed; package_bytes=0; elapsed=0.115s
+PASS NATIVE CYCLE super-productivity, private Trash and synthetic data preserved

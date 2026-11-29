@@ -1,0 +1,3 @@
+OrcaSlicer
+  Width: 807
+  Height: 140

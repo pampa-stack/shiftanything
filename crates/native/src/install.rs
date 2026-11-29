@@ -832,17 +832,7 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     if release::qualified_linux_appimage_recipe(&[app.id]).is_some() && asset.name.ends_with(".AppImage") {
         return release::qualified_linux_appimage_asset(app, release, asset).then_some(()).ok_or_else(mismatch);
     }
-    if let Some(recipe) = release::qualified_mac_dmg_recipe(&[app.id])
-        && (![
-            "craft-anything",
-            artcraft_launcher_core::curated::LOSSLESSCUT.id,
-            artcraft_launcher_core::curated::ONLYOFFICE.id,
-            artcraft_launcher_core::curated::GHOST_DOWNLOADER.id,
-            artcraft_launcher_core::curated::ZETTLR.id,
-        ]
-        .contains(&app.id)
-            || asset.name.ends_with(".dmg"))
-    {
+    if let Some(recipe) = mac_dmg_gate(app, asset) {
         return (app.repo == recipe.repo && release::qualified_mac_dmg_asset(recipe, release, asset)).then_some(()).ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::NAPS2.id {
@@ -942,6 +932,12 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         }
     }
     Ok(())
+}
+
+/// The reviewed macOS DMG recipe that binds `asset`. It judges only DMGs: the same app's Linux and
+/// Windows packages are bound by their own platform checks, and a DMG gate would refuse them all.
+fn mac_dmg_gate(app: &CraftApp, asset: &Asset) -> Option<&'static CraftApp> {
+    asset.name.ends_with(".dmg").then(|| release::qualified_mac_dmg_recipe(&[app.id])).flatten()
 }
 
 /// What a new install would write over: something already at its destination that the launcher
@@ -2460,6 +2456,28 @@ pub mod macos {
 
         previous.assets[0].sha256 = Some("a".repeat(64));
         assert_eq!(Expect::release(&MACSHOT, &previous).team, MACSHOT.mac_team);
+    }
+
+    #[test]
+    fn magpie_without_a_receipt_still_needs_its_pinned_developer_team() {
+        use artcraft_launcher_core::{curated::MAGPIE, release::release_from_sums};
+
+        // Magpie's macOS gate admits builds without a receipt, so the signature is the guarantee.
+        let release = release_from_sums(MAGPIE.repo, "v0.1.5063", &[]);
+        let team = required_team(Expect::release(&MAGPIE, &release).team, false).unwrap().unwrap();
+        for (signer, accepted) in [(team, true), ("AAAAAAAAAA", false)] {
+            let result = super::macos_verify::verify_with(&MAGPIE, Path::new("/private/owned/magpie.app"), team, |program, args, _| {
+                let identity = program == CODESIGN && args.contains(&"-R");
+                if identity && !args.iter().any(|arg| arg.contains(&format!("leaf[subject.OU]=\"{signer}\""))) {
+                    return Ok(crate::process::RunOutput::exit(3, "", "code failed to satisfy specified code requirement(s)"));
+                }
+                if args == ["--status"] {
+                    return Ok(crate::process::RunOutput::exit(1, "assessments disabled", ""));
+                }
+                Ok(crate::process::RunOutput::success(""))
+            });
+            assert_eq!(result.is_ok(), accepted, "{signer}: {result:?}");
+        }
     }
 
     /// Held while this process asks diskimages-helper for something (an attach here; the tests'
@@ -4096,6 +4114,39 @@ mod tests {
             if tag == "v4.11.0" {
                 let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
                 assert!(bind_artifact_version(&app, &release, mac).is_ok());
+                let no_checksum = Asset { sha256: None, ..mac.clone() };
+                assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
+            }
+        }
+    }
+
+    #[test]
+    fn the_mac_dmg_gate_judges_only_dmgs_across_the_catalog() {
+        let apps = artcraft_launcher_core::hosted_catalog::apps();
+        let gated = apps.iter().filter(|app| release::qualified_mac_dmg_recipe(&[app.id]).is_some()).count();
+        assert!(gated > 1);
+        for app in apps {
+            let package = |name: &str| Asset { name: format!("{}-1.2.3{name}", app.id), ..Asset::default() };
+            for other in ["-x86_64.AppImage", "-x64.msi", "-portable.zip", "_amd64.deb", "-mac.zip", ".pkg", ".tar.xz"] {
+                assert!(mac_dmg_gate(app, &package(other)).is_none(), "{} {other}", app.id);
+            }
+            assert_eq!(mac_dmg_gate(app, &package(".dmg")).is_some(), release::qualified_mac_dmg_recipe(&[app.id]).is_some(), "{}", app.id);
+        }
+    }
+
+    #[test]
+    fn apps_with_a_mac_dmg_recipe_also_bind_their_reviewed_linux_appimages() {
+        use artcraft_launcher_core::curated::{MUSESCORE, ORCA_SLICER, RUSTDESK};
+
+        for (app, tags) in [(ORCA_SLICER, ["v2.5.2", "v2.5.3"]), (MUSESCORE, ["v4.7.6", "v4.7.7"]), (RUSTDESK, ["1.5.1", "1.5.3"])] {
+            for tag in tags {
+                let release = release::release_from_sums(app.repo, tag, &[]);
+                let linux = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).unwrap();
+                assert!(bind_artifact_version(&app, &release, linux).is_ok(), "{} {tag}", app.id);
+                let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
+                assert!(bind_artifact_version(&app, &release, mac).is_ok(), "{} {tag}", app.id);
+                let other_release = Asset { url: linux.url.replace(tag, "v1.0.0"), ..linux.clone() };
+                assert!(bind_artifact_version(&app, &release, &other_release).is_err());
                 let no_checksum = Asset { sha256: None, ..mac.clone() };
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }

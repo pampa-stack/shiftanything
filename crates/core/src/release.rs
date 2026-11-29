@@ -52,12 +52,18 @@ impl Release {
     pub fn sums_asset(&self) -> Option<&Asset> {
         self.assets.iter().find(|asset| {
             asset.name == "SHA256SUMS.txt"
-                || [crate::curated::KOPIA.repo, crate::curated::TERMIX.repo, crate::curated::OPENCODE.repo, crate::curated::OPEN_PENCIL.repo]
-                    .iter()
-                    .any(|repo| {
-                        let manifest = checksum_manifest_name(repo);
-                        asset.name == manifest && asset.url == format!("{}{}/{manifest}", download_prefix(repo), self.tag)
-                    })
+                || [
+                    crate::curated::KOPIA.repo,
+                    crate::curated::TERMIX.repo,
+                    crate::curated::OPENCODE.repo,
+                    crate::curated::OPEN_PENCIL.repo,
+                    crate::curated::MAGPIE.repo,
+                ]
+                .iter()
+                .any(|repo| {
+                    let manifest = checksum_manifest_name(repo);
+                    asset.name == manifest && asset.url == format!("{}{}/{manifest}", download_prefix(repo), self.tag)
+                })
         })
     }
 }
@@ -66,7 +72,9 @@ impl Release {
 pub fn checksum_manifest_name(repo: &str) -> &'static str {
     if repo == crate::curated::KOPIA.repo {
         "checksums.txt"
-    } else if [crate::curated::TERMIX.repo, crate::curated::OPENCODE.repo, crate::curated::OPEN_PENCIL.repo].contains(&repo) {
+    } else if [crate::curated::TERMIX.repo, crate::curated::OPENCODE.repo, crate::curated::OPEN_PENCIL.repo, crate::curated::MAGPIE.repo]
+        .contains(&repo)
+    {
         "SHA256SUMS"
     } else {
         "SHA256SUMS.txt"
@@ -1212,6 +1220,34 @@ pub fn super_productivity_mac_asset(release: &Release, asset: &Asset) -> bool {
             .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
 }
 
+const MAGPIE_MAC_DMG: &str = "magpie-darwin-arm64.dmg";
+/// About twice the 47.7 MB package of v0.1.5061.
+const MAGPIE_MAC_DMG_MAX_BYTES: u64 = 96 * 1024 * 1024;
+
+/// The Apple Silicon DMG of a stable `v<version>` Magpie tag.
+pub fn magpie_mac_package_url(tag: &str) -> Option<String> {
+    let repo = crate::curated::MAGPIE.repo;
+    let version = release_tag_version(repo, tag)?;
+    (version.pre.is_empty() && version.build.is_empty() && tag == format!("v{version}"))
+        .then(|| format!("{}{tag}/{MAGPIE_MAC_DMG}", download_prefix(repo)))
+}
+
+/// Magpie publishes a stable build about every 20 minutes, faster than a receipt per version.
+/// The gate fixes the file, repository, tag shape and a size ceiling and needs the publisher's
+/// digest. The installer still requires Magpie's Developer ID team and notarization each time.
+pub fn magpie_mac_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::MAGPIE.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| release_tag_version(repo, &release.tag).as_ref() == Some(version))
+        && asset.name == MAGPIE_MAC_DMG
+        && magpie_mac_package_url(&release.tag).as_deref() == Some(asset.url.as_str())
+        && (1..=MAGPIE_MAC_DMG_MAX_BYTES).contains(&asset.size)
+        && asset.sha256.as_deref().is_some_and(is_hex64)
+        && reviewed_assets(repo, &release.tag)
+            .find(|reviewed| reviewed.name == asset.name)
+            .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
+}
+
 const DB_BROWSER_SQLITE_ARM64_3_12_2: &str = "DB.Browser.for.SQLite-arm64-3.12.2.dmg";
 
 /// Older releases separate Apple Silicon from Intel. The original v3.13.0 universal
@@ -1343,6 +1379,9 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
     if app.uses_signal_releases() {
         return signal_mac_asset(release, asset);
+    }
+    if (app.id, app.repo) == (crate::curated::MAGPIE.id, crate::curated::MAGPIE.repo) {
+        return magpie_mac_asset(release, asset);
     }
     if app.uses_element_releases() {
         return !release.prerelease
@@ -1968,6 +2007,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("JannisX11/blockbench", "v5.2.2") => {
             &[("Blockbench_arm64_5.2.2.dmg", 128_721_695, "0d072bf863ee3e0bcaecbd0de67a5ffd29dfbf6ee2e8fe5eeb872a14331c5c03")]
         }
+        ("JannisX11/blockbench", "v5.2.3") => {
+            &[("Blockbench_arm64_5.2.3.dmg", 128_731_793, "493af8e5dfdc12768756578454052542cd9960523593811c56752c5a41f99a77")]
+        }
         ("AppFlowy-IO/AppFlowy", "0.15.0") => {
             &[("AppFlowy-0.15.0-macos-arm64.dmg", 119_452_957, "f431bf8fb995cb9b8fb2dd7701ace55707793ef8ae9a8024e820802ad5fe8ef0")]
         }
@@ -1985,6 +2027,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("super-productivity/super-productivity", "v20.1.0") => {
             &[(SUPER_PRODUCTIVITY_MAC_DMG, 148_973_846, "fdfb1625603537f0935209b609ba18fba587057ab01139dfe7098968c9a9748c")]
+        }
+        ("super-productivity/super-productivity", "v20.2.0") => {
+            &[(SUPER_PRODUCTIVITY_MAC_DMG, 149_020_330, "a7903af515c1edffdaf03e1a34b7c79c5580b460a986b47fe0f7c67f2f981de3")]
         }
         // These older release assets do not carry an API digest: https://download.sqlitebrowser.org/SHA256SUMS.txt
         ("sqlitebrowser/sqlitebrowser", "v3.12.2") => {
@@ -2004,6 +2049,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("storytold/lightcraft", "v0.21.1") => {
             &[("lightcraft-0.21.1-windows-x64.msi", 99_999_744, "16b8f4e12c93120b2db5a5f567798d1d1f33e2f55ddee901f1c8c0f072558a25")]
+        }
+        ("storytold/lightcraft", "v0.22.0") => {
+            &[("lightcraft-0.22.0-windows-x64.msi", 108_363_776, "4b5aac051e096b1fd61951ab193b9223f3699cccc9f4d024bb8af8ee691effff")]
         }
         ("storytold/photocraft", "v0.23.0") => &[
             ("photocraft-0.23.0-macos-universal.dmg", 274_134_041, "8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d"),
@@ -2047,6 +2095,7 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ],
         ("ollama/ollama", "v0.40.17") => &[("Ollama.dmg", 231_575_873, "cc5eb8fa68f2f15ea6dbc79a705092a1b1e666102c54ed535c91bbbeccab8c78")],
         ("ollama/ollama", "v0.40.18") => &[("Ollama.dmg", 232_758_599, "78880366c6ecc18891bf32eb6dd7d132938aaf55fa8bc9007503701ad6d7d1ed")],
+        ("ollama/ollama", "v0.40.19") => &[("Ollama.dmg", 233_223_838, "c938989f515977d56e8b4000573c9643b02aa0e8961f7c76c9c82e6aa7213bbf")],
         ("clash-verge-rev/clash-verge-rev", "v2.5.9") => {
             &[("Clash.Verge_2.5.9_aarch64.dmg", 80_746_554, "3c487df30546bcbee58363edda2df0c22f9900a7c04807fb8c3945a8d77d1436")]
         }
@@ -2060,6 +2109,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("stablyai/orca", "v1.4.280") => &[
             ("orca-macos-arm64.dmg", 306_833_918, "3e2dd7fe4c6dc6db227142b16d8f69bdfb5a66ce86746945b12c7c13ef4f9528"),
             ("orca-linux.AppImage", 285_631_432, "7fa4d975bdd151787bb12537908464f87695ecc3f1c26cf553220ee86d3c06c2"),
+        ],
+        ("stablyai/orca", "v1.4.281") => &[
+            ("orca-macos-arm64.dmg", 310_396_595, "9db5e4fd6520db40f7e8e20e16d9bdadda6acf069086a54caba54cc2175a9ec8"),
+            ("orca-linux.AppImage", 287_697_368, "4cf748cb5b360a1f532845ad88fcf54a99045274ae994fc4d914b73a98b9d893"),
         ],
         ("debpalash/VoiceStudio", "v0.5.7") => &[
             ("VoiceStudio-0.5.7-mac-arm64.dmg", 280_523_075, "8db7a16f35af1e4eaca25c389d376acc86b3885f30d1982f5fd6497953f888a0"),
@@ -2145,6 +2198,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("simplex-chat/simplex-chat", "v7.1.4") => {
             &[("simplex-desktop-macos-aarch64.dmg", 281_579_270, "d6aae0906b8adf9c18299cb795d7bd5ef79dd007d40ace37912cfb61d3617f7e")]
         }
+        ("simplex-chat/simplex-chat", "v7.1.5") => {
+            &[("simplex-desktop-macos-aarch64.dmg", 259_033_146, "c4bd1fa156aa5c2d32a14491845734ff3b2bb633a53cca271ddbbf0e97be6e6d")]
+        }
         ("mudler/LocalAI", "v5.0.0") => &[("LocalAI.dmg", 120_721_974, "f7df5384af6523406ff303153d4c8058215356547ce7721de724ef4664298c62")],
         ("mudler/LocalAI", "v5.0.1") => &[("LocalAI.dmg", 120_740_780, "bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85")],
         ("HKUDS/DeepTutor", "v1.7.3") => {
@@ -2172,6 +2228,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("milind-soni/OpenMausBot", "v0.1.184") => {
             &[("OpenMausBot-0.1.184-arm64.dmg", 329_203_649, "6382b1cb17860aae80fd71a2da1643ecff13266dad406d1aecbf61e950271a44")]
+        }
+        ("milind-soni/OpenMausBot", "v0.1.186") => {
+            &[("OpenMausBot-0.1.186-arm64.dmg", 329_025_867, "e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3")]
         }
         ("huxingyi/dust3d", "1.1.5") => &[("dust3d-1.1.5.AppImage", 36_648_128, "8575ac93f7403717cf92893471b8ea8525a1321c57cf0f5edaf134e6ff3e5844")],
         ("huxingyi/dust3d", "1.1.6") => &[("dust3d-1.1.6.AppImage", 36_680_896, "efbc1fafe9aa6cbc2679494e45a43bae6df50c7feec58e4a850e94189904fc5a")],
@@ -2367,6 +2426,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("yetone/magpie", "v0.1.4971") => {
             &[("magpie-darwin-arm64.dmg", 49_832_333, "bdab8e88f4e3c6b288b1144483b1fb3f633ff3f6cf39b6e8e028061fe9573c8c")]
         }
+        ("yetone/magpie", "v0.1.5061") => {
+            &[("magpie-darwin-arm64.dmg", 47_731_283, "cd8780f651dc50ad7a35517a747eeafe3263e7aa969fca7732a30c821b36e75a")]
+        }
         ("TriliumNext/Trilium", "v0.106.1") => {
             &[("TriliumNotes-v0.106.1-macos-arm64.dmg", 197_580_559, "8d25e356d690152a2288d0317712cb198e270b1dca5b66df70496593f951f9a3")]
         }
@@ -2419,6 +2481,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("osaurus-ai/osaurus", "1.0.13") => {
             &[("Osaurus-1.0.13.dmg", 126_326_179, "fdb747c6cdbfdbfea97f449bfeedd39de14c00234e64238088f109a2de3923a0")]
         }
+        ("osaurus-ai/osaurus", "1.0.14") => {
+            &[("Osaurus-1.0.14.dmg", 126_512_824, "550733e953dd3dad26df3019168aab648525a01345f3709aede606fc40b3d614")]
+        }
         ("kubernetes-sigs/headlamp", "v0.45.0") => {
             &[("Headlamp-0.45.0-mac-arm64.dmg", 143_705_681, "4f3e7de1c048f8dbe84bfd6c18ac61d0aafd4d909278ca44648d4562c80995f3")]
         }
@@ -2458,6 +2523,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("neovide/neovide", "0.17.4") => &[
             (NEOVIDE_MAC_DMG, 12_338_261, "5a4647cce0703552906552ae1d0d955e221f3153af832fa6739ffc0592774e2a"),
             ("neovide.AppImage", 13_511_160, "70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6"),
+        ],
+        ("neovide/neovide", "0.17.5") => &[
+            (NEOVIDE_MAC_DMG, 12_357_734, "290dc7c4a8f4c0d9acf5846b4c63ad9ab088d8619ff3cf09484156f0424710ef"),
+            ("neovide.AppImage", 13_511_160, "972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b"),
         ],
         ("Termix-SSH/Termix", "v26.11.2") => &[(TERMIX_MAC_DMG, 254_640_116, "c9b8eda86bf88f85ab2f2aa295e76fe1409805f65b3ab3c69a0cd7186c7cac5e")],
         ("Termix-SSH/Termix", "v26.11.3") => &[(TERMIX_MAC_DMG, 263_900_889, "a509ba2eebd74b7562f38d5adca342c137e431fab1744af34bdbd07eb9a96f3c")],
@@ -2514,6 +2583,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("OrcaSlicer/OrcaSlicer", "v2.5.2") => &[
             ("OrcaSlicer_Mac_universal_V2.5.2.dmg", 359_667_480, "6ea1afcdffb7e9ab011e2d6f6db665cb18463d1c4774591cd5db7ee0225479d9"),
             ("OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage", 201_034_232, "22fa88884dec3fdbd29e90cba9912fcff6fb57a60b1bdc1a6c189c61a6b0a870"),
+        ],
+        ("OrcaSlicer/OrcaSlicer", "v2.5.3") => &[
+            ("OrcaSlicer_Mac_universal_V2.5.3.dmg", 364_915_932, "7bc16298bf452f6c497e639c7e87d7f91725c0758ba97828fb48282a129af7bc"),
+            ("OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage", 201_165_304, "9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a"),
         ],
         ("Zettlr/Zettlr", "v4.10.0") => {
             &[("Zettlr-4.10.0-x86_64.AppImage", 172_628_308, "bf6f7458c2377818d5d4ed008a721c295bec2c25d570cf8f54d053f8819508fc")]
@@ -3048,13 +3121,13 @@ mod tests {
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags, next) in [
-            (PASEO, ["v0.17.6", "v0.18.0"], "v0.18.1"),
-            (FREECAD, ["1.1.3", "1.1.4"], "1.1.5"),
-            (OPENMAUSBOT, ["v0.1.182", "v0.1.184"], "v0.1.185"),
-            (MUSESCORE, ["v4.7.6", "v4.7.7"], "v4.7.8"),
-            (ORCA_SLICER, ["v2.5.1", "v2.5.2"], "v2.5.3"),
-            (DBEAVER_CE, ["26.2.5", "26.2.5.2"], "26.2.6"),
-            (PRUSA_SLICER, ["version_2.9.6", "version_2.9.7"], "version_2.9.8"),
+            (PASEO, &["v0.17.6", "v0.18.0"][..], "v0.18.1"),
+            (FREECAD, &["1.1.3", "1.1.4"], "1.1.5"),
+            (OPENMAUSBOT, &["v0.1.182", "v0.1.184", "v0.1.186"], "v0.1.185"),
+            (MUSESCORE, &["v4.7.6", "v4.7.7"], "v4.7.8"),
+            (ORCA_SLICER, &["v2.5.1", "v2.5.2", "v2.5.3"], "v2.5.4"),
+            (DBEAVER_CE, &["26.2.5", "26.2.5.2"], "26.2.6"),
+            (PRUSA_SLICER, &["version_2.9.6", "version_2.9.7"], "version_2.9.8"),
         ] {
             let pick = |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
             for tag in tags {

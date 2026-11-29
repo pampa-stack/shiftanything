@@ -4133,10 +4133,10 @@ mod tests {
     }
 
     #[test]
-    fn orca_slicer_and_musescore_bind_both_reviewed_platform_packages() {
-        use artcraft_launcher_core::curated::{MUSESCORE, ORCA_SLICER};
+    fn apps_with_a_mac_dmg_recipe_also_bind_their_reviewed_linux_appimages() {
+        use artcraft_launcher_core::curated::{MUSESCORE, ORCA_SLICER, RUSTDESK};
 
-        for (app, tags) in [(ORCA_SLICER, ["v2.5.2", "v2.5.3"]), (MUSESCORE, ["v4.7.6", "v4.7.7"])] {
+        for (app, tags) in [(ORCA_SLICER, ["v2.5.2", "v2.5.3"]), (MUSESCORE, ["v4.7.6", "v4.7.7"]), (RUSTDESK, ["1.5.1", "1.5.3"])] {
             for tag in tags {
                 let release = release::release_from_sums(app.repo, tag, &[]);
                 let linux = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).unwrap();

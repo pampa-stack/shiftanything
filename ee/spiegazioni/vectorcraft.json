@@ -1,0 +1,541 @@
+{
+ "checked": {
+  "commit": "f4922aa7ac99a4f6d56fc68a83a44945207ec610",
+  "content_sha256": "9ce1933a5697671ce043c022ee3dd41b1fffaae4d368b0db24a9689937d7477a"
+ },
+ "commit": "f4922aa7ac99a4f6d56fc68a83a44945207ec610",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for drawing vector illustrations, with shapes, paths, text and colours, and exporting them to formats such as SVG and PDF.",
+    "it": "Serve a disegnare illustrazioni vettoriali, con forme, percorsi, testi e colori, ed esportarle in formati come SVG e PDF."
+   },
+   "cites": [
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "238",
+     "path": "README.md",
+     "quote": "drawing and path tools,"
+    },
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "163",
+     "path": "README.md",
+     "quote": "first-class SVG, PDF (and"
+    }
+   ],
+   "question": {
+    "en": "What is VectorCraft for?",
+    "it": "A cosa serve VectorCraft?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The save format is documented and JSON-based, with the extension .vectorcraft. The app checks for updates at startup and on request, and that check goes to an external service. The cited code does not show your drawings being sent to online services, and the README lists generative AI features among the missing ones. An agent using the program can be limited to the folders you choose.",
+    "it": "Il formato di salvataggio è documentato e basato su JSON, con estensione .vectorcraft. Il programma controlla gli aggiornamenti all'avvio e a mano: questa verifica esce verso un servizio esterno. Tra le parti citate non si vede l'invio dei tuoi disegni a servizi online, e il README elenca le funzioni di IA generativa tra quelle che mancano. Un agente che usa il programma può essere limitato alle cartelle che scegli."
+   },
+   "cites": [
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "163",
+     "path": "README.md",
+     "quote": "A documented native format (`.vectorcraft`, JSON)"
+    },
+    {
+     "blob": "b733a0f3b95ad32dd9a55f25f6d3b025d863b394",
+     "lines": "25",
+     "path": "Cargo.toml",
+     "quote": "app-specific pretend versions apply to startup and manual checks"
+    },
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "262",
+     "path": "README.md",
+     "quote": "generative AI features."
+    },
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "222",
+     "path": "README.md",
+     "quote": "give it folders to read and write"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer running Windows, macOS, Linux or FreeBSD, or a recent browser: download the version for your system and open it.",
+    "it": "Un computer con Windows, macOS, Linux o FreeBSD, oppure un browser recente: scarichi la versione adatta al tuo sistema e la apri."
+   },
+   "cites": [
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "macOS, Windows, Linux and FreeBSD, and in the browser via WebAssembly."
+    },
+    {
+     "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+     "lines": "320",
+     "path": "README.md",
+     "quote": "Runs in a browser with WebAssembly SIMD"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "vectorcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.24.1",
+ "repo": "https://github.com/storytold/vectorcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b733a0f3b95ad32dd9a55f25f6d3b025d863b394",
+       "lines": "3",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      }
+     ],
+     "text": {
+      "en": "The `members` field of the workspace uses the globs `crates/*`, `apps/*` and `xtask`.",
+      "it": "Il campo `members` del workspace usa i glob `crates/*`, `apps/*` e `xtask`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "1",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "egui frontend: an Illustrator-style UI over"
+      },
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "28",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "pub mod canvas;"
+      },
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "32",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "pub mod control;"
+      },
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "53",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "pub mod menus;"
+      }
+     ],
+     "text": {
+      "en": "The frontend (`ui-egui`) is a separate crate, with modules such as `canvas`, `control` and `menus`.",
+      "it": "Il frontend (`ui-egui`) è un crate a parte, con moduli come `canvas`, `control` e `menus`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "22",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "mod resources;"
+      },
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "31",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "pub use server::{PROTOCOL_VERSION, Server};"
+      }
+     ],
+     "text": {
+      "en": "The `mcp` crate organises its code into modules such as backend, `server` and `resources`.",
+      "it": "Il crate `mcp` organizza il codice in moduli come backend, `server` e `resources`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b733a0f3b95ad32dd9a55f25f6d3b025d863b394",
+       "lines": "3",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      }
+     ],
+     "text": {
+      "en": "The project is a Rust workspace: packages live in the crates, apps and xtask folders.",
+      "it": "Il progetto è un workspace Rust: i pacchetti stanno nelle cartelle crates, apps e xtask."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "270",
+       "path": "README.md",
+       "quote": "the UI can be swapped without touching the engine."
+      },
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "3",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "The UI is thin: every action goes through"
+      }
+     ],
+     "text": {
+      "en": "The graphics layer is separate from the engine, so it can be replaced without changing the engine.",
+      "it": "La parte grafica è separata dal motore, così può essere sostituita senza cambiare il motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "7",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "talks to a running desktop app through its loopback JSON-lines control channel"
+      },
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "12",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "can draw and look at the result without a window."
+      }
+     ],
+     "text": {
+      "en": "Agents can connect to the open app, or use a copy with no window to draw and check the result.",
+      "it": "Gli agenti si collegano all'app aperta, oppure usano una copia senza finestra per disegnare e controllare il risultato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "163",
+       "path": "README.md",
+       "quote": "A documented native format (`.vectorcraft`, JSON)"
+      },
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "222",
+       "path": "README.md",
+       "quote": "give it folders to read and write"
+      }
+     ],
+     "text": {
+      "en": "Files use a documented JSON-based format, and an agent can be limited to chosen folders.",
+      "it": "I file usano un formato documentato in JSON, e un agente può essere limitato alle cartelle scelte."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "9",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum Brightness {"
+      },
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "31",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Brightness::MediumLight => \"mediumLight\","
+      }
+     ],
+     "text": {
+      "en": "`Brightness` is an enum with four variants, each with a text id such as `mediumLight`.",
+      "it": "`Brightness` è un enum con quattro varianti, ciascuna con un id testuale come `mediumLight`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "70",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "fn colors(self, dark: bool) -> (u32, u32) {"
+      },
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "68",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "(accent, accent_strong) on dark panels and on light ones"
+      }
+     ],
+     "text": {
+      "en": "`colors` on Accent returns a pair, `accent` and `accent_strong`, for dark or light panels.",
+      "it": "La funzione `colors` di Accent restituisce una coppia di colori, `accent` e `accent_strong`, per pannelli scuri o chiari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "5",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "use egui::{Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke, TextStyle, Visuals};"
+      },
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Design tokens (four UI brightness levels), fonts and egui style."
+      }
+     ],
+     "text": {
+      "en": "The `theme` module imports the `Visuals` and `FontDefinitions` types from egui, for style and fonts.",
+      "it": "Il modulo `theme` importa da egui i tipi `Visuals` e `FontDefinitions`, per stile e font."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "11",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {"
+      },
+      {
+       "blob": "e636f0520abcc3163ee42617c79b6a767b3b52d7",
+       "lines": "13",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "accent: Some([0xe8, 0x57, 0x3f]),"
+      }
+     ],
+     "text": {
+      "en": "The constant `UPDATE_APP` gives the update window its own icon and accent colour.",
+      "it": "La costante `UPDATE_APP` dà alla finestra di aggiornamento un'icona e un colore d'accento propri."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Design tokens (four UI brightness levels), fonts and egui style."
+      }
+     ],
+     "text": {
+      "en": "The interface comes in four brightness levels: dark, medium dark, medium light and light.",
+      "it": "L'interfaccia ha quattro livelli di luminosità: scuro, medio scuro, medio chiaro e chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "40",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "the one colour for what is on, chosen or focused"
+      },
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "62",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Accent::Pink => \"pink\","
+      }
+     ],
+     "text": {
+      "en": "The accent colour marks active, selected or focused items, and there are six to choose from.",
+      "it": "Il colore d'accento serve a indicare ciò che è attivo, scelto o a fuoco, e si sceglie tra sei colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "88",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Modern (the default: slate greys and the chosen accent) or"
+      },
+      {
+       "blob": "55fb3fbc679227e891d3a548740f642d24da55f5",
+       "lines": "89",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "/// Classic (the neutral greys and blue accent of earlier versions). Both keep the same layout,"
+      }
+     ],
+     "text": {
+      "en": "The colour scheme is Modern, the default, or Classic: both share the same layout, cards and corners, and differ in colour.",
+      "it": "Lo schema dei colori può essere Moderno, predefinito, oppure Classico: hanno lo stesso layout, schede e angoli, e cambiano i colori."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "4",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "hand-written (no async runtime)"
+      },
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "31",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "pub use server::{PROTOCOL_VERSION, Server};"
+      }
+     ],
+     "text": {
+      "en": "The MCP crate exposes VectorCraft as MCP tools and resources, with `Server` reading JSON-RPC 2.0 over stdio.",
+      "it": "Il crate MCP espone VectorCraft come strumenti e risorse MCP, con `Server` che legge JSON-RPC 2.0 su stdio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "7",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "talks to a running desktop app through its loopback JSON-lines control channel"
+      },
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "11",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "rendering screenshots with"
+      }
+     ],
+     "text": {
+      "en": "`Remote` connects to the running desktop app over the loopback control channel, while Headless runs in the same process and renders screenshots with `vectorcraft-render`.",
+      "it": "`Remote` si collega all'app desktop in esecuzione tramite il canale di controllo su localhost, mentre Headless gira nello stesso processo e produce gli screenshot con `vectorcraft-render`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "5",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "forwards everything to a"
+      },
+      {
+       "blob": "d2f1145361e461707e1db9c741d61ae57e5d38ea",
+       "lines": "27",
+       "path": "crates/mcp/src/lib.rs",
+       "quote": "pub use backend::{Backend, Remote};"
+      }
+     ],
+     "text": {
+      "en": "`Backend` is the target the server forwards calls to, with two implementations: `Remote` and Headless.",
+      "it": "`Backend` è la destinazione verso cui il server inoltra le chiamate, con due implementazioni: `Remote` e Headless."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b733a0f3b95ad32dd9a55f25f6d3b025d863b394",
+       "lines": "25",
+       "path": "Cargo.toml",
+       "quote": "app-specific pretend versions apply to startup and manual checks"
+      }
+     ],
+     "text": {
+      "en": "The update check goes through the `craft-update` dependency, which runs at startup and on request.",
+      "it": "Il controllo degli aggiornamenti passa dalla dipendenza `craft-update`, che lavora all'avvio e a mano."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "18",
+       "path": "README.md",
+       "quote": "an open-source, modern vector art application"
+      },
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "238",
+       "path": "README.md",
+       "quote": "drawing and path tools,"
+      }
+     ],
+     "text": {
+      "en": "VectorCraft is an open source app for making vector illustrations: drawings built from shapes and paths.",
+      "it": "VectorCraft è un'app open source per creare illustrazioni vettoriali, cioè disegni fatti di forme e percorsi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "157",
+       "path": "README.md",
+       "quote": "the Pen, Direct Selection,"
+      },
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "158",
+       "path": "README.md",
+       "quote": "Pathfinder, Smart Guides, Appearance, Swatches, Layers and more."
+      }
+     ],
+     "text": {
+      "en": "It includes the usual vector tools: pen, direct selection, Pathfinder, layers and colours.",
+      "it": "Ha gli strumenti tipici del disegno vettoriale: penna, selezione diretta, Pathfinder, livelli e colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "macOS, Windows, Linux and FreeBSD, and in the browser via WebAssembly."
+      }
+     ],
+     "text": {
+      "en": "It runs on Windows, macOS, Linux, FreeBSD and in the browser.",
+      "it": "Il programma gira su Windows, macOS, Linux, FreeBSD e nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "166",
+       "path": "README.md",
+       "quote": "Every menu item, tool gesture, panel and dialog can be driven over a JSON"
+      },
+      {
+       "blob": "7e49943a317dc0ab8eeaba0ae0d93bda58e0ca4a",
+       "lines": "167",
+       "path": "README.md",
+       "quote": "so Claude and other agents can draw, edit and export the"
+      }
+     ],
+     "text": {
+      "en": "Assistants such as Claude can use the program in place of a person: draw, edit and export.",
+      "it": "Assistenti come Claude possono usare il programma al posto di una persona: disegnare, modificare ed esportare."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.24.1"
+}

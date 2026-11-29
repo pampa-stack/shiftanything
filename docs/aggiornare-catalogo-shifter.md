@@ -113,3 +113,17 @@ Regole (il test `crates/core/src/funzioni.rs` le ricalcola in Rust e fallisce se
 - **Trova app**: un'app sta in una domanda se la scheda ha `functions.find` per quella domanda. In ogni caso `frontend/find-match.js` cerca anche in tutte le schede per nome e per prodotto sostituito (dopo le app della domanda), così ogni app è raggiungibile.
 
 Un'evidenza approvata da `aggiorna_release.py` finisce nello `shifter.json` della snapshot. Per portarla nel catalogo: `python3 tools/funzioni_catalogo.py assorbi <snapshot>/shifter.json` (porta nelle schede le evidenze funzione per funzione, senza togliere quelle che la scheda ha già; rifiuta profili, funzioni, app sconosciuti ed evidenze malformate), poi `genera`. `migra --from-git <commit>` è l'importazione iniziale: rifiuta di girare se il catalogo ha già `functions` (si forza con `--force`, che riparte dai vecchi file e cancella ogni modifica fatta dopo).
+
+## Funzioni dei prodotti a pagamento: fonte e data (#21)
+
+Ogni profilo di `funzioni.json` (`shifter.profiles`) ha almeno 3 funzioni (test in `crates/core/src/funzioni.rs` e in `tools/tests/test_verifica_fonti.py`). Un profilo riletto nel lavoro #21 porta in ogni funzione `source` (la pagina ufficiale del produttore che la descrive, una per funzione, senza `#ancora`, tranne `#page=N` dentro un PDF) e `checked` (il giorno di lettura, `YYYY-MM-DD`). La frase letta alla lettera, la versione e chi ha riletto la pagina stanno in `docs/verification/funzioni-schede-brevi-21/fonti.json`.
+
+```sh
+python3 tools/verifica_fonti_funzioni.py coerenza            # senza rete: ogni funzione datata ha la sua riga di fonte
+python3 tools/verifica_fonti_funzioni.py controlla --fonti docs/verification/funzioni-schede-brevi-21/evidenze.json   # le evidenze delle alternative
+python3 tools/verifica_fonti_funzioni.py controlla --solo cursor   # rete: riscarica le pagine e cerca la frase (esito: letta, frase-assente, non-leggibile)
+```
+
+Una funzione senza pagina letta non entra. Ogni funzione aggiunta dal #21 porta `added` (il giorno in cui è entrata nel profilo; stesso campo per ogni funzione che si aggiunge dopo). Nell'app desktop un confronto si apre con spuntate tutte le funzioni che c'erano già prima e, tra quelle `added`, solo quelle per cui almeno un'app ha una prova (`Profile::default_selection`): una funzione nuova senza nessuna voce, o con `unverified`, parte non spuntata, così le coperture già mostrate non scendono; `supported`, `partial` e `unsupported` contano come prova, perché sono fatti documentati. L'utente può sempre spuntarla. Solo l'app desktop applica la regola: il server MCP e l'app Tauri no. Un'evidenza di un'alternativa (stato `supported` o `partial` con la pagina ufficiale dell'app) si scrive in `functions.compare` della sua scheda (`funzioni_catalogo.py assorbi`, come `tools/applica_evidenze_21.py`); dove la prova manca non si scrive nulla e lo stato resta «non verificato». Il comando di SH*FTER mostra solo le alternative con copertura positiva, quindi un profilo nuovo senza evidenze non mostra ancora nessuna app.
+
+`tools/applica_funzioni_21.py` e `tools/applica_evidenze_21.py` sono di uso unico: hanno portato in `funzioni.json` e nelle schede i dati del #21 e restano per riprodurlo.

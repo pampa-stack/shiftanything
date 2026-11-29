@@ -108,6 +108,69 @@ fn file(name: &str) -> Value {
     serde_json::from_str(raw).expect(name)
 }
 
+/// Identity of a page for "one page per function": host lowercase without `www.`, path without trailing `/`, no query, no fragment.
+/// Exceptions: a `#page=N` fragment inside a PDF keeps its pages apart (one reference guide, many pages), and the query counts
+/// when the path is empty (sites that answer `/?page_id=N`).
+fn page_key(source: &str) -> String {
+    let rest = source.strip_prefix("https://").unwrap_or(source);
+    let (without_fragment, fragment) = rest.split_once('#').unwrap_or((rest, ""));
+    let (without_query, query) = without_fragment.split_once('?').unwrap_or((without_fragment, ""));
+    let (host, path) = without_query.split_once('/').unwrap_or((without_query, ""));
+    let host = host.to_lowercase();
+    let host = host.strip_prefix("www.").unwrap_or(&host);
+    let path = path.trim_end_matches('/');
+    if path.to_lowercase().ends_with(".pdf") && fragment.starts_with("page=") {
+        format!("{host}/{path}#{fragment}")
+    } else if path.is_empty() && !query.is_empty() {
+        format!("{host}/?{query}")
+    } else {
+        format!("{host}/{path}")
+    }
+}
+
+#[test]
+fn every_shifter_profile_has_three_or_more_functions_each_with_its_own_dated_official_page() {
+    let funzioni = load();
+    assert!(!funzioni.profiles().is_empty());
+    let today = jiff::Timestamp::now().to_zoned(jiff::tz::TimeZone::UTC).date();
+    let mut dated_profiles = 0;
+    for profile in funzioni.profiles() {
+        let id = text(&profile["id"]);
+        let features = list(&profile["features"]);
+        assert!(features.len() >= 3, "{id}: solo {} funzioni", features.len());
+        // Profiles re-read for #21 date every function; older profiles keep their sources until they are re-read.
+        let dated = features.iter().any(|feature| feature.get("checked").is_some());
+        dated_profiles += usize::from(dated);
+        let mut pages = BTreeSet::new();
+        for feature in features {
+            let name = text(&feature["id"]);
+            assert!(text(&feature["source"]).starts_with("https://"), "{id}/{name}: fonte non https");
+            if !dated {
+                continue;
+            }
+            assert!(pages.insert(page_key(text(&feature["source"]))), "{id}/{name}: la stessa pagina serve due funzioni");
+            let checked = text(&feature["checked"]);
+            let day: jiff::civil::Date = checked.parse().unwrap_or_else(|_| panic!("{id}/{name}: data di lettura mancante o non valida"));
+            assert!(checked.len() == 10, "{id}/{name}: la data deve essere YYYY-MM-DD");
+            assert!(day <= today, "{id}/{name}: data nel futuro");
+            assert!(!text(&feature["name"]["it"]).is_empty() && !text(&feature["name"]["en"]).is_empty(), "{id}/{name}: nome");
+        }
+    }
+    // A profile cannot leave the rule by dropping its dates: the 76 short profiles and 15 new ones of #21 stay dated.
+    assert!(dated_profiles >= 91, "solo {dated_profiles} profili con funzioni datate");
+}
+
+#[test]
+fn one_page_per_function_cannot_be_dodged_with_case_query_slash_or_www() {
+    let base = page_key("https://example.org/docs/a");
+    for variant in ["https://WWW.Example.org/docs/a/", "https://example.org/docs/a?x=1", "https://example.org/docs/a#section"] {
+        assert_eq!(page_key(variant), base, "{variant}");
+    }
+    assert_ne!(page_key("https://example.org/guide.pdf#page=3"), page_key("https://example.org/guide.pdf#page=9"));
+    assert_ne!(page_key("https://example.org/docs/a"), page_key("https://example.org/docs/b"));
+    assert_ne!(page_key("https://example.org/?page_id=1"), page_key("https://example.org/?page_id=2"));
+}
+
 #[test]
 fn every_card_declares_its_functions_and_only_for_known_definitions() {
     let funzioni = load();

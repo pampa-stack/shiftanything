@@ -1,0 +1,436 @@
+[
+  {
+    "profile": "chatgpt",
+    "feature": "progetti",
+    "source": "https://jan.ai/docs/desktop/projects",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "analisi-dati",
+    "source": "https://jan.ai/docs/desktop/projects",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "progetti",
+    "source": "https://www.librechat.ai/docs/features/projects",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "memoria",
+    "source": "https://www.librechat.ai/docs/features/memory",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "analisi-dati",
+    "source": "https://www.librechat.ai/docs/features/code_interpreter",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "memoria",
+    "source": "https://docs.anythingllm.com/features/memories",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "analisi-dati",
+    "source": "https://docs.anythingllm.com/agent/usage/chart-generation",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "progetti",
+    "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/PROJECTS.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "memoria",
+    "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/MEMORY.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "analisi-dati",
+    "source": "https://docs.gpt4all.io/gpt4all_desktop/cookbook/use-local-ai-models-to-privately-chat-with-microsoft-excel.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "progetti",
+    "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "tab-completion",
+    "source": "https://zed.dev/docs/ai/edit-prediction",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://zed.dev/docs/ai/agent-panel",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "rules",
+    "source": "https://zed.dev/docs/ai/instructions",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://zed.dev/docs/ai/mcp",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://opencode.ai/docs/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "rules",
+    "source": "https://opencode.ai/docs/rules/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://opencode.ai/docs/mcp-servers/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://aiderdesk.dev/docs/agent-mode",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "rules",
+    "source": "https://aiderdesk.dev/docs/configuration/project-specific-rules",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://aiderdesk.dev/docs/agent-mode/mcp-servers",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "rules",
+    "source": "https://docs.openhands.dev/overview/skills/repo",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://docs.openhands.dev/overview/model-context-protocol",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://raw.githubusercontent.com/nimbalyst/nimbalyst/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://nimbalyst.com/docs/setup-nimbalyst/mcp",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://docs.openchamber.dev/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://docs.openchamber.dev/mcp/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://raw.githubusercontent.com/iOfficeAI/AionUi/main/readme.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://raw.githubusercontent.com/iOfficeAI/AionUi/main/readme.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://orca.dev/docs/agents/supported",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://orca.dev/docs/cli/skills",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://jan.ai/docs/desktop/manage-models",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://jan.ai/docs/desktop/file-upload",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://jan.ai/docs/desktop/mcp",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://jan.ai/docs/desktop/api-server",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://jeffser.com/alpaca/sections/models.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://jeffser.com/alpaca/sections/attachments.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://docs.osaurus.ai/models",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://docs.osaurus.ai/knowledge",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/REMOTE_MCP_PROVIDERS.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://docs.ollama.com/cli",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://docs.ollama.com/faq",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://docs.gpt4all.io/gpt4all_desktop/models.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://docs.gpt4all.io/gpt4all_desktop/localdocs.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://docs.gpt4all.io/gpt4all_api_server/home.html",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://atomic.chat",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://localai.io/docs/models/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://localai.io/docs/features/collections/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://localai.io/docs/features/mcp/",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://raw.githubusercontent.com/mudler/LocalAI/master/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://github.com/oobabooga/textgen/wiki/04-%E2%80%90-Model-Tab",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://raw.githubusercontent.com/oobabooga/textgen/main/README.md",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://github.com/oobabooga/textgen/wiki/Tool-Calling-Tutorial",
+    "esito": "letta",
+    "motivo": ""
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://github.com/oobabooga/textgen/wiki/12-%E2%80%90-OpenAI-API",
+    "esito": "letta",
+    "motivo": ""
+  }
+]

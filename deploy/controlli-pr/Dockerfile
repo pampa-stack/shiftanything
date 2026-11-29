@@ -20,7 +20,9 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no
       -c clippy -c rustfmt -t wasm32-unknown-unknown -t x86_64-pc-windows-gnu \
  && chmod -R a+rX /usr/local/rustup /usr/local/cargo
 
-# Librerie Python che i test di tools/tests importano (jsonschema, pydantic). Dopo rustup: cambiarle non rifà il resto.
+# Librerie Python che i test di tools/tests importano (jsonschema, pydantic) e programmi che i test Rust lanciano
+# (gpg per le firme dei nightly, ps/pgrep per i test dei processi): sull'immagine minima di Ubuntu mancano.
+# Dopo rustup: cambiarli non rifà il resto.
 RUN apt-get update \
- && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-jsonschema python3-pydantic \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-jsonschema python3-pydantic gnupg procps \
  && rm -rf /var/lib/apt/lists/*

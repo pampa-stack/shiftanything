@@ -47,6 +47,6 @@ tauri-build = { version = "=2.7.4", features = [] }
 [dev-dependencies]
 tempfile = "3"
 
-[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dev-dependencies]
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dev-dependencies]
 # The plugin's own version and provider: a test client needs one installed.
 rustls = { version = "0.23", default-features = false, features = ["ring"] }

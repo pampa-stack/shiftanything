@@ -1,5 +1,7 @@
 # Termix su macOS Apple Silicon
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Prova del 27 novembre 2026 in un profilo temporaneo su disco esterno, con Applications, cache e cestino separati. La ricetta usa il DMG desktop ARM64 standard, richiede macOS 12 o successivo e verifica il bundle `com.karmaa.termix` del team Developer ID `2CPC5YZYFN`. [Codice e licenza Apache-2.0](https://github.com/Termix-SSH/Termix/blob/v26.11.3/LICENSE)
 
 | Versione | Byte | SHA-256 |
@@ -26,7 +28,7 @@ PASS SIGNATURE + PROFILE MARKER termix remove 26.11.3
 
 Il nuovo DMG del launcher ha passato verifica checksum, mount in sola lettura, controllo licenze, firma ad hoc del bundle ed esecuzione di `--version`. SHA-256 `ed7ae534bf250d5775afeb7db591e7317f36d94d6c68eea19cc45031c2b6860c`. Il lancio di Termix, il suo Dock e la gestione di Termix su Linux, Windows e Mac Intel rimangono da provare.
 
-Nel bundle estratto dal DMG, la finestra Tauri ha mostrato il logo, l’anteprima, la versione 26.11.3, i 263,9 MB e il pulsante Installa. Il clic ha aperto la conferma con l’opzione «Apri dopo l’installazione e mostra nel Dock». Rifiuta ha riportato alla scheda, con il profilo Tauri ancora privo di Termix. Il ciclo di installazione qui sopra usa il motore nativo in un secondo profilo. [Scheda](termix-detail-it.png) · [Conferma](termix-consent-it.png)
+Nel bundle estratto dal DMG, la finestra Tauri ha mostrato il logo, l’anteprima, la versione 26.11.3, i 263,9 MB e il pulsante Installa. Il clic ha aperto la conferma con l’opzione «Apri dopo l’installazione e mostra nel Dock». Rifiuta ha riportato alla scheda, con il profilo Tauri ancora privo di Termix. Il ciclo di installazione qui sopra usa il motore nativo in un secondo profilo. Scheda · Conferma
 
 Suite finale: 130 test core, 558 native e 12 Tauri passati. Otto test preesistenti rimangono ignorati. Formattazione, Clippy e controlli dello script del DMG passati.
 

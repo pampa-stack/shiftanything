@@ -36,7 +36,8 @@ const NOTHING: &str = "\nIf the repository has no such thing, write only one lin
 impl Domanda {
     /// The six questions of the three parts and two levels, then the three frequently asked ones.
     pub fn all() -> Vec<Domanda> {
-        let mut all: Vec<Domanda> = Part::ALL.iter().flat_map(|part| Level::ALL.iter().map(move |level| Domanda { kind: Kind::Section(*part, *level) })).collect();
+        let mut all: Vec<Domanda> =
+            Part::ALL.iter().flat_map(|part| Level::ALL.iter().map(move |level| Domanda { kind: Kind::Section(*part, *level) })).collect();
         all.extend((1..=3).map(|n| Domanda { kind: Kind::Faq(n) }));
         all
     }
@@ -51,7 +52,17 @@ impl Domanda {
     /// A stable name: `logic.base`, `design.advanced`, `faq.2`.
     pub fn key(&self) -> String {
         match self.kind {
-            Kind::Section(part, level) => format!("{}.{}", if part == Part::Logic { "logic" } else if part == Part::Code { "code" } else { "design" }, if level == Level::Base { "base" } else { "advanced" }),
+            Kind::Section(part, level) => format!(
+                "{}.{}",
+                if part == Part::Logic {
+                    "logic"
+                } else if part == Part::Code {
+                    "code"
+                } else {
+                    "design"
+                },
+                if level == Level::Base { "base" } else { "advanced" }
+            ),
             Kind::Faq(n) => format!("faq.{n}"),
         }
     }
@@ -72,11 +83,23 @@ impl Domanda {
     pub fn prompt(&self) -> String {
         let (topic, audience, nothing) = match self.kind {
             Kind::Section(Part::Logic, Level::Base) => ("What this app does and in what order, step by step (its logic).", BASE, false),
-            Kind::Section(Part::Logic, Level::Advanced) => ("The chain of parts and steps that make this app work, with the names of the functions, modules or libraries involved (its logic).", ADVANCED, false),
-            Kind::Section(Part::Code, Level::Base) => ("What this app is made of, in a few big parts, and what each part is for (its code).", BASE, false),
-            Kind::Section(Part::Code, Level::Advanced) => ("The folders, modules, main functions and dependencies of this code, and how they fit together.", ADVANCED, false),
-            Kind::Section(Part::Design, Level::Base) => ("How this app looks to the person who uses it: colours, shapes, symbols, screens (its design system).", BASE, true),
-            Kind::Section(Part::Design, Level::Advanced) => ("The design system of this code: colour or theme tokens, styles, components, and the files where they are defined.", ADVANCED, true),
+            Kind::Section(Part::Logic, Level::Advanced) => (
+                "The chain of parts and steps that make this app work, with the names of the functions, modules or libraries involved (its logic).",
+                ADVANCED,
+                false,
+            ),
+            Kind::Section(Part::Code, Level::Base) => {
+                ("What this app is made of, in a few big parts, and what each part is for (its code).", BASE, false)
+            }
+            Kind::Section(Part::Code, Level::Advanced) => {
+                ("The folders, modules, main functions and dependencies of this code, and how they fit together.", ADVANCED, false)
+            }
+            Kind::Section(Part::Design, Level::Base) => {
+                ("How this app looks to the person who uses it: colours, shapes, symbols, screens (its design system).", BASE, true)
+            }
+            Kind::Section(Part::Design, Level::Advanced) => {
+                ("The design system of this code: colour or theme tokens, styles, components, and the files where they are defined.", ADVANCED, true)
+            }
             Kind::Faq(1) => ("What this app is for and who it is for.", BASE, false),
             Kind::Faq(2) => ("What a person needs to install, run or use this app (requirements, dependencies, commands).", BASE, false),
             Kind::Faq(_) => ("Which files or folders this app reads, writes or saves on the computer.", BASE, false),

@@ -11,9 +11,13 @@ pub enum ModelState {
     /// Not in the list: `ollama pull <name>`.
     Missing,
     /// There under that name but not the build we tested.
-    WrongDigest { found: String },
+    WrongDigest {
+        found: String,
+    },
     /// A cloud model: its prompt would go to another server.
-    Remote { host: String },
+    Remote {
+        host: String,
+    },
 }
 
 fn text<'a>(value: &'a Value, key: &str) -> Option<&'a str> {
@@ -88,7 +92,10 @@ mod tests {
         let listed = tags(r#"{"name":"m:1","digest":"abc123","remote_host":"https://ollama.com:443"}"#);
         assert_eq!(judge(&WANT, &listed, None), Ok(ModelState::Remote { host: "https://ollama.com:443".into() }));
         let plain = tags(r#"{"name":"m:1","digest":"abc123"}"#);
-        assert_eq!(judge(&WANT, &plain, Some(r#"{"remote_host":"https://ollama.com:443"}"#)), Ok(ModelState::Remote { host: "https://ollama.com:443".into() }));
+        assert_eq!(
+            judge(&WANT, &plain, Some(r#"{"remote_host":"https://ollama.com:443"}"#)),
+            Ok(ModelState::Remote { host: "https://ollama.com:443".into() })
+        );
         assert!(matches!(judge(&WANT, &plain, Some(r#"{"remote_model":"x"}"#)), Ok(ModelState::Remote { .. })));
     }
 

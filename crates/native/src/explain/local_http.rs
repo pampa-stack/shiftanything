@@ -74,7 +74,9 @@ pub(super) fn excerpt(text: &str) -> String {
 /// The message of an error body: `{"error": …}`, `{"detail": …}`, or the text itself.
 pub(super) fn error_text(body: &str) -> String {
     let value: Option<serde_json::Value> = serde_json::from_str(body).ok();
-    let found = value.as_ref().and_then(|value| ["error", "detail"].iter().find_map(|key| value.get(*key)).map(|inner| inner.as_str().map_or_else(|| inner.to_string(), str::to_string)));
+    let found = value.as_ref().and_then(|value| {
+        ["error", "detail"].iter().find_map(|key| value.get(*key)).map(|inner| inner.as_str().map_or_else(|| inner.to_string(), str::to_string))
+    });
     excerpt(&found.unwrap_or_else(|| body.to_string()))
 }
 
@@ -86,7 +88,15 @@ mod tests {
     fn only_addresses_of_this_computer_are_accepted_and_a_name_is_rewritten() {
         assert_eq!(loopback_base("http://127.0.0.1:11434/"), Ok("http://127.0.0.1:11434".into()));
         assert_eq!(loopback_base("http://localhost:11434"), Ok("http://127.0.0.1:11434".into()));
-        for bad in ["http://192.0.2.1:11434", "https://127.0.0.1:11434", "http://127.0.0.1", "http://evil@127.0.0.1:1", "http://127.0.0.1:1/x/y", "http://127.0.0.1.evil.test:1", "http://[::1]:1?x=1"] {
+        for bad in [
+            "http://192.0.2.1:11434",
+            "https://127.0.0.1:11434",
+            "http://127.0.0.1",
+            "http://evil@127.0.0.1:1",
+            "http://127.0.0.1:1/x/y",
+            "http://127.0.0.1.evil.test:1",
+            "http://[::1]:1?x=1",
+        ] {
             assert!(loopback_base(bad).is_err(), "{bad}");
         }
     }

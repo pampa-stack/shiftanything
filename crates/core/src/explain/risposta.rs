@@ -144,14 +144,19 @@ mod tests {
                       - **IT:** Secondo.\n- **EN:** Second.\n- **FILE:** `src/lib.rs`\n- **LINE:** pub struct Printer {\n";
         let read = leggi(answer);
         assert_eq!(read.candidate.len(), 2);
-        assert_eq!(read.candidate[0], Candidata { it: "Mostra i byte.".into(), en: "It shows bytes.".into(), file: "src/main.rs".into(), line: "fn main() {".into() });
+        assert_eq!(
+            read.candidate[0],
+            Candidata { it: "Mostra i byte.".into(), en: "It shows bytes.".into(), file: "src/main.rs".into(), line: "fn main() {".into() }
+        );
         assert_eq!(read.candidate[1].file, "`src/lib.rs`", "the reader keeps the value as written; the citation step unwraps it");
         assert!(read.scartate.is_empty());
     }
 
     #[test]
     fn an_incomplete_or_repeated_block_is_kept_as_a_reason_and_never_as_a_claim() {
-        let read = leggi("IT: Solo italiano.\nEN: Only this.\nFILE: a.rs\n\nIT: Ok.\nEN: Ok.\nFILE: b.rs\nLINE: let x = 1;\n\nIT: c\nEN: d\nFILE: e.rs\nFILE: f.rs\nLINE: g");
+        let read = leggi(
+            "IT: Solo italiano.\nEN: Only this.\nFILE: a.rs\n\nIT: Ok.\nEN: Ok.\nFILE: b.rs\nLINE: let x = 1;\n\nIT: c\nEN: d\nFILE: e.rs\nFILE: f.rs\nLINE: g",
+        );
         assert_eq!(read.candidate.len(), 1);
         assert_eq!(read.candidate[0].file, "b.rs");
         assert_eq!(read.scartate, vec!["block without LINE".to_string(), "block with a repeated field".to_string()]);

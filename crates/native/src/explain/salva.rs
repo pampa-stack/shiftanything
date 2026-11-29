@@ -28,7 +28,8 @@ impl RunLock {
                     return Ok(RunLock { path });
                 }
                 Err(why) if why.kind() == std::io::ErrorKind::AlreadyExists => {
-                    let old = fs::metadata(&path).and_then(|meta| meta.modified()).ok().and_then(|time| time.elapsed().ok()).is_some_and(|age| age > STALE);
+                    let old =
+                        fs::metadata(&path).and_then(|meta| meta.modified()).ok().and_then(|time| time.elapsed().ok()).is_some_and(|age| age > STALE);
                     if !old {
                         return Err("another explanation is running".into());
                     }

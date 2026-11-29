@@ -32,16 +32,12 @@ pub struct ExpectedModel {
 /// The text model, read with `ollama pull qwen3:1.7b` on 2026-11-29. If Ollama's library moves
 /// the tag, the module refuses until this is changed on purpose: a different model gives
 /// different explanations.
-pub const TEXT_MODEL: ExpectedModel = ExpectedModel {
-    name: "qwen3:1.7b",
-    digest: "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
-};
+pub const TEXT_MODEL: ExpectedModel =
+    ExpectedModel { name: "qwen3:1.7b", digest: "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7" };
 
 /// The embedding model (the engine indexes the source with it).
-pub const EMBED_MODEL: ExpectedModel = ExpectedModel {
-    name: "nomic-embed-text:latest",
-    digest: "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
-};
+pub const EMBED_MODEL: ExpectedModel =
+    ExpectedModel { name: "nomic-embed-text:latest", digest: "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f" };
 
 /// Both models, in the order they are checked.
 pub const MODELS: [ExpectedModel; 2] = [EMBED_MODEL, TEXT_MODEL];

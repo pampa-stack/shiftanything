@@ -359,7 +359,8 @@ pub fn path_error(path: &str) -> Option<&'static str> {
 
 /// `N` or `N-M`, 1 to 7 digits each.
 pub fn parse_lines(lines: &str) -> Option<(u64, u64)> {
-    let number = |part: &str| (!part.is_empty() && part.len() <= 7 && part.bytes().all(|b| b.is_ascii_digit())).then(|| part.parse::<u64>().ok()).flatten();
+    let number =
+        |part: &str| (!part.is_empty() && part.len() <= 7 && part.bytes().all(|b| b.is_ascii_digit())).then(|| part.parse::<u64>().ok()).flatten();
     match lines.split_once('-') {
         None => number(lines).map(|n| (n, n)),
         Some((first, last)) => Some((number(first)?, number(last)?)),
@@ -369,17 +370,24 @@ pub fn parse_lines(lines: &str) -> Option<(u64, u64)> {
 fn is_id(id: &str) -> bool {
     let mut chars = id.chars();
     let first_ok = chars.next().is_some_and(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit());
-    first_ok && id.len() <= 80 && chars.all(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit() || matches!(ch, '.' | '_' | '-')) && !id.contains("..")
+    first_ok
+        && id.len() <= 80
+        && chars.all(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit() || matches!(ch, '.' | '_' | '-'))
+        && !id.contains("..")
 }
 
 fn is_model(model: &str) -> bool {
     let mut chars = model.chars();
-    chars.next().is_some_and(|ch| ch.is_ascii_alphanumeric()) && model.len() <= 64 && chars.all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | ':' | '/' | '-'))
+    chars.next().is_some_and(|ch| ch.is_ascii_alphanumeric())
+        && model.len() <= 64
+        && chars.all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | ':' | '/' | '-'))
 }
 
 fn is_tag(tag: &str) -> bool {
     let mut chars = tag.chars();
-    chars.next().is_some_and(|ch| ch.is_ascii_alphanumeric()) && tag.len() <= 100 && chars.all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '/' | '+' | '@' | '-'))
+    chars.next().is_some_and(|ch| ch.is_ascii_alphanumeric())
+        && tag.len() <= 100
+        && chars.all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '/' | '+' | '@' | '-'))
 }
 
 pub fn is_sha(sha: &str) -> bool {
@@ -527,7 +535,11 @@ mod tests {
     /// `tests/fixtures/ee-v2/PROVENANCE.md`. Every file of the folder is checked.
     fn fixtures() -> Vec<(String, Vec<u8>)> {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ee-v2");
-        let mut files: Vec<_> = std::fs::read_dir(dir).unwrap().filter_map(Result::ok).filter(|entry| entry.path().extension().is_some_and(|ext| ext == "json")).collect();
+        let mut files: Vec<_> = std::fs::read_dir(dir)
+            .unwrap()
+            .filter_map(Result::ok)
+            .filter(|entry| entry.path().extension().is_some_and(|ext| ext == "json"))
+            .collect();
         files.sort_by_key(std::fs::DirEntry::file_name);
         files.into_iter().map(|entry| (entry.file_name().to_string_lossy().into_owned(), std::fs::read(entry.path()).unwrap())).collect()
     }
@@ -582,7 +594,20 @@ mod tests {
 
     #[test]
     fn the_text_rules_refuse_what_the_tool_refuses() {
-        for bad in ["a <b> c", "see https://x.org", "www.x.org", "key sk-abcdefghijklmnopqrstuvwxyz", "in /home/ubuntu", "ab\u{200b}cd", "x\u{202e}y", "ssh-rsa AAAA", "AKIAABCDEFGHIJKLMNOP", &"A".repeat(41), &"é".repeat(601), ""] {
+        for bad in [
+            "a <b> c",
+            "see https://x.org",
+            "www.x.org",
+            "key sk-abcdefghijklmnopqrstuvwxyz",
+            "in /home/ubuntu",
+            "ab\u{200b}cd",
+            "x\u{202e}y",
+            "ssh-rsa AAAA",
+            "AKIAABCDEFGHIJKLMNOP",
+            &"A".repeat(41),
+            &"é".repeat(601),
+            "",
+        ] {
             assert!(!text_errors(bad, "t").is_empty(), "{bad:?}");
         }
         for good in ["It reads a file, then shows its bytes (in colour).", "Il file `main.rs` è letto.", &"é".repeat(600)] {

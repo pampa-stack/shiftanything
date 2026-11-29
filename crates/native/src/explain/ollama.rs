@@ -50,7 +50,10 @@ impl Report {
             .filter_map(|(name, state)| match state {
                 ModelState::Ok => None,
                 ModelState::Missing => Some(format!("{name}: not installed (ollama pull {name})")),
-                ModelState::WrongDigest { found } => Some(format!("{name}: a different build is installed ({}); this version of the module was tested with another", if found.is_empty() { "no digest".to_string() } else { found.chars().take(12).collect() })),
+                ModelState::WrongDigest { found } => Some(format!(
+                    "{name}: a different build is installed ({}); this version of the module was tested with another",
+                    if found.is_empty() { "no digest".to_string() } else { found.chars().take(12).collect() }
+                )),
                 ModelState::Remote { host } => Some(format!("{name}: a cloud model, its prompts would go to {host}")),
             })
             .collect()

@@ -60,8 +60,6 @@ pub struct Origine {
     pub modello: &'static ExpectedModel,
 }
 
-
-
 /// Why there is no entry.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Incompleta {
@@ -85,7 +83,12 @@ impl std::fmt::Display for Incompleta {
 
 /// The id of an entry for a repository that is not in the catalog.
 pub fn id_per(owner: &str, repo: &str) -> String {
-    let slug = |text: &str| text.to_ascii_lowercase().chars().map(|ch| if ch.is_ascii_lowercase() || ch.is_ascii_digit() || matches!(ch, '.' | '-') { ch } else { '-' }).collect::<String>();
+    let slug = |text: &str| {
+        text.to_ascii_lowercase()
+            .chars()
+            .map(|ch| if ch.is_ascii_lowercase() || ch.is_ascii_digit() || matches!(ch, '.' | '-') { ch } else { '-' })
+            .collect::<String>()
+    };
     let full = format!("{}--{}", slug(owner), slug(repo)).replace("..", "-.");
     if full.len() <= 80 {
         return full;
@@ -98,7 +101,9 @@ pub fn id_per(owner: &str, repo: &str) -> String {
 /// A path that looks like a design file (the same list as the Explain tool's `DESIGN_FILES`).
 pub fn design_like(path: &str) -> bool {
     let lower = path.to_lowercase();
-    ["tailwind.config", "theme", "token", "design", "color", "colour", "palette", "components/ui/"].iter().any(|word| lower.contains(word)) || lower.ends_with(".css") || lower.ends_with(".scss")
+    ["tailwind.config", "theme", "token", "design", "color", "colour", "palette", "components/ui/"].iter().any(|word| lower.contains(word))
+        || lower.ends_with(".css")
+        || lower.ends_with(".scss")
 }
 
 /// The reason written in `design_none` when the model finds no design system. The model's own words
@@ -159,7 +164,8 @@ pub fn assembla(origine: &Origine, esiti: &[Esito], has_design_files: bool) -> R
     let mut vuote = Vec::new();
     let design_answers: Vec<&Esito> = esiti.iter().filter(|esito| matches!(esito.domanda.kind, Kind::Section(Part::Design, _))).collect();
     // Only when both design questions say there is nothing, and no file of the source looks like one.
-    let design_nothing = !has_design_files && design_answers.len() == 2 && design_answers.iter().all(|esito| esito.none.is_some() && esito.tenute.is_empty());
+    let design_nothing =
+        !has_design_files && design_answers.len() == 2 && design_answers.iter().all(|esito| esito.none.is_some() && esito.tenute.is_empty());
     let mut faq: Vec<voce::Faq> = Vec::new();
     let mut faq_senza_risposta = Vec::new();
     for esito in esiti {

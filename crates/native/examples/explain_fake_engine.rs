@@ -60,7 +60,8 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
 }
 
 fn reply(stream: &mut TcpStream, status: u16, content_type: &str, body: &str) {
-    let _ = write!(stream, "HTTP/1.1 {status} X\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+    let _ =
+        write!(stream, "HTTP/1.1 {status} X\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
 }
 
 fn chunked(stream: &mut TcpStream, content_type: &str, pieces: &[&str]) {
@@ -104,10 +105,19 @@ fn main() {
     });
     if behavior == "grandchild" {
         let exe = std::env::current_exe().expect("exe");
-        let child = std::process::Command::new(exe).arg("--sleep-forever").stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).spawn().expect("grandchild");
+        let mut child = std::process::Command::new(exe)
+            .arg("--sleep-forever")
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .expect("grandchild");
         if let Some(path) = arg("--pidfile") {
             std::fs::write(path, child.id().to_string()).expect("pidfile");
         }
+        std::thread::spawn(move || {
+            let _ = child.wait();
+        });
     }
     let answers: Vec<(String, String)> = arg("--answers")
         .and_then(|path| std::fs::read_to_string(path).ok())
@@ -128,7 +138,8 @@ fn main() {
     let questions = Arc::new(Mutex::new(Vec::<String>::new()));
     let (answers, args) = (Arc::new(answers), Arc::new(args));
     for stream in listener.incoming().flatten() {
-        let (indexed, questions, answers, args, key, behavior, read_root, models) = (indexed.clone(), questions.clone(), answers.clone(), args.clone(), key.clone(), behavior.clone(), read_root.clone(), models.clone());
+        let (indexed, questions, answers, args, key, behavior, read_root, models) =
+            (indexed.clone(), questions.clone(), answers.clone(), args.clone(), key.clone(), behavior.clone(), read_root.clone(), models.clone());
         std::thread::spawn(move || {
             let mut stream = stream;
             let Some(request) = read_request(&mut stream) else { return };
@@ -154,7 +165,10 @@ fn main() {
             let body: serde_json::Value = serde_json::from_str(&request.body).unwrap_or_default();
             let field = |name: &str| body.get(name).and_then(|value| value.as_str()).unwrap_or_default().to_string();
             let post = request.method == "POST";
-            let source_ok = std::fs::canonicalize(field("repo_url")).ok().zip(std::fs::canonicalize(&read_root).ok()).is_some_and(|(dir, root)| dir.starts_with(root));
+            let source_ok = std::fs::canonicalize(field("repo_url"))
+                .ok()
+                .zip(std::fs::canonicalize(&read_root).ok())
+                .is_some_and(|(dir, root)| dir.starts_with(root));
             let checked = |stream: &mut TcpStream| -> bool {
                 if guarded && field("provider") != "ollama" {
                     reply(stream, 400, "application/json", r#"{"error":"provider"}"#);
@@ -178,10 +192,18 @@ fn main() {
                         return;
                     }
                     if behavior == "prepare-error" {
-                        return chunked(&mut stream, "text/event-stream", &[": indexing-start\n\n", "event: error\ndata: {\"error\": \"No valid documents with embeddings found\"}\n\n"]);
+                        return chunked(
+                            &mut stream,
+                            "text/event-stream",
+                            &[": indexing-start\n\n", "event: error\ndata: {\"error\": \"No valid documents with embeddings found\"}\n\n"],
+                        );
                     }
                     indexed.store(true, Ordering::SeqCst);
-                    chunked(&mut stream, "text/event-stream", &[": indexing-start\n\n", "event: progress\ndata: {\"elapsed_sec\": 10}\n\n", "event: done\ndata: ok\n\n"]);
+                    chunked(
+                        &mut stream,
+                        "text/event-stream",
+                        &[": indexing-start\n\n", "event: progress\ndata: {\"elapsed_sec\": 10}\n\n", "event: done\ndata: ok\n\n"],
+                    );
                 }
                 ("POST", "/chat/completions/stream") if post => {
                     if !checked(&mut stream) {
@@ -190,14 +212,23 @@ fn main() {
                     if behavior == "never-indexed" || !indexed.load(Ordering::SeqCst) {
                         return reply(&mut stream, 425, "application/json", r#"{"detail":"Repo is not indexed yet"}"#);
                     }
-                    let question = body.get("messages").and_then(|messages| messages.get(0)).and_then(|message| message.get("content")).and_then(|content| content.as_str()).unwrap_or_default().to_string();
+                    let question = body
+                        .get("messages")
+                        .and_then(|messages| messages.get(0))
+                        .and_then(|message| message.get("content"))
+                        .and_then(|content| content.as_str())
+                        .unwrap_or_default()
+                        .to_string();
                     if let Ok(mut seen) = questions.lock() {
                         seen.push(question.clone());
                     }
                     if behavior == "sleeper" {
                         std::thread::sleep(std::time::Duration::from_secs(60));
                     }
-                    let answer = answers.iter().find(|(contains, _)| question.contains(contains.as_str())).map_or("I could not find it.", |(_, answer)| answer.as_str());
+                    let answer = answers
+                        .iter()
+                        .find(|(contains, _)| question.contains(contains.as_str()))
+                        .map_or("I could not find it.", |(_, answer)| answer.as_str());
                     let middle = answer.char_indices().nth(answer.chars().count() / 2).map_or(0, |(at, _)| at);
                     chunked(&mut stream, "text/event-stream", &[&answer[..middle], &answer[middle..]]);
                 }

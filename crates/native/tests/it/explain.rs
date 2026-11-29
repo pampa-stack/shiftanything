@@ -75,7 +75,11 @@ fn fake_ollama(tags: String, show: String) -> FakeOllama {
                     "/api/show" => (200, show),
                     _ => (404, "{}".to_string()),
                 };
-                let _ = write!(stream, "HTTP/1.1 {status} X\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+                let _ = write!(
+                    stream,
+                    "HTTP/1.1 {status} X\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
             });
         }
     });
@@ -158,7 +162,14 @@ fn setup(behavior: &str, answers: &[(String, String)]) -> Setup {
     let ollama = fake_ollama(TAGS.into(), SHOW.into());
     let launch = EngineLaunch {
         program: fake_engine_path(),
-        fixed_args: vec!["--behavior".into(), behavior.into(), "--answers".into(), answers_file.into(), "--pidfile".into(), dir.path().join("pid").into()],
+        fixed_args: vec![
+            "--behavior".into(),
+            behavior.into(),
+            "--answers".into(),
+            answers_file.into(),
+            "--pidfile".into(),
+            dir.path().join("pid").into(),
+        ],
         data_dir: data.clone(),
         sources_root: sources.clone(),
         ollama_base: ollama.base.clone(),
@@ -183,7 +194,8 @@ fn the_engine_starts_with_an_environment_built_from_nothing_and_no_key_on_its_co
     let health: serde_json::Value = serde_json::from_str(&engine.health().unwrap()).unwrap();
     let env: Vec<&str> = health["env"].as_array().unwrap().iter().filter_map(|name| name.as_str()).collect();
     // The test process has a lot more (CARGO_*, HOME, PATH of the user, ...): only these may reach the engine.
-    let allowed = ["PATH", "LOG_FILE_PATH", "NODE_ENV", "HOME", "TMPDIR", "APPDATA", "USERPROFILE", "LOCALAPPDATA", "SYSTEMROOT", "SYSTEMDRIVE", "TEMP", "TMP"];
+    let allowed =
+        ["PATH", "LOG_FILE_PATH", "NODE_ENV", "HOME", "TMPDIR", "APPDATA", "USERPROFILE", "LOCALAPPDATA", "SYSTEMROOT", "SYSTEMDRIVE", "TEMP", "TMP"];
     assert!(env.iter().all(|name| allowed.contains(name)), "{env:?}");
     assert!(env.contains(&"NODE_ENV") && env.contains(&"LOG_FILE_PATH"), "{env:?}");
     let args = health["args"].to_string();
@@ -218,7 +230,11 @@ fn write_source(sources: &Path, id: &str) -> PathBuf {
     std::fs::write(dir.join("README.md"), "# hexy\nA hex viewer for the terminal.\n").unwrap();
     std::fs::write(dir.join("Cargo.toml"), "[package]\nname = \"hexy\"\nversion = \"0.1.0\"\n[dependencies]\nterminal_size = \"0.3\"\n").unwrap();
     std::fs::write(dir.join("src/main.rs"), "use std::io::Read;\n\nfn main() -> std::io::Result<()> {\n    let printer = PrinterBuilder::new().show_color(true).build();\n    printer.print_all(std::io::stdin());\n}\n").unwrap();
-    std::fs::write(dir.join("src/colors.rs"), "pub const COLOR_NULL: &str = \"\\x1b[90m\";\npub const COLOR_ASCII_PRINTABLE: &str = \"\\x1b[36m\";\n").unwrap();
+    std::fs::write(
+        dir.join("src/colors.rs"),
+        "pub const COLOR_NULL: &str = \"\\x1b[90m\";\npub const COLOR_ASCII_PRINTABLE: &str = \"\\x1b[36m\";\n",
+    )
+    .unwrap();
     dir
 }
 
@@ -228,9 +244,24 @@ fn answers_for_all() -> Vec<(String, String)> {
         .into_iter()
         .map(|question| {
             let (it, en, file, line) = match question.kind {
-                Kind::Section(Part::Design, _) => ("Definisce i colori del terminale.", "It defines the colours of the terminal.", "src/colors.rs", "pub const COLOR_NULL: &str = \"\\x1b[90m\";"),
-                Kind::Section(Part::Code, _) => ("La funzione principale restituisce un risultato.", "The main function returns a result.", "src/main.rs", "fn main() -> std::io::Result<()> {"),
-                Kind::Section(Part::Logic, _) => ("Costruisce un oggetto per stampare i byte.", "It builds an object that prints bytes.", "src/main.rs", "let printer = PrinterBuilder::new().show_color(true).build();"),
+                Kind::Section(Part::Design, _) => (
+                    "Definisce i colori del terminale.",
+                    "It defines the colours of the terminal.",
+                    "src/colors.rs",
+                    "pub const COLOR_NULL: &str = \"\\x1b[90m\";",
+                ),
+                Kind::Section(Part::Code, _) => (
+                    "La funzione principale restituisce un risultato.",
+                    "The main function returns a result.",
+                    "src/main.rs",
+                    "fn main() -> std::io::Result<()> {",
+                ),
+                Kind::Section(Part::Logic, _) => (
+                    "Costruisce un oggetto per stampare i byte.",
+                    "It builds an object that prints bytes.",
+                    "src/main.rs",
+                    "let printer = PrinterBuilder::new().show_color(true).build();",
+                ),
                 Kind::Faq(_) => ("Mostra i byte in un terminale.", "It shows bytes in a terminal.", "Cargo.toml", "terminal_size = \"0.3\""),
             };
             let answer = format!("IT: {it}\nEN: {en}\nFILE: {file}\nLINE: {line}\n");
@@ -318,7 +349,8 @@ fn a_question_with_nothing_verifiable_saves_nothing_and_says_which_and_why() {
     // The question about the code gets a line that is not in the file.
     for (question, (_, answer)) in Domanda::all().iter().zip(answers.iter_mut()) {
         if matches!(question.kind, Kind::Section(Part::Code, voce::Level::Base)) {
-            *answer = "IT: Usa una dimensione di blocco.\nEN: It uses a block size.\nFILE: src/main.rs\nLINE: let block_size = 1024; // invented\n".into();
+            *answer =
+                "IT: Usa una dimensione di blocco.\nEN: It uses a block size.\nFILE: src/main.rs\nLINE: let block_size = 1024; // invented\n".into();
         }
     }
     let setup = setup("ok", &answers);
@@ -377,7 +409,9 @@ fn stopping_the_engine_takes_its_helpers_with_it() {
     let setup = setup("grandchild", &[]);
     let engine = Engine::start(&setup.launch, &no_cancel()).unwrap();
     let pid: u32 = std::fs::read_to_string(setup.launch.fixed_args[5].clone().into_string().unwrap()).unwrap().trim().parse().unwrap();
-    let alive = |pid: u32| Path::new(&format!("/proc/{pid}")).exists() && !std::fs::read_to_string(format!("/proc/{pid}/stat")).unwrap_or_default().contains(" Z ");
+    let alive = |pid: u32| {
+        Path::new(&format!("/proc/{pid}")).exists() && !std::fs::read_to_string(format!("/proc/{pid}/stat")).unwrap_or_default().contains(" Z ")
+    };
     if cfg!(target_os = "linux") {
         assert!(alive(pid), "the helper should be running while the engine is");
     }

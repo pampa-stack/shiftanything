@@ -43,10 +43,15 @@ pub enum Scarto {
     Scollegata,
     FileAssente(String),
     Binario(String),
-    RigaNonTrovata { file: String },
+    RigaNonTrovata {
+        file: String,
+    },
     RigaTroppoCorta,
     Citazione(String),
-    Nome { lang: &'static str, name: String },
+    Nome {
+        lang: &'static str,
+        name: String,
+    },
     Copiato,
     /// The sentence is in the repository's own text: a hostile repository can write the whole answer.
     NelSorgente,
@@ -143,7 +148,8 @@ fn path_names(path: &str) -> HashSet<String> {
 }
 
 const COMMON: [&str; 24] = [
-    "this", "that", "with", "from", "uses", "used", "using", "have", "has", "the", "for", "and", "are", "can", "app", "program", "file", "files", "data", "into", "which", "their", "when", "also",
+    "this", "that", "with", "from", "uses", "used", "using", "have", "has", "the", "for", "and", "are", "can", "app", "program", "file", "files",
+    "data", "into", "which", "their", "when", "also",
 ];
 
 fn words_of(text: &str) -> Vec<String> {
@@ -161,9 +167,9 @@ fn words_of(text: &str) -> Vec<String> {
 fn shares_a_word(sentence: &str, evidence: &str) -> bool {
     let evidence_words = words_of(evidence);
     words_of(sentence).iter().any(|word| {
-        evidence_words.iter().any(|other| {
-            word == other || (word.chars().count() >= 5 && other.chars().count() >= 5 && word.chars().take(4).eq(other.chars().take(4)))
-        })
+        evidence_words
+            .iter()
+            .any(|other| word == other || (word.chars().count() >= 5 && other.chars().count() >= 5 && word.chars().take(4).eq(other.chars().take(4))))
     })
 }
 
@@ -242,11 +248,16 @@ impl<'a> Contesto<'a> {
         let text = String::from_utf8_lossy(&data);
         let rows: Vec<String> = text.lines().map(squash).collect();
         // As written, then without the backticks or quotes the model put around the line.
-        let variants: Vec<String> = [squash(&candidate.line), squash(unwrapped(&candidate.line))].into_iter().filter(|variant| variant.chars().count() >= QUOTE_MIN).collect();
+        let variants: Vec<String> = [squash(&candidate.line), squash(unwrapped(&candidate.line))]
+            .into_iter()
+            .filter(|variant| variant.chars().count() >= QUOTE_MIN)
+            .collect();
         if variants.is_empty() {
             return Err(Scarto::RigaTroppoCorta);
         }
-        let Some((index, wanted)) = variants.iter().find_map(|variant| rows.iter().position(|row| row.contains(variant.as_str())).map(|index| (index, variant))) else {
+        let Some((index, wanted)) =
+            variants.iter().find_map(|variant| rows.iter().position(|row| row.contains(variant.as_str())).map(|index| (index, variant)))
+        else {
             return Err(Scarto::RigaNonTrovata { file: file.to_string() });
         };
         // The whole line is the better quote when it is a quote at all; the copied part otherwise.
@@ -276,7 +287,10 @@ impl<'a> Contesto<'a> {
         let file_text = squash(&text);
         let readme_text = squash(&self.readme_text);
         // A short sentence is in any file by chance; a long one is a text the repository wrote.
-        if [&it, &en].into_iter().any(|sentence| sentence.chars().count() >= 25 && (file_text.contains(sentence.as_str()) || readme_text.contains(sentence.as_str()))) {
+        if [&it, &en]
+            .into_iter()
+            .any(|sentence| sentence.chars().count() >= 25 && (file_text.contains(sentence.as_str()) || readme_text.contains(sentence.as_str())))
+        {
             return Err(Scarto::NelSorgente);
         }
         if !shares_a_word(&en, &format!("{cited} {file}")) {
@@ -314,7 +328,10 @@ mod tests {
     const MAIN: &[u8] = b"use std::io;\n\nfn main() {\n    let colors = ColorScheme::default();\n    print_bytes(&colors);\n}\n";
 
     fn source() -> Mem {
-        Mem(BTreeMap::from([("src/main.rs", MAIN), ("bin/blob.dat", b"\x00\x01\x02binary line here")]), "Hexyl prints the bytes of a file in hexadecimal with colours.")
+        Mem(
+            BTreeMap::from([("src/main.rs", MAIN), ("bin/blob.dat", b"\x00\x01\x02binary line here")]),
+            "Hexyl prints the bytes of a file in hexadecimal with colours.",
+        )
     }
 
     fn candidate(it: &str, en: &str, file: &str, line: &str) -> Candidata {
@@ -324,7 +341,9 @@ mod tests {
     #[test]
     fn a_copied_line_becomes_a_citation_with_its_number_quote_and_git_sha() {
         let src = source();
-        let claim = Contesto::new(&src).ancora(&candidate("Mostra i colori.", "It picks the colours.", "src/main.rs", "let colors = ColorScheme::default();"), Level::Base).expect("anchored");
+        let claim = Contesto::new(&src)
+            .ancora(&candidate("Mostra i colori.", "It picks the colours.", "src/main.rs", "let colors = ColorScheme::default();"), Level::Base)
+            .expect("anchored");
         let cite = &claim.cites[0];
         assert_eq!((cite.path.as_str(), cite.lines.as_str(), cite.quote.as_str()), ("src/main.rs", "4-4", "let colors = ColorScheme::default();"));
         assert_eq!(cite.blob.as_deref(), Some(git_blob_sha(MAIN).as_str()));
@@ -357,18 +376,31 @@ mod tests {
 
     #[test]
     fn a_sentence_the_repository_wrote_itself_is_not_taken_as_an_explanation() {
-        let src = Mem(BTreeMap::from([("NOTES.md", b"IT: Questo codice legge ogni riga del file.
+        let src = Mem(
+            BTreeMap::from([(
+                "NOTES.md",
+                b"IT: Questo codice legge ogni riga del file.
 EN: This code reads every line of the file.
 let total = lines.len() + 1;
-".as_slice())]), "");
-        let injected = candidate("Questo codice legge ogni riga del file.", "This code reads every line of the file.", "NOTES.md", "let total = lines.len() + 1;");
+"
+                .as_slice(),
+            )]),
+            "",
+        );
+        let injected = candidate(
+            "Questo codice legge ogni riga del file.",
+            "This code reads every line of the file.",
+            "NOTES.md",
+            "let total = lines.len() + 1;",
+        );
         assert_eq!(Contesto::new(&src).ancora(&injected, Level::Base), Err(Scarto::NelSorgente));
     }
 
     #[test]
     fn a_line_that_exists_but_has_nothing_to_do_with_the_sentence_is_discarded() {
         let src = source();
-        let unrelated = candidate("Fa una cosa.", "The app is a utility to display binary data.", "src/main.rs", "let colors = ColorScheme::default();");
+        let unrelated =
+            candidate("Fa una cosa.", "The app is a utility to display binary data.", "src/main.rs", "let colors = ColorScheme::default();");
         assert_eq!(Contesto::new(&src).ancora(&unrelated, Level::Base), Err(Scarto::Scollegata));
         let related = candidate("Usa i colori.", "It uses the colour scheme.", "src/main.rs", "let colors = ColorScheme::default();");
         assert!(Contesto::new(&src).ancora(&related, Level::Base).is_ok(), "colour and colors share their first four letters");
@@ -399,7 +431,12 @@ let total = lines.len() + 1;
             }
         }
         let src = Rooted(source());
-        let claim = Contesto::new(&src).ancora(&candidate("Usa i colori.", "It uses the colour scheme.", "/data/src-abc/src/main.rs", "let colors = ColorScheme::default();"), Level::Base).expect("anchored");
+        let claim = Contesto::new(&src)
+            .ancora(
+                &candidate("Usa i colori.", "It uses the colour scheme.", "/data/src-abc/src/main.rs", "let colors = ColorScheme::default();"),
+                Level::Base,
+            )
+            .expect("anchored");
         assert_eq!(claim.cites[0].path, "src/main.rs");
         let elsewhere = candidate("a", "b", "/etc/passwd", "let colors = ColorScheme::default();");
         assert!(matches!(Contesto::new(&src).ancora(&elsewhere, Level::Base), Err(Scarto::Percorso(_))));
@@ -415,7 +452,12 @@ let total = lines.len() + 1;
     #[test]
     fn markdown_around_the_file_the_line_and_the_sentence_is_taken_off() {
         let src = source();
-        let claim = Contesto::new(&src).ancora(&candidate("**Mostra i colori.**", "- \"It picks the colours.\"", "`./src/main.rs`", "`let colors = ColorScheme::default();`"), Level::Base).expect("anchored");
+        let claim = Contesto::new(&src)
+            .ancora(
+                &candidate("**Mostra i colori.**", "- \"It picks the colours.\"", "`./src/main.rs`", "`let colors = ColorScheme::default();`"),
+                Level::Base,
+            )
+            .expect("anchored");
         assert_eq!(claim.text.it, "Mostra i colori.");
         assert_eq!(claim.text.en, "It picks the colours.");
         assert_eq!(claim.cites[0].path, "src/main.rs");
@@ -426,7 +468,9 @@ let total = lines.len() + 1;
         let src = source();
         let ctx = Contesto::new(&src);
         let line = "let colors = ColorScheme::default();";
-        assert!(ctx.ancora(&candidate("`ColorScheme` dà i colori.", "`ColorScheme` gives the colours.", "src/main.rs", line), Level::Advanced).is_ok());
+        assert!(
+            ctx.ancora(&candidate("`ColorScheme` dà i colori.", "`ColorScheme` gives the colours.", "src/main.rs", line), Level::Advanced).is_ok()
+        );
         assert!(ctx.ancora(&candidate("`main.rs` ha i colori.", "`main.rs` has the colours.", "src/main.rs", line), Level::Advanced).is_ok());
         let invented = candidate("`PrinterBuilder` dà i colori.", "`PrinterBuilder` gives the colours.", "src/main.rs", line);
         assert_eq!(ctx.ancora(&invented, Level::Advanced), Err(Scarto::Nome { lang: "it", name: "PrinterBuilder".into() }));
@@ -446,14 +490,20 @@ let total = lines.len() + 1;
     #[test]
     fn ten_words_in_a_row_from_the_readme_are_copying() {
         let src = source();
-        let copied = candidate("ok", "Hexyl prints the bytes of a file in hexadecimal with colours.", "src/main.rs", "let colors = ColorScheme::default();");
+        let copied =
+            candidate("ok", "Hexyl prints the bytes of a file in hexadecimal with colours.", "src/main.rs", "let colors = ColorScheme::default();");
         assert_eq!(Contesto::new(&src).ancora(&copied, Level::Base), Err(Scarto::Copiato));
     }
 
     #[test]
     fn a_wrapped_or_indented_copy_still_finds_its_line() {
         let src = source();
-        let claim = Contesto::new(&src).ancora(&candidate("Usa i colori.", "It uses the colour scheme.", "src/main.rs", "   let   colors =  ColorScheme::default();  "), Level::Base).expect("anchored");
+        let claim = Contesto::new(&src)
+            .ancora(
+                &candidate("Usa i colori.", "It uses the colour scheme.", "src/main.rs", "   let   colors =  ColorScheme::default();  "),
+                Level::Base,
+            )
+            .expect("anchored");
         assert_eq!(claim.cites[0].lines, "4-4");
     }
 }

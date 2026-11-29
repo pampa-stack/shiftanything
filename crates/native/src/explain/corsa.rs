@@ -5,12 +5,12 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
+use artcraft_launcher_core::explain::TEXT_MODEL;
 use artcraft_launcher_core::explain::assembla::{self, Assemblata, Esito, Incompleta, Origine, Scartata, Scheda, assembla, design_like};
 use artcraft_launcher_core::explain::citazioni::{Contesto, Sorgente};
 use artcraft_launcher_core::explain::domande::{Domanda, Kind};
 use artcraft_launcher_core::explain::risposta;
 use artcraft_launcher_core::explain::voce::{self, MAX_CLAIMS, Part};
-use artcraft_launcher_core::explain::TEXT_MODEL;
 
 use super::motore::{Engine, EngineError, EngineLaunch};
 use super::ollama::{self, OllamaError};
@@ -58,7 +58,10 @@ pub enum Error {
     Source(String),
     Engine(EngineError),
     /// Questions that produced nothing verifiable; nothing was saved. The outcomes say why.
-    Incomplete { why: Incompleta, esiti: Vec<Esito> },
+    Incomplete {
+        why: Incompleta,
+        esiti: Vec<Esito>,
+    },
     Save(String),
     Cancelled,
 }
@@ -105,7 +108,15 @@ fn today() -> String {
 }
 
 /// Asks one question, up to `attempts` times while nothing verified comes out.
-pub fn ask_question(engine: &Engine, contesto: &Contesto, dir: &Path, domanda: Domanda, request: &Request, cancel: &AtomicBool, mut report: impl FnMut(u32)) -> Result<Esito, Error> {
+pub fn ask_question(
+    engine: &Engine,
+    contesto: &Contesto,
+    dir: &Path,
+    domanda: Domanda,
+    request: &Request,
+    cancel: &AtomicBool,
+    mut report: impl FnMut(u32),
+) -> Result<Esito, Error> {
     let started = Instant::now();
     let mut esito = Esito { domanda, tenute: Vec::new(), scartate: Vec::new(), none: None, tentativi: 0, secondi: 0.0 };
     for attempt in 1..=request.attempts.max(1) {
@@ -125,7 +136,11 @@ pub fn ask_question(engine: &Engine, contesto: &Contesto, dir: &Path, domanda: D
         }
         for candidate in &read.candidate {
             match contesto.ancora(candidate, domanda.level()) {
-                Ok(claim) if !esito.tenute.iter().any(|kept| kept.text.en.eq_ignore_ascii_case(&claim.text.en)) && esito.tenute.len() < MAX_CLAIMS => esito.tenute.push(claim),
+                Ok(claim)
+                    if !esito.tenute.iter().any(|kept| kept.text.en.eq_ignore_ascii_case(&claim.text.en)) && esito.tenute.len() < MAX_CLAIMS =>
+                {
+                    esito.tenute.push(claim)
+                }
                 Ok(_) => esito.scartate.push(Scartata::blocco("same text as a claim already kept")),
                 Err(scarto) => esito.scartate.push(Scartata::new(&candidate.it, &scarto)),
             }
@@ -163,7 +178,8 @@ pub fn explain(request: &Request, mut progress: impl FnMut(Progress), cancel: &A
     if tree.name() != Some(wanted.as_str()) {
         return Err(Error::Source(format!("the source folder must be named {wanted:?}: the engine keeps one index per folder name")));
     }
-    let inside = std::fs::canonicalize(&request.launch.sources_root).is_ok_and(|root| std::fs::canonicalize(&source_dir).is_ok_and(|dir| dir.starts_with(root)));
+    let inside = std::fs::canonicalize(&request.launch.sources_root)
+        .is_ok_and(|root| std::fs::canonicalize(&source_dir).is_ok_and(|dir| dir.starts_with(root)));
     if !inside {
         return Err(Error::Source("the source folder is not under the engine's read root".into()));
     }
@@ -178,7 +194,16 @@ pub fn explain(request: &Request, mut progress: impl FnMut(Progress), cancel: &A
     }
     let esiti = result?;
     let date = today();
-    let origine = Origine { id: request.id.clone(), owner: request.owner.into(), repo: request.repo.into(), commit: request.commit.into(), tag: request.tag.clone(), release: request.release.clone(), data: date, modello: &TEXT_MODEL };
+    let origine = Origine {
+        id: request.id.clone(),
+        owner: request.owner.into(),
+        repo: request.repo.into(),
+        commit: request.commit.into(),
+        tag: request.tag.clone(),
+        release: request.release.clone(),
+        data: date,
+        modello: &TEXT_MODEL,
+    };
     let assemblata = match assembla(&origine, &esiti, has_design_files) {
         Ok(assemblata) => assemblata,
         Err(why) => return Err(Error::Incomplete { why, esiti }),
@@ -191,7 +216,14 @@ pub fn explain(request: &Request, mut progress: impl FnMut(Progress), cancel: &A
 
 /// The questions, on an engine that is running. A cancel ends the engine, which ends the read that
 /// waits for an answer.
-fn run_questions(engine: &Engine, contesto: &Contesto, source_dir: &Path, request: &Request, progress: &mut impl FnMut(Progress), cancel: &AtomicBool) -> Result<Vec<Esito>, Error> {
+fn run_questions(
+    engine: &Engine,
+    contesto: &Contesto,
+    source_dir: &Path,
+    request: &Request,
+    progress: &mut impl FnMut(Progress),
+    cancel: &AtomicBool,
+) -> Result<Vec<Esito>, Error> {
     let stopper = engine.stopper();
     let finished = AtomicBool::new(false);
     std::thread::scope(|scope| {
@@ -214,7 +246,9 @@ fn run_questions(engine: &Engine, contesto: &Contesto, source_dir: &Path, reques
             let mut esiti = Vec::with_capacity(total);
             for (index, domanda) in all.into_iter().enumerate() {
                 let key = domanda.key();
-                esiti.push(ask_question(engine, contesto, source_dir, domanda, request, cancel, |attempt| progress(Progress::Asking { index: index + 1, total, key: key.clone(), attempt }))?);
+                esiti.push(ask_question(engine, contesto, source_dir, domanda, request, cancel, |attempt| {
+                    progress(Progress::Asking { index: index + 1, total, key: key.clone(), attempt })
+                })?);
             }
             Ok(esiti)
         })();
@@ -231,7 +265,16 @@ pub fn explain_attached(request: &Request, port: u16, key: &str, mut progress: i
     let contesto = Contesto::new(&tree);
     let engine = Engine::attach(port, key);
     let esiti = run_questions(&engine, &contesto, request.source_dir, request, &mut progress, cancel)?;
-    let origine = Origine { id: request.id.clone(), owner: request.owner.into(), repo: request.repo.into(), commit: request.commit.into(), tag: request.tag.clone(), release: request.release.clone(), data: today(), modello: &TEXT_MODEL };
+    let origine = Origine {
+        id: request.id.clone(),
+        owner: request.owner.into(),
+        repo: request.repo.into(),
+        commit: request.commit.into(),
+        tag: request.tag.clone(),
+        release: request.release.clone(),
+        data: today(),
+        modello: &TEXT_MODEL,
+    };
     let assemblata = match assembla(&origine, &esiti, has_design_files) {
         Ok(assemblata) => assemblata,
         Err(why) => return Err(Error::Incomplete { why, esiti }),

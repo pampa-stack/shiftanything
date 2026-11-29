@@ -62,12 +62,19 @@ fn main() -> Result<(), String> {
         say("indexing (a no-op when the engine already has the index)".into());
         engine.prepare(&source, "qwen3:1.7b", Duration::from_secs(3600), &cancel).map_err(|why| why.to_string())?;
         for wanted in only.split(',') {
-            let Some(question) = Domanda::all().into_iter().find(|question| question.key() == wanted) else { return Err(format!("no question {wanted}")) };
-            let esito = ask_question(&engine, &contesto, &source, question, &request, &cancel, |attempt| say(format!("{wanted}: attempt {attempt}"))).map_err(|why| why.to_string())?;
-            println!("{}", serde_json::to_string_pretty(&serde_json::json!({
-                "question": wanted, "seconds": esito.secondi, "attempts": esito.tentativi, "none": esito.none,
-                "kept": esito.tenute, "discarded": esito.scartate,
-            })).map_err(|why| why.to_string())?);
+            let Some(question) = Domanda::all().into_iter().find(|question| question.key() == wanted) else {
+                return Err(format!("no question {wanted}"));
+            };
+            let esito = ask_question(&engine, &contesto, &source, question, &request, &cancel, |attempt| say(format!("{wanted}: attempt {attempt}")))
+                .map_err(|why| why.to_string())?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "question": wanted, "seconds": esito.secondi, "attempts": esito.tentativi, "none": esito.none,
+                    "kept": esito.tenute, "discarded": esito.scartate,
+                }))
+                .map_err(|why| why.to_string())?
+            );
         }
         return Ok(());
     }
@@ -80,7 +87,10 @@ fn main() -> Result<(), String> {
         Err(Error::Incomplete { why, esiti }) => {
             say(format!("INCOMPLETE: {why}"));
             for esito in &esiti {
-                println!("{}", serde_json::json!({ "question": esito.domanda.key(), "seconds": esito.secondi, "attempts": esito.tentativi, "kept": esito.tenute.len(), "none": esito.none, "discarded": esito.scartate }));
+                println!(
+                    "{}",
+                    serde_json::json!({ "question": esito.domanda.key(), "seconds": esito.secondi, "attempts": esito.tentativi, "kept": esito.tenute.len(), "none": esito.none, "discarded": esito.scartate })
+                );
             }
             Ok(())
         }

@@ -42,7 +42,10 @@ pub enum EngineError {
     /// Said what it is but does not behave as the guard of the engine does.
     Guard(String),
     /// Stopped (by the user, or because it died).
-    Died { status: String, last_output: Vec<String> },
+    Died {
+        status: String,
+        last_output: Vec<String>,
+    },
     /// The answer to a request.
     Request(String),
     Cancelled,
@@ -203,7 +206,13 @@ impl Engine {
         let ollama = loopback_base(&launch.ollama_base).map_err(EngineError::Start)?;
         let key = Key::random()?;
         let empty_path = launch.data_dir.join("empty-path");
-        for dir in [launch.data_dir.join("home"), launch.data_dir.join("work"), launch.data_dir.join("logs"), launch.data_dir.join("tmp"), empty_path.clone()] {
+        for dir in [
+            launch.data_dir.join("home"),
+            launch.data_dir.join("work"),
+            launch.data_dir.join("logs"),
+            launch.data_dir.join("tmp"),
+            empty_path.clone(),
+        ] {
             std::fs::create_dir_all(&dir).map_err(|why| EngineError::Start(format!("couldn't create {} ({why})", dir.display())))?;
         }
         let mut cmd = Command::new(&launch.program);
@@ -235,7 +244,8 @@ impl Engine {
             return Err(EngineError::Start("the engine's pipes are missing".into()));
         };
         let tail: Tail = Arc::default();
-        let stopper = Stopper { child: Some(Arc::new(Mutex::new(child))), stdin: Arc::new(Mutex::new(None)), stopped: Arc::new(AtomicBool::new(false)) };
+        let stopper =
+            Stopper { child: Some(Arc::new(Mutex::new(child))), stdin: Arc::new(Mutex::new(None)), stopped: Arc::new(AtomicBool::new(false)) };
         if let Err(why) = writeln!(stdin, "{}", key.0).and_then(|()| stdin.flush()) {
             stopper.stop();
             return Err(EngineError::Start(format!("couldn't give the engine its key ({why})")));
@@ -342,7 +352,8 @@ impl Engine {
     /// answered every call during a generation of 40 minutes), so the caller also looks at the process.
     pub fn health(&self) -> Result<String, EngineError> {
         let auth = self.auth();
-        let reply = get(&agent(Duration::from_secs(60)), &format!("{}/health", self.base()), &[("Authorization", &auth)], 1 << 16).map_err(|why| self.failed(why))?;
+        let reply = get(&agent(Duration::from_secs(60)), &format!("{}/health", self.base()), &[("Authorization", &auth)], 1 << 16)
+            .map_err(|why| self.failed(why))?;
         if reply.status != 200 {
             return Err(EngineError::Request(format!("/health answered HTTP {}", reply.status)));
         }
@@ -358,15 +369,20 @@ impl Engine {
         let url = format!("{}/health", self.base());
         let wrong = get(&client, &url, &[("Authorization", "Bearer 0")], 1 << 16).map_err(|why| self.failed(why))?;
         if wrong.status != 401 {
-            return Err(EngineError::Guard(format!("the engine answered HTTP {} to a wrong key instead of 401: it is not behind its guard", wrong.status)));
+            return Err(EngineError::Guard(format!(
+                "the engine answered HTTP {} to a wrong key instead of 401: it is not behind its guard",
+                wrong.status
+            )));
         }
         let auth = self.auth();
         let browser = get(&client, &url, &[("Authorization", &auth), ("Origin", "https://example.org")], 1 << 16).map_err(|why| self.failed(why))?;
         if browser.status != 403 {
             return Err(EngineError::Guard(format!("the engine answered HTTP {} to a request from a web page instead of 403", browser.status)));
         }
-        let elsewhere = serde_json::json!({ "repo_url": self.base(), "type": "local", "provider": "openai", "model": "x", "language": "en" }).to_string();
-        let provider = post(&client, &format!("{}/repo/prepare", self.base()), &[("Authorization", &auth)], &elsewhere, 1 << 16).map_err(|why| self.failed(why))?;
+        let elsewhere =
+            serde_json::json!({ "repo_url": self.base(), "type": "local", "provider": "openai", "model": "x", "language": "en" }).to_string();
+        let provider = post(&client, &format!("{}/repo/prepare", self.base()), &[("Authorization", &auth)], &elsewhere, 1 << 16)
+            .map_err(|why| self.failed(why))?;
         if provider.status != 400 {
             return Err(EngineError::Guard(format!("the engine answered HTTP {} to a provider that is not Ollama instead of 400", provider.status)));
         }
@@ -393,7 +409,8 @@ impl Engine {
         let client = agent(timeout);
         let auth = self.auth();
         let request = client.post(format!("{}/repo/prepare", self.base())).header("Content-Type", "application/json").header("Authorization", &auth);
-        let mut response = request.send(Self::body(repo_dir, model, None).as_bytes()).map_err(|why| self.failed(format!("couldn't reach the engine ({why})")))?;
+        let mut response =
+            request.send(Self::body(repo_dir, model, None).as_bytes()).map_err(|why| self.failed(format!("couldn't reach the engine ({why})")))?;
         let status = response.status().as_u16();
         if status != 200 {
             let mut text = String::new();
@@ -428,7 +445,14 @@ impl Engine {
         self.touch();
         let client = agent(timeout);
         let auth = self.auth();
-        let reply: Reply = post(&client, &format!("{}/chat/completions/stream", self.base()), &[("Authorization", &auth)], &Self::body(repo_dir, model, Some(prompt)), 64 << 10).map_err(|why| self.failed(why))?;
+        let reply: Reply = post(
+            &client,
+            &format!("{}/chat/completions/stream", self.base()),
+            &[("Authorization", &auth)],
+            &Self::body(repo_dir, model, Some(prompt)),
+            64 << 10,
+        )
+        .map_err(|why| self.failed(why))?;
         self.touch();
         match reply.status {
             200 => Ok(reply.body),

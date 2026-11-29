@@ -22,7 +22,8 @@ pub struct Albero {
 /// Windows refuses these names in any folder, with or without an extension.
 fn reserved(part: &str) -> bool {
     let stem = part.split('.').next().unwrap_or(part).to_ascii_uppercase();
-    matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL") || (stem.len() == 4 && (stem.starts_with("COM") || stem.starts_with("LPT")) && stem.ends_with(|ch: char| ch.is_ascii_digit() && ch != '0'))
+    matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || (stem.len() == 4 && (stem.starts_with("COM") || stem.starts_with("LPT")) && stem.ends_with(|ch: char| ch.is_ascii_digit() && ch != '0'))
 }
 
 /// A link, a junction, a file with several names or a special file anywhere under `root` is an error.
@@ -103,10 +104,15 @@ impl Albero {
         // The name on disk, spelled as asked: a case-insensitive disk would open `SRC/Main.rs` for
         // `src/main.rs`, and the citation would name a file that is not in the commit.
         let canonical = fs::canonicalize(&full).map_err(|why| format!("{path}: {why}"))?;
-        let relative: Vec<String> = canonical.strip_prefix(&self.root).map_err(|_| format!("{path}: outside the source"))?.components().filter_map(|part| match part {
-            Component::Normal(name) => name.to_str().map(str::to_string),
-            _ => None,
-        }).collect();
+        let relative: Vec<String> = canonical
+            .strip_prefix(&self.root)
+            .map_err(|_| format!("{path}: outside the source"))?
+            .components()
+            .filter_map(|part| match part {
+                Component::Normal(name) => name.to_str().map(str::to_string),
+                _ => None,
+            })
+            .collect();
         if relative.join("/") != path {
             return Err(format!("{path}: the file on disk is spelled differently"));
         }

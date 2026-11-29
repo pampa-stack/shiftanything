@@ -483,6 +483,7 @@ class Checker:
                 for chunk in iter(lambda: process.stdout.read(65536), b""):
                     if written < LOG_DISK_LIMIT:
                         handle.write(chunk[:LOG_DISK_LIMIT - written])
+                        handle.flush()
                         written += len(chunk)
 
         reader = threading.Thread(target=drain, daemon=True)

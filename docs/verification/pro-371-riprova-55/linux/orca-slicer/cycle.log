@@ -1,0 +1,18 @@
+2026-11-29T01:19:46+00:00	DISK AVAILABLE 23049904128
+OFFICIAL v2.5.2 https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage bytes=201034232 sha256=22fa88884dec3fdbd29e90cba9912fcff6fb57a60b1bdc1a6c189c61a6b0a870
+FILE /home/qa/shift55/profile-orca-slicer/Applications/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage version=2.5.2 bytes=201034232 sha256=22fa88884dec3fdbd29e90cba9912fcff6fb57a60b1bdc1a6c189c61a6b0a870
+PASS orca-slicer install 2606 ms OrcaSlicer installed: 2.5.2
+OFFICIAL v2.5.2 https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage bytes=201034232 sha256=22fa88884dec3fdbd29e90cba9912fcff6fb57a60b1bdc1a6c189c61a6b0a870
+PASS orca-slicer open-old 0 ms Launch request accepted
+Ignoring invalid max threads value 4294967295 > max (100000).
+2026-11-29T01:20:12+00:00	GUI open-old window=4194310 OrcaSlicer
+OFFICIAL v2.5.3 https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage bytes=201165304 sha256=9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a
+OFFICIAL v2.5.2 https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage bytes=201034232 sha256=22fa88884dec3fdbd29e90cba9912fcff6fb57a60b1bdc1a6c189c61a6b0a870
+FILE /home/qa/shift55/profile-orca-slicer/Applications/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage version=2.5.3 bytes=201165304 sha256=9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a
+PASS orca-slicer update 2725 ms OrcaSlicer updated to 2.5.3
+OFFICIAL v2.5.3 https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage bytes=201165304 sha256=9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a
+PASS orca-slicer open-new 0 ms Launch request accepted
+2026-11-29T01:20:40+00:00	GUI open-new window=4194310 OrcaSlicer
+OFFICIAL v2.5.3 https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage bytes=201165304 sha256=9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a
+PASS orca-slicer remove 80 ms OrcaSlicer was removed
+2026-11-29T01:20:42+00:00	PASS NATIVE APPIMAGE CYCLE orca-slicer; DATA PRESERVED

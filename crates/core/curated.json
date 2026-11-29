@@ -36005,8 +36005,8 @@
     "category": "architettura",
     "level": "base",
     "description": {
-      "it": "Prepara modelli per la stampa 3D FDM, calibra il filamento e visualizza i percorsi di stampa. Su Linux richiede WebKitGTK 4.1.",
-      "en": "Prepare models for FDM 3D printing, calibrate filament and preview toolpaths. On Linux it requires WebKitGTK 4.1."
+      "it": "Prepara modelli per la stampa 3D FDM, calibra il filamento e visualizza i percorsi di stampa. Su Linux richiede WebKitGTK 4.1 e la libreria OpenGL: libopengl0 su Ubuntu e Debian, libglvnd su Arch.",
+      "en": "Prepare models for FDM 3D printing, calibrate filament and preview toolpaths. On Linux it requires WebKitGTK 4.1 and the OpenGL library: libopengl0 on Ubuntu and Debian, libglvnd on Arch."
     },
     "alternatives": [
       "Simplify3D",

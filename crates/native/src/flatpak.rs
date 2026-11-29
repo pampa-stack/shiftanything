@@ -61,11 +61,10 @@ mod linux {
     const LOCAL_TIMEOUT: Duration = Duration::from_secs(5);
     const NETWORK_TIMEOUT: Duration = Duration::from_secs(25);
 
-    pub(crate) enum Action<'a> {
+    pub(crate) enum Action {
         Install,
         Update,
         Remove,
-        Open(&'a [String]),
     }
 
     #[cfg(test)]
@@ -352,37 +351,41 @@ mod linux {
             })
         }
 
+        /// The command that runs the installed app with `args`, after checking the live
+        /// deployment and its desktop entry. The caller starts and watches it.
+        pub(crate) fn open_command(&self, catalog_id: &str, args: &[String]) -> Result<Command, String> {
+            let (id, reference) = recipe(catalog_id)?;
+            let deployments = self.deployments(&reference)?;
+            let deployed = (!deployments.is_empty()).then(|| selected(&deployments)).ok_or("This Flatpak is not installed")?;
+            if !exported_gui(&self.location(&reference, deployed)?, id) {
+                return Err("No verified desktop entry for this Flatpak".into());
+            }
+            // A desktop app inherits the session locale. Forcing C here prevents GTK apps
+            // such as SolveSpace from starting because they require a UTF-8 locale.
+            let mut command = self.command();
+            command.args(["run", &scope_arg(&deployed.scope)]);
+            if id == "dev.zed.Zed" {
+                // The community wrapper otherwise starts Zed through the host portal.
+                command.args(["--env=ZED_FLATPAK_NO_ESCAPE=1", "--no-talk-name=org.freedesktop.Flatpak"]);
+            }
+            command.arg(&reference);
+            // The Octave Flatpak runs the CLI by default, unlike its desktop entry.
+            if id == "org.octave.Octave" {
+                command.arg("--gui");
+            } else if id == "io.mpv.Mpv" {
+                command.arg("--player-operation-mode=pseudo-gui");
+            }
+            command.args(args);
+            Ok(command)
+        }
+
         /// Rechecks the exact live deployment immediately before acting. The backend serializes
         /// its own Flatpak operations and only saves ownership after this returns successfully.
-        pub(crate) fn execute(&self, catalog_id: &str, record: Option<&Owned>, action: Action<'_>, stop: &Stop) -> Result<Option<Owned>, String> {
+        pub(crate) fn execute(&self, catalog_id: &str, record: Option<&Owned>, action: Action, stop: &Stop) -> Result<Option<Owned>, String> {
             stop.check()?;
             let (id, reference) = recipe(catalog_id)?;
             let deployments = self.deployments(&reference)?;
             let deployed = (!deployments.is_empty()).then(|| selected(&deployments));
-            if let Action::Open(args) = action {
-                let deployed = deployed.ok_or("This Flatpak is not installed")?;
-                if !exported_gui(&self.location(&reference, deployed)?, id) {
-                    return Err("No verified desktop entry for this Flatpak".into());
-                }
-                // A desktop app inherits the session locale. Forcing C here prevents GTK apps
-                // such as SolveSpace from starting because they require a UTF-8 locale.
-                let mut command = self.command();
-                command.args(["run", &scope_arg(&deployed.scope)]);
-                if id == "dev.zed.Zed" {
-                    // The community wrapper otherwise starts Zed through the host portal.
-                    command.args(["--env=ZED_FLATPAK_NO_ESCAPE=1", "--no-talk-name=org.freedesktop.Flatpak"]);
-                }
-                command.arg(&reference);
-                // The Octave Flatpak runs the CLI by default, unlike its desktop entry.
-                if id == "org.octave.Octave" {
-                    command.arg("--gui");
-                } else if id == "io.mpv.Mpv" {
-                    command.arg("--player-operation-mode=pseudo-gui");
-                }
-                command.args(args);
-                process::check_desktop_start(command, Duration::from_secs(1))?;
-                return Ok(None);
-            }
             let at_start = match action {
                 Action::Install if deployed.is_none() => {
                     self.prepare_remote_for_install(stop)?;
@@ -401,7 +404,7 @@ mod linux {
             };
             let target = match action {
                 Action::Install | Action::Update => Some(self.remote_commit(&reference)?),
-                Action::Remove | Action::Open(_) => None,
+                Action::Remove => None,
             };
             // Revalidate after querying the network. Never add --reinstall or --delete-data.
             self.verify_remote()?;
@@ -423,7 +426,6 @@ mod linux {
                     .arg(format!("--commit={}", target.as_deref().ok_or("Missing verified Flatpak target")?))
                     .arg(&reference),
                 Action::Remove => command.args(["uninstall", "--user", "--noninteractive", "--assumeyes", &reference]),
-                Action::Open(_) => return Err("Already handled this Flatpak launch".into()),
             };
             let output = process::cancellable_output(command, || stop.check())?;
             if !output.status.success() {

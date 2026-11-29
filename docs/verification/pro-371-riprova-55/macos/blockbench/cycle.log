@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v5.2.2 Dmg https://github.com/JannisX11/blockbench/releases/download/v5.2.2/Blockbench_arm64_5.2.2.dmg 128721695 0d072bf863ee3e0bcaecbd0de67a5ffd29dfbf6ee2e8fe5eeb872a14331c5c03
+PASS OFFICIAL v5.2.3 Dmg https://github.com/JannisX11/blockbench/releases/download/v5.2.3/Blockbench_arm64_5.2.3.dmg 128731793 493af8e5dfdc12768756578454052542cd9960523593811c56752c5a41f99a77
+NATIVE ORIGIN blockbench GitHub
+PASS OFFICIAL v5.2.2 Dmg https://github.com/JannisX11/blockbench/releases/download/v5.2.2/Blockbench_arm64_5.2.2.dmg 128721695 0d072bf863ee3e0bcaecbd0de67a5ffd29dfbf6ee2e8fe5eeb872a14331c5c03
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app
+PASS NATIVE blockbench install: Blockbench installed: 5.2.2; package_bytes=128721695; elapsed=27.244s
+Identifier=blockbench
+TeamIdentifier=5QMG7G7462
+/private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Jannis Petersen (5QMG7G7462)
+BUNDLE VERSION 5.2.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN blockbench GitHub
+PASS OFFICIAL v5.2.3 Dmg https://github.com/JannisX11/blockbench/releases/download/v5.2.3/Blockbench_arm64_5.2.3.dmg 128731793 493af8e5dfdc12768756578454052542cd9960523593811c56752c5a41f99a77
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app
+PASS NATIVE blockbench update: Blockbench updated to 5.2.3; package_bytes=128731793; elapsed=47.326s
+Identifier=blockbench
+TeamIdentifier=5QMG7G7462
+/private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Jannis Petersen (5QMG7G7462)
+BUNDLE VERSION 5.2.3
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE blockbench open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app
+PROCESSES 99398 /private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app/Contents/MacOS/Blockbench;99455 /private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app/Contents/Frameworks/Blockbench Helper.app/Contents/MacOS/Blockbench Helper --type=gpu-process --user-dat;99456 /private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app/Contents/Frameworks/Blockbench Helper.app/Contents/MacOS/Blockbench Helper --type=utility --utility-sub-;99471 /private/tmp/shift55-mac.MzaKfoFJ/profile-blockbench.qWa4okG2/Applications/Blockbench.app/Contents/Frameworks/Blockbench Helper (Renderer).app/Contents/MacOS/Blockbench Helper (Renderer) --type=;
+CAPTURE window=9093 PNG image data, 2940 x 1674, 8-bit/color RGBA, non-interlaced
+PASS NATIVE blockbench remove: Blockbench was removed; package_bytes=0; elapsed=0.115s
+PASS NATIVE CYCLE blockbench, private Trash and synthetic data preserved

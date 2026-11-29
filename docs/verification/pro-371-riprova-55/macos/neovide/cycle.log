@@ -1,0 +1,32 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL 0.17.4 Dmg https://github.com/neovide/neovide/releases/download/0.17.4/Neovide-aarch64-apple-darwin.dmg 12338261 5a4647cce0703552906552ae1d0d955e221f3153af832fa6739ffc0592774e2a
+PASS OFFICIAL 0.17.5 Dmg https://github.com/neovide/neovide/releases/download/0.17.5/Neovide-aarch64-apple-darwin.dmg 12357734 290dc7c4a8f4c0d9acf5846b4c63ad9ab088d8619ff3cf09484156f0424710ef
+NATIVE ORIGIN neovide GitHub
+PASS OFFICIAL 0.17.4 Dmg https://github.com/neovide/neovide/releases/download/0.17.4/Neovide-aarch64-apple-darwin.dmg 12338261 5a4647cce0703552906552ae1d0d955e221f3153af832fa6739ffc0592774e2a
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/Applications/Neovide.app
+PASS NATIVE neovide install: Neovide installed: 0.17.4; package_bytes=12338261; elapsed=8.130s
+Identifier=com.neovide.neovide
+TeamIdentifier=X8CNW77992
+/private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/Applications/Neovide.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: ALEXSANDE FALCUCCI DOS SANTOS (X8CNW77992)
+BUNDLE VERSION 0.17.4
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN neovide GitHub
+PASS OFFICIAL 0.17.5 Dmg https://github.com/neovide/neovide/releases/download/0.17.5/Neovide-aarch64-apple-darwin.dmg 12357734 290dc7c4a8f4c0d9acf5846b4c63ad9ab088d8619ff3cf09484156f0424710ef
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/Applications/Neovide.app
+PASS NATIVE neovide update: Neovide updated to 0.17.5; package_bytes=12357734; elapsed=7.919s
+Identifier=com.neovide.neovide
+TeamIdentifier=X8CNW77992
+/private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/Applications/Neovide.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: ALEXSANDE FALCUCCI DOS SANTOS (X8CNW77992)
+BUNDLE VERSION 0.17.5
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+NVIM v0.12.6
+PASS NATIVE neovide open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/Applications/Neovide.app
+PROCESSES 94035 /private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/Applications/Neovide.app/Contents/MacOS/neovide --neovim-bin /private/tmp/shift55-mac.MzaKfoFJ/profile-neovide.ewRCc6Hh/nvim-macos-arm6;
+CAPTURE window=9057 PNG image data, 500 x 564, 8-bit/color RGBA, non-interlaced
+PASS NATIVE neovide remove: Neovide was removed; package_bytes=0; elapsed=0.115s
+PASS NATIVE CYCLE neovide, private Trash and synthetic data preserved

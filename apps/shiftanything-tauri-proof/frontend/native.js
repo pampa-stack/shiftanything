@@ -246,6 +246,16 @@
     if (/^failed: (?:.+ is running\. Quit it, then try again\.|App is still open\.)/.test(detail)) {
       return {label:it?'App aperta. Chiudila e riprova.':'App is open. Quit it and try again.',detail,blocked:true};
     }
+    // The native engine watches an app's first seconds after Open (CLOSED_AT_STARTUP in Rust).
+    const closed = /closed right after it started \((exit code|signal) (-?\d+)\)\.(?: It said:\n([\s\S]*))?$/.exec(detail);
+    if (closed) {
+      const how = closed[1] === 'signal' ? (it?`segnale ${closed[2]}`:`signal ${closed[2]}`) : (it?`codice di uscita ${closed[2]}`:`exit code ${closed[2]}`);
+      const short = it?'Si è chiusa subito dopo l’avvio.':'It closed right after starting.';
+      const said = (closed[3] || '').split('\n').join(' · ');
+      const more = said ? (it?` Messaggio dell’app: ${said}`:` The app said: ${said}`)
+        : (it?' Controlla i requisiti nella scheda dell’app.':' Check the requirements on the app’s page.');
+      return {label:`${short.slice(0, -1)} (${how}).${more}`, short, detail, blocked:true};
+    }
     let label;
     if (detail === 'cancelled') label = it?'Operazione annullata':'Action cancelled';
     else if (detail.startsWith('installed; could not open:')) label = it?'Installata. Apertura non riuscita.':'Installed. Could not open.';
@@ -339,7 +349,7 @@
     const actions = button.parentElement;
     const appId = button.dataset.nativeApp;
     const activity = appActivity(current, appId);
-    const message = activity.blocked ? activity.label : action.reason;
+    const message = activity.blocked ? (activity.short || activity.label) : action.reason;
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
     if (!reason && (message || reserveSpace || progress)) {

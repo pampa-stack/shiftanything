@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v0.1.184 Dmg https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.184/OpenMausBot-0.1.184-arm64.dmg 329203649 6382b1cb17860aae80fd71a2da1643ecff13266dad406d1aecbf61e950271a44
+PASS OFFICIAL v0.1.186 Dmg https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.186/OpenMausBot-0.1.186-arm64.dmg 329025867 e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3
+NATIVE ORIGIN openmausbot GitHub
+PASS OFFICIAL v0.1.184 Dmg https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.184/OpenMausBot-0.1.184-arm64.dmg 329203649 6382b1cb17860aae80fd71a2da1643ecff13266dad406d1aecbf61e950271a44
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app
+PASS NATIVE openmausbot install: OpenMausBot installed: 0.1.184; package_bytes=329203649; elapsed=49.547s
+Identifier=com.openmausbot.app
+TeamIdentifier=993D98NH4J
+/private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Milind Soni (993D98NH4J)
+BUNDLE VERSION 0.1.184
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN openmausbot GitHub
+PASS OFFICIAL v0.1.186 Dmg https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.186/OpenMausBot-0.1.186-arm64.dmg 329025867 e6cdee8a2116bc768e098503994e8f1bdd7ab2e1fe604c1ce8f7adfd0cf548a3
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app
+PASS NATIVE openmausbot update: OpenMausBot updated to 0.1.186; package_bytes=329025867; elapsed=51.540s
+Identifier=com.openmausbot.app
+TeamIdentifier=993D98NH4J
+/private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Milind Soni (993D98NH4J)
+BUNDLE VERSION 0.1.186
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE openmausbot open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app
+PROCESSES 10711 /private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app/Contents/MacOS/OpenMausBot;10951 /private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app/Contents/Frameworks/OpenMausBot Helper.app/Contents/MacOS/OpenMausBot Helper --type=gpu-process --user;10953 /private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app/Contents/Frameworks/OpenMausBot Helper.app/Contents/MacOS/OpenMausBot Helper --type=utility --utility-;10979 /private/tmp/shift55-mac.MzaKfoFJ/profile-openmausbot.goPjSzRQ/Applications/OpenMausBot.app/Contents/Frameworks/OpenMausBot Helper (Renderer).app/Contents/MacOS/OpenMausBot Helper (Renderer) --t;
+CAPTURE window=9133 PNG image data, 880 x 600, 8-bit/color RGBA, non-interlaced
+PASS NATIVE openmausbot remove: OpenMausBot was removed; package_bytes=0; elapsed=0.115s
+PASS NATIVE CYCLE openmausbot, private Trash and synthetic data preserved

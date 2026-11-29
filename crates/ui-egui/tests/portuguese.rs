@@ -14,6 +14,11 @@ use egui_kittest::kittest::Queryable;
 
 const NOW: i64 = 1_791_500_000;
 
+/// 2026-08-30 12:00 UTC. The launcher shows a date in the computer's time zone, so a release
+/// published late on the 29th in UTC reads "30 de ago." in Rome and "29 de ago." on a server. At
+/// midday UTC every zone from UTC-11 to UTC+11 reads the 30th, wherever the test runs.
+const RELEASED_NOON_UTC: i64 = 1_788_091_200;
+
 struct Fake {
     events: Vec<Event>,
     clock: Rc<Cell<i64>>,
@@ -60,7 +65,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     for (i, app) in SUITE.iter().enumerate() {
-        let published_at = NOW - 40 * 86_400 - i as i64 * 600;
+        let published_at = RELEASED_NOON_UTC - i as i64 * 600;
         let release = if app.id == "photocraft" {
             let mut reviewed = release_from_sums(app.repo, "v0.23.1", &[]);
             reviewed.published_at = Some(published_at);

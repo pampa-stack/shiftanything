@@ -1,0 +1,32 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL 1.0.13 Dmg https://github.com/osaurus-ai/osaurus/releases/download/1.0.13/Osaurus-1.0.13.dmg 126326179 fdb747c6cdbfdbfea97f449bfeedd39de14c00234e64238088f109a2de3923a0
+PASS OFFICIAL 1.0.14 Dmg https://github.com/osaurus-ai/osaurus/releases/download/1.0.14/Osaurus-1.0.14.dmg 126512824 550733e953dd3dad26df3019168aab648525a01345f3709aede606fc40b3d614
+NATIVE ORIGIN osaurus GitHub
+PASS OFFICIAL 1.0.13 Dmg https://github.com/osaurus-ai/osaurus/releases/download/1.0.13/Osaurus-1.0.13.dmg 126326179 fdb747c6cdbfdbfea97f449bfeedd39de14c00234e64238088f109a2de3923a0
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-osaurus.ME9bqFyI/Applications/Osaurus.app
+PASS NATIVE osaurus install: Osaurus installed: 1.0.13; package_bytes=126326179; elapsed=30.787s
+Identifier=com.dinoki.osaurus
+TeamIdentifier=4W8QF9VR2F
+/private/tmp/shift55-mac.MzaKfoFJ/profile-osaurus.ME9bqFyI/Applications/Osaurus.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Terence Pae (4W8QF9VR2F)
+BUNDLE VERSION 1.0.13
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN osaurus GitHub
+PASS OFFICIAL 1.0.14 Dmg https://github.com/osaurus-ai/osaurus/releases/download/1.0.14/Osaurus-1.0.14.dmg 126512824 550733e953dd3dad26df3019168aab648525a01345f3709aede606fc40b3d614
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-osaurus.ME9bqFyI/Applications/Osaurus.app
+PASS NATIVE osaurus update: Osaurus updated to 1.0.14; package_bytes=126512824; elapsed=23.888s
+Identifier=com.dinoki.osaurus
+TeamIdentifier=4W8QF9VR2F
+/private/tmp/shift55-mac.MzaKfoFJ/profile-osaurus.ME9bqFyI/Applications/Osaurus.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Terence Pae (4W8QF9VR2F)
+BUNDLE VERSION 1.0.14
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE osaurus open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-osaurus.ME9bqFyI/Applications/Osaurus.app
+PROCESSES 47028 /private/tmp/shift55-mac.MzaKfoFJ/profile-osaurus.ME9bqFyI/Applications/Osaurus.app/Contents/MacOS/osaurus;
+LISTENING 
+CAPTURE -m PNG image data, 2940 x 1912, 8-bit/color RGBA, non-interlaced
+PASS NATIVE osaurus remove: Osaurus was removed; package_bytes=0; elapsed=0.160s
+PASS NATIVE CYCLE osaurus, private Trash and synthetic data preserved

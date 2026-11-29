@@ -32,6 +32,11 @@ show() {
     sudo iptables -D OUTPUT -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT
     return "$status"
 }
+# The system refusing the permission (polkit says no): the job must fail, nothing may change, nothing may be
+# reported as installed. The rule exists only here and only for these two steps.
+deny() { printf 'polkit.addRule(function(action, subject) { if (subject.user == "%s") { return polkit.Result.NO; } });\n' "$(id -un)" | sudo tee /etc/polkit-1/rules.d/48-shift-qa-deny.rules > /dev/null; sleep 2; }
+allow() { sudo rm -f /etc/polkit-1/rules.d/48-shift-qa-deny.rules; sleep 2; }
+if [[ $pkg != - ]]; then deny; run refuse-install || { allow; exit 1; }; allow; fi
 run install
 if [[ $pkg != - ]]; then
     dpkg -L "$pkg" | sort > "$out/package-files.txt"
@@ -43,6 +48,7 @@ else
 fi
 show open-old
 data | cmp - "$out/user-data-before.txt"
+if [[ $pkg != - ]]; then deny; run refuse-update || { allow; exit 1; }; allow; fi
 run update
 if [[ $pkg != - ]]; then dpkg-query -W -f='${Package} ${Version} ${Architecture}\n' "$pkg" > "$out/package-installed-new.txt"; else ls -la "$HOME/Applications" | tee "$out/applications-new.txt"; fi
 data | cmp - "$out/user-data-before.txt"

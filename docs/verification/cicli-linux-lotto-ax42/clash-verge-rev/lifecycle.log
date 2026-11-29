@@ -1,0 +1,93 @@
+2026-11-29T19:58:30+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58232315904
+DIGESTS launcher=sha256sum=github f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+OFFICIAL v2.5.9 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.9/Clash.Verge_2.5.9_amd64.deb bytes=103358910 sha256=f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED clash-verge-rev refuse-install 3409 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+OFFICIAL v2.5.9 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.9/Clash.Verge_2.5.9_amd64.deb bytes=103358910 sha256=f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+DETECTED before install: None None
+0 upgraded, 1 newly installed, 0 to remove and 75 not upgraded.
+No services need to be restarted.
+DETECTED after install: Some(Version { major: 2, minor: 5, patch: 9 }) Deb "/usr/bin/clash-verge"
+DPKG clash-verge 2.5.9 Clash.Verge_2.5.9_amd64.deb bytes=103358910 sha256=f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+PASS clash-verge-rev install 9630 ms "Clash Verge Rev installed: 2.5.9"
+DIGESTS launcher=sha256sum=github f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+OFFICIAL v2.5.9 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.9/Clash.Verge_2.5.9_amd64.deb bytes=103358910 sha256=f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+DETECTED before open-old: Some("2.5.9") Some((Deb, "/usr/bin/clash-verge"))
+PASS clash-verge-rev open-old 5065 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=658000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Clash Verge
+DIGESTS launcher=sha256sum=github add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+OFFICIAL v2.5.10 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb bytes=103408266 sha256=add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+DIGESTS launcher=sha256sum=github f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+OFFICIAL v2.5.9 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.9/Clash.Verge_2.5.9_amd64.deb bytes=103358910 sha256=f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+DETECTED before refuse-update: Some("2.5.9") Some((Deb, "/usr/bin/clash-verge"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED clash-verge-rev refuse-update 2561 ms still Some("2.5.9"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+OFFICIAL v2.5.10 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb bytes=103408266 sha256=add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+DIGESTS launcher=sha256sum=github f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+OFFICIAL v2.5.9 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.9/Clash.Verge_2.5.9_amd64.deb bytes=103358910 sha256=f1466d934ead64d46b64351e6789f1823b24a794f834965a2c3a97bfdc667261
+DETECTED before update: Some("2.5.9") Some((Deb, "/usr/bin/clash-verge"))
+1 upgraded, 0 newly installed, 0 to remove and 75 not upgraded.
+No services need to be restarted.
+DETECTED after update: Some(Version { major: 2, minor: 5, patch: 10 }) Deb "/usr/bin/clash-verge"
+DPKG clash-verge 2.5.10 Clash.Verge_2.5.10_amd64.deb bytes=103408266 sha256=add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+PASS clash-verge-rev update 7671 ms "Clash Verge Rev updated to 2.5.10"
+DIGESTS launcher=sha256sum=github add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+OFFICIAL v2.5.10 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb bytes=103408266 sha256=add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+DETECTED before open-new: Some("2.5.10") Some((Deb, "/usr/bin/clash-verge"))
+PASS clash-verge-rev open-new 5021 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=658000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Clash Verge
+DIGESTS launcher=sha256sum=github add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+OFFICIAL v2.5.10 Deb https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb bytes=103408266 sha256=add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf
+DETECTED before remove: Some("2.5.10") Some((Deb, "/usr/bin/clash-verge"))
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 1 to remove and 75 not upgraded.
+Removing clash-verge (2.5.10) ...
+PASS clash-verge-rev remove 4996 ms "Clash Verge Rev was removed"
+find: ‘/home/qa/.dbus’: Permission denied
+find: ‘/home/qa/.cache/dconf’: Permission denied
+find: ‘/home/qa/.cache/doc’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/f6’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/d7’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/90’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/c8’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/0a’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/97’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/e9’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/4a’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/55’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/ca’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/e4’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/1f’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/54’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/4c’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/8f’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/7b’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/fa’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/e5’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/a5’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/8e’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/fd’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/00’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/cf’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/80’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/be’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/b1’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/a6’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/b9’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/ae’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/2e’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/bb’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/65’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/b5’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/31’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/76’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/83’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/f8’: Permission denied
+find: ‘/home/qa/.cache/at-spi’: Permission denied

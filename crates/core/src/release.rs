@@ -2268,18 +2268,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             &[(SUPER_PRODUCTIVITY_MAC_DMG, 149_020_330, "a7903af515c1edffdaf03e1a34b7c79c5580b460a986b47fe0f7c67f2f981de3")]
         }
         // These older release assets do not carry an API digest: https://download.sqlitebrowser.org/SHA256SUMS.txt
-        ("sqlitebrowser/sqlitebrowser", "v3.12.2") => {
-            &[
-                (DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8"),
-                ("DB.Browser.for.SQLite-3.12.2-win64.msi", 18_038_784, "723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae"),
-            ]
-        }
-        ("sqlitebrowser/sqlitebrowser", "v3.13.1") => {
-            &[
-                ("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"),
-                ("DB.Browser.for.SQLite-v3.13.1-win64.msi", 19_857_408, "d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688"),
-            ]
-        }
+        ("sqlitebrowser/sqlitebrowser", "v3.12.2") => &[
+            (DB_BROWSER_SQLITE_ARM64_3_12_2, 26_445_763, "0c2076e4479cb9db5c85123cfe9750641f92566694ff9f6c99906321a2c424e8"),
+            ("DB.Browser.for.SQLite-3.12.2-win64.msi", 18_038_784, "723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae"),
+        ],
+        ("sqlitebrowser/sqlitebrowser", "v3.13.1") => &[
+            ("DB.Browser.for.SQLite-v3.13.1.dmg", 45_618_256, "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e"),
+            ("DB.Browser.for.SQLite-v3.13.1-win64.msi", 19_857_408, "d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688"),
+        ],
         ("storytold/craft-anything", "v0.6.0") => &[
             ("craft-anything-0.6.0-macos-universal.dmg", 133_747_537, "c88b5b128eb2e827d232a910c026c7b23bb4c7002cf0e2d32fff48fbb675d8b5"),
             ("craft-anything-0.6.0-windows-x64.msi", 57_507_840, "a650c94819e6f8f6edccb2bbd804130413a273148a746edaff07e3590c75d042"),

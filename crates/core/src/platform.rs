@@ -999,7 +999,10 @@ mod tests {
             ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
             ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
             ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
-            ("db-browser-for-sqlite", &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")]),
+            (
+                "db-browser-for-sqlite",
+                &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")],
+            ),
             ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
             ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
             ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),

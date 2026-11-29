@@ -41,7 +41,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ARGS --repo pampa-stack/shiftanything", result.stdout)
         self.assertIn("--solo 80 --dry-run", result.stdout)
-        self.assertIn(f"--ramo {BRANCH}", result.stdout)
+        self.assertIn(f"--copia {self.copy}", result.stdout)
 
     def test_the_copy_follows_the_branch_so_the_script_comes_from_there_and_not_from_a_pull_request(self):
         (self.seed / "tools" / "controlli_pr.py").write_text(STUB.replace("ARGS", "NUOVO"), encoding="utf-8")

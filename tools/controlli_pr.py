@@ -283,7 +283,6 @@ class Config:
     cargo_cap: int = 6 * GB
     memory: str = "8g"
     cpus: str = "4"
-    branch: str = "f/pro-371-next-verification"
 
 
 def env_int(name: str, default: int) -> int:
@@ -303,7 +302,7 @@ def config_from(args: argparse.Namespace) -> Config:
         min_free_data=env_int("CONTROLLI_LIBERO_DATI_GB", 10) * GB, min_free_root=env_int("CONTROLLI_LIBERO_RADICE_GB", 6) * GB,
         abort_free_data=env_int("CONTROLLI_LIBERO_STOP_GB", 4) * GB,
         target_cap=env_int("CONTROLLI_TETTO_TARGET_GB", 15) * GB, cargo_cap=env_int("CONTROLLI_TETTO_CARGO_GB", 6) * GB,
-        memory=os.environ.get("CONTROLLI_MEMORIA", "8g"), cpus=os.environ.get("CONTROLLI_CPU", "4"), branch=args.ramo)
+        memory=os.environ.get("CONTROLLI_MEMORIA", "8g"), cpus=os.environ.get("CONTROLLI_CPU", "4"))
 
 
 # ---------------------------------------------------------------- programmi esterni
@@ -333,6 +332,24 @@ def gh_api(args: list[str], *, timeout: int = 120) -> str:
 def git(copy: Path, *args: str, env_extra: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess:
     env = {**tool_env(), "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null", "GIT_TERMINAL_PROMPT": "0", **(env_extra or {})}
     return run_tool(["git", "-C", str(copy), *args], env=env, check=check, timeout=900)
+
+
+def remove_tree(path: Path) -> None:
+    """Cancella una cartella anche se il codice della PR ne ha tolto i permessi (chmod) dentro il contenitore."""
+    def fix(function, target, _error):
+        for item in (target, os.path.dirname(target)):
+            try:
+                os.chmod(item, 0o700)
+            except OSError:
+                pass
+        try:
+            function(target)
+        except OSError:
+            pass
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=fix)
+    else:
+        shutil.rmtree(path, onerror=fix)
 
 
 def free_bytes(path: Path) -> int:
@@ -554,18 +571,18 @@ class Checker:
     def purge_sources(self) -> None:
         """Cancella i sorgenti già estratti delle dipendenze: una PR non può lasciarli sporchi alla prossima."""
         for name in ("registry/src", "git/checkouts"):
-            shutil.rmtree(self.cargo / name, ignore_errors=True)
+            remove_tree(self.cargo / name)
 
     # --- estrazione
     def extract(self, sha: str, dest: Path) -> None:
-        shutil.rmtree(dest.parent, ignore_errors=True)
+        remove_tree(dest.parent)
         (dest).mkdir(parents=True)
         index = dest.parent / "index"
         env = {"GIT_INDEX_FILE": str(index)}
         git(self.cfg.copy, "read-tree", sha, env_extra=env)
         git(self.cfg.copy, "checkout-index", "-a", "-f", f"--prefix={dest}/", env_extra=env)
         index.unlink(missing_ok=True)
-        shutil.rmtree(dest / ".cargo", ignore_errors=True)
+        remove_tree(dest / ".cargo")
         trusted = self.cfg.copy / ".cargo"
         if trusted.is_dir():
             shutil.copytree(trusted, dest / ".cargo")
@@ -604,7 +621,7 @@ class Checker:
         path.write_text(json.dumps({"status": run.status, "seconds": run.seconds, "keys": dict(run.keys)}), encoding="utf-8")
         entries = sorted(path.parent.parent.iterdir(), key=lambda item: item.stat().st_mtime)
         for old in entries[:-40]:
-            shutil.rmtree(old, ignore_errors=True)
+            remove_tree(old)
 
     # --- una PR
     def check_pr(self, info: dict) -> str:
@@ -630,10 +647,10 @@ class Checker:
         except Exception as error:  # un guasto di una PR non ferma le altre
             self.say(f"PR {number}: errore interno: {error}")
             self.post(sha, SUMMARY, "error", f"errore interno del giro: {type(error).__name__}")
-            return "error"
+            return "interno"
         finally:
-            shutil.rmtree(head_dir, ignore_errors=True)
-            shutil.rmtree(self.work / f"base-{number}", ignore_errors=True)
+            remove_tree(head_dir)
+            remove_tree(self.work / f"base-{number}")
 
     def head_runs(self, head_dir: Path, pr_deadline: float) -> dict[str, Run]:
         source = head_dir / "src"
@@ -707,10 +724,10 @@ class Checker:
             folder = self.cfg.state / "target" / role
             if (hostile and role == "head") or dir_bytes(folder) > self.cfg.target_cap:
                 self.say(f"target {role} svuotato")
-                shutil.rmtree(folder, ignore_errors=True)
+                remove_tree(folder)
         if dir_bytes(self.cargo) > self.cfg.cargo_cap:
             self.say("cache di cargo svuotata")
-            shutil.rmtree(self.cargo, ignore_errors=True)
+            remove_tree(self.cargo)
 
     # --- il giro intero
     def cycle(self) -> int:
@@ -721,7 +738,7 @@ class Checker:
         self.guard_disk()
         self.ensure_image()
         self.remove_orphans()
-        shutil.rmtree(self.work, ignore_errors=True)
+        remove_tree(self.work)
         todo = []
         for info in self.list_prs():
             if self.cfg.only is not None and info["number"] != self.cfg.only:
@@ -742,7 +759,7 @@ class Checker:
             except Stop as stop:
                 self.say(stop.message)
                 return stop.code
-            hostile = self.check_pr(info) == "error"
+            hostile = self.check_pr(info) == "interno"
             self.enforce_caps(hostile)
         return 0
 
@@ -753,7 +770,6 @@ def parse(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--copia", default=os.environ.get("CONTROLLI_COPIA", "/mnt/dati/lavori/shiftanything-controlli"))
     parser.add_argument("--stato", default=os.environ.get("CONTROLLI_STATO", "/mnt/dati/lavori/controlli-pr-stato"))
     parser.add_argument("--autori", default=os.environ.get("CONTROLLI_AUTORI", "pampa-stack dependabot[bot]"))
-    parser.add_argument("--ramo", default=os.environ.get("CONTROLLI_RAMO", "f/pro-371-next-verification"))
     parser.add_argument("--max-pr", type=int, default=env_int("CONTROLLI_MAX_PR", 4))
     parser.add_argument("--solo", type=int, help="controlla solo questa PR")
     parser.add_argument("--forza", action="store_true", help="controlla anche se la testa ha già un esito")

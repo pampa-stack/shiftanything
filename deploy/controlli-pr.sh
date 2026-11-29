@@ -48,7 +48,7 @@ main() {
       exit 4
     fi
   done
-  python3 "$copy/tools/controlli_pr.py" --repo "$repo" --copia "$copy" --stato "$state" --ramo "$branch" "$@" 9>&-
+  python3 "$copy/tools/controlli_pr.py" --repo "$repo" --copia "$copy" --stato "$state" "$@" 9>&-
 }
 
 main "$@"

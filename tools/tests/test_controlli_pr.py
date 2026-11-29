@@ -190,6 +190,16 @@ class PureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 checks.read_pins(Path(folder))
 
+    def test_a_tree_the_pull_request_made_unwritable_is_still_removed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tree = Path(folder) / "albero"
+            (tree / "chiuso" / "dentro").mkdir(parents=True)
+            (tree / "chiuso" / "dentro" / "file").write_text("x", encoding="utf-8")
+            os.chmod(tree / "chiuso" / "dentro", 0o500)
+            os.chmod(tree / "chiuso", 0o500)
+            checks.remove_tree(tree)
+            self.assertFalse(tree.exists())
+
     def test_paginated_output_from_gh_is_joined(self):
         self.assertEqual(checks.json_pages('[{"a":1}]\n[{"a":2},{"a":3}][]'), [{"a": 1}, {"a": 2}, {"a": 3}])
         self.assertEqual(checks.json_pages(""), [])

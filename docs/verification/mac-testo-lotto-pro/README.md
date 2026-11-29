@@ -25,12 +25,39 @@ Il ciclo per ogni app: lista delle versioni (le due release ufficiali messe nell
 | Jitsi Meet | 2026.8.0 → controllo normale → 2026.10.0 | Developer ID `FC967L3QRG` (8x8), notarizzata, universale | DMG di 219.563.606 e 227.227.387 byte con SHA-256 uguali alle ricevute; finestra «Jitsi Meet» aperta; nessuna finestra di permesso: all'avvio chiede in silenzio (preflight) se ha accessibilità, registrazione schermo e ascolto degli eventi, senza mostrare richieste; microfono e fotocamera solo in una chiamata, mai aperta. Ha scritto `~/Library/Preferences/org.jitsi.jitsi-meet.plist` fuori dal profilo (tre impostazioni di avvio), tolto dopo il ciclo. [Log](jitsi-meet/cycle.log) |
 | Locally Uncensored | 3.1.2 → controllo normale → 3.1.3 | Developer ID `LYJNXS4YGD` (David Drobnitza), notarizzata, arm64 | DMG di 33.050.189 e 34.061.898 byte con SHA-256 uguali alle ricevute; finestra «LU» con «LU by LU Labs» e il pulsante «Get Started»; nessuna finestra di permesso (solo controlli silenziosi, microfono compreso); niente fuori dal profilo; rimossa. [Log](locally-uncensored/cycle.log) |
 
-## Candidati scartati
+Jitsi Meet (microfono e fotocamera) e Locally Uncensored (microfono) hanno chiavi di permesso nell'Info.plist: sono state verificate prima del filtro descritto sopra, all'avvio non hanno mostrato nessuna finestra di permesso e la regia ha deciso di tenerle; con il filtro di oggi non verrebbero aperte.
 
-Prova di firma a testo sul DMG o sullo zip più recente (montato in sola lettura, senza Finder), prima di scrivere qualsiasi ricetta:
+## Perché 4 e non 10
 
-- Senza firma Developer ID valida o rifiutati da Gatekeeper: Dust3D, Nuclear, PeaZip, NotepadNext, Caesium (anche solo Intel), Drawpile, RapidRAW, Xournal++, nomacs, QOwnNotes, FontForge, Pixelorama, Synfig Studio, darktable, Filee, chaiNNer, LeoCAD.
-- Solo Intel (x86_64) pur firmati: OpenRefine 3.10.1; Pencil2D 0.7.2 (la 0.7.1 è arm64: il ciclo si è fermato al controllo dell'architettura dopo l'aggiornamento).
-- DMG con licenza da accettare all'apertura, che il launcher non monta (`hdiutil: attach canceled`): Money Manager Ex 1.9.3, PDFsam Basic 6.0.10.
-- Versione del bundle con un suffisso di build (`2.5.0-HEAD-a6f6ad7`) che il controllo della versione rifiuta: Cutter.
+Il lotto voleva 10 app. Le schede candidate sono tutte quelle del catalogo (`crates/core/curated.json`) per il desktop, con oltre 1.000 stelle e non ancora verificate su Mac Apple Silicon: 171. Per ognuna si sono lette le ultime release stabili su GitHub; quelle con un DMG o uno zip per Mac sono state scaricate una alla volta nella cartella di prova, montate in sola lettura senza Finder e controllate a testo (firma, Gatekeeper, architetture, licenza nel DMG, chiavi di permesso), poi cancellate. Il ciclo vero è partito solo per quelle passate. Dopo il filtro dell'Info.plist la riserva è finita a 4.
+
+| Motivo | Schede |
+|---|---:|
+| Nessun DMG o zip Mac nelle ultime release stabili su GitHub | 77 |
+| Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper | 30 |
+| Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate | 23 |
+| Più app nello stesso DMG, oppure un archivio dentro l'archivio | 8 |
+| Una sola release stabile con pacchetto Mac, o solo pre-release | 7 |
+| Verificate in questo lotto | 4 |
+| Installer o PKG, non un bundle da copiare | 4 |
+| Ultime release Mac del 2019-2021, non provate | 3 |
+| DMG con licenza da accettare, che il launcher non monta (ticket della regia) | 3 |
+| Pacchetto oltre 500 MB (tetto di 3 GB occupati sul Pro) | 3 |
+| Solo Intel (x86_64) in una delle due versioni | 3 |
+| Chiavi di permesso (microfono, fotocamera) o App Sandbox, scartate dal filtro | 2 |
+| Versione del bundle con suffisso di build (#141) | 1 |
+| Nome del bundle diverso a ogni versione | 1 |
+| L'ultima release del repo è un'altra edizione (Logseq DB) | 1 |
+| Finestra di permesso dopo l'apertura | 1 |
+| **Totale** | **171** |
+
+Dettagli dei casi provati:
+
+- Senza firma Developer ID valida o rifiutati da Gatekeeper: Dust3D, Nuclear, PeaZip, NotepadNext, Caesium (anche solo Intel), Drawpile, RapidRAW, Xournal++, nomacs, QOwnNotes, FontForge, Pixelorama, Synfig Studio, darktable, Filee, chaiNNer, LeoCAD, Mister Download Manager, Angry IP Scanner, DOSBox-X, Parabolic, Furnace, Mandelbulber (firma di sviluppo), LibreCAD, FamiStudio, Hydrogen, RSS Guard, Carla; Goxel 0.15.1 è firmata ma la 0.15.0 ha solo una firma di sviluppo; OpenHands dalla prova del 27 novembre.
+- Solo Intel (x86_64) pur firmati: OpenRefine 3.10.1; GanttProject 3.2; Pencil2D 0.7.2 (la 0.7.1 è arm64: il ciclo si è fermato al controllo dell'architettura dopo l'aggiornamento).
+- DMG con licenza da accettare all'apertura, che il launcher non monta (`hdiutil: attach canceled`): Money Manager Ex 1.9.3, PDFsam Basic 6.0.10 (ciclo fermato all'installazione); UltiMaker Cura 5.13.0 e 5.14.0 (licenza vista dalla prova con `hdiutil imageinfo`, nessun ciclo). Il launcher deve imparare a montarli: ticket aperto dalla regia.
+- Versione del bundle con un suffisso di build (`2.5.0-HEAD-a6f6ad7`) che il controllo della versione rifiuta: Cutter, firmata e senza chiavi di permesso. La modifica è del launcher e va in una PR sua: [#141](https://github.com/pampa-stack/shiftanything/issues/141).
+- Nome del bundle con la versione dentro (`MeshLab2025.07.app`), che il rilevamento con un nome fisso non ritrova dopo l'aggiornamento: MeshLab, firmata.
+- Chiavi di permesso o App Sandbox, scartate dal filtro prima di qualsiasi ricetta: Bespoke Synth (microfono, fotocamera), Celestia (App Sandbox: il suo contenitore nascerebbe nella `~/Library` vera).
+- Più app o archivi annidati: OpenRA (tre giochi nello stesso DMG), RawTherapee (DMG dentro lo zip), mpv (tar.gz dentro lo zip), Seamly2D (due DMG dentro lo zip), Restic Browser (tar dentro lo zip), Czkawka e Sioyek (nessun bundle `.app`), Nicotine+ (installer dentro lo zip).
 - Atomic Chat 2.4.7 → 2.5.2: installazione e aggiornamento riusciti (firma `UT6WGPGTGR`, DMG uguali alle ricevute), ma dopo l'apertura ha chiesto di controllare «System Events» e macOS ha mostrato la finestra di permesso, che il controllo del registro TCC non ha visto in tempo. Su indicazione della regia è stato premuto «Non consentire» alle 21:24:32 senza risposta positiva: nel TCC dell'utente resta una riga `kTCCServiceAppleEvents` negata per `chat.atomic.app` (decisione della regia di lasciarla). Da qui nasce il filtro dell'Info.plist: Atomic Chat ha `NSAppleEventsUsageDescription` e oggi non verrebbe aperta. Non verificata.

@@ -574,10 +574,12 @@ mod tests {
     fn shared_selection_legacy_picker_really_follows_and_pins_main_supported_nightlies() {
         use egui_kittest::kittest::Queryable;
         // Apps without their own Nightly channel keep main's ordinary picker behaviour.
-        for id in ["solidcraft", "pdfcraft"] {
+        // Both have reviewed Windows MSIs, so their stable release is one of the reviewed tags.
+        for (id, stable) in [("solidcraft", "v0.51.2"), ("pdfcraft", "v0.22.0")] {
             assert!(!CraftApp::by_id(id).unwrap().has_separate_nightly_channel(), "{id} must stay an app without its own Nightly channel");
-            let (mut harness, sent) = picker(id, VersionTrack::Stable, "v0.9.0");
-            harness.get_by_value("v0.9.0 (latest release)").click();
+            let (mut harness, sent) = picker(id, VersionTrack::Stable, stable);
+            let latest = format!("{stable} (latest release)");
+            harness.get_by_value(&latest).click();
             harness.run_steps(3);
             harness.get_by_label("Nightly").click();
             harness.run_steps(3);

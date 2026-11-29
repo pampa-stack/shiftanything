@@ -4144,12 +4144,14 @@ mod tests {
         use artcraft_launcher_core::curated::{MUSESCORE, ORCA_SLICER, RUSTDESK};
 
         for (app, tags) in [(ORCA_SLICER, ["v2.5.2", "v2.5.3"]), (MUSESCORE, ["v4.7.6", "v4.7.7"]), (RUSTDESK, ["1.5.1", "1.5.3"])] {
+            // On Windows an app with reviewed x64 MSIs (MuseScore, RustDesk) installs only those.
+            let msi_only = cfg!(windows) && release::reviewed_windows_msi_repo(app.id).is_some();
             for tag in tags {
                 let release = release::release_from_sums(app.repo, tag, &[]);
                 let linux = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).unwrap();
-                assert!(bind_artifact_version(&app, &release, linux).is_ok(), "{} {tag}", app.id);
+                assert_eq!(bind_artifact_version(&app, &release, linux).is_ok(), !msi_only, "{} {tag}", app.id);
                 let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
-                assert!(bind_artifact_version(&app, &release, mac).is_ok(), "{} {tag}", app.id);
+                assert_eq!(bind_artifact_version(&app, &release, mac).is_ok(), !msi_only, "{} {tag}", app.id);
                 let other_release = Asset { url: linux.url.replace(tag, "v1.0.0"), ..linux.clone() };
                 assert!(bind_artifact_version(&app, &release, &other_release).is_err());
                 let no_checksum = Asset { sha256: None, ..mac.clone() };

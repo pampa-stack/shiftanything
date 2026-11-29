@@ -24,7 +24,7 @@
 use std::path::{Path, PathBuf};
 
 use artcraft_launcher_core::Arch;
-use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase};
+use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase, PERMISSION_DECLINED};
 use artcraft_launcher_core::release::{self, Asset, Release};
 use artcraft_launcher_core::{CraftApp, InstallSource, Installed, PackageKind, version};
 
@@ -398,14 +398,18 @@ fn install_at_with_profile(
 ) -> Result<Option<Record>, String> {
     let InstallRequest { app, release, asset, kind, existing, previous, signature } = request;
     if kind == PackageKind::TarXz {
-        // No recipe selects this kind yet (see `artcraft_launcher_core::pending`). If one ever
-        // does, only the reviewed Umi-OCR archive gets through.
+        // Only the reviewed Umi-OCR archive gets through (see `artcraft_launcher_core::pending`).
         let umi = artcraft_launcher_core::curated::UMI_OCR;
         if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
             || (app.id, app.repo) != (umi.id, umi.repo)
             || !artcraft_launcher_core::pending::umi_ocr_asset(release, asset)
         {
             return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth 277 MB.
+        #[cfg(target_os = "linux")]
+        if let Some(layout) = artcraft_launcher_core::pending::archive_layout(app.id) {
+            archive_tree::check_system(app, layout, job.paths)?;
         }
     }
     if kind == PackageKind::MacTarGz {
@@ -711,7 +715,10 @@ fn install_at_with_profile(
         PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
         #[cfg(target_os = "linux")]
         PackageKind::TarXz => match artcraft_launcher_core::pending::archive_layout(app.id) {
-            Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+            Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| {
+                let files = linux::integrate(app, &path, &[], previous);
+                Some(record(&version, kind, path, files, false))
+            }),
             None => Err("This archive has not been verified for this system.".into()),
         },
         other => Err(format!("{} isn't supported on this system", other.label())),
@@ -719,6 +726,7 @@ fn install_at_with_profile(
     match &result {
         Ok(_) => log::info!("{}: successfully installed/updated to {}", app.name, release.version_label()),
         Err(e) if e == CANCELLED => log::info!("{}: installation cancelled", app.name),
+        Err(e) if e == PERMISSION_DECLINED => log::info!("{}: Windows didn't get permission; nothing was installed", app.name),
         Err(e) => log::error!("{}: installation failed: {e}", app.name),
     }
     // A failed install keeps the download: the next try checks it against its published checksum
@@ -1497,7 +1505,7 @@ pub fn uninstall(
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarXz) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
-                Some(layout) => archive_tree::remove(app, layout, paths),
+                Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
                 None => Err("the launcher has no recipe for this archive".into()),
             }
         }
@@ -1557,15 +1565,20 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
         // launcher's or the host's home folder.
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if path.starts_with(paths.apps()) => {
-            let home = paths.app_home(app.id);
-            prepare_home(&home);
             let mut cmd = process::command(path);
             cmd.args(args);
-            for (name, value) in home_env(&home) {
-                cmd.env(name, value);
+            // An app folder from a reviewed archive keeps its settings inside itself and runs with
+            // the user's home, as its menu entry does: a home inside the folder would be replaced
+            // by the next update, with whatever the app saved there.
+            if artcraft_launcher_core::pending::archive_layout(app.id).is_none() {
+                let home = paths.app_home(app.id);
+                prepare_home(&home);
+                for (name, value) in home_env(&home) {
+                    cmd.env(name, value);
+                }
             }
-            // Its data folder now points inside its own home, so this is the only way it finds
-            // the real version-choice file.
+            // Its data folder may point inside its own home, so this is how it finds the real
+            // version-choice file.
             cmd.envs(env.iter().copied());
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
@@ -1891,6 +1904,7 @@ pub(crate) mod linux {
     ///   Debian family, `.rpm` on the Fedora, Red Hat and SUSE families, `.pkg.tar.zst` on Arch,
     ///   read from `os-release` rather than from whichever tools are on `PATH`), then Flatpak if
     ///   available, then AppImage.
+    /// - Outside the sandbox, last: a reviewed `.tar.xz` app folder, which only Umi-OCR uses.
     pub fn available_kinds() -> Vec<PackageKind> {
         let flatpak = process::is_flatpak_available();
         let is_flatpak = process::in_sandbox();
@@ -1942,6 +1956,11 @@ pub(crate) mod linux {
         }
         if !kinds.contains(&PackageKind::AppImage) {
             kinds.push(PackageKind::AppImage);
+        }
+        // A reviewed app folder (`archive_tree`) runs on the host with the host's libraries, so it
+        // is never offered inside the sandbox. Release selection picks it for no other app.
+        if !is_flatpak {
+            kinds.push(PackageKind::TarXz);
         }
         kinds
     }
@@ -3680,6 +3699,49 @@ mod freebsd {
     }
 }
 
+/// What a Windows Installer exit code means for a `msiexec` the launcher started without
+/// elevation, which asks Windows for permission itself when `asks_permission` (a per-machine
+/// package): there, a cancel (1602) is above all a declined permission prompt. It changed
+/// nothing, and the person is told so ([`PERMISSION_DECLINED`]) instead of seeing the app go back
+/// to Install in silence (#66). The `/passive` progress window's own Cancel button ends with 1602
+/// too; its person knows. A policy that forbids the package (1625) is no answer to a prompt, so
+/// it stays an error that says what to do ([`explain`]).
+#[cfg(any(windows, test))]
+fn explain_asked(code: Option<i32>, asks_permission: bool) -> Result<(), String> {
+    match code {
+        Some(1602) if asks_permission => Err(PERMISSION_DECLINED.into()),
+        other => explain(other),
+    }
+}
+
+/// Whether a verbose Windows Installer log (UTF-16 with its byte-order mark, or UTF-8) records
+/// error 1730, "you must be an Administrator to remove this application": what a per-machine
+/// removal ends with when its permission prompt is declined. The engine's own note line
+/// (`Note: 1: 1730`) is matched, not the message, which Windows translates.
+#[cfg(any(windows, test))]
+fn administrator_was_needed(log: &[u8]) -> bool {
+    let text = match log {
+        [0xFF, 0xFE, rest @ ..] => {
+            let units: Vec<u16> = rest.as_chunks::<2>().0.iter().map(|pair| u16::from_le_bytes(*pair)).collect();
+            String::from_utf16_lossy(&units)
+        }
+        _ => String::from_utf8_lossy(log).into_owned(),
+    };
+    text.lines().any(|line| line.split_once("]: Note: 1: ").is_some_and(|(_, note)| note.split_whitespace().next() == Some("1730")))
+}
+
+/// What a removal that stopped says: a refused permission after another registration was already
+/// removed did change something, so it is not reported as a cancellation that changed nothing.
+#[cfg(any(windows, test))]
+fn partly_removed(app: &str, removal: msi_downgrade::Removal) -> String {
+    match removal {
+        msi_downgrade::Removal { error, partly: true } if error == PERMISSION_DECLINED => {
+            format!("{app} was only partly removed: Windows didn't get permission to remove the rest")
+        }
+        msi_downgrade::Removal { error, .. } => error,
+    }
+}
+
 /// What a Windows Installer exit code means for the job that ran it.
 #[cfg(any(windows, test))]
 fn explain(code: Option<i32>) -> Result<(), String> {
@@ -3688,6 +3750,7 @@ fn explain(code: Option<i32>) -> Result<(), String> {
         Some(1602) => Err("cancelled".into()),
         Some(1618) => Err("another installation is in progress. Wait for it to finish, then try again.".into()),
         Some(1925 | 1303) => Err("Windows didn't allow the install (administrator permission is needed)".into()),
+        Some(1625) => Err("a Windows policy on this computer doesn't allow this package (error 1625). Ask the computer's administrator".into()),
         Some(c) => Err(format!("the Windows Installer stopped with error {c}")),
         None => Err("the Windows Installer was interrupted".into()),
     }
@@ -3740,11 +3803,11 @@ pub(crate) fn msi_path(msi: &Path) -> Result<PathBuf, String> {
 
 #[cfg(windows)]
 pub mod windows {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use artcraft_launcher_core::protocol::{CANCELLED, PERMISSION_DECLINED};
 
     use super::{
-        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain, msi_batch, msi_command, msi_downgrade, msi_folder_argument,
-        msi_log, msi_scope_arguments, msi_session, process, turn,
+        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, administrator_was_needed, cancelled, explain_asked, msi_batch, msi_command,
+        msi_downgrade, msi_folder_argument, msi_log, msi_scope_arguments, msi_session, partly_removed, process, turn,
     };
 
     pub(super) fn msiexec() -> PathBuf {
@@ -3826,8 +3889,10 @@ pub mod windows {
             command.raw_arg(argument);
         }
         let status = command.status().map_err(|e| format!("couldn't start the Windows Installer ({e})"))?;
-        explain(status.code()).map_err(|e| match status.code() {
+        // Only a per-user install is sure to ask Windows for nothing.
+        explain_asked(status.code(), scope != Some(MsiScope::PerUser)).map_err(|e| match status.code() {
             Some(1602) | None => e,
+            _ if e == PERMISSION_DECLINED => e,
             _ => format!("{e}. Its log is at {}", msi_log(msi).display()),
         })
     }
@@ -3836,7 +3901,7 @@ pub mod windows {
     /// restart as [`run_msi`], and waits for it.
     pub fn reinstall(msi: &Path) -> Result<(), String> {
         let status = msi_command(&msiexec(), msi)?.status().map_err(|e| format!("couldn't start the Windows Installer ({e})"))?;
-        explain(status.code())
+        explain_asked(status.code(), true)
     }
 
     /// Runs `work` once no other Windows Installer job of ours is running (a second one would
@@ -3972,7 +4037,7 @@ pub mod windows {
     }
 
     pub fn uninstall_msi(app: &CraftApp, stop: &Stop, phase: &mut dyn FnMut(JobPhase)) -> Result<(), String> {
-        in_turn(stop, phase, JobPhase::Removing, || remove_registrations(app).map_err(|removal| removal.error))
+        in_turn(stop, phase, JobPhase::Removing, || remove_registrations(app).map_err(|removal| partly_removed(app.name, removal)))
     }
 
     /// Removes every Windows Installer registration of `app` in turn, within the caller's queue
@@ -3991,11 +4056,28 @@ pub mod windows {
             return Err(msi_downgrade::Removal { error: format!("{} isn't registered with the Windows Installer", app.name), partly: false });
         }
         for (removed, m) in installs.iter().enumerate() {
+            let asks_permission = m.scope == MsiScope::PerMachine;
+            // A per-machine removal whose permission prompt is declined ends with 1603 and
+            // error 1730 ("you must be an Administrator"), which only the log tells apart.
+            let log = std::env::temp_dir().join(format!("{}-removal-{}.log", app.id, std::process::id()));
             let status = process::command(msiexec())
-                .args(["/x", &m.product_code, "/passive", "/norestart"])
+                .args(["/x", &m.product_code, "/passive", "/norestart", "/l*v"])
+                .arg(&log)
                 .status()
                 .map_err(|e| format!("couldn't start the Windows Installer ({e})"))
-                .and_then(|status| explain(status.code()));
+                .and_then(|status| {
+                    let refused =
+                        asks_permission && status.code() == Some(1603) && std::fs::read(&log).is_ok_and(|text| administrator_was_needed(&text));
+                    if refused { Err(PERMISSION_DECLINED.into()) } else { explain_asked(status.code(), asks_permission) }
+                });
+            // A real failure keeps its log and says where it is; anything else leaves nothing behind.
+            let status = match status {
+                Err(e) if e != PERMISSION_DECLINED && e != CANCELLED && log.is_file() => Err(format!("{e}. Its log is at {}", log.display())),
+                other => {
+                    let _ = std::fs::remove_file(&log);
+                    other
+                }
+            };
             if let Err(error) = status {
                 return Err(msi_downgrade::Removal { error, partly: removed > 0 });
             }
@@ -4434,6 +4516,50 @@ mod tests {
         // ...and a per-machine update asks for what per-machine-only packages already set
         // themselves, so it changes nothing for the current releases.
         assert_eq!(msi_scope_arguments(Some(MsiScope::PerMachine)), vec!["ALLUSERS=1"]);
+    }
+
+    #[test]
+    fn a_declined_windows_permission_is_told_apart_from_a_plain_cancel() {
+        // msiexec asked for permission itself: No (1602) is reported as such, never as a silent
+        // cancel or a success (#66).
+        assert_eq!(explain_asked(Some(1602), true), Err(PERMISSION_DECLINED.into()));
+        // Nothing was asked (a per-user install): 1602 is the progress window's own Cancel.
+        assert_eq!(explain_asked(Some(1602), false), Err(CANCELLED.into()));
+        // A policy that forbids the package is an error that names it, not a declined prompt.
+        for asked in [true, false] {
+            let policy = explain_asked(Some(1625), asked).unwrap_err();
+            assert!(policy.contains("1625") && policy.contains("administrator"), "{policy}");
+        }
+        // Every other outcome reads as before.
+        assert_eq!(explain_asked(Some(0), true), Ok(()));
+        assert_eq!(explain_asked(Some(1603), true), explain(Some(1603)));
+    }
+
+    #[test]
+    fn a_refusal_after_part_of_the_app_was_removed_is_not_reported_as_nothing_changed() {
+        let refused = |partly| msi_downgrade::Removal { error: PERMISSION_DECLINED.into(), partly };
+        assert_eq!(partly_removed("NAPS2", refused(false)), PERMISSION_DECLINED);
+        let partial = partly_removed("NAPS2", refused(true));
+        assert!(partial != PERMISSION_DECLINED && partial.contains("partly removed"), "{partial}");
+    }
+
+    #[test]
+    fn a_removal_refused_for_lack_of_permission_is_found_in_its_log() {
+        let utf16 = |text: &str| [0xFF, 0xFE].into_iter().chain(text.encode_utf16().flat_map(u16::to_le_bytes)).collect::<Vec<u8>>();
+        // Lines as a declined per-machine removal writes them (Windows 11, 29 Nov 2026), the
+        // message translated as on an Italian system: only the engine's note is matched.
+        let refused = "MSI (s) (10:9C) [08:33:19:571]: Note: 1: 1730 \r\nErrore 1730. Per rimuovere l'applicazione...\r\n";
+        assert!(administrator_was_needed(&utf16(refused)));
+        assert!(administrator_was_needed(refused.as_bytes()));
+        // Another error, a time of day or a product code with the same digits are not it.
+        for other in [
+            "MSI (s) (10:9C) [08:33:00:498]: Note: 1: 1717 2: NAPS2 \r\n",
+            "MSI (s) (10:9C) [17:30:00:000]: Note: 1: 2205 2:  3: Error \r\n",
+            "MSI (s) (10:9C) [08:33:00:498]: Note: 1: 1402 2: {30145F95-1730-4839} 3: 2 \r\n",
+            "Error 1730. You must be an Administrator to remove this application.\r\n",
+        ] {
+            assert!(!administrator_was_needed(&utf16(other)), "{other}");
+        }
     }
 
     #[cfg(target_os = "linux")]
@@ -5751,6 +5877,14 @@ mod tests {
         assert_eq!(kinds, [PackageKind::TarGz, PackageKind::AppImage]);
         for (appimage, flatpak) in [(true, true), (false, false), (false, true)] {
             assert!(!order_available_kinds(false, appimage, flatpak, true, true, false).contains(&PackageKind::TarGz));
+        }
+
+        // The reviewed app folder runs on the host: offered outside the sandbox, after the others.
+        for (appimage, flatpak, deb) in [(true, true, true), (false, false, false), (false, true, false)] {
+            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarXz));
+        }
+        for flatpak in [true, false] {
+            assert!(!order_available_kinds(true, false, flatpak, false, false, false).contains(&PackageKind::TarXz));
         }
     }
 

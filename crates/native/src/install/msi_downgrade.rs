@@ -27,7 +27,7 @@
 
 #![cfg_attr(not(windows), allow(dead_code))]
 
-use artcraft_launcher_core::protocol::CANCELLED;
+use artcraft_launcher_core::protocol::{CANCELLED, PERMISSION_DECLINED};
 
 use super::msi_batch::{self, DECLINED, LAUNCH_FAILED};
 
@@ -147,7 +147,7 @@ pub(super) fn no_session(app: &str, chosen: &str) -> String {
 
 /// A refused permission prompt reads as what happened, not as the cancel code.
 fn reason(error: &str) -> String {
-    if error == CANCELLED { "permission wasn't given".to_string() } else { error.to_string() }
+    if error == CANCELLED || error == PERMISSION_DECLINED { "permission wasn't given".to_string() } else { error.to_string() }
 }
 
 /// The step that stopped the elevated session, in its exit code: bit 29 (the "customer" bit, which
@@ -248,7 +248,7 @@ pub(super) fn report(ended: Ended, app: &str, chosen: &str, previous: &str) -> R
     };
     match ended {
         Ended::Done => Ok(()),
-        Ended::Declined => Err(Failed::without_put_back(CANCELLED.to_string())),
+        Ended::Declined => Err(Failed::without_put_back(PERMISSION_DECLINED.to_string())),
         Ended::RemovalFailed(code) => {
             Err(Failed::without_put_back(format!("{app} {previous} couldn't be removed ({}), so nothing was changed.", msiexec(code))))
         }

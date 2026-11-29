@@ -152,6 +152,7 @@
 	Stop waiting; the update can be started again later	Přestat čekat; aktualizaci lze spustit znovu později
 	Download again	Stáhnout znovu
 	Install cancelled	Instalace zrušena
+	Cancelled: Windows didn't get permission. Nothing was changed.	Zrušeno: Windows nedostal oprávnění. Nic se nezměnilo.
 	Install cancelled. The download is kept for the next try.	Instalace zrušena. Stažený soubor zůstane připravený pro další pokus.
 	Update cancelled	Aktualizace zrušena
 	Uninstall cancelled	Odinstalace zrušena

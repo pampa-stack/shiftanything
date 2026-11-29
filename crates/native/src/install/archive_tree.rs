@@ -1,15 +1,15 @@
 //! A self-contained app folder shipped as a reviewed `.tar.xz` (Linux).
 //!
 //! The archive is decompressed by the system `xz` and read by the `tar` crate, so no new
-//! dependency is needed. Nothing selects [`PackageKind::TarXz`](artcraft_launcher_core::PackageKind)
-//! yet: `artcraft_launcher_core::pending` holds the recipe until its lifecycle proof exists.
+//! dependency is needed. Only the reviewed Umi-OCR archive reaches it
+//! ([`PackageKind::TarXz`](artcraft_launcher_core::PackageKind), `artcraft_launcher_core::pending`).
 use std::ffi::OsStr;
 use std::io::Read;
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::{Component, Path, PathBuf};
 use std::process::Stdio;
 
-use artcraft_launcher_core::pending::ArchiveLayout;
+use artcraft_launcher_core::pending::{ArchiveLayout, SystemLibrary};
 
 use super::{CraftApp, Paths, SYSTEM_BIN_DIRS, find_in, single_top_folder, swap_into_place};
 
@@ -24,6 +24,58 @@ const MAX_UNPACKED_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 const MAX_TRAILING_BYTES: u64 = 1024 * 1024;
 /// How deep a folder the user added is followed when it is carried into an update.
 const MAX_CARRY_DEPTH: usize = 128;
+
+/// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
+/// (`lib64`) and Arch (`lib`). Some of them hold 32-bit libraries on some systems, so a file
+/// counts only when it is a 64-bit x86 library ([`x86_64_library`]).
+const LIBRARY_DIRS: [&str; 7] = ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/lib64", "/usr/lib", "/lib", "/usr/local/lib"];
+
+/// Refuses, before anything is downloaded, an install whose app couldn't start here: a library it
+/// loads from the system is missing, or its folder's path is one its entry can't start from.
+pub fn check_system(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Result<(), String> {
+    let folder = paths.apps().join(app.id);
+    if layout.plain_path_only && !plain_text_path(&folder) {
+        return Err(format!(
+            "{} can't start from {}: its start script needs a folder path without spaces. Set XDG_DATA_HOME to a folder without spaces, then try again.",
+            app.name,
+            folder.display()
+        ));
+    }
+    let dirs: Vec<&Path> = LIBRARY_DIRS.iter().map(Path::new).collect();
+    let missing = missing_libraries(layout, &dirs);
+    if missing.is_empty() {
+        return Ok(());
+    }
+    let files: Vec<&str> = missing.iter().map(|library| library.file).collect();
+    let packages: Vec<&str> = missing.iter().map(|library| library.debian_package).collect();
+    Err(format!(
+        "{} needs system libraries that aren't installed: {}. On Ubuntu or Debian install them with: sudo apt install {}",
+        app.name,
+        files.join(", "),
+        packages.join(" ")
+    ))
+}
+
+/// The libraries of `layout` that none of `dirs` holds as a 64-bit x86 library.
+fn missing_libraries<'a>(layout: &'a ArchiveLayout, dirs: &[&Path]) -> Vec<&'a SystemLibrary> {
+    layout.libraries.iter().filter(|library| !dirs.iter().any(|dir| x86_64_library(&dir.join(library.file)))).collect()
+}
+
+/// Whether `path` (or what it links to) is an ELF file for 64-bit little-endian x86: the only
+/// kind the app's own 64-bit libraries can load.
+fn x86_64_library(path: &Path) -> bool {
+    let mut header = [0u8; 20];
+    std::fs::File::open(path).and_then(|mut file| file.read_exact(&mut header)).is_ok()
+        && header[..4] == *b"\x7fELF"
+        && header[4] == 2
+        && header[5] == 1
+        && u16::from_le_bytes([header[18], header[19]]) == 0x3e
+}
+
+/// Whether an unquoted shell expansion keeps `path` one word: no whitespace and no glob character.
+fn plain_text_path(path: &Path) -> bool {
+    path.to_str().is_some_and(|text| !text.chars().any(|c| c.is_whitespace() || matches!(c, '*' | '?' | '[')))
+}
 
 fn plain_relative(path: &Path) -> bool {
     path.components().all(|part| matches!(part, Component::Normal(_)))
@@ -355,7 +407,8 @@ mod tests {
     use std::io::Write;
     use std::process::Command;
 
-    const LAYOUT: ArchiveLayout = ArchiveLayout { entry: "run.sh", keep: &["data/.settings"], user_folders: &[] };
+    const LAYOUT: ArchiveLayout =
+        ArchiveLayout { entry: "run.sh", keep: &["data/.settings"], user_folders: &[], libraries: &[], plain_path_only: false };
 
     enum Item<'a> {
         File(&'a str, &'a [u8], u32),
@@ -774,10 +827,22 @@ mod tests {
         let (root, paths) = setup();
         let good = archive(root.path(), "v1.tar.xz", &demo("1", "default"));
         let hostile: [ArchiveLayout; 4] = [
-            ArchiveLayout { entry: "run.sh", keep: &["../data/.settings"], user_folders: &[] },
-            ArchiveLayout { entry: "run.sh", keep: &["/etc/passwd"], user_folders: &[] },
-            ArchiveLayout { entry: "run.sh", keep: &[], user_folders: &[UserFolder { path: "plugins/../..", shipped: &[] }] },
-            ArchiveLayout { entry: "run.sh", keep: &[], user_folders: &[UserFolder { path: "plugins", shipped: &["a/b"] }] },
+            ArchiveLayout { entry: "run.sh", keep: &["../data/.settings"], user_folders: &[], libraries: &[], plain_path_only: false },
+            ArchiveLayout { entry: "run.sh", keep: &["/etc/passwd"], user_folders: &[], libraries: &[], plain_path_only: false },
+            ArchiveLayout {
+                entry: "run.sh",
+                keep: &[],
+                user_folders: &[UserFolder { path: "plugins/../..", shipped: &[] }],
+                libraries: &[],
+                plain_path_only: false,
+            },
+            ArchiveLayout {
+                entry: "run.sh",
+                keep: &[],
+                user_folders: &[UserFolder { path: "plugins", shipped: &["a/b"] }],
+                libraries: &[],
+                plain_path_only: false,
+            },
         ];
         for layout in &hostile {
             assert!(install(&app(), &good, layout, &paths).unwrap_err().contains("outside the app folder"));
@@ -848,6 +913,47 @@ mod tests {
         let mut items = vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"#!/bin/sh\necho 2\n", 0o755)];
         items.extend(names.iter().map(|name| Item::File(name, b"", 0o644)));
         tar_bytes(&items)
+    }
+
+    #[test]
+    fn an_install_that_could_not_start_is_refused_before_the_download() {
+        let root = tempfile::tempdir().unwrap();
+        let libs = root.path().join("lib");
+        std::fs::create_dir(&libs).unwrap();
+        let dirs = [libs.as_path()];
+        let layout = &UMI_OCR_LAYOUT;
+        assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len());
+        // The start of an ELF header: 64-bit, little-endian, x86-64 (or 32-bit x86 with `class` 1).
+        let elf = |class: u8, data: u8, machine: u16| {
+            let mut header = vec![0x7f, b'E', b'L', b'F', class, data];
+            header.resize(18, 0);
+            header.extend(machine.to_le_bytes());
+            header
+        };
+        // Each field alone: 32-bit, big-endian, another machine (aarch64), and too short to read.
+        for (wrong, header) in
+            [("32-bit", elf(1, 1, 0x3e)), ("big-endian", elf(2, 2, 0x3e)), ("aarch64", elf(2, 1, 0xb7)), ("short", elf(2, 1, 0x3e)[..19].to_vec())]
+        {
+            for library in layout.libraries {
+                std::fs::write(libs.join(library.file), &header).unwrap();
+            }
+            assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len(), "a {wrong} file can't be loaded");
+        }
+        for library in layout.libraries {
+            std::fs::write(libs.join(library.file), elf(2, 1, 0x3e)).unwrap();
+        }
+        assert!(missing_libraries(layout, &dirs).is_empty());
+        std::fs::remove_file(libs.join(layout.libraries[0].file)).unwrap();
+        let missing: Vec<&str> = missing_libraries(layout, &dirs).iter().map(|library| library.file).collect();
+        assert_eq!(missing, [layout.libraries[0].file]);
+
+        // A data folder with a space is refused for an entry that can't quote its own path.
+        let spaced = tempfile::tempdir().unwrap();
+        let paths = Paths::under(&spaced.path().join("My Apps"));
+        assert!(check_system(&app(), layout, &paths).unwrap_err().contains("without spaces"));
+        let tolerant = ArchiveLayout { plain_path_only: false, libraries: &[], ..LAYOUT };
+        assert!(check_system(&app(), &tolerant, &paths).is_ok());
+        assert!(!plain_text_path(Path::new("/data/a*b/apps")));
     }
 
     #[test]

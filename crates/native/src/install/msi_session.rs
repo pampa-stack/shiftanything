@@ -130,7 +130,7 @@ fn sibling(manifest: &Path, extension: &str) -> PathBuf {
 /// installing one by one.
 #[cfg(windows)]
 pub(super) fn call(_command: &[OsString], targets: &[OsString]) -> Vec<Result<(), String>> {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
 
     let (mut outcomes, joined, mut held) = join(targets, &signed_by_this_launcher);
     let Some((_, first)) = joined.first() else {
@@ -151,7 +151,7 @@ pub(super) fn call(_command: &[OsString], targets: &[OsString]) -> Vec<Result<()
         Prompt::Declined => {
             log::info!("the shared permission prompt was declined");
             for (at, _) in &joined {
-                outcomes[*at] = Err(CANCELLED.to_string());
+                outcomes[*at] = Err(PERMISSION_DECLINED.to_string());
             }
         }
         Prompt::Failed(e) => {

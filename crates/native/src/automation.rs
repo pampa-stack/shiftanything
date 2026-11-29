@@ -21,7 +21,7 @@ pub fn take_request() -> Option<Request> {
     take_request_in(&root().ok()?)
 }
 
-pub(crate) fn take_request_in(root: &std::path::Path) -> Option<Request> {
+pub fn take_request_in(root: &std::path::Path) -> Option<Request> {
     if std::fs::symlink_metadata(root).is_ok_and(|metadata| metadata.file_type().is_symlink()) {
         return None;
     }
@@ -73,6 +73,67 @@ pub(crate) fn publish_in(root: &std::path::Path, snapshot: &Snapshot) {
     {
         log::warn!("automation snapshot unavailable: {error}");
     }
+}
+
+/// Why a request could not be queued for approval.
+#[derive(Debug, PartialEq, Eq)]
+pub enum QueueError {
+    /// Another request already waits for the launcher; it is never overwritten.
+    Busy,
+    Unavailable(String),
+}
+
+/// The private bridge folder shared with the launcher and the scoped catalog MCP.
+pub fn directory() -> Result<PathBuf, String> {
+    root()
+}
+
+/// Queue a request on the same bridge `tools/mcp_catalogo.py` writes: a closed, complete file is
+/// hard-linked to `request.json`, which never replaces a queued request (or anything planted there).
+pub fn queue_in(root: &std::path::Path, request: &Request) -> Result<(), QueueError> {
+    use std::io::Write;
+    if std::fs::symlink_metadata(root).is_ok_and(|metadata| metadata.file_type().is_symlink()) {
+        return Err(QueueError::Unavailable("automation directory is a symlink".into()));
+    }
+    let bytes = serde_json::to_vec(request).map_err(|error| QueueError::Unavailable(error.to_string()))?;
+    let mut staging = tempfile::Builder::new().prefix(".request-").tempfile_in(root).map_err(|error| QueueError::Unavailable(error.to_string()))?;
+    staging.write_all(&bytes).and_then(|()| staging.as_file().sync_all()).map_err(|error| QueueError::Unavailable(error.to_string()))?;
+    match std::fs::hard_link(staging.path(), root.join("request.json")) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => Err(QueueError::Busy),
+        Err(error) => Err(QueueError::Unavailable(error.to_string())),
+    }
+}
+
+/// The inventory last published for the bridge, read like the MCP reads it: a regular file with
+/// one link, never followed through a symlink, at most 1 MiB.
+pub fn published_snapshot_in(root: &std::path::Path) -> Option<Snapshot> {
+    const LIMIT: u64 = 1_048_576;
+    if std::fs::symlink_metadata(root).is_ok_and(|metadata| metadata.file_type().is_symlink()) {
+        return None;
+    }
+    let path = root.join("snapshot.json");
+    if !std::fs::symlink_metadata(&path).is_ok_and(|m| m.is_file() && !m.file_type().is_symlink() && m.len() <= LIMIT) {
+        return None;
+    }
+    #[cfg(unix)]
+    let file =
+        std::fs::File::from(rustix::fs::open(&path, rustix::fs::OFlags::RDONLY | rustix::fs::OFlags::NOFOLLOW, rustix::fs::Mode::empty()).ok()?);
+    #[cfg(not(unix))]
+    let file = std::fs::File::open(&path).ok()?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if file.metadata().ok()?.nlink() != 1 {
+            return None;
+        }
+    }
+    let mut bytes = Vec::new();
+    file.take(LIMIT + 1).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 > LIMIT {
+        return None;
+    }
+    serde_json::from_slice(&bytes).ok()
 }
 
 /// Materialize the audited stdio server in the launcher's own profile, never in a client profile.
@@ -194,5 +255,45 @@ mod executable_tests {
         let resolved = super::uv_from_candidates([missing, file.clone()]).unwrap();
         assert!(resolved.is_absolute());
         assert_eq!(resolved, std::fs::canonicalize(file).unwrap());
+    }
+}
+#[cfg(test)]
+mod queue_tests {
+    use artcraft_launcher_core::automation::{Operation, Request};
+
+    fn request(id: &str) -> Request {
+        Request { id: id.into(), operation: Operation::Install, apps: vec!["handy".into()] }
+    }
+
+    #[test]
+    fn queued_request_is_what_the_launcher_takes_and_a_queued_one_is_never_replaced() {
+        let root = tempfile::tempdir().unwrap();
+        super::queue_in(root.path(), &request("first")).unwrap();
+        assert_eq!(super::queue_in(root.path(), &request("second")), Err(super::QueueError::Busy));
+        let taken = super::take_request_in(root.path()).unwrap();
+        assert_eq!(taken.id, "first");
+        super::queue_in(root.path(), &request("second")).unwrap();
+        assert_eq!(super::take_request_in(root.path()).unwrap().id, "second");
+        let leftovers: Vec<_> = std::fs::read_dir(root.path()).unwrap().collect();
+        assert!(leftovers.is_empty(), "staging files must not stay behind");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_planted_link_blocks_the_queue_instead_of_being_followed() {
+        let root = tempfile::tempdir().unwrap();
+        let outside = root.path().join("outside");
+        std::fs::create_dir(&outside).unwrap();
+        let bridge = root.path().join("bridge");
+        std::fs::create_dir(&bridge).unwrap();
+        std::os::unix::fs::symlink(outside.join("target.json"), bridge.join("request.json")).unwrap();
+        assert_eq!(super::queue_in(&bridge, &request("first")), Err(super::QueueError::Busy));
+        assert!(!outside.join("target.json").exists());
+        std::fs::write(outside.join("snapshot.json"), b"{\"updated_at\":1,\"apps\":[],\"results\":{}}").unwrap();
+        std::os::unix::fs::symlink(outside.join("snapshot.json"), bridge.join("snapshot.json")).unwrap();
+        assert!(super::published_snapshot_in(&bridge).is_none());
+        std::fs::remove_file(bridge.join("snapshot.json")).unwrap();
+        std::fs::copy(outside.join("snapshot.json"), bridge.join("snapshot.json")).unwrap();
+        assert_eq!(super::published_snapshot_in(&bridge).unwrap().updated_at, 1);
     }
 }

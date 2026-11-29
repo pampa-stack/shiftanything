@@ -23,6 +23,9 @@
 | Mac con chip Apple serie M | `.dmg` notarizzato |
 | Ubuntu 24.04 (x64) | `.deb` |
 | Linux (x64) | `.tar.gz` portatile. Le dipendenze sono nel README incluso. |
+| Windows 11 (x64) | Setup `.exe`, ancora senza firma Microsoft |
+
+Windows potrebbe mostrare "Windows ha protetto il PC": clicca Ulteriori informazioni e poi Esegui comunque.
 
 Scarica il pacchetto dalla [landing di Sh*ftAnything](https://promptica.it/shiftanything). Trovi checksum e disponibilità per piattaforma nell’[ultima release](https://github.com/pampa-stack/shiftanything/releases/latest).
 

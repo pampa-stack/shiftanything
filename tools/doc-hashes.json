@@ -125,7 +125,7 @@
       "source": "https://easyappointments.org/documentation/rest-api/"
     },
     "ebook2audiobook": {
-      "hash": "bcd9b3a3fd4db76fade0a3a9296d0c3cd6819d9e",
+      "hash": "9a01cce88296324cca6c2f8cff4a6e20f0ff3082",
       "source": "https://github.com/DrewThomasson/ebook2audiobook#readme"
     },
     "effectcraft": {
@@ -141,7 +141,7 @@
       "source": "https://docs.espocrm.com/development/api/"
     },
     "figcraft": {
-      "hash": "5610d23edd0b25f6c62e4fc9e1708a827cc83977",
+      "hash": "ae9c3f5bbc8458c05b9328b8b6d293d27ac65911",
       "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md"
     },
     "filmcraft": {
@@ -164,6 +164,10 @@
       "hash": "e26fec5ef09ea4bdea5007c7f56d7aa632ee6cf7e973b2716668d3ac28b62008",
       "source": "https://fleetdm.com/docs/api/rest-api"
     },
+    "floorp": {
+      "hash": "ecbd6e62a64f0847e524e941ce7249a7a5a8eba3",
+      "source": "https://github.com/Floorp-Projects/floorp-mcp-server"
+    },
     "fontforge": {
       "hash": "3a4db0bc71fc5ffc82bed9f623085d5fbb8a9b59e7bbdeae25ecc1cfecfceaa6",
       "source": "https://fontforge.org/docs/scripting/python.html"
@@ -173,7 +177,7 @@
       "source": "https://docs.frappe.io/framework/user/en/guides/integration/rest_api"
     },
     "frappe-helpdesk": {
-      "hash": "5ab308b6a7dc46deecd01620a284aba31f9fb4292d9e66c0611ceb9452c402be",
+      "hash": "b43234b70174eb55b06c515532befa601cc455095ed64f4e03ea5c5f31c7eea4",
       "source": "https://docs.frappe.io/helpdesk/ai-agents"
     },
     "free": {
@@ -285,7 +289,7 @@
       "source": "https://kaneo.app/docs/core/integrations/mcp"
     },
     "keepassxc": {
-      "hash": "5fd076f6e0361c0414913002542d0d46f50aecf4",
+      "hash": "27d147cb775ccc277ebc14c732568f261377ad45",
       "source": "https://github.com/keepassxreboot/keepassxc/blob/develop/docs/man/keepassxc-cli.1.adoc"
     },
     "keila": {
@@ -343,6 +347,10 @@
     "live-helper-chat": {
       "hash": "65ac2e5bc2eefe6ad1d1ae3f954b0cbfbc2b299cfbe2e84f9d2fa8cc889ad2aa",
       "source": "https://doc.livehelperchat.com/docs/mcp-setup"
+    },
+    "localai": {
+      "hash": "b852bd4961b1135617ec02326a01524251493da3960df287932958983c7ce674",
+      "source": "https://localai.io/docs/api/"
     },
     "locally-uncensored": {
       "hash": "c1100ea28bcafc587c4db33cd7e9b46a8035323d",
@@ -437,7 +445,7 @@
       "source": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md#orchestrate-openmausbot-over-mcp"
     },
     "openpencil": {
-      "hash": "cb0ca6d1af36ab2220eba36e9c2ec642dad3dd007d3a00cf999bc1ff47aab891",
+      "hash": "138893e4944515b616ea453d3f392d4fb9fe06045c6c1e94f6cded97cabfb179",
       "source": "https://openpencil.dev/programmable/mcp-server"
     },
     "openproject": {
@@ -569,7 +577,7 @@
       "source": "https://github.com/TheJoeFin/Text-Grab#command-line-interface"
     },
     "texturecraft": {
-      "hash": "8233c5a74c698114db897a7ce1cc4445f95dab65",
+      "hash": "9c65e129e52804d2ef149ddd3a74db4bef8b0ca0",
       "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md"
     },
     "trilium": {
@@ -581,7 +589,7 @@
       "source": "https://docs.umami.is/docs/mcp"
     },
     "vectorcraft": {
-      "hash": "8c817c55c9a7b4be2bfec798779936292ee176b7",
+      "hash": "ad6a5f95be009a17ead4e5937e16e3674f678c6d",
       "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md"
     },
     "vibe-kanban": {

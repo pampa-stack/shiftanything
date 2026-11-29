@@ -2291,9 +2291,8 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "none"
       }
     ],
     "functions": {
@@ -3054,9 +3053,8 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "none"
       }
     ],
     "functions": {
@@ -3529,24 +3527,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.19.1",
-      "date": "2026-11-12",
-      "source": "https://github.com/storytold/gridcraft/releases/tag/v0.19.1",
+      "version": "v0.20.0",
+      "date": "2026-11-29",
+      "source": "https://github.com/storytold/gridcraft/releases/tag/v0.20.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 48400904,
-          "size_max": 53695106
+          "size_min": 57661960,
+          "size_max": 64781604
         },
         {
           "platform": "macos",
-          "size_min": 86664178,
-          "size_max": 86664178
+          "size_min": 104461070,
+          "size_max": 104461070
         },
         {
           "platform": "windows",
-          "size_min": 39583744,
-          "size_max": 52149109
+          "size_min": 47099904,
+          "size_max": 63113797
         }
       ]
     }
@@ -3575,9 +3573,8 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "key"
       }
     ],
     "functions": {
@@ -5492,9 +5489,8 @@
         "kind": "cli",
         "official": true,
         "source": "https://github.com/keepassxreboot/keepassxc/blob/develop/docs/man/keepassxc-cli.1.adoc",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "key"
       }
     ],
     "functions": {
@@ -11660,24 +11656,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v12.21.2",
-      "date": "2026-11-13",
-      "source": "https://github.com/Floorp-Projects/Floorp/releases/tag/v12.21.2",
+      "version": "v12.21.3",
+      "date": "2026-11-29",
+      "source": "https://github.com/Floorp-Projects/Floorp/releases/tag/v12.21.3",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 98528888,
-          "size_max": 116456758
+          "size_min": 103420052,
+          "size_max": 121113134
         },
         {
           "platform": "macos",
-          "size_min": 262628533,
-          "size_max": 262628533
+          "size_min": 263902666,
+          "size_max": 263902666
         },
         {
           "platform": "windows",
           "size_min": 4414288,
-          "size_max": 118057344
+          "size_max": 118727616
         }
       ]
     }
@@ -22065,14 +22061,14 @@
       "source": "https://github.com/iina/iina"
     },
     "release": {
-      "version": "v1.5.1",
-      "date": "2026-11-06",
-      "source": "https://github.com/iina/iina/releases/tag/v1.5.1",
+      "version": "v1.5.2",
+      "date": "2026-11-29",
+      "source": "https://github.com/iina/iina/releases/tag/v1.5.2",
       "packages": [
         {
           "platform": "macos",
-          "size_min": 113092405,
-          "size_max": 113092405
+          "size_min": 112444318,
+          "size_max": 112444318
         }
       ]
     },
@@ -28207,19 +28203,19 @@
       "windows": "https://docs.openclaw.ai/web/control-ui"
     },
     "release": {
-      "version": "2026.11.10",
-      "date": "2026-11-25",
-      "source": "https://github.com/openclaw/openclaw/releases/tag/v2026.11.10",
+      "version": "v2026.11.11",
+      "date": "2026-11-29",
+      "source": "https://github.com/openclaw/openclaw/releases/tag/v2026.11.11",
       "packages": [
         {
           "platform": "macos",
-          "size_min": 248813181,
-          "size_max": 381959331
+          "size_min": 249192004,
+          "size_max": 382094276
         },
         {
           "platform": "linux",
-          "size_min": 422091012,
-          "size_max": 498661880
+          "size_min": 422038670,
+          "size_max": 498674168
         }
       ]
     }
@@ -30490,9 +30486,8 @@
         "kind": "cli",
         "official": true,
         "source": "https://github.com/DrewThomasson/ebook2audiobook#readme",
-        "verified_at": "2026-11-27",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "none"
       }
     ],
     "functions": {
@@ -30518,9 +30513,9 @@
     },
     "platform_support": {},
     "release": {
-      "version": "v26.11.25",
-      "date": "2026-11-24",
-      "source": "https://github.com/DrewThomasson/ebook2audiobook/releases/tag/v26.11.25",
+      "version": "v26.11.30",
+      "date": "2026-11-29",
+      "source": "https://github.com/DrewThomasson/ebook2audiobook/releases/tag/v26.11.30",
       "packages": []
     }
   },
@@ -31034,24 +31029,24 @@
       "windows": "https://github.com/yetone/magpie/releases/tag/v0.1.4915"
     },
     "release": {
-      "version": "v0.1.5061",
-      "date": "2026-11-28",
-      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5061",
+      "version": "v0.1.5076",
+      "date": "2026-11-29",
+      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5076",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 95261952,
-          "size_max": 103108952
+          "size_min": 95485408,
+          "size_max": 103361080
         },
         {
           "platform": "macos",
-          "size_min": 42695868,
-          "size_max": 52129452
+          "size_min": 42771627,
+          "size_max": 52324214
         },
         {
           "platform": "windows",
-          "size_min": 99680768,
-          "size_max": 108477952
+          "size_min": 99821568,
+          "size_max": 108632576
         }
       ]
     }
@@ -31255,9 +31250,9 @@
     },
     "platform_support": {},
     "release": {
-      "version": "v0.9.104",
-      "date": "2026-11-27",
-      "source": "https://github.com/heygen-com/hyperframes/releases/tag/v0.9.104",
+      "version": "v0.9.106",
+      "date": "2026-11-29",
+      "source": "https://github.com/heygen-com/hyperframes/releases/tag/v0.9.106",
       "packages": []
     }
   },
@@ -35209,24 +35204,24 @@
       "windows": "https://github.com/mudler/LocalAI/releases/tag/v5.0.1"
     },
     "release": {
-      "version": "v5.0.1",
-      "date": "2026-11-20",
-      "source": "https://github.com/mudler/LocalAI/releases/tag/v5.0.1",
+      "version": "v5.1.0",
+      "date": "2026-11-29",
+      "source": "https://github.com/mudler/LocalAI/releases/tag/v5.1.0",
       "packages": [
         {
           "platform": "macos",
-          "size_min": 116677563,
-          "size_max": 120740780
+          "size_min": 116708569,
+          "size_max": 120789395
         },
         {
           "platform": "linux",
-          "size_min": 118617038,
-          "size_max": 137495923
+          "size_min": 118662256,
+          "size_max": 137541102
         },
         {
           "platform": "windows",
-          "size_min": 121880758,
-          "size_max": 153962274
+          "size_min": 121917940,
+          "size_max": 154005664
         }
       ]
     }
@@ -44098,9 +44093,15 @@
         "kind": "mcp",
         "official": true,
         "source": "https://docs.frappe.io/helpdesk/ai-agents",
-        "verified_at": "2026-11-27",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/frappe/frappectl#readme",
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
       }
     ],
     "functions": {
@@ -46987,9 +46988,8 @@
         "kind": "mcp",
         "official": true,
         "source": "https://openpencil.dev/programmable/mcp-server",
-        "verified_at": "2026-11-27",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-11-29",
+        "auth": "key"
       }
     ],
     "functions": {

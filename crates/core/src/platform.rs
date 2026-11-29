@@ -392,6 +392,15 @@ fn reviewed_mac_archive(stems: &[&str]) -> Option<(PackageKind, AssetMatcher)> {
     recipes.into_iter().find(|(id, _, _)| stems.contains(id)).map(|(_, kind, matches_asset)| (kind, matches_asset))
 }
 
+/// The reviewed Umi-OCR archive of `release`, when `kinds` takes it. It is the only `.tar.xz` app
+/// folder the launcher installs: [`parse_asset_name`] reads no `.tar.xz` name for any other app.
+fn umi_ocr_archive<'a>(release: &'a Release, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    if !kinds.contains(&PackageKind::TarXz) {
+        return None;
+    }
+    release.assets.iter().find(|asset| crate::pending::umi_ocr_asset(release, asset)).map(|asset| (asset, PackageKind::TarXz))
+}
+
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -404,6 +413,9 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
 
     if !recipe_platform_verified(stems, platform) {
         return None;
+    }
+    if stems.contains(&crate::curated::UMI_OCR.id) {
+        return umi_ocr_archive(release, kinds);
     }
     if platform.os == Os::Linux && stems.contains(&crate::curated::NAPS2.id) {
         if !kinds.contains(&PackageKind::Flatpak) {
@@ -734,6 +746,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if stems.contains(&crate::curated::UMI_OCR.id) {
+        return platform == linux_x64;
+    }
     if platform.os == Os::MacOs && [crate::curated::RUFFLE.id, crate::curated::SIGIL.id].iter().any(|id| stems.contains(id)) {
         return platform == mac_arm64;
     }

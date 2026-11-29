@@ -1,0 +1,8 @@
+.
+./UmiOCR-data
+./UmiOCR-data/.pre_settings
+./UmiOCR-data/.settings
+./UmiOCR-data/plugins
+./UmiOCR-data/plugins/shift-qa-plugin
+./UmiOCR-data/plugins/shift-qa-plugin/README.txt
+./UmiOCR-data/themes.json

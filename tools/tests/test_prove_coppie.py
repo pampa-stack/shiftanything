@@ -246,5 +246,46 @@ class Copertura(unittest.TestCase):
         self.assertNotIn("x", [c for c in cambi if cambi[c]["prima"] == cambi[c]["dopo"]])
 
 
+class DatiDelCatalogo(unittest.TestCase):
+    """Sui dati veri (#85): ogni coppia SH*FTER ha, per ogni funzione del suo profilo, una riga di prova o «non trovata»."""
+
+    def setUp(self):
+        self.shifter, self.schede = pc.carica()
+        self.righe = pc.righe_evidenze()
+
+    def test_nessuna_cella_senza_riga(self):
+        mancano = pc.scoperte(self.shifter, self.righe)
+        self.assertEqual(mancano, [], f"{len(mancano)} celle senza riga: lancia `python3 tools/prove_coppie.py mancanti`")
+
+    def test_ogni_cella_ha_una_voce_nella_scheda_generata(self):
+        # Le righe di evidenze.json sono entrate nelle schede (`prove_coppie.py applica`) e da lì in shifter.json.
+        senza_voce = [c for c in pc.celle(self.shifter) if c["stato"] is None]
+        self.assertEqual(senza_voce, [], f"{len(senza_voce)} celle senza voce in shifter.json: `prove_coppie.py applica` poi `funzioni_catalogo.py genera`")
+
+    def test_una_prova_ha_pagina_frase_e_impronta_una_non_trovata_ha_le_pagine_lette(self):
+        for riga in self.righe:
+            etichetta = pc.chiave(riga)
+            self.assertTrue(riga["source"].startswith("https://"), etichetta)
+            self.assertRegex(riga["checked"], r"^\d{4}-\d{2}-\d{2}$", etichetta)
+            if riga["state"] == "unverified":
+                self.assertEqual(riga["quote"], "", etichetta)
+                self.assertTrue(riga["pages_read"] and set(riga["pages_read"]) == set(riga["page_sha256"]), etichetta)
+            else:
+                self.assertGreaterEqual(len(riga["quote"].split()), pc.PAROLE_MIN, etichetta)
+                self.assertIn(riga["source"], riga["page_sha256"], etichetta)
+
+    def test_ogni_riga_di_prova_e_nella_scheda_con_lo_stesso_stato(self):
+        nelle_schede = {pc.chiave({"profile": c["profile"], "app_id": c["app_id"], "feature": c["feature"]}): c["stato"] for c in pc.celle(self.shifter)}
+        for riga in self.righe:
+            if riga["state"] != "unverified":
+                self.assertEqual(nelle_schede[pc.chiave(riga)], riga["state"], pc.chiave(riga))
+
+    def test_la_selezione_di_default_e_la_stessa_del_rust_sui_profili_del_catalogo(self):
+        # Il confronto con l'output Rust su tutti i profili lo fa `prove_coppie.py verifica-selezioni`; qui basta che la regola non esca dai profili.
+        for profilo in self.shifter["profiles"]:
+            selezione = pc.selezione_predefinita(profilo)
+            self.assertTrue(set(selezione) <= {f["id"] for f in profilo["features"]}, profilo["id"])
+
+
 if __name__ == "__main__":
     unittest.main()

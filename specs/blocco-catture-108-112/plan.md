@@ -35,3 +35,7 @@ Tabella «pezzo → repo che lo fa già»: in `spec.md`. Nostro codice nuovo = c
 - **Firme e dimensioni di macOS cambiano** con le versioni: l'elenco è una costante in cima al modulo, e `sconosciuta` ferma quel che non si sa leggere.
 - **Hook non installato / `--no-verify`**: il controllo c'è anche nei controlli PR (albero), ma solo su PR di autori ammessi e sull'albero in cima.
 - **Il controllo legge byte di terzi** (PNG di una PR): solo intestazioni, decompressione con tetto, nessun codice eseguito; sul VPS gira nel contenitore senza rete.
+
+## Dopo la critica (versione 2)
+
+Vedi `critica.md`. Cambiato rispetto a sopra: regola dei pallini sui pixel; `APPL` da solo non è un segno; budget di decompressione per file; `git log --raw` per le triple commit/percorso, `--not --remotes=<remote>` per i rami nuovi; lettura dei blob in streaming con tetto; hook che preferisce il ramo base; SVG con immagini dentro e filmati segnalati; subTest per immagine; runner `vps/catture` separato; provenienza per le misure da schermo; elenco per SHA-256 chiuso; provenienza di #112 in `docs/screenshots/media-provenance.json`.

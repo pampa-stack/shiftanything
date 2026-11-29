@@ -85,9 +85,13 @@ def regole(trovate) -> set:
 
 class ClassificaTests(unittest.TestCase):
     def test_a_full_screen_png_is_refused(self):
-        for misura in ((2940, 1912), (1440, 900), (1280, 800), (3024, 1964), (1920, 1080)):
+        for misura in ((1440, 900), (1280, 800), (1920, 1080)):
             trovate = cc.classifica("docs/verification/x/uno.png", png(*misura))
             self.assertEqual(regole(trovate), {"schermo"}, misura)
+
+    def test_the_size_of_a_mac_screen_is_refused_as_macos_not_as_something_provenance_can_excuse(self):
+        for misura in ((2940, 1912), (3024, 1964), (1512, 982)):
+            self.assertEqual(regole(cc.classifica("docs/verification/x/uno.png", png(*misura))), {"macos"}, misura)
 
     def test_a_cropped_window_passes(self):
         self.assertEqual(cc.classifica("docs/verification/x/finestra.png", png(1333, 777)), [])
@@ -176,7 +180,7 @@ class ClassificaTests(unittest.TestCase):
         self.assertIn("sconosciuta", regole(cc.classifica("docs/x/a.jpg", png(1111, 650))))
 
     def test_an_image_renamed_to_a_text_file_is_still_classified(self):
-        self.assertEqual(regole(cc.classifica("docs/x/nota.txt", png(2940, 1912))), {"schermo"})
+        self.assertEqual(regole(cc.classifica("docs/x/nota.txt", png(1440, 900))), {"schermo"})
         self.assertEqual(cc.classifica("docs/x/nota.txt", b"solo testo"), [])
 
     def test_many_small_compressed_chunks_share_one_budget_per_file(self):
@@ -197,7 +201,7 @@ class ClassificaTests(unittest.TestCase):
         self.assertLess(time.monotonic() - inizio, 20)
 
     def test_jpeg_sizes_exif_and_icc_in_several_segments(self):
-        self.assertEqual(regole(cc.classifica("docs/x/a.jpg", jpeg(2940, 1912))), {"schermo"})
+        self.assertEqual(regole(cc.classifica("docs/x/a.jpg", jpeg(1440, 900))), {"schermo"})
         self.assertEqual(cc.classifica("docs/x/a.jpg", jpeg(1111, 650)), [])
         exif = jpeg(1111, 650, [(0xE1, b"Exif\0\0MM\0*" + b"Apple\0")])
         self.assertEqual(regole(cc.classifica("docs/x/a.jpeg", exif)), {"macos"})
@@ -215,6 +219,50 @@ class ClassificaTests(unittest.TestCase):
     def test_garbage_never_raises(self):
         for dati in (b"\x89PNG\r\n\x1a\n" + os.urandom(300), b"\xff\xd8\xff" + os.urandom(300), b"RIFF\0\0\0\0WEBP" + os.urandom(300), b"GIF89a" + os.urandom(5)):
             cc.classifica("docs/x/a.png", dati)
+
+
+def voce(immagine: bytes, macchina="linux", cattura="finestra", come="Xvfb, profilo isolato, ritaglio della sola finestra") -> dict:
+    return {"file": "x.png", "sha256": hashlib.sha256(immagine).hexdigest(), "macchina": macchina, "cattura": cattura, "come": come}
+
+
+class ProvenienzaTests(unittest.TestCase):
+    """Una misura da schermo passa se la provenienza dice Linux o VM e finestra sola; i segni di macOS bloccano sempre."""
+
+    def setUp(self):
+        self.cartella = tempfile.TemporaryDirectory()
+        self.addCleanup(self.cartella.cleanup)
+        self.radice = Path(self.cartella.name)
+
+    def con(self, immagine: bytes, *voci, dove="docs/verification/p", percorso="docs/verification/p/x.png"):
+        (self.radice / dove).mkdir(parents=True, exist_ok=True)
+        (self.radice / dove / cc.FILE_PROVENIENZA).write_text(json.dumps({"catture": list(voci)}), encoding="utf-8")
+        return cc.classifica(percorso, immagine, provenienza=cc.ProvenienzaAlbero(self.radice))
+
+    def test_a_screen_size_image_without_provenance_is_refused_and_with_it_passes(self):
+        immagine = png(1440, 900)
+        self.assertEqual(regole(cc.classifica("docs/verification/p/x.png", immagine, provenienza=cc.ProvenienzaAlbero(self.radice))), {"schermo"})
+        self.assertEqual(self.con(immagine, voce(immagine)), [])
+        self.assertEqual(self.con(immagine, voce(immagine, macchina="vm-windows")), [])
+
+    def test_the_provenance_of_a_folder_above_counts(self):
+        immagine = png(1440, 900)
+        self.assertEqual(self.con(immagine, voce(immagine), dove="docs", percorso="docs/verification/p/x.png"), [])
+
+    def test_provenance_that_does_not_say_linux_or_vm_and_only_the_window_does_not_count(self):
+        immagine = png(1440, 900)
+        for sbagliata in (voce(immagine, macchina="mac"), voce(immagine, macchina="macos"), voce(immagine, cattura="schermo"),
+                          voce(immagine, come="boh"), voce(png(1440, 901)), {**voce(immagine), "sha256": "xyz"}):
+            self.assertEqual(regole(self.con(immagine, sbagliata)), {"schermo"}, sbagliata)
+
+    def test_the_signs_of_macos_are_refused_even_with_provenance(self):
+        for immagine in (png(1111, 650, iccp=("Display P3", profilo())), png_con_pallini(), png(2940, 1912), png(1440, 900, iccp=("Display P3", profilo()))):
+            trovate = self.con(immagine, voce(immagine))
+            self.assertIn("macos", regole(trovate))
+
+    def test_a_name_from_a_mac_is_refused_even_with_provenance(self):
+        immagine = png(1440, 900)
+        trovate = self.con(immagine, voce(immagine), percorso="docs/verification/p/macos-x.png")
+        self.assertEqual(regole(trovate), {"nome"})
 
 
 class ElencoTests(unittest.TestCase):
@@ -247,8 +295,11 @@ class ElencoTests(unittest.TestCase):
         elenco = self.carica([{**base, "regole": ["macos"], "terze": True, "fonte": "https://example.invalid/icona.png"}])
         self.assertEqual(elenco.scusate["a" * 64], {"macos"})
 
-    def test_the_list_of_the_repository_is_valid(self):
-        cc.carica_elenco(cc.ELENCO)
+    def test_the_list_of_the_repository_is_valid_and_does_not_grow(self):
+        # L'elenco per SHA-256 vale solo per le immagini che c'erano prima del controllo (#108). Una cattura nuova con la misura di uno
+        # schermo passa con la provenienza (media-provenance.json), non con una riga qui: chi allarga l'elenco deve cambiare questo numero in revisione.
+        elenco = cc.carica_elenco(cc.ELENCO)
+        self.assertLessEqual(len(elenco.scusate), 665)
 
 
 class TreeAndPushTests(unittest.TestCase):
@@ -354,6 +405,28 @@ class TreeAndPushTests(unittest.TestCase):
         self.git(copia, "checkout", "-q", "-b", "f/da-cancellare")
         self.assertEqual(self.spingi(copia, "origin", "f/da-cancellare").returncode, 0)
         self.assertEqual(self.spingi(copia, "origin", "--delete", "f/da-cancellare").returncode, 0)
+
+    def test_a_screen_size_image_passes_the_push_when_its_provenance_is_in_the_same_commit_or_before_but_not_after(self):
+        copia = self.repo_con_remoto()
+        self.installa(copia)
+        self.git(copia, "checkout", "-q", "-b", "f/prove")
+        immagine = png(1440, 900)
+        dopo = {"catture": [voce(immagine)]}
+        self.scrivi(copia, "docs/verification/p/x.png", immagine)
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "immagine senza provenienza")
+        self.scrivi(copia, "docs/verification/p/media-provenance.json", json.dumps(dopo).encode())
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "provenienza dopo")
+        self.assertNotEqual(self.spingi(copia, "origin", "f/prove").returncode, 0)
+        # stessa immagine e provenienza nello stesso commit
+        self.git(copia, "checkout", "-q", "-b", "f/prove2", "main")
+        self.scrivi(copia, "docs/verification/p/x.png", immagine)
+        self.scrivi(copia, "docs/verification/p/media-provenance.json", json.dumps(dopo).encode())
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "immagine e provenienza")
+        ok = self.spingi(copia, "origin", "f/prove2")
+        self.assertEqual(ok.returncode, 0, ok.stderr)
 
     def test_the_hook_works_in_a_linked_worktree_and_uses_the_installed_file_of_the_clone(self):
         copia = self.repo_con_remoto()

@@ -38,6 +38,14 @@ SCHERMI_BASE = (
 )
 SCHERMI = frozenset({(w * k, h * k) for w, h in SCHERMI_BASE for k in (1, 2)})
 LARGHEZZE = frozenset(w for w, _ in SCHERMI)
+# Misure esatte che hanno solo i Mac (portatili e iMac, anche raddoppiate): una cattura così blocca sempre, anche con la provenienza.
+SCHERMI_DI_MAC = frozenset({(w * k, h * k) for w, h in ((1470, 956), (1512, 982), (1728, 1117), (1710, 1107), (2560, 1664), (2240, 1260)) for k in (1, 2)}
+                           | {(2880, 1800), (3024, 1964), (3456, 2234)})
+
+# La provenienza che fa passare una misura da schermo: un file `media-provenance.json` nella cartella dell'immagine (o in una sopra) con
+# una voce `catture` che nomina l'immagine per SHA-256, dice su che macchina è stata fatta e che è la sola finestra.
+FILE_PROVENIENZA = "media-provenance.json"
+MACCHINE_AMMESSE = frozenset({"linux", "vm-linux", "vm-windows"})
 
 # Cartelle di media di terzi (loghi, icone e anteprime scaricati dalle fonti ufficiali, con fonte e SHA-256 in media-provenance.json e
 # assets/catalog-media/manifest.json): non sono catture nostre. Non si controllano, tranne una cosa: una cattura a schermo intero
@@ -479,8 +487,74 @@ def da_guardare(percorso: str, inizio: bytes) -> bool:
     return sotto in ESTENSIONI or sotto in VIDEO or sotto == ".svg" or bool(formato_da_firma(inizio))
 
 
-def classifica(percorso: str, dati: bytes, elenco: Elenco | None = None, commit: str = "") -> list[Segnalazione]:
-    """Le segnalazioni di un file (lista vuota: passa). `percorso` è relativo alla radice, con `/`."""
+class Provenienza:
+    """Dove si cerca la provenienza di un'immagine: `trova(percorso, sha256, commit)` dà il testo di `come` se l'immagine ha una voce valida, o ``."""
+
+    def __init__(self):
+        self.cache: dict = {}
+
+    def leggi(self, cartella: str, commit: str) -> str | None:
+        raise NotImplementedError
+
+    def trova(self, percorso: str, sha: str, commit: str = "") -> str:
+        cartella = os.path.dirname(percorso)
+        while True:
+            chiave = (cartella, commit)
+            if chiave not in self.cache:
+                self.cache[chiave] = voci_valide(self.leggi(cartella, commit))
+            come = self.cache[chiave].get(sha)
+            if come:
+                return come
+            if not cartella:
+                return ""
+            cartella = os.path.dirname(cartella)
+
+
+def voci_valide(testo: str | None) -> dict:
+    """sha256 → `come` delle voci `catture` ben fatte: macchina ammessa, `cattura: finestra`, `come` che dice qualcosa."""
+    try:
+        voci = json.loads(testo)["catture"] if testo else []
+    except (ValueError, KeyError, TypeError):
+        return {}
+    trovate = {}
+    for voce in voci if isinstance(voci, list) else []:
+        if (isinstance(voce, dict) and voce.get("macchina") in MACCHINE_AMMESSE and voce.get("cattura") == "finestra"
+                and isinstance(voce.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", voce["sha256"])
+                and isinstance(voce.get("come"), str) and len(voce["come"].strip()) >= 10):
+            trovate[voce["sha256"]] = voce["come"]
+    return trovate
+
+
+class ProvenienzaAlbero(Provenienza):
+    def __init__(self, radice: Path):
+        super().__init__()
+        self.radice = radice
+
+    def leggi(self, cartella: str, commit: str) -> str | None:
+        try:
+            return (self.radice / cartella / FILE_PROVENIENZA).read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            return None
+
+
+class ProvenienzaGit(Provenienza):
+    """La provenienza come sta nell'albero del commit che porta l'immagine (lo stesso commit, o uno prima): non conta una aggiunta dopo."""
+
+    def __init__(self, radice: Path):
+        super().__init__()
+        self.radice = radice
+
+    def leggi(self, cartella: str, commit: str) -> str | None:
+        if not commit:
+            return None
+        percorso = f"{cartella}/{FILE_PROVENIENZA}" if cartella else FILE_PROVENIENZA
+        risultato = subprocess.run(["git", "-C", str(self.radice), "show", f"{commit}:{percorso}"], capture_output=True, check=False)
+        return risultato.stdout.decode("utf-8", "replace") if risultato.returncode == 0 else None
+
+
+def classifica(percorso: str, dati: bytes, elenco: Elenco | None = None, commit: str = "", provenienza: Provenienza | None = None) -> list[Segnalazione]:
+    """Le segnalazioni di un file (lista vuota: passa). `percorso` è relativo alla radice, con `/`. La regola `schermo` si scusa con l'elenco
+    (per SHA-256) o con una provenienza valida; `macos`, `nome` e `sconosciuta` non si scusano con la provenienza."""
     percorso = percorso.replace(os.sep, "/")
     elenco = elenco or Elenco()
     sha = hashlib.sha256(dati).hexdigest()
@@ -512,11 +586,15 @@ def classifica(percorso: str, dati: bytes, elenco: Elenco | None = None, commit:
         trovate += [("sconosciuta", problema) for problema in immagine.problemi]
         trovate += [("macos", segno) for segno in immagine.segni]
         dimensioni = (immagine.larghezza, immagine.altezza)
-        if dimensioni in SCHERMI:
+        if dimensioni in SCHERMI_DI_MAC:
+            trovate.append(("macos", f"{dimensioni[0]}×{dimensioni[1]} è la misura di uno schermo di Mac: con questa misura non c'è provenienza che tenga"))
+        elif dimensioni in SCHERMI:
             trovate.append(("schermo", f"{dimensioni[0]}×{dimensioni[1]} è la misura di uno schermo intero comune"))
         elif immagine.larghezza in LARGHEZZE:
             trovate.append(("schermo", f"larghezza {immagine.larghezza} uguale a quella di uno schermo intero ({dimensioni[0]}×{dimensioni[1]})"))
-    scusate = elenco.scusate.get(sha, set())
+    scusate = set(elenco.scusate.get(sha, set()))
+    if provenienza is not None and any(regola == "schermo" for regola, _ in trovate) and provenienza.trova(percorso, sha, commit):
+        scusate.add("schermo")
     return [Segnalazione(percorso, regola, motivo, sha, commit) for regola, motivo in trovate if regola not in scusate]
 
 
@@ -530,6 +608,7 @@ def troppo_grande(percorso: str, dimensione: int, commit: str = "") -> list[Segn
 
 def scansiona_albero(radice: Path, elenco: Elenco) -> list[Segnalazione]:
     trovate: list[Segnalazione] = []
+    provenienza = ProvenienzaAlbero(radice)
     for cartella, sottocartelle, nomi in os.walk(radice):
         sottocartelle[:] = sorted(d for d in sottocartelle if d not in CARTELLE_SALTATE)
         for nome in sorted(nomi):
@@ -544,7 +623,7 @@ def scansiona_albero(radice: Path, elenco: Elenco) -> list[Segnalazione]:
             if completo.stat().st_size > TETTO_FILE:
                 trovate += troppo_grande(relativo, completo.stat().st_size)
                 continue
-            trovate += classifica(relativo, completo.read_bytes(), elenco)
+            trovate += classifica(relativo, completo.read_bytes(), elenco, provenienza=provenienza)
     return trovate
 
 
@@ -607,6 +686,7 @@ def scansiona_blob(blobs: list[tuple[str, str, str]], elenco: Elenco, radice: Pa
     for commit, sha, percorso in blobs:
         per_sha.setdefault(sha, []).append((commit, percorso))
     trovate: list[Segnalazione] = []
+    provenienza = ProvenienzaGit(radice)
     processo = subprocess.Popen(["git", "-C", str(radice), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     try:
         for sha, nomi in per_sha.items():
@@ -625,7 +705,7 @@ def scansiona_blob(blobs: list[tuple[str, str, str]], elenco: Elenco, radice: Pa
                 dati = inizio + processo.stdout.read(resto)
                 processo.stdout.read(1)
                 for commit, percorso in nomi:
-                    trovate += classifica(percorso or f"(blob {sha[:12]})", dati, elenco, commit)
+                    trovate += classifica(percorso or f"(blob {sha[:12]})", dati, elenco, commit, provenienza)
             else:
                 consuma(processo.stdout, resto + 1)
                 if sembra:
@@ -644,12 +724,15 @@ def messaggio(trovate: list[Segnalazione]) -> str:
     righe += [
         "",
         "Le prove macOS si scrivono a testo; le catture si fanno su Linux (Xvfb) o nelle VM, della sola finestra (docs/catture-immagini.md).",
-        "Una cattura che non è di un Mac e ha le dimensioni di uno schermo per un buon motivo si scusa in tools/catture-eccezioni.json",
-        "(gruppo con `motivo`, `regole: [\"schermo\"]` e percorso → SHA-256, qui sotto). La regola `nome` non si scusa mai e `macos` solo per",
-        "grafica di terzi con fonte: un'immagine fatta su un Mac si toglie dal commit.",
+        "Una cattura della sola finestra, fatta su Linux o in una VM, che ha la misura di uno schermo passa se nello stesso commit (o prima)",
+        f"c'è, nella sua cartella o in una sopra, un file {FILE_PROVENIENZA} con questa voce (docs/catture-immagini.md):",
+        "    {\"catture\": [{\"file\": \"nome.png\", \"sha256\": \"<SHA-256>\", \"macchina\": \"linux\" | \"vm-linux\" | \"vm-windows\",",
+        "                   \"cattura\": \"finestra\", \"come\": \"Xvfb, profilo isolato, ritaglio della finestra\"}]}",
+        "I segni di macOS, il nome da Mac e le misure dei Mac non si scusano mai: un'immagine fatta su un Mac si toglie dal commit.",
+        "L'elenco per SHA-256 in tools/catture-eccezioni.json è chiuso: vale solo per le immagini che c'erano prima del controllo.",
     ]
-    visti = {t.percorso: t.sha256 for t in trovate if t.regola in REGOLE_SCUSABILI}
-    righe += [f"    \"{percorso}\": \"{sha}\"" for percorso, sha in sorted(visti.items())]
+    visti = {t.percorso: t.sha256 for t in trovate if t.regola == "schermo"}
+    righe += [f"  SHA-256 di {percorso}: {sha}" for percorso, sha in sorted(visti.items())]
     return "\n".join(righe)
 
 
@@ -671,7 +754,7 @@ def comando_file(argomenti: argparse.Namespace) -> int:
             relativo = percorso.relative_to(radice).as_posix()
         except ValueError:
             relativo = percorso.name
-        dei_file = classifica(relativo, percorso.read_bytes(), elenco)
+        dei_file = classifica(relativo, percorso.read_bytes(), elenco, provenienza=ProvenienzaAlbero(radice))
         trovate += dei_file
         if not dei_file:
             print(f"{nome}: passa")

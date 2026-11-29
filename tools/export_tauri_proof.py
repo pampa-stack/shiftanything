@@ -39,6 +39,10 @@ import sezioni_tauri
 agents = etichette_tauri.agents_from_catalog()
 for app in design.APPS:
     app['agent'] = agente_schema.legacy_view(app['agent'])
+    # Doop reads `app.get('release', {}).get(...)`: a null value (an app with no release data yet) is the same as no key.
+    for optional in ('release', 'stars', 'popularity', 'review'):
+        if app.get(optional) is None:
+            app.pop(optional, None)
 design.BY_ID = {app['id']: app for app in design.APPS}
 # The AI section (#115): its entries are drawn by the same Doop components, for each language, with its own categories and words.
 curated_apps = list(design.APPS)

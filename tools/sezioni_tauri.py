@@ -28,7 +28,7 @@ PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 
 # (id, nome per lingua, visibile): Creator è nominata e spenta.
 SEZIONI = (
-    ("app", {"it": "App", "en": "Apps"}, True),
+    ("app", {"it": "App", "en": "App"}, True),
     ("ai", {"it": "AI", "en": "AI"}, True),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
 )
@@ -100,6 +100,7 @@ def pulisci(pagina):
     """Toglie quello che una passata precedente ha messo, così `apply` si può ripetere."""
     pagina = re.sub(rf'<div class="seg"[^>]*{MARCA}>.*?</div>', "", pagina, flags=re.S)
     pagina = re.sub(rf"<label[^>]*{MARCA}>.*?</label>", "", pagina, flags=re.S)
+    pagina = re.sub(rf'<div class="sr-only"[^>]*{MARCA}></div>', "", pagina)
     pagina = re.sub(r' data-sections="[^"]*"', "", pagina)
     pagina = re.sub(r' data-only-section="[^"]*"( hidden)?', "", pagina)
     pagina = re.sub(r' data-ai-label="[^"]*"', "", pagina)

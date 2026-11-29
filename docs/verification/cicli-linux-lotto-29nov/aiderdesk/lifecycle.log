@@ -1,0 +1,53 @@
+2026-11-29T17:53:44+00:00	HOST Linux x86_64 disk-avail-bytes=49050095616
+DIGESTS launcher=sha256sum=github fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+OFFICIAL v0.92.0 https://github.com/magiksoft/aider-desk/releases/download/v0.92.0/aider-desk-0.92.0-x86_64.AppImage bytes=355730213 sha256=fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/Applications/aider-desk-0.92.0-x86_64.AppImage version=0.92.0 bytes=355730213 sha256=fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+PASS aiderdesk install 25829 ms AiderDesk installed: 0.92.0
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/Applications:
+total 347404
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 17:54 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 17:53 ..
+-rwxr-xr-x 1 ubuntu ubuntu 355730213 Nov 29 17:54 aider-desk-0.92.0-x86_64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 17:54 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 17:54 ..
+-rw------- 1 ubuntu ubuntu  339 Nov 29 17:54 eu.magiksoft.aiderdesk.desktop
+[Desktop Entry]
+Type=Application
+Name=AiderDesk
+Comment=Desktop workspace for AI-assisted coding
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/Applications/aider-desk-0.92.0-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=aider-desk
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+OFFICIAL v0.92.0 https://github.com/magiksoft/aider-desk/releases/download/v0.92.0/aider-desk-0.92.0-x86_64.AppImage bytes=355730213 sha256=fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+PASS aiderdesk open-old 5062 ms Launch request accepted
+dbus-run-session: ignoring unknown child process 25
+CAPTURE open-old attempts=52 area=603000 non_blank=1 identical_in_a_row=6
+GUI open-old window=4194320 title=AiderDesk
+2026-11-29T18:03:34+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github 26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+OFFICIAL v0.93.0 https://github.com/magiksoft/aider-desk/releases/download/v0.93.0/aider-desk-0.93.0-x86_64.AppImage bytes=346755649 sha256=26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+DIGESTS launcher=sha256sum=github fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+OFFICIAL v0.92.0 https://github.com/magiksoft/aider-desk/releases/download/v0.92.0/aider-desk-0.92.0-x86_64.AppImage bytes=355730213 sha256=fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/Applications/aider-desk-0.93.0-x86_64.AppImage version=0.93.0 bytes=346755649 sha256=26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+PASS aiderdesk update 106998 ms AiderDesk updated to 0.93.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+OFFICIAL v0.93.0 https://github.com/magiksoft/aider-desk/releases/download/v0.93.0/aider-desk-0.93.0-x86_64.AppImage bytes=346755649 sha256=26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+PASS aiderdesk open-new 5032 ms Launch request accepted
+CAPTURE open-new attempts=7 area=603000 non_blank=1 identical_in_a_row=6
+GUI open-new window=4194320 title=AiderDesk
+2026-11-29T18:07:49+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github 26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+OFFICIAL v0.93.0 https://github.com/magiksoft/aider-desk/releases/download/v0.93.0/aider-desk-0.93.0-x86_64.AppImage bytes=346755649 sha256=26f1e49b19c5d1eac8a4c8979e8ab79d140d2e34e48895c9bd58ae38829d31b7
+PASS aiderdesk remove 1324 ms AiderDesk was removed
+2026-11-29T18:07:51+00:00	PASS NATIVE APPIMAGE CYCLE aiderdesk; DATA KEPT
+2026-11-29T18:07:51+00:00	profile removed

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AiderDesk
+Comment=Desktop workspace for AI-assisted coding
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/Applications/aider-desk-0.92.0-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=aider-desk
+X-ArtCraft-Launcher=true

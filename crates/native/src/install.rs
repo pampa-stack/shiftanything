@@ -4034,9 +4034,8 @@ pub mod windows {
                 .status()
                 .map_err(|e| format!("couldn't start the Windows Installer ({e})"))
                 .and_then(|status| {
-                    let refused = asks_permission
-                        && status.code() == Some(1603)
-                        && std::fs::read(&log).is_ok_and(|text| administrator_was_needed(&text));
+                    let refused =
+                        asks_permission && status.code() == Some(1603) && std::fs::read(&log).is_ok_and(|text| administrator_was_needed(&text));
                     if refused { Err(PERMISSION_DECLINED.into()) } else { explain_asked(status.code(), asks_permission) }
                 });
             let _ = std::fs::remove_file(&log);

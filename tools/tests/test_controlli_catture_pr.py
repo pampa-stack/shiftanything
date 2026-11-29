@@ -69,6 +69,28 @@ class EligibilityTests(unittest.TestCase):
         self.assertTrue(runner.due([{"context": "vps/controlli", "state": "success"}]))
 
 
+class LimitsTests(unittest.TestCase):
+    def test_a_limit_the_system_refuses_is_skipped_and_the_other_one_is_still_set(self):
+        chiamate = []
+
+        def finto(quale, valori):
+            chiamate.append(quale)
+            if quale == runner.resource.RLIMIT_AS:
+                raise ValueError("current limit exceeds maximum limit")  # come su macOS
+
+        with mock.patch.object(runner.resource, "setrlimit", finto):
+            runner.limits()  # non solleva
+        self.assertEqual(chiamate, [runner.resource.RLIMIT_AS, runner.resource.RLIMIT_CPU])
+
+    def test_the_check_still_runs_when_no_limit_can_be_set(self):
+        def rifiuta(quale, valori):
+            raise OSError("not permitted")
+
+        with mock.patch.object(runner.resource, "setrlimit", rifiuta):
+            risultato = subprocess.run([sys.executable, "-c", "print('ok')"], capture_output=True, text=True, preexec_fn=runner.limits, check=False)
+        self.assertEqual((risultato.returncode, risultato.stdout.strip()), (0, "ok"))
+
+
 class PaginationTests(unittest.TestCase):
     def test_pages_written_one_after_the_other_are_joined(self):
         self.assertEqual(runner.json_pages('[{"a":1}][{"a":2}]\n[]'), [{"a": 1}, {"a": 2}])

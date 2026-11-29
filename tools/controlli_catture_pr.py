@@ -24,7 +24,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-CONTEXT = "vps/catture"
+CONTEXT = "vps/catture-storia"  # `vps/catture` è il passo dell'albero in `controlli_pr.py`; questo guarda i commit della PR
 MAX_ATTEMPTS = 3
 MAX_DESCRIPTION = 140
 SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
@@ -101,9 +101,13 @@ def json_pages(text: str) -> list:
 
 
 def limits() -> None:
-    """Dentro il processo figlio, prima di eseguire il controllo: memoria e tempo di CPU."""
-    resource.setrlimit(resource.RLIMIT_AS, (LIMIT_MEMORY, LIMIT_MEMORY))
-    resource.setrlimit(resource.RLIMIT_CPU, (LIMIT_CPU_SECONDS, LIMIT_CPU_SECONDS))
+    """Dentro il processo figlio, prima di eseguire il controllo: memoria e tempo di CPU. Un limite che il sistema non accetta (macOS non
+    permette `RLIMIT_AS`) si salta: il controllo gira lo stesso, e non deve cadere in `preexec_fn` (che rende inutilizzabile `subprocess.run`)."""
+    for name, value in (("RLIMIT_AS", LIMIT_MEMORY), ("RLIMIT_CPU", LIMIT_CPU_SECONDS)):
+        try:
+            resource.setrlimit(getattr(resource, name), (value, value))
+        except (ValueError, OSError, AttributeError):
+            continue
 
 
 class Runner:

@@ -22,7 +22,7 @@ Nessun sorgente GPL, LGPL o AGPL è stato letto. Nostro codice nuovo = colla: un
 Un controllo, `tools/controllo_catture.py`, con tre ingressi che usano lo stesso codice:
 
 1. **Albero** (`albero`): legge ogni file dell'albero di lavoro che sia un'immagine (per estensione o per firma dei primi byte) e lo classifica. Lo lancia il test `tools/tests/test_catture_albero.py` (un `subTest` per immagine, con percorso e SHA-256 nel nome, perché il confronto col ramo base dei controlli PR guarda i nomi delle righe `FAIL`), quindi `vps/test-python` lo segna rosso.
-1b. **Giro delle PR** (`intervallo`, lanciato da `tools/controlli_catture_pr.py` da `deploy/controlli-pr.sh`): status `vps/catture` con lo script e l'elenco del ramo principale della copia dedicata, sui commit della PR rispetto al suo ramo base. Non si può spegnere cambiando i file della PR e vale anche per le PR vecchie. File che la #109 non tocca.
+1b. **Giro delle PR** (`intervallo`, lanciato da `tools/controlli_catture_pr.py` da `deploy/controlli-pr.sh`): status `vps/catture-storia` con lo script e l'elenco del ramo principale della copia dedicata, sui commit della PR rispetto al suo ramo base. Non si può spegnere cambiando i file della PR e vale anche per le PR vecchie. File che la #109 non tocca.
 2. **Push** (`pre-push`): hook git. Per ogni ramo spinto elenca gli oggetti che il push manderebbe a GitHub (`git rev-list --objects <locale> --not <remoto>`), non solo l'albero in cima: un'immagine aggiunta in un commit e tolta nel successivo è comunque su GitHub. Classifica ogni blob che sia un'immagine.
 3. **File** (`file`): classifica i file dati sulla riga di comando (per chi fa una cattura e vuole sapere se passa prima del commit).
 
@@ -60,7 +60,7 @@ Le due immagini macOS ereditate da ArtCraft (`docs/screenshots/artcraft-launcher
 
 - Non legge video, PDF, PSD o SVG: li segnala (`sconosciuta`) senza guardarci dentro; il SVG solo se contiene un'immagine. I pallini si cercano solo nei PNG a 8 bit non interlacciati.
 - La provenienza è una dichiarazione dell'autore legata allo SHA-256: non la verifica nessuna macchina.
-- Non cambia `tools/controlli_pr.py`, `docs/controlli-pr.md` né i loro test (PR #109): `vps/catture` è un programma a parte e non entra nel riassunto `vps/controlli`; farlo entrare è una riga in `STEPS` da aggiungere dopo l'unione della #109. Il rimando nella documentazione dei controlli (`docs/controlli-pr.md`) sta in `docs/catture-immagini.md` per la stessa ragione.
+- Non cambia `tools/controlli_pr.py`, `docs/controlli-pr.md` né i loro test (PR #109): `vps/catture-storia` è un programma a parte e non entra nel riassunto. Dopo l'unione della #109 (ordine della regia) la stessa PR aggiunge il passo `catture` in `STEPS` (entra nel riassunto): `controllo_catture.py albero` con lo script e l'elenco del ramo principale sovrascritti dopo l'estrazione. Il rimando nella documentazione dei controlli (`docs/controlli-pr.md`) sta in `docs/catture-immagini.md` per la stessa ragione.
 - Non guarda i pixel: un'immagine fatta a mano con i metadati ripuliti e dimensioni di ritaglio passa. Il controllo ferma l'errore, non un'azione voluta; sul contenuto resta la lettura di chi committa.
 - Non vede un'immagine già su GitHub in un ramo cancellato. Sul passato non si può fare niente da qui.
 - Nel passo `vps/test-python` i controlli PR vedono solo l'albero in cima alla PR, non la storia dei suoi commit: un'immagine aggiunta e tolta dentro la stessa PR si ferma solo all'hook.

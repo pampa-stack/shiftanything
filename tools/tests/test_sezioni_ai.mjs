@@ -22,12 +22,13 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.ttf': 'font/ttf'};
 
 const favorites = new Set();
+let aiError = null;  // when set, the AI snapshot fails like a broken ai.json would
 const snapshot = () => ({lifecycle_enabled: false, platform: {os: 'Linux'}, inventory: {apps: [], results: {}, updated_at: 0},
   release_assets: {}, pending: null, offer_open_after_install: false, progress: {}, favorites: [...favorites], verified_installs: [],
   install_checks_pending: [], open_for_update: false, quitting_for_update: false});
 function invoke(cmd, args) {
   if (cmd === 'catalog_snapshot') return apps;
-  if (cmd === 'ai_snapshot') return {checked_on: ai.checked_on, entries: ai.entries, programs, categories};
+  if (cmd === 'ai_snapshot') return aiError ? {__error: aiError} : {checked_on: ai.checked_on, entries: ai.entries, programs, categories};
   if (cmd === 'native_snapshot') return snapshot();
   if (cmd === 'set_favorite') { args.favorite ? favorites.add(args.appId) : favorites.delete(args.appId); return [...favorites]; }
   if (cmd === 'discovery_data') return {intents: [], work: {kits: [], rankings: [], confirmed: {checked_on: ai.checked_on, rows: []}}};
@@ -40,7 +41,8 @@ const server = createServer((request, response) => {
     request.on('end', () => {
       const {cmd, args} = JSON.parse(body);
       response.setHeader('Content-Type', 'application/json');
-      response.end(JSON.stringify({ok: invoke(cmd, args || {})}));
+      const out = invoke(cmd, args || {});
+      response.end(JSON.stringify(out?.__error ? {error: out.__error} : {ok: out}));
     });
     return;
   }
@@ -61,7 +63,7 @@ async function openPage(language) {
   const waiting = new Map();
   ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
   const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
-  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>j.ok)},event:{listen:async()=>()=>{}}};";
+  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setCacheDisabled', {cacheDisabled: true});
@@ -184,3 +186,20 @@ for (const language of ['it', 'en']) {
     }
   });
 }
+
+test('un ai.json rotto non lascia una sezione vuota: la scheda AI si disattiva e lo dice', {skip: !chrome && 'nessun Chrome o Chromium: prova non eseguita', timeout: 120000}, async () => {
+  aiError = 'E_STELLE: ai-x--y: 1000 stelle, ne servono oltre 1000';
+  try {
+    const page = await openPage('en');
+    try {
+      assert.equal(await page.run("document.querySelector('[data-section-tab=\"ai\"]').disabled"), true);
+      assert.match(await page.run("document.querySelector('[data-section-tab=\"ai\"]').title"), /unavailable/i);
+      assert.match(await page.run("document.querySelector('.status').textContent"), /AI section unavailable: E_STELLE/);
+      assert.deepEqual(await page.run(visible), apps.map(app => app.id), 'la sezione App funziona lo stesso');
+    } finally {
+      await page.close();
+    }
+  } finally {
+    aiError = null;
+  }
+});

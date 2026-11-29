@@ -4,7 +4,9 @@
   const it = document.documentElement.lang === 'it';
   const status = document.querySelector('.status > span');
   window.addEventListener('error', event => {status.textContent = `Proof error: ${event.message}`;});
-  for (const node of document.querySelector('.bar .seg').children) node.textContent = node.textContent.toUpperCase();
+  // The tab labels are upper case in the text itself (the visual check reads it); the «coming soon» tags inside a tab keep their markup.
+  const upper = node => { for (const child of node.childNodes) { if (child.nodeType === Node.TEXT_NODE) child.nodeValue = child.nodeValue.toUpperCase(); else upper(child); } };
+  for (const node of document.querySelector('.bar .seg').children) upper(node);
   const note = it ? 'Prova di sola lettura' : 'Read-only proof';
   const catalogById = new Map();
   for (const node of document.querySelectorAll('[data-view]:not([data-view="manage"])')) {
@@ -53,7 +55,7 @@
       language: document.documentElement.lang,
       viewport: {x:0,y:0,width:innerWidth,height:innerHeight},
       header:rect(document.querySelector('.top')), toolbar:rect(document.querySelector('.bar')), rail:rect(document.querySelector('.rail')),
-      navigation:[...document.querySelector('.bar .seg').children].map(node => node.textContent.trim()),
+      navigation:[...document.querySelector('.bar .seg').children].filter(node => !node.hidden && !node.classList.contains('sr-only')).map(node => node.textContent.trim()),
       cards:cards.map(cell => ({id:cell.dataset.app,rect:rect(cell),preview:rect(cell.querySelector('.preview-shot')),
         logo_loaded:(cell.querySelector('.product-icon')?.naturalWidth ?? 0) > 1,
         preview_loaded:(cell.querySelector('.preview-shot img')?.naturalWidth ?? 0) > 1})),
@@ -249,7 +251,8 @@
   }
   function updateCatalogReleases(snapshot) {
     let datesChanged = false;
-    for (const node of document.querySelectorAll('.catalog-grid .cell[data-app], .catalog-row[data-app]')) {
+    // The AI section (#115) has no installer and no package: its cards keep the commit date and the licence Doop drew.
+    for (const node of document.querySelectorAll('.catalog-grid .cell[data-app]:not([data-section="ai"]), .catalog-row[data-app]:not([data-section="ai"])')) {
       const release = releasePresentation(snapshot, node.dataset.app);
       if (release) {
         if (node.dataset.release !== release.day) {
@@ -663,19 +666,42 @@
   }
 
   const catalogData = window.shiftCatalogData = invoke('catalog_snapshot');
+  const aiData = window.shiftAiData = invoke('ai_snapshot').then(data => ({data}), error => ({error:String(error)}));
   // Begin local IPC now, then paint after the other deferred modules have registered their listeners.
   const listenersReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
 
+  let aiNotice = '';
   async function start() {
     status.textContent = it ? 'Caricamento del catalogo…' : 'Loading catalog…';
     const startTime = performance.now();
-    const [catalog, firstSnapshot] = await Promise.all([catalogData, invoke('native_snapshot'), listenersReady]);
+    const [catalog, firstSnapshot, ai] = await Promise.all([catalogData, invoke('native_snapshot'), aiData, listenersReady]);
     for (const app of catalog) catalogById.set(app.id, app);
-    const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]')].map(node => node.dataset.app));
+    const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]:not([data-section="ai"])')].map(node => node.dataset.app));
     // A card from the signed file that could not be drawn (cards.js) is left out of the comparison: it must not stop the installs of the others.
     const undrawn = new Set(window.__shiftCardsDrawn?.failed || []);
     const expected = catalog.filter(app => !undrawn.has(app.id));
     if (expected.length !== ids.size || expected.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
+    // The AI entries (#115): a broken file is said in the section, never an empty list.
+    const aiIds = new Set([...document.querySelectorAll('.catalog-grid [data-section="ai"]')].map(node => node.dataset.app));
+    const aiEntries = ai.data?.entries;
+    if (!aiEntries || aiEntries.length !== aiIds.size || aiEntries.some(entry => !aiIds.has(entry.id))) {
+      // The reason stays in the status bar (poll() writes it on every update) and the AI item is off but still focusable, with the reason as its description.
+      aiNotice = (it ? 'Sezione AI non disponibile: ' : 'AI section unavailable: ') + (ai.error || (it ? 'elenco e pagina diversi' : 'list and page differ'));
+      const note = document.createElement('span');
+      note.id = 'section-ai-note';
+      note.className = 'sr-only';
+      note.textContent = aiNotice;
+      document.querySelector('.sections')?.append(note);
+      for (const tab of document.querySelectorAll('[data-section-tab="ai"]')) {
+        tab.setAttribute('aria-disabled', 'true');
+        tab.setAttribute('aria-describedby', 'section-ai-note');
+        tab.title = aiNotice;
+        const off = document.createElement('em');
+        off.className = 'soon-tag';
+        off.textContent = it ? 'Non disponibile' : 'Unavailable';
+        tab.append(off);
+      }
+    }
 
     // The verified-apps list in use: its date, count for this system and where it came from (#10).
     const catalogInfo = document.createElement('span');
@@ -722,9 +748,9 @@
       announceNotices(snapshot);
       if (snapshot.isolated_profile) {
         const profile = snapshot.lifecycle_enabled ? (it?'Profilo temporaneo':'Temporary profile') : note;
-        setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}`);
+        setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}${aiNotice ? ' · ' + aiNotice : ''}`);
       } else {
-        setText(status, [progress, notice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
+        setText(status, [progress, notice, aiNotice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
       }
       status.title = actionError;
       paintCatalogInfo(snapshot);

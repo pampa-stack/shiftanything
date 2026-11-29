@@ -93,15 +93,9 @@ class IconeMarchioTests(unittest.TestCase):
             self.assertNotIn("docs/brand", riga)
             self.assertNotIn("artcraft-mark", riga)
 
-    def test_the_artcraft_marks_left_in_the_packages_are_the_known_ones(self):
-        """Sfondo DMG, arte MSI e logo nell'app sono ancora ArtCraft (issue #151): qualunque altro punto che
-        nomina i file del marchio in packaging/, nei manifest delle app o in un include_* fa fallire il test."""
-        noti = {
-            "packaging/macos/dmg/README.md",
-            "packaging/macos/dmg/background.svg",
-            "packaging/windows/package.ps1",
-            "crates/ui-egui/src/icons.rs",
-        }
+    def test_no_package_file_names_the_artcraft_marks(self):
+        """Dal #151 nessun file di packaging/, dei manifest delle app o di un include_* nomina i file del marchio.
+        L'elenco delle superfici note e' vuoto: una nuova fa fallire il test (icons.sh e questo file li nominano solo per vietarli)."""
         marchio = re.compile(r"artcraft-mark|artcraft-logo")
         trovati = set()
         cartelle = [ROOT / "packaging", ROOT / "apps", ROOT / "crates", ROOT / ".github", ROOT / "xtask"]
@@ -117,8 +111,61 @@ class IconeMarchioTests(unittest.TestCase):
                     trovati.add(str(percorso.relative_to(ROOT)))
         # icons.sh nomina il marchio solo nelle righe di commento (e il suo test sopra lo verifica).
         trovati.discard("packaging/icons.sh")
-        trovati.discard("tools/tests/test_icone_marchio.py")
-        self.assertEqual(trovati, noti)
+        self.assertEqual(trovati, set())
+
+    def test_nothing_in_the_code_or_the_packages_reads_the_brand_folder(self):
+        """Ne' un include_image!/include_bytes! di una finestra ne' uno script di pacchetto legge docs/brand (fuori dai commenti)."""
+        letture = []
+        for cartella in (ROOT / "crates", ROOT / "apps", ROOT / "packaging", ROOT / "xtask"):
+            for percorso in cartella.rglob("*"):
+                if not percorso.is_file() or percorso.suffix not in {".rs", ".sh", ".ps1", ".py", ".svg", ".wxs", ".toml", ".json"} or "target" in percorso.parts:
+                    continue
+                for numero, riga in enumerate(percorso.read_text(encoding="utf-8").splitlines(), 1):
+                    if re.search(r"docs[/\\]brand", riga) and not riga.lstrip().startswith(("#", "//", "///", "//!")):
+                        letture.append(f"{percorso.relative_to(ROOT)}:{numero}")
+        self.assertEqual(letture, [])
+
+    def test_the_generated_package_art_is_not_the_artcraft_art(self):
+        """Sfondo del DMG (svg e tiff) e icona nightly del launcher: nessuno ha l'hash di quelli nati dal marchio."""
+        vietati = {nome: valore for nome, valore in VIETATE["file"].items() if nome.startswith(("packaging/", "assets/nightly-icons/"))}
+        self.assertGreaterEqual(len(vietati), 3)
+        for nome, valore in vietati.items():
+            self.assertNotEqual(sha((ROOT / nome).read_bytes()), valore, f"{nome} e' ancora quello con il marchio di ArtCraft")
+
+    def test_the_dmg_background_is_drawn_from_our_icon(self):
+        svg = (ROOT / "packaging/macos/dmg/background.svg").read_text(encoding="utf-8")
+        self.assertIn("assets/shiftanything/icon.png", svg)
+        self.assertNotIn("brand", svg)
+
+    def test_the_msi_art_draws_no_artcraft_image(self):
+        codice = "\n".join(r for r in (ROOT / "packaging/windows/package.ps1").read_text(encoding="utf-8").splitlines() if not r.lstrip().startswith("#"))
+        self.assertIn("New-InstallerArt", codice)
+        for vietato in ("brand", "wordmark", "artcraft-logo", "artcraft-mark"):
+            self.assertNotIn(vietato, codice)
+
+    def test_the_msi_art_preview_draws_the_same_apps_as_the_build(self):
+        """packaging/windows/installer-art-preview.py repeats New-InstallerArt: la lista delle app deve essere la stessa.
+        Limite: coordinate, corpi dei caratteri e colori non si confrontano (il PowerShell si legge, non si esegue qui)."""
+        costruzione = (ROOT / "packaging/windows/package.ps1").read_text(encoding="utf-8")
+        anteprima = (ROOT / "packaging/windows/installer-art-preview.py").read_text(encoding="utf-8")
+        da_costruzione = re.findall(r"'([a-z-]+)'", costruzione[costruzione.index("$apps ="):costruzione.index("$mark =")])
+        blocco = anteprima[anteprima.index("APPS = ("):anteprima.index("def over")]
+        self.assertEqual(da_costruzione, re.findall(r'"([a-z-]+)"', blocco))
+        self.assertGreaterEqual(len(da_costruzione), 17)
+
+    def test_the_attribution_rows_of_the_dmg_and_the_nightly_icon_name_no_artcraft_mark(self):
+        for riga in (ROOT / "ATTRIBUTION.md").read_text(encoding="utf-8").splitlines():
+            if riga.startswith(("| `packaging/macos/dmg/`", "| `assets/nightly-icons/artcraft-launcher.png`")):
+                self.assertNotIn("artcraft-mark", riga)
+                self.assertNotIn("brand/LICENSE", riga)
+
+    def test_the_nightly_launcher_icon_says_where_it_comes_from(self):
+        manifest = json.loads((ROOT / "assets/nightly-icons/SOURCES.json").read_text(encoding="utf-8"))["assets"]["artcraft-launcher"]
+        self.assertEqual(manifest["output_sha256"], sha((ROOT / "assets/nightly-icons/artcraft-launcher.png").read_bytes()))
+        for fonte in manifest["sources"]:
+            self.assertFalse(fonte["path"].startswith("docs/brand"))
+            self.assertEqual(fonte["sha256"], sha((ROOT / fonte["path"]).read_bytes()), fonte["path"])
+        self.assertIn(SORGENTE, [fonte["path"] for fonte in manifest["sources"]])
 
     def test_the_registry_would_catch_the_old_icons(self):
         """Il registro non e' vuoto e copre l'icona del Windows exe com'era (frame da 256 px compreso)."""

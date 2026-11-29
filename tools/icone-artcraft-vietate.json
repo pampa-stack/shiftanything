@@ -1,5 +1,5 @@
 {
-  "nota": "SHA-256 dei file e dei PNG dentro .ico e .icns nati dal marchio «A» di ArtCraft: assets/app-icon e docs/brand come erano prima di #138 (packaging/icons.sh). Nessuna icona pubblicata da noi puo' avere uno di questi hash. L'elenco non si accorcia mai.",
+  "nota": "SHA-256 dei file e dei PNG dentro .ico e .icns nati dal marchio «A» di ArtCraft: assets/app-icon e docs/brand come erano prima di #138 (packaging/icons.sh). Nessuna icona pubblicata da noi puo' avere uno di questi hash. L'elenco non si accorcia mai. Dal #151 ci sono anche lo sfondo del DMG (.svg e .tiff) e l'icona nightly del launcher come erano con il marchio.",
   "file": {
     "assets/app-icon/artcraft-launcher-1024.png": "4c6e156d7a80383c8a066b6fc8611c97669bf9408997376a6bff9aee399e0278",
     "assets/app-icon/artcraft-launcher.icns": "8f4ca1d99d0a42dec280632db0f5805dac74d3944f54d51c6b63af134bfc657c",
@@ -14,6 +14,7 @@
     "assets/app-icon/hicolor/512x512/apps/ai.storyteller.artcraft-launcher.png": "1462e5d268d7dac172cd6145a603d31522e7b77f5985c5de1ef0f210250208ae",
     "assets/app-icon/hicolor/64x64/apps/ai.storyteller.artcraft-launcher.png": "027e5b8726578b247df9e6123aea8eb82912fad57fc706968bc86d439f6e5c21",
     "assets/app-icon/hicolor/scalable/apps/ai.storyteller.artcraft-launcher.svg": "f87af81b6fa411da8820eed2bfdcc54c0ee9cd453b4e868c64f56c69db142d0e",
+    "assets/nightly-icons/artcraft-launcher.png": "9f3dba0f4418398bf9a32f6c4bc7ba9a7b668054ddfbcdc5f1acdaeed5c6b8c5",
     "docs/brand/artcraft-logo-white.png": "8b86aeb06a12a90ba77a60e0d90329272310e244ee5c1f9b161b391280ca79d8",
     "docs/brand/artcraft-logo-white.svg": "a3e03dc49f9ad4225b8517d5424309c8d1c864d3996d862190d9cc797d5af427",
     "docs/brand/artcraft-logo.png": "08fc6d9d3717e8f13417bac6f9025b50e11d1e0b32e9e000883d2fe0c4a0c67b",
@@ -23,7 +24,9 @@
     "docs/brand/artcraft-mark-black.png": "5954cc0306e1b9d7beb47097e2e842157113a39d9aba078b57304902687936a9",
     "docs/brand/artcraft-mark-black.svg": "570adcb4f7ba8ca0647f97074476bab81d3272988f1cdee52efa21bf026036a4",
     "docs/brand/artcraft-mark.png": "9d372157a949c147318561e629b11561c28b7cbc14c84b516a3fe6e84d8fbbad",
-    "docs/brand/artcraft-mark.svg": "f87af81b6fa411da8820eed2bfdcc54c0ee9cd453b4e868c64f56c69db142d0e"
+    "docs/brand/artcraft-mark.svg": "f87af81b6fa411da8820eed2bfdcc54c0ee9cd453b4e868c64f56c69db142d0e",
+    "packaging/macos/dmg/background.svg": "923ceeffb513b542d3c962ab13d37bcaf1c1d2c48884b82a76c64e5b3dedb6f2",
+    "packaging/macos/dmg/background.tiff": "adb81af80dab3e50d1f3dcf17789fe3383288338c7d1bb292639b90fd03738f0"
   },
   "fotogrammi": {
     "assets/app-icon/artcraft-launcher.icns#0": "e21edc1aa64d89ec0fec036b077a2df57e27ae1eef360298c9f103292c109c11",

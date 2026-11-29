@@ -142,6 +142,13 @@ class TauriPageTests(unittest.TestCase):
                 self.assertNotIn(plain, text)
                 self.assertRegex(text, r"★ \d+ · \S+")
 
+    def test_a_row_badge_wraps_inside_its_column(self):
+        # The list view has a column of about 110 px for the badge; `.bdg` does not wrap by default, so a long badge ran
+        # over the licence column (seen in the app at 1440 px, IT and EN). The stylesheets the pages load must let it wrap.
+        css = "".join((tauri.FRONTEND / name).read_text(encoding="utf-8") for name in re.findall(r'<link rel="stylesheet" href="([^"]+)">', self.PAGES["it"]))
+        rules = [body.replace(" ", "") for selector, body in re.findall(r"([^{}]+)\{([^}]*)\}", css) if "catalog-row" in selector and ".bdg" in selector]
+        self.assertTrue(any("white-space:normal" in body and "max-width:100%" in body for body in rules), rules)
+
 
 if __name__ == "__main__":
     unittest.main()

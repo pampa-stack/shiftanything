@@ -102,3 +102,5 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .native-app-result {overflow-wrap:anywhere;font-size:12px;}
 /* A community MCP badge carries stars and licence: tighter, so the platform icons stay on the one badge row (400px cell, 19px row). */
 .cell .bdg[data-agent-label="community_mcp"] { letter-spacing:.03em; padding:2px 4px; }
+/* In a list row the badge wraps inside its column, so a community MCP with its licence or "No API, CLI or MCP found" does not run over the licence column. */
+.catalog-row .bdg[data-agent-label] { white-space:normal; max-width:100%; box-sizing:border-box; overflow-wrap:break-word; }

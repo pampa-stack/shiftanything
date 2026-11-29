@@ -1,8 +1,7 @@
 Matrice recipe_platform_verified × pick_asset: ogni app di NATIVE_APPS × 6 sistemi (Mac arm64 e x64, Windows x64 e arm64, Linux x64 e arm64),
 prima (4cd97ee0) e dopo (questo ramo). pick_asset riceve, per le app del lotto, una release con la sola ricevuta della versione vecchia e poi della nuova.
-Righe prima: 1296. Righe dopo: 1320 (4 app nuove x 6 sistemi).
+Righe prima: 1296. Righe dopo: 1314 (3 app nuove x 6 sistemi).
 Celle cambiate nelle app che c'erano: solo Linux/X64 di clash-verge-rev, deepchat, pdfsam-basic, vibe-transcribe.
-Le app nuove (chainner, codenomad, input-remapper, rescuezilla) hanno su tutti i sistemi tranne Linux/X64 la risposta di una ricetta senza ricevute: verificata = true, nessun pacchetto scelto.
 
 diff prima dopo:
 215c215
@@ -30,12 +29,6 @@ diff prima dopo:
 > chainner	Windows/Arm64	true	-,-
 > chainner	Linux/X64	true	chaiNNer_0.26.0-x64-linux-debian.deb:Deb,chaiNNer_0.26.1-x64-linux-debian.deb:Deb
 > chainner	Linux/Arm64	true	-,-
-> input-remapper	MacOs/Arm64	true	-,-
-> input-remapper	MacOs/X64	true	-,-
-> input-remapper	Windows/X64	true	-,-
-> input-remapper	Windows/Arm64	true	-,-
-> input-remapper	Linux/X64	true	input-remapper-2.2.0.deb:Deb,input-remapper-2.2.1.deb:Deb
-> input-remapper	Linux/Arm64	true	-,-
 > rescuezilla	MacOs/Arm64	true	-,-
 > rescuezilla	MacOs/X64	true	-,-
 > rescuezilla	Windows/X64	true	-,-

@@ -4774,27 +4774,6 @@ pub const CHAINNER: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
-pub const INPUT_REMAPPER: crate::CraftApp = crate::CraftApp {
-    id: "input-remapper",
-    name: "Input Remapper",
-    tagline: "Remap keys, mouse buttons and gamepad controls",
-    repo: "sezanzeb/input-remapper",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [196, 102, 58],
-    ink_light: [134, 62, 24],
-    ink_dark: [250, 182, 142],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "Lennart Z. and contributors",
-    msi_publisher: None,
-    bundle: Some("input-remapper"),
-    site: Some("https://github.com/sezanzeb/input-remapper"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
     id: "rescuezilla",
     name: "Rescuezilla",
@@ -4967,7 +4946,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     OPENHANDS_CANVAS,
     CODENOMAD,
     CHAINNER,
-    INPUT_REMAPPER,
     RESCUEZILLA,
     OPEN_PENCIL,
     OPEN_WHISPR,

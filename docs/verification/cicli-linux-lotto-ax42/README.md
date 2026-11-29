@@ -1,8 +1,8 @@
-# Lotto Linux x64 del 29 novembre (AX42): 8 app verificate, 3 no
+# Lotto Linux x64 del 29 novembre (AX42): 7 app verificate, 4 no
 
-Il 29 novembre 2026 `NativeBackend` di questo ramo ha installato, aperto, aggiornato, riaperto e rimosso otto app su Ubuntu 24.04 x64,
-in un guest usa e getta (QEMU/KVM, 2 vCPU). Due sono AppImage, sei sono DEB di terzi: per i DEB è la prima volta che il launcher li
-installa con una ricevuta per versione, come le MSI su Windows (`docs/install-sources.md`). Tre app provate o valutate non entrano.
+Il 29 novembre 2026 `NativeBackend` di questo ramo ha installato, aperto, aggiornato, riaperto e rimosso otto app su Ubuntu 24.04 x64; sette entrano tra le verificate (Input Remapper no, vedi sotto),
+in un guest usa e getta (QEMU/KVM, 2 vCPU). Due sono AppImage, sei sono DEB di terzi (cinque verificati): per i DEB è la prima volta che il launcher li
+installa con una ricevuta per versione, come le MSI su Windows (`docs/install-sources.md`). Quattro app provate o valutate non entrano.
 
 ## Esito
 
@@ -12,7 +12,7 @@ installa con una ricevuta per versione, come le MSI su Windows (`docs/install-so
 - **Vibe** (DEB `vibe`): [Prima](vibe-transcribe/previous.png) · [Dopo](vibe-transcribe/current.png) · [Log](vibe-transcribe/lifecycle.log) · [Hash](vibe-transcribe/hashes.tsv)
 - **PDFsam Basic** (DEB `pdfsam-basic`): [Prima](pdfsam-basic/previous.png) · [Dopo](pdfsam-basic/current.png) · [Log](pdfsam-basic/lifecycle.log) · [Hash](pdfsam-basic/hashes.tsv)
 - **chaiNNer** (DEB `chainner`): [Prima](chainner/previous.png) · [Dopo](chainner/current.png) · [Log](chainner/lifecycle.log) · [Hash](chainner/hashes.tsv)
-- **Input Remapper** (DEB `input-remapper`): [Prima](input-remapper/previous.png) · [Dopo](input-remapper/current.png) · [Log](input-remapper/lifecycle.log) · [Hash](input-remapper/hashes.tsv)
+- **Input Remapper** (ciclo passato, NON verificata, vedi sotto; DEB `input-remapper`): [Prima](input-remapper/previous.png) · [Dopo](input-remapper/current.png) · [Log](input-remapper/lifecycle.log) · [Hash](input-remapper/hashes.tsv)
 - **Rescuezilla** (DEB `rescuezilla`): [Prima](rescuezilla/previous.png) · [Dopo](rescuezilla/current.png) · [Log](rescuezilla/lifecycle.log) · [Hash](rescuezilla/hashes.tsv)
 
 ## File e hash
@@ -59,7 +59,6 @@ pubblica per ogni file e a quello che il launcher scarica e controlla (la ricevu
 - **chaiNNer** al primo avvio scarica il proprio Python: senza rete non mostra nessuna finestra. Le sue aperture hanno la rete (`SHIFT_LOT_NET=1`). Le finestre mostrano `v0.26.0` con l'avviso di aggiornamento e `v0.26.1`.
 - **Vibe**: la finestra chiede la rete per scaricare il modello («No Connection», le aperture hanno il solo loopback). Le due catture sono uguali e non si stabilizzano (`NOT_STABLE` nel log): la versione la dicono dpkg e il launcher.
 - **CodeNomad** non trova OpenCode (finestra «OpenCode setup required»); il ciclo non lo installa. La 1.2.0 mostra «App 1.2.0 · UI 1.2.0».
-- **Input Remapper** ha lo stesso nome del pacchetto della distribuzione (2.0.1 in Ubuntu): `apt-get install` del file scaricato (versione più alta) lo sostituisce, e la rimozione lascia il pacchetto assente, non quello della distribuzione.
 - **Rescuezilla** mostra in basso `2.6.1` e `2.6.2`; il dialogo nero è la scansione dei dischi nel guest.
 - `apt remove` (non `purge`) lascia i file di configurazione del pacchetto: `package-files-left.txt` dove ce ne sono. I dati di ciascuna app nella home restano.
 
@@ -67,6 +66,7 @@ pubblica per ogni file e a quello che il launcher scarica e controlla (la ricevu
 
 | App | Motivo |
 |---|---|
+| Input Remapper | Il ciclo è passato (2.2.0 → 2.2.1, [log](input-remapper/lifecycle.log)), ma decisione di MAIN del 29 novembre: **il launcher non deve sostituire un pacchetto installato dalla distribuzione con uno di terzi**. Ubuntu 24.04 ha un pacchetto `input-remapper` 2.0.1: il launcher lo rileva come installato (stesso nome) e `apt-get install` del DEB di terzi lo sostituisce. Finché il launcher non distingue per origine (ticket aperto) l'app resta fuori: ricetta, ricevute e costante tolte, prove tenute qui. |
 | EasyTier | AppImage: la **2.4.5**, ultima stabile prima della 2.6.4 (2.5.0–2.6.3 sono pre-release), si rilancia da sé con `pkexec` e la copia root non trova `WebKitNetworkProcess` (percorso relativo): nessuna finestra, il processo esce con 0. La 2.6.4 si apre. Senza una versione vecchia che si apre non c'è un ciclo. [Diagnosi](easytier-non-verificata/diagnosi.txt) · [log 2.4.5](easytier-non-verificata/lifecycle-2.4.5.log). Ricetta e ricevute tolte. |
 | Meetily | Un solo pacchetto stabile per Linux (0.5.0: AppImage e DEB); le release prima non ne hanno. |
 | GanttProject | Un solo AppImage stabile (3.3.3330, gennaio 2024); la 3.4.3398 è una pre-release e il launcher non la offre. |

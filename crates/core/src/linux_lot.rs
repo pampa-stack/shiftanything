@@ -51,13 +51,6 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "pdfsam-basic", repo: "torakiki/pdfsam", kind: PackageKind::Deb, package: "pdfsam-basic", executable: "pdfsam" },
     LotRecipe { id: "chainner", repo: "chaiNNer-org/chaiNNer", kind: PackageKind::Deb, package: "chainner", executable: "chainner" },
     LotRecipe {
-        id: "input-remapper",
-        repo: "sezanzeb/input-remapper",
-        kind: PackageKind::Deb,
-        package: "input-remapper",
-        executable: "input-remapper-gtk",
-    },
-    LotRecipe {
         id: "rescuezilla",
         repo: "rescuezilla/rescuezilla",
         kind: PackageKind::Deb,
@@ -109,8 +102,6 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("pdfsam-basic", "v6.0.11", "pdfsam-basic_6.0.11-1_amd64.deb", 99_754_854, "31260d8bdf0812843386522d647e08e322cc59a5ff1ca0481e67f2c5ef0e1ce7"),
     ("chainner", "v0.26.0", "chaiNNer_0.26.0-x64-linux-debian.deb", 105_398_956, "8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44"),
     ("chainner", "v0.26.1", "chaiNNer_0.26.1-x64-linux-debian.deb", 105_493_614, "1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315"),
-    ("input-remapper", "2.2.0", "input-remapper-2.2.0.deb", 486_522, "f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2"),
-    ("input-remapper", "2.2.1", "input-remapper-2.2.1.deb", 222_972, "6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2"),
     ("rescuezilla", "2.6.1", "rescuezilla_2.6.1-1_all.deb", 544_874, "add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664"),
     ("rescuezilla", "2.6.2", "rescuezilla_2.6.2-1_all.deb", 571_846, "5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b"),
     // LOT-RECEIPTS-END

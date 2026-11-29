@@ -48,3 +48,10 @@ Open Brush (solo beta o nightly); UTM (DEB per iOS).
 ## Fuori scope
 Provare le funzioni delle app (proxy, trascrizione, scansione); firma di produzione dell'elenco; i cicli già fatti;
 un formato di archivio nuovo per i `.tar.gz`; le app del lotto VPS1.
+
+## Esito (29 novembre 2026, fine lavoro)
+Perimetro corretto da MAIN dopo le misure: le 5 AppImage non nel lotto VPS1 (DeepChat, EasyTier, CodeNomad, Meetily, GanttProject)
+entrano, DEB di terzi con ricevuta per versione solo su Linux x64, tar.gz senza `bin/<id>` fuori. Traguardo 11 app.
+**Verificate 8:** DeepChat, CodeNomad (AppImage); Clash Verge Rev, Vibe, PDFsam Basic, chaiNNer, Input Remapper, Rescuezilla (DEB).
+**Non verificate 3:** EasyTier (la 2.4.5 non apre una finestra: si rilancia con pkexec e la copia root non trova WebKitNetworkProcess),
+Meetily e GanttProject (un solo pacchetto stabile). Dettagli e prove: `docs/verification/cicli-linux-lotto-ax42/README.md`.

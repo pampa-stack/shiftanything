@@ -120,3 +120,15 @@ test('the footer line names the date, the count for this system, the source and 
   for (const broken of [undefined, null, {}, {...base, source: 'unknown'}, {...base, date: undefined}]) assert.equal(catalogLine(broken, 'Linux', 'en'), '');
   assert.equal(catalogLine({...base, platform_count: null}, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · downloaded now');
 });
+
+test('the footer line says how many cards of the signed file are new, updated, not used and not drawn (#81)', () => {
+  const {catalogLine} = load('en');
+  const base = {source: 'remote', sequence: 4, date: '2026-12-04', platform_count: 282, needs_update: 0, age_days: 3, stale: false, reason: null};
+  const cards = {new: 2, changed: 1, discarded_total: 1, discarded: [], applied: true};
+  assert.equal(catalogLine({...base, cards}, 'Linux', 'en', 1),
+    'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now · 2 new cards · 1 card updated · 1 card not used · 1 not drawn');
+  assert.equal(catalogLine({...base, cards}, 'Linux', 'it'),
+    'Elenco verificato del 4 dic 2026 · 282 app per Linux · scaricato ora · 2 schede nuove · 1 scheda aggiornata · 1 scheda scartata');
+  assert.equal(catalogLine({...base, cards: {new: 0, changed: 0, discarded_total: 0}}, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now');
+  assert.equal(catalogLine(base, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now', 'an older shape of the info still reads');
+});

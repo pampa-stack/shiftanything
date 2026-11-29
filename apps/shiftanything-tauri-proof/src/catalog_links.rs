@@ -35,6 +35,37 @@ fn allowed(app: &App, target: &str) -> bool {
 mod tests {
     use super::*;
 
+    /// A link of a card from the signed file passes `shift_cards::link` and is then opened as the URL parser writes it:
+    /// whatever that parser reads as an IP address, a `..` or an escaped dot must already have been refused.
+    #[test]
+    fn what_the_link_rules_accept_is_what_the_url_parser_reads_as_a_plain_domain() {
+        for url in [
+            "https://0xc0.168.1.0x1/",
+            "https://0x7f.0.0.0x1/",
+            "https://1.0x2/",
+            "https://127.1/",
+            "https://2130706433/",
+            "https://1.2.3.4/",
+            "https://example.org/a/../../b",
+            "https://github.com/a/b/%2e%2e/%2e%2e/c",
+            "https://example.org\\@evil.example/",
+            "https://user@example.org/",
+            "https://example.org:8443/",
+            "https://EXAMPLE.org./x",
+        ] {
+            if artcraft_launcher_core::shift_cards::link(url).is_some() {
+                let parsed = tauri::Url::parse(url).expect("an accepted link parses");
+                let host = parsed.host_str().unwrap_or_default();
+                assert!(host.parse::<std::net::Ipv4Addr>().is_err() && !host.starts_with('['), "{url} is opened as the address {host}");
+                assert!(parsed.port().is_none() && parsed.username().is_empty() && !parsed.path().contains("/."), "{url} -> {parsed}");
+            }
+        }
+        // A tiny corpus the rules must accept as they stand, so the test is not satisfied by refusing everything.
+        for url in ["https://github.com/a/b", "https://prova.example.org/x?y=1#z"] {
+            assert!(artcraft_launcher_core::shift_cards::link(url).is_some(), "{url}");
+        }
+    }
+
     #[test]
     fn catalog_link_is_tied_to_the_selected_app() {
         for url in ["https://github.com/cjpais/Handy", "https://github.com/cjpais/Handy/stargazers"] {

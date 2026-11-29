@@ -107,6 +107,118 @@ class BuildTests(Workspace):
             tool.check_edition()
 
 
+class CardsFileTests(Workspace):
+    """Il v2 (#81): schede nel file, il v1 intatto per la 0.22.0."""
+
+    def setUp(self):
+        super().setUp()
+        self.cards.write_text(json.dumps([{**card, "functions": {"compare": []}, "description": {"it": "a", "en": "b"}} for card in CARDS]))
+
+    def build_v2(self, today=DAY):
+        edition = tool.build(self.out, today)
+        return edition, (self.out / "shift-catalog-v2.json").read_bytes()
+
+    def test_the_v2_carries_the_cards_without_the_data_that_stays_built_in(self):
+        edition, data = self.build_v2()
+        document = json.loads(data)
+        self.assertEqual((document["format"], document["card_count"]), (2, 3))
+        self.assertEqual([card["id"] for card in document["cards"]], ["alpha", "beta", "gamma"])
+        self.assertTrue(all("functions" not in card for card in document["cards"]))
+        self.assertEqual(document["sequence"], 2026120401)
+        self.assertEqual(document["date"], "2026-12-04")
+        self.assertEqual(document["sequence"] // 100, int(document["date"].replace("-", "")))
+        self.assertEqual(edition["v2"]["sequence"], document["sequence"])
+
+    def test_the_v1_file_does_not_change_when_only_cards_change(self):
+        _, v1 = self.build()
+        first = json.loads(self.edition.read_text())
+        self.cards.write_text(json.dumps([{**card, "description": {"it": "nuova", "en": "new"}} for card in CARDS]))
+        second_edition, v1_again = self.build(datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertEqual(v1, v1_again, "la 0.22.0 non deve accorgersi di niente")
+        for key in ("sequence", "date", "content_sha256", "file_sha256"):
+            self.assertEqual(first[key], second_edition[key], key)
+        self.assertGreater(second_edition["v2"]["sequence"], first["v2"]["sequence"])
+
+    def test_the_v2_sequence_rises_by_one_in_a_day_and_restarts_on_a_new_day(self):
+        first, _ = self.build_v2()
+        self.cards.write_text(json.dumps(CARDS + [{"id": "delta", "name": "Delta"}]))
+        second, _ = self.build_v2()
+        self.assertEqual(second["v2"]["sequence"], first["v2"]["sequence"] + 1)
+        self.cards.write_text(json.dumps(CARDS))
+        third, data = self.build_v2(datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertEqual((third["v2"]["sequence"], third["v2"]["date"]), (2026120901, "2026-12-09"))
+        self.assertEqual(json.loads(data)["date"], "2026-12-09")
+
+    def test_unchanged_data_gives_the_same_v2_file(self):
+        _, first = self.build_v2()
+        _, again = self.build_v2(datetime(2027, 1, 1, tzinfo=timezone.utc))
+        self.assertEqual(first, again)
+
+    def test_duplicate_card_ids_odd_ids_or_too_many_cards_are_refused(self):
+        for bad in (CARDS + [CARDS[0]], [{"id": "Bad Id", "name": "x"}], [{"id": "a", "name": "x"}]):
+            self.cards.write_text(json.dumps(bad))
+            with self.assertRaises(tool.Refused, msg=str(bad)), mock.patch.object(tool, "check_inputs"):
+                self.build_v2()
+        self.cards.write_text(json.dumps(CARDS))
+        with mock.patch.object(tool, "MAX_CARDS", 2), self.assertRaises(tool.Refused):
+            self.build_v2()
+
+    def test_a_key_repeated_inside_an_object_is_refused(self):
+        self.cards.write_text('[{"id":"alpha","name":"A","name":"B"}]')
+        with self.assertRaises(tool.Refused):
+            self.build_v2()
+
+    def test_check_asks_for_the_v2_edition_only_at_release(self):
+        self.build_v2()
+        tool.check_edition()
+        tool.check_edition(release=True)
+        self.cards.write_text(json.dumps([{**card, "description": {"it": "cambiata", "en": "changed"}} for card in CARDS]))
+        tool.check_edition()  # ogni giorno cambiano le schede: la CI non chiede una nuova edizione
+        with self.assertRaises(tool.Refused):
+            tool.check_edition(release=True)
+
+    def test_the_v2_over_the_cap_is_not_written(self):
+        with mock.patch.object(tool, "MAX_BYTES", 400), self.assertRaises(tool.Refused):
+            self.build_v2()
+
+
+@unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography")
+class SigningV2Tests(CardsFileTests):
+    def setUp(self):
+        super().setUp()
+        self.key = Ed25519PrivateKey.generate()
+        self.public = self.key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+        patch = mock.patch.object(tool, "utc_today", return_value=DAY.date())
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_the_v2_is_signed_and_verified_like_the_v1(self):
+        _, data = self.build_v2()
+        signed = tool.sign(data, self.key, self.public)
+        self.assertEqual(signed.partition(b"\n")[2], data)
+        tool.verify(signed, self.public)
+
+    def test_signing_is_refused_when_the_cards_or_the_numbers_do_not_match_the_data(self):
+        _, data = self.build_v2()
+        document = json.loads(data)
+        for change in (
+            lambda d: d.update(card_count=9),
+            lambda d: d["cards"][0].update(name="Altro"),
+            lambda d: d.update(sequence=d["sequence"] + 1),
+            lambda d: d.update(date="2026-12-05"),
+            lambda d: d["cards"].append({"id": "extra", "name": "Extra"}),
+        ):
+            edited = json.loads(json.dumps(document))
+            change(edited)
+            with self.assertRaises(tool.Refused):
+                tool.sign(json.dumps(edited).encode(), self.key, self.public)
+
+    def test_a_date_after_tomorrow_is_refused(self):
+        _, data = self.build_v2(datetime(2026, 12, 20, tzinfo=timezone.utc))
+        with self.assertRaises(tool.Refused):
+            tool.sign(data, self.key, self.public)
+
+
 @unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography")
 class SigningTests(Workspace):
     def setUp(self):

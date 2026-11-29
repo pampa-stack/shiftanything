@@ -1,0 +1,7 @@
+{
+ "status": 200,
+ "first_chunk_s": 62.3,
+ "total_s": 77.2,
+ "chars": 946,
+ "answer": "1. **Mostra file**: L'app mostra i file come se fossero scritti in binario, con colori diversi per ogni byte. Puoi scegliere come mostrare il file (con un terminale o con un programma come less).  \n\n2. **Cambia colori**: C'è un modo per cambiare i colori con cui si mostrano i byte. Ad esempio, puoi scegliere di mostrare solo i caratteri che non sono spazi, o di usare colori come verde o rosso. Questi colori vengono impostati tramite variabili ambientali.  \n\n3. **Comandi per il file**: L'app ha comandi come `-o` per spostare il punto di visualizzazione, `-h` per mostrare la guida, e `-V` per vedere la versione. Puoi anche specificare un range di byte (es. `-n 256`) per mostrare solo un frammento del file.  \n\n4. **Come funziona**: L'app legge i parametri che ti danno, decide quanti byte mostrare, e li visualizza con colori diversi. Se hai un file grande, puoi mostrarlo in un programma come less, o mostrarlo direttamente nel terminale."
+}

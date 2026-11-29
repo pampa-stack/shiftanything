@@ -1,0 +1,21 @@
+Condizioni delle prove (29 novembre 2026, 16:05-17:30 CET)
+
+Macchina        AX42 (Ubuntu, kernel 6.8.0-149-generic), AMD Ryzen 7 PRO 8700GE, 16 thread, 61 GiB di RAM,
+                nessuna GPU usata (Ollama: backend CPU, libreria zen4). Macchina condivisa: due VM QEMU e altre sessioni.
+Tetto di CPU    il lavoro gira in un gruppo di processi con cpu.max = 200000 100000, cioè 2 CPU
+                (a metà della prova 2: nr_periods 20087, nr_throttled 6372, cioè il 32% dei periodi frenati)
+Carico          prova 1b (stallo del modello): load average 19,07 / 22,64 / 14,56 alle 16:27
+                prova 2 (partenza):             vedi sopra, 5,9 alle 16:29
+                prova 3 (partenza):             4,53 4,87 7,42 alle 16:45
+Motore          deepwiki-open al commit 327da9735eac38b2a035c5e319872a14ce96e1a7 (26 nov 2026), senza modifiche al codice
+Python          3.12.3 (quello di Ubuntu), ambiente da api/poetry.lock con --require-hashes (95 pacchetti), uv 0.13.10
+Ollama          v0.40.19, linux-amd64, sha256 8eb99f9dd91c82f4c51a2c891415bfbdf07bd43f627d82514c47dfd613d2070f,
+                OLLAMA_NO_CLOUD=1, HOME dentro la cartella della prova
+Modelli         nomic-embed-text:latest (id 0a109f422b47, 274 MB); qwen3:1.7b (id 8f68893c685c, 1,4 GB);
+                qwen3-2t = gli stessi pesi con PARAMETER num_thread 2 (id ee693a0168fe, nessun peso in più)
+Repo di prova   sharkdp/hexyl, commit 6ecc29b9c8c84d08a7e860f7f69c22b113b480ea (30 apr 2026), 22 file,
+                LICENSE-MIT e LICENSE-APACHE; archivio da codeload.github.com in 0,30 s, 296 KB estratto
+Configurazione  «upstream»: nessuna modifica, salvo il nome del modello di incorporamento (rischio 4 della spec)
+                «leggera»:  retriever.top_k 6 (di base 20), num_ctx 8192 (di base 32000), num_thread 2, italiano in lang.json
+Come misurato   RSS = somma della memoria residente dell'albero di processi (motore + ollama + runner) ogni secondo;
+                include i pesi dei modelli letti in memoria. CPU = somma del tempo CPU dell'albero.

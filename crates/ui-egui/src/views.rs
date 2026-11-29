@@ -137,8 +137,14 @@ fn update_split<'a>(ui: &Ui, place: Place, main_w: f32, open: &'a str, update: &
 
 /// Why a newer release noted beside an installed copy isn't offered as an update: `newer` from
 /// [`LauncherUi::out_of_reach`].
-fn out_of_reach_tip(newer: Option<String>) -> Option<String> {
-    Some(fmt(tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy."), &[("latest", &newer?)]))
+fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
+    let why = if no_package {
+        // An older release stands in for it (#105).
+        tl!("{latest} has no verified package for this system yet.")
+    } else {
+        tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy.")
+    };
+    Some(fmt(why, &[("latest", &newer?)]))
 }
 
 /// The width of the main button: what's left of `width` beside the square `⋯` menu.
@@ -599,7 +605,7 @@ impl LauncherUi {
                 let spans: Vec<(&str, egui::Color32)> =
                     version.iter().map(|(text, lit)| (text.as_str(), if *lit { highlight } else { t.muted })).collect();
                 let r = widgets::hud_elided_spans(&mut strip_ui, &spans, room);
-                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry)) {
+                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry), entry.newer_without_package().is_some()) {
                     r.on_hover_text(tip);
                 }
             }
@@ -946,7 +952,7 @@ impl LauncherUi {
                 response
             })
             .inner;
-        if let Some(tip) = out_of_reach_tip(self.out_of_reach(entry)) {
+        if let Some(tip) = out_of_reach_tip(self.out_of_reach(entry), entry.newer_without_package().is_some()) {
             r.on_hover_text(tip);
         }
     }
@@ -1676,6 +1682,7 @@ mod tests {
             html_url: "https://github.com/storytold/craft-launcher/releases/tag/v0.4.1".into(),
             notes: String::new(),
             prerelease: false,
+            newer_without_package: None,
             assets: vec![
                 asset(&format!("{LAUNCHER_ID}-0.4.1-linux-x86_64.flatpak")),
                 asset(&format!("{LAUNCHER_ID}-0.4.1-linux-x86_64.AppImage")),

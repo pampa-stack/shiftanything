@@ -2273,6 +2273,27 @@ pub const LINUX_COMMAND_LIBRARY: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const MOUZI: crate::CraftApp = crate::CraftApp {
+    id: "mouzi",
+    name: "Mouzi",
+    tagline: "Sort your Downloads folder automatically",
+    repo: "hsr88/mouzi",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [120, 130, 245],
+    ink_light: [60, 65, 122],
+    ink_dark: [201, 205, 251],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Mouzi project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://mouzi.cc/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4487,6 +4508,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     CAPPTIVO,
     GAME_SAVE_MANAGER,
     LINUX_COMMAND_LIBRARY,
+    MOUZI,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

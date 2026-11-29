@@ -52637,5 +52637,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "mouzi",
+    "name": "Mouzi",
+    "repo": "https://github.com/hsr88/mouzi",
+    "author": "Mouzi project",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Riordina da solo la cartella Download: dal vassoio di sistema sposta i file nuovi nelle cartelle giuste, secondo regole che scrivi tu",
+      "en": "Tidy your Downloads folder on its own: from the system tray it moves new files to the right folders, following rules you write"
+    },
+    "alternatives": [
+      "Hazel"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/hsr88/mouzi/blob/main/LICENSE.md",
+    "website": "https://mouzi.cc/",
+    "releases": "https://github.com/hsr88/mouzi/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/hsr88/mouzi#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/hsr88/mouzi/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/hsr88/mouzi/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/hsr88/mouzi/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1055,
+      "source": "https://github.com/hsr88/mouzi/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v0.2.1",
+      "date": "2026-09-27",
+      "source": "https://github.com/hsr88/mouzi/releases/tag/v0.2.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 6848512,
+          "size_max": 6848512
+        }
+      ]
+    }
   }
 ]

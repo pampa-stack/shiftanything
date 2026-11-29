@@ -101,7 +101,8 @@
   ],
   "names": [
    "Mouzi"
-  ]
+  ],
+  "before_launch": "# the app shows its settings window only on a first start: take its configuration away before each open\nRemove-Item -Recurse -Force \"$env:APPDATA\\mouzi\", \"$env:LOCALAPPDATA\\cc.mouzi.app\" -ErrorAction SilentlyContinue"
  },
  {
   "id": "open-dronelog",

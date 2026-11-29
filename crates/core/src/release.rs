@@ -1959,6 +1959,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["LinuxCommandLibrary.exe"],
             ..publisher(c::LINUX_COMMAND_LIBRARY.repo, &["Unknown"])
         },
+        "mouzi" => WindowsMsiRecipe { ..publisher(c::MOUZI.repo, &["mouzi"]) },
         _ => return None,
     })
 }
@@ -3311,6 +3312,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("SimonSchubert/LinuxCommandLibrary", "v4.9.2") => {
             &[("LinuxCommandLibrary-4.9.2-windows.msi", 66_424_512, "c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf")]
         }
+        ("hsr88/mouzi", "v0.2.0") => &[("Mouzi_0.2.0_x64_en-US.msi", 6_836_224, "47d7a7a43b1cfdc0a97f8338a1433c22096afa9dd26f0ea809b7c3dd47ff4283")],
+        ("hsr88/mouzi", "v0.2.1") => &[("Mouzi_0.2.1_x64_en-US.msi", 6_848_512, "9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88")],
         _ => &[],
     };
     receipts.iter().filter_map(move |&(name, size, sha256)| {

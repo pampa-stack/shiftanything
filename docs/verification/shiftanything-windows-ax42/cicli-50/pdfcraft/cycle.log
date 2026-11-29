@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.21.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\pdfcraft-v0.21.1.json
+OFFICIAL https://github.com/storytold/pdfcraft/releases/download/v0.21.1/pdfcraft-0.21.1-windows-x64.msi bytes=99958784 sha256=b28c4c8aa88910293f7a09a82e893db74759b9afc7860fc114c0cba56cf0830a
+AFTER version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\PdfCraft\pdfcraft.exe package={D0F4DF23-BAF2-490A-9408-D98AB020BB03}
+VERIFIED pdfcraft-0.21.1-windows-x64.msi v0.21.1 bytes=99958784 sha256=b28c4c8aa88910293f7a09a82e893db74759b9afc7860fc114c0cba56cf0830a
+PASS install 4.3s: PdfCraft installed: 0.21.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\pdfcraft.txt
+### launch old
+BEFORE version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\PdfCraft\pdfcraft.exe package={D0F4DF23-BAF2-490A-9408-D98AB020BB03}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+pdfcraft 1824 PdfCraft        0.21.1     
+
+
+
+KILLED 1
+### update v0.22.0
+BEFORE version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\PdfCraft\pdfcraft.exe package={D0F4DF23-BAF2-490A-9408-D98AB020BB03}
+RELEASE_JSON C:/sq/w50/releases\pdfcraft-v0.22.0.json
+OFFICIAL https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-windows-x64.msi bytes=107872256 sha256=52303376a76c8031c7c23a2f70bbdba65285bdb115c404b2e8d7bc7003879151
+AFTER version=0.22.0 source=Msi location=C:\Program Files\ArtCraft\PdfCraft\pdfcraft.exe package={05F4DD23-81D4-4FAA-8A57-4DFD3048F868}
+VERIFIED pdfcraft-0.22.0-windows-x64.msi v0.22.0 bytes=107872256 sha256=52303376a76c8031c7c23a2f70bbdba65285bdb115c404b2e8d7bc7003879151
+PASS update 5.9s: PdfCraft updated to 0.22.0
+EXIT=0
+### launch new
+BEFORE version=0.22.0 source=Msi location=C:\Program Files\ArtCraft\PdfCraft\pdfcraft.exe package={05F4DD23-81D4-4FAA-8A57-4DFD3048F868}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+pdfcraft 6344 PdfCraft        0.22.0     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.22.0 source=Msi location=C:\Program Files\ArtCraft\PdfCraft\pdfcraft.exe package={05F4DD23-81D4-4FAA-8A57-4DFD3048F868}
+AFTER none
+PASS uninstall 1.4s: PdfCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\pdfcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

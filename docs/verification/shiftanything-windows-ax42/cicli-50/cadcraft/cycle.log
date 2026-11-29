@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.20.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\cadcraft-v0.20.0.json
+OFFICIAL https://github.com/storytold/cadcraft/releases/download/v0.20.0/cadcraft-0.20.0-windows-x64.msi bytes=59482112 sha256=14101fe317298afda535bab21cbfbf8e4e62a73f0a75af20f5aebf29bca1b1ea
+AFTER version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\CADCraft\cadcraft.exe package={BBBA7444-56FA-4E77-8AE2-19F7C921A665}
+VERIFIED cadcraft-0.20.0-windows-x64.msi v0.20.0 bytes=59482112 sha256=14101fe317298afda535bab21cbfbf8e4e62a73f0a75af20f5aebf29bca1b1ea
+PASS install 3.3s: CADCraft installed: 0.20.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\cadcraft.txt
+### launch old
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\CADCraft\cadcraft.exe package={BBBA7444-56FA-4E77-8AE2-19F7C921A665}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+cadcraft 5740 CADCraft        0.20.0     
+
+
+
+KILLED 1
+### update v0.20.1
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\CADCraft\cadcraft.exe package={BBBA7444-56FA-4E77-8AE2-19F7C921A665}
+RELEASE_JSON C:/sq/w50/releases\cadcraft-v0.20.1.json
+OFFICIAL https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-windows-x64.msi bytes=59478016 sha256=a2a179eba42b72f77eb0714fbf5570470a173fb913bc7443dabd536c0f08253c
+AFTER version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\CADCraft\cadcraft.exe package={AB8F0A8A-66C5-4300-83C9-EC4E6D47C3D2}
+VERIFIED cadcraft-0.20.1-windows-x64.msi v0.20.1 bytes=59478016 sha256=a2a179eba42b72f77eb0714fbf5570470a173fb913bc7443dabd536c0f08253c
+PASS update 4.1s: CADCraft updated to 0.20.1
+EXIT=0
+### launch new
+BEFORE version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\CADCraft\cadcraft.exe package={AB8F0A8A-66C5-4300-83C9-EC4E6D47C3D2}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+cadcraft 5712 CADCraft        0.20.1     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.20.1 source=Msi location=C:\Program Files\ArtCraft\CADCraft\cadcraft.exe package={AB8F0A8A-66C5-4300-83C9-EC4E6D47C3D2}
+AFTER none
+PASS uninstall 1.1s: CADCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\cadcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install v4.7.6
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\musescore-v4.7.6.json
+OFFICIAL https://github.com/musescore/MuseScore/releases/download/v4.7.6/MuseScore-Studio-4.7.6.261022093-x86_64.msi bytes=135020544 sha256=41c9ca34fbf0b720f229ed3b0c4ff923b5d41a8c24ad9262e1fce390cd5c34e5
+AFTER version=4.7.6 source=Msi location=C:\Program Files\MuseScore 4\bin\MuseScore4.exe package={01637ED5-FA60-42D3-9A48-85F281F607EB}
+VERIFIED MuseScore-Studio-4.7.6.261022093-x86_64.msi v4.7.6 bytes=135020544 sha256=41c9ca34fbf0b720f229ed3b0c4ff923b5d41a8c24ad9262e1fce390cd5c34e5
+PASS install 23.2s: MuseScore Studio installed: 4.7.6
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\musescore.txt
+### launch old
+BEFORE version=4.7.6 source=Msi location=C:\Program Files\MuseScore 4\bin\MuseScore4.exe package={01637ED5-FA60-42D3-9A48-85F281F607EB}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name               Id MainWindowTitle  FileVersion
+----               -- ---------------  -----------
+crashpad_handler 8876                             
+MuseScore4       8152 MuseScore Studio            
+
+
+
+KILLED 2
+### update v4.7.7
+BEFORE version=4.7.6 source=Msi location=C:\Program Files\MuseScore 4\bin\MuseScore4.exe package={01637ED5-FA60-42D3-9A48-85F281F607EB}
+RELEASE_JSON C:/sq/w50/releases\musescore-v4.7.7.json
+OFFICIAL https://github.com/musescore/MuseScore/releases/download/v4.7.7/MuseScore-Studio-4.7.7.261109195-x86_64.msi bytes=135069696 sha256=1e54d88c63c20b348f12d23008b3533fd255e1bc88734a9496a46391c4b072a9
+AFTER version=4.7.7 source=Msi location=C:\Program Files\MuseScore 4\bin\MuseScore4.exe package={A2905E84-A0C2-4BD7-AEC3-DA9C7E4772B4}
+VERIFIED MuseScore-Studio-4.7.7.261109195-x86_64.msi v4.7.7 bytes=135069696 sha256=1e54d88c63c20b348f12d23008b3533fd255e1bc88734a9496a46391c4b072a9
+PASS update 53.5s: MuseScore Studio updated to 4.7.7
+EXIT=0
+### launch new
+BEFORE version=4.7.7 source=Msi location=C:\Program Files\MuseScore 4\bin\MuseScore4.exe package={A2905E84-A0C2-4BD7-AEC3-DA9C7E4772B4}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name               Id MainWindowTitle  FileVersion
+----               -- ---------------  -----------
+crashpad_handler  680                             
+MuseScore4       9728 MuseScore Studio            
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=4.7.7 source=Msi location=C:\Program Files\MuseScore 4\bin\MuseScore4.exe package={A2905E84-A0C2-4BD7-AEC3-DA9C7E4772B4}
+AFTER none
+PASS uninstall 25.1s: MuseScore Studio was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\musescore.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

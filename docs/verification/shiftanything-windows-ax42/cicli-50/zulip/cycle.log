@@ -1,0 +1,66 @@
+### detect
+BEFORE none
+EXIT=0
+### install v5.14.2
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\zulip-v5.14.2.json
+OFFICIAL https://github.com/zulip/zulip-desktop/releases/download/v5.14.2/Zulip-5.14.2-x64.msi bytes=128851968 sha256=f549d0ed26954f866fab358e012191d154a397f526cd57b3f57853e206cbc435
+AFTER version=5.14.2 source=Msi location=C:\Program Files\Zulip\zulip.exe package={74B2024B-FBB5-4C16-944A-DAD9B4CBB706}
+VERIFIED Zulip-5.14.2-x64.msi v5.14.2 bytes=128851968 sha256=f549d0ed26954f866fab358e012191d154a397f526cd57b3f57853e206cbc435
+PASS install 5.6s: Zulip installed: 5.14.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\zulip.txt
+### launch old
+BEFORE version=5.14.2 source=Msi location=C:\Program Files\Zulip\zulip.exe package={74B2024B-FBB5-4C16-944A-DAD9B4CBB706}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name    Id MainWindowTitle FileVersion
+----    -- --------------- -----------
+Zulip  592                 5.14.2     
+Zulip 2832 Zulip           5.14.2     
+Zulip 3892                 5.14.2     
+Zulip 4788                 5.14.2     
+Zulip 7436                 5.14.2     
+Zulip 9024                 5.14.2     
+
+
+
+KILLED 6
+### update v5.14.3
+BEFORE version=5.14.2 source=Msi location=C:\Program Files\Zulip\zulip.exe package={74B2024B-FBB5-4C16-944A-DAD9B4CBB706}
+RELEASE_JSON C:/sq/w50/releases\zulip-v5.14.3.json
+OFFICIAL https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-x64.msi bytes=128995328 sha256=975955cbee2af945e8c4875c99dadddcf9ecc3d7a0a6a3d9ccdfe8c423cffbdc
+AFTER version=5.14.3 source=Msi location=C:\Program Files\Zulip\zulip.exe package={721EDB56-F2C5-4AC3-A90A-C43584C13C6A}
+VERIFIED Zulip-5.14.3-x64.msi v5.14.3 bytes=128995328 sha256=975955cbee2af945e8c4875c99dadddcf9ecc3d7a0a6a3d9ccdfe8c423cffbdc
+PASS update 8.2s: Zulip updated to 5.14.3
+EXIT=0
+### launch new
+BEFORE version=5.14.3 source=Msi location=C:\Program Files\Zulip\zulip.exe package={721EDB56-F2C5-4AC3-A90A-C43584C13C6A}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name    Id MainWindowTitle  FileVersion
+----    -- ---------------  -----------
+Zulip 1320                  5.14.3     
+Zulip 3132                  5.14.3     
+Zulip 5676 Zulip - Settings 5.14.3     
+Zulip 6904                  5.14.3     
+Zulip 8404                  5.14.3     
+Zulip 8624                  5.14.3     
+
+
+
+KILLED 6
+### uninstall
+BEFORE version=5.14.3 source=Msi location=C:\Program Files\Zulip\zulip.exe package={721EDB56-F2C5-4AC3-A90A-C43584C13C6A}
+AFTER none
+PASS uninstall 1.6s: Zulip was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\zulip.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

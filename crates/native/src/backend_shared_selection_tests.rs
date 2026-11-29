@@ -71,7 +71,7 @@ fn shared_selection_legacy_native_follow_and_pin_keep_main_tag_checksums_and_pub
 fn shared_selection_ordinary_install_plans_refuse_a_nightly_on_stable_for_every_app_and_on_separate_channel_apps() {
     let platform = Platform { os: Os::Windows, arch: Arch::X64 };
     let system = install::SystemKinds { available: vec![PackageKind::PortableZip], can_pacman: false };
-    for id in ["solidcraft", "filmcraft", "photocraft"] {
+    for id in ["solidcraft", "mailcraft", "filmcraft", "photocraft"] {
         let app = CraftApp::by_id(id).unwrap();
         let release = representative(app, "v1.0.0-dev.nightly.1", 200);
         for track in [VersionTrack::Nightly, VersionTrack::Pinned(release.tag.clone()), VersionTrack::Stable] {
@@ -79,9 +79,11 @@ fn shared_selection_ordinary_install_plans_refuse_a_nightly_on_stable_for_every_
             options.versions.insert(id.into(), track.clone());
             let plan = install_plan(app, Some(release.clone()), Some(platform), &options, (None, None), Asking::Answer(&system));
             // An ordinary Stable install never takes a Nightly: not for an app with its own
-            // channel, and not for SolidCraft. Apps without one still follow or pin a legacy
+            // channel, and not for one whose Windows x64 MSIs are reviewed (SolidCraft), which
+            // installs only those. Apps without either (MailCraft) still follow or pin a legacy
             // Nightly on the Nightly tracks.
-            if app.has_separate_nightly_channel() || matches!(track, VersionTrack::Stable) {
+            let reviewed_msi_only = artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some();
+            if app.has_separate_nightly_channel() || matches!(track, VersionTrack::Stable) || reviewed_msi_only {
                 assert!(plan.is_err(), "{id} {track:?} must not install a Nightly here");
             } else {
                 let plan = plan.unwrap_or_else(|why| panic!("{id} {track:?}: {why}"));

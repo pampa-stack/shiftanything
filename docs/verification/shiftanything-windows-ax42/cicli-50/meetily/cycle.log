@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.4.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\meetily-v0.4.1.json
+OFFICIAL https://github.com/Zackriya-Solutions/meetily/releases/download/v0.4.1/meetily_0.4.1_x64_en-US.msi bytes=68653056 sha256=fe31ec9fb247821de411e95635c43a3399354dd8a2ce9263460412b021a4d72b
+AFTER version=0.4.1 source=Msi location=C:\Program Files\meetily\meetily.exe package={6187D339-E419-4C65-A64C-2D90B69C6C1F}
+VERIFIED meetily_0.4.1_x64_en-US.msi v0.4.1 bytes=68653056 sha256=fe31ec9fb247821de411e95635c43a3399354dd8a2ce9263460412b021a4d72b
+PASS install 4.0s: Meetily installed: 0.4.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\meetily.txt
+### launch old
+BEFORE version=0.4.1 source=Msi location=C:\Program Files\meetily\meetily.exe package={6187D339-E419-4C65-A64C-2D90B69C6C1F}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name      Id MainWindowTitle FileVersion
+----      -- --------------- -----------
+meetily 6960 meetily         0.4.1      
+
+
+
+KILLED 1
+### update v0.5.0
+BEFORE version=0.4.1 source=Msi location=C:\Program Files\meetily\meetily.exe package={6187D339-E419-4C65-A64C-2D90B69C6C1F}
+RELEASE_JSON C:/sq/w50/releases\meetily-v0.5.0.json
+OFFICIAL https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_x64_en-US.msi bytes=68816896 sha256=34333b28a2f8f5851ee546e5f917e2612dcca36729d1d6989a7854a86ba4d7ba
+AFTER version=0.5.0 source=Msi location=C:\Program Files\meetily\meetily.exe package={DF2EB8C2-38A2-4419-B10F-D3B198E3AB2E}
+VERIFIED meetily_0.5.0_x64_en-US.msi v0.5.0 bytes=68816896 sha256=34333b28a2f8f5851ee546e5f917e2612dcca36729d1d6989a7854a86ba4d7ba
+PASS update 6.1s: Meetily updated to 0.5.0
+EXIT=0
+### launch new
+BEFORE version=0.5.0 source=Msi location=C:\Program Files\meetily\meetily.exe package={DF2EB8C2-38A2-4419-B10F-D3B198E3AB2E}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name      Id MainWindowTitle FileVersion
+----      -- --------------- -----------
+meetily 8796 meetily         0.5.0      
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.5.0 source=Msi location=C:\Program Files\meetily\meetily.exe package={DF2EB8C2-38A2-4419-B10F-D3B198E3AB2E}
+AFTER none
+PASS uninstall 2.0s: Meetily was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\meetily.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

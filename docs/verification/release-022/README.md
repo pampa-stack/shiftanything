@@ -38,4 +38,4 @@ Gate anonimo: `releases/latest/download/latest.json` = 0.22.0 con `darwin-aarch6
 
 - Windows: prove con l'account Administrator della VM (installazione per utente, niente UAC); la prova da utente standard è quella della PR #17.
 - Windows dopo la pubblicazione: lo stato dell'updater non si legge dall'interfaccia, che nasconde `check_failed` ([#91](https://github.com/pampa-stack/shiftanything/issues/91)). Prova indiretta: dal guest `latest.json` di GitHub risponde 0.22.0 con 3 piattaforme.
-- Mac: le prove sono sul MacBook Pro, non sull'Air (schermo bloccato, catture via ssh impossibili), con `HOME` separata per non toccare l'app installata di Pampa.
+- Mac: le prove sono sul MacBook Pro, non sull'Air (schermo bloccato, catture via ssh impossibili), con `HOME` separata per non toccare l'app già installata su quel Mac.

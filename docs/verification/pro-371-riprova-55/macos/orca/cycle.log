@@ -4,28 +4,28 @@ PASS OFFICIAL v1.4.280 Dmg https://github.com/stablyai/orca/releases/download/v1
 PASS OFFICIAL v1.4.281 Dmg https://github.com/stablyai/orca/releases/download/v1.4.281/orca-macos-arm64.dmg 310396595 9db5e4fd6520db40f7e8e20e16d9bdadda6acf069086a54caba54cc2175a9ec8
 NATIVE ORIGIN orca GitHub
 PASS OFFICIAL v1.4.280 Dmg https://github.com/stablyai/orca/releases/download/v1.4.280/orca-macos-arm64.dmg 306833918 3e2dd7fe4c6dc6db227142b16d8f69bdfb5a66ce86746945b12c7c13ef4f9528
-BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app
-PASS NATIVE orca install: Orca installed: 1.4.280; package_bytes=306833918; elapsed=57.702s
+BUNDLE /private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app
+PASS NATIVE orca install: Orca installed: 1.4.280; package_bytes=306833918; elapsed=62.917s
 Identifier=com.stablyai.orca
 TeamIdentifier=6CX3WHS9HZ
-/private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app: accepted
+/private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app: accepted
 source=Notarized Developer ID
 origin=Developer ID Application: Lovecast LLC (6CX3WHS9HZ)
 BUNDLE VERSION 1.4.280
 PASS ARCHITECTURE SIGNATURE GATEKEEPER install
 NATIVE ORIGIN orca GitHub
 PASS OFFICIAL v1.4.281 Dmg https://github.com/stablyai/orca/releases/download/v1.4.281/orca-macos-arm64.dmg 310396595 9db5e4fd6520db40f7e8e20e16d9bdadda6acf069086a54caba54cc2175a9ec8
-BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app
-PASS NATIVE orca update: Orca updated to 1.4.281; package_bytes=310396595; elapsed=58.943s
+BUNDLE /private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app
+PASS NATIVE orca update: Orca updated to 1.4.281; package_bytes=310396595; elapsed=73.153s
 Identifier=com.stablyai.orca
 TeamIdentifier=6CX3WHS9HZ
-/private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app: accepted
+/private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app: accepted
 source=Notarized Developer ID
 origin=Developer ID Application: Lovecast LLC (6CX3WHS9HZ)
 BUNDLE VERSION 1.4.281
 PASS ARCHITECTURE SIGNATURE GATEKEEPER update
-PASS NATIVE orca open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app
-PROCESSES 67491 /private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app/Contents/MacOS/Orca;67734 /private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app/Contents/Frameworks/Orca Helper.app/Contents/MacOS/Orca Helper --type=gpu-process --gpu-recent-crash-count=0 --user-;67735 /private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app/Contents/Frameworks/Orca Helper.app/Contents/MacOS/Orca Helper --type=utility --utility-sub-type=network.mojom.Netwo;67759 /private/tmp/shift55-mac.MzaKfoFJ/profile-orca.GpXeDsOv/Applications/Orca.app/Contents/Frameworks/Orca Helper (Renderer).app/Contents/MacOS/Orca Helper (Renderer) --type=renderer --user-data-dir;
-CAPTURE -l9419 PNG image data, 2940 x 1684, 8-bit/color RGBA, non-interlaced
-PASS NATIVE orca remove: Orca was removed; package_bytes=0; elapsed=0.125s
+PASS NATIVE orca open: Launch request accepted; bundle=/private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app
+PROCESSES 4945 /private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app/Contents/MacOS/Orca;5206 /private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app/Contents/Frameworks/Orca Helper.app/Contents/MacOS/Orca Helper --type=gpu-process --gpu-recent-crash-count=0 --user-d;5208 /private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app/Contents/Frameworks/Orca Helper.app/Contents/MacOS/Orca Helper --type=utility --utility-sub-type=network.mojom.Networ;5220 /private/tmp/shift55-mac.PuwsoWwo/profile-orca.Mc0M5Hrx/Applications/Orca.app/Contents/Frameworks/Orca Helper (Renderer).app/Contents/MacOS/Orca Helper (Renderer) --type=renderer --user-data-dir=;
+CAPTURE -l9570 PNG image data, 2940 x 1680, 8-bit/color RGBA, non-interlaced
+PASS NATIVE orca remove: Orca was removed; package_bytes=0; elapsed=0.130s
 PASS NATIVE CYCLE orca, private Trash and synthetic data preserved

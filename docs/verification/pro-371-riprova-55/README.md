@@ -18,7 +18,7 @@ Strumenti: [shift55-cycle.rs](macos/shift55-cycle.rs) (da copiare in `crates/nat
 | Neovide | 0.17.4 → 0.17.5 | `X8CNW77992` | [Editor vuoto](macos/neovide/open-new.png), con Neovim 0.12.6 ufficiale passato come `--neovim-bin` |
 | Ollama | 0.40.18 → 0.40.19 | `3MU9H2V9Y9` | [Dialogo «Move to Applications?» di Ollama](macos/ollama/open-new.png) (ritaglio dello schermo: Ollama vive nella barra dei menu e non apre una finestra) |
 | OpenMausBot | 0.1.184 → 0.1.186 | `993D98NH4J` | [Avvio «Opening your workspace»](macos/openmausbot/open-new.png) |
-| Orca | 1.4.280 → 1.4.281 | `6CX3WHS9HZ` | [Finestra aperta ma nera](macos/orca/open-new.png): vedi sotto |
+| Orca | 1.4.280 → 1.4.281 | `6CX3WHS9HZ` | **Non provata a vista**: [finestra aperta ma nera](macos/orca/open-new.png), vedi sotto |
 | OrcaSlicer | 2.5.2 → 2.5.3 | `XQK7C38HH5` | [Schermata iniziale](macos/orca-slicer/open-new.png) |
 | Osaurus | 1.0.13 → 1.0.14 | `4W8QF9VR2F` | [Richiesta del portachiavi «device-key»](macos/osaurus/open-new.png): vedi sotto |
 | SimpleX Chat | 7.1.4 → 7.1.5 | `5NN7GUYB6T` | [Benvenuto](macos/simplex-chat/open-new.png) |
@@ -26,7 +26,7 @@ Strumenti: [shift55-cycle.rs](macos/shift55-cycle.rs) (da copiare in `crates/nat
 
 Log di ogni ciclo: `macos/<app>/cycle.log`.
 
-- **Orca.** Installazione, aggiornamento, firma, Gatekeeper, avvio e rimozione passano. La finestra di Orca 1.4.281 avviata nel profilo isolato resta nera in tre catture (dopo 8, 40 e 20 secondi, l'ultima con la finestra portata davanti). Non so dire se dipenda dal profilo isolato o dalla cattura: la finestra disegnata non è provata su Mac. Sull'Air gira la stessa versione 1.4.281 di Orca come server di sviluppo, installata fuori dal launcher.
+- **Orca: installata e firmata, non provata a vista.** Installazione, aggiornamento, firma, Gatekeeper, avvio e rimozione passano. La finestra di Orca 1.4.281 avviata nel profilo isolato resta nera in quattro catture (dopo 8, 40, 20 e 20 secondi, le ultime due con la finestra portata davanti). L'[elenco del window server](macos/orca/windows.txt) mostra la finestra «Orca» a schermo, 1470×840, opacità piena: esiste, ma il contenuto non è disegnato. L'elenco viene dal window server (`CGWindowListCopyWindowInfo`, [winlist.swift](macos/winlist.swift)) e non da System Events, che sull'Air avrebbe aperto una richiesta di permesso. Non so dire se dipenda dal profilo isolato o dalla cattura.
 - **Osaurus.** Avviato nel profilo isolato, Osaurus chiede il suo portachiavi «device-key», che in un profilo nuovo non esiste: la cattura mostra quella richiesta con l'icona di Osaurus, non la sua interfaccia. Questa richiesta è l'avviso del portachiavi rimasto sullo schermo dell'Air durante la prova; si è chiusa con l'app.
 - **Ollama.** Il server di Ollama non ha risposto su `127.0.0.1:11434` durante la prova: la cattura prova l'avvio dell'app, non il server.
 
@@ -54,7 +54,7 @@ AppImage: [shift55-appimage.rs](linux/shift55-appimage.rs), [run-appimage.sh](li
 | SimpleX Chat | Flathub | 7.1.4 → 7.1.5 | [prima](linux/simplex-chat/previous.png) · [dopo](linux/simplex-chat/current.png) · [firma](linux/simplex-chat/current.signature.txt) |
 | Blockbench | Flathub | resta 5.2.2 | Flathub non ha ancora la 5.2.3: l'ultimo commit firmato è del 13 ottobre 2026. Il launcher su Linux installa ciò che Flathub serve; nessun ciclo nuovo possibile. |
 
-- **OrcaSlicer 2.5.x** su Ubuntu ha bisogno di `libopengl0` (oltre a WebKitGTK 4.1, come nella prova del 27 novembre): senza, l'AppImage esce con «missing host OpenGL runtime library libOpenGL.so.0». Nel guest è stato installato il pacchetto Ubuntu ([versione](linux/orca-slicer/opengl-runtime.txt)).
+- **OrcaSlicer 2.5.x** su Ubuntu ha bisogno di `libopengl0` (oltre a WebKitGTK 4.1, come nella prova del 27 novembre): senza, l'AppImage esce con «missing host OpenGL runtime library libOpenGL.so.0», e il launcher risponde comunque «avvio accettato». Nel guest è stato installato il pacchetto Ubuntu per la prova ([versione](linux/orca-slicer/opengl-runtime.txt)) e poi tolto. La scheda non lo dice: ticket #60.
 - **Neovide** usa Neovim 0.12.6 dall'archivio ufficiale, controllato con il digest.
 - **Orca** lascia processi in background che citano il profilo; il launcher rifiuta giustamente di rimuovere un'AppImage in uso, quindi lo script chiude tutto ciò che è partito dal profilo prima della rimozione.
 

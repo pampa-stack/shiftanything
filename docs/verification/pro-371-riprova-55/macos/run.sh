@@ -121,6 +121,7 @@ cat > "$root/capture-$id.command" <<EOF
 #!/bin/zsh
 /usr/bin/open -a "$bundle"
 sleep 4
+"$root/winlist" $(pgrep -f "^$profile/Applications/" | tr '\n' ' ') > "$out/windows.txt" 2>&1
 /usr/sbin/screencapture -x -o $capture "$out/open-new.png"
 touch "$out/.captured"
 exit 0

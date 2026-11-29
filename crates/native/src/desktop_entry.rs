@@ -71,6 +71,7 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "craft-anything" => ("Development;Debugger;", None),
         "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
         "deepchat" => ("Network;Chat;", Some("deepchat")),
+        "codenomad" => ("Development;", Some("codenomad-tauri")),
         // LOT-DESKTOP-END
         _ => ("Graphics;", None),
     }

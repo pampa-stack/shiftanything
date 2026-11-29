@@ -12,7 +12,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 min_area=${LOT_MIN_AREA:-90000} need=${LOT_STABLE:-4}
 export DISPLAY=:88 LC_ALL=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 GDK_BACKEND=x11
 mkdir -p "$out"
-Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp -ac > "$out/$phase-xvfb.log" 2>&1 &
+Xvfb "$DISPLAY" -screen 0 1920x1080x24 -nolisten tcp -ac > "$out/$phase-xvfb.log" 2>&1 &
 xvfb=$!
 for ((n=0;n<50;n++)); do xdotool getdisplaygeometry >/dev/null 2>&1 && break; sleep .2; done
 xfwm4 --compositor=off > "$out/$phase-wm.log" 2>&1 &
@@ -26,7 +26,7 @@ largest() {
         name=$(xdotool getwindowname "$candidate" 2>/dev/null)
         [[ $name =~ $pattern ]] || continue
         area=$(xwininfo -id "$candidate" 2>/dev/null | awk '/Width:/{w=$2} /Height:/{h=$2} END{print w*h+0}')
-        if (( area > best && area > 200*150 && area < 1280*800*2 )); then best=$area pick=$candidate; fi
+        if (( area > best && area > 200*150 && area < 1920*1080*2 )); then best=$area pick=$candidate; fi
     done
     [[ -n $pick ]] && echo "$pick $best"
 }

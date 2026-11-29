@@ -4018,27 +4018,6 @@ pub const FREEPLANE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("CSHVD99Y7K"),
 };
 
-pub const EASYTIER: crate::CraftApp = crate::CraftApp {
-    id: "easytier",
-    name: "EasyTier",
-    tagline: "Connect devices in a private peer-to-peer network",
-    repo: "EasyTier/EasyTier",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [58, 150, 126],
-    ink_light: [18, 96, 76],
-    ink_dark: [142, 226, 200],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "EasyTier Project",
-    msi_publisher: None,
-    bundle: Some("easytier-gui"),
-    site: Some("https://easytier.rs/en/"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const CODENOMAD: crate::CraftApp = crate::CraftApp {
     id: "codenomad",
     name: "CodeNomad",
@@ -4178,7 +4157,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     ULTIMAKER_CURA,
     DUST3D,
     RAWTHERAPEE,
-    EASYTIER,
     CODENOMAD,
     OPEN_PENCIL,
     OPEN_WHISPR,

@@ -40,7 +40,6 @@ impl LotRecipe {
 pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "clash-verge-rev", repo: "clash-verge-rev/clash-verge-rev", kind: PackageKind::Deb, package: "clash-verge", executable: "clash-verge" },
     LotRecipe { id: "deepchat", repo: "ThinkInAIXYZ/deepchat", kind: PackageKind::AppImage, package: "", executable: "" },
-    LotRecipe { id: "easytier", repo: "EasyTier/EasyTier", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "codenomad", repo: "NeuralNomadsAI/CodeNomad", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
@@ -90,20 +89,6 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
         "DeepChat-1.1.4-linux-x86_64.AppImage",
         401_749_554,
         "d09d9818d3f4bd4a7e347555a4223dc9b912e210b7fa27be1dfcb12e338e5721",
-    ),
-    (
-        "easytier",
-        "v2.4.5",
-        "easytier-gui_2.4.5_amd64.AppImage",
-        95_020_224,
-        "5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf",
-    ),
-    (
-        "easytier",
-        "v2.6.4",
-        "easytier-gui_2.6.4_amd64.AppImage",
-        97_793_216,
-        "d49b0fd888913e0f6796ef0d046e78ab499b2833e7274e08db0cf4a5189316d9",
     ),
     (
         "codenomad",

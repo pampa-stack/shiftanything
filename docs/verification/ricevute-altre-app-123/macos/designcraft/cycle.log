@@ -1,0 +1,121 @@
+DMG designcraft-0.21.1-macos-universal.dmg bytes=276940818 sha256=9964d13556c7e0f03abf6f4ab20bde8a9d6c9db744d4d3cc6c67753862064f00
+PASS GITHUB DIGEST v0.21.1 designcraft-0.21.1-macos-universal.dmg
+DMG designcraft-0.22.0-macos-universal.dmg bytes=277520533 sha256=46ad9c9826ec5915d4682d22b5add6dab96e34b4b1ae77bdaec2284412dd3443
+PASS GITHUB DIGEST v0.22.0 designcraft-0.22.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.21.1 Dmg https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-macos-universal.dmg 276940818 9964d13556c7e0f03abf6f4ab20bde8a9d6c9db744d4d3cc6c67753862064f00
+PASS OFFICIAL v0.22.0 Dmg https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-macos-universal.dmg 277520533 46ad9c9826ec5915d4682d22b5add6dab96e34b4b1ae77bdaec2284412dd3443
+NATIVE ORIGIN designcraft GitHub
+PASS OFFICIAL v0.21.1 Dmg https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-macos-universal.dmg 276940818 9964d13556c7e0f03abf6f4ab20bde8a9d6c9db744d4d3cc6c67753862064f00
+BUNDLE <worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app
+PASS NATIVE designcraft install: DesignCraft installed: 0.21.1; package_bytes=276940818; elapsed=50.972s
+Identifier=ai.storyteller.designcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.21.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE designcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app
+PROCESSES 2552 <worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app/Contents/MacOS/DesignCraft;
+VERSION WHILE OPEN 0.21.1
+WINDOWS [0] id:8850 "DesignCraft" (1440x900 @ 36,46) screen:0
+TEXT DesignCraft (pid 2552, ai.storyteller.designcraft)
+TEXT   Window: id:8850 "DesignCraft" (1440x900 @ 36,46)
+TEXT   Visible elements: 116  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.designcraft (pid 2552)
+TEXT Window: "DesignCraft", App: DesignCraft.
+TEXT 
+TEXT Showing the first 25 of 116 elements.
+TEXT 0 standard window DesignCraft
+TEXT 	1 toggle button (settable) Home, Value: 1
+TEXT 	2 text field (settable) Search commands, Placeholder: Search
+TEXT 	3 button Essentials ▾
+TEXT 	4 toggle button (settable) Share, Value: 0
+TEXT 	5 container https://discord.gg/artcraft
+TEXT 	6 text
+TEXT 	7 toggle button (settable) Toggle double column, Value: 0
+TEXT 	8 button Selection Tool (V)
+TEXT 	9 button Direct Selection Tool (A)
+TEXT 	10 button Page Tool (⇧P)
+TEXT 	11 button Gap Tool (U)
+TEXT 	12 button Content Collector Tool (B)
+TEXT 	13 button Type Tool (T)
+TEXT 	14 button Line Tool (\)
+TEXT 	15 button Pen Tool (P)
+TEXT 	16 button Pencil Tool (N)
+TEXT 	17 button Rectangle Frame Tool (F)
+TEXT 	18 button Rectangle Tool (M)
+TEXT 	19 button Scissors Tool (C)
+TEXT 	20 button Free Transform Tool (E)
+TEXT 	21 button Gradient Swatch Tool (G)
+TEXT 	22 button Gradient Feather Tool (⇧G)
+TEXT 	23 button Note Tool
+TEXT 	24 button Color Theme Tool (⇧I)
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN designcraft ArtCraftApi
+OFFERED v0.22.0 newer_without_package=None
+PASS OFFICIAL v0.22.0 Dmg https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-macos-universal.dmg 277520533 46ad9c9826ec5915d4682d22b5add6dab96e34b4b1ae77bdaec2284412dd3443
+BUNDLE <worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app
+PASS NATIVE designcraft update: DesignCraft updated to 0.22.0; package_bytes=277520533; elapsed=46.348s
+Identifier=ai.storyteller.designcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.22.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE designcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app
+PROCESSES 4327 <worktree>/.proof123mac/profile-designcraft.XiHwHlYi/Applications/DesignCraft.app/Contents/MacOS/DesignCraft;
+VERSION WHILE OPEN 0.22.0
+WINDOWS [0] id:8864 "DesignCraft" (1440x900 @ 36,46) screen:0
+TEXT DesignCraft (pid 4327, ai.storyteller.designcraft)
+TEXT   Window: id:8864 "DesignCraft" (1440x900 @ 36,46)
+TEXT   Visible elements: 116  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.designcraft (pid 4327)
+TEXT Window: "DesignCraft", App: DesignCraft.
+TEXT 
+TEXT Showing the first 25 of 116 elements.
+TEXT 0 standard window DesignCraft
+TEXT 	1 toggle button (settable) Home, Value: 1
+TEXT 	2 text field (settable) Search commands, Placeholder: Search
+TEXT 	3 button Essentials ▾
+TEXT 	4 toggle button (settable) Share, Value: 0
+TEXT 	5 container https://discord.gg/artcraft
+TEXT 	6 text
+TEXT 	7 toggle button (settable) Toggle double column, Value: 0
+TEXT 	8 button Selection Tool (V)
+TEXT 	9 button Direct Selection Tool (A)
+TEXT 	10 button Page Tool (⇧P)
+TEXT 	11 button Gap Tool (U)
+TEXT 	12 button Content Collector Tool (B)
+TEXT 	13 button Type Tool (T)
+TEXT 	14 button Line Tool (\)
+TEXT 	15 button Pen Tool (P)
+TEXT 	16 button Pencil Tool (N)
+TEXT 	17 button Rectangle Frame Tool (F)
+TEXT 	18 button Rectangle Tool (M)
+TEXT 	19 button Scissors Tool (C)
+TEXT 	20 button Free Transform Tool (E)
+TEXT 	21 button Gradient Swatch Tool (G)
+TEXT 	22 button Gradient Feather Tool (⇧G)
+TEXT 	23 button Note Tool
+TEXT 	24 button Color Theme Tool (⇧I)
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE designcraft remove: DesignCraft was removed; package_bytes=0; elapsed=0.102s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.designcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE designcraft, private Trash and synthetic data preserved

@@ -1,0 +1,627 @@
+{
+ "checked": {
+  "commit": "998286dddb976f558bb36297d4ba4738ef62a540",
+  "content_sha256": "c1511db223f1525e64a7099402d4dd635e1da55587e0f8fec1c340271aeeb917"
+ },
+ "commit": "998286dddb976f558bb36297d4ba4738ef62a540",
+ "faq": [
+  {
+   "answer": {
+    "en": "It turns an e-book into an audiobook, read by a synthetic voice.",
+    "it": "Trasforma un libro elettronico in un audiolibro, letto da una voce sintetica."
+   },
+   "cites": [
+    {
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "302",
+     "path": "app.py",
+     "quote": "Convert eBooks to Audiobooks using a Text-to-Speech model."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app writes to local folders: models, voices, temporary files and the audiobooks folder, on your computer or inside the Docker container. By default it also sends anonymous crash reports to an external server; they are turned off by setting the variable DO_NOT_TRACK=1. With the --share option it also creates a public gradio link.",
+    "it": "L'app scrive in cartelle locali: modelli, voci, file temporanei e la cartella degli audiolibri, sul tuo computer o nel contenitore Docker. Di default invia anche segnalazioni di crash anonime a un server esterno; si spengono impostando la variabile DO_NOT_TRACK=1. Con l'opzione --share si crea anche un link pubblico di gradio."
+   },
+   "cites": [
+    {
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "128",
+     "path": "app.py",
+     "quote": "for path in (models_dir, voices_dir, tmp_dir, os.path.abspath('audiobooks')):"
+    },
+    {
+     "blob": "0ec59141f93669240999becd060d64557ca0e446",
+     "lines": "456",
+     "path": "lib/conf.py",
+     "quote": "# automatic anonymized crash/exception reports (DO_NOT_TRACK=1 also disables)"
+    },
+    {
+     "blob": "0ec59141f93669240999becd060d64557ca0e446",
+     "lines": "457",
+     "path": "lib/conf.py",
+     "quote": "# https endpoint receiving the JSON bug report (POST), empty disables the reporter"
+    },
+    {
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "394",
+     "path": "app.py",
+     "quote": "Enable a public shareable Gradio link."
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Python alone is not enough: if app.py is started directly, the app stops with a launcher required error. The launcher in the folder prepares the environment by itself; otherwise there is a Docker image to build.",
+    "it": "Non basta Python: se app.py viene lanciato direttamente, l'app si ferma con un errore che chiede il launcher. Il launcher della cartella prepara da solo l'ambiente; in alternativa c'è un'immagine Docker da costruire."
+   },
+   "cites": [
+    {
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "80",
+     "path": "app.py",
+     "quote": "# the launcher writes .provisioned once python_env is fully installed: before that, app.py cannot run on its own"
+    },
+    {
+     "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+     "lines": "90",
+     "path": "app.py",
+     "quote": "# app.py started directly with a python outside python_env: e2a is not installed, or not run with its own python"
+    },
+    {
+     "blob": "a90a63077a0b5826f6e24557a8d776a1ed0229a4",
+     "lines": "9",
+     "path": "Dockerfile",
+     "quote": "FROM python:${PYTHON_VERSION}-slim-trixie"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "ebook2audiobook",
+ "model": "claude-haiku-5-5",
+ "release": "v26.11.30",
+ "repo": "https://github.com/DrewThomasson/ebook2audiobook",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "933857a73fba831d972c740ad51cc641e919444d",
+       "lines": "5",
+       "path": "lib/classes/tts_registry.py",
+       "quote": "def __init_subclass__(cls, *, name, **kwargs):"
+      },
+      {
+       "blob": "933857a73fba831d972c740ad51cc641e919444d",
+       "lines": "9",
+       "path": "lib/classes/tts_registry.py",
+       "quote": "if name in TTSRegistry.ENGINES:"
+      },
+      {
+       "blob": "933857a73fba831d972c740ad51cc641e919444d",
+       "lines": "11",
+       "path": "lib/classes/tts_registry.py",
+       "quote": "TTSRegistry.ENGINES[name] = cls"
+      }
+     ],
+     "text": {
+      "en": "`TTSRegistry` collects engine classes into `ENGINES` through `__init_subclass__` and rejects a `name` that is already present.",
+      "it": "`TTSRegistry` raccoglie le classi motore in `ENGINES` tramite `__init_subclass__` e rifiuta un `name` già presente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "4",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "class TTSManager:"
+      },
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "21",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "self.engine = engine_cls(session)"
+      },
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "24",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "def convert_sentence2audio(self, sentence_file:str, sentence:str, **kwargs)->tuple:"
+      }
+     ],
+     "text": {
+      "en": "`TTSManager` creates the engine with `engine_cls`, and `convert_sentence2audio` turns every answer into a pair of result and error.",
+      "it": "`TTSManager` crea il motore con `engine_cls` e `convert_sentence2audio` trasforma ogni risposta in una coppia di esito ed errore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e06b2d667dab85cc426b15447a72566595cce5b5",
+       "lines": "8",
+       "path": "lib/conf_models.py",
+       "quote": "TTS_ENGINES = {"
+      },
+      {
+       "blob": "e06b2d667dab85cc426b15447a72566595cce5b5",
+       "lines": "7",
+       "path": "lib/conf_models.py",
+       "quote": "# listed in any order: the end of this file sorts it by rating, with default_engine_settings"
+      }
+     ],
+     "text": {
+      "en": "`TTS_ENGINES` in conf_models.py maps each engine key to its internal identifier, and `default_engine_settings` holds their settings.",
+      "it": "`TTS_ENGINES` in conf_models.py associa la chiave di ogni motore al suo identificativo interno, e `default_engine_settings` ne tiene le impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "760",
+       "path": "lib/core.py",
+       "quote": "def create_db_blocks(db_path:str)->None:"
+      },
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "798",
+       "path": "lib/core.py",
+       "quote": "def load_db_blocks(db_path:str)->dict:"
+      },
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "767",
+       "path": "lib/core.py",
+       "quote": "CREATE TABLE IF NOT EXISTS stamp ("
+      }
+     ],
+     "text": {
+      "en": "`create_db_blocks` and `load_db_blocks` in core.py store blocks and sentences in an SQLite database, and the `stamp` table keeps the resume point.",
+      "it": "`create_db_blocks` e `load_db_blocks` in core.py salvano blocchi e frasi in un database SQLite, e la tabella `stamp` tiene il punto di ripresa."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "870",
+       "path": "app.py",
+       "quote": "if __name__ == '__main__':"
+      },
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "290",
+       "path": "app.py",
+       "quote": "def main()->None:"
+      }
+     ],
+     "text": {
+      "en": "The entry point is app.py: it reads the options, checks the environment, then starts the chosen mode.",
+      "it": "Il punto di ingresso è app.py: legge le opzioni, controlla l'ambiente e poi avvia la modalità scelta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0ec59141f93669240999becd060d64557ca0e446",
+       "lines": "94",
+       "path": "lib/conf.py",
+       "quote": "default_device = devices['CPU']['proc']"
+      },
+      {
+       "blob": "e06b2d667dab85cc426b15447a72566595cce5b5",
+       "lines": "8",
+       "path": "lib/conf_models.py",
+       "quote": "TTS_ENGINES = {"
+      }
+     ],
+     "text": {
+      "en": "General settings live in lib/conf.py and the list of speech engines in lib/conf_models.py.",
+      "it": "Le impostazioni generali stanno in lib/conf.py e la lista dei motori vocali in lib/conf_models.py."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "933857a73fba831d972c740ad51cc641e919444d",
+       "lines": "5",
+       "path": "lib/classes/tts_registry.py",
+       "quote": "def __init_subclass__(cls, *, name, **kwargs):"
+      },
+      {
+       "blob": "933857a73fba831d972c740ad51cc641e919444d",
+       "lines": "11",
+       "path": "lib/classes/tts_registry.py",
+       "quote": "TTSRegistry.ENGINES[name] = cls"
+      },
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "12",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "engine_cls = TTSRegistry.ENGINES[engine_name]"
+      }
+     ],
+     "text": {
+      "en": "Each speech engine is a class that registers itself under its name, and the app finds it by looking up that name.",
+      "it": "Ogni motore vocale è una classe che si registra da sola con il suo nome, e l'app la trova cercando quel nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "24",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "def convert_sentence2audio(self, sentence_file:str, sentence:str, **kwargs)->tuple:"
+      },
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "29",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "result = self.engine.convert(sentence_file, sentence, **kwargs)"
+      },
+      {
+       "blob": "faa7950a552cb181131b53a362534a42fdd7fff0",
+       "lines": "31",
+       "path": "lib/classes/tts_manager.py",
+       "quote": "return tuple(result)"
+      }
+     ],
+     "text": {
+      "en": "Each sentence is passed to the chosen engine; TTSManager then turns the answer into a pair of result and error, even when the engine returns another form.",
+      "it": "Ogni frase viene passata al motore scelto; TTSManager poi riporta la risposta a una coppia esito ed errore, anche se il motore ne restituisce un'altra forma."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "6",
+       "path": "lib/conf_themes.py",
+       "quote": "# primary, secondary, neutral: the 11 gradio shades, 50 to 950"
+      },
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "98",
+       "path": "lib/conf_themes.py",
+       "quote": "'classic': dict("
+      },
+      {
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "26",
+       "path": "lib/gradio.py",
+       "quote": "if conf['mode'] is None:"
+      },
+      {
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "17",
+       "path": "lib/gradio.py",
+       "quote": "def build_themes_head()->str:"
+      }
+     ],
+     "text": {
+      "en": "`themes` in conf_themes.py is a dictionary with five entries; custom themes have `primary`, `secondary` and `neutral` with eleven shades from 50 to 950, while `classic` has only label and `mode` and `build_themes_head` skips it; themes_dark_set is the shared set of dark variables.",
+      "it": "`themes` in conf_themes.py è un dizionario con cinque voci; i temi personalizzati hanno `primary`, `secondary` e `neutral` con undici tonalità da 50 a 950, mentre `classic` ha solo label e `mode` e `build_themes_head` lo salta; themes_dark_set è il gruppo di variabili scure condiviso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "17",
+       "path": "lib/gradio.py",
+       "quote": "def build_themes_head()->str:"
+      },
+      {
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "50",
+       "path": "lib/gradio.py",
+       "quote": "themes_css_code = Path(themes_css).read_text(encoding='utf-8')"
+      }
+     ],
+     "text": {
+      "en": "`build_themes_head` in gradio.py writes, for each theme, a CSS block with the gradio theme variables and the e2a variables, tied to the data-e2a-theme attribute in the page head.",
+      "it": "`build_themes_head` in gradio.py scrive, per ogni tema, un blocco CSS con le variabili del tema gradio e le variabili e2a, legato all'attributo data-e2a-theme nell'head della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d308c13cf702db2a257cbacdc7a3bd6b570bf65e",
+       "lines": "6",
+       "path": "lib/themes.css",
+       "quote": "@layer e2a_themes {"
+      },
+      {
+       "blob": "d308c13cf702db2a257cbacdc7a3bd6b570bf65e",
+       "lines": "3",
+       "path": "lib/themes.css",
+       "quote": "Every declaration is !important inside a cascade layer"
+      }
+     ],
+     "text": {
+      "en": "themes.css uses a CSS layer named `e2a_themes`, and its rules use !important inside that layer so they win over the rules of header.css.",
+      "it": "themes.css usa un layer CSS chiamato `e2a_themes`, e le sue regole usano !important dentro quel layer, per vincere sugli stili di header.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f05115e6305c6ee08716584f8e2c5b97bbea52e7",
+       "lines": "15",
+       "path": "lib/header.css",
+       "quote": "background: #c09340 !important;"
+      },
+      {
+       "blob": "d308c13cf702db2a257cbacdc7a3bd6b570bf65e",
+       "lines": "2",
+       "path": "lib/themes.css",
+       "quote": "Maps the colors header.css and the GUI html hard-code to the --e2a-* vars of the theme."
+      }
+     ],
+     "text": {
+      "en": "header.css hard-codes some colors, such as the amber of the scrollbar, and themes.css maps them to the variables of the chosen theme.",
+      "it": "header.css fissa alcuni colori a mano, come l'ambra della barra di scorrimento, e themes.css li riporta alle variabili del tema scelto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "1",
+       "path": "lib/conf_themes.py",
+       "quote": "# GUI themes picked from the theme dropdown (gr_theme), saved per browser in localStorage under theme_storage_key."
+      },
+      {
+       "blob": "6b302939a47bfbbba7339060c7da113b927afda7",
+       "lines": "90",
+       "path": "lib/gradio.py",
+       "quote": "localStorage.setItem(storage_key, name);"
+      },
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "10",
+       "path": "lib/conf_themes.py",
+       "quote": "default_theme = 'classic'"
+      }
+     ],
+     "text": {
+      "en": "The look can be changed: there are five themes (Classic, Graphite, Inkwell, Phosphor and Paper), picked from a menu and remembered in the browser.",
+      "it": "L'aspetto si può cambiare: ci sono cinque temi (Classic, Graphite, Inkwell, Phosphor e Paper), scelti da un menu e ricordati nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "2",
+       "path": "lib/conf_themes.py",
+       "quote": "it follows the gradio light/dark mode"
+      },
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "4",
+       "path": "lib/conf_themes.py",
+       "quote": "# mode: flat surfaces, hairline borders, small radius, no gradient, no glow, one muted accent."
+      }
+     ],
+     "text": {
+      "en": "The Classic theme follows the light or dark mode of gradio, usually the one of the system; the other four have a fixed mode and flat surfaces, with a single muted accent color.",
+      "it": "Il tema Classic segue la modalità chiaro o scuro di gradio, di solito quella del sistema; gli altri quattro hanno una modalità fissa e superfici piatte, con un solo colore d'accento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "136",
+       "path": "lib/conf_themes.py",
+       "quote": "# warm ink black, parchment text, rust accent, serif: reading a printed book at night"
+      },
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "144",
+       "path": "lib/conf_themes.py",
+       "quote": "font=font_serif,"
+      }
+     ],
+     "text": {
+      "en": "Each theme has its own character: Inkwell is dark and warm, with serif type, like reading a printed book at night.",
+      "it": "Ogni tema ha un carattere proprio: Inkwell è scuro e caldo, con caratteri serif, come leggere un libro stampato di notte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "628b92670792cd322f3adbfeb5828ec90b75aae5",
+       "lines": "171",
+       "path": "lib/conf_themes.py",
+       "quote": "# amber phosphor on black, monospace, square corners: an old terminal"
+      }
+     ],
+     "text": {
+      "en": "The Phosphor theme imitates an old terminal: amber text on black, fixed-width type and square corners.",
+      "it": "Il tema Phosphor imita un vecchio terminale: testo ambra su fondo nero, caratteri a spaziatura fissa e angoli squadrati."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "290",
+       "path": "app.py",
+       "quote": "def main()->None:"
+      },
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "594",
+       "path": "app.py",
+       "quote": "if args.get('headless', False):"
+      },
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "813",
+       "path": "app.py",
+       "quote": "app = build_interface(args)"
+      }
+     ],
+     "text": {
+      "en": "`main` in `app.py` reads the options with argparse and picks the mode: if `headless` is true it runs convert_ebook, otherwise it builds the interface with `build_interface`.",
+      "it": "`main` in `app.py` legge le opzioni con argparse e sceglie la modalità: se `headless` è vero esegue convert_ebook, altrimenti costruisce l'interfaccia con `build_interface`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "481",
+       "path": "app.py",
+       "quote": "elif (not check_virtual_env(args['script_mode'])) or (not check_python_version(args['script_mode'])):"
+      },
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "97",
+       "path": "app.py",
+       "quote": "if current_version >= min_python_version and current_version <= max_python_version:"
+      }
+     ],
+     "text": {
+      "en": "`check_python_version` and `check_virtual_env` in `app.py` check Python and the environment before importing the engine, using `min_python_version` and `max_python_version`.",
+      "it": "`check_python_version` e `check_virtual_env` in `app.py` controllano Python e ambiente prima di importare il motore, usando `min_python_version` e `max_python_version`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "209",
+       "path": "lib/core.py",
+       "quote": "class SessionContext:"
+      },
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "211",
+       "path": "lib/core.py",
+       "quote": "self.manager:Manager = Manager()"
+      },
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "165",
+       "path": "lib/core.py",
+       "quote": "def begin_task(self, session_id:str)->None:"
+      }
+     ],
+     "text": {
+      "en": "`SessionContext` in `core.py` keeps sessions in a `Manager` from multiprocessing, and SessionTracker counts active tasks with `begin_task`.",
+      "it": "`SessionContext` in `core.py` tiene le sessioni in un `Manager` di multiprocessing, e SessionTracker conta i compiti attivi con `begin_task`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "302",
+       "path": "app.py",
+       "quote": "Convert eBooks to Audiobooks using a Text-to-Speech model."
+      }
+     ],
+     "text": {
+      "en": "The program takes an e-book and turns it into an audiobook read by an artificial voice.",
+      "it": "Il programma prende un libro elettronico e lo trasforma in un audiolibro letto da una voce artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "805",
+       "path": "app.py",
+       "quote": "args['is_gui_process'] = True"
+      },
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "594",
+       "path": "app.py",
+       "quote": "if args.get('headless', False):"
+      }
+     ],
+     "text": {
+      "en": "It can be used in two ways: with a page in the browser, or from the command line with no page.",
+      "it": "Si può usare in due modi: con una pagina nel browser, oppure da riga di comando senza pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "84a687a3a4a1a0b445cfcc357ef1f79bd0fe5d6f",
+       "lines": "391",
+       "path": "app.py",
+       "quote": "Session to resume the conversion in case of interruption, crash, or reuse of custom models and custom cloning voices."
+      },
+      {
+       "blob": "9b40be4a76e893c1e4ffaa5d8a17a9ef61efa31f",
+       "lines": "798",
+       "path": "lib/core.py",
+       "quote": "def load_db_blocks(db_path:str)->dict:"
+      }
+     ],
+     "text": {
+      "en": "If a conversion is interrupted, its session can be resumed without redoing everything from the start.",
+      "it": "Se una conversione si interrompe, la sessione si può riprendere senza rifare tutto da capo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e06b2d667dab85cc426b15447a72566595cce5b5",
+       "lines": "8",
+       "path": "lib/conf_models.py",
+       "quote": "TTS_ENGINES = {"
+      },
+      {
+       "blob": "e06b2d667dab85cc426b15447a72566595cce5b5",
+       "lines": "7",
+       "path": "lib/conf_models.py",
+       "quote": "# listed in any order: the end of this file sorts it by rating, with default_engine_settings"
+      }
+     ],
+     "text": {
+      "en": "For the voice you can choose among more than fifty speech engines, each with its own settings.",
+      "it": "Per la voce si possono scegliere più di cinquanta motori di sintesi vocale, ognuno con le sue impostazioni."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v26.11.30"
+}

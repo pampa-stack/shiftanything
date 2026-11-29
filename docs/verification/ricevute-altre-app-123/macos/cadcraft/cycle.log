@@ -1,0 +1,121 @@
+DMG cadcraft-0.20.1-macos-universal.dmg bytes=84807713 sha256=c9ef1cf02234e6a5e854287a64fe314ad6d53227915c3c6664fa4161e2a1fe70
+PASS GITHUB DIGEST v0.20.1 cadcraft-0.20.1-macos-universal.dmg
+DMG cadcraft-0.21.0-macos-universal.dmg bytes=109605795 sha256=e5b64321393ae4d2dd3a24c320e57b7d8d4977c0b1b7ec627ee11a4308019c1c
+PASS GITHUB DIGEST v0.21.0 cadcraft-0.21.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.20.1 Dmg https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-macos-universal.dmg 84807713 c9ef1cf02234e6a5e854287a64fe314ad6d53227915c3c6664fa4161e2a1fe70
+PASS OFFICIAL v0.21.0 Dmg https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-macos-universal.dmg 109605795 e5b64321393ae4d2dd3a24c320e57b7d8d4977c0b1b7ec627ee11a4308019c1c
+NATIVE ORIGIN cadcraft GitHub
+PASS OFFICIAL v0.20.1 Dmg https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-macos-universal.dmg 84807713 c9ef1cf02234e6a5e854287a64fe314ad6d53227915c3c6664fa4161e2a1fe70
+BUNDLE <worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app
+PASS NATIVE cadcraft install: CADCraft installed: 0.20.1; package_bytes=84807713; elapsed=12.400s
+Identifier=ai.storyteller.cadcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.20.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE cadcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app
+PROCESSES 39879 <worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app/Contents/MacOS/CADCraft;
+VERSION WHILE OPEN 0.20.1
+WINDOWS [0] id:8664 "CADCraft" (1512x949 @ 0,33) screen:0
+TEXT CADCraft (pid 39879, ai.storyteller.cadcraft)
+TEXT   Window: id:8664 "CADCraft" (1512x949 @ 0,33)
+TEXT   Visible elements: 221  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.cadcraft (pid 39879)
+TEXT Window: "CADCraft", App: CADCraft.
+TEXT 
+TEXT Showing the first 25 of 221 elements.
+TEXT 0 standard window CADCraft
+TEXT 	1 button Nuovo disegno (⌘N)
+TEXT 	2 button Apri (⌘O)
+TEXT 	3 button Salva (⌘S)
+TEXT 	4 button Salva con nome
+TEXT 	5 button Annulla (⌘Z)
+TEXT 	6 button Ripeti (⇧⌘Z)
+TEXT 	7 button Stampa
+TEXT 	8 button Pubblicazione batch
+TEXT 	9 button Gestore impostazioni pagina
+TEXT 	10 button Anteprima di stampa
+TEXT 	11 button Importa
+TEXT 	12 button Esporta
+TEXT 	13 button Associa
+TEXT 	14 button Condividi
+TEXT 	15 button Zoom finestra
+TEXT 	16 button Pan
+TEXT 	17 button Orbita
+TEXT 	18 button Zoom estensioni
+TEXT 	19 button Proprietà
+TEXT 	20 button Gestore proprietà layer
+TEXT 	21 button Blocchi
+TEXT 	22 button Misura distanza
+TEXT 	23 button Lista
+TEXT 	24 button Area
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN cadcraft ArtCraftApi
+OFFERED v0.21.0 newer_without_package=None
+PASS OFFICIAL v0.21.0 Dmg https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-macos-universal.dmg 109605795 e5b64321393ae4d2dd3a24c320e57b7d8d4977c0b1b7ec627ee11a4308019c1c
+BUNDLE <worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app
+PASS NATIVE cadcraft update: CADCraft updated to 0.21.0; package_bytes=109605795; elapsed=17.796s
+Identifier=ai.storyteller.cadcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.21.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE cadcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app
+PROCESSES 40403 <worktree>/.proof123mac/profile-cadcraft.sunY7TFb/Applications/CADCraft.app/Contents/MacOS/CADCraft;
+VERSION WHILE OPEN 0.21.0
+WINDOWS [0] id:8677 "CADCraft" (1512x949 @ 0,33) screen:0
+TEXT CADCraft (pid 40403, ai.storyteller.cadcraft)
+TEXT   Window: id:8677 "CADCraft" (1512x949 @ 0,33)
+TEXT   Visible elements: 221  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.cadcraft (pid 40403)
+TEXT Window: "CADCraft", App: CADCraft.
+TEXT 
+TEXT Showing the first 25 of 221 elements.
+TEXT 0 standard window CADCraft
+TEXT 	1 container CADCraft      Drawing1.dwg
+TEXT 		2 text CADCraft      Drawing1.dwg
+TEXT 	3 button Nuovo disegno (⌘N)
+TEXT 	4 button Apri (⌘O)
+TEXT 	5 button Salva (⌘S)
+TEXT 	6 button Salva con nome
+TEXT 	7 button Annulla (⌘Z)
+TEXT 	8 button Ripeti (⇧⌘Z)
+TEXT 	9 button Stampa
+TEXT 	10 button Pubblicazione batch
+TEXT 	11 button Gestore impostazioni pagina
+TEXT 	12 button Anteprima di stampa
+TEXT 	13 button Importa
+TEXT 	14 button Esporta
+TEXT 	15 button Associa
+TEXT 	16 button Condividi
+TEXT 	17 button Zoom finestra
+TEXT 	18 button Pan
+TEXT 	19 button Orbita
+TEXT 	20 button Zoom estensioni
+TEXT 	21 button Proprietà
+TEXT 	22 button Gestore proprietà layer
+TEXT 	23 button Blocchi
+TEXT 	24 button Misura distanza
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE cadcraft remove: CADCraft was removed; package_bytes=0; elapsed=0.128s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.cadcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE cadcraft, private Trash and synthetic data preserved

@@ -1,0 +1,527 @@
+{
+ "checked": {
+  "commit": "84fad67b66816941bd8b35adf86f60ec5155413c",
+  "content_sha256": "ca8080c83d0652ef96ad094c360fbb4b647916c58f97f1c076e68fce786cf2ee"
+ },
+ "commit": "84fad67b66816941bd8b35adf86f60ec5155413c",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you organise and develop photos, including raw files, without changing the originals.",
+    "it": "Serve a organizzare e sviluppare le foto, anche i file grezzi, senza modificare gli originali."
+   },
+   "cites": [
+    {
+     "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+     "lines": "7",
+     "path": "docs/user/index.md",
+     "quote": "LightCraft is a photo library and raw developer that runs on your own computer."
+    },
+    {
+     "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+     "lines": "9",
+     "path": "docs/user/index.md",
+     "quote": "It reads raw files from Canon, Sony, Nikon, Fujifilm"
+    },
+    {
+     "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+     "lines": "9",
+     "path": "docs/user/index.md",
+     "quote": "and edit them without touching the originals"
+    }
+   ],
+   "question": {
+    "en": "What is LightCraft for?",
+    "it": "A cosa serve LightCraft?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On your own computer, in the library folder, in two files: the catalog and a log of changes. There is no cloud and no account.",
+    "it": "Sul tuo computer, nella cartella della libreria, in due file: il catalogo e il registro delle modifiche. Non ci sono cloud né account."
+   },
+   "cites": [
+    {
+     "blob": "9ab9a4a84c796aa5ba2b82e27dc2063cd8fa915a",
+     "lines": "3",
+     "path": "docs/catalog-persistence.md",
+     "quote": "The catalog is two files in the library folder"
+    },
+    {
+     "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+     "lines": "9",
+     "path": "docs/user/index.md",
+     "quote": "There is no account, no cloud, no telemetry and no subscription."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer running Windows, macOS or Linux, or a web browser. The app is in alpha, so it may have rough edges.",
+    "it": "Un computer con Windows, macOS o Linux, oppure un browser. L'app è in fase alpha, quindi può avere difetti."
+   },
+   "cites": [
+    {
+     "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+     "lines": "9",
+     "path": "docs/user/index.md",
+     "quote": "It runs on Windows, macOS and Linux, and in a web browser."
+    },
+    {
+     "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+     "lines": "9",
+     "path": "docs/user/index.md",
+     "quote": "LightCraft is in alpha, so expect rough edges."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "lightcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.22.0",
+ "repo": "https://github.com/storytold/lightcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fa269688a645b79caf7c5baf6986cfabe2174a98",
+       "lines": "11",
+       "path": "docs/architecture.md",
+       "quote": "enforces that nothing below"
+      },
+      {
+       "blob": "fa269688a645b79caf7c5baf6986cfabe2174a98",
+       "lines": "12",
+       "path": "docs/architecture.md",
+       "quote": "L5 depends on egui, eframe, winit or rfd"
+      }
+     ],
+     "text": {
+      "en": "The `cargo xtask layers` check blocks any module below L5 from relying on egui, eframe, winit or rfd.",
+      "it": "Il comando `cargo xtask layers` impone che i moduli sotto L5 non usino egui, eframe, winit o rfd."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6801f2d6dd8f55f828d9010ce75755d9edce3f61",
+       "lines": "6",
+       "path": "docs/mcp.md",
+       "quote": "and is hand-written: no async runtime,"
+      },
+      {
+       "blob": "9b73d2439de5c8d648f1674c0d4b2c45edb61300",
+       "lines": "6",
+       "path": "crates/mcp/Cargo.toml",
+       "quote": "JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+      },
+      {
+       "blob": "9b73d2439de5c8d648f1674c0d4b2c45edb61300",
+       "lines": "2",
+       "path": "crates/mcp/Cargo.toml",
+       "quote": "name = \"lightcraft-mcp\""
+      }
+     ],
+     "text": {
+      "en": "The `lightcraft-mcp` crate is hand-written with no async runtime and speaks JSON-RPC 2.0 over stdio.",
+      "it": "Il crate `lightcraft-mcp` è scritto a mano, senza runtime asincrono, e parla JSON-RPC 2.0 su stdio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4dd978031bc9b802174878e2c7aadfc2468720fa",
+       "lines": "16",
+       "path": "apps/lightcraft/src/main.rs",
+       "quote": "starts a localhost JSON-lines control server"
+      }
+     ],
+     "text": {
+      "en": "With `--control` the desktop app starts a JSON-lines control server on localhost only.",
+      "it": "Con `--control` l'app desktop apre un server di controllo JSON-lines solo sulla macchina locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ab9a4a84c796aa5ba2b82e27dc2063cd8fa915a",
+       "lines": "15",
+       "path": "docs/catalog-persistence.md",
+       "quote": "the upgrade first keeps the files the library was, byte for byte, beside it"
+      }
+     ],
+     "text": {
+      "en": "When a library moves to a newer format, its original files are kept byte for byte beside the upgraded ones.",
+      "it": "Quando una libreria passa a un formato più nuovo, i suoi file originali restano accanto a quelli aggiornati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fa269688a645b79caf7c5baf6986cfabe2174a98",
+       "lines": "7",
+       "path": "docs/architecture.md",
+       "quote": "24 library crates, 3 apps and `xtask`"
+      }
+     ],
+     "text": {
+      "en": "The project is split into 24 libraries, 3 applications and a development tool.",
+      "it": "Il progetto è diviso in 24 librerie, 3 applicazioni e uno strumento di sviluppo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa269688a645b79caf7c5baf6986cfabe2174a98",
+       "lines": "21",
+       "path": "docs/architecture.md",
+       "quote": "The Lightroom-style egui interface (swappable); the MCP server"
+      },
+      {
+       "blob": "fa269688a645b79caf7c5baf6986cfabe2174a98",
+       "lines": "12",
+       "path": "docs/architecture.md",
+       "quote": "that each crate only uses lower layers"
+      }
+     ],
+     "text": {
+      "en": "The graphical interface and the server for AI agents sit in the upper layers. Each part only uses the layers below it.",
+      "it": "L'interfaccia grafica e il server per gli agenti AI stanno negli strati superiori. Ogni parte usa solo gli strati sotto di sé."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ab9a4a84c796aa5ba2b82e27dc2063cd8fa915a",
+       "lines": "3",
+       "path": "docs/catalog-persistence.md",
+       "quote": "The catalog is two files in the library folder"
+      },
+      {
+       "blob": "9ab9a4a84c796aa5ba2b82e27dc2063cd8fa915a",
+       "lines": "4",
+       "path": "docs/catalog-persistence.md",
+       "quote": "one JSON line per change made since"
+      }
+     ],
+     "text": {
+      "en": "The catalog data lives in two files in the library folder: a snapshot and a log of later changes.",
+      "it": "I dati del catalogo stanno in due file nella cartella della libreria: un'istantanea e un registro delle modifiche successive."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa269688a645b79caf7c5baf6986cfabe2174a98",
+       "lines": "49",
+       "path": "docs/architecture.md",
+       "quote": "GPU errors fall back to the CPU"
+      }
+     ],
+     "text": {
+      "en": "If the graphics card reports errors, the calculation falls back to the processor.",
+      "it": "Se la scheda grafica dà errori, il calcolo passa al processore."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "38",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` struct groups colours by role, such as chrome, canvas and cell.",
+      "it": "La struttura `Tokens` raccoglie i colori per ruolo, come chrome, canvas e cell."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "179",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Metrics are shared; only colours change."
+      },
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "180",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn for_kind(kind: ThemeKind) -> Tokens {"
+      }
+     ],
+     "text": {
+      "en": "`for_kind` builds the tokens for one theme: metrics are shared and only the colours change.",
+      "it": "`for_kind` costruisce i token di un tema: le metriche sono comuni, cambiano solo i colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "441",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn apply_kind(ctx: &egui::Context, kind: ThemeKind) {"
+      },
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "458",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "let mut v = if dark { Visuals::dark() } else { Visuals::light() };"
+      },
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "459",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "v.panel_fill = t.chrome;"
+      }
+     ],
+     "text": {
+      "en": "`apply_kind` starts from egui's dark or light visuals and then applies the token colours, such as the panel fill.",
+      "it": "`apply_kind` parte dagli stili scuri o chiari di egui e poi ci applica i colori dei token, come quello dei pannelli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "505",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "The selection ring is a mark on the grid: 3:1 or more against what it is drawn over"
+      },
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "513",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "assert!(contrast(t.ring_active, surface) >= 3.0"
+      }
+     ],
+     "text": {
+      "en": "A test checks that the active photo's ring has a contrast of at least 3:1 in every theme.",
+      "it": "Un test controlla che il contorno della foto attiva abbia contrasto di almeno 3:1 in ogni tema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "4",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Themes come in two families, picked by the Appearance Mode setting"
+      },
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "6",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "light: **Silver** (light grey chrome) and **Paper** (near white)."
+      }
+     ],
+     "text": {
+      "en": "The interface has four themes: two dark ones (Charcoal and Midnight) and two light ones (Silver and Paper).",
+      "it": "L'interfaccia ha quattro temi: due scuri (Charcoal e Midnight) e due chiari (Silver e Paper)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "135",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "chrome: Color32::from_rgb(0x2d, 0x2d, 0x2d),"
+      }
+     ],
+     "text": {
+      "en": "In the default theme the panels are a dark grey.",
+      "it": "Nel tema predefinito i pannelli sono di un grigio scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "161",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: Color32::from_rgb(0x01, 0x65, 0xdd),"
+      }
+     ],
+     "text": {
+      "en": "The highlight colour is a strong blue.",
+      "it": "Il colore di evidenziazione è un blu intenso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "19",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "ColorLabel::Red => Color32::from_rgb(222, 72, 72),"
+      },
+      {
+       "blob": "b83265e6aa9dee60c9ddd2cc217ca29f9b716b8b",
+       "lines": "23",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "ColorLabel::Purple => Color32::from_rgb(158, 100, 210),"
+      }
+     ],
+     "text": {
+      "en": "Each photo colour label has its own colour, from red to purple.",
+      "it": "Ogni etichetta colore delle foto ha un colore suo, dal rosso al viola."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6042b51c8e8a76fcd9c910fa482c99137e3ca434",
+       "lines": "3",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "Every user-visible action is a command with a stable id"
+      }
+     ],
+     "text": {
+      "en": "Each user action is handled as a command that keeps a fixed identifier.",
+      "it": "Ogni operazione visibile all'utente è un comando con un identificativo fisso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6042b51c8e8a76fcd9c910fa482c99137e3ca434",
+       "lines": "4",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "The egui UI, the CLI, the control channel and"
+      },
+      {
+       "blob": "6042b51c8e8a76fcd9c910fa482c99137e3ca434",
+       "lines": "5",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "the MCP server all go through"
+      }
+     ],
+     "text": {
+      "en": "Each front end (window, terminal tool, live control port, AI server) runs commands via `Session::execute`.",
+      "it": "Ogni punto d'accesso (finestra, strumento a riga di comando, porta di controllo, server per agenti) lancia i comandi tramite `Session::execute`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0d0987d6f442c036d6d90f21a7d53877cac95576",
+       "lines": "1",
+       "path": "crates/catalog/src/journal.rs",
+       "quote": "an append-only op log plus periodic snapshots"
+      }
+     ],
+     "text": {
+      "en": "The catalog is an append-only log of operations plus periodic snapshots.",
+      "it": "Il catalogo è un registro append-only di operazioni, con snapshot periodici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0d0987d6f442c036d6d90f21a7d53877cac95576",
+       "lines": "18",
+       "path": "crates/catalog/src/journal.rs",
+       "quote": "[`Journal::append`] cuts the log back to the last whole record"
+      }
+     ],
+     "text": {
+      "en": "When a write breaks off, `Journal::append` trims the file back to its last complete entry, then reports the failure.",
+      "it": "Se una scrittura va male, `Journal::append` rimette il log a posto, fino all'ultimo record completo, prima di segnalare l'errore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+       "lines": "3",
+       "path": "docs/user/index.md",
+       "quote": "LightCraft is a free, open-source photo library and raw developer"
+      },
+      {
+       "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+       "lines": "7",
+       "path": "docs/user/index.md",
+       "quote": "LightCraft is a photo library and raw developer that runs on your own computer."
+      }
+     ],
+     "text": {
+      "en": "LightCraft is a free, open-source program for organising and editing photos. It runs on your own computer.",
+      "it": "LightCraft è un programma gratuito e open source per organizzare e modificare le foto. Gira sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+       "lines": "9",
+       "path": "docs/user/index.md",
+       "quote": "and edit them without touching the originals"
+      }
+     ],
+     "text": {
+      "en": "Your edits never touch the original photos.",
+      "it": "Le modifiche non toccano le foto originali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80df9587b183fbcf2a889b495b25438f2b9e5c75",
+       "lines": "9",
+       "path": "docs/user/index.md",
+       "quote": "There is no account, no cloud, no telemetry and no subscription."
+      }
+     ],
+     "text": {
+      "en": "You do not need an account. There is no cloud, no telemetry and no subscription.",
+      "it": "Non serve un account. Non ci sono cloud, telemetria né abbonamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6042b51c8e8a76fcd9c910fa482c99137e3ca434",
+       "lines": "7",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "so every change is undoable and journaled"
+      }
+     ],
+     "text": {
+      "en": "Every change can be undone and is recorded.",
+      "it": "Ogni modifica si può annullare e viene registrata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.22.0"
+}

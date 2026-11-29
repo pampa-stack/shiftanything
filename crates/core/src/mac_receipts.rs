@@ -31,6 +31,7 @@ pub const APPS: &[(&str, &str)] = &[
     ("effectcraft", "storytold/effectcraft"),
     ("figcraft", "storytold/figcraft"),
     ("texturecraft", "storytold/texturecraft"),
+    ("wordcraft", "storytold/wordcraft"),
 ];
 
 /// The reviewed disk images, newest release first for each app. Each pair is the two releases of
@@ -119,6 +120,20 @@ pub const RECEIPTS: &[MacReceipt] = &[
         name: "texturecraft-0.6.0-macos-universal.dmg",
         size: 64_983_981,
         sha256: "0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f",
+    },
+    MacReceipt {
+        repo: "storytold/wordcraft",
+        tag: "v0.19.1",
+        name: "wordcraft-0.19.1-macos-universal.dmg",
+        size: 144_499_906,
+        sha256: "df13cabf63bb2591045ebf6782c17440e7ecee9556550d6dd2affecd983825b2",
+    },
+    MacReceipt {
+        repo: "storytold/wordcraft",
+        tag: "v0.18.1",
+        name: "wordcraft-0.18.1-macos-universal.dmg",
+        size: 132_189_627,
+        sha256: "89f6e0a910f8ad5a815d8024c79324d205b56fcd2e05deed010e9016f5813dec",
     },
 ];
 

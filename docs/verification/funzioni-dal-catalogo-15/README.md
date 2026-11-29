@@ -12,7 +12,7 @@ commit, con le stesse regole del codice Rust (`discovery.rs`, punteggi di `tools
 Tauri. Ogni PNG è stato aperto e letto.
 
 Stesse azioni prima e dopo, in italiano e in inglese: Trova app con la domanda scritta «Vorrei scrivere in tutte le app dettando»,
-poi con «photoshop» e «okular»; Kit di lavoro, fase «Consegna e revisione PDF» del kit Designer; SH*FTER, Adobe Acrobat Pro con le
+poi con «photoshop», «okular» e «ebook2audiobook»; Kit di lavoro, fase «Consegna e revisione PDF» del kit Designer; SH*FTER, Adobe Acrobat Pro con le
 5 funzioni selezionate.
 
 ## Cosa si vede
@@ -20,7 +20,8 @@ poi con «photoshop» e «okular»; Kit di lavoro, fase «Consegna e revisione P
 | Cattura | Prima | Dopo |
 | --- | --- | --- |
 | Domanda scritta (`trova-0`) | 3 risultati: Handy, OpenWhispr, Whispering | identica byte per byte |
-| «photoshop» (`trova-1`) | «Nessuna corrispondenza» | 4 risultati (PhotoCraft, Upscayl, GIMP, Krita), motivo «Alternativa a Adobe Photoshop» |
+| «photoshop» (`trova-1`) | «Nessuna corrispondenza» | 4 risultati (PhotoCraft, Upscayl, GIMP, Krita), motivo «Nel catalogo come alternativa a Adobe Photoshop» |
+| «ebook2audiobook» (`trova-3`) | 1 risultato (calibre, dalla domanda sugli ebook) | 2 risultati: calibre e ebook2audiobook («Corrisponde al nome»): la domanda che risponde non nasconde più l'app trovata per nome |
 | «okular» (`trova-2`) | «Nessuna corrispondenza» | 1 risultato: Okular |
 | Kit, «Consegna e revisione PDF» (`kit-revisione-pdf`) | Okular e PDF Arranger | solo Okular: PDF Arranger è confermato su unire e dividere, non su annotare |
 | SH*FTER, Acrobat Pro (`shifter-acrobat`) | 7 app, PDF4QT 60% in testa | identica byte per byte |
@@ -30,7 +31,7 @@ File: `before-<lingua>-<cattura>.png` e `after-<lingua>-<cattura>.png`, con ling
 ## Cosa non è provato dal vivo
 
 - La finestra Tauri vera (WebKitGTK) e le catture su macOS e Windows.
-- Il motore Rust di `discovery_data` e `compare_shifter` nell'app: i test dell'app Tauri non si compilano su VPS2 senza il sysroot di WebKitGTK; vedi la PR per cosa è stato eseguito.
+- I comandi Rust `discovery_data` e `compare_shifter` dentro la finestra: nelle catture rispondono dal server di prova. I loro test Rust (`cargo test -p shiftanything-tauri-proof`, 33 + 1) sono passati su VPS2 con il sysroot di WebKitGTK già presente.
 
 ## Come ripetere
 

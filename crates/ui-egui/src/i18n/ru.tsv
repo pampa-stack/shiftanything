@@ -164,6 +164,7 @@
 	Stop waiting; the update can be started again later	Не ждать; обновление можно будет запустить позже
 	Download again	Скачать заново
 	Install cancelled	Установка отменена
+	Cancelled: Windows didn't get permission. Nothing was changed.	Отменено: Windows не получила разрешения. Ничего не изменилось.
 	Install cancelled. The download is kept for the next try.	Установка отменена. Скачанный файл сохранён для следующей попытки.
 	Update cancelled	Обновление отменено
 	Uninstall cancelled	Удаление отменено

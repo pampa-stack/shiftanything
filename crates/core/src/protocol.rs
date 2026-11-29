@@ -222,6 +222,11 @@ pub const CANCELLED: &str = "cancelled";
 /// The `JobFinished` error of an install whose system prompt (password, Windows Installer) the
 /// user dismissed after the download finished (not a failure).
 pub const INSTALL_CANCELLED: &str = "install cancelled";
+/// The `JobFinished` error of a Windows install, update or removal that Windows didn't get
+/// permission for: its permission prompt (UAC) was declined, or Windows Installer, asking for
+/// that permission itself, ended as cancelled (1602) or refused by policy (1625). Nothing was
+/// changed. A cancellation the person has to be told about, not a success.
+pub const PERMISSION_DECLINED: &str = "permission declined";
 
 /// Whether a `JobFinished` error means the job paused rather than failed: the download is kept
 /// and Resume sends the request that started the job again ([`Command::InstallChosen`] included,

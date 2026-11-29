@@ -162,6 +162,7 @@
 	Stop waiting; the update can be started again later	ლოდინის შეწყვეტა; განახლების დაწყება მოგვიანებითაც შეიძლება
 	Download again	ხელახლა ჩამოტვირთვა
 	Install cancelled	ინსტალაცია გაუქმდა
+	Cancelled: Windows didn't get permission. Nothing was changed.	გაუქმდა: Windows-მა ნებართვა ვერ მიიღო. არაფერი შეცვლილა.
 	Install cancelled. The download is kept for the next try.	ინსტალაცია გაუქმდა. ჩამოტვირთული ფაილი შემდეგი ცდისთვის შენახულია.
 	Update cancelled	განახლება გაუქმდა
 	Uninstall cancelled	დეინსტალაცია გაუქმდა

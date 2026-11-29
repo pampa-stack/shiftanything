@@ -24,7 +24,7 @@
 use std::path::{Path, PathBuf};
 
 use artcraft_launcher_core::Arch;
-use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase};
+use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase, PERMISSION_DECLINED};
 use artcraft_launcher_core::release::{self, Asset, Release};
 use artcraft_launcher_core::{CraftApp, InstallSource, Installed, PackageKind, version};
 
@@ -719,6 +719,7 @@ fn install_at_with_profile(
     match &result {
         Ok(_) => log::info!("{}: successfully installed/updated to {}", app.name, release.version_label()),
         Err(e) if e == CANCELLED => log::info!("{}: installation cancelled", app.name),
+        Err(e) if e == PERMISSION_DECLINED => log::info!("{}: Windows didn't get permission; nothing was installed", app.name),
         Err(e) => log::error!("{}: installation failed: {e}", app.name),
     }
     // A failed install keeps the download: the next try checks it against its published checksum
@@ -3680,6 +3681,20 @@ mod freebsd {
     }
 }
 
+/// What a Windows Installer exit code means for a `msiexec` the launcher started without
+/// elevation, which asks Windows for permission itself when `asks_permission` (a per-machine
+/// package): there, a cancel (1602) is above all a declined permission prompt, and a policy
+/// refusal (1625) is Windows not giving permission. Both changed nothing, and the person is told
+/// so ([`PERMISSION_DECLINED`]) instead of seeing the app go back to Install in silence (#66).
+/// The `/passive` progress window's own Cancel button ends with 1602 too; its person knows.
+#[cfg(any(windows, test))]
+fn explain_asked(code: Option<i32>, asks_permission: bool) -> Result<(), String> {
+    match code {
+        Some(1602 | 1625) if asks_permission => Err(PERMISSION_DECLINED.into()),
+        other => explain(other),
+    }
+}
+
 /// What a Windows Installer exit code means for the job that ran it.
 #[cfg(any(windows, test))]
 fn explain(code: Option<i32>) -> Result<(), String> {
@@ -3740,10 +3755,11 @@ pub(crate) fn msi_path(msi: &Path) -> Result<PathBuf, String> {
 
 #[cfg(windows)]
 pub mod windows {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use artcraft_launcher_core::protocol::{CANCELLED, PERMISSION_DECLINED};
 
     use super::{
-        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain, msi_batch, msi_command, msi_downgrade, msi_folder_argument,
+        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain, explain_asked, msi_batch, msi_command, msi_downgrade,
+        msi_folder_argument,
         msi_log, msi_scope_arguments, msi_session, process, turn,
     };
 
@@ -3826,8 +3842,10 @@ pub mod windows {
             command.raw_arg(argument);
         }
         let status = command.status().map_err(|e| format!("couldn't start the Windows Installer ({e})"))?;
-        explain(status.code()).map_err(|e| match status.code() {
+        // Only a per-user install is sure to ask Windows for nothing.
+        explain_asked(status.code(), scope != Some(MsiScope::PerUser)).map_err(|e| match status.code() {
             Some(1602) | None => e,
+            _ if e == PERMISSION_DECLINED => e,
             _ => format!("{e}. Its log is at {}", msi_log(msi).display()),
         })
     }
@@ -3836,7 +3854,7 @@ pub mod windows {
     /// restart as [`run_msi`], and waits for it.
     pub fn reinstall(msi: &Path) -> Result<(), String> {
         let status = msi_command(&msiexec(), msi)?.status().map_err(|e| format!("couldn't start the Windows Installer ({e})"))?;
-        explain(status.code())
+        explain_asked(status.code(), true)
     }
 
     /// Runs `work` once no other Windows Installer job of ours is running (a second one would
@@ -3995,7 +4013,7 @@ pub mod windows {
                 .args(["/x", &m.product_code, "/passive", "/norestart"])
                 .status()
                 .map_err(|e| format!("couldn't start the Windows Installer ({e})"))
-                .and_then(|status| explain(status.code()));
+                .and_then(|status| explain_asked(status.code(), m.scope == MsiScope::PerMachine));
             if let Err(error) = status {
                 return Err(msi_downgrade::Removal { error, partly: removed > 0 });
             }
@@ -4434,6 +4452,21 @@ mod tests {
         // ...and a per-machine update asks for what per-machine-only packages already set
         // themselves, so it changes nothing for the current releases.
         assert_eq!(msi_scope_arguments(Some(MsiScope::PerMachine)), vec!["ALLUSERS=1"]);
+    }
+
+    #[test]
+    fn a_declined_windows_permission_is_told_apart_from_a_plain_cancel() {
+        // msiexec asked for permission itself: No (1602) or a policy refusal (1625) is reported
+        // as such, never as a silent cancel or a success (#66).
+        for code in [1602, 1625] {
+            assert_eq!(explain_asked(Some(code), true), Err(PERMISSION_DECLINED.into()), "{code}");
+        }
+        // Nothing was asked (a per-user install): 1602 is the progress window's own Cancel.
+        assert_eq!(explain_asked(Some(1602), false), Err(CANCELLED.into()));
+        assert_ne!(explain_asked(Some(1625), false), Err(PERMISSION_DECLINED.into()));
+        // Every other outcome reads as before.
+        assert_eq!(explain_asked(Some(0), true), Ok(()));
+        assert_eq!(explain_asked(Some(1603), true), explain(Some(1603)));
     }
 
     #[cfg(target_os = "linux")]

@@ -1,0 +1,82 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.7.0.0
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\pdf4qt-v1.7.0.0.json
+OFFICIAL https://github.com/JakubMelka/PDF4QT/releases/download/v1.7.0.0/JakubMelka.PDF4QT_1.7.0.0.msi bytes=54239232 sha256=30503892c8a83b0e4841488d18e697f70830f02ec33bd2d0e9e18b475b4390da
+PINNED v1.7.0.0 from GitHub
+AFTER version=1.7.0 source=Msi location=C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe package={5D3E87CD-2648-4751-9EE9-76F7E4BE2238}
+VERIFIED JakubMelka.PDF4QT_1.7.0.0.msi v1.7.0.0 bytes=54239232 sha256=30503892c8a83b0e4841488d18e697f70830f02ec33bd2d0e9e18b475b4390da
+PASS install 8.4s: PDF4QT installed: 1.7.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\pdf4qt.txt
+### launch
+BEFORE version=1.7.0 source=Msi location=C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe package={5D3E87CD-2648-4751-9EE9-76F7E4BE2238}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open old
+
+Name           Id MainWindowTitle            FileVersion Path                                          
+----           -- ---------------            ----------- ----                                          
+Pdf4QtEditor 9444 PDF Editor - PDF4QT Editor             C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe
+
+### window
+WINDOW 319 157 961 565 PDF Editor - PDF4QT Editor
+### close
+
+Name           Id MainWindowTitle            FileVersion Path                                          
+----           -- ---------------            ----------- ----                                          
+Pdf4QtEditor 9444 PDF Editor - PDF4QT Editor             C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe
+
+CLOSED 1
+### update v1.7.1.0
+BEFORE version=1.7.0 source=Msi location=C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe package={5D3E87CD-2648-4751-9EE9-76F7E4BE2238}
+RELEASE_JSON C:\sq\w103\releases\pdf4qt-v1.7.1.0.json
+OFFICIAL https://github.com/JakubMelka/PDF4QT/releases/download/v1.7.1.0/JakubMelka.PDF4QT_1.7.1.0.msi bytes=54390784 sha256=8d2fe1b0fe7d8eda1023fcf1aaa8a59ba69469aaf0420557ba5ede6847364ef8
+AFTER version=1.7.1 source=Msi location=C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe package={79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}
+VERIFIED JakubMelka.PDF4QT_1.7.1.0.msi v1.7.1.0 bytes=54390784 sha256=8d2fe1b0fe7d8eda1023fcf1aaa8a59ba69469aaf0420557ba5ede6847364ef8
+PASS update 7.5s: PDF4QT updated to 1.7.1
+EXIT=0
+### signature
+
+Path   : C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe
+Status : NotSigned
+Signer : 
+
+### launch
+BEFORE version=1.7.1 source=Msi location=C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe package={79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name           Id MainWindowTitle            FileVersion Path                                          
+----           -- ---------------            ----------- ----                                          
+Pdf4QtEditor 8488 PDF Editor - PDF4QT Editor             C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe
+
+### window
+WINDOW 319 157 961 565 PDF Editor - PDF4QT Editor
+### close
+
+Name           Id MainWindowTitle            FileVersion Path                                          
+----           -- ---------------            ----------- ----                                          
+Pdf4QtEditor 8488 PDF Editor - PDF4QT Editor             C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=1.7.1 source=Msi location=C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe package={79D6320B-7FF4-4F33-9B5B-8CBCEBA51BC7}
+AFTER none
+PASS uninstall 2.9s: PDF4QT was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\pdf4qt.txt
+EXE_PRESENT C:\Program Files (x86)\PDF4QT\Pdf4QtEditor.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:41:35Z
+{'return': {}}
+SCREEN 1280x800 CROP 319 157 961 565 PNG 642x408 /var/tmp/shift-103-hashes.ph88Al/run/evidence/pdf4qt/open-old.png
+### capture open-new.png 2026-11-29T15:42:18Z
+{'return': {}}
+SCREEN 1280x800 CROP 319 157 961 565 PNG 642x408 /var/tmp/shift-103-hashes.ph88Al/run/evidence/pdf4qt/open-new.png

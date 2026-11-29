@@ -1,0 +1,82 @@
+### detect
+BEFORE none
+EXIT=0
+### install sv_v5.2
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\sonic-visualiser-sv_v5.2.json
+OFFICIAL https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2/sonic-visualiser-5.2-win64.msi bytes=22614016 sha256=6bd8158a658e275abce5648050bf40ee0534734f6e698ecc828b0bd4d85b469b
+PINNED sv_v5.2 from GitHub
+AFTER version=5.2.0 source=Msi location=C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe package={9681FAE0-F073-4D99-8263-F8AE2FA41C32}
+VERIFIED sonic-visualiser-5.2-win64.msi sv_v5.2 bytes=22614016 sha256=6bd8158a658e275abce5648050bf40ee0534734f6e698ecc828b0bd4d85b469b
+PASS install 4.3s: Sonic Visualiser installed: 5.2.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\sonic-visualiser.txt
+### launch
+BEFORE version=5.2.0 source=Msi location=C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe package={9681FAE0-F073-4D99-8263-F8AE2FA41C32}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open old
+
+Name                Id MainWindowTitle             FileVersion Path                                                  
+----                -- ---------------             ----------- ----                                                  
+Sonic Visualiser 13412 Welcome to Sonic Visualiser             C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe
+
+### window
+WINDOW 420 95 840 609 Welcome to Sonic Visualiser
+### close
+
+Name                Id MainWindowTitle             FileVersion Path                                                  
+----                -- ---------------             ----------- ----                                                  
+Sonic Visualiser 13412 Welcome to Sonic Visualiser             C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe
+
+CLOSED 1
+### update sv_v5.2.1
+BEFORE version=5.2.0 source=Msi location=C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe package={9681FAE0-F073-4D99-8263-F8AE2FA41C32}
+RELEASE_JSON C:\sq\w103\releases\sonic-visualiser-sv_v5.2.1.json
+OFFICIAL https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.1/sonic-visualiser-5.2.1-win64.msi bytes=22614016 sha256=fb421363db474de2161ef5e73d5a5a1f548d2df0624d811ad0713e76bdae43b1
+AFTER version=5.2.1 source=Msi location=C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe package={769687F7-150C-4A38-B39C-2187315D1186}
+VERIFIED sonic-visualiser-5.2.1-win64.msi sv_v5.2.1 bytes=22614016 sha256=fb421363db474de2161ef5e73d5a5a1f548d2df0624d811ad0713e76bdae43b1
+PASS update 4.0s: Sonic Visualiser updated to 5.2.1
+EXIT=0
+### signature
+
+Path   : C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe
+Status : Valid
+Signer : E=<email>, CN=Christopher Cannam, O=Particular Programs Ltd, L=London, C=GB
+
+### launch
+BEFORE version=5.2.1 source=Msi location=C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe package={769687F7-150C-4A38-B39C-2187315D1186}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name                Id MainWindowTitle             FileVersion Path                                                  
+----                -- ---------------             ----------- ----                                                  
+Sonic Visualiser 15180 Welcome to Sonic Visualiser             C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe
+
+### window
+WINDOW 420 95 840 609 Welcome to Sonic Visualiser
+### close
+
+Name                Id MainWindowTitle             FileVersion Path                                                  
+----                -- ---------------             ----------- ----                                                  
+Sonic Visualiser 15180 Welcome to Sonic Visualiser             C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=5.2.1 source=Msi location=C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe package={769687F7-150C-4A38-B39C-2187315D1186}
+AFTER none
+PASS uninstall 1.6s: Sonic Visualiser was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\sonic-visualiser.txt
+EXE_PRESENT C:\Program Files\Sonic Visualiser\Sonic Visualiser.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:40:08Z
+{'return': {}}
+SCREEN 1280x800 CROP 420 95 840 609 PNG 420x514 /var/tmp/shift-103-hashes.ph88Al/run/evidence/sonic-visualiser/open-old.png
+### capture open-new.png 2026-11-29T15:40:49Z
+{'return': {}}
+SCREEN 1280x800 CROP 420 95 840 609 PNG 420x514 /var/tmp/shift-103-hashes.ph88Al/run/evidence/sonic-visualiser/open-new.png

@@ -1,0 +1,111 @@
+guardia: tolte 7 variabili d'ambiente (2 sono di sessione dell'agente e qui sono omesse) (proxy, chiavi, indirizzi, DEEPWIKI_*): DEEPWIKI_CONFIG_DIR, DEEPWIKI_EMBEDDER_TYPE, HTTPS_PROXY, OLLAMA_HOST, OPENAI_API_KEY
+MLflow not available. Install with: pip install mlflow
+Traceback (most recent call last):
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/specs/explaincraft/prova/guardia_motore.py", line 95, in getaddrinfo
+    result = real_getaddrinfo(host, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/specs/explaincraft/prova/guardia_motore.py", line 122, in hook
+    raise PermissionError(f"connessione a {name!r} vietata dalla guardia (solo loopback e host scelti dall'utente)")
+PermissionError: connessione a 'openaipublic.blob.core.windows.net' vietata dalla guardia (solo loopback e host scelti dall'utente)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='openaipublic.blob.core.windows.net', port=443): Failed to establish a new connection: connessione a 'openaipublic.blob.core.windows.net' vietata dalla guardia (solo loopback e host scelti dall'utente)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/cl100k_base.tiktoken (Caused by NewConnectionError("HTTPSConnection(host='openaipublic.blob.core.windows.net', port=443): Failed to establish a new connection: connessione a 'openaipublic.blob.core.windows.net' vietata dalla guardia (solo loopback e host scelti dall'utente)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<worktree>/specs/explaincraft/prova/guardia_motore.py", line 304, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<worktree>/specs/explaincraft/prova/guardia_motore.py", line 290, in main
+    from api.main import app  # noqa: E402 - dopo la guardia, di proposito
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/src/deepwiki-open/api/main.py", line 15, in <module>
+    from api.routers import auth, chat, codemap, repo, system, wiki
+  File "<cartella della prova>/src/deepwiki-open/api/routers/auth.py", line 3, in <module>
+    from api.config import WIKI_AUTH_CODE, WIKI_AUTH_MODE
+  File "<cartella della prova>/src/deepwiki-open/api/config.py", line 7, in <module>
+    from api.clients import (
+  File "<cartella della prova>/src/deepwiki-open/api/clients/__init__.py", line 5, in <module>
+    from adalflow.components.model_client import (
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/adalflow/__init__.py", line 74, in <module>
+    from adalflow.components.data_process.text_splitter import TextSplitter
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/adalflow/components/data_process/__init__.py", line 3, in <module>
+    from .text_splitter import TextSplitter
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/adalflow/components/data_process/text_splitter.py", line 47, in <module>
+    class TextSplitter(DataComponent):
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/adalflow/components/data_process/text_splitter.py", line 157, in TextSplitter
+    tokenizer = Tokenizer()
+                ^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/adalflow/core/tokenizer.py", line 25, in __init__
+    self.tokenizer = tiktoken.get_encoding(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/tiktoken/registry.py", line 86, in get_encoding
+    enc = Encoding(**constructor())
+                     ^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/tiktoken_ext/openai_public.py", line 76, in cl100k_base
+    mergeable_ranks = load_tiktoken_bpe(
+                      ^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/tiktoken/load.py", line 161, in load_tiktoken_bpe
+    contents = read_file_cached(tiktoken_bpe_file, expected_hash)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/tiktoken/load.py", line 66, in read_file_cached
+    contents = read_file(blobpath)
+               ^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/tiktoken/load.py", line 17, in read_file
+    resp = requests.get(blobpath)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cartella della prova>/venv/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/cl100k_base.tiktoken (Caused by NewConnectionError("HTTPSConnection(host='openaipublic.blob.core.windows.net', port=443): Failed to establish a new connection: connessione a 'openaipublic.blob.core.windows.net' vietata dalla guardia (solo loopback e host scelti dall'utente)"))

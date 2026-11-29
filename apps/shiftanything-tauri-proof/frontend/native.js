@@ -507,6 +507,13 @@
     banner.append(message, action);
     document.querySelector('.app > .top').after(banner);
 
+    // The outcome of the last check, in the footer next to the verified-list line (#91): a failed check used to be hidden, so it
+    // looked the same as one that found nothing. It is its own status region, and the banner above is left as it is.
+    const checkInfo = document.createElement('span');
+    checkInfo.dataset.updateCheck = '';
+    checkInfo.setAttribute('role', 'status');
+    document.querySelector('.status .footer-brand').before(checkInfo);
+
     let update;
     let eventCount = 0;
     let pending = '';
@@ -514,6 +521,10 @@
     function renderUpdate() {
       if (!update) return;
       const {available, status: phase, error} = update;
+      const checkLine = window.shiftFormat?.updateCheckLine(update) || {text: '', title: ''};
+      // Always on the page, even when empty, like the verified-list line: a region that appears with its text already in it is not always announced.
+      setText(checkInfo, checkLine.text);
+      if (checkInfo.title !== checkLine.title) checkInfo.title = checkLine.title;
       const restarting = phase === 'restart_pending' || phase === 'restarting';
       const hiddenError = !commandError && ['channel_disabled', 'installation_unsupported', 'check_failed'].includes(error);
       banner.hidden = hiddenError || (!available && !['downloading', 'ready', 'error'].includes(phase) && !commandError);
@@ -673,6 +684,8 @@
     status.after(catalogInfo);
     function paintCatalogInfo(snapshot) {
       setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '', undefined, undrawn.size) || '');
+      // Narrow windows cut this line with an ellipsis (see proof.css): the whole text stays in the tooltip.
+      if (catalogInfo.title !== catalogInfo.textContent) catalogInfo.title = catalogInfo.textContent;
     }
 
     // The status bar is the live region: a newly declined or failed operation is announced there once,

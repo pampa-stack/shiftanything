@@ -191,10 +191,13 @@ pub fn spawn_detached(mut cmd: Command) -> Result<(), String> {
 #[cfg(target_os = "linux")]
 pub(crate) const DESKTOP_START_GRACE: Duration = Duration::from_secs(5);
 
-/// The most of an app's output its launch log keeps. The rest is read and thrown away, so an app
-/// that stays open and prints a lot can't fill the disk.
+/// The most of an app's output its launch log keeps from the start, and [`LAUNCH_END_LIMIT`]
+/// from the end. The rest is read and thrown away, so an app that stays open and prints a lot
+/// can't fill the disk.
 #[cfg(target_os = "linux")]
 const LAUNCH_LOG_LIMIT: u64 = 64 * 1024;
+#[cfg(target_os = "linux")]
+const LAUNCH_END_LIMIT: u64 = 16 * 1024;
 
 /// The words every startup failure carries, which the interfaces look for to explain it.
 pub const CLOSED_AT_STARTUP: &str = "closed right after it started";
@@ -240,7 +243,7 @@ pub(crate) fn check_desktop_start(mut cmd: Command, grace: Duration, log: Option
                 return Ok(());
             }
             Ok(Some(status)) => {
-                let said = relay.map(|relay| settle(relay, Duration::from_secs(1))).and(log).map(last_lines).unwrap_or_default();
+                let said = relay.map(|relay| settle(relay, Duration::from_secs(1))).and(log).map(said_last).unwrap_or_default();
                 return Err(startup_failure(status, &said));
             }
             Ok(None) if start.elapsed() < grace => std::thread::sleep(Duration::from_millis(25)),
@@ -257,22 +260,25 @@ pub(crate) fn check_desktop_start(mut cmd: Command, grace: Duration, log: Option
 
 /// Starts the process that copies an app's output into `log`: the first [`LAUNCH_LOG_LIMIT`]
 /// bytes, each read written at once (`dd`, unlike `head`, doesn't hold them back until it ends),
-/// then it keeps reading and discards the rest until the app closes its end. It is a
-/// separate process, so it outlives the launcher and the app never writes into a closed pipe
-/// (which would kill it) after the launcher quits. Returns it with the pipe's writing end for the
-/// app, or `None` when the log can't be set up: the app then starts without one.
+/// then the last [`LAUNCH_END_LIMIT`] bytes of the rest into [`log_end`] once the app closes its
+/// end. It is a separate process, so it outlives the launcher and the app never writes into a
+/// closed pipe (which would kill it) after the launcher quits. Returns it with the pipe's writing
+/// end for the app, or `None` when the log can't be set up: the app then starts without one.
 #[cfg(target_os = "linux")]
 fn output_relay(log: &Path) -> Option<(std::process::Child, std::io::PipeWriter)> {
     use std::os::unix::process::CommandExt;
     std::fs::create_dir_all(log.parent()?).ok()?;
-    // A new file each launch: an earlier copy of the app may still be writing to the old one.
+    // New files each launch: an earlier copy of the app may still be writing to the old ones.
     let _ = std::fs::remove_file(log);
+    let _ = std::fs::remove_file(log_end(log));
     let file = std::fs::File::create(log).ok()?;
     let (reader, writer) = std::io::pipe().ok()?;
     let mut relay = command("/bin/sh");
     relay
-        .args(["-c", r#"dd bs=4096 count="$1" iflag=count_bytes status=none; exec cat > /dev/null"#, "sh"])
+        .args(["-c", r#"dd bs=4096 count="$1" iflag=count_bytes status=none; exec tail -c "$2" > "$3""#, "sh"])
         .arg(LAUNCH_LOG_LIMIT.to_string())
+        .arg(LAUNCH_END_LIMIT.to_string())
+        .arg(log_end(log))
         .stdin(reader)
         .stdout(file)
         .stderr(Stdio::null())
@@ -304,18 +310,33 @@ fn reap(relay: Option<std::process::Child>) {
     }
 }
 
-/// The last few non-empty lines of a launch log, without control characters and each cut to a
-/// readable length: what the app said just before it closed.
+/// Where the relay keeps the end of an output longer than [`LAUNCH_LOG_LIMIT`].
 #[cfg(target_os = "linux")]
-fn last_lines(log: &Path) -> Vec<String> {
+fn log_end(log: &Path) -> PathBuf {
+    log.with_extension("end.log")
+}
+
+/// What an app that closed said last: the end of its output when it printed more than the log
+/// keeps from the start, else the log itself.
+#[cfg(target_os = "linux")]
+fn said_last(log: &Path) -> Vec<String> {
+    let end = last_lines(&log_end(log));
+    if end.is_empty() { last_lines(log) } else { end }
+}
+
+/// The last few non-empty lines of a file, cut to a readable length and without control or
+/// invisible formatting characters (which could hide or reorder the text around them).
+#[cfg(target_os = "linux")]
+fn last_lines(file: &Path) -> Vec<String> {
     const LINES: usize = 3;
     const WIDTH: usize = 300;
-    let Ok(bytes) = std::fs::read(log) else { return Vec::new() };
+    let shown = |c: &char| !c.is_control() && !matches!(c, '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2060}'..='\u{2069}' | '\u{FEFF}');
+    let Ok(bytes) = std::fs::read(file) else { return Vec::new() };
     let text = String::from_utf8_lossy(&bytes);
     let mut lines: Vec<String> = text
         .lines()
         .rev()
-        .map(|line| line.chars().filter(|c| !c.is_control()).collect::<String>().trim().chars().take(WIDTH).collect::<String>())
+        .map(|line| line.chars().filter(shown).collect::<String>().trim().chars().take(WIDTH).collect::<String>())
         .filter(|line| !line.is_empty())
         .take(LINES)
         .collect();
@@ -1110,6 +1131,30 @@ mod tests {
         assert!(error.contains("exit code 9"), "{error}");
         let kept = std::fs::metadata(&log).unwrap().len();
         assert!(kept > 0 && kept <= LAUNCH_LOG_LIMIT, "{kept}");
+        let end = std::fs::metadata(log_end(&log)).unwrap().len();
+        assert!(end > 0 && end <= LAUNCH_END_LIMIT, "{end}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_long_output_still_ends_with_what_the_app_said_last() {
+        let dir = tempfile::tempdir().unwrap();
+        let log = dir.path().join("app.log");
+        let mut chatty = Command::new("/bin/sh");
+        chatty.args(["-c", "yes 'loading plugin' | head -c 200000; echo; echo 'Error: the real cause'; exit 2"]);
+        let error = check_desktop_start(chatty, Duration::from_secs(10), Some(&log)).unwrap_err();
+        assert!(error.contains("Error: the real cause"), "{error}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn quoted_lines_drop_characters_that_hide_or_reorder_text() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("app.log");
+        std::fs::write(&file, "plain \u{202E}desrever\u{202C} \u{200B}text\u{1b}[31m\n").unwrap();
+        let line = last_lines(&file).join("\n");
+        assert!(!line.chars().any(|c| matches!(c, '\u{202E}' | '\u{202C}' | '\u{200B}' | '\u{1b}')), "{line:?}");
+        assert!(line.contains("plain"));
     }
 
     /// A program found through a relative `PATH` entry comes back as an absolute path, so it is

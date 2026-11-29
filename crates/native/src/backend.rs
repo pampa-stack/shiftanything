@@ -1219,7 +1219,8 @@ impl NativeBackend {
                         Some(inst) => install::uninstall(app, inst, record.as_ref(), &paths, &stop, &mut phase).map(|()| {
                             let mut m = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner);
                             let released = m.releases.remove(app.id).is_some();
-                            if m.apps.remove(app.id).is_some() || released {
+                            let owned = m.system_packages.remove(app.id).is_some();
+                            if m.apps.remove(app.id).is_some() || released || owned {
                                 let _ = m.save(&paths.manifest());
                             }
                             format!("{} was removed", app.name)
@@ -1268,6 +1269,7 @@ impl NativeBackend {
                 };
                 // One installer call can cover several apps, and fail after some of them went in.
                 let latest = shared.latest.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).cloned();
+                let mut remembered = false;
                 let result = match (result, latest) {
                     (Err(e), Some(release))
                         if shared.channel == artcraft_launcher_core::nightly::InstallChannel::Stable
@@ -1275,9 +1277,17 @@ impl NativeBackend {
                             && release.version.as_ref().is_some_and(|v| landed_despite(&e, existing.as_ref(), found.as_ref(), v)) =>
                     {
                         log::warn!("{}: {e}; the new version is installed all the same", app.id);
+                        remembered = remember_landed_system_package(app, &shared, &paths, found.as_ref());
                         Ok(installed_text(app, existing.is_some(), &release))
                     }
                     (result, _) => result,
+                };
+                // The record just written changes what detection says about the package.
+                let found = if remembered {
+                    let manifest = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).clone();
+                    shared.host.detect(app, &manifest, &shared.host.snapshot())
+                } else {
+                    found
                 };
                 // The manifest may change the package plan even when detection finds the same copy.
                 shared.invalidate_download_size(app.id);
@@ -2120,6 +2130,8 @@ fn run_install(
     // Windows Installer keeps only the numbers of the version: remember which release this was.
     let released =
         if new_record.is_none() && kind == PackageKind::Msi { installed_release(&release, shared.host.registered(app).as_ref()) } else { None };
+    // A Debian package the launcher just installed: remember it, so detection never takes it for a source's (#161).
+    let owned = if new_record.is_none() && kind == PackageKind::Deb { owned_system_package(shared.host.registered(app).as_ref()) } else { None };
     {
         let mut m = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner);
         let changed = match new_record {
@@ -2134,13 +2146,49 @@ fn run_install(
             Some(r) => m.releases.insert(app.id.to_string(), r.clone()).as_ref() != Some(&r),
             None => m.releases.remove(app.id).is_some(),
         };
-        if (changed || release_changed)
+        let owned_changed = match owned {
+            Some(copy) => m.system_packages.insert(app.id.to_string(), copy.clone()).as_ref() != Some(&copy),
+            None => m.system_packages.remove(app.id).is_some(),
+        };
+        if (changed || release_changed || owned_changed)
             && let Err(e) = m.save(&paths.manifest())
         {
             log::warn!("couldn't save the install record: {e}");
         }
     }
     Ok(installed_text(app, existing.is_some(), &release))
+}
+
+/// The Debian package behind `found` with the version dpkg reports for it now, exactly: what the
+/// launcher records after installing one (see [`OwnedPackage`](crate::manifest::OwnedPackage)).
+fn owned_system_package(found: Option<&Installed>) -> Option<crate::manifest::OwnedPackage> {
+    #[cfg(target_os = "linux")]
+    {
+        let found = found.filter(|f| f.source == artcraft_launcher_core::InstallSource::Deb)?;
+        let package = found.package.clone()?;
+        let version = crate::detect::linux::installed_deb_version(&package)?;
+        Some(crate::manifest::OwnedPackage { package, version })
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = found;
+        None
+    }
+}
+
+/// Writes the record of a Debian package that went in although its install call reported a failure
+/// (one call can install several apps and fail after some of them landed).
+fn remember_landed_system_package(app: &CraftApp, shared: &Shared, paths: &Paths, found: Option<&Installed>) -> bool {
+    let Some(copy) = owned_system_package(found) else { return false };
+    let mut m = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner);
+    if m.system_packages.get(app.id) == Some(&copy) {
+        return false;
+    }
+    m.system_packages.insert(app.id.to_string(), copy);
+    if let Err(e) = m.save(&paths.manifest()) {
+        log::warn!("couldn't save the install record: {e}");
+    }
+    true
 }
 
 /// What the launcher keeps of the Windows Installer copy it just installed from `release` (see
@@ -2546,6 +2594,7 @@ fn sweep(
                             let (latest, from, used) = latest_for(app, feed, fallback, source.as_ref(), shared, options.prereleases, force, now);
                             let latest = latest
                                 .map(|answer| with_package_here(app, answer, platform, feed, source.as_ref(), shared, options.prereleases, force));
+                            adopt_known_copy(app, platform, feed, source.as_ref(), shared, paths, force);
                             (latest, from, used)
                         }
                     };
@@ -2858,6 +2907,70 @@ fn with_package_here(
             latest
         }
     }
+}
+
+/// Whether `installed` is a Debian package whose version no apt source offers, while the sources list
+/// other versions of it, and which also is the version of a published release of the app that has a
+/// `.deb` the launcher would install on `platform` (#161): then the launcher put it there, or
+/// something identical to what it delivers did, and it is the launcher's to update. `releases` is the
+/// app's published list. Never true for a version only a source offers or one no release has.
+fn is_known_release_copy(app: &CraftApp, installed: &Installed, releases: &[Release], platform: Platform) -> bool {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    let stems: Vec<&str> = app.stems().collect();
+    installed.source == artcraft_launcher_core::InstallSource::Deb
+        && installed.left_alone == Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion))
+        && installed.version.as_ref().is_some_and(|version| {
+            releases.iter().any(|release| {
+                !release.prerelease
+                    && release.version.as_ref() == Some(version)
+                    && artcraft_launcher_core::platform::pick_asset(release, &stems, platform, &[PackageKind::Deb]).is_some()
+            })
+        })
+}
+
+/// An installed Debian package left alone only because no source offers its exact version, but which
+/// is a release the catalog knows for the app (see [`is_known_release_copy`]), becomes the launcher's:
+/// its record is written and the copy is detected again. Someone who installed it with the launcher
+/// before the record existed keeps getting updates; anything else stays left alone, with its reason.
+/// The published list is GitHub's saved one while it is under an hour old, else asked for, and a
+/// search that found nothing isn't repeated for an hour unless the check was pressed.
+fn adopt_known_copy(
+    app: &CraftApp,
+    platform: Option<Platform>,
+    feed: Option<&Feed>,
+    source: &dyn ReleaseSource,
+    shared: &Shared,
+    paths: &Paths,
+    force: bool,
+) {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    let Some(platform) = platform else { return };
+    let Some(installed) = shared.installed.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).cloned() else { return };
+    if installed.left_alone != Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion))
+        || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
+    {
+        return;
+    }
+    let key = format!("{}@adopt", app.id);
+    let now = crate::now();
+    let tried = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner).get(&key).copied();
+    if !force && tried.is_some_and(|at| (0..crate::source::VERSIONS_FRESH).contains(&(now - at))) {
+        return;
+    }
+    let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
+    let releases = source.versions(&query).ok().or_else(|| source.saved_versions(&query));
+    let known = releases.is_some_and(|releases| is_known_release_copy(app, &installed, &releases, platform));
+    if !known {
+        shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner).insert(key, now);
+        return;
+    }
+    shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner).remove(&key);
+    if !remember_landed_system_package(app, shared, paths, Some(&installed)) {
+        return;
+    }
+    let manifest = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).clone();
+    let found = shared.host.detect(app, &manifest, &shared.host.snapshot());
+    publish_detected(app, found, shared, Some(platform));
 }
 
 /// The release a pinned or nightly `track` follows. A pinned version is saved once (see

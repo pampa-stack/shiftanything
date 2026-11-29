@@ -308,10 +308,14 @@ impl NativeState {
                     installable,
                     update_available,
                     can_open: None,
-                    can_remove: naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none())),
+                    can_remove: installed
+                        .and_then(|copy| copy.left_alone.as_ref())
+                        .map(|_| false)
+                        .or_else(|| naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none()))),
                     installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
+                    left_alone: installed.and_then(|copy| copy.left_alone.as_ref()).map(|why| why.code().to_string()),
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
                 }
             })
@@ -332,6 +336,7 @@ impl NativeState {
                     installed_version: state.installed_version_label,
                     latest_version: None,
                     newer_without_package: None,
+                    left_alone: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
@@ -821,6 +826,7 @@ mod tests {
             installed_version: None,
             latest_version: Some("33.0.3".into()),
             newer_without_package: None,
+            left_alone: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -838,6 +844,7 @@ mod tests {
                 installed_version: Some("33.0.2".into()),
                 latest_version: None,
                 newer_without_package: None,
+                left_alone: None,
                 job: None,
             },
         );

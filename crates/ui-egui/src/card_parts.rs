@@ -31,6 +31,54 @@ pub(crate) fn strip_version(e: &AppEntry, status: &AppStatus, behind: Option<&st
     }
 }
 
+/// Why the launcher doesn't update or remove an installed system package, for the card and the app's
+/// page (#161): a short line, and the whole explanation for the hover text and the page. `None` for
+/// every copy the launcher manages. The text says what is known and nothing more: "from your system's
+/// software sources" only when apt offers exactly that version, else that the origin can't be told.
+pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    let why = e.installed.as_ref()?.left_alone.as_ref()?;
+    let app = e.app.name;
+    Some(match why {
+        LeftAlone::FromSources { origin } => (
+            tl!("From your system's software sources").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
+                ),
+                &[("app", app), ("origin", origin)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+                ),
+                &[("app", app)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+                ),
+                &[("app", app)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+                ),
+                &[("app", app)],
+            ),
+        ),
+    })
+}
+
 /// "Last updated: Oct 7, 2026": the day of the app's latest release on this computer's calendar,
 /// written like every other date in the launcher.
 pub(crate) fn last_updated(e: &AppEntry) -> Option<String> {

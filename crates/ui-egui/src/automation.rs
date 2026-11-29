@@ -179,7 +179,8 @@ impl LauncherUi {
                     newer_without_package: entry.release().and_then(|release| release.newer_without_package.as_deref().map(str::to_string)),
                     job: entry.job.map(|phase| format!("{phase:?}")),
                     can_open: None,
-                    can_remove: None,
+                    left_alone: entry.installed.as_ref().and_then(|installed| installed.left_alone.as_ref()).map(|why| why.code().to_string()),
+                    can_remove: entry.installed.as_ref().and_then(|installed| installed.left_alone.as_ref()).map(|_| false),
                 })
                 .collect(),
             results: self.automation_results.clone(),

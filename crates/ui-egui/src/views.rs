@@ -661,6 +661,11 @@ impl LauncherUi {
             });
             ui.add_space(8.0);
         }
+        // A system package the launcher leaves alone says so, and why on hover (#161).
+        if let Some((short, full)) = crate::card_parts::left_alone_note(&entry) {
+            ui.add(egui::Label::new(RichText::new(short).size(12.5).color(t.muted)).selectable(false)).on_hover_text(full);
+            ui.add_space(8.0);
+        }
         // Until a version is known, the sentence that says why (no release yet, installed…) stays.
         if version.is_empty() {
             let line = version_line(&entry, &status);
@@ -1509,7 +1514,14 @@ impl LauncherUi {
             ui.close();
         }
         ui.separator();
-        if ui.button(RichText::new(tl!("Uninstall…")).color(Tokens::get(ui.ctx()).bad)).clicked() {
+        // A package the launcher leaves alone isn't removed by it: the item stays, off, and says why (#161).
+        let leave = crate::card_parts::left_alone_note(entry);
+        let remove = ui.add_enabled(leave.is_none(), egui::Button::new(RichText::new(tl!("Uninstall…")).color(Tokens::get(ui.ctx()).bad)));
+        let remove = match &leave {
+            Some((_, why)) => remove.on_disabled_hover_text(why),
+            None => remove,
+        };
+        if remove.clicked() {
             self.dialog = Some(Dialog::ConfirmUninstall(id.to_string()));
             ui.close();
         }

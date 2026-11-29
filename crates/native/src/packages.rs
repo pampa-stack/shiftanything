@@ -125,6 +125,106 @@ pub fn parse_flatpak_info(text: &str) -> Option<String> {
     text.lines().find_map(|l| l.trim().strip_prefix("Version:").map(|v| v.trim().to_string())).filter(|v| !v.is_empty())
 }
 
+/// One line of `apt-cache madison`: a version of a package that a configured apt source offers.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Offer {
+    pub name: String,
+    pub version: String,
+    /// The source as apt prints it: `http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages`.
+    pub source: String,
+}
+
+/// `apt-cache madison <package>...`: `name | version | source` per offered version, padded with spaces
+/// (apt-cache(8): "displays available versions of a package in a tabular format"). The version carries
+/// its epoch exactly as `dpkg-query` prints it. A name no source offers has no line, and apt-cache still exits 0.
+pub fn parse_madison(text: &str) -> Vec<Offer> {
+    text.lines()
+        .filter_map(|line| {
+            let mut fields = line.splitn(3, '|').map(str::trim);
+            let (name, version, source) = (fields.next()?, fields.next()?, fields.next()?);
+            (!name.is_empty() && !version.is_empty() && !source.is_empty()).then(|| Offer {
+                name: name.into(),
+                version: version.into(),
+                source: source.into(),
+            })
+        })
+        .collect()
+}
+
+/// What apt says about the packages the launcher asked it about, from one `apt-cache madison` call
+/// that also names [`APT_CANARY`].
+#[derive(Clone, Debug, Default)]
+pub struct AptView {
+    /// Whether `apt-cache` answered at all (it is missing, locked or timed out otherwise).
+    pub answered: bool,
+    /// The names asked about, so a caller can tell "nothing offered" from "never asked".
+    pub asked: Vec<String>,
+    pub offers: Vec<Offer>,
+}
+
+/// A package every dpkg system has installed and every distribution archive offers. If apt lists no
+/// version of it, the lists are missing or hold only a third party's packages, and "no source offers
+/// this package" says nothing about where a package came from.
+pub const APT_CANARY: &str = "dpkg";
+
+impl AptView {
+    pub fn from_output(asked: &[String], output: Option<&str>) -> Self {
+        Self { answered: output.is_some(), asked: asked.to_vec(), offers: output.map(parse_madison).unwrap_or_default() }
+    }
+
+    pub fn has_asked(&self, name: &str) -> bool {
+        self.asked.iter().any(|asked| asked == name)
+    }
+
+    fn offered(&self, name: &str) -> impl Iterator<Item = &Offer> + '_ {
+        let name = name.to_string();
+        self.offers.iter().filter(move |offer| offer.name == name)
+    }
+}
+
+/// What the launcher has recorded of the system package it installed itself.
+pub struct OwnedCopy<'a> {
+    pub package: &'a str,
+    /// The version exactly as dpkg reported it after the install (epoch and revision included).
+    pub version: &'a str,
+}
+
+/// Whether the launcher takes charge of an installed Debian package: `None` when it does, else why not.
+///
+/// In this order: (1) its own record of the install wins, even if an archive offers the same version;
+/// (2) an archive offers the installed version: it is a source's package; (3) apt can't be trusted to
+/// say "no source has this" (no answer, or the canary package isn't listed): origin unknown; (4) apt's lists
+/// are good and no source has any version of the name: not from a source, taken as before; (5) the sources
+/// list other versions but not the installed one: unknown (an older system package, a repository that lists
+/// only its latest, a file put in by hand).
+pub fn decide_origin(name: &str, version: &str, apt: &AptView, owned: Option<OwnedCopy<'_>>) -> Option<artcraft_launcher_core::LeftAlone> {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    if owned.is_some_and(|copy| copy.package == name && copy.version == version) {
+        return None;
+    }
+    if let Some(offer) = apt.offered(name).find(|offer| offer.version == version) {
+        return Some(LeftAlone::FromSources { origin: describe_source(&offer.source) });
+    }
+    if !apt.answered {
+        return Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer));
+    }
+    if apt.offered(APT_CANARY).next().is_none() {
+        return Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex));
+    }
+    apt.offered(name).next().map(|_| LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion))
+}
+
+/// `http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages` → `noble/universe · archive.ubuntu.com`.
+fn describe_source(source: &str) -> String {
+    let mut parts = source.split_whitespace();
+    let (url, suite) = (parts.next().unwrap_or_default(), parts.next());
+    let host = url.split_once("://").map_or(url, |(_, rest)| rest).split('/').next().unwrap_or_default();
+    match suite {
+        Some(suite) => format!("{suite} · {host}"),
+        None => host.to_string(),
+    }
+}
+
 /// The package names a Craft App may be installed under with `manager`. On Arch the AUR carries
 /// each app three ways: built from source (`photocraft`), the release binary (`photocraft-bin`)
 /// and the latest commit (`photocraft-git`). Debian and RPM packages may use either the short stem

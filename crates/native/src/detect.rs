@@ -19,18 +19,29 @@ use crate::manifest::Manifest;
 pub struct Snapshot {
     #[allow(dead_code)]
     packages: Vec<crate::packages::Package>,
+    /// What apt offers for the installed Debian packages the catalog knows (#161), asked once.
+    #[allow(dead_code)]
+    apt: crate::packages::AptView,
 }
 
 impl Snapshot {
     pub fn take() -> Self {
         #[cfg(target_os = "linux")]
         {
-            Self { packages: linux::packages() }
+            let packages = linux::packages();
+            let apt = linux::apt_view(&packages);
+            Self { packages, apt }
         }
         #[cfg(not(target_os = "linux"))]
         {
             Self::default()
         }
+    }
+
+    /// A system as the tests describe it: installed packages and what apt answers.
+    #[cfg(test)]
+    pub(crate) fn from_parts(packages: Vec<crate::packages::Package>, apt: crate::packages::AptView) -> Self {
+        Self { packages, apt }
     }
 }
 
@@ -45,7 +56,7 @@ pub fn detect(app: &CraftApp, manifest: &Manifest, snapshot: &Snapshot) -> Optio
     #[cfg(windows)]
     return windows::detect(app).map(|found| with_recorded_release(found, manifest.releases.get(app.id)));
     #[cfg(target_os = "linux")]
-    return linux::detect(app, snapshot);
+    return linux::detect(app, snapshot, manifest);
     #[cfg(target_os = "freebsd")]
     return freebsd::detect(app);
     #[allow(unreachable_code)]
@@ -777,7 +788,7 @@ pub mod linux {
     use std::path::{Path, PathBuf};
     use std::time::Duration;
 
-    use super::{CraftApp, InstallSource, Installed, Snapshot, appimage_version, parse_cli_version, version};
+    use super::{CraftApp, InstallSource, Installed, Manifest, Snapshot, appimage_version, parse_cli_version, version};
     use crate::packages::{self, Package};
     use crate::process::capture;
 
@@ -914,6 +925,46 @@ pub mod linux {
         out
     }
 
+    /// What apt offers for the installed Debian packages in `packages` (and the canary package),
+    /// from one `apt-cache madison` call. Nothing is asked when no such package is installed.
+    pub fn apt_view(packages: &[Package]) -> packages::AptView {
+        let names: Vec<String> = packages.iter().filter(|p| p.manager == InstallSource::Deb).map(|p| p.name.clone()).collect();
+        if names.is_empty() {
+            return packages::AptView::default();
+        }
+        packages::AptView::from_output(&names, ask_madison(&names).as_deref())
+    }
+
+    pub(crate) fn ask_madison(names: &[String]) -> Option<String> {
+        let mut args = vec!["madison", packages::APT_CANARY];
+        args.extend(names.iter().map(String::as_str));
+        capture("apt-cache", &args, Duration::from_secs(10))
+    }
+
+    /// The version dpkg reports for the installed package `name`, exactly as it prints it (epoch and
+    /// revision included); `None` when the package isn't installed.
+    pub(crate) fn installed_deb_version(name: &str) -> Option<String> {
+        let out = capture("dpkg-query", &["-W", "-f", "${db:Status-Status}|${Version}\n", name], Duration::from_secs(5))?;
+        let (status, version) = out.lines().next()?.split_once('|')?;
+        (status == "installed" && !version.is_empty()).then(|| version.to_string())
+    }
+
+    /// Why the launcher leaves the installed Debian package `package` alone, if it does. A name the
+    /// snapshot didn't ask about (the owner of an app's binary) is asked about now.
+    fn left_alone(package: &Package, snapshot: &Snapshot, manifest: &Manifest, app: &CraftApp) -> Option<artcraft_launcher_core::LeftAlone> {
+        if package.manager != InstallSource::Deb {
+            return None;
+        }
+        let owned =
+            manifest.system_packages.get(app.id).map(|copy| packages::OwnedCopy { package: copy.package.as_str(), version: copy.version.as_str() });
+        if snapshot.apt.has_asked(&package.name) {
+            return packages::decide_origin(&package.name, &package.version, &snapshot.apt, owned);
+        }
+        let asked = vec![package.name.clone()];
+        let view = packages::AptView::from_output(&asked, ask_madison(&asked).as_deref());
+        packages::decide_origin(&package.name, &package.version, &view, owned)
+    }
+
     /// AppImages of `app` in any of the usual folders, newest first.
     pub fn appimages(app: &CraftApp) -> Vec<(PathBuf, Option<version::Version>)> {
         appimages_in(app, &appimage_dirs())
@@ -922,7 +973,7 @@ pub mod linux {
     /// How the app is installed, in this order: an AppImage the launcher put down, a package
     /// (deb, rpm, pacman or Flatpak), a package the launcher knows no name for but which owns the
     /// app's binary ([`owned_install`]), else a binary found on disk.
-    pub fn detect(app: &CraftApp, snapshot: &Snapshot) -> Option<Installed> {
+    pub fn detect(app: &CraftApp, snapshot: &Snapshot, manifest: &Manifest) -> Option<Installed> {
         if let Some((path, version)) = appimages(app).into_iter().next() {
             return Some(appimage_install(app, path, version, |bin, app| {
                 let (program, args) = appimage_probe_command(bin, crate::process::in_sandbox())?;
@@ -939,17 +990,19 @@ pub mod linux {
             } else {
                 binary_on_path(artcraft_launcher_core::linux_lot::executable(app.id))
             };
-            let externally_managed = p.manager == InstallSource::Flatpak
-                && p.origin.as_deref().is_none_or(|origin| {
-                    if packages::is_flatpark_origin(origin) {
-                        return true;
-                    }
-                    let scope = packages::flatpak_scope(p.installation.as_deref());
-                    crate::process::capture_flatpak(&["remotes", &scope, "--show-disabled", "--columns=name,url"], Duration::from_secs(10))
-                        .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
-                });
+            let left_alone = left_alone(p, snapshot, manifest, app);
+            let externally_managed = left_alone.is_some()
+                || p.manager == InstallSource::Flatpak
+                    && p.origin.as_deref().is_none_or(|origin| {
+                        if packages::is_flatpark_origin(origin) {
+                            return true;
+                        }
+                        let scope = packages::flatpak_scope(p.installation.as_deref());
+                        crate::process::capture_flatpak(&["remotes", &scope, "--show-disabled", "--columns=name,url"], Duration::from_secs(10))
+                            .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
+                    });
             return Some(Installed {
-                left_alone: None,
+                left_alone,
                 version: packages::version_of(p),
                 source: p.manager,
                 location,
@@ -961,7 +1014,7 @@ pub mod linux {
         }
         // Before any binary is run to learn a version, the package database is asked whether a
         // package owns it (see [`owned_install`]).
-        if let Some(installed) = owned_install(app) {
+        if let Some(installed) = owned_install(app, snapshot, manifest) {
             return Some(installed);
         }
         detect_system_install(app)
@@ -1002,17 +1055,19 @@ pub mod linux {
     /// that happens the binary is never run to learn a version — `--version` starts apps that
     /// don't support the flag (#1298) — so the package database is asked which package owns the
     /// file, and the install is reported under that manager with the package's own version.
-    fn owned_install(app: &CraftApp) -> Option<Installed> {
+    fn owned_install(app: &CraftApp, snapshot: &Snapshot, manifest: &Manifest) -> Option<Installed> {
         let bin = find_binary(app.id)?;
         let owned =
             [owned_by_dpkg(&bin), owned_by_rpm(&bin), has_pacman_db().then(|| owned_by_pacman(&bin)).flatten()].into_iter().flatten().next()?;
+        // The owner of the binary has any name: it is asked about like a package found by name (#161).
+        let left_alone = left_alone(&owned, snapshot, manifest, app);
         Some(Installed {
-            left_alone: None,
+            left_alone: left_alone.clone(),
             version: packages::version_of(&owned),
             source: owned.manager,
             location: bin.display().to_string(),
             package: Some(owned.name),
-            externally_managed: false,
+            externally_managed: left_alone.is_some(),
             origin: None,
             installation: None,
         })

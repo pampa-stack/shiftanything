@@ -687,21 +687,33 @@ fn install_at_with_profile(
             .map(Some)
         }
         #[cfg(target_os = "linux")]
-        PackageKind::Deb | PackageKind::Rpm | PackageKind::ArchPkg | PackageKind::Flatpak => linux::install_package(
-            kind,
-            &file,
-            existing.and_then(|installed| installed.installation.as_deref()),
-            batch.take(),
-            job.stop,
-            &mut *job.phase,
-        )
-        .map(|_| {
-            if kind == PackageKind::Flatpak {
-                linux::configure_bundle_lookaside(app, existing.and_then(|installed| installed.installation.as_deref()));
-                linux::retire_former_flatpak(app, existing);
+        PackageKind::Deb | PackageKind::Rpm | PackageKind::ArchPkg | PackageKind::Flatpak => {
+            // Whatever detection said (it may have failed), apt-get never replaces a package the
+            // launcher leaves alone (#161): the file's own package name is asked about first.
+            let owned = crate::manifest::Manifest::load(&job.paths.manifest()).system_packages.remove(app.id);
+            if let Some(refusal) = linux::foreign_deb_refusal(app, kind, &file, owned.as_ref()) {
+                // This member never reaches the shared prompt: its place in the batch goes back at once.
+                if let Some(gather) = batch.take() {
+                    gather.leave();
+                }
+                return Err(refusal);
             }
-            None
-        }),
+            linux::install_package(
+                kind,
+                &file,
+                existing.and_then(|installed| installed.installation.as_deref()),
+                batch.take(),
+                job.stop,
+                &mut *job.phase,
+            )
+            .map(|_| {
+                if kind == PackageKind::Flatpak {
+                    linux::configure_bundle_lookaside(app, existing.and_then(|installed| installed.installation.as_deref()));
+                    linux::retire_former_flatpak(app, existing);
+                }
+                None
+            })
+        }
         #[cfg(target_os = "linux")]
         PackageKind::AppImage => {
             linux::install_appimage(&file, &asset.name, destination.as_deref(), previous, job.replace).map(|(path, replaced)| {
@@ -1244,6 +1256,8 @@ pub(crate) fn choose_kinds_with(
             InstallSource::Launcher => record.map(|r| r.kind),
             InstallSource::MacApp => Some(app.mac_package_kind()),
             InstallSource::Msi => Some(PackageKind::Msi),
+            // A package the launcher leaves alone gets no update, whatever the release has (#161).
+            InstallSource::Deb | InstallSource::Rpm if inst.left_alone.is_some() => return Vec::new(),
             InstallSource::Deb => Some(PackageKind::Deb),
             InstallSource::Rpm => Some(PackageKind::Rpm),
             // The release's own Arch package is updated like a .deb. AUR builds and repository
@@ -1387,7 +1401,34 @@ pub fn is_managed_elsewhere(app: &CraftApp, installed: &Installed) -> bool {
     managed_elsewhere_with(app, installed, false, |_| None).is_some()
 }
 
+/// What the launcher says when it leaves an installed system package alone (#161), for an install,
+/// an update and a removal alike: it didn't put the package there, or can't say who did.
+pub fn left_alone_message(app: &str, why: &artcraft_launcher_core::LeftAlone) -> String {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    match why {
+        LeftAlone::FromSources { origin } => {
+            format!(
+                "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
+            )
+        }
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => format!(
+            "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => format!(
+            "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => format!(
+            "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+        ),
+    }
+}
+
 fn managed_elsewhere_with(app: &CraftApp, installed: &Installed, uninstall: bool, repo_fn: impl Fn(&str) -> Option<String>) -> Option<String> {
+    if matches!(installed.source, InstallSource::Deb | InstallSource::Rpm)
+        && let Some(why) = &installed.left_alone
+    {
+        return Some(left_alone_message(app.name, why));
+    }
     #[cfg(target_os = "linux")]
     if app.id == artcraft_launcher_core::curated::NAPS2.id
         && (installed.source != InstallSource::Flatpak
@@ -1969,6 +2010,34 @@ pub(crate) mod linux {
             kinds.push(PackageKind::TarXz);
         }
         kinds
+    }
+
+    /// Why the Debian package in `file` must not be installed over the package of the same name that is
+    /// there now (#161), or `None`. The name comes from the file itself (`dpkg-deb -f`), not from the
+    /// app's id, and the same decision as detection's is made with a fresh answer from apt.
+    pub fn foreign_deb_refusal(app: &CraftApp, kind: PackageKind, file: &Path, owned: Option<&crate::manifest::OwnedPackage>) -> Option<String> {
+        if kind != PackageKind::Deb {
+            return None;
+        }
+        let t = std::time::Duration::from_secs(10);
+        let file = file.to_str()?;
+        let name = crate::process::capture("dpkg-deb", &["-f", file, "Package"], t)?.trim().to_string();
+        let version = crate::detect::linux::installed_deb_version(&name)?;
+        let asked = vec![name.clone()];
+        let view = crate::packages::AptView::from_output(&asked, crate::detect::linux::ask_madison(&asked).as_deref());
+        foreign_deb_refusal_with(app.name, &name, &version, &view, owned)
+    }
+
+    /// [`foreign_deb_refusal`] once the system has been asked.
+    pub(crate) fn foreign_deb_refusal_with(
+        app: &str,
+        name: &str,
+        installed_version: &str,
+        view: &crate::packages::AptView,
+        owned: Option<&crate::manifest::OwnedPackage>,
+    ) -> Option<String> {
+        let owned = owned.map(|copy| crate::packages::OwnedCopy { package: &copy.package, version: &copy.version });
+        crate::packages::decide_origin(name, installed_version, view, owned).map(|why| super::left_alone_message(app, &why))
     }
 
     /// Installs (or upgrades) a downloaded package with the system's own tools.

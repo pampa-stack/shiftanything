@@ -56,6 +56,10 @@ pub struct InventoryEntry {
     /// launcher takes on this system (#105).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub newer_without_package: Option<String>,
+    /// Why the launcher leaves the installed system package alone (#161): `system_sources` (a software
+    /// source offers that version) or `origin_unknown`. Such a copy is never updated, replaced or removed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub left_alone: Option<String>,
     pub job: Option<String>,
 }
 impl Request {

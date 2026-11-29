@@ -3,10 +3,9 @@
 //! The archive is decompressed by the system `xz` and read by the `tar` crate, so no new
 //! dependency is needed. Nothing selects [`PackageKind::TarXz`](artcraft_launcher_core::PackageKind)
 //! yet: `artcraft_launcher_core::pending` holds the recipe until its lifecycle proof exists.
-use std::collections::BTreeSet;
 use std::ffi::OsStr;
 use std::io::Read;
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::{Component, Path, PathBuf};
 use std::process::Stdio;
 
@@ -18,22 +17,31 @@ use super::{CraftApp, Paths, SYSTEM_BIN_DIRS, find_in, single_top_folder, swap_i
 /// and 1.1 GB.
 const MAX_ENTRIES: usize = 50_000;
 const MAX_UNPACKED_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+/// What may follow the end of the tar stream before the launcher stops reading. `tar` stops at the
+/// first all-zero block, so only padding is left: 1,049 bytes in the reviewed Umi-OCR 2.1.5 archive,
+/// at most 10 KiB for GNU tar's default blocking. Without a limit a hostile archive could ask for
+/// zeros until the disk or the time ran out.
+const MAX_TRAILING_BYTES: u64 = 1024 * 1024;
+/// How deep a folder the user added is followed when it is carried into an update.
+const MAX_CARRY_DEPTH: usize = 128;
 
 fn plain_relative(path: &Path) -> bool {
     path.components().all(|part| matches!(part, Component::Normal(_)))
 }
 
 /// Unpacks `file` into `<apps>/<app>` and returns the entry the app starts from. An update
-/// replaces the folder in one step and carries the layout's settings files into the new copy; a
-/// failure at any point leaves the installed copy as it was.
+/// replaces the folder in one step and carries the user's data (the layout's settings files and
+/// the entries the user added to its folders) into the new copy; a failure at any point leaves the
+/// installed copy as it was.
 pub fn install(app: &CraftApp, file: &Path, layout: &ArchiveLayout, paths: &Paths) -> Result<PathBuf, String> {
+    check_layout(layout)?;
     let apps = paths.apps();
     std::fs::create_dir_all(&apps).map_err(|e| format!("couldn't create {} ({e})", apps.display()))?;
     // Beside the destination, so the final rename never crosses a filesystem.
     let staged = apps.join(format!(".{}.new", app.id));
     let result = stage(file, &staged, layout).and_then(|top| {
         let dest = apps.join(app.id);
-        carry_settings(&dest, &top, layout)?;
+        carry_user_data(&dest, &top, layout)?;
         swap_into_place(&top, &dest)?;
         Ok(dest.join(layout.entry))
     });
@@ -76,7 +84,7 @@ fn unpack(file: &Path, staged: &Path) -> Result<(), String> {
     let mut result = unpack_entries(&mut stdout, staged);
     if result.is_ok() {
         // Read to the end: a truncated or corrupt stream makes xz fail, even if tar saw a clean end.
-        result = std::io::copy(&mut stdout, &mut std::io::sink()).map(|_| ()).map_err(|e| format!("couldn't read the archive ({e})"));
+        result = drain_after_end(&mut stdout, MAX_TRAILING_BYTES);
     }
     if result.is_err() {
         let _ = child.kill();
@@ -85,6 +93,14 @@ fn unpack(file: &Path, staged: &Path) -> Result<(), String> {
     let status = child.wait().map_err(|e| e.to_string())?;
     result?;
     if status.success() { Ok(()) } else { Err("the archive is damaged".into()) }
+}
+
+/// Reads what is left after the tar stream's end, up to `limit` bytes, so xz can report a damaged
+/// stream. More than that is refused: the archive is not what was reviewed.
+fn drain_after_end(stream: &mut impl Read, limit: u64) -> Result<(), String> {
+    let read =
+        std::io::copy(&mut stream.take(limit.saturating_add(1)), &mut std::io::sink()).map_err(|e| format!("couldn't read the archive ({e})"))?;
+    if read > limit { Err("the archive has data after its end".into()) } else { Ok(()) }
 }
 
 fn unpack_entries(stream: &mut impl Read, staged: &Path) -> Result<(), String> {
@@ -152,66 +168,143 @@ fn make_owner_writable(dir: &Path) -> Result<(), String> {
     std::fs::set_permissions(dir, std::fs::Permissions::from_mode(mode)).map_err(|e| format!("couldn't prepare an archive folder ({e})")) // NOSONAR
 }
 
-/// Copies the user's settings files from the installed copy into the staged one.
-fn carry_settings(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<(), String> {
+/// A recipe that names a path outside the app folder is refused before anything is touched.
+fn check_layout(layout: &ArchiveLayout) -> Result<(), String> {
+    let one_name = |name: &str| plain_relative(Path::new(name)) && Path::new(name).components().count() == 1;
+    let inside = layout.keep.iter().all(|path| plain_relative(Path::new(path)) && !path.is_empty())
+        && layout
+            .user_folders
+            .iter()
+            .all(|folder| plain_relative(Path::new(folder.path)) && !folder.path.is_empty() && folder.shipped.iter().all(|name| one_name(name)));
+    if inside { Ok(()) } else { Err("the recipe names a path outside the app folder".into()) }
+}
+
+/// Carries the user's data from the installed copy into the staged one: the layout's settings
+/// files, and every entry of its user folders that the new copy doesn't ship. Files are linked or
+/// copied, never moved, so a failed swap leaves the installed copy whole.
+fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<(), String> {
     for relative in layout.keep {
         let relative = Path::new(relative);
-        if !plain_relative(relative) {
-            return Err("the recipe names a settings file outside the app folder".into());
-        }
         let old = dest.join(relative);
         if !std::fs::symlink_metadata(&old).is_ok_and(|meta| meta.file_type().is_file()) {
             continue;
         }
         let new = top.join(relative);
-        let mut here = top.to_path_buf();
-        for part in relative.parent().into_iter().flat_map(Path::components) {
-            here.push(part);
-            match std::fs::symlink_metadata(&here) {
-                Ok(meta) if meta.file_type().is_symlink() || !meta.is_dir() => return Err("the download's folders don't match the recipe".into()),
-                Ok(_) => {}
-                Err(_) => std::fs::create_dir(&here).map_err(|e| format!("couldn't keep the settings ({e})"))?,
+        make_parents(top, relative)?;
+        match std::fs::symlink_metadata(&new) {
+            Ok(meta) if meta.file_type().is_symlink() => return Err("the download's settings file is a link".into()),
+            Ok(meta) if meta.is_dir() => return Err("the download's folders don't match the recipe".into()),
+            Ok(_) => std::fs::remove_file(&new).map_err(|e| format!("couldn't keep the settings ({e})"))?,
+            Err(_) => {}
+        }
+        carry_tree(&old, &new, 0).map_err(|e| format!("couldn't keep the settings ({e})"))?;
+    }
+    for folder in layout.user_folders {
+        let relative = Path::new(folder.path);
+        let old_folder = dest.join(relative);
+        if !std::fs::symlink_metadata(&old_folder).is_ok_and(|meta| meta.is_dir()) {
+            continue;
+        }
+        let mut mine = Vec::new();
+        for entry in std::fs::read_dir(&old_folder).map_err(|e| format!("couldn't read {} ({e})", old_folder.display()))? {
+            let name = entry.map_err(|e| format!("couldn't read {} ({e})", old_folder.display()))?.file_name();
+            if !folder.shipped.iter().any(|shipped| OsStr::new(shipped) == name) {
+                mine.push(name);
             }
         }
-        if std::fs::symlink_metadata(&new).is_ok_and(|meta| meta.file_type().is_symlink()) {
-            return Err("the download's settings file is a link".into());
+        for name in mine {
+            make_parents(top, &relative.join(&name))?;
+            let new = top.join(relative).join(&name);
+            // The new copy ships this name: its own file wins over one the user happens to have.
+            if std::fs::symlink_metadata(&new).is_ok() {
+                continue;
+            }
+            carry_tree(&old_folder.join(&name), &new, 0).map_err(|e| format!("couldn't keep {} ({e})", relative.join(&name).display()))?;
         }
-        std::fs::copy(&old, &new).map_err(|e| format!("couldn't keep the settings ({e})"))?;
     }
     Ok(())
 }
 
-/// Removes everything the launcher unpacked and leaves the layout's settings files, with the
-/// folders that hold them: they are the user's, so a reinstall finds them where they were.
+/// Creates the folders above `relative` inside `top`; refuses a link or a file where the recipe
+/// expects a folder.
+fn make_parents(top: &Path, relative: &Path) -> Result<(), String> {
+    let mut here = top.to_path_buf();
+    for part in relative.parent().into_iter().flat_map(Path::components) {
+        here.push(part);
+        match std::fs::symlink_metadata(&here) {
+            Ok(meta) if meta.file_type().is_symlink() || !meta.is_dir() => return Err("the download's folders don't match the recipe".into()),
+            Ok(_) => {}
+            Err(_) => std::fs::create_dir(&here).map_err(|e| format!("couldn't keep the user's data ({e})"))?,
+        }
+    }
+    Ok(())
+}
+
+/// Copies one file, folder or link of the installed copy to `new`, which doesn't exist yet. Links
+/// are recreated as they were and never followed; folders come out writable by their owner.
+fn carry_tree(old: &Path, new: &Path, depth: usize) -> std::io::Result<()> {
+    let meta = std::fs::symlink_metadata(old)?;
+    let kind = meta.file_type();
+    if kind.is_symlink() {
+        std::os::unix::fs::symlink(std::fs::read_link(old)?, new)
+    } else if kind.is_file() {
+        // A hard link costs no space and cannot follow a link; the copy is for a filesystem without them.
+        std::fs::hard_link(old, new).or_else(|_| copy_file_without_links(old, new))
+    } else if kind.is_dir() && depth < MAX_CARRY_DEPTH {
+        std::fs::create_dir(new)?;
+        for entry in std::fs::read_dir(old)? {
+            let name = entry?.file_name();
+            carry_tree(&old.join(&name), &new.join(&name), depth + 1)?;
+        }
+        std::fs::set_permissions(new, std::fs::Permissions::from_mode(meta.permissions().mode() | 0o700))
+    } else {
+        Err(std::io::Error::other("not a file, folder or link the launcher can keep, or too deep"))
+    }
+}
+
+/// Copies a regular file; a link in its place, put there after the check, is refused by the open.
+fn copy_file_without_links(old: &Path, new: &Path) -> std::io::Result<()> {
+    use rustix::fs::{Mode, OFlags};
+    let mut source = std::fs::File::from(rustix::fs::open(old, OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC, Mode::empty())?);
+    let meta = source.metadata()?;
+    if !meta.is_file() {
+        return Err(std::io::Error::other("not a regular file"));
+    }
+    let mut target = std::fs::OpenOptions::new().write(true).create_new(true).mode(meta.permissions().mode() & 0o777).open(new)?;
+    std::io::copy(&mut source, &mut target).map(|_| ())
+}
+
+/// Removes everything the launcher unpacked and leaves the user's data (the layout's settings
+/// files and the entries the user added to its folders), with the folders that hold them: a
+/// reinstall finds them where they were.
 pub fn remove(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Result<(), String> {
+    check_layout(layout)?;
     let root = paths.apps().join(app.id);
     if !root.starts_with(paths.apps()) || !std::fs::symlink_metadata(&root).is_ok_and(|meta| meta.is_dir()) {
         return Err(format!("{} isn't installed in this folder", app.name));
     }
-    let keep: BTreeSet<PathBuf> = layout.keep.iter().map(PathBuf::from).collect();
-    if !keep.iter().all(|path| plain_relative(path)) {
-        return Err("the recipe names a settings file outside the app folder".into());
-    }
-    if prune(&root, &root, &keep).map_err(|e| format!("couldn't remove {} ({e})", root.display()))? && root.exists() {
+    if prune(&root, &root, layout).map_err(|e| format!("couldn't remove {} ({e})", root.display()))? && root.exists() {
         std::fs::remove_dir(&root).map_err(|e| e.to_string())?;
     }
     Ok(())
 }
 
-/// Deletes what isn't kept under `dir`; true when nothing is left in it.
-fn prune(dir: &Path, root: &Path, keep: &BTreeSet<PathBuf>) -> std::io::Result<bool> {
+/// Deletes what isn't the user's under `dir`, without entering the user's own entries or following
+/// a link; true when nothing is left in it.
+fn prune(dir: &Path, root: &Path, layout: &ArchiveLayout) -> std::io::Result<bool> {
     let mut empty = true;
     for entry in std::fs::read_dir(dir)? {
         let path = entry?.path();
-        let meta = std::fs::symlink_metadata(&path)?;
-        if meta.is_dir() {
-            if prune(&path, root, keep)? {
+        if path.strip_prefix(root).is_ok_and(|relative| layout.is_user_path(relative)) {
+            empty = false;
+            continue;
+        }
+        if std::fs::symlink_metadata(&path)?.is_dir() {
+            if prune(&path, root, layout)? {
                 std::fs::remove_dir(&path)?;
             } else {
                 empty = false;
             }
-        } else if path.strip_prefix(root).is_ok_and(|relative| keep.contains(relative)) {
-            empty = false;
         } else {
             std::fs::remove_file(&path)?;
         }
@@ -222,10 +315,10 @@ fn prune(dir: &Path, root: &Path, keep: &BTreeSet<PathBuf>) -> std::io::Result<b
 #[cfg(test)]
 mod tests {
     use super::*;
-    use artcraft_launcher_core::pending::UMI_OCR_LAYOUT;
+    use artcraft_launcher_core::pending::{UMI_OCR_LAYOUT, UserFolder};
     use std::io::Write;
 
-    const LAYOUT: ArchiveLayout = ArchiveLayout { entry: "run.sh", keep: &["data/.settings"] };
+    const LAYOUT: ArchiveLayout = ArchiveLayout { entry: "run.sh", keep: &["data/.settings"], user_folders: &[] };
 
     enum Item<'a> {
         File(&'a str, &'a [u8], u32),
@@ -237,6 +330,10 @@ mod tests {
     /// An xz-compressed tarball written with the system `xz`, with header names set verbatim so
     /// hostile paths can be built.
     fn archive(dir: &Path, name: &str, items: &[Item]) -> PathBuf {
+        compress(dir, name, &tar_bytes(items))
+    }
+
+    fn tar_bytes(items: &[Item]) -> Vec<u8> {
         let mut builder = tar::Builder::new(Vec::new());
         for item in items {
             let mut header = tar::Header::new_gnu();
@@ -256,11 +353,14 @@ mod tests {
             header.set_cksum();
             builder.append(&header, data).unwrap();
         }
-        let tar_bytes = builder.into_inner().unwrap();
+        builder.into_inner().unwrap()
+    }
+
+    fn compress(dir: &Path, name: &str, tar_bytes: &[u8]) -> PathBuf {
         let out = dir.join(name);
         let mut child =
             std::process::Command::new("xz").args(["-zc"]).stdin(Stdio::piped()).stdout(std::fs::File::create(&out).unwrap()).spawn().unwrap();
-        child.stdin.take().unwrap().write_all(&tar_bytes).unwrap();
+        child.stdin.take().unwrap().write_all(tar_bytes).unwrap();
         assert!(child.wait().unwrap().success());
         out
     }
@@ -364,7 +464,7 @@ mod tests {
         while let Some(dir) = stack.pop() {
             for entry in std::fs::read_dir(dir).unwrap() {
                 let path = entry.unwrap().path();
-                if path.is_dir() {
+                if std::fs::symlink_metadata(&path).unwrap().is_dir() {
                     stack.push(path);
                 } else {
                     out.push(path.strip_prefix(root).unwrap().to_path_buf());
@@ -375,28 +475,58 @@ mod tests {
         out
     }
 
+    /// Every path under `root`, links not followed, so a write anywhere in it shows as a difference.
+    fn everything_under(root: &Path) -> Vec<PathBuf> {
+        let mut out = Vec::new();
+        let mut stack = vec![root.to_path_buf()];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if std::fs::symlink_metadata(&path).unwrap().is_dir() {
+                    stack.push(path.clone());
+                }
+                out.push(path);
+            }
+        }
+        out.sort();
+        out
+    }
+
     #[test]
-    fn hostile_archives_are_refused_and_never_disturb_the_installed_copy() {
+    fn hostile_archives_are_refused_for_their_own_reason_and_never_disturb_the_installed_copy() {
+        const OUTSIDE: &str = "outside its folder";
+        const LEAVES: &str = "leaves its folder";
+        const TYPE: &str = "entry type the launcher doesn't accept";
+        const NO_APP: &str = "doesn't contain the app";
+        const NOT_ONE: &str = "isn't a single app folder";
         let (root, paths) = setup();
         install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
         let entry = paths.apps().join("umi-ocr/run.sh");
-        let hostile: Vec<(&str, Vec<Item>)> = vec![
-            ("parent path", vec![Item::Dir("demo/", 0o755), Item::File("demo/../escape", b"x", 0o644)]),
-            ("absolute path", vec![Item::File("/tmp/escape", b"x", 0o644)]),
-            ("absolute link", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Symlink("demo/etc", "/etc")]),
-            ("link out of the folder", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Symlink("demo/up", "../..")]),
-            ("hard link", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Hardlink("demo/h", "demo/run.sh")]),
-            ("no entry script", vec![Item::Dir("demo/", 0o755), Item::File("demo/other.sh", b"x", 0o755)]),
-            ("entry is a link", vec![Item::Dir("demo/", 0o755), Item::File("demo/real", b"x", 0o755), Item::Symlink("demo/run.sh", "real")]),
-            ("two top folders", vec![Item::File("a/run.sh", b"x", 0o755), Item::File("b/run.sh", b"x", 0o755)]),
-            ("no folder at all", vec![Item::File("run.sh", b"x", 0o755)]),
+        let hostile: Vec<(&str, Vec<Item>, &str)> = vec![
+            ("parent path", vec![Item::Dir("demo/", 0o755), Item::File("demo/../escape", b"x", 0o644)], OUTSIDE),
+            ("absolute path", vec![Item::File("/tmp/escape", b"x", 0o644)], OUTSIDE),
+            ("absolute link", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Symlink("demo/etc", "/etc")], LEAVES),
+            (
+                "link out of the folder",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Symlink("demo/up", "../..")],
+                LEAVES,
+            ),
+            ("hard link", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Hardlink("demo/h", "demo/run.sh")], TYPE),
+            ("no entry script", vec![Item::Dir("demo/", 0o755), Item::File("demo/other.sh", b"x", 0o755)], NO_APP),
+            ("entry is a link", vec![Item::Dir("demo/", 0o755), Item::File("demo/real", b"x", 0o755), Item::Symlink("demo/run.sh", "real")], NO_APP),
+            ("two top folders", vec![Item::File("a/run.sh", b"x", 0o755), Item::File("b/run.sh", b"x", 0o755)], NOT_ONE),
+            ("no folder at all", vec![Item::File("run.sh", b"x", 0o755)], NOT_ONE),
         ];
-        for (label, items) in hostile {
+        let before = everything_under(root.path());
+        for (label, items, reason) in hostile {
             let file = archive(root.path(), "bad.tar.xz", &items);
-            assert!(install(&app(), &file, &LAYOUT, &paths).is_err(), "{label} must be refused");
+            let error = install(&app(), &file, &LAYOUT, &paths).expect_err(label);
+            assert!(error.contains(reason), "{label} was refused for another reason: {error}");
             assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "{label} disturbed the installed copy");
-            assert!(!root.path().join("escape").exists() && !Path::new("/tmp/escape").exists(), "{label} wrote outside the folder");
-            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{label} left staging behind");
+            assert!(!Path::new("/tmp/escape").exists(), "{label} wrote outside the folder");
+            let mut now = everything_under(root.path());
+            now.retain(|path| path != &file);
+            assert_eq!(now, before.iter().filter(|path| *path != &file).cloned().collect::<Vec<_>>(), "{label} left something behind");
         }
     }
 
@@ -413,7 +543,7 @@ mod tests {
     }
 
     #[test]
-    fn the_reviewed_umi_ocr_layout_only_names_files_inside_the_folder() {
+    fn the_reviewed_umi_ocr_layout_installs_its_entry_and_leaves_its_settings_on_removal() {
         let (root, paths) = setup();
         let items = [
             Item::Dir("Umi-OCR/", 0o755),
@@ -425,5 +555,216 @@ mod tests {
         std::fs::write(paths.apps().join("umi-ocr/UmiOCR-data/.settings"), "mine").unwrap();
         remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
         assert_eq!(std::fs::read_to_string(paths.apps().join("umi-ocr/UmiOCR-data/.settings")).unwrap(), "mine");
+    }
+
+    fn umi_items(engine: &'static str) -> Vec<Item<'static>> {
+        vec![
+            Item::Dir("Umi-OCR/", 0o755),
+            Item::File("Umi-OCR/umi-ocr.sh", b"#!/bin/sh\n", 0o755),
+            Item::Dir("Umi-OCR/UmiOCR-data/", 0o755),
+            Item::File("Umi-OCR/UmiOCR-data/themes.json", b"{\"shipped\":1}", 0o644),
+            Item::Dir("Umi-OCR/UmiOCR-data/plugins/", 0o755),
+            Item::Dir("Umi-OCR/UmiOCR-data/plugins/linux_x64_PaddleOCR-json_v141/", 0o755),
+            Item::File("Umi-OCR/UmiOCR-data/plugins/linux_x64_PaddleOCR-json_v141/run.sh", engine.as_bytes(), 0o755),
+        ]
+    }
+
+    fn write(path: &Path, text: &str) {
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    }
+
+    #[test]
+    fn an_update_and_a_removal_keep_every_file_umi_ocr_documents_as_the_users() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        let outside = root.path().join("outside");
+        write(&outside.join("keep.txt"), "not ours");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        write(&data.join(".settings"), "settings");
+        write(&data.join(".pre_settings"), "language and port");
+        write(&data.join("themes.json"), "{\"mine\":1}");
+        write(&data.join("logs/log.txt"), "diagnostics");
+        write(&data.join("plugins/my_engine/models/m.bin"), "model");
+        std::os::unix::fs::symlink("m.bin", data.join("plugins/my_engine/models/m.link")).unwrap();
+        std::os::unix::fs::symlink(&outside, data.join("plugins/my_engine/outside")).unwrap();
+        let before = std::fs::metadata(data.join("plugins/my_engine/models/m.bin")).unwrap().permissions().mode();
+
+        let entry = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 2"));
+        assert!(entry.is_file());
+        for (file, text) in [(".settings", "settings"), (".pre_settings", "language and port"), ("themes.json", "{\"mine\":1}")] {
+            assert_eq!(std::fs::read_to_string(data.join(file)).unwrap(), text, "{file}");
+        }
+        assert_eq!(std::fs::read_to_string(data.join("plugins/my_engine/models/m.bin")).unwrap(), "model");
+        assert_eq!(std::fs::metadata(data.join("plugins/my_engine/models/m.bin")).unwrap().permissions().mode(), before);
+        assert_eq!(std::fs::read_link(data.join("plugins/my_engine/models/m.link")).unwrap(), Path::new("m.bin"));
+        assert_eq!(std::fs::read_link(data.join("plugins/my_engine/outside")).unwrap(), outside, "a link is carried as a link, never followed");
+        assert!(!data.join("logs").exists(), "diagnostics belong to the old copy");
+
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        let mut expected: Vec<PathBuf> = [
+            ".pre_settings",
+            ".settings",
+            "plugins/my_engine/models/m.bin",
+            "plugins/my_engine/models/m.link",
+            "plugins/my_engine/outside",
+            "themes.json",
+        ]
+        .iter()
+        .map(|file| Path::new("UmiOCR-data").join(file))
+        .collect();
+        expected.sort();
+        assert_eq!(tree_files(&paths.apps().join("umi-ocr")), expected);
+        assert_eq!(std::fs::read_to_string(outside.join("keep.txt")).unwrap(), "not ours", "a removal never follows a link out of the folder");
+    }
+
+    #[test]
+    fn the_new_release_wins_over_a_user_entry_with_the_same_name() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        write(&data.join("plugins/extra/mine.txt"), "mine");
+        write(&data.join("plugins/other/mine.txt"), "mine");
+        let mut items = umi_items("engine 2");
+        items.push(Item::Dir("Umi-OCR/UmiOCR-data/plugins/extra/", 0o755));
+        items.push(Item::File("Umi-OCR/UmiOCR-data/plugins/extra/shipped.txt", b"shipped", 0o644));
+        install(&app(), &archive(root.path(), "v2.tar.xz", &items), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert!(data.join("plugins/extra/shipped.txt").is_file() && !data.join("plugins/extra/mine.txt").exists());
+        assert!(data.join("plugins/other/mine.txt").is_file(), "the other entry is carried");
+    }
+
+    #[test]
+    fn a_user_folder_too_deep_to_carry_stops_the_update_and_keeps_the_installed_copy() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        let mut deep = data.join("plugins/deep");
+        for _ in 0..(MAX_CARRY_DEPTH + 2) {
+            deep.push("d");
+        }
+        std::fs::create_dir_all(&deep).unwrap();
+        let error = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("couldn't keep"), "{error}");
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 1"));
+        assert!(deep.is_dir() && !paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    #[test]
+    fn a_recipe_that_names_a_path_outside_the_folder_is_refused_before_anything_is_touched() {
+        let (root, paths) = setup();
+        let good = archive(root.path(), "v1.tar.xz", &demo("1", "default"));
+        let hostile: [ArchiveLayout; 4] = [
+            ArchiveLayout { entry: "run.sh", keep: &["../data/.settings"], user_folders: &[] },
+            ArchiveLayout { entry: "run.sh", keep: &["/etc/passwd"], user_folders: &[] },
+            ArchiveLayout { entry: "run.sh", keep: &[], user_folders: &[UserFolder { path: "plugins/../..", shipped: &[] }] },
+            ArchiveLayout { entry: "run.sh", keep: &[], user_folders: &[UserFolder { path: "plugins", shipped: &["a/b"] }] },
+        ];
+        for layout in &hostile {
+            assert!(install(&app(), &good, layout, &paths).unwrap_err().contains("outside the app folder"));
+        }
+        install(&app(), &good, &LAYOUT, &paths).unwrap();
+        for layout in &hostile {
+            assert!(remove(&app(), layout, &paths).unwrap_err().contains("outside the app folder"));
+        }
+        assert!(paths.apps().join("umi-ocr/run.sh").is_file(), "a refused removal deletes nothing");
+    }
+
+    #[test]
+    fn a_file_swapped_for_a_link_after_the_check_is_not_copied() {
+        let dir = tempfile::tempdir().unwrap();
+        let secret = dir.path().join("secret");
+        std::fs::write(&secret, "secret").unwrap();
+        let link = dir.path().join("link");
+        std::os::unix::fs::symlink(&secret, &link).unwrap();
+        assert!(copy_file_without_links(&link, &dir.path().join("copy")).is_err());
+        assert!(!dir.path().join("copy").exists());
+        std::fs::set_permissions(&secret, std::fs::Permissions::from_mode(0o640)).unwrap();
+        copy_file_without_links(&secret, &dir.path().join("copy")).unwrap();
+        assert_eq!(std::fs::read_to_string(dir.path().join("copy")).unwrap(), "secret");
+        assert_eq!(std::fs::metadata(dir.path().join("copy")).unwrap().permissions().mode() & 0o777, 0o640);
+    }
+
+    #[test]
+    fn data_after_the_end_of_the_archive_is_read_only_up_to_the_limit() {
+        struct Counting<R>(R, u64);
+        impl<R: Read> Read for Counting<R> {
+            fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+                if self.1 > 64 * 1024 * 1024 {
+                    return Err(std::io::Error::other("read without limit"));
+                }
+                let read = self.0.read(buf)?;
+                self.1 += read as u64;
+                Ok(read)
+            }
+        }
+        // A stream that never ends is refused after one byte more than the limit.
+        let mut endless = Counting(std::io::repeat(0), 0);
+        assert!(drain_after_end(&mut endless, 1000).unwrap_err().contains("after its end"));
+        assert_eq!(endless.1, 1001);
+        assert!(drain_after_end(&mut std::io::Cursor::new(vec![0u8; 1000]), 1000).is_ok());
+    }
+
+    #[test]
+    fn an_archive_with_a_long_tail_after_its_end_is_refused_and_the_normal_padding_is_not() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let with_tail = |name: &str, tail: u64| {
+            let mut bytes = tar_bytes(&demo("2", "default"));
+            bytes.resize(bytes.len() + usize::try_from(tail).unwrap(), 0);
+            compress(root.path(), name, &bytes)
+        };
+        let error = install(&app(), &with_tail("long.tar.xz", MAX_TRAILING_BYTES + 1), &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("after its end"), "{error}");
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "the installed copy is untouched");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        // GNU tar pads to 10 KiB.
+        install(&app(), &with_tail("padded.tar.xz", 10 * 1024), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+    }
+
+    fn many_files(count: usize) -> Vec<u8> {
+        let names: Vec<String> = (0..count.saturating_sub(2)).map(|n| format!("demo/f{n}")).collect();
+        let mut items = vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"#!/bin/sh\necho 2\n", 0o755)];
+        items.extend(names.iter().map(|name| Item::File(name, b"", 0o644)));
+        tar_bytes(&items)
+    }
+
+    #[test]
+    fn the_entry_limit_stops_the_archive_one_entry_past_it_and_not_before() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let error = install(&app(), &compress(root.path(), "more.tar.xz", &many_files(MAX_ENTRIES + 1)), &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("too many entries"), "{error}");
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1") && !paths.apps().join(".umi-ocr.new").exists());
+        install(&app(), &compress(root.path(), "exact.tar.xz", &many_files(MAX_ENTRIES)), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+    }
+
+    #[test]
+    fn the_size_limit_is_read_from_the_header_before_any_data_is_unpacked() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let header_of = |size: u64| {
+            let mut header = tar::Header::new_gnu();
+            header.set_path("demo/big.bin").unwrap();
+            header.set_entry_type(tar::EntryType::Regular);
+            header.set_size(size);
+            header.set_mode(0o644);
+            header.set_cksum();
+            header.as_bytes().to_vec()
+        };
+        // A header alone, with no data behind it: only the limit can be the reason for this error.
+        let over = compress(root.path(), "over.tar.xz", &header_of(MAX_UNPACKED_BYTES + 1));
+        let error = install(&app(), &over, &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("larger than the reviewed limit"), "{error}");
+        // Exactly at the limit the header passes, and the missing data is what fails.
+        let at = compress(root.path(), "at.tar.xz", &header_of(MAX_UNPACKED_BYTES));
+        let error = install(&app(), &at, &LAYOUT, &paths).unwrap_err();
+        assert!(!error.contains("larger than the reviewed limit"), "{error}");
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"));
     }
 }

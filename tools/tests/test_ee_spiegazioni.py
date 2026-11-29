@@ -226,6 +226,145 @@ class CitazioniTests(Fixture):
         self.assertEqual(ee.excluded_dirs(other, commit), ["lib/a", "lib/b", "vendor/cosa"])
 
 
+def faq_item(question=("A cosa serve?", "What is it for?"), answer=("Serve a contare.", "It counts things."), **cite):
+    base = {"path": "src/main.rs", "lines": "2-3", "quote": "fn passo_1() { calcola_prezzo(1); }"}
+    base.update(cite)
+    return {"question": {"it": question[0], "en": question[1]}, "answer": {"it": answer[0], "en": answer[1]}, "cites": [base]}
+
+
+class FaqTests(Fixture):
+    """Il campo facoltativo `faq`: esattamente 3 domande del livello base, con le stesse citazioni di una affermazione."""
+
+    def with_faq(self, items):
+        return self.entry(faq=items)
+
+    def three(self):
+        return [faq_item(), faq_item(("Dove sono i dati?", "Where is my data?")), faq_item(("Serve un account?", "Do I need an account?"))]
+
+    def test_tre_domande_con_citazioni_vere_passano_e_hanno_lo_sha_del_file(self):
+        entry = self.with_faq(self.three())
+        ee.fill_blobs(entry, self.clone)
+        ee.check_entry(entry, self.clone, readme=README)
+        self.assertEqual(entry["faq"][0]["cites"][0]["blob"], git(self.origin, "rev-parse", f"{self.first}:src/main.rs"))
+        ee.seal(entry)
+        ee.check_entry(entry, stored=True)
+
+    def test_la_faq_e_facoltativa(self):
+        ee.check_entry(self.entry(), self.clone, readme=README)
+
+    def test_una_faq_con_una_citazione_falsa_e_rifiutata(self):
+        for cite in ({"path": "src/inventato.rs"}, {"quote": "una frase che nel file non esiste"}, {"lines": "40-50"}):
+            items = self.three()
+            items[1] = faq_item(**cite)
+            with self.subTest(cite=cite), self.assertRaises(cr.Refused) as why:
+                ee.check_entry(self.with_faq(items), self.clone, readme=README)
+            self.assertIn("faq[2]", str(why.exception))
+
+    def test_servono_esattamente_tre_domande(self):
+        for items in ([], self.three()[:2], self.three() + [faq_item()], "tre domande", None and []):
+            if items is None:
+                continue
+            with self.subTest(n=len(items)), self.assertRaises(cr.Refused):
+                ee.check_entry(self.with_faq(items), self.clone, readme=README)
+
+    def test_campi_in_piu_testi_pericolosi_e_domande_lunghe_rifiutati(self):
+        extra = self.three()
+        extra[0]["html"] = "<b>"
+        long_question = self.three()
+        long_question[0]["question"]["it"] = "x" * 201
+        link = self.three()
+        link[0]["question"]["en"] = "See https://example.org"
+        no_en = self.three()
+        del no_en[0]["answer"]["en"]
+        for items in (extra, long_question, link, no_en):
+            with self.assertRaises(cr.Refused):
+                ee.check_entry(self.with_faq(items), self.clone, readme=README)
+
+    def test_la_faq_entra_nel_sigillo(self):
+        entry = ee.seal(self.with_faq(self.three()))
+        before = entry["checked"]["content_sha256"]
+        entry["faq"][0]["answer"]["it"] = "Un'altra risposta."
+        self.assertNotEqual(ee.content_sha256(entry), before)
+        self.assertTrue(ee.seal_errors(entry))
+
+
+class RigheDallaFraseTests(Fixture):
+    """I numeri di riga li ricava lo strumento dalla frase: il modello sbaglia spesso i numeri (lotto AX42, 29 nov)."""
+
+    def answer_with(self, lines, quote="fn passo_1() { calcola_prezzo(1); }", path="src/main.rs"):
+        sections = good_sections()
+        sections["logic"]["base"] = [claim(path=path, lines=lines, quote=quote)]
+        return sections
+
+    def work(self):
+        work = self.root / "lavoro" / "alfa"
+        work.mkdir(parents=True, exist_ok=True)
+        (work / "meta.json").write_text(json.dumps({"tag": "v1.0.0", "commit": self.first}))
+        return work
+
+    def run_importa(self, sections):
+        return ee.importa(self.card, json.dumps({"sections": sections}), "m", self.work(), clone=self.clone, readme=README, today="2026-11-30")
+
+    def test_righe_sbagliate_dal_modello_si_correggono_dalla_frase(self):
+        for wrong in ("25-28", "1", "2-3", "30", "7-9"):
+            with self.subTest(wrong=wrong):
+                entry = self.run_importa(self.answer_with(wrong))
+                self.assertEqual(entry["sections"]["logic"]["base"][0]["cites"][0]["lines"], "2")
+
+    def test_frase_su_due_righe_da_un_intervallo(self):
+        entry = self.run_importa(self.answer_with("1", quote="fn passo_1() { calcola_prezzo(1); } fn passo_2() { calcola_prezzo(2); }"))
+        self.assertEqual(entry["sections"]["logic"]["base"][0]["cites"][0]["lines"], "2-3")
+
+    def test_la_frase_che_non_c_e_resta_rifiutata(self):
+        with self.assertRaises(cr.Refused):
+            self.run_importa(self.answer_with("2", quote="una frase che non esiste nel file"))
+        self.assertFalse((self.data / "alfa.json").exists())
+
+    def test_la_faq_ha_le_righe_corrette_anche_lei(self):
+        answer = {"sections": good_sections(), "faq": [faq_item(lines="99-100") for _ in range(3)]}
+        entry = ee.importa(self.card, json.dumps(answer), "m", self.work(), clone=self.clone, readme=README, today="2026-11-30")
+        self.assertEqual({item["cites"][0]["lines"] for item in entry["faq"]}, {"2"})
+
+    def ripetuto(self):
+        (self.origin / "src" / "ripetuto.rs").write_text("// uno\nuse std::collections::HashMap;\n// due\nfn altro() {}\nuse std::collections::HashMap;\n")
+        git(self.origin, "add", "-A")
+        git(self.origin, "commit", "-q", "-m", "ripetuto")
+        commit = git(self.origin, "rev-parse", "HEAD")
+        clone = self.root / "clone-ripetuto"
+        ee.fetch_commit(str(self.origin), commit, clone, protocols=("file",))
+        work = self.root / "lavoro" / "alfa"
+        work.mkdir(parents=True, exist_ok=True)
+        (work / "meta.json").write_text(json.dumps({"tag": "v1.1.0", "commit": commit}))
+        return clone, work
+
+    def test_frase_ripetuta_si_rifiuta_se_le_righe_non_la_distinguono(self):
+        clone, work = self.ripetuto()
+        sections = self.answer_with("1-1", quote="use std::collections::HashMap;", path="src/ripetuto.rs")
+        with self.assertRaises(cr.Refused) as why:
+            ee.importa(self.card, json.dumps({"sections": sections}), "m", work, clone=clone, readme=README, today="2026-11-30")
+        self.assertIn("2 volte", str(why.exception))
+        self.assertIn("2, 5", str(why.exception))
+        self.assertFalse((self.data / "alfa.json").exists())
+
+    def test_frase_ripetuta_si_accetta_se_le_righe_del_modello_ne_scelgono_una(self):
+        clone, work = self.ripetuto()
+        sections = self.answer_with("4-5", quote="use std::collections::HashMap;", path="src/ripetuto.rs")
+        entry = ee.importa(self.card, json.dumps({"sections": sections}), "m", work, clone=clone, readme=README, today="2026-11-30")
+        self.assertEqual(entry["sections"]["logic"]["base"][0]["cites"][0]["lines"], "5")
+
+    def test_locate_quote_ignora_gli_spazi_e_trova_ogni_punto(self):
+        text = "a\n   fn   uno()  {}\n\nfn uno() {}\nfn   uno()\n{}\n"
+        self.assertEqual(ee.locate_quote(text, "fn uno() {}"), [(2, 2), (4, 4), (5, 6)])
+        self.assertEqual(ee.locate_quote(text, ""), [])
+
+    def test_il_prompt_dice_le_regole_di_righe_e_nomi(self):
+        meta = {"release": "v1", "tag": "v1", "commit": "a" * 40, "excluded": []}
+        prompt = ee.build_prompt({"id": "alfa", "name": "Alfa"}, meta, [("0" * 40, "src/ok.rs")], "", "/r")
+        for phrase in ("ricalcola lo strumento", "una sola volta", "Classe.metodo", "40 caratteri"):
+            self.assertIn(phrase, prompt)
+        self.assertIn("Classe.metodo", ee.PROMPT_DOCS)
+
+
 class RevisioneTests(Fixture):
     """Casi segnalati dalla revisione con contesto pulito (29 nov)."""
 
@@ -425,7 +564,7 @@ class CloneTests(Fixture):
                 ee.repo_parts(url)
 
     def test_prepara_crea_la_cartella_di_lavoro_e_non_esce(self):
-        card = {"id": "alfa", "name": "Alfa", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
+        card = {"id": "alfa", "name": "Alfa", "license": "MIT", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
         real = ee.run_git
 
         def local(args, *more, **kw):
@@ -514,7 +653,7 @@ class ModelloTests(Fixture):
             source = {str(good)!r} if "inventato.rs" in prompt and "Correzione" in prompt else {str(wrong)!r}
             print(json.dumps({{"sections": json.load(open(source))}}))
         '''))
-        card = {"id": "alfa", "name": "Alfa", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
+        card = {"id": "alfa", "name": "Alfa", "license": "MIT", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
         real = ee.run_git
 
         def local(args, *more, **kw):
@@ -553,6 +692,201 @@ class ModelloTests(Fixture):
         self.assertEqual(stored, entry)
         self.assertEqual(stored["checked"]["content_sha256"], ee.content_sha256(stored))
         self.assertEqual(stored["sections"]["logic"]["base"][0]["cites"][0]["blob"], git(self.origin, "rev-parse", f"{self.first}:src/main.rs"))
+
+
+class GenerazioneDocsTests(Fixture):
+    """Modo docs, dall'inizio alla fine: lo strumento scarica le pagine, il modello legge solo quelle, nessun codice."""
+
+    README_HTML = "<h1>Alfa</h1><p>Alfa conta le mele nel cestino. Funziona anche senza rete, perché tiene i dati in una cartella sul computer di chi lo usa e non li manda a nessun servizio esterno. Si installa con un solo comando e non ha bisogno di un account: si apre, si scrive il nome del cesto e si comincia a contare.</p><script>x=1</script>"
+    GUIDA = "# Guida\n\nIl programma salva i dati in una cartella locale e li legge di nuovo all'avvio. Ogni cesto ha un nome e una lista di frutti, e la lista si può esportare in un file di testo per usarla altrove.\n"
+    ARCH = "# Architettura\n\nLa parte che conta è il modulo `contatore`, che riceve gli eventi dell'interfaccia e aggiorna la lista dei frutti. L'interfaccia usa un tema chiaro e uno scuro, scelti dalle impostazioni del sistema operativo.\n"
+
+    def setUp(self):
+        super().setUp()
+        self.card = {
+            "id": "alfa", "name": "Alfa", "license": "GPL-3.0", "repo": "https://github.com/esempio/alfa", "website": "https://alfa.example.org/",
+            "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}, "agent": [],
+        }
+        base = "https://raw.githubusercontent.com/esempio/alfa/" + self.first
+        self.pages = {
+            base + "/README.md": self.README_HTML, base + "/docs/guida.md": self.GUIDA, base + "/docs/architettura.md": self.ARCH,
+            "https://alfa.example.org/": "<html><body><p>" + "Sito di Alfa. " * 30 + "</p></body></html>",
+        }
+        self.asked = []
+        self.tree = lambda owner, name, commit: ["README.md", "src/main.c", "src/lib/util.c", "docs/guida.md", "docs/architettura.md", "docs/img/logo.png", "docs/build.sh", "Makefile"]
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            args = [str(self.origin) if a == "https://github.com/esempio/alfa" else a for a in args]
+            kw["protocols"] = ("file",)
+            return real(args, *more, **kw)
+
+        patch = mock.patch.object(ee, "run_git", local)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def fetch(self, url, hosts, repo):
+        self.asked.append(url)
+        if url not in self.pages:
+            raise cr.Refused("pagina non scaricabile")
+        return self.pages[url]
+
+    def prepare(self):
+        return ee.prepara_docs(self.card, self.root / "lav", fetch=self.fetch, tree=self.tree)
+
+    def test_scarica_solo_documentazione_mai_codice(self):
+        meta = self.prepare()
+        asked = " ".join(self.asked)
+        for code in ("main.c", "util.c", "logo.png", "build.sh", "Makefile"):
+            self.assertNotIn(code, asked)
+        self.assertEqual(meta["mode"], "docs")
+        self.assertEqual(meta["commit"], self.first)
+        self.assertEqual([row["url"].rsplit("/", 1)[-1] for row in meta["pages"]][:3], ["README.md", "architettura.md", "guida.md"])
+        self.assertEqual(len(meta["pages"]), 4)
+        self.assertNotIn("/blob/", " ".join(self.asked))
+        self.assertIn("https://alfa.example.org/", [row["url"] for row in meta["pages"]])
+        work = self.root / "lav" / "alfa"
+        self.assertFalse((work / "repo").exists())
+        prompt = (work / "prompt.md").read_text()
+        self.assertIn("solo dalla documentazione", prompt)
+        self.assertIn(str(work / "pagine"), prompt)
+        self.assertIn("conta le mele nel cestino", (work / "pagine" / "01.txt").read_text())
+        self.assertNotIn("x=1", (work / "pagine" / "01.txt").read_text())
+
+    def test_il_prompt_non_porta_il_codice_ne_chiede_di_leggerlo(self):
+        self.prepare()
+        prompt = (self.root / "lav" / "alfa" / "prompt.md").read_text()
+        self.assertNotIn("./repo", prompt)
+        self.assertIn("non aprire il codice sorgente", prompt)
+
+    def answer(self, urls):
+        base = list(urls)
+        def claim(text, url, quote):
+            return {"text": {"it": text[0], "en": text[1]}, "cites": [{"url": url, "quote": quote}]}
+        level = {
+            "base": [claim(("Tiene i dati sul tuo computer.", "It keeps data on your computer."), base[0], "tiene i dati in una cartella sul computer di chi lo usa")],
+            "advanced": [claim(("Il modulo `contatore` aggiorna la lista.", "The `contatore` module updates the list."), base[1], "il modulo `contatore`, che riceve gli eventi dell'interfaccia")],
+        }
+        faq = [{"question": {"it": f"Domanda {n}?", "en": f"Question {n}?"}, "answer": {"it": "I dati restano sul tuo computer.", "en": "Data stays on your computer."}, "cites": [{"url": base[0], "quote": "tiene i dati in una cartella sul computer di chi lo usa"}]} for n in (1, 2, 3)]
+        return {"sections": {"logic": level, "code": copy.deepcopy(level), "design": {"base": [], "advanced": []}}, "design_none": {"it": "La documentazione non descrive un design system.", "en": "The documentation describes no design system."}, "faq": faq}
+
+    def test_importa_scrive_la_voce_in_modo_docs_con_lo_sha256_delle_pagine(self):
+        meta = self.prepare()
+        urls = [row["url"] for row in meta["pages"]]
+        work = self.root / "lav" / "alfa"
+        entry = ee.importa(self.card, json.dumps(self.answer(urls)), "m-finto", work, today="2026-11-30")
+        self.assertEqual(entry["mode"], "docs")
+        stored = json.loads((self.data / "alfa.json").read_text())
+        cite = stored["sections"]["logic"]["base"][0]["cites"][0]
+        import hashlib
+        self.assertEqual(cite["sha256"], hashlib.sha256(ee.strip_page(self.README_HTML).encode()).hexdigest())
+        self.assertEqual(stored["checked"]["content_sha256"], ee.content_sha256(stored))
+        ee.check_entry(stored, stored=True)
+        self.assertEqual(len(stored["faq"]), 3)
+        self.assertEqual({q["cites"][0]["sha256"] for q in stored["faq"]}, {cite["sha256"]})
+
+    def test_una_faq_docs_con_pagina_cambiata_segna_da_rifare(self):
+        meta = self.prepare()
+        urls = [row["url"] for row in meta["pages"]]
+        answer = self.answer(urls)
+        for item in answer["sections"]["logic"]["base"] + answer["sections"]["logic"]["advanced"] + answer["sections"]["code"]["base"] + answer["sections"]["code"]["advanced"]:
+            item["cites"][0]["url"] = urls[1]
+            item["cites"][0]["quote"] = "il modulo `contatore`, che riceve gli eventi dell'interfaccia"
+        answer["sections"]["logic"]["base"][0]["text"] = {"it": "Il modulo riceve gli eventi.", "en": "The module receives events."}
+        entry = ee.importa(self.card, json.dumps(answer), "m", self.root / "lav" / "alfa", today="2026-11-30")
+        def changed(e, url):
+            return self.pages[url].replace("cestino", "carrello") if url == urls[0] else self.pages[url]
+        report = ee.rifare([self.card], {"alfa": entry}, pages=changed)
+        self.assertEqual([r["id"] for r in report["da_rifare"]], ["alfa"])  # la pagina cambiata è citata solo dalla faq
+
+    def test_frase_inventata_o_url_non_scaricato_rifiutati_e_niente_si_scrive(self):
+        meta = self.prepare()
+        urls = [row["url"] for row in meta["pages"]]
+        work = self.root / "lav" / "alfa"
+        bad = self.answer(urls)
+        bad["sections"]["logic"]["base"][0]["cites"][0]["quote"] = "una frase che nella pagina non c'è affatto"
+        with self.assertRaises(cr.Refused):
+            ee.importa(self.card, json.dumps(bad), "m", work, today="2026-11-30")
+        other = self.answer(urls)
+        other["sections"]["logic"]["base"][0]["cites"][0]["url"] = "https://alfa.example.org/altra-pagina"
+        with self.assertRaises(cr.Refused) as why:
+            ee.importa(self.card, json.dumps(other), "m", work, today="2026-11-30")
+        self.assertIn("non ha scaricato", str(why.exception))
+        self.assertFalse((self.data / "alfa.json").exists())
+
+    def test_genera_in_modo_docs_con_il_modello_a_parametro(self):
+        meta = self.prepare()
+        urls = [row["url"] for row in meta["pages"]]
+        answer = self.root / "risposta.json"
+        answer.write_text(json.dumps(self.answer(urls)))
+        script = self.root / "legge.py"
+        script.write_text(f"import sys, pathlib\nsys.stdin.read()\nprint(open({str(answer)!r}).read())\n")
+        entry = ee.genera(self.card, "glm-5.1", f"{sys.executable} {script}", self.root / "lav2", modo="docs", fetch=self.fetch, tree=self.tree)
+        self.assertEqual((entry["mode"], entry["model"]), ("docs", "glm-5.1"))
+
+    def test_voce_docs_con_una_pagina_cambiata_e_da_rifare(self):
+        meta = self.prepare()
+        urls = [row["url"] for row in meta["pages"]]
+        entry = ee.importa(self.card, json.dumps(self.answer(urls)), "m", self.root / "lav" / "alfa", today="2026-11-30")
+        entries = {"alfa": entry}
+        same = lambda e, url: self.pages[url]
+        self.assertEqual(ee.rifare([self.card], entries, pages=same)["da_rifare"], [])
+        self.assertEqual(ee.rifare([self.card], entries)["aggiornate"], ["alfa"])  # senza rete non guarda le pagine
+
+        def changed(e, url):
+            return self.pages[url].replace("conta le mele", "conta le pere") if url == urls[0] else self.pages[url]
+
+        report = ee.rifare([self.card], entries, pages=changed)
+        self.assertEqual([r["id"] for r in report["da_rifare"]], ["alfa"])
+        self.assertIn("pagina cambiata", report["da_rifare"][0]["motivo"])
+        self.assertIn(urls[0], report["da_rifare"][0]["motivo"])
+
+    def test_pagina_non_scaricabile_non_segna_da_rifare(self):
+        meta = self.prepare()
+        urls = [row["url"] for row in meta["pages"]]
+        entry = ee.importa(self.card, json.dumps(self.answer(urls)), "m", self.root / "lav" / "alfa", today="2026-11-30")
+
+        def down(e, url):
+            raise cr.Refused("rete giù")
+
+        report = ee.rifare([self.card], {"alfa": entry}, pages=down)
+        self.assertEqual(report["da_rifare"], [])
+        self.assertEqual({row["id"] for row in report["non_verificabili"]}, {"alfa"})
+
+    def test_una_voce_in_modo_code_non_guarda_le_pagine(self):
+        entry = self.filled()
+        called = []
+        report = ee.rifare([self.card], {"alfa": entry}, pages=lambda e, u: called.append(u))
+        self.assertEqual((report["da_rifare"], called), ([], []))
+
+    def test_senza_pagine_utilizzabili_si_rifiuta(self):
+        self.pages = {}
+        with self.assertRaises(cr.Refused):
+            self.prepare()
+
+    def test_la_scheda_gpl_non_si_prepara_in_modo_code(self):
+        with self.assertRaises(cr.Refused) as why:
+            ee.prepara(self.card, self.root / "lav3")
+        self.assertIn("--modo docs", str(why.exception))
+        self.assertFalse((self.root / "lav3" / "alfa").exists())
+
+    def test_url_del_sito_e_delle_fonti_filtrati(self):
+        card = {**self.card, "agent": [
+            {"source": "https://alfa.example.org/mcp"}, {"source": "https://github.com/esempio/alfa/blob/main/docs/mcp.md"},
+            {"source": "https://github.com/esempio/alfa/blob/main/src/main.c"}, {"source": "https://altro.example.net/guida"},
+            {"source": "http://alfa.example.org/insicuro"}, {"source": "https://alfa.example.org:8443/porta"},
+        ]}
+        urls = ee.docs_page_urls(card, self.first, ["README.md"])
+        self.assertEqual(urls, [f"https://raw.githubusercontent.com/esempio/alfa/{self.first}/README.md", "https://alfa.example.org/", "https://alfa.example.org/mcp", "https://altro.example.net/guida"])  # un sito scritto nella scheda è ufficiale per definizione
+
+    def test_scelta_dei_file_di_documentazione(self):
+        names = ["README.md", "src/readme.md", "docs/guida.md", "docs/architettura.md", "docs/a/b/c/d.md", "docs/img/logo.png", "src/main.c", "build.sh", "CONTRIBUTING.md", "ARCHITECTURE.md", "docs/x\ny.md", "docs/guida.sh", "docs/guide.py", "docs/architecture.html"]
+        picked = ee.pick_doc_files(names)
+        self.assertEqual(picked[0], "README.md")
+        self.assertIn("ARCHITECTURE.md", picked)
+        for bad in ("src/main.c", "build.sh", "docs/img/logo.png", "src/readme.md", "docs/a/b/c/d.md", "CONTRIBUTING.md", "docs/guida.sh", "docs/guide.py", "docs/architecture.html"):
+            self.assertNotIn(bad, picked)
+        self.assertFalse([p for p in picked if "\n" in p])
 
 
 class ModoDocumentazioneTests(Fixture):

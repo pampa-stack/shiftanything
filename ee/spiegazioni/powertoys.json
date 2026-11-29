@@ -1,9 +1,83 @@
 {
  "checked": {
   "commit": "e84973c4f3724eeedd34d836559dac32734c3e22",
-  "content_sha256": "58076b65e5d8453ed2fca4196794b344c48886f4c429a316f696c240f89fc48b"
+  "content_sha256": "5e70c93313149b9f6155784afc4eb8e5f5484d8235d1bf6f54efde77dddd4e11"
  },
  "commit": "e84973c4f3724eeedd34d836559dac32734c3e22",
+ "faq": [
+  {
+   "answer": {
+    "en": "It bundles small tools that help you customize Windows and get everyday tasks done faster.",
+    "it": "Raccoglie piccoli strumenti che aiutano a personalizzare Windows e a fare più in fretta le cose di ogni giorno."
+   },
+   "cites": [
+    {
+     "blob": "941bf5b99505730c274efa1a0c7a08e1912e602c",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "collection of utilities that help you customize Windows and streamline everyday tasks"
+    }
+   ],
+   "question": {
+    "en": "What is PowerToys for?",
+    "it": "A cosa serve PowerToys?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Diagnostic data is optional and off by default. The privacy document lists every diagnostic event that is collected.",
+    "it": "La diagnostica è facoltativa e spenta di default. Il documento sulla privacy elenca ogni evento di diagnostica raccolto."
+   },
+   "cites": [
+    {
+     "blob": "894e4d253ce2d73d1bf240759723f642b3cce644",
+     "lines": "5",
+     "path": "DATA_AND_PRIVACY.md",
+     "quote": "diagnostic data is completely optional for users and is off by default"
+    },
+    {
+     "blob": "894e4d253ce2d73d1bf240759723f642b3cce644",
+     "lines": "7",
+     "path": "DATA_AND_PRIVACY.md",
+     "quote": "this document aims to list each diagnostic data event individually"
+    }
+   ],
+   "question": {
+    "en": "Where is my data?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running Windows. The exact requirements are in the official documentation, and it installs from GitHub, the Store or WinGet.",
+    "it": "Serve un computer con Windows. I requisiti precisi sono nella documentazione ufficiale, e si installa da GitHub, dallo Store o da WinGet."
+   },
+   "cites": [
+    {
+     "blob": "941bf5b99505730c274efa1a0c7a08e1912e602c",
+     "lines": "43",
+     "path": "README.md",
+     "quote": "For detailed installation instructions and system requirements, visit the"
+    },
+    {
+     "blob": "941bf5b99505730c274efa1a0c7a08e1912e602c",
+     "lines": "51",
+     "path": "README.md",
+     "quote": "Go to the [PowerToys GitHub releases]"
+    },
+    {
+     "blob": "941bf5b99505730c274efa1a0c7a08e1912e602c",
+     "lines": "58",
+     "path": "README.md",
+     "quote": "You can easily install PowerToys from the Microsoft Store:"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
  "generated_at": "2026-11-29",
  "id": "powertoys",
  "model": "claude-haiku-5-5",
@@ -15,67 +89,49 @@
     {
      "cites": [
       {
-       "blob": "9b7a9a59bdeb400e5b8900bda92a40804b184e3b",
-       "lines": "32-40",
-       "path": "src/runner/powertoy_module.h",
-       "quote": "class PowertoyModule"
-      },
-      {
-       "blob": "9b7a9a59bdeb400e5b8900bda92a40804b184e3b",
-       "lines": "55-56",
-       "path": "src/runner/powertoy_module.h",
-       "quote": "std::unique_ptr<HMODULE, PowertoyModuleDLLDeleter> handle;"
+       "blob": "1f4ffa0380d7769ab0b4edf115b481297ed8a9cd",
+       "lines": "158-168",
+       "path": "src/runner/settings_window.cpp",
+       "quote": "moduleIt->second.remove_hotkey_records();"
       }
      ],
      "text": {
-      "en": "The `PowertoyModule` type holds the module pointer together with the DLL handle.",
-      "it": "Il tipo `PowertoyModule` tiene insieme il puntatore al modulo e l'handle della DLL."
+      "en": "`send_json_config_to_module` removes the hotkey records with `remove_hotkey_records` and calls `update_hotkeys` when `hotkeyUpdated` is true.",
+      "it": "`send_json_config_to_module` rimuove i record dei tasti con `remove_hotkey_records` e chiama `update_hotkeys` quando `hotkeyUpdated` è vero."
      }
     },
     {
      "cites": [
       {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "13-42",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "public class ThemeService"
-      },
-      {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "33-42",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "case \"LIGHT\":"
+       "blob": "c76b1eabb3d665d51045764d5be5fe27d87190fa",
+       "lines": "55-60",
+       "path": "src/runner/powertoy_module.cpp",
+       "quote": "CentralizedKeyboardHook::ClearModuleHotkeys(pt_module->get_key());"
       }
      ],
      "text": {
-      "en": "`ThemeService` maps the text LIGHT, DARK or SYSTEM to an `ElementTheme`.",
-      "it": "`ThemeService` ricava un `ElementTheme` dal testo LIGHT, DARK o SYSTEM."
+      "en": "`update_hotkeys` clears the module's shortcuts with `ClearModuleHotkeys`, then reads the count with `get_hotkeys`.",
+      "it": "`update_hotkeys` cancella con `ClearModuleHotkeys` le scorciatoie del modulo, poi legge il conteggio con `get_hotkeys`."
      }
     },
     {
      "cites": [
       {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "27-31",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "public void ApplyTheme()"
+       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
+       "lines": "116-136",
+       "path": "src/common/Common.UI/ThemeManager.cs",
+       "quote": "string baseColor = ControlzEx.Theming.WindowsThemeHelper.GetWindowsBaseColor();"
       },
       {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "27-31",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "ThemeChanged?.Invoke(null, Theme);"
-      },
-      {
-       "blob": "376d3fa6c331b063aae2e13a41be55d3df0ff3cf",
-       "lines": "33-33",
-       "path": "src/settings-ui/Settings.UI/SettingsXAML/MainWindow.xaml.cs",
-       "quote": "App.ThemeService.ThemeChanged += OnThemeChanged;"
+       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
+       "lines": "125",
+       "path": "src/common/Common.UI/ThemeManager.cs",
+       "quote": "if (theme == Theme.System)"
       }
      ],
      "text": {
-      "en": "`ApplyTheme` rereads the theme and raises `ThemeChanged`, which the windows subscribe to.",
-      "it": "`ApplyTheme` rilegge il tema e lancia `ThemeChanged`, evento a cui si iscrivono le finestre."
+      "en": "For `Theme.System`, `ChangeTheme` asks `GetWindowsBaseColor` for the Windows base colour.",
+      "it": "`ChangeTheme` per `Theme.System` chiede a `GetWindowsBaseColor` il colore di base di Windows."
      }
     }
    ],
@@ -84,60 +140,62 @@
      "cites": [
       {
        "blob": "4111b53a0809f820c5604f0c6d2a31f71bc68136",
-       "lines": "1-1",
+       "lines": "309-318",
        "path": "src/runner/main.cpp",
-       "quote": "#include \"pch.h\""
+       "quote": "PowerToys.CmdPalModuleInterface.dll"
+      }
+     ],
+     "text": {
+      "en": "Each tool is a separate file that the main program loads on its own.",
+      "it": "Ogni strumento è un file separato che il programma principale carica da solo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4111b53a0809f820c5604f0c6d2a31f71bc68136",
+       "lines": "92-94",
+       "path": "src/runner/main.cpp",
+       "quote": "auto settings = PTSettingsHelper::load_general_settings();"
       },
       {
        "blob": "4111b53a0809f820c5604f0c6d2a31f71bc68136",
-       "lines": "289-289",
+       "lines": "95-97",
        "path": "src/runner/main.cpp",
-       "quote": "L\"PowerToys.ColorPicker.dll\","
+       "quote": "auto enabledModules = settings.GetNamedObject("
       }
      ],
      "text": {
-      "en": "The main program is written in C++ and loads modules as separate files.",
-      "it": "Il programma principale è scritto in C++ e carica i moduli come file separati."
+      "en": "The main program reads the general settings, which also record which tools are active.",
+      "it": "Il programma principale legge le impostazioni generali, dove sono scritti anche gli strumenti attivi."
      }
     },
     {
      "cites": [
       {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "15-15",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "private readonly ISettingsRepository<GeneralSettings> _generalSettingsRepository;"
-      },
-      {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "33-42",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "switch (_generalSettingsRepository.SettingsConfig.Theme.ToUpperInvariant())"
+       "blob": "6c39bb5bca680bd4d5d16a0dc47f06c159b5fff6",
+       "lines": "5-11",
+       "path": "src/runner/centralized_kb_hook.h",
+       "quote": "void SetHotkeyAction(const std::wstring& moduleName, const Hotkey& hotkey"
       }
      ],
      "text": {
-      "en": "The Settings window reads the chosen theme from the general settings.",
-      "it": "La finestra Impostazioni legge il tema scelto dalle impostazioni generali."
+      "en": "Keyboard shortcuts go through one central listener, which passes them on to the modules.",
+      "it": "Le scorciatoie da tastiera passano da un unico ascoltatore centrale, che le smista ai moduli."
      }
     },
     {
      "cites": [
       {
-       "blob": "3726050b5bbe4754caebc67344a8f6f2d7f1b471",
-       "lines": "5-16",
-       "path": "src/common/ManagedCommon/Theme.cs",
-       "quote": "namespace ManagedCommon"
-      },
-      {
-       "blob": "3726050b5bbe4754caebc67344a8f6f2d7f1b471",
-       "lines": "7-16",
-       "path": "src/common/ManagedCommon/Theme.cs",
-       "quote": "public enum Theme"
+       "blob": "1f4ffa0380d7769ab0b4edf115b481297ed8a9cd",
+       "lines": "158-168",
+       "path": "src/runner/settings_window.cpp",
+       "quote": "moduleIt->second.update_hotkeys();"
       }
      ],
      "text": {
-      "en": "Theme types are defined in one common file in the common folder.",
-      "it": "I tipi di tema sono definiti in un file comune della cartella common."
+      "en": "When a shortcut changes, the main program updates the affected module.",
+      "it": "Quando cambia una scorciatoia, il programma principale aggiorna il modulo interessato."
      }
     }
    ]
@@ -151,57 +209,39 @@
        "lines": "41-44",
        "path": "src/common/Common.UI/ThemeManager.cs",
        "quote": "ControlzEx.Theming.ThemeManager.Current.AddLibraryTheme("
-      },
+      }
+     ],
+     "text": {
+      "en": "`ThemeManager` registers six library themes with `AddLibraryTheme` and uses `CustomLibraryThemeProvider`.",
+      "it": "`ThemeManager` registra sei temi di libreria con `AddLibraryTheme` e usa `CustomLibraryThemeProvider`."
+     }
+    },
+    {
+     "cites": [
       {
        "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
-       "lines": "116-116",
+       "lines": "14-18",
        "path": "src/common/Common.UI/ThemeManager.cs",
-       "quote": "public void ChangeTheme(Theme theme, bool fromSettings = false)"
+       "quote": "private const string DarkTheme"
       }
      ],
      "text": {
-      "en": "`ThemeManager` registers the ControlzEx theme libraries and switches them with `ChangeTheme`.",
-      "it": "`ThemeManager` registra le librerie di tema di ControlzEx e le cambia con `ChangeTheme`."
+      "en": "`ThemeManager` maps the light and dark themes to the names `Light.Accent1` and `Dark.Accent1`.",
+      "it": "`ThemeManager` associa il tema chiaro e quello scuro ai nomi `Light.Accent1` e `Dark.Accent1`."
      }
     },
     {
      "cites": [
       {
-       "blob": "02799b65bff5171f12ee495c1284f2756691dbe7",
-       "lines": "11-23",
-       "path": "src/common/Common.UI/CustomLibraryThemeProvider.cs",
-       "quote": "public class CustomLibraryThemeProvider : LibraryThemeProvider"
-      },
-      {
-       "blob": "02799b65bff5171f12ee495c1284f2756691dbe7",
-       "lines": "21-23",
-       "path": "src/common/Common.UI/CustomLibraryThemeProvider.cs",
-       "quote": "public override void FillColorSchemeValues(Dictionary<string, string> values, RuntimeThemeColorValues colorValues)"
+       "blob": "3726050b5bbe4754caebc67344a8f6f2d7f1b471",
+       "lines": "7-16",
+       "path": "src/common/ManagedCommon/Theme.cs",
+       "quote": "HighContrastOne,"
       }
      ],
      "text": {
-      "en": "`CustomLibraryThemeProvider` adds no colors of its own: `FillColorSchemeValues` is empty.",
-      "it": "`CustomLibraryThemeProvider` non aggiunge colori suoi: il metodo `FillColorSchemeValues` è vuoto."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "c999b8889715b253c9510975b0c45b051e401f51",
-       "lines": "1-9",
-       "path": "src/common/Common.UI.Controls/Themes/Generic.xaml",
-       "quote": "ResourceDictionary.MergedDictionaries"
-      },
-      {
-       "blob": "c999b8889715b253c9510975b0c45b051e401f51",
-       "lines": "3-6",
-       "path": "src/common/Common.UI.Controls/Themes/Generic.xaml",
-       "quote": "ResourceDictionary Source=\"ms-appx:///PowerToys.Common.UI.Controls/Controls/KeyVisual/KeyVisual.xaml\""
-      }
-     ],
-     "text": {
-      "en": "`Generic.xaml` merges the KeyVisual and ShortcutWithTextLabelControl dictionaries with `MergedDictionaries`.",
-      "it": "`Generic.xaml` unisce con `MergedDictionaries` i dizionari di KeyVisual e di ShortcutWithTextLabelControl."
+      "en": "The `Theme` type lists seven values: `System`, `Light`, `Dark`, and four `HighContrast` variants.",
+      "it": "Il tipo `Theme` elenca sette valori: `System`, `Light`, `Dark` e quattro varianti `HighContrast`."
      }
     }
    ],
@@ -209,55 +249,61 @@
     {
      "cites": [
       {
-       "blob": "8df79eca8feac3605f5a5d4521c2da61c6993b80",
-       "lines": "35-42",
-       "path": "src/settings-ui/Settings.UI/Services/ThemeService.cs",
-       "quote": "case \"SYSTEM\":"
+       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
+       "lines": "125",
+       "path": "src/common/Common.UI/ThemeManager.cs",
+       "quote": "if (theme == Theme.System)"
+      },
+      {
+       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
+       "lines": "159",
+       "path": "src/common/Common.UI/ThemeManager.cs",
+       "quote": "else if (theme == Theme.Light)"
+      },
+      {
+       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
+       "lines": "164",
+       "path": "src/common/Common.UI/ThemeManager.cs",
+       "quote": "else if (theme == Theme.Dark)"
       }
      ],
      "text": {
-      "en": "The theme can be light, dark, or follow the system.",
-      "it": "Il tema può essere chiaro, scuro o di sistema."
+      "en": "PowerToys can follow the Windows theme, or stay light or dark as you choose.",
+      "it": "PowerToys può seguire il tema di Windows, oppure restare chiaro o scuro a scelta."
      }
     },
     {
      "cites": [
       {
        "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
-       "lines": "128-128",
+       "lines": "139-141",
        "path": "src/common/Common.UI/ThemeManager.cs",
-       "quote": "if (ControlzEx.Theming.WindowsThemeHelper.IsHighContrastEnabled())"
+       "quote": "else if (theme == Theme.HighContrastOne)"
       },
       {
-       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
-       "lines": "19-22",
-       "path": "src/common/Common.UI/ThemeManager.cs",
-       "quote": "private const string HighContrastOneTheme = \"HighContrast.Accent2\";"
+       "blob": "3726050b5bbe4754caebc67344a8f6f2d7f1b471",
+       "lines": "7-16",
+       "path": "src/common/ManagedCommon/Theme.cs",
+       "quote": "HighContrastOne,"
       }
      ],
      "text": {
-      "en": "When Windows high contrast is on, the app uses one of four dedicated themes.",
-      "it": "Con il contrasto alto di Windows attivo, l'app usa uno dei quattro temi dedicati."
+      "en": "There are four high-contrast variants, for people who need sharper colours.",
+      "it": "Ci sono quattro varianti a contrasto elevato, per chi ha bisogno di colori più netti."
      }
     },
     {
      "cites": [
       {
        "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
-       "lines": "17-18",
+       "lines": "38-39",
        "path": "src/common/Common.UI/ThemeManager.cs",
-       "quote": "private const string LightTheme = \"Light.Accent1\";"
-      },
-      {
-       "blob": "fe6e02ad94464207d69e7954aca2de47aaefbfcd",
-       "lines": "17-18",
-       "path": "src/common/Common.UI/ThemeManager.cs",
-       "quote": "private const string DarkTheme = \"Dark.Accent1\";"
+       "quote": "/Themes/Light.xaml"
       }
      ],
      "text": {
-      "en": "Light and dark are two predefined themes, each with an internal name.",
-      "it": "Chiaro e scuro sono due temi predefiniti, ciascuno con un nome interno."
+      "en": "The light and dark themes are two separate files, and the app switches between them.",
+      "it": "Il tema chiaro e quello scuro sono due file separati, e l'app passa dall'uno all'altro."
      }
     }
    ]
@@ -267,6 +313,20 @@
     {
      "cites": [
       {
+       "blob": "c76b1eabb3d665d51045764d5be5fe27d87190fa",
+       "lines": "14-17",
+       "path": "src/runner/powertoy_module.cpp",
+       "quote": "auto handle = winrt::check_pointer(LoadLibraryW(filename.data()));"
+      }
+     ],
+     "text": {
+      "en": "The `load_powertoy` function opens each DLL with `LoadLibraryW` and looks up its `powertoy_create` function.",
+      "it": "La funzione `load_powertoy` apre ogni DLL con `LoadLibraryW` e ne cerca la funzione `powertoy_create`."
+     }
+    },
+    {
+     "cites": [
+      {
        "blob": "4111b53a0809f820c5604f0c6d2a31f71bc68136",
        "lines": "321-326",
        "path": "src/runner/main.cpp",
@@ -274,74 +334,48 @@
       },
       {
        "blob": "4111b53a0809f820c5604f0c6d2a31f71bc68136",
-       "lines": "321-326",
+       "lines": "326",
        "path": "src/runner/main.cpp",
-       "quote": "auto pt_module = load_powertoy(moduleSubdir);"
+       "quote": "modules().emplace(pt_module->get_key(), std::move(pt_module));"
       }
      ],
      "text": {
-      "en": "The runner iterates `knownModules` and calls `load_powertoy` on each name, then registers the module in `modules()`.",
-      "it": "Il runner cicla `knownModules` e chiama `load_powertoy` su ogni nome, poi registra il modulo in `modules()`."
+      "en": "The loop in `main.cpp` iterates over `knownModules` and stores each loaded module in the `modules()` map.",
+      "it": "Il loop in `main.cpp` itera su `knownModules` e inserisce ogni modulo caricato nella mappa `modules()`."
      }
     },
     {
      "cites": [
       {
-       "blob": "c76b1eabb3d665d51045764d5be5fe27d87190fa",
-       "lines": "14-29",
-       "path": "src/runner/powertoy_module.cpp",
-       "quote": "auto handle = winrt::check_pointer(LoadLibraryW(filename.data()));"
+       "blob": "9b7a9a59bdeb400e5b8900bda92a40804b184e3b",
+       "lines": "42-46",
+       "path": "src/runner/powertoy_module.h",
+       "quote": "json::JsonObject json_config() const;"
       },
       {
        "blob": "c76b1eabb3d665d51045764d5be5fe27d87190fa",
-       "lines": "14-29",
+       "lines": "42-53",
        "path": "src/runner/powertoy_module.cpp",
-       "quote": "auto create = reinterpret_cast<powertoy_create_func>(GetProcAddress(handle, \"powertoy_create\"));"
+       "quote": "remove_hotkey_records();"
       }
      ],
      "text": {
-      "en": "`load_powertoy` opens the DLL with `LoadLibraryW` and looks up `powertoy_create` to build the module.",
-      "it": "`load_powertoy` apre la DLL con `LoadLibraryW` e cerca la funzione `powertoy_create` per creare il modulo."
+      "en": "`PowertoyModule` exposes `json_config` and, in its constructor, calls `update_hotkeys` and `UpdateHotkeyEx`.",
+      "it": "`PowertoyModule` espone `json_config` e, nel costruttore, chiama `update_hotkeys` e `UpdateHotkeyEx`."
      }
     },
     {
      "cites": [
       {
-       "blob": "c76b1eabb3d665d51045764d5be5fe27d87190fa",
-       "lines": "69-71",
-       "path": "src/runner/powertoy_module.cpp",
-       "quote": "hkmng.AddHotkey(hotkeys[i], pt_module->get_key(), static_cast<int>(i), pt_module->is_enabled());"
-      },
-      {
-       "blob": "c76b1eabb3d665d51045764d5be5fe27d87190fa",
-       "lines": "69-71",
-       "path": "src/runner/powertoy_module.cpp",
-       "quote": "CentralizedKeyboardHook::SetHotkeyAction(pt_module->get_key(), hotkeys[i], [modulePtr, i] {"
+       "blob": "6c39bb5bca680bd4d5d16a0dc47f06c159b5fff6",
+       "lines": "5-11",
+       "path": "src/runner/centralized_kb_hook.h",
+       "quote": "void SetHotkeyAction(const std::wstring& moduleName, const Hotkey& hotkey"
       }
      ],
      "text": {
-      "en": "Each module's shortcuts go to the conflict manager and to the centralized keyboard hook.",
-      "it": "Le scorciatoie di ogni modulo finiscono nel gestore dei conflitti e nell'hook da tastiera centralizzato."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "39d8c48b904849f75c9c4125938b297e0a30ff20",
-       "lines": "17-22",
-       "path": "doc/devdocs/modules/colorpicker.md",
-       "quote": "Create a 1x1 size rectangle at that position"
-      },
-      {
-       "blob": "39d8c48b904849f75c9c4125938b297e0a30ff20",
-       "lines": "17-22",
-       "path": "doc/devdocs/modules/colorpicker.md",
-       "quote": "Create an image associated with the Graphics object by leveraging the CopyFromScreen function"
-      }
-     ],
-     "text": {
-      "en": "According to the documentation, Color Picker creates a one-pixel rectangle and copies the screen with `CopyFromScreen`.",
-      "it": "Secondo la documentazione, la Color Picker crea un rettangolo di un pixel e copia lo schermo con `CopyFromScreen`."
+      "en": "`CentralizedKeyboardHook` registers each shortcut with `SetHotkeyAction`, tying it to the module name.",
+      "it": "`CentralizedKeyboardHook` registra ogni scorciatoia con `SetHotkeyAction`, legandola al nome del modulo."
      }
     }
    ],
@@ -350,48 +384,34 @@
      "cites": [
       {
        "blob": "941bf5b99505730c274efa1a0c7a08e1912e602c",
-       "lines": "11-11",
+       "lines": "11",
        "path": "README.md",
-       "quote": "Microsoft PowerToys is a collection of utilities that help you customize Windows"
+       "quote": "collection of utilities that help you customize Windows and streamline everyday tasks"
       }
      ],
      "text": {
-      "en": "PowerToys is a bundle of utilities that make Windows easier to customize and daily tasks quicker.",
-      "it": "PowerToys è una raccolta di utilità che aiutano a personalizzare Windows e a sbrigare più in fretta le attività di ogni giorno."
+      "en": "PowerToys is a set of tools that help you customize Windows and get everyday tasks done faster.",
+      "it": "PowerToys è una raccolta di strumenti che aiutano a personalizzare Windows e a fare più in fretta le cose di ogni giorno."
      }
     },
     {
      "cites": [
       {
        "blob": "941bf5b99505730c274efa1a0c7a08e1912e602c",
-       "lines": "25-25",
+       "lines": "25",
        "path": "README.md",
-       "quote": "PowerToys includes over 30 utilities to help you customize"
-      }
-     ],
-     "text": {
-      "en": "The project contains more than thirty separate utilities, each for a different task.",
-      "it": "Il progetto contiene più di trenta utilità separate, ciascuna per un compito diverso."
-     }
-    },
-    {
-     "cites": [
-      {
-       "blob": "39d8c48b904849f75c9c4125938b297e0a30ff20",
-       "lines": "12-12",
-       "path": "doc/devdocs/modules/colorpicker.md",
-       "quote": "Color Picker is a system-wide color picking utility for Windows"
+       "quote": "PowerToys includes over 30 utilities"
       },
       {
-       "blob": "39d8c48b904849f75c9c4125938b297e0a30ff20",
-       "lines": "44-44",
-       "path": "doc/devdocs/modules/colorpicker.md",
-       "quote": "Copy color values to clipboard in configurable formats"
+       "blob": "e0dea250cdf45a9182aa687c79302ec220bdafe8",
+       "lines": "303",
+       "path": "src/runner/general_settings.cpp",
+       "quote": "Sync the hotkey state with the module state, so it can be removed for disabled modules."
       }
      ],
      "text": {
-      "en": "Color Picker takes the color from any point on the screen and copies it to the clipboard in the chosen format.",
-      "it": "Color Picker prende il colore da un punto qualsiasi dello schermo e lo copia negli appunti nel formato scelto."
+      "en": "There are more than thirty tools, and each one can be turned off on its own. When it is off, its shortcuts are removed.",
+      "it": "Gli strumenti sono più di trenta, e ognuno può essere spento da solo: quando è spento, le sue scorciatoie vengono tolte."
      }
     },
     {
@@ -401,17 +421,31 @@
        "lines": "321-326",
        "path": "src/runner/main.cpp",
        "quote": "for (auto moduleSubdir : knownModules)"
-      },
-      {
-       "blob": "4111b53a0809f820c5604f0c6d2a31f71bc68136",
-       "lines": "289-289",
-       "path": "src/runner/main.cpp",
-       "quote": "L\"PowerToys.ColorPicker.dll\","
       }
      ],
      "text": {
-      "en": "Each module is a DLL file that the main program loads from a fixed list of names.",
-      "it": "Ogni modulo è un file DLL che il programma principale carica da un elenco di nomi fisso."
+      "en": "A main program loads the tools one at a time, from a fixed list.",
+      "it": "Un programma principale carica gli strumenti uno alla volta, da una lista fissa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2a0275263dbfbe921e559420a8c18f48e12fde9b",
+       "lines": "6-7",
+       "path": "src/runner/tray_icon.h",
+       "quote": "// Start the Tray Icon"
+      },
+      {
+       "blob": "2a0275263dbfbe921e559420a8c18f48e12fde9b",
+       "lines": "19-20",
+       "path": "src/runner/tray_icon.h",
+       "quote": "// Open the Settings Window"
+      }
+     ],
+     "text": {
+      "en": "The main program manages a system tray icon and can open the settings window.",
+      "it": "Il programma principale gestisce un'icona di sistema e sa aprire la finestra delle impostazioni."
      }
     }
    ]

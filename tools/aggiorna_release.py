@@ -605,6 +605,8 @@ def main(argv=None):
     parser.add_argument("--baseline", type=Path, help="release-notes.json di un controllo precedente")
     parser.add_argument("--docs-baseline", type=Path,
                         help="doc-hashes.json con gli hash delle pagine di documentazione; attiva il controllo delle pagine")
+    parser.add_argument("--ai-baseline", type=Path,
+                        help="ai-baseline.json (data dell'ultima scoperta delle voci AI, #115); attiva il controllo della sezione AI")
     parser.add_argument("--app", action="append", default=[], help="Limita il controllo a un ID ripetibile")
     parser.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(UTC).date(),
                         help="Data della verifica delle dimensioni Flathub (AAAA-MM-GG, predefinito UTC)")
@@ -625,6 +627,16 @@ def main(argv=None):
             docs_report, files["doc-hashes.json"] = check_docs(
                 catalog, docs_baseline(json_file(args.docs_baseline)), set(args.app))
             report.update(docs_report)
+        if args.ai_baseline and not args.app:
+            import ai_catalogo
+            try:
+                changes, files["ai-baseline.json"] = ai_catalogo.cambi_sentinella(
+                    json_file(ai_catalogo.AI), json_file(ai_catalogo.PROGRAMMI), json_file(ai_catalogo.CATEGORIE),
+                    [(app["id"], app["repo"]) for app in catalog], json_file(ai_catalogo.TESTI), args.as_of, json_file(args.ai_baseline))
+                report["ai_changes"] = changes
+            except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+                # Le voci AI non fermano le release delle app: il motivo resta nel rapporto e nella riga di riepilogo.
+                report["ai_skipped"] = f"{type(error).__name__}: {error}"[:200]
         if args.output:
             publish(args.output, {**files, "release-report.json": report})
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:

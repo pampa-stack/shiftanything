@@ -1,0 +1,335 @@
+{
+ "checked": {
+  "commit": "45066c48292e92229ada3459a83453439514c83d",
+  "content_sha256": "4f426b56cb8fe5cbff2fa577c8feb23f76e5a4ab4c1e87447dcba8b8d65847f3"
+ },
+ "commit": "45066c48292e92229ada3459a83453439514c83d",
+ "generated_at": "2026-11-29",
+ "id": "photocraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.23.1",
+ "repo": "https://github.com/storytold/photocraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e54a0c59c7d45c38268c52373354c6b15b8862a9",
+       "lines": "3-4",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      },
+      {
+       "blob": "e54a0c59c7d45c38268c52373354c6b15b8862a9",
+       "lines": "3-4",
+       "path": "Cargo.toml",
+       "quote": "default-members = ["
+      }
+     ],
+     "text": {
+      "en": "In the root `Cargo.toml`, `members` include `crates/*` and `apps/*`, while `default-members` include `apps/photocraft`.",
+      "it": "Nel `Cargo.toml` radice, `members` include `crates/*` e `apps/*`, mentre `default-members` include `apps/photocraft`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "413002248a8bd12300a92489641f459d12e779cc",
+       "lines": "24-24",
+       "path": "apps/photocraft/Cargo.toml",
+       "quote": "photocraft-engine = { workspace = true }"
+      },
+      {
+       "blob": "413002248a8bd12300a92489641f459d12e779cc",
+       "lines": "29-29",
+       "path": "apps/photocraft/Cargo.toml",
+       "quote": "photocraft-ui-egui = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The program's crate depends on `photocraft-engine` for commands and on `photocraft-ui-egui` for the interface.",
+      "it": "Il crate del programma dipende da `photocraft-engine` per i comandi e da `photocraft-ui-egui` per l'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae7fa8a32e3df607759964a863ee88670492dc80",
+       "lines": "20-20",
+       "path": "apps/photocraft/src/control_server.rs",
+       "quote": "pub fn start(listener: TcpListener, token: String, ctx: egui::Context) -> Receiver<ControlRequest> {"
+      }
+     ],
+     "text": {
+      "en": "`start` takes a `TcpListener` and a `token`, and returns the channel that carries control requests.",
+      "it": "`start` riceve un `TcpListener` e un `token`, e restituisce il canale da cui arrivano le richieste di controllo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e54a0c59c7d45c38268c52373354c6b15b8862a9",
+       "lines": "3-3",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      }
+     ],
+     "text": {
+      "en": "The project is split into several pieces, called crates, that work together.",
+      "it": "Il progetto è diviso in più pezzi, chiamati crate, che lavorano insieme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7622e29790858ceb628f0b8ab5dab35dc4a6bd4",
+       "lines": "342-342",
+       "path": "apps/photocraft/src/main.rs",
+       "quote": "fn main() -> eframe::Result {"
+      },
+      {
+       "blob": "b7622e29790858ceb628f0b8ab5dab35dc4a6bd4",
+       "lines": "497-497",
+       "path": "apps/photocraft/src/main.rs",
+       "quote": "let result = eframe::run_native("
+      }
+     ],
+     "text": {
+      "en": "The program starts from a function called main, which opens the window.",
+      "it": "Il punto di partenza del programma è una funzione chiamata main, che apre la finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e54a0c59c7d45c38268c52373354c6b15b8862a9",
+       "lines": "86-87",
+       "path": "Cargo.toml",
+       "quote": "unsafe_code = \"forbid\""
+      },
+      {
+       "blob": "413002248a8bd12300a92489641f459d12e779cc",
+       "lines": "30-30",
+       "path": "apps/photocraft/Cargo.toml",
+       "quote": "the workspace's one isolated unsafe helper crate"
+      }
+     ],
+     "text": {
+      "en": "The code avoids the unsafe parts of the language, except one isolated piece for graphics pens.",
+      "it": "Il codice non usa le parti pericolose del linguaggio, tranne un solo pezzo isolato per la penna grafica."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2c08f63faae4408ba53d5f9abaaf12bc192fdecf",
+       "lines": "27-32",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum ThemeKind {"
+      },
+      {
+       "blob": "2c08f63faae4408ba53d5f9abaaf12bc192fdecf",
+       "lines": "27-32",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Photoshop's default (second) interface brightness"
+      }
+     ],
+     "text": {
+      "en": "`ThemeKind` in `theme.rs` lists the themes, and `ProMedium` is the default one.",
+      "it": "`ThemeKind` in `theme.rs` elenca i temi, e `ProMedium` è quello predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c08f63faae4408ba53d5f9abaaf12bc192fdecf",
+       "lines": "21-21",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "use egui::{Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke, TextStyle, Visuals};"
+      }
+     ],
+     "text": {
+      "en": "The themes are built with `Visuals` and `Color32` from the egui library.",
+      "it": "I temi sono costruiti con `Visuals` e `Color32` della libreria egui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "69bb92614208c413f3ef1d024dde1d49880bc316",
+       "lines": "34-34",
+       "path": "crates/ui-egui/src/prefs/prefs_ui/appearance.rs",
+       "quote": "pub(super) fn selected_theme(interface: &prefs::Interface, system: Option<egui::Theme>) -> ThemeKind {"
+      }
+     ],
+     "text": {
+      "en": "`selected_theme` picks a `ThemeKind` based on the `system` value received from the OS.",
+      "it": "`selected_theme` sceglie un `ThemeKind` in base al valore `system` ricevuto dal sistema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2c08f63faae4408ba53d5f9abaaf12bc192fdecf",
+       "lines": "28-28",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Photoshop-style Spectrum dark: flat charcoal panels, tab strips, blue accents"
+      }
+     ],
+     "text": {
+      "en": "A dark theme, inspired by Photoshop, has charcoal grey panels and blue accents.",
+      "it": "Un tema scuro, ispirato a Photoshop, ha pannelli grigio carbone e accenti blu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "69bb92614208c413f3ef1d024dde1d49880bc316",
+       "lines": "99-99",
+       "path": "crates/ui-egui/src/prefs/prefs_ui/appearance.rs",
+       "quote": "pub(super) const LIGHT_THEME_OPTIONS"
+      }
+     ],
+     "text": {
+      "en": "There are light and dark themes to choose from in the preferences.",
+      "it": "Ci sono temi chiari e temi scuri, tra cui scegliere nelle preferenze."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "69bb92614208c413f3ef1d024dde1d49880bc316",
+       "lines": "34-38",
+       "path": "crates/ui-egui/src/prefs/prefs_ui/appearance.rs",
+       "quote": "AppearanceMode::Auto => system == Some(egui::Theme::Light),"
+      }
+     ],
+     "text": {
+      "en": "In automatic mode the program chooses between light and dark themes by looking at the system.",
+      "it": "Con la modalità automatica il programma sceglie tra tema chiaro e scuro guardando il sistema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a94504da4f949d1da006b8aa63ecad80ee50211c",
+       "lines": "17-17",
+       "path": "crates/engine/src/session/execute.rs",
+       "quote": "pub fn execute(&mut self, id: &str, params: Value) -> Result<Value> {"
+      }
+     ],
+     "text": {
+      "en": "`execute` runs the command named by `id`, with the `params` it receives, and returns a JSON result.",
+      "it": "`execute` esegue il comando indicato da `id`, con i parametri `params`, e restituisce un risultato in JSON."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31e29abe23e4c3906e1fa76838ce05c30dadcbc9",
+       "lines": "1716-1716",
+       "path": "crates/engine/src/jobs.rs",
+       "quote": "pub(crate) fn dispatch(&mut self, id: &str, params: Value, background: bool) -> Result<Started> {"
+      }
+     ],
+     "text": {
+      "en": "`dispatch` takes a `background` flag that separates a normal run from a background run.",
+      "it": "`dispatch` riceve il flag `background`, che distingue un'esecuzione normale da una in background."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ef4eae9be23961d43429c3c60484339bbee7910d",
+       "lines": "203-204",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "pub struct Session {"
+      },
+      {
+       "blob": "ef4eae9be23961d43429c3c60484339bbee7910d",
+       "lines": "203-204",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "docs: Vec<DocState>,"
+      }
+     ],
+     "text": {
+      "en": "The `Session` type holds `docs`, the list of document states.",
+      "it": "Il tipo `Session` contiene `docs`, la lista degli stati dei documenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "413002248a8bd12300a92489641f459d12e779cc",
+       "lines": "7-7",
+       "path": "apps/photocraft/Cargo.toml",
+       "quote": "PhotoCraft: an open-source, native image editor"
+      }
+     ],
+     "text": {
+      "en": "PhotoCraft is a native, open-source image editor, built as a free alternative to Photoshop.",
+      "it": "PhotoCraft è un editor di immagini nativo e open source, che nasce come alternativa libera a Photoshop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a94504da4f949d1da006b8aa63ecad80ee50211c",
+       "lines": "9-9",
+       "path": "crates/engine/src/session/execute.rs",
+       "quote": "Run a command by id with JSON params."
+      }
+     ],
+     "text": {
+      "en": "The program runs its actions as commands, each with a name and parameters.",
+      "it": "Il programma esegue le azioni come comandi, ognuno con un nome e dei parametri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a94504da4f949d1da006b8aa63ecad80ee50211c",
+       "lines": "11-13",
+       "path": "crates/engine/src/session/execute.rs",
+       "quote": "one step per slider drag"
+      }
+     ],
+     "text": {
+      "en": "Consecutive edits of the same kind, such as dragging a slider, count as one step to undo.",
+      "it": "Modifiche consecutive dello stesso tipo, come il trascinamento di un cursore, contano come un solo passo da annullare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae7fa8a32e3df607759964a863ee88670492dc80",
+       "lines": "1-1",
+       "path": "apps/photocraft/src/control_server.rs",
+       "quote": "Localhost JSON-lines control server"
+      }
+     ],
+     "text": {
+      "en": "Another program can drive PhotoCraft through a local connection on the same computer.",
+      "it": "Un altro programma può guidare PhotoCraft tramite una connessione locale sullo stesso computer."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.23.1"
+}

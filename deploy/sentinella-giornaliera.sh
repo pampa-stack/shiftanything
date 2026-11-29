@@ -58,7 +58,17 @@ main() {
   author="$(gh api user --jq .login 9>&-)"
   work="$(mktemp -d)"
 
-  python3 "$copy/tools/aggiorna_release.py" --docs-baseline "$copy/tools/doc-hashes.json" \
+  # Le voci AI (#115) si guardano se la baseline c'è già nel ramo letto: prima dell'unione il timer gira come prima.
+  local ai_flags=()  # vuoto è normale: con set -u bash 3.2 (Mac) vuole ${nome[@]+"${nome[@]}"}
+  local ai_files=(tools/ai-baseline.json tools/ai_catalogo.py crates/core/ai.json crates/core/ai-testi.json crates/core/ai-programmi.json crates/core/ai-categorie.json)
+  local ai_ready=1 ai_file
+  for ai_file in "${ai_files[@]}"; do
+    [ -f "$copy/$ai_file" ] || ai_ready=0
+  done
+  if [ "$ai_ready" = 1 ]; then
+    ai_flags=(--ai-baseline "$copy/tools/ai-baseline.json")
+  fi
+  python3 "$copy/tools/aggiorna_release.py" --docs-baseline "$copy/tools/doc-hashes.json" ${ai_flags[@]+"${ai_flags[@]}"} \
     --output "$work/snapshot" "$@" > "$work/release-watch.log" 9>&-
   python3 - "$work/snapshot/release-report.json" 9>&- <<'PY'
 import json
@@ -68,7 +78,10 @@ report = json.load(open(sys.argv[1], encoding="utf-8"))
 if not report["checked"]:
     sys.exit("Nessuna release letta: rete o GitHub non raggiungibili")
 print(f"Release lette: {len(report['checked'])}, app saltate: {len(report['skipped'])}, "
-      f"pagine cambiate: {len(report.get('doc_changes', []))}, pagine saltate: {len(report.get('doc_skipped', []))}")
+      f"pagine cambiate: {len(report.get('doc_changes', []))}, pagine saltate: {len(report.get('doc_skipped', []))}, "
+      f"voci AI cambiate: {len(report.get('ai_changes', []))}")
+if report.get("ai_skipped"):
+    print(f"  voci AI saltate: {report['ai_skipped']}")
 reasons = {}
 for item in report["skipped"] + report.get("doc_skipped", []):
     reasons.setdefault(item["reason"], []).append(item["id"])
@@ -76,7 +89,7 @@ for reason, ids in sorted(reasons.items()):
     print(f"  saltate per {reason}: {' '.join(sorted(ids))}")
 PY
   python3 "$copy/tools/apri_issue_aggiornamenti.py" --report "$work/snapshot/release-report.json" \
-    --repo "$repo" --author "$author" "${issue_flags[@]}" 9>&-
+    --repo "$repo" --author "$author" ${issue_flags[@]+"${issue_flags[@]}"} 9>&-
 }
 
 # Il checkout può riscrivere questo stesso file mentre gira: bash legge prima tutta la funzione,

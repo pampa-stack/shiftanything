@@ -820,6 +820,44 @@ pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platf
     pick_asset(release, &stems, platform, &kinds).is_some()
 }
 
+/// Whether the card may offer an install on `platform`: a verified GitHub recipe or a Flathub route.
+pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
+    recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)
+}
+
+/// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
+/// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
+fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
+    const WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
+    const MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+    const LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
+    const TABLE: [(&str, &[Platform]); 22] = [
+        ("atomic-chat", &[WINDOWS, LINUX]),
+        ("pdfsam-basic", &[WINDOWS, LINUX]),
+        ("qownnotes", &[WINDOWS, LINUX]),
+        ("drawpile", &[WINDOWS, LINUX]),
+        ("flameshot", &[WINDOWS, LINUX]),
+        ("nomacs", &[WINDOWS, LINUX]),
+        ("qalculate", &[WINDOWS, LINUX]),
+        ("pdfarranger", &[WINDOWS, LINUX]),
+        ("jasp", &[WINDOWS, LINUX]),
+        ("screentogif", &[WINDOWS]),
+        ("locally-uncensored", &[WINDOWS, MAC, LINUX]),
+        ("solidcraft", &[WINDOWS, MAC, LINUX]),
+        ("ruffle", &[MAC, LINUX]),
+        ("sigil", &[MAC, LINUX]),
+        ("karing", &[MAC, LINUX]),
+        ("aiderdesk", &[MAC, LINUX]),
+        ("openclaw", &[MAC, LINUX]),
+        ("localai", &[MAC, LINUX]),
+        ("openmausbot", &[MAC, LINUX]),
+        ("codenomad", &[LINUX]),
+        ("chainner", &[LINUX]),
+        ("rescuezilla", &[LINUX]),
+    ];
+    TABLE.iter().find(|(id, _)| stems.contains(id)).map(|(_, systems)| *systems)
+}
+
 /// Recipe validation is separate from the publisher's list of supported platforms.
 pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     use crate::curated::{
@@ -884,11 +922,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return false;
     }
-    // JASP's reviewed GitHub recipe is the Windows x64 MSI (receipts for v0.98.8 and v0.99.0, #103).
-    // Linux x64 stays verified because its Flathub route is what the catalog verified there; the
-    // interface gates the install button on this answer. Every other system has no recipe (#129).
-    if stems.contains(&crate::curated::JASP.id) {
-        return platform == linux_x64;
+    // Apps whose recipe covers some systems only are offered exactly where the catalog verified them (#149).
+    if let Some(systems) = verified_systems(stems) {
+        return systems.contains(&platform);
     }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
@@ -1014,13 +1050,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_lot_appimage_app_with_a_mac_dmg_is_verified_on_apple_silicon_and_keeps_its_rule_elsewhere() {
+    fn a_lot_appimage_app_with_a_mac_dmg_is_verified_on_apple_silicon_and_nowhere_it_was_not_proven() {
         let lu = [crate::curated::LOCALLY_UNCENSORED.id];
         assert!(recipe_platform_verified(&lu, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
         assert!(!recipe_platform_verified(&lu, Platform { os: Os::MacOs, arch: Arch::X64 }));
         assert!(recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::X64 }));
-        assert!(recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::Arm64 }));
-        assert!(recipe_platform_verified(&lu, Platform { os: Os::FreeBsd, arch: Arch::X64 }));
+        assert!(!recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&lu, Platform { os: Os::FreeBsd, arch: Arch::X64 }));
     }
 
     #[test]
@@ -1115,6 +1151,153 @@ mod tests {
             for (arch, arch_name) in [(Arch::X64, "x64"), (Arch::Arm64, "arm64")] {
                 let platform = Platform { os, arch };
                 assert_eq!(recipe_platform_verified(&["jasp"], platform), verified(name, arch_name), "jasp on {platform:?}");
+            }
+        }
+    }
+
+    /// What the launcher proved, per system: the verified list names the app, or its Flathub route covers the system.
+    fn proven(list: &serde_json::Value, app: &crate::CraftApp, platform: Platform) -> bool {
+        let (os, arch) = (
+            match platform.os {
+                Os::Windows => "windows",
+                Os::MacOs => "macos",
+                Os::Linux => "linux",
+                Os::FreeBsd => "freebsd",
+            },
+            if platform.arch == Arch::X64 { "x64" } else { "arm64" },
+        );
+        list[os][arch].as_array().is_some_and(|ids| app.stems().any(|stem| ids.iter().any(|id| id == stem)))
+            || crate::flathub::supported(app.id, platform)
+    }
+
+    fn verified_list() -> serde_json::Value {
+        serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap()
+    }
+
+    const EVERY_SYSTEM: [Platform; 8] = [
+        Platform { os: Os::Windows, arch: Arch::X64 },
+        Platform { os: Os::Windows, arch: Arch::Arm64 },
+        Platform { os: Os::MacOs, arch: Arch::X64 },
+        Platform { os: Os::MacOs, arch: Arch::Arm64 },
+        Platform { os: Os::Linux, arch: Arch::X64 },
+        Platform { os: Os::Linux, arch: Arch::Arm64 },
+        Platform { os: Os::FreeBsd, arch: Arch::X64 },
+        Platform { os: Os::FreeBsd, arch: Arch::Arm64 },
+    ];
+
+    /// The 15 official Craft apps are offered on Mac Intel, Linux arm64 and FreeBSD through packages named by the
+    /// launcher's own convention, and the verified list has no entry there. Taking those systems away from users who may
+    /// run them today is a product decision, not a fix (#149). MaterialCraft and MailCraft are the example apps that the
+    /// engine and window tests use for releases nobody cycled (`linux_receipts::EXEMPT`, `tests/ui.rs`): taking a system
+    /// away from them breaks those tests, so they need an app of their own first.
+    /// The list only shrinks: a name that no longer offers an unproven system fails `the_written_exceptions_are_still_needed`.
+    const SUITE_OFFERED_WITHOUT_LIST: [&str; 17] = [
+        "photocraft",
+        "vectorcraft",
+        "filmcraft",
+        "lightcraft",
+        "pdfcraft",
+        "effectcraft",
+        "anicraft",
+        "designcraft",
+        "figcraft",
+        "soundcraft",
+        "wordcraft",
+        "deckcraft",
+        "cadcraft",
+        "gridcraft",
+        "texturecraft",
+        "materialcraft",
+        "mailcraft",
+    ];
+
+    #[test]
+    fn no_card_offers_a_system_without_a_recipe_and_a_proof() {
+        let list = verified_list();
+        let mut offered_without_proof = vec![];
+        for app in crate::curated::NATIVE_APPS.iter().filter(|app| !SUITE_OFFERED_WITHOUT_LIST.contains(&app.id)) {
+            let stems: Vec<&str> = app.stems().collect();
+            for platform in EVERY_SYSTEM {
+                if recipe_platform_verified(&stems, platform) && !proven(&list, app, platform) {
+                    offered_without_proof.push(format!("{} on {:?} {:?}", app.id, platform.os, platform.arch));
+                }
+            }
+        }
+        assert!(offered_without_proof.is_empty(), "offered without a recipe and a proof: {offered_without_proof:#?}");
+    }
+
+    #[test]
+    fn the_written_exceptions_are_still_needed() {
+        let list = verified_list();
+        for id in SUITE_OFFERED_WITHOUT_LIST {
+            let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog any more"));
+            let stems: Vec<&str> = app.stems().collect();
+            assert!(
+                EVERY_SYSTEM.iter().any(|platform| recipe_platform_verified(&stems, *platform) && !proven(&list, app, *platform)),
+                "{id} no longer offers an unproven system: take it out of the exceptions"
+            );
+        }
+    }
+
+    #[test]
+    fn apps_with_a_recipe_on_some_systems_are_offered_exactly_where_the_catalog_verified_them() {
+        let list = verified_list();
+        for id in [
+            "atomic-chat",
+            "pdfsam-basic",
+            "qownnotes",
+            "drawpile",
+            "flameshot",
+            "nomacs",
+            "qalculate",
+            "pdfarranger",
+            "jasp",
+            "screentogif",
+            "locally-uncensored",
+            "solidcraft",
+            "ruffle",
+            "sigil",
+            "karing",
+            "aiderdesk",
+            "openclaw",
+            "localai",
+            "openmausbot",
+            "codenomad",
+            "chainner",
+            "rescuezilla",
+        ] {
+            let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog"));
+            let stems: Vec<&str> = app.stems().collect();
+            for platform in EVERY_SYSTEM {
+                assert_eq!(recipe_platform_verified(&stems, platform), proven(&list, app, platform), "{id} on {platform:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn every_flathub_routed_card_is_offerable_on_linux_x64_and_nowhere_else_by_that_route() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mut routed = 0;
+        for app in crate::curated::NATIVE_APPS.iter().filter(|app| crate::flathub::supported(app.id, linux)) {
+            routed += 1;
+            let stems: Vec<&str> = app.stems().collect();
+            assert!(offered_on(app.id, &stems, linux), "{} has a Flathub route and the button would stay disabled", app.id);
+            for other in EVERY_SYSTEM.into_iter().filter(|platform| *platform != linux) {
+                assert_eq!(offered_on(app.id, &stems, other), recipe_platform_verified(&stems, other), "{} on {other:?}", app.id);
+            }
+        }
+        assert!(routed >= 60, "{routed} cards have a Flathub route: the catalog or the list changed");
+    }
+
+    #[test]
+    fn a_flathub_route_makes_the_card_offerable_where_the_github_recipe_is_not() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        for id in ["ksnip", "frescobaldi", "pdf4qt", "mumble", "logseq"] {
+            assert!(!recipe_platform_verified(&[id], linux), "{id}: the GitHub recipe is Windows only");
+            assert!(offered_on(id, &[id], linux), "{id} has a Flathub route on Linux x64");
+            for other in EVERY_SYSTEM.into_iter().filter(|platform| *platform != linux && !(platform.os == Os::Windows && platform.arch == Arch::X64))
+            {
+                assert!(!offered_on(id, &[id], other), "{id} on {other:?}");
             }
         }
     }

@@ -1,0 +1,497 @@
+{
+ "checked": {
+  "commit": "8c17ef6ede52bf95c8b98c530d5d50cb315a134d",
+  "content_sha256": "25707e163fecac3a28ef87eeb57338e670a41f782b1064c3463d77b0e27fb99e"
+ },
+ "commit": "8c17ef6ede52bf95c8b98c530d5d50cb315a134d",
+ "faq": [
+  {
+   "answer": {
+    "en": "Harbor keeps container images in a single place and decides who can use them, so the team has a secure store.",
+    "it": "Harbor conserva le immagini dei container in un posto solo e decide chi può usarle, così il team ha un archivio sicuro."
+   },
+   "cites": [
+    {
+     "blob": "38830844d2ba60f5dfa02c4c212ccd137226a43a",
+     "lines": "25",
+     "path": "README.md",
+     "quote": "Harbor is an open source trusted cloud native registry project that stores, signs, and scans content."
+    },
+    {
+     "blob": "38830844d2ba60f5dfa02c4c212ccd137226a43a",
+     "lines": "33",
+     "path": "README.md",
+     "quote": "Users access different repositories through 'projects'"
+    }
+   ],
+   "question": {
+    "en": "What is Harbor for?",
+    "it": "A cosa serve Harbor?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Images are stored in the folder named by the data_volume setting in the configuration file, which by default is the data folder. The database has its own separate volume.",
+    "it": "Le immagini stanno nella cartella indicata dalla voce data_volume del file di configurazione, che di default è la cartella data. Il database ha un suo volume separato."
+   },
+   "cites": [
+    {
+     "blob": "6b4540c6127ef6f2ab542bed4f7f97e8bc14c3da",
+     "lines": "66",
+     "path": "make/harbor.yml.tmpl",
+     "quote": "data_volume: /data"
+    },
+    {
+     "blob": "4b8086e400bba3a23f3085ed38308a814e614146",
+     "lines": "5",
+     "path": "make/photon/db/Dockerfile",
+     "quote": "VOLUME /var/lib/postgresql/data"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Linux server with Docker and docker-compose, plus a configuration file where you set the address used to reach Harbor.",
+    "it": "Serve un server Linux con Docker e docker-compose, più un file di configurazione in cui indichi l'indirizzo con cui raggiungere Harbor."
+   },
+   "cites": [
+    {
+     "blob": "38830844d2ba60f5dfa02c4c212ccd137226a43a",
+     "lines": "57",
+     "path": "README.md",
+     "quote": "docker 20.10.10-ce+ and docker-compose 1.18.0+"
+    },
+    {
+     "blob": "6b4540c6127ef6f2ab542bed4f7f97e8bc14c3da",
+     "lines": "3",
+     "path": "make/harbor.yml.tmpl",
+     "quote": "The IP address or hostname to access admin UI and registry service."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "harbor",
+ "model": "claude-haiku-5-5",
+ "release": "v2.15.5",
+ "repo": "https://github.com/goharbor/harbor",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "178",
+       "path": "src/core/main.go",
+       "quote": "log.Info(\"initializing configurations...\")"
+      },
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "218",
+       "path": "src/core/main.go",
+       "quote": "log.Info(\"The database has been migrated successfully\")"
+      },
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "263",
+       "path": "src/core/main.go",
+       "quote": "server.RegisterRoutes()"
+      },
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "327",
+       "path": "src/core/main.go",
+       "quote": "web.RunWithMiddleWares(\"\", middlewares.MiddleWares()...)"
+      }
+     ],
+     "text": {
+      "en": "`main` in `src/core/main.go` configures the system, migrates the database, registers the routes and starts the web server, in this order.",
+      "it": "`main` in `src/core/main.go` configura il sistema, migra il database, registra le rotte e avvia il server web, in questo ordine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "334",
+       "path": "src/core/main.go",
+       "quote": "func registerScanners(ctx context.Context) {"
+      },
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "348",
+       "path": "src/core/main.go",
+       "quote": "log.Info(\"Removing Trivy scanner\")"
+      },
+      {
+       "blob": "d4aafe706fdbafe58b52cf45c60dc2437cb5be8d",
+       "lines": "349",
+       "path": "src/core/main.go",
+       "quote": "uninstallScannerNames = append(uninstallScannerNames, trivyScanner)"
+      }
+     ],
+     "text": {
+      "en": "`registerScanners` registers the `Trivy` scanner when the configuration enables it, otherwise it removes it.",
+      "it": "`registerScanners` registra lo scanner `Trivy` se la configurazione lo prevede, altrimenti lo rimuove."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "52",
+       "path": "src/core/service/token/creator.go",
+       "quote": "func InitCreators() {"
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "60",
+       "path": "src/core/service/token/creator.go",
+       "quote": "creatorMap[Registry] = &generalCreator{"
+      },
+      {
+       "blob": "858b411e2629d3c250154eacf816f468f8c32f8d",
+       "lines": "49",
+       "path": "src/pkg/token/token.go",
+       "quote": "func (tk *Token) Raw() (string, error) {"
+      },
+      {
+       "blob": "858b411e2629d3c250154eacf816f468f8c32f8d",
+       "lines": "54",
+       "path": "src/pkg/token/token.go",
+       "quote": "raw, err := tk.Token.SignedString(key)"
+      }
+     ],
+     "text": {
+      "en": "`InitCreators` prepares `creatorMap` for the registry service, and `Raw` signs the token with `SignedString`.",
+      "it": "`InitCreators` prepara `creatorMap` per il servizio registry, e `Raw` firma il token con `SignedString`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "da561a875b58a1634a486c4332506f1e67725258",
+       "lines": "21",
+       "path": "make/photon/core/Dockerfile",
+       "quote": "ENTRYPOINT [\"/harbor/entrypoint.sh\"]"
+      },
+      {
+       "blob": "f6565ff386e94d5909e08931604a9970560c833e",
+       "lines": "20",
+       "path": "make/photon/registry/Dockerfile",
+       "quote": "VOLUME [\"/storage\"]"
+      },
+      {
+       "blob": "4b8086e400bba3a23f3085ed38308a814e614146",
+       "lines": "5",
+       "path": "make/photon/db/Dockerfile",
+       "quote": "VOLUME /var/lib/postgresql/data"
+      }
+     ],
+     "text": {
+      "en": "Harbor is made of several separate parts, each in its own container: the core, the registry and the database.",
+      "it": "Harbor è fatto da più parti separate, ognuna in un proprio contenitore: il core, il registry e il database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d954d4d6e4c32827ef8be09e4df8467f1bb071ce",
+       "lines": "39",
+       "path": "src/server/route.go",
+       "quote": "web.Router(\"/c/login\", &controllers.CommonController{}, \"post:Login\")"
+      },
+      {
+       "blob": "d954d4d6e4c32827ef8be09e4df8467f1bb071ce",
+       "lines": "48",
+       "path": "src/server/route.go",
+       "quote": "web.Router(\"/api/internal/renameadmin\", &api.InternalAPI{}, \"post:RenameAdmin\")"
+      }
+     ],
+     "text": {
+      "en": "Login and some internal APIs are routes registered in the core, the program that handles the main requests.",
+      "it": "Il login e alcune API interne sono rotte registrate nel core, cioè nel programma che gestisce le richieste principali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "171",
+       "path": "src/core/service/token/creator.go",
+       "quote": "a.Actions = scopeList"
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "219",
+       "path": "src/core/service/token/creator.go",
+       "quote": "return MakeToken(r.Context(), ctx.GetUsername(), g.service, access)"
+      }
+     ],
+     "text": {
+      "en": "When a user asks to download or upload an image, the core answers with a token that lists only the allowed actions.",
+      "it": "Quando un utente chiede di scaricare o caricare un'immagine, il core risponde con un token che elenca solo le azioni permesse."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0c05db5a4b90c0c90aed82c834d8da5feb40cfa3",
+       "lines": "32",
+       "path": "src/portal/src/app/account/sign-in/sign-in.component.scss",
+       "quote": ".login-wrapper {"
+      },
+      {
+       "blob": "0c05db5a4b90c0c90aed82c834d8da5feb40cfa3",
+       "lines": "123",
+       "path": "src/portal/src/app/account/sign-in/sign-in.component.scss",
+       "quote": "border-bottom: 1px solid var(--clr-forms-border-color) !important;"
+      }
+     ],
+     "text": {
+      "en": "The sign-in screen has the `login-wrapper` class and uses `--clr-forms-border-color` for the field borders.",
+      "it": "La schermata di accesso ha la classe `login-wrapper` e usa `--clr-forms-border-color` per i bordi dei campi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9817fff0c28a09cc63e7ec99aa3709257921678a",
+       "lines": "42",
+       "path": "src/portal/package.json",
+       "quote": "\"@clr/angular\": \"18.0.0\","
+      },
+      {
+       "blob": "9817fff0c28a09cc63e7ec99aa3709257921678a",
+       "lines": "44",
+       "path": "src/portal/package.json",
+       "quote": "\"@clr/ui\": \"18.0.0\","
+      }
+     ],
+     "text": {
+      "en": "The manifest declares `@clr/ui` and `@clr/angular`, both at version `18.0.0`.",
+      "it": "Il manifest dichiara `@clr/ui` e `@clr/angular`, entrambi alla versione `18.0.0`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7ef446393bcdf4b6c8bab8cd645bc800f9eb80fc",
+       "lines": "1",
+       "path": "src/portal/src/app/base/harbor-shell/harbor-shell.component.scss",
+       "quote": ".side-nav-override {"
+      },
+      {
+       "blob": "7ef446393bcdf4b6c8bab8cd645bc800f9eb80fc",
+       "lines": "2",
+       "path": "src/portal/src/app/base/harbor-shell/harbor-shell.component.scss",
+       "quote": "box-shadow: 6px 0 0 0 #ccc;"
+      }
+     ],
+     "text": {
+      "en": "The app shell uses the `side-nav-override` class with a fixed shadow in the `#ccc` color.",
+      "it": "La shell dell'app usa la classe `side-nav-override` con un'ombra fissa di colore `#ccc`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9817fff0c28a09cc63e7ec99aa3709257921678a",
+       "lines": "4",
+       "path": "src/portal/package.json",
+       "quote": "\"description\": \"Harbor UI with Clarity\","
+      },
+      {
+       "blob": "9817fff0c28a09cc63e7ec99aa3709257921678a",
+       "lines": "44",
+       "path": "src/portal/package.json",
+       "quote": "\"@clr/ui\": \"18.0.0\","
+      }
+     ],
+     "text": {
+      "en": "The web interface is built with Clarity, a set of ready-made graphic components.",
+      "it": "L'interfaccia web è costruita con Clarity, un insieme di componenti grafici già pronti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c05db5a4b90c0c90aed82c834d8da5feb40cfa3",
+       "lines": "123",
+       "path": "src/portal/src/app/account/sign-in/sign-in.component.scss",
+       "quote": "border-bottom: 1px solid var(--clr-forms-border-color) !important;"
+      },
+      {
+       "blob": "0c05db5a4b90c0c90aed82c834d8da5feb40cfa3",
+       "lines": "135",
+       "path": "src/portal/src/app/account/sign-in/sign-in.component.scss",
+       "quote": "border-bottom-color: var(--clr-forms-focused-color) !important;"
+      }
+     ],
+     "text": {
+      "en": "The borders of input fields take their color from a theme variable, not from a fixed value.",
+      "it": "I bordi dei campi di inserimento prendono il colore da una variabile di tema, non da un valore fisso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c05db5a4b90c0c90aed82c834d8da5feb40cfa3",
+       "lines": "91",
+       "path": "src/portal/src/app/account/sign-in/sign-in.component.scss",
+       "quote": ".back-icon {"
+      },
+      {
+       "blob": "0c05db5a4b90c0c90aed82c834d8da5feb40cfa3",
+       "lines": "96",
+       "path": "src/portal/src/app/account/sign-in/sign-in.component.scss",
+       "quote": "color: #007cbb;"
+      }
+     ],
+     "text": {
+      "en": "Some colors are instead fixed in the code, for example the one of the back icon on the sign-in screen.",
+      "it": "Alcuni colori invece sono fissi nel codice, per esempio quello dell'icona di ritorno nella schermata di accesso."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d954d4d6e4c32827ef8be09e4df8467f1bb071ce",
+       "lines": "59",
+       "path": "src/server/route.go",
+       "quote": "web.Router(\"/service/token\", &token.Handler{})"
+      }
+     ],
+     "text": {
+      "en": "Token requests go through the `/service/token` route, registered with the `token.Handler` type.",
+      "it": "Le richieste di token passano dalla rotta `/service/token`, registrata con il tipo `token.Handler`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "198",
+       "path": "src/core/service/token/creator.go",
+       "quote": "func (g generalCreator) Create(r *http.Request) (*models.Token, error) {"
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "215",
+       "path": "src/core/service/token/creator.go",
+       "quote": "err = filterAccess(r.Context(), access, project.Ctl, g.filterMap)"
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "219",
+       "path": "src/core/service/token/creator.go",
+       "quote": "return MakeToken(r.Context(), ctx.GetUsername(), g.service, access)"
+      }
+     ],
+     "text": {
+      "en": "The `Create` method of `generalCreator` applies `filterAccess` and then calls `MakeToken` to issue the token.",
+      "it": "Il metodo `Create` del tipo `generalCreator` applica `filterAccess` e poi chiama `MakeToken` per emettere il token."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "147",
+       "path": "src/core/service/token/creator.go",
+       "quote": "func (rep repositoryFilter) filter(ctx context.Context, ctl project.Controller,"
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "168",
+       "path": "src/core/service/token/creator.go",
+       "quote": "for s := range resourceScopes(ctx, resource) {"
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "171",
+       "path": "src/core/service/token/creator.go",
+       "quote": "a.Actions = scopeList"
+      }
+     ],
+     "text": {
+      "en": "`repositoryFilter` computes the allowed actions through `resourceScopes` and writes them into `a.Actions`.",
+      "it": "`repositoryFilter` calcola le azioni permesse tramite `resourceScopes` e le scrive in `a.Actions`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "38830844d2ba60f5dfa02c4c212ccd137226a43a",
+       "lines": "25",
+       "path": "README.md",
+       "quote": "Harbor is an open source trusted cloud native registry project that stores, signs, and scans content."
+      }
+     ],
+     "text": {
+      "en": "Harbor is a registry for container images: it keeps them, signs them and checks them for security problems.",
+      "it": "Harbor è un registry per immagini di container: le conserva, le firma e le controlla per la sicurezza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "38830844d2ba60f5dfa02c4c212ccd137226a43a",
+       "lines": "33",
+       "path": "README.md",
+       "quote": "Users access different repositories through 'projects'"
+      }
+     ],
+     "text": {
+      "en": "Images are grouped into projects, and the same user can have different permissions on different projects.",
+      "it": "Le immagini sono raccolte in progetti, e lo stesso utente può avere permessi diversi su progetti diversi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "41",
+       "path": "src/core/service/token/creator.go",
+       "quote": "rbac.ActionDelete: \"delete\","
+      },
+      {
+       "blob": "4fd85c29e3ebf84125a516525e8f44b4335fef1c",
+       "lines": "171",
+       "path": "src/core/service/token/creator.go",
+       "quote": "a.Actions = scopeList"
+      }
+     ],
+     "text": {
+      "en": "For example, a user may or may not be allowed to delete an image in a project, depending on the permissions it has in that project.",
+      "it": "Ad esempio, un utente può avere il permesso di eliminare un'immagine in un progetto oppure non averlo, a seconda dei permessi che ha in quel progetto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.15.5"
+}

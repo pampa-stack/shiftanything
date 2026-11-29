@@ -1,0 +1,493 @@
+{
+ "checked": {
+  "commit": "a072d91db2e9f860a21821c4f3cbc74e860a4fdd",
+  "content_sha256": "46cd7d784c42a5f5c943de41e55e2b849256eeeca9957cb78ebf65598fa5a87a"
+ },
+ "commit": "a072d91db2e9f860a21821c4f3cbc74e860a4fdd",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to organise work on a column board and to have a coding agent carry out tasks, each in a separate space.",
+    "it": "Serve a organizzare il lavoro con una lavagna a colonne e a far eseguire le attività a un agente di programmazione, in uno spazio separato per ciascuna."
+   },
+   "cites": [
+    {
+     "blob": "32c6ed4ccd4649a9c78058a694dbbc1297c421a8",
+     "lines": "29",
+     "path": "README.md",
+     "quote": "Use kanban issues to plan work, either privately or with your team."
+    },
+    {
+     "blob": "13d3d6671136b06f25e55dea9c4d04091616bec1",
+     "lines": "6",
+     "path": "docs/cloud/kanban-board.mdx",
+     "quote": "The kanban board is your primary view for managing work."
+    }
+   ],
+   "question": {
+    "en": "What is Vibe Kanban for?",
+    "it": "A cosa serve Vibe Kanban?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Data is kept in a database, a file-based store that the program creates in its data folder on the computer where you start it.",
+    "it": "I dati sono conservati in un database, cioè un archivio su file, creato dal programma nella sua cartella di dati sul computer dove lo avvii."
+   },
+   "cites": [
+    {
+     "blob": "e3fe56327d4fef3b238358fa18932a5a792e771c",
+     "lines": "8",
+     "path": "crates/db/src/lib.rs",
+     "quote": "use utils::assets::asset_dir;"
+    },
+    {
+     "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+     "lines": "75",
+     "path": "crates/server/src/main.rs",
+     "quote": "let host = std::env::var(\"HOST\").unwrap_or_else(|_| \"127.0.0.1\".to_string());"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You must already be signed in to a coding agent, such as Claude Code, and then a single command starts the app.",
+    "it": "Devi essere già collegato a un agente di programmazione, come Claude Code, e poi basta un solo comando per avviare l'app."
+   },
+   "cites": [
+    {
+     "blob": "32c6ed4ccd4649a9c78058a694dbbc1297c421a8",
+     "lines": "49",
+     "path": "README.md",
+     "quote": "Make sure you have authenticated with your favourite coding agent."
+    },
+    {
+     "blob": "32c6ed4ccd4649a9c78058a694dbbc1297c421a8",
+     "lines": "40",
+     "path": "README.md",
+     "quote": "One command. Describe the work, review the diff, ship it."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "vibe-kanban",
+ "model": "claude-haiku-5-5",
+ "release": "v0.1.46.1794744340",
+ "repo": "https://github.com/BloopAI/vibe-kanban",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "32",
+       "path": "crates/server/src/main.rs",
+       "quote": "#[tokio::main]"
+      },
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "47",
+       "path": "crates/server/src/main.rs",
+       "quote": "tracing_subscriber::registry()"
+      },
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "55",
+       "path": "crates/server/src/main.rs",
+       "quote": "let deployment = startup::initialize_deployment(shutdown_token.clone()).await?;"
+      }
+     ],
+     "text": {
+      "en": "The `main` entry point is marked with `#[tokio::main]`, sets up logging with `tracing_subscriber`, and then starts the deployment with `startup::initialize_deployment`.",
+      "it": "Il punto d'ingresso `main` è marcato con `#[tokio::main]`, configura i log con `tracing_subscriber` e poi avvia il deployment con `startup::initialize_deployment`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "155",
+       "path": "crates/server/src/main.rs",
+       "quote": "perform_cleanup_actions(&deployment).await;"
+      },
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "199",
+       "path": "crates/server/src/main.rs",
+       "quote": ".kill_all_running_processes()"
+      }
+     ],
+     "text": {
+      "en": "On shutdown, `perform_cleanup_actions` asks `kill_all_running_processes` to stop any execution processes still running.",
+      "it": "Alla chiusura, `perform_cleanup_actions` chiede a `kill_all_running_processes` di terminare i processi di esecuzione ancora attivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a9d9c6fc3ce2aa64f60618d6b13a8d5f4e6db21",
+       "lines": "4",
+       "path": "Cargo.toml",
+       "quote": "    \"crates/api-types\","
+      },
+      {
+       "blob": "8a9d9c6fc3ce2aa64f60618d6b13a8d5f4e6db21",
+       "lines": "11",
+       "path": "Cargo.toml",
+       "quote": "\"crates/executors\","
+      }
+     ],
+     "text": {
+      "en": "The repository is a Cargo workspace: the members list in Cargo.toml includes many Rust crates, among them the executors crate.",
+      "it": "Il repository è un workspace Cargo: l'elenco members in Cargo.toml include molti crate Rust, tra cui quello degli executors."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3374ad11edad73d1d0731a424e489b684812e098",
+       "lines": "10",
+       "path": "crates/server/src/routes/frontend.rs",
+       "quote": "#[folder = \"../../packages/local-web/dist\"]"
+      },
+      {
+       "blob": "5ffdd07413cfed95031b06c481c3f27b4d94014d",
+       "lines": "85",
+       "path": "crates/server/src/routes/mod.rs",
+       "quote": ".nest(\"/api\", api_routes)"
+      }
+     ],
+     "text": {
+      "en": "The program is a single local service: it answers the interface requests under /api and contains the already built web pages inside it.",
+      "it": "Il programma è un solo servizio locale: risponde alle richieste dell'interfaccia sotto /api e contiene al suo interno le pagine web già preparate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3374ad11edad73d1d0731a424e489b684812e098",
+       "lines": "39",
+       "path": "crates/server/src/routes/frontend.rs",
+       "quote": "For SPA routing, serve index.html for unknown routes"
+      }
+     ],
+     "text": {
+      "en": "If you ask for a page that does not exist, the server still returns the main page, so navigation inside the app keeps working.",
+      "it": "Se chiedi una pagina che non esiste, il server restituisce comunque la pagina principale, così la navigazione dentro l'app continua a funzionare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e3fe56327d4fef3b238358fa18932a5a792e771c",
+       "lines": "8",
+       "path": "crates/db/src/lib.rs",
+       "quote": "use utils::assets::asset_dir;"
+      },
+      {
+       "blob": "e3fe56327d4fef3b238358fa18932a5a792e771c",
+       "lines": "12",
+       "path": "crates/db/src/lib.rs",
+       "quote": "async fn run_migrations(pool: &Pool<Sqlite>) -> Result<(), Error> {"
+      }
+     ],
+     "text": {
+      "en": "The app's data is handled with a database, and at startup the program prepares that database by applying its updates.",
+      "it": "I dati dell'app sono gestiti con un database, e all'avvio il programma prepara quel database applicandone gli aggiornamenti."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "63828c31758fd209963f705e54aa60b289f39835",
+       "lines": "23",
+       "path": "packages/local-web/src/app/providers/ThemeProvider.tsx",
+       "quote": "const root = window.document.documentElement;"
+      },
+      {
+       "blob": "63828c31758fd209963f705e54aa60b289f39835",
+       "lines": "37",
+       "path": "packages/local-web/src/app/providers/ThemeProvider.tsx",
+       "quote": "root.classList.add(theme.toLowerCase());"
+      },
+      {
+       "blob": "63828c31758fd209963f705e54aa60b289f39835",
+       "lines": "28",
+       "path": "packages/local-web/src/app/providers/ThemeProvider.tsx",
+       "quote": "const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` adds the light or dark class to `documentElement`, after resolving the system preference with matchMedia.",
+      "it": "`ThemeProvider` aggiunge la classe chiara o scura a `documentElement`, dopo aver risolto la preferenza di sistema con matchMedia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b65c15fcb3721e1eb4255c54b81dfea2ae8e6a8",
+       "lines": "29",
+       "path": "packages/web-core/src/shared/hooks/useTheme.ts",
+       "quote": "export function getResolvedTheme(theme: ThemeMode): 'light' | 'dark' {"
+      },
+      {
+       "blob": "3ce43a25a0fb5fa9a3525b7b2dda146fd84b3812",
+       "lines": "7",
+       "path": "packages/web-core/src/shared/lib/theme.ts",
+       "quote": "export function getActualTheme("
+      }
+     ],
+     "text": {
+      "en": "`getResolvedTheme` in useTheme.ts and `getActualTheme` in theme.ts turn the chosen mode into light or dark.",
+      "it": "`getResolvedTheme` in useTheme.ts e `getActualTheme` in theme.ts trasformano la modalità scelta in chiaro o scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1389891e046a8f18ecc2286ad88b5a27d5769ca4",
+       "lines": "17",
+       "path": "packages/web-core/src/app/styles/new/index.css",
+       "quote": "--_background: 0 0% 95%;"
+      },
+      {
+       "blob": "1389891e046a8f18ecc2286ad88b5a27d5769ca4",
+       "lines": "94",
+       "path": "packages/web-core/src/app/styles/new/index.css",
+       "quote": "--_background: 0 0% 13%;"
+      },
+      {
+       "blob": "1389891e046a8f18ecc2286ad88b5a27d5769ca4",
+       "lines": "78",
+       "path": "packages/web-core/src/app/styles/new/index.css",
+       "quote": "--brand: 25 82% 54%;"
+      }
+     ],
+     "text": {
+      "en": "`--_background` and `--brand` are CSS variables in index.css, with separate HSL values for the light and dark themes.",
+      "it": "`--_background` e `--brand` sono variabili CSS in index.css, con valori HSL distinti per il tema chiaro e quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cac138e2a34e2f2a88e2f04b569df1108acb4a97",
+       "lines": "3",
+       "path": "packages/web-core/src/shared/lib/colors.ts",
+       "quote": "export const PRESET_COLORS = ["
+      }
+     ],
+     "text": {
+      "en": "`PRESET_COLORS` in colors.ts is an array of twelve HSL strings used as the default palette.",
+      "it": "`PRESET_COLORS` in colors.ts è un array di dodici stringhe HSL usate come tavolozza predefinita."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "63828c31758fd209963f705e54aa60b289f39835",
+       "lines": "28",
+       "path": "packages/local-web/src/app/providers/ThemeProvider.tsx",
+       "quote": "const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')"
+      },
+      {
+       "blob": "3ce43a25a0fb5fa9a3525b7b2dda146fd84b3812",
+       "lines": "14",
+       "path": "packages/web-core/src/shared/lib/theme.ts",
+       "quote": "if (themeMode === ThemeMode.SYSTEM) {"
+      }
+     ],
+     "text": {
+      "en": "The interface has a light and a dark theme; in system mode it follows the setting chosen on your computer.",
+      "it": "L'interfaccia ha un tema chiaro e uno scuro; in modalità di sistema segue l'impostazione scelta sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1389891e046a8f18ecc2286ad88b5a27d5769ca4",
+       "lines": "78",
+       "path": "packages/web-core/src/app/styles/new/index.css",
+       "quote": "--brand: 25 82% 54%;"
+      }
+     ],
+     "text": {
+      "en": "The main colour of the app is an orange, defined as a variable in the stylesheet.",
+      "it": "Il colore principale dell'app è un arancione, definito come variabile nel foglio di stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cac138e2a34e2f2a88e2f04b569df1108acb4a97",
+       "lines": "1",
+       "path": "packages/web-core/src/shared/lib/colors.ts",
+       "quote": "// Predefined color palette for projects and tags (HSL format)"
+      }
+     ],
+     "text": {
+      "en": "For projects and tags the code provides a palette of twelve predefined colours.",
+      "it": "Per progetti ed etichette il codice offre una tavolozza di dodici colori predefiniti."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "55",
+       "path": "crates/server/src/main.rs",
+       "quote": "let deployment = startup::initialize_deployment(shutdown_token.clone()).await?;"
+      },
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "127",
+       "path": "crates/server/src/main.rs",
+       "quote": "let main_server = axum::serve(main_listener, app_router)"
+      },
+      {
+       "blob": "73b4cf473e9312f2a8b4c13a9292660a96479b49",
+       "lines": "129",
+       "path": "crates/server/src/main.rs",
+       "quote": "let proxy_server = axum::serve(proxy_listener, proxy_router)"
+      }
+     ],
+     "text": {
+      "en": "The `main` function builds the deployment with `startup::initialize_deployment`, then starts two listeners through `axum::serve`: one for the main app and one for the preview proxy.",
+      "it": "La funzione `main` crea il deployment con `startup::initialize_deployment`, poi avvia due listener con `axum::serve`: uno per l'app principale e uno per il proxy di anteprima."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5ffdd07413cfed95031b06c481c3f27b4d94014d",
+       "lines": "37",
+       "path": "crates/server/src/routes/mod.rs",
+       "quote": "pub fn router(deployment: DeploymentImpl) -> IntoMakeService<Router> {"
+      },
+      {
+       "blob": "5ffdd07413cfed95031b06c481c3f27b4d94014d",
+       "lines": "85",
+       "path": "crates/server/src/routes/mod.rs",
+       "quote": ".nest(\"/api\", api_routes)"
+      },
+      {
+       "blob": "5ffdd07413cfed95031b06c481c3f27b4d94014d",
+       "lines": "84",
+       "path": "crates/server/src/routes/mod.rs",
+       "quote": ".route(\"/{*path}\", get(frontend::serve_frontend))"
+      }
+     ],
+     "text": {
+      "en": "The HTTP `router` puts the APIs under `/api` and hands every other path to the frontend through `serve_frontend`.",
+      "it": "Il router HTTP in `router` mette le API sotto `/api` e affida tutto il resto al frontend tramite `serve_frontend`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e3fe56327d4fef3b238358fa18932a5a792e771c",
+       "lines": "71",
+       "path": "crates/db/src/lib.rs",
+       "quote": "pub struct DBService {"
+      },
+      {
+       "blob": "e3fe56327d4fef3b238358fa18932a5a792e771c",
+       "lines": "84",
+       "path": "crates/db/src/lib.rs",
+       "quote": "let pool = SqlitePool::connect_with(options).await?;"
+      },
+      {
+       "blob": "e3fe56327d4fef3b238358fa18932a5a792e771c",
+       "lines": "12",
+       "path": "crates/db/src/lib.rs",
+       "quote": "async fn run_migrations(pool: &Pool<Sqlite>) -> Result<(), Error> {"
+      }
+     ],
+     "text": {
+      "en": "The database is wrapped by `DBService`, which opens a pool with `SqlitePool` and applies migrations through `run_migrations`.",
+      "it": "Il database è descritto da `DBService`, che apre un pool con `SqlitePool` e applica le migrazioni tramite `run_migrations`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "32c6ed4ccd4649a9c78058a694dbbc1297c421a8",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "Use kanban issues to plan work, either privately or with your team."
+      },
+      {
+       "blob": "32c6ed4ccd4649a9c78058a694dbbc1297c421a8",
+       "lines": "32",
+       "path": "README.md",
+       "quote": "each workspace gives an agent a branch, a terminal, and a dev server"
+      }
+     ],
+     "text": {
+      "en": "Vibe Kanban helps you plan work on a board and lets a coding agent carry out each task in a workspace of its own.",
+      "it": "Vibe Kanban ti aiuta a pianificare il lavoro su una lavagna e a far svolgere ogni attività a un agente di programmazione, in uno spazio di lavoro dedicato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13d3d6671136b06f25e55dea9c4d04091616bec1",
+       "lines": "23",
+       "path": "docs/cloud/kanban-board.mdx",
+       "quote": "Each column represents a status in your workflow."
+      },
+      {
+       "blob": "13d3d6671136b06f25e55dea9c4d04091616bec1",
+       "lines": "65",
+       "path": "docs/cloud/kanban-board.mdx",
+       "quote": "The issue's status updates immediately, and all team members see the change in real-time."
+      }
+     ],
+     "text": {
+      "en": "On the board each column is a stage of the work: moving a card to another column changes the task status right away.",
+      "it": "Sulla lavagna ogni colonna rappresenta una fase del lavoro: spostare una scheda in un'altra colonna cambia subito lo stato dell'attività."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "32c6ed4ccd4649a9c78058a694dbbc1297c421a8",
+       "lines": "19",
+       "path": "README.md",
+       "quote": "Vibe Kanban is sunsetting."
+      }
+     ],
+     "text": {
+      "en": "The project is being wound down: its own presentation announces that Vibe Kanban is being shut down, so check its future before adopting it.",
+      "it": "Il progetto è in fase di chiusura: la sua presentazione annuncia che Vibe Kanban sta per essere dismesso, quindi conviene informarsi sul suo futuro prima di adottarlo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.1.46.1794744340"
+}

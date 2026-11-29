@@ -44,7 +44,7 @@ IMAGE_MAX_AGE = 7 * 24 * 3600
 SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
 SAFE_SHA = re.compile(r"^[0-9a-f]{40}$")
 NO_COMPARE = re.compile(r"^SENZA-CONFRONTO: (.+)$", re.M)
-NO_COMPARE_STEPS = ("verifica-mcp", EDITION)  # gli unici passi che possono dire «senza confronto»; per gli altri una riga così non conta
+NO_COMPARE_STEPS = ("verifica-mcp", EDITION, "catture")  # gli unici passi che possono dire «senza confronto»; per gli altri una riga così non conta
 SAFE_PIN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*==[A-Za-z0-9][A-Za-z0-9_.!+-]*$")
 SAFE_MIRROR = re.compile(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/[A-Za-z0-9._/-]*)?$")
 SAFE_PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
@@ -115,6 +115,19 @@ if [ -f crates/core/src/shift_catalog.rs ]; then
   elif ! grep -Eq 'test result: ok\\. [1-9][0-9]* passed' /tmp/edizione-rust.log; then echo 'SENZA-CONFRONTO: cargo test shift_catalog non ha eseguito nessun test'; rc=1; fi
 fi
 exit $rc"""
+# Il controllo delle catture (#108) sull'albero della PR. Lo script e l'elenco delle eccezioni sono quelli del ramo principale della copia
+# dedicata (`TRUSTED_FILES`, sovrascritti dopo l'estrazione): una PR non li può cambiare per passare. Un'immagine con la misura di uno schermo
+# passa solo con una provenienza nell'albero. La storia dei commit non c'è qui (niente `.git`): la guarda `vps/catture-storia`
+# (tools/controlli_catture_pr.py). Mai confrontato col ramo base: un'immagine vietata è rossa anche se c'era già.
+CATTURE_SCRIPT = """if [ ! -f tools/controllo_catture.py ]; then echo 'SENZA-CONFRONTO: catture: tools/controllo_catture.py non c e'; exit 1; fi
+python3 -I tools/controllo_catture.py albero > /tmp/catture.log 2>&1; code=$?
+cat /tmp/catture.log
+if [ $code -ne 0 ]; then
+  first=$(grep -m1 -E '^  .*: \\[(schermo|macos|nome|sconosciuta)\\] ' /tmp/catture.log | sed 's/^ *//')
+  echo "SENZA-CONFRONTO: catture: ${first:-uscita $code}"
+fi
+exit $code"""
+TRUSTED_FILES = ("tools/controllo_catture.py", "tools/catture-eccezioni.json")
 STEPS = (
     Step("test-python", "unittest", "python3 -m unittest discover -s tools/tests -p 'test_*.py'"),
     Step("verifica-mcp", "plain", VERIFICA_MCP, ("wheels",)),
@@ -127,6 +140,7 @@ STEPS = (
          f"cargo test -p shiftanything-tauri-proof --no-run {WINDOWS} --message-format=short || rc=1; exit $rc", ("cargo",)),
     Step("windows-clippy", "cargo", "cargo clippy --workspace --all-targets --target x86_64-pc-windows-gnu --locked --message-format=short -- -D warnings",
          ("cargo",)),
+    Step("catture", "plain", CATTURE_SCRIPT),
     Step(EDITION, "plain", EDITION_SCRIPT, ("cargo",), merged=True),
 )
 
@@ -726,6 +740,13 @@ class Checker:
         trusted = self.cfg.copy / ".cargo"
         if trusted.is_dir():
             shutil.copytree(trusted, dest / ".cargo")
+        for relative in TRUSTED_FILES:  # il controllo delle catture è quello del ramo principale, mai quello della PR
+            source, target = self.cfg.copy / relative, dest / relative
+            if source.is_file() and not source.is_symlink():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if target.is_symlink() or target.exists():
+                    target.unlink()
+                shutil.copyfile(source, target)
         for folder, _, files in os.walk(dest):
             for name in files:
                 if name.startswith("rust-toolchain"):

@@ -1,0 +1,485 @@
+{
+ "checked": {
+  "commit": "6563ff0ee9152c16b321e12e950de77bf627514d",
+  "content_sha256": "2981b24fa9f310a4476bab54d8fdf017b7f03f38de0dfc0401020ce7dc5ff3e0"
+ },
+ "commit": "6563ff0ee9152c16b321e12e950de77bf627514d",
+ "generated_at": "2026-11-29",
+ "id": "umi-ocr",
+ "model": "claude-haiku-5-5",
+ "release": "2.1.5",
+ "repo": "https://github.com/hiroi-sora/Umi-OCR",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "47-48",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "def runQml(engineAddImportPath):"
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "94",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "qmlRegisterType(TagPageConnector, "
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "119",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "qt_res/qml/Main.qml"
+      }
+     ],
+     "text": {
+      "en": "`runQml` loads the `Main.qml` file after registering the connectors with `qmlRegisterType`.",
+      "it": "`runQml` carica il file `Main.qml` dopo aver registrato i connettori con `qmlRegisterType`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "129",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "def main(app_path, engineAddImportPath="
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "148",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "pre_configs.readConfigs()"
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "151",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "runQml(engineAddImportPath)"
+      }
+     ],
+     "text": {
+      "en": "`main` in `run.py` reads the configuration with `pre_configs.readConfigs` before calling `runQml`.",
+      "it": "`main` in `run.py` legge la configurazione con `pre_configs.readConfigs` prima di chiamare `runQml`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e30c169b486e833f28522318afcc4e2debb0f63",
+       "lines": "12",
+       "path": "UmiOCR-data/py_src/mission/mission_connector.py",
+       "quote": "MsnObjDict = {"
+      },
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "6",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "一种任务管理器为全局单例"
+      },
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "166",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "MissionOCR = __MissionOcrClass()"
+      }
+     ],
+     "text": {
+      "en": "`MsnObjDict` maps the key `ocr` to the `MissionOCR` handler, a single global instance.",
+      "it": "`MsnObjDict` associa la chiave `ocr` al gestore `MissionOCR`, che è un'unica istanza globale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "145-154",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "def _dictShortKey(self, d):"
+      },
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "152",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "elif k.startswith(key1):"
+      }
+     ],
+     "text": {
+      "en": "`_dictShortKey` removes the `ocr.` prefix from the configuration keys.",
+      "it": "`_dictShortKey` toglie il prefisso `ocr.` dalle chiavi di configurazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "430a11f1b990d081ae2207c0289f45e669d430cb",
+       "lines": "49",
+       "path": "UmiOCR-data/qt_res/qml/Main.qml",
+       "quote": "TabViewManager { id: tab }"
+      },
+      {
+       "blob": "430a11f1b990d081ae2207c0289f45e669d430cb",
+       "lines": "133",
+       "path": "UmiOCR-data/qt_res/qml/Main.qml",
+       "quote": "TabView_ { }"
+      }
+     ],
+     "text": {
+      "en": "The main interface is a window with tabs, managed by a single control component.",
+      "it": "L'interfaccia principale è una finestra con schede, gestite da un unico componente di controllo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "430a11f1b990d081ae2207c0289f45e669d430cb",
+       "lines": "10",
+       "path": "UmiOCR-data/qt_res/qml/Main.qml",
+       "quote": "import MissionConnector 1.0 // Python任务连接器"
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "79",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "from .tag_pages.tag_pages_connector import TagPageConnector"
+      }
+     ],
+     "text": {
+      "en": "The program is split into two parts: the visible look, built with interface files, and the calculation logic, written in Python.",
+      "it": "Il programma è diviso in due parti: l'aspetto visibile, costruito con file di interfaccia, e la logica di calcolo, scritta in Python."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d47e692c185eb3368fd5603b6694d03e24721ee4",
+       "lines": "16",
+       "path": "docs/README_CLI.md",
+       "quote": "将你输入的命令行指令传递给后台的Umi-OCR处理进程"
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "149",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "如果已有Umi-OCR在运行则结束运行"
+      }
+     ],
+     "text": {
+      "en": "If you open the program a second time, the command is passed to the copy already open.",
+      "it": "Se apri il programma una seconda volta, il comando viene passato alla copia già aperta."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f868e4f8240ef0866c3f70f41887964cd436e8d0",
+       "lines": "14",
+       "path": "UmiOCR-data/qt_res/qml/Themes/Theme.qml",
+       "quote": "property color bgColor // 背景"
+      },
+      {
+       "blob": "f868e4f8240ef0866c3f70f41887964cd436e8d0",
+       "lines": "15",
+       "path": "UmiOCR-data/qt_res/qml/Themes/Theme.qml",
+       "quote": "property color textColor // 主要文字"
+      }
+     ],
+     "text": {
+      "en": "In `Theme.qml` colors are `color` properties, such as `bgColor` for the background and `textColor` for the text.",
+      "it": "In `Theme.qml` i colori sono proprietà `color`, come `bgColor` per lo sfondo e `textColor` per il testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f868e4f8240ef0866c3f70f41887964cd436e8d0",
+       "lines": "28-42",
+       "path": "UmiOCR-data/qt_res/qml/Themes/Theme.qml",
+       "quote": "property var keys: ["
+      }
+     ],
+     "text": {
+      "en": "The `keys` list names the 13 keys every theme must have, including `themeTitle`.",
+      "it": "La lista `keys` elenca le 13 chiavi che ogni tema deve avere, incluso `themeTitle`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d86e63b5f1997fe89bce36b883d63304e04de110",
+       "lines": "94-104",
+       "path": "UmiOCR-data/qt_res/qml/Themes/ThemeManager.qml",
+       "quote": "if (tdKeys.length !== theme.keys.length) {"
+      },
+      {
+       "blob": "d86e63b5f1997fe89bce36b883d63304e04de110",
+       "lines": "99-101",
+       "path": "UmiOCR-data/qt_res/qml/Themes/ThemeManager.qml",
+       "quote": "if (!tdKeys.includes(k))"
+      }
+     ],
+     "text": {
+      "en": "`checkThemeDict` discards a theme whose keys do not exactly match those listed in `keys`.",
+      "it": "`checkThemeDict` scarta un tema se non ha esattamente le chiavi elencate in `keys`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d86e63b5f1997fe89bce36b883d63304e04de110",
+       "lines": "18-25",
+       "path": "UmiOCR-data/qt_res/qml/Themes/ThemeManager.qml",
+       "quote": "if(!f) { // 写入失败，则初始化配置文件"
+      },
+      {
+       "blob": "d86e63b5f1997fe89bce36b883d63304e04de110",
+       "lines": "28-31",
+       "path": "UmiOCR-data/qt_res/qml/Themes/ThemeManager.qml",
+       "quote": "tConn.saveThemeStr(tstr)"
+      }
+     ],
+     "text": {
+      "en": "If the themes file is missing or invalid, `loadAll` writes the default themes using `saveAll`.",
+      "it": "Se il file dei temi manca o non è valido, `loadAll` scrive i temi predefiniti con `saveAll`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f868e4f8240ef0866c3f70f41887964cd436e8d0",
+       "lines": "46",
+       "path": "UmiOCR-data/qt_res/qml/Themes/Theme.qml",
+       "quote": "\"Default Light\": {"
+      },
+      {
+       "blob": "f868e4f8240ef0866c3f70f41887964cd436e8d0",
+       "lines": "61",
+       "path": "UmiOCR-data/qt_res/qml/Themes/Theme.qml",
+       "quote": "\"Default Dark\": {"
+      },
+      {
+       "blob": "f868e4f8240ef0866c3f70f41887964cd436e8d0",
+       "lines": "108",
+       "path": "UmiOCR-data/qt_res/qml/Themes/Theme.qml",
+       "quote": "\"Cyberpunk\": {"
+      }
+     ],
+     "text": {
+      "en": "The program offers several color themes: a light one, a dark one and others with special colors.",
+      "it": "Il programma offre più temi di colore: uno chiaro, uno scuro e altri con colori particolari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d86e63b5f1997fe89bce36b883d63304e04de110",
+       "lines": "40",
+       "path": "UmiOCR-data/qt_res/qml/Themes/ThemeManager.qml",
+       "quote": "for(const k of theme.keys) {"
+      },
+      {
+       "blob": "d86e63b5f1997fe89bce36b883d63304e04de110",
+       "lines": "41",
+       "path": "UmiOCR-data/qt_res/qml/Themes/ThemeManager.qml",
+       "quote": "theme[k] = target[k]"
+      }
+     ],
+     "text": {
+      "en": "When you switch theme, all colors are replaced together.",
+      "it": "Quando si cambia tema, tutti i colori vengono sostituiti insieme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce12b14b51bbffde7c6a7053d3feb95d15f7cbe5",
+       "lines": "9",
+       "path": "UmiOCR-data/py_src/utils/theme_connector.py",
+       "quote": "ThemePath = \"themes.json\""
+      },
+      {
+       "blob": "ce12b14b51bbffde7c6a7053d3feb95d15f7cbe5",
+       "lines": "15-17",
+       "path": "UmiOCR-data/py_src/utils/theme_connector.py",
+       "quote": "with open(ThemePath, \"r\", encoding=\"utf-8\") as f:"
+      }
+     ],
+     "text": {
+      "en": "The themes are read from a file called themes.json.",
+      "it": "I temi vengono letti da un file chiamato themes.json."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f21bd056105406c862c0e6cab137de9036393b6f",
+       "lines": "91",
+       "path": "UmiOCR-data/main.py",
+       "quote": "def initRuntimeEnvironment():"
+      },
+      {
+       "blob": "f21bd056105406c862c0e6cab137de9036393b6f",
+       "lines": "142",
+       "path": "UmiOCR-data/main.py",
+       "quote": "from py_src.run import main"
+      },
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "129",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "def main(app_path, engineAddImportPath="
+      }
+     ],
+     "text": {
+      "en": "The `main.py` file prepares the runtime environment, then calls the `main` function in the `run.py` module.",
+      "it": "Il file `main.py` prepara l'ambiente di esecuzione e poi chiama la funzione `main` nel modulo `run.py`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da30578263bf090c0ff27317efe0f6705c3d74c1",
+       "lines": "95",
+       "path": "UmiOCR-data/py_src/run.py",
+       "quote": "qmlRegisterType(MissionConnector, "
+      },
+      {
+       "blob": "9e30c169b486e833f28522318afcc4e2debb0f63",
+       "lines": "16",
+       "path": "UmiOCR-data/py_src/mission/mission_connector.py",
+       "quote": "class MissionConnector(QObject):"
+      }
+     ],
+     "text": {
+      "en": "The QML front end connects to the Python backend through connector classes registered with `qmlRegisterType`, for example `MissionConnector`.",
+      "it": "Il front end QML si collega al backend Python tramite classi connettore registrate con `qmlRegisterType`, ad esempio `MissionConnector`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e30c169b486e833f28522318afcc4e2debb0f63",
+       "lines": "19-32",
+       "path": "UmiOCR-data/py_src/mission/mission_connector.py",
+       "quote": "def callPy(self, msnKey, funcName, args=()):"
+      },
+      {
+       "blob": "9e30c169b486e833f28522318afcc4e2debb0f63",
+       "lines": "26",
+       "path": "UmiOCR-data/py_src/mission/mission_connector.py",
+       "quote": "method = getattr(msnObj, funcName, None)"
+      }
+     ],
+     "text": {
+      "en": "`callPy` receives from QML the handler and function names, then calls the function using `getattr`.",
+      "it": "`callPy` riceve dal QML il nome del gestore e della funzione, poi chiama la funzione con `getattr`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "82-89",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "def msnTask(self, msnInfo, msn):"
+      },
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "84",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "res = self._api.runPath(msn"
+      },
+      {
+       "blob": "7241794740b5130e1fe8e0b7a9cc3acbd8ef8a32",
+       "lines": "87-89",
+       "path": "UmiOCR-data/py_src/mission/mission_ocr.py",
+       "quote": "res = self._api.runBase64(msn"
+      }
+     ],
+     "text": {
+      "en": "`msnTask` calls the engine with `runPath`, `runBytes` or `runBase64` depending on the input type.",
+      "it": "`msnTask` chiama il motore con `runPath`, `runBytes` o `runBase64` a seconda del tipo di input."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ec03688a042160b3f9dcec0bf2bca43a3f6f3853",
+       "lines": "70",
+       "path": "README.md",
+       "quote": "本项目所有代码开源，完全免费。"
+      }
+     ],
+     "text": {
+      "en": "Umi-OCR is a free program with open source code.",
+      "it": "Umi-OCR è un programma gratuito e con codice sorgente aperto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec03688a042160b3f9dcec0bf2bca43a3f6f3853",
+       "lines": "71",
+       "path": "README.md",
+       "quote": "解压即用，离线运行，无需网络。"
+      }
+     ],
+     "text": {
+      "en": "Once downloaded and unpacked, the program works without an internet connection.",
+      "it": "Una volta scaricato e scompattato, il programma funziona senza connessione a internet."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec03688a042160b3f9dcec0bf2bca43a3f6f3853",
+       "lines": "74",
+       "path": "README.md",
+       "quote": "截图OCR / 批量OCR / PDF识别 / 二维码 / 公式识别"
+      }
+     ],
+     "text": {
+      "en": "It can read text from screenshots, from many images at once and from document files.",
+      "it": "Può leggere il testo dagli screenshot, da molte immagini insieme e dai file di documenti, come quelli scansionati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d47e692c185eb3368fd5603b6694d03e24721ee4",
+       "lines": "30",
+       "path": "docs/README_CLI.md",
+       "quote": "软件界面上设置的参数将会保存到此文件。"
+      },
+      {
+       "blob": "d47e692c185eb3368fd5603b6694d03e24721ee4",
+       "lines": "30",
+       "path": "docs/README_CLI.md",
+       "quote": "允许手动修改配置文件，然后使用"
+      }
+     ],
+     "text": {
+      "en": "Settings chosen in the program are saved to a file that can also be edited by hand.",
+      "it": "Le impostazioni scelte nel programma vengono salvate in un file, che si può anche modificare a mano."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.1.5"
+}

@@ -1,0 +1,399 @@
+{
+ "checked": {
+  "commit": "cbc74fe48ef1b1649f69a4d9a602319427e25102",
+  "content_sha256": "96a6325c4c063e9aacb890d48c427434d3474e733a2091327610423bec239cbe"
+ },
+ "commit": "cbc74fe48ef1b1649f69a4d9a602319427e25102",
+ "generated_at": "2026-11-29",
+ "id": "tailscale-linux",
+ "model": "claude-haiku-5-5",
+ "release": "v1.104.7",
+ "repo": "https://github.com/tailscale/tailscale",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "82-88",
+       "path": "client/systray/systray.go",
+       "quote": "allProfiles []ipn.LoginProfile"
+      }
+     ],
+     "text": {
+      "en": "`Menu` keeps `status` and `allProfiles` as fields of its state.",
+      "it": "`Menu` conserva `status` e `allProfiles` come campi del proprio stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95259ef1a9039648e020861bc0df4dcb6aa4f2a8",
+       "lines": "53-54",
+       "path": "client/web/web.go",
+       "quote": "mode ServerMode"
+      }
+     ],
+     "text": {
+      "en": "`Server` has the field `mode` of type `ServerMode`.",
+      "it": "`Server` ha il campo `mode` di tipo `ServerMode`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95259ef1a9039648e020861bc0df4dcb6aa4f2a8",
+       "lines": "48-50",
+       "path": "client/web/web.go",
+       "quote": "const ListenPort = 5252"
+      }
+     ],
+     "text": {
+      "en": "`ListenPort` is 5252 and is used by the web client when it runs inside `tailscaled`.",
+      "it": "`ListenPort` vale 5252 e viene usata dal web client quando gira dentro `tailscaled`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "53",
+       "path": "client/systray/systray.go",
+       "quote": "func (menu *Menu) Run(client *local.Client) {"
+      }
+     ],
+     "text": {
+      "en": "`Run` receives a `client` of type `local.Client`.",
+      "it": "`Run` riceve un `client` di tipo `local.Client`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1b0ee602a6c37b0afbda5c9b7177b30676527886",
+       "lines": "6",
+       "path": "cmd/tailscaled/tailscaled.go",
+       "quote": "The tailscaled program is the Tailscale client daemon."
+      },
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "6",
+       "path": "client/systray/systray.go",
+       "quote": "Package systray provides a minimal Tailscale systray application."
+      },
+      {
+       "blob": "95259ef1a9039648e020861bc0df4dcb6aa4f2a8",
+       "lines": "4",
+       "path": "client/web/web.go",
+       "quote": "Package web provides the Tailscale client for web."
+      }
+     ],
+     "text": {
+      "en": "The project contains a background service, a graphical menu and a web interface.",
+      "it": "Il progetto contiene un servizio di sottofondo, un menu grafico e un'interfaccia web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a8c478a72d9c49d71b7be53d6dca92110ad6e3b8",
+       "lines": "4",
+       "path": "client/local/local.go",
+       "quote": "Package local contains a Go client for the Tailscale LocalAPI."
+      },
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "53",
+       "path": "client/systray/systray.go",
+       "quote": "func (menu *Menu) Run(client *local.Client) {"
+      }
+     ],
+     "text": {
+      "en": "The menu talks to the service through a local channel.",
+      "it": "Il menu parla con il servizio attraverso un canale locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "82-88",
+       "path": "client/systray/systray.go",
+       "quote": "allProfiles []ipn.LoginProfile"
+      }
+     ],
+     "text": {
+      "en": "The menu keeps the list of login profiles in memory.",
+      "it": "Il menu tiene in memoria l'elenco dei profili di accesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95259ef1a9039648e020861bc0df4dcb6aa4f2a8",
+       "lines": "78-79",
+       "path": "client/web/web.go",
+       "quote": "full management web client, which is only accessible over Tailscale."
+      }
+     ],
+     "text": {
+      "en": "The web interface can only be reached from inside the Tailscale network.",
+      "it": "L'interfaccia web è raggiungibile solo dall'interno della rete Tailscale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f7bdee8a4798735d1c9479d8fbe4ebdaa9d447b",
+       "lines": "38-41",
+       "path": "client/web/tailwind.config.js",
+       "quote": "\"bg-app\": \"var(--color-bg-app)\","
+      }
+     ],
+     "text": {
+      "en": "`tailwind.config.js` links the theme colors to CSS variables, for example `var(--color-bg-app)`.",
+      "it": "`tailwind.config.js` collega i colori del tema alle variabili CSS, ad esempio `var(--color-bg-app)`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9366d4104791c1945c4347d023d4fdd6faf09176",
+       "lines": "6-8",
+       "path": "client/web/styles.json",
+       "quote": "\"50\": \"rgb(var(--color-gray-50) / <alpha-value>)\","
+      }
+     ],
+     "text": {
+      "en": "`styles.json` collects the `gray` scale with variables such as `--color-gray-50`.",
+      "it": "`styles.json` raccoglie la scala `gray` con variabili come `--color-gray-50`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f7bdee8a4798735d1c9479d8fbe4ebdaa9d447b",
+       "lines": "5-10",
+       "path": "client/web/tailwind.config.js",
+       "quote": "md: \"768px\","
+      }
+     ],
+     "text": {
+      "en": "`screens` inside `theme` defines the breakpoints `sm`, `md` and `lg`.",
+      "it": "`screens` in `theme` definisce i breakpoint `sm`, `md` e `lg`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f7bdee8a4798735d1c9479d8fbe4ebdaa9d447b",
+       "lines": "11-19",
+       "path": "client/web/tailwind.config.js",
+       "quote": "\"BlinkMacSystemFont\""
+      }
+     ],
+     "text": {
+      "en": "`fontFamily` has `sans` starting with `Inter` and continuing with system fonts.",
+      "it": "`fontFamily` ha `sans` che parte da `Inter` e prosegue con i font di sistema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9366d4104791c1945c4347d023d4fdd6faf09176",
+       "lines": "6-8",
+       "path": "client/web/styles.json",
+       "quote": "\"50\": \"rgb(var(--color-gray-50) / <alpha-value>)\","
+      }
+     ],
+     "text": {
+      "en": "The web interface colors are collected in one file, with gray, blue and other color scales.",
+      "it": "I colori dell'interfaccia web sono raccolti in un unico file, con scale di grigi, blu e altri colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f7bdee8a4798735d1c9479d8fbe4ebdaa9d447b",
+       "lines": "11-19",
+       "path": "client/web/tailwind.config.js",
+       "quote": "BlinkMacSystemFont"
+      }
+     ],
+     "text": {
+      "en": "The main font is Inter, with system fonts as a fallback.",
+      "it": "Il carattere principale è Inter, con i font di sistema come ripiego."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f7bdee8a4798735d1c9479d8fbe4ebdaa9d447b",
+       "lines": "62-65",
+       "path": "client/web/tailwind.config.js",
+       "quote": "\"scale-in\": \"scale-in 120ms cubic-bezier(0.16, 1, 0.3, 1)\","
+      }
+     ],
+     "text": {
+      "en": "Some opening animations last about 120 milliseconds.",
+      "it": "Alcune animazioni d'apertura durano circa 120 millisecondi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f7bdee8a4798735d1c9479d8fbe4ebdaa9d447b",
+       "lines": "5-10",
+       "path": "client/web/tailwind.config.js",
+       "quote": "md: \"768px\","
+      }
+     ],
+     "text": {
+      "en": "Three screen size breakpoints are defined to adapt the page to different sizes.",
+      "it": "Le misure di schermo previste sono tre, per adattare la pagina a dimensioni diverse."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1b0ee602a6c37b0afbda5c9b7177b30676527886",
+       "lines": "41-69",
+       "path": "cmd/tailscaled/tailscaled.go",
+       "quote": "\"tailscale.com/wgengine\""
+      }
+     ],
+     "text": {
+      "en": "The `tailscaled` binary imports the `wgengine` package and the `router` package.",
+      "it": "Il binario `tailscaled` importa il pacchetto `wgengine` e il pacchetto `router`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b0ee602a6c37b0afbda5c9b7177b30676527886",
+       "lines": "73-104",
+       "path": "cmd/tailscaled/tailscaled.go",
+       "quote": "return \"tailscale0\""
+      }
+     ],
+     "text": {
+      "en": "`defaultTunName` returns `tailscale0` on Linux, except for some special cases.",
+      "it": "`defaultTunName` restituisce `tailscale0` su Linux, tranne alcuni casi particolari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a8c478a72d9c49d71b7be53d6dca92110ad6e3b8",
+       "lines": "71-84",
+       "path": "client/local/local.go",
+       "quote": "type Client struct {"
+      },
+      {
+       "blob": "a8c478a72d9c49d71b7be53d6dca92110ad6e3b8",
+       "lines": "71-84",
+       "path": "client/local/local.go",
+       "quote": "Socket specifies an alternate path to the local Tailscale socket."
+      }
+     ],
+     "text": {
+      "en": "`Client` connects to `tailscaled` through a local socket, and the `Socket` field allows changing its path.",
+      "it": "`Client` si collega a `tailscaled` tramite un socket locale, e il campo `Socket` permette di cambiarne il percorso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "53-78",
+       "path": "client/systray/systray.go",
+       "quote": "func (menu *Menu) Run(client *local.Client) {"
+      },
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "53-78",
+       "path": "client/systray/systray.go",
+       "quote": "systray.Run(menu.onReady, menu.onExit)"
+      }
+     ],
+     "text": {
+      "en": "`Menu` has a `Run` method that starts the system tray menu via `systray.Run`.",
+      "it": "`Menu` ha un metodo `Run` che avvia il menu di sistema tramite `systray.Run`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c3fa62bba295a69eae9a988393bc8d696c537ee1",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Private WireGuard® networks made easy"
+      }
+     ],
+     "text": {
+      "en": "Tailscale is used to create private networks between your devices.",
+      "it": "Tailscale serve a creare reti private tra i tuoi dispositivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b0ee602a6c37b0afbda5c9b7177b30676527886",
+       "lines": "6",
+       "path": "cmd/tailscaled/tailscaled.go",
+       "quote": "The tailscaled program is the Tailscale client daemon."
+      }
+     ],
+     "text": {
+      "en": "The background service that manages the connection is called tailscaled.",
+      "it": "Il servizio di sottofondo che gestisce la connessione si chiama tailscaled."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "6",
+       "path": "client/systray/systray.go",
+       "quote": "Package systray provides a minimal Tailscale systray application."
+      }
+     ],
+     "text": {
+      "en": "The desktop has a small menu in the system tray to view and manage the connection.",
+      "it": "Sul desktop c'è un piccolo menu nella barra di sistema per vedere e gestire la connessione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "29cb89c988335c9db30e2c79a8fb63d64fcc438e",
+       "lines": "90",
+       "path": "client/systray/systray.go",
+       "quote": "readonly is whether the systray app is running in read-only mode."
+      }
+     ],
+     "text": {
+      "en": "The menu can run in read-only mode, meaning it cannot change the settings.",
+      "it": "Il menu può funzionare in sola lettura, cioè senza poter cambiare le impostazioni."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.104.7"
+}

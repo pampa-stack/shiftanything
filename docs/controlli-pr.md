@@ -4,7 +4,7 @@ Le GitHub Actions sono spente su questa repo, quindi le PR non mostrano nessun c
 
 ## Cosa si vede su una PR
 
-Dieci voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `vps/rust-fmt`, `vps/rust-clippy`, `vps/rust-test`, `vps/wasm`, `vps/windows`, `vps/windows-clippy`, `vps/edizione` e il riassunto `vps/controlli`. Ognuna ha il link «Details» al log completo (un gist segreto: chi ha il link lo legge, quindi niente segreti nei test).
+Undici voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `vps/rust-fmt`, `vps/rust-clippy`, `vps/rust-test`, `vps/wasm`, `vps/windows`, `vps/windows-clippy`, `vps/catture`, `vps/edizione` e il riassunto `vps/controlli`; più `vps/catture-storia`, che non entra nel riassunto (vedi sotto). Ognuna ha il link «Details» al log completo (un gist segreto: chi ha il link lo legge, quindi niente segreti nei test).
 
 - **verde** con la scritta «già rotto sul ramo base: N» (non vale per `vps/edizione` e per i test del ponte MCP: lì un rosso è sempre rosso): il passo fallisce, ma con gli stessi errori che ci sono anche nel punto da cui la PR è partita. Non è colpa della PR.
 - **rosso**: errori nuovi (la descrizione ne cita uno), o un passo che fallisce senza dire cosa.
@@ -21,7 +21,12 @@ Dieci voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, `
 | `wasm` | `cargo xtask wasm` e clippy per `wasm32` come il job `web` | non fa `packaging/web/package.sh` (serve `trunk`) |
 | `windows` | clippy e `cargo test --no-run` del crate Tauri con `windows-lifecycle` per `x86_64-pc-windows-gnu` (ticket #20) | compila e collega, **non esegue** i test Windows; `gnu`, non `msvc` |
 | `windows-clippy` | clippy di tutto il workspace per Windows (`gnu`) | |
+| `catture` | `tools/controllo_catture.py albero` sull'albero della PR, con lo **script e l'elenco delle eccezioni del ramo principale** (sovrascritti dopo l'estrazione: una PR non li cambia per passare); regole e provenienza in [catture-immagini.md](catture-immagini.md) | rosso se c'è un'immagine a misura di schermo senza provenienza, con segni di macOS, con un nome da Mac, o illeggibile; non si confronta col ramo base; la descrizione nomina la prima |
 | `edizione` | sul **risultato dell'unione** della testa con la punta del ramo base (#96): `catalogo_remoto.py check`, `test_catalogo_remoto.py` e `cargo test -p artcraft-launcher-core shift_catalog` | basta uno dei tre rosso; un filtro di cargo senza nessun test è rosso; ogni comando gira solo se il suo file c'è nell'albero unito; con conflitti l'esito è rosso e nomina i file; non si confronta col ramo base |
+
+### `vps/catture-storia`
+
+Un programma a parte (`tools/controlli_catture_pr.py`, lanciato da `deploy/controlli-pr.sh` dopo il giro principale, stessa copia dedicata e stesso blocco): guarda gli **oggetti che la PR porta rispetto al suo ramo base**, cioè anche un'immagine aggiunta e tolta in un commit successivo, che nell'albero non si vede. Usa lo script e l'elenco del ramo principale, gira sull'host con un ambiente ridotto, `RLIMIT_AS` 2 GiB e `RLIMIT_CPU` 300 s (un limite che il sistema non accetta, come `RLIMIT_AS` su macOS, si salta). Scrive lo status `vps/catture-storia` e non entra nel riassunto `vps/controlli`.
 
 ### L'edizione e il ramo base che si muove
 

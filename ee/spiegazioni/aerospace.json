@@ -1,0 +1,337 @@
+{
+ "checked": {
+  "commit": "d56e1637c3a1ed660d0cadd7534e94fb3218d1c3",
+  "content_sha256": "7b74f0eddec244e2368db3cf8fdb965672c39f8de3afaf57ac4a539ea9a5481d"
+ },
+ "commit": "d56e1637c3a1ed660d0cadd7534e94fb3218d1c3",
+ "design_none": {
+  "en": "The repo has no design system: I find no palette, tokens or component libraries, and the accent color file is empty.",
+  "it": "Il repo non contiene un design system: non trovo palette, token o librerie di componenti, e il file del colore di accento è vuoto."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It keeps the windows open on your Mac tidy by arranging them automatically instead of placing them one by one. Workspaces let you switch from one group of windows to another.",
+    "it": "Serve a tenere in ordine le finestre aperte sul Mac, disponendole automaticamente invece di sistemarle una per una. Gli spazi di lavoro permettono di passare da un gruppo di finestre all'altro."
+   },
+   "cites": [
+    {
+     "blob": "ced914e79334401957c15b44f7e771ff013f4188",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "AeroSpace is an i3-like tiling window manager for macOS"
+    },
+    {
+     "blob": "ced914e79334401957c15b44f7e771ff013f4188",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "Fast workspaces switching without animations"
+    }
+   ],
+   "question": {
+    "en": "What is AeroSpace for?",
+    "it": "A cosa serve AeroSpace?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in a plain text file that you write, searched for in the home folder or in the configuration folder. If two exist, the program recognizes the situation as ambiguous.",
+    "it": "Le impostazioni sono in un file di testo che scrivi tu, cercato nella cartella di casa o in quella di configurazione. Se ne esistono due, il programma riconosce la situazione come ambigua."
+   },
+   "cites": [
+    {
+     "blob": "b8c29f6cd71f00044c4af7f07d81fc05d97bef5d",
+     "lines": "4",
+     "path": "Sources/AppBundle/config/ConfigFile.swift",
+     "quote": "let configDotfileName ="
+    },
+    {
+     "blob": "b8c29f6cd71f00044c4af7f07d81fc05d97bef5d",
+     "lines": "21",
+     "path": "Sources/AppBundle/config/ConfigFile.swift",
+     "quote": "default: .ambiguousConfigError(existingCandidates)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac running macOS and the accessibility permission: at startup the app waits for you to grant it before continuing. You do not need to disable the macOS system protections.",
+    "it": "Un Mac con macOS e il permesso di accessibilità: all'avvio l'app aspetta che tu lo conceda prima di continuare. Non serve disattivare le protezioni di sistema di macOS."
+   },
+   "cites": [
+    {
+     "blob": "bfc971dcbfe503d2e330d87c2e6824fe55eaa86d",
+     "lines": "10",
+     "path": "Sources/AppBundle/initAppBundle.swift",
+     "quote": "await waitForAccessibilityPermission_nonCancellable()"
+    },
+    {
+     "blob": "ced914e79334401957c15b44f7e771ff013f4188",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "Doesn't require disabling SIP (System Integrity Protection)"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "aerospace",
+ "model": "claude-haiku-5-5",
+ "release": "v0.21.3-Beta",
+ "repo": "https://github.com/nikitabobko/AeroSpace",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fc7bed73b090952069f101729d71fbce33c26f12",
+       "lines": "5",
+       "path": "Sources/AppBundle/server.swift",
+       "quote": "func startUnixSocketServer() {"
+      },
+      {
+       "blob": "fc7bed73b090952069f101729d71fbce33c26f12",
+       "lines": "37",
+       "path": "Sources/AppBundle/server.swift",
+       "quote": "private func newConnection(_ connection: NWConnection) async {"
+      }
+     ],
+     "text": {
+      "en": "`startUnixSocketServer` creates a socket with NWListener, and each connection is handled by `newConnection`.",
+      "it": "`startUnixSocketServer` crea un socket con NWListener, e ogni connessione viene gestita da `newConnection`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc7bed73b090952069f101729d71fbce33c26f12",
+       "lines": "71",
+       "path": "Sources/AppBundle/server.swift",
+       "quote": "let parsedCmd = parseCommand(request.args)"
+      },
+      {
+       "blob": "fc7bed73b090952069f101729d71fbce33c26f12",
+       "lines": "90",
+       "path": "Sources/AppBundle/server.swift",
+       "quote": "try await runLightSession(.socketServer(command.args), token) { () throws in"
+      }
+     ],
+     "text": {
+      "en": "The received command is read by `parseCommand` and then executed through `runLightSession`.",
+      "it": "Il comando ricevuto viene letto da `parseCommand` e poi eseguito tramite `runLightSession`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fba1e71b631a0cf9f2be2decabeca2b44f8aaf10",
+       "lines": "33",
+       "path": "Sources/AppBundle/tree/Workspace.swift",
+       "quote": "final class Workspace: TreeNode, NonLeafTreeNodeObject, Hashable, Comparable {"
+      },
+      {
+       "blob": "fba1e71b631a0cf9f2be2decabeca2b44f8aaf10",
+       "lines": "106",
+       "path": "Sources/AppBundle/tree/Workspace.swift",
+       "quote": "var isVisible: Bool { visibleWorkspaceToScreenPoint.keys.contains(self) }"
+      }
+     ],
+     "text": {
+      "en": "`Workspace` is a tree node that tells whether it is visible through `isVisible`, computed from the monitor map.",
+      "it": "`Workspace` è un nodo dell'albero che dice se è visibile tramite `isVisible`, calcolato dalla mappa dei monitor."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "966bd2d67e86809631cd97e65e3d8a64ba236207",
+       "lines": "32",
+       "path": "dev-docs/architecture.md",
+       "quote": "Client and server talk to each other via predefined UNIX file."
+      }
+     ],
+     "text": {
+      "en": "The program has two parts: an app that does the real work and a terminal command that sends it instructions.",
+      "it": "Il programma è diviso in due parti: un'app che fa il lavoro vero e un comando da terminale che le invia istruzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "966bd2d67e86809631cd97e65e3d8a64ba236207",
+       "lines": "38",
+       "path": "dev-docs/architecture.md",
+       "quote": "Server returns stdout, stderr, and exit code to the client"
+      }
+     ],
+     "text": {
+      "en": "When you run a command, the terminal sends the request to the app, which executes it and replies with the output text and the result code.",
+      "it": "Quando lanci un comando, il terminale invia la richiesta all'app, che la esegue e risponde con il testo di uscita e il codice di esito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc2af9dea50ca6cc3a4f53f6c8ae352e76b86ac9",
+       "lines": "287",
+       "path": "docs/guide.adoc",
+       "quote": "AeroSpace stores all windows and containers in a tree."
+      },
+      {
+       "blob": "dc2af9dea50ca6cc3a4f53f6c8ae352e76b86ac9",
+       "lines": "290",
+       "path": "docs/guide.adoc",
+       "quote": "Each non-leaf node is called a"
+      }
+     ],
+     "text": {
+      "en": "Windows are organized in a tree: containers group other windows or other containers.",
+      "it": "Le finestre sono organizzate in un albero: i contenitori raggruppano altre finestre o altri contenitori."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "bfc971dcbfe503d2e330d87c2e6824fe55eaa86d",
+       "lines": "10",
+       "path": "Sources/AppBundle/initAppBundle.swift",
+       "quote": "await waitForAccessibilityPermission_nonCancellable()"
+      },
+      {
+       "blob": "bfc971dcbfe503d2e330d87c2e6824fe55eaa86d",
+       "lines": "20",
+       "path": "Sources/AppBundle/initAppBundle.swift",
+       "quote": "startUnixSocketServer()"
+      },
+      {
+       "blob": "bfc971dcbfe503d2e330d87c2e6824fe55eaa86d",
+       "lines": "24",
+       "path": "Sources/AppBundle/initAppBundle.swift",
+       "quote": "await runHeavyCompleteRefreshSession("
+      }
+     ],
+     "text": {
+      "en": "On startup, `initAppBundle` waits for the accessibility permission, loads the configuration, starts the socket and then runs a full refresh session.",
+      "it": "All'avvio, `initAppBundle` attende il permesso di accessibilità, carica la configurazione, avvia il socket e poi esegue una sessione di aggiornamento completa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d33f2914c8021c11a295ed80549739bcd905f9e2",
+       "lines": "66",
+       "path": "Sources/AppBundle/layout/refresh.swift",
+       "quote": "activeRefreshTask?.cancel() // Give priority to runSession"
+      },
+      {
+       "blob": "d33f2914c8021c11a295ed80549739bcd905f9e2",
+       "lines": "83",
+       "path": "Sources/AppBundle/layout/refresh.swift",
+       "quote": "if focusBefore != focusAfter {"
+      }
+     ],
+     "text": {
+      "en": "The runLightSession session cancels the ongoing refresh and, if focus changes, syncs it to macOS.",
+      "it": "La sessione runLightSession cancella l'aggiornamento in corso e, se il focus cambia, lo sincronizza con macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eefb771960cd73d4db3d829778574e0eb5bdba46",
+       "lines": "4",
+       "path": "Sources/AppBundle/tree/TilingContainer.swift",
+       "quote": "final class TilingContainer: TreeNode, NonLeafTreeNodeObject {"
+      },
+      {
+       "blob": "eefb771960cd73d4db3d829778574e0eb5bdba46",
+       "lines": "58",
+       "path": "Sources/AppBundle/tree/TilingContainer.swift",
+       "quote": "enum Layout: String {"
+      }
+     ],
+     "text": {
+      "en": "`TilingContainer` is a container with a `Layout` that can be tiles or accordion.",
+      "it": "`TilingContainer` è un contenitore con un `Layout` che può essere tiles o accordion."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ced914e79334401957c15b44f7e771ff013f4188",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "AeroSpace is an i3-like tiling window manager for macOS"
+      }
+     ],
+     "text": {
+      "en": "AeroSpace is a window manager for Mac that arranges open windows on the screen in an orderly tiled layout, without moving them by hand.",
+      "it": "AeroSpace è un gestore di finestre per Mac che sistema le finestre aperte sullo schermo in modo ordinato, a mosaico, senza doverle spostare a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc2af9dea50ca6cc3a4f53f6c8ae352e76b86ac9",
+       "lines": "438",
+       "path": "docs/guide.adoc",
+       "quote": "AeroSpace reimplements Spaces and calls them"
+      },
+      {
+       "blob": "dc2af9dea50ca6cc3a4f53f6c8ae352e76b86ac9",
+       "lines": "440",
+       "path": "docs/guide.adoc",
+       "quote": "Once you switch back to the workspace"
+      }
+     ],
+     "text": {
+      "en": "Each workspace is simulated by the app: when you activate another one, the windows of the previous one are moved out of view and return when you come back.",
+      "it": "Ogni spazio di lavoro è simulato dall'app: quando ne attivi un altro, le finestre di quello precedente vengono portate fuori dalla vista e tornano quando ci ritorni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ced914e79334401957c15b44f7e771ff013f4188",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Plain text configuration (dotfiles friendly)"
+      },
+      {
+       "blob": "b8c29f6cd71f00044c4af7f07d81fc05d97bef5d",
+       "lines": "4",
+       "path": "Sources/AppBundle/config/ConfigFile.swift",
+       "quote": "let configDotfileName ="
+      }
+     ],
+     "text": {
+      "en": "Settings are written in a plain text file, which the program looks for in the home folder or in the standard configuration folder.",
+      "it": "Le impostazioni si scrivono in un file di testo semplice, che il programma cerca nella cartella di casa o in quella di configurazione standard."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.21.3-Beta"
+}

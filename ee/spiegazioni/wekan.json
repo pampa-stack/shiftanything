@@ -1,0 +1,517 @@
+{
+ "checked": {
+  "commit": "0080bcd48fb04b6acc9c290c379ab99e1a02a142",
+  "content_sha256": "f079a3c553ef087ea31f87ea9b11e95fb2ad430bac8cc3db83293992f7bf5ad7"
+ },
+ "commit": "0080bcd48fb04b6acc9c290c379ab99e1a02a142",
+ "faq": [
+  {
+   "answer": {
+    "en": "It organises tasks on column boards, like a kanban: you see at a glance where each piece of work stands.",
+    "it": "Serve a organizzare attività su lavagne a colonne, come un kanban: vedi a colpo d'occhio a che punto sono i lavori."
+   },
+   "cites": [
+    {
+     "blob": "17f926dfa699668a84ed1b879960110c7dc6686f",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "is a FLOSS collaborative kanban board application with MIT license"
+    },
+    {
+     "blob": "17f926dfa699668a84ed1b879960110c7dc6686f",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "They give you a visual overview of the current state of your project"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On the server where you install the app: the default database is an SQLite file in a volume, and attachments are on disk.",
+    "it": "Sul server dove installi l'app: il database predefinito è un file SQLite in un volume, e gli allegati stanno sul disco."
+   },
+   "cites": [
+    {
+     "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+     "lines": "10",
+     "path": "docker-compose.yml",
+     "quote": "FerretDB stores everything in SQLite files on a volume"
+    },
+    {
+     "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+     "lines": "11",
+     "path": "docker-compose.yml",
+     "quote": "WeKan stores attachments/avatars on the filesystem"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Docker to start it with one command, and a browser to open the local address that is set.",
+    "it": "Docker per avviarla con un comando e un browser per aprire l'indirizzo locale impostato."
+   },
+   "cites": [
+    {
+     "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+     "lines": "33",
+     "path": "docker-compose.yml",
+     "quote": "docker compose up -d"
+    },
+    {
+     "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+     "lines": "232",
+     "path": "docker-compose.yml",
+     "quote": "- ROOT_URL=http://localhost"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "wekan",
+ "model": "claude-haiku-5-5",
+ "release": "v13.36",
+ "repo": "https://github.com/wekan/wekan",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f9c5aad74e720b54564b6b273c3421efc6703e34",
+       "lines": "26",
+       "path": "client/main.js",
+       "quote": "import '/client/styles';"
+      },
+      {
+       "blob": "f9c5aad74e720b54564b6b273c3421efc6703e34",
+       "lines": "29",
+       "path": "client/main.js",
+       "quote": "import '/client/imports';"
+      },
+      {
+       "blob": "46bf266855c9edc2ae5e078d4361a24d8fab1b1a",
+       "lines": "5",
+       "path": "client/styles.js",
+       "quote": "import '/client/components/boards/boardColors.css';"
+      }
+     ],
+     "text": {
+      "en": "The entry point `main.js` imports `styles` first and then `imports`, as ES modules.",
+      "it": "Il punto d'ingresso `main.js` importa prima `styles` e poi `imports`, come moduli ES."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1bcc25864bb30d95df3b1701aee6afcbe7306a",
+       "lines": "77",
+       "path": "models/boards.js",
+       "quote": "const Boards = new Mongo.Collection('boards');"
+      },
+      {
+       "blob": "ba15ab368f415edada85cf456d55d5e418d1d6bf",
+       "lines": "103",
+       "path": "models/cards.js",
+       "quote": "const Cards = new Mongo.Collection('cards');"
+      }
+     ],
+     "text": {
+      "en": "The collections `Boards` and `Cards` are created with `Mongo.Collection` in models/boards.js and models/cards.js.",
+      "it": "Le collezioni `Boards` e `Cards` sono create con `Mongo.Collection` in models/boards.js e models/cards.js."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2891e87c847e9783e6a6f0e3625dcb4ccb2fe72",
+       "lines": "5",
+       "path": "config/router.js",
+       "quote": "import { FlowRouter } from 'meteor/ostrio:flow-router-extra';"
+      }
+     ],
+     "text": {
+      "en": "The page routes are defined with `FlowRouter` in config/router.js.",
+      "it": "Le rotte delle pagine sono definite con `FlowRouter` in config/router.js."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba15ab368f415edada85cf456d55d5e418d1d6bf",
+       "lines": "62",
+       "path": "models/cards.js",
+       "quote": "const { SimpleSchema } = require('/imports/simpleSchema');"
+      }
+     ],
+     "text": {
+      "en": "Card field validation uses `SimpleSchema`, imported from imports/simpleSchema.",
+      "it": "La validazione dei campi della scheda usa `SimpleSchema`, importato da imports/simpleSchema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f9c5aad74e720b54564b6b273c3421efc6703e34",
+       "lines": "25",
+       "path": "client/main.js",
+       "quote": "Eagerly load all app styles"
+      },
+      {
+       "blob": "f9c5aad74e720b54564b6b273c3421efc6703e34",
+       "lines": "28",
+       "path": "client/main.js",
+       "quote": "3. Load all application code"
+      }
+     ],
+     "text": {
+      "en": "On startup the browser loads the styles first and then the app code, in the order written in the main file.",
+      "it": "All'avvio il browser carica prima gli stili e poi il codice dell'app, nell'ordine scritto nel file principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+       "lines": "10",
+       "path": "docker-compose.yml",
+       "quote": "FerretDB stores everything in SQLite files on a volume"
+      }
+     ],
+     "text": {
+      "en": "The default database is an SQLite file managed by FerretDB, which speaks the same protocol as MongoDB.",
+      "it": "Il database predefinito è un file SQLite gestito da FerretDB, che parla lo stesso linguaggio di MongoDB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+       "lines": "11",
+       "path": "docker-compose.yml",
+       "quote": "WeKan stores attachments/avatars on the filesystem"
+      }
+     ],
+     "text": {
+      "en": "Attachments and avatars are saved on the server disk, not inside the database.",
+      "it": "Allegati e avatar vengono salvati sul disco del server, non dentro il database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+       "lines": "33",
+       "path": "docker-compose.yml",
+       "quote": "docker compose up -d"
+      },
+      {
+       "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+       "lines": "232",
+       "path": "docker-compose.yml",
+       "quote": "- ROOT_URL=http://localhost"
+      }
+     ],
+     "text": {
+      "en": "The standard install starts with a single command, and then the app opens at the local address that is set.",
+      "it": "L'installazione standard parte con un solo comando, e poi l'app si apre all'indirizzo locale impostato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "856fec20577b4a43df61121fb411b2b64e5a943e",
+       "lines": "8",
+       "path": "client/components/boards/boardColors.css",
+       "quote": ".board-color-nephritis {"
+      },
+      {
+       "blob": "856fec20577b4a43df61121fb411b2b64e5a943e",
+       "lines": "9",
+       "path": "client/components/boards/boardColors.css",
+       "quote": "--board-theme-accent: #217d49;"
+      }
+     ],
+     "text": {
+      "en": "Each theme is a CSS class, for example `board-color-nephritis`, that sets variables such as `--board-theme-accent`.",
+      "it": "Ogni tema è una classe CSS, per esempio `board-color-nephritis`, che imposta le variabili come `--board-theme-accent`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0906dc8a11fa48eff39db772b954a288a89e2d77",
+       "lines": "18",
+       "path": "models/lib/themeCategories.js",
+       "quote": "const THEME_CATEGORIES = {"
+      },
+      {
+       "blob": "0906dc8a11fa48eff39db772b954a288a89e2d77",
+       "lines": "40",
+       "path": "models/lib/themeCategories.js",
+       "quote": "const CUSTOM_COLOR_COUNT = { flat: 1, clear: 2 };"
+      }
+     ],
+     "text": {
+      "en": "The colour families are kept in `THEME_CATEGORIES`, and the number of custom colours in `CUSTOM_COLOR_COUNT`.",
+      "it": "Le famiglie di colori stanno in `THEME_CATEGORIES`, e il numero di colori personalizzati in `CUSTOM_COLOR_COUNT`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d647260807505306037d2be9ae833884e9fc1953",
+       "lines": "17",
+       "path": "models/lib/contrastColor.js",
+       "quote": "const NAMED_COLOR_HEX = {"
+      },
+      {
+       "blob": "d647260807505306037d2be9ae833884e9fc1953",
+       "lines": "69",
+       "path": "models/lib/contrastColor.js",
+       "quote": "function toHex(value) {"
+      }
+     ],
+     "text": {
+      "en": "Named base colours are mapped to hex in `NAMED_COLOR_HEX`, and the conversion happens in `toHex`.",
+      "it": "I nomi dei colori base sono mappati su esadecimale in `NAMED_COLOR_HEX`, e la conversione avviene in `toHex`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "856fec20577b4a43df61121fb411b2b64e5a943e",
+       "lines": "9",
+       "path": "client/components/boards/boardColors.css",
+       "quote": "--board-theme-accent: #217d49;"
+      },
+      {
+       "blob": "856fec20577b4a43df61121fb411b2b64e5a943e",
+       "lines": "15",
+       "path": "client/components/boards/boardColors.css",
+       "quote": "--board-theme-checklist-bg: #d4f1dd;"
+      }
+     ],
+     "text": {
+      "en": "Each board colour is a set of matching shades: backgrounds, bars and buttons use tones from the same family.",
+      "it": "Ogni colore di bacheca è un insieme di tinte coordinate: sfondi, barre e pulsanti usano sfumature della stessa famiglia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "6",
+       "path": "client/lib/activeTheme.js",
+       "quote": "the member's own override, then the"
+      },
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "17",
+       "path": "client/lib/activeTheme.js",
+       "quote": "return (!board && setting && setting.themeColor) || '';"
+      }
+     ],
+     "text": {
+      "en": "The colour you choose wins over the board's colour, which in turn wins over the site theme.",
+      "it": "Il colore che scegli tu ha la precedenza su quello della bacheca, che a sua volta batte quello del sito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0906dc8a11fa48eff39db772b954a288a89e2d77",
+       "lines": "7",
+       "path": "models/lib/themeCategories.js",
+       "quote": "single-accent flat designs"
+      },
+      {
+       "blob": "0906dc8a11fa48eff39db772b954a288a89e2d77",
+       "lines": "40",
+       "path": "models/lib/themeCategories.js",
+       "quote": "const CUSTOM_COLOR_COUNT = { flat: 1, clear: 2 };"
+      }
+     ],
+     "text": {
+      "en": "Themes are grouped into families: flat ones accept one custom colour, gradient ones accept two.",
+      "it": "I temi sono raggruppati in famiglie: quelli piatti accettano un colore personalizzato, quelli sfumati due."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d647260807505306037d2be9ae833884e9fc1953",
+       "lines": "11",
+       "path": "models/lib/contrastColor.js",
+       "quote": "Given any background color, return the text color"
+      }
+     ],
+     "text": {
+      "en": "The text colour is chosen automatically, white or black, based on the background, to stay readable.",
+      "it": "Il colore del testo viene scelto da solo, bianco o nero, in base allo sfondo, per restare leggibile."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "1",
+       "path": "client/lib/activeTheme.js",
+       "quote": "import { Meteor } from 'meteor/meteor';"
+      },
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "2",
+       "path": "client/lib/activeTheme.js",
+       "quote": "import { Session } from 'meteor/session';"
+      }
+     ],
+     "text": {
+      "en": "The app is built with `Meteor`, the framework that also handles sessions and reactive data.",
+      "it": "L'app è costruita con `Meteor`, il framework che gestisce anche le sessioni e i dati reattivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "9",
+       "path": "client/lib/activeTheme.js",
+       "quote": "export function activeThemeName() {"
+      },
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "11",
+       "path": "client/lib/activeTheme.js",
+       "quote": "const own = user && user.profile && user.profile.globalThemeColor;"
+      },
+      {
+       "blob": "9e6f7372b8683a617013ff2068ef8388e4644ffd",
+       "lines": "17",
+       "path": "client/lib/activeTheme.js",
+       "quote": "return (!board && setting && setting.themeColor) || '';"
+      }
+     ],
+     "text": {
+      "en": "The effective theme is chosen by `activeThemeName`: first the member's, then the board's, then the site's.",
+      "it": "Il tema effettivo lo decide `activeThemeName`: prima quello del membro, poi quello della bacheca, poi quello del sito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1bcc25864bb30d95df3b1701aee6afcbe7306a",
+       "lines": "77",
+       "path": "models/boards.js",
+       "quote": "const Boards = new Mongo.Collection('boards');"
+      },
+      {
+       "blob": "ba15ab368f415edada85cf456d55d5e418d1d6bf",
+       "lines": "103",
+       "path": "models/cards.js",
+       "quote": "const Cards = new Mongo.Collection('cards');"
+      }
+     ],
+     "text": {
+      "en": "Boards and cards are collections created with `Mongo.Collection`, in their respective model files.",
+      "it": "Bacheche e schede sono raccolte create con `Mongo.Collection`, nei file dei rispettivi modelli."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "17f926dfa699668a84ed1b879960110c7dc6686f",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "is a FLOSS collaborative kanban board application with MIT license"
+      },
+      {
+       "blob": "17f926dfa699668a84ed1b879960110c7dc6686f",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "They give you a visual overview of the current state of your project"
+      }
+     ],
+     "text": {
+      "en": "WeKan is an open source app for managing tasks on column boards in kanban style, with a visual overview of where the work stands.",
+      "it": "WeKan è un'app open source per gestire attività su lavagne a colonne in stile kanban, con una panoramica visiva dello stato del lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "17f926dfa699668a84ed1b879960110c7dc6686f",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "install Wekan on your own computer or server"
+      }
+     ],
+     "text": {
+      "en": "You can install it on your own computer or server, instead of entrusting your data to an outside service.",
+      "it": "Puoi installarla sul tuo computer o sul tuo server, invece di affidare i dati a un servizio esterno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba15ab368f415edada85cf456d55d5e418d1d6bf",
+       "lines": "103",
+       "path": "models/cards.js",
+       "quote": "const Cards = new Mongo.Collection('cards');"
+      }
+     ],
+     "text": {
+      "en": "Each task is a card stored in the database collection named cards.",
+      "it": "Ogni attività è una scheda salvata nella raccolta chiamata cards del database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+       "lines": "9",
+       "path": "docker-compose.yml",
+       "quote": "There is no separate PostgreSQL or"
+      },
+      {
+       "blob": "2c862b28f57cf329bfb6fcc29578042111161e70",
+       "lines": "10",
+       "path": "docker-compose.yml",
+       "quote": "FerretDB stores everything in SQLite files on a volume"
+      }
+     ],
+     "text": {
+      "en": "In the standard setup the database is included, so there is no separate database to install.",
+      "it": "Nella configurazione standard il database è incluso, quindi non serve installarne uno a parte."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v13.36"
+}

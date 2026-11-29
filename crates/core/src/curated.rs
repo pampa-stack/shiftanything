@@ -2268,7 +2268,7 @@ pub const LINUX_COMMAND_LIBRARY: crate::CraftApp = crate::CraftApp {
     publisher: "Linux Command Library project",
     msi_publisher: None,
     bundle: None,
-    site: Some("http://linuxcommandlibrary.com"),
+    site: Some("https://linuxcommandlibrary.com"),
     mac_bundle_name: None,
     mac_team: None,
 };

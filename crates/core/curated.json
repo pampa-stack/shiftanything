@@ -52597,7 +52597,7 @@
     ],
     "license": "Apache-2.0",
     "license_url": "https://github.com/SimonSchubert/LinuxCommandLibrary/blob/master/LICENSE",
-    "website": "http://linuxcommandlibrary.com",
+    "website": "https://linuxcommandlibrary.com",
     "releases": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases",
     "delivery": "desktop",
     "agent": [
@@ -52703,8 +52703,8 @@
     "level": "base",
     "category": "comm",
     "description": {
-      "it": "Messaggistica istantanea per il desktop, leggera e veloce, per conversazioni singole e di gruppo",
-      "en": "Lightweight, fast instant messaging for the desktop, for one-to-one and group conversations"
+      "it": "Messaggistica istantanea per il desktop, leggera e veloce, per conversazioni singole e di gruppo; serve un account (accesso con QR o con un servizio esterno)",
+      "en": "Lightweight, fast instant messaging for the desktop, for one-to-one and group conversations; needs an account (sign in with a QR code or an outside service)"
     },
     "alternatives": [
       "WeChat"
@@ -53220,8 +53220,8 @@
     "level": "avanz",
     "category": "rete",
     "description": {
-      "it": "Client grafico per FRP: configura i tunnel per rendere raggiungibile da fuori un servizio della tua rete, senza scrivere file di configurazione",
-      "en": "Graphical FRP client: set up tunnels that make a service on your network reachable from outside, without writing configuration files"
+      "it": "Client grafico per FRP: configura i tunnel per rendere raggiungibile da fuori un servizio della tua rete, senza scrivere file di configurazione; serve un tuo server FRP",
+      "en": "Graphical FRP client: set up tunnels that make a service on your network reachable from outside, without writing configuration files; needs an FRP server of your own"
     },
     "alternatives": [
       "ngrok"

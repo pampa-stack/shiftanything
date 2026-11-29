@@ -1963,6 +1963,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["rgsm.exe"],
             ..publisher(c::GAME_SAVE_MANAGER.repo, &["game-save-manager"])
         },
+        // The package registers the jpackage default `Unknown` as its publisher; the registered name `LinuxCommandLibrary` is what tells it apart.
         "linux-command-library" => WindowsMsiRecipe {
             display_names: &["LinuxCommandLibrary"],
             folders: &["LinuxCommandLibrary"],

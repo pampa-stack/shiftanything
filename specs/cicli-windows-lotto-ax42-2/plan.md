@@ -8,7 +8,7 @@ Spec: `spec.md` in questa cartella. Tabella «pezzo → repo che lo fa già»: n
 |---|---|
 | `docs/verification/cicli-windows-lotto-ax42-2/strumenti/` | Copia degli strumenti di #145 con `apps-ax42.json` delle 15 app nuove; `make-jobs.py` genera `jobs/<app>-a\|b\|c.ps1` |
 | `docs/verification/cicli-windows-lotto-ax42-2/<app>/` | `cycle.log`, `shot.log`, `open-old.png`, `open-new.png`; i giri falliti restano come log col motivo |
-| `docs/verification/cicli-windows-lotto-ax42-2/{hashes-computed.tsv,github-digests.tsv,probes.md,README.md}` | Hash misurati sull'AX42 contro i digest di GitHub, esito delle 22 sonde, tabella dei risultati, limiti |
+| `docs/verification/cicli-windows-lotto-ax42-2/{hashes-computed.tsv,github-digests.tsv,sonde/,README.md}` | Hash misurati sull'AX42 contro i digest di GitHub, esito delle 22 sonde, tabella dei risultati, limiti |
 | `crates/core/src/curated.rs` | Una `CraftApp` per app e voce in `COMMUNITY_RECIPES` |
 | `crates/core/curated.json` | Una scheda per app: licenza letta, testi nostri, categoria che c'è già |
 | `crates/core/src/release.rs` | `windows_msi_recipe` (nome registrato, editore, cartella, eseguibile, quarto numero) e `reviewed_assets` (due MSI per app) |

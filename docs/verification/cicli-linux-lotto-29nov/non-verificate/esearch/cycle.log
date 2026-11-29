@@ -1,0 +1,4 @@
+PASS esearch install 71357 ms eSearch installed: 15.7.1
+PASS esearch open-old 5037 ms Launch request accepted
+FAIL no window open-old
+2026-11-29T16:10:47+00:00	CONTAINER open-old exit=41

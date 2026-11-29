@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Locally Uncensored
+Comment=Generate images and video on your own computer
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/locally-uncensored/profile/Applications/Locally.Uncensored_3.1.2_amd64.AppImage" %F
+Terminal=false
+Categories=Utility;
+StartupWMClass=Locally-uncensored
+X-ArtCraft-Launcher=true

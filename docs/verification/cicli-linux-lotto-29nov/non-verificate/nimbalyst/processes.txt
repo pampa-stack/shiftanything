@@ -1,0 +1,14 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+ubuntu         1  0.0  0.0   6508  2680 ?        Ss   18:16   0:00 dbus-run-session -- bash /mostra.sh nimbalyst open-old 40
+ubuntu         7  0.0  0.0   8016  4284 ?        S    18:16   0:00 dbus-daemon --nofork --print-address 4 --session
+ubuntu         8  0.1  0.0   5272  4076 ?        S    18:16   0:00 bash /mostra.sh nimbalyst open-old 40
+ubuntu        10  0.3  0.2 205932 69128 ?        S    18:16   0:01 Xvfb :88 -screen 0 1280x800x24 -nolisten tcp -ac
+ubuntu        16  0.0  0.3 559788 83768 ?        Sl   18:16   0:00 xfwm4 --compositor=off
+ubuntu        34  0.0  0.0   3160  1848 ?        S    18:16   0:00 tail -c 16384
+ubuntu        35  2.6  0.0   3380  2508 ?        S    18:16   0:13 /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/nimbalyst/profile/Applications/Nimbalyst-Linux.AppImage 
+ubuntu       566  0.4  0.7 1518434804 190212 ?   Sl   18:17   0:01 /tmp/appimage_extracted_c6e9c10d4d5a6c6cd5095b05dbd189c4/nimbalyst --no-sandbox
+ubuntu       610  0.0  0.2 54817048 53980 ?      S    18:17   0:00 /tmp/appimage_extracted_c6e9c10d4d5a6c6cd5095b05dbd189c4/nimbalyst --type=zygote --no-zygote-sandbox --no-sandbox
+ubuntu       611  0.0  0.2 54817040 53248 ?      S    18:17   0:00 /tmp/appimage_extracted_c6e9c10d4d5a6c6cd5095b05dbd189c4/nimbalyst --type=zygote --no-sandbox
+ubuntu      1029  0.0  0.5 55252432 136976 ?     Sl   18:17   0:00 /tmp/appimage_extracted_c6e9c10d4d5a6c6cd5095b05dbd189c4/nimbalyst --type=gpu-process --no-sandbox --ozone-platform=x11 --enable-cras
+ubuntu      1039  0.0  0.3 54891264 74028 ?      Sl   18:17   0:00 /tmp/appimage_extracted_c6e9c10d4d5a6c6cd5095b05dbd189c4/nimbalyst --type=utility --utility-sub-type=network.mojom.NetworkService --l
+ubuntu      5625  0.0  0.0   8288  4236 ?        R    18:24   0:00 ps aux

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenClaw
+Comment=Connect to the OpenClaw gateway from macOS
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openclaw/profile/Applications/OpenClaw-2026.11.11-amd64.AppImage" %F
+Terminal=false
+Categories=Network;Utility;
+StartupWMClass=ai.openclaw.mac
+X-ArtCraft-Launcher=true

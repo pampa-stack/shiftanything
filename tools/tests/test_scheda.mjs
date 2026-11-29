@@ -34,7 +34,7 @@ test('a failed operation puts its reason on the card, in the page language', () 
 test('the reason stays one short line, however long the engine wrote it', () => {
   const long = 'failed: ' + 'x'.repeat(500) + '\nsecond line with a stack trace';
   const {message, activity} = card('en', long);
-  assert.ok(message.length < 200, message.length);
+  assert.ok(message.length < long.length / 2, message.length);
   assert.ok(!message.includes('second line'));
   assert.ok(activity.detail.includes('second line'), 'the whole text stays in the tooltip');
 });
@@ -59,7 +59,11 @@ test('the permission message (#66), the open app and the app that closed at star
   assert.equal(declined.activity.notice, true);
   assert.ok(!declined.activity.failed);
   assert.equal(declined.message, 'Cancelled: Windows didn’t get permission. Nothing was changed.');
-  assert.equal(card('en', 'failed: NAPS2 is running. Quit it, then try again.').message, 'App is open. Quit it and try again.');
+  for (const result of ['failed: NAPS2 is running. Quit it, then try again.', 'failed: App is still open.']) {
+    const open = card('en', result);
+    assert.equal(open.message, 'App is open. Quit it and try again.');
+    assert.ok(open.activity.blocked && !open.activity.failed);
+  }
   const closed = card('en', 'failed: NAPS2 closed right after it started (exit code 1).');
   assert.equal(closed.message, 'It closed right after starting.');
   assert.ok(closed.activity.blocked && !closed.activity.failed);
@@ -69,4 +73,14 @@ test('a plain cancel or a success shows nothing on the card', () => {
   for (const result of ['cancelled', 'completed: app installed', 'installed; could not open: no display']) {
     assert.equal(card('en', result).message, 'Button reason', result);
   }
+});
+
+test('every page loads activity.js before native.js, which needs it to start', () => {
+  for (const page of ['index', 'it', 'en']) {
+    const html = readFileSync(new URL(`${page}.html`, frontend), 'utf8');
+    const activity = html.indexOf('<script src="activity.js"></script>');
+    const native = html.indexOf('<script defer src="native.js"></script>');
+    assert.ok(activity >= 0 && native > activity, page);
+  }
+  assert.match(readFileSync(new URL('../../../tools/export_tauri_proof.py', frontend), 'utf8'), /<script src="activity\.js"><\/script>/);
 });

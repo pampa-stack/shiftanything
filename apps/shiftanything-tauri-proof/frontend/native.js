@@ -656,6 +656,7 @@
     let seenResults;
     let notice = '';
     let noticeApp;
+    let noticeResult;
     function announceNotices(snapshot) {
       const results = snapshot.inventory.results;
       const before = seenResults === undefined ? results : seenResults;
@@ -665,6 +666,7 @@
         const activity = appActivity({progress: {}, inventory: {results: {[key]: value}}}, id);
         if (activity.notice || activity.failed) {
           noticeApp = id;
+          noticeResult = value;
           notice = `${catalogById.get(id)?.name || id} · ${activity.label}`;
         }
       }
@@ -673,6 +675,8 @@
       for (const id of Object.keys(snapshot.progress)) delete seenResults['app:'+id];
       // The notice stays until that app runs a job again, even while other apps are busy.
       if (noticeApp && snapshot.progress[noticeApp]) notice = '';
+      // A result that is gone or replaced (Open clears it without a job) takes its notice away too.
+      if (noticeApp && results['app:'+noticeApp] !== noticeResult) notice = '';
     }
     function poll(snapshot) {
       render(snapshot);

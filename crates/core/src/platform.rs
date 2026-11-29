@@ -448,6 +448,7 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         return picked;
     }
     if platform.os == Os::Linux
+        && (platform.arch == Arch::X64 || !crate::release::linux_lot_appimage(stems))
         && let Some(app) = crate::release::qualified_linux_appimage_recipe(stems)
             .or_else(|| [crate::curated::GHOST_DOWNLOADER, crate::curated::HANDY].iter().find(|app| stems.contains(&app.id)))
     {
@@ -813,7 +814,15 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform == linux_x64;
     }
-    if crate::release::qualified_linux_appimage_recipe(stems).is_some() {
+    // bolt.diy and OpenHands got their identity with the 29 November lot, for Linux x64 only.
+    if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].iter().any(|id| stems.contains(id)) {
+        return platform == linux_x64;
+    }
+    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
+    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
+        return true;
+    }
+    if crate::release::qualified_linux_appimage_recipe(stems).is_some() && !crate::release::linux_lot_appimage(stems) {
         return platform == linux_x64
             || (platform == mac_arm64
                 && ([crate::curated::DYAD.id, NEOVIDE.id, crate::curated::OPENSCREEN.id, crate::curated::TERMIX.id]

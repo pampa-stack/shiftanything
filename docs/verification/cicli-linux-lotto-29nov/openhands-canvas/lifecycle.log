@@ -1,0 +1,52 @@
+2026-11-29T17:03:33+00:00	HOST Linux x86_64 disk-avail-bytes=39647703040
+DIGESTS launcher=sha256sum=github 0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+OFFICIAL v1.45.0 https://github.com/OpenHands/OpenHands/releases/download/v1.45.0/OpenHands.Agent.Canvas-1.45.0.AppImage bytes=200550258 sha256=0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openhands-canvas/profile/Applications/OpenHands.Agent.Canvas-1.45.0.AppImage version=1.45.0 bytes=200550258 sha256=0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+PASS openhands-canvas install 38521 ms OpenHands Agent Canvas installed: 1.45.0
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openhands-canvas/profile/Applications:
+total 195860
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 17:04 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 17:03 ..
+-rwxr-xr-x 1 ubuntu ubuntu 200550258 Nov 29 17:04 OpenHands.Agent.Canvas-1.45.0.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openhands-canvas/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 17:04 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 17:04 ..
+-rw------- 1 ubuntu ubuntu  381 Nov 29 17:04 openhands-canvas.desktop
+[Desktop Entry]
+Type=Application
+Name=OpenHands Agent Canvas
+Comment=Follow coding-agent sessions and review their diffs
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openhands-canvas/profile/Applications/OpenHands.Agent.Canvas-1.45.0.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=openhands-canvas
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+OFFICIAL v1.45.0 https://github.com/OpenHands/OpenHands/releases/download/v1.45.0/OpenHands.Agent.Canvas-1.45.0.AppImage bytes=200550258 sha256=0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+PASS openhands-canvas open-old 5013 ms Launch request accepted
+CAPTURE open-old attempts=1 area=165600 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194306 title=OpenHands Agent Canvas
+2026-11-29T17:06:52+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+OFFICIAL v1.46.0 https://github.com/OpenHands/OpenHands/releases/download/v1.46.0/OpenHands.Agent.Canvas-1.46.0.AppImage bytes=200698136 sha256=a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+DIGESTS launcher=sha256sum=github 0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+OFFICIAL v1.45.0 https://github.com/OpenHands/OpenHands/releases/download/v1.45.0/OpenHands.Agent.Canvas-1.45.0.AppImage bytes=200550258 sha256=0f546613342aaf18db213065207cb234cc1672278993e3b0e01a99c17ad3f3f6
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openhands-canvas/profile/Applications/OpenHands.Agent.Canvas-1.46.0.AppImage version=1.46.0 bytes=200698136 sha256=a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+PASS openhands-canvas update 31038 ms OpenHands Agent Canvas updated to 1.46.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+OFFICIAL v1.46.0 https://github.com/OpenHands/OpenHands/releases/download/v1.46.0/OpenHands.Agent.Canvas-1.46.0.AppImage bytes=200698136 sha256=a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+PASS openhands-canvas open-new 5023 ms Launch request accepted
+CAPTURE open-new attempts=1 area=165600 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194306 title=OpenHands Agent Canvas
+2026-11-29T17:08:59+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+OFFICIAL v1.46.0 https://github.com/OpenHands/OpenHands/releases/download/v1.46.0/OpenHands.Agent.Canvas-1.46.0.AppImage bytes=200698136 sha256=a4ce407b5311fea6ba478f66bd0d50c826e565960e665b3c28ce7773337e3e12
+PASS openhands-canvas remove 361 ms OpenHands Agent Canvas was removed
+2026-11-29T17:09:00+00:00	PASS NATIVE APPIMAGE CYCLE openhands-canvas; DATA KEPT
+2026-11-29T17:09:00+00:00	profile removed

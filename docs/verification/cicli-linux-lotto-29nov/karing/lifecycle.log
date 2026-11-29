@@ -1,0 +1,50 @@
+2026-11-29T15:49:41+00:00	HOST Linux x86_64 disk-avail-bytes=35079516160
+DIGESTS launcher=sha256sum=github 7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+OFFICIAL v1.2.26.2933 https://github.com/KaringX/karing/releases/download/v1.2.26.2933/karing_1.2.26.2933_linux_amd64.AppImage bytes=73628152 sha256=7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/Applications/karing_1.2.26.2933_linux_amd64.AppImage version=1.2.26.2933 bytes=73628152 sha256=7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+PASS karing install 13507 ms Karing installed: 1.2.26.2933
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/Applications:
+total 71912
+drwx------ 2 ubuntu ubuntu     4096 Nov 29 15:49 .
+drwx------ 8 ubuntu ubuntu     4096 Nov 29 15:49 ..
+-rwxr-xr-x 1 ubuntu ubuntu 73628152 Nov 29 15:49 karing_1.2.26.2933_linux_amd64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 15:49 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 15:49 ..
+-rw------- 1 ubuntu ubuntu  339 Nov 29 15:49 com.nebula.karing.desktop
+[Desktop Entry]
+Type=Application
+Name=Karing
+Comment=Manage your proxy profiles in a graphical client
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/Applications/karing_1.2.26.2933_linux_amd64.AppImage" %F
+Terminal=false
+Categories=Network;
+StartupWMClass=Karing
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+OFFICIAL v1.2.26.2933 https://github.com/KaringX/karing/releases/download/v1.2.26.2933/karing_1.2.26.2933_linux_amd64.AppImage bytes=73628152 sha256=7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+PASS karing open-old 5041 ms Launch request accepted
+GUI open-old window=4194307 title=Karing
+2026-11-29T15:50:35+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+OFFICIAL v1.2.26.2934 https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_linux_amd64.AppImage bytes=73660920 sha256=f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+DIGESTS launcher=sha256sum=github 7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+OFFICIAL v1.2.26.2933 https://github.com/KaringX/karing/releases/download/v1.2.26.2933/karing_1.2.26.2933_linux_amd64.AppImage bytes=73628152 sha256=7195074ce2dcc979fc07d33b685a30403f4e3b6a801680b873ff06dd65b8cca0
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/Applications/karing_1.2.26.2934_linux_amd64.AppImage version=1.2.26.2934 bytes=73660920 sha256=f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+PASS karing update 14312 ms Karing updated to 1.2.26.2934
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+OFFICIAL v1.2.26.2934 https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_linux_amd64.AppImage bytes=73660920 sha256=f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+PASS karing open-new 5015 ms Launch request accepted
+GUI open-new window=4194307 title=Karing
+2026-11-29T15:51:27+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+OFFICIAL v1.2.26.2934 https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_linux_amd64.AppImage bytes=73660920 sha256=f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37
+PASS karing remove 281 ms Karing was removed
+2026-11-29T15:51:27+00:00	PASS NATIVE APPIMAGE CYCLE karing; DATA KEPT
+2026-11-29T15:51:27+00:00	profile removed

@@ -28,7 +28,7 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
 
 ## Cosa fa
 
-1. **Tre sezioni in alto**: `App` · `AI` · `Creator`. `Creator` è nell'elenco delle sezioni ma con
+1. **Tre sezioni in alto, nell'intestazione dopo il nome** (non nella barra delle schede: più script contano i `.seg` della barra): `App` · `AI` · `Creator`. `Creator` è nell'elenco delle sezioni ma con
    `visible = false`: non c'è nella pagina (nessun testo «Creator» nei due HTML, controllato da un
    test). `App` resta com'è, pixel per pixel: la sezione è un filtro, non un'altra pagina.
 2. **Voci AI nello stesso catalogo** (crates/core, file separato) (`crates/core`): nuovo file `ai.json`, letto da un modulo
@@ -38,7 +38,8 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
 3. **Campi di una voce**: tipo (`repo`, `mcp`, `skill`); fonte (le liste da cui viene); stelle con
    data; data dell'ultimo commit del ramo principale; licenza (identificativo SPDX) e `copyleft`
    (vero per GPL, LGPL, AGPL); autore; categoria per funzione o abilità; livello (`base` o
-   `avanz`); programmi supportati; testi `principiante` e `esperto`, ciascuno in italiano e inglese.
+   `avanz`); programmi supportati; testi `principiante` (al massimo 90 caratteri: la card ne mostra due righe) e `esperto`,
+   ciascuno in italiano e inglese.
 4. **Compatibile con** (programmi; `ai-programmi.json`, etichetta «Compatibile con» / «Works with»): un programma compare solo se la sua
    documentazione ufficiale dice che supporta quella cosa, con l'indirizzo della pagina e la data
    di verifica. Verificati il 29 nov 2026: Claude Code (MCP e skill), Codex (MCP e skill), Cursor
@@ -116,7 +117,7 @@ Per le voci con licenza copyleft il testo si scrive dalla sola descrizione dell'
 4. Test Rust (`core`) e Python leggono la stessa cartella `tools/tests/fixtures/ai-cattivi/` (un file
    sbagliato per ogni regola: stelle, data, licenza, testo mancante, id doppio, id uguale a una app,
    repo già nelle app, programma senza pagina, copyleft non segnalato): ciascuno è rifiutato da
-   tutti e due, con la stessa regola nel messaggio. `ai.json` rotto ferma la compilazione (`build.rs`).
+   tutti e due, con la stessa regola nel messaggio. Un `ai.json` rotto dà un test rosso (core) e, nell'app, un errore scritto nella sezione AI (la scheda AI si disattiva con il motivo); `build.rs` ferma la compilazione se pagine e `ai.json` non hanno gli stessi id.
 5. Test (`build.rs` e nodo): l'insieme degli id nelle pagine è uguale ad app ∪ voci AI (card, riga
    di tabella, modello di dettaglio: due, due, uno), niente di più; `native.js` e `catalog_snapshot` +
    `ai_snapshot` concordano.

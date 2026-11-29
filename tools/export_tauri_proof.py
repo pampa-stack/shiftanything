@@ -136,6 +136,9 @@ if catalog_only:
         page = etichette_tauri.apply(page[:existing_start] + fragment + page[existing_end:], agents, language)
         document.write_text(sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs))
     (out / 'index.html').write_text((out / 'it.html').read_text())
+    # The pages now come from these design files: say so (the media list is the one the full export wrote).
+    provenance['design'] = {name: hashlib.sha256((source/name).read_bytes()).hexdigest() for name in ['doop_build.py', 'doop_catalogo.py', 'doop_catalogo.js']}
+    (out.parent / 'media-provenance.json').write_text(json.dumps(provenance, indent=2, ensure_ascii=False) + '\n')
     print(f'Refreshed the IT/EN catalog with {len(curated_apps)} apps and {len(ai_file["entries"])} AI entries')
     sys.exit(0)
 

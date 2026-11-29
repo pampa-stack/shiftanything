@@ -57,8 +57,8 @@ Spec: `spec.md` (stessa cartella). Base: `f/pro-371-next-verification` (ebacb4ac
    mette `data-section="ai"` su card, riga, voce della barra laterale e opzioni dei filtri. `export_tauri_proof.py` unisce
    `curated.json` e le voci AI in `design.APPS`; `design.action` per un id AI scrive il tasto
    Installa disattivato con «in arrivo» / «coming soon», senza `data-native-app`.
-10. `tools/sezioni_tauri.py` (stile `etichette_tauri.py`, ha anche `--check`): aggiunge i tre pulsanti
-    di sezione (App · AI, Creator assente), i due select nuovi (stelle, programma) nella barra dei
+10. `tools/sezioni_tauri.py` (stile `etichette_tauri.py`, ha anche `--check`): aggiunge i pulsanti
+    di sezione nell'intestazione (App · AI, Creator assente), i due select nuovi (stelle, programma) nella barra dei
     filtri esistente, i testi IT/EN. Nessuna regola CSS nuova: solo classi che ci sono (`seg`, `inp`,
     `btn`, `<label><select>` dei filtri).
 11. `native_catalog_script` (4 correzioni oggi; questa è la quinta, anche nel ramo `--catalog-only`), asserita come le altre: `matchesScope` considera

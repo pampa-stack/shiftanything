@@ -109,12 +109,16 @@ impl Catalog {
 
 pub fn programs() -> Result<&'static Programs, &'static str> {
     static DATA: OnceLock<Result<Programs, String>> = OnceLock::new();
-    DATA.get_or_init(|| serde_json::from_str(include_str!("../ai-programmi.json")).map_err(|error| error.to_string())).as_ref().map_err(String::as_str)
+    DATA.get_or_init(|| serde_json::from_str(include_str!("../ai-programmi.json")).map_err(|error| error.to_string()))
+        .as_ref()
+        .map_err(String::as_str)
 }
 
 pub fn categories() -> Result<&'static Categories, &'static str> {
     static DATA: OnceLock<Result<Categories, String>> = OnceLock::new();
-    DATA.get_or_init(|| serde_json::from_str(include_str!("../ai-categorie.json")).map_err(|error| error.to_string())).as_ref().map_err(String::as_str)
+    DATA.get_or_init(|| serde_json::from_str(include_str!("../ai-categorie.json")).map_err(|error| error.to_string()))
+        .as_ref()
+        .map_err(String::as_str)
 }
 
 /// The entries, after every rule has passed. A broken file is an error the caller shows, never an empty section.
@@ -166,7 +170,10 @@ fn normalize(part: &str) -> String {
 
 fn valid_id(id: &str) -> bool {
     let Some(rest) = id.strip_prefix("ai-") else { return false };
-    !rest.is_empty() && rest.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit()) && rest.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit()) && rest.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    !rest.is_empty()
+        && rest.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+        && rest.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+        && rest.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
 fn valid_repo(repo: &str) -> bool {
@@ -407,7 +414,11 @@ mod tests {
                 last_commit: template.last_commit.clone(),
                 license: License { spdx: Some("MIT".into()), declared: true },
                 copyleft: false,
-                compatible: template.compatible.iter().map(|c| Compatible { program: c.program.clone(), feature: c.feature.clone(), source: c.source.clone() }).collect(),
+                compatible: template
+                    .compatible
+                    .iter()
+                    .map(|c| Compatible { program: c.program.clone(), feature: c.feature.clone(), source: c.source.clone() })
+                    .collect(),
                 text: Texts { beginner: Text { it: "a".into(), en: "a".into() }, expert: Text { it: "a".into(), en: "a".into() } },
             });
         }

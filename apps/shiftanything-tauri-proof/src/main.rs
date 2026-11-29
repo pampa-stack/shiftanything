@@ -223,7 +223,8 @@ fn record_visual_metrics(report: VisualReport, state: tauri::State<'_, Mutex<Nat
         || report.navigation.len() > 8
         || report.navigation.iter().any(|s| s.len() > 80)
         || report.cards.iter().any(|card| {
-            !artcraft_launcher_core::curated::apps().iter().any(|app| app.id == card.id) && artcraft_launcher_core::ai_catalog::entry(&card.id).is_none()
+            !artcraft_launcher_core::curated::apps().iter().any(|app| app.id == card.id)
+                && artcraft_launcher_core::ai_catalog::entry(&card.id).is_none()
         })
     {
         return Err("Invalid visual report".into());

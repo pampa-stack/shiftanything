@@ -68,8 +68,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Skill che guidano il tuo assistente di programmazione a lavorare con un metodo di sviluppo ordinato.",
-          "en": "Skills that guide your coding assistant to work with an orderly development method."
+          "it": "Skill che guidano l'assistente a lavorare con un metodo ordinato.",
+          "en": "Skills that guide the assistant to work with an orderly method."
         },
         "expert": {
           "it": "Raccolta di skill (cartelle con un file SKILL.md) presentata come metodologia di sviluppo software per agenti. L'agente carica ogni skill solo quando il compito la richiede, così il contesto resta leggero.",
@@ -133,8 +133,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Un grande pacchetto di skill, memoria e regole di sicurezza per far lavorare meglio gli assistenti di programmazione.",
-          "en": "A large pack of skills, memory and safety rules to make coding assistants work better."
+          "it": "Skill, memoria e regole di sicurezza per assistenti di programmazione.",
+          "en": "Skills, memory and safety rules for coding assistants."
         },
         "expert": {
           "it": "Sistema per ottimizzare gli agenti di programmazione che riunisce skill, memoria, controlli di sicurezza e ricerca. Il repo contiene molte cartelle SKILL.md: conviene attivarne solo alcune, perché ogni skill attiva occupa contesto.",
@@ -144,7 +144,7 @@
     },
     {
       "id": "ai-anthropics--skills",
-      "name": "skills",
+      "name": "Anthropic Agent Skills",
       "author": "anthropics",
       "repo": "https://github.com/anthropics/skills",
       "kind": "skill",
@@ -198,8 +198,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Gli esempi ufficiali di Anthropic per creare skill: cartelle di istruzioni che l'assistente usa quando servono.",
-          "en": "Anthropic's official examples for building skills: folders of instructions the assistant uses when needed."
+          "it": "Gli esempi ufficiali di Anthropic per creare skill.",
+          "en": "Anthropic's official examples for building skills."
         },
         "expert": {
           "it": "Repository pubblico di Anthropic con skill di esempio e il formato di riferimento (cartella con SKILL.md, metadati e file di supporto). Utile come modello per scrivere skill proprie. Nessuna licenza dichiarata su GitHub: leggi le condizioni prima di riusare i file.",
@@ -268,8 +268,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Trasforma file Word, Excel, PDF e altri documenti in testo semplice che l'assistente legge senza fatica.",
-          "en": "Turns Word, Excel, PDF and other documents into plain text the assistant can read with ease."
+          "it": "Trasforma Word, Excel, PDF e altri file in testo semplice.",
+          "en": "Turns Word, Excel, PDF and other files into plain text."
         },
         "expert": {
           "it": "Strumento Python di Microsoft che converte documenti d'ufficio e altri formati in Markdown. Ha anche un server MCP, così un agente può chiedere la conversione di un file. Utile per preparare documenti prima di darli a un modello.",
@@ -313,7 +313,7 @@
     },
     {
       "id": "ai-anthropics--claude-code",
-      "name": "claude-code",
+      "name": "Claude Code",
       "author": "anthropics",
       "repo": "https://github.com/anthropics/claude-code",
       "kind": "repo",
@@ -401,8 +401,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Una squadra di ruoli già pronti (capo, designer, tecnico) per guidare l'assistente di programmazione.",
-          "en": "A ready-made team of roles (lead, designer, engineer) to steer your coding assistant."
+          "it": "Ruoli già pronti (capo, designer, tecnico) per guidare l'assistente.",
+          "en": "Ready-made roles (lead, designer, engineer) to steer the assistant."
         },
         "expert": {
           "it": "Configurazione personale di Claude Code resa pubblica: 23 strumenti organizzati come ruoli (CEO, designer, responsabile tecnico e simili) che l'agente interpreta a seconda della fase. Molto orientata a un metodo preciso: leggi le skill prima di attivarle.",
@@ -466,8 +466,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Fa rispondere l'assistente in modo molto più corto, per consumare meno token e leggere meno.",
-          "en": "Makes the assistant answer far more briefly, so it uses fewer tokens and you read less."
+          "it": "Fa rispondere l'assistente in modo più corto, per usare meno token.",
+          "en": "Makes the assistant answer more briefly, to use fewer tokens."
         },
         "expert": {
           "it": "Skill più un proxy locale per agenti di programmazione che accorciano le risposte. Serve a ridurre il consumo di token; verifica sempre che le risposte brevi non perdano dettagli che ti servono.",
@@ -531,8 +531,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Trasforma un'idea, un piano o un progetto in un diagramma interattivo o in una risposta di una pagina.",
-          "en": "Turns an idea, a plan or a codebase into an interactive diagram or a one-page answer."
+          "it": "Da un'idea o un progetto a un diagramma interattivo.",
+          "en": "From an idea or a project to an interactive diagram."
         },
         "expert": {
           "it": "Skill per agenti che produce diagrammi interattivi (10 tipi) o risposte di una pagina a partire da un'idea, un piano o un repository. Pensata per spiegare l'architettura di un sistema senza disegnarla a mano.",
@@ -542,7 +542,7 @@
     },
     {
       "id": "ai-modelcontextprotocol--servers",
-      "name": "servers",
+      "name": "MCP reference servers",
       "author": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers",
       "kind": "mcp",
@@ -601,8 +601,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "I server MCP di riferimento del progetto ufficiale: esempi per capire come un assistente usa strumenti esterni.",
-          "en": "The reference MCP servers from the official project: examples of how an assistant uses outside tools."
+          "it": "I server MCP di riferimento del progetto ufficiale.",
+          "en": "The reference MCP servers from the official project."
         },
         "expert": {
           "it": "Raccolta di server MCP di riferimento mantenuta dal progetto Model Context Protocol (file system, ricerca, memoria e altri). Nasce come esempio e base di partenza, non come soluzione per la produzione. Nessuna licenza standard dichiarata su GitHub.",
@@ -635,8 +635,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Un corso per capire da zero come è fatto un assistente di programmazione, costruendone uno piccolo.",
-          "en": "A course to understand from scratch how a coding assistant works, by building a small one."
+          "it": "Un corso per capire come è fatto un assistente di programmazione.",
+          "en": "A course on how a coding assistant is built."
         },
         "expert": {
           "it": "Progetto didattico che costruisce passo passo un «agent harness» simile a Claude Code, partendo da pochi comandi di shell. Serve a capire cosa c'è sotto il cofano di questi strumenti; non è pensato come sostituto.",
@@ -711,7 +711,7 @@
     },
     {
       "id": "ai-openinterpreter--openinterpreter",
-      "name": "openinterpreter",
+      "name": "Open Interpreter",
       "author": "openinterpreter",
       "repo": "https://github.com/openinterpreter/openinterpreter",
       "kind": "repo",
@@ -745,7 +745,7 @@
     },
     {
       "id": "ai-upstash--context7",
-      "name": "context7",
+      "name": "Context7",
       "author": "upstash",
       "repo": "https://github.com/upstash/context7",
       "kind": "mcp",
@@ -804,8 +804,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà all'assistente la documentazione aggiornata delle librerie, così smette di inventare funzioni che non esistono.",
-          "en": "Gives the assistant up-to-date library documentation, so it stops inventing functions that do not exist."
+          "it": "Dà all'assistente la documentazione aggiornata delle librerie.",
+          "en": "Gives the assistant up-to-date library documentation."
         },
         "expert": {
           "it": "Piattaforma e server MCP di Upstash che fornisce agli agenti documentazione aggiornata e specifica per versione. Si aggiunge come server MCP e richiede accesso alla rete.",
@@ -885,7 +885,7 @@
     },
     {
       "id": "ai-crewaiinc--crewai",
-      "name": "crewAI",
+      "name": "CrewAI",
       "author": "crewAIInc",
       "repo": "https://github.com/crewAIInc/crewAI",
       "kind": "repo",
@@ -973,8 +973,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Skill per usare l'assistente come aiuto di ricerca scientifica: biologia, chimica e altro.",
-          "en": "Skills that turn the assistant into a research aid for science: biology, chemistry and more."
+          "it": "Skill per usare l'assistente nella ricerca scientifica.",
+          "en": "Skills for using the assistant in scientific research."
         },
         "expert": {
           "it": "Libreria di skill per agenti dedicata al lavoro scientifico (bioinformatica, chemioinformatica e altri campi). Contiene più di cento cartelle SKILL.md: attiva solo quelle del tuo campo e controlla sempre i risultati.",
@@ -984,7 +984,7 @@
     },
     {
       "id": "ai-zylon-ai--private-gpt",
-      "name": "private-gpt",
+      "name": "PrivateGPT",
       "author": "zylon-ai",
       "repo": "https://github.com/zylon-ai/private-gpt",
       "kind": "repo",
@@ -1077,8 +1077,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà all'assistente una mappa del tuo codice, così lo capisce meglio senza rileggerlo ogni volta.",
-          "en": "Gives the assistant a map of your code, so it understands it better without rereading it every time."
+          "it": "Una mappa del tuo codice, per far capire il progetto all'assistente.",
+          "en": "A map of your code, so the assistant understands the project."
         },
         "expert": {
           "it": "Server MCP di «intelligenza del codice» in locale: collega codice, documenti e infrastruttura in una base di conoscenza che gli agenti possono interrogare. Gira sul tuo computer; controlla quali cartelle indicizza.",
@@ -1156,7 +1156,7 @@
     },
     {
       "id": "ai-lightpanda-io--browser",
-      "name": "browser",
+      "name": "Lightpanda",
       "author": "lightpanda-io",
       "repo": "https://github.com/lightpanda-io/browser",
       "kind": "mcp",
@@ -1285,8 +1285,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Permette all'assistente di usare un browser vero: aprire pagine, cliccare e compilare moduli.",
-          "en": "Lets the assistant use a real browser: open pages, click and fill in forms."
+          "it": "L'assistente usa un browser vero: apre pagine, clicca, compila.",
+          "en": "The assistant uses a real browser: opens pages, clicks, fills in forms."
         },
         "expert": {
           "it": "Server MCP di Microsoft basato su Playwright: l'agente guida un browser tramite lo snapshot di accessibilità della pagina invece che con schermate. Richiede Node.js; ricorda che l'agente agisce nelle pagine con le sessioni che gli lasci aperte.",
@@ -1366,7 +1366,7 @@
     },
     {
       "id": "ai-continuedev--continue",
-      "name": "continue",
+      "name": "Continue",
       "author": "continuedev",
       "repo": "https://github.com/continuedev/continue",
       "kind": "repo",
@@ -1400,7 +1400,7 @@
     },
     {
       "id": "ai-ahujasid--mcp-for-blender",
-      "name": "mcp-for-blender",
+      "name": "Blender MCP",
       "author": "ahujasid",
       "repo": "https://github.com/ahujasid/mcp-for-blender",
       "kind": "mcp",
@@ -1504,7 +1504,7 @@
     },
     {
       "id": "ai-github--github-mcp-server",
-      "name": "github-mcp-server",
+      "name": "GitHub MCP server",
       "author": "github",
       "repo": "https://github.com/github/github-mcp-server",
       "kind": "mcp",
@@ -1667,8 +1667,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Un assistente che prova a sviluppare un'applicazione intera partendo da una tua descrizione.",
-          "en": "An assistant that tries to build a whole application from your description."
+          "it": "Prova a sviluppare un'intera applicazione da una tua descrizione.",
+          "en": "Tries to build a whole application from your description."
         },
         "expert": {
           "it": "Strumento che genera applicazioni con un agente di sviluppo. Nessuna licenza standard dichiarata su GitHub.",
@@ -1737,8 +1737,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà all'assistente gli strumenti di un editor evoluto per cercare e modificare il codice con precisione.",
-          "en": "Gives the assistant an advanced editor's tools to find and change code precisely."
+          "it": "Strumenti da editor evoluto per cercare e modificare il codice.",
+          "en": "Advanced editor tools to find and change code."
         },
         "expert": {
           "it": "Kit MCP per la programmazione con ricerca e modifica semantiche, in stile IDE. Nessuna licenza standard dichiarata su GitHub.",
@@ -1805,8 +1805,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Un pannello che mostra cosa sta facendo Claude Code: contesto usato, strumenti e agenti attivi.",
-          "en": "A panel that shows what Claude Code is doing: context used, tools and active agents."
+          "it": "Mostra cosa fa Claude Code: contesto, strumenti e agenti attivi.",
+          "en": "Shows what Claude Code is doing: context, tools and active agents."
         },
         "expert": {
           "it": "Plugin per Claude Code che mostra in tempo reale l'uso del contesto, gli strumenti in esecuzione e gli agenti attivi.",
@@ -1938,8 +1938,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Un plugin con un metodo di lavoro («compound engineering») per Claude Code, Codex, Cursor e altri.",
-          "en": "A plugin with a working method («compound engineering») for Claude Code, Codex, Cursor and others."
+          "it": "Un metodo di lavoro con skill per Claude Code, Codex e Cursor.",
+          "en": "A working method with skills for Claude Code, Codex and Cursor."
         },
         "expert": {
           "it": "Plugin ufficiale «Compound Engineering» per Claude Code, Codex, Cursor e altri: un metodo di lavoro con skill dedicate. Pensato per chi usa agenti ogni giorno.",
@@ -1949,7 +1949,7 @@
     },
     {
       "id": "ai-letta-ai--letta",
-      "name": "letta",
+      "name": "Letta",
       "author": "letta-ai",
       "repo": "https://github.com/letta-ai/letta",
       "kind": "repo",
@@ -1983,7 +1983,7 @@
     },
     {
       "id": "ai-slopus--happy",
-      "name": "happy",
+      "name": "Happy",
       "author": "slopus",
       "repo": "https://github.com/slopus/happy",
       "kind": "repo",
@@ -2152,7 +2152,7 @@
     },
     {
       "id": "ai-promtengineer--localgpt",
-      "name": "localGPT",
+      "name": "LocalGPT",
       "author": "PromtEngineer",
       "repo": "https://github.com/PromtEngineer/localGPT",
       "kind": "repo",
@@ -2175,8 +2175,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Chiedi cose ai tuoi documenti e ricevi risposte, senza mandare niente fuori dal computer.",
-          "en": "Ask questions about your documents and get answers, without sending anything off your computer."
+          "it": "Fai domande ai tuoi documenti, senza mandare nulla fuori dal computer.",
+          "en": "Ask your documents questions without sending anything off your computer."
         },
         "expert": {
           "it": "Strumento per conversare con i propri documenti sul proprio dispositivo con modelli GPT; secondo la descrizione nessun dato lascia il dispositivo.",
@@ -2417,8 +2417,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà all'assistente accesso a migliaia di strumenti Apify per raccogliere dati da siti, mappe e social.",
-          "en": "Gives the assistant access to Apify's tools for collecting data from sites, maps and social media."
+          "it": "Strumenti Apify per raccogliere dati da siti, mappe e social.",
+          "en": "Apify tools for collecting data from sites, maps and social media."
         },
         "expert": {
           "it": "Server MCP ufficiale di Apify: gli agenti usano gli «Actor» della piattaforma per estrarre dati da social media, motori di ricerca e mappe. Richiede un account e un token Apify; l'estrazione ha costi d'uso.",
@@ -2428,7 +2428,7 @@
     },
     {
       "id": "ai-camel-ai--camel",
-      "name": "camel",
+      "name": "CAMEL",
       "author": "camel-ai",
       "repo": "https://github.com/camel-ai/camel",
       "kind": "repo",
@@ -2451,8 +2451,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Una libreria per far collaborare tanti agenti AI e studiare come si comportano insieme.",
-          "en": "A library for getting many AI agents to cooperate and for studying how they behave together."
+          "it": "Una libreria per far collaborare molti agenti AI.",
+          "en": "A library for getting many AI agents to cooperate."
         },
         "expert": {
           "it": "Framework per sistemi multi-agente nato per la ricerca su come scalano gli agenti. È una libreria Python per sviluppatori.",
@@ -2462,7 +2462,7 @@
     },
     {
       "id": "ai-googleapis--mcp-toolbox",
-      "name": "mcp-toolbox",
+      "name": "MCP Toolbox for Databases",
       "author": "googleapis",
       "repo": "https://github.com/googleapis/mcp-toolbox",
       "kind": "mcp",
@@ -2656,8 +2656,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Fa vedere all'assistente la struttura di un disegno Figma, così può trasformarlo in codice.",
-          "en": "Shows the assistant the structure of a Figma design, so it can turn it into code."
+          "it": "Fa leggere all'assistente un disegno Figma, per farne codice.",
+          "en": "Lets the assistant read a Figma design, to turn it into code."
         },
         "expert": {
           "it": "Server MCP che fornisce agli agenti di programmazione (per esempio Cursor) le informazioni di layout di un file Figma. Richiede un token Figma di sola lettura.",
@@ -2690,8 +2690,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Uno spazio per seguire gli agenti: leggere e annotare i piani e rivedere il codice prima di approvare.",
-          "en": "A workspace to stay on top of agents: read and annotate plans and review code before approving."
+          "it": "Leggi e annota i piani degli agenti e rivedi il codice.",
+          "en": "Read and annotate agents' plans and review code."
         },
         "expert": {
           "it": "Ambiente di lavoro per restare nel ciclo con gli agenti: plasmare, decidere, pianificare, annotare e rivedere il codice. Si integra con Claude Code, OpenCode e Obsidian.",
@@ -2794,8 +2794,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Un ambiente isolato e sicuro dove un agente AI può eseguire codice senza toccare il tuo computer.",
-          "en": "A secure, isolated environment where an AI agent can run code without touching your computer."
+          "it": "Un ambiente isolato dove un agente esegue codice in sicurezza.",
+          "en": "An isolated environment where an agent runs code safely."
         },
         "expert": {
           "it": "Ambienti isolati (sandbox) open source per agenti, con strumenti del mondo reale, per usi aziendali. Si usa tramite SDK; il servizio gestito ha costi.",
@@ -2909,7 +2909,7 @@
     },
     {
       "id": "ai-piebald-ai--claude-code-system-prompts",
-      "name": "claude-code-system-prompts",
+      "name": "Claude Code system prompts",
       "author": "Piebald-AI",
       "repo": "https://github.com/Piebald-AI/claude-code-system-prompts",
       "kind": "repo",
@@ -2932,8 +2932,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Raccoglie le istruzioni interne di Claude Code, per capire come ragiona e come usa gli strumenti.",
-          "en": "Collects Claude Code's internal instructions, to understand how it reasons and uses its tools."
+          "it": "Le istruzioni interne di Claude Code, per studiarne il ragionamento.",
+          "en": "Claude Code's internal instructions, to study how it reasons."
         },
         "expert": {
           "it": "Raccolta delle parti del system prompt di Claude Code, delle descrizioni degli strumenti e dei prompt dei sotto-agenti. Documento di studio: i testi possono cambiare a ogni versione del programma.",
@@ -2997,8 +2997,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "71 skill per programmatori full-stack, per trasformare Claude Code in un collega esperto.",
-          "en": "71 skills for full-stack developers, to turn Claude Code into an experienced pair programmer."
+          "it": "71 skill per programmatori full-stack con Claude Code.",
+          "en": "71 skills for full-stack developers using Claude Code."
         },
         "expert": {
           "it": "Pacchetto di 71 skill specializzate per lo sviluppo full-stack, pubblicato anche per il marketplace di Claude. Le skill si attivano in base al compito; leggi quelle che abiliti.",
@@ -3101,8 +3101,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Mostra quanti token e quanti soldi consumano i tuoi assistenti di programmazione, tutto in locale.",
-          "en": "Shows how many tokens and how much money your coding assistants use, all locally."
+          "it": "Mostra token e costi dei tuoi assistenti di programmazione, in locale.",
+          "en": "Shows your coding assistants' tokens and costs, locally."
         },
         "expert": {
           "it": "Strumento locale e gratuito che traccia consumo e costo di token su 37 strumenti e agenti (Claude Code, Cursor e altri).",
@@ -3166,8 +3166,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Una skill che fa creare all'assistente pagine e presentazioni illustrate per spiegare diagrammi, modifiche e piani.",
-          "en": "A skill that has the assistant create illustrated pages and slide decks to explain diagrams, changes and plans."
+          "it": "Skill che crea pagine e slide illustrate per spiegare il lavoro.",
+          "en": "A skill that builds illustrated pages and slides to explain the work."
         },
         "expert": {
           "it": "Skill per agenti che genera pagine HTML ricche o presentazioni per diagrammi, revisioni di differenze, verifiche di piano e altro. Utile per leggere in modo visivo ciò che l'agente ha fatto.",
@@ -3177,7 +3177,7 @@
     },
     {
       "id": "ai-mobile-next--mobile-mcp",
-      "name": "mobile-mcp",
+      "name": "Mobile MCP",
       "author": "mobile-next",
       "repo": "https://github.com/mobile-next/mobile-mcp",
       "kind": "mcp",
@@ -3374,8 +3374,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Un sistema di agenti di Microsoft che usa le finestre e i programmi di Windows al posto tuo.",
-          "en": "A Microsoft agent system that uses Windows windows and programs on your behalf."
+          "it": "Agenti Microsoft che usano finestre e programmi di Windows.",
+          "en": "Microsoft agents that use Windows windows and programs."
         },
         "expert": {
           "it": "Progetto di ricerca di Microsoft sugli agenti per l'automazione dell'interfaccia grafica (UFO³). Può agire sulle applicazioni dell'utente: provalo in un ambiente di prova.",
@@ -3408,8 +3408,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Fa lavorare Claude Code dentro GitHub, per esempio per rivedere o correggere richieste di modifica.",
-          "en": "Runs Claude Code inside GitHub, for example to review or fix pull requests."
+          "it": "Fa lavorare Claude Code dentro GitHub, anche sulle richieste di modifica.",
+          "en": "Runs Claude Code inside GitHub, including on pull requests."
         },
         "expert": {
           "it": "Azione GitHub ufficiale di Anthropic che esegue Claude Code nei flussi di lavoro del repository. Richiede una chiave API da conservare come segreto del repository e permessi limitati.",
@@ -3453,7 +3453,7 @@
     },
     {
       "id": "ai-awslabs--mcp",
-      "name": "mcp",
+      "name": "AWS MCP servers",
       "author": "awslabs",
       "repo": "https://github.com/awslabs/mcp",
       "kind": "mcp",
@@ -3512,8 +3512,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Una raccolta di server MCP ufficiali per usare i servizi di Amazon Web Services con l'assistente.",
-          "en": "A collection of official MCP servers for using Amazon Web Services with the assistant."
+          "it": "Server MCP ufficiali per usare i servizi di Amazon Web Services.",
+          "en": "Official MCP servers for using Amazon Web Services."
         },
         "expert": {
           "it": "Server MCP open source di AWS Labs per vari servizi AWS. Usano le tue credenziali AWS: assegna un profilo con permessi minimi, meglio di sola lettura.",
@@ -3557,7 +3557,7 @@
     },
     {
       "id": "ai-revfactory--harness",
-      "name": "harness",
+      "name": "Harness (revfactory)",
       "author": "revfactory",
       "repo": "https://github.com/revfactory/harness",
       "kind": "skill",
@@ -3611,8 +3611,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Una «meta-skill» che disegna squadre di agenti specializzati per un certo ambito di lavoro.",
-          "en": "A meta-skill that designs teams of specialised agents for a given line of work."
+          "it": "Una meta-skill che disegna squadre di agenti per un certo lavoro.",
+          "en": "A meta-skill that designs agent teams for a given kind of work."
         },
         "expert": {
           "it": "Meta-skill (plugin per Claude Code) che definisce gli agenti di una squadra per un dominio e genera le skill che usano.",
@@ -3676,8 +3676,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Costruisci una rete di agenti (Claude Code, Codex, Pi) che lavorano in squadra con ruoli stabili.",
-          "en": "Build a network of agents (Claude Code, Codex, Pi) that work as a team with fixed roles."
+          "it": "Reti di agenti (Claude Code, Codex, Pi) con ruoli stabili.",
+          "en": "Networks of agents (Claude Code, Codex, Pi) with fixed roles."
         },
         "expert": {
           "it": "Strumento per costruire reti di agenti da Claude Code, Codex e Pi: team persistenti con ruoli. Include molte skill; l'orchestrazione moltiplica l'uso di token.",
@@ -3710,8 +3710,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Gestisce più assistenti di programmazione nel terminale, ciascuno nel suo spazio di lavoro.",
-          "en": "Manages several coding assistants in the terminal, each in its own workspace."
+          "it": "Gestisce più assistenti di programmazione nel terminale.",
+          "en": "Manages several coding assistants in the terminal."
         },
         "expert": {
           "it": "Gestore di più agenti da terminale (Claude Code, Codex, OpenCode, Amp).",
@@ -3755,7 +3755,7 @@
     },
     {
       "id": "ai-trailofbits--skills",
-      "name": "skills",
+      "name": "Trail of Bits skills",
       "author": "trailofbits",
       "repo": "https://github.com/trailofbits/skills",
       "kind": "skill",
@@ -3809,8 +3809,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Skill di Trail of Bits per cercare vulnerabilità e fare revisioni di sicurezza con l'assistente.",
-          "en": "Trail of Bits skills for finding vulnerabilities and doing security reviews with the assistant."
+          "it": "Skill di Trail of Bits per revisioni di sicurezza.",
+          "en": "Trail of Bits skills for security reviews."
         },
         "expert": {
           "it": "Skill dell'azienda di sicurezza Trail of Bits per ricerca di sicurezza, rilevamento di vulnerabilità e audit. Licenza CC-BY-SA-4.0: condividi allo stesso modo se le modifichi e le ridistribuisci.",
@@ -3944,8 +3944,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà un quadro dello stato di salute di un progetto di codice, per persone e per assistenti AI.",
-          "en": "Gives a picture of a code project's health, for people and AI assistants alike."
+          "it": "Lo stato di salute di un progetto di codice, per persone e AI.",
+          "en": "A code project's health, for people and AI alike."
         },
         "expert": {
           "it": "«Intelligenza del codice» con punteggi di salute, documentazione generata e analisi di git, con interfaccia MCP.",
@@ -4090,7 +4090,7 @@
     },
     {
       "id": "ai-browsermcp--mcp",
-      "name": "mcp",
+      "name": "Browser MCP",
       "author": "BrowserMCP",
       "repo": "https://github.com/BrowserMCP/mcp",
       "kind": "mcp",
@@ -4293,7 +4293,7 @@
     },
     {
       "id": "ai-21st-dev--magic-mcp",
-      "name": "magic-mcp",
+      "name": "Magic MCP",
       "author": "21st-dev",
       "repo": "https://github.com/21st-dev/magic-mcp",
       "kind": "mcp",
@@ -4521,8 +4521,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Un sistema operativo per agenti che chiede conferma a ogni fase e impara dai propri errori.",
-          "en": "An operating system for agents that asks for confirmation at each stage and learns from its mistakes."
+          "it": "Un sistema per agenti che chiede conferma a ogni fase.",
+          "en": "An agent system that asks for confirmation at each stage."
         },
         "expert": {
           "it": "«Agent OS» con interfaccia MCP: l'agente procede per fasi con un'intervista iniziale e verifiche, e migliora da solo. Un'architettura ambiziosa: adatta a chi vuole sperimentare.",
@@ -4656,8 +4656,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Collega l'assistente a Jira e Confluence, per cercare, leggere e aggiornare schede e pagine.",
-          "en": "Connects the assistant to Jira and Confluence, to search, read and update tickets and pages."
+          "it": "Collega l'assistente a Jira e Confluence.",
+          "en": "Connects the assistant to Jira and Confluence."
         },
         "expert": {
           "it": "Server MCP per gli strumenti Atlassian (Confluence e Jira). Usa le credenziali del tuo account: assegna un token con i permessi minimi.",
@@ -4760,8 +4760,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà all'assistente di programmazione il web: ricerca, lettura e raccolta di pagine in locale.",
-          "en": "Gives the coding assistant the web: search, fetching and crawling, locally."
+          "it": "Ricerca e lettura del web in locale per l'assistente.",
+          "en": "Local web search and fetching for the assistant."
         },
         "expert": {
           "it": "Strumento locale per ricerca, recupero e scansione web per agenti di programmazione. Nessuna licenza standard dichiarata su GitHub.",
@@ -4900,8 +4900,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Dà all'assistente strumenti per analizzare i mercati: filtri e analisi tecnica su più scale di tempo.",
-          "en": "Gives the assistant tools for market analysis: screeners and multi-timeframe technical analysis."
+          "it": "Strumenti per analizzare i mercati con l'assistente.",
+          "en": "Tools for analysing markets with the assistant."
         },
         "expert": {
           "it": "Server MCP per l'analisi di mercato negli assistenti AI (screener e analisi tecnica). Strumento di analisi, non consulenza finanziaria: verifica i dati alla fonte.",
@@ -5035,8 +5035,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Un grande insieme di skill che funziona con molti assistenti di programmazione, non solo Claude.",
-          "en": "A large set of skills that works with many coding assistants, not just Claude."
+          "it": "Un grande insieme di skill per molti assistenti, non solo Claude.",
+          "en": "A large skill set for many assistants, not just Claude."
         },
         "expert": {
           "it": "Pacchetto di skill con riferimento a molti agenti (Claude Code, Codex, Copilot, Gemini, Kimi e altri). Molte cartelle SKILL.md: attiva solo ciò che usi.",
@@ -5290,7 +5290,7 @@
     },
     {
       "id": "ai-cloudflare--mcp-server-cloudflare",
-      "name": "mcp-server-cloudflare",
+      "name": "Cloudflare MCP servers",
       "author": "cloudflare",
       "repo": "https://github.com/cloudflare/mcp-server-cloudflare",
       "kind": "mcp",
@@ -5489,8 +5489,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Costruisce una mappa del codice locale, così l'assistente trova subito le parti che gli servono.",
-          "en": "Builds a map of your local code so the assistant quickly finds the parts it needs."
+          "it": "Una mappa del codice locale, per trovare subito ciò che serve.",
+          "en": "A map of your local code, to find what you need fast."
         },
         "expert": {
           "it": "Server MCP più strumento a riga di comando che indicizza il codice locale in un database a grafo per dare contesto agli assistenti.",
@@ -5766,8 +5766,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "I flussi di lavoro e le impostazioni di Claude Code che l'autore ha messo a punto con l'uso.",
-          "en": "The Claude Code workflows and settings the author refined through heavy use."
+          "it": "Flussi di lavoro e impostazioni di Claude Code messi a punto dall'autore.",
+          "en": "Claude Code workflows and settings refined by the author."
         },
         "expert": {
           "it": "Raccolta di flussi di lavoro e configurazioni per Claude Code dell'autore. Da adattare al tuo caso.",
@@ -5777,7 +5777,7 @@
     },
     {
       "id": "ai-microsoft--mcp",
-      "name": "mcp",
+      "name": "Microsoft MCP servers",
       "author": "microsoft",
       "repo": "https://github.com/microsoft/mcp",
       "kind": "mcp",
@@ -6078,8 +6078,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Continua a usare Claude Code gratis e senza rete con un modello locale quando finisci il limite d'uso.",
-          "en": "Keep using Claude Code free and offline with a local model when you hit your usage limit."
+          "it": "Usa Claude Code con un modello locale, gratis e senza rete.",
+          "en": "Use Claude Code with a local model, free and offline."
         },
         "expert": {
           "it": "Configurazione per far girare Claude Code con un modello locale (Qwen e altri), anche su Apple Silicon. La qualità dipende dal modello locale scelto.",
@@ -6356,8 +6356,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Una piattaforma per gestire, provare e controllare i testi (prompt) che si danno ai modelli AI.",
-          "en": "A platform for managing, testing and monitoring the prompts you give AI models."
+          "it": "Gestisci, prova e controlla i prompt dei modelli AI.",
+          "en": "Manage, test and monitor AI model prompts."
         },
         "expert": {
           "it": "Piattaforma LLMOps open source pensata per sviluppatori: progettazione dei prompt, versioni, pubblicazione e monitoraggio.",
@@ -6730,8 +6730,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Aiuta a pianificare, applicare e annullare modifiche a un'ontologia, con un rapporto sull'impatto.",
-          "en": "Helps plan, apply and roll back changes to an ontology, with an impact report."
+          "it": "Pianifica, applica e annulla modifiche a un'ontologia.",
+          "en": "Plan, apply and roll back changes to an ontology."
         },
         "expert": {
           "it": "Strumento MCP per modificare ontologie in produzione con piano, applicazione e ritorno indietro, più un rapporto sul raggio d'azione. Per chi lavora con grafi di conoscenza.",
@@ -6811,7 +6811,7 @@
     },
     {
       "id": "ai-supabase--mcp",
-      "name": "mcp",
+      "name": "Supabase MCP",
       "author": "supabase",
       "repo": "https://github.com/supabase/mcp",
       "kind": "mcp",
@@ -6940,8 +6940,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Trasforma quasi qualsiasi file o pagina in Markdown, il testo semplice che l'assistente legge bene.",
-          "en": "Turns almost any file or page into Markdown, the plain text the assistant reads well."
+          "it": "Trasforma quasi ogni file o pagina in Markdown.",
+          "en": "Turns almost any file or page into Markdown."
         },
         "expert": {
           "it": "Server MCP per convertire un'ampia gamma di formati in Markdown.",
@@ -7587,8 +7587,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Uno studio che analizza come è fatto Claude Code, per progettare gli agenti di oggi e di domani.",
-          "en": "A study analysing how Claude Code is built, for designing today's and tomorrow's agents."
+          "it": "Uno studio su come è fatto Claude Code, per progettare agenti.",
+          "en": "A study of how Claude Code is built, for designing agents."
         },
         "expert": {
           "it": "Analisi sistematica e discussione di Claude Code per la progettazione di agenti AI, da un laboratorio universitario. Nessuna licenza standard dichiarata su GitHub.",
@@ -7621,8 +7621,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Una tela infinita per programmare: editor, terminale e browser disposti nello spazio.",
-          "en": "A boundless zoomable canvas for programming, with editor, terminal and browser panels placed side by side."
+          "it": "Una tela infinita per programmare con editor, terminale e browser.",
+          "en": "An infinite canvas for coding with editor, terminal and browser."
         },
         "expert": {
           "it": "Ambiente di programmazione a tela zoomabile con pannelli di editor, terminale e browser, pensato per lavorare con agenti.",
@@ -7826,8 +7826,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Pianifica, sviluppa e verifica il software insieme agli assistenti di programmazione che preferisci.",
-          "en": "Plan, build and verify software together with the coding assistants you prefer."
+          "it": "Pianifica, sviluppa e verifica il software con i tuoi assistenti.",
+          "en": "Plan, build and verify software with your assistants."
         },
         "expert": {
           "it": "Strumento (app o riga di comando) per sviluppo guidato da specifiche con Claude Code e altri agenti. Nessuna licenza standard dichiarata su GitHub.",
@@ -8101,8 +8101,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Un freno di sicurezza: blocca i comandi che cancellerebbero file o cronologia prima che partano.",
-          "en": "A safety brake: blocks commands that would delete files or history before they run."
+          "it": "Blocca i comandi che cancellerebbero file o cronologia.",
+          "en": "Blocks commands that would delete files or history."
         },
         "expert": {
           "it": "Plugin per Claude Code che controlla i comandi prima dell'esecuzione e blocca quelli distruttivi su Git e sul file system. È una protezione in più, non una garanzia.",
@@ -8205,8 +8205,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Strumenti pratici per lavorare meglio con Claude Code, Codex e altri assistenti da terminale.",
-          "en": "Practical tools for working better with Claude Code, Codex and other terminal assistants."
+          "it": "Strumenti pratici per Claude Code, Codex e altri assistenti.",
+          "en": "Practical tools for Claude Code, Codex and other assistants."
         },
         "expert": {
           "it": "Raccolta di strumenti di produttività per assistenti di programmazione da riga di comando.",
@@ -8275,8 +8275,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Collega Unity a Cursor, Claude Code e Codex per far lavorare l'assistente sul tuo progetto di gioco.",
-          "en": "Connects Unity to Cursor, Claude Code and Codex so the assistant can work on your game project."
+          "it": "Collega Unity agli assistenti per lavorare sul tuo gioco.",
+          "en": "Connects Unity to assistants to work on your game."
         },
         "expert": {
           "it": "Plugin MCP che collega l'editor di Unity ad assistenti come Cursor e Claude. Agisce sul progetto aperto: usa il controllo di versione.",

@@ -247,7 +247,8 @@
   }
   function updateCatalogReleases(snapshot) {
     let datesChanged = false;
-    for (const node of document.querySelectorAll('.catalog-grid .cell[data-app], .catalog-row[data-app]')) {
+    // The AI section (#115) has no installer and no package: its cards keep the commit date and the licence Doop drew.
+    for (const node of document.querySelectorAll('.catalog-grid .cell[data-app]:not([data-section="ai"]), .catalog-row[data-app]:not([data-section="ai"])')) {
       const release = releasePresentation(snapshot, node.dataset.app);
       if (release) {
         if (node.dataset.release !== release.day) {
@@ -640,16 +641,27 @@
   }
 
   const catalogData = window.shiftCatalogData = invoke('catalog_snapshot');
+  const aiData = window.shiftAiData = invoke('ai_snapshot').then(data => ({data}), error => ({error:String(error)}));
   // Begin local IPC now, then paint after the other deferred modules have registered their listeners.
   const listenersReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
 
   async function start() {
     status.textContent = it ? 'Caricamento del catalogo…' : 'Loading catalog…';
     const startTime = performance.now();
-    const [catalog, firstSnapshot] = await Promise.all([catalogData, invoke('native_snapshot'), listenersReady]);
+    const [catalog, firstSnapshot, ai] = await Promise.all([catalogData, invoke('native_snapshot'), aiData, listenersReady]);
     for (const app of catalog) catalogById.set(app.id, app);
-    const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]')].map(node => node.dataset.app));
+    const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]:not([data-section="ai"])')].map(node => node.dataset.app));
     if (catalog.length !== ids.size || catalog.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
+    // The AI entries (#115): a broken file is said in the section, never an empty list.
+    const aiIds = new Set([...document.querySelectorAll('.catalog-grid [data-section="ai"]')].map(node => node.dataset.app));
+    const aiEntries = ai.data?.entries;
+    if (!aiEntries || aiEntries.length !== aiIds.size || aiEntries.some(entry => !aiIds.has(entry.id))) {
+      for (const tab of document.querySelectorAll('[data-section-tab="ai"]')) {
+        tab.disabled = true;
+        tab.title = it ? 'Sezione AI non disponibile: l\'elenco non coincide con la pagina.' : 'AI section unavailable: the list does not match the page.';
+      }
+      status.textContent = (it ? 'Sezione AI non disponibile: ' : 'AI section unavailable: ') + (ai.error || (it ? 'elenco e pagina diversi' : 'list and page differ'));
+    }
 
     // The verified-apps list in use: its date, count for this system and where it came from (#10).
     const catalogInfo = document.createElement('span');

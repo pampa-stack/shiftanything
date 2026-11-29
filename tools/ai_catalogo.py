@@ -41,7 +41,7 @@ LOTTO = 60
 MAX_ELENCO = 8 * 1024 * 1024
 TIPI = ("repo", "mcp", "skill")
 LIVELLI = ("base", "avanz")
-MAX_PRINCIPIANTE = 160
+MAX_PRINCIPIANTE = 90  # la card mostra 2 righe di testo (circa 45 caratteri l'una): oltre si taglia con «…»
 MAX_ESPERTO = 420
 RISERVATI = {
     "sponsors", "topics", "orgs", "marketplace", "features", "apps", "settings", "login", "about", "pricing",

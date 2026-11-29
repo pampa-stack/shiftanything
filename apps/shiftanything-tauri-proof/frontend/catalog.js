@@ -188,18 +188,26 @@
   const headerLabel = table.querySelectorAll('.table-labels span')[2];
   const latestOption = sort.querySelector('option[value="latest"]');
   const counter = count.parentElement;
+  const allButton = categoryButtons.find(button => !button.dataset.catalogCategory);
   const sectionText = {
     app: {
       title: title.textContent, placeholder: search.placeholder, empty: empty.textContent,
       emptyFavorites: empty.dataset.emptyFavorites, unit: count.nextSibling.textContent,
-      label: headerLabel?.textContent, latest: latestOption?.textContent,
+      label: headerLabel?.textContent, latest: latestOption?.textContent, all: allButton?.firstChild?.textContent,
     },
     ai: {
       title: title.dataset.aiText, placeholder: search.dataset.aiText, empty: empty.dataset.aiEmpty,
       emptyFavorites: empty.dataset.aiEmptyFavorites, unit: ' ' + counter.dataset.aiUnit,
-      label: headerLabel?.dataset.aiLabel, latest: sort.dataset.aiLatest,
+      label: headerLabel?.dataset.aiLabel, latest: sort.dataset.aiLatest, all: allButton?.dataset.aiAll,
     },
   };
+  function filterOptions() {
+    // Authors and categories of the active section only. The browser picks an option by itself when a select is refilled: say «all».
+    provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
+    category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    provider.selectedIndex = 0;
+    category.selectedIndex = 0;
+  }
   function setSection(next) {
     if (next === section || !sectionText[next]) return;
     if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
@@ -210,8 +218,7 @@
     search.value = provider.value = category.value = starsMin.value = program.value = '';
     level = initialLevel;
     sort.value = 'featured';
-    provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
-    category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    filterOptions();
     for (const tab of document.querySelectorAll('[data-section-tab]')) {
       const active = tab.dataset.sectionTab === section;
       tab.classList.toggle('on', active);
@@ -226,6 +233,9 @@
     count.nextSibling.textContent = words.unit;
     if (headerLabel && words.label) headerLabel.textContent = words.label;
     if (latestOption && words.latest) latestOption.textContent = words.latest;
+    if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    installFilter.hidden = section === 'ai';
+    for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
     const status = document.querySelector('[data-section-status]');
     if (status) status.textContent = status.dataset[section === 'ai' ? 'textAi' : 'textApp'];
     catalog.scrollTop = 0;
@@ -340,6 +350,7 @@
     render();
   }
   for (const tab of document.querySelectorAll('[data-section-tab]')) tab.addEventListener('click', () => setSection(tab.dataset.sectionTab));
+  filterOptions();
   starsMin.addEventListener('change', () => render());
   program.addEventListener('change', () => render());
   catalog.addEventListener('favorites-changed', () => render());

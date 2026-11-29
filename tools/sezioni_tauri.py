@@ -104,6 +104,7 @@ def pulisci(pagina):
     pagina = re.sub(r' data-sections="[^"]*"', "", pagina)
     pagina = re.sub(r' data-only-section="[^"]*"( hidden)?', "", pagina)
     pagina = re.sub(r' data-ai-label="[^"]*"', "", pagina)
+    pagina = re.sub(r' data-ai-all="[^"]*"', "", pagina)
     pagina = re.sub(r' data-ai-text="[^"]*"', "", pagina)
     pagina = re.sub(r' data-ai-(?:latest|unit|empty|empty-favorites)="[^"]*"', "", pagina)
     return pagina
@@ -117,10 +118,10 @@ def apply(pagina, lingua, app, ai, programmi):
     categorie_app = {voce["category"] for voce in app}
     categorie_ai = {voce["category"] for voce in ai["entries"]}
 
-    # 1. il selettore di sezione, primo elemento della barra
-    inizio = '<div class="bar">'
-    assert pagina.count(inizio) == 1, "la barra di Doop è cambiata"
-    pagina = pagina.replace(inizio, inizio + selettore(lingua), 1)
+    # 1. il selettore di sezione, nell'intestazione dopo il nome (non nella barra: più script contano i `.seg` della barra)
+    fine_marchio = '</span></div>\n<div class="header-actions">'
+    assert pagina.count(fine_marchio) == 1, "l'intestazione di Doop è cambiata"
+    pagina = pagina.replace(fine_marchio, "</span>" + selettore(lingua) + '</div>\n<div class="header-actions">', 1)
 
     # 2. schede che esistono solo nella sezione App (Le mie app, SH*FTER, Trova app, Kit, Aggiornamenti)
     for vecchio in (
@@ -188,6 +189,10 @@ def apply(pagina, lingua, app, ai, programmi):
         r'(<div class="table-row table-labels mono"><span>)([^<]*)(</span><span>[^<]*</span><span)(>[^<]*</span>)',
         lambda m: f'{m[1]}{m[2]}{m[3]} data-ai-label="{"Tipo" if lingua == "it" else "Type"}"{m[4]}', pagina, count=1,
     )
+    pagina = pagina.replace(
+        '<button class="cat on" type="button" data-catalog-category=""',
+        f'<button class="cat on" type="button" data-ai-all="{escape(t("titolo_ai", lingua))}" data-catalog-category=""', 1,
+    )
     # un annuncio per chi usa uno screen reader
     pagina = pagina.replace(
         '<div class="body">',
@@ -251,6 +256,7 @@ def patch_catalog_js(script):
         script,
         "  catalog.addEventListener('favorites-changed', () => render());",
         "  for (const tab of document.querySelectorAll('[data-section-tab]')) tab.addEventListener('click', () => setSection(tab.dataset.sectionTab));\n"
+        "  filterOptions();\n"
         "  starsMin.addEventListener('change', () => render());\n"
         "  program.addEventListener('change', () => render());\n"
         "  catalog.addEventListener('favorites-changed', () => render());",
@@ -268,18 +274,26 @@ SEZIONE_JS = f"""  {MARCA_JS}
   const headerLabel = table.querySelectorAll('.table-labels span')[2];
   const latestOption = sort.querySelector('option[value="latest"]');
   const counter = count.parentElement;
+  const allButton = categoryButtons.find(button => !button.dataset.catalogCategory);
   const sectionText = {{
     app: {{
       title: title.textContent, placeholder: search.placeholder, empty: empty.textContent,
       emptyFavorites: empty.dataset.emptyFavorites, unit: count.nextSibling.textContent,
-      label: headerLabel?.textContent, latest: latestOption?.textContent,
+      label: headerLabel?.textContent, latest: latestOption?.textContent, all: allButton?.firstChild?.textContent,
     }},
     ai: {{
       title: title.dataset.aiText, placeholder: search.dataset.aiText, empty: empty.dataset.aiEmpty,
       emptyFavorites: empty.dataset.aiEmptyFavorites, unit: ' ' + counter.dataset.aiUnit,
-      label: headerLabel?.dataset.aiLabel, latest: sort.dataset.aiLatest,
+      label: headerLabel?.dataset.aiLabel, latest: sort.dataset.aiLatest, all: allButton?.dataset.aiAll,
     }},
   }};
+  function filterOptions() {{
+    // Authors and categories of the active section only. The browser picks an option by itself when a select is refilled: say «all».
+    provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
+    category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    provider.selectedIndex = 0;
+    category.selectedIndex = 0;
+  }}
   function setSection(next) {{
     if (next === section || !sectionText[next]) return;
     if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
@@ -290,8 +304,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
     search.value = provider.value = category.value = starsMin.value = program.value = '';
     level = initialLevel;
     sort.value = 'featured';
-    provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
-    category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    filterOptions();
     for (const tab of document.querySelectorAll('[data-section-tab]')) {{
       const active = tab.dataset.sectionTab === section;
       tab.classList.toggle('on', active);
@@ -306,6 +319,9 @@ SEZIONE_JS = f"""  {MARCA_JS}
     count.nextSibling.textContent = words.unit;
     if (headerLabel && words.label) headerLabel.textContent = words.label;
     if (latestOption && words.latest) latestOption.textContent = words.latest;
+    if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    installFilter.hidden = section === 'ai';
+    for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
     const status = document.querySelector('[data-section-status]');
     if (status) status.textContent = status.dataset[section === 'ai' ? 'textAi' : 'textApp'];
     catalog.scrollTop = 0;

@@ -14,7 +14,8 @@ use std::{collections::BTreeSet, sync::OnceLock};
 pub const MIN_STARS_EXCLUSIVE: u64 = 1000;
 pub const MAX_AGE_MONTHS: i32 = 6;
 pub const CAP: usize = 150;
-pub const MAX_BEGINNER: usize = 160;
+/// A card shows two lines of text (about 45 characters each): longer is cut with an ellipsis.
+pub const MAX_BEGINNER: usize = 90;
 pub const MAX_EXPERT: usize = 420;
 const KINDS: [&str; 3] = ["repo", "mcp", "skill"];
 const LEVELS: [&str; 2] = ["base", "avanz"];

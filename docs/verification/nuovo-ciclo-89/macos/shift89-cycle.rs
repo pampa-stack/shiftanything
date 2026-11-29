@@ -180,7 +180,10 @@ fn main() -> Result<(), String> {
             None
         }
         // Magpie updates itself while it is open: the launcher removes the copy it finds.
-        ("remove", Some(tag)) if id == "magpie" => {
+        ("remove", Some(tag))
+            if id == "magpie"
+                && artcraft_launcher_core::version::parse(tag) > artcraft_launcher_core::version::parse(&after.version(app)?) =>
+        {
             println!("SELF-UPDATED {id} to {tag} while open");
             backend.send(Command::Uninstall { app: id.clone() });
             None

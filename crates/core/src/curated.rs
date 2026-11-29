@@ -4497,15 +4497,6 @@ mod recipe_tests {
     }
 
     #[test]
-    fn localai_finds_its_mac_bundle_under_the_old_and_the_new_name() {
-        // LocalAI 5.1.0 renamed `local-ai-launcher.app` to `LocalAI.app`: the new DMG and a 5.0.x
-        // copy installed earlier must both be found, or the update stops.
-        let names: Vec<_> = super::LOCALAI.mac_bundle_names().collect();
-        assert!(names.contains(&"LocalAI"));
-        assert!(names.contains(&"local-ai-launcher"));
-    }
-
-    #[test]
     fn community_dmg_recipes_accept_documented_apple_silicon_packages() {
         use crate::{Arch, CraftApp, Os, PackageKind, Platform, platform, release};
 

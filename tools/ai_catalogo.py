@@ -61,7 +61,7 @@ class Errore(ValueError):
 # ---------------------------------------------------------------- regole pure
 
 def data_iso(testo):
-    if not isinstance(testo, str) or len(testo) != 10:
+    if not isinstance(testo, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", testo):
         raise ValueError(testo)
     return datetime.date.fromisoformat(testo)
 
@@ -76,11 +76,11 @@ def mesi_prima(giorno, mesi):
 
 
 def passa_filtro(fatti, oggi):
-    """Oltre 1.000 stelle, ultimo commit del ramo principale negli ultimi 6 mesi, né archiviato né fork."""
+    """Oltre 1.000 stelle, ultimo commit del ramo principale negli ultimi 6 mesi (non nel futuro), né archiviato né fork."""
     commit = fatti.get("ultimo_commit")
     if not commit or fatti.get("archiviato") or fatti.get("fork"):
         return False
-    return fatti.get("stelle", 0) > MIN_STELLE and data_iso(commit[:10]) >= mesi_prima(oggi, MESI)
+    return fatti.get("stelle", 0) > MIN_STELLE and mesi_prima(oggi, MESI) <= data_iso(commit[:10]) <= oggi
 
 
 def e_copyleft(spdx):
@@ -176,7 +176,8 @@ def controlla(ai, programmi, categorie, app_curate):
         if etichetta in id_app:
             no("E_ID_APP", f"{etichetta} esiste già tra le app")
         repo = voce.get("repo", "")
-        if not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
+        nome_repo = repo.rsplit("/", 1)[-1]
+        if not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo) or nome_repo in (".", "..") or nome_repo.lower().endswith(".git"):
             no("E_REPO", f"{etichetta}: indirizzo non valido")
         if repo.lower() in repo_visti:
             no("E_REPO_DOPPIO", repo)
@@ -299,7 +300,7 @@ def candidati_fonti(candidati, repo):
     nome = repo.removeprefix("https://github.com/").lower()
     for chiave, fatti in candidati.items():
         if chiave.lower() == nome:
-            return [fatti.get("descrizione"), fatti["nome"], " ".join(fatti.get("argomenti", [])), *fatti.get("righe", [])]
+            return [fatti.get("descrizione"), fatti["nome"], " ".join(fatti.get("argomenti", []))]
     return []
 
 
@@ -313,7 +314,7 @@ def gh(argomenti, entrata=None):
 
 
 def gh_graphql(argomenti):
-    """Come `gh`, ma un repo cancellato o rinominato (NOT_FOUND) non è un errore: `gh` esce con 1 e lascia i dati sull'uscita."""
+    """Come `gh`, ma un repo cancellato (NOT_FOUND) non è un errore: `gh` esce con 1 e lascia i dati sull'uscita."""
     risultato = subprocess.run(["gh", *argomenti], capture_output=True, text=True, timeout=180, check=False)
     if risultato.returncode:
         try:
@@ -355,12 +356,17 @@ def fatti_github(nomi, esegui=None):
     for inizio in range(0, len(nomi), LOTTO):
         lotto = nomi[inizio:inizio + LOTTO]
         risposta = json.loads(esegui(["api", "graphql", "-f", "query=" + query_lotto(lotto)]))
-        if any(errore.get("type") != "NOT_FOUND" for errore in risposta.get("errors") or []):
+        errori = risposta.get("errors") or []
+        if any(errore.get("type") != "NOT_FOUND" for errore in errori):
             raise Errore("E_RETE: errore di GitHub in una risposta")
+        non_trovati = {(errore.get("path") or [None])[0] for errore in errori}
         dati = risposta.get("data") or {}
         for posizione, nome in enumerate(lotto):
             repo = dati.get(f"r{posizione}")
             if not repo:
+                if f"r{posizione}" not in non_trovati:
+                    # Un repo che manca senza «non trovato» è una risposta a metà, non un repo sparito.
+                    raise Errore(f"E_RETE: {nome} manca nella risposta di GitHub e non è dato per non trovato")
                 continue
             ramo = (repo.get("defaultBranchRef") or {}).get("target") or {}
             licenza = repo.get("licenseInfo") or {}
@@ -401,14 +407,15 @@ def aggiorna(ai, programmi, categorie, app_curate, oggi, esegui=None):
     """Ricarica stelle, commit e licenza delle voci che ci sono. Chi non passa più il filtro esce (e si elenca)."""
     nomi = [voce["repo"].removeprefix("https://github.com/") for voce in ai["entries"]]
     fatti = fatti_github(nomi, esegui)
-    per_nome = {valori["nome"].lower(): valori for valori in fatti.values()}
-    nuove, usciti, cambi = [], [], []
+    nuove, usciti, cambi, rinominati = [], [], [], []
     for voce in ai["entries"]:
         nome = voce["repo"].removeprefix("https://github.com/")
-        valori = per_nome.get(nome.lower())
+        valori = fatti.get(nome)  # la chiave è il nome chiesto: GitHub segue i rinomini e risponde con il nome nuovo
         if not valori or not passa_filtro(valori, oggi):
             usciti.append(nome)
             continue
+        if valori["nome"].lower() != nome.lower():
+            rinominati.append({"repo": nome, "nuovo": valori["nome"]})
         spdx = valori["licenza"]
         dichiarata = licenza_dichiarata(spdx)
         if (spdx if dichiarata else None) != voce["license"]["spdx"]:
@@ -423,7 +430,7 @@ def aggiorna(ai, programmi, categorie, app_curate, oggi, esegui=None):
         nuove.append(nuova)
     risultato = {**ai, "checked_on": oggi.isoformat(), "entries": nuove}
     controlla(risultato, programmi, categorie, app_curate)
-    return risultato, {"usciti": usciti, "licenza_cambiata": cambi}
+    return risultato, {"usciti": usciti, "licenza_cambiata": cambi, "rinominati": rinominati}
 
 
 # ---------------------------------------------------------------- sentinella
@@ -438,7 +445,12 @@ def cambi_sentinella(ai, programmi, categorie, app_curate, testi, oggi, baseline
     (data nella baseline) anche la scoperta: repo nuovi sopra la soglia di stelle dell'ultima voce, senza testi nostri.
     Le stelle che cambiano da sole non sono un cambio. Ritorna (cambi, nuova_baseline)."""
     _, rapporto = aggiorna(ai, programmi, categorie, app_curate, oggi, esegui)
-    cambi = [{"id": id_voce(nome), "tipo": "uscita", "repo": f"https://github.com/{nome}"} for nome in rapporto["usciti"]]
+    if len(rapporto["usciti"]) >= 10 and len(rapporto["usciti"]) * 5 > len(ai["entries"]):
+        raise Errore(f"E_RETE: {len(rapporto['usciti'])} voci su {len(ai['entries'])} escono in una notte: la risposta di GitHub non è affidabile")
+    cambi = [
+        {"id": id_voce(c["repo"]), "tipo": "rinominato", "repo": f"https://github.com/{c['nuovo']}"} for c in rapporto["rinominati"]
+    ]
+    cambi += [{"id": id_voce(nome), "tipo": "uscita", "repo": f"https://github.com/{nome}"} for nome in rapporto["usciti"]]
     cambi += [
         {"id": id_voce(c["repo"]), "tipo": "licenza", "prima": c["prima"], "dopo": c["dopo"], "repo": f"https://github.com/{c['repo']}"}
         for c in rapporto["licenza_cambiata"]
@@ -452,10 +464,14 @@ def cambi_sentinella(ai, programmi, categorie, app_curate, testi, oggi, baseline
         presenti = {voce["repo"].lower() for voce in ai["entries"]}
         esclusi = {chiave.lower() for chiave in testi.get("esclusi", {})}
         repo_app = {repo.lower().rstrip("/") for _, repo in app_curate}
+        ids_usati = {voce["id"] for voce in ai["entries"]}
         for nome, fatti in sorted(trovati["candidati"].items()):
             repo = f"https://github.com/{nome}"
             if repo.lower() in presenti or nome.lower() in esclusi or repo.lower() in repo_app or fatti["stelle"] < minimo:
                 continue
+            if id_voce(nome) in ids_usati:
+                continue  # un id uguale a un altro (a/b.c e a/b-c) non si segnala due volte: lo deciderebbe una persona
+            ids_usati.add(id_voce(nome))
             cambi.append({"id": id_voce(nome), "tipo": "nuovo", "repo": repo, "stelle": fatti["stelle"]})
         for lista, quanti in trovati["link_per_lista"].items():
             prima = (baseline.get("link_per_lista") or {}).get(lista)

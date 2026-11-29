@@ -80,6 +80,8 @@ if not report["checked"]:
 print(f"Release lette: {len(report['checked'])}, app saltate: {len(report['skipped'])}, "
       f"pagine cambiate: {len(report.get('doc_changes', []))}, pagine saltate: {len(report.get('doc_skipped', []))}, "
       f"voci AI cambiate: {len(report.get('ai_changes', []))}")
+if report.get("ai_skipped"):
+    print(f"  voci AI saltate: {report['ai_skipped']}")
 reasons = {}
 for item in report["skipped"] + report.get("doc_skipped", []):
     reasons.setdefault(item["reason"], []).append(item["id"])

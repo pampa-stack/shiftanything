@@ -1,0 +1,33 @@
+Comandi delle prove. P = cartella della prova (qui /var/tmp/explaincraft-proto.c9Zm7XZ0); S = questa cartella senza risultati/.
+
+# preparazione
+git clone https://github.com/AsyncFuncAI/deepwiki-open.git $P/src/deepwiki-open
+git -C $P/src/deepwiki-open checkout 327da9735eac38b2a035c5e319872a14ce96e1a7
+python3 -I $S/lock_to_requirements.py $P/src/deepwiki-open/api/poetry.lock > $P/requirements.txt
+uv venv --python 3.12 $P/venv ; uv pip install --python $P/venv/bin/python --require-hashes -r $P/requirements.txt
+# Ollama v0.40.19 (sha256 in condizioni.txt) estratto in $P/ollama ; con HOME=$P/home OLLAMA_HOST=127.0.0.1:11555 OLLAMA_MODELS=$P/models:
+ollama pull nomic-embed-text ; ollama pull qwen3:1.7b
+printf 'FROM qwen3:1.7b\nPARAMETER num_thread 2\n' > $P/Modelfile.2t ; ollama create qwen3-2t -f $P/Modelfile.2t
+
+# prova 1 / 1b: motore di upstream com'è (avvia_motore.sh on), repo da GitHub con type=github, configurazione di upstream
+# prova 2 (interrotta): lo stesso, dopo aver messo nomic-embed-text:latest nella configurazione
+$S/avvia_motore.sh $P on
+python3 -I $S/genera_e_misura.py --engine http://127.0.0.1:18001 --root-pid <motore> --root-pid <ollama> \
+  --repo-url https://github.com/sharkdp/hexyl --type github --owner sharkdp --repo hexyl --provider ollama --model qwen3:1.7b --out run2.json
+
+# sorgente come lo scaricherebbe EE
+mkdir -p $P/ee-src/hexyl ; curl -fsSL https://codeload.github.com/sharkdp/hexyl/tar.gz/6ecc29b9c8c84d08a7e860f7f69c22b113b480ea | tar -xz --strip-components=1 -C $P/ee-src/hexyl
+
+# prova 3: motore dentro la guardia (versione con uvicorn «auto», cioè uvloop), configurazione leggera
+$S/avvia_motore.sh $P guardia leggera
+python3 -I $S/genera_e_misura.py --engine http://127.0.0.1:18001 --token-file $P/chiave --root-pid <motore> --root-pid <ollama> \
+  --repo-url $P/ee-src/hexyl --type local --owner sharkdp --repo hexyl --provider ollama --model qwen3-2t --out prova3-wiki-e-misure.json
+
+# prova 4: guardia corretta (loop asyncio), PATH vuoto (senza git), due domande
+$S/avvia_motore.sh $P off ; $S/avvia_motore.sh $P guardia leggera
+python3 -I $S/chiedi_al_motore.py --engine http://127.0.0.1:18001 --token-file $P/chiave --repo-url $P/ee-src/hexyl --model qwen3-2t --language it --prompt-file $S/domande/logica-base-it.txt --out prova4-logica-base-it.json
+python3 -I $S/chiedi_al_motore.py ... --language en --prompt-file $S/domande/design-system-avanzato-en.txt --out prova4-design-avanzato-en.json
+
+# altre
+$P/venv/bin/python -I $S/test_guardia.py -v ; $P/venv/bin/python -I $S/mutazioni.py ; $P/venv/bin/python -I $S/prova_uvloop.py
+$S/upstream_esposto.sh $P ; python3 -I $S/ruote_per_piattaforma.py poetry.lock cp312 ; $P/venv/bin/python -I $S/licenze_pacchetti.py

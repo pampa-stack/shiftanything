@@ -1,0 +1,2 @@
+asyncio standard: bloccato
+uvloop: CONNESSO a un indirizzo non loopback (non bloccato)

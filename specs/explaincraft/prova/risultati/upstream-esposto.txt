@@ -1,0 +1,30 @@
+## Su che indirizzo ascolta (ss -ltn)
+LISTEN 0      2048                                  0.0.0.0:18002      0.0.0.0:*          
+
+## Un sito qualunque (Origin: https://evil.example) può leggere la risposta?
+HTTP/1.1 200 OK
+access-control-allow-origin: https://evil.example
+access-control-allow-credentials: true
+
+## Con un Host a piacere risponde? (DNS rebinding)
+Host: evil.example -> HTTP 200
+
+## Elenca i file di una cartella a scelta, senza chiave: GET /local_repo/structure?path=
+embedder.json
+embedder.json.bak
+embedder.litellm.json
+embedder.ollama.json.bak
+embedder.openai_compatible.json.bak
+generator.json
+generator.litellm.json
+lang.json
+repo.json
+
+## Legge un file di una cartella a scelta, senza chiave: GET /codemap/file (type=local)
+# Ambiente del prototipo: tutto dentro questa cartella, niente fuori.
+export P=/var/tmp/explaincraft-proto.c9Zm7XZ0
+export HOME=$P/home
+export XDG_CONFIG_HOME=$P/home/.config XDG_CACHE_HOME=$P/home/.c
+
+## Provider e modello di base che offre (GET /models/config)
+defaultProvider = google

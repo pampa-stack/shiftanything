@@ -3,7 +3,8 @@
 # Uso: avvia_motore.sh <cartella-prova> [on|off|guardia] [leggera]
 #   on        motore di upstream com'è, ma su 127.0.0.1 (prova 2)
 #   guardia   il motore dentro guardia_motore.py: chiave, Host/Origin, solo type=local sotto <cartella>/ee-src,
-#             rete solo loopback (prova 3). La chiave è in <cartella>/chiave (solo per la prova).
+#             rete solo loopback, ambiente ripulito, PATH vuoto (senza git). La chiave è in <cartella>/chiave
+#             (solo per la prova: in uso vero arriva sullo standard input e non tocca il disco).
 #   leggera   configurazione con retriever.top_k=6 e num_ctx=8192 (di base: 20 e 32000)
 #   la cartella contiene: ollama/ (binario estratto), models/, venv/, src/deepwiki-open/, home/
 #   "off" ferma i due processi, riconosciuti dal percorso completo che hanno in questa cartella.
@@ -56,6 +57,9 @@ g = json.load(open(sys.argv[1].replace("embedder.json", "generator.json"), encod
 if len(sys.argv) > 3:
     g["providers"]["ollama"]["models"]["qwen3:1.7b"]["options"]["num_ctx"] = 8192
 json.dump(g, open(sys.argv[2].replace("embedder.json", "generator.json"), "w", encoding="utf-8"), indent=2)
+# l'italiano non è fra le lingue di upstream: per la via «domanda» basta questo file (per la wiki intera serve una patch a prompts.py)
+json.dump({"supported_languages": {"en": "English", "it": "Italian (Italiano)"}, "default": "en"},
+          open(sys.argv[2].replace("embedder.json", "lang.json"), "w", encoding="utf-8"), indent=2)
 PY
 
 export DEEPWIKI_CONFIG_DIR="$P/config"
@@ -64,8 +68,14 @@ export OLLAMA_HOST=http://127.0.0.1:11555
 if [ "$ACTION" = guardia ]; then
   mkdir -p "$P/ee-src"
   [ -s "$P/chiave" ] || { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' >"$P/chiave"; chmod 600 "$P/chiave"; }
-  { cat "$P/chiave"; echo; } | setsid nohup strace -f --seccomp-bpf -e trace=connect -o logs/engine.strace \
-    "$P/venv/bin/python" "$HERE/guardia_motore.py" --app-dir "$P/src/deepwiki-open" --port 18001 --read-root "$P/ee-src" \
+  # PATH vuoto: il motore parte senza git (la prova «senza git»). Un proxy e una chiave finti nell'ambiente
+  # servono a vedere la guardia che li toglie (nel log di avvio compaiono i nomi, mai i valori).
+  mkdir -p "$P/vuoto" "$P/lavoro"
+  { cat "$P/chiave"; echo; } | HTTPS_PROXY=http://127.0.0.1:9 OPENAI_API_KEY=sk-finta-della-prova \
+    setsid nohup /usr/bin/env PATH="$P/vuoto" /usr/bin/strace -f --seccomp-bpf -e trace=connect -o logs/engine.strace \
+    "$P/venv/bin/python" "$HERE/guardia_motore.py" --app-dir "$P/src/deepwiki-open" --port 18001 \
+    --read-root "$P/ee-src" --workdir "$P/lavoro" --allow-model qwen3-2t --allow-model qwen3:1.7b \
+    --ollama-host http://127.0.0.1:11555 \
     >logs/engine.log 2>&1 &
 else
   setsid nohup strace -f --seccomp-bpf -e trace=connect -o logs/engine.strace \

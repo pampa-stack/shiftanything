@@ -1,0 +1,17 @@
+2026-11-29T19:35:48+00:00	DISK AVAILABLE 21201305600
+OFFICIAL v0.20.1 https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-x86_64.AppImage bytes=106338808 sha256=4a25aecb2e9481b65e7353528bca9e4a8c5388dd55f1486ffe64502e08bdfa02
+FILE /home/qa/shift123/profile-filmcraft/Applications/filmcraft-0.20.1-linux-x86_64.AppImage version=0.20.1 bytes=106338808 sha256=4a25aecb2e9481b65e7353528bca9e4a8c5388dd55f1486ffe64502e08bdfa02
+PASS filmcraft install 2325 ms FilmCraft installed: 0.20.1
+OFFICIAL v0.20.1 https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-x86_64.AppImage bytes=106338808 sha256=4a25aecb2e9481b65e7353528bca9e4a8c5388dd55f1486ffe64502e08bdfa02
+PASS filmcraft open-old 5030 ms Launch request accepted
+2026-11-29T19:36:17+00:00	GUI open-old window=4194306 FilmCraft
+OFFICIAL v0.21.0 https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.AppImage bytes=114694648 sha256=3479b541325f0ceb6353a8322af85b6e4f14fe035f322190906f8d3cf8a3b9a5
+OFFICIAL v0.20.1 https://github.com/storytold/filmcraft/releases/download/v0.20.1/filmcraft-0.20.1-linux-x86_64.AppImage bytes=106338808 sha256=4a25aecb2e9481b65e7353528bca9e4a8c5388dd55f1486ffe64502e08bdfa02
+FILE /home/qa/shift123/profile-filmcraft/Applications/filmcraft-0.21.0-linux-x86_64.AppImage version=0.21.0 bytes=114694648 sha256=3479b541325f0ceb6353a8322af85b6e4f14fe035f322190906f8d3cf8a3b9a5
+PASS filmcraft update 4451 ms FilmCraft updated to 0.21.0
+OFFICIAL v0.21.0 https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.AppImage bytes=114694648 sha256=3479b541325f0ceb6353a8322af85b6e4f14fe035f322190906f8d3cf8a3b9a5
+PASS filmcraft open-new 5028 ms Launch request accepted
+2026-11-29T19:36:50+00:00	GUI open-new window=4194306 FilmCraft
+OFFICIAL v0.21.0 https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.AppImage bytes=114694648 sha256=3479b541325f0ceb6353a8322af85b6e4f14fe035f322190906f8d3cf8a3b9a5
+PASS filmcraft remove 40 ms FilmCraft was removed
+2026-11-29T19:36:52+00:00	PASS NATIVE APPIMAGE CYCLE filmcraft; DATA PRESERVED

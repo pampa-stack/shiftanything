@@ -1,0 +1,17 @@
+2026-11-29T19:46:49+00:00	DISK AVAILABLE 21174308864
+OFFICIAL v0.51.2 https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-linux-x86_64.AppImage bytes=215984632 sha256=aa10bfa6b4f64e3ced99ebc4678e5f55f99bb03b042396ce90a59d3606f82e2e
+FILE /home/qa/shift123/profile-solidcraft/Applications/solidcraft-0.51.2-linux-x86_64.AppImage version=0.51.2 bytes=215984632 sha256=aa10bfa6b4f64e3ced99ebc4678e5f55f99bb03b042396ce90a59d3606f82e2e
+PASS solidcraft install 9958 ms SolidCraft installed: 0.51.2
+OFFICIAL v0.51.2 https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-linux-x86_64.AppImage bytes=215984632 sha256=aa10bfa6b4f64e3ced99ebc4678e5f55f99bb03b042396ce90a59d3606f82e2e
+PASS solidcraft open-old 5041 ms Launch request accepted
+2026-11-29T19:47:26+00:00	GUI open-old window=4194306 SolidCraft
+OFFICIAL v0.52.0 https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-x86_64.AppImage bytes=226462200 sha256=8c357a823c0b9fb09a67dcf951a0693341319e14e72c385ac263bc3c7299d94e
+OFFICIAL v0.51.2 https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-linux-x86_64.AppImage bytes=215984632 sha256=aa10bfa6b4f64e3ced99ebc4678e5f55f99bb03b042396ce90a59d3606f82e2e
+FILE /home/qa/shift123/profile-solidcraft/Applications/solidcraft-0.52.0-linux-x86_64.AppImage version=0.52.0 bytes=226462200 sha256=8c357a823c0b9fb09a67dcf951a0693341319e14e72c385ac263bc3c7299d94e
+PASS solidcraft update 3860 ms SolidCraft updated to 0.52.0
+OFFICIAL v0.52.0 https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-x86_64.AppImage bytes=226462200 sha256=8c357a823c0b9fb09a67dcf951a0693341319e14e72c385ac263bc3c7299d94e
+PASS solidcraft open-new 5041 ms Launch request accepted
+2026-11-29T19:47:59+00:00	GUI open-new window=4194306 SolidCraft
+OFFICIAL v0.52.0 https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-x86_64.AppImage bytes=226462200 sha256=8c357a823c0b9fb09a67dcf951a0693341319e14e72c385ac263bc3c7299d94e
+PASS solidcraft remove 80 ms SolidCraft was removed
+2026-11-29T19:48:01+00:00	PASS NATIVE APPIMAGE CYCLE solidcraft; DATA PRESERVED

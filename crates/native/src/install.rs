@@ -3703,7 +3703,7 @@ fn explain_asked(code: Option<i32>, asks_permission: bool) -> Result<(), String>
 fn administrator_was_needed(log: &[u8]) -> bool {
     let text = match log {
         [0xFF, 0xFE, rest @ ..] => {
-            let units: Vec<u16> = rest.chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
+            let units: Vec<u16> = rest.as_chunks::<2>().0.iter().map(|pair| u16::from_le_bytes(*pair)).collect();
             String::from_utf16_lossy(&units)
         }
         _ => String::from_utf8_lossy(log).into_owned(),

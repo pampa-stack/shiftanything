@@ -556,13 +556,26 @@ class CloneTests(Fixture):
     def test_la_dimensione_dell_albero_si_legge_senza_checkout(self):
         names = git(self.origin, "ls-tree", "-r", "--name-only", self.first).splitlines()
         expected = sum(int(git(self.origin, "cat-file", "-s", f"{self.first}:{name}")) for name in names)
-        self.assertEqual(ee.tree_size_kb(self.clone, self.first), -(-expected // 1024))
+        bare = self.root / "solo-fetch"  # fetch senza checkout: la cartella di lavoro resta vuota
+        ee.run_git(["init", "-q", str(bare)], protocols=("file",))
+        ee.run_git(["fetch", "-q", "--depth", "1", str(self.origin), self.first], cwd=bare, protocols=("file",))
+        self.assertFalse((bare / "README.md").exists())
+        self.assertEqual(ee.tree_size_kb(bare, self.first), -(-expected // 1024))
 
     def test_albero_oltre_il_tetto_si_rifiuta_dopo_il_fetch_e_si_cancella(self):
         dest = self.root / "grande"
-        with self.assertRaises(cr.Refused) as why:
+        seen = []
+        real = ee.run_git
+
+        def spy(args, *more, **kw):
+            seen.append(args[0])
+            return real(args, *more, **kw)
+
+        with mock.patch.object(ee, "run_git", spy), self.assertRaises(cr.Refused) as why:
             ee.fetch_commit(str(self.origin), self.first, dest, protocols=("file",), max_kb=0)
         self.assertIn("tetto", str(why.exception))
+        self.assertIn("fetch", seen)
+        self.assertNotIn("checkout", seen)  # il rifiuto viene prima del checkout
         self.assertFalse(dest.exists())  # niente clone lasciato sul disco
         ok = ee.fetch_commit(str(self.origin), self.first, self.root / "normale", protocols=("file",))  # il tetto predefinito lascia passare un albero piccolo
         self.assertEqual(ok, self.first)
@@ -1026,6 +1039,25 @@ class ControllaTests(Fixture):
         self.assertIn(mio, seen[0].parents)
         self.assertFalse((self.root / "lavoro-globale").exists())
 
+    def test_se_il_clone_fallisce_non_resta_la_cartella_di_controllo(self):
+        entry = self.filled()
+        lavoro = self.root / "mio"
+
+        def fails(url, commit, dest, protocols=("https",)):
+            Path(dest).parent.mkdir(parents=True, exist_ok=True)  # come fa git init prima di fallire
+            raise cr.Refused("rete assente")
+
+        with mock.patch.object(ee, "fetch_commit", fails), self.assertRaises(cr.Refused):
+            ee.recheck_entry(entry, lavoro=lavoro)
+        self.assertFalse((lavoro / "_controllo-alfa").exists())
+
+    def test_la_cartella_di_lavoro_non_puo_essere_la_radice_ne_quella_delle_voci(self):
+        with mock.patch.object(ee, "ROOT", self.root):
+            for bad in (self.root, self.data, self.edition.parent):
+                with self.subTest(bad=str(bad)), self.assertRaises(cr.Refused):
+                    ee.inside_root(bad)
+            self.assertEqual(ee.inside_root(self.root / "lavoro"), (self.root / "lavoro").resolve())
+
     def test_voce_sigillata_e_valida_passa(self):
         entry = self.filled()
         ee.write_entry(entry)
@@ -1183,6 +1215,17 @@ class HandEditedTests(Fixture):
         for bad in (["logic.advanced[9]"], ["faq[1]"], ["codice.base[1]"], ["logic.base[0]"], ["logic.base[1]", "logic.base[1]"], [], "logic.base[1]", [3]):
             with self.subTest(bad=bad), self.assertRaises(cr.Refused):
                 ee.check_entry(self.entry(hand_edited=bad), self.clone, readme=README)
+
+    def test_le_domande_della_faq_si_segnano_con_faq_n(self):
+        faq = [{"question": {"it": f"Domanda {n}?", "en": f"Question {n}?"}, "answer": {"it": "Risposta breve.", "en": "Short answer."}, "cites": [{"path": "src/main.rs", "lines": "2-3", "quote": "fn passo_1() { calcola_prezzo(1); }"}]} for n in (1, 2, 3)]
+        ee.check_entry(self.entry(faq=faq, hand_edited=["faq[2]"]), self.clone, readme=README)
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(faq=faq, hand_edited=["faq[4]"]), self.clone, readme=README)
+
+    def test_oltre_dodici_segni_rifiutati(self):
+        many = [f"logic.base[{n}]" for n in range(1, 14)]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(hand_edited=many), self.clone, readme=README)
 
     def test_senza_il_segno_la_voce_passa_come_prima(self):
         ee.check_entry(self.entry(), self.clone, readme=README)

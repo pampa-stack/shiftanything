@@ -1458,9 +1458,10 @@ def recheck_entry(entry, clone=None, card=None, lavoro=None):
         if temp.exists():
             shutil.rmtree(temp)
         owner, name = repo_parts(entry["repo"])
-        fetch_commit(f"https://github.com/{owner}/{name}", entry["commit"], temp / "repo")
-        clone = temp / "repo"
     try:
+        if clone is None:
+            fetch_commit(f"https://github.com/{owner}/{name}", entry["commit"], temp / "repo")
+            clone = temp / "repo"
         check_entry(entry, clone, read_readme(clone, entry["commit"]), stored=True)
     finally:
         if temp is not None:
@@ -1591,6 +1592,8 @@ def inside_root(path):
     path = Path(path).resolve()
     if ROOT.resolve() not in path.parents and path != ROOT.resolve():
         raise Refused(f"{path} è fuori dalla cartella del progetto: i cloni stanno dentro il worktree")
+    if path in (ROOT.resolve(), DATA_DIR.resolve(), EDITION.resolve().parent):
+        raise Refused(f"{path} non può essere una cartella di lavoro: ci stanno le voci e l'edizione, non i cloni")
     return path
 
 

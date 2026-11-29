@@ -490,8 +490,9 @@ fn agent_entry_line(entry: &AgentEntry) -> Option<String> {
 
 /// How an AI agent can control the app. Not checked and nothing found read differently; the label
 /// and link come from the best entry (official MCP, community MCP from 5 stars, CLI, API) and every entry with a label is in the hover text.
-/// A label with stars and a licence is long: it wraps inside a width of its own, so it never pushes the
-/// action button or the platform icons out of the row (`short_mcp` is the card; the table has a column).
+/// A label with stars and a licence is long: it wraps inside a width of its own, so it does not widen the
+/// table column (`short_mcp` is the card). On a card narrower than about 300 points the platform icons may still
+/// crowd it: the live check on the real app looks at that.
 fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool) {
     let width = if short_mcp { (ui.available_width() - 75.0).max(110.0) } else { TABLE_AGENT_WIDTH };
     match app.agent_control() {

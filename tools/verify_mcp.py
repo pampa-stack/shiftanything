@@ -62,7 +62,7 @@ async def main():
                     # The licence is always on the label; GitHub's NOASSERTION or no licence reads "not stated".
                     assert label["text"]["it"].endswith(label["license"] or "licenza non indicata"), app["id"]
                     assert label["text"]["en"].endswith(label["license"] or "License not stated"), app["id"]
-                    assert any(not entry["official"] and entry["stars"] == label["stars"] and label["license"] in (entry.get("license"), None) for entry in mcps), app["id"]
+                    assert any(not entry["official"] and entry["stars"] == label["stars"] and (entry.get("license") == label["license"] if label["license"] else (entry.get("license") or "").upper() in ("", "NOASSERTION")) for entry in mcps), app["id"]
                 if label and label["kind"] == "mcp":
                     official += 1
                     assert any(entry["official"] for entry in mcps), app["id"]

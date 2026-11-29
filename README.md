@@ -23,6 +23,9 @@
 | Mac with Apple silicon (M-series) | Notarized `.dmg` |
 | Ubuntu 24.04 (x64) | `.deb` |
 | Linux (x64) | Portable `.tar.gz`. See the included README for desktop dependencies. |
+| Windows 11 (x64) | Setup `.exe`, without a Microsoft signature yet |
+
+Windows may show "Windows protected your PC": click More info, then Run anyway.
 
 Get the packages from the [download page](https://promptica.it/shiftanything) or check the [latest release](https://github.com/pampa-stack/shiftanything/releases/latest) for checksums and current platform availability.
 

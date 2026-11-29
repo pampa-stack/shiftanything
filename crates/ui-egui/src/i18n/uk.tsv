@@ -169,6 +169,7 @@
 	Stop waiting; the update can be started again later	Припинити чекати; оновлення можна буде запустити знову пізніше
 	Download again	Завантажити ще раз
 	Install cancelled	Встановлення скасовано
+	Cancelled: Windows didn't get permission. Nothing was changed.	Скасовано: Windows не отримала дозволу. Нічого не змінено.
 	Install cancelled. The download is kept for the next try.	Встановлення скасовано. Завантажений файл збережено для наступної спроби.
 	Update cancelled	Оновлення скасовано
 	Uninstall cancelled	Видалення скасовано

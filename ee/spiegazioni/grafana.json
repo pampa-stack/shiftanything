@@ -1,0 +1,326 @@
+{
+ "checked": {
+  "commit": "b8e90ef2a99c8629339e7233a7a813456d87c075",
+  "content_sha256": "110f7473ac1baf69a9f2dee89be44e470ba6309b0357ab3e2e7012aff346adfa"
+ },
+ "commit": "b8e90ef2a99c8629339e7233a7a813456d87c075",
+ "faq": [
+  {
+   "answer": {
+    "en": "It reads data from different sources and shows it in graphs you can share with your team.",
+    "it": "Serve a leggere dati da fonti diverse e a mostrarli in grafici che si possono condividere con il team."
+   },
+   "cites": [
+    {
+     "quote": "share dashboards with your team",
+     "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+     "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Grafana for?",
+    "it": "A cosa serve Grafana?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Grafana queries data where it is already saved, wherever that is; the docs do not talk about copies.",
+    "it": "Grafana interroga i dati nel posto in cui sono già salvati, qualunque esso sia; la documentazione non parla di copie."
+   },
+   "cites": [
+    {
+     "quote": "no matter where they are stored",
+     "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+     "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data stay?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need an installation, either on your own server or as a managed cloud service; open source has installation guides.",
+    "it": "Serve un'installazione, su un proprio server oppure come servizio gestito in cloud; per la versione open source ci sono guide di installazione."
+   },
+   "cites": [
+    {
+     "quote": "Installation guides",
+     "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+     "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+    },
+    {
+     "quote": "run on your own infrastructure with self-managed options",
+     "sha256": "89706f73acdec1f1ab4e59e565e2734edef6daee87dc66dc8618b4dca89c1d20",
+     "url": "https://grafana.com/oss/grafana/"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "grafana",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v13.3.2",
+ "repo": "https://github.com/grafana/grafana",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "deprecating legacy APIs",
+       "sha256": "cdd3c5329625dd040d60514d9c00587d97b49ff3b5e4dae3b32b26df5e3f0913",
+       "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"
+      }
+     ],
+     "text": {
+      "en": "Legacy APIs live under `/api`, new ones under `/apis`, with consistent versioning.",
+      "it": "Le API legacy stanno sotto `/api`, le nuove sotto `/apis`, con un versionamento coerente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "v2 is the canonical specification and source of truth",
+       "sha256": "cdd3c5329625dd040d60514d9c00587d97b49ff3b5e4dae3b32b26df5e3f0913",
+       "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"
+      }
+     ],
+     "text": {
+      "en": "The canonical spec is OpenAPI v2 (Swagger 2.0); OpenAPI v3 is converted from it with a script.",
+      "it": "La specifica canonica è OpenAPI v2 (Swagger 2.0); la OpenAPI v3 viene ricavata dalla v2 con uno script."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "served by the Grafana server",
+       "sha256": "cdd3c5329625dd040d60514d9c00587d97b49ff3b5e4dae3b32b26df5e3f0913",
+       "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"
+      }
+     ],
+     "text": {
+      "en": "The Grafana server serves the Swagger editor at `/swagger-ui` to explore and try endpoints.",
+      "it": "Il server Grafana serve l'editor Swagger sul percorso `/swagger-ui` per esplorare e provare gli endpoint."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "used by the Grafana frontend to manage resources",
+       "sha256": "cdd3c5329625dd040d60514d9c00587d97b49ff3b5e4dae3b32b26df5e3f0913",
+       "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"
+      }
+     ],
+     "text": {
+      "en": "Every Grafana install exposes an HTTP interface that its visual part uses to save dashboards, create users and manage data sources.",
+      "it": "Ogni installazione di Grafana espone un'interfaccia HTTP che la parte visiva usa per salvare cruscotti, creare utenti e gestire le sorgenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Grafana HTTP APIs comply both with the",
+       "sha256": "cdd3c5329625dd040d60514d9c00587d97b49ff3b5e4dae3b32b26df5e3f0913",
+       "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"
+      }
+     ],
+     "text": {
+      "en": "The APIs follow a standard specification, so other programs can read and try them.",
+      "it": "Le API seguono una specifica standard, quindi altri programmi possono leggerle e provarle."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "using basic auth or a service account token",
+       "sha256": "cdd3c5329625dd040d60514d9c00587d97b49ff3b5e4dae3b32b26df5e3f0913",
+       "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"
+      }
+     ],
+     "text": {
+      "en": "In the open source version, the APIs can be used with a username and password or with a service account token.",
+      "it": "Nella versione open source si possono usare le API con nome utente e password, oppure con un token di account di servizio."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "style guide and Storybook",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "The documentation points to a style guide and Storybook for the interface components.",
+      "it": "La documentazione rimanda a una guida di stile e a Storybook per l'interfaccia dei componenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Create dynamic & reusable dashboards with template variables",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Dynamic dashboards use reusable template variables, shown as drop-down menus.",
+      "it": "I cruscotti dinamici usano variabili di template riutilizzabili, mostrate come menu a tendina."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Panel plugins offer many different ways",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Panels are how you see data, and there are many different ways to show metrics and logs.",
+      "it": "I pannelli sono il modo in cui si vedono i dati, e ci sono molti modi diversi per mostrare metriche e log."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "appear as dropdowns at the top of the dashboard",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Some dashboard choices appear as drop-down menus at the top and change what you see.",
+      "it": "Alcune scelte del cruscotto compaiono come menu a tendina in alto e cambiano ciò che si vede."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "ranging from time series graphs to heatmaps",
+       "sha256": "89706f73acdec1f1ab4e59e565e2734edef6daee87dc66dc8618b4dca89c1d20",
+       "url": "https://grafana.com/oss/grafana/"
+      }
+     ],
+     "text": {
+      "en": "There are many chart types, from time series to heatmaps.",
+      "it": "Ci sono molti tipi di grafico, dalle serie temporali alle mappe di calore."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "specify a data source on a per-query basis",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Data sources are picked per query, so one graph can combine different sources.",
+      "it": "Le sorgenti dati si scelgono query per query, quindi un grafico può combinare fonti diverse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Explore your data through ad-hoc queries",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Exploration uses ad-hoc queries and dynamic drilldown to go into data without building dashboards first.",
+      "it": "L'esplorazione usa query ad hoc e drilldown dinamico per scendere nei dati senza preparare cruscotti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Visually define alert rules",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Alert rules are defined visually on important metrics and then evaluated.",
+      "it": "Le regole di allerta si definiscono in modo visuale su metriche importanti e poi vengono valutate."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "open-source platform for monitoring",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Grafana is an open source tool for looking at data and understanding what is happening.",
+      "it": "Grafana è una piattaforma open source per guardare i dati e capire cosa sta succedendo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "no matter where they are stored",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Grafana reads data wherever it is saved and turns it into graphs.",
+      "it": "Grafana legge i dati ovunque siano salvati e li trasforma in grafici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "send notifications to systems like Slack",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "Grafana keeps checking alert rules and can send notices to tools such as Slack.",
+      "it": "Grafana controlla le regole di allerta in continuo e può inviare avvisi a sistemi come Slack."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "share dashboards with your team",
+       "sha256": "956db7d38e36ce0f27a6e3a2571cd63b513a5de2fb5fd2046a3b9c04194873f5",
+       "url": "https://raw.githubusercontent.com/grafana/grafana/b8e90ef2a99c8629339e7233a7a813456d87c075/README.md"
+      }
+     ],
+     "text": {
+      "en": "For example, you build a dashboard with a chart of website visitors and share it with your team.",
+      "it": "Ad esempio, si crea un cruscotto con il grafico dei visitatori del sito e lo si condivide con il proprio team."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v13.3.2"
+}

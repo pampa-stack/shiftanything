@@ -104,16 +104,18 @@ async def main():
             manual = await comparison(software_name="Photoshop", selected_features=["custom feature"])
             assert manual["manual"] and not manual["results"]
             manual = await comparison(software_name="An unknown product", app_ids=["photocraft"], selected_features=["photoshop:layers", "custom:fixture"])
-            assert manual["results"][0]["coverage"] == 50 and manual["results"][0]["evidence"]["photoshop:layers"]["source"]
+            # `custom:fixture` has no proof for any app: it is "to verify" (unverified 1) and stays out of the denominator.
+            assert manual["results"][0]["coverage"] == 100 and manual["results"][0]["unverified"] == 1 and manual["results"][0]["evidence"]["photoshop:layers"]["source"]
             manual = await comparison(software_name="An unknown product", selected_features=["photoshop:layers", "custom:fixture"])
-            assert any(row["app_id"] == "photocraft" and row["coverage"] == 50 for row in manual["results"])
+            assert any(row["app_id"] == "photocraft" and row["coverage"] == 100 and row["unverified"] == 1 for row in manual["results"])
             assert all((row["coverage"] or 0) > 0 for row in manual["results"])
 
             # A catalog-wide comparison returns only alternatives with positive coverage, so a profile with no `supported`
-            # evidence yet (the new products of #21 whose evidence is not written) answers with an empty list.
+            # evidence answers with an empty list. Since #85 every profile has at least one `supported` proof, so that case
+            # is no longer in the real data (it stays covered by the rule below: results exist exactly for the proven profiles).
             shifter_data = json.loads((root / "crates/core/shifter.json").read_text())
             proven = {p["id"] for p in shifter_data["profiles"] if any(e["state"] == "supported" for c in p["candidates"] for e in c["evidence"].values())}
-            assert proven and len(proven) < len(shifter_data["profiles"])
+            assert proven and len(proven) <= len(shifter_data["profiles"])
             for profile in all_profiles:
                 selected = [feature["id"] for feature in profile["features"]]
                 result = await comparison(profile_id=profile["id"], selected_features=selected, required_features=selected)

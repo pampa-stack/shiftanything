@@ -1,0 +1,327 @@
+{
+ "checked": {
+  "commit": "95cca3f661f635b3cc85c04935fe8d96d8f432ef",
+  "content_sha256": "46b6c725ef1cc8c5e2bbef4e11921da9a5c122ea4784599abd96831a0224d283"
+ },
+ "commit": "95cca3f661f635b3cc85c04935fe8d96d8f432ef",
+ "design_none": {
+  "en": "The documentation only mentions a Theme option in the client settings, without describing colors, components or a design system.",
+  "it": "La documentazione cita solo un'opzione Tema nelle impostazioni del client, senza descrivere colori, componenti o un design system."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you see and use another computer's screen from far away, and also get help from someone.",
+    "it": "Serve a vedere e usare lo schermo di un altro computer a distanza, e anche a ricevere assistenza da qualcuno."
+   },
+   "cites": [
+    {
+     "quote": "The Fast Open-Source Remote Access and Support Software",
+     "sha256": "411e72fdb49eb810aaf8b732d9f6254a6c60a28ae317e0e3eb754a06036abbe4",
+     "url": "https://rustdesk.com"
+    }
+   ],
+   "question": {
+    "en": "What is RustDesk for?",
+    "it": "A cosa serve RustDesk?"
+   }
+  },
+  {
+   "answer": {
+    "en": "If you run your own server, your data stays under your control. The documentation does not explain in detail what happens on the public servers.",
+    "it": "Se usi un server tuo, i dati restano sotto il tuo controllo. La documentazione non spiega nel dettaglio cosa succede sui server pubblici."
+   },
+   "cites": [
+    {
+     "quote": "self-hosted RustDesk keeps your data fully under your control",
+     "sha256": "411e72fdb49eb810aaf8b732d9f6254a6c60a28ae317e0e3eb754a06036abbe4",
+     "url": "https://rustdesk.com"
+    },
+    {
+     "quote": "You have full control of your data",
+     "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+     "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You only need to install the app on your device, downloaded from the official site; then it connects to the public servers without other settings.",
+    "it": "Ti basta installare l'app sul dispositivo, scaricata dal sito ufficiale; poi si collega ai server pubblici senza altre impostazioni."
+   },
+   "cites": [
+    {
+     "quote": "rustdesk.com is our only official domain",
+     "sha256": "411e72fdb49eb810aaf8b732d9f6254a6c60a28ae317e0e3eb754a06036abbe4",
+     "url": "https://rustdesk.com"
+    },
+    {
+     "quote": "RustDesk will connect to the Public servers",
+     "sha256": "268a867182d02c620cfa159b92cf9bb28921f2df4f767616877adecb81361283",
+     "url": "https://rustdesk.com/docs/en/client/"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "rustdesk",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "1.5.3",
+ "repo": "https://github.com/rustdesk/rustdesk",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "screen capture",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "`libs/scrap` handles screen capture.",
+      "it": "`libs/scrap` si occupa della cattura dello schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "platform specific keyboard/mouse control",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "`libs/enigo` handles keyboard and mouse with platform-specific code.",
+      "it": "`libs/enigo` gestisce tastiera e mouse con codice specifico per ogni piattaforma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "audio/clipboard/input/video services, and network connections",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "`src/server` groups the audio, clipboard, input, video and network connection services.",
+      "it": "`src/server` raccoglie i servizi per audio, appunti, input, video e connessioni di rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "platform specific code",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "`src/platform` holds the code that differs between operating systems.",
+      "it": "`src/platform` contiene il codice che cambia da un sistema operativo all'altro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Desktop versions use Flutter or Sciter (deprecated) for GUI.",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      },
+      {
+       "quote": "obsolete Sciter UI (deprecated)",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program is written in Rust, and the desktop graphical interface uses Flutter; the older Sciter technology is no longer recommended.",
+      "it": "Il programma è scritto in Rust e la parte grafica dei computer usa Flutter; la vecchia tecnologia Sciter non è più consigliata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "screen capture",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      },
+      {
+       "quote": "platform specific keyboard/mouse control",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      },
+      {
+       "quote": "file copy and paste implementation for Windows, Linux, macOS.",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program is split into parts: one captures the screen, one controls keyboard and mouse, one handles clipboard and files.",
+      "it": "Il programma è diviso in parti: una cattura lo schermo, una controlla tastiera e mouse, una gestisce appunti e file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "wait for remote direct (TCP hole punching) or relayed connection",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "The client asks the matchmaking server to connect the two computers, and if a direct link fails it goes through the relay server.",
+      "it": "Il client chiede al server di smistamento di mettere in contatto i due computer e, se il collegamento diretto non riesce, passa dal server di inoltro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "video codec, config, tcp/udp wrapper, and some other utility functions shared with the server",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "A library shared with the server holds video codecs, configuration and network helper functions.",
+      "it": "Una libreria condivisa con il server contiene codec video, configurazione e funzioni di rete."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "wait for remote direct (TCP hole punching) or relayed connection",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "`src/rendezvous_mediator.rs` talks to `rustdesk-server` and waits for either a direct connection, via TCP hole punching, or a relayed one.",
+      "it": "`src/rendezvous_mediator.rs` dialoga con `rustdesk-server` e attende una connessione diretta, tramite hole punching TCP, oppure una connessione inoltrata dal relay."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "start a peer connection",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      }
+     ],
+     "text": {
+      "en": "`src/client.rs` starts a peer-to-peer connection to another device.",
+      "it": "`src/client.rs` avvia una connessione peer-to-peer verso un altro dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "--password can be used to set a permanent password.",
+       "sha256": "268a867182d02c620cfa159b92cf9bb28921f2df4f767616877adecb81361283",
+       "url": "https://rustdesk.com/docs/en/client/"
+      }
+     ],
+     "text": {
+      "en": "`--password` sets a permanent password from the command line.",
+      "it": "`--password` imposta una password permanente dalla riga di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "--silent-install can be used to install RustDesk silently on Windows.",
+       "sha256": "268a867182d02c620cfa159b92cf9bb28921f2df4f767616877adecb81361283",
+       "url": "https://rustdesk.com/docs/en/client/"
+      }
+     ],
+     "text": {
+      "en": "`--silent-install` installs RustDesk silently on Windows.",
+      "it": "`--silent-install` installa RustDesk in modo silenzioso su Windows."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "The Fast Open-Source Remote Access and Support Software",
+       "sha256": "411e72fdb49eb810aaf8b732d9f6254a6c60a28ae317e0e3eb754a06036abbe4",
+       "url": "https://rustdesk.com"
+      }
+     ],
+     "text": {
+      "en": "RustDesk lets you see and use another computer's screen from a distance, and lets someone help you remotely.",
+      "it": "RustDesk ti permette di vedere e usare lo schermo di un altro computer a distanza, e di farti aiutare da qualcuno in remoto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Works out of the box with no configuration required.",
+       "sha256": "41e41f10448aa97ac3d714447bc06705651bb8159f50b127373ba0bb54a0fc73",
+       "url": "https://raw.githubusercontent.com/rustdesk/rustdesk/95cca3f661f635b3cc85c04935fe8d96d8f432ef/README.md"
+      },
+      {
+       "quote": "RustDesk will connect to the Public servers",
+       "sha256": "268a867182d02c620cfa159b92cf9bb28921f2df4f767616877adecb81361283",
+       "url": "https://rustdesk.com/docs/en/client/"
+      }
+     ],
+     "text": {
+      "en": "It works right after installation, with no settings to change, by connecting to RustDesk's public servers.",
+      "it": "Funziona appena installato, senza impostare nulla: si collega ai server pubblici di RustDesk."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "In the Top left you will see your (2) ID, (3) One Time Password",
+       "sha256": "268a867182d02c620cfa159b92cf9bb28921f2df4f767616877adecb81361283",
+       "url": "https://rustdesk.com/docs/en/client/"
+      }
+     ],
+     "text": {
+      "en": "Each computer shows its own recognition number and a one-time password, which the person connecting enters.",
+      "it": "Ogni computer mostra un proprio numero di riconoscimento e una password monouso: chi vuole collegarsi li inserisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "self-hosted RustDesk keeps your data fully under your control",
+       "sha256": "411e72fdb49eb810aaf8b732d9f6254a6c60a28ae317e0e3eb754a06036abbe4",
+       "url": "https://rustdesk.com"
+      }
+     ],
+     "text": {
+      "en": "You can run your own server instead of the public ones, so your data stays under your control.",
+      "it": "Puoi usare un server tuo al posto di quelli pubblici, e così i dati restano sotto il tuo controllo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.5.3"
+}

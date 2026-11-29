@@ -1,0 +1,299 @@
+{
+ "checked": {
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "content_sha256": "cf622d9d2ce98bc0b2a23537627816a42eae92feaceb7592725265b610541487"
+ },
+ "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+ "design_none": {
+  "en": "The documentation does not describe a design system with colors or components; it only lists an appearance folder with icons and themes among program files.",
+  "it": "La documentazione non descrive un design system con colori e componenti; cita solo una cartella di icone e temi tra i file del programma."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you capture notes and connect ideas, with links between individual blocks of text.",
+    "it": "Serve a prendere appunti e a collegare le idee tra loro, con collegamenti fra singoli blocchi di testo."
+   },
+   "cites": [
+    {
+     "quote": "SiYuan is a privacy-first personal knowledge management system",
+     "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+     "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is SiYuan for?",
+    "it": "A cosa serve SiYuan?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay in a workspace folder on your device, and encrypted notebooks are stored in encrypted form.",
+    "it": "Restano in una cartella dello spazio di lavoro sul tuo dispositivo, e i quaderni cifrati sono salvati in forma cifrata."
+   },
+   "cites": [
+    {
+     "quote": "The data is saved in the workspace data folder",
+     "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+     "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+    },
+    {
+     "quote": "encrypted notebooks store them as ciphertext",
+     "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+     "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Install it from your system's app store or installer package; some functions require a paid subscription.",
+    "it": "Basta installarla tramite lo store di sistema o il pacchetto di installazione; alcune funzioni richiedono un abbonamento."
+   },
+   "cites": [
+    {
+     "quote": "It is recommended to give priority to installing through the application market",
+     "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+     "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+    },
+    {
+     "quote": "Some features are only available to paid members",
+     "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+     "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "siyuan",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v3.8.12",
+ "repo": "https://github.com/siyuan-note/siyuan",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Module files under `kernel/apicontract/` define requests, responses, and endpoints",
+       "sha256": "cf7481fb79a6404504014a9ce2b20d7845c19633773ca220a000916793698ebb",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/docs/API-CONTRACTS.md"
+      }
+     ],
+     "text": {
+      "en": "API definitions live in the `kernel/apicontract/` folder, where each module describes requests, responses and endpoints.",
+      "it": "Le definizioni delle API stanno nella cartella `kernel/apicontract/`, dove ogni modulo descrive richieste, risposte ed endpoint."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "`contractHandler` bounds JSON request bodies before decoding",
+       "sha256": "cf7481fb79a6404504014a9ce2b20d7845c19633773ca220a000916793698ebb",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/docs/API-CONTRACTS.md"
+      }
+     ],
+     "text": {
+      "en": "The `contractHandler` function caps the size of JSON request bodies before they are decoded.",
+      "it": "La funzione `contractHandler` limita la dimensione dei corpi JSON prima di decodificarli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The generator produces `app/src/types/api/index.d.ts` and `kernel/apicontract/schema.json` from the same Go types",
+       "sha256": "cf7481fb79a6404504014a9ce2b20d7845c19633773ca220a000916793698ebb",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/docs/API-CONTRACTS.md"
+      }
+     ],
+     "text": {
+      "en": "A generator builds the TypeScript types and the `kernel/apicontract/schema.json` schema from the same Go types.",
+      "it": "Un generatore produce i tipi TypeScript e lo schema JSON `kernel/apicontract/schema.json` partendo dagli stessi tipi Go."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Configure the WebSocket reverse proxy for `/ws`",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Behind an NGINX proxy, the `/ws` path must also be forwarded for the WebSocket connection.",
+      "it": "Dietro un proxy NGINX il percorso `/ws` va inoltrato anche per il WebSocket."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "stage: interface and static resources",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      },
+      {
+       "quote": "kernel: kernel program",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program is split into a core that does the data work and static files that hold the interface.",
+      "it": "Il programma è diviso in parti: un nucleo che fa il lavoro sui dati e una parte statica che contiene l'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Android/iOS/HarmonyOS App",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Besides the desktop program, there are versions for Android, iOS and HarmonyOS phones.",
+      "it": "Oltre al computer esistono versioni per telefoni Android, iPhone e HarmonyOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The easiest way to serve SiYuan on a server is to deploy it through Docker.",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "The simplest way to host it on a server is to run it with Docker.",
+      "it": "La via più semplice per metterla su un server è installarla tramite Docker."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "The built-in CLI provides direct access to workspace data",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "A command-line tool named `siyuan` reads workspace data directly, without a server running.",
+      "it": "Esiste una riga di comando `siyuan` che legge i dati dello spazio di lavoro senza bisogno di un server in esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "the `serve` subcommand must be passed explicitly",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Starting with version 3.7.0, the `serve` subcommand has to be given explicitly when launching the Docker container.",
+      "it": "Dalla versione 3.7.0 il sottocomando `serve` va indicato in modo esplicito quando si avvia il container Docker."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Specifies the lock screen password",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "With Docker, the lock screen password is passed at startup through the `--accessAuthCode` option.",
+      "it": "Con Docker la password dello schermo di blocco si passa con l'opzione `--accessAuthCode` all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Ordinary notebooks store `.sy` documents as JSON",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Documents in ordinary notebooks are `.sy` files in JSON, while encrypted notebooks hold ciphertext.",
+      "it": "I documenti dei quaderni ordinari sono file `.sy` in formato JSON, mentre quelli cifrati sono testo cifrato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "SiYuan is a privacy-first personal knowledge management system",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "SiYuan is a personal notes tool built around privacy and organizing what you know.",
+      "it": "SiYuan è un programma per prendere appunti e organizzare le proprie conoscenze, pensato per proteggere la privacy."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The data is saved in the workspace data folder",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Your notes are kept in a workspace folder that stays on your own device.",
+      "it": "I tuoi dati vengono salvati in una cartella dello spazio di lavoro che resta sul tuo dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Data synchronization through third-party synchronization disks is not supported",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Syncing through third-party sync drives is not supported, since it could corrupt the data.",
+      "it": "Non è supportata la sincronizzazione tramite dischi di terze parti, perché potrebbe rovinare i dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Some features are only available to paid members",
+       "sha256": "d8d858eaf16fa7744e59bbe4a013d9c6d261d1925cf2886d9c63672bc528eb13",
+       "url": "https://raw.githubusercontent.com/siyuan-note/siyuan/c901a60323f3ad22867145f16ace0cface627b5a/README.md"
+      }
+     ],
+     "text": {
+      "en": "Many functions are free, while some are reserved for paying subscribers.",
+      "it": "Molte funzioni sono gratuite, mentre alcune sono riservate agli abbonati a pagamento."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.8.12"
+}

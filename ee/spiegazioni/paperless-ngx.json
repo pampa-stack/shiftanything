@@ -1,0 +1,395 @@
+{
+ "checked": {
+  "commit": "35b0439195bbdb87a6d519152e6782abe0720c3b",
+  "content_sha256": "7db634000cafb6b77ea3c5da6c12aa9230eb391b193632584949616d082c3aee"
+ },
+ "commit": "35b0439195bbdb87a6d519152e6782abe0720c3b",
+ "faq": [
+  {
+   "answer": {
+    "en": "It keeps your documents in digital form so you can find them by searching, instead of digging through paper.",
+    "it": "Serve a tenere in digitale i documenti e a ritrovarli con la ricerca, senza frugare tra le carte."
+   },
+   "cites": [
+    {
+     "quote": "Paperless-ngx is an application that manages your personal documents. With",
+     "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+     "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+    }
+   ],
+   "question": {
+    "en": "What is Paperless-ngx for?",
+    "it": "A cosa serve Paperless-ngx?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay as plain files in a media folder; with Docker they sit in a volume that the system manages automatically.",
+    "it": "Restano come file semplici in una cartella di archivio; con Docker sono in un volume gestito automaticamente."
+   },
+   "cites": [
+    {
+     "quote": "Your documents are stored as plain files inside the media folder.",
+     "sha256": "b267f694990ddcbbb18825d4472cd21e65a99965675e9125b3095574cd83f8a8",
+     "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/faq.md"
+    },
+    {
+     "quote": "By default, your documents are stored inside the docker volume",
+     "sha256": "b267f694990ddcbbb18825d4472cd21e65a99965675e9125b3095574cd83f8a8",
+     "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/faq.md"
+    }
+   ],
+   "question": {
+    "en": "Where do my documents end up?",
+    "it": "Dove finiscono i miei documenti?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The simplest route is installing it with Docker Compose, on a computer or server that runs Docker.",
+    "it": "Il modo più semplice è installarlo con Docker Compose, su un computer o server che faccia girare Docker."
+   },
+   "cites": [
+    {
+     "quote": "The easiest way to deploy paperless is",
+     "sha256": "95bbeace04e2524826a85f5f91134d1990cf51f46d5c5ef909e90f4ccdfc3067",
+     "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to run it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "paperless-ngx",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v3.5.1",
+ "repo": "https://github.com/paperless-ngx/paperless-ngx",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Paperless-ngx now ships with a fully-documented REST API and a browsable",
+       "sha256": "2b0b776cb84018109d7d0e290a01db62a03012a3f0c90e346b1a9f955196e474",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/api.md"
+      }
+     ],
+     "text": {
+      "en": "The backend exposes a documented REST API with a browsable page, and supports several authentication methods.",
+      "it": "Il backend espone una API REST documentata, con una pagina navigabile per esplorarla, e più metodi di autenticazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Full text searching is available on the",
+       "sha256": "2b0b776cb84018109d7d0e290a01db62a03012a3f0c90e346b1a9f955196e474",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/api.md"
+      },
+      {
+       "quote": "following query parameters cause the API to return Tantivy-backed search",
+       "sha256": "2b0b776cb84018109d7d0e290a01db62a03012a3f0c90e346b1a9f955196e474",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/api.md"
+      }
+     ],
+     "text": {
+      "en": "Full-text search is exposed on the `/api/documents/` endpoint and returns results from the Tantivy search engine.",
+      "it": "La ricerca full-text è esposta sull'endpoint `/api/documents/`, che restituisce risultati generati dal motore di ricerca Tantivy."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Paperless also offers an endpoint to acquire authentication tokens.",
+       "sha256": "2b0b776cb84018109d7d0e290a01db62a03012a3f0c90e346b1a9f955196e474",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/api.md"
+      },
+      {
+       "quote": "Tokens can also be managed in the Django admin.",
+       "sha256": "2b0b776cb84018109d7d0e290a01db62a03012a3f0c90e346b1a9f955196e474",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/api.md"
+      }
+     ],
+     "text": {
+      "en": "An access token can be requested from the `/api/token/` endpoint, or managed in the Django admin.",
+      "it": "Si può ottenere un token di accesso dall'endpoint `/api/token/`, oppure gestirlo nel pannello Django admin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This is required for processing scheduled tasks such as email",
+       "sha256": "5fa2f5fe61a149d7591101e7509fbfd13e07a01a046a23e333b1454866bdeb81",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/configuration.md"
+      }
+     ],
+     "text": {
+      "en": "The `PAPERLESS_REDIS` variable points to the Redis broker, which is required for scheduled tasks such as email fetching.",
+      "it": "La variabile `PAPERLESS_REDIS` indica il broker Redis, necessario per le attività pianificate come il recupero della posta."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Paperless essentially consists of two different parts for managing your",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "Paperless has two main parts: a web interface you use, and a watcher that checks an intake folder.",
+      "it": "Paperless ha due parti principali: un'interfaccia web per usarlo e un servizio che osserva la cartella di ingresso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "SQLite does not use any other connection variables",
+       "sha256": "5fa2f5fe61a149d7591101e7509fbfd13e07a01a046a23e333b1454866bdeb81",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/configuration.md"
+      },
+      {
+       "quote": "PostgreSQL and MariaDB both require",
+       "sha256": "5fa2f5fe61a149d7591101e7509fbfd13e07a01a046a23e333b1454866bdeb81",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/configuration.md"
+      }
+     ],
+     "text": {
+      "en": "Data normally lives in a SQLite file; larger installations can use PostgreSQL or MariaDB instead.",
+      "it": "I dati stanno di norma in un file SQLite; per installazioni più grandi si può usare PostgreSQL o MariaDB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Paperless-ngx uses a Redis-compatible message broker. Any broker that",
+       "sha256": "5fa2f5fe61a149d7591101e7509fbfd13e07a01a046a23e333b1454866bdeb81",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/configuration.md"
+      }
+     ],
+     "text": {
+      "en": "A separate messaging service compatible with Redis organises background jobs such as fetching email.",
+      "it": "Un servizio di messaggi separato, compatibile con Redis, organizza i compiti in background come il recupero della posta."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "You can also edit documents in bulk including assigning tags,",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      },
+      {
+       "quote": "a search bar that allows you to search for documents",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "The document list filters and searches documents and lets you edit several at once.",
+      "it": "La lista documenti filtra e cerca i documenti e permette di modificarne molti insieme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "download the document or share it via a share link.",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "The detail page shows metadata, versions and history, and offers a download or a share link.",
+      "it": "La pagina di dettaglio mostra metadati, versioni e cronologia, e offre il download o un link di condivisione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "creating a tree-like structure, to a maximum depth of 5.",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "Tags can form a tree with parent tags, up to five levels deep, and children pull in their parents automatically.",
+      "it": "Le etichette possono essere organizzate ad albero, con una etichetta padre e fino a cinque livelli."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "single-page application that is built with modern web technologies and",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "The web interface is a browser app built to be fast and responsive.",
+      "it": "L'interfaccia web è un'applicazione che gira nel browser, costruita per essere veloce e reattiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The dashboard is the first page you see when you log in. By default, it",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "After logging in you land on the dashboard, which starts empty and can be filled with saved views.",
+      "it": "Dopo il login si atterra sulla dashboard, che all'inizio è vuota e si può riempire con viste salvate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "drop files anywhere in the app to initiate the consumption process.",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "You can drag files onto any part of the app to start importing them.",
+      "it": "Si possono trascinare i file in qualsiasi punto dell'app per avviarne l'acquisizione."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Paperless will compare the matching algorithms defined by every tag,",
+       "sha256": "1deaf5c88d17e9c0af566856aae3b45a901693d61ac670a3017044e12c923f34",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/advanced_usage.md"
+      }
+     ],
+     "text": {
+      "en": "Each incoming document is checked against the matching rules, such as `matching_algorithm`, set on tags, correspondents, types and storage paths.",
+      "it": "Ogni documento in ingresso viene confrontato con le regole di corrispondenza, come `matching_algorithm`, definite per etichette, corrispondenti, tipi e percorsi di archiviazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "It uses a neural network under the",
+       "sha256": "1deaf5c88d17e9c0af566856aae3b45a901693d61ac670a3017044e12c923f34",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/advanced_usage.md"
+      },
+      {
+       "quote": "The Auto matching algorithm only takes documents into account which",
+       "sha256": "1deaf5c88d17e9c0af566856aae3b45a901693d61ac670a3017044e12c923f34",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/advanced_usage.md"
+      }
+     ],
+     "text": {
+      "en": "The Auto algorithm learns from documents already classified by using a neural network, and skips anything still in the inbox.",
+      "it": "L'algoritmo Auto impara dai documenti già classificati tramite una rete neurale, escludendo quelli ancora in posta in arrivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Metadata such as tags, correspondent, document type, storage path and custom fields stay on the",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "Each version keeps its own file and recognised text, while the root record holds tags and other metadata.",
+      "it": "Ogni versione conserva il proprio file e il testo estratto, mentre etichette e metadati restano sul documento principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Paperless will create an archivable PDF/A document from your",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      },
+      {
+       "quote": "Paperless performs automatic matching of tags, correspondents and",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "During intake the system runs OCR when text is missing, makes an archival PDF/A copy, then assigns tags and correspondents automatically.",
+      "it": "Durante l'acquisizione il sistema esegue OCR se manca il testo, crea una copia archiviabile PDF/A e poi assegna automaticamente etichette e corrispondenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "physical documents into a searchable archive and provides many utilities",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "Paperless-ngx turns paper documents into a digital archive you can search, so you keep less paper around.",
+      "it": "Paperless-ngx prende i documenti di carta e li trasforma in un archivio digitale in cui si può cercare, così si conservano meno fogli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This text is fed into the search engine and is used for",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "The program reads the text inside documents, even when a scan is only an image, and uses it for search.",
+      "it": "Il programma legge il testo presente nei documenti, anche quando la scansione è solo un'immagine, e lo usa per la ricerca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "with a single tag, however, a single document can also have multiple",
+       "sha256": "711f5a1015e8be974385e93412026efe7a95fe0c2dad4162aa6834043b8d72ec",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/usage.md"
+      }
+     ],
+     "text": {
+      "en": "One document can carry several labels at once, for example invoice and home, which a folder cannot do.",
+      "it": "Un documento può avere più etichette insieme, per esempio fattura e casa, cosa che una cartella non permette."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Paperless-ngx never modifies your original documents. It keeps",
+       "sha256": "b267f694990ddcbbb18825d4472cd21e65a99965675e9125b3095574cd83f8a8",
+       "url": "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/35b0439195bbdb87a6d519152e6782abe0720c3b/docs/faq.md"
+      }
+     ],
+     "text": {
+      "en": "The program never changes your original file, and it periodically checks that the file remains intact.",
+      "it": "Il file originale non viene mai cambiato dal programma, che controlla nel tempo che resti integro."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.5.1"
+}

@@ -1,0 +1,275 @@
+{
+ "checked": {
+  "commit": "83d0d0e7f76e23e2e085c8ff67d28b772d35967d",
+  "content_sha256": "78af1453ef2ab33a3a43e6e90688d58f70a7cbfe5d188d570d7d85a19d8024b3"
+ },
+ "commit": "83d0d0e7f76e23e2e085c8ff67d28b772d35967d",
+ "design_none": {
+  "en": "The documentation describes the screens only in general terms (home, library, details, playback), with no design system listing colors, components or themes.",
+  "it": "Nella documentazione le schermate sono descritte solo in modo generale (home, libreria, dettagli, riproduzione), senza un design system con colori, componenti o temi."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you gather, organize and stream your movies, shows, music and photos, starting from a server that you control.",
+    "it": "Serve a raccogliere, gestire e trasmettere i tuoi film, le serie, la musica e le foto, partendo da un server che controlli tu."
+   },
+   "cites": [
+    {
+     "quote": "Jellyfin enables you to collect, manage, and stream your media.",
+     "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+     "url": "https://jellyfin.org"
+    }
+   ],
+   "question": {
+    "en": "What is Jellyfin for?",
+    "it": "A cosa serve Jellyfin?"
+   }
+  },
+  {
+   "answer": {
+    "en": "According to the documentation they stay with you, on your own server: the project says it does no tracking, does not gather data on central machines, and does not run servers for users.",
+    "it": "Secondo la documentazione restano con te, sul tuo server: il progetto dichiara di non fare tracciamento, di non raccogliere dati su macchine centrali e di non gestire server per gli utenti."
+   },
+   "cites": [
+    {
+     "quote": "Jellyfin has no tracking, phone-home, or central servers collecting your data.",
+     "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+     "url": "https://jellyfin.org"
+    },
+    {
+     "quote": "We do not run servers for users.",
+     "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+     "url": "https://jellyfin.org"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer to run the server on, plus a compatible app on the device you use to watch; official and third-party apps cover the most common platforms.",
+    "it": "Serve un computer su cui far girare il server e un'app compatibile sul dispositivo da cui guardi; le app ufficiali e di terzi coprono le piattaforme più diffuse."
+   },
+   "cites": [
+    {
+     "quote": "With a large array of official and third-party clients, Jellyfin is available on most popular platforms.",
+     "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+     "url": "https://jellyfin.org"
+    },
+    {
+     "quote": "Check out our Getting Started guide to download and set up your server today.",
+     "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+     "url": "https://jellyfin.org"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "jellyfin",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v12.4",
+ "repo": "https://github.com/jellyfin/jellyfin",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Before the project can be built, you must first install the",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      },
+      {
+       "quote": "will also need to be installed.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "Building the server requires the .NET 10 SDK, and ffmpeg has to be installed as well.",
+      "it": "Per compilare il server serve l'SDK .NET 10, e anche ffmpeg va installato a parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Run tests from the command line using `dotnet test`",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      },
+      {
+       "quote": "This repository also includes unit tests that are used to validate functionality as part of a CI pipeline on Azure.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "Unit tests can be run with the `dotnet test` command or from the Test Explorer in Visual Studio.",
+      "it": "I test unitari si lanciano con il comando `dotnet test` oppure dall'Explorer dei test di Visual Studio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "If the Server is configured to host the Web Client, and the Server is running, the Web Client can be accessed at `http://localhost:8096` by default.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "With the server running, the web interface answers locally on port 8096, which is the default.",
+      "it": "Con il server acceso, l'interfaccia web risponde in locale sulla porta 8096, che è quella predefinita."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "With a large array of official and third-party clients, Jellyfin is available on most popular platforms.",
+       "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+       "url": "https://jellyfin.org"
+      },
+      {
+       "quote": "This repository contains the code for Jellyfin's backend server.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The server is the central part: around it sit various apps, official or made by others, for different devices.",
+      "it": "Il server è la parte centrale: attorno a lui ci sono diverse app, ufficiali o di terzi, per i vari apparecchi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Before you can run the server, you will need to get a copy of the web client since they are not included in this repository directly.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The web interface is a separate piece: the server can host it, but it is not part of the server code and must be obtained separately.",
+      "it": "L'interfaccia web è una parte a sé: il server la può ospitare, ma non è inclusa nel codice del server e va procurata a parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The setup wizard cannot be run if the web client is hosted separately.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "If the web interface is hosted separately, the first-time setup wizard is not available.",
+      "it": "Se l'interfaccia web è ospitata a parte, la procedura guidata di prima configurazione non è disponibile."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Jellyfin is descended from Emby's 3.5.2 release and ported to the .NET platform to enable full cross-platform support.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The project is a backend ported to the .NET platform, derived from a release of Emby, with support for several operating systems.",
+      "it": "Il progetto è un backend portato sulla piattaforma .NET a partire da una versione di Emby, e supporta più sistemi operativi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To run the server from the command line you can use the `dotnet run` command.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The server can be started from the command line with the `dotnet run` command.",
+      "it": "Il server si può avviare da riga di comando con il comando `dotnet run`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To instruct the server not to host the web content, there is a `nowebclient` configuration flag that must be set.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      },
+      {
+       "quote": "switch `--nowebclient` or the environment variable `JELLYFIN_NOWEBCONTENT=true`.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The server can be told not to host the web interface, using the `nowebclient` flag on the command line or the `JELLYFIN_NOWEBCONTENT=true` environment variable.",
+      "it": "Si può chiedere al server di non ospitare l'interfaccia web, con il flag `nowebclient` da riga di comando o con la variabile `JELLYFIN_NOWEBCONTENT=true`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Jellyfin is a Free Software Media System that puts you in control of managing and streaming your media.",
+       "sha256": "c061d15f6ffe583100b9aafbb020303766aaa80b3f594b7fdc7c79465e78bbea",
+       "url": "https://raw.githubusercontent.com/jellyfin/jellyfin/83d0d0e7f76e23e2e085c8ff67d28b772d35967d/README.md"
+      }
+     ],
+     "text": {
+      "en": "Jellyfin is a free system for collecting your media files and watching or listening to them, streaming included.",
+      "it": "Jellyfin è un sistema libero per raccogliere i tuoi file multimediali e guardarli o ascoltarli, anche in streaming."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Stream to any device from your own server, with no strings attached.",
+       "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+       "url": "https://jellyfin.org"
+      }
+     ],
+     "text": {
+      "en": "The program runs on a computer you choose, and devices such as phones connect to it to watch movies and listen to music.",
+      "it": "Il programma gira su un computer che scegli tu, e i dispositivi come i telefoni si collegano ad esso per vedere film e ascoltare musica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The Jellyfin server and official clients are free to download, now and always.",
+       "sha256": "c4cfa8637ec5cb1da0995631647302933ba6cc3a3642c047562a0fd047b5d944",
+       "url": "https://jellyfin.org"
+      }
+     ],
+     "text": {
+      "en": "Downloading the server and the official apps costs nothing, today and later on.",
+      "it": "Scaricare il server e i programmi ufficiali non costa nulla, oggi e in futuro."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v12.4"
+}

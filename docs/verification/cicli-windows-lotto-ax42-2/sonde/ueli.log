@@ -1,0 +1,17 @@
+CURL_EXIT=0
+FILE Ueli-9.29.1.msi bytes=198361088 sha256=57a1020829a43817cc8103649ef7bc3d21fe319853309417d37bc2f33c3fb5a7
+PROP ALLUSERS=2
+PROP MSIINSTALLPERUSER=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={E38507E7-5E14-4669-A1C6-2C383E3AF707}
+PROP ProductName=Ueli
+PROP ProductVersion=9.29.1.0
+PROP UpgradeCode={BC183BEC-69F9-5C96-A72B-D941C6E75804}
+MSIEXEC_INSTALL_EXIT=0
+REG {E38507E7-5E14-4669-A1C6-2C383E3AF707} | DisplayName=Ueli | Publisher=(persona fisica, omesso) | DisplayVersion=9.29.1.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\ueli
+EXE Ueli.exe FileVersion=9.29.1 Signed=NotSigned
+LNK Ueli.lnk -> C:\Program Files\ueli\Ueli.exe
+LNK Ueli.lnk -> C:\Program Files\ueli\Ueli.exe
+MSIEXEC_REMOVE {E38507E7-5E14-4669-A1C6-2C383E3AF707} EXIT=0
+LEFT 0 uninstall records

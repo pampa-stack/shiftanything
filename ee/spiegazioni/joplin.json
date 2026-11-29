@@ -1,0 +1,377 @@
+{
+ "checked": {
+  "commit": "20301fdae662c52eae22ba6b2f008e83a00fd5bf",
+  "content_sha256": "08b7fcc166ba05bb29d3ec76db6771e9565c775cecbe32266cdb43750d332807"
+ },
+ "commit": "20301fdae662c52eae22ba6b2f008e83a00fd5bf",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to write, organise and search notes and to-do lists, even without a connection.",
+    "it": "Serve a scrivere, organizzare e cercare appunti e liste di cose da fare, anche senza connessione."
+   },
+   "cites": [
+    {
+     "quote": "is a free, open source note taking and to-do application",
+     "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+     "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Joplin for?",
+    "it": "A cosa serve Joplin?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your notes stay on your device, so you always have them even offline, and when synced they are encrypted so only you can read them.",
+    "it": "Le note restano sul tuo dispositivo, quindi le hai sempre anche senza connessione, e quando le sincronizzi sono cifrate: solo tu puoi leggerle."
+   },
+   "cites": [
+    {
+     "quote": "which means you always have all your data on your phone or computer",
+     "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+     "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+    },
+    {
+     "quote": "Uses End-To-End Encryption (E2EE) to secure your notes",
+     "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+     "url": "https://joplinapp.org"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer, phone or tablet with one of the available apps; to have your notes on several devices, you need a sync service.",
+    "it": "Basta un computer, un telefono o un tablet con una delle app disponibili; per avere le note su più dispositivi serve un servizio di sincronizzazione."
+   },
+   "cites": [
+    {
+     "quote": "Access your notes from your computer, phone or tablet",
+     "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+     "url": "https://joplinapp.org"
+    },
+    {
+     "quote": "with various cloud services including Nextcloud, Dropbox, OneDrive",
+     "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+     "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "joplin",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v3.7.24",
+ "repo": "https://github.com/laurent22/joplin",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Call GET /ping to check if the service is available",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "The server answers `GET /ping` with `JoplinClipperServer` when it is running.",
+      "it": "Il server risponde a `GET /ping` con il testo `JoplinClipperServer` quando è attivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "you must provide a token as a query parameter for each API call",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "Every call must include a `token` query parameter, which you get from the Web Clipper Options screen.",
+      "it": "Ogni chiamata deve includere il parametro di query `token`, che si ottiene dalla schermata Web Clipper Options."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "All API calls that return multiple results will be paginated",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      },
+      {
+       "quote": "If true , there are more items after this page",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "Lists are paginated: the `has_more` field says whether more pages exist, and `limit` allows up to 100 items per page.",
+      "it": "Le liste sono paginate: il campo `has_more` indica se ci sono altre pagine, e `limit` arriva fino a 100 elementi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "By default, the note will be moved to the trash",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "Deleting a note moves it to the trash unless you add `permanent=1` to the `DELETE` request.",
+      "it": "Cancellare una nota la sposta nel cestino, a meno che non si aggiunga `permanent=1` alla richiesta `DELETE`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "The application is available for Windows, Linux, macOS, Android and iOS.",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      },
+      {
+       "quote": "A terminal app is also available",
+       "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+       "url": "https://joplinapp.org"
+      }
+     ],
+     "text": {
+      "en": "Joplin runs on Windows, Linux, macOS, Android and iOS, and a terminal version also exists.",
+      "it": "Joplin funziona su Windows, Linux, macOS, Android e iOS, e c'è anche una versione da terminale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Use the web clipper extension, available on Chrome and Firefox, to save web pages or take screenshots as notes",
+       "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+       "url": "https://joplinapp.org"
+      }
+     ],
+     "text": {
+      "en": "A browser extension saves web pages and screenshots as notes and works with Chrome and Firefox.",
+      "it": "Un'estensione del browser salva pagine web e screenshot come note, ed è disponibile per Chrome e Firefox."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Plugins can also access this API even when the clipper server is not running",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "Plugins can use the data interface even when the local clipper service is not running.",
+      "it": "I plugin possono usare l'API dati anche quando il servizio locale non è in esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Currently only note changes are tracked",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      },
+      {
+       "quote": "Events are kept for up to 90 days",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "The API records changes to notes as events, which stay available for a limited time.",
+      "it": "L'API tiene traccia delle modifiche alle note tramite eventi, che restano disponibili per un periodo limitato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Plugin theming Development About",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "The developer documentation has a page called `Plugin theming`, which covers styling for plugins.",
+      "it": "Nella guida per sviluppatori c'è una pagina dedicata a `Plugin theming`, che riguarda la personalizzazione grafica dei plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "multiple text editors (Rich Text or Markdown)",
+       "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+       "url": "https://joplinapp.org"
+      }
+     ],
+     "text": {
+      "en": "There are several text editors, including a `Rich Text` one and a `Markdown` one.",
+      "it": "Sono previsti più editor di testo, tra cui un editor `Rich Text` e uno `Markdown`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Customise the app with plugins, custom themes and multiple text editors (Rich Text or Markdown)",
+       "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+       "url": "https://joplinapp.org"
+      }
+     ],
+     "text": {
+      "en": "The app can be customised with plugins, custom themes and several kinds of text editor.",
+      "it": "L'app si può personalizzare con plugin, temi grafici e più tipi di editor di testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The app can be customised using plugins and themes",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      }
+     ],
+     "text": {
+      "en": "Themes are one of the customisation options, alongside plugins.",
+      "it": "Tra le personalizzazioni possibili ci sono i temi, insieme ai plugin."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "can be copied, tagged and modified either from the applications directly or from your own text editor",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      }
+     ],
+     "text": {
+      "en": "Notes can also be edited with your own external text editor, not only inside the app.",
+      "it": "Le note si possono modificare anche con un editor di testo esterno, oltre che dentro l'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Call GET /search?query=YOUR_QUERY to search for notes",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "The REST API lets you search notes through the `GET /search` endpoint, using the query parameter.",
+      "it": "L'API REST permette di cercare le note tramite l'endpoint `GET /search`, con il parametro query."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This API is available when the clipper server is running",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "The Data API is available only while the `clipper server` is running.",
+      "it": "L'API dati di Joplin è attiva solo quando il `clipper server` è in esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "along with a JSON object that provides more info about the error",
+       "sha256": "0aa586a19d2e1fc9abf1cf8a9a8d902425263ae7c07bb08f5f3e670c221a7c78",
+       "url": "https://joplinapp.org/help/api/references/rest_api/"
+      }
+     ],
+     "text": {
+      "en": "When something goes wrong, the response includes a JSON object with an `error` key that describes the problem.",
+      "it": "Quando qualcosa va storto, la risposta include un oggetto JSON con la chiave `error` che descrive il problema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "is a free, open source note taking and to-do application",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      }
+     ],
+     "text": {
+      "en": "Joplin is a free, open source app for writing notes and to-do lists, and it groups notes into notebooks.",
+      "it": "Joplin è un'app gratuita e open source per scrivere note e liste di cose da fare, che organizza le note in quaderni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Full text search is available on all platforms to quickly find the information you need.",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can search through the text of all your notes on every platform to find what you need quickly.",
+      "it": "Si può cercare nel testo di tutte le note su ogni piattaforma, per trovare in fretta ciò che serve."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "which means you always have all your data on your phone or computer",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      }
+     ],
+     "text": {
+      "en": "Joplin works without an internet connection, because all your data is always kept on your phone or computer.",
+      "it": "Joplin funziona anche senza connessione: i tuoi dati sono sempre disponibili sul telefono o sul computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "with various cloud services including Nextcloud, Dropbox, OneDrive",
+       "sha256": "ea28b43a1a6bd1ab4846c395b0208cd8d54beec22ba5ccdbd7445c4b7dd9de13",
+       "url": "https://raw.githubusercontent.com/laurent22/joplin/20301fdae662c52eae22ba6b2f008e83a00fd5bf/README.md"
+      },
+      {
+       "quote": "Uses End-To-End Encryption (E2EE) to secure your notes",
+       "sha256": "86425f0babe2c5cbbfe59a211f3743f436b7281e053aeab6530b26490cb5232b",
+       "url": "https://joplinapp.org"
+      }
+     ],
+     "text": {
+      "en": "Notes can be synchronised between devices through cloud services such as Nextcloud, Dropbox and OneDrive, in encrypted form.",
+      "it": "Le note si possono sincronizzare tra dispositivi con servizi cloud come Nextcloud, Dropbox e OneDrive, in modo cifrato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.7.24"
+}

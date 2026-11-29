@@ -1,0 +1,20 @@
+{
+ "viewport": 830,
+ "settings_icon": {
+  "w": 27,
+  "h": 27,
+  "right": 816
+ },
+ "header": {
+  "w": 830,
+  "h": 46,
+  "right": 830
+ },
+ "sections_nav": {
+  "w": 281.5,
+  "h": 45,
+  "right": 504
+ },
+ "scrollWidth": 830,
+ "agent_button_text": "COLLEGA AGENTE · MCP"
+}

@@ -1902,7 +1902,8 @@ mod tests {
             h.get_by_role_and_label(egui::accesskit::Role::TextInput, search).click();
             h.get_by_role_and_label(egui::accesskit::Role::TextInput, search).type_text("PhotoCraft");
             h.run_steps(3);
-            h.get_by_label("50% · 1/2");
+            // `custom:` has no proof for any app: it is "to verify" and stays out of the denominator (1 of 1, not 1 of 2).
+            h.get_by_label(if language == "it" { "100% · 1/1 · Da verificare: 1" } else { "100% · 1/1 · To verify: 1" });
             assert!(h.query_all_by_label("—").next().is_some());
             assert!(h.query_by_label(if language == "it" { "Non verificato" } else { "Unverified" }).is_none());
             h.get_by_label(details).click_accesskit();

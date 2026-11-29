@@ -113,7 +113,8 @@ mod tests {
         let manual = Comparison::Manual { app_ids: vec!["photocraft".into()] };
         let selected = vec!["photoshop:layers".into(), "custom:0".into()];
         let scores = compare_shifter(manual, selected, vec!["custom:0".into()])?;
-        assert_eq!(scores[0].coverage, Some(50));
+        // `custom:0` has no proof for any app: "to verify", out of the denominator, so the proven layer is 1 of 1.
+        assert_eq!(scores[0].coverage, Some(100));
         assert_eq!(scores[0].unverified, 1);
         assert_eq!(scores[0].missing_required, ["custom:0"]);
 
@@ -129,7 +130,7 @@ mod tests {
         assert!(compare_shifter(all_apps(), vec!["custom:0".into()], vec![])?.is_empty());
 
         let known = compare_shifter(all_apps(), vec!["photoshop:layers".into(), "custom:0".into()], vec![])?;
-        assert!(known.iter().any(|score| score.app_id == "photocraft" && score.coverage == Some(50)));
+        assert!(known.iter().any(|score| score.app_id == "photocraft" && score.coverage == Some(100) && score.unverified == 1));
         assert!(known.iter().all(shifter::Score::has_positive_coverage));
 
         let shortlist = Comparison::Manual { app_ids: vec!["photocraft".into(), "handy".into()] };

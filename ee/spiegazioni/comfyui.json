@@ -1,0 +1,283 @@
+{
+ "checked": {
+  "commit": "a277b5bf213e8a44fa34817b7770b54f86ef4cea",
+  "content_sha256": "b0d3a2e6a076546fb338c9d13a6433da9e86cd4824997c514aef4a245d21c68f"
+ },
+ "commit": "a277b5bf213e8a44fa34817b7770b54f86ef4cea",
+ "design_none": {
+  "en": "The documentation describes the node graph interface and keyboard shortcuts but declares no design system, colors, components or themes, so this section stays empty.",
+  "it": "La documentazione descrive l'interfaccia a grafo e le scorciatoie da tastiera, ma non dichiara un design system, colori, componenti o temi, quindi questa sezione resta vuota."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to create images, videos, audio and 3D models with artificial intelligence, connecting the steps as blocks.",
+    "it": "Serve a creare immagini, video, audio e modelli 3D con l'intelligenza artificiale, collegando tra loro i passaggi come blocchi."
+   },
+   "cites": [
+    {
+     "quote": "empowers creatives to generate images, videos, 3D models, audio, and more",
+     "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+     "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is ComfyUI for?",
+    "it": "A cosa serve ComfyUI?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The documentation says the program works locally and downloads nothing unless you ask; it does not say more about where data is kept.",
+    "it": "La documentazione dice che il programma lavora in locale e non scarica nulla se non lo chiedi tu; su dove vengono conservati i dati non dice altro."
+   },
+   "cites": [
+    {
+     "quote": "Runs fully offline: core does not download anything unless you request it.",
+     "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+     "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data stay?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The program is available for Windows, Linux and macOS. The documentation says even large models can run with about 4 GB of video card memory and 8 GB of computer memory.",
+    "it": "Il programma è disponibile per Windows, Linux e macOS. La documentazione dice che anche modelli grandi possono girare con circa 4 GB di memoria della scheda video e 8 GB di memoria del computer."
+   },
+   "cites": [
+    {
+     "quote": "It is available on Windows, Linux, and macOS",
+     "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+     "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+    },
+    {
+     "quote": "Can run even the biggest open source models on as low as 4GB vram + 8GB ram",
+     "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+     "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "comfyui",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v0.46.0",
+ "repo": "https://github.com/Comfy-Org/ComfyUI",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "```python main.py```",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "The entry point is `main.py`, launched with `python main.py`.",
+      "it": "Il punto di avvio è `main.py`, lanciato con `python main.py`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "pip install -r requirements.txt",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "Dependencies are installed with `pip install -r requirements.txt` from the program folder.",
+      "it": "Le dipendenze si installano con `pip install -r requirements.txt` nella cartella del programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Put your SD checkpoints (the huge ckpt/safetensors files) in: models/checkpoints",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      },
+      {
+       "quote": "Put your VAE in: models/vae",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "Models go into folders such as `models/checkpoints` and `models/vae`.",
+      "it": "I modelli vanno in cartelle come `models/checkpoints` e `models/vae`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Configure additional model locations with",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "Extra model folders are configured through `extra_model_paths.yaml`.",
+      "it": "Cartelle di modelli aggiuntive si configurano con `extra_model_paths.yaml`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "As of August 15, 2024, we have transitioned to a new frontend, which is now hosted in a separate repository",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      },
+      {
+       "quote": "The new frontend is now the default for ComfyUI",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "The web interface is now a separate project from the calculation engine and has been the default since 2024.",
+      "it": "L'interfaccia web è ormai un progetto separato dal motore di calcolo, e dal 2024 è quella predefinita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Python 3.13 is very well supported.",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      },
+      {
+       "quote": "We generally recommend using the latest major version of pytorch",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "The program runs on Python and uses PyTorch for calculations, and the documentation recommends its latest version.",
+      "it": "Il programma gira con Python e per i calcoli usa PyTorch, che la documentazione consiglia nella versione più recente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The desktop app is the easiest and best way to use ComfyUI for new users.",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      },
+      {
+       "quote": "You can install and start ComfyUI using comfy-cli:",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "It can be installed with a desktop app or with a terminal command.",
+      "it": "Per installarlo si può usare una app desktop, oppure un comando da terminale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Only parts of the graph that have an output with all the correct inputs will be executed.",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "The engine runs only the parts of the graph with all correct inputs and reruns only what changes between executions.",
+      "it": "Il motore esegue solo le parti del grafo con tutti gli input corretti e rifà solo ciò che cambia tra un'esecuzione e l'altra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Efficient local execution with asynchronous queueing, partial graph re-execution, smart VRAM and RAM management, model offloading",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "Execution is asynchronous with a request queue and manages VRAM, RAM and model offloading.",
+      "it": "L'esecuzione è asincrona, con una coda di richieste, e gestisce VRAM, RAM e scaricamento dei modelli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "force all built-in functionality to stay offline",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "With `--offline`, ComfyUI disables the paid API nodes and keeps all built-in functions working without a connection.",
+      "it": "Con `--offline` ComfyUI disattiva i nodi API a pagamento e tiene tutte le funzioni integrate senza connessione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "ComfyUI is the AI creation engine for visual professionals",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "ComfyUI is a program for creating images, videos, audio and 3D models with artificial intelligence.",
+      "it": "ComfyUI è un programma per creare immagini, video, audio e modelli 3D con l'intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "A visual node graph for building and reusing image, video, audio, 3D, and text workflows without code.",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "Work is built by connecting blocks on screen, without writing code.",
+      "it": "Il lavoro si costruisce collegando blocchi tra loro su uno schermo, senza scrivere codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Dragging a generated png on the webpage or loading one will give you the full workflow",
+       "sha256": "8f426b2c1393c7d9ad0e1a050908a32bf26e13f40458fac5b185144ab119afef",
+       "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/a277b5bf213e8a44fa34817b7770b54f86ef4cea/README.md"
+      }
+     ],
+     "text": {
+      "en": "For example, dragging a generated image into the browser brings back the workflow that made it.",
+      "it": "Per esempio, trascinando nel browser un'immagine generata si riottiene il flusso di lavoro che l'ha creata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.46.0"
+}

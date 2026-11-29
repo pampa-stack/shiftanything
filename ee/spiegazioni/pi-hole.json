@@ -1,0 +1,406 @@
+{
+ "checked": {
+  "commit": "f7c0220e63e753c664a1ec08d42d6b647b86005d",
+  "content_sha256": "c5f16cad632b0303057b02b8d1960f54b9f3b89aa2d4d69a46cff4c2479e82d1"
+ },
+ "commit": "f7c0220e63e753c664a1ec08d42d6b647b86005d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It blocks ads and unwanted content on all devices connected to the network, without installing anything on each one.",
+    "it": "Serve a bloccare pubblicità e contenuti indesiderati su tutti i dispositivi collegati alla rete, senza installare nulla su ognuno."
+   },
+   "cites": [
+    {
+     "quote": "protects your devices from unwanted content without installing any client-side software",
+     "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+     "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Pi-hole for?",
+    "it": "A cosa serve Pi-hole?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Device requests are saved in a database on your own Pi-hole, meaning on your own hardware.",
+    "it": "Le richieste dei dispositivi vengono salvate in un database sul tuo Pi-hole, cioè sul tuo hardware."
+   },
+   "cites": [
+    {
+     "quote": "Queries are stored in a long-term database",
+     "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+     "url": "https://pi-hole.net"
+    },
+    {
+     "quote": "Network-wide ad blocking via your own Linux hardware",
+     "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+     "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Linux device, such as a Raspberry Pi or an old PC, or a Docker container, plus the router setup.",
+    "it": "Un apparecchio Linux, come un Raspberry Pi o un vecchio PC, oppure un contenitore Docker, più la configurazione del router."
+   },
+   "cites": [
+    {
+     "quote": "A Raspberry Pi, an old PC, a VM or a NAS all work well",
+     "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+     "url": "https://pi-hole.net"
+    },
+    {
+     "quote": "Run Pi-hole in a Docker container, or install it directly on a supported Linux distribution",
+     "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+     "url": "https://pi-hole.net"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "pi-hole",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v6.6",
+ "repo": "https://github.com/pi-hole/pi-hole",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "git clone --depth 1 https://github.com/pi-hole/pi-hole.git Pi-hole",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The code can be downloaded with `git clone` and then the installation script is run with bash.",
+      "it": "Si può scaricare il codice con `git clone` e poi lanciare lo script di installazione con bash."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "its API can be easily integrated into your own projects",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "`FTLDNS` exposes an API that can be integrated into other projects, besides providing statistics to the dashboard.",
+      "it": "`FTLDNS` ha un'API che si può integrare in altri progetti, oltre a fornire le statistiche alla dashboard."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "and all the main features of the Command Line Interface",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The web dashboard is an optional component that offers the core functions of the `pihole` command.",
+      "it": "La dashboard web è un componente opzionale che riprende tutte le funzioni principali del comando `pihole`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Allowlisting, Denylisting (fka Whitelisting, Blacklisting), and Regex",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `pihole` command manages allow and deny lists of domains, including regular-expression rules.",
+      "it": "Il comando `pihole` gestisce liste di domini consentiti e bloccati, anche con espressioni regolari."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "is a lightweight, purpose-built daemon used to provide statistics",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      },
+      {
+       "quote": "allows you to view stats, change settings, and configure your Pi-hole",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "Pi-hole is made of an engine that counts requests, a terminal command, and an optional web page.",
+      "it": "Pi-hole è composto da un motore che conta le richieste, da un comando da terminale e da una pagina web opzionale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "It’s built into Pi-hole, so there’s no separate web server to install",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "The web page is built into Pi-hole, so you do not need to install another program to run it.",
+      "it": "La pagina web è già dentro Pi-hole, quindi non serve installare un altro programma per farla funzionare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "One command starts the installer. It asks a few questions, sets everything up",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "Installation starts with a single command: the program asks a few questions and then sets everything up by itself.",
+      "it": "L'installazione parte con un solo comando: il programma fa alcune domande e poi configura tutto da solo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Run Pi-hole in a Docker container, or install it directly on a supported Linux distribution",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "Pi-hole can run in a Docker container or be set up directly on a Linux system it supports.",
+      "it": "Pi-hole può girare in un contenitore Docker oppure essere installato direttamente su una distribuzione Linux supportata."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "when using Pi-hole as your DNS server",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The dashboard opens at the `/admin/` path when Pi-hole is the DNS server of the network.",
+      "it": "La dashboard si apre dal percorso `/admin/` quando Pi-hole è il server DNS della rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Long Term Statistics to view data over user-defined time ranges",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `Long Term Statistics` section shows data over time ranges that the user picks.",
+      "it": "La sezione `Long Term Statistics` mostra i dati su intervalli di tempo scelti dall'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Put clients into groups and give each group its own lists and domains",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "The `Group Management` feature gives each group of clients its own lists and domains.",
+      "it": "La funzione `Group Management` assegna liste e domini diversi a gruppi di client."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Choose from four different privacy modes that works for your environment",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "The `Privacy Modes` feature offers four privacy modes to choose from.",
+      "it": "La funzione `Privacy Modes` offre quattro modalità di privacy tra cui scegliere."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Detailed graphs and doughnut charts",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The web page shows the numbers with detailed graphs and doughnut charts, so you can see at once what is happening on the network.",
+      "it": "La pagina web mostra i numeri con grafici dettagliati e a ciambella, così vedi subito cosa succede in rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "A filterable and sortable query log",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "On the web page you can filter and sort the list of all requests made by devices.",
+      "it": "Nella pagina web puoi filtrare e ordinare la lista di tutte le richieste fatte dai dispositivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Mobile-friendly interface",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The web interface also works well on a phone.",
+      "it": "L'interfaccia web funziona bene anche sul telefono."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "is a lightweight, purpose-built daemon used to provide statistics needed for the Web Interface",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `FTLDNS` daemon is a lightweight process that collects the statistics the web interface needs.",
+      "it": "Il demone `FTLDNS` è un processo leggero che raccoglie le statistiche richieste dall'interfaccia web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "command has all the functionality necessary to fully administer the Pi-hole, without the need for the Web Interface",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `pihole` command lets you administer everything in Pi-hole without using the web interface.",
+      "it": "Il comando `pihole` permette di amministrare tutto Pi-hole senza usare l'interfaccia web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "accepts and returns reliable UTF-8 JavaScript Object Notation (JSON)-encoded data for all API responses",
+       "sha256": "3124a389d1ade8e2aed639dd98a638ad21ecc55fb7934468bfa09338a2909ec3",
+       "url": "https://docs.pi-hole.net/api/"
+      },
+      {
+       "quote": "errors have a uniform, predictable style to ease their programmatic treatment",
+       "sha256": "3124a389d1ade8e2aed639dd98a638ad21ecc55fb7934468bfa09338a2909ec3",
+       "url": "https://docs.pi-hole.net/api/"
+      }
+     ],
+     "text": {
+      "en": "The REST API returns JSON data, and errors always have the same shape, with an `error` key.",
+      "it": "L'API REST restituisce dati in JSON e gli errori hanno sempre la stessa forma, con una chiave `error`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "API endpoints requiring authentication will fail with code 401 Unauthorized if no key is supplied",
+       "sha256": "3124a389d1ade8e2aed639dd98a638ad21ecc55fb7934468bfa09338a2909ec3",
+       "url": "https://docs.pi-hole.net/api/"
+      }
+     ],
+     "text": {
+      "en": "Most API calls need an API key; without one the reply is an unauthorized access error.",
+      "it": "Quasi tutte le chiamate API richiedono una chiave; senza chiave la risposta è un errore di accesso non autorizzato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "protects your devices from unwanted content without installing any client-side software",
+       "sha256": "ce681f817f1cfc035783572dea5742ecce50f861dc8df1518de171be10f9f1e6",
+       "url": "https://raw.githubusercontent.com/pi-hole/pi-hole/f7c0220e63e753c664a1ec08d42d6b647b86005d/README.md"
+      }
+     ],
+     "text": {
+      "en": "Pi-hole works as a network filter: it blocks unwanted content on all devices, without installing programs on each one.",
+      "it": "Pi-hole funziona come un filtro di rete: blocca i contenuti indesiderati su tutti i dispositivi, senza installare programmi su ciascuno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Instead of installing browser plugins or other software on each device, install Pi-hole in one place and your entire network is protected",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "Instead of adding an extension to each device, you install Pi-hole in one spot and the whole network is protected.",
+      "it": "Invece di mettere un'estensione su ogni dispositivo, basta installare Pi-hole in un solo punto e tutta la rete è protetta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Point your router’s DHCP settings at Pi-hole so every device on your network uses it automatically",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "The router can be set so that every device on the network uses Pi-hole, so ads get blocked automatically.",
+      "it": "Il router può essere impostato in modo che ogni dispositivo della rete usi Pi-hole, così la pubblicità viene bloccata da sola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "for example stricter filtering for the kids’ tablets and a lighter touch for the work laptop",
+       "sha256": "f1b018f6858e0e3bcd0a8e1447344dacdcb2fe09d5915a34a9bbb84569525551",
+       "url": "https://pi-hole.net"
+      }
+     ],
+     "text": {
+      "en": "Each group can get its own rules, such as tighter filters for children's tablets and looser ones for a work laptop.",
+      "it": "Ogni gruppo di dispositivi può avere regole sue, per esempio filtri più severi per il tablet dei bambini e più leggeri per il portatile di lavoro."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v6.6"
+}

@@ -4,6 +4,12 @@ use std::{
 };
 
 fn main() {
+    // The test download endpoint must never ship: debug assertions alone are not a safe line (a release
+    // profile can switch them on), so the build script also refuses it in the release profile.
+    assert!(
+        std::env::var_os("CARGO_FEATURE_CATALOG_TEST_ENDPOINT").is_none() || std::env::var("PROFILE").as_deref() != Ok("release"),
+        "the catalog-test-endpoint feature must not be enabled in a release build"
+    );
     check_catalog();
     // Signed launcher updates exist where an installed package can be replaced safely.
     println!("cargo::rustc-check-cfg=cfg(signed_updates)");

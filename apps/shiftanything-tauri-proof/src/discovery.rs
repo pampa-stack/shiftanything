@@ -70,7 +70,11 @@ mod tests {
         }
         let rows = data["work"]["confirmed"]["rows"].as_array().ok_or("rows")?;
         assert_eq!(rows.len(), artcraft_launcher_core::shifter::data()?.profiles.len());
-        assert!(rows.iter().all(|row| row["apps"].as_array().is_some_and(|apps| !apps.is_empty())));
+        // Profiles added in #21 without evidence yet have an empty row ("not verified", not "no alternative"): the ranking keeps
+        // one row per profile, ordered by confirmed alternatives, and the best rows are never empty.
+        let counts: Vec<_> = rows.iter().map(|row| row["apps"].as_array().map_or(0, Vec::len)).collect();
+        assert!(counts.windows(2).all(|pair| pair[0] >= pair[1]), "rows are ranked by confirmed alternatives");
+        assert!(counts.first().is_some_and(|best| *best > 0));
         Ok(())
     }
 }

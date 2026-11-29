@@ -1,0 +1,3612 @@
+[
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "ocr",
+    "source": "https://pdf.abbyy.com/how-to/digitize-paper/",
+    "checked": "2026-11-29",
+    "quote": "Easily turn paper documents, scans, and scanned PDFs into searchable PDFs so you can quickly retrieve documents from digital archives and access the information within them.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la pagina generica del prodotto.",
+    "read_by": "script"
+  },
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "pdf-text-edit",
+    "source": "https://help.abbyy.com/en-us/finereader/16/user_guide/edittext/",
+    "checked": "2026-11-29",
+    "quote": "The PDF Editor in ABBYY FineReader PDF allows you to insert and edit text in any* PDF document:",
+    "version": "FineReader PDF 16",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "compare-documents",
+    "source": "https://pdf.abbyy.com/how-to/compare-documents/",
+    "checked": "2026-11-29",
+    "quote": "Quickly and reliably identify differences between two versions of a document across different formats, including scans.",
+    "version": "non indicata",
+    "note": "La pagina dice: «Available for FineReader PDF Corporate for Windows» (edizione superiore); la guida 16 aggiunge che non c'è in alcune versioni.",
+    "read_by": "script"
+  },
+  {
+    "profile": "abbyy-finereader-pdf",
+    "feature": "convert-word-excel",
+    "source": "https://pdf.abbyy.com/how-to/create-and-convert-pdfs/",
+    "checked": "2026-11-29",
+    "quote": "Quickly turn your PDFs into fully editable formats such as Microsoft Word, Excel, and others — one by one or in batches of multiple PDFs all at once.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "maps",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/mapping/map-authoring/maps.html",
+    "checked": "2026-11-29",
+    "quote": "Maps are a fundamental starting point in ArcGIS Pro and are the basis for most projects.",
+    "version": "documentazione «latest»",
+    "note": "La pagina descrive le mappe (visualizzare, analizzare, condividere); l'analisi vera e propria è nella funzione geoprocessing. Fonte sostituita: era la pagina generica.",
+    "read_by": "script"
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "geoprocessing",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/geoprocessing/basics/what-is-geoprocessing-.html",
+    "checked": "2026-11-29",
+    "quote": "Geoprocessing is a framework and set of tools for processing geographic and related data.",
+    "version": "documentazione «latest»",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "layouts",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/layouts/layouts-in-arcgis-pro.html",
+    "checked": "2026-11-29",
+    "quote": "A page layout is a collection of map elements organized on a virtual page designed for map printing.",
+    "version": "documentazione «latest»",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "arcgis-pro",
+    "feature": "editing",
+    "source": "https://doc.esri.com/en/arcgis-pro/latest/help/editing/overview-of-desktop-editing.html",
+    "checked": "2026-11-29",
+    "quote": "Editing geographic data is the process of creating, modifying, or deleting features and related data on layers in a map.",
+    "version": "documentazione «latest»",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "markups",
+    "source": "https://support.bluebeam.com/user-manual/menus/window/markups-list.html",
+    "checked": "2026-11-29",
+    "quote": "The Markups list automatically tracks markups placed on a PDF, including author, date, color, and comments associated with each markup.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home. La pagina copre l'elenco delle annotazioni, non gli strumenti di disegno uno a uno.",
+    "read_by": "script"
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "studio-sessions",
+    "source": "https://support.bluebeam.com/user-manual/menus/window/attend-studio-session.html",
+    "checked": "2026-11-29",
+    "quote": "By participating in a Studio Session, you are able to collaborate with members of your project team on one or more files.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "page-scale",
+    "source": "https://support.bluebeam.com/revu/how-to/set-the-page-scale-on-drawing.html",
+    "checked": "2026-11-29",
+    "quote": "Setting the page scale ensures the accuracy of all measurement markups placed on your drawing.",
+    "version": "Revu 21, Revu 20",
+    "note": "Sul piano Basics di Revu 21 la scala si applica solo alla pagina corrente o a tutte le pagine.",
+    "read_by": "script"
+  },
+  {
+    "profile": "bluebeam-revu",
+    "feature": "compare",
+    "source": "https://support.bluebeam.com/revu/features/compare-documents-vs-overlay-pages.html",
+    "checked": "2026-11-29",
+    "quote": "Compare Documents highlights differences between two PDFs using cloud markups.",
+    "version": "Revu 21, Revu 20",
+    "note": "La pagina dice: «This feature is only available with a Core, Complete, or Max plan» (Compare Documents in Revu 21).",
+    "read_by": "script"
+  },
+  {
+    "profile": "descript",
+    "feature": "clip",
+    "source": "https://help.descript.com/repurpose/create-clips-from-your-content",
+    "checked": "2026-11-29",
+    "quote": "Descript’s Create clips AI tool turns long-form content into shorts.",
+    "version": "non indicata",
+    "note": "La pagina copre solo i clip; i sottotitoli sono nella funzione captions. Fonte sostituita: era la home. Strumento AI (Underlord/crediti AI).",
+    "read_by": "script"
+  },
+  {
+    "profile": "descript",
+    "feature": "captions",
+    "source": "https://help.descript.com/visuals/captions",
+    "checked": "2026-11-29",
+    "quote": "Descript builds captions straight from your script, so they’re timed and synced automatically with your media.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "descript",
+    "feature": "text-editing",
+    "source": "https://help.descript.com/getting-started/edit-like-a-doc",
+    "checked": "2026-11-29",
+    "quote": "Edit audio and video the way you’d edit a doc: change the transcript, and Descript updates the underlying media automatically—no timeline required.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "descript",
+    "feature": "studio-sound",
+    "source": "https://help.descript.com/effects-animations-transitions/studio-sound",
+    "checked": "2026-11-29",
+    "quote": "Studio Sound is an AI-powered audio effect that enhances spoken voice by reducing background noise, echo, and other distractions.",
+    "version": "non indicata",
+    "note": "La pagina dice che sui piani attuali usa crediti AI.",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "campaigns",
+    "source": "https://knowledge.hubspot.com/campaigns/create-campaigns",
+    "checked": "2026-11-29",
+    "quote": "Use the HubSpot campaigns tool to create, manage, and report on a single marketing campaign with multiple assets in one place.",
+    "version": "non indicata",
+    "note": "La pagina dice: disponibile con Marketing Hub Professional ed Enterprise. «Flussi» è impreciso: lo strumento campagne raccoglie i materiali di una campagna; i flussi automatici sono la funzione workflows. Fonte sostituita: era la pagina generica. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "workflows",
+    "source": "https://knowledge.hubspot.com/workflows/create-workflows",
+    "checked": "2026-11-29",
+    "quote": "Create workflows in HubSpot to automate your processes.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "marketing-email",
+    "source": "https://knowledge.hubspot.com/marketing-email/create-and-send-marketing-emails",
+    "checked": "2026-11-29",
+    "quote": "Marketing emails are sent through HubSpot's sending network and are intended for bulk marketing communication, such as newsletters or sale announcements.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-marketing-hub",
+    "feature": "forms",
+    "source": "https://knowledge.hubspot.com/forms/create-and-edit-forms",
+    "checked": "2026-11-29",
+    "quote": "Use HubSpot forms to collect information from visitors and create or update records in your CRM.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "email",
+    "source": "https://mailchimp.com/help/create-and-send-regular-email/",
+    "checked": "2026-11-29",
+    "quote": "In Mailchimp, a regular email is one that you send to many subscribed contacts at once.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home.",
+    "read_by": "script"
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "segments",
+    "source": "https://mailchimp.com/help/getting-started-with-segments/",
+    "checked": "2026-11-29",
+    "quote": "Use this information to filter contacts into segments, and then send them targeted emails, text messages, or ads.",
+    "version": "non indicata",
+    "note": "Il costruttore avanzato (condizioni illimitate) è nei piani Standard e superiori; Free ed Essentials fino a 10 condizioni.",
+    "read_by": "script"
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "automation-flows",
+    "source": "https://mailchimp.com/help/create-customer-journey/",
+    "checked": "2026-11-29",
+    "quote": "Marketing automation flows help you create unique, automated marketing workflows for your contacts.",
+    "version": "non indicata",
+    "note": "La pagina dice che gli strumenti disponibili dipendono dal piano (es. fino a 3 trigger dal piano Standard).",
+    "read_by": "script"
+  },
+  {
+    "profile": "mailchimp",
+    "feature": "landing-pages",
+    "source": "https://mailchimp.com/help/about-landing-pages/",
+    "checked": "2026-11-29",
+    "quote": "Landing pages are standalone web pages that your contacts or potential contacts “land” on when they click a shared link in an email, ad, social post, or other location on the web.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "record",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=890",
+    "checked": "2026-11-29",
+    "quote": "In Pro Tools, you record audio to audio tracks. Audio tracks can be mono, stereo, or multichannel as appropriate for the recording source.",
+    "version": "Pro Tools 2026.11 (Reference Guide)",
+    "note": "Fonte sostituita: era la pagina generica. Il capitolo «Audio Recording» copre la registrazione audio su tracce (anche di strumenti), non la sola chitarra o tastiera.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "elastic-audio",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1438",
+    "checked": "2026-11-29",
+    "quote": "Elastic Audio lets you quickly and easily transpose the pitch of audio clips and tempo conform (beat match) audio to the session’s Tempo map.",
+    "version": "Pro Tools 2026.11 (Reference Guide)",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "mix-automation",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1672",
+    "checked": "2026-11-29",
+    "quote": "Pro Tools features dynamic automation of mixing controls on each of the track types.",
+    "version": "Pro Tools 2026.11 (Reference Guide)",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "pro-tools",
+    "feature": "midi",
+    "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=110",
+    "checked": "2026-11-29",
+    "quote": "Pro Tools provides powerful MIDI sequencing capabilities. You can record, enter, edit, and play back MIDI data on Pro Tools Instrument and MIDI tracks.",
+    "version": "Pro Tools 2026.11 (Reference Guide)",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "trello",
+    "feature": "board",
+    "source": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+    "checked": "2026-11-29",
+    "quote": "A board lets you make lists to organize your to-dos, thoughts, or other concepts. A board can contain multiple lists.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home.",
+    "read_by": "script"
+  },
+  {
+    "profile": "trello",
+    "feature": "automation",
+    "source": "https://support.atlassian.com/trello/docs/automation-overview/",
+    "checked": "2026-11-29",
+    "quote": "Trello's automation lets you make things happen automatically whenever a certain condition is met.",
+    "version": "non indicata",
+    "note": "La pagina dice: disponibile in tutti i Workspace, quote più alte nei Workspace a pagamento.",
+    "read_by": "script"
+  },
+  {
+    "profile": "trello",
+    "feature": "calendar-view",
+    "source": "https://support.atlassian.com/trello/docs/calendar-view/",
+    "checked": "2026-11-29",
+    "quote": "Calendar view allows Premium and Enterprise customers to view the dates from cards and checklist items on a single board.",
+    "version": "non indicata",
+    "note": "Solo edizioni Premium ed Enterprise (la pagina).",
+    "read_by": "script"
+  },
+  {
+    "profile": "trello",
+    "feature": "checklists",
+    "source": "https://support.atlassian.com/trello/docs/adding-checklists-to-cards/",
+    "checked": "2026-11-29",
+    "quote": "A checklist is a tool for tracking a list of items within a card.",
+    "version": "non indicata",
+    "note": "Scadenza e assegnatario per voce solo nei Workspace Premium (checklist avanzate), secondo la pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "encoding",
+    "source": "https://support.apple.com/guide/compressor/built-in-presets-cpsr4c5ffdc9/6.0/mac/27",
+    "checked": "2026-11-29",
+    "quote": "to convert any file from its source format to other commonly used formats. For instance, you can use presets in the podcasting category when exporting audio and video podcasts",
+    "version": "6.0",
+    "note": "Fonte sostituita: prima era la pagina generica del prodotto. Stessa pagina, frase presa dal testo letto dallo script.",
+    "read_by": "script"
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "watch-folders",
+    "source": "https://support.apple.com/guide/compressor/use-watch-folders-cpsra6b76395/6.0/mac/27",
+    "checked": "2026-11-29",
+    "quote": "You can designate any folder on your Mac or on a connected device to be a watch folder that automatically transcodes any media files you add to it.",
+    "version": "Compressor 6.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "effects",
+    "source": "https://support.apple.com/guide/compressor/add-and-remove-effects-cpsrb72504ce/6.0/mac/27",
+    "checked": "2026-11-29",
+    "quote": "Compressor provides a variety of video and audio effects that you can add to a given preset to improve the quality of the transcoded file or introduce stylistic elements like fades or watermarks.",
+    "version": "Compressor 6.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "apple-compressor",
+    "feature": "hdr-color-space",
+    "source": "https://support.apple.com/guide/compressor/modify-color-space-and-hdr-metadata-cpsr6b7c489e/6.0/mac/27",
+    "checked": "2026-11-29",
+    "quote": "Some presets let you change that color space in the output video. Presets with 10-bit color allow you to choose a wide-gamut HDR color space for the output file.",
+    "version": "Compressor 6.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "input",
+    "source": "https://docs.folivora.ai/docs/keyboard-shortcuts/low-level-remap/",
+    "checked": "2026-11-29",
+    "quote": "Since v4.988, BetterTouchTool can do low-level remapping of one key to another.",
+    "version": "4.988 o successiva",
+    "note": "Fonte sostituita: prima era la home del produttore. La pagina copre la rimappatura dei tasti; il mouse e trattato in altre pagine.",
+    "read_by": "script"
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "clipboard-manager",
+    "source": "https://docs.folivora.ai/docs/actions/clipboard-manager/",
+    "checked": "2026-11-29",
+    "quote": "BetterTouchTool comes with a nice little clipboard manager.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "trackpad-gestures",
+    "source": "https://docs.folivora.ai/docs/trackpad-mouse/magic-mouse-trackpad/",
+    "checked": "2026-11-29",
+    "quote": "You can configure many additional gestures for these devices.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bettertouchtool",
+    "feature": "window-snapping",
+    "source": "https://docs.folivora.ai/docs/window-snapping/basic-setup/",
+    "checked": "2026-11-29",
+    "quote": "It lets you quickly arrange the windows on your Mac, for example with your mouse, trackpad gestures or keyboard shortcuts.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "datagrip",
+    "feature": "database",
+    "source": "https://www.jetbrains.com/help/datagrip/run-a-query.html",
+    "checked": "2026-11-29",
+    "quote": "You can run your queries by using shortcuts, toolbar buttons, a context menu, and run/debug configurations.",
+    "version": "2026.3",
+    "note": "Fonte sostituita: prima era la pagina generica del prodotto.",
+    "read_by": "script"
+  },
+  {
+    "profile": "datagrip",
+    "feature": "data-editor",
+    "source": "https://www.jetbrains.com/help/datagrip/data-editor-and-viewer.html",
+    "checked": "2026-11-29",
+    "quote": "In the data editor, you can sort, filter, add, edit, and remove the data as well as perform other associated tasks.",
+    "version": "2026.3",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "datagrip",
+    "feature": "export-data",
+    "source": "https://www.jetbrains.com/help/datagrip/export-data.html",
+    "checked": "2026-11-29",
+    "quote": "you can export data in TXT, CSV, JSON, XML, Markdown, Excel, and other formats.",
+    "version": "2026.3",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "datagrip",
+    "feature": "schema-comparison",
+    "source": "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
+    "checked": "2026-11-29",
+    "quote": "In DataGrip, you can compare two database objects of the same type. For example, you can compare two schemas, two tables, or two routines.",
+    "version": "2026.3",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "calendar",
+    "source": "https://help.hootsuite.com/s/article/create-and-schedule",
+    "checked": "2026-11-29",
+    "quote": "Use your Hootsuite content calendar to quickly see gaps in your posting schedule, and create new, scheduled content to fill them.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: prima era la home. Il prodotto sta diventando Social OS (Perch, Nest).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "bulk-scheduling",
+    "source": "https://help.hootsuite.com/s/article/bulk-schedule",
+    "checked": "2026-11-29",
+    "quote": "You can save serious time by scheduling hundreds of posts at once with Bulk Composer.",
+    "version": "non indicata",
+    "note": "La pagina dice: funzione limitata ad alcuni piani.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "streams",
+    "source": "https://help.hootsuite.com/s/article/overview-streams",
+    "checked": "2026-11-29",
+    "quote": "Hootsuite Streams display the content from your connected social accounts. Here, you can monitor the activity across all your accounts and engage with your audience.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "hootsuite",
+    "feature": "inbox-analytics",
+    "source": "https://help.hootsuite.com/s/article/inbox-analytics-report",
+    "checked": "2026-11-29",
+    "quote": "Create Inbox reports in Analytics to analyze the activity and performance of your agents, teams, and channels.",
+    "version": "non indicata",
+    "note": "La pagina indica come destinatari gli amministratori Inbox dei piani Advanced ed Enterprise.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "magnet",
+    "feature": "windows",
+    "source": "https://apps.apple.com/us/app/magnet/id441258766",
+    "checked": "2026-11-29",
+    "quote": "Every time you multitask with many apps open, you need all the windows arranged accordingly. Magnet makes this process swift and effortless.",
+    "version": "3.0.7",
+    "note": "Fonte sostituita con la scheda ufficiale CrowdCafe su apps.apple.com (versione 3.0.7).",
+    "read_by": "script"
+  },
+  {
+    "profile": "magnet",
+    "feature": "spaces",
+    "source": "https://magnet.crowdcafe.com/faq.html",
+    "checked": "2026-11-29",
+    "quote": "You can arrange your windows in any active Spaces screen.",
+    "version": "non indicata",
+    "note": "Dalla FAQ: non funziona tra Spaces diversi. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "magnet",
+    "feature": "snap-edges",
+    "source": "https://magnet.crowdcafe.com/",
+    "checked": "2026-11-29",
+    "quote": "Drag windows to the corners and Magnet snaps them into quarters. Use side edges to arrange horizontal and vertical halves.",
+    "version": "non indicata",
+    "note": "Pagina di presentazione del produttore: e l'unica che descrive questa funzione (non esistono altre pagine di documentazione).",
+    "read_by": "script"
+  },
+  {
+    "profile": "procreate",
+    "feature": "illustration",
+    "source": "https://help.procreate.com/procreate/handbook/brushes/brush-studio",
+    "checked": "2026-11-29",
+    "quote": "Brush Studio offers Settings for existing brushes along with the ability to create your own brand-new brushes.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: prima era la pagina generica del prodotto. La funzione e descritta in modo ampio: la pagina copre i pennelli.",
+    "read_by": "script"
+  },
+  {
+    "profile": "procreate",
+    "feature": "layer-masks",
+    "source": "https://help.procreate.com/procreate/handbook/layers/layers-mask",
+    "checked": "2026-11-29",
+    "quote": "Procreate offers various ways to modify certain areas of content without affecting others.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "procreate",
+    "feature": "animation",
+    "source": "https://help.procreate.com/procreate/handbook/animation/animation-interface",
+    "checked": "2026-11-29",
+    "quote": "Master animation fast with a visual Timeline of your frames, onion skinning to help you track your progress, instant playback, and versatile settings.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "procreate",
+    "feature": "liquify",
+    "source": "https://help.procreate.com/procreate/handbook/adjustments/adjustments-liquify",
+    "checked": "2026-11-29",
+    "quote": "Liquify warps the pixels of a layer in six different ways to create mind-bending effects.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "tableau",
+    "feature": "dashboard",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/dashboards.htm",
+    "checked": "2026-11-29",
+    "quote": "A dashboard is a collection of several views, letting you compare a variety of data simultaneously.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: prima era la home. La pagina descrive le dashboard; la pubblicazione e nella funzione publish-workbook. Valida per Tableau Cloud, Desktop e Server.",
+    "read_by": "script"
+  },
+  {
+    "profile": "tableau",
+    "feature": "publish-workbook",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm",
+    "checked": "2026-11-29",
+    "quote": "open the workbook you want to publish. Select Server > Publish Workbook",
+    "version": "",
+    "note": "La pagina vale per Tableau Desktop. Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "tableau",
+    "feature": "joins",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm",
+    "checked": "2026-11-29",
+    "quote": "It is often necessary to combine data from multiple places—different tables or even data sources—to perform a desired analysis.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "tableau",
+    "feature": "calculated-fields",
+    "source": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields.htm",
+    "checked": "2026-11-29",
+    "quote": "If your underlying data doesn't include all of the fields you need to answer your questions, you can create new fields in Tableau using calculations and then save them as part of your data source.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "midi",
+    "source": "https://www.ableton.com/en/live-manual/12/editing-midi/",
+    "checked": "2026-11-29",
+    "quote": "The MIDI Note Editor allows you to add, move and adjust MIDI notes to make your musical ideas come to life.",
+    "version": "Live 12 (Reference Manual Version 12)",
+    "note": "Fonte sostituita: la pagina generica /live/ e' stata rimpiazzata dal capitolo del manuale sull'editing MIDI.",
+    "read_by": "script"
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "audio-warping",
+    "source": "https://www.ableton.com/en/live-manual/12/audio-clips-tempo-and-warping/",
+    "checked": "2026-11-29",
+    "quote": "Warping allows for seamless beat matching, rhythmic experimentation, and sound design, as well as track synchronization during playback and live performances.",
+    "version": "Live 12 (Reference Manual Version 12)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "recording-clips",
+    "source": "https://www.ableton.com/en/live-manual/12/recording-new-clips/",
+    "checked": "2026-11-29",
+    "quote": "This chapter is about recording new clips from audio and MIDI input signals.",
+    "version": "Live 12 (Reference Manual Version 12)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "ableton-live",
+    "feature": "mixer",
+    "source": "https://www.ableton.com/en/live-manual/12/mixing/",
+    "checked": "2026-11-29",
+    "quote": "Live includes a mixer section that is accessible from both Session and Arrangement View",
+    "version": "Live 12 (Reference Manual Version 12)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "archicad",
+    "feature": "bim",
+    "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/040_ElementsVB/040_ElementsVB-6.htm",
+    "checked": "2026-11-29",
+    "quote": "You can draw walls that are straight, curved, trapezoidal, or polygonal.",
+    "version": "Archicad 29",
+    "note": "Fonte sostituita: la pagina generica graphisoft.com/solutions/archicad e' stata rimpiazzata dalla pagina d'aiuto sugli elementi costruttivi (muri) del modello. Il nome 'Modello BIM' e' generico: la pagina mostra solo gli elementi del modello. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "archicad",
+    "feature": "schedules",
+    "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/055_InteractiveSchedule/055_InteractiveSchedule-1.htm",
+    "checked": "2026-11-29",
+    "quote": "Use Interactive Schedule to generate schedules based on the model.",
+    "version": "Archicad 29",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "archicad",
+    "feature": "teamwork",
+    "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/080_Collaboration/080_Collaboration-2.htm",
+    "checked": "2026-11-29",
+    "quote": "Teamwork is based on a client-server technology, in which one or more server applications are connected through the network to client applications.",
+    "version": "Archicad 29",
+    "note": "Richiede BIMcloud (server) oltre ad Archicad; alcune funzioni non sono in BIMcloud Basic.",
+    "read_by": "script"
+  },
+  {
+    "profile": "archicad",
+    "feature": "ifc",
+    "source": "https://help.graphisoft.com/AC/30/INT/Topics/121_IFC/121_IFC-5.html",
+    "checked": "2026-11-29",
+    "quote": "Open: Opens the entire model or filtered parts of an IFC file as a new project.",
+    "version": "Archicad 30",
+    "note": "La pagina descrive l'importazione (Open, Merge, Hotlink); l'esportazione e' in una pagina separata.",
+    "read_by": "script"
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "ebooks",
+    "source": "https://docs.bookfusion.com/docs/Smart%20Queries%20&%20Smart%20Shelves/Smart%20Shelves/",
+    "checked": "2026-11-29",
+    "quote": "Smart Shelves take the power of Smart Queries and turn them into dynamic, auto-updating shelves that organise your content effortlessly.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: la home generica e' stata rimpiazzata dalla pagina delle Smart Shelves (scaffali automatici).",
+    "read_by": "script"
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "reading-sync",
+    "source": "https://docs.bookfusion.com/docs/reading/reading-across-devices",
+    "checked": "2026-11-29",
+    "quote": "BookFusion keeps your reading position, bookmarks, and highlights in sync automatically across the Web reader, the iOS and Android apps, and KOReader and other E-ink devices.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "calibre",
+    "source": "https://docs.bookfusion.com/docs/Calibre/",
+    "checked": "2026-11-29",
+    "quote": "Sync your entire library in seconds and pick up reading on any device, with progress, highlights, and bookmarks always in sync.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "bookfusion-advanced",
+    "feature": "text-to-speech",
+    "source": "https://docs.bookfusion.com/docs/text-to-speech-&-audio/overview",
+    "checked": "2026-11-29",
+    "quote": "Text to Speech lets you listen to your books in BookFusion instead of only reading them on screen.",
+    "version": "non indicata",
+    "note": "La sintesi vocale standard e' su tutti i piani; le voci realistiche in streaming solo su Advanced e Power (pagina Access and Plans).",
+    "read_by": "script"
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "storage",
+    "source": "https://help.dropbox.com/organize/team-folders",
+    "checked": "2026-11-29",
+    "quote": "A team folder is a powerful tool for sharing with your team.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: la pagina generica /business e' stata rimpiazzata dalla pagina d'aiuto sulle cartelle di team.",
+    "read_by": "script"
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "version-history",
+    "source": "https://help.dropbox.com/delete-restore/version-history-overview",
+    "checked": "2026-11-29",
+    "quote": "Version history is a feature that helps you view all of the changes made to a file or folder over a certain period, compare versions, and restore previous versions of those files and folders.",
+    "version": "non indicata",
+    "note": "Per Business la pagina indica 180 giorni di cronologia (365 per Business Plus, Advanced, Enterprise).",
+    "read_by": "script"
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "online-only",
+    "source": "https://help.dropbox.com/desktop-web/smart-sync",
+    "checked": "2026-11-29",
+    "quote": "An online-only file is stored in the cloud and won’t take up storage space on your computer or mobile device.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "dropbox-business",
+    "feature": "file-requests",
+    "source": "https://help.dropbox.com/share/create-file-request",
+    "checked": "2026-11-29",
+    "quote": "You can use file requests to collect files from other people, even if they don’t have a Dropbox account.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "system",
+    "source": "https://bjango.com/help/istatmenus7/welcome/",
+    "checked": "2026-11-29",
+    "quote": "For example, the CPU item can show a pie chart, a graph, a history graph, a percentage as text, a “CPU” label, and more.",
+    "version": "iStat Menus 7 (dall'indirizzo della guida)",
+    "note": "Fonte sostituita: la pagina generica del prodotto e' stata rimpiazzata dalla guida iniziale. Questa pagina prova la parte CPU; memoria e rete hanno pagine proprie (/memory/, /network/) con testo molto scarno. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "processes",
+    "source": "https://bjango.com/help/istatmenus7/memory/",
+    "checked": "2026-11-29",
+    "quote": "When showing per-app memory, iStat Menus combines child processes.",
+    "version": "iStat Menus 7 (dall'indirizzo della guida)",
+    "note": "Fonte sostituita. La pagina parla dei processi per app nella memoria; l'elenco dei processi che usano piu' CPU e' descritto solo nelle pagine di marketing. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "fans",
+    "source": "https://bjango.com/help/istatmenus7/fans/",
+    "checked": "2026-11-29",
+    "quote": "iStat Menus can help control the speed of fans in your Mac.",
+    "version": "iStat Menus 7 (dall'indirizzo della guida)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "istat-menus",
+    "feature": "smart",
+    "source": "https://bjango.com/help/istatmenus7/smart/",
+    "checked": "2026-11-29",
+    "quote": "iStat Menus uses S.M.A.R.T. (Self-Monitoring, Analysis and Reporting Technology) to display the health and temperature of drives.",
+    "version": "iStat Menus 7 (dall'indirizzo della guida)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "storage",
+    "source": "https://support.microsoft.com/en-us/onedrive/share-files-and-folders-in-microsoft-onedrive",
+    "checked": "2026-11-29",
+    "quote": "Select the file or folder, and then select Share to see who has access.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: la pagina generica del prodotto e' stata rimpiazzata dalla pagina sulla condivisione di file e cartelle (account di lavoro o scuola inclusi).",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "files-on-demand",
+    "source": "https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows",
+    "checked": "2026-11-29",
+    "quote": "Online-only files don't take up space on your computer.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "version-history",
+    "source": "https://support.microsoft.com/en-us/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive",
+    "checked": "2026-11-29",
+    "quote": "With version history, you can see and restore older versions of your files stored in OneDrive or SharePoint.",
+    "version": "non indicata",
+    "note": "Per account di lavoro o scuola l'amministratore puo' disattivare le versioni; la cronologia e' conservata 30 giorni.",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-onedrive-for-business",
+    "feature": "restore-onedrive",
+    "source": "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive",
+    "checked": "2026-11-29",
+    "quote": "you can restore your entire OneDrive to an earlier date within the last 30 days",
+    "version": "non indicata",
+    "note": "La pagina dice che serve un abbonamento Microsoft 365 attivo.",
+    "read_by": "script"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "revision",
+    "source": "https://help.quizlet.com/hc/en-us/articles/48324742264077-Studying-with-Spaced-Repetition",
+    "checked": "2026-11-29",
+    "quote": "Spaced Repetition helps you review flashcards based on how well you remember them.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: la pagina /upgrade e' stata rimpiazzata dalla pagina d'aiuto sulla ripetizione dilazionata. Per ora solo sul sito web, non nelle app mobili.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "flashcards",
+    "source": "https://help.quizlet.com/hc/en-us/articles/360030988091-Studying-with-Flashcards",
+    "checked": "2026-11-29",
+    "quote": "Test your knowledge with Flashcards as you review your terms and definitions to work toward gaining mastery.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "study-path",
+    "source": "https://help.quizlet.com/hc/en-us/articles/360048314692-Setting-up-a-study-path",
+    "checked": "2026-11-29",
+    "quote": "With study paths, you get suggestions for the smartest study sequence, adapted to your level, so you can master materials even faster.",
+    "version": "non indicata",
+    "note": "Disponibile solo con Quizlet Plus.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "quizlet-plus",
+    "feature": "test",
+    "source": "https://help.quizlet.com/hc/en-us/articles/360030642972-Studying-with-Test",
+    "checked": "2026-11-29",
+    "quote": "Test gives you the chance to see how you'll perform on an exam.",
+    "version": "non indicata",
+    "note": "Test completo solo per Quizlet Plus; senza abbonamento una prova gratuita per set.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "typeform",
+    "feature": "feedback",
+    "source": "https://help.typeform.com/hc/en-us/articles/4418779919508-How-to-create-a-net-promoter-score-survey",
+    "checked": "2026-11-29",
+    "quote": "NPS® is a research metric commonly used to ask people how likely they are to recommend a company, product, or service to someone.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: la home generica e' stata rimpiazzata dalla pagina sulla domanda NPS (sondaggio di soddisfazione).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "typeform",
+    "feature": "branching",
+    "source": "https://help.typeform.com/hc/en-us/articles/360029116392-What-is-branching-logic",
+    "checked": "2026-11-29",
+    "quote": "Branching logic lets you create different paths through your form.",
+    "version": "non indicata",
+    "note": "Disponibile solo nel builder da computer, non in quello mobile.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "typeform",
+    "feature": "export",
+    "source": "https://help.typeform.com/hc/en-us/articles/360029253572-Export-your-responses",
+    "checked": "2026-11-29",
+    "quote": "You can download all your data to a spreadsheet in Excel (XLS) or CSV file formats.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "typeform",
+    "feature": "calculations",
+    "source": "https://help.typeform.com/hc/en-us/articles/360054424131-Add-a-price-or-score-calculation-to-your-form",
+    "checked": "2026-11-29",
+    "quote": "Calculations can total up prices, score leads or do anything else that requires you to use basic calculations.",
+    "version": "non indicata",
+    "note": "La variabile prezzo richiede una domanda di pagamento (Stripe o PayPal), disponibile dal piano Basic.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "motion",
+    "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-basics/animation-basics.html",
+    "checked": "2026-11-29",
+    "quote": "You animate layer properties using keyframes, expressions, or both.",
+    "version": "non indicata",
+    "note": "Fonte sostituita con la pagina specifica sull'animazione (keyframe, Graph Editor, espressioni).",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "composite",
+    "source": "https://helpx.adobe.com/after-effects/desktop/work-with-transparency-and-compositing/compositing-in-after-effects/compositing-transparency-overview-resources.html",
+    "checked": "2026-11-29",
+    "quote": "To create a composite from multiple images, you can make parts of one or more of the images transparent so that other images can show through.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "expressions",
+    "source": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
+    "checked": "2026-11-29",
+    "quote": "Expressions enable you to automate actions (such as wiggle, jitter, or bounce).",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-after-effects",
+    "feature": "motion-tracking",
+    "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
+    "checked": "2026-11-29",
+    "quote": "With motion tracking, you can track the movement of an object and then apply the tracking data for that movement to another object",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "asana",
+    "feature": "board",
+    "source": "https://developers.asana.com/reference/sections",
+    "checked": "2026-11-29",
+    "quote": "It can either be a header above a list of tasks in a list view or a column in a board view of a project.",
+    "version": "non indicata",
+    "note": "Fonte: documentazione sviluppatori Asana (sezioni = colonne della vista board); gli articoli help.asana.com sono renderizzati via JavaScript e non leggibili da curl/WebFetch.",
+    "read_by": "script"
+  },
+  {
+    "profile": "asana",
+    "feature": "custom-fields",
+    "source": "https://developers.asana.com/docs/custom-fields-guide",
+    "checked": "2026-11-29",
+    "quote": "In the Asana application, tasks, projects, and portfolios can hold user-specified custom fields which provide extra information",
+    "version": "non indicata",
+    "note": "La pagina indica che i campi personalizzati sono una funzione Asana Premium.",
+    "read_by": "script"
+  },
+  {
+    "profile": "asana",
+    "feature": "dependencies",
+    "source": "https://developers.asana.com/reference/adddependenciesfortask",
+    "checked": "2026-11-29",
+    "quote": "Marks a set of tasks as dependencies of this task, if they are not already dependencies.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "buffer",
+    "feature": "calendar",
+    "source": "https://support.buffer.com/articles/scheduling-posts-4Qdld7giAZ",
+    "checked": "2026-11-29",
+    "quote": "Next Available: Your post will go out after any other queued posts.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "buffer",
+    "feature": "calendar-view",
+    "source": "https://support.buffer.com/articles/how-to-use-buffers-calendar-feature-FSSKbH32DN",
+    "checked": "2026-11-29",
+    "quote": "Scheduling your posts is easier than ever with our improved calendar feature.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "buffer",
+    "feature": "insights",
+    "source": "https://support.buffer.com/articles/using-insights-in-buffer-x4gLauQU5a",
+    "checked": "2026-11-29",
+    "quote": "Want to know how your content is landing without diving into a full analytics report? Insights has you covered.",
+    "version": "non indicata",
+    "note": "Intervalli Ultimo mese e Personalizzato solo nei piani a pagamento (Essentials e Team) secondo la pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "buffer",
+    "feature": "approvals",
+    "source": "https://support.buffer.com/articles/managing-and-approving-draft-posts-57li7M8tDA",
+    "checked": "2026-11-29",
+    "quote": "This article outlines how to create, manage, and approve draft posts within Buffer’s Team plan.",
+    "version": "non indicata",
+    "note": "L'approvazione delle bozze e solo nel piano Team.",
+    "read_by": "script"
+  },
+  {
+    "profile": "endnote",
+    "feature": "sources",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/05groups_and_tags/the_groups_panel.htm",
+    "checked": "2026-11-29",
+    "quote": "Custom Groups are manually created by the user to help organize the library; you can drag-and-drop to copy individual references into a custom group.",
+    "version": "EndNote 2025",
+    "note": "Fonte sostituita con la pagina del pannello gruppi (documentazione EndNote 2025 per Windows).",
+    "read_by": "script"
+  },
+  {
+    "profile": "endnote",
+    "feature": "full-text",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/07searchingonline/how_tofind_retrvefulltext.htm",
+    "checked": "2026-11-29",
+    "quote": "The Find Full Text command can attempt to find full text documents for up to 250 records at a time",
+    "version": "EndNote 2025",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "endnote",
+    "feature": "duplicates",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/04search/finding_duplicaterefs.htm",
+    "checked": "2026-11-29",
+    "quote": "In order to help locate duplicate references, EndNote offers a Find Duplicates command.",
+    "version": "EndNote 2025",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "endnote",
+    "feature": "cite-while-you-write",
+    "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/09word/the_cwyw_cmmnds_word-win.htm",
+    "checked": "2026-11-29",
+    "quote": "When Cite While You Write is installed, several EndNote commands appear on an EndNote 2025 tab in Word.",
+    "version": "EndNote 2025",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "editor",
+    "source": "https://www.jetbrains.com/help/idea/auto-completing-code.html",
+    "checked": "2026-11-29",
+    "quote": "Basic code completion helps you complete the names of classes, methods, fields, and keywords within the visibility scope.",
+    "version": "IntelliJ IDEA 2026.3",
+    "note": "Documentazione di IntelliJ IDEA; le altre IDE JetBrains hanno pagine analoghe.",
+    "read_by": "script"
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "refactoring",
+    "source": "https://www.jetbrains.com/help/idea/refactoring-source-code.html",
+    "checked": "2026-11-29",
+    "quote": "Refactoring is a process of improving your source code without creating a new functionality.",
+    "version": "IntelliJ IDEA 2026.3",
+    "note": "Documentazione di IntelliJ IDEA; le altre IDE JetBrains hanno pagine analoghe.",
+    "read_by": "script"
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "debugger",
+    "source": "https://www.jetbrains.com/help/idea/debugging-code.html",
+    "checked": "2026-11-29",
+    "quote": "IntelliJ IDEA provides a debugger for Java code.",
+    "version": "IntelliJ IDEA 2026.3",
+    "note": "Documentazione di IntelliJ IDEA; le altre IDE JetBrains hanno pagine analoghe.",
+    "read_by": "script"
+  },
+  {
+    "profile": "jetbrains-ides",
+    "feature": "git",
+    "source": "https://www.jetbrains.com/help/idea/commit-and-push-changes.html",
+    "checked": "2026-11-29",
+    "quote": "This involves committing them locally to record the snapshot of your repository to the project history, and then pushing them to the remote repository so that they become available to others.",
+    "version": "IntelliJ IDEA 2026.3",
+    "note": "Documentazione di IntelliJ IDEA; le altre IDE JetBrains hanno pagine analoghe.",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "slides",
+    "source": "https://support.microsoft.com/en-us/powerpoint/training/create-a-presentation-in-powerpoint",
+    "checked": "2026-11-29",
+    "quote": "Create presentations from scratch or start with a professionally designed, fully customizable template from Microsoft Create",
+    "version": "PowerPoint for Microsoft 365, 2024, 2021, 2019, 2016",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "transitions",
+    "source": "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
+    "checked": "2026-11-29",
+    "quote": "A slide transition is the visual effect that occurs when you move from one slide to the next during a presentation.",
+    "version": "PowerPoint for Microsoft 365, 2024, 2021, 2019, 2016",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "animations",
+    "source": "https://support.microsoft.com/en-us/powerpoint/change-remove-or-turn-off-animation-effects-in-powerpoint",
+    "checked": "2026-11-29",
+    "quote": "In PowerPoint, you can change one animation effect applied to an object for another, modify the settings for an animation, or remove the animation from the object.",
+    "version": "PowerPoint for Microsoft 365, 2024, 2021, 2019, 2016",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-powerpoint",
+    "feature": "slide-master",
+    "source": "https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint",
+    "checked": "2026-11-29",
+    "quote": "When you edit the slide master, all slides that are based on that master will contain those changes.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "sync",
+    "source": "https://help.resilio.com/hc/en-us/articles/204754939-Comprehensive-guide-to-syncing-Desktop-Desktop",
+    "checked": "2026-11-29",
+    "quote": "Resilio Sync enables you to synchronize data across your own devices as well as share and synchronize folders with other people.",
+    "version": "non indicata",
+    "note": "Fonte sostituita con la guida alla sincronizzazione desktop. Pagina letta tramite l'API pubblica Help Center di help.resilio.com (le pagine HTML sono dietro una sfida Cloudflare).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "one-way",
+    "source": "https://help.resilio.com/hc/en-us/articles/204754279-Is-one-way-synchronization-possible",
+    "checked": "2026-11-29",
+    "quote": "Any folder with a read-only permission will be fully synced, but changes made in this folder will not be synced back.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "selective-sync",
+    "source": "https://help.resilio.com/hc/en-us/articles/205458095-Selective-Sync",
+    "checked": "2026-11-29",
+    "quote": "You can sync an entire folder, sync just a few files (while keeping the rest as placeholders) or you can sync nothing at all and keep the folder available for syncing in the future.",
+    "version": "Resilio Sync v3 (in v2 solo nelle edizioni Home Pro o Business)",
+    "note": "La pagina dice: v3 completa; v2 disponibile solo nell'edizione con licenza (Home Pro o Business).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "resilio-sync-home",
+    "feature": "archive",
+    "source": "https://help.resilio.com/hc/en-us/articles/204754239-Using-Archive-for-file-versioning-and-restoring-deleted-files",
+    "checked": "2026-11-29",
+    "quote": "If a peer updates or deletes a file, the older or deleted copy of it is moved to Archive on other peers connected to the share.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "unity",
+    "feature": "prototype",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-scenes/creating-scenes",
+    "checked": "2026-11-29",
+    "quote": "Scenes are where you work with content in Unity.",
+    "version": "Unity 6000.3",
+    "note": "Fonte sostituita con la pagina sulle scene del manuale dell'Editor.",
+    "read_by": "script"
+  },
+  {
+    "profile": "unity",
+    "feature": "delivery",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-settings",
+    "checked": "2026-11-29",
+    "quote": "Unity can build your application for different platforms with unique build configurations using build profiles in the Unity Editor.",
+    "version": "Unity 6000.3",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "unity",
+    "feature": "prefabs",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-gameobjects/prefabs",
+    "checked": "2026-11-29",
+    "quote": "Unity's prefab system allows you to create, configure, and store a GameObject complete with all its components, property values, and child GameObjects as a reusable asset.",
+    "version": "Unity 6000.3",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "unity",
+    "feature": "animation",
+    "source": "https://docs.unity.com/en-us/engine/6000.3/manual/animation-section",
+    "checked": "2026-11-29",
+    "quote": "Use Unity's animation systems to animate the models and assets in your application.",
+    "version": "Unity 6000.3",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "analytics",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/components/metrics/page-views",
+    "checked": "2026-11-29",
+    "quote": "The Page views metric shows the number of times that a given dimension item was set or persisted on a page.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: pagina specifica sulla metrica Page views (prima: pagina generica del prodotto).",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "analysis-workspace",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/home",
+    "checked": "2026-11-29",
+    "quote": "Analysis Workspace allows you to build analyses quickly to gather insights and then share those insights with others.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "segments",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build",
+    "checked": "2026-11-29",
+    "quote": "The Segment builder dialog is used to create new or edit existing segments.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-analytics",
+    "feature": "attribution",
+    "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/panels/attribution",
+    "checked": "2026-11-29",
+    "quote": "The Attribution panel returns a rich set of data and visualizations that compare attribution for the selected dimension and metric.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "aseprite",
+    "feature": "pixel",
+    "source": "https://www.aseprite.org/docs/animation/",
+    "checked": "2026-11-29",
+    "quote": "Aseprite's main goal is to be a tool to create animations.",
+    "version": "non indicata",
+    "note": "Fonte sostituita con la pagina Animation della documentazione ufficiale (prima: home del sito).",
+    "read_by": "script"
+  },
+  {
+    "profile": "aseprite",
+    "feature": "onion-skinning",
+    "source": "https://www.aseprite.org/docs/onion-skinning/",
+    "checked": "2026-11-29",
+    "quote": "With onion skinning you can see several frames at once in the sprite editor",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "aseprite",
+    "feature": "sprite-sheet",
+    "source": "https://www.aseprite.org/docs/sprite-sheet/",
+    "checked": "2026-11-29",
+    "quote": "To export a sprite sheet use File > Export Sprite Sheet option.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "aseprite",
+    "feature": "indexed-palette",
+    "source": "https://www.aseprite.org/docs/color-mode/",
+    "checked": "2026-11-29",
+    "quote": "Your palette can contain up to 256 colors, and each pixel points to one of those colors (from 0 to 255).",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "camtasia",
+    "feature": "captions",
+    "source": "https://www.techsmith.com/learn/tutorials/camtasia/add-closed-captions/",
+    "checked": "2026-11-29",
+    "quote": "Paste a prepared script into the caption editor and synchronize the script with the audio playback.",
+    "version": "non indicata",
+    "note": "La sincronizzazione con uno script e' solo Windows (indicato dalla pagina). Fonte sostituita (prima: pagina generica del prodotto).",
+    "read_by": "script"
+  },
+  {
+    "profile": "camtasia",
+    "feature": "screen-recording",
+    "source": "https://support.techsmith.com/hc/en-us/articles/39968968889101-How-to-Record-Audio-and-Video-with-Camtasia-Editor",
+    "checked": "2026-11-29",
+    "quote": "Camtasia Editor captures your screen, camera, and audio.",
+    "version": "non indicata",
+    "note": "Articolo aggiornato il 5 novembre 2025.",
+    "read_by": "script"
+  },
+  {
+    "profile": "camtasia",
+    "feature": "annotations",
+    "source": "https://www.techsmith.com/learn/tutorials/camtasia/annotations/",
+    "checked": "2026-11-29",
+    "quote": "Add a callout to display onscreen text, titles, and lower-thirds, or to focus viewers’ attention.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "camtasia",
+    "feature": "transitions",
+    "source": "https://www.techsmith.com/learn/tutorials/camtasia/video-transitions/",
+    "checked": "2026-11-29",
+    "quote": "Add transitions to apply visual changes between clips or animate the appearance of elements in your video.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "enscape",
+    "feature": "render",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/841777180/Single+Rendering",
+    "checked": "2026-11-29",
+    "quote": "This page provides information on how to render an image or panorama with Enscape.",
+    "version": "non indicata",
+    "note": "Fonte sostituita con la pagina Single Rendering (prima: pagina generica del prodotto). Pagina letta con WebFetch (contenuto caricato da JavaScript, non verificabile con curl).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "enscape",
+    "feature": "materials",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/841023490/Materials",
+    "checked": "2026-11-29",
+    "quote": "Use the Material Library to import pre-built PBR materials directly into the Enscape Material Editor.",
+    "version": "non indicata",
+    "note": "Pagina letta con WebFetch. Il testo cita Enscape 4.2 e 4.10.0 per singole opzioni.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "enscape",
+    "feature": "asset-library",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/841810013/Cosmos+Asset+Library",
+    "checked": "2026-11-29",
+    "quote": "This page provides information about the Chaos Cosmos Asset Library in Enscape.",
+    "version": "non indicata",
+    "note": "Pagina letta con WebFetch.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "enscape",
+    "feature": "video-editor",
+    "source": "https://documentation.chaos.com/space/ENSCAPE/842235911/Video+in+Enscape",
+    "checked": "2026-11-29",
+    "quote": "This page provides information on how to use the Video Editor in Enscape.",
+    "version": "non indicata",
+    "note": "Pagina letta con WebFetch.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "jira",
+    "feature": "issues",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-an-issue/",
+    "checked": "2026-11-29",
+    "quote": "Work items are the building blocks of Jira.",
+    "version": "non indicata",
+    "note": "Atlassian ora chiama le issue «work item» (la pagina e' intitolata «What is a work item?»); i cicli sono gli sprint (funzione sprints). Fonte sostituita (prima: pagina generica).",
+    "read_by": "script"
+  },
+  {
+    "profile": "jira",
+    "feature": "sprints",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-sprint/",
+    "checked": "2026-11-29",
+    "quote": "A sprint — also known as an iteration — is a short period in which the development team implements and delivers a discrete and potentially shippable application increment",
+    "version": "non indicata",
+    "note": "Gli sprint sono solo per spazi Scrum, non per Kanban (dice la pagina).",
+    "read_by": "script"
+  },
+  {
+    "profile": "jira",
+    "feature": "boards",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-jira-software-board/",
+    "checked": "2026-11-29",
+    "quote": "A board displays your team’s work as cards you can move between columns.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "jira",
+    "feature": "jql",
+    "source": "https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/",
+    "checked": "2026-11-29",
+    "quote": "The advanced search is the most powerful and flexible way to search for your work items in Jira.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "planning",
+    "source": "https://support.microsoft.com/en-us/project/how-project-schedules-tasks-behind-the-scenes",
+    "checked": "2026-11-29",
+    "quote": "This article discusses the technical side of how Project schedules the tasks in your Project.",
+    "version": "Project Professional e Standard 2016-2024, Project Online Desktop Client",
+    "note": "Fonte sostituita (prima: pagina generica). Descrive la versione desktop, non Project for the web.",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "critical-path",
+    "source": "https://support.microsoft.com/en-us/project/show-the-critical-path-of-your-project-in-project",
+    "checked": "2026-11-29",
+    "quote": "The critical path is a chain of linked tasks that directly affects the project finish date.",
+    "version": "Project Professional e Standard 2016-2024, Project Online Desktop Client, Project for the web, Project for Office 365",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "baseline",
+    "source": "https://support.microsoft.com/en-us/project/set-and-save-a-baseline",
+    "checked": "2026-11-29",
+    "quote": "setting and saving a baseline as a snapshot of your original schedule before your project gets rolling",
+    "version": "Project Professional e Standard 2016-2024, Project Online Desktop Client",
+    "note": "La pagina distingue istruzioni Web (Project Online/Server) e Windows.",
+    "read_by": "script"
+  },
+  {
+    "profile": "microsoft-project",
+    "feature": "resource-leveling",
+    "source": "https://support.microsoft.com/en-us/project/distribute-project-work-evenly-level-resource-assignments",
+    "checked": "2026-11-29",
+    "quote": "Leveling works by delaying tasks or splitting them so that the resources that are assigned to those tasks are no longer overloaded.",
+    "version": "Project Standard 2024, Professional/Standard 2016-2021, Project Online Desktop Client",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "revit",
+    "feature": "bim",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-GetStarted/files/GUID-D8835F8E-1330-4DBC-8A55-AF5941056C58.htm",
+    "checked": "2026-11-29",
+    "quote": "In the Revit model, every drawing sheet, 2D and 3D view, and schedule is a presentation of information from the same virtual building model.",
+    "version": "Revit 2026",
+    "note": "Fonte sostituita con la pagina About Revit (prima: pagina overview del prodotto).",
+    "read_by": "script"
+  },
+  {
+    "profile": "revit",
+    "feature": "families",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-6DDC1D52-E847-4835-8F9A-466531E5FD29.htm",
+    "checked": "2026-11-29",
+    "quote": "A family is a group of elements with a common set of properties, called parameters, and a related graphical representation.",
+    "version": "Revit 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "revit",
+    "feature": "worksharing",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Collaborate/files/GUID-6ED32B4D-4BDE-4AB0-83A8-C2D284AD0950.htm",
+    "checked": "2026-11-29",
+    "quote": "A design method that allows multiple team members to work on the same project model at the same time.",
+    "version": "Revit 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "revit",
+    "feature": "schedules",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-73090B70-8A13-4E12-909C-F25D724D5BA7.htm",
+    "checked": "2026-11-29",
+    "quote": "A schedule is a tabular display of information, extracted from the properties of the elements in a project.",
+    "version": "Revit 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "prototype",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/level-editor-in-unreal-engine",
+    "checked": "2026-11-29",
+    "quote": "The Level Editor provides the core level creation functionality for Unreal Editor.",
+    "version": "Unreal Engine 5.9",
+    "note": "Fonte sostituita con la pagina Level Editor (prima: home del sito). Il prototipo senza codice e' coperto dalla funzione blueprints.",
+    "read_by": "script"
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "blueprints",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine",
+    "checked": "2026-11-29",
+    "quote": "The Blueprint Visual Scripting system in Unreal Engine is a visual programming language that uses a node-based interface to create gameplay elements.",
+    "version": "Unreal Engine 5.9",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "nanite",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+    "checked": "2026-11-29",
+    "quote": "Nanite is Unreal Engine's virtualized geometry system which uses an internal mesh format and rendering technology to render pixel scale detail and high object counts.",
+    "version": "Unreal Engine 5.9",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "unreal-engine",
+    "feature": "lumen",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
+    "checked": "2026-11-29",
+    "quote": "Lumen is Unreal Engine's fully dynamic global illumination and reflections system that is designed for next-generation consoles",
+    "version": "Unreal Engine 5.9",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "music",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000050829-how-to-add-or-remove-my-music-in-audirv%C4%81na-",
+    "checked": "2026-11-29",
+    "quote": "Audirvāna can sync your music with it to access your music inside the software directly.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home audirvana.com (403 a curl). Pagina su aggiunta e rimozione della musica locale.",
+    "read_by": "script"
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "smart-playlist",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000050836-how-to-create-a-smart-playlist-",
+    "checked": "2026-11-29",
+    "quote": "Smart playlists are automatically updated from your local library according to your defined rules.",
+    "version": "non indicata",
+    "note": "Sulla stessa pagina le playlist manuali e in streaming sono segnate come solo Audirvāna Studio; le smart playlist no.",
+    "read_by": "script"
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "upsampling",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000050818-how-to-setup-upsampling-in-audirv%C4%81na-",
+    "checked": "2026-11-29",
+    "quote": "Oversampling enriches the original audio file by creating intermediate samples calculated from the original sequence.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "audirvana-origin",
+    "feature": "audio-plugins",
+    "source": "https://help.audirvana.com/en/support/solutions/articles/202000051049-how-to-use-plugins-for-eq-or-acoustic-correction-in-audirv%C4%81na-",
+    "checked": "2026-11-29",
+    "quote": "Audirvāna allows you to insert up to four different plugins (effects) into the audio processing chain in series.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "bim",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00579/controlling-wall-floor-and-ceiling-heights.html",
+    "checked": "2026-11-29",
+    "quote": "Wall height is determined by the distance between the floor and ceiling of a given room.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home chiefarchitect.com. La pagina descrive il modello 3D parametrico (altezze di pareti, solai, soffitti); non usa la parola BIM.",
+    "read_by": "script"
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "framing",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00465/general-framing-guidelines.html",
+    "checked": "2026-11-29",
+    "quote": "It's common to use a combination of both automatic and manual framing in a single Chief Architect plan.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "layout-templates",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00737/creating-and-using-layout-templates.html",
+    "checked": "2026-11-29",
+    "quote": "A layout template can also feature a border with your company information, logo, text macros and other details.",
+    "version": "non indicata",
+    "note": "La pagina dice: modelli creabili in qualsiasi versione di Chief Architect o in Home Designer 2026 e successive.",
+    "read_by": "script"
+  },
+  {
+    "profile": "chief-architect",
+    "feature": "dwg-export",
+    "source": "https://www.chiefarchitect.com/support/article/KB-00013/converting-plan-files-to-dwg-or-dxf.html",
+    "checked": "2026-11-29",
+    "quote": "Converting a Chief Architect plan file into either a two- or three-dimensional AutoCAD® compatible DWG or DXF file can be done easily using the export functions.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "evernote",
+    "feature": "notes",
+    "source": "https://help.evernote.com/hc/en-us/articles/208314478-Take-notes",
+    "checked": "2026-11-29",
+    "quote": "You can keep pretty much any type of content in a note.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home evernote.com. Pagina «Take notes».",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "evernote",
+    "feature": "web-clipper",
+    "source": "https://help.evernote.com/hc/en-us/articles/209125877-Evernote-Web-Clipper-Quick-Start-Guide",
+    "checked": "2026-11-29",
+    "quote": "Evernote Web Clipper is a simple extension for your web browser that lets you capture full-page articles, images, selected text, important emails, and any web page that inspires you.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "evernote",
+    "feature": "notebooks",
+    "source": "https://help.evernote.com/hc/en-us/articles/209005637-Organize-with-notebooks",
+    "checked": "2026-11-29",
+    "quote": "Notebooks are how notes are organized in Evernote and are commonly used to separate notes by category, location, or purpose.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "evernote",
+    "feature": "annotate",
+    "source": "https://help.evernote.com/hc/en-us/articles/209005587-Annotate-images-and-PDFs",
+    "checked": "2026-11-29",
+    "quote": "Easily annotate and edit images and PDFs with lines, shapes, arrows, text, and more.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "layout",
+    "source": "https://helpx.adobe.com/indesign/using/creating-documents.html",
+    "checked": "2026-11-29",
+    "quote": "Modify the preset settings in the right panel as needed, including the document name, dimensions, page count, margins, columns, and bleed values.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la pagina prodotto adobe.com. La pagina non indica un numero di versione.",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "parent-pages",
+    "source": "https://helpx.adobe.com/indesign/using/parent-pages.html",
+    "checked": "2026-11-29",
+    "quote": "Changes made to a parent page are instantly applied to all associated pages, helping you maintain consistency throughout multi-page documents",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "text-styles",
+    "source": "https://helpx.adobe.com/indesign/using/paragraph-character-styles.html",
+    "checked": "2026-11-29",
+    "quote": "Character and Paragraph Styles (also called Text styles) maintain consistency throughout your document.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-indesign",
+    "feature": "pdf-export",
+    "source": "https://helpx.adobe.com/indesign/using/exporting-publishing-pdf.html",
+    "checked": "2026-11-29",
+    "quote": "Exporting to Adobe PDF for print supports both presets and custom settings.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "keyshot",
+    "feature": "presentation",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/configurator.html",
+    "checked": "2026-11-29",
+    "quote": "The KeyShot Studio Configurator is a feature available in KeyShot Studio for presenting model and material variations in real-time for design reviews and interactive point-of-sale displays.",
+    "version": "KeyShot Studio 2026",
+    "note": "Fonte sostituita: era la home keyshot.com (403).",
+    "read_by": "script"
+  },
+  {
+    "profile": "keyshot",
+    "feature": "environment-lighting",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/environments.html",
+    "checked": "2026-11-29",
+    "quote": "The primary method of lighting a scene in KeyShot Studio is through Environment Lighting.",
+    "version": "KeyShot Studio 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "keyshot",
+    "feature": "animation",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/working-with-animations.html",
+    "checked": "2026-11-29",
+    "quote": "Animations are represented with nodes in the timeline and labeled according to the name set in the animation properties.",
+    "version": "KeyShot Studio 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "keyshot",
+    "feature": "depth-of-field",
+    "source": "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html",
+    "checked": "2026-11-29",
+    "quote": "Depth of Field allows you to set the focus distance and the f-stop of the camera just like you would with a regular camera.",
+    "version": "KeyShot Studio 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "miro",
+    "feature": "diagrams",
+    "source": "https://help.miro.com/hc/en-us/articles/4403634496402-Miro-for-mapping-diagramming",
+    "checked": "2026-11-29",
+    "quote": "Miro provides a comprehensive suite of tools for all stages of your mapping and diagramming process, functioning as an all-in-one solution.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home miro.com. Sulla pagina: pacchetti di forme BPMN, AWS ecc. solo piani Business, Enterprise, Education.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "miro",
+    "feature": "shapes",
+    "source": "https://help.miro.com/hc/en-us/articles/360017730713-Shapes",
+    "checked": "2026-11-29",
+    "quote": "The shape tool allows you to create various shapes that can be used in flowcharting, diagramming, and for many other purposes.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "miro",
+    "feature": "connection-lines",
+    "source": "https://help.miro.com/hc/en-us/articles/360017730733-Connection-lines",
+    "checked": "2026-11-29",
+    "quote": "Change arrowheads, the line type (straight, orthogonal, curved), thickness, color, etc. on the context menu.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "miro",
+    "feature": "mermaid",
+    "source": "https://help.miro.com/hc/en-us/articles/7004628130962-Create-Mermaid-diagrams",
+    "checked": "2026-11-29",
+    "quote": "Mermaid stays the source of truth, so you can move diagrams between Miro, your codebase, and AI tools without losing structure.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "riverside",
+    "feature": "record",
+    "source": "https://support.riverside.com/hc/en-us/articles/5286767295133-Start-and-stop-a-recording",
+    "checked": "2026-11-29",
+    "quote": "You can start and stop a recording multiple times in a studio session to create different recording takes.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home riverside.fm.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "riverside",
+    "feature": "invite-guests",
+    "source": "https://support.riverside.com/hc/en-us/articles/5252390112413-Invite-participants-to-record-in-your-studio",
+    "checked": "2026-11-29",
+    "quote": "Follow the steps below to invite participants to your studio via email or invite link using a computer or your mobile device.",
+    "version": "non indicata",
+    "note": "Piano: tutti i piani.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "riverside",
+    "feature": "local-tracks",
+    "source": "https://support.riverside.com/hc/en-us/articles/5599382543389-Glossary",
+    "checked": "2026-11-29",
+    "quote": "Audio/video that is recorded locally on each participant's device and is not affected by their internet connection.",
+    "version": "non indicata",
+    "note": "Pagina glossario, voce «Separate track».",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "riverside",
+    "feature": "in-person",
+    "source": "https://support.riverside.com/hc/en-us/articles/30009945147165-Record-in-person-and-hybrid-sessions",
+    "checked": "2026-11-29",
+    "quote": "Whether you’re recording in the same room, or mixing in-person and remote participants, Riverside generates individual tracks for each participant so editing is simple and high quality.",
+    "version": "non indicata",
+    "note": "La pagina indica i piani Pro, Grow, Webinar e Business (non tutti i piani).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "warp",
+    "feature": "terminal",
+    "source": "https://docs.warp.dev/terminal/sessions/session-restoration/",
+    "checked": "2026-11-29",
+    "quote": "Restore your windows, tabs, panes, and recent Blocks automatically when you relaunch Warp.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: era la home warp.dev.",
+    "read_by": "script"
+  },
+  {
+    "profile": "warp",
+    "feature": "blocks",
+    "source": "https://docs.warp.dev/terminal/blocks/block-basics/",
+    "checked": "2026-11-29",
+    "quote": "Blocks group your command and command output",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "warp",
+    "feature": "synchronized-inputs",
+    "source": "https://docs.warp.dev/terminal/entry/synchronized-inputs/",
+    "checked": "2026-11-29",
+    "quote": "Type a command once and sync it to multiple panes simultaneously.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "warp",
+    "feature": "completions",
+    "source": "https://docs.warp.dev/terminal/command-completions/completions/",
+    "checked": "2026-11-29",
+    "quote": "Get fuzzy-matched suggestions for commands, options, and paths by pressing Tab anywhere.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "convert",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/encode-export-video-audio.html",
+    "checked": "2026-11-29",
+    "quote": "To encode a video or audio item, add the item to the encoding queue in Adobe Media Encoder. Select existing encoding presets or create your own custom settings.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina generica del prodotto). Pagina aggiornata il 27 mar 2026.",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "watch-folders",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/overview-media-encoder-user-interface.html",
+    "checked": "2026-11-29",
+    "quote": "Adobe Media Encoder automatically detects media files being added to the watch folder and starts the encoding",
+    "version": "",
+    "note": "Pagina aggiornata il 27 mar 2026.  Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "custom-presets",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/custom-encoding-presets.html",
+    "checked": "2026-11-29",
+    "quote": "You can create and save your own presets, export them, or import additional ones.",
+    "version": "non indicata",
+    "note": "Pagina aggiornata il 21 dic 2021 (vecchia). ",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-media-encoder",
+    "feature": "export-settings",
+    "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html",
+    "checked": "2026-11-29",
+    "quote": "The top section of Export Settings allows you to choose the format of the exported video and select from a list of common presets.",
+    "version": "non indicata",
+    "note": "Pagina aggiornata il 27 mar 2026. ",
+    "read_by": "script"
+  },
+  {
+    "profile": "autocad",
+    "feature": "draft",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-6B8B7254-94CD-42DB-8F27-1339CAECE9ED.htm",
+    "checked": "2026-11-29",
+    "quote": "You can create a lot of different types of geometric objects in AutoCAD, but you only need to know a few of them for most 2D drawings.",
+    "version": "AutoCAD 2026",
+    "note": "Fonte sostituita (prima: pagina generica del prodotto). Pagina «Geometry» della guida introduttiva.",
+    "read_by": "script"
+  },
+  {
+    "profile": "autocad",
+    "feature": "layers",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-FA005756-B8F5-4A78-988F-31335A68D77C.htm",
+    "checked": "2026-11-29",
+    "quote": "When a drawing becomes visually complex, you can hide the objects that you currently do not need to see.",
+    "version": "AutoCAD 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autocad",
+    "feature": "dimensions",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-9810D35D-E975-49E2-88EA-51FE4ACC92DB.htm",
+    "checked": "2026-11-29",
+    "quote": "Dimension styles help establish and enforce drafting standards.",
+    "version": "AutoCAD 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autocad",
+    "feature": "layouts",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-DF5C5E9A-113E-456E-AFC4-4CEDAEE60A78.htm",
+    "checked": "2026-11-29",
+    "quote": "A layout viewport is an object that's created on a layout tab to display a scaled view of model space.",
+    "version": "AutoCAD 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "https",
+    "source": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/",
+    "checked": "2026-11-29",
+    "quote": "By default, Cloudflare issues — and renews — free, unshared, publicly trusted SSL certificates to all domains added to and activated on Cloudflare.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina generica). La funzione descrive anche i domini: la parte DNS sta nella funzione «dns». Pagina aggiornata il 14 ago 2026.",
+    "read_by": "script"
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "dns",
+    "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+    "checked": "2026-11-29",
+    "quote": "Consider the sections below for step-by-step instructions on managing DNS records at Cloudflare.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "cache",
+    "source": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+    "checked": "2026-11-29",
+    "quote": "Cloudflare only caches based on file extension and not by MIME type. The Cloudflare CDN does not cache HTML or JSON by default.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cloudflare-application-services",
+    "feature": "waf-custom-rules",
+    "source": "https://developers.cloudflare.com/waf/custom-rules/",
+    "checked": "2026-11-29",
+    "quote": "Custom rules are evaluated in order, and some actions like Block will stop the evaluation of other rules.",
+    "version": "non indicata",
+    "note": "Alcune funzioni WAF avanzate dipendono dal piano; questa pagina descrive le regole personalizzate.",
+    "read_by": "script"
+  },
+  {
+    "profile": "eztitles",
+    "feature": "subtitles",
+    "source": "https://eztitles.com/Webhelp/EZTitles/check_subtitles_ct.htm",
+    "checked": "2026-11-29",
+    "quote": "Checks whether the subtitle exceeds the limits of the specified reading speed; Below Reading Speed is the more important parameter",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: home del prodotto). La pagina descrive i controlli di qualità (Check Subtitles) che segnalano gli errori; la correzione automatica non è nella citazione.",
+    "read_by": "script"
+  },
+  {
+    "profile": "eztitles",
+    "feature": "timecode",
+    "source": "https://eztitles.com/Webhelp/EZTitles/enter_and_modify_timecode.htm",
+    "checked": "2026-11-29",
+    "quote": "captures the In-cue and automatically calculates the Out-cue for the current subtitle based on text's length and reading speed parameters",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "eztitles",
+    "feature": "shot-changes",
+    "source": "https://eztitles.com/Webhelp/EZTitles/shot_change_detection.htm",
+    "checked": "2026-11-29",
+    "quote": "The shot changes are displayed on the timeline with yellow vertical lines and thumbnails below the audio graph.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "eztitles",
+    "feature": "export-ebu-stl",
+    "source": "https://eztitles.com/Webhelp/EZTitles/export_subtitles_ebu.htm",
+    "checked": "2026-11-29",
+    "quote": "To export an EBU file, first select the type of the subtitles: Open, Teletext level 1 or Teletext level 2.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "mix",
+    "source": "https://support.apple.com/guide/logicpro/mixing-overview-lgcpbc219818/mac",
+    "checked": "2026-11-29",
+    "quote": "You can also add effects to alter the sound, use routing and grouping to control the signal flow, and use automation to create changes in your project over time.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina generica). La parte «automatizzare» ha anche la funzione dedicata «automation».",
+    "read_by": "script"
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "automation",
+    "source": "https://support.apple.com/guide/logicpro/choose-automation-modes-lgcpb1a6ab26/mac",
+    "checked": "2026-11-29",
+    "quote": "Automation modes determine how automation tracks are treated. Automation is either being read or being written.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "piano-roll",
+    "source": "https://support.apple.com/guide/logicpro/overview-lgcpa9111b0d/mac",
+    "checked": "2026-11-29",
+    "quote": "In Logic Pro for Mac, the Piano Roll Editor shows the notes in a MIDI region as color-coded bars in a time grid.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "logic-pro",
+    "feature": "flex-time",
+    "source": "https://support.apple.com/guide/logicpro/flex-time-and-pitch-overview-lgcp15968647/mac",
+    "checked": "2026-11-29",
+    "quote": "You can choose a Flex Time algorithm in the Track inspector that fits best with the type of audio material you’re working with.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "transcribe",
+    "source": "https://help.otter.ai/hc/en-us/articles/360048269733-Record-a-conversation",
+    "checked": "2026-11-29",
+    "quote": "You can record and transcribe conversations in any browser.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: home del prodotto). Pagina aggiornata il 22 nov 2026.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "import-file",
+    "source": "https://help.otter.ai/hc/en-us/articles/360047733574-Import-an-audio-or-video-file",
+    "checked": "2026-11-29",
+    "quote": "Otter lets you import audio and video files from your computer or mobile device for automatic transcription.",
+    "version": "non indicata",
+    "note": "Ogni file fino a 5 GB, conta nei limiti del piano.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "export-srt",
+    "source": "https://help.otter.ai/hc/en-us/articles/360047733634-Export-conversations",
+    "checked": "2026-11-29",
+    "quote": "SRT exports text with timestamps in SubRip Subtitle format, which can be used for video captions and is commonly supported by platforms like YouTube.",
+    "version": "non indicata",
+    "note": "Il piano Basic esporta solo TXT; gli altri formati richiedono un piano a pagamento.",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "otter-ai",
+    "feature": "meeting-transcription",
+    "source": "https://help.otter.ai/hc/en-us/articles/1500001857021-Otter-Chrome-extension",
+    "checked": "2026-11-29",
+    "quote": "The Otter Chrome extension enables meeting hosts and participants to effortlessly transcribe Google Meet and Zoom meetings in real-time.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "serum",
+    "feature": "design",
+    "source": "https://xferrecords.com/web-manual/serum-2/creating-a-new-sound",
+    "checked": "2026-11-29",
+    "quote": "In addition to exploring Serum’s rich set of factory presets, you can use Serum to create your own sounds from scratch.",
+    "version": "Serum 2",
+    "note": "Fonte sostituita (prima: pagina prodotto). Il manuale web è quello di Serum 2.",
+    "read_by": "script"
+  },
+  {
+    "profile": "serum",
+    "feature": "oscillators",
+    "source": "https://xferrecords.com/web-manual/serum-2/exploring-sound-design-in-serum",
+    "checked": "2026-11-29",
+    "quote": "Wavetable — Produces an evolving soundscape by cycling through or morphing between multiple waveforms stored in a wavetable",
+    "version": "Serum 2",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "serum",
+    "feature": "filters-routing",
+    "source": "https://xferrecords.com/web-manual/serum-2/routing-an-oscillator-or-filter",
+    "checked": "2026-11-29",
+    "quote": "The other oscillators and filters are automatically routed to the main output. You can change the routing at any time",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "serum",
+    "feature": "modulation",
+    "source": "https://xferrecords.com/web-manual/serum-2/exploring-serum",
+    "checked": "2026-11-29",
+    "quote": "Complementing this, Serum includes an array of fully-configurable envelopes and LFOs (Low Frequency Oscillators) that you can assign to almost any control.",
+    "version": "Serum 2",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "witch",
+    "feature": "switch",
+    "source": "https://manytricks.com/witch/help/actions.html",
+    "checked": "2026-11-29",
+    "quote": "The first (Cycle Windows) is activated with Option-Tab and displays all windows in an onscreen panel, similar in appearance to the built-in Command-Tab switcher.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina generica del prodotto).",
+    "read_by": "script"
+  },
+  {
+    "profile": "witch",
+    "feature": "search",
+    "source": "https://manytricks.com/witch/help/advanced.html",
+    "checked": "2026-11-29",
+    "quote": "Witch uses \"fuzzy\" searching, along with intelligence to rank the results, to help you more quickly find your match.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "witch",
+    "feature": "window-keys",
+    "source": "https://manytricks.com/witch/help/",
+    "checked": "2026-11-29",
+    "quote": "With the Witch panel onscreen, you can use many of the keyboard's keys to do useful things—like closing or minimizing a window, jumping from one application to the next",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "witch",
+    "feature": "appearance",
+    "source": "https://manytricks.com/witch/help/appear.html",
+    "checked": "2026-11-29",
+    "quote": "Witch comes with a number of different presets, and you can also save your own.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "transfer",
+    "source": "https://www.airdroid.com/personal/file-transfer-management/",
+    "checked": "2026-11-29",
+    "quote": "Transfer files between Windows, macOS, Linux, Android, and iOS, seamlessly and wirelessly, across all networks and file formats.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina generica /personal/). Il file transfer vale per tutte le reti, non solo la LAN; la pagina stessa dice 'Limitation of 30MB per file when transferring not under local area network', quindi in LAN il limite non c'e. Il centro assistenza help.airdroid.com risponde 403 ai client automatici: usata la pagina funzione sul dominio del produttore.",
+    "read_by": "script"
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "remote-control",
+    "source": "https://www.airdroid.com/personal/remote-control-android-devices/",
+    "checked": "2026-11-29",
+    "quote": "Easily monitor and control your Android devices remotely. Compatible with all phones and tablets running Android 8.0 or later—no root access required.",
+    "version": "non indicata",
+    "note": "Pagina funzione sul dominio del produttore; il controllo remoto e solo Android.",
+    "read_by": "script"
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "screen-mirroring",
+    "source": "https://www.airdroid.com/personal/screen-mirroring/",
+    "checked": "2026-11-29",
+    "quote": "You can use Screen Mirroring to view the screen in real-time, take screenshots and screen recordings on any Android phone or tablet.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "airdroid-personal",
+    "feature": "notifications-sms",
+    "source": "https://www.airdroid.com/personal/sms-notification-call-on-pc/",
+    "checked": "2026-11-29",
+    "quote": "You can directly make calls, receive and reply to messages, and get app notifications on your computer.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "model",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Modeling/files/GUID-C8EC81A1-46B2-498C-A759-7DC304D8B687.htm",
+    "checked": "2026-11-29",
+    "quote": "The following commands and tools in the Modeling Toolkit window let you create and edit polygons.",
+    "version": "Maya 2026",
+    "note": "Fonte sostituita (prima: pagina overview). L'id 'model' unisce modellazione e animazione; questa pagina copre solo la modellazione poligonale, l'animazione e nella funzione keyframe-animation.",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "keyframe-animation",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Animation/files/GUID-6D38EAEA-6032-471E-BD0E-54A74D4443C0.htm",
+    "checked": "2026-11-29",
+    "quote": "A graphical representation of interpolation between animation keys that you can modify.",
+    "version": "Maya 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "skinning",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharacterAnimation/files/GUID-8DBA9E62-3854-4348-A0AD-1F981ECEA54F.htm",
+    "checked": "2026-11-29",
+    "quote": "Binding smooth skin includes setting the smooth bind options, binding skin, then checking the binding by exercising the skeleton.",
+    "version": "Maya 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-maya",
+    "feature": "ncloth",
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharEffEnvBuild/files/GUID-ED791F1C-8412-4785-829F-9925F2604E8A.htm",
+    "checked": "2026-11-29",
+    "quote": "nCloth is a fast and stable dynamic cloth solution that uses a system of linked particles to simulate a wide variety of dynamic polygon surfaces.",
+    "version": "Maya 2026",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cronitor",
+    "feature": "scheduled-jobs",
+    "source": "https://cronitor.io/docs/telemetry-api",
+    "checked": "2026-11-29",
+    "quote": "Jobs use telemetry events to track the start time, end time, and outcome of a cron job, scheduled task, or other background process.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina marketing /cron-job-monitoring).",
+    "read_by": "script"
+  },
+  {
+    "profile": "cronitor",
+    "feature": "heartbeat",
+    "source": "https://cronitor.io/docs/heartbeat-monitoring",
+    "checked": "2026-11-29",
+    "quote": "Heartbeat monitoring tracks system health using periodic HTTP requests sent to Cronitor.",
+    "version": "API Cronitor-Version 2025-11-28",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cronitor",
+    "feature": "uptime-checks",
+    "source": "https://cronitor.io/docs/uptime-monitoring",
+    "checked": "2026-11-29",
+    "quote": "Cronitor's uptime monitoring provides real-time visibility into the availability and performance of your websites, APIs, and network services.",
+    "version": "API Cronitor-Version 2025-11-28",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cronitor",
+    "feature": "status-pages",
+    "source": "https://cronitor.io/docs/status-pages",
+    "checked": "2026-11-29",
+    "quote": "Status Pages turn your Cronitor monitoring data into public communication.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "editing",
+    "source": "https://support.apple.com/guide/final-cut-pro/intro-to-the-magnetic-timeline-verb8fcfc133/mac",
+    "checked": "2026-11-29",
+    "quote": "The Magnetic Timeline in Final Cut Pro replaces traditional track-based editing with an intuitive trackless design that streamlines editing and lets you focus on creative decisions.",
+    "version": "Final Cut Pro for Mac 13.0",
+    "note": "Fonte sostituita (prima: pagina generica del prodotto). Versione = la guida Apple a URL senza versione, il cui selettore indica 13.0 come la piu recente.",
+    "read_by": "script"
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "multicam",
+    "source": "https://support.apple.com/guide/final-cut-pro/intro-to-multicam-editing-ver23c76439/mac",
+    "checked": "2026-11-29",
+    "quote": "You can use Final Cut Pro to edit footage from multicamera shoots or other synced footage in real time.",
+    "version": "Final Cut Pro for Mac 13.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "color-correction",
+    "source": "https://support.apple.com/guide/final-cut-pro/intro-to-color-correction-effects-verca9e937d/mac",
+    "checked": "2026-11-29",
+    "quote": "Final Cut Pro includes powerful manual color correction tools that you can use to accomplish a wide variety of color correction and enhancement effects.",
+    "version": "Final Cut Pro for Mac 13.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "final-cut-pro",
+    "feature": "proxy-media",
+    "source": "https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verb8e5f6fd/mac",
+    "checked": "2026-11-29",
+    "quote": "Proxy files increase editing performance and take up considerably less storage space than optimized files.",
+    "version": "Final Cut Pro for Mac 13.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "diagrams",
+    "source": "https://help.lucid.co/hc/en-us/articles/16300314888724-Create-a-flowchart-in-Lucidchart",
+    "checked": "2026-11-29",
+    "quote": "They are commonly used to develop, document, and improve processes, systems, and algorithms.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina generica). Disponibile in tutti i piani (Free, Individual, Team, Enterprise). La pagina descrive i diagrammi di flusso; mappe dei processi in senso lato non sono nominate.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "import-files",
+    "source": "https://help.lucid.co/hc/en-us/articles/16389149809428-Import-files-into-Lucidchart",
+    "checked": "2026-11-29",
+    "quote": "Importing diagrams from Microsoft Visio, Gliffy, Draw.io, and OmniGraffle is available in Lucidchart.",
+    "version": "non indicata",
+    "note": "Tutti possono importare e vedere; solo gli abbonati a pagamento possono modificare i documenti importati.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "collaboration",
+    "source": "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
+    "checked": "2026-11-29",
+    "quote": "When you share a document with collaborators and give them editing access, everyone can edit the document at the same time.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "lucidchart",
+    "feature": "data-linking",
+    "source": "https://help.lucid.co/hc/en-us/articles/16493391394068-Link-data-to-a-Lucidchart-document",
+    "checked": "2026-11-29",
+    "quote": "Use data linking in Lucidchart to create powerful, data-driven visualizations by importing datasets from Google Sheets, Excel spreadsheets, and CSVs.",
+    "version": "non indicata",
+    "note": "Solo piano Enterprise (la pagina dice 'Enterprise only').",
+    "read_by": "script"
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "films",
+    "source": "https://support.plex.tv/articles/200392226-plex-web-app-player/",
+    "checked": "2026-11-29",
+    "quote": "Plex Web App includes a player App, which allows you to access and play content directly inside a browser window.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: pagina Plex Pass). La pagina parla di riproduzione dei contenuti del server nel browser, non nomina i film in modo specifico; la riproduzione base e gratuita, non e una funzione Plex Pass. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "dvr",
+    "source": "https://support.plex.tv/articles/225877347-live-tv-dvr/",
+    "checked": "2026-11-29",
+    "quote": "The ability to record broadcasts (e.g. DVR) is a premium feature and requires an active Plex Pass subscription.",
+    "version": "non indicata",
+    "note": "Richiede Plex Pass, sintonizzatore e antenna compatibili.",
+    "read_by": "script"
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "hw-transcoding",
+    "source": "https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/",
+    "checked": "2026-11-29",
+    "quote": "When hardware acceleration is turned on, Plex Media Server will use the dedicated video decoder and encoder hardware support in your computer/device to convert videos",
+    "version": "non indicata",
+    "note": "Richiede Plex Pass ('premium feature').",
+    "read_by": "script"
+  },
+  {
+    "profile": "plex-pass",
+    "feature": "mobile-downloads",
+    "source": "https://support.plex.tv/articles/download-ios-android/",
+    "checked": "2026-11-29",
+    "quote": "Our Plex app for mobile devices has the ability to download media from a Plex Media Server, so you can make use of it even when offline or when your server is unavailable.",
+    "version": "Plex Media Server v1.41.2 o successivo",
+    "note": "Richiede Plex Pass ('premium feature').",
+    "read_by": "script"
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "slice",
+    "source": "https://www.simplify3d.com/resources/articles/3d-printing-gcode-tutorial/",
+    "checked": "2026-11-29",
+    "quote": "When slicing your model in Simplify3D the software will automatically generate the G-Code commands necessary to complete the print.",
+    "version": "non indicata",
+    "note": "Fonte sostituita (prima: home del sito).",
+    "read_by": "script"
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "supports",
+    "source": "https://www.simplify3d.com/resources/articles/adding-and-modifying-support-structures/",
+    "checked": "2026-11-29",
+    "quote": "The Support Generation Tool makes it easy to add, move, or delete supports.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "variable-settings",
+    "source": "https://www.simplify3d.com/resources/articles/different-settings-for-different-regions-of-a-model/",
+    "checked": "2026-11-29",
+    "quote": "Different sections of a model may require different settings to achieve the best results.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "simplify3d",
+    "feature": "multi-extruder",
+    "source": "https://www.simplify3d.com/resources/articles/printing-with-multiple-extruders/",
+    "checked": "2026-11-29",
+    "quote": "The Dual Extrusion Wizard makes it extremely easy to set up a dual extrusion print.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "board",
+    "source": "https://www.altium.com/documentation/altium-designer/pcb",
+    "checked": "2026-11-29",
+    "quote": "Altium Designer's PCB editor allows you to create, edit, and verify your PCB designs.",
+    "version": "non indicata (documentazione non più versionata)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "interactive-routing",
+    "source": "https://www.altium.com/documentation/altium-designer/pcb/routing/interactive",
+    "checked": "2026-11-29",
+    "quote": "the Interactive Router finds a path from the net object to the current cursor location, weaving around existing objects.",
+    "version": "non indicata (documentazione non più versionata)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "design-rule-check",
+    "source": "https://www.altium.com/documentation/altium-designer/pcb/drc",
+    "checked": "2026-11-29",
+    "quote": "Design Rule Checking (DRC) is a powerful automated feature that checks both the logical and physical integrity of a design.",
+    "version": "non indicata (documentazione non più versionata)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "altium-designer",
+    "feature": "schematic-validation",
+    "source": "https://www.altium.com/documentation/altium-designer/schematic/design-validation",
+    "checked": "2026-11-29",
+    "quote": "The software checks for logical, electrical, and drafting errors between the Unified Data Model and project checking settings.",
+    "version": "non indicata (documentazione non più versionata)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "mesh",
+    "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/clip_delete_points.html",
+    "checked": "2026-11-29",
+    "quote": "Clipping provides a way to hide extraneous portions of the point cloud without permanently removing the points.",
+    "version": "non indicata",
+    "note": "La funzione è descritta male per ReCap Pro: la guida parla di pulizia di nuvole di punti (ritaglio e cancellazione di punti), non di mesh. Id lasciato invariato.",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "auto-registration",
+    "source": "https://help.autodesk.com/cloudhelp/2018/ENU/Reality-Capture/files/GUID-F863ED13-20A7-4873-AE42-2AAFDDF02295.htm",
+    "checked": "2026-11-29",
+    "quote": "Auto-Registration becomes available once all files have started importing.",
+    "version": "ReCap 2018 (dall'URL della guida; la guida corrente è solo un indice)",
+    "note": "Registrazione solo per utenti Pro (guida Register Scans: «For Pro users who have unregistered data»).",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "ground-classification",
+    "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/Classifications/auto_ground_classification.html",
+    "checked": "2026-11-29",
+    "quote": "Automatic Ground Classification is located at the Home Contextual Menu.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "autodesk-recap-pro",
+    "feature": "export-formats",
+    "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/project_save_export.html",
+    "checked": "2026-11-29",
+    "quote": "You can export the scan in a number of different file types. These include: E57 structured (complete), E57 unstructured (3D only), PTS, PCG, & RCP/RCS.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "storage",
+    "source": "https://daisydiskapp.com/guide/4/en/DisksOverview/",
+    "checked": "2026-11-29",
+    "quote": "To find out what exactly takes up your disk space you need to scan the disk first.",
+    "version": "Guida versione 4",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "disk-map",
+    "source": "https://daisydiskapp.com/guide/4/en/UnderstandingSunburst/",
+    "checked": "2026-11-29",
+    "quote": "Colored petals are folders, grey ones are files. The wider is a petal, the larger is the object it represents.",
+    "version": "Guida versione 4",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "collector",
+    "source": "https://daisydiskapp.com/guide/4/en/DeletingFiles/",
+    "checked": "2026-11-29",
+    "quote": "You can tear off DaisyDisk’s petals and drop them to the special area at the bottom called “Collector”:",
+    "version": "Guida versione 4",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "daisydisk",
+    "feature": "quick-look",
+    "source": "https://daisydiskapp.com/guide/4/en/Previewing/",
+    "checked": "2026-11-29",
+    "quote": "You can preview content of any file or folder using the built-in Quick Look, just like you do in Finder.",
+    "version": "Guida versione 4",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "rhythm",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "checked": "2026-11-29",
+    "quote": "is a pattern-based grid sequencer ideal for creating drum loops and simple melodies.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "piano-roll",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "checked": "2026-11-29",
+    "quote": "The Piano roll sends note and automation data to plugin instruments associated with the Piano roll's Channel.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "mixer",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "checked": "2026-11-29",
+    "quote": "All audio in FL Studio passes through the Mixer.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "fl-studio",
+    "feature": "playlist",
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "checked": "2026-11-29",
+    "quote": "The Playlist in FL Studio sequences (plays) all elements of a project to create the final song.",
+    "version": "non indicata (la pagina cita FL Studio 2025.1 solo per un'opzione)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "lumion",
+    "feature": "render",
+    "source": "https://support.lumion.com/hc/en-us/articles/360003456634",
+    "checked": "2026-11-29",
+    "quote": "The Frame Range function lets you render a Clip or the Entire Movie as an Image Sequence",
+    "version": "non indicata",
+    "note": "Fonte specifica sul rendering di clip e filmati; la pagina non indica l'edizione.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lumion",
+    "feature": "ray-tracing",
+    "source": "https://support.lumion.com/hc/en-us/articles/7442305609628",
+    "checked": "2026-11-29",
+    "quote": "Ray Tracing (implemented using the Path Tracing method) is a rendering system that accurately simulates the behavior of real-world lighting",
+    "version": "Lumion 2024 e 2025 (citate nella pagina)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "lumion",
+    "feature": "effects",
+    "source": "https://support.lumion.com/hc/en-us/articles/18454762855452",
+    "checked": "2026-11-29",
+    "quote": "An effect can be used to set the look you want to get for a render. For example, if you want to have a night sky or a daytime sky",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lumion",
+    "feature": "model-import",
+    "source": "https://support.lumion.com/hc/en-us/articles/360003455174",
+    "checked": "2026-11-29",
+    "quote": "Lumion supports most common CAD and BIM software.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "docker-stacks",
+    "source": "https://docs.portainer.io/user/docker/stacks/add",
+    "checked": "2026-11-29",
+    "quote": "Use our web editor to define the services for the stack using a docker-compose format.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: la pagina dei prezzi con la pagina sugli stack.",
+    "read_by": "script"
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "kubernetes",
+    "source": "https://docs.portainer.io/user/kubernetes/applications",
+    "checked": "2026-11-29",
+    "quote": "In Kubernetes, an application is a collection of configuration settings and variables required to run your app.",
+    "version": "non indicata",
+    "note": "La pagina descrive la gestione delle applicazioni Kubernetes (form, manifest, Helm), non solo l'esplorazione; id invariato.",
+    "read_by": "script"
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "access-control",
+    "source": "https://docs.portainer.io/advanced/docker-roles-and-permissions",
+    "checked": "2026-11-29",
+    "quote": "Role-Based Access Control is only available in Portainer Business Edition.",
+    "version": "non indicata",
+    "note": "Solo nell'edizione Business a pagamento (lo dice la pagina).",
+    "read_by": "script"
+  },
+  {
+    "profile": "portainer-business-edition",
+    "feature": "app-templates",
+    "source": "https://docs.portainer.io/user/docker/templates/deploy-stack",
+    "checked": "2026-11-29",
+    "quote": "Portainer lets you deploy an entire stack from either a default template or a custom template.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sip",
+    "feature": "color",
+    "source": "https://docs.sipapp.io/picker",
+    "checked": "2026-11-29",
+    "quote": "Picker is your tool for selecting colors from anywhere on your screen.",
+    "version": "Sip 5.0 (la documentazione cita Sip 5.0)",
+    "note": "Fonte sostituita: dalla home alla pagina del Picker.",
+    "read_by": "script"
+  },
+  {
+    "profile": "sip",
+    "feature": "color-formats",
+    "source": "https://docs.sipapp.io/color-formats",
+    "checked": "2026-11-29",
+    "quote": "Convert and paste your colors in the format you need.",
+    "version": "Sip 5.0 (la documentazione cita Sip 5.0)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sip",
+    "feature": "palettes",
+    "source": "https://docs.sipapp.io/palettes",
+    "checked": "2026-11-29",
+    "quote": "Palettes help you organize and manage your colors based on your project’s requirements and your team’s workflow.",
+    "version": "Sip 5.0 (la documentazione cita Sip 5.0)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sip",
+    "feature": "contrast-checker",
+    "source": "https://docs.sipapp.io/contrast-checker",
+    "checked": "2026-11-29",
+    "quote": "The Contrast Checker helps you ensure your designs meet accessibility standards by simulating text contrast and validating color combinations.",
+    "version": "Sip 5.0 (la documentazione cita Sip 5.0)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "anydesk",
+    "feature": "remote",
+    "source": "https://support.anydesk.com/docs/connect-to-a-remote-client",
+    "checked": "2026-11-29",
+    "quote": "You need the remote device's AnyDesk ID (9–10 digits) or Alias to start a session.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: pagina specifica sulla connessione a un dispositivo remoto.",
+    "read_by": "script"
+  },
+  {
+    "profile": "anydesk",
+    "feature": "unattended-access",
+    "source": "https://support.anydesk.com/docs/unattended-access",
+    "checked": "2026-11-29",
+    "quote": "Unattended Access allows you to manage and control remote devices even when no one is physically present at the remote side to accept the connection.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "anydesk",
+    "feature": "file-transfer",
+    "source": "https://support.anydesk.com/docs/file-manager-and-file-transfer",
+    "checked": "2026-11-29",
+    "quote": "AnyDesk offers a variety of options to transfer files between the local and remote endpoints.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "anydesk",
+    "feature": "session-recording",
+    "source": "https://support.anydesk.com/docs/session-recording",
+    "checked": "2026-11-29",
+    "quote": "AnyDesk supports recording a session from both ends of the connection.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "backup",
+    "source": "https://www.backblaze.com/computer-backup/docs/supported-backup-data",
+    "checked": "2026-11-29",
+    "quote": "Backblaze backs up all of your data across all of the user profiles that are on your computer as soon as you install the client",
+    "version": "non indicata",
+    "note": "Fonte sostituita: pagina sui dati supportati. Il backup è automatico su tutto il computer; escludere cartelle è una funzione a parte.",
+    "read_by": "script"
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "restore",
+    "source": "https://www.backblaze.com/computer-backup/docs/create-a-restore",
+    "checked": "2026-11-29",
+    "quote": "Version 9.0 of the Backblaze Computer Backup application has a built-in restore application that lets you download files directly to Macs that run macOS 11 Big Sur and newer",
+    "version": "Backblaze Computer Backup 9.0",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "version-history",
+    "source": "https://www.backblaze.com/computer-backup/docs/version-history",
+    "checked": "2026-11-29",
+    "quote": "By default, Backblaze retains a 30-day Version History of your files.",
+    "version": "non indicata",
+    "note": "Estendere la cronologia a 1 anno o per sempre è un'opzione a pagamento (client 7.0 o successivo).",
+    "read_by": "script"
+  },
+  {
+    "profile": "backblaze-computer-backup",
+    "feature": "exclusions",
+    "source": "https://www.backblaze.com/computer-backup/docs/back-up-select-folders",
+    "checked": "2026-11-29",
+    "quote": "you can back up only certain folders by setting the client to exclude all of the folders that you do not want to back up.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "datadog",
+    "feature": "server-metrics",
+    "source": "https://www.datadoghq.com/product/infrastructure-monitoring/",
+    "checked": "2026-11-29",
+    "quote": "Datadog's SaaS-based infrastructure monitoring provides metrics, visualizations, and alerting to ensure your engineering teams can maintain, optimize, and secure your cloud or hybrid environments",
+    "version": "",
+    "note": "Fonte sostituita: pagina della documentazione sul monitoraggio dell'infrastruttura (prima era la pagina prodotto). Gli avvisi veri e propri sono nella pagina dei monitor. docs.datadoghq.com e' servito sempre gzip e lo script non lo decodifica: pagina di prodotto specifica sullo stesso dominio. Id e nome invariati (keep).",
+    "read_by": "script"
+  },
+  {
+    "profile": "datadog",
+    "feature": "dashboards",
+    "source": "https://www.datadoghq.com/product/platform/dashboards/",
+    "checked": "2026-11-29",
+    "quote": "Datadog's out-of-the-box dashboards allow you to analyze data from across your entire system in a single pane of glass",
+    "version": "",
+    "note": "docs.datadoghq.com illeggibile per lo script (gzip): pagina di prodotto sulle dashboard.",
+    "read_by": "script"
+  },
+  {
+    "profile": "datadog",
+    "feature": "log-management",
+    "source": "https://www.datadoghq.com/product/log-management/",
+    "checked": "2026-11-29",
+    "quote": "Unify all your logs, metrics, and traces in one interface for faster analysis and deeper understanding without extra cost or complexity",
+    "version": "",
+    "note": "docs.datadoghq.com illeggibile per lo script (gzip): pagina di prodotto sui log.",
+    "read_by": "script"
+  },
+  {
+    "profile": "datadog",
+    "feature": "apm-tracing",
+    "source": "https://www.datadoghq.com/product/apm/",
+    "checked": "2026-11-29",
+    "quote": "Datadog application performance monitoring (APM) provides AI-powered code-level distributed tracing from browser and mobile applications to backend services and databases",
+    "version": "",
+    "note": "APM è un prodotto Datadog separato, con prezzo proprio. docs.datadoghq.com illeggibile per lo script (gzip): pagina di prodotto APM.",
+    "read_by": "script"
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "invoice",
+    "source": "https://www.freshbooks.com/features/invoicing",
+    "checked": "2026-11-29",
+    "quote": "Create and send professional invoices in minutes, then automate reminders and payments so you spend less time on admin and more time getting paid",
+    "version": "",
+    "note": "Fonte sostituita: articolo del centro assistenza su come creare una fattura. support.freshbooks.com e' servito in gzip e lo script non lo decodifica: pagina della funzione sul sito del produttore. Id e nome invariati (keep).",
+    "read_by": "script"
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "time-tracking",
+    "source": "https://www.freshbooks.com/features/time-tracking",
+    "checked": "2026-11-29",
+    "quote": "start tracking your time in FreshBooks and see exactly how much time you're spending on clients and projects",
+    "version": "",
+    "note": "support.freshbooks.com illeggibile per lo script (gzip): pagina funzione sul sito del produttore.",
+    "read_by": "script"
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "expenses",
+    "source": "https://www.freshbooks.com/features/expense-management",
+    "checked": "2026-11-29",
+    "quote": "Snap a picture of a receipt, log it, and let FreshBooks keep things organized for you in the cloud",
+    "version": "",
+    "note": "support.freshbooks.com illeggibile per lo script (gzip): pagina funzione sul sito del produttore.",
+    "read_by": "script"
+  },
+  {
+    "profile": "freshbooks",
+    "feature": "profit-loss-report",
+    "source": "https://www.freshbooks.com/financial-reporting",
+    "checked": "2026-11-29",
+    "quote": "FreshBooks makes it easy to keep a close eye on the bottom line with profit & loss reports you can whip up in mere seconds",
+    "version": "",
+    "note": "support.freshbooks.com illeggibile per lo script (gzip): pagina dei report finanziari sul sito del produttore.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "monitor",
+    "source": "https://github.com/alin23/Lunar",
+    "checked": "2026-11-29",
+    "quote": "Lunar changes the hardware brightness of the monitor using the DDC protocol.",
+    "version": "non indicata",
+    "note": "Fonte sostituita: README del repository ufficiale (la pagina lunar.fyi è solo la home). Il sito ufficiale non ha una pagina dedicata a questa sola funzione.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "sync-mode",
+    "source": "https://lunar.fyi/pro",
+    "checked": "2026-11-29",
+    "quote": "Synchronise the brightness of your built-in display to all your external monitors.",
+    "version": "non indicata",
+    "note": "Pagina intitolata Lunar Pro: la sincronizzazione fa parte delle modalità adattive della versione Pro.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "light-sensor",
+    "source": "https://lunar.fyi/sensor",
+    "checked": "2026-11-29",
+    "quote": "Lunar - Make your own external ambient light sensor",
+    "version": "non indicata",
+    "note": "La pagina spiega come costruire il sensore (titolo della pagina usato come citazione).",
+    "read_by": "script"
+  },
+  {
+    "profile": "lunar-pro",
+    "feature": "shortcuts",
+    "source": "https://lunar.fyi/shortcuts",
+    "checked": "2026-11-29",
+    "quote": "if the monitor supports input switching through DDC, you can do all this with a single Shortcut.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "postman",
+    "feature": "api",
+    "source": "https://learning.postman.com/docs/use/send-requests/create-requests/create-requests/",
+    "checked": "2026-11-29",
+    "quote": "Build and send API requests with parameters, body data, and headers.",
+    "version": "Postman v12 (documentazione Latest)",
+    "note": "Fonte sostituita: pagina della documentazione su come creare e inviare richieste.",
+    "read_by": "script"
+  },
+  {
+    "profile": "postman",
+    "feature": "collections",
+    "source": "https://learning.postman.com/docs/use/use-collections/overview/",
+    "checked": "2026-11-29",
+    "quote": "Use collections to save all your API requests, keep them organized, and find them when you need them.",
+    "version": "Postman v12 (documentazione Latest)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "postman",
+    "feature": "test-scripts",
+    "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+    "checked": "2026-11-29",
+    "quote": "You can write tests for your Postman API requests in JavaScript in the Post-response tab.",
+    "version": "Postman v12 (documentazione Latest)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "postman",
+    "feature": "mock-servers",
+    "source": "https://learning.postman.com/docs/design-apis/mock-apis/mock-servers/overview/",
+    "checked": "2026-11-29",
+    "quote": "A mock server is a hosted, always-available stand-in for an API, deployed to the Postman Cloud at a stable URL.",
+    "version": "Postman v12 (documentazione Latest)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "softplan",
+    "feature": "bim",
+    "source": "https://ww2.softplan.com/?page_id=12634",
+    "checked": "2026-11-29",
+    "quote": "When you design a floor plan, SoftPlan models what you draw and automatically creates elevations, sections, framing diagrams, cost estimate reports and the materials list.",
+    "version": "non indicata",
+    "note": "Il sito ufficiale non usa mai le parole BIM o Building Information Modeling: parla di modello 3D creato dalla pianta, da cui nascono sezioni, prospetti e computi. Descrizione da rivedere. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
+    "read_by": "script"
+  },
+  {
+    "profile": "softplan",
+    "feature": "rendering-3d",
+    "source": "https://ww2.softplan.com/?page_id=12565",
+    "checked": "2026-11-29",
+    "quote": "In SoftPlan, it's simple enough to generate these required images that it can be done by the designer, reducing or eliminating the need to contract outside services to create 3D renderings.",
+    "version": "non indicata",
+    "note": "L'esportazione verso Lumion è riservata agli abbonati SoftPlan+.",
+    "read_by": "script"
+  },
+  {
+    "profile": "softplan",
+    "feature": "materials-list",
+    "source": "https://ww2.softplan.com/?page_id=188",
+    "checked": "2026-11-29",
+    "quote": "SoftPlan's material estimator, SoftList, allows you to automatically generate materials lists, cost estimate reports, and more using information stored in your SoftPlan floor plans.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "softplan",
+    "feature": "review-viewer",
+    "source": "https://ww2.softplan.com/?page_id=677",
+    "checked": "2026-11-29",
+    "quote": "reView gives anyone access, anywhere, to SoftPlan drawings and the 3D model.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "conductor",
+    "feature": "workspace-git-worktree",
+    "source": "https://docs.conductor.build/concepts/git-worktrees",
+    "checked": "2026-11-29",
+    "quote": "Conductor uses Git worktrees to give each workspace its own files, branch, commands, chats, and review flow.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "conductor",
+    "feature": "diff-viewer",
+    "source": "https://docs.conductor.build/reference/diff-viewer",
+    "checked": "2026-11-29",
+    "quote": "The Diff Viewer shows the code changes in a workspace.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "conductor",
+    "feature": "checkpoint",
+    "source": "https://docs.conductor.build/reference/checkpoints",
+    "checked": "2026-11-29",
+    "quote": "Checkpoints are automatic snapshots of an agent's changes to your codebase.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "conductor",
+    "feature": "script-setup-progetto",
+    "source": "https://docs.conductor.build/configure-your-project",
+    "checked": "2026-11-29",
+    "quote": "Conductor can prepare every new workspace the same way, run your project from the Run button, and copy local files that Git does not track.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "progetti",
+    "source": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt",
+    "checked": "2026-11-29",
+    "quote": "Projects keep related chats, files, and instructions together.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "memoria",
+    "source": "https://help.openai.com/en/articles/8590148-memory-faq",
+    "checked": "2026-11-29",
+    "quote": "When Memory is enabled, ChatGPT can remember relevant preferences and details from your chats and other available sources.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "ricerca-approfondita",
+    "source": "https://help.openai.com/en/articles/10500283-deep-research",
+    "checked": "2026-11-29",
+    "quote": "Deep research helps you accomplish complex online tasks by reasoning, researching, and synthesizing information into a documented report.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "chatgpt",
+    "feature": "analisi-dati",
+    "source": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+    "checked": "2026-11-29",
+    "quote": "ChatGPT can analyze uploaded files, answer questions about the data, and create tables or charts when the output benefits from a structured view.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "selezioni-multiple",
+    "source": "https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html",
+    "checked": "2026-11-29",
+    "quote": "To add the next occurrence of the current word to the selection, use Quick Add Next, which is bound to:",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "sistemi-di-build",
+    "source": "https://www.sublimetext.com/docs/build_systems.html",
+    "checked": "2026-11-29",
+    "quote": "Sublime Text provides build systems to allow users to run external programs.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "indicizzazione-simboli",
+    "source": "https://www.sublimetext.com/docs/indexing.html",
+    "checked": "2026-11-29",
+    "quote": "Sublime Text includes an indexing engine that scans all of the files and folders in a window/project",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "sublime-text",
+    "feature": "progetti",
+    "source": "https://www.sublimetext.com/docs/projects.html",
+    "checked": "2026-11-29",
+    "quote": "Projects in Sublime Text are made up of two files: the .sublime-project file, which contains the project definition, and the .sublime-workspace file",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "fonti-del-notebook",
+    "source": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
+    "checked": "2026-11-29",
+    "quote": "When you use Gemini Notebook, the model uses the sources you upload to answer your questions or complete your requests.",
+    "version": "non indicata",
+    "note": "L'aiuto Google oggi chiama il prodotto «Gemini Notebook» (il percorso dell'aiuto è ancora /notebooklm).",
+    "read_by": "script"
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "chat-con-citazioni",
+    "source": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
+    "checked": "2026-11-29",
+    "quote": "To answer your questions and perform actions, Gemini Notebook uses direct quotes, text, and images from your sources as citations.",
+    "version": "non indicata",
+    "note": "L'aiuto Google oggi chiama il prodotto «Gemini Notebook».",
+    "read_by": "script"
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "panoramica-audio",
+    "source": "https://support.google.com/gemininotebook/answer/16212820?hl=en",
+    "checked": "2026-11-29",
+    "quote": "Audio Overviews are deep-dive discussions between AI hosts that provide in-depth summaries of the key topics in your uploaded sources.",
+    "version": "non indicata",
+    "note": "L'aiuto Google oggi chiama il prodotto «Gemini Notebook».",
+    "read_by": "script"
+  },
+  {
+    "profile": "notebooklm",
+    "feature": "mappe-mentali",
+    "source": "https://support.google.com/gemininotebook/answer/16212283?hl=en",
+    "checked": "2026-11-29",
+    "quote": "Mind Maps in Gemini Notebook visually summarize your uploaded sources, showing main topics and related ideas as a branching diagram.",
+    "version": "non indicata",
+    "note": "L'aiuto Google oggi chiama il prodotto «Gemini Notebook».",
+    "read_by": "script"
+  },
+  {
+    "profile": "okta",
+    "feature": "sso",
+    "source": "https://help.okta.com/oie/en-us/content/topics/apps/apps-about-sso.htm",
+    "checked": "2026-11-29",
+    "quote": "Okta provides SSO access to thousands of supported cloud-based apps through the Okta Integration Network (OIN).",
+    "version": "Identity Engine",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "okta",
+    "feature": "mfa",
+    "source": "https://help.okta.com/en-us/content/topics/security/mfa/about-mfa.htm",
+    "checked": "2026-11-29",
+    "quote": "Multifactor authentication (MFA) is an added layer of security used to verify an end user's identity when they sign in to an application.",
+    "version": "Classic Engine",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "okta",
+    "feature": "provisioning-utenti",
+    "source": "https://help.okta.com/en-us/content/topics/provisioning/lcm/con-okta-prov.htm",
+    "checked": "2026-11-29",
+    "quote": "Provisioning uses the SCIM protocol to synchronize user account information between your user store and the external apps your users access every day.",
+    "version": "Classic Engine",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "okta",
+    "feature": "workflows",
+    "source": "https://help.okta.com/wf/en-us/content/topics/workflows/learn/learn-workflows.htm",
+    "checked": "2026-11-29",
+    "quote": "Okta Workflows is a no-code automation platform that automates many business processes using a library of integrated third-party apps and functions.",
+    "version": "non indicata",
+    "note": "Pagina del manuale di Okta Workflows.",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "compilazione-moduli",
+    "source": "https://helpx.adobe.com/reader/desktop/fill-forms.html",
+    "checked": "2026-11-29",
+    "quote": "An interactive form contains fields that you can select or fill in.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "firma-pdf",
+    "source": "https://helpx.adobe.com/reader/desktop/sign-pdfs.html",
+    "checked": "2026-11-29",
+    "quote": "To sign a PDF document or form, you can type, draw, or insert an image of your handwritten signature.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "copia-contenuti",
+    "source": "https://helpx.adobe.com/reader/desktop/copy-content-pdfs.html",
+    "checked": "2026-11-29",
+    "quote": "The Snapshot tool copies an area as an image that you can paste into other applications.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "adobe-acrobat-reader",
+    "feature": "ricerca-nel-pdf",
+    "source": "https://helpx.adobe.com/reader/desktop/save-view-search-pdfs.html",
+    "checked": "2026-11-29",
+    "quote": "Right-click the document, and choose Find from the pop-up menu.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "snagit",
+    "feature": "cattura-scorrevole",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/scrolling-capture/",
+    "checked": "2026-11-29",
+    "quote": "Capture the entire contents of a web browser or application window including the content that extends beyond the visible area in the window.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "snagit",
+    "feature": "registrazione-video",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/how-to-capture-video/",
+    "checked": "2026-11-29",
+    "quote": "When a screenshot isn’t enough, record video to quickly and clearly get your point across.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "snagit",
+    "feature": "estrazione-testo-ocr",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/edit-image-text/",
+    "checked": "2026-11-29",
+    "quote": "Snagit uses optical character recognition (OCR) to detect text in images and convert to editable text.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "snagit",
+    "feature": "oscura-informazioni",
+    "source": "https://www.techsmith.com/learn/tutorials/snagit/hide-sensitive-information/",
+    "checked": "2026-11-29",
+    "quote": "Snagit has several tools that allow you to redact, remove, replace, or blur parts of a screenshot that should not be shared.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "textsniper",
+    "feature": "cattura-testo-da-schermo",
+    "source": "https://textsniper.app/support",
+    "checked": "2026-11-29",
+    "quote": "Yes! You can set any keyboard shortcut to start the screen text capturing process.",
+    "version": "non indicata",
+    "note": "Pagina di assistenza datata (cita solo macOS Catalina e Big Sur).",
+    "read_by": "script"
+  },
+  {
+    "profile": "textsniper",
+    "feature": "lingue-di-riconoscimento",
+    "source": "https://textsniper.app/release-notes",
+    "checked": "2026-11-29",
+    "quote": "New recognition languages: Finnish, Hindi, and Marathi (macOS 27 Golden Gate required).",
+    "version": "1.13.0",
+    "note": "Note di rilascio; ultima versione elencata 1.13.1 (19 novembre 2026).",
+    "read_by": "script"
+  },
+  {
+    "profile": "textsniper",
+    "feature": "lettura-codici-qr",
+    "source": "https://apps.apple.com/us/app/textsniper-pdf-image-ocr/id1528890965",
+    "checked": "2026-11-29",
+    "quote": "Scan QR codes and barcodes directly from Mac.",
+    "version": "non indicata",
+    "note": "Scheda ufficiale dell'app su Mac App Store, indicata dalla regia come fonte ammessa.",
+    "read_by": "script"
+  },
+  {
+    "profile": "cursor",
+    "feature": "tab-completion",
+    "source": "https://cursor.com/docs/tab/overview",
+    "checked": "2026-11-29",
+    "quote": "Tab is Cursor's AI-powered autocomplete. It suggests code as you type, based on your recent edits, surrounding code, and linter errors.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cursor",
+    "feature": "agent",
+    "source": "https://cursor.com/docs/agent/overview",
+    "checked": "2026-11-29",
+    "quote": "Agent is Cursor's assistant that can complete complex coding tasks independently, run terminal commands, and edit code.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cursor",
+    "feature": "rules",
+    "source": "https://cursor.com/docs/context/rules",
+    "checked": "2026-11-29",
+    "quote": "Rules provide system-level instructions to Agent.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "cursor",
+    "feature": "mcp",
+    "source": "https://cursor.com/docs/context/mcp",
+    "checked": "2026-11-29",
+    "quote": "Model Context Protocol (MCP) enables Cursor to connect to external tools and data sources.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "model-download",
+    "source": "https://lmstudio.ai/docs/app/basics/download-model",
+    "checked": "2026-11-29",
+    "quote": "LM Studio comes with a built-in model downloader that let's you download any supported model from Hugging Face",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "chat-with-documents",
+    "source": "https://lmstudio.ai/docs/app/basics/rag",
+    "checked": "2026-11-29",
+    "quote": "how to provide local documents to an LLM as additional context",
+    "version": "",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "mcp-host",
+    "source": "https://lmstudio.ai/docs/app/mcp",
+    "checked": "2026-11-29",
+    "quote": "Starting LM Studio 0.3.17, LM Studio acts as an Model Context Protocol (MCP) Host",
+    "version": "0.3.17",
+    "note": "Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "lm-studio",
+    "feature": "local-api-server",
+    "source": "https://lmstudio.ai/docs/developer/core/server",
+    "checked": "2026-11-29",
+    "quote": "You can serve local LLMs from LM Studio's Developer tab, either on localhost or on the network.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "playback",
+    "source": "https://support.apple.com/guide/quicktime-player/open-and-play-a-file-qtp6cee0761b/10.5/mac/27",
+    "checked": "2026-11-29",
+    "quote": "QuickTime Player has onscreen playback controls that let you play, pause, fast-forward, or rewind your video or audio file.",
+    "version": "guida 10.5 (macOS 27 Golden Gate)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "screen-recording",
+    "source": "https://support.apple.com/guide/quicktime-player/record-your-screen-qtp97b08e666/10.5/mac/27",
+    "checked": "2026-11-29",
+    "quote": "Using Screenshot in the QuickTime Player app, you can make a video recording of your computer screen.",
+    "version": "guida 10.5 (macOS 27 Golden Gate)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "trim",
+    "source": "https://support.apple.com/guide/quicktime-player/trim-a-movie-or-clip-qtpf2115f6fd/10.5/mac/27",
+    "checked": "2026-11-29",
+    "quote": "You can use the trimming bar in QuickTime Player to remove or “trim” parts of a movie or a movie clip.",
+    "version": "guida 10.5 (macOS 27 Golden Gate)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "quicktime-player",
+    "feature": "export",
+    "source": "https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/10.5/mac/27",
+    "checked": "2026-11-29",
+    "quote": "You can export a movie to save a copy of it with a specific resolution or file format.",
+    "version": "guida 10.5 (macOS 27 Golden Gate)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "pipelines",
+    "source": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+    "checked": "2026-11-29",
+    "quote": "Pipelines help visualize your processes through stages, which are steps that signal where a record is in a process.",
+    "version": "non indicata",
+    "note": "Pagina valida per tutti i piani; alcune funzioni richiedono abbonamenti aggiuntivi.",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "activity-logging",
+    "source": "https://knowledge.hubspot.com/records/manually-log-activities-on-records",
+    "checked": "2026-11-29",
+    "quote": "you can also manually create new calls, emails, meetings, and messages, or log activities that occurred outside of HubSpot",
+    "version": "",
+    "note": "Pagina valida per tutti i piani. Stessa pagina.",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "tasks",
+    "source": "https://knowledge.hubspot.com/tasks/create-tasks",
+    "checked": "2026-11-29",
+    "quote": "Tasks are reminders for work you need to complete and can be associated with specific records, such as contacts, companies, or deals.",
+    "version": "non indicata",
+    "note": "Pagina valida per tutti i piani.",
+    "read_by": "script"
+  },
+  {
+    "profile": "hubspot-crm",
+    "feature": "record-views-filters",
+    "source": "https://knowledge.hubspot.com/records/view-and-filter-records",
+    "checked": "2026-11-29",
+    "quote": "Most objects include index pages where records can be filtered, segmented, and organized into saved views.",
+    "version": "non indicata",
+    "note": "Pagina valida per tutti i piani; alcune funzioni richiedono abbonamenti aggiuntivi.",
+    "read_by": "script"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "internal-links",
+    "source": "https://obsidian.md/help/links",
+    "checked": "2026-11-29",
+    "quote": "By linking notes, you can create a network of knowledge.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "backlinks",
+    "source": "https://obsidian.md/help/plugins/backlinks",
+    "checked": "2026-11-29",
+    "quote": "With the Backlinks plugin, you can see all the backlinks for the active note.",
+    "version": "non indicata",
+    "note": "Plugin di base (core plugin).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "graph-view",
+    "source": "https://obsidian.md/help/plugins/graph",
+    "checked": "2026-11-29",
+    "quote": "Graph view is a core plugin that lets you visualize the relationships between the notes in your vault.",
+    "version": "non indicata",
+    "note": "Plugin di base (core plugin).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "obsidian",
+    "feature": "canvas",
+    "source": "https://obsidian.md/help/plugins/canvas",
+    "checked": "2026-11-29",
+    "quote": "Canvas is a core plugin for visual note-taking.",
+    "version": "non indicata",
+    "note": "Plugin di base (core plugin).",
+    "read_by": "doppia-lettura-agenti"
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "import-profile",
+    "source": "https://openvpn.net/connect-docs/import-profile/",
+    "checked": "2026-11-29",
+    "quote": "You must import a connection profile to connect to a server with OpenVPN Connect. You can import from a URL or a file downloaded to your device.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "mfa-totp",
+    "source": "https://openvpn.net/connect-docs/mfa/",
+    "checked": "2026-11-29",
+    "quote": "OpenVPN Connect supports multi-factor authentication (MFA) or two-factor authentication (2FA) using Time-based One-Time Passwords (TOTP).",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "pkcs12-certificates",
+    "source": "https://openvpn.net/connect-docs/import-a-certificate/",
+    "checked": "2026-11-29",
+    "quote": "You can use connection profiles with separate PKCS #12 certificates with OpenVPN Connect.",
+    "version": "non indicata",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "openvpn-connect",
+    "feature": "command-line",
+    "source": "https://openvpn.net/connect-docs/command-line/",
+    "checked": "2026-11-29",
+    "quote": "We introduced support for the command-line interface (CLI) in OpenVPN Connect version 3.3 for Microsoft Windows and macOS.",
+    "version": "3.3 (solo Windows e macOS)",
+    "note": "",
+    "read_by": "script"
+  },
+  {
+    "profile": "tailscale",
+    "feature": "exit-nodes",
+    "source": "https://tailscale.com/docs/features/exit-nodes",
+    "checked": "2026-11-29",
+    "quote": "You can configure a device in your tailnet as an exit node to route public internet traffic for other tailnet devices.",
+    "version": "non indicata",
+    "note": "Disponibile in tutti i piani.",
+    "read_by": "script"
+  },
+  {
+    "profile": "tailscale",
+    "feature": "subnet-routers",
+    "source": "https://tailscale.com/docs/features/subnet-routers",
+    "checked": "2026-11-29",
+    "quote": "Subnet routers let you extend your Tailscale network (known as a tailnet) to include devices that don't or can't run the Tailscale client.",
+    "version": "non indicata",
+    "note": "Disponibile in tutti i piani.",
+    "read_by": "script"
+  },
+  {
+    "profile": "tailscale",
+    "feature": "magicdns",
+    "source": "https://tailscale.com/docs/features/magicdns",
+    "checked": "2026-11-29",
+    "quote": "MagicDNS automatically registers DNS names for devices in your network.",
+    "version": "non indicata",
+    "note": "Disponibile in tutti i piani.",
+    "read_by": "script"
+  },
+  {
+    "profile": "tailscale",
+    "feature": "tailscale-ssh",
+    "source": "https://tailscale.com/docs/features/tailscale-ssh",
+    "checked": "2026-11-29",
+    "quote": "Tailscale SSH lets Tailscale manage the authentication and authorization of SSH connections in your tailnet.",
+    "version": "non indicata",
+    "note": "Disponibile in tutti i piani.",
+    "read_by": "script"
+  }
+]

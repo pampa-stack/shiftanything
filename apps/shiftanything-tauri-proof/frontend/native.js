@@ -651,6 +651,15 @@
     const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]')].map(node => node.dataset.app));
     if (catalog.length !== ids.size || catalog.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
 
+    // The verified-apps list in use: its date, count for this system and where it came from (#10).
+    const catalogInfo = document.createElement('span');
+    catalogInfo.dataset.catalogInfo = '';
+    catalogInfo.setAttribute('role', 'status');
+    status.after(catalogInfo);
+    function paintCatalogInfo(snapshot) {
+      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '') || '');
+    }
+
     // The status bar is the live region: a newly declined or failed operation is announced there once,
     // and stays until another job runs.
     let seenResults;
@@ -690,6 +699,7 @@
         setText(status, [progress, notice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
       }
       status.title = actionError;
+      paintCatalogInfo(snapshot);
       const interval = snapshot.install_checks_pending?.length && performance.now() - startTime < 2000 ? 200 : 1000;
       setTimeout(() => invoke('native_snapshot').then(poll).catch(error => {status.textContent=String(error);}), interval);
     }

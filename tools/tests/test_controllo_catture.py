@@ -396,9 +396,12 @@ class TreeAndPushTests(unittest.TestCase):
         self.git(copia, "branch", "-q", "f/pro-371-next-verification", "main")
         self.git(copia, "push", "-q", "origin", "f/pro-371-next-verification")
         self.git(copia, "fetch", "-q", "origin")
+        self.scrivi(copia, "docs/verification/p/altra.png", png(2560, 1600))
+        self.git(copia, "add", "-A")
+        self.git(copia, "commit", "-q", "-m", "altra intera")
         fermo = self.spingi(copia, "origin", "f/senza")
         self.assertNotEqual(fermo.returncode, 0)
-        self.assertIn("intera.png", fermo.stderr)
+        self.assertIn("altra.png", fermo.stderr)
 
 
 class LineaDiComandoTests(unittest.TestCase):

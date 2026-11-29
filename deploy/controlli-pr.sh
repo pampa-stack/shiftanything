@@ -5,7 +5,7 @@
 # Uscite: 0 giro finito (anche con PR rosse); 2 copia dedicata mancante; 3 un altro giro è in corso; 4 nel ramo
 # mancano i file dei controlli (il timer si abilita solo dopo l'unione della PR); 5 copia modificata a mano;
 # 6 poco spazio su disco; 7 gh, git o docker non utilizzabili; 8 immagine Docker non costruita.
-# Argomenti extra vanno a controlli_pr.py: --solo <numero PR>, --forza, --dry-run (prova senza scrivere su GitHub).
+# Argomenti extra vanno a controlli_pr.py e a controlli_catture_pr.py: --solo <numero PR>, --forza, --dry-run (prova senza scrivere su GitHub).
 # Variabili d'ambiente, tutte facoltative:
 #   GITHUB_REPOSITORY  proprietario/nome (predefinita: pampa-stack/shiftanything)
 #   CONTROLLI_COPIA    copia dedicata (predefinita: /mnt/dati/lavori/shiftanything-controlli)
@@ -48,7 +48,16 @@ main() {
       exit 4
     fi
   done
-  python3 "$copy/tools/controlli_pr.py" --repo "$repo" --copia "$copy" --stato "$state" "$@" 9>&-
+  local code=0
+  python3 "$copy/tools/controlli_pr.py" --repo "$repo" --copia "$copy" --stato "$state" "$@" 9>&- || code=$?
+  # Il controllo delle catture (#108) è un programma a parte, con il suo status `vps/catture`: sempre quello del ramo principale della
+  # copia, anche sulle PR vecchie. Se il ramo non ce l'ha ancora, si salta. Un suo errore non nasconde l'uscita del giro principale.
+  if [ -f "$copy/tools/controlli_catture_pr.py" ]; then
+    local code_catture=0
+    python3 "$copy/tools/controlli_catture_pr.py" --repo "$repo" --copia "$copy" "$@" 9>&- || code_catture=$?
+    if [ "$code" -eq 0 ]; then code=$code_catture; fi
+  fi
+  return "$code"
 }
 
 main "$@"

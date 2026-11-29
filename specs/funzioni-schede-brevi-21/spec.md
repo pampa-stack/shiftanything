@@ -29,10 +29,10 @@ la fonte deve essere la pagina che parla di quella funzione, non quella del prod
 ## Criteri di finito
 
 1. Test Rust (`funzioni.rs`) e test Python: nessun profilo con meno di 3 funzioni; ogni funzione ha
-   fonte `https://`, data `checked` valida e non futura, e fonte diversa dalle altre funzioni dello stesso profilo.
+   fonte `https://`, data `checked` valida e non futura, e pagina diversa dalle altre funzioni dello stesso profilo (stessa pagina = stesso host senza `www.`, stesso percorso senza `/` finale, query e frammento ignorati; fa eccezione `#page=N` dentro un PDF).
 2. `funzioni_catalogo.py verifica` verde; test Rust che ricalcola i file verde; tutti i test di
    `tools/tests` e di core verdi; `cargo fmt` e clippy `-D warnings` verdi.
-3. Il Kit non cambia (167 opzioni prima e dopo) e nessuna evidenza di app cambia (456 prima e dopo):
+3. Il Kit non cambia (167 opzioni prima e dopo) e nessuna evidenza esistente cambia (le 456 di prima restano; ne arrivano 62 per Cursor, ChatGPT e LM Studio, 518 in tutto):
    confronto con `funzioni_catalogo.py confronta 6b726dad`.
 4. Per ogni funzione, `docs/verification/funzioni-schede-brevi-21/fonti.json` conserva pagina, frase
    letta alla lettera, versione e data; uno script (`tools/verifica_fonti_funzioni.py`) riscarica la pagina

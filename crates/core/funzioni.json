@@ -1804,8 +1804,8 @@
           {
             "id": "bim",
             "name": {
-              "it": "Modello BIM",
-              "en": "BIM model"
+              "it": "Elementi costruttivi del modello",
+              "en": "Building elements of the model"
             },
             "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/040_ElementsVB/040_ElementsVB-6.htm",
             "checked": "2026-11-29"
@@ -3073,8 +3073,8 @@
           {
             "id": "campaigns",
             "name": {
-              "it": "Gestire i flussi di campagne",
-              "en": "Manage campaign flows"
+              "it": "Gestire le campagne di marketing",
+              "en": "Manage marketing campaigns"
             },
             "source": "https://knowledge.hubspot.com/campaigns/create-campaigns",
             "checked": "2026-11-29"
@@ -3116,8 +3116,8 @@
           {
             "id": "system",
             "name": {
-              "it": "Controllare CPU, memoria e rete",
-              "en": "Monitor CPU, memory and network"
+              "it": "Controllare l'uso della CPU",
+              "en": "Monitor CPU use"
             },
             "source": "https://bjango.com/help/istatmenus7/welcome/",
             "checked": "2026-11-29"
@@ -3125,8 +3125,8 @@
           {
             "id": "processes",
             "name": {
-              "it": "Controllare i processi in esecuzione",
-              "en": "Inspect running processes"
+              "it": "Memoria usata da ogni app",
+              "en": "Memory use by app"
             },
             "source": "https://bjango.com/help/istatmenus7/memory/",
             "checked": "2026-11-29"
@@ -3469,8 +3469,8 @@
           {
             "id": "spaces",
             "name": {
-              "it": "Finestre su piu Spaces",
-              "en": "Windows across Spaces"
+              "it": "Finestre negli Spaces attivi",
+              "en": "Windows in any active Space"
             },
             "source": "https://magnet.crowdcafe.com/faq.html",
             "checked": "2026-11-29"
@@ -3752,8 +3752,8 @@
           {
             "id": "films",
             "name": {
-              "it": "Riprodurre film in locale o in streaming",
-              "en": "Play films locally or as a stream"
+              "it": "Player web di Plex",
+              "en": "Plex Web player"
             },
             "source": "https://support.plex.tv/articles/200392226-plex-web-app-player/",
             "checked": "2026-11-29"
@@ -4270,8 +4270,8 @@
           {
             "id": "bim",
             "name": {
-              "it": "Modello BIM",
-              "en": "BIM model"
+              "it": "Modello 3D con sezioni e prospetti",
+              "en": "3D model with sections and elevations"
             },
             "source": "https://ww2.softplan.com/?page_id=12634",
             "checked": "2026-11-29"

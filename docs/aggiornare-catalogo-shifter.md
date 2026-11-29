@@ -120,6 +120,7 @@ Ogni profilo di `funzioni.json` (`shifter.profiles`) ha almeno 3 funzioni (test 
 
 ```sh
 python3 tools/verifica_fonti_funzioni.py coerenza            # senza rete: ogni funzione datata ha la sua riga di fonte
+python3 tools/verifica_fonti_funzioni.py controlla --fonti docs/verification/funzioni-schede-brevi-21/evidenze.json   # le evidenze delle alternative
 python3 tools/verifica_fonti_funzioni.py controlla --solo cursor   # rete: riscarica le pagine e cerca la frase (esito: letta, frase-assente, non-leggibile)
 ```
 

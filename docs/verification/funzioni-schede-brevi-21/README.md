@@ -7,6 +7,7 @@ Prova del 29 novembre 2026 su VPS2 (Ubuntu 24.04 x86_64). «Prima» = commit `6b
 - `fonti.json`: per ognuna delle 361 funzioni (profilo, funzione, pagina ufficiale, frase letta alla lettera, versione, data 2026-11-29, `read_by`). `FONTI.md` è lo stesso elenco leggibile, per scheda.
 - `evidenze.json`: le 62 evidenze delle alternative a Cursor, ChatGPT e LM Studio (app, funzione, stato `supported` o `partial`, pagina ufficiale dell'app, frase, data). Dove la prova non c'è, nessuna riga: lo stato resta «non verificato».
 - `catture/`: 32 PNG (`before|after-<it|en>-<prodotto>-<digitato|confronto>.png`) e i tre file che le producono.
+- `report-controlla-fonti.json` e `report-controlla-evidenze.json`: esito dell'ultimo `controlla` (361 funzioni: 317 `letta`, 44 `non-leggibile`, 0 `frase-assente`; 62 evidenze: 62 `letta`). `revisione-claude.md`: revisione di Claude in sessione nuova, sola lettura (prima dei rilievi corretti).
 - Si ricontrolla con `python3 tools/verifica_fonti_funzioni.py controlla` (rete: riscarica le pagine e cerca la frase) e `... coerenza` (senza rete).
 
 ## Come sono prese le catture

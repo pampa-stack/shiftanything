@@ -9,6 +9,7 @@ con frase assente non entrano. Scrive:
 - `phase` nei passi del Kit che usano un profilo che prima aveva una sola funzione (le stesse funzioni di oggi:
   il Kit non cambia);
 - `docs/verification/funzioni-schede-brevi-21/fonti.json` (pagina, frase, versione, data, nota di ogni funzione).
+Ogni funzione dei lotti dichiara `read_by` (`script` o `doppia-lettura-agenti`): lo strumento non lo indovina.
 Poi si esegue `python3 tools/funzioni_catalogo.py genera`. Le funzioni di `curated.json` non si toccano.
 """
 
@@ -21,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from funzioni_catalogo import DEFS, dump, read  # noqa: E402
 from shifter import normalize  # noqa: E402
-from verifica_fonti_funzioni import FONTI  # noqa: E402
+from verifica_fonti_funzioni import FONTI, chiave_pagina  # noqa: E402
 
 DATA = "2026-11-29"
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -35,7 +36,7 @@ def carica(directory):
 
 
 def funzione(riga):
-    for campo in ("id", "name_it", "name_en", "source", "quote"):
+    for campo in ("id", "name_it", "name_en", "source", "quote", "read_by"):
         if not str(riga.get(campo, "")).strip():
             raise ValueError(f"campo {campo} vuoto in {riga.get('id')}")
     if not ID.match(riga["id"]):
@@ -89,9 +90,9 @@ def applica(difese, prodotti, scartate=frozenset()):
             fonti.append({
                 "profile": profilo_id, "feature": riga["id"], "source": riga["source"], "checked": DATA,
                 "quote": riga["quote"], "version": riga.get("version", "non indicata"), "note": riga.get("note", ""),
-                "read_by": riga.get("read_by", "script"),
+                "read_by": riga["read_by"],
             })
-        fonti_uniche = [f["source"] for f in profilo["features"] if "checked" in f]
+        fonti_uniche = [chiave_pagina(f["source"]) for f in profilo["features"] if "checked" in f]
         if len(set(fonti_uniche)) != len(fonti_uniche):
             raise ValueError(f"{profilo_id}: due funzioni con la stessa pagina")
         if len(profilo["features"]) < 3:
@@ -99,7 +100,10 @@ def applica(difese, prodotti, scartate=frozenset()):
     for kit in difese["kits"]["kits"]:
         for passo in kit["steps"]:
             for nome in passo["paid"]:
-                profilo_id = next(iter(nomi[normalize(nome)]))
+                trovati = nomi.get(normalize(nome), set())
+                if len(trovati) != 1:
+                    raise ValueError(f"kit {kit['id']}/{passo['id']}: il prodotto «{nome}» deve avere un solo profilo, ne ha {len(trovati)}")
+                profilo_id = next(iter(trovati))
                 if len(prima[profilo_id]) == 1 and len(profili[profilo_id]["features"]) > 1:
                     passo.setdefault("phase", {}).setdefault(profilo_id, list(prima[profilo_id]))
     return fonti

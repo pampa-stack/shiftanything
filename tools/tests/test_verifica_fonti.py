@@ -1,5 +1,6 @@
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -69,6 +70,50 @@ class Controlla(unittest.TestCase):
             vf.scarica("https://localhost/a")
 
 
+class ChiavePagina(unittest.TestCase):
+    def test_stessa_pagina_scritta_in_modi_diversi_ha_la_stessa_chiave(self):
+        base = vf.chiave_pagina("https://example.org/docs/a")
+        for variante in ("https://WWW.Example.org/docs/a/", "https://example.org/docs/a?x=1", "https://example.org/docs/a#sezione"):
+            self.assertEqual(vf.chiave_pagina(variante), base, variante)
+
+    def test_pagine_diverse_dello_stesso_pdf_restano_diverse(self):
+        a = vf.chiave_pagina("https://example.org/guida.pdf#page=3")
+        b = vf.chiave_pagina("https://example.org/guida.pdf#page=9")
+        self.assertNotEqual(a, b)
+        self.assertNotEqual(vf.chiave_pagina("https://example.org/doc/a"), vf.chiave_pagina("https://example.org/doc/b"))
+        self.assertNotEqual(vf.chiave_pagina("https://example.org/?page_id=1"), vf.chiave_pagina("https://example.org/?page_id=2"))
+
+
+class RetePubblica(unittest.TestCase):
+    def test_lo_spazio_cgnat_di_tailscale_non_e_pubblico(self):
+        def finta(host, porta, proto=0):
+            return [(2, 1, 6, "", ("100.100.100.100", porta))]
+
+        with unittest.mock.patch.object(vf.socket, "getaddrinfo", finta):
+            with self.assertRaises(ValueError):
+                vf._host_pubblico("esempio.test")
+
+    def test_un_indirizzo_pubblico_passa(self):
+        def finta(host, porta, proto=0):
+            return [(2, 1, 6, "", ("93.184.216.34", porta))]
+
+        with unittest.mock.patch.object(vf.socket, "getaddrinfo", finta):
+            vf._host_pubblico("esempio.test")
+
+    def test_un_429_non_si_riprova_con_un_altro_user_agent(self):
+        chiamate = []
+
+        class Finto:
+            def open(self, richiesta, timeout=None):
+                chiamate.append(richiesta.get_header("User-agent"))
+                raise vf.urllib.error.HTTPError(richiesta.full_url, 429, "troppe", {}, None)
+
+        with unittest.mock.patch.object(vf, "_host_pubblico"), unittest.mock.patch.object(vf.urllib.request, "build_opener", lambda *a: Finto()):
+            with self.assertRaises(ValueError):
+                vf.scarica("https://esempio.test/a")
+        self.assertEqual(len(chiamate), 1)
+
+
 class Coerenza(unittest.TestCase):
     DIFESE = {"shifter": {"profiles": [{"id": "p", "features": [
         {"id": "a", "source": "https://e.org/a", "checked": "2026-11-29"},
@@ -104,15 +149,19 @@ class DatiVeri(unittest.TestCase):
     def test_i_profili_riletti_datano_ogni_funzione_con_pagine_diverse(self):
         import datetime
 
+        datati = 0
         for profilo in self.difese["shifter"]["profiles"]:
             funzioni = profilo["features"]
             if not any("checked" in f for f in funzioni):
                 continue
-            pagine = [f["source"] if f["source"].split("#")[0].endswith(".pdf") and "#page=" in f["source"] else f["source"].split("#")[0] for f in funzioni]
+            datati += 1
+            pagine = [vf.chiave_pagina(f["source"]) for f in funzioni]
             self.assertEqual(len(set(pagine)), len(pagine), profilo["id"])
             for f in funzioni:
                 self.assertTrue(f["source"].startswith("https://"), (profilo["id"], f["id"]))
-                self.assertLessEqual(datetime.date.fromisoformat(f["checked"]), datetime.date.today(), (profilo["id"], f["id"]))
+                self.assertLessEqual(datetime.date.fromisoformat(f["checked"]), datetime.datetime.now(datetime.timezone.utc).date(), (profilo["id"], f["id"]))
+        # Un profilo non può uscire dalla regola togliendo le date: i 76 profili corti e i 15 nuovi del #21 restano datati.
+        self.assertGreaterEqual(datati, 91)
 
     def test_fonti_json_coincide_con_funzioni_json(self):
         self.assertEqual(vf.coerenza(self.difese, self.righe), [])

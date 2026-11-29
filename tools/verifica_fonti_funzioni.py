@@ -56,6 +56,20 @@ class _Testo(HTMLParser):
             self.parts.append(data)
 
 
+def chiave_pagina(url):
+    """Identità della pagina per dire «una pagina per funzione»: host in minuscolo senza `www.`, percorso senza `/` finale, senza
+    query né frammento. Eccezioni: `#page=N` dentro un PDF (una guida, molte pagine) e la query quando il percorso è vuoto
+    (siti con `/?page_id=N`)."""
+    parti = urllib.parse.urlsplit(url)
+    host = (parti.hostname or "").lower().removeprefix("www.")
+    percorso = parti.path.rstrip("/")
+    if percorso.lower().endswith(".pdf") and parti.fragment.startswith("page="):
+        return f"{host}{percorso}#{parti.fragment}"
+    if not percorso and parti.query:
+        return f"{host}?{parti.query}"
+    return f"{host}{percorso}"
+
+
 def normalizza(testo):
     """Minuscolo, senza accenti combinanti, virgolette e trattini uniformi, spazi singoli."""
     testo = unicodedata.normalize("NFKC", html.unescape(testo))
@@ -80,7 +94,8 @@ def _host_pubblico(host):
         raise ValueError(f"host non risolto: {error}") from error
     for indirizzo in indirizzi:
         ip = ipaddress.ip_address(indirizzo)
-        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+        # `is_global` esclude anche 100.64.0.0/10 (CGNAT, spazio di Tailscale) che la lista di `is_private` e simili lascia passare.
+        if not ip.is_global:
             raise ValueError("l'host punta a un indirizzo non pubblico")
 
 
@@ -104,8 +119,9 @@ def scarica(url):
         try:
             return _leggi(opener, richiesta)
         except urllib.error.HTTPError as error:
-            # Alcuni siti (Adobe) rifiutano ogni User-Agent che non sia quello di curl: una seconda prova con quello.
-            if error.code not in (403, 429) or agente == USER_AGENT_CURL:
+            # Alcuni siti (Adobe) rifiutano ogni User-Agent che non sia quello di curl: una seconda prova con quello, solo su 403
+            # (un 429 è un limite di richieste: si rispetta, non si aggira).
+            if error.code != 403 or agente == USER_AGENT_CURL:
                 raise ValueError(f"HTTP {error.code}") from error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise ValueError(f"rete: {getattr(error, 'reason', error)}") from error

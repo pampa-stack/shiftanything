@@ -166,7 +166,7 @@
     "checked": "2026-11-29",
     "quote": "Use the HubSpot campaigns tool to create, manage, and report on a single marketing campaign with multiple assets in one place.",
     "version": "non indicata",
-    "note": "La pagina dice: disponibile con Marketing Hub Professional ed Enterprise. «Flussi» è impreciso: lo strumento campagne raccoglie i materiali di una campagna; i flussi automatici sono la funzione workflows. Fonte sostituita: era la pagina generica.",
+    "note": "La pagina dice: disponibile con Marketing Hub Professional ed Enterprise. «Flussi» è impreciso: lo strumento campagne raccoglie i materiali di una campagna; i flussi automatici sono la funzione workflows. Fonte sostituita: era la pagina generica. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {
@@ -496,7 +496,7 @@
     "checked": "2026-11-29",
     "quote": "You can arrange your windows in any active Spaces screen.",
     "version": "non indicata",
-    "note": "Dalla FAQ: non funziona tra Spaces diversi.",
+    "note": "Dalla FAQ: non funziona tra Spaces diversi. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {
@@ -636,7 +636,7 @@
     "checked": "2026-11-29",
     "quote": "You can draw walls that are straight, curved, trapezoidal, or polygonal.",
     "version": "Archicad 29",
-    "note": "Fonte sostituita: la pagina generica graphisoft.com/solutions/archicad e' stata rimpiazzata dalla pagina d'aiuto sugli elementi costruttivi (muri) del modello. Il nome 'Modello BIM' e' generico: la pagina mostra solo gli elementi del modello.",
+    "note": "Fonte sostituita: la pagina generica graphisoft.com/solutions/archicad e' stata rimpiazzata dalla pagina d'aiuto sugli elementi costruttivi (muri) del modello. Il nome 'Modello BIM' e' generico: la pagina mostra solo gli elementi del modello. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {
@@ -756,7 +756,7 @@
     "checked": "2026-11-29",
     "quote": "For example, the CPU item can show a pie chart, a graph, a history graph, a percentage as text, a “CPU” label, and more.",
     "version": "iStat Menus 7 (dall'indirizzo della guida)",
-    "note": "Fonte sostituita: la pagina generica del prodotto e' stata rimpiazzata dalla guida iniziale. Questa pagina prova la parte CPU; memoria e rete hanno pagine proprie (/memory/, /network/) con testo molto scarno.",
+    "note": "Fonte sostituita: la pagina generica del prodotto e' stata rimpiazzata dalla guida iniziale. Questa pagina prova la parte CPU; memoria e rete hanno pagine proprie (/memory/, /network/) con testo molto scarno. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {
@@ -766,7 +766,7 @@
     "checked": "2026-11-29",
     "quote": "When showing per-app memory, iStat Menus combines child processes.",
     "version": "iStat Menus 7 (dall'indirizzo della guida)",
-    "note": "Fonte sostituita. La pagina parla dei processi per app nella memoria; l'elenco dei processi che usano piu' CPU e' descritto solo nelle pagine di marketing.",
+    "note": "Fonte sostituita. La pagina parla dei processi per app nella memoria; l'elenco dei processi che usano piu' CPU e' descritto solo nelle pagine di marketing. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {
@@ -2386,7 +2386,7 @@
     "checked": "2026-11-29",
     "quote": "Plex Web App includes a player App, which allows you to access and play content directly inside a browser window.",
     "version": "non indicata",
-    "note": "Fonte sostituita (prima: pagina Plex Pass). La pagina parla di riproduzione dei contenuti del server nel browser, non nomina i film in modo specifico; la riproduzione base e gratuita, non e una funzione Plex Pass.",
+    "note": "Fonte sostituita (prima: pagina Plex Pass). La pagina parla di riproduzione dei contenuti del server nel browser, non nomina i film in modo specifico; la riproduzione base e gratuita, non e una funzione Plex Pass. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {
@@ -2986,7 +2986,7 @@
     "checked": "2026-11-29",
     "quote": "When you design a floor plan, SoftPlan models what you draw and automatically creates elevations, sections, framing diagrams, cost estimate reports and the materials list.",
     "version": "non indicata",
-    "note": "Il sito ufficiale non usa mai le parole BIM o Building Information Modeling: parla di modello 3D creato dalla pianta, da cui nascono sezioni, prospetti e computi. Descrizione da rivedere.",
+    "note": "Il sito ufficiale non usa mai le parole BIM o Building Information Modeling: parla di modello 3D creato dalla pianta, da cui nascono sezioni, prospetti e computi. Descrizione da rivedere. Nome corretto dopo la revisione: ora dice quello che la pagina prova.",
     "read_by": "script"
   },
   {

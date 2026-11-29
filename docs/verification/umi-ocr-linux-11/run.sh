@@ -60,6 +60,10 @@ if [[ -n $window ]]; then
     printf 'X11_WINDOW phase=%s title=%s %s\n' "$phase" "$(xdotool getwindowname "$window")" "$(xprop -id "$window" WM_CLASS)"
     xdotool getwindowgeometry "$window"
     sleep "${SHIFT_QA_SETTLE:-2}"
+    # With the app open, an update is refused before the download.
+    if [[ $phase == launch-old ]]; then
+        /fixture/verify update-open "$old" "$new"
+    fi
 else
     printf 'NO_APP_WINDOW phase=%s\n' "$phase"
     xwininfo -root -tree || true
@@ -111,12 +115,24 @@ show_app() {
     return "$status"
 }
 
+# With a library missing from the system (SHIFT_QA_ONLY_REFUSAL=1 after removing one of the 7
+# packages), the install is refused before the download and nothing is written.
+if [[ ${SHIFT_QA_ONLY_REFUSAL:-} == 1 ]]; then
+    sandbox download /fixture/verify install-refused "$old" "$new"
+    test ! -e "$folder"
+    test ! -e "$scratch/data/applications"
+    printf 'PASS %s install refused, nothing downloaded or installed\n' "$id"
+    exit 0
+fi
 sandbox download /fixture/verify install "$old" "$new"
 mapfile -t entries < <(find "$scratch/data/applications" -name "*.desktop" -type f)
 (( ${#entries[@]} == 1 ))
 desktop=${entries[0]}
 tee "$proof/desktop-install.txt" < "$desktop"
 grep -qxF "Exec=\"/fixture/data/shiftanything/apps/$id/umi-ocr.sh\" %F" "$desktop"
+icon=$scratch/data/icons/hicolor/128x128/apps/ai.storyteller.$id.png
+grep -qxF "Icon=ai.storyteller.$id" "$desktop"
+test -s "$icon"
 gui_old=0
 show_app launch-old || gui_old=$?
 ls -la "$folder/UmiOCR-data" | tee "$proof/data-after-first-open.txt"
@@ -154,6 +170,7 @@ python3 -I -c 'import json, sys; sys.exit(json.load(open(sys.argv[1], encoding="
 snapshot_user_data | tee "$proof/user-data-before-uninstall.txt"
 sandbox isolated /fixture/verify uninstall "$old" "$new"
 test ! -e "$desktop"
+test ! -e "$icon"
 snapshot_user_data | tee "$proof/user-data-after-uninstall.txt"
 cmp "$proof/user-data-before-uninstall.txt" "$proof/user-data-after-uninstall.txt"
 (cd "$folder"; find . | sort) | tee "$proof/left-after-uninstall.txt"

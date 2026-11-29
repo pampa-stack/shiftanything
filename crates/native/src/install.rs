@@ -398,14 +398,18 @@ fn install_at_with_profile(
 ) -> Result<Option<Record>, String> {
     let InstallRequest { app, release, asset, kind, existing, previous, signature } = request;
     if kind == PackageKind::TarXz {
-        // No recipe selects this kind yet (see `artcraft_launcher_core::pending`). If one ever
-        // does, only the reviewed Umi-OCR archive gets through.
+        // Only the reviewed Umi-OCR archive gets through (see `artcraft_launcher_core::pending`).
         let umi = artcraft_launcher_core::curated::UMI_OCR;
         if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
             || (app.id, app.repo) != (umi.id, umi.repo)
             || !artcraft_launcher_core::pending::umi_ocr_asset(release, asset)
         {
             return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth 277 MB.
+        #[cfg(target_os = "linux")]
+        if let Some(layout) = artcraft_launcher_core::pending::archive_layout(app.id) {
+            archive_tree::check_system(app, layout, job.paths)?;
         }
     }
     if kind == PackageKind::MacTarGz {
@@ -1572,8 +1576,8 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                     cmd.env(name, value);
                 }
             }
-            // Its data folder now points inside its own home, so this is the only way it finds
-            // the real version-choice file.
+            // Its data folder may point inside its own home, so this is how it finds the real
+            // version-choice file.
             cmd.envs(env.iter().copied());
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
@@ -1899,6 +1903,7 @@ pub(crate) mod linux {
     ///   Debian family, `.rpm` on the Fedora, Red Hat and SUSE families, `.pkg.tar.zst` on Arch,
     ///   read from `os-release` rather than from whichever tools are on `PATH`), then Flatpak if
     ///   available, then AppImage.
+    /// - Outside the sandbox, last: a reviewed `.tar.xz` app folder, which only Umi-OCR uses.
     pub fn available_kinds() -> Vec<PackageKind> {
         let flatpak = process::is_flatpak_available();
         let is_flatpak = process::in_sandbox();

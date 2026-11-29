@@ -217,7 +217,17 @@ impl GitHubSource {
                         && (query.repo != OPENCODE.repo || release::opencode_desktop_version(&cached.tag).is_some())
                 })
         };
-        cache.entries.get(&cache_key(&query.repo, prereleases)).or_else(|| cache.entries.get(&query.repo)).filter(|entry| allowed(entry)).cloned()
+        let mut entry = cache
+            .entries
+            .get(&cache_key(&query.repo, prereleases))
+            .or_else(|| cache.entries.get(&query.repo))
+            .filter(|entry| allowed(entry))
+            .cloned();
+        // A release saved before its archive had a receipt has no digest for it.
+        if let Some(release) = entry.as_mut().and_then(|entry| entry.release.as_mut()) {
+            release::add_reviewed_digests(&query.repo, &release.tag, &mut release.assets);
+        }
+        entry
     }
 
     fn store(&self, repo: &str, entry: Entry) {

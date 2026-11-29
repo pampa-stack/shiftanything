@@ -96,6 +96,19 @@ pub struct ArchiveLayout {
     pub keep: &'static [&'static str],
     /// Folders whose entries the user added: carried and left behind the same way.
     pub user_folders: &'static [UserFolder],
+    /// Shared libraries the app loads from the system rather than from its folder.
+    pub libraries: &'static [SystemLibrary],
+    /// The entry doesn't quote its own path, so it only starts from a folder whose path has no
+    /// space, tab or glob character.
+    pub plain_path_only: bool,
+}
+
+/// A shared library an app folder needs from the system, and the Debian/Ubuntu package with it.
+pub struct SystemLibrary {
+    /// File name the dynamic loader looks for.
+    pub file: &'static str,
+    /// Debian and Ubuntu package that installs it.
+    pub debian_package: &'static str,
 }
 
 impl ArchiveLayout {
@@ -122,6 +135,9 @@ pub const UMI_OCR_LAYOUT: ArchiveLayout = ArchiveLayout {
     entry: "umi-ocr.sh",
     keep: &["UmiOCR-data/.settings", "UmiOCR-data/.pre_settings", "UmiOCR-data/themes.json"],
     user_folders: &[UserFolder { path: "UmiOCR-data/plugins", shipped: &["linux_x64_PaddleOCR-json_v141"] }],
+    libraries: &UMI_OCR_LIBRARIES,
+    // `umi-ocr.sh` runs `cd $(dirname ${BASH_SOURCE[0]})` without quotes (v2.1.4 and v2.1.5).
+    plain_path_only: true,
 };
 
 /// The layout of a reviewed archive recipe, by catalog id.
@@ -129,10 +145,17 @@ pub fn archive_layout(id: &str) -> Option<&'static ArchiveLayout> {
     (id == crate::curated::UMI_OCR.id).then_some(&UMI_OCR_LAYOUT)
 }
 
-/// Debian packages that carry the libraries the bundled Qt xcb plugin needs on Ubuntu 24.04.
-/// Found with `ldd` on `libqxcb.so` (see the preflight in the lot's `umi-ocr` folder).
-pub const UMI_OCR_UBUNTU_PACKAGES: [&str; 7] =
-    ["libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-render-util0", "libxcb-xinerama0", "libxcb-xkb1", "libxkbcommon-x11-0"];
+/// The libraries the bundled Qt xcb plugin needs and a stock Ubuntu 24.04 lacks, with their
+/// packages. Found with `ldd` on `libqxcb.so` (see the preflight in the lot's `umi-ocr` folder).
+pub const UMI_OCR_LIBRARIES: [SystemLibrary; 7] = [
+    SystemLibrary { file: "libxcb-icccm.so.4", debian_package: "libxcb-icccm4" },
+    SystemLibrary { file: "libxcb-image.so.0", debian_package: "libxcb-image0" },
+    SystemLibrary { file: "libxcb-keysyms.so.1", debian_package: "libxcb-keysyms1" },
+    SystemLibrary { file: "libxcb-render-util.so.0", debian_package: "libxcb-render-util0" },
+    SystemLibrary { file: "libxcb-xinerama.so.0", debian_package: "libxcb-xinerama0" },
+    SystemLibrary { file: "libxcb-xkb.so.1", debian_package: "libxcb-xkb1" },
+    SystemLibrary { file: "libxkbcommon-x11.so.0", debian_package: "libxkbcommon-x11-0" },
+];
 
 fn reviewed(app: &crate::CraftApp, receipts: &'static [Receipt], release: &Release, asset: &Asset) -> bool {
     let Some(version) = release.version.as_ref() else {
@@ -311,6 +334,15 @@ mod tests {
         }
         // Another repository's file of the same name gets no digest from the receipts.
         assert_eq!(reviewed_archive_digest("someone-else/Umi-OCR", UMI_OCR_ARCHIVES[0].tag, UMI_OCR_ARCHIVES[0].name), None);
+        // A release saved without the digest gets it back, and only for the receipt's own file.
+        let mut saved = github_release(app, &UMI_OCR_ARCHIVES[0], UMI_OCR_ARCHIVES[0].size);
+        for asset in &mut saved.assets {
+            asset.sha256 = None;
+        }
+        crate::release::add_reviewed_digests(app.repo, &saved.tag, &mut saved.assets);
+        let digests: Vec<Option<&str>> = saved.assets.iter().map(|asset| asset.sha256.as_deref()).collect();
+        assert_eq!(digests, [Some(UMI_OCR_ARCHIVES[0].sha256), None]);
+        assert!(pick_asset(&saved, &[app.id], linux, &linux_kinds).is_some());
     }
 
     #[test]

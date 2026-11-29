@@ -40,8 +40,14 @@ fn main() -> Result<(), String> {
         return Err("unexpected launcher storage".into());
     }
     let wanted = match phase.as_str() {
-        "install" => Some(old),
-        "update" => Some(new),
+        "install" | "install-refused" => Some(old),
+        "update" | "update-open" => Some(new),
+        _ => None,
+    };
+    // These two must be refused before anything is downloaded or changed.
+    let refused = match phase.as_str() {
+        "install-refused" => Some("needs system libraries that aren't installed"),
+        "update-open" => Some("is running. Quit it, then try again."),
         _ => None,
     };
     let mut expected = None;
@@ -84,8 +90,8 @@ fn main() -> Result<(), String> {
     })?;
     let previous_version = previous.as_ref().and_then(|state| state.version.as_ref()).map(ToString::to_string);
     let expect_previous = match phase.as_str() {
-        "install" => None,
-        "update" | "launch-old" => Some(old.trim_start_matches('v')),
+        "install" | "install-refused" => None,
+        "update" | "update-open" | "launch-old" => Some(old.trim_start_matches('v')),
         "launch" | "uninstall" => Some(new.trim_start_matches('v')),
         _ => return Err("unknown test phase".into()),
     };
@@ -114,13 +120,24 @@ fn main() -> Result<(), String> {
             }
         }
         if let Some(result) = result {
-            break result?;
+            break result;
         }
         std::thread::sleep(Duration::from_millis(40));
     };
+    if let Some(reason) = refused {
+        let error = result.err().ok_or(format!("{phase} was not refused"))?;
+        let manifest = Manifest::load(&paths.manifest());
+        let record = manifest.apps.get(ID).map(|record| record.version.clone());
+        if !error.contains(reason) || transferred.is_some() || record != expect_previous.map(str::to_owned) {
+            return Err(format!("unexpected refusal {error:?}, bytes transferred {transferred:?}, record {record:?}"));
+        }
+        println!("PASS {ID} {phase}: refused before the download: {error}");
+        return Ok(());
+    }
+    let result = result?;
     let manifest = Manifest::load(&paths.manifest());
     let folder = paths.apps().join(ID);
-    if let Some((version, digest, size)) = expected {
+    if let Some((version, digest, size)) = expected.filter(|_| refused.is_none()) {
         let record = manifest.apps.get(ID).ok_or("installed app missing from ownership manifest")?;
         let path = PathBuf::from(&record.path);
         if transferred != Some(size)

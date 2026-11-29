@@ -71,6 +71,16 @@ mod plan {
         })
     }
 
+    /// The release cache the backend reads, with `release` as the repo's latest stable release and
+    /// as its saved version list: a pinned `tag` is then read from it, not from GitHub's API, whose
+    /// anonymous quota the VM's address spends quickly.
+    pub fn release_cache(repo: &str, release: &Release, now: i64) -> serde_json::Value {
+        serde_json::json!({
+            "entries": {repo: {"release": release, "etag": null, "prereleases": false, "fetched_at": now}},
+            "versions": {repo: [now, [release]]},
+        })
+    }
+
     /// The proof line for the package the backend installed, with the size and SHA-256 measured
     /// on it. `package` is `None` when the downloaded file couldn't be opened while it was there.
     pub fn verified(release: &Release, asset: &Asset, package: Option<impl Read>) -> Result<String, String> {
@@ -101,6 +111,26 @@ mod plan {
                 matches!(&plan.work, Command::InstallChosen { app, tag, fallback: None } if app == "gridcraft" && tag == "v0.19.1"),
                 "the ordinary Install follows the newest release, not the requested one"
             );
+            Ok(())
+        }
+
+        #[test]
+        fn a_pinned_release_is_read_from_the_seeded_cache_without_asking_github() -> Result<(), String> {
+            use artcraft_launcher_core::protocol::{LatestRelease, Source};
+            use artcraft_launcher_core::release::ReleaseQuery;
+            use artcraft_launcher_native::source::{GitHubSource, ReleaseSource};
+            // A repository GitHub doesn't have: only the seeded cache can answer for it.
+            let repo = "shiftanything-qa/no-such-repository";
+            let app = artcraft_launcher_core::CraftApp::by_id("ksnip").ok_or("ksnip is in the catalog")?;
+            let release = Release { tag: "v1.10.0".into(), version: artcraft_launcher_core::version::parse("1.10.0"), ..Default::default() };
+            let dir = tempfile::tempdir().map_err(|error| error.to_string())?;
+            let path = dir.path().join("release-cache.json");
+            let cache = serde_json::to_vec(&release_cache(repo, &release, artcraft_launcher_native::now())).map_err(|error| error.to_string())?;
+            std::fs::write(&path, cache).map_err(|error| error.to_string())?;
+            let source = GitHubSource::new(artcraft_launcher_native::http::Http::new()?, path);
+            let answer = source.chosen(&ReleaseQuery::for_app(app, repo), &VersionTrack::Pinned("v1.10.0".into()));
+            assert!(matches!(&answer.latest, LatestRelease::Found(found) if found.tag == "v1.10.0"), "{:?}", answer.latest);
+            assert_eq!(answer.source, Source::Cache);
             Ok(())
         }
 
@@ -179,11 +209,7 @@ mod windows {
     /// Cache the official release so the ordinary Install command selects it, and save it as the
     /// app's version list, which a pinned `tag` is then read from instead of GitHub's API.
     fn seed(paths: &paths::Paths, repo: &str, release: &Release) -> Result<(), String> {
-        let now = artcraft_launcher_native::now();
-        let cache = serde_json::json!({
-            "entries": {repo: {"release": release, "etag": null, "prereleases": false, "fetched_at": now}},
-            "versions": {repo: [now, [release]]},
-        });
+        let cache = crate::plan::release_cache(repo, release, artcraft_launcher_native::now());
         paths::write_atomic(&paths.release_cache(), &serde_json::to_vec(&cache).map_err(|error| error.to_string())?)
     }
 
@@ -241,7 +267,8 @@ mod windows {
         match phase {
             "install" if before.is_some() => return Err("install needs an empty machine".into()),
             "update"
-                if before.as_ref().and_then(|found| found.version.as_ref()) >= target.as_ref().and_then(|(release, _)| release.version.as_ref()) =>
+                if before.is_none()
+                    || before.as_ref().and_then(|found| found.version.as_ref()) >= target.as_ref().and_then(|(release, _)| release.version.as_ref()) =>
             {
                 return Err("update needs an older installed copy".into());
             }
@@ -272,8 +299,8 @@ mod windows {
         }
         backend.send(plan.work);
         let mut transferred = None;
-        // Opened when installing starts: a successful install deletes the download, and an open
-        // file can still be read after that.
+        // Opened once the download is complete (verifying, or installing when it was already
+        // here): a successful install deletes the download, and an open file can still be read.
         let mut package = None;
         let owned = id.to_owned();
         // Packages over a gigabyte can take longer than 15 minutes to download inside the VM.
@@ -283,8 +310,10 @@ mod windows {
                 transferred = Some(total);
                 None
             }
-            Event::Progress { app, phase: JobPhase::Installing } if app == owned => {
-                if let Some((_, asset)) = &target {
+            Event::Progress { app, phase: JobPhase::Verifying | JobPhase::Installing } if app == owned => {
+                if package.is_none()
+                    && let Some((_, asset)) = &target
+                {
                     package = std::fs::File::open(install::download_path(&paths, asset)).ok();
                 }
                 None

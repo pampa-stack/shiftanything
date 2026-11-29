@@ -798,6 +798,14 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
     }
+    // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
+    // the route they had before, Flathub on Linux and none on macOS.
+    if [crate::curated::KSNIP.id, crate::curated::FRESCOBALDI.id, crate::curated::PDF4QT.id, crate::curated::SONIC_VISUALISER.id]
+        .iter()
+        .any(|id| stems.contains(id))
+    {
+        return false;
+    }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
         .any(|id| stems.contains(id))
@@ -943,6 +951,18 @@ mod tests {
             let dmg = release.assets.iter_mut().find(|asset| asset.name.ends_with(".dmg")).unwrap();
             dmg.sha256 = Some("a".repeat(64));
             assert!(!select(&release, mac));
+        }
+    }
+
+    #[test]
+    fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
+        for id in ["ksnip", "frescobaldi", "pdf4qt", "sonic-visualiser"] {
+            for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+                for arch in [Arch::X64, Arch::Arm64] {
+                    let platform = Platform { os, arch };
+                    assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
+                }
+            }
         }
     }
 

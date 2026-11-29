@@ -136,7 +136,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - Testi nostri (#118). Riusa: `.kits-panel`, `.kit-tabs`, `.seg`. Il componente nuovo è la riga del
   passo (motivo: oggi i kit sono una tabella di confronto, non una sequenza numerata).
 
-## EE · Explain Everything (07)
+## EE (07)
 
 - Schede: Spiega · Preferiti · Cronologia. **Ricerca per nome** di un'app, di un repo o di un link
   GitHub. I risultati sono divisi in «Dal catalogo · spiegazione pronta» e «Fuori dal catalogo · da

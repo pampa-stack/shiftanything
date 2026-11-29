@@ -1212,6 +1212,31 @@ pub fn super_productivity_mac_asset(release: &Release, asset: &Asset) -> bool {
             .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
 }
 
+const MAGPIE_MAC_DMG: &str = "magpie-darwin-arm64.dmg";
+/// About twice the 47.7 MB package of v0.1.5061.
+const MAGPIE_MAC_DMG_MAX_BYTES: u64 = 96 * 1024 * 1024;
+
+/// Magpie publishes a stable build about every 20 minutes, faster than a receipt per version.
+/// The gate fixes the file, repository, tag shape and a size ceiling and needs the publisher's
+/// digest. The installer still requires Magpie's Developer ID team and notarization each time.
+pub fn magpie_mac_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::MAGPIE.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && release_tag_version(repo, &release.tag).as_ref() == Some(version)
+        })
+        && asset.name == MAGPIE_MAC_DMG
+        && asset.url == format!("{}{}/{MAGPIE_MAC_DMG}", download_prefix(repo), release.tag)
+        && (1..=MAGPIE_MAC_DMG_MAX_BYTES).contains(&asset.size)
+        && asset.sha256.as_deref().is_some_and(is_hex64)
+        && reviewed_assets(repo, &release.tag)
+            .find(|reviewed| reviewed.name == asset.name)
+            .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
+}
+
 const DB_BROWSER_SQLITE_ARM64_3_12_2: &str = "DB.Browser.for.SQLite-arm64-3.12.2.dmg";
 
 /// Older releases separate Apple Silicon from Intel. The original v3.13.0 universal
@@ -1343,6 +1368,9 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
     if app.uses_signal_releases() {
         return signal_mac_asset(release, asset);
+    }
+    if (app.id, app.repo) == (crate::curated::MAGPIE.id, crate::curated::MAGPIE.repo) {
+        return magpie_mac_asset(release, asset);
     }
     if app.uses_element_releases() {
         return !release.prerelease

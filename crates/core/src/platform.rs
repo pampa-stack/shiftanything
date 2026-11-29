@@ -980,6 +980,51 @@ mod tests {
     }
 
     #[test]
+    fn magpie_macos_takes_any_stable_build_of_the_fixed_file_with_a_digest_under_the_size_ceiling() {
+        use crate::curated::MAGPIE;
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let selects = |release: &Release, platform| pick_asset(release, &[MAGPIE.id], platform, &[PackageKind::Dmg]).is_some();
+        let dmg = |tag: &str| Asset {
+            name: "magpie-darwin-arm64.dmg".into(),
+            size: 47_765_247,
+            url: format!("https://github.com/yetone/magpie/releases/download/{tag}/magpie-darwin-arm64.dmg"),
+            sha256: Some("a1a341681060c6673ae2137dac0d8c27795ee77b3d915b440963f6307c50942c".into()),
+        };
+        // A build newer than every receipt.
+        let mut release = crate::release::release_from_sums(MAGPIE.repo, "v0.1.5063", &[]);
+        release.assets = vec![dmg("v0.1.5063")];
+        assert!(selects(&release, mac));
+        assert!(!selects(&release, Platform { arch: Arch::X64, ..mac }));
+        assert!(!selects(&release, Platform { os: Os::Linux, arch: Arch::X64 }));
+
+        let mut prerelease = release.clone();
+        prerelease.prerelease = true;
+        assert!(!selects(&prerelease, mac));
+        let good = dmg("v0.1.5063");
+        for substituted in [
+            Asset { sha256: None, ..good.clone() },
+            Asset { sha256: Some("not a digest".into()), ..good.clone() },
+            Asset { size: 0, ..good.clone() },
+            Asset { size: 96 * 1024 * 1024 + 1, ..good.clone() },
+            Asset { name: "magpie-darwin-amd64.dmg".into(), url: good.url.replace("arm64", "amd64"), ..good.clone() },
+            Asset { url: good.url.replace("yetone/magpie", "other/magpie"), ..good.clone() },
+            Asset { url: good.url.replace("v0.1.5063", "v0.1.5062"), ..good.clone() },
+        ] {
+            let mut untrusted = release.clone();
+            untrusted.assets = vec![substituted];
+            assert!(!selects(&untrusted, mac));
+        }
+
+        // A receipt, where one exists, still binds that release's size and digest.
+        let mut reviewed = crate::release::release_from_sums(MAGPIE.repo, "v0.1.5061", &[]);
+        reviewed.assets.retain(|asset| asset.name.ends_with(".dmg"));
+        assert!(selects(&reviewed, mac));
+        reviewed.assets[0].sha256 = Some("a".repeat(64));
+        assert!(!selects(&reviewed, mac));
+    }
+
+    #[test]
     fn super_productivity_macos_requires_stable_tag_and_official_arm64_asset() {
         use crate::curated::SUPER_PRODUCTIVITY;
         use crate::release::release_from_sums;
@@ -1083,7 +1128,6 @@ mod tests {
             (crate::curated::VIRTUALBUDDY, &["2.2", "2.2.1"]),
             (crate::curated::OLLAMA, &["v0.40.17", "v0.40.18", "v0.40.19"]),
             (crate::curated::SIYUAN, &["v3.8.11", "v3.8.12"]),
-            (crate::curated::MAGPIE, &["v0.1.4969", "v0.1.4971", "v0.1.5061"]),
             (crate::curated::GHOST_DOWNLOADER, &["v4.5.11", "v4.6.1"]),
             (crate::curated::KANDO, &["v3.0.0", "v3.0.1"]),
             (crate::curated::TRILIUM, &["v0.106.1", "v0.107.0"]),

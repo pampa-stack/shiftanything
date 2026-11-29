@@ -2460,6 +2460,28 @@ pub mod macos {
         assert_eq!(Expect::release(&MACSHOT, &previous).team, MACSHOT.mac_team);
     }
 
+    #[test]
+    fn magpie_without_a_receipt_still_needs_its_pinned_developer_team() {
+        use artcraft_launcher_core::{curated::MAGPIE, release::release_from_sums};
+
+        // Magpie's macOS gate admits builds without a receipt, so the signature is the guarantee.
+        let release = release_from_sums(MAGPIE.repo, "v0.1.5063", &[]);
+        let team = required_team(Expect::release(&MAGPIE, &release).team, false).unwrap().unwrap();
+        for (signer, accepted) in [(team, true), ("AAAAAAAAAA", false)] {
+            let result = super::macos_verify::verify_with(&MAGPIE, Path::new("/private/owned/magpie.app"), team, |program, args, _| {
+                let identity = program == CODESIGN && args.contains(&"-R");
+                if identity && !args.iter().any(|arg| arg.contains(&format!("leaf[subject.OU]=\"{signer}\""))) {
+                    return Ok(crate::process::RunOutput::exit(3, "", "code failed to satisfy specified code requirement(s)"));
+                }
+                if args == ["--status"] {
+                    return Ok(crate::process::RunOutput::exit(1, "assessments disabled", ""));
+                }
+                Ok(crate::process::RunOutput::success(""))
+            });
+            assert_eq!(result.is_ok(), accepted, "{signer}: {result:?}");
+        }
+    }
+
     /// Held while this process asks diskimages-helper for something (an attach here; the tests'
     /// `hdiutil create` too), since it turns concurrent requests away.
     pub(crate) static DISK_IMAGES: std::sync::Mutex<()> = std::sync::Mutex::new(());

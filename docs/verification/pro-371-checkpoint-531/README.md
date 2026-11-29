@@ -1,5 +1,7 @@
 # Sh*ftAnything · checkpoint del 27 novembre 2026
 
+> Le immagini fatte sui Mac per questa prova non sono nel repository: i nomi delle immagini qui sotto restano come descrizione a parole di ciò che mostravano.
+
 Il catalogo contiene 531 app e dashboard. I pacchetti includono 506 loghi e 36 altri asset con provenienza registrata. Il filtro Installabili qui usa lo stato del motore nativo per sistema e architettura. SH*FTER confronta il catalogo con 13 profili documentati. Le coperture indicano le funzionalità documentate selezionate. [Fonti dei media](../../../apps/shiftanything-tauri-proof/media-provenance.json) · [Prova filtro](../pro-371-desktop-installable/README.md) · [Prova SH*FTER](../pro-371-shifter-full/README.md)
 
 ## Cicli reali con il motore nativo
@@ -16,7 +18,7 @@ Il controllo giornaliero dei rilasci è nel ramo di lavoro. Aggiorna versione e 
 
 ## Finestra desktop e pacchetti 0.20.3
 
-- **macOS Apple Silicon** — catalogo, filtro Installabili qui, Photoshop e Loom in SH*FTER e ricerca di app per dettatura, salvataggio di PhotoCraft nei Preferiti e apertura di Kit di lavoro. La suite finale conta 716 test passati e 8 ignorati preesistenti. [Catalogo](macos-catalog-it.png) · [Filtro](macos-installable-it.png) · [Loom](macos-loom-it.png) · [Trova app](macos-trova-app-it.png) · [Preferiti](macos-favorite-it.png) · [Kit di lavoro](macos-kits-it.png)
+- **macOS Apple Silicon** — catalogo, filtro Installabili qui, Photoshop e Loom in SH*FTER e ricerca di app per dettatura, salvataggio di PhotoCraft nei Preferiti e apertura di Kit di lavoro. La suite finale conta 716 test passati e 8 ignorati preesistenti. Catalogo · Filtro · Loom · Trova app · Preferiti · Kit di lavoro
 - **Linux x86-64** — catalogo, filtro Installabili qui, ripristino filtri e Loom in SH*FTER. La suite finale conta 765 test passati e 5 ignorati preesistenti. Il banco DEB ha dato accesso alle release via rete e mostrato 31 app installabili in quel profilo. Le 81 prove Flathub sono state eseguite nei banchi che esponevano il relativo runtime. [Catalogo](linux-catalog-it.png) · [Filtro](linux-installable-it.png) · [Loom](linux-loom-it.png)
 - Entrambi i cataloghi desktop misurano 531 schede di dimensioni uguali a 1440 × 900. La finestra mostra gli stessi punteggi Loom in entrambi i profili. Il contratto MCP verifica anche le fonti. Il filtro native-ready espone lo stato del profilo corrente. La [matrice delle ricette](recipe-matrix.json) riporta le configurazioni e gli esiti raccolti per architettura.
 - `ShiftAnything-0.20.3-macos-arm64-tauri-local.dmg` — SHA-256 `e13e19059dd2eb226d687059ec01b60e6a9b7204ddae17993edfbd9e91c5ad30`. Verificati checksum del disco, architettura, versione, licenze e firma ad hoc profonda in lettura e dalla copia.

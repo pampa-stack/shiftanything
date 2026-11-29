@@ -23,6 +23,7 @@ pub mod platform;
 pub mod protocol;
 pub mod release;
 pub mod rollback;
+pub mod shift_cards;
 pub mod shift_catalog;
 pub mod status;
 pub mod time;

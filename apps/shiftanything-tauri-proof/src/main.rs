@@ -64,7 +64,7 @@ fn dispatch_social_link(link: SocialLink, opener: impl FnOnce(&std::ffi::OsStr) 
 #[tauri::command]
 fn catalog_snapshot() -> Result<serde_json::Value, String> {
     eprintln!("Native catalog requested");
-    serde_json::from_str(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/core/curated.json"))).map_err(|e| e.to_string())
+    Ok(serde_json::Value::Array(artcraft_launcher_core::curated::snapshot_values()))
 }
 #[tauri::command]
 fn discovery_data() -> Result<serde_json::Value, String> {
@@ -294,6 +294,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .focused(!isolated)
                 .incognito(isolated)
                 .data_directory(webview_directory)
+                .initialization_script(catalog_list::page_script())
                 .on_navigation(local_navigation)
                 .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
                 .build()?;

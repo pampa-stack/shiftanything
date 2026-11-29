@@ -241,6 +241,9 @@ pub fn supported(id: &str, platform: Platform) -> bool {
 }
 
 pub fn approved_catalog_identity(app: &App) -> bool {
+    if app.remote {
+        return false;
+    }
     let upstream = match app.id.as_str() {
         "kopia" => "https://github.com/kopia/kopia",
         "parabolic" => "https://github.com/NickvisionApps/Parabolic",

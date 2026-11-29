@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "96d3fd20ad86aaa037e3c337041e700ba3f2ac14",
-  "content_sha256": "15b9f8630432ed518b727f025e11fb322c7fd35bc56bc6b0888777f6a0cc6dc3"
+  "content_sha256": "4516e016e43bf6a87d2be390a21da66acfa37ccf0f8ba13bd473fc2494950918"
  },
  "commit": "96d3fd20ad86aaa037e3c337041e700ba3f2ac14",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Created files stay in the project's output folder. The text to translate is sent to the AI service you configured.",
-    "it": "I file creati restano nella cartella output del progetto. Il testo da tradurre viene inviato al servizio di intelligenza artificiale che hai configurato."
+    "en": "Created files stay in the project's output folder. The text to translate or to read aloud can be sent to external services: the AI service you configured and, for some voices such as OpenAI's, the text or audio too. The default voice is edge_tts.",
+    "it": "I file creati restano nella cartella output del progetto. Il testo da tradurre o da leggere può essere inviato a servizi esterni: il servizio di intelligenza artificiale che hai configurato, e per alcune voci, come quelle di OpenAI, anche il testo o l'audio. La voce predefinita è edge_tts."
    },
    "cites": [
     {
@@ -46,6 +46,18 @@
      "lines": "115",
      "path": "core/utils/ask_gpt.py",
      "quote": "base_url = normalize_base_url(load_key(\"api.base_url\"))"
+    },
+    {
+     "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+     "lines": "121",
+     "path": "config.yaml",
+     "quote": "tts_method: 'edge_tts'"
+    },
+    {
+     "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+     "lines": "135",
+     "path": "config.yaml",
+     "quote": "# OpenAI TTS: the speech endpoint of OpenLux, or of another service with the API of OpenAI"
     }
    ],
    "question": {
@@ -190,8 +202,8 @@
       }
      ],
      "text": {
-      "en": "The program is split into several files, each dedicated to one step: one for transcription, one for translation and one for dubbing.",
-      "it": "Il programma è diviso in più file, ciascuno dedicato a un passo: uno per la trascrizione, uno per la traduzione e uno per il doppiaggio."
+      "en": "The program is split into numbered modules, one per stage: transcription, translation, dubbing and so on.",
+      "it": "Il programma è diviso in moduli numerati, uno per fase: trascrizione, traduzione, doppiaggio e così via."
      }
     },
     {
@@ -241,11 +253,17 @@
        "lines": "149",
        "path": "core/pipeline.py",
        "quote": "Existing intermediate files support retries."
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "55",
+       "path": "core/_4_2_translate.py",
+       "quote": "@check_file_exists(_4_2_TRANSLATION)"
       }
      ],
      "text": {
-      "en": "Each step reuses the files already created, so resuming an interrupted job does not start from zero.",
-      "it": "Ogni passo riusa i file già creati, quindi riprendere un lavoro interrotto non ricomincia da zero."
+      "en": "Many steps reuse files already created, so resuming an interrupted job can avoid part of the work already done.",
+      "it": "Molti passi riusano i file già creati: riprendere un lavoro interrotto può così evitare parte del lavoro già fatto."
      }
     }
    ]
@@ -268,8 +286,8 @@
       }
      ],
      "text": {
-      "en": "`globals.css` defines colors as HSL variables, such as `--primary`, separated for light and dark themes.",
-      "it": "`globals.css` definisce i colori come variabili HSL, come `--primary`, separate per tema chiaro e scuro."
+      "en": "`globals.css` in the documentation site defines colors as HSL variables, such as `--primary`, separated for light and dark themes.",
+      "it": "`globals.css` del sito della documentazione definisce i colori come variabili HSL, come `--primary`, separate per tema chiaro e scuro."
      }
     },
     {
@@ -282,8 +300,8 @@
       }
      ],
      "text": {
-      "en": "`tailwind.config.js` links these tokens to class names, for example `primary`.",
-      "it": "`tailwind.config.js` collega questi token ai nomi di classe, per esempio `primary`."
+      "en": "`tailwind.config.js` in the documentation site links these tokens to class names, for example `primary`.",
+      "it": "`tailwind.config.js` del sito della documentazione collega questi token ai nomi di classe, per esempio `primary`."
      }
     },
     {
@@ -302,8 +320,8 @@
       }
      ],
      "text": {
-      "en": "`button.tsx` uses `cva` to define the variants default, destructive, outline, secondary, ghost and link.",
-      "it": "`button.tsx` usa `cva` per definire le varianti default, destructive, outline, secondary, ghost e link."
+      "en": "`button.tsx` in the documentation site uses `cva` to define the variants default, destructive, outline, secondary, ghost and link.",
+      "it": "`button.tsx` del sito della documentazione usa `cva` per definire le varianti default, destructive, outline, secondary, ghost e link."
      }
     },
     {
@@ -322,8 +340,8 @@
       }
      ],
      "text": {
-      "en": "`Card` in `card.tsx` is a component built with `React.forwardRef`, with the parts CardHeader and CardContent.",
-      "it": "`Card` in `card.tsx` è un componente costruito con `React.forwardRef`, con le parti CardHeader e CardContent."
+      "en": "`Card` in `card.tsx` of the documentation site is a component built with `React.forwardRef`, with the parts CardHeader and CardContent.",
+      "it": "`Card` in `card.tsx` del sito della documentazione è un componente costruito con `React.forwardRef`, con le parti CardHeader e CardContent."
      }
     }
    ],
@@ -358,8 +376,8 @@
       }
      ],
      "text": {
-      "en": "The buttons have solid colors and rounded corners, and change tone when the mouse hovers over them.",
-      "it": "I bottoni hanno colori pieni e angoli arrotondati, e cambiano tono quando il mouse ci passa sopra."
+      "en": "The buttons of the documentation site have solid colors and rounded corners, and change tone when the mouse hovers over them.",
+      "it": "I bottoni del sito della documentazione hanno colori pieni e angoli arrotondati, e cambiano tono quando il mouse ci passa sopra."
      }
     },
     {
@@ -372,8 +390,8 @@
       }
      ],
      "text": {
-      "en": "The cards have a thin border, rounded corners and a light shadow.",
-      "it": "Le schede hanno un bordo sottile, angoli arrotondati e un'ombra leggera."
+      "en": "The cards of the documentation site have a thin border, rounded corners and a light shadow.",
+      "it": "Le schede del sito della documentazione hanno un bordo sottile, angoli arrotondati e un'ombra leggera."
      }
     },
     {
@@ -386,8 +404,8 @@
       }
      ],
      "text": {
-      "en": "Normal text uses the theme's foreground color and the site background.",
-      "it": "Il testo normale usa il colore di primo piano del tema e lo sfondo del sito."
+      "en": "Normal text on the documentation site uses the theme's foreground color and the site background.",
+      "it": "Il testo normale del sito della documentazione usa il colore di primo piano del tema e lo sfondo del sito."
      }
     }
    ]
@@ -424,14 +442,20 @@
       },
       {
        "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "25",
+       "path": "core/_4_2_translate.py",
+       "quote": "or sentence_count == max_i:"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
        "lines": "65",
        "path": "core/_4_2_translate.py",
        "quote": "with concurrent.futures.ThreadPoolExecutor(max_workers=load_key(\"max_workers\")) as executor:"
       }
      ],
      "text": {
-      "en": "`split_chunks_by_chars` splits the text into chunks of about 600 characters, and translate_all translates them in parallel with `max_workers` threads.",
-      "it": "`split_chunks_by_chars` divide il testo in blocchi di circa 600 caratteri, e translate_all li traduce in parallelo con `max_workers` thread."
+      "en": "`split_chunks_by_chars` splits the text into chunks of up to about 600 characters and at most 10 sentences per chunk, and translate_all translates them in parallel with `max_workers` threads.",
+      "it": "`split_chunks_by_chars` divide il testo in blocchi di fino a circa 600 caratteri e al massimo 10 frasi per blocco, e translate_all li traduce in parallelo con `max_workers` thread."
      }
     },
     {
@@ -470,20 +494,26 @@
       },
       {
        "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
-       "lines": "96",
+       "lines": "47",
        "path": "core/_4_2_translate.py",
-       "quote": "if best_match[1] < 0.9:"
+       "quote": "translation, english_result = translate_lines(chunk,"
       },
       {
        "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
-       "lines": "98",
+       "lines": "90",
        "path": "core/_4_2_translate.py",
-       "quote": "raise ValueError(f\"Translation matching failed (chunk {i})\")"
+       "quote": "chunk_text = ''.join(chunk_lines).lower()"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "96",
+       "path": "core/_4_2_translate.py",
+       "quote": "if best_match[1] < 0.9:"
       }
      ],
      "text": {
-      "en": "`translate_all` compares each translated chunk with the source text and, if the similarity is too low, stops with an error.",
-      "it": "`translate_all` confronta ogni blocco tradotto con il testo di partenza e, se la somiglianza è troppo bassa, si ferma con un errore."
+      "en": "`translate_all` matches each result to the right chunk by comparing the source text returned by `translate_lines` with the chunk; if no match exceeds 0.9 it stops with a matching error.",
+      "it": "`translate_all` abbina ogni risultato al blocco giusto confrontando il testo sorgente restituito da `translate_lines` con il blocco; se nessun abbinamento supera 0,9 si ferma con un errore di abbinamento."
      }
     }
    ],

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "1d72183dba1a424c16404741982472f98e294253",
-  "content_sha256": "0d9c1cd85060c0d080f64cc8275e893a35a20373d90a5944420f0f89251c58ad"
+  "content_sha256": "6254147d55ec8dc4d9030f32ad8875d7a366b3c5dcd7200c50b6d0aeb0ab8038"
  },
  "commit": "1d72183dba1a424c16404741982472f98e294253",
  "faq": [
@@ -31,21 +31,33 @@
   },
   {
    "answer": {
-    "en": "A project is saved as a file with the .fcproj extension. Video is not copied into the project; the file only keeps the path to each media file.",
-    "it": "Il progetto è salvato in un file con estensione .fcproj. I video non vengono copiati dentro al progetto: il file conserva solo il loro percorso."
+    "en": "A project is a single file and videos are not copied into it: the file keeps the path of each media file and a fingerprint of it, made from its size and a sample of its content. Automatic saves go to an Auto-Save folder next to the project, and preferences live in the system data folder.",
+    "it": "Il progetto è un file unico e i video non vengono copiati dentro: il file conserva il percorso di ogni media e un'impronta del file, fatta dalla dimensione e da un campione del contenuto. I salvataggi automatici vanno nella cartella Auto-Save accanto al progetto, e le preferenze stanno nella cartella dati del sistema."
    },
    "cites": [
-    {
-     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
-     "lines": "3",
-     "path": "docs/project-files.md",
-     "quote": "FilmCraft projects are `.fcproj` files"
-    },
     {
      "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
      "lines": "21",
      "path": "docs/project-files.md",
      "quote": "Media is referenced by path, never embedded."
+    },
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "292",
+     "path": "docs/project-files.md",
+     "quote": "the size and a 64-bit fingerprint of the size, the first MiB and the last"
+    },
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "142",
+     "path": "docs/project-files.md",
+     "quote": "`Auto-Save` folder next to the project as"
+    },
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "156",
+     "path": "docs/project-files.md",
+     "quote": "Preferences are stored in `<data dir>/preferences.json`."
     }
    ],
    "question": {
@@ -204,8 +216,8 @@
       }
      ],
      "text": {
-      "en": "The same engine can run without a window: from the command line, from the graphical interface or from an outside program.",
-      "it": "Lo stesso motore può essere usato senza finestra: dalla riga di comando, dall'interfaccia grafica o da un programma esterno."
+      "en": "The engine can be used from the command line, from a server for AI agents, or from the graphical window.",
+      "it": "Il motore si usa dalla riga di comando, da un server per agenti AI o dalla finestra grafica."
      }
     },
     {
@@ -236,6 +248,12 @@
      "cites": [
       {
        "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Every widget reads colours/sizes from"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
        "lines": "48",
        "path": "crates/ui-egui/src/theme.rs",
        "quote": "pub struct Tokens {"
@@ -248,28 +266,34 @@
       }
      ],
      "text": {
-      "en": "The `Tokens` type holds all colors, and `for_kind` builds the set for each `ThemeKind`.",
-      "it": "Il tipo `Tokens` contiene tutti i colori, e `for_kind` costruisce il set per ogni `ThemeKind`."
+      "en": "The `Tokens` type holds colors and sizes, and `for_kind` builds the set for each `ThemeKind`.",
+      "it": "Il tipo `Tokens` contiene colori e misure, e `for_kind` costruisce il set per ogni `ThemeKind`."
      }
     },
     {
      "cites": [
       {
        "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
-       "lines": "460",
-       "path": "crates/ui-egui/src/theme.rs",
-       "quote": "pub fn apply_visuals(ctx: &egui::Context, t: &Tokens) {"
-      },
-      {
-       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
        "lines": "420",
        "path": "crates/ui-egui/src/theme.rs",
        "quote": "pub fn install(ctx: &egui::Context, t: &Tokens) {"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "435",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "craft_ui::fonts::load(ctx, fonts);"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "436",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "apply_visuals(ctx, t);"
       }
      ],
      "text": {
-      "en": "`apply_visuals` applies the colors to the egui context; `install` receives the same context and the tokens.",
-      "it": "`apply_visuals` applica i colori al contesto di egui; `install` riceve lo stesso contesto e i token."
+      "en": "`install` loads the fonts, including Inter and JetBrains Mono, and then calls `apply_visuals` to set the colors.",
+      "it": "`install` carica i caratteri, tra cui Inter e JetBrains Mono, e poi chiama `apply_visuals` per impostare i colori."
      }
     },
     {
@@ -330,8 +354,8 @@
       }
      ],
      "text": {
-      "en": "Colors, sizes and component styles all come from one shared set of values, so the theme applies everywhere.",
-      "it": "Colori, dimensioni e stili dei componenti vengono da un unico insieme di valori, quindi il tema si applica ovunque."
+      "en": "Colors and sizes of components come from one shared set of values, so the theme applies everywhere.",
+      "it": "Colori e misure dei componenti vengono da un unico insieme di valori, quindi il tema si applica ovunque."
      }
     },
     {
@@ -425,11 +449,17 @@
        "lines": "86",
        "path": "docs/architecture.md",
        "quote": "A crate may not depend on a crate in a higher layer."
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "87",
+       "path": "docs/architecture.md",
+       "quote": "a same-layer edge must be in `SAME_LAYER`"
       }
      ],
      "text": {
-      "en": "The `LAYERS` table requires each crate to depend only on lower layers, and the cargo xtask layers check verifies it.",
-      "it": "La tabella `LAYERS` impone che ogni crate dipenda solo da livelli inferiori, e il controllo cargo xtask layers lo verifica."
+      "en": "The `LAYERS` table requires each crate to depend only on its own or lower layers; links between crates on the same layer must be listed in `SAME_LAYER`, and the cargo xtask layers check verifies it.",
+      "it": "La tabella `LAYERS` impone che ogni crate dipenda solo da livelli uguali o inferiori; i collegamenti tra crate dello stesso livello devono essere elencati in `SAME_LAYER`, e il controllo cargo xtask layers lo verifica."
      }
     }
    ],
@@ -498,14 +528,14 @@
      "cites": [
       {
        "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
-       "lines": "15",
+       "lines": "179",
        "path": "docs/architecture.md",
-       "quote": "Undo is a stack of snapshots"
+       "quote": "with the label onto the undo stack (200 entries)."
       }
      ],
      "text": {
-      "en": "Every change can be undone, because the program keeps earlier versions of the project.",
-      "it": "Ogni modifica si può annullare, perché il programma conserva le versioni precedenti del progetto."
+      "en": "Changes can be undone, up to 200 steps.",
+      "it": "Le modifiche si annullano, fino a 200 passi."
      }
     }
    ]

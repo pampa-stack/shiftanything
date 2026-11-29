@@ -83,9 +83,9 @@
   // runs every hour); the time of the check is the tooltip. The codes come from the native app.
   const updateCheckTexts = {
     it: {failed: 'Controllo aggiornamenti non riuscito', worked: 'Aggiornamenti controllati · nessuna novità', when: 'Ultimo controllo',
-      reasons: {network: 'rete non raggiungibile', server: 'GitHub non risponde', release: 'pacchetto non valido'}},
+      reasons: {network: 'rete non raggiungibile', server: 'risposta di GitHub non valida', release: 'pacchetto non valido'}},
     en: {failed: 'Update check failed', worked: 'Checked for updates · nothing new', when: 'Last check',
-      reasons: {network: 'network unreachable', server: 'GitHub is not responding', release: 'invalid package'}},
+      reasons: {network: 'network unreachable', server: 'invalid response from GitHub', release: 'invalid package'}},
   };
   function updateCheckLine(update, language = document.documentElement.lang, timeZone) {
     const check = update?.last_check;

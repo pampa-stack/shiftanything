@@ -127,10 +127,10 @@ test('a failed update check says so, with its reason, in both languages; a check
   const en = load('en').updateCheckLine;
   const it = load('it').updateCheckLine;
   assert.equal(en(failed('network'), 'en', 'UTC').text, 'Update check failed · network unreachable');
-  assert.equal(en(failed('server'), 'en', 'UTC').text, 'Update check failed · GitHub is not responding');
+  assert.equal(en(failed('server'), 'en', 'UTC').text, 'Update check failed · invalid response from GitHub');
   assert.equal(en(failed('release'), 'en', 'UTC').text, 'Update check failed · invalid package');
   assert.equal(it(failed('network'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · rete non raggiungibile');
-  assert.equal(it(failed('server'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · GitHub non risponde');
+  assert.equal(it(failed('server'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · risposta di GitHub non valida');
   assert.equal(it(failed('release'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · pacchetto non valido');
   // A reason the page does not know, or none, leaves the failure without a reason: never a raw code.
   for (const reason of ['other', 'unknown_code', undefined, '__proto__', 'constructor']) {

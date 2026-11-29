@@ -26,7 +26,7 @@ test `an_agent_reading_the_inventory_sees_that_the_launcher_update_check_failed`
 
 ## Trovato dalla prova e corretto
 
-Al primo giro il sandbox non aveva i certificati: il controllo dava «GitHub non risponde» (errore di costruzione del client, non di rete).
+Al primo giro il sandbox non aveva i certificati: il controllo dava «GitHub non risponde» (errore di costruzione del client, non di rete; quel testo oggi si chiama «risposta di GitHub non valida», perché GitHub ha risposto anche con un 404).
 Ora un client che non si costruisce è `other` (nessun motivo mostrato) e il test `a_failed_check_is_told_by_why_from_the_errors_the_plugin_really_gives`
 lo copre; con la vecchia regola quel test fallisce (`left: "server", right: "other"`).
 

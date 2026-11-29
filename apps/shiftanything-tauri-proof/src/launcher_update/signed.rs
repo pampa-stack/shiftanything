@@ -99,15 +99,15 @@ fn limits(client: reqwest::ClientBuilder, idle: Duration) -> reqwest::ClientBuil
 }
 
 /// Why a check failed, in a word the window can say to anyone: `network` (no complete answer from the server: nothing
-/// reached, or the line stopped), `server` (it answered with an error status, a file that cannot be read, or none for
-/// this platform: for us, GitHub) or `other`. The plugin does not check any signature here: that happens at the download.
+/// reached, or the line stopped before the answer was whole), `server` (it answered, with an error status, a file that cannot
+/// be read, or none for this platform: for us, GitHub) or `other`. The plugin does not check any signature here: that happens at the download.
 fn classify(error: &tauri_plugin_updater::Error) -> &'static str {
     use tauri_plugin_updater::Error;
     match error {
-        Error::Reqwest(error) if error.is_connect() || error.is_timeout() || error.is_request() => "network",
+        Error::Reqwest(error) if error.is_connect() || error.is_timeout() || error.is_request() || error.is_body() => "network",
         // The server was reached and what came back is wrong. A client that could not even be built (no certificate store, a bad
         // address) is ours, not GitHub's: it stays `other`.
-        Error::Reqwest(error) if error.is_decode() || error.is_body() || error.is_status() || error.is_redirect() => "server",
+        Error::Reqwest(error) if error.is_decode() || error.is_status() || error.is_redirect() => "server",
         Error::ReleaseNotFound
         | Error::TargetNotFound(_)
         | Error::TargetsNotFound(_)
@@ -557,6 +557,21 @@ mod tests {
         let silent = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2))).unwrap_err();
         assert!(silent.is_timeout(), "the premise: a silent line is a timeout");
         assert_eq!(classify(&Error::Reqwest(silent)), "network");
+
+        // The line drops after the headers, with the body half sent: the answer never arrived whole.
+        let cut = {
+            use std::io::{Read, Write};
+            let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            let address = listener.local_addr().unwrap();
+            std::thread::spawn(move || {
+                let Ok((mut socket, _)) = listener.accept() else { return };
+                let _ = socket.read(&mut [0u8; 1024]);
+                let _ = socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\nxxxxxxxxxx");
+            });
+            fetch(reqwest::Client::builder(), address).unwrap_err()
+        };
+        assert!(cut.is_body(), "the premise: a body cut short is a body error");
+        assert_eq!(classify(&Error::Reqwest(cut)), "network");
 
         // The server answers 200 with something that is not the release file.
         let _ = rustls::crypto::ring::default_provider().install_default();

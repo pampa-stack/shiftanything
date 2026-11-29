@@ -39,7 +39,7 @@ pub(crate) fn elevated_exit_code(error: &str) -> Option<i32> {
     deb::dedicated_exit_code(error)
 }
 
-#[derive(Clone, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Status {
     Idle,
@@ -50,6 +50,17 @@ enum Status {
     RestartPending,
     Restarting,
     Error,
+}
+
+/// What a finished check changes: how it went (`outcome`, `reason`) and where the launcher stands (`status`, `error`).
+/// The one place that turns the check's result into those words, so a test can read it.
+#[cfg(signed_updates)]
+fn check_result<T>(result: &Result<Option<T>, CheckError>) -> (&'static str, Option<&'static str>, Status, Option<&'static str>) {
+    match result {
+        Ok(Some(_)) => ("available", None, Status::Available, None),
+        Ok(None) => ("up_to_date", None, Status::Idle, None),
+        Err(error) => ("failed", Some(error.reason), Status::Error, Some(error.code)),
+    }
 }
 
 impl Status {
@@ -224,26 +235,19 @@ fn check(app: &AppHandle) -> Result<Snapshot, String> {
             let result = signed::check(&handle, channel).await;
             let state = handle.state::<LauncherUpdater>();
             if let Ok(mut inner) = state.inner.lock() {
-                let now = artcraft_launcher_native::now();
+                let (outcome, reason, status, error) = check_result(&result);
+                inner.snapshot.record_check(outcome, reason, artcraft_launcher_native::now());
                 match result {
                     Ok(Some(update)) => {
-                        inner.snapshot.record_check("available", None, now);
                         inner.snapshot.available = Some(Available {
                             version: update.version.clone(),
                             notes: update.body.as_deref().unwrap_or_default().chars().take(4_000).collect(),
                         });
                         inner.pending = Some(update);
-                        inner.change(&handle, Status::Available, None);
                     }
-                    Ok(None) => {
-                        inner.snapshot.record_check("up_to_date", None, now);
-                        inner.change(&handle, Status::Idle, None);
-                    }
-                    Err(error) => {
-                        inner.snapshot.record_check("failed", Some(error.reason), now);
-                        inner.change(&handle, Status::Error, Some(error.code));
-                    }
+                    Ok(None) | Err(_) => {}
                 }
+                inner.change(&handle, status, error);
             }
         });
         Ok(snapshot)
@@ -379,6 +383,17 @@ mod tests {
         assert_ne!(worked["last_check"], failed["last_check"]);
         // The newest check replaces the older one.
         assert_eq!(state.last_check, Some(LastCheck { outcome: "failed", reason: Some("network"), at: 200 }));
+    }
+
+    #[cfg(signed_updates)]
+    #[test]
+    fn each_result_of_a_check_leaves_its_own_outcome_and_state() {
+        let failed = |code, reason| Err(CheckError { code, reason });
+        assert_eq!(check_result(&Ok(Some(()))), ("available", None, Status::Available, None));
+        assert_eq!(check_result::<()>(&Ok(None)), ("up_to_date", None, Status::Idle, None));
+        assert_eq!(check_result::<()>(&failed("check_failed", "network")), ("failed", Some("network"), Status::Error, Some("check_failed")));
+        assert_eq!(check_result::<()>(&failed("release_invalid", "release")), ("failed", Some("release"), Status::Error, Some("release_invalid")));
+        assert_eq!(check_result::<()>(&failed("channel_invalid", "other")), ("failed", Some("other"), Status::Error, Some("channel_invalid")));
     }
 
     #[test]

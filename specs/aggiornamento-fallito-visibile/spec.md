@@ -25,9 +25,9 @@ andato bene o no.
    solo codici.
 2. **Barra in basso**: una riga nuova accanto a quella dell'elenco, `role=status`, senza toccare
    né nascondere le altre.
-   - fallito: «Controllo aggiornamenti non riuscito · rete non raggiungibile» (o «GitHub non risponde»,
+   - fallito: «Controllo aggiornamenti non riuscito · rete non raggiungibile» (o «risposta di GitHub non valida»,
      «pacchetto non valido», senza motivo per `other`); EN «Update check failed · network unreachable»,
-     «GitHub is not responding», «invalid package».
+     «invalid response from GitHub», «invalid package».
    - riuscito senza novità: «Aggiornamenti controllati · nessuna novità» / «Update check done · nothing new»; l'ora del controllo sta nel `title` (non nel testo: la regione `status` non annuncia ogni ora).
    - novità disponibile: nessuna riga (c'è già la fascia con «Installa»).
    - mai controllato, controllo in corso la prima volta, canale non attivo o installazione non supportata

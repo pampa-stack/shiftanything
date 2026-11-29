@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v0.21.1 Dmg https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-macos-universal.dmg 127261345 b70f46cac01390154c9adfa06822e6691b95fc270c507b0ed220a00dc588bb1e
+PASS OFFICIAL v0.22.0 Dmg https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-macos-universal.dmg 137553072 296583a9771d5c14525d32a43f70275699303a6910774f49f14e4dcaf31a8c24
+NATIVE ORIGIN lightcraft GitHub
+PASS OFFICIAL v0.21.1 Dmg https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-macos-universal.dmg 127261345 b70f46cac01390154c9adfa06822e6691b95fc270c507b0ed220a00dc588bb1e
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-lightcraft.tG0eHgIY/Applications/LightCraft.app
+PASS NATIVE lightcraft install: LightCraft installed: 0.21.1; package_bytes=127261345; elapsed=32.956s
+Identifier=ai.storyteller.lightcraft
+TeamIdentifier=DJ6XS33FX8
+/private/tmp/shift55-mac.MzaKfoFJ/profile-lightcraft.tG0eHgIY/Applications/LightCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.21.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN lightcraft ArtCraftApi
+PASS OFFICIAL v0.22.0 Dmg https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-macos-universal.dmg 137553072 296583a9771d5c14525d32a43f70275699303a6910774f49f14e4dcaf31a8c24
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-lightcraft.tG0eHgIY/Applications/LightCraft.app
+PASS NATIVE lightcraft update: LightCraft updated to 0.22.0; package_bytes=137553072; elapsed=32.444s
+Identifier=ai.storyteller.lightcraft
+TeamIdentifier=DJ6XS33FX8
+/private/tmp/shift55-mac.MzaKfoFJ/profile-lightcraft.tG0eHgIY/Applications/LightCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.22.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE lightcraft open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-lightcraft.tG0eHgIY/Applications/LightCraft.app
+PROCESSES 2174 /private/tmp/shift55-mac.MzaKfoFJ/profile-lightcraft.tG0eHgIY/Applications/LightCraft.app/Contents/MacOS/LightCraft;
+CAPTURE window=9104 PNG image data, 2940 x 1674, 8-bit/color RGBA, non-interlaced
+PASS NATIVE lightcraft remove: LightCraft was removed; package_bytes=0; elapsed=0.154s
+PASS NATIVE CYCLE lightcraft, private Trash and synthetic data preserved

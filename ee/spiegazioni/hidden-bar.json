@@ -1,0 +1,577 @@
+{
+ "checked": {
+  "commit": "45966562c4678062ac74bd228e18a46512780004",
+  "content_sha256": "890c28c3019d125ddf0e7cef2c35eb7dcde3ab6d1d4a44581211c3da80ed432f"
+ },
+ "commit": "45966562c4678062ac74bd228e18a46512780004",
+ "faq": [
+  {
+   "answer": {
+    "en": "It keeps the menu bar icons you do not need all the time out of view, so the bar looks cleaner.",
+    "it": "Serve a tenere nascoste le icone della barra dei menu che non ti servono sempre, così la barra resta più ordinata."
+   },
+   "cites": [
+    {
+     "blob": "4918df04b6f475624ee4447457e0b6b483e324d4",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Hidden Bar lets you hide menu bar items to give your Mac a cleaner look."
+    },
+    {
+     "blob": "4918df04b6f475624ee4447457e0b6b483e324d4",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "Click the Arrow icon to hide menu bar items, and click it again to show them."
+    }
+   ],
+   "question": {
+    "en": "What is Hidden Bar for?",
+    "it": "A cosa serve Hidden Bar?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your settings stay on your Mac, in the app's own data. According to the documentation, Hidden Bar has no network service of its own, and the direct build uses GitHub release files to update itself.",
+    "it": "Le impostazioni restano sul tuo Mac, nei dati dell'app. Secondo la documentazione Hidden Bar non ha un servizio di rete proprio; la build diretta usa i file delle release di GitHub per aggiornarsi."
+   },
+   "cites": [
+    {
+     "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+     "lines": "5",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "helper app, no daemon, no network."
+    },
+    {
+     "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+     "lines": "108",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "typed accessors over `UserDefaults`; setters"
+    },
+    {
+     "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+     "lines": "146",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "2 for self-update: it fetches one appcast from the GitHub release assets over"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac running macOS 13 (Ventura) or later. The arrow click needs Accessibility permission: without it, the click hides nothing and opens Preferences.",
+    "it": "Un Mac con macOS 13 (Ventura) o successivo. Per il clic sulla freccia serve il permesso di Accessibilità: senza, il clic non nasconde nulla e apre le Preferenze."
+   },
+   "cites": [
+    {
+     "blob": "4918df04b6f475624ee4447457e0b6b483e324d4",
+     "lines": "84",
+     "path": "README.md",
+     "quote": "macOS version >= 13.0 (Ventura)"
+    },
+    {
+     "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+     "lines": "433",
+     "path": "hidden/Features/StatusBar/StatusBarController.swift",
+     "quote": "Without Accessibility the collapse below hides nothing; show the"
+    },
+    {
+     "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+     "lines": "435",
+     "path": "hidden/Features/StatusBar/StatusBarController.swift",
+     "quote": "if AccessibilityPermission.shared.arrowClickOpensPreferences(isCollapsed: isCollapsed) {"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "hidden-bar",
+ "model": "claude-haiku-5-5",
+ "release": "v1.13.4",
+ "repo": "https://github.com/consolelabs/hidden",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e313e14a7e44fb88fd1891bf761df0d87fdf4527",
+       "lines": "182",
+       "path": "hidden/AppDelegate.swift",
+       "quote": "let hotKey = HotKey(keyCombo: KeyCombo(carbonKeyCode: combo.keyCode, carbonModifiers: combo.carbonFlags))"
+      },
+      {
+       "blob": "62de99f2d11eeeb11143fac23a64fa238af466c3",
+       "lines": "15",
+       "path": "hidden/Models/HotKeyRegistry.swift",
+       "quote": "The registry never imports the hot key library"
+      }
+     ],
+     "text": {
+      "en": "`HotKeyRegistry` gets its binding to the `HotKey` library from a closure defined in `AppDelegate`.",
+      "it": "`HotKeyRegistry` riceve il collegamento alla libreria `HotKey` da una chiusura definita in `AppDelegate`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb1ad8877d5649d6e8f01f4633e1257dec718ee9",
+       "lines": "125",
+       "path": "hidden/Features/Palette/PaletteModel.swift",
+       "quote": "guard environment.accessibilityTrusted else { return .accessibilityOff }"
+      },
+      {
+       "blob": "cb1ad8877d5649d6e8f01f4633e1257dec718ee9",
+       "lines": "47",
+       "path": "hidden/Features/Palette/PaletteModel.swift",
+       "quote": "Pure, so the rules (which edge state wins, how the selection moves) are tested"
+      }
+     ],
+     "text": {
+      "en": "resolve checks the Accessibility permission first and returns `accessibilityOff` when it is missing.",
+      "it": "resolve controlla per prima cosa il permesso di Accessibilità e restituisce `accessibilityOff` quando manca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "90",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "direct build): the type-to-find panel."
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "92",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "non-activating key panel, so typing needs no key monitor."
+      }
+     ],
+     "text": {
+      "en": "PaletteController owns a non-activating key panel, so typing needs no separate key monitor.",
+      "it": "PaletteController possiede un pannello chiave non attivante, quindi digitare non richiede un monitor separato dei tasti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+       "lines": "48",
+       "path": "hidden/Features/StatusBar/StatusBarController.swift",
+       "quote": "private var isCollapsed: Bool {"
+      },
+      {
+       "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+       "lines": "49",
+       "path": "hidden/Features/StatusBar/StatusBarController.swift",
+       "quote": "return menuBarEngine.state == .collapsed"
+      }
+     ],
+     "text": {
+      "en": "`isCollapsed` is not stored as a flag; it is derived from the state of `menuBarEngine`.",
+      "it": "`isCollapsed` non è memorizzato come flag: viene ricavato dallo stato di `menuBarEngine`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e313e14a7e44fb88fd1891bf761df0d87fdf4527",
+       "lines": "17",
+       "path": "hidden/AppDelegate.swift",
+       "quote": "var statusBarController = StatusBarController()"
+      },
+      {
+       "blob": "e313e14a7e44fb88fd1891bf761df0d87fdf4527",
+       "lines": "146",
+       "path": "hidden/AppDelegate.swift",
+       "quote": "hotKeys.register(key: UserDefaults.Key.globalKey, title:"
+      }
+     ],
+     "text": {
+      "en": "Startup goes through AppDelegate, which creates the bar controller and registers global keyboard shortcuts, such as the one that shows or hides icons.",
+      "it": "L'avvio passa da AppDelegate, che crea il controllore della barra e registra le scorciatoie da tastiera globali, come quella che mostra o nasconde le icone."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8b4649a018cccc7696dd6bffdac777ba47265bc5",
+       "lines": "11",
+       "path": "hidden/Common/Preferences.swift",
+       "quote": "enum Preferences {"
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "110",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "There is no other state store."
+      }
+     ],
+     "text": {
+      "en": "All settings go through one place, Preferences, and there is no other store of state.",
+      "it": "Tutte le impostazioni passano da un unico punto, Preferences, e non esiste un altro archivio di stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7ef3d8e5652cbd7dbe31f73bbd5c98d428ad2fd0",
+       "lines": "10",
+       "path": "hidden/Features/StatusBar/Engine/MenuBarEngine.swift",
+       "quote": "StatusBarController decides WHAT the user wants"
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "69",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "is the one place that picks an engine for the running"
+      }
+     ],
+     "text": {
+      "en": "The bar logic decides whether the user wants it collapsed or expanded, and a separate engine handles how that is done on the current system.",
+      "it": "La logica della barra decide se l'utente la vuole compressa o espansa, e un motore separato decide come farlo sul sistema in uso."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "116",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "static let flatGlass = NSColor(name: nil) { appearance in"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "51",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "`flat` draws the glass as a fixed fill, for snapshots: a blur behind a"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "117",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua"
+      }
+     ],
+     "text": {
+      "en": "`flatGlass` is a fixed color with separate light and dark values, used when the panel is drawn as a flat fill.",
+      "it": "`flatGlass` è un colore fisso con due valori, chiaro e scuro, usato quando il pannello viene disegnato come riempimento piatto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "127",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "magnifier.contentTintColor = .secondaryLabelColor"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "486",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "layer?.backgroundColor = isSelectedRow ? NSColor.controlAccentColor.cgColor : nil"
+      }
+     ],
+     "text": {
+      "en": "The panel mostly uses system colors such as `secondaryLabelColor`, separatorColor and `controlAccentColor`.",
+      "it": "Il pannello usa in gran parte colori di sistema come `secondaryLabelColor`, separatorColor e `controlAccentColor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "508",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "private final class PaletteKeyCap: NSView {"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "516",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "layer?.cornerRadius = 5"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "543",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor"
+      }
+     ],
+     "text": {
+      "en": "`PaletteKeyCap` draws each key as a rounded box with a border and the control background color.",
+      "it": "`PaletteKeyCap` disegna ogni tasto come un riquadro arrotondato con bordo e sfondo di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "549",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "private final class PaletteBadgeView: NSView {"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "555",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "layer?.backgroundColor = NSColor.systemOrange.cgColor"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "558",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "image.contentTintColor = .white"
+      }
+     ],
+     "text": {
+      "en": "`PaletteBadgeView` uses `systemOrange` for the warning badge, with a white symbol in the middle.",
+      "it": "`PaletteBadgeView` usa `systemOrange` per il badge di avviso, con un simbolo bianco al centro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "61",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "blur.material = .popover"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "108",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "The glass of the boards: light 70% white, dark 66% near black."
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "90",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "direct build): the type-to-find panel."
+      }
+     ],
+     "text": {
+      "en": "The search panel, available in the builds that offer it, has a blurred popover-style background with separate light and dark versions.",
+      "it": "Il pannello di ricerca, presente nelle build che lo offrono, ha uno sfondo sfocato di tipo popover e una versione chiara e una scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "497",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "let bold = NSFont.systemFont(ofSize: 13.5, weight: .bold)"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "502",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "highlighted.contains(offset) ? bold : regular"
+      },
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "508",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "private final class PaletteKeyCap: NSView {"
+      }
+     ],
+     "text": {
+      "en": "Where the search matches the typed letters, the app name is shown in bold, and the suggested keys appear as small boxes.",
+      "it": "Dove la ricerca trova le lettere digitate, il nome dell'app è in grassetto; i tasti suggeriti sono piccoli riquadri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50726d653b705aa4655c9217138691ecd5377654",
+       "lines": "486",
+       "path": "hidden/Features/Palette/PaletteContentView.swift",
+       "quote": "layer?.backgroundColor = isSelectedRow ? NSColor.controlAccentColor.cgColor : nil"
+      }
+     ],
+     "text": {
+      "en": "The selected row takes the accent color set in macOS.",
+      "it": "La riga selezionata prende il colore di accento scelto in macOS."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+       "lines": "37",
+       "path": "hidden/Features/StatusBar/StatusBarController.swift",
+       "quote": "How hiding is achieved (separator lengths) lives in the engine; this class"
+      },
+      {
+       "blob": "7ef3d8e5652cbd7dbe31f73bbd5c98d428ad2fd0",
+       "lines": "10",
+       "path": "hidden/Features/StatusBar/Engine/MenuBarEngine.swift",
+       "quote": "StatusBarController decides WHAT the user wants"
+      }
+     ],
+     "text": {
+      "en": "`StatusBarController` decides when to collapse or expand the bar, and `MenuBarEngine` carries out the mechanism.",
+      "it": "`StatusBarController` decide quando comprimere o espandere la barra, mentre `MenuBarEngine` gestisce il meccanismo che lo realizza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+       "lines": "203",
+       "path": "hidden/Features/StatusBar/StatusBarController.swift",
+       "quote": "guard Preferences.hoverToExpand else {"
+      },
+      {
+       "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+       "lines": "204",
+       "path": "hidden/Features/StatusBar/StatusBarController.swift",
+       "quote": "if let monitor = hoverMonitor { NSEvent.removeMonitor(monitor) }"
+      },
+      {
+       "blob": "4c10b4f666be13f728d8dc75b30fe645efdfdb99",
+       "lines": "212",
+       "path": "hidden/Features/StatusBar/StatusBarController.swift",
+       "quote": "hoverMonitor = NSEvent.addGlobalMonitorForEvents(matching: .mouseMoved)"
+      }
+     ],
+     "text": {
+      "en": "syncHoverToExpand installs the global mouse monitor only while the `hoverToExpand` preference is on, and removes it when that is off.",
+      "it": "syncHoverToExpand installa il monitor globale del mouse solo se la preferenza `hoverToExpand` è attiva, e lo rimuove quando è spenta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8b4649a018cccc7696dd6bffdac777ba47265bc5",
+       "lines": "11",
+       "path": "hidden/Common/Preferences.swift",
+       "quote": "enum Preferences {"
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "110",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "There is no other state store."
+      }
+     ],
+     "text": {
+      "en": "`Preferences` is a facade over UserDefaults, and there is no other state store.",
+      "it": "`Preferences` è una facciata sopra UserDefaults, e non esiste un altro archivio dello stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62de99f2d11eeeb11143fac23a64fa238af466c3",
+       "lines": "13",
+       "path": "hidden/Models/HotKeyRegistry.swift",
+       "quote": "re-reads on `.prefsChanged`, so a recorder only has to write the preference."
+      },
+      {
+       "blob": "62de99f2d11eeeb11143fac23a64fa238af466c3",
+       "lines": "66",
+       "path": "hidden/Models/HotKeyRegistry.swift",
+       "quote": "guard entries.keys.contains(where: { changed($0) }) else { return }"
+      }
+     ],
+     "text": {
+      "en": "`HotKeyRegistry` keeps each shortcut bound to the preference that stores it and reloads on `.prefsChanged`.",
+      "it": "`HotKeyRegistry` tiene ogni scorciatoia legata alla preferenza che la memorizza e la ricalcola quando cambia `.prefsChanged`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4918df04b6f475624ee4447457e0b6b483e324d4",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "Hidden Bar lets you hide menu bar items to give your Mac a cleaner look."
+      }
+     ],
+     "text": {
+      "en": "Hidden Bar keeps the macOS menu bar tidy by hiding the icons of other apps.",
+      "it": "Hidden Bar serve a tenere in ordine la barra dei menu di macOS, nascondendo le icone delle altre app per lasciare il Mac più pulito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4918df04b6f475624ee4447457e0b6b483e324d4",
+       "lines": "61",
+       "path": "README.md",
+       "quote": "Click the Arrow icon to hide menu bar items, and click it again to show them."
+      }
+     ],
+     "text": {
+      "en": "One click on the arrow hides the icons in the bar, and a second click shows them again.",
+      "it": "Un clic sulla freccia nasconde le icone della barra; un secondo clic le mostra di nuovo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "10",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "macOS offers no API to hide other apps' menubar icons."
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "11",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "geometry: a separator status item whose"
+      },
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "12",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "shoving every icon to its left off-screen"
+      }
+     ],
+     "text": {
+      "en": "macOS has no API for hiding other apps' icons, so Hidden Bar uses a geometry trick with a stretched divider.",
+      "it": "macOS non offre un modo ufficiale per nascondere le icone delle altre app, quindi Hidden Bar usa un trucco: allunga uno spazio separatore che spinge le icone fuori schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6daf3dfccb7438b0e0ee7ac8e687536f3e671f27",
+       "lines": "13",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Collapsing and expanding is just flipping that length between ~20pt and the"
+      }
+     ],
+     "text": {
+      "en": "Collapsing and expanding means switching that divider's length between a small value and a very large one.",
+      "it": "La barra si comprime o si espande cambiando la lunghezza di quel separatore tra un valore piccolo e uno molto grande."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.13.4"
+}

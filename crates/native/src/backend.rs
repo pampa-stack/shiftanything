@@ -4279,7 +4279,7 @@ mod tests {
             sweep(&queue, &None, None, fallback, &source, &backend.shared, &backend.paths, (Some(mac), &BackendOptions::default()), force, NOW, None);
             counting.0.load(Ordering::SeqCst)
         };
-        assert_eq!(check("photocraft", true), 0, "not installed and no reviewed recipe for macOS: nothing asked");
+        assert_eq!(check("materialcraft", true), 0, "not installed and no reviewed recipe for macOS: nothing asked");
         assert_eq!(check("openclaw", false), 1, "a reviewed recipe: the version list is read");
         assert_eq!(check("openclaw", false), 1, "nothing found: not asked again within the hour");
         assert_eq!(check("openclaw", true), 2, "a pressed check asks again");

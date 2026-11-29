@@ -1,0 +1,599 @@
+{
+ "checked": {
+  "commit": "96d3fd20ad86aaa037e3c337041e700ba3f2ac14",
+  "content_sha256": "4516e016e43bf6a87d2be390a21da66acfa37ccf0f8ba13bd473fc2494950918"
+ },
+ "commit": "96d3fd20ad86aaa037e3c337041e700ba3f2ac14",
+ "faq": [
+  {
+   "answer": {
+    "en": "It prepares translated subtitles for a video and, if you wish, dubs it with a voice.",
+    "it": "Serve a preparare sottotitoli tradotti per un video e, se vuoi, a doppiarlo con una voce."
+   },
+   "cites": [
+    {
+     "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+     "lines": "15",
+     "path": "core/pipeline.py",
+     "quote": "(\"Word-level transcription and alignment\""
+    },
+    {
+     "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+     "lines": "34",
+     "path": "core/pipeline.py",
+     "quote": "(\"Generate and merge audio files\", (\"_10_gen_audio.gen_audio\",)),"
+    }
+   ],
+   "question": {
+    "en": "What is VideoLingo for?",
+    "it": "A cosa serve VideoLingo?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Created files stay in the project's output folder. The text to translate or to read aloud can be sent to external services: the AI service you configured and, for some voices such as OpenAI's, the text or audio too. The default voice is edge_tts.",
+    "it": "I file creati restano nella cartella output del progetto. Il testo da tradurre o da leggere può essere inviato a servizi esterni: il servizio di intelligenza artificiale che hai configurato, e per alcune voci, come quelle di OpenAI, anche il testo o l'audio. La voce predefinita è edge_tts."
+   },
+   "cites": [
+    {
+     "blob": "e93bddbb189d6dd4b7a26bc70eef4bd4097489e9",
+     "lines": "31",
+     "path": "api.py",
+     "quote": "OUTPUT = Path(\"output\")"
+    },
+    {
+     "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+     "lines": "115",
+     "path": "core/utils/ask_gpt.py",
+     "quote": "base_url = normalize_base_url(load_key(\"api.base_url\"))"
+    },
+    {
+     "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+     "lines": "121",
+     "path": "config.yaml",
+     "quote": "tts_method: 'edge_tts'"
+    },
+    {
+     "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+     "lines": "135",
+     "path": "config.yaml",
+     "quote": "# OpenAI TTS: the speech endpoint of OpenLux, or of another service with the API of OpenAI"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a key for the AI service, unless the service runs on this computer or on the local network.",
+    "it": "Serve una chiave del servizio di intelligenza artificiale, a meno che il servizio sia su questo computer o sulla rete locale."
+   },
+   "cites": [
+    {
+     "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+     "lines": "65",
+     "path": "core/utils/ask_gpt.py",
+     "quote": "raise ValueError(\"API key is not set\")"
+    },
+    {
+     "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+     "lines": "63",
+     "path": "core/utils/ask_gpt.py",
+     "quote": "if is_local_endpoint(load_key(\"api.base_url\")):"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "videolingo",
+ "model": "claude-haiku-5-5",
+ "release": "v3.2.0",
+ "repo": "https://github.com/Huanshere/VideoLingo",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "29",
+       "path": "core/pipeline.py",
+       "quote": "DUBBING_STEPS = ["
+      },
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "133",
+       "path": "core/pipeline.py",
+       "quote": "def _execute(calls, clear_marker=None):"
+      }
+     ],
+     "text": {
+      "en": "SUBTITLE_STEPS and `DUBBING_STEPS` are lists of pairs (label, calls), and `_execute` runs them in order.",
+      "it": "SUBTITLE_STEPS e `DUBBING_STEPS` sono liste di coppie (etichetta, chiamate), e `_execute` le esegue in ordine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "138",
+       "path": "core/pipeline.py",
+       "quote": "module, function = call.split('.')"
+      },
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "139",
+       "path": "core/pipeline.py",
+       "quote": "getattr(import_module(f\"core.{module}\"), function)()"
+      }
+     ],
+     "text": {
+      "en": "_execute splits each entry into module and function, then uses `import_module` to load the module from the `core` package and call the function.",
+      "it": "_execute divide ogni voce in modulo e funzione, poi usa `import_module` per caricare il modulo dal pacchetto `core` e chiamare la funzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "87",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "text = re.sub(r'<think>.*?</think>', '', resp_content or '', flags=re.DOTALL | re.IGNORECASE)"
+      },
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "91",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "candidates = [block for block in reversed(blocks) if '{' in block] + [text]"
+      }
+     ],
+     "text": {
+      "en": "parse_json_response removes the reasoning blocks and looks for the JSON inside code blocks, using json_repair to repair it.",
+      "it": "parse_json_response elimina i blocchi di ragionamento e cerca il JSON nei blocchi di codice, con json_repair come riparatore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0b0d83c4f43cf9fe61bc98e82206ac45c5fe4e2",
+       "lines": "57",
+       "path": "core/task_runner.py",
+       "quote": "runner._pause_event.wait()"
+      },
+      {
+       "blob": "d0b0d83c4f43cf9fe61bc98e82206ac45c5fe4e2",
+       "lines": "59",
+       "path": "core/task_runner.py",
+       "quote": "raise StopTask()"
+      }
+     ],
+     "text": {
+      "en": "TaskRunner keeps the pause and stop state, and check_cancel blocks the work during a pause and interrupts it if a stop was requested.",
+      "it": "TaskRunner tiene lo stato di pausa e di stop, e check_cancel blocca il lavoro durante la pausa e lo interrompe se è stato chiesto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "15",
+       "path": "core/pipeline.py",
+       "quote": "(\"Word-level transcription and alignment\""
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "58",
+       "path": "core/_4_2_translate.py",
+       "quote": "chunks = split_chunks_by_chars(chunk_size=600, max_i=10)"
+      },
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "34",
+       "path": "core/pipeline.py",
+       "quote": "(\"Generate and merge audio files\", (\"_10_gen_audio.gen_audio\",)),"
+      }
+     ],
+     "text": {
+      "en": "The program is split into numbered modules, one per stage: transcription, translation, dubbing and so on.",
+      "it": "Il programma è diviso in moduli numerati, uno per fase: trascrizione, traduzione, doppiaggio e così via."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+       "lines": "22",
+       "path": "config.yaml",
+       "quote": "target_language: '简体中文'"
+      },
+      {
+       "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+       "lines": "121",
+       "path": "config.yaml",
+       "quote": "tts_method: 'edge_tts'"
+      }
+     ],
+     "text": {
+      "en": "The settings live in a single text file, config.yaml, where you choose the target language and the voice method.",
+      "it": "Le impostazioni stanno in un unico file di testo, config.yaml, dove si sceglie la lingua di destinazione e il metodo della voce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "892be3a2916a6a57b40bf74efcf648ed90031da2",
+       "lines": "37",
+       "path": "core/_1_ytdlp.py",
+       "quote": "def download_video_ytdlp(url, save_path='output', resolution='1080'):"
+      },
+      {
+       "blob": "e93bddbb189d6dd4b7a26bc70eef4bd4097489e9",
+       "lines": "94",
+       "path": "api.py",
+       "quote": "shutil.copy2(source, destination)"
+      }
+     ],
+     "text": {
+      "en": "The video can come from a web address, from which it is downloaded, or be copied from the computer.",
+      "it": "Il video può arrivare da un indirizzo web, da cui viene scaricato, oppure essere copiato dal computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "149",
+       "path": "core/pipeline.py",
+       "quote": "Existing intermediate files support retries."
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "55",
+       "path": "core/_4_2_translate.py",
+       "quote": "@check_file_exists(_4_2_TRANSLATION)"
+      }
+     ],
+     "text": {
+      "en": "Many steps reuse files already created, so resuming an interrupted job can avoid part of the work already done.",
+      "it": "Molti passi riusano i file già creati: riprendere un lavoro interrotto può così evitare parte del lavoro già fatto."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b0747d8a79f029676df7cd408cef56da3f9c71aa",
+       "lines": "13",
+       "path": "docs/pages/globals.css",
+       "quote": "--primary: 222.2 47.4% 11.2%;"
+      },
+      {
+       "blob": "b0747d8a79f029676df7cd408cef56da3f9c71aa",
+       "lines": "7",
+       "path": "docs/pages/globals.css",
+       "quote": "--background: 0 0% 100%;"
+      }
+     ],
+     "text": {
+      "en": "`globals.css` in the documentation site defines colors as HSL variables, such as `--primary`, separated for light and dark themes.",
+      "it": "`globals.css` del sito della documentazione definisce i colori come variabili HSL, come `--primary`, separate per tema chiaro e scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1183fc0ea5ec2851e9a488923700076024620f16",
+       "lines": "28",
+       "path": "docs/tailwind.config.js",
+       "quote": "DEFAULT: 'hsl(var(--primary))',"
+      }
+     ],
+     "text": {
+      "en": "`tailwind.config.js` in the documentation site links these tokens to class names, for example `primary`.",
+      "it": "`tailwind.config.js` del sito della documentazione collega questi token ai nomi di classe, per esempio `primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "862e251f1207618e147e5fa4ac176dc3c721e350",
+       "lines": "3",
+       "path": "docs/components/ui/button.tsx",
+       "quote": "import { cva, type VariantProps } from \"class-variance-authority\""
+      },
+      {
+       "blob": "862e251f1207618e147e5fa4ac176dc3c721e350",
+       "lines": "7",
+       "path": "docs/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      }
+     ],
+     "text": {
+      "en": "`button.tsx` in the documentation site uses `cva` to define the variants default, destructive, outline, secondary, ghost and link.",
+      "it": "`button.tsx` del sito della documentazione usa `cva` per definire le varianti default, destructive, outline, secondary, ghost e link."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "77e9fb789bf225de3ed80bd10e833ba5495a109d",
+       "lines": "5",
+       "path": "docs/components/ui/card.tsx",
+       "quote": "const Card = React.forwardRef<"
+      },
+      {
+       "blob": "77e9fb789bf225de3ed80bd10e833ba5495a109d",
+       "lines": "12",
+       "path": "docs/components/ui/card.tsx",
+       "quote": "\"rounded-xl border bg-card text-card-foreground shadow\","
+      }
+     ],
+     "text": {
+      "en": "`Card` in `card.tsx` of the documentation site is a component built with `React.forwardRef`, with the parts CardHeader and CardContent.",
+      "it": "`Card` in `card.tsx` del sito della documentazione è un componente costruito con `React.forwardRef`, con le parti CardHeader e CardContent."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1183fc0ea5ec2851e9a488923700076024620f16",
+       "lines": "3",
+       "path": "docs/tailwind.config.js",
+       "quote": "darkMode: [\"class\"],"
+      },
+      {
+       "blob": "b0747d8a79f029676df7cd408cef56da3f9c71aa",
+       "lines": "7",
+       "path": "docs/pages/globals.css",
+       "quote": "--background: 0 0% 100%;"
+      }
+     ],
+     "text": {
+      "en": "The documentation site has a light background and a dark version, chosen by the site's system.",
+      "it": "Il sito della documentazione ha uno sfondo chiaro e una versione scura, scelta dal sistema del sito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "862e251f1207618e147e5fa4ac176dc3c721e350",
+       "lines": "13",
+       "path": "docs/components/ui/button.tsx",
+       "quote": "\"bg-primary text-primary-foreground hover:bg-primary/90\","
+      }
+     ],
+     "text": {
+      "en": "The buttons of the documentation site have solid colors and rounded corners, and change tone when the mouse hovers over them.",
+      "it": "I bottoni del sito della documentazione hanno colori pieni e angoli arrotondati, e cambiano tono quando il mouse ci passa sopra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "77e9fb789bf225de3ed80bd10e833ba5495a109d",
+       "lines": "12",
+       "path": "docs/components/ui/card.tsx",
+       "quote": "\"rounded-xl border bg-card text-card-foreground shadow\","
+      }
+     ],
+     "text": {
+      "en": "The cards of the documentation site have a thin border, rounded corners and a light shadow.",
+      "it": "Le schede del sito della documentazione hanno un bordo sottile, angoli arrotondati e un'ombra leggera."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b0747d8a79f029676df7cd408cef56da3f9c71aa",
+       "lines": "77",
+       "path": "docs/pages/globals.css",
+       "quote": "@apply bg-background text-foreground;"
+      }
+     ],
+     "text": {
+      "en": "Normal text on the documentation site uses the theme's foreground color and the site background.",
+      "it": "Il testo normale del sito della documentazione usa il colore di primo piano del tema e lo sfondo del sito."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "148",
+       "path": "core/pipeline.py",
+       "quote": "def get_steps(stage=\"subtitles\", dubbing=False):"
+      },
+      {
+       "blob": "d0b0d83c4f43cf9fe61bc98e82206ac45c5fe4e2",
+       "lines": "18",
+       "path": "core/task_runner.py",
+       "quote": "class TaskRunner:"
+      }
+     ],
+     "text": {
+      "en": "`get_steps` builds the list of steps and the class `TaskRunner` runs it in a background thread.",
+      "it": "`get_steps` costruisce la lista dei passi e la classe `TaskRunner` la esegue in un thread di sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "58",
+       "path": "core/_4_2_translate.py",
+       "quote": "chunks = split_chunks_by_chars(chunk_size=600, max_i=10)"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "25",
+       "path": "core/_4_2_translate.py",
+       "quote": "or sentence_count == max_i:"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "65",
+       "path": "core/_4_2_translate.py",
+       "quote": "with concurrent.futures.ThreadPoolExecutor(max_workers=load_key(\"max_workers\")) as executor:"
+      }
+     ],
+     "text": {
+      "en": "`split_chunks_by_chars` splits the text into chunks of up to about 600 characters and at most 10 sentences per chunk, and translate_all translates them in parallel with `max_workers` threads.",
+      "it": "`split_chunks_by_chars` divide il testo in blocchi di fino a circa 600 caratteri e al massimo 10 frasi per blocco, e translate_all li traduce in parallelo con `max_workers` thread."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "109",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "cached = _load_cache(prompt, resp_type, log_title)"
+      },
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "148",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "_save_cache(model, prompt, resp_content, resp_type, resp, log_title=log_title)"
+      },
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "18",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "GPT_LOG_FOLDER = 'output/gpt_log'"
+      }
+     ],
+     "text": {
+      "en": "`ask_gpt` first reads the cache in the `output/gpt_log` folder, otherwise it calls the model and saves the reply with `_save_cache`.",
+      "it": "`ask_gpt` legge prima la cache nella cartella `output/gpt_log`, altrimenti chiama il modello e salva la risposta con `_save_cache`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "56",
+       "path": "core/_4_2_translate.py",
+       "quote": "def translate_all():"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "47",
+       "path": "core/_4_2_translate.py",
+       "quote": "translation, english_result = translate_lines(chunk,"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "90",
+       "path": "core/_4_2_translate.py",
+       "quote": "chunk_text = ''.join(chunk_lines).lower()"
+      },
+      {
+       "blob": "33b716a7e179754bc76fbe905298ffcf93bf4180",
+       "lines": "96",
+       "path": "core/_4_2_translate.py",
+       "quote": "if best_match[1] < 0.9:"
+      }
+     ],
+     "text": {
+      "en": "`translate_all` matches each result to the right chunk by comparing the source text returned by `translate_lines` with the chunk; if no match exceeds 0.9 it stops with a matching error.",
+      "it": "`translate_all` abbina ogni risultato al blocco giusto confrontando il testo sorgente restituito da `translate_lines` con il blocco; se nessun abbinamento supera 0,9 si ferma con un errore di abbinamento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b57aa07ae07825b6e916275cfb755d56fdf1b69c",
+       "lines": "15",
+       "path": "core/pipeline.py",
+       "quote": "(\"Word-level transcription and alignment\""
+      },
+      {
+       "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+       "lines": "22",
+       "path": "config.yaml",
+       "quote": "target_language: '简体中文'"
+      }
+     ],
+     "text": {
+      "en": "VideoLingo listens to a video's audio, creates subtitles and translates them into the language you choose.",
+      "it": "VideoLingo ascolta l'audio di un video, crea i sottotitoli e li traduce nella lingua che scegli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0b0d83c4f43cf9fe61bc98e82206ac45c5fe4e2",
+       "lines": "1",
+       "path": "core/task_runner.py",
+       "quote": "Single-process sequential runner shared by Streamlit and the local API."
+      }
+     ],
+     "text": {
+      "en": "The steps run one after another, in a single process.",
+      "it": "I passi vengono eseguiti uno dopo l'altro, in un unico processo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+       "lines": "114",
+       "path": "config.yaml",
+       "quote": "pause_before_translate: false"
+      },
+      {
+       "blob": "cebd62d914c5dcbde47fda2d6e69ba2944aec8fe",
+       "lines": "117",
+       "path": "config.yaml",
+       "quote": "pause_after_translate: false"
+      }
+     ],
+     "text": {
+      "en": "You can stop the work before moving on to review terms or translations: there are two optional pauses, off by default.",
+      "it": "Puoi fermare il lavoro prima di andare avanti per rivedere i termini o le traduzioni: sono due pause facoltative, spente di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "65",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "raise ValueError(\"API key is not set\")"
+      },
+      {
+       "blob": "7f6a3e4b138c1d48780a6d0fc3d1cc6a22c52d4e",
+       "lines": "63",
+       "path": "core/utils/ask_gpt.py",
+       "quote": "if is_local_endpoint(load_key(\"api.base_url\")):"
+      }
+     ],
+     "text": {
+      "en": "Without a key for the AI service the program cannot translate, unless the service runs on this computer or on the local network.",
+      "it": "Senza una chiave del servizio di intelligenza artificiale il programma non può tradurre, a meno che il servizio sia su questo computer o sulla rete locale."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.2.0"
+}

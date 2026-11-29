@@ -1,0 +1,545 @@
+{
+ "checked": {
+  "commit": "1d72183dba1a424c16404741982472f98e294253",
+  "content_sha256": "6254147d55ec8dc4d9030f32ad8875d7a366b3c5dcd7200c50b6d0aeb0ab8038"
+ },
+ "commit": "1d72183dba1a424c16404741982472f98e294253",
+ "faq": [
+  {
+   "answer": {
+    "en": "Professional video editing: cuts, color and sound, with panels, workspaces and shortcuts you may already know. It is open source.",
+    "it": "A montare video in modo professionale: tagli, colore e suono, con pannelli, spazi di lavoro e scorciatoie familiari. È un programma open source."
+   },
+   "cites": [
+    {
+     "blob": "2b5607ce9461930b1a999abb8e937ea237e5a392",
+     "lines": "18",
+     "path": "README.md",
+     "quote": "an open-source, professional non-linear video editor"
+    },
+    {
+     "blob": "2b5607ce9461930b1a999abb8e937ea237e5a392",
+     "lines": "76",
+     "path": "README.md",
+     "quote": "familiar panels, workspaces, tools and shortcuts"
+    }
+   ],
+   "question": {
+    "en": "What is FilmCraft for?",
+    "it": "A cosa serve FilmCraft?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A project is a single file and videos are not copied into it: the file keeps the path of each media file and a fingerprint of it, made from its size and a sample of its content. Automatic saves go to an Auto-Save folder next to the project, and preferences live in the system data folder.",
+    "it": "Il progetto è un file unico e i video non vengono copiati dentro: il file conserva il percorso di ogni media e un'impronta del file, fatta dalla dimensione e da un campione del contenuto. I salvataggi automatici vanno nella cartella Auto-Save accanto al progetto, e le preferenze stanno nella cartella dati del sistema."
+   },
+   "cites": [
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "21",
+     "path": "docs/project-files.md",
+     "quote": "Media is referenced by path, never embedded."
+    },
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "292",
+     "path": "docs/project-files.md",
+     "quote": "the size and a 64-bit fingerprint of the size, the first MiB and the last"
+    },
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "142",
+     "path": "docs/project-files.md",
+     "quote": "`Auto-Save` folder next to the project as"
+    },
+    {
+     "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+     "lines": "156",
+     "path": "docs/project-files.md",
+     "quote": "Preferences are stored in `<data dir>/preferences.json`."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer with macOS, Windows or Linux, or a recent browser for the web version.",
+    "it": "Un computer con macOS, Windows o Linux, oppure un browser recente per la versione web."
+   },
+   "cites": [
+    {
+     "blob": "2b5607ce9461930b1a999abb8e937ea237e5a392",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "native on macOS, Windows and Linux, and in the browser via WebAssembly"
+    },
+    {
+     "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+     "lines": "75",
+     "path": "docs/architecture.md",
+     "quote": "the browser app (wasm32): eframe web runner on WebGPU/WebGL2"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "filmcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.21.0",
+ "repo": "https://github.com/storytold/filmcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "4",
+       "path": "docs/project-files.md",
+       "quote": "writing them is `crates/format` (`filmcraft-format`)"
+      },
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "61",
+       "path": "docs/project-files.md",
+       "quote": "| 19 | Script items | Preserves screenplay rows"
+      }
+     ],
+     "text": {
+      "en": "The `filmcraft-format` crate reads and writes project files; the latest documented schema version is 19.",
+      "it": "Il crate `filmcraft-format` legge e scrive i file di progetto; l'ultima versione dello schema documentata è la 19."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "65",
+       "path": "docs/project-files.md",
+       "quote": "upgraded on load, in memory, by a chain of single-step functions"
+      },
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "66",
+       "path": "docs/project-files.md",
+       "quote": "`filmcraft_format::MIGRATIONS`, where entry"
+      },
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "73",
+       "path": "docs/project-files.md",
+       "quote": "never edit a migration that has shipped."
+      }
+     ],
+     "text": {
+      "en": "Older files are upgraded in memory by `MIGRATIONS`: each step is a single function, and shipped steps are never edited.",
+      "it": "Le versioni vecchie vengono aggiornate in memoria da `MIGRATIONS`: ogni passo è una funzione singola, e i passi già rilasciati non si toccano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "70",
+       "path": "docs/architecture.md",
+       "quote": "the egui frontend: docking, panels, timeline, monitors"
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "86",
+       "path": "docs/architecture.md",
+       "quote": "A crate may not depend on a crate in a higher layer."
+      }
+     ],
+     "text": {
+      "en": "The graphical interface is the `ui-egui` crate, built with the egui library and placed above the engine.",
+      "it": "L'interfaccia grafica è il crate `ui-egui`, costruito con la libreria egui e collocato sopra il motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa1bb5c4a846fa3c666be2dd9e09eb160b8386f8",
+       "lines": "3",
+       "path": "crates/automation/Cargo.toml",
+       "quote": "MCP server (rmcp) over the FilmCraft engine"
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "71",
+       "path": "docs/architecture.md",
+       "quote": "MCP server (`rmcp`, stdio), headless or bridged to the running app"
+      }
+     ],
+     "text": {
+      "en": "The `automation` crate offers an MCP server on top of the engine, which can work without a window or connect to the running app.",
+      "it": "Il crate `automation` offre un server MCP sopra il motore, che può lavorare senza finestra o collegarsi all'app in esecuzione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "5",
+       "path": "docs/architecture.md",
+       "quote": "FilmCraft is a Cargo workspace of small crates with strictly enforced layering."
+      }
+     ],
+     "text": {
+      "en": "The program is made of many small pieces, each with one clear job, arranged in levels.",
+      "it": "Il programma è composto da molti piccoli pezzi, ciascuno con un compito preciso, e questi pezzi sono messi in ordine per livelli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "6",
+       "path": "docs/architecture.md",
+       "quote": "every feature can be reached without a window"
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "74",
+       "path": "docs/architecture.md",
+       "quote": "headless CLI: `exec`, `run`, `inspect`, `describe`, `commands`"
+      }
+     ],
+     "text": {
+      "en": "The engine can be used from the command line, from a server for AI agents, or from the graphical window.",
+      "it": "Il motore si usa dalla riga di comando, da un server per agenti AI o dalla finestra grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "3",
+       "path": "docs/project-files.md",
+       "quote": "FilmCraft projects are `.fcproj` files"
+      },
+      {
+       "blob": "06b91b248455aec6b2645643d9c8749fca1f03fe",
+       "lines": "18",
+       "path": "docs/project-files.md",
+       "quote": "`schema_version` is the version of the whole document."
+      }
+     ],
+     "text": {
+      "en": "A project is saved as a text file, in a declared format with its own version number.",
+      "it": "Il progetto si salva in un file di testo, in un formato dichiarato con il suo numero di versione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Every widget reads colours/sizes from"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "48",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "153",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn for_kind(kind: ThemeKind) -> Self {"
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` type holds colors and sizes, and `for_kind` builds the set for each `ThemeKind`.",
+      "it": "Il tipo `Tokens` contiene colori e misure, e `for_kind` costruisce il set per ogni `ThemeKind`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "420",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn install(ctx: &egui::Context, t: &Tokens) {"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "435",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "craft_ui::fonts::load(ctx, fonts);"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "436",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "apply_visuals(ctx, t);"
+      }
+     ],
+     "text": {
+      "en": "`install` loads the fonts, including Inter and JetBrains Mono, and then calls `apply_visuals` to set the colors.",
+      "it": "`install` carica i caratteri, tra cui Inter e JetBrains Mono, e poi chiama `apply_visuals` per impostare i colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "339",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn with_appearance(mut self, highlight: Option<[u8; 3]>, accessible_contrast: bool) -> Self {"
+      }
+     ],
+     "text": {
+      "en": "`with_appearance` adjusts the tokens with a highlight color and an accessible contrast option.",
+      "it": "`with_appearance` modifica i token con un colore di evidenziazione e con un'opzione di contrasto accessibile."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "12",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum ThemeKind {"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "13",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Premiere-style darkest (default)."
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "16",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Slightly lighter grey panels"
+      }
+     ],
+     "text": {
+      "en": "The program has three themes: dark (the default), medium and light.",
+      "it": "Il programma ha tre temi: scuro (il predefinito), medio e chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Every widget reads colours/sizes from"
+      },
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "48",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      }
+     ],
+     "text": {
+      "en": "Colors and sizes of components come from one shared set of values, so the theme applies everywhere.",
+      "it": "Colori e misure dei componenti vengono da un unico insieme di valori, quindi il tema si applica ovunque."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e4e494e4e823ba048526aa93f12780d37116cca9",
+       "lines": "4",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "fonts are Inter + JetBrains Mono (OFL)."
+      }
+     ],
+     "text": {
+      "en": "The fonts are Inter and JetBrains Mono, both under a free license.",
+      "it": "I caratteri sono Inter e JetBrains Mono, entrambi con licenza libera."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "11",
+       "path": "docs/architecture.md",
+       "quote": "Project-changing actions go through `Session::execute(id, params)`."
+      },
+      {
+       "blob": "03128f3eaf4e4202506df8c7bc4fd05a920e90c3",
+       "lines": "851",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "pub fn execute(&mut self, id: &str, params: Value) -> Result<Value> {"
+      }
+     ],
+     "text": {
+      "en": "Actions that change the project go through `Session::execute`, which receives an id and parameters.",
+      "it": "Le azioni che cambiano il progetto passano da `Session::execute`, che riceve un identificativo e dei parametri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "15",
+       "path": "docs/architecture.md",
+       "quote": "Copy-on-write snapshots."
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "16",
+       "path": "docs/architecture.md",
+       "quote": "background readers (playback, export) hold a snapshot without locking"
+      }
+     ],
+     "text": {
+      "en": "The project is shared through an Arc pointer; undo keeps a stack of earlier copies, and playback and export read a copy without locking anything.",
+      "it": "Il progetto viene condiviso tramite un puntatore Arc; l'annullamento usa una pila di copie precedenti, e la riproduzione e l'esportazione leggono una copia senza bloccare nulla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "98",
+       "path": "docs/architecture.md",
+       "quote": "All time is `filmcraft_time::Tick(i64)` at `TICKS_PER_SECOND = 254_016_000_000`."
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "14",
+       "path": "docs/architecture.md",
+       "quote": "Integer ticks, rational frame rates."
+      }
+     ],
+     "text": {
+      "en": "Time is an integer `Tick`, with rational frame rates and no decimal seconds in edit math.",
+      "it": "Il tempo è un intero `Tick`, con frequenze di fotogrammi razionali e nessun calcolo in secondi decimali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "79",
+       "path": "docs/architecture.md",
+       "quote": "The table of layers lives in"
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "86",
+       "path": "docs/architecture.md",
+       "quote": "A crate may not depend on a crate in a higher layer."
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "87",
+       "path": "docs/architecture.md",
+       "quote": "a same-layer edge must be in `SAME_LAYER`"
+      }
+     ],
+     "text": {
+      "en": "The `LAYERS` table requires each crate to depend only on its own or lower layers; links between crates on the same layer must be listed in `SAME_LAYER`, and the cargo xtask layers check verifies it.",
+      "it": "La tabella `LAYERS` impone che ogni crate dipenda solo da livelli uguali o inferiori; i collegamenti tra crate dello stesso livello devono essere elencati in `SAME_LAYER`, e il controllo cargo xtask layers lo verifica."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2b5607ce9461930b1a999abb8e937ea237e5a392",
+       "lines": "76",
+       "path": "README.md",
+       "quote": "FilmCraft is a professional non-linear editor"
+      },
+      {
+       "blob": "2b5607ce9461930b1a999abb8e937ea237e5a392",
+       "lines": "76",
+       "path": "README.md",
+       "quote": "familiar panels, workspaces, tools and shortcuts"
+      }
+     ],
+     "text": {
+      "en": "FilmCraft is a professional program for editing videos: cuts, color and sound, with familiar panels and shortcuts.",
+      "it": "FilmCraft è un programma professionale per montare video: tagli, colore e suono, con pannelli e scorciatoie familiari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2b5607ce9461930b1a999abb8e937ea237e5a392",
+       "lines": "76",
+       "path": "README.md",
+       "quote": "every action in the app is a command that an AI agent can drive"
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "12",
+       "path": "docs/architecture.md",
+       "quote": "Stable id, label, menu path, shortcut, parameter doc"
+      }
+     ],
+     "text": {
+      "en": "Every function of the program is a command, so an AI assistant can carry it out just as a person would.",
+      "it": "Ogni azione del programma è un comando, quindi anche un assistente AI può eseguirla come farebbe una persona."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "102",
+       "path": "docs/architecture.md",
+       "quote": "So frame and sample positions are exact integers, edits never drift"
+      },
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "14",
+       "path": "docs/architecture.md",
+       "quote": "Integer ticks, rational frame rates."
+      }
+     ],
+     "text": {
+      "en": "Time is computed with exact numbers, without rounding: for example at 29.97 frames per second, audio and video stay aligned.",
+      "it": "Il tempo è calcolato con numeri esatti, senza arrotondamenti: per esempio a 29,97 fotogrammi al secondo audio e video restano allineati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76aaceabaf7e90cfa8b4f2cbb49fc28771e0e692",
+       "lines": "179",
+       "path": "docs/architecture.md",
+       "quote": "with the label onto the undo stack (200 entries)."
+      }
+     ],
+     "text": {
+      "en": "Changes can be undone, up to 200 steps.",
+      "it": "Le modifiche si annullano, fino a 200 passi."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.21.0"
+}

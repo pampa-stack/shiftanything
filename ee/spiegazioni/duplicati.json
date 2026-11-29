@@ -1,0 +1,509 @@
+{
+ "checked": {
+  "commit": "87b3098c25d44321f2597ed37d59e3d96d359c3c",
+  "content_sha256": "6cdf4427c001bdb2afd03e1764ced51080d4f5cf7c6b5e6d348a29f43163da7c"
+ },
+ "commit": "87b3098c25d44321f2597ed37d59e3d96d359c3c",
+ "faq": [
+  {
+   "answer": {
+    "en": "It makes backup copies of your files and keeps them safe on a cloud service or a remote server.",
+    "it": "Serve a fare copie di sicurezza dei tuoi file e a conservarle al sicuro su un servizio cloud o su un server remoto."
+   },
+   "cites": [
+    {
+     "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "securely stores encrypted, incremental, and compressed backups on cloud storage services"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Copies are encrypted before they leave your computer and end up in the destination you choose.",
+    "it": "Le copie vengono cifrate prima di lasciare il tuo computer e finiscono nella destinazione che scegli."
+   },
+   "cites": [
+    {
+     "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "Duplicati uses AES-256 encryption (or GNU Privacy Guard) to secure all data before uploading."
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer running Windows, macOS or Linux and a browser. With Docker the web page answers on port 8200.",
+    "it": "Un computer con Windows, macOS o Linux e un browser. Con Docker la pagina web risponde sulla porta 8200."
+   },
+   "cites": [
+    {
+     "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "available for Windows, macOS, and Linux."
+    },
+    {
+     "blob": "756d6b9aa4af7604611b1cb81bbb85eb8a76712c",
+     "lines": "41",
+     "path": "ReleaseBuilder/Resources/Docker/Dockerfile",
+     "quote": "ENV DUPLICATI__WEBSERVICE_PORT=8200"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "duplicati",
+ "model": "claude-haiku-5-5",
+ "release": "v2.4.1.1_stable_2026-11-25",
+ "repo": "https://github.com/duplicati/duplicati",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "aea545867186a8d481ae72590ed844bdc9f44167",
+       "lines": "113",
+       "path": "Duplicati/Server/Program.cs",
+       "quote": "private const string DATABASE_SECRET_VALUE_NAME = \"duplicati-server-encryption-key\";"
+      }
+     ],
+     "text": {
+      "en": "`Program` defines `DATABASE_SECRET_VALUE_NAME`, the name under which the server looks up the key for its database encryption.",
+      "it": "`Program` definisce il nome `DATABASE_SECRET_VALUE_NAME` con cui il server recupera la chiave di cifratura del proprio database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9bd3c18ea3fba61e27ea9939c41c6451ad65ee68",
+       "lines": "53",
+       "path": "Duplicati/Server/WebServerLoader.cs",
+       "quote": "public const string OPTION_PORT = \"webservice-port\";"
+      },
+      {
+       "blob": "9bd3c18ea3fba61e27ea9939c41c6451ad65ee68",
+       "lines": "58",
+       "path": "Duplicati/Server/WebServerLoader.cs",
+       "quote": "public const string OPTION_INTERFACE = \"webservice-interface\";"
+      }
+     ],
+     "text": {
+      "en": "`WebServerLoader` maps `OPTION_PORT` and `OPTION_INTERFACE` to the webservice-port and webservice-interface settings.",
+      "it": "`WebServerLoader` associa le costanti `OPTION_PORT` e `OPTION_INTERFACE` alle opzioni webservice-port e webservice-interface."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "56d44b512230e52af4158fdc99ca893e66f79f97",
+       "lines": "52",
+       "path": "Duplicati/WebserverCore/Services/PreAuthTokenHandler.cs",
+       "quote": "public const string SchemeName = \"PreAuth\";"
+      },
+      {
+       "blob": "56d44b512230e52af4158fdc99ca893e66f79f97",
+       "lines": "66",
+       "path": "Duplicati/WebserverCore/Services/PreAuthTokenHandler.cs",
+       "quote": "authHeader.StartsWith(SchemePrefix, StringComparison.OrdinalIgnoreCase)"
+      }
+     ],
+     "text": {
+      "en": "`PreAuthTokenHandler` reads a token only when the Authorization header starts with the `SchemePrefix` marker.",
+      "it": "`PreAuthTokenHandler` accetta il token solo se l'intestazione Authorization inizia con il prefisso `SchemePrefix`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c365a84de66755a530d577cd741134545dc84e37",
+       "lines": "68",
+       "path": "Duplicati/Service/Runner.cs",
+       "quote": "m_thread = new System.Threading.Thread(m_inProcess ? RunInProcess : RunSpawned);"
+      },
+      {
+       "blob": "c365a84de66755a530d577cd741134545dc84e37",
+       "lines": "69",
+       "path": "Duplicati/Service/Runner.cs",
+       "quote": "m_thread.IsBackground = true;"
+      }
+     ],
+     "text": {
+      "en": "`Runner` starts the server on a background thread, either in the same process or as a spawned one, chosen by `m_inProcess`.",
+      "it": "`Runner` avvia il server su un thread in background, in processo oppure come processo separato, a seconda di `m_inProcess`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c365a84de66755a530d577cd741134545dc84e37",
+       "lines": "69",
+       "path": "Duplicati/Service/Runner.cs",
+       "quote": "m_thread.IsBackground = true;"
+      },
+      {
+       "blob": "756d6b9aa4af7604611b1cb81bbb85eb8a76712c",
+       "lines": "41",
+       "path": "ReleaseBuilder/Resources/Docker/Dockerfile",
+       "quote": "ENV DUPLICATI__WEBSERVICE_PORT=8200"
+      }
+     ],
+     "text": {
+      "en": "Duplicati runs a server in the background and offers a web page in the browser to control it.",
+      "it": "Duplicati ha un server che gira in background e una pagina web per comandarlo dal browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756d6b9aa4af7604611b1cb81bbb85eb8a76712c",
+       "lines": "41",
+       "path": "ReleaseBuilder/Resources/Docker/Dockerfile",
+       "quote": "ENV DUPLICATI__WEBSERVICE_PORT=8200"
+      },
+      {
+       "blob": "756d6b9aa4af7604611b1cb81bbb85eb8a76712c",
+       "lines": "42",
+       "path": "ReleaseBuilder/Resources/Docker/Dockerfile",
+       "quote": "ENV DUPLICATI__WEBSERVICE_INTERFACE=any"
+      }
+     ],
+     "text": {
+      "en": "In the Docker version the web page answers on port 8200 on every network interface.",
+      "it": "Nella versione Docker la pagina web risponde sulla porta 8200 su tutte le interfacce di rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756d6b9aa4af7604611b1cb81bbb85eb8a76712c",
+       "lines": "31",
+       "path": "ReleaseBuilder/Resources/Docker/Dockerfile",
+       "quote": "ENV XDG_CONFIG_HOME=/data"
+      }
+     ],
+     "text": {
+      "en": "In the Docker version the configuration folder is set to /data.",
+      "it": "Nella versione Docker la cartella di configurazione è impostata su /data."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756d6b9aa4af7604611b1cb81bbb85eb8a76712c",
+       "lines": "54",
+       "path": "ReleaseBuilder/Resources/Docker/Dockerfile",
+       "quote": "CMD [\"duplicati-server\"]"
+      }
+     ],
+     "text": {
+      "en": "When the container starts it runs the duplicati-server program as its default command.",
+      "it": "Quando il contenitore parte, lancia il server duplicati-server come comando predefinito."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "33ec9b208589611d0fe7f5d090d16ffd078f2424",
+       "lines": "55",
+       "path": "Duplicati/Server/webroot/theme.html",
+       "quote": "var themes = [\"ngax\", \"ngclient\"];"
+      },
+      {
+       "blob": "33ec9b208589611d0fe7f5d090d16ffd078f2424",
+       "lines": "31",
+       "path": "Duplicati/Server/webroot/theme.html",
+       "quote": "\"default-client=\" +"
+      }
+     ],
+     "text": {
+      "en": "`theme.html` switches between `ngax` and `ngclient` and stores the choice in the `default-client` cookie.",
+      "it": "`theme.html` alterna tra `ngax` e `ngclient` e salva la scelta nel cookie `default-client`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a8ee9f2f737121bc8d9eef1a525038d08a691510",
+       "lines": "4",
+       "path": "Duplicati/Server/webroot/ngclient/package.json",
+       "quote": "Modern Angular Client for Duplicati"
+      }
+     ],
+     "text": {
+      "en": "The `ngclient` client is an Angular application, as its package.json declares.",
+      "it": "Il client `ngclient` è un'applicazione Angular, come dichiarato nel suo package.json."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "41e947682126fe1348b8823396dec128dd3036f3",
+       "lines": "14",
+       "path": "package.json",
+       "quote": "npx lessc Duplicati/Server/webroot/ngax/less/dark.less"
+      },
+      {
+       "blob": "41e947682126fe1348b8823396dec128dd3036f3",
+       "lines": "14",
+       "path": "package.json",
+       "quote": "--use autoprefixer --replace"
+      }
+     ],
+     "text": {
+      "en": "The style build compiles `dark.less` and `default.less` with `lessc` and then passes the CSS through `postcss` with `autoprefixer`.",
+      "it": "La build degli stili compila `dark.less` e `default.less` con `lessc` e poi passa i CSS a `postcss` con `autoprefixer`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2ff600ec021ac165737939b7945bb404cc2e4d4a",
+       "lines": "1",
+       "path": "Duplicati/Server/webroot/oem/root/theme/oem.css",
+       "quote": "/* Placeholder for OEM branding */"
+      }
+     ],
+     "text": {
+      "en": "The OEM branding style file (`oem.css`) is only a placeholder with no real rules.",
+      "it": "Il file di stile del marchio OEM (`oem.css`) è solo un segnaposto senza regole reali."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "33ec9b208589611d0fe7f5d090d16ffd078f2424",
+       "lines": "55",
+       "path": "Duplicati/Server/webroot/theme.html",
+       "quote": "var themes = [\"ngax\", \"ngclient\"];"
+      }
+     ],
+     "text": {
+      "en": "The web panel offers two looks, called ngax and ngclient, and you can pick one.",
+      "it": "Il pannello web offre due aspetti tra cui scegliere, chiamati ngax e ngclient."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33ec9b208589611d0fe7f5d090d16ffd078f2424",
+       "lines": "28",
+       "path": "Duplicati/Server/webroot/theme.html",
+       "quote": "d.setTime(d.getTime() + 90 * 24 * 60 * 60 * 1000);"
+      },
+      {
+       "blob": "33ec9b208589611d0fe7f5d090d16ffd078f2424",
+       "lines": "31",
+       "path": "Duplicati/Server/webroot/theme.html",
+       "quote": "\"default-client=\" +"
+      }
+     ],
+     "text": {
+      "en": "Your choice of look is remembered in the browser for 90 days.",
+      "it": "La scelta dell'aspetto viene ricordata nel browser per 90 giorni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e5df2776221fea8044089ecf2b23d0d3d567e210",
+       "lines": "3",
+       "path": "Duplicati/Server/README.md",
+       "quote": "as a CSS preprocessor and its minify plugin along with it"
+      }
+     ],
+     "text": {
+      "en": "Styles are written in a handier language, Less, and then turned into ordinary CSS.",
+      "it": "Gli stili si scrivono in un linguaggio più comodo, Less, e poi diventano CSS normali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "41e947682126fe1348b8823396dec128dd3036f3",
+       "lines": "14",
+       "path": "package.json",
+       "quote": "npx lessc Duplicati/Server/webroot/ngax/less/dark.less"
+      }
+     ],
+     "text": {
+      "en": "The dark look is generated from its own dedicated source file.",
+      "it": "Il tema scuro viene generato a partire da un file sorgente dedicato."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dd70b50390d4117c4cc7aa8c6593686292c58a61",
+       "lines": "39",
+       "path": "Duplicati/Library/Main/Controller.cs",
+       "quote": "public class Controller : IDisposable, IController"
+      },
+      {
+       "blob": "dd70b50390d4117c4cc7aa8c6593686292c58a61",
+       "lines": "67",
+       "path": "Duplicati/Library/Main/Controller.cs",
+       "quote": "private ITaskControl m_currentTaskControl = null;"
+      },
+      {
+       "blob": "dd70b50390d4117c4cc7aa8c6593686292c58a61",
+       "lines": "62",
+       "path": "Duplicati/Library/Main/Controller.cs",
+       "quote": "// TODO: The m_current* approach here prevents us from having multiple concurrent operations"
+      }
+     ],
+     "text": {
+      "en": "`Controller` implements `IController` and keeps one current task at a time in `m_currentTaskControl`; a TODO comment says this blocks concurrent operations.",
+      "it": "`Controller` implementa `IController` e tiene un solo task corrente alla volta, in `m_currentTaskControl`; un commento TODO segnala che questo impedisce operazioni concorrenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f0a8bc8b441a4b19a5e06c77f04a153e6d665ada",
+       "lines": "47",
+       "path": "Duplicati/Library/Main/Operation/BackupHandler.cs",
+       "quote": "internal class BackupHandler : IDisposable"
+      },
+      {
+       "blob": "f0a8bc8b441a4b19a5e06c77f04a153e6d665ada",
+       "lines": "70",
+       "path": "Duplicati/Library/Main/Operation/BackupHandler.cs",
+       "quote": "if (options.AllowPassphraseChange)"
+      },
+      {
+       "blob": "f0a8bc8b441a4b19a5e06c77f04a153e6d665ada",
+       "lines": "71",
+       "path": "Duplicati/Library/Main/Operation/BackupHandler.cs",
+       "quote": "throw new UserInformationException(Strings.Common.PassphraseChangeUnsupported, \"PassphraseChangeUnsupported\");"
+      }
+     ],
+     "text": {
+      "en": "The constructor of `BackupHandler` throws when the options allow a passphrase change through `AllowPassphraseChange`.",
+      "it": "Il costruttore di `BackupHandler` lancia un'eccezione quando le opzioni permettono di cambiare la passphrase (`AllowPassphraseChange`)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f0a8bc8b441a4b19a5e06c77f04a153e6d665ada",
+       "lines": "194",
+       "path": "Duplicati/Library/Main/Operation/BackupHandler.cs",
+       "quote": "public static HashSet<string> GetBlacklistedPaths(Options options)"
+      },
+      {
+       "blob": "f0a8bc8b441a4b19a5e06c77f04a153e6d665ada",
+       "lines": "201",
+       "path": "Duplicati/Library/Main/Operation/BackupHandler.cs",
+       "quote": "options.Dbpath + \"-wal\","
+      }
+     ],
+     "text": {
+      "en": "`GetBlacklistedPaths` leaves out the database side files, the journal, write-ahead log and shared-memory files, built from `Dbpath`.",
+      "it": "`GetBlacklistedPaths` esclude dalla copia i file accessori del database (journal, wal e shm) costruiti a partire da `Dbpath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f0a8bc8b441a4b19a5e06c77f04a153e6d665ada",
+       "lines": "178",
+       "path": "Duplicati/Library/Main/Operation/BackupHandler.cs",
+       "quote": "The USN change journal cannot be combined with a source that tracks its own changes"
+      }
+     ],
+     "text": {
+      "en": "GetChangeTrackingAsync stops with an error when the USN journal is on while a source tracks its own changes.",
+      "it": "GetChangeTrackingAsync interrompe il lavoro se il journal USN è attivo insieme a una sorgente che traccia da sola le proprie modifiche."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "securely stores encrypted, incremental, and compressed backups on cloud storage services"
+      }
+     ],
+     "text": {
+      "en": "Duplicati is a free, open-source program that keeps encrypted copies of your files on cloud services and remote servers.",
+      "it": "Duplicati è un programma gratuito e open source che salva copie di sicurezza cifrate su servizi cloud e su server remoti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+       "lines": "35",
+       "path": "README.md",
+       "quote": "Only initial backup is with full contents, all additional backups are differential to save bandwidth and storage"
+      }
+     ],
+     "text": {
+      "en": "The first save copies everything, while later saves send only the changes, which keeps storage and connection use low.",
+      "it": "Il primo salvataggio copia tutto, quelli successivi inviano solo le modifiche, e così si risparmiano spazio e connessione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+       "lines": "36",
+       "path": "README.md",
+       "quote": "Built-in scheduler ensures backups stay up-to-date automatically."
+      }
+     ],
+     "text": {
+      "en": "A built-in planner starts the saves on its own, so you never have to remember them.",
+      "it": "Un programma di pianificazione integrato avvia i salvataggi da solo, così non devi ricordarteli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae603aa24d3bb749777a594a8d73bac8b7dc35a9",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "available for Windows, macOS, and Linux."
+      }
+     ],
+     "text": {
+      "en": "The program runs on Windows, macOS and Linux.",
+      "it": "Il programma funziona su Windows, macOS e Linux."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.4.1.1_stable_2026-11-25"
+}

@@ -70,6 +70,7 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
         return macos::read_bundle(app, &rec.path);
     }
     Some(Installed {
+        left_alone: None,
         // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
         version: version::parse(&rec.version)
             .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
@@ -948,6 +949,7 @@ pub mod linux {
                         .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
                 });
             return Some(Installed {
+                left_alone: None,
                 version: packages::version_of(p),
                 source: p.manager,
                 location,
@@ -977,6 +979,7 @@ pub mod linux {
     ) -> Installed {
         let version = version.or_else(|| probe(&path, app));
         Installed {
+            left_alone: None,
             version,
             source: InstallSource::AppImage,
             location: path.display().to_string(),
@@ -1004,6 +1007,7 @@ pub mod linux {
         let owned =
             [owned_by_dpkg(&bin), owned_by_rpm(&bin), has_pacman_db().then(|| owned_by_pacman(&bin)).flatten()].into_iter().flatten().next()?;
         Some(Installed {
+            left_alone: None,
             version: packages::version_of(&owned),
             source: owned.manager,
             location: bin.display().to_string(),
@@ -1044,6 +1048,7 @@ pub mod linux {
     fn detect_system_install(app: &CraftApp) -> Option<Installed> {
         let bin = find_binary(app.id)?;
         Some(Installed {
+            left_alone: None,
             version: binary_version(&bin, app),
             source: InstallSource::Binary,
             location: bin.display().to_string(),
@@ -1257,6 +1262,7 @@ mod tests {
     fn an_installer_copy_of_a_pre_release_reads_as_the_release_the_launcher_installed() {
         const CODE: &str = "{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}";
         let msi = |v: &str, code: &str| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),
@@ -1285,6 +1291,7 @@ mod tests {
     fn a_recorded_release_describes_only_the_copy_it_matches() {
         const CODE: &str = "{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}";
         let msi = |v: &str| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),

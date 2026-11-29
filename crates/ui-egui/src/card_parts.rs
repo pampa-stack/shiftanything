@@ -58,6 +58,7 @@ mod tests {
     fn entry(installed: &str, latest: &str) -> AppEntry {
         let mut e = AppEntry::new(CraftApp::by_id("photocraft").unwrap());
         e.installed = Some(Installed {
+            left_alone: None,
             version: version::parse(installed),
             source: InstallSource::Msi,
             location: String::new(),

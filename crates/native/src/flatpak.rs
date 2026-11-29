@@ -336,6 +336,7 @@ mod linux {
             Ok(Status {
                 installable: managed,
                 installed: Some(Installed {
+                    left_alone: None,
                     version: version_label.and_then(version::parse),
                     source: InstallSource::Flatpak,
                     location: location.display().to_string(),

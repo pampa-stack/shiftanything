@@ -77,6 +77,7 @@ fn events() -> Vec<Event> {
         let latest = LatestRelease::Found(release);
         ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::ArtCraftApi });
         let installed = matches!(app.id, "photocraft" | "lightcraft").then(|| Installed {
+            left_alone: None,
             version: version::parse(if app.id == "photocraft" { "0.23.0" } else { "0.5.0" }),
             source: InstallSource::Msi,
             location: format!("C:\\Program Files\\{}\\{}.exe", app.name, app.id),

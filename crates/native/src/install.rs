@@ -4137,6 +4137,7 @@ mod tests {
         use artcraft_launcher_core::curated::{NAPS2, NAPS2_LINUX_FLATPAK_ID};
 
         let user_bundle = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Flatpak,
             location: NAPS2_LINUX_FLATPAK_ID.into(),
@@ -4472,6 +4473,7 @@ mod tests {
         let unavailable = InstallLocations { root: Some(dir.path().join("missing").display().to_string()), ..Default::default() };
         assert_eq!(destination(app, PackageKind::PortableZip, None, Some(&old), &unavailable).unwrap(), None);
         let msi = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Msi,
             location: dir.path().join("MSI/PhotoCraft/photocraft.exe").display().to_string(),
@@ -4491,6 +4493,7 @@ mod tests {
         let path = dir.path().join("old.AppImage");
         let rec = record("0.5.0", PackageKind::AppImage, path.clone(), vec![], false);
         let launcher = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Launcher,
             location: path.display().to_string(),
@@ -4500,6 +4503,7 @@ mod tests {
             installation: None,
         };
         let users = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::AppImage,
             location: "/home/me/AppImages/p.AppImage".into(),
@@ -4816,6 +4820,7 @@ mod tests {
     #[test]
     fn each_way_back_is_allowed_only_for_the_install_it_can_undo() {
         let installed = |source| Installed {
+            left_alone: None,
             version: version::parse("0.5.0"),
             source,
             location: String::new(),
@@ -4908,6 +4913,7 @@ mod tests {
             let paths = Paths::under(&dir.path().join(name));
             let http = Http::new().unwrap();
             let installed = Installed {
+                left_alone: None,
                 version: version::parse("0.4.0"),
                 source,
                 location: location.display().to_string(),
@@ -5498,6 +5504,7 @@ mod tests {
     #[test]
     fn updates_keep_the_installed_format() {
         let inst = |source| Installed {
+            left_alone: None,
             version: None,
             source,
             location: String::new(),
@@ -5523,6 +5530,7 @@ mod tests {
     #[test]
     fn only_the_release_arch_package_is_updated_by_the_launcher() {
         let pacman = |name: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Pacman,
             location: String::new(),
@@ -5559,6 +5567,7 @@ mod tests {
     #[test]
     fn aur_packages_are_not_updated_as_arch_pkg() {
         let pacman = |name: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Pacman,
             location: String::new(),
@@ -5589,6 +5598,7 @@ mod tests {
     fn only_an_apps_own_older_flatpak_id_is_retired() {
         use super::linux::former_flatpak;
         let flatpak = |id: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Flatpak,
             location: id.into(),
@@ -5610,6 +5620,7 @@ mod tests {
     #[test]
     fn release_arch_packages_are_updated_as_arch_pkg() {
         let pacman = |name: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Pacman,
             location: String::new(),
@@ -5629,6 +5640,7 @@ mod tests {
     fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
         let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
         let flatpark_installed = Installed {
+            left_alone: None,
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.photocraft".into(),
@@ -5649,6 +5661,7 @@ mod tests {
 
         // When installed under a former bundle ID, the hint targets that detected ID
         let former_installed = Installed {
+            left_alone: None,
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.photocraft-old".into(),
@@ -5664,6 +5677,7 @@ mod tests {
         );
 
         let bundle_installed = Installed {
+            left_alone: None,
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.photocraft".into(),
@@ -5749,6 +5763,7 @@ mod tests {
         let release = Release { version: version::parse("0.4.0"), tag: "v0.4.0".into(), ..Release::default() };
         let asset = Asset { name: "materialcraft-0.4.0-linux-x86_64.AppImage".into(), ..Asset::default() };
         let installed = Installed {
+            left_alone: None,
             version: version::parse("0.5.0"),
             source: InstallSource::Launcher,
             location: dir.path().join("MaterialCraft.AppImage").display().to_string(),

@@ -187,6 +187,7 @@ mod tests {
 
     fn inst(v: &str) -> Installed {
         Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Launcher,
             location: String::new(),

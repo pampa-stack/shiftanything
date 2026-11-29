@@ -3818,6 +3818,7 @@ mod tests {
         });
         let app = CraftApp::by_id("photocraft").unwrap();
         let installed = Installed {
+            left_alone: None,
             version: version::parse("0.5.0"),
             source: InstallSource::Flatpak,
             location: String::new(),
@@ -3868,6 +3869,7 @@ mod tests {
         });
         let app = CraftApp::by_id("photocraft").unwrap();
         let installed = Installed {
+            left_alone: None,
             version: version::parse("0.5.0"),
             source: InstallSource::Flatpak,
             location: String::new(),
@@ -3901,6 +3903,7 @@ mod tests {
     #[test]
     fn a_downgrade_is_only_a_version_chosen_by_name_below_the_installed_one() {
         let installed = Installed {
+            left_alone: None,
             version: version::parse("0.14.0"),
             source: InstallSource::MacApp,
             location: String::new(),
@@ -3925,6 +3928,7 @@ mod tests {
     fn only_a_version_chosen_by_name_below_the_installed_one_looks_for_a_package_to_put_back() {
         let app = CraftApp::by_id("filmcraft").unwrap();
         let installed = Installed {
+            left_alone: None,
             version: version::parse("0.14.0"),
             source: InstallSource::Msi,
             location: String::new(),
@@ -3960,6 +3964,7 @@ mod tests {
 
     fn msi_copy(v: &str) -> Installed {
         Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),
@@ -5073,6 +5078,7 @@ mod tests {
         release.assets.retain(|a| !a.name.ends_with(".AppImage"));
         assert!(planned_asset(app, &release, platform, &options, None, None).is_none());
         let existing = Installed {
+            left_alone: None,
             version: None,
             source: artcraft_launcher_core::InstallSource::Deb,
             location: "/usr/bin/materialcraft".into(),
@@ -5278,6 +5284,7 @@ mod tests {
     /// A copy of [`APP`] at `version`, installed the way `source` says.
     fn copy_of(version: &str, source: InstallSource, location: &str) -> Installed {
         Installed {
+            left_alone: None,
             version: artcraft_launcher_core::version::parse(version),
             source,
             location: location.into(),
@@ -5656,6 +5663,7 @@ mod tests {
             return;
         };
         let host_flatpak = || Installed {
+            left_alone: None,
             version: version::parse("99.0.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.materialcraft".into(),
@@ -6050,6 +6058,7 @@ mod tests {
 
     fn copy(v: &str) -> Installed {
         Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Deb,
             location: String::new(),

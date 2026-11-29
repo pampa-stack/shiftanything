@@ -1,0 +1,25 @@
+{
+ "catture": [
+  {
+   "file": "autocad-it.png",
+   "sha256": "fb845a0e83f47c79bd0ae440ebcfca5694b103682fa47bd986002f5b56a8b204",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri, SH*FTER su AutoCAD in italiano"
+  },
+  {
+   "file": "autocad-it-dettaglio.png",
+   "sha256": "da60c3ae703b57bd1eeb40bf79e13e1a19a4d08ad3d9e5f425e059471ff082e0",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri, dettaglio delle funzioni di LibreCAD"
+  },
+  {
+   "file": "autocad-en.png",
+   "sha256": "d9eb2bddce71d3f44f1a28a27764a0aac258ee56f560e749a7e9586bf46c61da",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, profilo isolato, finestra dell'app Tauri, SH*FTER su AutoCAD in inglese"
+  }
+ ]
+}

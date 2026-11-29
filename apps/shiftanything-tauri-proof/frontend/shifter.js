@@ -470,7 +470,7 @@
       const coverage = node('td', undefined, 'sh-rate');
       const documented = score.supported + score.partial + score.unsupported;
       coverage.append(node('strong', score.coverage + '%'), ' ', node('span', score.supported + '/' + documented, 'dim'));
-      if (score.unverified > 0) coverage.append(' ', node('span', labels.toVerify + ': ' + score.unverified, 'dim'));
+      if (score.unverified > 0) coverage.append(' ', node('span', '· ' + labels.toVerify + ': ' + score.unverified, 'dim'));
       coverage.append(coverageInfo(app, selected));
       row.append(coverage);
       const source = evidenceByApp.get(app.id);

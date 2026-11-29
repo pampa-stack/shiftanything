@@ -1,3 +1,4 @@
+use super::CheckError;
 #[cfg(target_os = "linux")]
 use super::deb;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
@@ -69,9 +70,18 @@ pub(super) fn configure(context: &mut Context<Wry>, isolated: bool) -> Result<Ch
         return Err("channel_disabled");
     }
     let (channel, public_key) = channel(ENDPOINT, PUBLIC_KEY)?;
-    installed_path().map_err(|_| "installation_unsupported")?;
+    if !check_only_proof() {
+        installed_path().map_err(|_| "installation_unsupported")?;
+    }
     context.config_mut().plugins.0.insert("updater".into(), plugin_config(public_key));
     Ok(channel)
+}
+
+/// A debug build started with `SHIFT_UPDATE_CHECK_PROOF=1` checks for updates even where it is not the installed package, so a
+/// proof can watch a real check on a plain build. Installing still needs the installed package (`install` asks `installed_path`)
+/// and refuses. A release build has no such branch.
+fn check_only_proof() -> bool {
+    cfg!(debug_assertions) && std::env::var_os("SHIFT_UPDATE_CHECK_PROOF").is_some_and(|value| value == "1")
 }
 
 /// The updater plugin's settings. Its `Config` accepts unknown keys, so a misspelt flag would be dropped silently.
@@ -88,23 +98,65 @@ fn limits(client: reqwest::ClientBuilder, idle: Duration) -> reqwest::ClientBuil
     client.connect_timeout(CONNECT_LIMIT).read_timeout(idle)
 }
 
-pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Update>, &'static str> {
+/// A body that arrived whole but is not what was asked for (not JSON) against one that did not arrive whole: `reqwest` calls
+/// both a decode error, and only the first has the JSON parser's error among its causes.
+fn unreadable_content(error: &reqwest::Error) -> bool {
+    let mut cause = std::error::Error::source(error);
+    while let Some(inner) = cause {
+        if inner.is::<serde_json::Error>() {
+            return true;
+        }
+        cause = inner.source();
+    }
+    false
+}
+
+/// Why a check failed, in a word the window can say to anyone: `network` (no complete answer from the server: nothing
+/// reached, or the line stopped before the answer was whole), `server` (it answered, with an error status, a file that cannot
+/// be read, or none for this platform: for us, GitHub) or `other`. The plugin does not check any signature here: that happens at the download.
+fn classify(error: &tauri_plugin_updater::Error) -> &'static str {
+    use tauri_plugin_updater::Error;
+    match error {
+        Error::Reqwest(error)
+            if error.is_connect()
+                || error.is_timeout()
+                || error.is_request()
+                || error.is_body()
+                || (error.is_decode() && !unreadable_content(error)) =>
+        {
+            "network"
+        }
+        // The server was reached and what came back is wrong. A client that could not even be built (no certificate store, a bad
+        // address) is ours, not GitHub's: it stays `other`.
+        Error::Reqwest(error) if error.is_decode() || error.is_status() || error.is_redirect() => "server",
+        Error::ReleaseNotFound
+        | Error::TargetNotFound(_)
+        | Error::TargetsNotFound(_)
+        | Error::Serialization(_)
+        | Error::Semver(_)
+        | Error::Network(_) => "server",
+        _ => "other",
+    }
+}
+
+pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Update>, CheckError> {
     let builder = app.updater_builder();
     // Keep the launcher usable if Windows refuses to start the setup; a successful start exits the process.
     #[cfg(windows)]
     let builder = builder.on_before_exit(|| {});
+    let invalid_channel = |_| CheckError { code: "channel_invalid", reason: "other" };
     let updater = builder
         .endpoints(vec![channel.endpoint.clone()])
-        .map_err(|_| "channel_invalid")?
+        .map_err(invalid_channel)?
         .timeout(Duration::from_secs(15))
         .target(TARGET)
         .configure_client(|client| limits(client.https_only(true), DOWNLOAD_IDLE))
         .build()
-        .map_err(|_| "channel_invalid")?;
-    let mut update = updater.check().await.map_err(|_| "check_failed")?;
+        .map_err(invalid_channel)?;
+    let mut update = updater.check().await.map_err(|error| CheckError { code: "check_failed", reason: classify(&error) })?;
     if let Some(update) = &mut update {
         if !trusted_download(&channel.endpoint, &update.download_url) || update.signature.trim().is_empty() {
-            return Err("release_invalid");
+            return Err(CheckError { code: "release_invalid", reason: "release" });
         }
         update.timeout = Some(DOWNLOAD_TOTAL);
     }
@@ -335,7 +387,10 @@ fn installed_path() -> Result<PathBuf, &'static str> {
 mod tests {
     #[cfg(target_os = "linux")]
     use super::elevated_error;
-    use super::{DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, limits, nsis_setup, plugin_config, trusted_download, trusted_url};
+    use super::{
+        DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, classify, limits, nsis_setup, plugin_config, trusted_download, trusted_url,
+        unreadable_content,
+    };
     use base64::Engine as _;
 
     #[cfg(target_os = "linux")]
@@ -506,6 +561,61 @@ mod tests {
         let result = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2)));
         // This client has no total limit, so only the idle limit can have cut it.
         assert!(result.is_err_and(|error| error.is_timeout()));
+    }
+
+    /// Errors a check really gives, made by the same client code: a port nobody listens on, a line that goes silent
+    /// and an answer that is not JSON. (`updater.check()` never gives a signature error: that is checked at the download.)
+    #[test]
+    fn a_failed_check_is_told_by_why_from_the_errors_the_plugin_really_gives() {
+        use tauri_plugin_updater::Error;
+        let closed = {
+            let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            listener.local_addr().unwrap()
+        };
+        let refused = fetch(reqwest::Client::builder(), closed).unwrap_err();
+        assert!(refused.is_connect(), "the premise: a closed port is a connect error");
+        assert_eq!(classify(&Error::Reqwest(refused)), "network");
+
+        let silent = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2))).unwrap_err();
+        assert!(silent.is_timeout(), "the premise: a silent line is a timeout");
+        assert_eq!(classify(&Error::Reqwest(silent)), "network");
+
+        // The line drops after the headers, with the body half sent: the answer never arrived whole.
+        let cut = {
+            use std::io::{Read, Write};
+            let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            let address = listener.local_addr().unwrap();
+            std::thread::spawn(move || {
+                let Ok((mut socket, _)) = listener.accept() else { return };
+                let _ = socket.read(&mut [0u8; 1024]);
+                let _ = socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\nxxxxxxxxxx");
+            });
+            fetch(reqwest::Client::builder(), address).unwrap_err()
+        };
+        assert!(cut.is_body() || cut.is_decode(), "the premise: a body cut short is a body or decode error, never a connect one");
+        assert!(!unreadable_content(&cut), "the premise: a cut body is not unreadable content");
+        assert_eq!(classify(&Error::Reqwest(cut)), "network");
+
+        // The server answers 200 with something that is not the release file.
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        let garbled = tauri::async_runtime::block_on(async {
+            let address = serve(1, Duration::ZERO, None);
+            reqwest::Client::new().get(format!("http://{address}/")).send().await?.json::<serde_json::Value>().await
+        })
+        .unwrap_err();
+        assert!(garbled.is_decode(), "the premise: a body that is not JSON is a decode error");
+        assert_eq!(classify(&Error::Reqwest(garbled)), "server");
+
+        // A client that could not be built (here: an address that does not parse) never reached any server.
+        let unbuilt = tauri::async_runtime::block_on(reqwest::Client::new().get("http://[::1").send()).unwrap_err();
+        assert!(unbuilt.is_builder(), "the premise: a bad address is a builder error");
+        assert_eq!(classify(&Error::Reqwest(unbuilt)), "other");
+
+        // A 404 or 5xx is not an error of its own: the plugin ends with `ReleaseNotFound`.
+        assert_eq!(classify(&Error::ReleaseNotFound), "server");
+        assert_eq!(classify(&Error::TargetNotFound("linux-x86_64-deb".into())), "server");
+        assert_eq!(classify(&Error::Network("503".into())), "server");
+        assert_eq!(classify(&Error::EmptyEndpoints), "other");
     }
 
     /// The two limits only matter if `check` applies them to the update it hands back. Building a real

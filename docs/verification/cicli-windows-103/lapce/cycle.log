@@ -1,0 +1,82 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.4.5
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\lapce-v0.4.5.json
+OFFICIAL https://github.com/lapce/lapce/releases/download/v0.4.5/Lapce-windows.msi bytes=20660224 sha256=c7ef946790da78656669433e2e99b259e42d67cbb190133f9b84b40dda02fbf0
+PINNED v0.4.5 from GitHub
+AFTER version=0.4.5 source=Msi location=C:\Program Files\Lapce\lapce.exe package={8A99BADB-A840-4151-81DC-0DBC9E80C620}
+VERIFIED Lapce-windows.msi v0.4.5 bytes=20660224 sha256=c7ef946790da78656669433e2e99b259e42d67cbb190133f9b84b40dda02fbf0
+PASS install 7.1s: Lapce installed: 0.4.5
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\lapce.txt
+### launch
+BEFORE version=0.4.5 source=Msi location=C:\Program Files\Lapce\lapce.exe package={8A99BADB-A840-4151-81DC-0DBC9E80C620}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name    Id MainWindowTitle FileVersion Path                            
+----    -- --------------- ----------- ----                            
+lapce 9956 Lapce                       C:\Program Files\Lapce\lapce.exe
+
+### window
+WINDOW 0 0 800 600 Lapce
+### close
+
+Name    Id MainWindowTitle FileVersion Path                            
+----    -- --------------- ----------- ----                            
+lapce 9956 Lapce                       C:\Program Files\Lapce\lapce.exe
+
+CLOSED 1
+### update v0.4.6
+BEFORE version=0.4.5 source=Msi location=C:\Program Files\Lapce\lapce.exe package={8A99BADB-A840-4151-81DC-0DBC9E80C620}
+RELEASE_JSON C:\sq\w103\releases\lapce-v0.4.6.json
+OFFICIAL https://github.com/lapce/lapce/releases/download/v0.4.6/Lapce-windows.msi bytes=20393984 sha256=1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b
+AFTER version=0.4.6 source=Msi location=C:\Program Files\Lapce\lapce.exe package={9B72D873-96FA-43C5-A2BE-EE364BA4B896}
+VERIFIED Lapce-windows.msi v0.4.6 bytes=20393984 sha256=1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b
+PASS update 4.4s: Lapce updated to 0.4.6
+EXIT=0
+### signature
+
+Path   : C:\Program Files\Lapce\lapce.exe
+Status : NotSigned
+Signer : 
+
+### launch
+BEFORE version=0.4.6 source=Msi location=C:\Program Files\Lapce\lapce.exe package={9B72D873-96FA-43C5-A2BE-EE364BA4B896}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name     Id MainWindowTitle FileVersion Path                            
+----     -- --------------- ----------- ----                            
+lapce 11312 Lapce                       C:\Program Files\Lapce\lapce.exe
+
+### window
+WINDOW 0 0 800 600 Lapce
+### close
+
+Name     Id MainWindowTitle FileVersion Path                            
+----     -- --------------- ----------- ----                            
+lapce 11312 Lapce                       C:\Program Files\Lapce\lapce.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=0.4.6 source=Msi location=C:\Program Files\Lapce\lapce.exe package={9B72D873-96FA-43C5-A2BE-EE364BA4B896}
+AFTER none
+PASS uninstall 1.3s: Lapce was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\lapce.txt
+EXE_PRESENT C:\Program Files\Lapce\lapce.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T15:36:16Z
+{'return': {}}
+SCREEN 1280x800 CROP 0 0 800 600 PNG 800x600 /var/tmp/shift-103-hashes.ph88Al/run/evidence/lapce/open-old.png
+### capture open-new.png 2026-11-29T15:36:56Z
+{'return': {}}
+SCREEN 1280x800 CROP 0 0 800 600 PNG 800x600 /var/tmp/shift-103-hashes.ph88Al/run/evidence/lapce/open-new.png

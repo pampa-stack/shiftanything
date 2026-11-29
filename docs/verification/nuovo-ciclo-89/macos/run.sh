@@ -53,7 +53,7 @@ spctl --status || true
 launch_args=""
 run_phase() {
     env -i HOME="$profile" CFFIXED_USER_HOME="$profile" TMPDIR="$profile/tmp" PATH=/usr/bin:/bin:/usr/sbin:/sbin \
-        SHIFT89_LAUNCH_ARGS="$launch_args" "$root/shift89-cycle" "$id" "$1"
+        SHIFT89_LAUNCH_ARGS="$launch_args" SHIFT89_PIN_UPDATE="${SHIFT89_PIN_UPDATE:-0}" "$root/shift89-cycle" "$id" "$1"
 }
 check_bundle() {
     local bundle
@@ -84,7 +84,7 @@ for _ in $(seq 1 60); do
 done
 printf 'PROCESSES %s\n' "$(pgrep -fl "^$profile/Applications/" | cut -c1-200 | tr '\n' ';')"
 capture="-l"
-if [[ -z "$window" && ( $id == ollama || $id == osaurus ) ]]; then
+if [[ -z "$window" && ( $id == ollama || $id == osaurus || $id == localai ) ]]; then
     # These live in the menu bar: no app window opens. Their local servers answer instead.
     if [[ $id == ollama ]]; then
         for _ in $(seq 1 30); do curl -fsS -m 2 http://127.0.0.1:11434/api/version > "$out/api-version.json" 2>/dev/null && break; sleep 1; done
@@ -96,13 +96,17 @@ if [[ -z "$window" && ( $id == ollama || $id == osaurus ) ]]; then
 fi
 [[ -n "$window" || -z "$capture" ]] || { echo "FAIL no window"; exit 1; }
 sleep "${SHIFT89_SETTLE:-8}"
+shot="$out/open-new.png"
 if [[ -n "$capture" ]]; then
     window=$("$root/winid" $(pgrep -f "^$profile/Applications/") | head -1 | cut -d' ' -f1)
     capture="-l$window"
 else
     capture="-m"
+    # The whole screen shows the tester's desktop: keep it out of the evidence folder and
+    # publish only a crop of the app's own dialog or icon, read before committing.
+    shot="$root/private-screen-$id.png"
 fi
-rm -f "$out/open-new.png" "$out/.captured"
+rm -f "$shot" "$out/.captured"
 # Terminal holds the Screen Recording permission; ssh sessions do not.
 bundle=$(find "$profile/Applications" -maxdepth 1 -name '*.app' | head -1)
 # Chromium-based apps stop painting a covered window: bring this copy forward first.
@@ -111,7 +115,8 @@ cat > "$root/capture-$id.command" <<EOF
 /usr/bin/open -a "$bundle"
 sleep 4
 "$root/winlist" $(pgrep -f "^$profile/Applications/" | tr '\n' ' ') > "$out/windows.txt" 2>&1
-/usr/sbin/screencapture -x -o $capture "$out/open-new.png"
+/usr/sbin/screencapture -x -o $capture "$shot"
+/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$bundle/Contents/Info.plist" > "$out/version-at-capture.txt" 2>&1
 touch "$out/.captured"
 exit 0
 EOF
@@ -119,8 +124,9 @@ chmod 700 "$root/capture-$id.command"
 open -a Terminal "$root/capture-$id.command"
 for _ in $(seq 1 30); do [[ -f "$out/.captured" ]] && break; sleep 1; done
 rm -f "$root/capture-$id.command" "$out/.captured"
-[[ -s "$out/open-new.png" ]] || { echo "FAIL no capture"; exit 1; }
-printf 'CAPTURE %s %s\n' "$capture" "$(file -b "$out/open-new.png")"
+[[ -s "$shot" ]] || { echo "FAIL no capture"; exit 1; }
+printf 'CAPTURE %s %s\n' "$capture" "$(file -b "$shot")"
+printf 'VERSION AT CAPTURE %s\n' "$(cat "$out/version-at-capture.txt")"
 stop_app
 run_phase remove
 test "$(cat "$profile/synthetic-user-data.txt")" = 'synthetic user data'

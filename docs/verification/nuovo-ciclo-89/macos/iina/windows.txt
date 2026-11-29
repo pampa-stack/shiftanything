@@ -1,0 +1,10 @@
+16062 9740 layer=0 onscreen=false alpha=1 500x500 name=
+16062 9739 layer=0 onscreen=1 alpha=1 560x440 name=
+16062 9737 layer=0 onscreen=false alpha=1 1470x33 name=
+16062 9736 layer=0 onscreen=false alpha=1 1470x33 name=
+16062 9738 layer=0 onscreen=false alpha=1 1470x33 name=
+16062 9734 layer=0 onscreen=false alpha=1 600x432 name=User Scripts — User Scripts
+16062 9731 layer=0 onscreen=false alpha=1 600x432 name=Window — OpenSubtitles
+16062 9733 layer=3 onscreen=false alpha=1 250x397 name=Colori
+16062 9735 layer=0 onscreen=false alpha=1 1470x33 name=
+16062 9730 layer=0 onscreen=1 alpha=1 740x620 name=In evidenza

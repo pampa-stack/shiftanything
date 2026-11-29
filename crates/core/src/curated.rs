@@ -2252,7 +2252,9 @@ pub const LOCALAI: crate::CraftApp = crate::CraftApp {
     repo: "mudler/LocalAI",
     former_repo: None,
     former_ids: &[],
-    former_names: &[],
+    // The macOS bundle was `local-ai-launcher.app` until 5.0.1 and is `LocalAI.app` from 5.1.0.
+    // Former names also match Windows uninstall records; LocalAI has no reviewed Windows MSI.
+    former_names: &["local-ai-launcher"],
     former_bundles: &[],
     color: [56, 113, 193],
     ink_light: [30, 82, 148],
@@ -2262,7 +2264,7 @@ pub const LOCALAI: crate::CraftApp = crate::CraftApp {
     msi_publisher: None,
     bundle: Some("io.localai.launcher"),
     site: Some("https://localai.io/"),
-    mac_bundle_name: Some("local-ai-launcher"),
+    mac_bundle_name: Some("LocalAI"),
     mac_team: Some("34F3GGU9A6"),
 };
 
@@ -4492,6 +4494,15 @@ mod recipe_tests {
         }
         assert!(selected(&release::Release { prerelease: true, ..verified.clone() }, mac).is_none());
         assert!(selected(&release::Release { tag: "26.8.3.1".into(), ..verified.clone() }, mac).is_none());
+    }
+
+    #[test]
+    fn localai_finds_its_mac_bundle_under_the_old_and_the_new_name() {
+        // LocalAI 5.1.0 renamed `local-ai-launcher.app` to `LocalAI.app`: the new DMG and a 5.0.x
+        // copy installed earlier must both be found, or the update stops.
+        let names: Vec<_> = super::LOCALAI.mac_bundle_names().collect();
+        assert!(names.contains(&"LocalAI"));
+        assert!(names.contains(&"local-ai-launcher"));
     }
 
     #[test]

@@ -156,12 +156,32 @@ fn main() -> Result<(), String> {
             Some(before)
         }
         ("update", Some(tag)) if tag == before.version(app)? => {
-            backend.send(Command::CheckForUpdates { force: true });
-            after.assert_release(app, &native_release(&mut backend, id)?)?;
-            backend.send(Command::InstallExpected { apps: vec![id.clone()], installed: true });
+            if std::env::var("SHIFT89_PIN_UPDATE").is_ok_and(|pin| pin == "1") {
+                println!("PIN UPDATE {id} to {}", after.tag);
+                // A newer release than the reviewed one is out (see the README): choose the
+                // reviewed release over the installed copy, as Choose version does.
+                backend.send(Command::ListVersions { app: id.clone() });
+                wait_for(&mut backend, |event| match event {
+                    Event::Versions { app, result } if app == *id => Some(result),
+                    _ => None,
+                })??;
+                backend.send(configure([(id.clone(), VersionTrack::Pinned(after.tag.into()))].into()));
+                after.assert_release(app, &native_release(&mut backend, id)?)?;
+                backend.send(Command::InstallChosen { app: id.clone(), tag: after.tag.into(), fallback: None });
+            } else {
+                backend.send(Command::CheckForUpdates { force: true });
+                after.assert_release(app, &native_release(&mut backend, id)?)?;
+                backend.send(Command::InstallExpected { apps: vec![id.clone()], installed: true });
+            }
             Some(after)
         }
         ("remove", Some(tag)) if tag == after.version(app)? => {
+            backend.send(Command::Uninstall { app: id.clone() });
+            None
+        }
+        // Magpie updates itself while it is open: the launcher removes the copy it finds.
+        ("remove", Some(tag)) if id == "magpie" => {
+            println!("SELF-UPDATED {id} to {tag} while open");
             backend.send(Command::Uninstall { app: id.clone() });
             None
         }

@@ -329,15 +329,15 @@ pub mod macos {
             let label = text.strip_prefix("PrusaSlicer ").unwrap_or(text).strip_prefix("PrusaSlicer-")?;
             return artcraft_launcher_core::release::prusa_slicer_version(label);
         }
-        // Floorp's short version includes the Firefox engine version after an '@'.
+        // Floorp's short version includes the Firefox engine version after an '@': three numbers
+        // (`160.0.1`) or, for a first engine release, two (`161.0`).
         if (app.id, app.repo) == (FLOORP.id, FLOORP.repo)
             && let Some((label, engine)) = text.split_once('@')
             && let Ok(floorp_version) = version::Version::parse(label)
-            && let Ok(engine_version) = version::Version::parse(engine)
             && floorp_version.pre.is_empty()
             && floorp_version.build.is_empty()
-            && engine_version.pre.is_empty()
-            && engine_version.build.is_empty()
+            && (2..=3).contains(&engine.split('.').count())
+            && engine.split('.').all(|part| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit()))
         {
             return Some(floorp_version);
         }
@@ -391,6 +391,7 @@ pub mod macos {
             (DBEAVER_CE, "26.2.5.2", "26.2.5.2"),
             (FLOORP, "12.21.1@159.0.1", "12.21.1"),
             (FLOORP, "12.21.2@160.0.1", "12.21.2"),
+            (FLOORP, "12.21.3@161.0", "12.21.3"),
             (GNUCASH, "5.16-3", "5.16.0"),
             (GNUCASH, "5.17-1", "5.17.0"),
             (PRUSA_SLICER, "PrusaSlicer PrusaSlicer-2.9.7", "2.9.7"),
@@ -400,6 +401,9 @@ pub mod macos {
         }
         assert!(bundle_version(&DBEAVER_CE, "26.2.5.2.1").is_none());
         assert!(bundle_version(&FLOORP, "12.21.2@invalid").is_none());
+        for engine in ["161", "161.0b1", "161..0", "161.0.1.2"] {
+            assert!(bundle_version(&FLOORP, &format!("12.21.3@{engine}")).is_none());
+        }
         assert!(bundle_version(&HANDY, "12.21.2@160.0.1").is_none());
         assert!(bundle_version(&PRUSA_SLICER, "PrusaSlicer-2.9.7-rc.1").is_none());
         assert_eq!(bundle_version(&GNUCASH, "5.17-rc.1").as_ref().map(version::label).as_deref(), Some("5.17.0-rc.1"));

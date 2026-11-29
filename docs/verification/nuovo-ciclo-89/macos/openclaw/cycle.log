@@ -1,0 +1,33 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v2026.11.10 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.10/OpenClaw-2026.11.10-arm64.dmg 248813181 e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a
+PASS OFFICIAL v2026.11.11 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-arm64.dmg 249192004 7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574
+NATIVE ORIGIN openclaw GitHub
+PASS OFFICIAL v2026.11.10 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.10/OpenClaw-2026.11.10-arm64.dmg 248813181 e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-openclaw.FDpiJxFE/Applications/OpenClaw.app
+PASS NATIVE openclaw install: OpenClaw installed: 2026.11.10; package_bytes=248813181; elapsed=77.912s
+Identifier=ai.openclaw.mac
+TeamIdentifier=FWJYW4S8P8
+/private/tmp/shift89-mac.jFoBrxRV/profile-openclaw.FDpiJxFE/Applications/OpenClaw.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: OpenClaw Foundation (FWJYW4S8P8)
+BUNDLE VERSION 2026.11.10
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PIN UPDATE openclaw to v2026.11.11
+NATIVE ORIGIN openclaw GitHub
+PASS OFFICIAL v2026.11.11 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-arm64.dmg 249192004 7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-openclaw.FDpiJxFE/Applications/OpenClaw.app
+PASS NATIVE openclaw update: OpenClaw updated to 2026.11.11; package_bytes=249192004; elapsed=73.093s
+Identifier=ai.openclaw.mac
+TeamIdentifier=FWJYW4S8P8
+/private/tmp/shift89-mac.jFoBrxRV/profile-openclaw.FDpiJxFE/Applications/OpenClaw.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: OpenClaw Foundation (FWJYW4S8P8)
+BUNDLE VERSION 2026.11.11
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE openclaw open: Launch request accepted; bundle=/private/tmp/shift89-mac.jFoBrxRV/profile-openclaw.FDpiJxFE/Applications/OpenClaw.app
+PROCESSES 68231 /private/tmp/shift89-mac.jFoBrxRV/profile-openclaw.FDpiJxFE/Applications/OpenClaw.app/Contents/MacOS/OpenClaw;
+CAPTURE -l9826 PNG image data, 1260 x 1504, 8-bit/color RGBA, non-interlaced
+VERSION AT CAPTURE 2026.11.11
+PASS NATIVE openclaw remove: OpenClaw was removed; package_bytes=0; elapsed=0.092s
+PASS NATIVE CYCLE openclaw, private Trash and synthetic data preserved

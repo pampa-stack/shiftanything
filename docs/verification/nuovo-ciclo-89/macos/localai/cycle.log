@@ -1,0 +1,32 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v5.0.1 Dmg https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI.dmg 120740780 bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85
+PASS OFFICIAL v5.1.0 Dmg https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI.dmg 120789395 5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0
+NATIVE ORIGIN localai GitHub
+PASS OFFICIAL v5.0.1 Dmg https://github.com/mudler/LocalAI/releases/download/v5.0.1/LocalAI.dmg 120740780 bb6099e29a45fe3d9dd6c74403f8020d9fb7cd03cc1d54145d4d82e6985f8c85
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app
+PASS NATIVE localai install: LocalAI Desktop installed: 5.0.1; package_bytes=120740780; elapsed=29.874s
+Identifier=io.localai.launcher
+TeamIdentifier=34F3GGU9A6
+/private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: LocalAI S.R.L. (34F3GGU9A6)
+BUNDLE VERSION 5.0.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN localai GitHub
+PASS OFFICIAL v5.1.0 Dmg https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI.dmg 120789395 5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app
+PASS NATIVE localai update: LocalAI Desktop updated to 5.1.0; package_bytes=120789395; elapsed=22.118s
+Identifier=io.localai.launcher
+TeamIdentifier=34F3GGU9A6
+/private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: LocalAI S.R.L. (34F3GGU9A6)
+BUNDLE VERSION 5.1.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE localai open: Launch request accepted; bundle=/private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app
+PROCESSES 28617 /private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app/Contents/MacOS/LocalAI;28649 /private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app/Contents/Frameworks/LocalAI Launcher Helper.app/Contents/MacOS/LocalAI Launcher Helper --type=gpu-pr;28650 /private/tmp/shift89-mac.jFoBrxRV/profile-localai.8y7OAREy/Applications/local-ai-launcher.app/Contents/Frameworks/LocalAI Launcher Helper.app/Contents/MacOS/LocalAI Launcher Helper --type=utilit;
+LISTENING 
+CAPTURE -m PNG image data, 2940 x 1912, 8-bit/color RGBA, non-interlaced
+PASS NATIVE localai remove: LocalAI Desktop was removed; package_bytes=0; elapsed=0.124s
+PASS NATIVE CYCLE localai, private Trash and synthetic data preserved

@@ -12,6 +12,7 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 | App | Versioni | Byte | SHA-256 (primi 12) | Cosa mostra la finestra |
 |---|---|---|---|---|
 | Filee | v2.4.1 → v2.5.0 | 132.047.012 → 146.489.623 | `2d4fd69e9227…` → `ada7ee9cbb00…` | In basso a sinistra «Version 2.4.1» e poi «Version 2.5.0» ([prima](filee/previous.png), [dopo](filee/current.png)); sopra le due versioni la domanda di primo avvio dell'app. |
+| Task Explorer | v2.0.1 → v2.1.0 | 33.871.448 → 33.317.086 | `68b20f34395f…` → `56da2dc1a360…` | La finestra principale con i grafici e l'albero dei processi del guest ([prima](taskexplorer/previous.png), [dopo](taskexplorer/current.png)); la versione sta nel titolo della finestra, non nell'immagine ([prima](taskexplorer/previous-window.txt), [dopo](taskexplorer/current-window.txt): «TaskExplorer v2.0.1», «TaskExplorer v2.1»). |
 
 ### Filee
 
@@ -40,6 +41,17 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 - **Versione.** Provata dal testo della finestra e dall'SHA-256 di `Filee.dll` installato, uguale a quello estratto dall'archivio scaricato a parte
   e diverso tra le due versioni (il programma `Filee` è lo stesso file in tutte e due: non prova nulla).
 
+### Task Explorer
+
+- **Dove tiene i dati.** Fuori dalla cartella: `~/.local/share/Xanasoft/TaskExplorer/TaskExplorer.ini` ([scritture.txt](taskexplorer/scritture.txt)); nella cartella dell'app non scrive niente. La disposizione non ha quindi
+  cartelle dell'utente. Un file sintetico e un'impostazione fuori dalla cartella hanno lo stesso SHA-256 dopo l'aggiornamento e la rimozione; il suo `.ini` resta dopo la rimozione ([cosa resta](taskexplorer/left-after-remove.txt)).
+- **I nomi dei file.** La v2.0.1 si chiama `TaskExplorer-main-linux-x86_64.tar.gz`, la v2.1.0 `TaskExplorer-master-linux-x86_64.tar.gz` (il nome segue il ramo da cui è compilato): ogni ricevuta lega il nome esatto.
+- **Librerie.** Porta le sue (Qt 6 in `lib/`, plugin Qt in `plugins/`). Dal sistema chiede solo librerie dello stock di Ubuntu 24.04 desktop (`libOpenGL`, `libGLX`, X11, xcb, glib, dbus, fontconfig, freetype, gssapi): nessuna dichiarata.
+  Nel guest completo mancava `libopengl0`; nell'immagine minima c'è perché è nello stock.
+- **Cosa non fa su questa macchina.** Senza privilegi non legge tutto (altri utenti, driver): il guest non li ha. Le funzioni non sono state provate, solo che parte e mostra la finestra.
+- **Versione.** Dal titolo della finestra e dall'SHA-256 del programma `TaskExplorer` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni.
+- **Cattura.** La finestra ha grafici che cambiano di continuo: la prova è la prima cattura non vuota dopo 15 secondi (`ARCHIVI_STABLE=0`), non tre uguali di fila. Nell'albero dei processi si vede il guest, non la macchina di prova (un solo contenitore).
+
 ## Come sono stati fatti i cicli
 
 Ambiente: contenitore Docker Ubuntu 24.04 ([Dockerfile.min](ambiente/Dockerfile.min)) con Xvfb, xfwm4 e **solo pacchetti dello stock desktop**
@@ -67,7 +79,7 @@ confronta gli hash dei dati dell'utente. La cattura aspetta che la finestra più
   (`java`/`python` non hanno il programma d'avvio nel comando), voce di menu con categorie, classe della finestra e icona dell'archivio.
 - La cartella d'installazione scelta dalla persona vale per gli AppImage: non deve impedire l'installazione di un'app che ha solo la cartella
   (`destination`, `planned_asset_on`). Vale oggi per le ricette di questo modulo, non per Umi-OCR.
-- `verified-platforms.json`: `filee` (283 → 284).
+- `verified-platforms.json`: `filee`, `taskexplorer` (283 → 285).
 
 ## Limiti
 

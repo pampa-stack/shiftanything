@@ -81,6 +81,28 @@ pub const FILEE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Task Explorer.
+pub const TASKEXPLORER: crate::CraftApp = crate::CraftApp {
+    id: "taskexplorer",
+    name: "Task Explorer",
+    tagline: "Inspect system processes and how programs reach files and the network",
+    repo: "DavidXanatos/TaskExplorer",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [46, 125, 160],
+    ink_light: [20, 76, 104],
+    ink_dark: [150, 206, 232],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "David Xanatos",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://xanasoft.com/taskexplorer-downloads"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 // ARCHIVE-IDENTITIES-END
 
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
@@ -116,6 +138,34 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "Filee-2.5.0-linux-x64.tar.gz",
                 size: 146_489_623,
                 sha256: "ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900",
+            },
+        ],
+    },
+    // Task Explorer ships its own Qt libraries in `lib/` and keeps its settings in `~/.local/share/Xanasoft/TaskExplorer`,
+    // outside the folder (`docs/verification/cicli-linux-archivi/taskexplorer/scritture.txt`). The two releases name
+    // their file after the branch they were built from (`main`, then `master`), so the receipts bind each exact name.
+    ArchiveRecipe {
+        id: "taskexplorer",
+        repo: "DavidXanatos/TaskExplorer",
+        layout: ArchiveLayout { entry: "TaskExplorer", keep: &[], user_folders: &[], libraries: &NO_LIBRARIES, plain_path_only: false },
+        icon: None,
+        categories: "System;Monitor;",
+        wm_class: Some("TaskExplorer"),
+        programs: &[],
+        limits: Limits { entries: 100, bytes: 120_000_000 },
+        flat: false,
+        receipts: &[
+            Receipt {
+                tag: "v2.0.1",
+                name: "TaskExplorer-main-linux-x86_64.tar.gz",
+                size: 33_871_448,
+                sha256: "68b20f34395f2d9723207864c06f21a494dbafa5341066f1f80e96c805802565",
+            },
+            Receipt {
+                tag: "v2.1.0",
+                name: "TaskExplorer-master-linux-x86_64.tar.gz",
+                size: 33_317_086,
+                sha256: "56da2dc1a3609aa773ba888e91110ad0e739df2df5dd854ecc802b494ba71c95",
             },
         ],
     },

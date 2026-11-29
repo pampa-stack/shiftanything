@@ -676,7 +676,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Compare manually	Comparar manualmente
 	Comparison data unavailable	Dados de comparação indisponíveis
 	Confirmed	Confirmado
-	Coverage counts confirmed features only. Partial and unverified remain separate.	A cobertura conta apenas recursos confirmados. Parciais e não verificados ficam separados.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	A cobertura conta os recursos confirmados entre os que têm um estado documentado. Os recursos não encontrados aparecem como “A verificar” e não a reduzem.
+	To verify: {n}	A verificar: {n}
 	Documented coverage	Cobertura documentada
 	Evidence checked	Evidências verificadas
 	Features to compare	Recursos para comparar

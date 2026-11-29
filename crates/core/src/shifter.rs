@@ -77,6 +77,11 @@ pub struct Score {
 }
 
 impl Score {
+    /// The selected features the app has a documented state for (supported, partial or unsupported): the denominator of `coverage`.
+    /// A feature "not found" (`unverified`) is listed as "to verify" and does not lower the coverage.
+    pub fn documented(&self) -> usize {
+        self.supported + self.partial + self.unsupported
+    }
     pub fn has_positive_coverage(&self) -> bool {
         self.coverage.is_some_and(|coverage| coverage > 0)
     }
@@ -106,8 +111,8 @@ impl Profile {
         self.candidates.iter().find(|candidate| candidate.app_id == app_id)?.evidence.get(feature)
     }
     /// The features a comparison opens with: every feature the profile had before, plus the new ones (`added`) that some catalog
-    /// app has evidence for. A new feature with no evidence for any app (so "not verified") starts unchecked, because checking it
-    /// would lower every coverage already shown without proving anything; the user can still tick it.
+    /// app has evidence for. A new feature with no evidence for any app (so "not verified") starts unchecked: ticking it would only
+    /// add one "to verify" to every app (a feature not found is out of the coverage), so it stays a choice of the user.
     pub fn default_selection(&self) -> Vec<String> {
         let proven = |feature: &Feature| {
             self.candidates.iter().any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))
@@ -144,9 +149,10 @@ fn score_evidence(app_id: &str, selected: &[String], required: &[String], eviden
             State::Unverified => score.unverified += 1,
         }
     }
-    if !selected.is_empty() && score.unverified < selected.len() {
-        // Integer rounding half up; partial and missing evidence remain in the denominator.
-        score.coverage = Some((200 * score.supported + selected.len()) / (2 * selected.len()));
+    let documented = score.documented();
+    if documented > 0 {
+        // Integer rounding half up; partial and unsupported stay in the denominator, "not found" does not.
+        score.coverage = Some((200 * score.supported + documented) / (2 * documented));
     }
     score.missing_required = required.iter().filter(|feature| evidence(feature) != Some(State::Supported)).cloned().collect();
     score
@@ -159,7 +165,7 @@ fn catalog_sort_names() -> &'static BTreeMap<&'static str, String> {
 fn sort_scores(scores: &mut [Score]) {
     scores.sort_by_key(|score| {
         let (id, name) = catalog_sort_names().get_key_value(score.app_id.as_str()).map_or(("", ""), |(&id, name)| (id, name.as_str()));
-        (score.missing_required.len(), std::cmp::Reverse(score.coverage), name, id)
+        (score.missing_required.len(), std::cmp::Reverse(score.coverage), std::cmp::Reverse(score.supported), name, id)
     });
 }
 pub struct Software<'a> {
@@ -313,11 +319,12 @@ mod tests {
         }))
         .unwrap();
         assert_eq!(profile.default_selection(), ["old_unproven", "yes", "some", "no"]);
-        // Relation: opening with the default selection never gives a lower coverage than ticking everything.
+        // Relation: ticking the features nobody proves changes no coverage; it only adds to "to verify".
         let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
         let default = profile.default_selection();
-        let coverage = |selected: &[String], app: &str| profile.score(app, selected, &[]).coverage.unwrap_or(0);
-        assert!(coverage(&default, "one") > coverage(&all, "one"));
+        let score = |selected: &[String], app: &str| profile.score(app, selected, &[]);
+        assert_eq!(score(&default, "one").coverage, score(&all, "one").coverage);
+        assert!(score(&default, "one").unverified < score(&all, "one").unverified);
         // A profile with only new features and no evidence yet opens with nothing checked.
         let empty: Profile = serde_json::from_value(serde_json::json!({
             "id":"empty", "name":"Empty", "aliases":[],
@@ -339,16 +346,21 @@ mod tests {
         let all: Vec<String> = loom.features.iter().map(|feature| feature.id.clone()).collect();
         assert_eq!(loom.default_selection(), all);
         assert!(
-            loom.features.iter().any(|feature| !loom.candidates.iter().any(|candidate| candidate.evidence.contains_key(&feature.id))),
-            "Loom still has a feature with no proof"
+            loom.features.iter().any(|feature| !loom
+                .candidates
+                .iter()
+                .any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))),
+            "Loom still has a feature with no proof (an explicit \"not found\" entry is not a proof)"
         );
-        // The value the comparison showed before the work (83 % for openscreen); it moves only when new Loom evidence is written.
+        // openscreen showed 83 % before "not found" left the denominator (5 of 6 features counted); now it is 100 % of the features it
+        // has a proof for, with the rest listed as "to verify". It moves only when new Loom evidence is written.
         let openscreen = loom.compare(&loom.default_selection(), &[]).unwrap().into_iter().find(|score| score.app_id == "openscreen").unwrap();
-        assert_eq!(openscreen.coverage, Some(83));
+        assert_eq!((openscreen.coverage, openscreen.unverified > 0), (Some(100), true));
     }
 
     #[test]
-    fn the_catalog_opens_every_profile_with_old_and_proven_features_and_ticking_the_rest_can_only_lower_coverage() {
+    fn ticking_the_features_a_catalog_profile_opens_without_changes_no_coverage() {
+        // The features nobody proves open unchecked; ticking them only adds to "to verify" (a feature "not found" is not in the denominator).
         let data = data().unwrap();
         for profile in &data.profiles {
             let default = profile.default_selection();
@@ -360,7 +372,8 @@ mod tests {
             let with_all = profile.compare(&all, &[]).unwrap();
             for score in &with_default {
                 let other = with_all.iter().find(|other| other.app_id == score.app_id).unwrap();
-                assert!(score.coverage >= other.coverage, "{}/{}", profile.id, score.app_id);
+                assert_eq!(score.coverage, other.coverage, "{}/{}", profile.id, score.app_id);
+                assert_eq!(other.unverified - score.unverified, all.len() - default.len(), "{}/{}", profile.id, score.app_id);
             }
         }
     }
@@ -378,14 +391,76 @@ mod tests {
         .unwrap();
         let features: Vec<_> = ["yes", "some", "no", "unknown"].map(String::from).into();
         let score = profile.score("fixture", &features, &features);
-        assert_eq!(score.coverage, Some(25));
+        // One supported of three documented (partial and unsupported stay in the denominator); "unknown" is not found: to verify.
+        assert_eq!(score.coverage, Some(33));
+        assert_eq!(score.documented(), 3);
         assert_eq!(score.missing_required, features[1..]);
         assert_eq!((score.supported, score.partial, score.unsupported, score.unverified), (1, 1, 1, 1));
         assert_eq!(profile.score("unknown-app", &features, &[]).coverage, None);
         assert_eq!(profile.score("fixture", &[], &[]).coverage, None);
         assert_eq!(profile.score("fixture", &features[..3], &[]).coverage, Some(33));
         let eight: Vec<_> = ["yes", "a", "b", "c", "d", "e", "f", "g"].map(String::from).into();
-        assert_eq!(profile.score("fixture", &eight, &[]).coverage, Some(13));
+        // Seven of eight are not found: they are "to verify" and do not lower the coverage of the one proven feature.
+        let one_of_eight = profile.score("fixture", &eight, &[]);
+        assert_eq!((one_of_eight.coverage, one_of_eight.unverified), (Some(100), 7));
+    }
+
+    #[test]
+    fn a_feature_not_found_never_lowers_coverage_and_an_app_with_nothing_proven_shows_no_percentage() {
+        let proof = |state: &str| serde_json::json!({"state":state,"source":"https://example.org","note":{"it":"x","en":"x"}});
+        let profile: Profile = serde_json::from_value(serde_json::json!({
+            "id":"fixture", "name":"Fixture", "aliases":[],
+            "features":[],
+            "candidates":[
+                {"app_id":"half","evidence":{"a":proof("supported"),"b":proof("unsupported")}},
+                {"app_id":"half_more","evidence":{"a":proof("supported"),"b":proof("unsupported"),"c":proof("unverified")}},
+                {"app_id":"only_not_found","evidence":{"a":proof("unverified"),"b":proof("unverified")}},
+                {"app_id":"only_partial","evidence":{"a":proof("partial")}}
+            ]
+        }))
+        .unwrap();
+        let ab: Vec<String> = ["a", "b"].map(String::from).into();
+        let abc: Vec<String> = ["a", "b", "c"].map(String::from).into();
+        let coverage = |app: &str, selected: &[String]| profile.score(app, selected, &[]);
+        // Relation: adding a feature the app has no proof for leaves the coverage as it was and raises only the "to verify" count.
+        for app in ["half", "half_more"] {
+            let (without, with) = (coverage(app, &ab), coverage(app, &abc));
+            assert_eq!(without.coverage, Some(50), "{app}");
+            assert_eq!(with.coverage, without.coverage, "{app}");
+            assert!(with.unverified > without.unverified || app == "half_more", "{app}");
+        }
+        assert_eq!((coverage("half", &abc).unverified, coverage("half_more", &abc).unverified), (1, 1));
+        // An app with 0 proven functions has no percentage, not 100 %; `unknown-app` has none either.
+        for app in ["only_not_found", "unknown-app"] {
+            let score = coverage(app, &ab);
+            assert_eq!((score.coverage, score.documented(), score.unverified), (None, 0, 2), "{app}");
+        }
+        // Only `partial`: documented, but 0 %, so a comparison does not list the app (as before).
+        let partial = coverage("only_partial", &ab);
+        assert_eq!((partial.coverage, partial.unverified), (Some(0), 1));
+        assert!(!partial.has_positive_coverage());
+    }
+
+    #[test]
+    fn apps_with_the_same_coverage_are_ordered_by_more_confirmed_features() {
+        let proof = |state: &str| serde_json::json!({"state":state,"source":"https://example.org","note":{"it":"x","en":"x"}});
+        let profile: Profile = serde_json::from_value(serde_json::json!({
+            "id":"fixture", "name":"Fixture", "aliases":[],
+            "features":[{"id":"a","name":{"it":"a","en":"a"},"source":"https://example.org"},{"id":"b","name":{"it":"b","en":"b"},"source":"https://example.org"},{"id":"c","name":{"it":"c","en":"c"},"source":"https://example.org"}],
+            "candidates":[
+                {"app_id":"krita","evidence":{"a":proof("supported")}},
+                {"app_id":"gimp","evidence":{"a":proof("supported"),"b":proof("supported"),"c":proof("supported")}},
+                {"app_id":"photocraft","evidence":{"a":proof("supported"),"b":proof("supported")}}
+            ]
+        }))
+        .unwrap();
+        let selected: Vec<String> = ["a", "b", "c"].map(String::from).into();
+        let scores = profile.compare(&selected, &[]).unwrap();
+        let ranked: Vec<_> =
+            scores.iter().filter(|score| score.coverage == Some(100)).map(|score| (score.app_id.as_str(), score.unverified)).collect();
+        // All three show 100 %, but the one that confirms more functions comes first (with equal coverage and equal confirmed features
+        // the "to verify" count is equal too, so it needs no tie-break of its own).
+        assert_eq!(ranked, [("gimp", 0), ("photocraft", 1), ("krita", 2)]);
     }
     #[test]
     fn manual_comparison_reuses_only_explicit_feature_ids_and_prioritizes_required_gaps() {
@@ -393,7 +468,8 @@ mod tests {
         let apps = vec!["photocraft".into(), "gimp".into()];
         let selected = vec!["photoshop:layers".into(), "custom:layers".into()];
         let scores = data.compare_manual(&apps, &selected, &selected).unwrap();
-        assert!(scores.iter().all(|score| score.coverage == Some(50) && score.missing_required == ["custom:layers"]));
+        // `custom:layers` has no evidence for any app, so it is "to verify" and does not lower the coverage of the proven feature.
+        assert!(scores.iter().all(|score| score.coverage == Some(100) && score.unverified == 1 && score.missing_required == ["custom:layers"]));
         assert!(data.compare_manual(&["missing-app".into()], &selected, &[]).is_err());
         assert!(data.compare_manual(&apps, &["layers".into()], &[]).unwrap().iter().all(|score| score.coverage.is_none()));
         // Requirements outrank coverage: GIMP's partial adjustments are still uncovered.

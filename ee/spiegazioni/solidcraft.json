@@ -1,0 +1,489 @@
+{
+ "checked": {
+  "commit": "23e6bdd82ca01af9eef4c38c78473ea1e7b0b1d2",
+  "content_sha256": "e19954f01dc52e6bf3799619929a12fc64b405f99730be23c98bb597f58ee6b1"
+ },
+ "commit": "23e6bdd82ca01af9eef4c38c78473ea1e7b0b1d2",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for designing solid 3D objects with editable measures. It is still early, but usable for simple parts.",
+    "it": "A progettare oggetti 3D solidi con misure modificabili. È ancora in una fase iniziale, ma usabile per pezzi semplici."
+   },
+   "cites": [
+    {
+     "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+     "lines": "69",
+     "path": "README.md",
+     "quote": "Early but usable for simple parts:"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your designs stay on your computer. Anonymous usage statistics never include your designs and can be turned off.",
+    "it": "I progetti restano sul tuo computer. Le statistiche anonime d'uso non includono mai i tuoi disegni e si possono disattivare."
+   },
+   "cites": [
+    {
+     "blob": "d7242de7d578f4b98f0efdc3af227d6e5d7fe8ba",
+     "lines": "3",
+     "path": "docs/privacy.md",
+     "quote": "SolidCraft keeps your designs on your computer."
+    },
+    {
+     "blob": "d7242de7d578f4b98f0efdc3af227d6e5d7fe8ba",
+     "lines": "73",
+     "path": "docs/privacy.md",
+     "quote": "Never sent: command parameters, design or file names, paths, geometry, sketches, text you type,"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A browser is enough: the web version opens without installing anything. Alternatively, download the program for your system.",
+    "it": "Basta il browser: la versione web si apre senza installare nulla. In alternativa si scarica il programma per il proprio sistema."
+   },
+   "cites": [
+    {
+     "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+     "lines": "59",
+     "path": "README.md",
+     "quote": "try it in your browser][web-app], no install."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "solidcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.51.2",
+ "repo": "https://github.com/tangency-labs/solidcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "aceedb5bd96d3ab5a56788892e564860ac32880b",
+       "lines": "5",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "parameters and never open dialogs"
+      }
+     ],
+     "text": {
+      "en": "The `engine` crate takes JSON parameters and never opens dialogs, so commands are meant to run without a window.",
+      "it": "Il crate `engine` riceve parametri in JSON e non apre mai finestre di dialogo: i comandi sono pensati per girare senza interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23e6c8d4b6678abeea0e119940d08db07ca73756",
+       "lines": "8",
+       "path": "docs/architecture.md",
+       "quote": "parameters, expressions, the feature timeline and its incremental evaluation"
+      }
+     ],
+     "text": {
+      "en": "The `doc` crate handles parameters, expressions and the feature timeline, with incremental evaluation.",
+      "it": "Il crate `doc` gestisce parametri, espressioni e la linea del tempo delle feature, con valutazione incrementale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ccf07ae28deb12a58a74b9faff15b4787a969779",
+       "lines": "53",
+       "path": "docs/mcp.md",
+       "quote": "answers in every session, headless too"
+      }
+     ],
+     "text": {
+      "en": "The `execute` tool answers in every session, headless too, and `view.pick` returns the hit point on the model.",
+      "it": "Il comando `execute` risponde in ogni sessione, anche headless, mentre `view.pick` restituisce il punto colpito sul modello."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "153",
+       "path": "README.md",
+       "quote": "without executing them, returning the declared commands"
+      }
+     ],
+     "text": {
+      "en": "The plugin.inspect command reads the manifest and component without executing them, and returns the declared commands and the hash.",
+      "it": "Il comando plugin.inspect legge manifest e componente senza eseguirli e restituisce i comandi dichiarati e l'hash."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "23e6c8d4b6678abeea0e119940d08db07ca73756",
+       "lines": "6",
+       "path": "docs/architecture.md",
+       "quote": "vectors, planes, profiles, meshes and their measures"
+      },
+      {
+       "blob": "23e6c8d4b6678abeea0e119940d08db07ca73756",
+       "lines": "13",
+       "path": "docs/architecture.md",
+       "quote": "desktop app, headless CLI, the UI kit's component gallery"
+      }
+     ],
+     "text": {
+      "en": "The code is split into layers: shape operations at the bottom, the command engine in the middle, and windows and the terminal tool at the top.",
+      "it": "Il codice è diviso in strati: in basso le operazioni sulle forme, al centro il motore dei comandi, in alto le finestre e lo strumento da terminale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aceedb5bd96d3ab5a56788892e564860ac32880b",
+       "lines": "5",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "the UI, the command palette, scripts, the CLI and the"
+      }
+     ],
+     "text": {
+      "en": "Every user action becomes a command, and the window, scripts and AI assistants all use the same commands.",
+      "it": "Ogni azione dell'utente diventa un comando, e la finestra, gli script e gli assistenti AI usano gli stessi comandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ccf07ae28deb12a58a74b9faff15b4787a969779",
+       "lines": "5",
+       "path": "docs/mcp.md",
+       "quote": "An agent models exactly like a person does"
+      },
+      {
+       "blob": "ccf07ae28deb12a58a74b9faff15b4787a969779",
+       "lines": "5",
+       "path": "docs/mcp.md",
+       "quote": "every tool runs engine commands"
+      }
+     ],
+     "text": {
+      "en": "An AI assistant works on the design the way a person does, using the same commands as the toolbar.",
+      "it": "Un assistente AI lavora sul progetto come farebbe una persona, usando gli stessi comandi della barra degli strumenti."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "168a1e80d79a403479701bb51f3e16108a7cd2ec",
+       "lines": "16",
+       "path": "crates/theme/README.md",
+       "quote": "Every colour and size the UI draws with"
+      },
+      {
+       "blob": "168a1e80d79a403479701bb51f3e16108a7cd2ec",
+       "lines": "3",
+       "path": "crates/theme/README.md",
+       "quote": "The token contract every UI component draws with."
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` type holds every colour and size the UI draws with, and it is defined in the solidcraft-theme crate.",
+      "it": "Il tipo `Tokens` contiene ogni colore e dimensione che la UI disegna, ed è definito nel crate solidcraft-theme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34fbfbfbfb7da9f2a5991560daa049eb763d0430",
+       "lines": "23",
+       "path": "crates/theme/src/palettes.rs",
+       "quote": "impl Tokens {"
+      },
+      {
+       "blob": "34fbfbfbfb7da9f2a5991560daa049eb763d0430",
+       "lines": "24",
+       "path": "crates/theme/src/palettes.rs",
+       "quote": "pub const fn light() -> Tokens {"
+      }
+     ],
+     "text": {
+      "en": "The light values are written in code, in the `light` function inside `palettes.rs`, under the `impl Tokens` block.",
+      "it": "I valori della versione chiara sono scritti nel codice, nella funzione `light` dentro `palettes.rs`, sotto il blocco `impl Tokens`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34fbfbfbfb7da9f2a5991560daa049eb763d0430",
+       "lines": "9",
+       "path": "crates/theme/src/palettes.rs",
+       "quote": "pub const SKETCH_PRIMARY: [[u8; 3]; 2] = [[5, 127, 69], [18, 141, 69]];"
+      },
+      {
+       "blob": "34fbfbfbfb7da9f2a5991560daa049eb763d0430",
+       "lines": "7",
+       "path": "crates/theme/src/palettes.rs",
+       "quote": "The look crate's icon tests hold them equal."
+      }
+     ],
+     "text": {
+      "en": "The icon_strokes module in `palettes.rs` fixes the primary strokes shared with the icons, as RGB colour constants.",
+      "it": "Il modulo icon_strokes in `palettes.rs` fissa i tratti primari condivisi con le icone, come costanti di colore RGB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2a0ca24c41a12cd247de4f59c614d1277fbcc94b",
+       "lines": "1",
+       "path": "apps/solidcraft/src/desktop_theme.rs",
+       "quote": "the desktop's dark or light preference, for Theme: System"
+      },
+      {
+       "blob": "2a0ca24c41a12cd247de4f59c614d1277fbcc94b",
+       "lines": "7",
+       "path": "apps/solidcraft/src/desktop_theme.rs",
+       "quote": "same setting other applications follow, and inside a Flatpak too."
+      }
+     ],
+     "text": {
+      "en": "On Linux the `desktop_theme` file reads the system light or dark preference, so the Theme: System choice follows it.",
+      "it": "Su Linux il file `desktop_theme` legge la preferenza chiaro o scuro del sistema, così la scelta Theme: System la segue."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "168a1e80d79a403479701bb51f3e16108a7cd2ec",
+       "lines": "3",
+       "path": "crates/theme/README.md",
+       "quote": "The token contract every UI component draws with."
+      }
+     ],
+     "text": {
+      "en": "The colours, sizes and spacing used by windows and buttons are kept in one set of values, called tokens.",
+      "it": "I colori, le dimensioni e gli spazi usati da finestre e pulsanti sono raccolti in un unico insieme di valori, detti token."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c6048f18afc731795cb5ac032df2176e881dcdc8",
+       "lines": "4",
+       "path": "crates/theme/src/lib.rs",
+       "quote": "With nothing set, components draw with the built-in dark tokens."
+      }
+     ],
+     "text": {
+      "en": "If nothing else is chosen, the app uses its built-in dark colours.",
+      "it": "Se non si sceglie altro, l'app usa i colori scuri predefiniti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34fbfbfbfb7da9f2a5991560daa049eb763d0430",
+       "lines": "24",
+       "path": "crates/theme/src/palettes.rs",
+       "quote": "pub const fn light() -> Tokens {"
+      },
+      {
+       "blob": "1522a3590a2df15c819bd7fe71c846fbefc2df0e",
+       "lines": "14",
+       "path": "crates/look/README.md",
+       "quote": "The built-in theme files"
+      }
+     ],
+     "text": {
+      "en": "A light version exists too, and other themes are stored as files that the program reads.",
+      "it": "Esiste anche una versione chiara, e altri temi sono salvati come file che il programma legge."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "168a1e80d79a403479701bb51f3e16108a7cd2ec",
+       "lines": "20",
+       "path": "crates/theme/README.md",
+       "quote": "Colour vision modes: a second set of values for the colours that carry a meaning"
+      }
+     ],
+     "text": {
+      "en": "A colour-vision mode uses a second set of colours wherever colour carries a meaning.",
+      "it": "Una modalità per chi percepisce i colori in modo diverso usa una seconda serie di colori dove il colore porta un significato."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "aceedb5bd96d3ab5a56788892e564860ac32880b",
+       "lines": "3",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "Every user-visible action is a command with a stable, dotted, lower-case id"
+      },
+      {
+       "blob": "aceedb5bd96d3ab5a56788892e564860ac32880b",
+       "lines": "6",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "control channel all run the same commands through"
+      }
+     ],
+     "text": {
+      "en": "Every visible action is a command with a stable id; the panel, scripts and CLI all go through `Session::execute`.",
+      "it": "Ogni azione visibile è un comando con un identificativo stabile; il pannello, gli script e la CLI passano tutti da `Session::execute`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23e6c8d4b6678abeea0e119940d08db07ca73756",
+       "lines": "10",
+       "path": "docs/architecture.md",
+       "quote": "the session and the command registry (everything is a command)"
+      },
+      {
+       "blob": "23e6c8d4b6678abeea0e119940d08db07ca73756",
+       "lines": "8",
+       "path": "docs/architecture.md",
+       "quote": "parameters, expressions, the feature timeline and its incremental evaluation"
+      }
+     ],
+     "text": {
+      "en": "The `engine` layer (L4) holds the session and command registry; the `doc` layer (L2) holds parameters and the feature timeline.",
+      "it": "Il livello `engine` (L4) contiene sessione e registro dei comandi; il livello `doc` (L2) contiene parametri e linea del tempo delle feature."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "180",
+       "path": "README.md",
+       "quote": "the exact manifest bytes and the component bytes"
+      },
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "181",
+       "path": "README.md",
+       "quote": "It is a content identity, not a signature or an"
+      }
+     ],
+     "text": {
+      "en": "The approval hash of a plugin binds the exact manifest and component bytes, and it is not an author signature.",
+      "it": "L'hash di approvazione di un plugin lega i byte esatti del manifest e del componente, e non è una firma dell'autore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "253",
+       "path": "README.md",
+       "quote": "Edits run against an isolated copy of the design."
+      },
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "253",
+       "path": "README.md",
+       "quote": "Only a successful call is adopted, as"
+      }
+     ],
+     "text": {
+      "en": "Plugin edits run on an isolated copy of the design, and only a successful call is adopted as a single undo step.",
+      "it": "Le modifiche di un plugin lavorano su una copia isolata del progetto; solo una chiamata riuscita viene adottata come un unico passo di annullamento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "An open-source parametric 3D CAD application built in pure Rust."
+      }
+     ],
+     "text": {
+      "en": "SolidCraft is an open-source program for drawing solid 3D objects, such as a part to make.",
+      "it": "SolidCraft è un programma open-source per disegnare oggetti 3D solidi, come un pezzo da realizzare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "watch your model rebuild."
+      }
+     ],
+     "text": {
+      "en": "You draw a shape, give it measures, and change one measure to see the object rebuild by itself.",
+      "it": "Si disegna una forma, le si danno le misure e, cambiando una misura, l'oggetto si ricostruisce da solo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "81",
+       "path": "README.md",
+       "quote": "Desktop app, browser app, headless CLI and MCP server"
+      }
+     ],
+     "text": {
+      "en": "The same program runs as a desktop app, in a web browser, or as a terminal tool that an AI assistant can drive.",
+      "it": "Lo stesso programma gira come app sul computer, nel browser oppure come strumento da terminale che un assistente AI può pilotare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "117",
+       "path": "README.md",
+       "quote": "installing a folder, enabling it in Preferences, or opening a design never executes plugin code."
+      },
+      {
+       "blob": "3a1a85e085e66b67a4bb9d29faf068a7bd094c8a",
+       "lines": "116",
+       "path": "README.md",
+       "quote": "explicitly requested by the user"
+      }
+     ],
+     "text": {
+      "en": "External add-ons called plugins are not run just because they are installed; they must be started on purpose.",
+      "it": "Le aggiunte esterne, chiamate plugin, non vengono eseguite solo perché sono installate: vanno avviate di proposito."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.51.2"
+}

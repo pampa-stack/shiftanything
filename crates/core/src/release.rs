@@ -37,7 +37,7 @@ pub struct Release {
     /// package the launcher takes on this system, so this is the newest one that has (#105).
     /// Set only by the launcher's check, never by a source.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub newer_without_package: Option<String>,
+    pub newer_without_package: Option<Box<str>>,
 }
 
 impl Release {
@@ -772,7 +772,7 @@ pub fn stand_in_with_package(latest: &Release, releases: &[Release], prereleases
             (Some(candidate), Some(kept)) if version::is_newer(candidate, kept) => release,
             _ => best,
         })
-        .map(|release| Release { newer_without_package: Some(latest.version_label()), ..release.clone() })
+        .map(|release| Release { newer_without_package: Some(latest.version_label().into()), ..release.clone() })
 }
 
 /// Ordinary source callers keep main's Nightly selection for apps without their own channel.

@@ -401,6 +401,27 @@ fn umi_ocr_archive<'a>(release: &'a Release, kinds: &[PackageKind]) -> Option<(&
     release.assets.iter().find(|asset| crate::pending::umi_ocr_asset(release, asset)).map(|asset| (asset, PackageKind::TarXz))
 }
 
+/// For an app that installs on `platform` only a package with a receipt for its version (Windows
+/// MSIs, GridCraft's macOS image: docs/install-sources.md), that package of `release`, if any.
+/// `None` when the app goes by another recipe on `platform`.
+fn receipted_package<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+) -> Option<Option<(&'a Asset, PackageKind)>> {
+    let (repo, kind, receipted): (_, _, fn(&str, &Release, &Asset) -> bool) = match platform.os {
+        Os::Windows => {
+            (stems.iter().find_map(|id| crate::release::reviewed_windows_msi_repo(id))?, PackageKind::Msi, crate::release::reviewed_windows_msi_asset)
+        }
+        Os::MacOs => {
+            (stems.iter().find_map(|id| crate::release::mac_receipt_repo(id))?, PackageKind::Dmg, crate::release::reviewed_mac_receipt_asset)
+        }
+        _ => return None,
+    };
+    Some(kinds.contains(&kind).then(|| release.assets.iter().find(|asset| receipted(repo, release, asset)).map(|asset| (asset, kind))).flatten())
+}
+
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -423,17 +444,8 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         }
         return release.assets.iter().find(|asset| crate::release::naps2_linux_asset(release, asset)).map(|asset| (asset, PackageKind::Flatpak));
     }
-    if platform.os == Os::Windows
-        && let Some(repo) = stems.iter().find_map(|id| crate::release::reviewed_windows_msi_repo(id))
-    {
-        let kind = *kinds.iter().find(|&&kind| kind == PackageKind::Msi)?;
-        return release.assets.iter().find(|asset| crate::release::reviewed_windows_msi_asset(repo, release, asset)).map(|asset| (asset, kind));
-    }
-    if platform.os == Os::MacOs
-        && let Some(repo) = stems.iter().find_map(|id| crate::release::mac_receipt_repo(id))
-    {
-        let kind = *kinds.iter().find(|&&kind| kind == PackageKind::Dmg)?;
-        return release.assets.iter().find(|asset| crate::release::reviewed_mac_receipt_asset(repo, release, asset)).map(|asset| (asset, kind));
+    if let Some(picked) = receipted_package(release, stems, platform, kinds) {
+        return picked;
     }
     if platform.os == Os::Linux
         && let Some(app) = crate::release::qualified_linux_appimage_recipe(stems)

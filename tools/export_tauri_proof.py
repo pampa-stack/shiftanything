@@ -29,6 +29,9 @@ build = importlib.import_module('doop_build')
 # Render the catalog bundled by Rust. Regia supplies the design and may have
 # a separate catalog in progress.
 design.APPS = json.loads((root / 'crates/core/curated.json').read_text())
+sys.path.append(str(root / 'tools'))
+import catalogo_vista
+catalogo_vista.without_null_release(design.APPS)
 # The page generator reads agent as {kind, source}; the catalog now keeps a list of entries.
 sys.path.append(str(root / 'tools'))
 import agente_schema

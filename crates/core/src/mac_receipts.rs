@@ -32,6 +32,7 @@ pub const APPS: &[(&str, &str)] = &[
     ("figcraft", "storytold/figcraft"),
     ("pdfcraft", "storytold/pdfcraft"),
     ("texturecraft", "storytold/texturecraft"),
+    ("vectorcraft", "storytold/vectorcraft"),
     ("wordcraft", "storytold/wordcraft"),
 ];
 
@@ -135,6 +136,20 @@ pub const RECEIPTS: &[MacReceipt] = &[
         name: "texturecraft-0.6.0-macos-universal.dmg",
         size: 64_983_981,
         sha256: "0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f",
+    },
+    MacReceipt {
+        repo: "storytold/vectorcraft",
+        tag: "v0.24.1",
+        name: "vectorcraft-0.24.1-macos-universal.dmg",
+        size: 178_405_039,
+        sha256: "8dee5996b0d95fc0a8bc8b9d95cac24834a623cb08036a0cea8bb6c0e974caad",
+    },
+    MacReceipt {
+        repo: "storytold/vectorcraft",
+        tag: "v0.24.0",
+        name: "vectorcraft-0.24.0-macos-universal.dmg",
+        size: 177_522_295,
+        sha256: "f1a0471273742dad0d4d37934b5a60cd75ae163d8e5e1b8cf3739a47197baf12",
     },
     MacReceipt {
         repo: "storytold/wordcraft",

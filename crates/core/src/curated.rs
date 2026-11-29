@@ -2315,6 +2315,27 @@ pub const HULA: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const MARKERON: crate::CraftApp = crate::CraftApp {
+    id: "markeron",
+    name: "MarkerOn",
+    tagline: "Draw on your screen during demos and lessons",
+    repo: "ifer47/markeron",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [240, 170, 30],
+    ink_light: [120, 85, 15],
+    ink_dark: [249, 221, 165],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "MarkerOn project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://markeron.cn/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4531,6 +4552,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     LINUX_COMMAND_LIBRARY,
     MOUZI,
     HULA,
+    MARKERON,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

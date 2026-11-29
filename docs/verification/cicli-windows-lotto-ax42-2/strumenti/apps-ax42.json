@@ -75,7 +75,8 @@
   ],
   "names": [
    "MarkerOn"
-  ]
+  ],
+  "after_launch": "# MarkerOn lives in the tray and shows nothing until its global shortcut (Ctrl+Shift+D) turns the annotation layer on; Space then shows its toolbar\nAdd-Type -AssemblyName System.Windows.Forms\n[System.Windows.Forms.SendKeys]::SendWait('^+d')\nStart-Sleep 3\n[System.Windows.Forms.SendKeys]::SendWait(' ')"
  },
  {
   "id": "mimi",

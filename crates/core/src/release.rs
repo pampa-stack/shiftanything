@@ -1961,6 +1961,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         },
         "mouzi" => WindowsMsiRecipe { ..publisher(c::MOUZI.repo, &["mouzi"]) },
         "hula" => WindowsMsiRecipe { ..publisher(c::HULA.repo, &["hula"]) },
+        "markeron" => WindowsMsiRecipe { ..publisher(c::MARKERON.repo, &["markeron"]) },
         _ => return None,
     })
 }
@@ -3320,6 +3321,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("HuLaSpark/HuLa", "v3.0.9") => {
             &[("HuLa_3.0.9_x64_zh-CN.msi", 35_225_600, "4d6d962a88b3de30991fdf21f235a479155d8df2a763f64bf446d136817c2ff5")]
+        }
+        ("ifer47/markeron", "v2.35.4") => {
+            &[("MarkerOn_2.35.4_x64_zh-CN.msi", 4_747_264, "86f9d439e87e75920ec896dffcbda7eca755c7317d11b2b44e214a01aebba45e")]
+        }
+        ("ifer47/markeron", "v2.35.5") => {
+            &[("MarkerOn_2.35.5_x64_zh-CN.msi", 4_747_264, "55ce1bff9404ea5551e7baefed71f877bb53a82468b6ca8dd670ee99abb56e61")]
         }
         _ => &[],
     };

@@ -52751,5 +52751,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "markeron",
+    "name": "MarkerOn",
+    "repo": "https://github.com/ifer47/markeron",
+    "author": "MarkerOn project",
+    "level": "base",
+    "category": "didattica",
+    "description": {
+      "it": "Annota lo schermo mentre mostri o spieghi: disegni e segni con scorciatoie da tastiera, e modalità che lascia passare i clic",
+      "en": "Annotate your screen while you present or teach: draw and mark with keyboard shortcuts, with a mode that lets clicks pass through"
+    },
+    "alternatives": [
+      "ZoomIt"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/ifer47/markeron/blob/master/LICENSE",
+    "website": "https://markeron.cn/",
+    "releases": "https://github.com/ifer47/markeron/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ifer47/markeron#readme",
+        "verified_at": "2026-11-29"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/ifer47/markeron/master/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/ifer47/markeron/blob/master/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-29",
+      "source": "https://github.com/ifer47/markeron/blob/master/README.md"
+    },
+    "stars": {
+      "count": 1246,
+      "source": "https://github.com/ifer47/markeron/stargazers",
+      "date": "2026-11-29"
+    },
+    "release": {
+      "version": "v2.35.5",
+      "date": "2026-11-27",
+      "source": "https://github.com/ifer47/markeron/releases/tag/v2.35.5",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 4747264,
+          "size_max": 4747264
+        }
+      ]
+    }
   }
 ]

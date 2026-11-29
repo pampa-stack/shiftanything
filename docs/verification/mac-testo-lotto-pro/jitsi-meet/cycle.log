@@ -1,0 +1,76 @@
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+26.4
+assessments enabled
+PASS OFFICIAL v2026.8.0 Dmg https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.8.0/jitsi-meet.dmg 219563606 9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452
+PASS OFFICIAL v2026.10.0 Dmg https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.dmg 227227387 6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f
+NATIVE ORIGIN jitsi-meet GitHub
+PASS OFFICIAL v2026.8.0 Dmg https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.8.0/jitsi-meet.dmg 219563606 9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452
+BUNDLE <profile>/Applications/Jitsi Meet.app
+PASS NATIVE jitsi-meet install: Jitsi Meet installed: 2026.8.0; package_bytes=219563606; elapsed=52.125s
+APPLICATIONS Jitsi Meet.app 
+ARCHS x86_64 arm64
+Identifier=org.jitsi.jitsi-meet
+TeamIdentifier=FC967L3QRG
+<profile>/Applications/Jitsi Meet.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: 8x8, Inc. (FC967L3QRG)
+BUNDLE VERSION 2026.8.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN jitsi-meet GitHub
+OFFERED v2026.10.0 newer_without_package=None
+PASS OFFICIAL v2026.10.0 Dmg https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.dmg 227227387 6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f
+BUNDLE <profile>/Applications/Jitsi Meet.app
+PASS NATIVE jitsi-meet update: Jitsi Meet updated to 2026.10.0; package_bytes=227227387; elapsed=31.902s
+APPLICATIONS Jitsi Meet.app 
+ARCHS x86_64 arm64
+Identifier=org.jitsi.jitsi-meet
+TeamIdentifier=FC967L3QRG
+<profile>/Applications/Jitsi Meet.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: 8x8, Inc. (FC967L3QRG)
+BUNDLE VERSION 2026.10.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE jitsi-meet open: Launch request accepted; bundle=<profile>/Applications/Jitsi Meet.app
+PROCESSES 6869 <profile>/Applications/Jitsi Meet.app/Contents/MacOS/Jitsi Meet;6907 <profile>/Applications/Jitsi Meet.app/Contents/Frameworks/Jitsi Meet Helper.app/Contents/MacOS/Jitsi Meet Helper --type=gpu-process --user-data-dir=<profile>/Library/Application Support/Jitsi Mee;6908 <profile>/Applications/Jitsi Meet.app/Contents/Frameworks/Jitsi Meet Helper.app/Contents/MacOS/Jitsi Meet Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=it --service;6911 <profile>/Applications/Jitsi Meet.app/Contents/Frameworks/Jitsi Meet Helper (Renderer).app/Contents/MacOS/Jitsi Meet Helper (Renderer) --type=renderer --user-data-dir=<profile>/Library/Applicatio;
+WINDOWS [0] id:8528 "Jitsi Meet" (480x600 @ 516,191) screen:0 
+A11Y Jitsi Meet (pid 6869, org.jitsi.jitsi-meet)
+A11Y   Window: id:8528 "Jitsi Meet" (480x600 @ 516,191)
+A11Y   Visible elements: 28  Focused: #23  Coordinates: window
+A11Y   Truncated: no
+A11Y   Screenshot skipped (--no-screenshot)
+A11Y 
+A11Y App=org.jitsi.jitsi-meet (pid 6869)
+A11Y Window: "Jitsi Meet", App: Jitsi Meet.
+A11Y 
+A11Y Showing the first 25 of 28 elements.
+A11Y 0 standard window Jitsi Meet
+A11Y 	1 container Jitsi Meet
+A11Y 		2 Contenuti HTML Jitsi Meet
+A11Y 			3 container
+A11Y 				4 container
+A11Y 					5 image
+A11Y 					6 image
+A11Y 				7 container
+A11Y 					8 button Indietro
+A11Y 					9 container
+A11Y 						10 text URL SERVER
+A11Y 						11 text field (settable) Placeholder: https://meet.jit.si
+A11Y 					12 container
+A11Y 						13 text TIMEOUT DEL SERVER (IN SECONDI)
+A11Y 						14 stepper Placeholder: 30, Secondary Actions: increment, decrement
+A11Y 					15 container
+A11Y 						16 casella di controllo (settable)
+A11Y 					17 text Finestra sempre in primo piano
+A11Y 					18 container
+A11Y 						19 casella di controllo (settable)
+A11Y 					20 text Disable automatic gain control
+A11Y 				21 container
+A11Y 					22 text Inserisci un numero di conferenza oppure un URL Jitsi
+A11Y 					23 text field (settable) Placeholder: RegulatoryPoolsAspireRight
+A11Y 					24 button VAI
+A11Y 
+A11Y The focused UI element is 23 text field (settable) Placeholder: RegulatoryPoolsAspireRight.
+TCC requests=['kTCCServiceAccessibility', 'kTCCServiceDeveloperTool', 'kTCCServiceListenEvent', 'kTCCServiceScreenCapture'] prompted=none
+VERSION WHILE OPEN 2026.10.0
+PASS NATIVE jitsi-meet remove: Jitsi Meet was removed; package_bytes=0; elapsed=0.121s
+PASS NATIVE CYCLE jitsi-meet, private Trash and synthetic data preserved

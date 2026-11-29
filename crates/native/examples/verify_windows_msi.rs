@@ -268,7 +268,8 @@ mod windows {
             "install" if before.is_some() => return Err("install needs an empty machine".into()),
             "update"
                 if before.is_none()
-                    || before.as_ref().and_then(|found| found.version.as_ref()) >= target.as_ref().and_then(|(release, _)| release.version.as_ref()) =>
+                    || before.as_ref().and_then(|found| found.version.as_ref())
+                        >= target.as_ref().and_then(|(release, _)| release.version.as_ref()) =>
             {
                 return Err("update needs an older installed copy".into());
             }

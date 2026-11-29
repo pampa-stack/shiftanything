@@ -1915,15 +1915,14 @@ mod tests {
             crate::release::parse_github_release(include_str!("../tests/fixtures/texturecraft-release.json"), "storytold/texturecraft").unwrap();
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         assert!(pick_asset(&release, &["texturecraft"], windows, &[PackageKind::Msi]).is_none());
-        for (os, kind, expected) in [
-            (Os::MacOs, PackageKind::Dmg, "texturecraft-0.1.0-macos-universal.dmg"),
-            (Os::Linux, PackageKind::Flatpak, "texturecraft-0.1.0-linux-x86_64.flatpak"),
-        ] {
-            let platform = Platform { os, arch: Arch::X64 };
-            let (asset, selected) = pick_asset(&release, &["texturecraft"], platform, &[kind]).unwrap();
-            assert_eq!(asset.name, expected);
-            assert_eq!(selected, kind);
-        }
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let (asset, selected) = pick_asset(&release, &["texturecraft"], linux, &[PackageKind::Flatpak]).unwrap();
+        assert_eq!(asset.name, "texturecraft-0.1.0-linux-x86_64.flatpak");
+        assert_eq!(selected, PackageKind::Flatpak);
+        // On macOS TextureCraft installs only a disk image with a receipt (#123): 0.1.0 was never
+        // cycled there, so its published image is not taken.
+        let mac = Platform { os: Os::MacOs, arch: Arch::X64 };
+        assert!(pick_asset(&release, &["texturecraft"], mac, &[PackageKind::Dmg]).is_none());
     }
 
     /// ArtCraft Studio's release fixture resolves the right asset across macOS, Windows, and Linux.

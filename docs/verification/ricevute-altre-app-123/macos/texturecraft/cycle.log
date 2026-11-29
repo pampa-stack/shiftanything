@@ -1,0 +1,121 @@
+DMG texturecraft-0.6.0-macos-universal.dmg bytes=64983981 sha256=0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f
+PASS GITHUB DIGEST v0.6.0 texturecraft-0.6.0-macos-universal.dmg
+DMG texturecraft-0.6.1-macos-universal.dmg bytes=65066767 sha256=581b51964b812b517f82fadc1876cbfa2aeb9a399137366fa7401b92bd6bdd2d
+PASS GITHUB DIGEST v0.6.1 texturecraft-0.6.1-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.6.0 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.0/texturecraft-0.6.0-macos-universal.dmg 64983981 0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f
+PASS OFFICIAL v0.6.1 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.1/texturecraft-0.6.1-macos-universal.dmg 65066767 581b51964b812b517f82fadc1876cbfa2aeb9a399137366fa7401b92bd6bdd2d
+NATIVE ORIGIN texturecraft GitHub
+PASS OFFICIAL v0.6.0 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.0/texturecraft-0.6.0-macos-universal.dmg 64983981 0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f
+BUNDLE <worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app
+PASS NATIVE texturecraft install: TextureCraft installed: 0.6.0; package_bytes=64983981; elapsed=10.386s
+Identifier=ai.storyteller.texturecraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.6.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE texturecraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app
+PROCESSES 34489 <worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app/Contents/MacOS/TextureCraft;
+VERSION WHILE OPEN 0.6.0
+WINDOWS [0] id:8612 "TextureCraft" (1512x949 @ 0,33) screen:0
+TEXT TextureCraft (pid 34489, ai.storyteller.texturecraft)
+TEXT   Window: id:8612 "TextureCraft" (1512x949 @ 0,33)
+TEXT   Visible elements: 263  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.texturecraft (pid 34489)
+TEXT Window: "TextureCraft", App: TextureCraft.
+TEXT 
+TEXT Showing the first 25 of 263 elements.
+TEXT 0 standard window TextureCraft
+TEXT 	1 menu
+TEXT 		2 button File
+TEXT 		3 button Modifica
+TEXT 		4 button Modalità
+TEXT 		5 button Finestra
+TEXT 		6 button Viewport
+TEXT 		7 button Aiuto
+TEXT 		8 text Pittura
+TEXT 	9 container, Text: Baked texture set 1 (CPU) Versione: 0.6.0 (Apple M3 Pro (Metal)) Memoria livelli: 284 MB Interfaccia 7.0 ms
+TEXT 	10 toggle button (settable) Pittura (1), Value: 1
+TEXT 	11 toggle button (settable) Gomma (2), Value: 0
+TEXT 	12 toggle button (settable) Proiezione (3), Value: 0
+TEXT 	13 toggle button (settable) Riempimento poligono (4), Value: 0
+TEXT 	14 toggle button (settable) Sfumino (5), Value: 0
+TEXT 	15 toggle button (settable) Clona (6), Value: 0
+TEXT 	16 toggle button (settable) Contagocce (P), Value: 0
+TEXT 	17 toggle button (settable) Tracciato (7), Value: 0
+TEXT 	18 toggle button (settable) Maschera geometria (8), Value: 0
+TEXT 	19 toggle button (settable) Maschera rapida (Y), Value: 0
+TEXT 	20 toggle button (settable) Modifica maschera rapida (U), Value: 0
+TEXT 	21 toggle button (settable) Inverti maschera rapida (Ctrl+Shift+I), Value: 0
+TEXT 	22 toggle button (settable) Aggiungi un materiale intelligente dalla libreria, Value: 0
+TEXT 	23 toggle button (settable) Esporta texture (Ctrl+Shift+E), Value: 0
+TEXT 	24 toggle button (settable) Impostazioni di visualizzazione, Value: 0
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN texturecraft ArtCraftApi
+OFFERED v0.6.1 newer_without_package=None
+PASS OFFICIAL v0.6.1 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.1/texturecraft-0.6.1-macos-universal.dmg 65066767 581b51964b812b517f82fadc1876cbfa2aeb9a399137366fa7401b92bd6bdd2d
+BUNDLE <worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app
+PASS NATIVE texturecraft update: TextureCraft updated to 0.6.1; package_bytes=65066767; elapsed=9.882s
+Identifier=ai.storyteller.texturecraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.6.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE texturecraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app
+PROCESSES 35003 <worktree>/.proof123mac/profile-texturecraft.kRPVAdu7/Applications/TextureCraft.app/Contents/MacOS/TextureCraft;
+VERSION WHILE OPEN 0.6.1
+WINDOWS [0] id:8625 "TextureCraft" (1512x949 @ 0,33) screen:0
+TEXT TextureCraft (pid 35003, ai.storyteller.texturecraft)
+TEXT   Window: id:8625 "TextureCraft" (1512x949 @ 0,33)
+TEXT   Visible elements: 263  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.texturecraft (pid 35003)
+TEXT Window: "TextureCraft", App: TextureCraft.
+TEXT 
+TEXT Showing the first 25 of 263 elements.
+TEXT 0 standard window TextureCraft
+TEXT 	1 menu
+TEXT 		2 button File
+TEXT 		3 button Modifica
+TEXT 		4 button Modalità
+TEXT 		5 button Finestra
+TEXT 		6 button Viewport
+TEXT 		7 button Aiuto
+TEXT 		8 text Pittura
+TEXT 	9 container, Text: Baked texture set 1 (CPU) Versione: 0.6.1 (Apple M3 Pro (Metal)) Memoria livelli: 284 MB Interfaccia 6.2 ms
+TEXT 	10 toggle button (settable) Pittura (1), Value: 1
+TEXT 	11 toggle button (settable) Gomma (2), Value: 0
+TEXT 	12 toggle button (settable) Proiezione (3), Value: 0
+TEXT 	13 toggle button (settable) Riempimento poligono (4), Value: 0
+TEXT 	14 toggle button (settable) Sfumino (5), Value: 0
+TEXT 	15 toggle button (settable) Clona (6), Value: 0
+TEXT 	16 toggle button (settable) Contagocce (P), Value: 0
+TEXT 	17 toggle button (settable) Tracciato (7), Value: 0
+TEXT 	18 toggle button (settable) Maschera geometria (8), Value: 0
+TEXT 	19 toggle button (settable) Maschera rapida (Y), Value: 0
+TEXT 	20 toggle button (settable) Modifica maschera rapida (U), Value: 0
+TEXT 	21 toggle button (settable) Inverti maschera rapida (Ctrl+Shift+I), Value: 0
+TEXT 	22 toggle button (settable) Aggiungi un materiale intelligente dalla libreria, Value: 0
+TEXT 	23 toggle button (settable) Esporta texture (Ctrl+Shift+E), Value: 0
+TEXT 	24 toggle button (settable) Impostazioni di visualizzazione, Value: 0
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE texturecraft remove: TextureCraft was removed; package_bytes=0; elapsed=0.111s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.texturecraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE texturecraft, private Trash and synthetic data preserved

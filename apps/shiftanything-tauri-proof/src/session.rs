@@ -732,11 +732,13 @@ mod tests {
     fn the_window_offers_umi_ocrs_reviewed_archive_on_linux_x64_only() {
         let receipt = &artcraft_launcher_core::pending::UMI_OCR_ARCHIVES[1];
         let url = format!("https://github.com/{}/releases/download/{}/{}", UMI_OCR.repo, receipt.tag, receipt.name);
-        let json = serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": receipt.name, "size": receipt.size, "browser_download_url": url}]});
+        let json =
+            serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": receipt.name, "size": receipt.size, "browser_download_url": url}]});
         let release = artcraft_launcher_core::release::parse_github_release(&json.to_string(), UMI_OCR.repo).unwrap();
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
         assert_eq!(compatible_asset(&UMI_OCR, linux, &release).map(|asset| asset.name.as_str()), Some(receipt.name));
-        for platform in [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::MacOs, arch: Arch::Arm64 }, Platform { os: Os::Windows, arch: Arch::X64 }]
+        for platform in
+            [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::MacOs, arch: Arch::Arm64 }, Platform { os: Os::Windows, arch: Arch::X64 }]
         {
             assert!(compatible_asset(&UMI_OCR, platform, &release).is_none(), "{platform:?}");
         }

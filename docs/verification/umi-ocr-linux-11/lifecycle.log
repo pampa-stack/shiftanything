@@ -1,0 +1,97 @@
+HOST Linux x86_64
+UTC 2026-11-29T10:00:14+00:00
+PROFILE /var/tmp/shift-official-linux-profile.umi-ocr.TCCpsrJq
+DETECTED before install: None
+OFFICIAL hiroi-sora/Umi-OCR 2.1.4 277414412 sha256=0dae3a93eb4fc8da23097944f403d143430ec27a91ce3fa563ac5d363b69246e
+RECORD "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh" files=["/fixture/data/applications/ai.storyteller.umi-ocr.desktop"]
+DETECTED after install: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 4 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+PASS umi-ocr install 14358ms: Umi-OCR installed: 2.1.4
+[Desktop Entry]
+Type=Application
+Name=Umi-OCR
+Comment=Offline OCR for images, screenshots and PDFs
+Exec="/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh" %F
+Terminal=false
+Categories=Graphics;Scanning;OCR;
+StartupWMClass=Umi-OCR
+X-ArtCraft-Launcher=true
+1280 800
+DETECTED before launch-old: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 4 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DETECTED after launch-old: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 4 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+PASS umi-ocr launch-old 5055ms: Launch request accepted
+X11_WINDOW phase=launch-old title=Umi-OCR v2.1.4 WM_CLASS(STRING) = "main_linux.py", "Umi-OCR"
+Window 4194326
+  Position: 10,58 (screen: 0)
+  Geometry: 800x500
+X11_CAPTURED phase=launch-old
+(xfconfd:58): xfconfd-WARNING **: 10:00:54.414: Name org.xfce.Xfconf lost on the message dbus, exiting.
+total 52
+drwxr-xr-x  8 qa qa 4096 Nov 29 10:00 .
+drwxr-xr-x  4 qa qa 4096 Nov 29 10:00 ..
+drwxr-xr-x  6 qa qa 4096 Nov 29 10:00 .embeddable
+-rw-------  1 qa qa  141 Nov 29 10:00 .pre_settings
+-rw-------  1 qa qa 1142 Nov 29 10:00 .settings
+-rw-r--r--  1 qa qa 3585 Aug 28  2024 about.json
+drwxr-xr-x  2 qa qa 4096 Nov 29 10:00 i18n
+-rw-r--r--  1 qa qa 3124 Aug 28  2024 main_linux.py
+drwxr-xr-x  3 qa qa 4096 Nov 29 10:00 plugins
+drwxr-xr-x 13 qa qa 4096 Nov 29 10:00 py_src
+drwxr-xr-x  4 qa qa 4096 Nov 29 10:00 qt_res
+drwx------  2 qa qa 4096 Nov 29 10:00 temp_doc
+-rw-r--r--  1 qa qa 2364 Aug 28  2024 themes.json
+180ad757f0411b3d1310c6a981ed92d01e1ce7e2116c62659054e401fc34aeca  UmiOCR-data/.pre_settings
+fe48180cf52ba7410f84a9b2e84bf3c81d315cb29f187254fa4a558b89fd76a6  UmiOCR-data/.settings
+b8715c14493ede04904cf1a7eb2adfe18927bff1844683da9712c305f065a15c  UmiOCR-data/plugins/shift-qa-plugin/README.txt
+c2e6d6ebbbdaaf40afdab540fab82f6966f6cedbf01fef6c60ac3e8c51ae84de  UmiOCR-data/themes.json
+DETECTED before update: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 4 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+OFFICIAL hiroi-sora/Umi-OCR 2.1.5 277369884 sha256=7ff32e5dc818d67171820545100433c86e7e71155f9bad0851fad2ced9588f9b
+RECORD "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh" files=["/fixture/data/applications/ai.storyteller.umi-ocr.desktop"]
+DETECTED after update: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 5 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+PASS umi-ocr update 14075ms: Umi-OCR updated to 2.1.5
+180ad757f0411b3d1310c6a981ed92d01e1ce7e2116c62659054e401fc34aeca  UmiOCR-data/.pre_settings
+fe48180cf52ba7410f84a9b2e84bf3c81d315cb29f187254fa4a558b89fd76a6  UmiOCR-data/.settings
+b8715c14493ede04904cf1a7eb2adfe18927bff1844683da9712c305f065a15c  UmiOCR-data/plugins/shift-qa-plugin/README.txt
+c2e6d6ebbbdaaf40afdab540fab82f6966f6cedbf01fef6c60ac3e8c51ae84de  UmiOCR-data/themes.json
+[Desktop Entry]
+Type=Application
+Name=Umi-OCR
+Comment=Offline OCR for images, screenshots and PDFs
+Exec="/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh" %F
+Terminal=false
+Categories=Graphics;Scanning;OCR;
+StartupWMClass=Umi-OCR
+X-ArtCraft-Launcher=true
+1280 800
+DETECTED before launch: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 5 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DETECTED after launch: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 5 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+PASS umi-ocr launch 5056ms: Launch request accepted
+X11_WINDOW phase=launch title=Umi-OCR v2.1.5 WM_CLASS(STRING) = "main_linux.py", "Umi-OCR"
+Window 4194326
+  Position: 10,58 (screen: 0)
+  Geometry: 800x500
+X11_CAPTURED phase=launch
+(xfconfd:57): xfconfd-WARNING **: 10:01:34.084: Name org.xfce.Xfconf lost on the message dbus, exiting.
+a354130d10bb90b3e776887edd03ef86e23a627bbd2c8cd66187e028ed7616a7  UmiOCR-data/.pre_settings
+777af3bebb2f048c57ddca1a48b4ab695b6980a848148de736a811bab0cfbec3  UmiOCR-data/.settings
+b8715c14493ede04904cf1a7eb2adfe18927bff1844683da9712c305f065a15c  UmiOCR-data/plugins/shift-qa-plugin/README.txt
+c2e6d6ebbbdaaf40afdab540fab82f6966f6cedbf01fef6c60ac3e8c51ae84de  UmiOCR-data/themes.json
+DETECTED before uninstall: Some(Installed { version: Some(Version { major: 2, minor: 1, patch: 5 }), source: Launcher, location: "/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh", package: None, externally_managed: false, origin: None, installation: None })
+DETECTED after uninstall: None
+PASS umi-ocr uninstall 361ms: Umi-OCR was removed
+a354130d10bb90b3e776887edd03ef86e23a627bbd2c8cd66187e028ed7616a7  UmiOCR-data/.pre_settings
+777af3bebb2f048c57ddca1a48b4ab695b6980a848148de736a811bab0cfbec3  UmiOCR-data/.settings
+b8715c14493ede04904cf1a7eb2adfe18927bff1844683da9712c305f065a15c  UmiOCR-data/plugins/shift-qa-plugin/README.txt
+c2e6d6ebbbdaaf40afdab540fab82f6966f6cedbf01fef6c60ac3e8c51ae84de  UmiOCR-data/themes.json
+.
+./UmiOCR-data
+./UmiOCR-data/.pre_settings
+./UmiOCR-data/.settings
+./UmiOCR-data/plugins
+./UmiOCR-data/plugins/shift-qa-plugin
+./UmiOCR-data/plugins/shift-qa-plugin/README.txt
+./UmiOCR-data/themes.json
+PASS umi-ocr install, open, update, reopen, uninstall, user data kept; GUI old exit=0, new exit=0
+Elapsed seconds: 80
+Temporary profile removed; test exit=0

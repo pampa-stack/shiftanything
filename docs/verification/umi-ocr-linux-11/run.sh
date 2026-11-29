@@ -127,6 +127,16 @@ test -s "$folder/UmiOCR-data/.settings"
 mkdir -p "$folder/UmiOCR-data/plugins/shift-qa-plugin"
 printf 'synthetic plugin kept by the launcher\n' > "$folder/UmiOCR-data/plugins/shift-qa-plugin/README.txt"
 test -e "$folder/UmiOCR-data/themes.json" || printf '{"shift-qa": "synthetic theme file"}\n' > "$folder/UmiOCR-data/themes.json"
+# A setting the user changes: the interface language (Global Settings), kept in .pre_settings.
+python3 -I - "$folder/UmiOCR-data/.pre_settings" <<'PYTHON'
+import json, sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as f:
+    settings = json.load(f)
+settings["i18n"] = "ja_JP"
+with open(path, "w", encoding="utf-8") as f:
+    json.dump(settings, f, ensure_ascii=False, indent=4)
+PYTHON
 snapshot_user_data | tee "$proof/user-data-before-update.txt"
 snapshot_prefs > "$proof/profile-before-update.txt"
 test "$(wc -l < "$proof/user-data-before-update.txt")" -ge 4
@@ -139,6 +149,8 @@ tee "$proof/desktop-update.txt" < "$desktop"
 cmp "$proof/desktop-install.txt" "$proof/desktop-update.txt"
 gui_new=0
 show_app launch || gui_new=$?
+# The update opened with the language chosen before it.
+python3 -I -c 'import json, sys; sys.exit(json.load(open(sys.argv[1], encoding="utf-8"))["i18n"] != "ja_JP")' "$folder/UmiOCR-data/.pre_settings"
 snapshot_user_data | tee "$proof/user-data-before-uninstall.txt"
 sandbox isolated /fixture/verify uninstall "$old" "$new"
 test ! -e "$desktop"

@@ -69,6 +69,7 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "texturecraft" => ("Graphics;3DGraphics;", Some("texturecraft")),
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
+        "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
         _ => ("Graphics;", None),
     }
 }
@@ -247,7 +248,7 @@ mod tests {
 
     #[test]
     fn desktop_entries_match_their_x11_windows() {
-        for (id, class) in [("neovide", "neovide"), ("openscreen", "openscreen"), ("logseq-db", "logseq")] {
+        for (id, class) in [("neovide", "neovide"), ("openscreen", "openscreen"), ("logseq-db", "logseq"), ("umi-ocr", "Umi-OCR")] {
             let app = app(id);
             let text = render(app, Path::new("/home/ana/Applications/app.AppImage"), true).unwrap();
             assert!(text.lines().any(|line| line.strip_prefix("StartupWMClass=") == Some(class)));

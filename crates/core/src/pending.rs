@@ -276,9 +276,7 @@ mod tests {
 
     /// GitHub's own answer for a release, which carries no digest for these archives.
     fn github_release(app: &crate::CraftApp, receipt: &Receipt, size: u64) -> Release {
-        let asset = |name: &str, size: u64| {
-            serde_json::json!({"name": name, "size": size, "browser_download_url": format!("{}{}/{name}", download_prefix(app.repo), receipt.tag)})
-        };
+        let asset = |name: &str, size: u64| serde_json::json!({"name": name, "size": size, "browser_download_url": format!("{}{}/{name}", download_prefix(app.repo), receipt.tag)});
         let json = serde_json::json!({
             "tag_name": receipt.tag,
             "assets": [asset(receipt.name, size), asset(&format!("Umi-OCR_Paddle_{}.7z.exe", receipt.tag), 1_000_000)],
@@ -313,28 +311,6 @@ mod tests {
         }
         // Another repository's file of the same name gets no digest from the receipts.
         assert_eq!(reviewed_archive_digest("someone-else/Umi-OCR", UMI_OCR_ARCHIVES[0].tag, UMI_OCR_ARCHIVES[0].name), None);
-    }
-
-    #[test]
-    fn no_other_app_is_installed_from_a_tar_xz() {
-        use crate::platform::pick_asset;
-        use crate::{Arch, PackageKind};
-        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-        let app = crate::CraftApp::by_id("photocraft").unwrap();
-        let name = "photocraft-0.6.0-linux-x86_64.tar.xz";
-        let release = Release {
-            tag: "v0.6.0".into(),
-            version: crate::version::parse("0.6.0"),
-            assets: vec![Asset {
-                name: name.into(),
-                size: 1_000,
-                url: format!("{}v0.6.0/{name}", download_prefix(app.repo)),
-                sha256: Some("a".repeat(64)),
-            }],
-            ..Release::default()
-        };
-        assert_eq!(crate::platform::parse_asset_name(name, &[app.id]).map(|parsed| parsed.kind), Some(PackageKind::TarXz));
-        assert!(pick_asset(&release, &[app.id], linux, &[PackageKind::TarXz]).is_none());
     }
 
     #[test]

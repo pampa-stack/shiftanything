@@ -9,7 +9,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ed25519_dalek::{VerifyingKey, pkcs8::DecodePublicKey};
+pub use ed25519_dalek::VerifyingKey;
+use ed25519_dalek::pkcs8::DecodePublicKey;
+pub use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -131,7 +133,7 @@ impl Active {
         source: Source,
         reason: Option<Reject>,
         platform: Option<(&str, &str)>,
-        today: Option<jiff::civil::Date>,
+        today: Option<Date>,
         known: impl Fn(&str) -> bool,
     ) -> Self {
         let mut needs_update = 0;
@@ -218,7 +220,7 @@ pub fn verify(file: &[u8], key: &VerifyingKey, baseline: &Baseline) -> Result<Ca
     Ok(Catalog { sequence: document.sequence, date: document.date, verified, body_sha256 })
 }
 
-fn parse_date(date: &str) -> Result<jiff::civil::Date, Reject> {
+fn parse_date(date: &str) -> Result<Date, Reject> {
     if date.len() != 10 {
         return Err(Reject::InvalidDate);
     }

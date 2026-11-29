@@ -2015,14 +2015,15 @@ pub fn reviewed_windows_msi_asset(repo: &str, release: &Release, asset: &Asset) 
 }
 
 /// The repository of an app that, on macOS, installs only a release with a receipt for its disk
-/// image (#104). The rule for apps checked with `SHA256SUMS.txt` is in docs/install-sources.md:
+/// image (#104; the other apps' receipts are in [`crate::mac_receipts`], #123). The rule for apps
+/// checked with `SHA256SUMS.txt` is in docs/install-sources.md:
 /// a version counts as verified on a system only once its cycle there (install, open, update,
 /// remove) has passed, and the receipt (name, size, SHA-256) is added in the change that records
 /// that cycle. Until then the check offers the newest release that has one (#105).
 pub fn mac_receipt_repo(id: &str) -> Option<&'static str> {
     match id {
         "gridcraft" => Some("storytold/gridcraft"),
-        _ => None,
+        _ => crate::mac_receipts::repo_of(id),
     }
 }
 
@@ -2419,14 +2420,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("storytold/lightcraft", "v0.22.0") => {
             &[("lightcraft-0.22.0-windows-x64.msi", 108_363_776, "4b5aac051e096b1fd61951ab193b9223f3699cccc9f4d024bb8af8ee691effff")]
         }
-        ("storytold/photocraft", "v0.23.0") => &[
-            ("photocraft-0.23.0-macos-universal.dmg", 274_134_041, "8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d"),
-            ("photocraft-0.23.0-windows-x64.msi", 118_390_784, "eac24e0e5a675c3cb50d25752138d63c405f0fb9482163968f0553d04653c789"),
-        ],
-        ("storytold/photocraft", "v0.23.1") => &[
-            ("photocraft-0.23.1-macos-universal.dmg", 274_188_048, "606a52917188c65dc71709781180a0e3244e0f3b7f40b2f5b80170e87364420d"),
-            ("photocraft-0.23.1-windows-x64.msi", 118_427_648, "de757802d8a12a41718ba24248c281d83f3bbecd64c5230f46f10c7f62070671"),
-        ],
+        ("storytold/photocraft", "v0.23.0") => {
+            &[("photocraft-0.23.0-windows-x64.msi", 118_390_784, "eac24e0e5a675c3cb50d25752138d63c405f0fb9482163968f0553d04653c789")]
+        }
+        ("storytold/photocraft", "v0.23.1") => {
+            &[("photocraft-0.23.1-windows-x64.msi", 118_427_648, "de757802d8a12a41718ba24248c281d83f3bbecd64c5230f46f10c7f62070671")]
+        }
         ("storytold/soundcraft", "v0.20.0") => {
             &[("soundcraft-0.20.0-windows-x64.msi", 14_782_464, "c55c80cc1c9ff959a49ddc69d46a025c76355340ef6e46c65c497a74a4ae0d28")]
         }
@@ -3431,7 +3430,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         _ => &[],
     };
-    receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).filter_map(move |(name, size, sha256)| {
+    let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));
+    receipts.filter_map(move |(name, size, sha256)| {
         let url = if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {

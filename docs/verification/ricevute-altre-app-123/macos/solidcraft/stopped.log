@@ -1,0 +1,23 @@
+DMG solidcraft-0.51.2-macos-universal.dmg bytes=525082612 sha256=f601c5c7354ec547addddd1e56c5b89e38f5d53e1fe10922c899d6d811a13080
+PASS GITHUB DIGEST v0.51.2 solidcraft-0.51.2-macos-universal.dmg
+DMG solidcraft-0.52.0-macos-universal.dmg bytes=550262578 sha256=8805de7401e0cf0c03eec5a5ab04f3b05612b723780d2c7d0a316831a08ac7ad
+PASS GITHUB DIGEST v0.52.0 solidcraft-0.52.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.51.2 Dmg https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-macos-universal.dmg 525082612 f601c5c7354ec547addddd1e56c5b89e38f5d53e1fe10922c899d6d811a13080
+PASS OFFICIAL v0.52.0 Dmg https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-macos-universal.dmg 550262578 8805de7401e0cf0c03eec5a5ab04f3b05612b723780d2c7d0a316831a08ac7ad
+NATIVE ORIGIN solidcraft GitHub
+PASS OFFICIAL v0.51.2 Dmg https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-macos-universal.dmg 525082612 f601c5c7354ec547addddd1e56c5b89e38f5d53e1fe10922c899d6d811a13080
+BUNDLE <worktree>/.proof123mac/profile-solidcraft.AmJONtf1/Applications/SolidCraft.app
+PASS NATIVE solidcraft install: SolidCraft installed: 0.51.2; package_bytes=525082612; elapsed=96.997s
+Identifier=io.tangencylabs.solidcraft
+TeamIdentifier=G5QA5U5X2S
+<worktree>/.proof123mac/profile-solidcraft.AmJONtf1/Applications/SolidCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Brennen Herbruck (G5QA5U5X2S)
+BUNDLE VERSION 0.51.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE solidcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-solidcraft.AmJONtf1/Applications/SolidCraft.app
+STOP system prompt on screen at open-old: WINDOW owner=CoreServicesUIAgent pid=28571 layer=3 w=400 h=70;

@@ -1986,13 +1986,15 @@ mod tests {
 
     #[test]
     fn macos_prefers_the_published_universal_build() {
-        // PhotoCraft v0.9.0's GitHub metadata, trimmed to its desktop DMG.
-        let mut r = crate::release::parse_github_release(include_str!("../tests/fixtures/photocraft-release.json"), "storytold/photocraft").unwrap();
+        // PhotoCraft v0.9.0's GitHub metadata, trimmed to its desktop DMG, under the name of an app
+        // without macOS receipts: PhotoCraft itself installs only a reviewed image there (#123).
+        let json = include_str!("../tests/fixtures/photocraft-release.json").replace("photocraft", "materialcraft");
+        let mut r = crate::release::parse_github_release(&json, "storytold/materialcraft").unwrap();
         // Split builds must not outrank the published universal DMG, even when listed first.
-        r.assets.splice(0..0, release(&["photocraft-0.9.0-macos-arm64.dmg", "photocraft-0.9.0-macos-x86_64.dmg"]).assets);
+        r.assets.splice(0..0, release(&["materialcraft-0.9.0-macos-arm64.dmg", "materialcraft-0.9.0-macos-x86_64.dmg"]).assets);
         for arch in [Arch::X64, Arch::Arm64] {
-            let (asset, kind) = pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).unwrap();
-            assert_eq!(asset.name, "photocraft-0.9.0-macos-universal.dmg");
+            let (asset, kind) = pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).unwrap();
+            assert_eq!(asset.name, "materialcraft-0.9.0-macos-universal.dmg");
             assert_eq!(kind, PackageKind::Dmg);
         }
     }
@@ -2003,15 +2005,14 @@ mod tests {
             crate::release::parse_github_release(include_str!("../tests/fixtures/texturecraft-release.json"), "storytold/texturecraft").unwrap();
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         assert!(pick_asset(&release, &["texturecraft"], windows, &[PackageKind::Msi]).is_none());
-        for (os, kind, expected) in [
-            (Os::MacOs, PackageKind::Dmg, "texturecraft-0.1.0-macos-universal.dmg"),
-            (Os::Linux, PackageKind::Flatpak, "texturecraft-0.1.0-linux-x86_64.flatpak"),
-        ] {
-            let platform = Platform { os, arch: Arch::X64 };
-            let (asset, selected) = pick_asset(&release, &["texturecraft"], platform, &[kind]).unwrap();
-            assert_eq!(asset.name, expected);
-            assert_eq!(selected, kind);
-        }
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let (asset, selected) = pick_asset(&release, &["texturecraft"], linux, &[PackageKind::Flatpak]).unwrap();
+        assert_eq!(asset.name, "texturecraft-0.1.0-linux-x86_64.flatpak");
+        assert_eq!(selected, PackageKind::Flatpak);
+        // On macOS TextureCraft installs only a disk image with a receipt (#123): 0.1.0 was never
+        // cycled there, so its published image is not taken.
+        let mac = Platform { os: Os::MacOs, arch: Arch::X64 };
+        assert!(pick_asset(&release, &["texturecraft"], mac, &[PackageKind::Dmg]).is_none());
     }
 
     /// ArtCraft Studio's release fixture resolves the right asset across macOS, Windows, and Linux.
@@ -2057,20 +2058,20 @@ mod tests {
 
     #[test]
     fn macos_split_builds_match_the_processor() {
-        let r = release(&["photocraft-0.5.0-macos-arm64.dmg", "photocraft-0.5.0-macos-x86_64.dmg"]);
-        let pick = |arch| pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str());
-        assert_eq!(pick(Arch::X64), Some("photocraft-0.5.0-macos-x86_64.dmg"));
-        assert_eq!(pick(Arch::Arm64), Some("photocraft-0.5.0-macos-arm64.dmg"));
+        let r = release(&["materialcraft-0.5.0-macos-arm64.dmg", "materialcraft-0.5.0-macos-x86_64.dmg"]);
+        let pick = |arch| pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str());
+        assert_eq!(pick(Arch::X64), Some("materialcraft-0.5.0-macos-x86_64.dmg"));
+        assert_eq!(pick(Arch::Arm64), Some("materialcraft-0.5.0-macos-arm64.dmg"));
     }
 
     #[test]
     fn intel_macos_never_selects_an_arm_only_build() {
         for token in ["macos-aarch64", "macos-arm64"] {
-            let name = format!("photocraft-0.5.0-{token}.dmg");
+            let name = format!("materialcraft-0.5.0-{token}.dmg");
             let r = release(&[&name]);
-            assert_eq!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]), None);
+            assert_eq!(pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]), None);
             assert_eq!(
-                pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str()),
+                pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str()),
                 Some(name.as_str())
             );
         }
@@ -2078,11 +2079,11 @@ mod tests {
 
     #[test]
     fn apple_silicon_rejects_an_intel_only_release() {
-        let r = release(&["photocraft-0.5.0-macos-x86_64.dmg"]);
+        let r = release(&["materialcraft-0.5.0-macos-x86_64.dmg"]);
         for arch in [Arch::Arm64, Arch::X86, Arch::Riscv64] {
-            assert_eq!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]), None);
+            assert_eq!(pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]), None);
         }
-        assert!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]).is_some());
+        assert!(pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]).is_some());
     }
 
     #[test]
@@ -2132,7 +2133,12 @@ mod tests {
     fn picks_the_native_build_first_and_falls_back_to_emulation() {
         let r = release(PHOTO);
         let pick = |os, arch, kinds: &[PackageKind]| pick_asset(&r, &["photocraft"], Platform { os, arch }, kinds).map(|(a, _)| a.name.clone());
-        assert_eq!(pick(Os::MacOs, Arch::Arm64, &[PackageKind::Dmg]).as_deref(), Some("photocraft-0.5.0-macos-universal.dmg"));
+        // PhotoCraft installs only a reviewed image on macOS (#123); an app without receipts there
+        // takes the universal build of the same list.
+        let names: Vec<String> = PHOTO.iter().map(|name| name.replace("photocraft", "materialcraft")).collect();
+        let mac = release(&names.iter().map(String::as_str).collect::<Vec<_>>());
+        let mac_pick = pick_asset(&mac, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]);
+        assert_eq!(mac_pick.map(|(a, _)| a.name.as_str()), Some("materialcraft-0.5.0-macos-universal.dmg"));
         assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::AppImage]).as_deref(), Some("photocraft-0.5.0-linux-aarch64.AppImage"));
         assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::TarGz]), None);
         assert_eq!(pick(Os::Linux, Arch::Riscv64, &[PackageKind::TarGz]).as_deref(), Some("photocraft-0.5.0-linux-riscv64.tar.gz"));

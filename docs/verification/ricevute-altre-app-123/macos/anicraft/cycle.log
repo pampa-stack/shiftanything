@@ -1,0 +1,121 @@
+DMG anicraft-0.2.1-macos-universal.dmg bytes=35683097 sha256=e42c864afb704d1e302092f9a903935c2edada1161b336328255de653405b215
+PASS GITHUB DIGEST v0.2.1 anicraft-0.2.1-macos-universal.dmg
+DMG anicraft-0.3.0-macos-universal.dmg bytes=68429994 sha256=4f49f9a2a19d7ef870c6d18f3043fee90801322207e199094deb91d74825824e
+PASS GITHUB DIGEST v0.3.0 anicraft-0.3.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.2.1 Dmg https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-macos-universal.dmg 35683097 e42c864afb704d1e302092f9a903935c2edada1161b336328255de653405b215
+PASS OFFICIAL v0.3.0 Dmg https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-macos-universal.dmg 68429994 4f49f9a2a19d7ef870c6d18f3043fee90801322207e199094deb91d74825824e
+NATIVE ORIGIN anicraft GitHub
+PASS OFFICIAL v0.2.1 Dmg https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-macos-universal.dmg 35683097 e42c864afb704d1e302092f9a903935c2edada1161b336328255de653405b215
+BUNDLE <worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app
+PASS NATIVE anicraft install: AniCraft installed: 0.2.1; package_bytes=35683097; elapsed=6.898s
+Identifier=ai.storyteller.anicraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.2.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE anicraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app
+PROCESSES 30591 <worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app/Contents/MacOS/AniCraft;
+VERSION WHILE OPEN 0.2.1
+WINDOWS [0] id:8583 "AniCraft — Untitled" (1512x940 @ 0,36) screen:0
+TEXT AniCraft (pid 30591, ai.storyteller.anicraft)
+TEXT   Window: id:8583 "AniCraft — Untitled" (1512x940 @ 0,36)
+TEXT   Visible elements: 41  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.anicraft (pid 30591)
+TEXT Window: "AniCraft — Untitled", App: AniCraft.
+TEXT 
+TEXT Showing the first 25 of 41 elements.
+TEXT 0 standard window AniCraft — Untitled
+TEXT 	1 button AniCraft
+TEXT 	2 button File
+TEXT 	3 button Edit
+TEXT 	4 button View
+TEXT 	5 button Insert
+TEXT 	6 button Modify
+TEXT 	7 button Commands
+TEXT 	8 button Control
+TEXT 	9 button Window
+TEXT 	10 button Help
+TEXT 	11 text undo 0 · 0.0 MB
+TEXT 	12 text render 0.0 ms · CPU · tiles 0/0
+TEXT 	13 text Pick a size to start a new animation, or open one you made. Esc goes back to the document.
+TEXT 	14 image
+TEXT 	15 text AniCraft
+TEXT 	16 text Version 0.2.1 · early alpha
+TEXT 	17 button Back to the document Esc
+TEXT 	18 text Create new
+TEXT 	19 button New HD video, 1280 × 720
+TEXT 	20 button New Full HD video, 1920 × 1080
+TEXT 	21 button New Square post, 1080 × 1080
+TEXT 	22 button New Vertical story, 1080 × 1920
+TEXT 	23 text Custom size
+TEXT 	24 stepper Custom width, Value: 1280 px, Secondary Actions: increment, decrement
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN anicraft ArtCraftApi
+OFFERED v0.3.0 newer_without_package=None
+PASS OFFICIAL v0.3.0 Dmg https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-macos-universal.dmg 68429994 4f49f9a2a19d7ef870c6d18f3043fee90801322207e199094deb91d74825824e
+BUNDLE <worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app
+PASS NATIVE anicraft update: AniCraft updated to 0.3.0; package_bytes=68429994; elapsed=9.909s
+Identifier=ai.storyteller.anicraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.3.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE anicraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app
+PROCESSES 31205 <worktree>/.proof123mac/profile-anicraft.MIRrkWO8/Applications/AniCraft.app/Contents/MacOS/AniCraft;
+VERSION WHILE OPEN 0.3.0
+WINDOWS [0] id:8596 "AniCraft — Untitled" (1512x949 @ 0,33) screen:0
+TEXT AniCraft (pid 31205, ai.storyteller.anicraft)
+TEXT   Window: id:8596 "AniCraft — Untitled" (1512x949 @ 0,33)
+TEXT   Visible elements: 68  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.anicraft (pid 31205)
+TEXT Window: "AniCraft — Untitled", App: AniCraft.
+TEXT 
+TEXT Showing the first 25 of 68 elements.
+TEXT 0 standard window AniCraft — Untitled
+TEXT 	1 menu
+TEXT 		2 button AniCraft
+TEXT 		3 button File
+TEXT 		4 button Edit
+TEXT 		5 button View
+TEXT 		6 button Insert
+TEXT 		7 button Modify
+TEXT 		8 button Commands
+TEXT 		9 button Control
+TEXT 		10 button Window
+TEXT 		11 button Help
+TEXT 	12 container, Text: undo 0 · 0.0 MB render 0.0 ms · CPU · tiles 0/0 Pick a size to start a new animation, or open one you made. Esc goes back to the...
+TEXT 	13 image
+TEXT 	14 text AniCraft
+TEXT 	15 text Version 0.3.0 · early alpha
+TEXT 	16 button Back to the document Esc
+TEXT 	17 text Create new
+TEXT 	18 button New HD video, 1280 × 720
+TEXT 	19 button New Full HD video, 1920 × 1080
+TEXT 	20 button New Square post, 1080 × 1080
+TEXT 	21 button New Vertical story, 1080 × 1920
+TEXT 	22 text Custom size
+TEXT 	23 stepper Custom width, Value: 1280 px, Secondary Actions: increment, decrement
+TEXT 	24 text ×
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE anicraft remove: AniCraft was removed; package_bytes=0; elapsed=0.106s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.anicraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE anicraft, private Trash and synthetic data preserved

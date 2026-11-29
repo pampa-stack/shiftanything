@@ -1,0 +1,375 @@
+{
+ "checked": {
+  "commit": "b012cef466741528f338879fa708355217fc40bd",
+  "content_sha256": "ff4fb1e29701f877b033f4f92cb563704960756183769616dc1b06edab4bbbb8"
+ },
+ "commit": "b012cef466741528f338879fa708355217fc40bd",
+ "generated_at": "2026-11-29",
+ "id": "lapce",
+ "model": "claude-haiku-5-5",
+ "release": "0.4.6",
+ "repo": "https://github.com/lapce/lapce",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "64207407b06ea490d1d222a3a3c26680077845f9",
+       "lines": "22-23",
+       "path": "Cargo.toml",
+       "quote": "members = [\"lapce-app\", \"lapce-proxy\", \"lapce-rpc\", \"lapce-core\"]"
+      }
+     ],
+     "text": {
+      "en": "The `[workspace]` section of Cargo.toml lists `lapce-app`, `lapce-proxy`, `lapce-rpc` and `lapce-core` as members.",
+      "it": "La sezione `[workspace]` del Cargo.toml elenca come membri `lapce-app`, `lapce-proxy`, `lapce-rpc` e `lapce-core`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "89c8f510f5634d2d3e8add7e046dbaacb4122495",
+       "lines": "4-13",
+       "path": "lapce-rpc/src/lib.rs",
+       "quote": "pub mod proxy;"
+      }
+     ],
+     "text": {
+      "en": "The `lib.rs` file of lapce-rpc declares the modules `core`, `proxy` and `stdio` with `pub mod`.",
+      "it": "Il file `lib.rs` di lapce-rpc dichiara i moduli `core`, `proxy` e `stdio` con `pub mod`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62067e176400ec2b3cac914e3f69e934b165b536",
+       "lines": "46-56",
+       "path": "lapce-proxy/src/lib.rs",
+       "quote": "let proxy_rpc = ProxyRpcHandler::new();"
+      }
+     ],
+     "text": {
+      "en": "The `mainloop` function creates `CoreRpcHandler` and `ProxyRpcHandler` before creating the dispatcher.",
+      "it": "La funzione `mainloop` crea `CoreRpcHandler` e `ProxyRpcHandler` prima di creare il dispatcher."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35a42c8da0ca9d5facb3289ca42d4e8eb3573c8f",
+       "lines": "55-60",
+       "path": "lapce-proxy/src/dispatch.rs",
+       "quote": "pub proxy_rpc: ProxyRpcHandler,"
+      }
+     ],
+     "text": {
+      "en": "In the `Dispatcher`, the field `proxy_rpc` has type `ProxyRpcHandler`, while `core_rpc` uses `CoreRpcHandler`.",
+      "it": "Nel `Dispatcher` il campo `proxy_rpc` ha tipo `ProxyRpcHandler`, mentre `core_rpc` usa `CoreRpcHandler`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "64207407b06ea490d1d222a3a3c26680077845f9",
+       "lines": "22-23",
+       "path": "Cargo.toml",
+       "quote": "members = [\"lapce-app\", \"lapce-proxy\", \"lapce-rpc\", \"lapce-core\"]"
+      }
+     ],
+     "text": {
+      "en": "The project is split into several parts: the app with the interface, the proxy that handles files, and shared libraries.",
+      "it": "Il progetto è diviso in più pezzi: l'app con l'interfaccia, il proxy che gestisce i file e librerie condivise."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62067e176400ec2b3cac914e3f69e934b165b536",
+       "lines": "48-52",
+       "path": "lapce-proxy/src/lib.rs",
+       "quote": "if !cli.proxy {"
+      }
+     ],
+     "text": {
+      "en": "At startup, if the program is not in proxy mode, it tries to open the files in an already running window and then exits.",
+      "it": "All'avvio, se il programma non è in modalità proxy, prova ad aprire i file in una finestra già aperta e poi termina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62067e176400ec2b3cac914e3f69e934b165b536",
+       "lines": "60",
+       "path": "lapce-proxy/src/lib.rs",
+       "quote": "stdio_transport(stdout(), writer_rx, BufReader::new(stdin()), reader_tx);"
+      }
+     ],
+     "text": {
+      "en": "The proxy receives and sends messages through standard input and standard output.",
+      "it": "Il proxy riceve e invia messaggi tramite standard input e standard output."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35a42c8da0ca9d5facb3289ca42d4e8eb3573c8f",
+       "lines": "55-60",
+       "path": "lapce-proxy/src/dispatch.rs",
+       "quote": "buffers: HashMap<PathBuf, Buffer>,"
+      }
+     ],
+     "text": {
+      "en": "The proxy has a component called the dispatcher, which keeps the list of open buffers indexed by file path.",
+      "it": "Il proxy ha un componente, il dispatcher, che tiene l'elenco dei buffer aperti, indicizzati per percorso del file."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "16-29",
+       "path": "defaults/dark-theme.toml",
+       "quote": "primary-background = \"$black\""
+      }
+     ],
+     "text": {
+      "en": "In the `[color-theme.base]` block colors have names like `black`, and `primary-background` references `$black`.",
+      "it": "Nel blocco `[color-theme.base]` i colori hanno nomi come `black`, e `primary-background` richiama `$black`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "158fabf8beaf4125cf21bf0cf87256910883bf1e",
+       "lines": "22-25",
+       "path": "lapce-app/src/config/color.rs",
+       "quote": "pub struct LapceColor {}"
+      }
+     ],
+     "text": {
+      "en": "In `color.rs` the `LapceColor` struct collects interface color keys as constants.",
+      "it": "In `color.rs` la struct `LapceColor` raccoglie le chiavi dei colori dell'interfaccia come costanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "158fabf8beaf4125cf21bf0cf87256910883bf1e",
+       "lines": "65",
+       "path": "lapce-app/src/config/color.rs",
+       "quote": "pub const EDITOR_BACKGROUND: &'static str = \"editor.background\";"
+      }
+     ],
+     "text": {
+      "en": "The `EDITOR_BACKGROUND` constant holds the string `editor.background`, the key for the editor background color.",
+      "it": "La costante `EDITOR_BACKGROUND` vale la stringa `editor.background`, la chiave del colore di sfondo dell'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "36-51",
+       "path": "defaults/dark-theme.toml",
+       "quote": "\"keyword\" = \"$purple\""
+      }
+     ],
+     "text": {
+      "en": "The `[color-theme.syntax]` section maps the `keyword` token to the `$purple` color.",
+      "it": "La sezione `[color-theme.syntax]` associa il token `keyword` al colore `$purple`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "4",
+       "path": "defaults/dark-theme.toml",
+       "quote": "name = \"Lapce Dark\""
+      }
+     ],
+     "text": {
+      "en": "Lapce ships with a default dark theme called Lapce Dark.",
+      "it": "Lapce ha un tema scuro predefinito chiamato Lapce Dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "16-29",
+       "path": "defaults/dark-theme.toml",
+       "quote": "primary-background = \"$black\""
+      }
+     ],
+     "text": {
+      "en": "Theme colors start from a base palette, and the main background reuses the black from that palette.",
+      "it": "I colori del tema partono da una tavolozza di base, e lo sfondo principale riprende il nero di quella tavolozza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "37",
+       "path": "defaults/dark-theme.toml",
+       "quote": "\"comment\" = \"$dim-text\""
+      },
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "37-51",
+       "path": "defaults/dark-theme.toml",
+       "quote": "\"keyword\" = \"$purple\""
+      }
+     ],
+     "text": {
+      "en": "In the dark theme, comments are grey and keywords are purple.",
+      "it": "Nel tema scuro i commenti sono grigi e le parole chiave sono viola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d3c6ce0c46250efa06bff94436b5fb9a9b76d31",
+       "lines": "8",
+       "path": "defaults/dark-theme.toml",
+       "quote": "font-size = 13"
+      }
+     ],
+     "text": {
+      "en": "The interface text size is 13 in the dark theme.",
+      "it": "La dimensione del testo dell'interfaccia è 13 nel tema scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "62067e176400ec2b3cac914e3f69e934b165b536",
+       "lines": "46-47",
+       "path": "lapce-proxy/src/lib.rs",
+       "quote": "pub fn mainloop() {"
+      }
+     ],
+     "text": {
+      "en": "The `mainloop` function reads command-line arguments via `Cli::parse`.",
+      "it": "La funzione `mainloop` legge gli argomenti della riga di comando tramite `Cli::parse`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62067e176400ec2b3cac914e3f69e934b165b536",
+       "lines": "60",
+       "path": "lapce-proxy/src/lib.rs",
+       "quote": "stdio_transport(stdout(), writer_rx, BufReader::new(stdin()), reader_tx);"
+      }
+     ],
+     "text": {
+      "en": "The `stdio_transport` function connects the RPC channel to the process stdin and stdout.",
+      "it": "La funzione `stdio_transport` collega il canale RPC allo standard input e output del processo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b58b2ad38b70080b3fb6287e53004030d354fc81",
+       "lines": "38-42",
+       "path": "lapce-rpc/src/proxy.rs",
+       "quote": "pub enum ProxyRpc {"
+      }
+     ],
+     "text": {
+      "en": "The `ProxyRpc` enum in lapce-rpc groups requests, notifications and the shutdown signal.",
+      "it": "L'enum `ProxyRpc` in lapce-rpc raccoglie richieste, notifiche e il segnale di chiusura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35a42c8da0ca9d5facb3289ca42d4e8eb3573c8f",
+       "lines": "55-60",
+       "path": "lapce-proxy/src/dispatch.rs",
+       "quote": "pub struct Dispatcher {"
+      }
+     ],
+     "text": {
+      "en": "The `Dispatcher` struct keeps open buffers in a `HashMap` keyed by `PathBuf`.",
+      "it": "La struct `Dispatcher` in dispatch.rs tiene i buffer aperti in una `HashMap` indicizzata per `PathBuf`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "edfec11165862c6693340d64ff09e373de009e92",
+       "lines": "24",
+       "path": "README.md",
+       "quote": "is written in pure Rust, with a UI in"
+      }
+     ],
+     "text": {
+      "en": "Lapce is a code editor written entirely in Rust, made for writing and changing programs.",
+      "it": "Lapce è un editor di codice scritto interamente in Rust, pensato per scrivere e modificare programmi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "edfec11165862c6693340d64ff09e373de009e92",
+       "lines": "30",
+       "path": "README.md",
+       "quote": "to give you intelligent code features"
+      }
+     ],
+     "text": {
+      "en": "Lapce can suggest code while you type and point out errors, thanks to built-in support.",
+      "it": "Lapce può suggerire codice mentre scrivi e segnalare errori, grazie a un supporto integrato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "edfec11165862c6693340d64ff09e373de009e92",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "Modal editing support as first class citizen"
+      }
+     ],
+     "text": {
+      "en": "Lapce has a Vim-style editing mode that you can turn on or off.",
+      "it": "Lapce ha una modalità di modifica in stile Vim, che puoi attivare o disattivare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "edfec11165862c6693340d64ff09e373de009e92",
+       "lines": "34",
+       "path": "README.md",
+       "quote": "Built-in terminal, so you can execute commands"
+      }
+     ],
+     "text": {
+      "en": "Lapce has a terminal built in, so you can run commands without leaving the app.",
+      "it": "Lapce include un terminale integrato, quindi puoi lanciare comandi senza uscire dall'app."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.4.6"
+}

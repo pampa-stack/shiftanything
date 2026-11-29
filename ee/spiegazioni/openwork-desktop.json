@@ -1,0 +1,401 @@
+{
+ "checked": {
+  "commit": "dd1715a0050c3ff4d170bb827f9f4ddff8a7f3cd",
+  "content_sha256": "abaf6f8950651625b0115727b5b45466888b98f74a621c6435c225abac907523"
+ },
+ "commit": "dd1715a0050c3ff4d170bb827f9f4ddff8a7f3cd",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a computer app that lets automatic assistants work on your files, with the model you choose.",
+    "it": "È un'app per computer che fa lavorare degli assistenti automatici sui tuoi file, con il modello che scegli."
+   },
+   "cites": [
+    {
+     "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "a desktop app for macOS, Windows, and Linux"
+    },
+    {
+     "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "works with any model"
+    }
+   ],
+   "question": {
+    "en": "What is OpenWork for?",
+    "it": "A cosa serve OpenWork?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the desktop version your files stay on your computer, and cloud is optional.",
+    "it": "Nella versione desktop i file restano sul tuo computer, e il cloud è facoltativo."
+   },
+   "cites": [
+    {
+     "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "Your files stay local."
+    },
+    {
+     "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "Cloud is optional."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "For local use you do not need an OpenWork account: you need your own provider key or a model on your computer.",
+    "it": "Per l'uso locale non serve un account OpenWork: basta una tua chiave di un fornitore oppure un modello sul computer."
+   },
+   "cites": [
+    {
+     "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "no OpenWork account is required to use it locally"
+    },
+    {
+     "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "Bring your own API key, sign in with ChatGPT"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "openwork-desktop",
+ "model": "claude-haiku-5-5",
+ "release": "v0.18.73",
+ "repo": "https://github.com/different-ai/openwork",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "25cfcd48827f31c85ec4275e7f022c74475b4ee0",
+       "lines": "11",
+       "path": "apps/desktop/package.json",
+       "quote": "\"main\": \"electron/entry.mjs\","
+      },
+      {
+       "blob": "25cfcd48827f31c85ec4275e7f022c74475b4ee0",
+       "lines": "50",
+       "path": "apps/desktop/package.json",
+       "quote": "\"better-sqlite3\": \"^13.2.0\","
+      }
+     ],
+     "text": {
+      "en": "The desktop package sets `main` to `electron/entry.mjs` and includes the `better-sqlite3` library.",
+      "it": "Il pacchetto desktop dichiara `main` su `electron/entry.mjs` e include la libreria `better-sqlite3`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c775e18265e361c31c6425490c76b6c4a914dc37",
+       "lines": "34",
+       "path": "apps/app/package.json",
+       "quote": "\"@base-ui/react\": \"^1.4.1\","
+      }
+     ],
+     "text": {
+      "en": "The React app declares `@base-ui/react` as its library of primitive UI components.",
+      "it": "L'app React dichiara `@base-ui/react` come libreria di componenti primitivi per l'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4bedb697240cf7829f2a7150d142f611a03ec8d9",
+       "lines": "7",
+       "path": "apps/server/package.json",
+       "quote": "\"openwork-server\": \"bin/openwork-server.mjs\""
+      }
+     ],
+     "text": {
+      "en": "The server is published as the `openwork-server` package with the `bin/openwork-server.mjs` executable.",
+      "it": "Il server si pubblica come pacchetto `openwork-server` con eseguibile `bin/openwork-server.mjs`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "136",
+       "path": "README.md",
+       "quote": "the desktop app: React UI (`apps/app`), Electron shell (`apps/desktop`)"
+      },
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "137",
+       "path": "README.md",
+       "quote": "shared core packages (MIT)"
+      }
+     ],
+     "text": {
+      "en": "The code is split into main parts: the interface you see, the program that opens it on your computer, the server, and some shared libraries.",
+      "it": "Il codice è diviso in parti principali: l'interfaccia che vedi, il programma che la apre sul computer, il server e alcune librerie condivise."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25cfcd48827f31c85ec4275e7f022c74475b4ee0",
+       "lines": "11",
+       "path": "apps/desktop/package.json",
+       "quote": "\"main\": \"electron/entry.mjs\","
+      }
+     ],
+     "text": {
+      "en": "The computer program starts from a dedicated startup file, separate from the interface.",
+      "it": "Il programma per il computer parte da un file di avvio dedicato, separato dall'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "804e4f67fd6e3d0f5568059ae18014302044fdd3",
+       "lines": "24",
+       "path": "apps/server/README.md",
+       "quote": "on first run it downloads the exact OpenCode version this"
+      }
+     ],
+     "text": {
+      "en": "The server can run as a web page on your computer and, on first start, downloads the right engine version by itself.",
+      "it": "Il server può girare come pagina web sul tuo computer e, al primo avvio, scarica da solo la versione giusta del motore."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "68769175d9cadc194d73c00774007eadc5cbd5db",
+       "lines": "1",
+       "path": "apps/app/src/components/ui/button.tsx",
+       "quote": "import { Button as ButtonPrimitive } from \"@base-ui/react/button\""
+      },
+      {
+       "blob": "68769175d9cadc194d73c00774007eadc5cbd5db",
+       "lines": "2",
+       "path": "apps/app/src/components/ui/button.tsx",
+       "quote": "import { cva, type VariantProps } from \"class-variance-authority\""
+      }
+     ],
+     "text": {
+      "en": "The `Button` component wraps `ButtonPrimitive` from `@base-ui/react/button` and defines its variants with `cva`.",
+      "it": "Il componente `Button` avvolge `ButtonPrimitive` di `@base-ui/react/button` e definisce le sue varianti con `cva`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "135",
+       "path": "DESIGN.md",
+       "quote": "Brand accent `--dls-accent` (#011627) for the primary action."
+      },
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "126",
+       "path": "DESIGN.md",
+       "quote": "Use them; never hardcode."
+      }
+     ],
+     "text": {
+      "en": "The accent color for the primary action is the `--dls-accent` token, and the rule is to use tokens rather than hardcoded values.",
+      "it": "Il colore di accento per l'azione principale è il token `--dls-accent`, e la regola è usare i token senza valori fissi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "141",
+       "path": "DESIGN.md",
+       "quote": "`--radius` (0.45rem) scale for controls, `--dls-radius`"
+      }
+     ],
+     "text": {
+      "en": "Control radius uses `--radius`, while windows and the composer use `--dls-radius`.",
+      "it": "Il raggio dei controlli usa `--radius`, mentre finestre e composer usano `--dls-radius`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "9",
+       "path": "DESIGN.md",
+       "quote": "Non-technical knowledge workers doing real work with agents on their own"
+      },
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "10",
+       "path": "DESIGN.md",
+       "quote": "Chat is the home surface"
+      }
+     ],
+     "text": {
+      "en": "The design is made for non-technical people who work with agents on their own files. Chat is the main screen and everything else supports it.",
+      "it": "Il design è pensato per persone non tecniche che lavorano con gli agenti sui propri file. La chat è la schermata principale e il resto la supporta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "17",
+       "path": "DESIGN.md",
+       "quote": "Show state, don't explain the UI."
+      }
+     ],
+     "text": {
+      "en": "Screens report what is true now, for example 'Verified 2 min ago', instead of explaining the interface.",
+      "it": "Le schermate dicono cosa è vero adesso, per esempio 'Verificato 2 minuti fa', invece di spiegare l'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9661e79a5425987a5d2e569cc6c11103de0d1cd4",
+       "lines": "137",
+       "path": "DESIGN.md",
+       "quote": "the minority that needs attention; a normal state is neutral."
+      }
+     ],
+     "text": {
+      "en": "Colors are for things that need attention; a normal state stays neutral.",
+      "it": "I colori servono solo per le cose che richiedono attenzione: lo stato normale resta neutro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Bring your own API key, sign in with ChatGPT"
+      }
+     ],
+     "text": {
+      "en": "Model selection accepts your own API keys, ChatGPT sign-in, or local servers compatible with the OpenAI API, such as Ollama.",
+      "it": "La scelta del modello accetta chiavi API proprie, accesso ChatGPT o server locali compatibili con OpenAI, come Ollama."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "90",
+       "path": "README.md",
+       "quote": "Set desktop policies, restrict local model access"
+      }
+     ],
+     "text": {
+      "en": "The Den plan lets an organization set desktop rules and restrict local models.",
+      "it": "Il piano Den permette di impostare regole per il desktop e di limitare i modelli locali per ogni organizzazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "100",
+       "path": "README.md",
+       "quote": "Everything outside `ee/` is MIT"
+      }
+     ],
+     "text": {
+      "en": "Licensing is split by folder: code outside `ee/` is MIT, and code inside `ee/` falls under the EE license.",
+      "it": "La licenza è divisa per cartelle: fuori da `ee/` il codice è MIT, dentro `ee/` vale la licenza EE."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "a desktop app for macOS, Windows, and Linux"
+      }
+     ],
+     "text": {
+      "en": "OpenWork is a computer app for Mac, Windows and Linux where automatic assistants work on your files. For example, you can ask it to tidy the invoices in a folder on your computer.",
+      "it": "OpenWork è un'app per computer (Mac, Windows e Linux) in cui degli assistenti automatici lavorano sui tuoi file. Per esempio, puoi chiedere di riordinare le fatture in una cartella del tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Bring your own API key, sign in with ChatGPT"
+      },
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "works with any model"
+      }
+     ],
+     "text": {
+      "en": "You can choose the model to use: with your own key, with your ChatGPT account, or with a model installed on your computer.",
+      "it": "Puoi scegliere il modello da usare: con una tua chiave, con il tuo account ChatGPT oppure con un modello installato sul computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "no OpenWork account is required to use it locally"
+      },
+      {
+       "blob": "670eb751a59d4c30642df599ac44e67af09170eb",
+       "lines": "24",
+       "path": "README.md",
+       "quote": "Your files stay local."
+      }
+     ],
+     "text": {
+      "en": "To use it locally you do not need an OpenWork account, and your files stay on your computer. Cloud is optional.",
+      "it": "Per usarla in locale non serve un account OpenWork, e i tuoi file restano sul tuo computer. Il cloud è facoltativo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.18.73"
+}

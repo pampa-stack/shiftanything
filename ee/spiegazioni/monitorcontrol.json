@@ -1,0 +1,245 @@
+{
+ "checked": {
+  "commit": "fa7ed0abef68c3e5320936259779775f22d40dbb",
+  "content_sha256": "08058781a62861990ea9ddbb18ac732c76e04b14cc54f54397ea01f4d14b406f"
+ },
+ "commit": "fa7ed0abef68c3e5320936259779775f22d40dbb",
+ "design_none": {
+  "en": "The repo material has no design system files, colour tokens or graphic components to describe, so the design is not described.",
+  "it": "Nel materiale del repo non ci sono file di design system, token di colore o componenti grafici da descrivere, quindi il design non viene descritto."
+ },
+ "generated_at": "2026-11-29",
+ "id": "monitorcontrol",
+ "model": "claude-haiku-5-5",
+ "release": "v4.4.0",
+ "repo": "https://github.com/MonitorControl/MonitorControl",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6a7c9767f6f5a4e6c86b19e7e33ce298236fdeda",
+       "lines": "54-66",
+       "path": "MonitorControl/Support/AppDelegate.swift",
+       "quote": "CGDisplayRegisterReconfigurationCallback({ _, _, _ in app.displayReconfigured() }, nil)"
+      }
+     ],
+     "text": {
+      "en": "`applicationDidFinishLaunching` in `AppDelegate` registers a system callback that calls `displayReconfigured` when the monitor configuration changes.",
+      "it": "`applicationDidFinishLaunching` in `AppDelegate` registra una callback di sistema che richiama `displayReconfigured` quando cambia la configurazione dei monitor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bdef24430cd17604ba6eeb89c65e74e56af1f437",
+       "lines": "44-45",
+       "path": "MonitorControl/Support/DisplayManager.swift",
+       "quote": "var shades: [CGDirectDisplayID: NSWindow] = [:]"
+      }
+     ],
+     "text": {
+      "en": "`shades` maps each `CGDirectDisplayID` to an `NSWindow` used as a shade to darken the screen.",
+      "it": "`shades` associa a ogni `CGDirectDisplayID` una `NSWindow` usata come ombra per oscurare lo schermo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b661249b83628446f738b02668dbbca760de4677",
+       "lines": "74-84",
+       "path": "MonitorControl/Model/Display.swift",
+       "quote": "if self.isVirtual || self.readPrefAsBool(key: PrefKey.avoidGamma), !self.isDummy {"
+      }
+     ],
+     "text": {
+      "en": "`Display` creates the shade with `updateShade` or destroys it with `destroyShade`, depending on `isVirtual` and `avoidGamma`.",
+      "it": "`Display` crea l'ombra con `updateShade` oppure la distrugge con `destroyShade`, secondo `isVirtual` e `avoidGamma`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "df59262e21b40f5cda1b3c2b45ec13610a66c717",
+       "lines": "42-60",
+       "path": "MonitorControl/Support/Arm64DDC.swift",
+       "quote": "for score in stride(from: self.MAX_MATCH_SCORE, to: 0, by: -1) {"
+      }
+     ],
+     "text": {
+      "en": "On Apple Silicon `getServiceMatches` matches screens to services with `ioregMatchScore`, starting from the top score `MAX_MATCH_SCORE` and going down.",
+      "it": "Su Apple Silicon `getServiceMatches` associa gli schermi ai servizi con `ioregMatchScore`, partendo dal punteggio massimo `MAX_MATCH_SCORE` e scendendo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "bdef24430cd17604ba6eeb89c65e74e56af1f437",
+       "lines": "7-10",
+       "path": "MonitorControl/Support/DisplayManager.swift",
+       "quote": "var displays: [Display] = []"
+      }
+     ],
+     "text": {
+      "en": "A single manager keeps the list of connected monitors.",
+      "it": "Un unico gestore tiene la lista dei monitor collegati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b661249b83628446f738b02668dbbca760de4677",
+       "lines": "7-8",
+       "path": "MonitorControl/Model/Display.swift",
+       "quote": "class Display: Equatable {"
+      }
+     ],
+     "text": {
+      "en": "Each monitor has its own object with its settings, separate from the others.",
+      "it": "Ogni monitor ha un proprio oggetto con le sue impostazioni, separato dagli altri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a7c9767f6f5a4e6c86b19e7e33ce298236fdeda",
+       "lines": "54-67",
+       "path": "MonitorControl/Support/AppDelegate.swift",
+       "quote": "self.checkPermissions()"
+      }
+     ],
+     "text": {
+      "en": "At startup the app checks permissions, prepares the settings and creates the menu in the top bar.",
+      "it": "All'avvio l'app controlla i permessi, prepara le impostazioni e crea il menu nella barra in alto."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "bdef24430cd17604ba6eeb89c65e74e56af1f437",
+       "lines": "7-10",
+       "path": "MonitorControl/Support/DisplayManager.swift",
+       "quote": "static let shared = DisplayManager()"
+      }
+     ],
+     "text": {
+      "en": "`DisplayManager` exposes a `shared` singleton and keeps the `displays` list of monitors.",
+      "it": "`DisplayManager` espone un singleton `shared` e mantiene l'elenco `displays` dei monitor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b661249b83628446f738b02668dbbca760de4677",
+       "lines": "111-116",
+       "path": "MonitorControl/Model/Display.swift",
+       "quote": "if !prefs.bool(forKey: PrefKey.disableSmoothBrightness.rawValue) {"
+      }
+     ],
+     "text": {
+      "en": "`setBrightness` chooses between `setSmoothBrightness` and `setDirectBrightness` by reading the `disableSmoothBrightness` preference.",
+      "it": "`setBrightness` sceglie tra `setSmoothBrightness` e `setDirectBrightness` leggendo la preferenza `disableSmoothBrightness`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b661249b83628446f738b02668dbbca760de4677",
+       "lines": "88-94",
+       "path": "MonitorControl/Model/Display.swift",
+       "quote": "let delta = step / 4"
+      }
+     ],
+     "text": {
+      "en": "`calcNewBrightness` steps by one sixteenth and, with `isSmallIncrement`, reduces the step to a quarter (`delta`).",
+      "it": "`calcNewBrightness` usa un passo di un sedicesimo e, con `isSmallIncrement`, lo riduce a un quarto (`delta`)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f484a6ed16313130e435e27592682ab246108c23",
+       "lines": "13-17",
+       "path": "MonitorControl/Support/MediaKeyTapManager.swift",
+       "quote": "let isControl = modifiers?.isSuperset(of: NSEvent.ModifierFlags([.control])) ?? false"
+      }
+     ],
+     "text": {
+      "en": "`handle` in `MediaKeyTapManager` reads the modifier keys through `isControl` and `isCommand` before choosing the command.",
+      "it": "`handle` in `MediaKeyTapManager` legge i modificatori con `isControl` e `isCommand` prima di scegliere il comando."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b24b97ce6967421232a90b0575a01805ce6c739f",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Controls your external display brightness and volume and shows native OSD."
+      }
+     ],
+     "text": {
+      "en": "MonitorControl adjusts the brightness and volume of external monitors and shows the macOS bar when you change them.",
+      "it": "MonitorControl regola la luminosità e il volume dei monitor esterni e mostra la barra di macOS quando li cambi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b24b97ce6967421232a90b0575a01805ce6c739f",
+       "lines": "92",
+       "path": "README.md",
+       "quote": "LCD and LED Televisions usually do not implement DDC"
+      }
+     ],
+     "text": {
+      "en": "Televisions often do not accept brightness commands, so the app dims their picture with a software filter instead.",
+      "it": "I televisori spesso non accettano i comandi di luminosità: per loro l'app scurisce l'immagine con un filtro software."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b24b97ce6967421232a90b0575a01805ce6c739f",
+       "lines": "68",
+       "path": "README.md",
+       "quote": "this is required only if you wish to use the native Apple keyboard brightness and media keys"
+      }
+     ],
+     "text": {
+      "en": "Using the brightness and volume keys of an Apple keyboard requires the Accessibility permission, and only if you want to use them.",
+      "it": "Per usare i tasti luminosità e volume della tastiera Apple serve il permesso di Accessibilità, e solo se vuoi usare quei tasti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b661249b83628446f738b02668dbbca760de4677",
+       "lines": "42-63",
+       "path": "MonitorControl/Model/Display.swift",
+       "quote": "prefs.set(value, forKey: self.getKey(key: key, for: command))"
+      }
+     ],
+     "text": {
+      "en": "The app saves the level chosen for each monitor separately from the others.",
+      "it": "L'app salva il livello scelto per ogni monitor, separatamente dagli altri."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.4.0"
+}

@@ -1,0 +1,495 @@
+{
+ "checked": {
+  "commit": "1766241e3f4b3c578e424c4fa15f1eb83c0da17d",
+  "content_sha256": "461e3e7cd9050a2f3110e45c1c194700c4b3ba72c62effd88a861910dd53f24f"
+ },
+ "commit": "1766241e3f4b3c578e424c4fa15f1eb83c0da17d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to manage a personal budget with the envelope method, tracking spending and income in a local and reliable way.",
+    "it": "Serve a gestire il budget personale con il metodo delle buste, tenendo traccia delle spese e delle entrate in modo locale e affidabile."
+   },
+   "cites": [
+    {
+     "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "Actual is a local-first personal finance tool."
+    },
+    {
+     "blob": "8d88630892b9e3f1b67dadd7e48fd3d242322467",
+     "lines": "3",
+     "path": "DESIGN.md",
+     "quote": "description: Local-first personal finance, built around envelope budgeting"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app is designed to work first of all locally, on your device, and synchronization is used to move changes between your devices.",
+    "it": "L'app è pensata per funzionare prima di tutto in locale, sul tuo dispositivo, e la sincronizzazione serve a far viaggiare le modifiche tra i tuoi dispositivi."
+   },
+   "cites": [
+    {
+     "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "Actual is a local-first personal finance tool."
+    },
+    {
+     "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "it has a synchronization element so that all your changes can move between devices"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "There are four ways to use it: a managed online service, an installation on your own server, or an app to download for Windows, Mac or Linux.",
+    "it": "Ci sono quattro modi per usarla: un servizio gestito online, un'installazione su un proprio server, oppure un'app da scaricare su Windows, Mac o Linux."
+   },
+   "cites": [
+    {
+     "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "There are four ways to deploy Actual:"
+    },
+    {
+     "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "Managed hosting [via Fly.io]"
+    },
+    {
+     "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+     "lines": "26",
+     "path": "README.md",
+     "quote": "Local-only apps - [downloadable Windows, Mac and Linux apps]"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "actual",
+ "model": "claude-haiku-5-5",
+ "release": "v26.11.0",
+ "repo": "https://github.com/actualbudget/actual",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "40a12dca393a581fe8f1d51bb4d3ff53a19ab587",
+       "lines": "43",
+       "path": "packages/desktop-client/src/components/settings/Themes.tsx",
+       "quote": "const [theme, switchTheme] = useTheme();"
+      },
+      {
+       "blob": "40a12dca393a581fe8f1d51bb4d3ff53a19ab587",
+       "lines": "41",
+       "path": "packages/desktop-client/src/components/settings/Themes.tsx",
+       "quote": "export function ThemeSettings() {"
+      }
+     ],
+     "text": {
+      "en": "In the client, `ThemeSettings` reads the active theme with `useTheme` and builds the menu by adding entries for installed themes.",
+      "it": "Nel client, `ThemeSettings` ricava il tema attivo con `useTheme` e costruisce il menu aggiungendo le voci per i temi installati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18ac589cbaac707f2fd39b93cb0ecaf1eb57a50a",
+       "lines": "47",
+       "path": "packages/desktop-electron/index.ts",
+       "quote": "const BUILD_ROOT = `${__dirname}/..`;"
+      },
+      {
+       "blob": "18ac589cbaac707f2fd39b93cb0ecaf1eb57a50a",
+       "lines": "54",
+       "path": "packages/desktop-electron/index.ts",
+       "quote": "path.resolve(BUILD_ROOT, 'loot-core/lib-dist/electron/bundle.desktop.js');"
+      }
+     ],
+     "text": {
+      "en": "In production the bundle is read from `BUILD_ROOT`, while in development the local output is used to get hot-reloading.",
+      "it": "In produzione il bundle viene letto a partire da `BUILD_ROOT`, mentre in sviluppo viene usato l'output locale per avere il hot-reloading."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "40a12dca393a581fe8f1d51bb4d3ff53a19ab587",
+       "lines": "49",
+       "path": "packages/desktop-client/src/components/settings/Themes.tsx",
+       "quote": "const [installedLightThemeJson, setInstalledLightThemeJson] = useGlobalPref("
+      },
+      {
+       "blob": "40a12dca393a581fe8f1d51bb4d3ff53a19ab587",
+       "lines": "50",
+       "path": "packages/desktop-client/src/components/settings/Themes.tsx",
+       "quote": "'installedCustomLightTheme',"
+      }
+     ],
+     "text": {
+      "en": "The custom light theme is read and written with `useGlobalPref` under the key `installedCustomLightTheme`.",
+      "it": "Il tema personalizzato chiaro viene letto e scritto con `useGlobalPref` sulla chiave `installedCustomLightTheme`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "52",
+       "path": "README.md",
+       "quote": "The Actual app is split up into a few packages:"
+      },
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "desktop-electron - The desktop app"
+      }
+     ],
+     "text": {
+      "en": "The app is split into parts: a calculation core, the interface you see in the browser, and the computer version.",
+      "it": "L'app è divisa in parti: un nucleo di calcolo, l'interfaccia che vedi nel browser e la versione per computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2e1d83659fcd823cb293348b8ad0dc1ce1a630e",
+       "lines": "2",
+       "path": "docker-compose.yml",
+       "quote": "This creates and stands up the development"
+      },
+      {
+       "blob": "e2e1d83659fcd823cb293348b8ad0dc1ce1a630e",
+       "lines": "14",
+       "path": "docker-compose.yml",
+       "quote": "- '3001:3001'"
+      }
+     ],
+     "text": {
+      "en": "For people who develop the project there is a container setup that opens port 3001 on the machine.",
+      "it": "Per chi sviluppa il progetto c'è una configurazione di container che apre la porta 3001 sulla macchina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "40a12dca393a581fe8f1d51bb4d3ff53a19ab587",
+       "lines": "49",
+       "path": "packages/desktop-client/src/components/settings/Themes.tsx",
+       "quote": "const [installedLightThemeJson, setInstalledLightThemeJson] = useGlobalPref("
+      }
+     ],
+     "text": {
+      "en": "The custom light theme is saved among the general app settings, so it is not tied to a single file.",
+      "it": "Il tema chiaro personalizzato viene salvato tra le impostazioni generali dell'app, quindi non è legato a un singolo file."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8d6d1e5058d04e1b1345ad04678659b161ce9353",
+       "lines": "1",
+       "path": "packages/component-library/src/theme.ts",
+       "quote": "export const theme = {"
+      },
+      {
+       "blob": "8d6d1e5058d04e1b1345ad04678659b161ce9353",
+       "lines": "2",
+       "path": "packages/component-library/src/theme.ts",
+       "quote": "pageBackground: 'var(--color-pageBackground)',"
+      }
+     ],
+     "text": {
+      "en": "The `theme` object in `theme.ts` holds no fixed colours, but points to CSS variables such as `--color-pageBackground`.",
+      "it": "L'oggetto `theme` in `theme.ts` non contiene colori fissi, ma rimanda a variabili CSS come `--color-pageBackground`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d8ecb6df21d17f6f1799594b17a10e124fa3018f",
+       "lines": "2",
+       "path": "packages/component-library/src/themes/light.css",
+       "quote": "--color-pageBackground: var(--palette-navy100);"
+      },
+      {
+       "blob": "33e4e7d7015982503611e22a48fa712c0f5141ee",
+       "lines": "2",
+       "path": "packages/component-library/src/themes/dark.css",
+       "quote": "--color-pageBackground: var(--palette-gray900);"
+      }
+     ],
+     "text": {
+      "en": "The light theme sets `--color-pageBackground` to `--palette-navy100`, the dark theme to `--palette-gray900`.",
+      "it": "Il tema chiaro definisce `--color-pageBackground` con `--palette-navy100`, quello scuro con `--palette-gray900`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c153874802b6621f19b44eb217bede85116454b",
+       "lines": "39",
+       "path": "packages/component-library/src/tokens.ts",
+       "quote": "export const spacing: Record<SpacingSize, number> = {"
+      },
+      {
+       "blob": "3c153874802b6621f19b44eb217bede85116454b",
+       "lines": "50",
+       "path": "packages/component-library/src/tokens.ts",
+       "quote": "export const radius: Record<RadiusSize, number> = {"
+      }
+     ],
+     "text": {
+      "en": "In `tokens.ts` spacing and corner sizes are typed objects, `spacing` and `radius`.",
+      "it": "In `tokens.ts` le misure di spaziatura e di arrotondamento sono oggetti tipizzati, `spacing` e `radius`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c153874802b6621f19b44eb217bede85116454b",
+       "lines": "11",
+       "path": "packages/component-library/src/tokens.ts",
+       "quote": "export const breakpoints: NumericBreakpoints = {"
+      },
+      {
+       "blob": "3c153874802b6621f19b44eb217bede85116454b",
+       "lines": "61",
+       "path": "packages/component-library/src/tokens.ts",
+       "quote": "// Breakpoint groups mirror the view modes in useResponsive:"
+      },
+      {
+       "blob": "3c153874802b6621f19b44eb217bede85116454b",
+       "lines": "62",
+       "path": "packages/component-library/src/tokens.ts",
+       "quote": "// narrow <512, small 512-729, medium 730-1099, wide >=1100."
+      }
+     ],
+     "text": {
+      "en": "The breakpoints that adapt the layout to screen width are collected in `breakpoints`, with the groups narrow, small, medium and wide.",
+      "it": "I punti di rottura per adattare il layout alla larghezza dello schermo sono raccolti in `breakpoints`, con i gruppi narrow, small, medium e wide."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8d88630892b9e3f1b67dadd7e48fd3d242322467",
+       "lines": "85",
+       "path": "DESIGN.md",
+       "quote": "One accent (Actual Purple) used sparingly for primary actions and selection"
+      },
+      {
+       "blob": "8d88630892b9e3f1b67dadd7e48fd3d242322467",
+       "lines": "120",
+       "path": "DESIGN.md",
+       "quote": "Actual Purple appears on well under 10% of any screen"
+      }
+     ],
+     "text": {
+      "en": "The app uses a single main colour, purple, and reserves it for a few elements such as main buttons and selection.",
+      "it": "L'app usa un solo colore principale, il viola, e lo riserva a pochi elementi come i pulsanti principali e la selezione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d88630892b9e3f1b67dadd7e48fd3d242322467",
+       "lines": "80",
+       "path": "DESIGN.md",
+       "quote": "it must render identically well in three themes: light, dark, and midnight"
+      }
+     ],
+     "text": {
+      "en": "There are three themes, light, dark and midnight, and the app must stay readable in all three.",
+      "it": "Ci sono tre temi, chiaro, scuro e midnight, e l'app deve restare leggibile in tutti e tre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d88630892b9e3f1b67dadd7e48fd3d242322467",
+       "lines": "118",
+       "path": "DESIGN.md",
+       "quote": "Components never use raw palette values or hex codes."
+      }
+     ],
+     "text": {
+      "en": "Colours are never written directly in components: they always go through shared colour names, so switching theme works everywhere.",
+      "it": "I colori non vengono scritti direttamente nei componenti: passano sempre da nomi di colore condivisi, così il cambio tema funziona ovunque."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "22fc7e48f5a02583ea46966c1b9371f78a3d5109",
+       "lines": "2",
+       "path": "packages/loot-core/package.json",
+       "quote": "\"name\": \"@actual-app/core\","
+      },
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "54",
+       "path": "README.md",
+       "quote": "loot-core - The core application that runs on any platform"
+      },
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "55",
+       "path": "README.md",
+       "quote": "desktop-client - The desktop UI"
+      }
+     ],
+     "text": {
+      "en": "The core of the app is the `@actual-app/core` package, written to run on any platform, while the interface lives in the desktop-client package.",
+      "it": "Il nucleo dell'app è il pacchetto `@actual-app/core`, scritto per girare su ogni piattaforma, mentre l'interfaccia sta nel pacchetto `desktop-client`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "320d5d47c54f51ab1247be80c3eaf057c2e40205",
+       "lines": "1",
+       "path": "packages/sync-server/app.ts",
+       "quote": "import { run as runMigrations } from './src/migrations';"
+      },
+      {
+       "blob": "320d5d47c54f51ab1247be80c3eaf057c2e40205",
+       "lines": "5",
+       "path": "packages/sync-server/app.ts",
+       "quote": "//import the app here becasue initial migrations need to be run first"
+      },
+      {
+       "blob": "320d5d47c54f51ab1247be80c3eaf057c2e40205",
+       "lines": "6",
+       "path": "packages/sync-server/app.ts",
+       "quote": "void import('./src/app.js').then(app => app.run()); // run the app"
+      }
+     ],
+     "text": {
+      "en": "The sync server imports `runMigrations` to update the database and only then starts the app with a dynamic import.",
+      "it": "Il server di sincronizzazione importa `runMigrations` per aggiornare il database e solo dopo fa partire l'app con un import dinamico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18ac589cbaac707f2fd39b93cb0ecaf1eb57a50a",
+       "lines": "56",
+       "path": "packages/desktop-electron/index.ts",
+       "quote": "This allows relative URLs to be resolved to app:// which makes"
+      },
+      {
+       "blob": "18ac589cbaac707f2fd39b93cb0ecaf1eb57a50a",
+       "lines": "58",
+       "path": "packages/desktop-electron/index.ts",
+       "quote": "protocol.registerSchemesAsPrivileged(["
+      },
+      {
+       "blob": "18ac589cbaac707f2fd39b93cb0ecaf1eb57a50a",
+       "lines": "59",
+       "path": "packages/desktop-electron/index.ts",
+       "quote": "{ scheme: 'app', privileges: { standard: true, secure: true } },"
+      }
+     ],
+     "text": {
+      "en": "In the desktop program, `protocol.registerSchemesAsPrivileged` registers the `app://` scheme as standard and secure, so local files load correctly.",
+      "it": "Nel programma desktop, `protocol.registerSchemesAsPrivileged` registra lo schema `app://` come standard e sicuro, così i file locali si caricano correttamente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "Actual is a local-first personal finance tool."
+      }
+     ],
+     "text": {
+      "en": "Actual is a personal finance app designed to work first of all locally, on your own device.",
+      "it": "Actual è un'app per gestire le finanze personali, pensata per funzionare prima di tutto in locale, cioè sul tuo dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d88630892b9e3f1b67dadd7e48fd3d242322467",
+       "lines": "3",
+       "path": "DESIGN.md",
+       "quote": "description: Local-first personal finance, built around envelope budgeting"
+      }
+     ],
+     "text": {
+      "en": "The method is envelope budgeting: money is split into envelopes, one per category, for example a Groceries envelope holding the amount planned for the month.",
+      "it": "Il metodo è quello delle buste: i soldi vengono divisi in buste, una per ogni voce, per esempio una busta Spesa con la cifra prevista per il mese."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "it has a synchronization element so that all your changes can move between devices"
+      }
+     ],
+     "text": {
+      "en": "Changes made on one device can reach the others through synchronization, so you can use the same budget on several devices.",
+      "it": "Le modifiche fatte su un dispositivo possono arrivare sugli altri grazie alla sincronizzazione, così puoi usare lo stesso budget su più dispositivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "57e95060c5009be43140f4140eaf8c3d170a4a79",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "It is 100% free and open-source"
+      }
+     ],
+     "text": {
+      "en": "The project is free and open source, so its code is public and anyone can inspect it.",
+      "it": "Il progetto è gratuito e open source, quindi il codice è pubblico e chiunque può controllarlo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v26.11.0"
+}

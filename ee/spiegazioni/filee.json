@@ -1,0 +1,485 @@
+{
+ "checked": {
+  "commit": "aee96c3d04f452ccbd5ba4192f579b08c34d9e20",
+  "content_sha256": "13fbb03e8e018bcabdfb24296540a9373d8902ba0893fffff02e7428c55f62a5"
+ },
+ "commit": "aee96c3d04f452ccbd5ba4192f579b08c34d9e20",
+ "faq": [
+  {
+   "answer": {
+    "en": "It converts a file into another format when you drag it onto the ring that appears near the cursor. For example, you drag a photo, choose PNG, and get a new PNG image.",
+    "it": "Serve a convertire un file in un altro formato trascinandolo sull'anello che compare vicino al cursore. Per esempio trascini una foto, scegli PNG e ottieni una nuova immagine PNG."
+   },
+   "cites": [
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "6",
+     "path": "README.md",
+     "quote": "A free, open-source file converter you use by dragging."
+    },
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "79",
+     "path": "README.md",
+     "quote": "the file is dropped on PNG, a progress ring completes and trip.png appears"
+    }
+   ],
+   "question": {
+    "en": "What is Filee for?",
+    "it": "A cosa serve Filee?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay on your computer: Filee does not upload them online and works without a connection. The result is saved beside the original file, which is normally left alone, unless you turn on the replace option, which is off by default.",
+    "it": "Restano sul tuo computer: Filee non li carica online e lavora anche senza connessione. Il risultato viene salvato accanto al file originale, che di norma non viene toccato, a meno che tu non attivi l'opzione di sostituzione, spenta per impostazione predefinita."
+   },
+   "cites": [
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "236",
+     "path": "README.md",
+     "quote": "Filee converts files on your own computer and never uploads them."
+    },
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "71",
+     "path": "README.md",
+     "quote": "Filee works offline and saves the result next to the original."
+    },
+    {
+     "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+     "lines": "57",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "(`OutputRule.ReplaceOriginal`, off by default)"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On Windows the installer is enough, since it needs nothing else on the computer. On Linux you need Python 3, and drag gestures require X11.",
+    "it": "Su Windows basta il programma di installazione, che non richiede altro sul computer. Su Linux serve Python 3, e i gesti di trascinamento richiedono X11."
+   },
+   "cites": [
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "97",
+     "path": "README.md",
+     "quote": "and needs nothing else on the PC."
+    },
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "103",
+     "path": "README.md",
+     "quote": "unpack the package and run `./install.sh` (no root, needs Python 3)."
+    },
+    {
+     "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+     "lines": "104",
+     "path": "README.md",
+     "quote": "Drag gestures need X11."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "filee",
+ "model": "claude-haiku-5-5",
+ "release": "v2.5.0",
+ "repo": "https://github.com/KnifeLemon/Filee",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "34",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`TriggerService` receives global input from SharpHook and feeds `GestureDetector`."
+      }
+     ],
+     "text": {
+      "en": "`TriggerService` receives global input and passes it on to `GestureDetector`.",
+      "it": "`TriggerService` riceve l'input globale e lo passa a `GestureDetector`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12bd7a6ba340b10c847a43f0f4b6808bfeadc9b6",
+       "lines": "1",
+       "path": "src/Filee.Engines/EngineRegistry.cs",
+       "quote": "THE place where conversion engines are registered."
+      }
+     ],
+     "text": {
+      "en": "`EngineRegistry` builds the list of engines with `CreateAll`: adding one takes a single line.",
+      "it": "`EngineRegistry` crea l'elenco dei motori con `CreateAll`: aggiungerne uno richiede una sola riga."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "521",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`UserDataStore` owns `settings.json`, `presets.json`, `profiles.json` and `history.json`"
+      },
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "522",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "atomic writes, broken files are kept as `*.broken`"
+      }
+     ],
+     "text": {
+      "en": "`UserDataStore` manages `settings.json` and `history.json`, using atomic writes.",
+      "it": "`UserDataStore` gestisce `settings.json` e `history.json`, con scritture atomiche."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86f2b5928fa68ebd8b5f857fbf2660eb5a851edd",
+       "lines": "16",
+       "path": "src/Filee.Core/Settings/CustomTheme.cs",
+       "quote": "public const string FileName = \"theme.json\";"
+      },
+      {
+       "blob": "86f2b5928fa68ebd8b5f857fbf2660eb5a851edd",
+       "lines": "42",
+       "path": "src/Filee.Core/Settings/CustomTheme.cs",
+       "quote": "public static CustomTheme? Load(string directory, ILogger? log = null)"
+      },
+      {
+       "blob": "86f2b5928fa68ebd8b5f857fbf2660eb5a851edd",
+       "lines": "22",
+       "path": "src/Filee.Core/Settings/CustomTheme.cs",
+       "quote": "public const long MaxBytes = 64 * 1024;"
+      }
+     ],
+     "text": {
+      "en": "`CustomTheme` reads `theme.json` with `Load` and ignores files larger than `MaxBytes`.",
+      "it": "`CustomTheme` legge `theme.json` con `Load` e ignora i file più grandi di `MaxBytes`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "22",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Built in: Magick (images, RAW)"
+      }
+     ],
+     "text": {
+      "en": "The programs that do the conversions are called engines, and the main ones come built into Filee.",
+      "it": "I programmi che fanno le conversioni si chiamano motori, e i principali sono già inclusi in Filee."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "41",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`ConversionService.Start` enqueues a `ConversionJob`."
+      }
+     ],
+     "text": {
+      "en": "A conversion goes through several stages: the gesture, a queued job, a path of steps, and finally the engine.",
+      "it": "Una conversione passa per più fasi: il gesto, un lavoro in coda, un percorso di passi e infine il motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "521",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`UserDataStore` owns `settings.json`, `presets.json`, `profiles.json` and `history.json`"
+      }
+     ],
+     "text": {
+      "en": "Settings, profiles, presets and history are saved in files on the computer.",
+      "it": "Impostazioni, profili, preset e cronologia sono salvati in file sul computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12bd7a6ba340b10c847a43f0f4b6808bfeadc9b6",
+       "lines": "1",
+       "path": "src/Filee.Engines/EngineRegistry.cs",
+       "quote": "THE place where conversion engines are registered."
+      }
+     ],
+     "text": {
+      "en": "All the engines are listed in one single place in the code.",
+      "it": "Tutti i motori sono elencati in un unico punto del codice."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "529",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`ThemeService` writes the accent colour, corner radii, fonts, the reading direction and Fluent's"
+      }
+     ],
+     "text": {
+      "en": "`ThemeService` writes the accent, corner radii, fonts and reading direction into the application's resources.",
+      "it": "`ThemeService` scrive nelle risorse dell'applicazione l'accento, i raggi degli angoli, i font e la direzione di lettura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "61918de65a0815a2ae210108886496c49471d0ee",
+       "lines": "57",
+       "path": "src/Filee.App/Services/ThemeService.cs",
+       "quote": "CustomBrushKeys = new Dictionary"
+      },
+      {
+       "blob": "61918de65a0815a2ae210108886496c49471d0ee",
+       "lines": "59",
+       "path": "src/Filee.App/Services/ThemeService.cs",
+       "quote": "[\"page\"] = \"PageBrush\","
+      }
+     ],
+     "text": {
+      "en": "`CustomBrushKeys` links each colour name to a brush, for example `PageBrush`.",
+      "it": "`CustomBrushKeys` collega ogni nome di colore a un pennello, per esempio `PageBrush`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "61918de65a0815a2ae210108886496c49471d0ee",
+       "lines": "181",
+       "path": "src/Filee.App/Services/ThemeService.cs",
+       "quote": "private static void ApplyCustomOverrides(IResourceDictionary dictionary"
+      },
+      {
+       "blob": "61918de65a0815a2ae210108886496c49471d0ee",
+       "lines": "188",
+       "path": "src/Filee.App/Services/ThemeService.cs",
+       "quote": "dictionary[\"ButtonBackground\"] = surface;"
+      }
+     ],
+     "text": {
+      "en": "`ApplyCustomOverrides` copies the surface colour into `ButtonBackground`, so plain buttons follow it.",
+      "it": "`ApplyCustomOverrides` copia il colore di superficie in `ButtonBackground`, così i pulsanti semplici lo seguono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86f2b5928fa68ebd8b5f857fbf2660eb5a851edd",
+       "lines": "26",
+       "path": "src/Filee.Core/Settings/CustomTheme.cs",
+       "quote": "[\"page\", \"surface\", \"surfaceAlt\", \"border\", \"text\", \"textSecondary\", \"danger\", \"success\", \"warning\"];"
+      }
+     ],
+     "text": {
+      "en": "`CustomTheme` accepts nine colour names, from `page` to `warning`.",
+      "it": "`CustomTheme` accetta nove nomi di colore, da `page` a `warning`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1abb713300ce53abab0edb8f37d7bceee6746a42",
+       "lines": "3",
+       "path": "docs/CUSTOM-THEMES.md",
+       "quote": "Filee's own colours can be replaced with a `theme.json` file"
+      }
+     ],
+     "text": {
+      "en": "You can change Filee's colours with a theme.json file placed in the settings folder.",
+      "it": "Puoi cambiare i colori di Filee con un file theme.json messo nella cartella delle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1abb713300ce53abab0edb8f37d7bceee6746a42",
+       "lines": "32",
+       "path": "docs/CUSTOM-THEMES.md",
+       "quote": "The accent colour, corner radius and light/dark choice stay in"
+      }
+     ],
+     "text": {
+      "en": "The main colour, the corner rounding and the light or dark choice are changed in Settings, under Theme.",
+      "it": "Il colore principale, gli angoli arrotondati e la scelta chiaro o scuro si cambiano in Impostazioni, nella sezione Tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1abb713300ce53abab0edb8f37d7bceee6746a42",
+       "lines": "33",
+       "path": "docs/CUSTOM-THEMES.md",
+       "quote": "Filee reads the file when it starts and whenever a setting is saved."
+      }
+     ],
+     "text": {
+      "en": "After editing the file, restart Filee or change a setting: only then is the file read again.",
+      "it": "Dopo una modifica al file, riavvia Filee o cambia un'impostazione: solo allora il file viene letto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1abb713300ce53abab0edb8f37d7bceee6746a42",
+       "lines": "58",
+       "path": "docs/CUSTOM-THEMES.md",
+       "quote": "They are application-specific adaptations, not official ports."
+      }
+     ],
+     "text": {
+      "en": "There are ready-made themes, such as Catppuccin, Nord, Dracula and Monokai, but they are not official versions.",
+      "it": "Ci sono temi pronti, come Catppuccin, Nord, Dracula e Monokai, che però non sono versioni ufficiali."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "43",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`RoutePlanner` finds the cheapest chain of converter edges from the source format to"
+      }
+     ],
+     "text": {
+      "en": "`RoutePlanner` looks for the cheapest chain of conversions from the start format to the target format.",
+      "it": "`RoutePlanner` cerca la catena di conversioni più economica dal formato di partenza a quello di arrivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "41",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`ConversionService.Start` enqueues a `ConversionJob`."
+      }
+     ],
+     "text": {
+      "en": "`ConversionService.Start` queues a `ConversionJob` when you release the files on a format.",
+      "it": "`ConversionService.Start` mette in coda un `ConversionJob` quando rilasci i file su un formato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "49",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`JobQueue` runs steps with per-engine concurrency limits."
+      }
+     ],
+     "text": {
+      "en": "`JobQueue` runs the conversion steps, limiting how many run at once for each engine.",
+      "it": "`JobQueue` esegue i passi della conversione con limiti di concorrenza per ogni motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a298e158e2bebfeda94e03dbb80d0a554491a046",
+       "lines": "57",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "(`OutputRule.ReplaceOriginal`, off by default)"
+      }
+     ],
+     "text": {
+      "en": "`OutputRule.ReplaceOriginal` is off by default, so normally the original file stays where it is.",
+      "it": "`OutputRule.ReplaceOriginal` è spento di default, quindi di norma il file originale resta dov'è."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "drag files and drop them on a format in the donut that opens at your cursor."
+      }
+     ],
+     "text": {
+      "en": "You hold a key and drag your files: a ring of formats opens near the cursor, and you drop the files on the format you want.",
+      "it": "Trascini i file tenendo premuto un tasto: si apre un anello di formati vicino al cursore, e rilasci i file sul formato che vuoi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+       "lines": "66",
+       "path": "README.md",
+       "quote": "work without Office, Hancom Office or LibreOffice."
+      }
+     ],
+     "text": {
+      "en": "Many conversions work without other installed programs, such as Office or LibreOffice.",
+      "it": "Molte conversioni funzionano senza altri programmi installati, come Office o LibreOffice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+       "lines": "236",
+       "path": "README.md",
+       "quote": "Filee converts files on your own computer and never uploads them."
+      }
+     ],
+     "text": {
+      "en": "Filee does the conversion on your computer and sends nothing online.",
+      "it": "Filee converte i file sul tuo computer e non li invia a nessuno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62152f34d0934cecc14e0a26cbc1bc1b4e30c7fb",
+       "lines": "71",
+       "path": "README.md",
+       "quote": "Filee works offline and saves the result next to the original."
+      }
+     ],
+     "text": {
+      "en": "Filee also works without a connection and saves the result beside the original.",
+      "it": "Filee funziona anche senza connessione e salva il risultato accanto all'originale."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.5.0"
+}

@@ -1,0 +1,31 @@
+.
+./.lotto-appimage-proof
+./Applications
+./data
+./data/applications
+./data/com.rizzoai.pii-anonymizer
+./data/com.rizzoai.pii-anonymizer/CacheStorage
+./data/com.rizzoai.pii-anonymizer/CacheStorage/salt
+./data/com.rizzoai.pii-anonymizer/WebKitCache
+./data/com.rizzoai.pii-anonymizer/WebKitCache/Version 17
+./data/com.rizzoai.pii-anonymizer/WebKitCache/Version 17/Blobs
+./data/com.rizzoai.pii-anonymizer/WebKitCache/Version 17/salt
+./data/com.rizzoai.pii-anonymizer/hsts-storage.sqlite
+./data/com.rizzoai.pii-anonymizer/mediakeys
+./data/com.rizzoai.pii-anonymizer/mediakeys/v1
+./data/com.rizzoai.pii-anonymizer/mediakeys/v1/salt
+./data/com.rizzoai.pii-anonymizer/storage
+./data/com.rizzoai.pii-anonymizer/storage/salt
+./data/rizzo-pii
+./data/rizzo-pii/models
+./data/rizzo-pii/models/rizzo-pii-0.3B-v1.5.0
+./data/rizzo-pii/models/rizzo-pii-0.3B-v1.5.0/onnx
+./data/shiftanything
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/rizzo-pii.end.log
+./data/shiftanything/logs/apps/rizzo-pii.log
+./rizzo-pii
+./rizzo-pii/tauri.log
+./synthetic.txt

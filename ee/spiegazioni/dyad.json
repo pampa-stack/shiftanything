@@ -1,0 +1,527 @@
+{
+ "checked": {
+  "commit": "8d53e02914cdcff53d55b0e0413becb4aaa48645",
+  "content_sha256": "dea34d8229c05a7016ae307f6fbb34556c77406dbc8a4306fdfcd614c7323450"
+ },
+ "commit": "8d53e02914cdcff53d55b0e0413becb4aaa48645",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you create apps by describing them in words, without writing code, and see the result right away.",
+    "it": "Serve a creare app descrivendole a parole, senza scrivere codice, e a vedere subito il risultato."
+   },
+   "cites": [
+    {
+     "blob": "54801463cc70bbc0ff62dff6e188e0a7641d0fb7",
+     "lines": "13",
+     "path": "PRODUCT.md",
+     "quote": "Users describe an app in plain language"
+    },
+    {
+     "blob": "54801463cc70bbc0ff62dff6e188e0a7641d0fb7",
+     "lines": "13",
+     "path": "PRODUCT.md",
+     "quote": "runs a live preview on their machine"
+    }
+   ],
+   "question": {
+    "en": "What is Dyad for?",
+    "it": "A cosa serve Dyad?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Chats and messages are kept in a database on your computer. Apps go into a dyad-apps folder in your home folder, unless you choose another one.",
+    "it": "Chat e messaggi stanno in un database sul tuo computer. Le app vanno in una cartella dyad-apps nella tua cartella personale, salvo che ne scegli un'altra."
+   },
+   "cites": [
+    {
+     "blob": "3162775bfcc61d7d10354756c75f78a1b453f2d1",
+     "lines": "2",
+     "path": "src/ipc/processors/response_processor.ts",
+     "quote": "import { chats, messages } from \"../../db/schema\";"
+    },
+    {
+     "blob": "34705fd19fc79e7c91694d34fc0f9ed5b6bf832c",
+     "lines": "23",
+     "path": "src/db/index.ts",
+     "quote": "return path.join(getUserDataPath(), \"sqlite.db\");"
+    },
+    {
+     "blob": "94a4331c411452da93460f3721f0f3254655e841",
+     "lines": "21",
+     "path": "src/paths/paths.ts",
+     "quote": "return path.join(os.homedir(), \"dyad-apps\");"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need an access key from an artificial intelligence service, which you add yourself. No sign-up is needed to start.",
+    "it": "Ti serve una chiave di accesso a un servizio di intelligenza artificiale, che inserisci tu. Per iniziare non serve registrarsi."
+   },
+   "cites": [
+    {
+     "blob": "160950c55d7df49c65f73c9abc15290c6d26c9ff",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "Bring your own keys"
+    },
+    {
+     "blob": "160950c55d7df49c65f73c9abc15290c6d26c9ff",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "No sign-up required."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "dyad",
+ "model": "claude-haiku-5-5",
+ "release": "v1.24.0",
+ "repo": "https://github.com/dyad-sh/dyad",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "11",
+       "path": "docs/architecture.md",
+       "quote": "The renderer process can communicate to the main process using"
+      }
+     ],
+     "text": {
+      "en": "The renderer process calls the main process over IPC, similar to how a browser calls a server.",
+      "it": "Il processo di interfaccia (renderer) chiama il processo principale tramite IPC, con uno schema simile alle richieste di un sito web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34705fd19fc79e7c91694d34fc0f9ed5b6bf832c",
+       "lines": "6",
+       "path": "src/db/index.ts",
+       "quote": "import Database from \"better-sqlite3\";"
+      },
+      {
+       "blob": "34705fd19fc79e7c91694d34fc0f9ed5b6bf832c",
+       "lines": "22",
+       "path": "src/db/index.ts",
+       "quote": "export function getDatabasePath(): string {"
+      }
+     ],
+     "text": {
+      "en": "The SQLite database is opened with `better-sqlite3` through the `getDatabasePath` function.",
+      "it": "Il database SQLite viene aperto con `better-sqlite3` tramite la funzione `getDatabasePath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2f4497a55c45917e8752375efd40c5f453cb35a0",
+       "lines": "53",
+       "path": "src/main/settings.ts",
+       "quote": "export const DEFAULT_SETTINGS: UserSettings = {"
+      },
+      {
+       "blob": "2f4497a55c45917e8752375efd40c5f453cb35a0",
+       "lines": "60",
+       "path": "src/main/settings.ts",
+       "quote": "providerSettings: {},"
+      }
+     ],
+     "text": {
+      "en": "Settings start from defaults in `DEFAULT_SETTINGS`, with `providerSettings` empty at first.",
+      "it": "Le impostazioni partono da valori predefiniti in `DEFAULT_SETTINGS`, con `providerSettings` vuoto all'inizio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "37d29e132cca7a06bbabceb25acd7a941ba8c51f",
+       "lines": "29",
+       "path": "docs/security.md",
+       "quote": "The effective security control is the host path policy in"
+      },
+      {
+       "blob": "37d29e132cca7a06bbabceb25acd7a941ba8c51f",
+       "lines": "30",
+       "path": "docs/security.md",
+       "quote": "src/ipc/utils/sandbox/capabilities.ts"
+      }
+     ],
+     "text": {
+      "en": "The main file control is the path policy defined in `capabilities.ts`, which rejects files outside the app.",
+      "it": "Il controllo principale sui file è la policy di percorso definita in `capabilities.ts`, che rifiuta i file fuori dall'app."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "7",
+       "path": "docs/architecture.md",
+       "quote": "Dyad is an Electron app that is a local, open-source alternative"
+      }
+     ],
+     "text": {
+      "en": "Dyad is a desktop app made of the screen you see and an inner part that works in the background.",
+      "it": "Dyad è un'app per computer: l'interfaccia che vedi e una parte interna che lavora in background."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3162775bfcc61d7d10354756c75f78a1b453f2d1",
+       "lines": "2",
+       "path": "src/ipc/processors/response_processor.ts",
+       "quote": "import { chats, messages } from \"../../db/schema\";"
+      },
+      {
+       "blob": "34705fd19fc79e7c91694d34fc0f9ed5b6bf832c",
+       "lines": "23",
+       "path": "src/db/index.ts",
+       "quote": "return path.join(getUserDataPath(), \"sqlite.db\");"
+      }
+     ],
+     "text": {
+      "en": "Chats and messages are saved in a database on your computer.",
+      "it": "Chat e messaggi sono salvati in un database sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "94a4331c411452da93460f3721f0f3254655e841",
+       "lines": "21",
+       "path": "src/paths/paths.ts",
+       "quote": "return path.join(os.homedir(), \"dyad-apps\");"
+      },
+      {
+       "blob": "94a4331c411452da93460f3721f0f3254655e841",
+       "lines": "63",
+       "path": "src/paths/paths.ts",
+       "quote": "readSettings().customAppsFolder"
+      }
+     ],
+     "text": {
+      "en": "The apps you create go into a dyad-apps folder in your home folder, unless you choose another one.",
+      "it": "Le app che crei finiscono in una cartella dyad-apps nella tua cartella personale, salvo che ne scegli un'altra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "11",
+       "path": "docs/architecture.md",
+       "quote": "The main process is privileged, meaning it has access to the filesystem"
+      }
+     ],
+     "text": {
+      "en": "The program is split in two parts: the one that shows the screens and the one that works with your computer.",
+      "it": "Il programma è diviso in due parti: quella che mostra le schermate e quella che lavora col tuo computer."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "285033d31c0624e5ef892b19797b9a8d94469fee",
+       "lines": "10",
+       "path": "components.json",
+       "quote": "\"cssVariables\": true,"
+      },
+      {
+       "blob": "285033d31c0624e5ef892b19797b9a8d94469fee",
+       "lines": "20",
+       "path": "components.json",
+       "quote": "\"iconLibrary\": \"lucide\""
+      }
+     ],
+     "text": {
+      "en": "Colors are CSS variables, as `cssVariables` indicates, and icons come from the `lucide` library.",
+      "it": "I colori sono variabili CSS, come indica `cssVariables`, e le icone arrivano dalla libreria `lucide`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3962334089e88e7dee2219838da47e02bc4542fd",
+       "lines": "6",
+       "path": "src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "3962334089e88e7dee2219838da47e02bc4542fd",
+       "lines": "12",
+       "path": "src/components/ui/button.tsx",
+       "quote": "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90"
+      }
+     ],
+     "text": {
+      "en": "The Button component defines its variants with `buttonVariants`, built with `cva`.",
+      "it": "Il componente Button definisce le sue varianti con `buttonVariants`, costruito con `cva`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8acb69e0d1263d534c78b63522bec0e978a6c659",
+       "lines": "1",
+       "path": "src/styles/globals.css",
+       "quote": "@import \"tailwindcss\";"
+      },
+      {
+       "blob": "8acb69e0d1263d534c78b63522bec0e978a6c659",
+       "lines": "3",
+       "path": "src/styles/globals.css",
+       "quote": "@plugin \"@tailwindcss/typography\";"
+      }
+     ],
+     "text": {
+      "en": "Global styles live in `globals.css`, which imports `tailwindcss` and the typography plugin.",
+      "it": "Gli stili globali stanno in `globals.css`, che importa `tailwindcss` e il plugin della tipografia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e4ef62774874546694daf6752922bee1a3e85827",
+       "lines": "1",
+       "path": "src/shared/themes.ts",
+       "quote": "export interface Theme {"
+      },
+      {
+       "blob": "e4ef62774874546694daf6752922bee1a3e85827",
+       "lines": "63",
+       "path": "src/shared/themes.ts",
+       "quote": "export const themesData: Theme[] = ["
+      }
+     ],
+     "text": {
+      "en": "`themesData` in `themes.ts` lists the themes for generated apps, each with id, name, description and prompt.",
+      "it": "`themesData` in `themes.ts` elenca i temi per le app generate, ciascuno con id, nome, descrizione e prompt."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "285033d31c0624e5ef892b19797b9a8d94469fee",
+       "lines": "3",
+       "path": "components.json",
+       "quote": "\"style\": \"new-york\","
+      },
+      {
+       "blob": "285033d31c0624e5ef892b19797b9a8d94469fee",
+       "lines": "9",
+       "path": "components.json",
+       "quote": "\"baseColor\": \"neutral\","
+      }
+     ],
+     "text": {
+      "en": "The interface is built with components in a sober style and neutral colors.",
+      "it": "L'interfaccia è costruita con componenti in uno stile sobrio e colori neutri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8acb69e0d1263d534c78b63522bec0e978a6c659",
+       "lines": "36",
+       "path": "src/styles/globals.css",
+       "quote": "src: url(\"/node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf\")"
+      }
+     ],
+     "text": {
+      "en": "Interface text uses the Geist font, loaded from the project package.",
+      "it": "I testi dell'interfaccia usano il font Geist, caricato dal pacchetto del progetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8acb69e0d1263d534c78b63522bec0e978a6c659",
+       "lines": "61",
+       "path": "src/styles/globals.css",
+       "quote": "@custom-variant dark (&:is(.dark *));"
+      }
+     ],
+     "text": {
+      "en": "Dark mode is switched on with a dark class on a container of the page.",
+      "it": "La modalità scura si attiva con una classe dark su un contenitore della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e4ef62774874546694daf6752922bee1a3e85827",
+       "lines": "68",
+       "path": "src/shared/themes.ts",
+       "quote": "Balanced design system emphasizing aesthetics, contrast, and functionality."
+      }
+     ],
+     "text": {
+      "en": "The default theme for generated apps aims at looks, contrast and functionality.",
+      "it": "Il tema predefinito per le app generate punta su estetica, contrasto e funzionalità."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4d08c797cf3eacdd3b0af80b755829ce6b7ac5e3",
+       "lines": "6",
+       "path": "src/prompts/system_prompt.ts",
+       "quote": "constructBuildAgentPrompt,"
+      },
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "17",
+       "path": "docs/architecture.md",
+       "quote": "It includes, by default, the entire codebase as well as a detailed"
+      }
+     ],
+     "text": {
+      "en": "The AI request includes the whole codebase and the system prompt, which imports `constructBuildAgentPrompt`.",
+      "it": "La richiesta all'IA include l'intero codice e il prompt di sistema, che importa `constructBuildAgentPrompt`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3162775bfcc61d7d10354756c75f78a1b453f2d1",
+       "lines": "46",
+       "path": "src/ipc/processors/response_processor.ts",
+       "quote": "getDyadWriteTags,"
+      },
+      {
+       "blob": "3162775bfcc61d7d10354756c75f78a1b453f2d1",
+       "lines": "62",
+       "path": "src/ipc/processors/response_processor.ts",
+       "quote": "const logger = log.scope(\"response_processor\");"
+      }
+     ],
+     "text": {
+      "en": "The `response_processor` module in the main process applies approved changes, using functions such as `getDyadWriteTags`.",
+      "it": "Il modulo `response_processor` nel processo principale applica le modifiche approvate, usando funzioni come `getDyadWriteTags`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "40",
+       "path": "docs/architecture.md",
+       "quote": "has a relatively simple agentic loop"
+      },
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "40",
+       "path": "docs/architecture.md",
+       "quote": "We will fix TypeScript compiler errors if Auto-fix problems is enabled"
+      }
+     ],
+     "text": {
+      "en": "The work loop is simple: usually one AI request, with automatic fixes only when they are enabled.",
+      "it": "Il ciclo di lavoro è semplice: di solito c'è una sola richiesta all'IA, con correzioni automatiche solo se attivate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2f4497a55c45917e8752375efd40c5f453cb35a0",
+       "lines": "67",
+       "path": "src/main/settings.ts",
+       "quote": "selectedChatMode: \"build\","
+      }
+     ],
+     "text": {
+      "en": "The default chat mode is set through `selectedChatMode` and is build.",
+      "it": "Il modo di chat predefinito è `selectedChatMode`, impostato su build."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "54801463cc70bbc0ff62dff6e188e0a7641d0fb7",
+       "lines": "13",
+       "path": "PRODUCT.md",
+       "quote": "Users describe an app in plain language"
+      }
+     ],
+     "text": {
+      "en": "You describe an app in plain words and Dyad builds it with the help of artificial intelligence.",
+      "it": "Descrivi un'app con parole semplici e Dyad la costruisce con l'aiuto dell'intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54801463cc70bbc0ff62dff6e188e0a7641d0fb7",
+       "lines": "13",
+       "path": "PRODUCT.md",
+       "quote": "runs a live preview on their machine"
+      }
+     ],
+     "text": {
+      "en": "Dyad shows a preview of the app directly on your computer.",
+      "it": "Dyad mostra un'anteprima dell'app direttamente sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea93a2a071b514dac88c9a1495df0ca9d1a534ab",
+       "lines": "19",
+       "path": "docs/architecture.md",
+       "quote": "and the user has approved the changes"
+      }
+     ],
+     "text": {
+      "en": "Changes proposed by the AI are applied to your files only after you approve them.",
+      "it": "Le modifiche proposte dall'intelligenza artificiale vengono applicate ai file solo dopo che le approvi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54801463cc70bbc0ff62dff6e188e0a7641d0fb7",
+       "lines": "13",
+       "path": "PRODUCT.md",
+       "quote": "Local-first (fast, private, no lock-in) is the core differentiator"
+      }
+     ],
+     "text": {
+      "en": "Dyad runs on your own computer: it is fast, private and does not lock you into a single provider.",
+      "it": "Dyad funziona sul tuo computer: è veloce, privato e non ti lega a un unico fornitore."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.24.0"
+}

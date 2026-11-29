@@ -1,0 +1,17 @@
+2026-11-29T19:42:19+00:00	DISK AVAILABLE 21201272832
+OFFICIAL v0.20.1 https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-linux-x86_64.AppImage bytes=20916728 sha256=4dbb402a413ec2a53103b9fa77d6356e6feeb086d94975c95e635c74b434daf8
+FILE /home/qa/shift123/profile-soundcraft/Applications/soundcraft-0.20.1-linux-x86_64.AppImage version=0.20.1 bytes=20916728 sha256=4dbb402a413ec2a53103b9fa77d6356e6feeb086d94975c95e635c74b434daf8
+PASS soundcraft install 842 ms SoundCraft installed: 0.20.1
+OFFICIAL v0.20.1 https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-linux-x86_64.AppImage bytes=20916728 sha256=4dbb402a413ec2a53103b9fa77d6356e6feeb086d94975c95e635c74b434daf8
+PASS soundcraft open-old 5023 ms Launch request accepted
+2026-11-29T19:42:46+00:00	GUI open-old window=4194306 Untitled — SoundCraft
+OFFICIAL v0.21.0 https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.AppImage bytes=27711992 sha256=26844a28fb90a0491b9d170a9d42c102f75be2d23341309b667a1fd45cef6210
+OFFICIAL v0.20.1 https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-linux-x86_64.AppImage bytes=20916728 sha256=4dbb402a413ec2a53103b9fa77d6356e6feeb086d94975c95e635c74b434daf8
+FILE /home/qa/shift123/profile-soundcraft/Applications/soundcraft-0.21.0-linux-x86_64.AppImage version=0.21.0 bytes=27711992 sha256=26844a28fb90a0491b9d170a9d42c102f75be2d23341309b667a1fd45cef6210
+PASS soundcraft update 1243 ms SoundCraft updated to 0.21.0
+OFFICIAL v0.21.0 https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.AppImage bytes=27711992 sha256=26844a28fb90a0491b9d170a9d42c102f75be2d23341309b667a1fd45cef6210
+PASS soundcraft open-new 5020 ms Launch request accepted
+2026-11-29T19:43:16+00:00	GUI open-new window=4194306 Untitled — SoundCraft
+OFFICIAL v0.21.0 https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.AppImage bytes=27711992 sha256=26844a28fb90a0491b9d170a9d42c102f75be2d23341309b667a1fd45cef6210
+PASS soundcraft remove 40 ms SoundCraft was removed
+2026-11-29T19:43:19+00:00	PASS NATIVE APPIMAGE CYCLE soundcraft; DATA PRESERVED

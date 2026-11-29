@@ -1,0 +1,26 @@
+.
+./.lotto-appimage-proof
+./Applications
+./data
+./data/ai.openclaw.linux
+./data/ai.openclaw.linux/CacheStorage
+./data/ai.openclaw.linux/CacheStorage/salt
+./data/ai.openclaw.linux/WebKitCache
+./data/ai.openclaw.linux/WebKitCache/Version 17
+./data/ai.openclaw.linux/WebKitCache/Version 17/Blobs
+./data/ai.openclaw.linux/WebKitCache/Version 17/salt
+./data/ai.openclaw.linux/hsts-storage.sqlite
+./data/ai.openclaw.linux/mediakeys
+./data/ai.openclaw.linux/mediakeys/v1
+./data/ai.openclaw.linux/mediakeys/v1/salt
+./data/ai.openclaw.linux/storage
+./data/ai.openclaw.linux/storage/salt
+./data/applications
+./data/applications/openclaw-desktop-handler.desktop
+./data/shiftanything
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/openclaw.end.log
+./data/shiftanything/logs/apps/openclaw.log
+./synthetic.txt

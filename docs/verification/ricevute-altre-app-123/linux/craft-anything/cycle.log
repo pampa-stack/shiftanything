@@ -1,0 +1,17 @@
+2026-11-29T19:29:51+00:00	DISK AVAILABLE 21201334272
+OFFICIAL v0.6.0 https://github.com/storytold/craft-anything/releases/download/v0.6.0/craft-anything-0.6.0-linux-x86_64.AppImage bytes=65829368 sha256=9acc2befae0381dee9dcebd255bcdc7592b169f4ef4779c2e2d423f17cf6bf39
+FILE /home/qa/shift123/profile-craft-anything/Applications/craft-anything-0.6.0-linux-x86_64.AppImage version=0.6.0 bytes=65829368 sha256=9acc2befae0381dee9dcebd255bcdc7592b169f4ef4779c2e2d423f17cf6bf39
+PASS craft-anything install 2938 ms Craft Anything installed: 0.6.0
+OFFICIAL v0.6.0 https://github.com/storytold/craft-anything/releases/download/v0.6.0/craft-anything-0.6.0-linux-x86_64.AppImage bytes=65829368 sha256=9acc2befae0381dee9dcebd255bcdc7592b169f4ef4779c2e2d423f17cf6bf39
+PASS craft-anything open-old 5040 ms Launch request accepted
+2026-11-29T19:30:21+00:00	GUI open-old window=4194306 Craft Anything
+OFFICIAL v0.6.1 https://github.com/storytold/craft-anything/releases/download/v0.6.1/craft-anything-0.6.1-linux-x86_64.AppImage bytes=66660856 sha256=7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134
+OFFICIAL v0.6.0 https://github.com/storytold/craft-anything/releases/download/v0.6.0/craft-anything-0.6.0-linux-x86_64.AppImage bytes=65829368 sha256=9acc2befae0381dee9dcebd255bcdc7592b169f4ef4779c2e2d423f17cf6bf39
+FILE /home/qa/shift123/profile-craft-anything/Applications/craft-anything-0.6.1-linux-x86_64.AppImage version=0.6.1 bytes=66660856 sha256=7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134
+PASS craft-anything update 3085 ms Craft Anything updated to 0.6.1
+OFFICIAL v0.6.1 https://github.com/storytold/craft-anything/releases/download/v0.6.1/craft-anything-0.6.1-linux-x86_64.AppImage bytes=66660856 sha256=7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134
+PASS craft-anything open-new 5059 ms Launch request accepted
+2026-11-29T19:30:53+00:00	GUI open-new window=4194306 Craft Anything
+OFFICIAL v0.6.1 https://github.com/storytold/craft-anything/releases/download/v0.6.1/craft-anything-0.6.1-linux-x86_64.AppImage bytes=66660856 sha256=7eadde1d74ab42cc838862fe3f831e3cf3c9fa6ba5e2bf04e2824bbc47146134
+PASS craft-anything remove 140 ms Craft Anything was removed
+2026-11-29T19:30:55+00:00	PASS NATIVE APPIMAGE CYCLE craft-anything; DATA PRESERVED

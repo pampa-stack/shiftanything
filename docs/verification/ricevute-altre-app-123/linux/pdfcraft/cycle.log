@@ -1,0 +1,17 @@
+2026-11-29T19:40:08+00:00	DISK AVAILABLE 21201285120
+OFFICIAL v0.21.1 https://github.com/storytold/pdfcraft/releases/download/v0.21.1/pdfcraft-0.21.1-linux-x86_64.AppImage bytes=115087864 sha256=730276cda9addb3d48f26c602686d18fc5bc0ebe360a60a2f522d70cfd428d21
+FILE /home/qa/shift123/profile-pdfcraft/Applications/pdfcraft-0.21.1-linux-x86_64.AppImage version=0.21.1 bytes=115087864 sha256=730276cda9addb3d48f26c602686d18fc5bc0ebe360a60a2f522d70cfd428d21
+PASS pdfcraft install 2768 ms PdfCraft installed: 0.21.1
+OFFICIAL v0.21.1 https://github.com/storytold/pdfcraft/releases/download/v0.21.1/pdfcraft-0.21.1-linux-x86_64.AppImage bytes=115087864 sha256=730276cda9addb3d48f26c602686d18fc5bc0ebe360a60a2f522d70cfd428d21
+PASS pdfcraft open-old 5046 ms Launch request accepted
+2026-11-29T19:40:37+00:00	GUI open-old window=4194306 PdfCraft
+OFFICIAL v0.22.0 https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-linux-x86_64.AppImage bytes=123992568 sha256=771f61b07aaf8cc17e73cb1f93fbe88526f27b0aa82ff32d0710e2c375f49248
+OFFICIAL v0.21.1 https://github.com/storytold/pdfcraft/releases/download/v0.21.1/pdfcraft-0.21.1-linux-x86_64.AppImage bytes=115087864 sha256=730276cda9addb3d48f26c602686d18fc5bc0ebe360a60a2f522d70cfd428d21
+FILE /home/qa/shift123/profile-pdfcraft/Applications/pdfcraft-0.22.0-linux-x86_64.AppImage version=0.22.0 bytes=123992568 sha256=771f61b07aaf8cc17e73cb1f93fbe88526f27b0aa82ff32d0710e2c375f49248
+PASS pdfcraft update 2070 ms PdfCraft updated to 0.22.0
+OFFICIAL v0.22.0 https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-linux-x86_64.AppImage bytes=123992568 sha256=771f61b07aaf8cc17e73cb1f93fbe88526f27b0aa82ff32d0710e2c375f49248
+PASS pdfcraft open-new 5064 ms Launch request accepted
+2026-11-29T19:41:08+00:00	GUI open-new window=4194306 PdfCraft
+OFFICIAL v0.22.0 https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-linux-x86_64.AppImage bytes=123992568 sha256=771f61b07aaf8cc17e73cb1f93fbe88526f27b0aa82ff32d0710e2c375f49248
+PASS pdfcraft remove 80 ms PdfCraft was removed
+2026-11-29T19:41:10+00:00	PASS NATIVE APPIMAGE CYCLE pdfcraft; DATA PRESERVED

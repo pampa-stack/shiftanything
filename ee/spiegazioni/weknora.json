@@ -1,0 +1,333 @@
+{
+ "checked": {
+  "commit": "71c32af9273482e0dad013d0e3bea2f4d719516c",
+  "content_sha256": "3a65570fabacbe3d2167d776303a9048d133178f1780a0fe8c46fd045c850f59"
+ },
+ "commit": "71c32af9273482e0dad013d0e3bea2f4d719516c",
+ "generated_at": "2026-11-29",
+ "id": "weknora",
+ "model": "claude-haiku-5-5",
+ "release": "v0.9.1",
+ "repo": "https://github.com/Tencent/WeKnora",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "231e3ec50d0a66c60211a278897924885e9db283",
+       "lines": "7",
+       "path": "frontend/package.json",
+       "quote": "\"dev\": \"vite\","
+      },
+      {
+       "blob": "231e3ec50d0a66c60211a278897924885e9db283",
+       "lines": "8",
+       "path": "frontend/package.json",
+       "quote": "\"build\": \"vite build\","
+      }
+     ],
+     "text": {
+      "en": "The frontend is a Node project with `dev` and `build` scripts that use `vite`.",
+      "it": "Il frontend è un progetto Node con script `dev` e `build` che usano `vite`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b92e87536461851d807d258fa2f4823df0e32aa8",
+       "lines": "1",
+       "path": "go.mod",
+       "quote": "module github.com/Tencent/WeKnora"
+      }
+     ],
+     "text": {
+      "en": "The Go module is named `github.com/Tencent/WeKnora` and declared in `go.mod`.",
+      "it": "Il modulo Go si chiama `github.com/Tencent/WeKnora` ed è dichiarato in `go.mod`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0272fca02a27b3f5dcbbded972cad48eb3478a6c",
+       "lines": "40",
+       "path": "docker-compose.yml",
+       "quote": "dockerfile: docker/Dockerfile.app"
+      },
+      {
+       "blob": "0272fca02a27b3f5dcbbded972cad48eb3478a6c",
+       "lines": "43",
+       "path": "docker-compose.yml",
+       "quote": "- WITH_ANYDOC=${WITH_ANYDOC:-1}"
+      }
+     ],
+     "text": {
+      "en": "The app service builds its image from the `docker/Dockerfile.app` Dockerfile and passes `WITH_ANYDOC` as an argument.",
+      "it": "Il servizio app costruisce l'immagine dal Dockerfile `docker/Dockerfile.app` e passa `WITH_ANYDOC` come argomento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0272fca02a27b3f5dcbbded972cad48eb3478a6c",
+       "lines": "14",
+       "path": "docker-compose.yml",
+       "quote": "container_name: WeKnora-frontend"
+      },
+      {
+       "blob": "0272fca02a27b3f5dcbbded972cad48eb3478a6c",
+       "lines": "51",
+       "path": "docker-compose.yml",
+       "quote": "container_name: WeKnora-app"
+      }
+     ],
+     "text": {
+      "en": "The programs run in separate containers managed by Docker Compose: one for the web interface and one for the server.",
+      "it": "I programmi girano in contenitori separati, gestiti con Docker Compose: uno per l'interfaccia web e uno per il server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b92e87536461851d807d258fa2f4823df0e32aa8",
+       "lines": "1",
+       "path": "go.mod",
+       "quote": "module github.com/Tencent/WeKnora"
+      },
+      {
+       "blob": "fd27d167dbf4ee4df77653dc4c452380160d8807",
+       "lines": "45",
+       "path": "cmd/server/main.go",
+       "quote": "func main() {"
+      }
+     ],
+     "text": {
+      "en": "The main server is written in Go.",
+      "it": "Il server principale è scritto in Go."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "059ac2c5d57094458bc9332ce5628d8e7bbcfd58",
+       "lines": "2",
+       "path": "docreader/pyproject.toml",
+       "quote": "name = \"docreader\""
+      }
+     ],
+     "text": {
+      "en": "The service that reads documents is a Python project.",
+      "it": "Il servizio che legge i documenti è un progetto Python."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "1",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": "--brand-main: var(--td-brand-color-4);"
+      }
+     ],
+     "text": {
+      "en": "The `--brand-main` color points to `--td-brand-color-4` in the light theme.",
+      "it": "Il colore `--brand-main` punta a `--td-brand-color-4` nel tema chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "2",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": ":root:root[theme-mode=\"dark\"]{"
+      },
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "3",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": "--brand-main: var(--td-brand-color-6);"
+      }
+     ],
+     "text": {
+      "en": "In the dark theme, `--brand-main` points to `--td-brand-color-6` instead.",
+      "it": "Nel tema scuro `--brand-main` punta invece a `--td-brand-color-6`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "1",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": "--app-font-family: -apple-system, BlinkMacSystemFont,"
+      }
+     ],
+     "text": {
+      "en": "`--app-font-family` lists system fonts, such as `BlinkMacSystemFont`.",
+      "it": "`--app-font-family` elenca font di sistema, come `BlinkMacSystemFont`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "1",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": "--td-brand-color-4: #07c05f;"
+      }
+     ],
+     "text": {
+      "en": "The app's main color is green, set as a variable in the theme file.",
+      "it": "Il colore principale dell'app è un verde, scelto come variabile nel file del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "1",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": ":root:root,:root:root[theme-mode=\"light\"]{"
+      },
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "2",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": ":root:root[theme-mode=\"dark\"]{"
+      }
+     ],
+     "text": {
+      "en": "The light and dark themes are two blocks of variables in the same file.",
+      "it": "Il tema chiaro e quello scuro sono due blocchi di variabili nello stesso file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "678ebd632fca85e5b55c7f7efb69ef4bcd49babd",
+       "lines": "1",
+       "path": "frontend/src/assets/theme/theme.css",
+       "quote": "--app-font-family: -apple-system, BlinkMacSystemFont,"
+      }
+     ],
+     "text": {
+      "en": "The interface font is the operating system font on the user's computer.",
+      "it": "I caratteri dell'interfaccia sono quelli di sistema del computer dell'utente."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fd27d167dbf4ee4df77653dc4c452380160d8807",
+       "lines": "45",
+       "path": "cmd/server/main.go",
+       "quote": "func main() {"
+      },
+      {
+       "blob": "fd27d167dbf4ee4df77653dc4c452380160d8807",
+       "lines": "51",
+       "path": "cmd/server/main.go",
+       "quote": "if err := envfile.Load(handler.Edition == \"lite\"); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "The server starts in `main` in `cmd/server/main.go` and loads configuration with `envfile.Load`.",
+      "it": "Il server parte dalla funzione `main` in `cmd/server/main.go` e carica la configurazione con `envfile.Load`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06c1dbc90af7b2def784da6a3e6aca7d58205e6e",
+       "lines": "7",
+       "path": "docreader/proto/docreader.proto",
+       "quote": "service DocReader {"
+      }
+     ],
+     "text": {
+      "en": "Document parsing is a separate service, defined as `DocReader` in a proto file.",
+      "it": "Il parsing dei documenti è un servizio separato, definito come `DocReader` in un file proto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06c1dbc90af7b2def784da6a3e6aca7d58205e6e",
+       "lines": "9",
+       "path": "docreader/proto/docreader.proto",
+       "quote": "// ReadStream is the streaming counterpart of Read. It first emits one"
+      },
+      {
+       "blob": "06c1dbc90af7b2def784da6a3e6aca7d58205e6e",
+       "lines": "11",
+       "path": "docreader/proto/docreader.proto",
+       "quote": "then emits one message per image."
+      }
+     ],
+     "text": {
+      "en": "The `ReadStream` method sends the parse metadata first, then one message per image.",
+      "it": "Il metodo `ReadStream` invia prima i metadati del parsing e poi un messaggio per ogni immagine."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c0380484d89b8d09ba84e4dbfcce849fb5f8f2ab",
+       "lines": "43",
+       "path": "README.md",
+       "quote": "It brings a team's documents together so they can be searched, reasoned over and kept up to date."
+      }
+     ],
+     "text": {
+      "en": "WeKnora helps a team search and use its own documents, with AI models.",
+      "it": "WeKnora aiuta un team a cercare e usare i propri documenti, anche con modelli di intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c0380484d89b8d09ba84e4dbfcce849fb5f8f2ab",
+       "lines": "49",
+       "path": "README.md",
+       "quote": "Use RAG to look things up, the agent for multi-step tasks, and the wiki to organize knowledge."
+      }
+     ],
+     "text": {
+      "en": "There are three ways to work: answers with citations, an agent for multi-step tasks, and a wiki.",
+      "it": "Ci sono tre modi di lavorare: risposte con citazioni, un agente per compiti in più passi e una wiki."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c0380484d89b8d09ba84e4dbfcce849fb5f8f2ab",
+       "lines": "53",
+       "path": "README.md",
+       "quote": "01 RAG: answers you can check, with hybrid search, multimodal parsing and citations."
+      }
+     ],
+     "text": {
+      "en": "Example: you upload a manual, ask a question, and the answer shows the passages it comes from.",
+      "it": "Esempio: si carica un manuale, si fa una domanda e la risposta mostra i passaggi del testo da cui deriva."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.9.1"
+}

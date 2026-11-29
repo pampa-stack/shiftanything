@@ -1,0 +1,99 @@
+### detect
+BEFORE none
+EXIT=0
+### install 4.19.3
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\rocketchat-4.19.3.json
+OFFICIAL https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.3/rocketchat-4.19.3-win-x64.msi bytes=130539520 sha256=bdf6b45087a25ee0ae84566c8e52530a976e758d4c12731ef9dd275e25a00060
+PINNED 4.19.3 from GitHub
+AFTER version=4.19.3 source=Msi location=C:\Program Files\Rocket.Chat\Rocket.Chat.exe package={0D0274CB-4DF1-49CD-8547-AE4543C7AB9B}
+VERIFIED rocketchat-4.19.3-win-x64.msi 4.19.3 bytes=130539520 sha256=bdf6b45087a25ee0ae84566c8e52530a976e758d4c12731ef9dd275e25a00060
+PASS install 24.3s: Rocket.Chat installed: 4.19.3
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\rocketchat.txt
+### launch
+BEFORE version=4.19.3 source=Msi location=C:\Program Files\Rocket.Chat\Rocket.Chat.exe package={0D0274CB-4DF1-49CD-8547-AE4543C7AB9B}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name           Id MainWindowTitle FileVersion Path                                        
+----           -- --------------- ----------- ----                                        
+Rocket.Chat  7976                 4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 11944 Rocket.Chat     4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 14396                 4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 14920                 4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+
+
+
+### window
+WINDOW -1 0 1001 601 Rocket.Chat
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                        
+----           -- --------------- ----------- ----                                        
+Rocket.Chat  7976                 4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 11944 Rocket.Chat     4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 14396                 4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 14920                 4.19.3      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+
+
+
+CLOSED 4
+### update 4.19.4
+BEFORE version=4.19.3 source=Msi location=C:\Program Files\Rocket.Chat\Rocket.Chat.exe package={0D0274CB-4DF1-49CD-8547-AE4543C7AB9B}
+RELEASE_JSON C:\sq\wax\releases\rocketchat-4.19.4.json
+OFFICIAL https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.4/rocketchat-4.19.4-win-x64.msi bytes=130572288 sha256=b46341f68a4d01e546836e9c1e965234def5ed8334a5a0ce76b06358562b38d7
+AFTER version=4.19.4 source=Msi location=C:\Program Files\Rocket.Chat\Rocket.Chat.exe package={E710BB9C-7B21-404F-AC0C-74E4532FCCCC}
+VERIFIED rocketchat-4.19.4-win-x64.msi 4.19.4 bytes=130572288 sha256=b46341f68a4d01e546836e9c1e965234def5ed8334a5a0ce76b06358562b38d7
+PASS update 17.1s: Rocket.Chat updated to 4.19.4
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Status : Valid
+Signer : CN=Rocket.Chat Technologies Corp., O=Rocket.Chat Technologies Corp., S=Delaware, C=US
+
+
+
+
+### launch
+BEFORE version=4.19.4 source=Msi location=C:\Program Files\Rocket.Chat\Rocket.Chat.exe package={E710BB9C-7B21-404F-AC0C-74E4532FCCCC}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name           Id MainWindowTitle FileVersion Path                                        
+----           -- --------------- ----------- ----                                        
+Rocket.Chat 10108                 4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 10868                 4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 12392 Rocket.Chat     4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 12936                 4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+
+
+
+### window
+WINDOW -1 0 1001 601 Rocket.Chat
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                        
+----           -- --------------- ----------- ----                                        
+Rocket.Chat 10108                 4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 10868                 4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 12392 Rocket.Chat     4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+Rocket.Chat 12936                 4.19.4      C:\Program Files\Rocket.Chat\Rocket.Chat.exe
+
+
+
+CLOSED 4
+### uninstall
+BEFORE version=4.19.4 source=Msi location=C:\Program Files\Rocket.Chat\Rocket.Chat.exe package={E710BB9C-7B21-404F-AC0C-74E4532FCCCC}
+AFTER none
+PASS uninstall 3.2s: Rocket.Chat was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\rocketchat.txt
+EXE_PRESENT C:\Program Files\Rocket.Chat\Rocket.Chat.exe = False
+UNINSTALL_ENTRIES_LEFT=0

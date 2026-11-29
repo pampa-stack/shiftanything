@@ -1,0 +1,52 @@
+2026-11-29T17:13:24+00:00	HOST Linux x86_64 disk-avail-bytes=38051987456
+DIGESTS launcher=sha256sum=github 8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+OFFICIAL v2.1.0 https://github.com/Rizzo-AI-Academy/rizzo-pii/releases/download/v2.1.0/Rizzo-PII-2.1.0-Linux-x86_64.AppImage bytes=240437752 sha256=8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/Applications/Rizzo-PII-2.1.0-Linux-x86_64.AppImage version=2.1.0 bytes=240437752 sha256=8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+PASS rizzo-pii install 110274 ms Rizzo PII installed: 2.1.0
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/Applications:
+total 234812
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 17:15 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 17:13 ..
+-rwxr-xr-x 1 ubuntu ubuntu 240437752 Nov 29 17:15 Rizzo-PII-2.1.0-Linux-x86_64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 17:15 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 17:15 ..
+-rw------- 1 ubuntu ubuntu  368 Nov 29 17:15 com.rizzoai.pii-anonymizer.desktop
+[Desktop Entry]
+Type=Application
+Name=Rizzo PII
+Comment=Redact personal information in local documents
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/Applications/Rizzo-PII-2.1.0-Linux-x86_64.AppImage" %F
+Terminal=false
+Categories=Office;Utility;
+StartupWMClass=com.rizzoai.pii-anonymizer
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+OFFICIAL v2.1.0 https://github.com/Rizzo-AI-Academy/rizzo-pii/releases/download/v2.1.0/Rizzo-PII-2.1.0-Linux-x86_64.AppImage bytes=240437752 sha256=8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+PASS rizzo-pii open-old 5025 ms Launch request accepted
+CAPTURE open-old attempts=7 area=184000 non_blank=1 identical_in_a_row=6
+GUI open-old window=4194307 title=Rizzo PII
+2026-11-29T17:17:16+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github 13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+OFFICIAL v2.2.0 https://github.com/Rizzo-AI-Academy/rizzo-pii/releases/download/v2.2.0/Rizzo-PII-2.2.0-Linux-x86_64.AppImage bytes=306035192 sha256=13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+DIGESTS launcher=sha256sum=github 8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+OFFICIAL v2.1.0 https://github.com/Rizzo-AI-Academy/rizzo-pii/releases/download/v2.1.0/Rizzo-PII-2.1.0-Linux-x86_64.AppImage bytes=240437752 sha256=8162bc99082c0f742022e92eb2c9bd1b494319304f165efd2b56a9b83d0ff73e
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/rizzo-pii/profile/Applications/Rizzo-PII-2.2.0-Linux-x86_64.AppImage version=2.2.0 bytes=306035192 sha256=13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+PASS rizzo-pii update 76634 ms Rizzo PII updated to 2.2.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+OFFICIAL v2.2.0 https://github.com/Rizzo-AI-Academy/rizzo-pii/releases/download/v2.2.0/Rizzo-PII-2.2.0-Linux-x86_64.AppImage bytes=306035192 sha256=13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+PASS rizzo-pii open-new 5033 ms Launch request accepted
+CAPTURE open-new attempts=7 area=184000 non_blank=1 identical_in_a_row=6
+GUI open-new window=4194307 title=Rizzo PII
+2026-11-29T17:19:59+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github 13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+OFFICIAL v2.2.0 https://github.com/Rizzo-AI-Academy/rizzo-pii/releases/download/v2.2.0/Rizzo-PII-2.2.0-Linux-x86_64.AppImage bytes=306035192 sha256=13e24b5e6a221b7044e801c5558002305319bce1dff95356dbc906446cc752ed
+PASS rizzo-pii remove 482 ms Rizzo PII was removed
+2026-11-29T17:20:46+00:00	PASS NATIVE APPIMAGE CYCLE rizzo-pii; DATA KEPT
+2026-11-29T17:20:46+00:00	profile removed

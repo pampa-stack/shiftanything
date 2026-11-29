@@ -1,0 +1,37 @@
+{"level":"info","message":"------------ Starting AiderDesk... ------------","timestamp":"2026-11-29T17:54:35.044Z"}
+{"level":"info","message":"Initializing PATH...","timestamp":"2026-11-29T17:54:35.050Z"}
+{"level":"info","message":"PATH initialized from login shell","timestamp":"2026-11-29T17:54:35.082Z"}
+{"level":"warn","message":"Provided path is not a directory: --no-sandbox","timestamp":"2026-11-29T17:55:03.755Z"}
+{"level":"info","message":"[NetworkManager] Proxy cleared","timestamp":"2026-11-29T17:55:03.759Z"}
+{"level":"info","message":"Initializing ModelInfoManager...","timestamp":"2026-11-29T17:55:03.765Z"}
+{"journalMode":"WAL","level":"info","message":"Database pragmas applied","synchronous":"NORMAL","timestamp":"2026-11-29T17:56:17.663Z"}
+{"level":"info","message":"Initializing database...","timestamp":"2026-11-29T17:56:17.666Z"}
+{"level":"info","message":"Database initialized successfully","timestamp":"2026-11-29T17:56:26.515Z"}
+{"level":"info","message":"[Extensions] Starting extension system initialization...","timestamp":"2026-11-29T17:56:26.522Z"}
+{"level":"info","message":"Registering all Handlebars helpers","timestamp":"2026-11-29T17:56:26.524Z"}
+{"level":"info","message":"TelemetryManager initialized for PostHog.","timestamp":"2026-11-29T17:56:27.004Z"}
+{"level":"info","message":"Cache file not found or invalid, fetching fresh data","timestamp":"2026-11-29T17:56:27.174Z"}
+{"level":"info","message":"GitAskpassManager initialized on port 35191","timestamp":"2026-11-29T17:56:27.196Z"}
+{"level":"info","message":"Starting full Python dependencies setup","timestamp":"2026-11-29T17:56:27.198Z"}
+{"dirname":"/tmp/appimage_extracted_9abb9507eeb7f6ff40a4441ecf1e6404/resources/app.asar/out/main","level":"info","message":"Serving static renderer files on port 24337...","timestamp":"2026-11-29T17:56:27.266Z"}
+{"level":"info","message":"Socket.IO server initialized","timestamp":"2026-11-29T17:56:27.270Z"}
+{"level":"info","message":"AiderDesk headless server listening on http://localhost:24337","timestamp":"2026-11-29T17:56:27.271Z"}
+{"level":"info","message":"Starting AiderDesk setup process (fast path)","timestamp":"2026-11-29T17:56:27.271Z"}
+{"level":"info","message":"First-time setup needed, starting background installation","timestamp":"2026-11-29T17:56:27.271Z"}
+{"cause":{"code":"EAI_AGAIN","errno":-3001,"hostname":"models.dev","syscall":"getaddrinfo"},"level":"error","message":"Error initializing ModelInfoManager: fetch failed","stack":"TypeError: fetch failed","timestamp":"2026-11-29T17:56:37.661Z"}
+{"level":"info","message":"Loading local embedding model... (this may take a moment on first run)","timestamp":"2026-11-29T17:56:37.663Z"}
+{"level":"info","message":"Memory manager initialized successfully","timestamp":"2026-11-29T17:56:37.779Z"}
+{"cause":{"code":"EAI_AGAIN","errno":-3001,"hostname":"huggingface.co","syscall":"getaddrinfo"},"level":"error","message":"Failed to load local embedding model: fetch failed","stack":"TypeError: fetch failed","timestamp":"2026-11-29T17:56:49.203Z"}
+{"level":"info","message":"Downloading uv from https://github.com/astral-sh/uv/releases/download/0.13.4/uv-x86_64-unknown-linux-gnu.tar.gz","timestamp":"2026-11-29T17:56:49.253Z"}
+{"level":"info","message":"[ExtensionFetcher] Cloning repository to /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/config/aider-desk/cache/extensions/magiksoft-aider-desk","timestamp":"2026-11-29T17:56:49.262Z"}
+{"currentPath":"/tmp/appimage_extracted_9abb9507eeb7f6ff40a4441ecf1e6404:/tmp/appimage_extracted_9abb9507eeb7f6ff40a4441ecf1e6404/usr/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin...","homeDir":"/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile","level":"info","message":"Starting PATH detection...","platform":"linux","shell":"not set","timestamp":"2026-11-29T17:56:49.263Z"}
+{"level":"info","message":"Running in packaged app, using login shell to get full PATH...","timestamp":"2026-11-29T17:56:49.265Z"}
+{"cmd":"git clone https://github.com/magiksoft/aider-desk.git /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/config/aider-desk/cache/extensions/magiksoft-aider-desk","code":"ENOENT","errno":-2,"level":"error","message":"[ExtensionFetcher] Failed to fetch extensions from https://github.com/magiksoft/aider-desk/tree/main/packages/extensions/extensions/: spawn git ENOENT","path":"git","spawnargs":["clone","https://github.com/magiksoft/aider-desk.git","/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/aiderdesk/profile/config/aider-desk/cache/extensions/magiksoft-aider-desk"],"stack":"Error: spawn git ENOENT\n    at ChildProcess._handle.onexit (node:internal/child_process:316:19)\n    at onErrorNT (node:internal/child_process:554:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","stderr":"","stdout":"","syscall":"spawn git","timestamp":"2026-11-29T17:56:49.320Z"}
+{"level":"info","message":"[Extensions] Preloaded 0 available extension(s) from 1 repository","timestamp":"2026-11-29T17:56:49.321Z"}
+{"error":{},"level":"error","message":"Python dependencies installation failed","timestamp":"2026-11-29T17:56:49.323Z"}
+{"error":{},"level":"warn","message":"Python dependencies not available, skipping version checks until ready","timestamp":"2026-11-29T17:56:49.324Z"}
+{"level":"info","message":"Loaded agent profile: Aider with 0 rule files","timestamp":"2026-11-29T17:56:49.344Z"}
+{"level":"info","message":"Loaded agent profile: Aider with Power Search with 0 rule files","timestamp":"2026-11-29T17:56:49.346Z"}
+{"level":"info","message":"Loaded agent profile: Power Tools with 0 rule files","timestamp":"2026-11-29T17:56:49.348Z"}
+{"level":"info","message":"Compiled 13 global prompt templates","timestamp":"2026-11-29T17:56:49.366Z"}
+{"level":"info","message":"Saved provider models to cache","timestamp":"2026-11-29T18:01:31.966Z"}

@@ -1,0 +1,4 @@
+mimeapps.list
+openmausbot
+shift-synthetic
+xfce4

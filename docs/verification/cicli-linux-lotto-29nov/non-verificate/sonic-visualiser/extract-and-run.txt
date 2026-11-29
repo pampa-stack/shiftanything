@@ -1,0 +1,2 @@
+--appimage-extract-and-run is not yet implemented in version a01f60b
+exit=0

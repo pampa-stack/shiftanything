@@ -1,0 +1,4 @@
+PASS nimbalyst install 97362 ms Nimbalyst installed: 0.83.0
+PASS nimbalyst open-old 5024 ms Launch request accepted
+FAIL no window open-old
+2026-11-29T18:24:54+00:00	CONTAINER open-old exit=41

@@ -1,0 +1,455 @@
+{
+ "checked": {
+  "commit": "534cde998b8afb4f3b829e1ec6d6dbb27f360f4e",
+  "content_sha256": "6d5f391138fb7fdd803609b2e0841ee754334face71d7bd9484fc2eebdd8445b"
+ },
+ "commit": "534cde998b8afb4f3b829e1ec6d6dbb27f360f4e",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you manage Git and GitHub projects through a graphical window, without typing terminal commands. It is mainly aimed at people who are starting out.",
+    "it": "Serve a gestire i progetti Git e GitHub con una finestra grafica, senza dover scrivere comandi nel terminale. È pensata soprattutto per chi inizia."
+   },
+   "cites": [
+    {
+     "blob": "392c98ee248a2e7addb4a2e90312c80729e786dc",
+     "lines": "16",
+     "path": "docs/process/what-is-desktop.md",
+     "quote": "Git can be intimidating, and we want GitHub Desktop to make interactions with Git easier"
+    },
+    {
+     "blob": "392c98ee248a2e7addb4a2e90312c80729e786dc",
+     "lines": "34",
+     "path": "docs/process/what-is-desktop.md",
+     "quote": "we prioritize beginners"
+    }
+   ],
+   "question": {
+    "en": "What is GitHub Desktop for?",
+    "it": "A cosa serve GitHub Desktop?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your GitHub sign-in details are stored in the operating system's secure keychain. Your theme choice stays on your computer.",
+    "it": "Le credenziali del tuo account GitHub vengono salvate nell'archivio sicuro del sistema operativo, cioè il portachiavi. La scelta del tema resta sul tuo computer."
+   },
+   "cites": [
+    {
+     "blob": "6d320bcae5ac8859c4db5461b17959c1fa859d16",
+     "lines": "42",
+     "path": "docs/technical/oauth.md",
+     "quote": "couldn't be read from the keychain"
+    },
+    {
+     "blob": "f6dd5c9bbf0faf8704242a41ffa712326596c2e4",
+     "lines": "108",
+     "path": "app/src/ui/lib/application-theme.ts",
+     "quote": "localStorage.setItem(applicationThemeKey, theme)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need to download the official installer for your system, then sign in with your GitHub account. Linux is not officially supported.",
+    "it": "Serve scaricare il programma di installazione ufficiale per il tuo sistema, poi accedere con il tuo account GitHub. Su Linux il supporto ufficiale manca."
+   },
+   "cites": [
+    {
+     "blob": "84830df5e79752366e163763bfa48ebf894ca384",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Download the official installer for your operating system:"
+    },
+    {
+     "blob": "84830df5e79752366e163763bfa48ebf894ca384",
+     "lines": "28",
+     "path": "README.md",
+     "quote": "Linux is not officially supported; however, you can find installers"
+    },
+    {
+     "blob": "84830df5e79752366e163763bfa48ebf894ca384",
+     "lines": "107",
+     "path": "README.md",
+     "quote": "for more information on how to set up, authenticate, and configure GitHub Desktop"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "github-desktop",
+ "model": "claude-haiku-5-5",
+ "release": "release-3.7.1",
+ "repo": "https://github.com/desktop/desktop",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "25",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "export class AppTheme extends React.PureComponent<IAppThemeProps> {"
+      },
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "45",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "const newThemeClassName = `theme-${getThemeName(themeToDisplay)}`"
+      }
+     ],
+     "text": {
+      "en": "The `AppTheme` component renders nothing: it adds to the body a class starting with `theme-`, chosen from the theme.",
+      "it": "Il componente `AppTheme` non disegna nulla: aggiunge al body una classe che inizia con `theme-`, scelta in base al tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f6dd5c9bbf0faf8704242a41ffa712326596c2e4",
+       "lines": "15",
+       "path": "app/src/ui/lib/application-theme.ts",
+       "quote": "export enum ApplicationTheme {"
+      },
+      {
+       "blob": "f6dd5c9bbf0faf8704242a41ffa712326596c2e4",
+       "lines": "109",
+       "path": "app/src/ui/lib/application-theme.ts",
+       "quote": "setNativeThemeSource(themeName)"
+      }
+     ],
+     "text": {
+      "en": "`ApplicationTheme` is an enum with three values (Light, Dark, System); setPersistedTheme saves the choice and then calls `setNativeThemeSource`.",
+      "it": "`ApplicationTheme` è un enum con tre valori (Light, Dark, System); setPersistedTheme salva la scelta e poi chiama `setNativeThemeSource`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "65",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "ipcRenderer.send('update-window-background-color', backgroundColor.trim())"
+      }
+     ],
+     "text": {
+      "en": "The window receives its background colour through an `update-window-background-color` message, sent from the renderer to the main process.",
+      "it": "La finestra riceve il colore di sfondo tramite un messaggio `update-window-background-color`, inviato dal renderer al processo principale."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "14",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "A pseudo-component responsible for adding the applicable CSS"
+      },
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "25",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "export class AppTheme extends React.PureComponent<IAppThemeProps> {"
+      }
+     ],
+     "text": {
+      "en": "Screens are built from small reusable pieces; one example is the piece that applies the chosen theme.",
+      "it": "Le schermate sono costruite con piccoli pezzi riutilizzabili: un esempio è il pezzo che applica il tema scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f6dd5c9bbf0faf8704242a41ffa712326596c2e4",
+       "lines": "108",
+       "path": "app/src/ui/lib/application-theme.ts",
+       "quote": "localStorage.setItem(applicationThemeKey, theme)"
+      },
+      {
+       "blob": "f6dd5c9bbf0faf8704242a41ffa712326596c2e4",
+       "lines": "15",
+       "path": "app/src/ui/lib/application-theme.ts",
+       "quote": "export enum ApplicationTheme {"
+      }
+     ],
+     "text": {
+      "en": "The theme choice (light, dark or system) is remembered by the app and saved on your computer, so it stays after a restart.",
+      "it": "La scelta del tema (chiaro, scuro o sistema) viene ricordata dall'app e salvata sul computer, quindi resta anche dopo un riavvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6d320bcae5ac8859c4db5461b17959c1fa859d16",
+       "lines": "33",
+       "path": "docs/technical/oauth.md",
+       "quote": "secure-storage writes for one account never affect another"
+      },
+      {
+       "blob": "6d320bcae5ac8859c4db5461b17959c1fa859d16",
+       "lines": "42",
+       "path": "docs/technical/oauth.md",
+       "quote": "couldn't be read from the keychain"
+      }
+     ],
+     "text": {
+      "en": "GitHub account credentials are stored in the operating system's secure storage, the keychain.",
+      "it": "Le credenziali degli account GitHub sono salvate nell'archivio sicuro del sistema operativo, cioè il portachiavi."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c51236040c8994f4b725a10a0eee6ae551c4ef17",
+       "lines": "24",
+       "path": "app/styles/_variables.scss",
+       "quote": "--background-color: #{$white};"
+      },
+      {
+       "blob": "c51236040c8994f4b725a10a0eee6ae551c4ef17",
+       "lines": "89",
+       "path": "app/styles/_variables.scss",
+       "quote": "--font-size: 12px;"
+      }
+     ],
+     "text": {
+      "en": "CSS variables such as `--background-color` are defined on :root in `_variables.scss`, with the light base value.",
+      "it": "Le variabili CSS come `--background-color` sono definite su :root in `_variables.scss`, con il valore chiaro di base."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "179840ef5dd5d7d63d061cfbc53e29404fecc730",
+       "lines": "16",
+       "path": "app/styles/themes/_dark.scss",
+       "quote": "body.theme-dark {"
+      },
+      {
+       "blob": "179840ef5dd5d7d63d061cfbc53e29404fecc730",
+       "lines": "26",
+       "path": "app/styles/themes/_dark.scss",
+       "quote": "--background-color: #{$gray-900};"
+      }
+     ],
+     "text": {
+      "en": "The dark theme is written as `body.theme-dark` in `_dark.scss`, and overrides the same variables such as `--background-color`.",
+      "it": "Il tema scuro è scritto come `body.theme-dark` in `_dark.scss`, e sovrascrive le stesse variabili come `--background-color`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "55",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "const isDarkTheme = document.body.classList.contains('theme-dark')"
+      },
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "45",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "const newThemeClassName = `theme-${getThemeName(themeToDisplay)}`"
+      }
+     ],
+     "text": {
+      "en": "The `theme-dark` class is read by AppTheme on the `body` to decide the colour scheme and the window colour.",
+      "it": "La classe `theme-dark` viene letta da AppTheme sul `body` per decidere lo schema di colori e il colore della finestra."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ae5fb2be5fd22c16c78f38c70777d581410d3e82",
+       "lines": "41",
+       "path": "app/src/ui/app-theme.tsx",
+       "quote": "if (this.props.theme === ApplicationTheme.System) {"
+      }
+     ],
+     "text": {
+      "en": "The app has a light and a dark look, and can follow the one chosen in the operating system settings.",
+      "it": "L'app ha un aspetto chiaro e uno scuro, e può seguire quello scelto nelle impostazioni del sistema operativo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c51236040c8994f4b725a10a0eee6ae551c4ef17",
+       "lines": "3",
+       "path": "app/styles/_variables.scss",
+       "quote": "This files contains CSS variables accessible to all selectors"
+      },
+      {
+       "blob": "c51236040c8994f4b725a10a0eee6ae551c4ef17",
+       "lines": "89",
+       "path": "app/styles/_variables.scss",
+       "quote": "--font-size: 12px;"
+      }
+     ],
+     "text": {
+      "en": "Colours, text sizes and spacing are defined in shared files, so the look stays consistent across screens.",
+      "it": "Colori, dimensioni del testo e spazi sono definiti in file comuni, così l'aspetto resta uniforme nelle schermate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "179840ef5dd5d7d63d061cfbc53e29404fecc730",
+       "lines": "16",
+       "path": "app/styles/themes/_dark.scss",
+       "quote": "body.theme-dark {"
+      },
+      {
+       "blob": "179840ef5dd5d7d63d061cfbc53e29404fecc730",
+       "lines": "26",
+       "path": "app/styles/themes/_dark.scss",
+       "quote": "--background-color: #{$gray-900};"
+      }
+     ],
+     "text": {
+      "en": "The dark theme has its own list of colours that replaces the light ones.",
+      "it": "Il tema scuro ha una propria lista di colori che sostituisce quelli chiari."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "84830df5e79752366e163763bfa48ebf894ca384",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "is an open-source [Electron]"
+      },
+      {
+       "blob": "84830df5e79752366e163763bfa48ebf894ca384",
+       "lines": "4",
+       "path": "README.md",
+       "quote": "written in [TypeScript](https://www.typescriptlang.org) and"
+      },
+      {
+       "blob": "84830df5e79752366e163763bfa48ebf894ca384",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "uses [React](https://reactjs.org/)."
+      }
+     ],
+     "text": {
+      "en": "The project is written in `TypeScript`, uses `React` for the interface and runs inside an `Electron` container.",
+      "it": "Il progetto è scritto in `TypeScript`, usa `React` per l'interfaccia e gira dentro un contenitore `Electron`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f9f8d4400186e0bf2029252f0d590120f142b261",
+       "lines": "6",
+       "path": "app/package.json",
+       "quote": "\"version\": \"3.7.1\","
+      },
+      {
+       "blob": "f9f8d4400186e0bf2029252f0d590120f142b261",
+       "lines": "43",
+       "path": "app/package.json",
+       "quote": "\"electron-window-state\": \"^5.0.3\","
+      }
+     ],
+     "text": {
+      "en": "The `package.json` manifest of the app lists version 3.7.1 and declares dependencies such as `electron-window-state`.",
+      "it": "Il manifest `package.json` dell'app indica la versione 3.7.1 e dichiara dipendenze come `electron-window-state`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6d320bcae5ac8859c4db5461b17959c1fa859d16",
+       "lines": "30",
+       "path": "docs/technical/oauth.md",
+       "quote": "Desktop can retain multiple signed-in accounts for the same endpoint."
+      },
+      {
+       "blob": "6d320bcae5ac8859c4db5461b17959c1fa859d16",
+       "lines": "32",
+       "path": "docs/technical/oauth.md",
+       "quote": "has its own credential session (`CredentialSessions`): token renewal, rejected"
+      }
+     ],
+     "text": {
+      "en": "Several GitHub accounts can be connected to the same site, and each account has its own session (`CredentialSessions`).",
+      "it": "Più account GitHub possono essere collegati allo stesso sito, e ogni account ha una propria sessione (`CredentialSessions`)."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "392c98ee248a2e7addb4a2e90312c80729e786dc",
+       "lines": "16",
+       "path": "docs/process/what-is-desktop.md",
+       "quote": "Git can be intimidating, and we want GitHub Desktop to make interactions with Git easier"
+      }
+     ],
+     "text": {
+      "en": "GitHub Desktop lets you use Git and GitHub through a graphical window instead of typing commands.",
+      "it": "GitHub Desktop serve a usare Git e GitHub con una finestra grafica, senza dover scrivere comandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "392c98ee248a2e7addb4a2e90312c80729e786dc",
+       "lines": "23",
+       "path": "docs/process/what-is-desktop.md",
+       "quote": "It is intended primarily to extend the features of GitHub"
+      }
+     ],
+     "text": {
+      "en": "It is mainly designed to extend what GitHub offers on your computer, more than to replace every Git tool.",
+      "it": "È pensata soprattutto per estendere ciò che GitHub offre sul tuo computer, più che per sostituire ogni strumento Git."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "392c98ee248a2e7addb4a2e90312c80729e786dc",
+       "lines": "34",
+       "path": "docs/process/what-is-desktop.md",
+       "quote": "we prioritize beginners"
+      },
+      {
+       "blob": "392c98ee248a2e7addb4a2e90312c80729e786dc",
+       "lines": "14",
+       "path": "docs/process/what-is-desktop.md",
+       "quote": "We aim to make common workflows"
+      }
+     ],
+     "text": {
+      "en": "The app favours people new to Git, so common tasks are meant to be simple.",
+      "it": "Il programma privilegia chi è alle prime armi con Git, quindi le operazioni comuni devono risultare semplici."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "release-3.7.1"
+}

@@ -1,0 +1,54 @@
+2026-11-29T16:14:18+00:00	HOST Linux x86_64 disk-avail-bytes=39435153408
+DIGESTS launcher=sha256sum=github 8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+OFFICIAL v2026.11.11 https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-amd64.AppImage bytes=498674168 sha256=8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openclaw/profile/Applications/OpenClaw-2026.11.11-amd64.AppImage version=2026.11.11 bytes=498674168 sha256=8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+PASS openclaw install 101143 ms OpenClaw installed: 2026.11.11
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openclaw/profile/Applications:
+total 487000
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 16:15 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 16:14 ..
+-rwxr-xr-x 1 ubuntu ubuntu 498674168 Nov 29 16:15 OpenClaw-2026.11.11-amd64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openclaw/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 16:15 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 16:15 ..
+-rw------- 1 ubuntu ubuntu  349 Nov 29 16:15 ai.openclaw.mac.desktop
+[Desktop Entry]
+Type=Application
+Name=OpenClaw
+Comment=Connect to the OpenClaw gateway from macOS
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openclaw/profile/Applications/OpenClaw-2026.11.11-amd64.AppImage" %F
+Terminal=false
+Categories=Network;Utility;
+StartupWMClass=ai.openclaw.mac
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+OFFICIAL v2026.11.11 https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-amd64.AppImage bytes=498674168 sha256=8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+PASS openclaw open-old 5023 ms Launch request accepted
+dbus-run-session: ignoring unknown child process 25
+CAPTURE open-old attempts=46 non_blank=1 stable=yes
+GUI open-old window=4194307 title=OpenClaw
+2026-11-29T16:21:43+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+OFFICIAL v2026.11.12 https://github.com/openclaw/openclaw/releases/download/v2026.11.12/OpenClaw-2026.11.12-amd64.AppImage bytes=498907640 sha256=bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+DIGESTS launcher=sha256sum=github 8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+OFFICIAL v2026.11.11 https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-amd64.AppImage bytes=498674168 sha256=8e01c145da75c3cc0e4a108380a4acbad235ab69b65c0876d58dd677683b2f2e
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openclaw/profile/Applications/OpenClaw-2026.11.12-amd64.AppImage version=2026.11.12 bytes=498907640 sha256=bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+PASS openclaw update 194503 ms OpenClaw updated to 2026.11.12
+dbus-daemon[6]: [session uid=1000 pid=6] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=15 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[6]: [session uid=1000 pid=6] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+OFFICIAL v2026.11.12 https://github.com/openclaw/openclaw/releases/download/v2026.11.12/OpenClaw-2026.11.12-amd64.AppImage bytes=498907640 sha256=bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+PASS openclaw open-new 5059 ms Launch request accepted
+dbus-run-session: ignoring unknown child process 24
+CAPTURE open-new attempts=46 non_blank=1 stable=yes
+GUI open-new window=4194307 title=OpenClaw
+2026-11-29T16:32:46+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+OFFICIAL v2026.11.12 https://github.com/openclaw/openclaw/releases/download/v2026.11.12/OpenClaw-2026.11.12-amd64.AppImage bytes=498907640 sha256=bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e
+PASS openclaw remove 561 ms OpenClaw was removed
+2026-11-29T16:33:28+00:00	PASS NATIVE APPIMAGE CYCLE openclaw; DATA KEPT
+2026-11-29T16:33:28+00:00	profile removed

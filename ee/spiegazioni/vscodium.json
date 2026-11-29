@@ -1,0 +1,349 @@
+{
+ "checked": {
+  "commit": "ca7f7b44b5e5c3faa663f6cdc043998f71936653",
+  "content_sha256": "ae98e78cc02b5dd14b1f3e89f202247a4ae220505ba27db9a647190777019c5a"
+ },
+ "commit": "ca7f7b44b5e5c3faa663f6cdc043998f71936653",
+ "generated_at": "2026-11-29",
+ "id": "vscodium",
+ "model": "claude-haiku-5-5",
+ "release": "1.143.17232",
+ "repo": "https://github.com/VSCodium/vscodium",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3f551cae07cccbaf271d1e413948e93794014d5c",
+       "lines": "21-25",
+       "path": "prepare_vscode.sh",
+       "quote": "jsonTmp=$( jq --arg 'value'"
+      }
+     ],
+     "text": {
+      "en": "The `setpath` function in `prepare_vscode.sh` uses `jq` to write a value into product.json.",
+      "it": "La funzione `setpath` in `prepare_vscode.sh` usa `jq` per scrivere un valore in product.json."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f551cae07cccbaf271d1e413948e93794014d5c",
+       "lines": "209-214",
+       "path": "prepare_vscode.sh",
+       "quote": "for i in {1..5}; do # try 5 times"
+      }
+     ],
+     "text": {
+      "en": "The script `prepare_vscode.sh` runs `npm ci` in a loop of five attempts before failing.",
+      "it": "Lo script `prepare_vscode.sh` lancia `npm ci` in un ciclo di cinque tentativi prima di fallire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9797e2851506332a9589421d44605d6786996fa",
+       "lines": "263-274",
+       "path": "font-size/generate-css.ts",
+       "quote": "return `calc(var(${varname}) * ${coeff})`;"
+      }
+     ],
+     "text": {
+      "en": "In `generate-css.ts` the `replacePx` function turns each pixel value into a `calc` that uses a variable per area.",
+      "it": "In `generate-css.ts` la funzione `replacePx` trasforma ogni valore in px in una `calc` che usa una variabile per area."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb9a09a3a1cf7d74d1453a2a2b267937a5536a54",
+       "lines": "1-5",
+       "path": "dev/osx/codesign.env.template",
+       "quote": "CERTIFICATE_OSX_TEAM_ID="
+      }
+     ],
+     "text": {
+      "en": "The file `codesign.env.template` lists the variables `CERTIFICATE_OSX_APPLE_ID` and `CERTIFICATE_OSX_TEAM_ID` with no values.",
+      "it": "Il file `codesign.env.template` elenca le variabili `CERTIFICATE_OSX_APPLE_ID` e `CERTIFICATE_OSX_TEAM_ID` senza valori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9b4e6f4de2129ff44455678803815ac4128f1180",
+       "lines": "1-2",
+       "path": "patches/00-telemetry-disable.patch",
+       "quote": "diff --git a/src/vs/platform/telemetry/common/telemetryService.ts"
+      }
+     ],
+     "text": {
+      "en": "Changes to VS Code's code are written as patch files, meaning lists of changed lines.",
+      "it": "Le modifiche al codice di VS Code sono scritte in file di patch, cioè elenchi di righe cambiate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f551cae07cccbaf271d1e413948e93794014d5c",
+       "lines": "124-127",
+       "path": "prepare_vscode.sh",
+       "quote": "jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.json )"
+      }
+     ],
+     "text": {
+      "en": "The program's data is merged with a shared configuration file.",
+      "it": "I dati del programma vengono uniti con un file comune di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb9a09a3a1cf7d74d1453a2a2b267937a5536a54",
+       "lines": "1-5",
+       "path": "dev/osx/codesign.env.template",
+       "quote": "CERTIFICATE_OSX_TEAM_ID="
+      }
+     ],
+     "text": {
+      "en": "For signing the Mac app, the project includes a file template with the fields still empty.",
+      "it": "Per firmare l'app su Mac il progetto include un modello di file con i campi ancora vuoti."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a9797e2851506332a9589421d44605d6786996fa",
+       "lines": "263-274",
+       "path": "font-size/generate-css.ts",
+       "quote": "return `calc(var(${varname}) * ${coeff})`;"
+      },
+      {
+       "blob": "a9797e2851506332a9589421d44605d6786996fa",
+       "lines": "271-274",
+       "path": "font-size/generate-css.ts",
+       "quote": "const varname = area.name === 'workbench'"
+      }
+     ],
+     "text": {
+      "en": "In `generate-css.ts` the `replacePx` function replaces pixel values with a `calc` that reads `--vscode-workbench-font-size` or the area's own variable.",
+      "it": "In `generate-css.ts` la funzione `replacePx` sostituisce i px con `calc` che legge `--vscode-workbench-font-size` o la variabile della zona."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4ff82f388da532aef3b3f00229f8a7de837eea55",
+       "lines": "5-9",
+       "path": "patches/00-ui-disable-modernui.patch",
+       "quote": "'default': false,"
+      },
+      {
+       "blob": "4ff82f388da532aef3b3f00229f8a7de837eea55",
+       "lines": "5-9",
+       "path": "patches/00-ui-disable-modernui.patch",
+       "quote": "localize('modernUI'"
+      }
+     ],
+     "text": {
+      "en": "The patch `00-ui-disable-modernui.patch` changes the default of `modernUI` from true to false.",
+      "it": "Il patch `00-ui-disable-modernui.patch` cambia il default di `modernUI` da true a false."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b0c3d64127ae65fb34341b899158038f665fe2b",
+       "lines": "1",
+       "path": "patches/00-ui-custom-font.patch",
+       "quote": "diff --git a/src/vs/base/browser/ui/actionbar/actionbar.css"
+      },
+      {
+       "blob": "7b0c3d64127ae65fb34341b899158038f665fe2b",
+       "lines": "12",
+       "path": "patches/00-ui-custom-font.patch",
+       "quote": ".monaco-workbench .part.panel .monaco-action-bar .actions-container {"
+      },
+      {
+       "blob": "7b0c3d64127ae65fb34341b899158038f665fe2b",
+       "lines": "16",
+       "path": "patches/00-ui-custom-font.patch",
+       "quote": "calc(var(--vscode-workbench-bottompane-font-size) * 1.230769)"
+      }
+     ],
+     "text": {
+      "en": "The patch `00-ui-custom-font.patch` adds to `actionbar.css` rules for `.monaco-workbench` that use `calc` on the bottom panel font size.",
+      "it": "Il patch `00-ui-custom-font.patch` aggiunge a `actionbar.css` regole `.monaco-workbench` che usano `calc` sulla dimensione del pannello inferiore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a9797e2851506332a9589421d44605d6786996fa",
+       "lines": "271-274",
+       "path": "font-size/generate-css.ts",
+       "quote": "const varname = area.name === 'workbench'"
+      }
+     ],
+     "text": {
+      "en": "Text sizes in each area of the window start from a reference size, so they change together.",
+      "it": "Le dimensioni dei testi nelle varie zone della finestra partono da una misura di riferimento, così cambiano insieme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4ff82f388da532aef3b3f00229f8a7de837eea55",
+       "lines": "5-9",
+       "path": "patches/00-ui-disable-modernui.patch",
+       "quote": "'default': false,"
+      },
+      {
+       "blob": "4ff82f388da532aef3b3f00229f8a7de837eea55",
+       "lines": "5-9",
+       "path": "patches/00-ui-disable-modernui.patch",
+       "quote": "When on, the side bars and bottom panel are shown as floating cards"
+      }
+     ],
+     "text": {
+      "en": "There is a modern look option with rounded panels, which the project turns off as its starting setting.",
+      "it": "Esiste un'opzione di aspetto moderno con pannelli arrotondati, che nel progetto è spenta come impostazione iniziale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b0c3d64127ae65fb34341b899158038f665fe2b",
+       "lines": "1",
+       "path": "patches/00-ui-custom-font.patch",
+       "quote": "diff --git a/src/vs/base/browser/ui/actionbar/actionbar.css"
+      },
+      {
+       "blob": "7b0c3d64127ae65fb34341b899158038f665fe2b",
+       "lines": "10",
+       "path": "patches/00-ui-custom-font.patch",
+       "quote": "/*** Generated for Custom Font Size ***/"
+      }
+     ],
+     "text": {
+      "en": "A patch adds style rules for character sizes, including the actions bar.",
+      "it": "Una patch aggiunge regole di stile per le dimensioni dei caratteri, anche per la barra delle azioni."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3f551cae07cccbaf271d1e413948e93794014d5c",
+       "lines": "6-9",
+       "path": "prepare_vscode.sh",
+       "quote": "cp -rp src/insider/* vscode/"
+      }
+     ],
+     "text": {
+      "en": "The script `prepare_vscode.sh` picks `src/insider` or `src/stable` based on `VSCODE_QUALITY` and copies the files into `vscode/`.",
+      "it": "Lo script `prepare_vscode.sh` sceglie `src/insider` oppure `src/stable` in base a `VSCODE_QUALITY` e copia i file in `vscode/`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "304f0456b2e0cd8b5d294e656b959bc355d37396",
+       "lines": "8-20",
+       "path": "build.sh",
+       "quote": ". prepare_vscode.sh"
+      }
+     ],
+     "text": {
+      "en": "`build.sh` runs `prepare_vscode.sh` only when `SHOULD_BUILD` is yes, then starts `gulp` through `npm run`.",
+      "it": "`build.sh` esegue `prepare_vscode.sh` solo se `SHOULD_BUILD` vale yes, poi avvia `gulp` tramite `npm run`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f551cae07cccbaf271d1e413948e93794014d5c",
+       "lines": "150-158",
+       "path": "prepare_vscode.sh",
+       "quote": "for file in ../patches/*.patch; do"
+      }
+     ],
+     "text": {
+      "en": "`prepare_vscode.sh` applies the `*.json` files first with `apply_actions`, then the `*.patch` files with `apply_patch`.",
+      "it": "`prepare_vscode.sh` applica prima i file `*.json` con `apply_actions` e poi i file `*.patch` con `apply_patch`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9b4e6f4de2129ff44455678803815ac4128f1180",
+       "lines": "46-49",
+       "path": "patches/00-telemetry-disable.patch",
+       "quote": "'default': false,"
+      }
+     ],
+     "text": {
+      "en": "The patch `00-telemetry-disable.patch` changes the default of `telemetry.enableCrashReporting` from true to false.",
+      "it": "Il patch `00-telemetry-disable.patch` cambia il default di `telemetry.enableCrashReporting` da true a false."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "646f9684e684cf05fe718cac61c1443f598fd70c",
+       "lines": "18",
+       "path": "README.md",
+       "quote": "This is not a fork"
+      }
+     ],
+     "text": {
+      "en": "This project is not a fork of VS Code: it is a set of scripts that builds Microsoft's VS Code into freely licensed versions.",
+      "it": "Questo progetto non è un fork di VS Code: è un insieme di script che costruisce VS Code di Microsoft in versioni con licenza libera."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9b4e6f4de2129ff44455678803815ac4128f1180",
+       "lines": "7-8",
+       "path": "patches/00-telemetry-disable.patch",
+       "quote": "'default': TelemetryConfiguration.OFF,"
+      }
+     ],
+     "text": {
+      "en": "Telemetry, meaning the sending of data about how the program is used, is off as the starting setting.",
+      "it": "La telemetria, cioè l'invio di dati sull'uso del programma, è spenta come impostazione iniziale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f551cae07cccbaf271d1e413948e93794014d5c",
+       "lines": "53-54",
+       "path": "prepare_vscode.sh",
+       "quote": "if [[ \"${DISABLE_UPDATE}\" != \"yes\" ]]; then"
+      }
+     ],
+     "text": {
+      "en": "Unless updates are turned off during the build, the program is given the address where it looks for new versions.",
+      "it": "Se la disattivazione degli aggiornamenti non è richiesta, il programma riceve l'indirizzo dove cercare nuove versioni."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.143.17232"
+}

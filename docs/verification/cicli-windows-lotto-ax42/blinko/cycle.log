@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install 1.8.8
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\blinko-1.8.8.json
+OFFICIAL https://github.com/blinkospace/blinko/releases/download/1.8.8/Blinko_1.8.8_x64_en-US.msi bytes=13520896 sha256=ca60ef29cf3024fa797d49536fb92e82ec79236a16c1a2459e63cd826e6105f1
+PINNED 1.8.8 from GitHub
+AFTER version=1.8.8 source=Msi location=C:\Program Files\Blinko\blinko.exe package={F63983C4-3143-46D0-989C-EA91CAE001FE}
+VERIFIED Blinko_1.8.8_x64_en-US.msi 1.8.8 bytes=13520896 sha256=ca60ef29cf3024fa797d49536fb92e82ec79236a16c1a2459e63cd826e6105f1
+PASS install 12.1s: Blinko installed: 1.8.8
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\blinko.txt
+### launch
+BEFORE version=1.8.8 source=Msi location=C:\Program Files\Blinko\blinko.exe package={F63983C4-3143-46D0-989C-EA91CAE001FE}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+Blinko 12508 Blinko          0.1.0       C:\Program Files\Blinko\blinko.exe
+
+
+
+### window
+WINDOW -321 -180 1601 932 Blinko
+### close
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+Blinko 12508 Blinko          0.1.0       C:\Program Files\Blinko\blinko.exe
+
+
+
+CLOSED 1
+### update 1.8.9
+BEFORE version=1.8.8 source=Msi location=C:\Program Files\Blinko\blinko.exe package={F63983C4-3143-46D0-989C-EA91CAE001FE}
+RELEASE_JSON C:\sq\wax\releases\blinko-1.8.9.json
+OFFICIAL https://github.com/blinkospace/blinko/releases/download/1.8.9/Blinko_1.8.9_x64_en-US.msi bytes=13418496 sha256=68266faa344db84173fd1edbb7ed79a0154457b35dd2950ff6b268d6ecb0fe0c
+AFTER version=1.8.9 source=Msi location=C:\Program Files\Blinko\blinko.exe package={6BFC1B63-F7C2-4CE8-9CE9-9F8004210A6E}
+VERIFIED Blinko_1.8.9_x64_en-US.msi 1.8.9 bytes=13418496 sha256=68266faa344db84173fd1edbb7ed79a0154457b35dd2950ff6b268d6ecb0fe0c
+PASS update 3.3s: Blinko updated to 1.8.9
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Blinko\Blinko.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=1.8.9 source=Msi location=C:\Program Files\Blinko\blinko.exe package={6BFC1B63-F7C2-4CE8-9CE9-9F8004210A6E}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name     Id MainWindowTitle FileVersion Path                              
+----     -- --------------- ----------- ----                              
+Blinko 1888 Blinko          0.1.0       C:\Program Files\Blinko\blinko.exe
+
+
+
+### window
+WINDOW -321 -180 1601 932 Blinko
+### close
+
+Name     Id MainWindowTitle FileVersion Path                              
+----     -- --------------- ----------- ----                              
+Blinko 1888 Blinko          0.1.0       C:\Program Files\Blinko\blinko.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=1.8.9 source=Msi location=C:\Program Files\Blinko\blinko.exe package={6BFC1B63-F7C2-4CE8-9CE9-9F8004210A6E}
+AFTER none
+PASS uninstall 1.7s: Blinko was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\blinko.txt
+EXE_PRESENT C:\Program Files\Blinko\Blinko.exe = False
+UNINSTALL_ENTRIES_LEFT=0

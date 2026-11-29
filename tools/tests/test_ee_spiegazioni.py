@@ -1009,6 +1009,99 @@ class ControllaTests(Fixture):
         self.assertEqual((self.data / "alfa.json").read_bytes(), before)
 
 
+class ParalleliTests(Fixture):
+    """`lotto --paralleli N`: più app insieme, ognuna nella sua cartella e nel suo file, l'edizione non si tocca."""
+
+    def setUp(self):
+        super().setUp()
+        self.cards_file = self.root / "schede.json"
+        cards = [dict(self.card, id=name, name=name.title(), repo=f"https://github.com/esempio/{name}") for name in ("alfa", "beta", "gamma")]
+        self.cards_file.write_text(json.dumps(cards))
+        patch = mock.patch.object(ee, "CARDS", self.cards_file)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.edition.write_text('{"sequence": 1}\n')
+        self.sections = self.root / "sezioni.json"
+        self.sections.write_text(json.dumps(good_sections()))
+        self.tempi = self.root / "tempi"
+        self.tempi.mkdir()
+        self.script = self.root / "modello_finto.py"
+        self.script.write_text(textwrap.dedent(f'''
+            import json, re, sys, time
+            from pathlib import Path
+            prompt = sys.stdin.read()
+            nome = re.search(r"\\(id `([a-z0-9._-]+)`\\)", prompt).group(1)
+            tempi = Path({str(self.tempi)!r})
+            inizio = time.monotonic()
+            (tempi / (nome + ".inizio")).write_text(str(inizio))
+            if sys.argv[1] == "aspetta":
+                altri = [n for n in ("alfa", "beta") if n != nome]
+                limite = time.monotonic() + 40
+                while time.monotonic() < limite and not any((tempi / (n + ".inizio")).exists() for n in altri):
+                    time.sleep(0.05)
+            else:
+                time.sleep(0.4)
+            (tempi / (nome + ".fine")).write_text(str(time.monotonic()))
+            propria = Path({str(self.sections)!r}).with_name("sezioni-" + nome + ".json")
+            print(json.dumps({{"sections": json.load(open(propria if propria.exists() else {str(self.sections)!r}))}}))
+        '''))
+
+    def lancia(self, ids, paralleli, modo):
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            args = [str(self.origin) if a.startswith("https://github.com/esempio/") else a for a in args]
+            kw["protocols"] = ("file",)
+            return real(args, *more, **kw)
+
+        lavoro = self.root / "lav"
+        lavoro.mkdir(exist_ok=True)
+        (lavoro / "altro").mkdir(exist_ok=True)
+        (lavoro / "altro" / "resta.txt").write_text("non si tocca")
+        command = f"{sys.executable} {self.script} {modo}"
+        with mock.patch.object(ee, "run_git", local), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
+            code = ee.main(["lotto", "--ids", ids, "--modello", "m-finto", "--comando", command, "--lavoro", str(lavoro), "--paralleli", str(paralleli)])
+        return code, lavoro
+
+    def intervallo(self, nome):
+        return float((self.tempi / (nome + ".inizio")).read_text()), float((self.tempi / (nome + ".fine")).read_text())
+
+    def test_due_app_in_parallelo_lavorano_insieme_senza_scriversi_addosso(self):
+        code, lavoro = self.lancia("alfa,beta", 2, "aspetta")
+        self.assertEqual(code, 0)
+        (a0, a1), (b0, b1) = self.intervallo("alfa"), self.intervallo("beta")
+        self.assertLess(a0, b1)
+        self.assertLess(b0, a1)  # le due app erano in corso nello stesso momento
+        for nome in ("alfa", "beta"):
+            voce = json.loads((self.data / f"{nome}.json").read_text())
+            self.assertEqual(voce["id"], nome)
+            self.assertEqual(voce["checked"]["content_sha256"], ee.content_sha256(voce))
+            self.assertFalse((lavoro / nome).exists())  # ognuna ha tolto solo la propria cartella
+        self.assertEqual((lavoro / "altro" / "resta.txt").read_text(), "non si tocca")
+        self.assertEqual(self.edition.read_text(), '{"sequence": 1}\n')
+
+    def test_con_uno_solo_le_app_non_si_sovrappongono(self):
+        code, _ = self.lancia("alfa,beta", 1, "dorme")
+        self.assertEqual(code, 0)
+        (a0, a1), (b0, b1) = self.intervallo("alfa"), self.intervallo("beta")
+        self.assertTrue(a1 <= b0 or b1 <= a0)
+
+    def test_una_app_che_fallisce_non_ferma_le_altre(self):
+        broken = good_sections()
+        broken["logic"]["base"][0]["cites"][0]["path"] = "src/inventato.rs"
+        (self.root / "sezioni-alfa.json").write_text(json.dumps(broken))
+        code, lavoro = self.lancia("alfa,beta", 2, "aspetta")
+        self.assertEqual(code, 1)
+        self.assertFalse((self.data / "alfa.json").exists())
+        self.assertEqual(json.loads((self.data / "beta.json").read_text())["id"], "beta")
+        self.assertFalse((lavoro / "alfa").exists() or (lavoro / "beta").exists())
+
+    def test_numero_di_paralleli_fuori_misura_rifiutato(self):
+        for bad in (0, -1, ee.MAX_PARALLELI + 1):
+            with self.subTest(bad=bad), self.assertRaises(cr.Refused):
+                ee.run_batch([], {}, self.root, lambda card: {}, paralleli=bad)
+
+
 class ScegliTests(unittest.TestCase):
     def card(self, id, stars, license="MIT", repo=None, release=True):
         return {

@@ -385,6 +385,75 @@ mod tests {
         }
     }
 
+    /// `apt-cache madison dpkg input-remapper bash` on Ubuntu 24.04 (the padding is apt's).
+    const MADISON: &str = "      dpkg | 1.22.6ubuntu6.5 | http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n\
+        dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        input-remapper |    2.0.1-1 | http://mirror.hetzner.com/ubuntu/packages noble/universe amd64 Packages\n\
+        input-remapper |    2.0.1-1 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n\
+        bash | 5.2.21-2ubuntu4 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n";
+
+    fn apt(asked: &[&str], output: Option<&str>) -> AptView {
+        AptView::from_output(&asked.iter().map(ToString::to_string).collect::<Vec<_>>(), output)
+    }
+
+    #[test]
+    fn madison_lines_are_read_with_their_epoch_and_without_apts_padding() {
+        let offers =
+            parse_madison("  tool | 1:2.0.34-1ubuntu2 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\nnot a table line\n a | | x\n");
+        assert_eq!(offers.len(), 1);
+        assert_eq!((offers[0].name.as_str(), offers[0].version.as_str()), ("tool", "1:2.0.34-1ubuntu2"));
+        assert_eq!(parse_madison(MADISON).iter().filter(|offer| offer.name == "input-remapper").count(), 2);
+        assert!(parse_madison("").is_empty(), "a name no source offers prints nothing");
+    }
+
+    /// #161: Ubuntu 24.04's own `input-remapper` 2.0.1-1 is a source's package, whatever the launcher's release is.
+    #[test]
+    fn a_version_a_source_offers_is_the_systems_and_is_left_alone() {
+        use artcraft_launcher_core::LeftAlone;
+        let view = apt(&["input-remapper"], Some(MADISON));
+        let why = decide_origin("input-remapper", "2.0.1-1", &view, None).expect("left alone");
+        assert_eq!(why, LeftAlone::FromSources { origin: "noble/universe · mirror.hetzner.com".into() });
+        assert_eq!(why.code(), "system_sources");
+    }
+
+    /// The launcher's own record is read before apt: a copy it installed stays its own even when an archive offers
+    /// that very version, and a record of another version or package says nothing.
+    #[test]
+    fn the_launchers_record_comes_before_what_apt_offers() {
+        let view = apt(&["input-remapper"], Some(MADISON));
+        let record = |package, version| Some(OwnedCopy { package, version });
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &view, record("input-remapper", "2.0.1-1")), None);
+        assert!(decide_origin("input-remapper", "2.0.1-1", &view, record("input-remapper", "2.2.1")).is_some(), "another version");
+        assert!(decide_origin("input-remapper", "2.0.1-1", &view, record("other-package", "2.0.1-1")).is_some(), "another package");
+    }
+
+    /// An apt without lists can't say "no source has this": every answer but "not ours" must stay unknown.
+    #[test]
+    fn without_apt_lists_the_origin_is_unknown_and_never_the_systems() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let unknown = |why| Some(LeftAlone::UnknownOrigin(why));
+        // `apt update` never ran: madison prints nothing, and exits 0.
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &apt(&["input-remapper"], Some("")), None), unknown(UnknownOrigin::NoIndex));
+        // Only a third party's list is left: it doesn't have `dpkg`, so the sources' silence about the name proves nothing.
+        let third_party = "  vendor-tool | 1.0 | https://repo.example.com/apt stable/main amd64 Packages\n";
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &apt(&["input-remapper"], Some(third_party)), None), unknown(UnknownOrigin::NoIndex));
+        // apt-cache missing, locked or timed out.
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &apt(&["input-remapper"], None), None), unknown(UnknownOrigin::NoAnswer));
+        // The launcher's own record still decides without any answer from apt.
+        let record = Some(OwnedCopy { package: "input-remapper", version: "2.2.1" });
+        assert_eq!(decide_origin("input-remapper", "2.2.1", &apt(&["input-remapper"], None), record), None);
+    }
+
+    #[test]
+    fn with_good_lists_a_package_no_source_knows_is_taken_and_one_with_other_versions_is_not() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let view = apt(&["clash-verge", "input-remapper"], Some(MADISON));
+        // `clash-verge` is in no archive (a third party's own name): taken, as before.
+        assert_eq!(decide_origin("clash-verge", "2.0.3", &view, None), None);
+        // 2.2.1 isn't offered, the sources list 2.0.1-1: an older package, a repository's latest only, or a file by hand.
+        assert_eq!(decide_origin("input-remapper", "2.2.1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion)));
+    }
+
     #[test]
     fn candidate_names_cover_bundle_ids_for_deb_rpm_and_pacman() {
         let photo = CraftApp::by_id("photocraft").unwrap();

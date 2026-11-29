@@ -705,3 +705,9 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Favorites	Обране
 	Add to favorites	Додати до обраного
 	Remove from favorites	Прибрати з обраного
+	From your system's software sources	З програмних джерел системи
+	Origin can't be told	Походження невідоме
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} встановлено з програмних джерел вашої системи ({origin}). ArtCraft Launcher залишає його apt: оновіть або видаліть його там.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} встановлено як системний пакет, але в apt тут немає списків пакетів (apt update не виконувався), тому ArtCraft Launcher не може визначити, звідки він, і не чіпає його. Виконайте apt update і перевірте знову.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} встановлено як системний пакет, версії якого не пропонує жодне програмне джерело, хоча джерела містять інші його версії. ArtCraft Launcher не може визначити, чи він звідти, чи встановлений вручну, і не чіпає його. Оновіть або видаліть його через apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} встановлено як системний пакет, але apt не повідомив, звідки він, тому ArtCraft Launcher не чіпає його. Спробуйте ще раз або оновіть чи видаліть його через apt.

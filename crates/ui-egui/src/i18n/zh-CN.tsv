@@ -675,3 +675,9 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select at least one feature. No percentage is calculated.	请至少选择一项功能。不会计算百分比。
 	Source	来源
 	Unverified	未验证
+	From your system's software sources	来自系统的软件源
+	Origin can't be told	无法判断来源
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} 是从你系统的软件源（{origin}）安装的。ArtCraft Launcher 把它交给 apt 管理：请在那里更新或移除。
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} 是作为系统软件包安装的，但 apt 在这里没有软件包列表（未运行过 apt update），所以 ArtCraft Launcher 无法判断它的来源，也不会动它。请运行 apt update，然后重新检查。
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其版本没有任何软件源提供，而软件源里有它的其他版本。ArtCraft Launcher 无法判断它来自软件源还是手动安装，所以不会动它。请用 apt 更新或移除。
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} 是作为系统软件包安装的，但 apt 没有说明它的来源，所以 ArtCraft Launcher 不会动它。请重试，或用 apt 更新或移除。

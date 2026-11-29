@@ -89,6 +89,7 @@ mod tests {
             "photocraft".into(),
             InstalledRelease { tag: "v0.6.0-rc.1".into(), version: "0.6.0-rc.1".into(), package: "{00000000-0000-0000-0000-000000000001}".into() },
         );
+        m.system_packages.insert("photocraft".into(), OwnedPackage { package: "photocraft".into(), version: "1:0.5.0-1ubuntu2".into() });
         m.save(&path).unwrap();
         assert_eq!(Manifest::load(&path), m);
         // A record written before `releases` existed still reads.

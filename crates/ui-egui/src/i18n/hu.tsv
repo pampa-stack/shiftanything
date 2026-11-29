@@ -714,3 +714,9 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Favorites	Kedvencek
 	Add to favorites	Hozzáadás a kedvencekhez
 	Remove from favorites	Eltávolítás a kedvencek közül
+	From your system's software sources	A rendszer szoftverforrásaiból
+	Origin can't be told	A forrás nem állapítható meg
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	A(z) {app} a rendszer szoftverforrásaiból van telepítve ({origin}). Az ArtCraft Launcher az aptra hagyja: ott frissítsd vagy távolítsd el.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	A(z) {app} rendszercsomagként van telepítve, de az aptnak itt nincs csomaglistája (az apt update nem futott le), ezért az ArtCraft Launcher nem tudja megmondani, honnan származik, és nem nyúl hozzá. Futtasd az apt update parancsot, majd ellenőrizz újra.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek verzióját egyetlen szoftverforrás sem kínálja, miközben a források más verzióit listázzák. Az ArtCraft Launcher nem tudja megmondani, hogy onnan származik-e, vagy kézzel telepítették, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	A(z) {app} rendszercsomagként van telepítve, de az apt nem mondta meg, honnan származik, ezért az ArtCraft Launcher nem nyúl hozzá. Próbáld újra, vagy frissítsd, illetve távolítsd el az apttal.

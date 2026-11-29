@@ -6493,3 +6493,76 @@ pub(crate) fn review_after_manifest_scratch_created() {
 #[cfg(test)]
 #[path = "backend_shared_selection_tests.rs"]
 mod shared_selection_tests;
+
+#[cfg(test)]
+mod left_alone_adoption_tests {
+    use artcraft_launcher_core::{Arch, InstallSource, LeftAlone, Os, PackageKind, Platform, UnknownOrigin, release::Asset};
+
+    use super::*;
+
+    const LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
+
+    fn release(version: &str, assets: &[&str]) -> Release {
+        let tag = format!("v{version}");
+        Release {
+            tag: tag.clone(),
+            version: artcraft_launcher_core::version::parse(version),
+            assets: assets
+                .iter()
+                .map(|name| Asset {
+                    name: name.to_string(),
+                    url: format!("https://github.com/storytold/photocraft/releases/download/{tag}/{name}"),
+                    size: 10_000_000,
+                    sha256: Some("a".repeat(64)),
+                })
+                .collect(),
+            ..Release::default()
+        }
+    }
+
+    fn copy(version: &str, left_alone: Option<LeftAlone>) -> Installed {
+        Installed {
+            version: artcraft_launcher_core::version::parse(version),
+            source: InstallSource::Deb,
+            location: "/usr/bin/photocraft".into(),
+            package: Some("photocraft".into()),
+            externally_managed: left_alone.is_some(),
+            origin: None,
+            installation: None,
+            left_alone,
+        }
+    }
+
+    /// A package no source offers the version of, which is a published release with a `.deb` the launcher would
+    /// install, is the launcher's own (it installed it before it kept a record): updates must not stop in silence.
+    #[test]
+    fn a_copy_that_is_a_published_release_with_a_deb_is_adopted_and_anything_else_stays_left_alone() {
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let other_version = Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion));
+        let releases = [release("0.6.0", &["photocraft-0.6.0-linux-x86_64.deb"]), release("0.5.0", &["photocraft-0.5.0-linux-x86_64.deb"])];
+        assert!(is_known_release_copy(app, &copy("0.5.0", other_version.clone()), &releases, LINUX));
+        // Not any release's version.
+        assert!(!is_known_release_copy(app, &copy("0.5.5", other_version.clone()), &releases, LINUX));
+        // The version exists, but that release has no `.deb` for this system: nothing says the launcher delivered it.
+        let no_deb = [release("0.5.0", &["photocraft-0.5.0-linux-x86_64.AppImage"])];
+        assert!(!is_known_release_copy(app, &copy("0.5.0", other_version.clone()), &no_deb, LINUX));
+        // A pre-release's number isn't a release the catalog follows.
+        let mut pre = release("0.5.0", &["photocraft-0.5.0-linux-x86_64.deb"]);
+        pre.prerelease = true;
+        assert!(!is_known_release_copy(app, &copy("0.5.0", other_version.clone()), &[pre], LINUX));
+        // Only the "other versions" case is adopted: a source's own version, or no lists at all, never is.
+        for why in [
+            Some(LeftAlone::FromSources { origin: "noble/universe · archive.ubuntu.com".into() }),
+            Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex)),
+            Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer)),
+            None,
+        ] {
+            assert!(!is_known_release_copy(app, &copy("0.5.0", why), &releases, LINUX));
+        }
+        // Another system's package isn't a `.deb` of this one.
+        let mut rpm = copy("0.5.0", other_version);
+        rpm.source = InstallSource::Rpm;
+        assert!(!is_known_release_copy(app, &rpm, &releases, LINUX));
+        let _ = PackageKind::Deb;
+    }
+}

@@ -6284,3 +6284,35 @@ mod shared_selection_cleanup_tests {
         assert_eq!(std::fs::read(&download).unwrap(), b"keep failed download");
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+mod foreign_package_guard_tests {
+    use super::linux::foreign_deb_refusal_with;
+    use crate::manifest::OwnedPackage;
+    use crate::packages::AptView;
+
+    const MADISON: &str = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        flameshot | 12.1.0-2build2 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n";
+
+    fn view(output: Option<&str>) -> AptView {
+        AptView::from_output(&["flameshot".to_string()], output)
+    }
+
+    /// #161: apt-get never installs a file over the package of the same name that Ubuntu installed, whatever
+    /// detection said before (it may have found nothing at all), and it says why.
+    #[test]
+    fn a_file_is_not_installed_over_the_systems_package_of_its_name() {
+        let refusal = foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some(MADISON)), None);
+        assert!(refusal.is_some_and(|why| why.contains("Flameshot") && why.contains("noble/universe · archive.ubuntu.com")));
+        // No lists, no answer: it can't be told to be the launcher's, so apt-get isn't run either.
+        assert!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some("")), None).is_some());
+        assert!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(None), None).is_some());
+    }
+
+    #[test]
+    fn the_launchers_own_package_is_updated_and_a_package_no_source_knows_is_too() {
+        let own = OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() };
+        assert_eq!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some(MADISON)), Some(&own)), None);
+        assert_eq!(foreign_deb_refusal_with("Clash Verge", "clash-verge", "2.0.3", &view(Some(MADISON)), None), None);
+    }
+}

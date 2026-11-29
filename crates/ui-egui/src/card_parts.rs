@@ -119,6 +119,27 @@ mod tests {
         e
     }
 
+    /// #161: the note names the app and where the package comes from only when apt says so, and an
+    /// unknown origin never claims "software sources".
+    #[test]
+    fn a_system_package_left_alone_says_why_and_a_managed_copy_says_nothing() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let mut e = entry("0.5.0", "0.6.0");
+        assert_eq!(left_alone_note(&e), None);
+        let set = |e: &mut AppEntry, why| e.installed.as_mut().unwrap().left_alone = Some(why);
+        set(&mut e, LeftAlone::FromSources { origin: "noble/universe · archive.ubuntu.com".into() });
+        let (short, full) = left_alone_note(&e).expect("a source's package is explained");
+        assert!(full.contains("PhotoCraft") && full.contains("noble/universe · archive.ubuntu.com") && full.contains("software sources"), "{full}");
+        assert_ne!(short, "");
+        for why in [UnknownOrigin::NoIndex, UnknownOrigin::OtherVersion, UnknownOrigin::NoAnswer] {
+            set(&mut e, LeftAlone::UnknownOrigin(why));
+            let (unknown_short, unknown) = left_alone_note(&e).unwrap();
+            assert!(unknown.contains("PhotoCraft") && unknown.contains("leaves it alone"), "{why:?}: {unknown}");
+            assert!(!unknown.contains("installed from your system's software sources"), "{why:?}: a guess shown as a fact");
+            assert_ne!(unknown_short, short, "{why:?}");
+        }
+    }
+
     #[test]
     fn an_update_colours_only_the_new_version() {
         let parts = strip_version(&entry("0.5.0", "0.6.0"), &AppStatus::UpdateAvailable, None);

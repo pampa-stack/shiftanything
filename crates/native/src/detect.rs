@@ -1175,6 +1175,79 @@ mod linux_tests {
         assert_eq!(status(Some(&installed), Latest::Found { version: Some(&latest), has_asset: true }), AppStatus::UpdateAvailable);
     }
 
+    fn debian_package(name: &str, version: &str) -> crate::packages::Package {
+        crate::packages::Package {
+            manager: InstallSource::Deb,
+            name: name.into(),
+            version: version.into(),
+            user: false,
+            origin: None,
+            installation: None,
+        }
+    }
+
+    /// `apt-cache madison dpkg flameshot` on Ubuntu 24.04.
+    const UBUNTU_MADISON: &str = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        flameshot | 12.1.0-2build2 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n";
+
+    fn ubuntu_with_input_remapper(madison: Option<&str>) -> Snapshot {
+        Snapshot::from_parts(
+            vec![debian_package("flameshot", "12.1.0-2build2")],
+            crate::packages::AptView::from_output(&["flameshot".to_string()], madison),
+        )
+    }
+
+    /// #161: Ubuntu 24.04 has `flameshot` 12.1.0-2build2. The launcher mustn't offer to replace it with the
+    /// release's 13.0.0 (`apt-get install --allow-downgrades` would), nor to remove it, and says why.
+    #[test]
+    fn the_distributions_package_with_the_apps_name_gets_no_update_and_a_reason() {
+        use artcraft_launcher_core::LeftAlone;
+        use artcraft_launcher_core::status::{AppStatus, Latest, status};
+        let app = CraftApp::by_id("flameshot").expect("flameshot is in the catalog");
+        let found = detect(app, &Manifest::default(), &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).expect("installed");
+        assert_eq!((found.source, found.version.as_ref().map(ToString::to_string).as_deref()), (InstallSource::Deb, Some("12.1.0")));
+        assert!(matches!(found.left_alone, Some(LeftAlone::FromSources { .. })), "{found:?}");
+        let newer = version::parse("13.0.0").unwrap();
+        assert_eq!(status(Some(&found), Latest::Found { version: Some(&newer), has_asset: true }), AppStatus::Installed);
+        for uninstall in [false, true] {
+            assert!(crate::install::managed_elsewhere(app, &found, uninstall).is_some_and(|why| why.contains("software sources")), "{uninstall}");
+        }
+        // The plan offers no package for it, so no update or install can start.
+        let deb = [artcraft_launcher_core::PackageKind::Deb];
+        assert!(crate::install::choose_kinds_with(app, Some(&found), None, &deb, &deb, false).is_empty());
+    }
+
+    /// The same system, after the launcher installed that package itself: its record wins over apt, so the copy
+    /// it manages is still its own and updates; a record of another version doesn't.
+    #[test]
+    fn a_copy_the_launcher_installed_stays_its_own_even_when_an_archive_offers_the_version() {
+        use artcraft_launcher_core::status::{AppStatus, Latest, status};
+        let app = CraftApp::by_id("flameshot").unwrap();
+        let mut manifest = Manifest::default();
+        manifest
+            .system_packages
+            .insert(app.id.into(), crate::manifest::OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() });
+        let found = detect(app, &manifest, &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).unwrap();
+        assert_eq!(found.left_alone, None);
+        assert!(!found.externally_managed);
+        let newer = version::parse("13.0.0").unwrap();
+        assert_eq!(status(Some(&found), Latest::Found { version: Some(&newer), has_asset: true }), AppStatus::UpdateAvailable);
+        manifest.system_packages.get_mut(app.id).unwrap().version = "12.0.0".into();
+        assert!(detect(app, &manifest, &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).unwrap().left_alone.is_some());
+    }
+
+    /// No lists, no answer: the launcher doesn't call the package its own on a guess, and says it can't tell.
+    #[test]
+    fn without_apt_lists_a_package_is_left_alone_as_unknown_not_taken() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let app = CraftApp::by_id("flameshot").unwrap();
+        for (answer, why) in [(Some(""), UnknownOrigin::NoIndex), (None, UnknownOrigin::NoAnswer)] {
+            let found = detect(app, &Manifest::default(), &ubuntu_with_input_remapper(answer)).unwrap();
+            assert_eq!(found.left_alone, Some(LeftAlone::UnknownOrigin(why)));
+            assert!(found.externally_managed);
+        }
+    }
+
     #[test]
     fn a_program_named_with_its_full_path_is_not_looked_up_on_path() {
         assert_eq!(linux::binary_on_path("/usr/sbin/rescuezilla"), "/usr/sbin/rescuezilla");

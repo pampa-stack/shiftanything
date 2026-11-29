@@ -156,6 +156,32 @@ mod tests {
             assert!(remove.validate_state(&snapshot).is_ok());
         }
     }
+    /// #161: an agent can open a system package the launcher leaves alone, but not install over it,
+    /// update or remove it; the inventory says why.
+    #[test]
+    fn a_system_package_left_alone_can_be_opened_but_not_updated_or_removed() {
+        let why = crate::LeftAlone::FromSources { origin: "noble/universe · archive.ubuntu.com".into() };
+        let snapshot = Snapshot {
+            apps: vec![InventoryEntry {
+                id: "handy".into(),
+                detected: true,
+                installed: true,
+                compatible: true,
+                installable: false,
+                update_available: false,
+                can_remove: Some(false),
+                left_alone: Some(why.code().into()),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        assert!(request(Operation::Open).validate_state(&snapshot).is_ok());
+        for operation in [Operation::Install, Operation::Update, Operation::UpdateAll, Operation::Remove] {
+            let label = format!("{operation:?}");
+            assert!(request(operation).validate_state(&snapshot).is_err(), "{label}");
+        }
+    }
+
     #[test]
     fn operations_require_the_expected_native_state() {
         let mut state = inventory();

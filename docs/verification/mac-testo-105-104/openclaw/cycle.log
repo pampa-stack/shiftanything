@@ -1,0 +1,32 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v2026.11.10 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.10/OpenClaw-2026.11.10-arm64.dmg 248813181 e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a
+PASS OFFICIAL v2026.11.11 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-arm64.dmg 249192004 7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574
+NATIVE ORIGIN openclaw GitHub
+PASS OFFICIAL v2026.11.10 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.10/OpenClaw-2026.11.10-arm64.dmg 248813181 e4d6ceaae36a9198a1410f985682541dfa719229ec30c9ed1a791f824db12f1a
+BUNDLE ~/shift-105-104/proof/profile-openclaw.50r9QCFf/Applications/OpenClaw.app
+PASS NATIVE openclaw install: OpenClaw installed: 2026.11.10; package_bytes=248813181; elapsed=101.638s
+Identifier=ai.openclaw.mac
+TeamIdentifier=FWJYW4S8P8
+~/shift-105-104/proof/profile-openclaw.50r9QCFf/Applications/OpenClaw.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: OpenClaw Foundation (FWJYW4S8P8)
+BUNDLE VERSION 2026.11.10
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN openclaw GitHub
+OFFERED v2026.11.11 newer_without_package=Some("2026.11.12")
+PASS OFFICIAL v2026.11.11 Dmg https://github.com/openclaw/openclaw/releases/download/v2026.11.11/OpenClaw-2026.11.11-arm64.dmg 249192004 7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574
+BUNDLE ~/shift-105-104/proof/profile-openclaw.50r9QCFf/Applications/OpenClaw.app
+PASS NATIVE openclaw update: OpenClaw updated to 2026.11.11; package_bytes=249192004; elapsed=90.568s
+Identifier=ai.openclaw.mac
+TeamIdentifier=FWJYW4S8P8
+~/shift-105-104/proof/profile-openclaw.50r9QCFf/Applications/OpenClaw.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: OpenClaw Foundation (FWJYW4S8P8)
+BUNDLE VERSION 2026.11.11
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE openclaw open: Launch request accepted; bundle=~/shift-105-104/proof/profile-openclaw.50r9QCFf/Applications/OpenClaw.app
+PROCESSES 82856 <profile>/Applications/OpenClaw.app/Contents/MacOS/OpenClaw;83093 <profile>/Applications/OpenClaw.app/Contents/Resources/runtime/bin/bun <profile>/Applications/OpenClaw.app/Contents/Resources/runtime/lib/node_modules/openclaw/openclaw.mjs doctor --client-crede;83112 <profile>/Applications/OpenClaw.app/Contents/Resources/runtime/bin/bun --import data:text/javascript,%0A%20%20globalThis%5BSymbol.for(%22openclaw.cliRespawnParent%22)%5D%20%3D%20%7B%20pid%3A%20p;
+VERSION WHILE OPEN 2026.11.11
+PASS NATIVE openclaw remove: OpenClaw was removed; package_bytes=0; elapsed=0.373s
+PASS NATIVE CYCLE openclaw, private Trash and synthetic data preserved

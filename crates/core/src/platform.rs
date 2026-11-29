@@ -930,7 +930,14 @@ mod tests {
             ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
             ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
             ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
-            ("gridcraft", &[("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"), ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"), ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi")]),
+            (
+                "gridcraft",
+                &[
+                    ("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"),
+                    ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"),
+                    ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi"),
+                ],
+            ),
             ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
             ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
             ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),

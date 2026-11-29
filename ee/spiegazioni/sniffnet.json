@@ -1,0 +1,437 @@
+{
+ "checked": {
+  "commit": "92eeafe66747ee7e20247912891a5df01a442ddc",
+  "content_sha256": "527b3fb0767e239efc385da65465254daf00276b02289336d5e4955f2eb64e9f"
+ },
+ "commit": "92eeafe66747ee7e20247912891a5df01a442ddc",
+ "generated_at": "2026-11-29",
+ "id": "sniffnet",
+ "model": "claude-haiku-5-5",
+ "release": "v1.6.0",
+ "repo": "https://github.com/GyulyVGC/sniffnet",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "27-27",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "pub fn parse_packets("
+      },
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "57-60",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "let (pcap_tx, pcap_rx) = std::sync::mpsc::sync_channel(10_000);"
+      }
+     ],
+     "text": {
+      "en": "`parse_packets` starts the `thread_packet_stream` thread, which passes packets to `parse_packets` through a `sync_channel`.",
+      "it": "`parse_packets` avvia il thread `thread_packet_stream`, che passa i pacchetti a `parse_packets` tramite un canale `sync_channel`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "39-39",
+       "path": "src/networking/capture.rs",
+       "quote": "pub fn spawn_capture_thread("
+      },
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "49-52",
+       "path": "src/networking/capture.rs",
+       "quote": "CaptureContext::Ipfix(socket) => {"
+      },
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "65-69",
+       "path": "src/networking/capture.rs",
+       "quote": "parse_packets("
+      }
+     ],
+     "text": {
+      "en": "`spawn_capture_thread` picks the path based on `CaptureContext`: for `Ipfix` it creates `thread_collect_ipfix`, otherwise it uses `parse_packets`.",
+      "it": "`spawn_capture_thread` sceglie il percorso in base a `CaptureContext`: per `Ipfix` crea `thread_collect_ipfix`, altrimenti usa `parse_packets`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "87-87",
+       "path": "src/networking/capture.rs",
+       "quote": "pub(crate) fn spawn_reverse_dns_pool("
+      },
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "90-91",
+       "path": "src/networking/capture.rs",
+       "quote": "a pool of threads shares the request queue"
+      }
+     ],
+     "text": {
+      "en": "`spawn_reverse_dns_pool` starts `REVERSE_DNS_LOOKUP_THREADS` threads that share one request queue.",
+      "it": "`spawn_reverse_dns_pool` avvia `REVERSE_DNS_LOOKUP_THREADS` thread che condividono una stessa coda di richieste."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "195-196",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "pub fn update_connection_stats("
+      },
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "255-262",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "let host = resolutions_state"
+      }
+     ],
+     "text": {
+      "en": "`update_connection_stats` adds packets and bytes to `info_traffic_msg` and, if the host is already resolved, updates the host data.",
+      "it": "`update_connection_stats` somma pacchetti e byte in `info_traffic_msg` e, se l'host è già risolto, aggiorna i dati dell'host."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e3ce0d9bed491d9394c1b72fae7c679946bddf3e",
+       "lines": "48-59",
+       "path": "src/main.rs",
+       "quote": "pub fn main()"
+      }
+     ],
+     "text": {
+      "en": "The program starts from the main function, which loads the settings and starts the window.",
+      "it": "Il programma parte dalla funzione main, che carica la configurazione e avvia la finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "114-114",
+       "path": "src/networking/capture.rs",
+       "quote": "first_packet_ticks.is_some_and("
+      },
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "117-118",
+       "path": "src/networking/capture.rs",
+       "quote": "tx.send_blocking(BackendTrafficMessage::TickRun("
+      }
+     ],
+     "text": {
+      "en": "Every second the program prepares an update of the data and sends it through a message channel.",
+      "it": "Ogni secondo il programma prepara un aggiornamento dei dati e lo invia attraverso un canale di messaggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "123-123",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "if matches!(cs, CaptureSource::File(_)) {"
+      }
+     ],
+     "text": {
+      "en": "The program can also analyze a saved capture file, besides live traffic.",
+      "it": "Il programma può analizzare anche un file di cattura salvato, oltre al traffico in tempo reale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "25-25",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "pub struct Palette {"
+      },
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "112-126",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "pub fn from_file"
+      }
+     ],
+     "text": {
+      "en": "`Palette` has a `from_file` method that reads a TOML file and requires the six color keys.",
+      "it": "`Palette` ha il metodo `from_file`, che legge un file TOML e richiede le sei chiavi dei colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "85-88",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "let alpha_chart_badge = if is_nightly { 0.3 } else { 0.5 };"
+      }
+     ],
+     "text": {
+      "en": "`generate_palette_extension` derives `is_nightly` from the brightness of the primary color and adjusts transparencies and derived colors.",
+      "it": "`generate_palette_extension` deduce `is_nightly` dalla luminosità del colore primario e regola trasparenze e colori derivati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "65-83",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "r: f32::max(primary.r - 0.15, 0.0),"
+      }
+     ],
+     "text": {
+      "en": "`generate_buttons_color` derives the button color from the primary color, lightening or darkening it by 0.15.",
+      "it": "`generate_buttons_color` ricava il colore dei pulsanti dal colore primario, schiarendolo o scurendolo di 0.15."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bc9a5b822b322a4363a4fbdeffdbf3f41b99d84d",
+       "lines": "36-36",
+       "path": "src/gui/styles/types/style_type.rs",
+       "quote": "pub enum StyleType {"
+      },
+      {
+       "blob": "bc9a5b822b322a4363a4fbdeffdbf3f41b99d84d",
+       "lines": "50-50",
+       "path": "src/gui/styles/types/style_type.rs",
+       "quote": "Custom(CustomPalette),"
+      }
+     ],
+     "text": {
+      "en": "`StyleType` lists twelve built-in themes plus the `Custom` variant, used for themes that are not built in.",
+      "it": "`StyleType` elenca dodici temi predefiniti più la variante `Custom`, usata per i temi che non sono predefiniti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "bc9a5b822b322a4363a4fbdeffdbf3f41b99d84d",
+       "lines": "140-154",
+       "path": "src/gui/styles/types/style_type.rs",
+       "quote": "Self::YetiLight,"
+      }
+     ],
+     "text": {
+      "en": "Sniffnet has six built-in themes, each in a light and a dark version, for twelve combinations in total.",
+      "it": "Sniffnet ha sei temi predefiniti, ognuno in versione chiara e scura, per un totale di dodici combinazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "25-25",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "pub struct Palette {"
+      },
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "26-26",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "Main color of the GUI (background, hovered buttons, active tab)"
+      },
+      {
+       "blob": "65b79c8db7cc9bbce738b586c0dfc8b68249122c",
+       "lines": "61-61",
+       "path": "src/gui/styles/types/palette.rs",
+       "quote": "pub text_body: Color,"
+      }
+     ],
+     "text": {
+      "en": "Each theme is made of six colors, including the background color and the text color.",
+      "it": "Ogni tema è fatto di sei colori, tra cui quello dello sfondo e quello del testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "66ddedebb8e151dfd0e9d91446691a0b463a355d",
+       "lines": "4-5",
+       "path": "resources/themes/README.md",
+       "quote": "# all colors are in RGB/RGBA hexadecimal."
+      }
+     ],
+     "text": {
+      "en": "A custom theme can also be written in a text file, with colors in hexadecimal format.",
+      "it": "Un tema personalizzato può anche essere scritto in un file di testo, con i colori in formato esadecimale."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "302-302",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "fn get_traffic_direction("
+      },
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "330-332",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "// source is local"
+      }
+     ],
+     "text": {
+      "en": "`get_traffic_direction` treats traffic as outgoing when its source is a local address of the interface.",
+      "it": "`get_traffic_direction` considera uscente il traffico la cui sorgente è un indirizzo locale dell'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "27-27",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "pub fn parse_packets("
+      },
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "65-65",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "if freeze_rx.try_recv().is_ok() {"
+      },
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "72-74",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "let (packet_res, cap_stats) = pcap_rx"
+      }
+     ],
+     "text": {
+      "en": "`parse_packets` reads from `pcap_rx` with a 150 millisecond timeout and checks `freeze_rx` on every loop pass.",
+      "it": "`parse_packets` legge da `pcap_rx` con un timeout di 150 millisecondi e controlla `freeze_rx` a ogni giro del ciclo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "27-27",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "pub fn parse_packets("
+      },
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "145-148",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "if let Some(file) = savefile.as_mut() {"
+      }
+     ],
+     "text": {
+      "en": "`parse_packets` writes each packet to `savefile` when the capture is being saved to a file.",
+      "it": "`parse_packets` scrive ogni pacchetto in `savefile` quando la cattura viene salvata su file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "195-196",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "pub fn update_connection_stats("
+      },
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "227-233",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "Useful to NOT perform again a rDNS lookup for this entry"
+      }
+     ],
+     "text": {
+      "en": "`update_connection_stats` records each address waiting for resolution in `addresses_waiting_resolution`, so the request is not repeated.",
+      "it": "`update_connection_stats` registra in `addresses_waiting_resolution` ogni indirizzo in attesa di risoluzione, così da non ripetere la richiesta."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e3ce0d9bed491d9394c1b72fae7c679946bddf3e",
+       "lines": "78-83",
+       "path": "src/main.rs",
+       "quote": ".title(SNIFFNET_TITLECASE)"
+      }
+     ],
+     "text": {
+      "en": "The app opens as a graphical window whose title bar shows the name Sniffnet.",
+      "it": "L'app si apre come una finestra grafica con il nome Sniffnet nella barra del titolo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eed271f09ed3baeeed53c203aa44e10c1a6433ea",
+       "lines": "25-27",
+       "path": "src/networking/parse_packets.rs",
+       "quote": "The calling thread enters a loop in which it waits for network packets"
+      }
+     ],
+     "text": {
+      "en": "The program keeps waiting and receives every network packet that passes through the chosen device.",
+      "it": "Il programma resta in attesa e riceve ogni pacchetto di rete che passa sul dispositivo scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f5897f5ee1705cf949ecf60ceeab8f02fbca9ad9",
+       "lines": "301-308",
+       "path": "src/networking/manage_packets.rs",
+       "quote": "Returns the traffic direction observed (incoming or outgoing)"
+      }
+     ],
+     "text": {
+      "en": "Each traffic flow is classified as incoming or outgoing relative to your computer.",
+      "it": "Ogni traffico viene classificato come in entrata o in uscita rispetto al tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "136-139",
+       "path": "src/networking/capture.rs",
+       "quote": "let lookup_result = lookup_addr(&address_to_lookup);"
+      },
+      {
+       "blob": "5f24e890529a21a4a973fee18c9e469519b0a0c3",
+       "lines": "90-91",
+       "path": "src/networking/capture.rs",
+       "quote": "a pool of threads shares the request queue"
+      }
+     ],
+     "text": {
+      "en": "For each remote address the program tries to find the name of the connected site, working in parallel.",
+      "it": "Per ogni indirizzo remoto il programma prova a trovare il nome del sito collegato, lavorando in parallelo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.6.0"
+}

@@ -1,0 +1,547 @@
+{
+ "checked": {
+  "commit": "37f6d5ecba4c29ad63bb60b1f0fe742560dcb050",
+  "content_sha256": "8dfc3965ee1725dc2f8ac1568b9c1827ddd9bbe933dbf225ec0892c9d3d6d6b4"
+ },
+ "commit": "37f6d5ecba4c29ad63bb60b1f0fe742560dcb050",
+ "faq": [
+  {
+   "answer": {
+    "en": "It controls access: before letting you into an application, it checks who you are through a series of steps.",
+    "it": "Serve a controllare l'accesso: prima di farti entrare in un'applicazione, verifica chi sei con una serie di passaggi."
+   },
+   "cites": [
+    {
+     "blob": "b495a8d069787c1e46eb0676a2ae7c0b7d1603cf",
+     "lines": "3",
+     "path": "blueprints/default/flow-default-authentication-flow.yaml",
+     "quote": "name: Default - Authentication flow"
+    },
+    {
+     "blob": "b495a8d069787c1e46eb0676a2ae7c0b7d1603cf",
+     "lines": "48",
+     "path": "blueprints/default/flow-default-authentication-flow.yaml",
+     "quote": "stage: !KeyOf default-authentication-identification"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app stores data in a database; its address and password are set in the settings, for example with an environment variable.",
+    "it": "L'app salva i dati in un archivio chiamato database; il suo indirizzo e la password si indicano nelle impostazioni, per esempio con una variabile d'ambiente."
+   },
+   "cites": [
+    {
+     "blob": "45e7dc4f1e07d878861634bc15882c53b81913bd",
+     "lines": "82",
+     "path": "authentik/lib/config.py",
+     "quote": "A variable like AUTHENTIK_POSTGRESQL__HOST would translate to postgresql.host"
+    },
+    {
+     "blob": "4a6b9bcc64abac890458031b8ec16c95a157d071",
+     "lines": "23",
+     "path": "authentik/lib/default.yml",
+     "quote": "password: \"env://POSTGRES_PASSWORD\""
+    },
+    {
+     "blob": "6b1f8b350278149433e48a4bd25c0096334481b4",
+     "lines": "29",
+     "path": "authentik/core/models.py",
+     "quote": "from psqlextra.models import PostgresMaterializedViewModel"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with a database. The project includes a file for building the Docker image, so it can run in a container.",
+    "it": "Serve un server con un database. Il progetto include un file per costruire l'immagine Docker, quindi si può avviare in un contenitore."
+   },
+   "cites": [
+    {
+     "blob": "b8f82647b2e2f6aaeab8769a039cce00eb4eeb89",
+     "lines": "1",
+     "path": "lifecycle/container/Dockerfile",
+     "quote": "# syntax=docker/dockerfile:1"
+    },
+    {
+     "blob": "4a6b9bcc64abac890458031b8ec16c95a157d071",
+     "lines": "23",
+     "path": "authentik/lib/default.yml",
+     "quote": "password: \"env://POSTGRES_PASSWORD\""
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "authentik-community",
+ "model": "claude-haiku-5-5",
+ "release": "version/2026.8.7",
+ "repo": "https://github.com/goauthentik/authentik",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "45e7dc4f1e07d878861634bc15882c53b81913bd",
+       "lines": "78",
+       "path": "authentik/lib/config.py",
+       "quote": "class ConfigLoader:"
+      },
+      {
+       "blob": "45e7dc4f1e07d878861634bc15882c53b81913bd",
+       "lines": "79",
+       "path": "authentik/lib/config.py",
+       "quote": "Search through SEARCH_PATHS and load configuration."
+      }
+     ],
+     "text": {
+      "en": "The `ConfigLoader` class searches the files in `SEARCH_PATHS` and applies variables with the ENV_PREFIX prefix.",
+      "it": "La classe `ConfigLoader` cerca i file in `SEARCH_PATHS` e applica le variabili con prefisso ENV_PREFIX."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5451816e062e43d8f1c84899951bb8a32b44e6e8",
+       "lines": "77",
+       "path": "authentik/flows/views/executor.py",
+       "quote": "This function returns a mapping which contains all subclasses of challenges"
+      },
+      {
+       "blob": "5451816e062e43d8f1c84899951bb8a32b44e6e8",
+       "lines": "80",
+       "path": "authentik/flows/views/executor.py",
+       "quote": "for cls in all_subclasses(Challenge):"
+      }
+     ],
+     "text": {
+      "en": "challenge_types collects, for each subclass of `Challenge`, its definition through `all_subclasses`.",
+      "it": "challenge_types raccoglie, per ogni sottoclasse di `Challenge`, la sua definizione tramite `all_subclasses`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5451816e062e43d8f1c84899951bb8a32b44e6e8",
+       "lines": "68",
+       "path": "authentik/flows/views/executor.py",
+       "quote": "SESSION_KEY_PLAN = \"authentik/flows/plan\""
+      },
+      {
+       "blob": "5451816e062e43d8f1c84899951bb8a32b44e6e8",
+       "lines": "71",
+       "path": "authentik/flows/views/executor.py",
+       "quote": "SESSION_KEY_HISTORY = \"authentik/flows/history\""
+      }
+     ],
+     "text": {
+      "en": "The constants `SESSION_KEY_PLAN` and `SESSION_KEY_HISTORY` are the names of the session keys, with values such as `authentik/flows/plan`.",
+      "it": "Le costanti `SESSION_KEY_PLAN` e `SESSION_KEY_HISTORY` sono i nomi delle chiavi di sessione, con valori come `authentik/flows/plan`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8529c677e1874819e2189b84b3aa959ef494308c",
+       "lines": "34",
+       "path": "authentik/core/api/tokens.py",
+       "quote": "class TokenSerializer(ManagedSerializer, ModelSerializer):"
+      },
+      {
+       "blob": "8529c677e1874819e2189b84b3aa959ef494308c",
+       "lines": "52",
+       "path": "authentik/core/api/tokens.py",
+       "quote": "Ensure only API or App password tokens are created."
+      },
+      {
+       "blob": "8529c677e1874819e2189b84b3aa959ef494308c",
+       "lines": "62",
+       "path": "authentik/core/api/tokens.py",
+       "quote": "if attrs.get(\"intent\") not in [TokenIntents.INTENT_API, TokenIntents.INTENT_APP_PASSWORD]:"
+      }
+     ],
+     "text": {
+      "en": "`TokenSerializer` accepts only API or app password tokens, as the check in the validate method sets out.",
+      "it": "`TokenSerializer` accetta solo token di tipo API o password di app, come stabilisce il controllo del metodo validate."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "6",
+       "path": "authentik/flows/planner.py",
+       "quote": "from django.core.cache import cache"
+      },
+      {
+       "blob": "80bd5b2d8b45c371eacea2c068731fa9894208ee",
+       "lines": "69",
+       "path": "web/src/common/theme.ts",
+       "quote": "export function createColorSchemeTarget(colorScheme: ResolvedCSSColorSchemeValue): MediaQueryList {"
+      }
+     ],
+     "text": {
+      "en": "Most of the program is written in Python with the Django framework for the server, while the web panel screens are in TypeScript.",
+      "it": "Il programma è scritto soprattutto in Python con il framework Django per il server, mentre le schermate del pannello web sono in TypeScript."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "29",
+       "path": "authentik/flows/planner.py",
+       "quote": "from authentik.policies.engine import PolicyEngine"
+      },
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "93",
+       "path": "authentik/flows/planner.py",
+       "quote": "from authentik.flows.stage import RedirectStage"
+      }
+     ],
+     "text": {
+      "en": "The parts call each other: the access flow system uses the policy engine to decide what to show you.",
+      "it": "Le parti si richiamano tra loro: il sistema dei flussi di accesso usa il motore delle policy per decidere cosa mostrarti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4e52527ef175a36ae4b450b1a3c3af59fd95c4aa",
+       "lines": "84",
+       "path": "authentik/flows/stage.py",
+       "quote": "class StageView(View):"
+      },
+      {
+       "blob": "4e52527ef175a36ae4b450b1a3c3af59fd95c4aa",
+       "lines": "85",
+       "path": "authentik/flows/stage.py",
+       "quote": "Abstract Stage"
+      }
+     ],
+     "text": {
+      "en": "Each step of the flow is a separate element, built as a Django view.",
+      "it": "Ogni passaggio del flusso è un elemento separato, costruito come vista di Django."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45e7dc4f1e07d878861634bc15882c53b81913bd",
+       "lines": "82",
+       "path": "authentik/lib/config.py",
+       "quote": "A variable like AUTHENTIK_POSTGRESQL__HOST would translate to postgresql.host"
+      },
+      {
+       "blob": "4a6b9bcc64abac890458031b8ec16c95a157d071",
+       "lines": "23",
+       "path": "authentik/lib/default.yml",
+       "quote": "password: \"env://POSTGRES_PASSWORD\""
+      }
+     ],
+     "text": {
+      "en": "Settings can be given with environment variables that start with AUTHENTIK, for example the one for the database address.",
+      "it": "Le impostazioni si possono dare con variabili d'ambiente che iniziano con AUTHENTIK, per esempio quella per l'indirizzo del database."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "80bd5b2d8b45c371eacea2c068731fa9894208ee",
+       "lines": "69",
+       "path": "web/src/common/theme.ts",
+       "quote": "export function createColorSchemeTarget(colorScheme: ResolvedCSSColorSchemeValue): MediaQueryList {"
+      }
+     ],
+     "text": {
+      "en": "`createColorSchemeTarget` creates a `MediaQueryList` for the system color scheme preference, via prefers-color-scheme.",
+      "it": "`createColorSchemeTarget` crea un `MediaQueryList` per la preferenza di schema colore del sistema, tramite prefers-color-scheme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80bd5b2d8b45c371eacea2c068731fa9894208ee",
+       "lines": "45",
+       "path": "web/src/common/theme.ts",
+       "quote": "export const UIThemeInversion = {"
+      }
+     ],
+     "text": {
+      "en": "`UIThemeInversion` maps dark to light and back, useful for computing the opposite theme.",
+      "it": "`UIThemeInversion` mappa dark su light e viceversa, utile per calcolare il tema opposto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a4fce7fea5c8c817adc16603eea5e6fca613a8a",
+       "lines": "38",
+       "path": "authentik/core/templates/base/theme.html",
+       "quote": "documentElement.dataset.theme = window.matchMedia("
+      },
+      {
+       "blob": "4a4fce7fea5c8c817adc16603eea5e6fca613a8a",
+       "lines": "47",
+       "path": "authentik/core/templates/base/theme.html",
+       "quote": "documentElement.classList.toggle"
+      }
+     ],
+     "text": {
+      "en": "The inline script in the `theme.html` file sets `documentElement.dataset.theme` and adds the `pf-theme-dark` class on the root element.",
+      "it": "Lo script in linea nel file `theme.html` imposta `documentElement.dataset.theme` e aggiunge la classe `pf-theme-dark` sulla radice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "01ff2a327774adb540fe0340ed0785d17ad648ed",
+       "lines": "118",
+       "path": "web/package.json",
+       "quote": "\"@patternfly/patternfly\": \"^4.224.5\""
+      },
+      {
+       "blob": "01ff2a327774adb540fe0340ed0785d17ad648ed",
+       "lines": "101",
+       "path": "web/package.json",
+       "quote": "\"@goauthentik/brand-assets\": \"^2.0.0\""
+      }
+     ],
+     "text": {
+      "en": "The panel `package.json` declares `@patternfly/patternfly` in the 4 series, together with `@goauthentik/brand-assets`.",
+      "it": "Il file `package.json` del pannello dichiara `@patternfly/patternfly` nella serie 4, insieme a `@goauthentik/brand-assets`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4a4fce7fea5c8c817adc16603eea5e6fca613a8a",
+       "lines": "38",
+       "path": "authentik/core/templates/base/theme.html",
+       "quote": "documentElement.dataset.theme = window.matchMedia("
+      },
+      {
+       "blob": "80bd5b2d8b45c371eacea2c068731fa9894208ee",
+       "lines": "69",
+       "path": "web/src/common/theme.ts",
+       "quote": "export function createColorSchemeTarget(colorScheme: ResolvedCSSColorSchemeValue): MediaQueryList {"
+      }
+     ],
+     "text": {
+      "en": "The interface has a light and a dark theme; if you do not choose one, it follows the theme of your device.",
+      "it": "L'interfaccia ha un tema chiaro e uno scuro; se non ne scegli uno, segue il tema del tuo dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a4fce7fea5c8c817adc16603eea5e6fca613a8a",
+       "lines": "30",
+       "path": "authentik/core/templates/base/theme.html",
+       "quote": "new URLSearchParams(window.location.search).get(\"theme\")"
+      }
+     ],
+     "text": {
+      "en": "You can also change the theme with a parameter in the page address, for example to see the dark version right away.",
+      "it": "Puoi cambiare tema anche con un parametro nell'indirizzo della pagina, per esempio per vedere subito la versione scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "01ff2a327774adb540fe0340ed0785d17ad648ed",
+       "lines": "118",
+       "path": "web/package.json",
+       "quote": "\"@patternfly/patternfly\": \"^4.224.5\""
+      },
+      {
+       "blob": "01ff2a327774adb540fe0340ed0785d17ad648ed",
+       "lines": "101",
+       "path": "web/package.json",
+       "quote": "\"@goauthentik/brand-assets\": \"^2.0.0\""
+      }
+     ],
+     "text": {
+      "en": "The panel screens use the PatternFly graphic library and a brand resource package.",
+      "it": "Le schermate del pannello usano la libreria grafica PatternFly e un pacchetto di risorse del marchio."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "68",
+       "path": "authentik/flows/planner.py",
+       "quote": "This data-class is the output of a FlowPlanner. It holds a flat list"
+      },
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "98",
+       "path": "authentik/flows/planner.py",
+       "quote": "Return next pending stage from the bottom of the list"
+      }
+     ],
+     "text": {
+      "en": "The `planner` module collects the flat list of stages to run in `FlowPlan`, and `next` takes its first element.",
+      "it": "Il modulo `planner` raccoglie in `FlowPlan` la lista piatta degli stage da eseguire, e `next` ne prende il primo elemento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "58",
+       "path": "authentik/flows/planner.py",
+       "quote": "def cache_key(flow: Flow, user: User | None = None) -> str:"
+      },
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "60",
+       "path": "authentik/flows/planner.py",
+       "quote": "prefix = CACHE_PREFIX + str(flow.pk)"
+      }
+     ],
+     "text": {
+      "en": "The `cache_key` function builds the plan cache key from the flow identifier and, when present, the user identifier, using `CACHE_PREFIX`.",
+      "it": "La funzione `cache_key` compone la chiave di cache del piano con l'identificativo del flusso e, se presente, quello dell'utente, usando `CACHE_PREFIX`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c05cc6c1baf5ceb3e323eff94a4d83a84df43e07",
+       "lines": "48",
+       "path": "authentik/policies/engine.py",
+       "quote": "def effective_policy_user(user: User) -> User:"
+      },
+      {
+       "blob": "c05cc6c1baf5ceb3e323eff94a4d83a84df43e07",
+       "lines": "49",
+       "path": "authentik/policies/engine.py",
+       "quote": "Follow MIRROR actors up to the identity whose policy result they mirror."
+      }
+     ],
+     "text": {
+      "en": "`effective_policy_user` follows the MIRROR chain up to the identity whose policy result is copied, and uses the seen set to avoid loops.",
+      "it": "`effective_policy_user` risale la catena MIRROR fino all'identità il cui esito di policy viene copiato, e usa l'insieme seen per evitare cicli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f59a03be48331ffd62d8f13c0da0734a394c9105",
+       "lines": "74",
+       "path": "authentik/providers/oauth2/token/base.py",
+       "quote": "if self.grant_type not in self.provider.grant_types:"
+      },
+      {
+       "blob": "f59a03be48331ffd62d8f13c0da0734a394c9105",
+       "lines": "75",
+       "path": "authentik/providers/oauth2/token/base.py",
+       "quote": "Invalid grant_type for provider"
+      }
+     ],
+     "text": {
+      "en": "The parse method checks that the requested `grant_type` is among the provider's grants; if not, it logs a warning and raises TokenError.",
+      "it": "Il metodo parse controlla che il `grant_type` richiesto sia tra quelli del provider; se non lo è, scrive un avviso e solleva TokenError."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b495a8d069787c1e46eb0676a2ae7c0b7d1603cf",
+       "lines": "3",
+       "path": "blueprints/default/flow-default-authentication-flow.yaml",
+       "quote": "name: Default - Authentication flow"
+      },
+      {
+       "blob": "b495a8d069787c1e46eb0676a2ae7c0b7d1603cf",
+       "lines": "48",
+       "path": "blueprints/default/flow-default-authentication-flow.yaml",
+       "quote": "stage: !KeyOf default-authentication-identification"
+      },
+      {
+       "blob": "b495a8d069787c1e46eb0676a2ae7c0b7d1603cf",
+       "lines": "53",
+       "path": "blueprints/default/flow-default-authentication-flow.yaml",
+       "quote": "stage: !KeyOf default-authentication-password"
+      }
+     ],
+     "text": {
+      "en": "The access system checks who you are first: the default flow asks for your identification and then for your password, in that order.",
+      "it": "Il sistema di accesso controlla prima chi sei: il flusso predefinito ti chiede l'identificazione e poi la password, in quest'ordine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "68",
+       "path": "authentik/flows/planner.py",
+       "quote": "This data-class is the output of a FlowPlanner. It holds a flat list"
+      },
+      {
+       "blob": "53d03477370cc81eeb6fb2fb00b304d0b5e14024",
+       "lines": "98",
+       "path": "authentik/flows/planner.py",
+       "quote": "Return next pending stage from the bottom of the list"
+      }
+     ],
+     "text": {
+      "en": "Before showing you a screen, the system prepares a list of steps, like a checklist, and runs them one at a time.",
+      "it": "Prima di mostrarti una schermata, il sistema prepara un elenco di passaggi, come una lista di controllo, e li esegue uno alla volta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c05cc6c1baf5ceb3e323eff94a4d83a84df43e07",
+       "lines": "48",
+       "path": "authentik/policies/engine.py",
+       "quote": "def effective_policy_user(user: User) -> User:"
+      },
+      {
+       "blob": "c05cc6c1baf5ceb3e323eff94a4d83a84df43e07",
+       "lines": "49",
+       "path": "authentik/policies/engine.py",
+       "quote": "Follow MIRROR actors up to the identity whose policy result they mirror."
+      }
+     ],
+     "text": {
+      "en": "A technical account can be set to follow the rules of another identity, so it gets the same access result as that identity.",
+      "it": "Un account tecnico può essere impostato per seguire le regole di un'altra identità, così ottiene lo stesso esito di accesso di quella."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "version/2026.8.7"
+}

@@ -1,0 +1,50 @@
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+26.4
+assessments enabled
+PASS OFFICIAL v1.1.6 Dmg https://github.com/enzo1982/freac/releases/download/v1.1.6/freac-1.1.6-macos11.dmg 30477632 634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918
+PASS OFFICIAL v1.1.7 Dmg https://github.com/enzo1982/freac/releases/download/v1.1.7/freac-1.1.7-macos11.dmg 30827211 22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12
+NATIVE ORIGIN freac GitHub
+PASS OFFICIAL v1.1.6 Dmg https://github.com/enzo1982/freac/releases/download/v1.1.6/freac-1.1.6-macos11.dmg 30477632 634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918
+BUNDLE <profile>/Applications/freac.app
+PASS NATIVE freac install: fre:ac installed: 1.1.6; package_bytes=30477632; elapsed=17.603s
+Identifier=org.freac.freac
+TeamIdentifier=EY3MGX8Y96
+<profile>/Applications/freac.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Robert Kausch (EY3MGX8Y96)
+BUNDLE VERSION 1.1.6
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN freac GitHub
+OFFERED v1.1.7 newer_without_package=None
+PASS OFFICIAL v1.1.7 Dmg https://github.com/enzo1982/freac/releases/download/v1.1.7/freac-1.1.7-macos11.dmg 30827211 22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12
+BUNDLE <profile>/Applications/freac.app
+PASS NATIVE freac update: fre:ac updated to 1.1.7; package_bytes=30827211; elapsed=11.239s
+Identifier=org.freac.freac
+TeamIdentifier=EY3MGX8Y96
+<profile>/Applications/freac.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Robert Kausch (EY3MGX8Y96)
+BUNDLE VERSION 1.1.7
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE freac open: Launch request accepted; bundle=<profile>/Applications/freac.app
+PROCESSES 91881 <profile>/Applications/freac.app/Contents/MacOS/freac;
+WINDOWS [0] id:8525 "fre:ac - free audio converter v1.1.7" (827x620 @ 100,105) screen:0 [1] id:8526 "Suggerimenti" (432x341 @ 537,309) screen:0 
+A11Y fre:ac - free audio converter (pid 91881, org.freac.freac)
+A11Y   Window: id:8526 "Suggerimenti" (432x341 @ 537,309)
+A11Y   Visible elements: 5  Focused: #0  Coordinates: window
+A11Y   Truncated: no
+A11Y   Screenshot skipped (--no-screenshot)
+A11Y 
+A11Y App=org.freac.freac (pid 91881)
+A11Y Window: "Suggerimenti", App: fre:ac - free audio converter.
+A11Y 
+A11Y 0 standard window Suggerimenti
+A11Y 	1 close button
+A11Y 	2 zoom button (disabled)
+A11Y 	3 minimize button
+A11Y 	4 text Suggerimenti
+A11Y 
+A11Y The focused UI element is 0 standard window Suggerimenti.
+VERSION WHILE OPEN 1.1.7
+PASS NATIVE freac remove: fre:ac was removed; package_bytes=0; elapsed=0.113s
+PASS NATIVE CYCLE freac, private Trash and synthetic data preserved

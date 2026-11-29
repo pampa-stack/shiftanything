@@ -1,0 +1,17 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+ubuntu         1  0.0  0.0   6508  2544 ?        Ss   16:07   0:00 dbus-run-session -- bash /mostra.sh esearch open-old 30
+ubuntu         7  0.0  0.0   8116  4240 ?        S    16:07   0:00 dbus-daemon --nofork --print-address 4 --session
+ubuntu         8  0.2  0.0   4756  3548 ?        S    16:07   0:00 bash /mostra.sh esearch open-old 30
+ubuntu        10  0.5  0.2 212252 69264 ?        S    16:07   0:00 Xvfb :88 -screen 0 1280x800x24 -nolisten tcp -ac
+ubuntu        16  0.3  0.3 559788 83708 ?        Sl   16:07   0:00 xfwm4 --compositor=off
+ubuntu        25  0.0  0.0 304080  6016 ?        Sl   16:07   0:00 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+ubuntu        34  0.0  0.0   3160  1852 ?        S    16:07   0:00 tail -c 16384
+ubuntu        35  2.4  0.0   3280  2404 ?        S    16:07   0:04 /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/esearch/profile/Applications/eSearch-15.7.1-linux-x64.Ap
+ubuntu        37  0.5  0.6 1518425848 144628 ?   Sl   16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/e-search --no-sandbox
+ubuntu        64  0.0  0.2 54827400 50168 ?      S    16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/e-search --type=zygote --no-zygote-sandbox --no-sandbox
+ubuntu        65  0.0  0.2 54827404 50012 ?      S    16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/e-search --type=zygote --no-sandbox
+ubuntu       101  0.0  0.2 54882732 49848 ?      Sl   16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/e-search --type=gpu-process --no-sandbox --ozone-platform=x11 --enable-crash
+ubuntu       103  0.0  0.2 54918012 70452 ?      Sl   16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/e-search --type=utility --utility-sub-type=network.mojom.NetworkService --la
+ubuntu       106  0.0  0.0 54542680 4272 ?       Sl   16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --n
+ubuntu       132  0.0  0.2 1518173116 54048 ?    Sl   16:08   0:00 /tmp/appimage_extracted_0aff3d63b0bda2f2c84e680c10db55bf/e-search --type=renderer --crashpad-handler-pid=106 --enable-crash-reporter=
+ubuntu      1910  0.0  0.0   8288  4368 ?        R    16:10   0:00 ps aux

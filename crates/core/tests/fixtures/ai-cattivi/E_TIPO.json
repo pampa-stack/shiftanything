@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "checked_on": "2026-11-29",
+  "filter": {
+    "min_stars_exclusive": 1000,
+    "max_age_months": 6,
+    "cap": 150
+  },
+  "sources": [
+    "punkpeye/awesome-mcp-servers",
+    "hesreallyhim/awesome-claude-code",
+    "e2b-dev/awesome-ai-agents"
+  ],
+  "entries": [
+    {
+      "id": "ai-example-org--server-uno",
+      "name": "server-uno",
+      "author": "example-org",
+      "repo": "https://github.com/example-org/server-uno",
+      "kind": "plugin",
+      "category": "ai-dati",
+      "level": "base",
+      "lists": [
+        "awesome-mcp-servers"
+      ],
+      "stars": {
+        "count": 5000,
+        "date": "2026-11-29",
+        "source": "https://github.com/example-org/server-uno/stargazers"
+      },
+      "last_commit": "2026-11-20",
+      "license": {
+        "spdx": "MIT",
+        "declared": true
+      },
+      "copyleft": false,
+      "compatible": [
+        {
+          "program": "claude-code",
+          "feature": "mcp",
+          "source": "https://code.claude.com/docs/en/mcp"
+        },
+        {
+          "program": "codex",
+          "feature": "mcp",
+          "source": "https://developers.openai.com/codex/mcp"
+        },
+        {
+          "program": "cursor",
+          "feature": "mcp",
+          "source": "https://cursor.com/docs/mcp"
+        },
+        {
+          "program": "vscode",
+          "feature": "mcp",
+          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
+        },
+        {
+          "program": "opencode",
+          "feature": "mcp",
+          "source": "https://opencode.ai/docs/mcp-servers/"
+        },
+        {
+          "program": "zed",
+          "feature": "mcp",
+          "source": "https://zed.dev/docs/ai/mcp"
+        },
+        {
+          "program": "jetbrains",
+          "feature": "mcp",
+          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
+        }
+      ],
+      "text": {
+        "beginner": {
+          "it": "Collega l'assistente ai tuoi esempi.",
+          "en": "Connects the assistant to your examples."
+        },
+        "expert": {
+          "it": "Espone due strumenti di lettura.",
+          "en": "Exposes two read-only tools."
+        }
+      }
+    },
+    {
+      "id": "ai-example-org--skill-due",
+      "name": "skill-due",
+      "author": "example-org",
+      "repo": "https://github.com/example-org/skill-due",
+      "kind": "skill",
+      "category": "ai-dati",
+      "level": "base",
+      "lists": [
+        "awesome-mcp-servers"
+      ],
+      "stars": {
+        "count": 5000,
+        "date": "2026-11-29",
+        "source": "https://github.com/example-org/skill-due/stargazers"
+      },
+      "last_commit": "2026-11-20",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "declared": true
+      },
+      "copyleft": true,
+      "compatible": [
+        {
+          "program": "claude-code",
+          "feature": "skill",
+          "source": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "program": "codex",
+          "feature": "skill",
+          "source": "https://developers.openai.com/codex/skills"
+        },
+        {
+          "program": "cursor",
+          "feature": "skill",
+          "source": "https://cursor.com/docs/skills"
+        },
+        {
+          "program": "vscode",
+          "feature": "skill",
+          "source": "https://code.visualstudio.com/docs/agent-customization/agent-skills"
+        },
+        {
+          "program": "zed",
+          "feature": "skill",
+          "source": "https://zed.dev/docs/ai/skills"
+        },
+        {
+          "program": "jetbrains",
+          "feature": "skill",
+          "source": "https://junie.jetbrains.com/docs/agent-skills.html"
+        }
+      ],
+      "text": {
+        "beginner": {
+          "it": "Collega l'assistente ai tuoi esempi.",
+          "en": "Connects the assistant to your examples."
+        },
+        "expert": {
+          "it": "Espone due strumenti di lettura.",
+          "en": "Exposes two read-only tools."
+        }
+      }
+    },
+    {
+      "id": "ai-example-org--repo-tre",
+      "name": "repo-tre",
+      "author": "example-org",
+      "repo": "https://github.com/example-org/repo-tre",
+      "kind": "repo",
+      "category": "ai-dati",
+      "level": "base",
+      "lists": [
+        "awesome-mcp-servers"
+      ],
+      "stars": {
+        "count": 5000,
+        "date": "2026-11-29",
+        "source": "https://github.com/example-org/repo-tre/stargazers"
+      },
+      "last_commit": "2026-11-20",
+      "license": {
+        "spdx": null,
+        "declared": false
+      },
+      "copyleft": false,
+      "compatible": [],
+      "text": {
+        "beginner": {
+          "it": "Collega l'assistente ai tuoi esempi.",
+          "en": "Connects the assistant to your examples."
+        },
+        "expert": {
+          "it": "Espone due strumenti di lettura.",
+          "en": "Exposes two read-only tools."
+        }
+      }
+    }
+  ]
+}

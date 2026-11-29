@@ -1,0 +1,6 @@
+title=Karing
+WM_CLASS(STRING) = "karing", "Karing"
+WM_NAME(STRING) = "Karing"
+_NET_WM_PID(CARDINAL) = 37
+  Width: 400
+  Height: 740

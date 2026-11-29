@@ -1,0 +1,177 @@
+repo	stelle	licenza_github	release_con_msi_x64	msi_nella_release_piu_nuova	esito	motivo
+farion1231/cc-switch	157970	MIT	v4.0.45 / v4.0.44	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+neovim/neovim	104000	NOASSERTION	v0.12.6 / stable	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+ChatGPTNextWeb/NextChat	88984	MIT	v2.15.8 / v2.15.7	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+alacritty/alacritty	66373	Apache-2.0	v0.17.0 / v0.16.1	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+tw93/Pake	64121	GPL-3.0	V3.21.0 / V3.20.0	16/16	scartata	più di un MSI x64 nella stessa release: il launcher non sa quale scegliere
+PowerShell/PowerShell	56374	MIT	v7.6.10 / v7.6.9	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+tinyhumansai/openhuman	42949	GPL-3.0	v0.64.15 / v0.64.14	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+notepad-plus-plus/notepad-plus-plus	30009	NOASSERTION	v8.9.9.1 / v8.9.9	1/1	scartata	tag v8.9.9.1 / v8.9.9 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+OtterMind/Chat2DB	28376	NOASSERTION	v5.3.9-beta.2 / v5.3.8	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+icsharpcode/ILSpy	27211	MIT	v11.2 / v11.1	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+beekeeper-studio/beekeeper-studio	23942	NOASSERTION	v6.3.3 / v6.3.2	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+komi-store/komi-store	22863	Apache-2.0	v1.9.4 / v1.9.3	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+gitui-org/gitui	22700	MIT	v0.28.1 / v0.28.0	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+game1024/OpenSpeedy	21405	GPL-3.0	3.3.17 / 3.3.16	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+Sjj1024/PakePlus	16370	MIT	PakePlus-v2.2.8 / PakePlus-v2.2.7	1/1	scartata	tag PakePlus-v2.2.8 / PakePlus-v2.2.7 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+d2phap/ImageGlass	15090	NOASSERTION	10.0.6.906 / 10.0.5.825	1/1	scartata	tag 10.0.6.906 / 10.0.5.825 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+tonhowtf/omniget	14774	GPL-3.0	v1.0.1 / v0.10.1	1/1	scartata	scaricatore da servizi di streaming, area grigia
+codexu/note-gen	13080	GPL-3.0	note-gen-v0.40.1 / note-gen-v0.40.0	1/1	scartata	tag note-gen-v0.40.1 / note-gen-v0.40.0 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+glzr-io/glazewm	13061	GPL-3.0	v3.10.1 / v3.10.0	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+zealdocs/zeal	12897	GPL-3.0	v0.9.2 / v0.9.1	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+chocolatey/choco	11581	NOASSERTION	2.7.5 / 2.7.4	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+blinkospace/blinko	11260	GPL-3.0	1.8.9 / 1.8.8	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+aandrew-me/ytDownloader	10772	GPL-3.0	v4.2.0 / v4.1.0	1/1	provata, di riserva	provata (si installa e si toglie), di riserva: scaricatore da servizi di streaming, area grigia dei termini del servizio
+l0ng-ai/openidea	10578	Apache-2.0	v0.1.55 / v0.1.54	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+tonyantony300/dashbeam	10418	AGPL-3.0	v0.7.2 / v0.7.1	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+crynta/terax-ai	9500	Apache-2.0	v0.9.0 / v0.8.6	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+canonical/multipass	9434	GPL-3.0	v1.17.2 / v1.17.1	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+coaidev/coai	9340	Apache-2.0	v3.10 / v3.9	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+lencx/Noi	9077	None	v1.1.0 / v1.0.0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+subhra74/xdm	8901	GPL-3.0	9.0.12 / 9.0.11	2/2	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+gitextensions/gitextensions	8640	NOASSERTION	v7.2.1 / v7.2.0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+PowerShell/Win32-OpenSSH	8394	None	10.4.0.0p1-Preview / 10.0.0.0p2-Preview	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+Suwayomi/Suwayomi-Server	8127	MPL-2.0	v2.4.2373 / v2.4.2372	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+HuLaSpark/HuLa	7885	Apache-2.0	v3.0.9 / v3.0.8	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+OpenSelena/libreget	7546	GPL-3.0	v1.0.0 / v0.16.6	1/1	scartata	scaricatore, area grigia
+rancher-sandbox/rancher-desktop	7428	Apache-2.0	v1.25.0 / v1.24.0	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+RicoSuter/NSwag	7372	MIT	v14.8.0 / v14.7.1	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+Serial-Studio/Serial-Studio	7340	NOASSERTION	v4.2.2 / v4.2.1	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+gopasspw/gopass	7337	MIT	v1.17.5 / v1.17.3	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+telepresenceio/telepresence	7334	Apache-2.0	v2.34.0 / v2.33.4	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+luckjiawei/frpc-desktop	6999	MIT	v2.0.3 / v2.0.2	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+koharu-rs/koharu	6882	Apache-2.0	0.102.2 / 0.102.1	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+karlstav/cava	6564	MIT	1.0.0 / 0.10.7	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+winfsp/sshfs-win	6473	NOASSERTION	v3.5.20357 / v3.5.20024	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+dorssel/usbipd-win	6349	GPL-3.0	v5.3.0 / v5.2.0	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+generalaction/emdash	6316	Apache-2.0	v1.2.13 / v1.2.12	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+gerardog/gsudo	6087	MIT	v2.6.1 / v2.6.0	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+jindrapetrik/jpexs-decompiler	6084	GPL-3.0	version26.6.0 / version26.5.0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+dokan-dev/dokany	5985	None	v2.3.1.1000 / v2.3.0.1000	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+amnweb/yasb	5854	NOASSERTION	v2.0.9 / v2.0.8	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+TabularisDB/tabularis	5567	Apache-2.0	v0.34.0 / v0.33.1	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+metalbear-co/mirrord	5433	MIT	3.292.0 / 3.291.2	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+domcyrus/rustnet	5278	Apache-2.0	v1.7.0 / v1.6.0	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+Tencent/cherry-markdown	4940	NOASSERTION	@cherry-markdown/client@0.5.4 / @cherry-markdown/client@0.5.3	1/1	scartata	tag @cherry-markdown/client@0.5.4 / @cherry-markdown/client@0.5.3 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+zidoro/pomatez	4932	MIT	v1.11.0 / v1.10.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+CalcProgrammer1/OpenRGB	4740	GPL-2.0	release_1.1 / release_1.0	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+windirstat/windirstat	4654	GPL-3.0	release/v2.9.3 / release/v2.9.2	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+oliverschwendener/ueli	4621	MIT	v9.29.1 / v9.29.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+julyx10/lap	4589	GPL-3.0	v0.4.1 / v0.4.0	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+phodal/auto-dev	4560	MPL-2.0	compose-v3.0.0-alpha5 / compose-v3.0.0-alpha	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+octelium/octelium	4218	AGPL-3.0	v0.52.0 / v0.51.0	3/3	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+AChep/keyguard-app	3714	NOASSERTION	r20261127 / r20261123.1	1/1	scartata	tag r20261127 / r20261123.1 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+shiyutim/tickets	3651	MIT	v0.6.1 / v0.6.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+oinkvm/oink	3425	GPL-3.0	v0.3.7 / v0.3.6	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+LOG1997/log-lottery	3424	MIT	v0.6.0-5 / v0.6.0-3	1/1	scartata	tag v0.6.0-5 / v0.6.0-3 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+git-town/git-town	3405	MIT	v24.2.0 / v24.1.1	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+tranxuanthang/lrcget	3404	MIT	2.2.2 / 2.2.1	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+FB208/OpenBidKit_Yibiao	3402	AGPL-3.0	v2.33.2 / v2.33.1	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+AIEraDev/Clypra	3394	MIT	v1.7.4 / v1.7.3	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+athasdev/athas	3297	AGPL-3.0	v0.19.1 / v0.19.0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+av/harbor	3285	Apache-2.0	v0.5.20 / v0.5.19	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+vnt-dev/vnt	3282	Apache-2.0	v2.0.11 / v2.0.8	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+xevrion/hatchzip	3249	Apache-2.0	v0.1.12 / v0.1.11	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+Wisser/Jailer	3224	Apache-2.0	v17.3.4 / v17.3.3	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+BlackHatDevX/openspot-music-app	3160	MIT	v3.1.5 / v3.1.4	1/1	scartata	client musicale non ufficiale, area grigia
+glzr-io/zebar	3143	GPL-3.0	v3.3.1 / v3.3.0	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+contour-terminal/contour	3103	Apache-2.0	v0.8.0.9335 / v0.7.0.8982	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+codedogQBY/ReadAny	3029	NOASSERTION	v1.3.7 / v1.3.6	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+webosbrew/dev-manager-desktop	2987	Apache-2.0	v1.99.21 / v1.99.20	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+poco-ai/Agentero	2976	MIT	v0.19.2 / v0.19.1	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+padloc/padloc	2947	NOASSERTION	v4.3.0 / v4.2.0	1/1	scartata	ultima release oltre i 6 mesi o app abbandonata
+qingchencloud/clawpanel	2934	NOASSERTION	v0.22.5 / v0.22.4	2/2	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+coronalabs/corona	2903	MIT	3739 / 3738	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+iamsrikanthnani/pluely	2804	GPL-3.0	app-v1.2.0 / app-v1.1.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+Apps2Samsung/Apps2Samsung	2790	GPL-3.0	v3.3.1 / v3.3.0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+SpikeHD/Dorion	2782	GPL-3.0	v7.0.1 / v7.0.0	1/1	scartata	client Discord di terzi, area grigia dei termini del servizio
+GameTechDev/PresentMon	2715	MIT	v2.6.0 / v2.5.1	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+nyakang/nyaterm	2710	Apache-2.0	v2.0.9 / v2.0.8	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+uxmal/reko	2645	GPL-2.0	version-0.12.5 / version-0.12.4	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+WalletWasabi/WalletWasabi	2636	MIT	v2.8.5 / v2.8.4	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+Draculabo/AntigravityManager	2619	NOASSERTION	v0.34.0 / v0.33.1	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+FortoGraphy/prism-download-manager	2598	MIT	v1.2.11 / v1.2.10	1/1	scartata	gestore di download di terzi, non esaminato
+snoopwpf/snoopwpf	2553	MS-PL	v6.1.1 / v6.1.0	2/2	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+vpnhood/VpnHood	2547	LGPL-2.1	v8.1.841 / v8.1.838	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+org2AI/ORG2	2489	AGPL-3.0	v2.0.10 / v2.0.9	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+nekename/OpenDeck	2484	GPL-3.0	v2.14.3 / v2.14.2	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+Darkatse/TauriTavern	2478	AGPL-3.0	v2.5.0 / v2.4.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+SpacingBat3/WebCord	2462	MIT	v4.14.0 / v4.13.2	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+msasikanth/twine	2456	GPL-3.0	v3.9.0 / v3.8.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+drl990114/MarkFlowy	2446	AGPL-3.0	v1.4.1 / v1.4.0	2/2	scartata	più di un MSI x64 nella stessa release: il launcher non sa quale scegliere
+panpf/sketch	2410	Apache-2.0	4.7.0 / 4.7.0-beta01	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+adileo/squirreldisk	2374	AGPL-3.0	v2.6.1 / v2.5.1	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+agmmnn/tauri-ui	2353	MIT	create-tauri-ui@1.2.2 / create-tauri-ui@1.2.1	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+jhlee0409/omnilogue	2342	MIT	v2.2.3 / v2.2.2	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+mattermost/desktop	2292	Apache-2.0	v6.4.0 / v6.3.2	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+feigeCode/navop	2290	NOASSERTION	v0.24.4 / v0.24.3	3/3	scartata	più di un MSI x64 nella stessa release: il launcher non sa quale scegliere
+SimoHypers/limusic	2285	GPL-3.0	v1.4.1 / v1.4.0	1/1	provata, di riserva	provata (si installa e si toglie), di riserva: client non ufficiale di YouTube Music, area grigia dei termini del servizio
+tareqimbasher/NetPad	2285	MIT	v0.12.0 / v0.11.0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+Stack-Cairn/LiveAgent	2284	MIT	v2.0.40 / v2.0.39	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+FarGroup/FarManager	2272	BSD-3-Clause	ci/v3.0.6760.5054 / ci/v3.0.6758.5048	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+ZaneH/piano-trainer	2217	MIT	app-v1.3.3 / app-v1.3.2	1/1	scartata	tag app-v1.3.3 / app-v1.3.2 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+PasteBar/PasteBarApp	2204	NOASSERTION	v0.7.0 / v0.6.2	1/1	scartata	ultima release oltre i 6 mesi o app abbandonata
+SimonSchubert/LinuxCommandLibrary	2146	Apache-2.0	v4.9.2 / v4.9.1	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+dune3d/dune3d	2144	GPL-3.0	v1.4.0 / v1.3.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+ai4s-research/open-science	2142	NOASSERTION	v0.7.3 / v0.7.2	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+Syngnat/GoNavi	2112	Apache-2.0	v1.2.4 / v1.2.3	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+kanriapp/kanri	2093	GPL-3.0	app-v0.8.2 / app-v0.8.1	1/1	scartata	tag app-v0.8.2 / app-v0.8.1 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+LUC4N3X/Levyra-deepsound	2065	GPL-3.0	desktop-v3.2.5 / v3.2.5	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+equalsraf/neovim-qt	2012	ISC	v0.2.20 / v0.2.19	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+Sathvik-Rao/ClipCascade	1994	GPL-3.0	v3.5.1 / v3.5.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+yjid/kensaku	1960	MIT	v1.0.20 / v1.0.19	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+meshtastic/Meshtastic-Android	1956	GPL-3.0	v2.8.5 / v2.8.4	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+OlaProeis/Ferrite	1927	MIT	v0.3.1 / v0.3.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+Azure/aztfexport	1920	MPL-2.0	v0.21.0 / v0.20.0	1/1	scartata	riga di comando, libreria o servizio: non è un'app desktop per il pubblico del catalogo
+hanshuaikang/nezha	1902	GPL-3.0	v0.5.0 / v0.4.7	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+delibae/claude-prism	1867	MIT	v1.3.1 / v1.2.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+ProxyShard/ShardBrowser	1848	MIT	v2.1.6 / v2.1.5	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+chocolatey/ChocolateyGUI	1832	Apache-2.0	3.3.0 / 3.2.0	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+zhitongblog/solomd	1780	MIT	v5.4.6 / v5.4.5	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+Cimbali/pympress	1708	GPL-2.0	v1.8.5 / v1.8.4	1/1	scartata	driver, servizio, strumento di sistema o per amministratori: non un'app desktop per il pubblico del catalogo, o richiede componenti fuori dal pacchetto
+RocketChat/Rocket.Chat.Electron	1703	MIT	4.19.4 / 4.19.3	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+vanloctech/youwee	1673	MIT	v0.21.0 / v0.20.4	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+KirillOsenkov/MSBuildStructuredLog	1664	MIT	v2.3.246 / v2.3.244	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+hhyqhh/inno-agent	1623	MIT	v0.8.0 / v0.7.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+arpanghosh8453/open-dronelog	1608	AGPL-3.0	3.4.0 / 3.3.3	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+rzru/nightingale	1570	GPL-3.0	v1.4.1 / v1.4.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+fosslife/devtools-x	1544	MIT	devtoolsx-v3.4.1 / devtoolsx-v3.3.3	1/1	scartata	tag devtoolsx-v3.4.1 / devtoolsx-v3.3.3 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+DEEIX-AI/Winc	1530	GPL-3.0	v0.2.145 / v0.2.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+owncloud/client	1491	GPL-2.0	v7.2.0 / v7.1.1	2/2	scartata	più di un MSI x64 nella stessa release: il launcher non sa quale scegliere
+lookup-foundation/RevitLookup	1485	MIT	2027.0.4 / 2027.0.3	14/14	scartata	più di un MSI x64 nella stessa release: il launcher non sa quale scegliere
+CarrotRub/Fit-Launcher	1435	GPL-3.0	app-v4.2.0 / app-v4.1.1	1/1	scartata	lanciatore di giochi di terzi, area grigia
+Yubico/yubioath-flutter	1417	Apache-2.0	7.5.1 / 7.5.0	1/1	scelta	app desktop per il pubblico, tag semplici, un MSI x64 per release, licenza letta; ciclo nella VM (vedi README)
+prof18/feed-flow	1377	Apache-2.0	1.22.0-all / 1.21.0-all	1/1	scartata	tag 1.22.0-all / 1.21.0-all non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+kohii/smoothcsv3	1375	None	v3.27.0 / v3.26.3	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+SimonSchubert/Kai	1374	Apache-2.0	v3.3.0 / v3.2.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+DnsChanger/dnsChanger-desktop	1366	MIT	v2.3.14 / v2.3.13	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+phuc-nt/my-translator	1327	MIT	v0.9.1 / v0.9.0	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+Oleafly/Oleafly	1326	AGPL-3.0	v0.4.14 / v0.4.13	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+kunkunsh/kunkun	1308	NOASSERTION	Kunkun-v0.1.37 / Kunkun-v0.1.36	1/1	scartata	ultima release oltre i 6 mesi o app abbandonata
+berbicanes/apiark	1304	MIT	v0.4.6 / v0.4.5	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+WilliamVenner/gmpublisher	1297	GPL-3.0	3.0.0 / 2.12.2	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+0xranx/OpenContext	1295	MIT	desktop-v0.2.7 / desktop-v0.2.6	1/1	scartata	tag desktop-v0.2.7 / desktop-v0.2.6 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+kzahel/web-server-chrome	1294	MIT	desktop-v0.1.13 / desktop-v0.1.12	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+Zarestia-Dev/rclone-manager	1254	GPL-3.0	headless-v0.3.7 / v0.3.7	1/1	scartata	tag headless-v0.3.7 / v0.3.7 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+ifer47/markeron	1246	MIT	v2.35.5 / v2.35.4	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+tanshuai/alphabiz	1217	GPL-2.0	0.4.0-beta.1 / 0.3.3	1/1	scartata	tag 0.4.0-beta.1 / 0.3.3 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+rockbenben/subtitle-translator	1215	MIT	v3.3.0 / v3.2.1	1/1	scartata	strumento per agenti o app di intelligenza artificiale giovane o di nicchia, non nel perimetro del lotto
+SECHAK-AG/capptivo	1193	MIT	v1.0.4 / v1.0.3	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+mcthesw/game-save-manager	1161	AGPL-3.0	v1.8.0 / v1.6.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+powerlive-io/bili-shadowreplay	1156	MIT	v2.27.4 / v2.27.3	2/2	scartata	più di un MSI x64 nella stessa release: il launcher non sa quale scegliere
+geek-fun/dockit	1149	Apache-2.0	v2.0.4 / v2.0.3	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+NihilDigit/piko	1149	AGPL-3.0	v1.6.0 / v1.5.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+tlecomte/friture	1142	GPL-3.0	v0.54 / v0.53	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+flyl1u/fly-island	1131	GPL-3.0	v3.4.4 / v3.4.3	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+neelabo/NeeView	1117	MIT	46.3 / 46.2	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+kamgurgul/cpu-info	1112	Apache-2.0	jvm-1.12.0 / jvm-1.11.0	1/1	scartata	tag jvm-1.12.0 / jvm-1.11.0 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+stardustai/dataset-viewer	1109	None	v1.6.4 / v1.6.2	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+hsr88/mouzi	1055	MIT	v0.2.1 / v0.2.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+tong-io/tongflow	1048	AGPL-3.0	v0.3.6 / v0.3.5	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+BRL-CAD/brlcad	1047	NOASSERTION	rel-7-42-2 / rel-7-42-0	1/1	scartata	strumento da sviluppatore di nicchia, terminale che richiede OpenGL (VM senza scheda video) o demo
+MatinSenPai/Aether-GUI	1044	AGPL-3.0	v0.8.0 / v0.7.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+voquill/voquill	1035	NOASSERTION	desktop-v0.0.661 / desktop-v0.0.659	1/1	scartata	tag desktop-v0.0.661 / desktop-v0.0.659 non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+FreeterApp/Freeter	1032	GPL-3.0	v2.8.0-beta / v2.7.1-beta	1/1	scartata	tag v2.8.0-beta / v2.7.1-beta non letti dal launcher senza una regola per repo nuova (prefisso, barra, @ o quattro numeri)
+yuxino/Mimi	1020	MIT	v1.7.11 / v1.7.10	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+AkiraBit/PicSharp	1011	AGPL-3.0	v2.2.7 / v2.2.6	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate
+Linsxyx/KugouMusic.NET	1004	MIT	v4.3.1 / v4.3.0	1/1	valida, non provata	soddisfa i criteri tecnici ma non è stata scelta: servivano 12 app e le prime per interesse del pubblico sono state provate

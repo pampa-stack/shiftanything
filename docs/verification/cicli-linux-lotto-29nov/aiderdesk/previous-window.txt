@@ -1,0 +1,6 @@
+title=AiderDesk
+WM_CLASS(STRING) = "aider-desk", "aider-desk"
+WM_NAME(UTF8_STRING) = "AiderDesk"
+_NET_WM_PID(CARDINAL) = 164
+  Width: 900
+  Height: 670

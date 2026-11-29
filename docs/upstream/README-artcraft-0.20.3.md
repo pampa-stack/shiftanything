@@ -55,13 +55,7 @@
   <a href="https://discord.gg/artcraft">Discord</a>
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/artcraft-launcher-grid.png" alt="ArtCraft Launcher on macOS in the grid view (dark theme): a card for each Craft App with its icon, status, version, release date and an Install or Open button" width="900">
-</p>
-<p align="center">
-  <img src="docs/screenshots/artcraft-launcher-table.png" alt="The same apps in the table view (light theme), with columns for each app's status, installed and latest versions, and release date" width="900"><br>
-  <sub>Switch between the grid and a sortable table.</sub>
-</p>
+<p align="center"><sub>The original README showed two screenshots of the launcher on macOS (grid view in the dark theme, table view in the light theme). They are not kept in this repository: no image made on a Mac is (#108).</sub></p>
 
 ## What it does
 

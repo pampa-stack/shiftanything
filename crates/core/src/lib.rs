@@ -7,6 +7,7 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 pub mod agent_control;
+pub mod ai_catalog;
 pub mod args;
 pub mod catalog;
 pub mod details;
@@ -15,6 +16,7 @@ pub mod feed;
 pub mod flathub;
 pub mod hosted_catalog;
 pub mod linux_lot;
+pub mod linux_receipts;
 pub mod mcp_config;
 pub mod nightly;
 pub mod notices;

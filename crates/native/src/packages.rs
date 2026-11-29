@@ -143,7 +143,11 @@ pub fn candidate_names(app: &CraftApp, manager: InstallSource) -> Vec<String> {
             .stems()
             .map(str::to_string)
             .chain(std::iter::once(app.bundle_id()))
-            .chain(artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).filter(|recipe| !recipe.package.is_empty()).map(|recipe| recipe.package.to_string()))
+            .chain(
+                artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
+                    .filter(|recipe| !recipe.package.is_empty())
+                    .map(|recipe| recipe.package.to_string()),
+            )
             .collect(),
         InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).collect(),
         _ => app.stems().map(str::to_string).collect(),
@@ -252,8 +256,8 @@ mod tests {
     /// reviewed repository: an app with the same id from elsewhere does not claim the package.
     #[test]
     fn a_reviewed_debian_package_is_found_under_its_own_name() {
-        use artcraft_launcher_core::linux_lot::RECIPES;
         use artcraft_launcher_core::PackageKind;
+        use artcraft_launcher_core::linux_lot::RECIPES;
 
         for recipe in RECIPES.iter().filter(|recipe| recipe.kind == PackageKind::Deb) {
             let app = CraftApp::by_id(recipe.id).unwrap();

@@ -1,0 +1,491 @@
+{
+ "checked": {
+  "commit": "8da42b2348b0351c6284a2940a9c5eec3d4cd3fd",
+  "content_sha256": "037694a802346957b015f396c39781e4fc24e60ea0dd46923338f4593c506259"
+ },
+ "commit": "8da42b2348b0351c6284a2940a9c5eec3d4cd3fd",
+ "faq": [
+  {
+   "answer": {
+    "en": "It acts as a gatekeeper: it checks who you are and decides whether you can enter your applications.",
+    "it": "Serve a fare da guardiano: verifica chi sei e decide se puoi entrare nelle tue applicazioni."
+   },
+   "cites": [
+    {
+     "blob": "7b7a1db1773e0c2f26248632404624b9cf64f6cf",
+     "lines": "5",
+     "path": "cmd/authelia/main.go",
+     "quote": "which provides authentication and authorization for your applications."
+    },
+    {
+     "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+     "lines": "55",
+     "path": "internal/authorization/authorizer.go",
+     "quote": "func (p *Authorizer) GetRequiredLevel(subject Subject, object Object) (hasSubjects bool, level Level) {"
+    }
+   ],
+   "question": {
+    "en": "What is Authelia for?",
+    "it": "A cosa serve Authelia?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Users are kept in a file on the server, whose path is set in the configuration. Passwords are not compared as plain text but through fingerprints.",
+    "it": "Gli utenti stanno in un file sul server, il cui percorso è indicato nella configurazione. Le password non sono confrontate in chiaro, ma tramite impronte."
+   },
+   "cites": [
+    {
+     "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+     "lines": "223",
+     "path": "internal/authentication/file_user_provider.go",
+     "quote": "if err = checkDatabase(p.config.Path); err != nil {"
+    },
+    {
+     "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+     "lines": "101",
+     "path": "internal/authentication/file_user_provider.go",
+     "quote": "return details.Password.MatchAdvanced(password)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a file with the users, whose path is set in the configuration. If the file is missing, Authelia creates one from a template and stops, so it must then be filled in.",
+    "it": "Serve un file con gli utenti, il cui percorso è indicato nella configurazione. Se il file manca, Authelia ne crea uno dal modello e si ferma, quindi va poi compilato."
+   },
+   "cites": [
+    {
+     "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+     "lines": "298",
+     "path": "internal/authentication/file_user_provider.go",
+     "quote": "if _, err = os.Stat(path); os.IsNotExist(err) {"
+    },
+    {
+     "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+     "lines": "297",
+     "path": "internal/authentication/file_user_provider.go",
+     "quote": "func checkDatabase(path string) (err error) {"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "authelia",
+ "model": "claude-haiku-5-5",
+ "release": "v4.39.28",
+ "repo": "https://github.com/authelia/authelia",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7b7a1db1773e0c2f26248632404624b9cf64f6cf",
+       "lines": "15",
+       "path": "cmd/authelia/main.go",
+       "quote": "func main() {"
+      },
+      {
+       "blob": "7b7a1db1773e0c2f26248632404624b9cf64f6cf",
+       "lines": "16",
+       "path": "cmd/authelia/main.go",
+       "quote": "if err := commands.NewRootCmd().Execute(); err != nil {"
+      },
+      {
+       "blob": "7b7a1db1773e0c2f26248632404624b9cf64f6cf",
+       "lines": "18",
+       "path": "cmd/authelia/main.go",
+       "quote": "case errors.Is(err, commands.ErrConfigCreated):"
+      }
+     ],
+     "text": {
+      "en": "`main` calls `NewRootCmd` and then `Execute`, and on `ErrConfigCreated` it exits with code zero instead of one.",
+      "it": "`main` chiama `NewRootCmd` e poi `Execute`, e in caso di `ErrConfigCreated` termina con codice zero invece che con uno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "66",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "if now.Before(p.timeoutReload) {"
+      },
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "245",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "p.timeoutReload = now.Add(time.Second / 2)"
+      }
+     ],
+     "text": {
+      "en": "The Reload function rejects a new load with a cooldown error if `timeoutReload` has not expired yet, and the setTimeoutReload function moves it half a second ahead.",
+      "it": "La funzione Reload rifiuta un nuovo caricamento con un errore di attesa se `timeoutReload` non è ancora scaduto, e la funzione setTimeoutReload lo sposta mezzo secondo avanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "223",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "if err = checkDatabase(p.config.Path); err != nil {"
+      },
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "249",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "func NewFileCryptoHashFromConfig(config schema.AuthenticationBackendFilePassword) (hash algorithm.Hash, err error) {"
+      }
+     ],
+     "text": {
+      "en": "The StartupCheck function calls `checkDatabase` on the `Path` value, then `NewFileCryptoHashFromConfig`, and finally loads the database.",
+      "it": "La funzione StartupCheck chiama `checkDatabase` sul valore `Path`, poi `NewFileCryptoHashFromConfig`, e infine carica il database."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7b7a1db1773e0c2f26248632404624b9cf64f6cf",
+       "lines": "16",
+       "path": "cmd/authelia/main.go",
+       "quote": "if err := commands.NewRootCmd().Execute(); err != nil {"
+      },
+      {
+       "blob": "7b7a1db1773e0c2f26248632404624b9cf64f6cf",
+       "lines": "18",
+       "path": "cmd/authelia/main.go",
+       "quote": "case errors.Is(err, commands.ErrConfigCreated):"
+      }
+     ],
+     "text": {
+      "en": "The program starts from a single command. If the configuration is created for the first time, it ends without an error; in other error cases it ends and reports the problem.",
+      "it": "Il programma parte da un unico comando. Se la configurazione viene creata per la prima volta, termina senza errore; negli altri casi di errore termina segnalandolo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "66",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "if now.Before(p.timeoutReload) {"
+      },
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "245",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "p.timeoutReload = now.Add(time.Second / 2)"
+      }
+     ],
+     "text": {
+      "en": "The users file can be reloaded while the program runs, but no more than once every half second, to avoid reloading too often.",
+      "it": "Il file degli utenti può essere ricaricato mentre il programma gira, ma non più di una volta ogni mezzo secondo, per evitare ricariche troppo frequenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "5",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "package authorization"
+      },
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "5",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "package authentication"
+      },
+      {
+       "blob": "0bad4fe5e57dd54b996c036e6e74b448f2c4f425",
+       "lines": "5",
+       "path": "internal/configuration/validator/theme.go",
+       "quote": "package validator"
+      }
+     ],
+     "text": {
+      "en": "The parts of the program are separated by task: the code that decides access, the code that reads users and the code that checks configuration live in different folders.",
+      "it": "Le parti del programma sono separate per compito: chi decide l'accesso, chi legge gli utenti e chi controlla la configurazione stanno in cartelle diverse."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "8",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "29",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "outline: \"border\","
+      }
+     ],
+     "text": {
+      "en": "`buttonVariants` uses `cva` to combine the classes for size and variant, with defaultVariants as the initial values.",
+      "it": "`buttonVariants` usa `cva` per combinare le classi di size e variant, con defaultVariants come valori iniziali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "35",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "type ButtonColor = \"default\" | \"destructive\" | \"primary\" | \"secondary\" | \"success\";"
+      },
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "45",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "default: \"bg-destructive text-white hover:bg-destructive/70\","
+      }
+     ],
+     "text": {
+      "en": "The color map links each `ButtonColor` to token classes such as `bg-destructive`, with the default, ghost and outline variants.",
+      "it": "La mappa dei colori associa a ogni `ButtonColor` classi di token come `bg-destructive`, con le varianti default, ghost e outline."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "73",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "function Button({"
+      },
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "88",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "getColorClasses(variant ?? undefined, color), className),"
+      }
+     ],
+     "text": {
+      "en": "`Button` passes `color` and `variant` to `getColorClasses`, which falls back to the default group when the color is not in the list.",
+      "it": "`Button` passa `color` e `variant` a `getColorClasses`, che torna al gruppo default quando il colore non esiste nell'elenco."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "8",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "29",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "outline: \"border\","
+      },
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "40",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "ghost: \"hover:bg-accent/10\","
+      }
+     ],
+     "text": {
+      "en": "The web interface buttons share a common base and come in three styles: filled, transparent and outlined. Their sizes change through a separate choice.",
+      "it": "I pulsanti dell'interfaccia web condividono una base comune e hanno tre stili: pieno, trasparente e con bordo. Le dimensioni cambiano secondo una scelta a parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "35",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "type ButtonColor = \"default\" | \"destructive\" | \"primary\" | \"secondary\" | \"success\";"
+      },
+      {
+       "blob": "27af911d7aa71c28cd8873385defa6a6e4d5e9a6",
+       "lines": "45",
+       "path": "web/src/components/UI/Button.tsx",
+       "quote": "default: \"bg-destructive text-white hover:bg-destructive/70\","
+      }
+     ],
+     "text": {
+      "en": "Buttons can have five colors: default, destructive, primary, secondary and success. The color names describe the role, not a specific shade.",
+      "it": "I pulsanti possono avere cinque colori: predefinito, distruttivo, principale, secondario e successo. I nomi dei colori descrivono il ruolo, non una tinta precisa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0bad4fe5e57dd54b996c036e6e74b448f2c4f425",
+       "lines": "17",
+       "path": "internal/configuration/validator/theme.go",
+       "quote": "config.Theme = \"light\""
+      },
+      {
+       "blob": "7cd43271778e90d72f18592d32bbcbb126e6a2dd",
+       "lines": "548",
+       "path": "internal/configuration/validator/const.go",
+       "quote": "[]string{\"light\", \"dark\", \"grey\", \"oled\", auto}"
+      },
+      {
+       "blob": "0bad4fe5e57dd54b996c036e6e74b448f2c4f425",
+       "lines": "20",
+       "path": "internal/configuration/validator/theme.go",
+       "quote": "if !utils.IsStringInSlice(config.Theme, validThemeNames) {"
+      }
+     ],
+     "text": {
+      "en": "The server accepts five themes: light, dark, grey, OLED and automatic. If none is given, the theme is light.",
+      "it": "Il server accetta cinque temi: chiaro, scuro, grigio, OLED e automatico. Se non se ne indica nessuno, il tema è chiaro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "55",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "func (p *Authorizer) GetRequiredLevel(subject Subject, object Object) (hasSubjects bool, level Level) {"
+      },
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "60",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "if rule.IsMatch(subject, object) {"
+      },
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "71",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "return false, p.defaultPolicy"
+      }
+     ],
+     "text": {
+      "en": "`GetRequiredLevel` walks the rules in order and returns the policy of the first rule for which `IsMatch` is true; otherwise it uses `defaultPolicy`.",
+      "it": "`GetRequiredLevel` scorre le regole in ordine e restituisce la policy della prima regola per cui `IsMatch` è vera; altrimenti usa `defaultPolicy`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "23",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "func NewAuthorizer(config *schema.Configuration) (authorizer *Authorizer) {"
+      },
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "37",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "if rule.Policy == TwoFactor {"
+      }
+     ],
+     "text": {
+      "en": "`NewAuthorizer` builds the `Authorizer` and sets the second-factor flag to true when the default policy or a rule uses `TwoFactor`.",
+      "it": "`NewAuthorizer` crea l'`Authorizer` e imposta il flag di secondo fattore a vero quando la politica predefinita o una regola ha `TwoFactor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "249",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "func NewFileCryptoHashFromConfig(config schema.AuthenticationBackendFilePassword) (hash algorithm.Hash, err error) {"
+      },
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "250",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "switch config.Algorithm {"
+      }
+     ],
+     "text": {
+      "en": "`NewFileCryptoHashFromConfig` chooses the hash algorithm from the configured `Algorithm` value, using a `switch` on it.",
+      "it": "`NewFileCryptoHashFromConfig` sceglie l'algoritmo di hash dal valore `Algorithm` della configurazione, tramite uno `switch` sul valore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "60",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "if rule.IsMatch(subject, object) {"
+      },
+      {
+       "blob": "e35e2402eae19c9300a9e5637ad160782ba34b60",
+       "lines": "71",
+       "path": "internal/authorization/authorizer.go",
+       "quote": "return false, p.defaultPolicy"
+      }
+     ],
+     "text": {
+      "en": "When a person asks for a protected page, Authelia checks the rules from top to bottom and uses the first one that matches. If none matches, it applies the default rule.",
+      "it": "Quando una persona chiede una pagina protetta, Authelia controlla le regole dall'alto verso il basso e usa la prima che corrisponde. Se nessuna corrisponde, applica la regola predefinita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "101",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "return details.Password.MatchAdvanced(password)"
+      }
+     ],
+     "text": {
+      "en": "When it checks a user's password, Authelia does not compare it with the saved text but with a fingerprint produced by a hash function.",
+      "it": "Quando controlla la password di un utente, Authelia non la confronta con il testo salvato ma con un'impronta calcolata da una funzione di hash."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "90",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "func (p *FileUserProvider) CheckUserPassword(username string, password string) (match bool, err error) {"
+      },
+      {
+       "blob": "ee4c004520dc825cbe2865121bf19dc74e22bbdd",
+       "lines": "98",
+       "path": "internal/authentication/file_user_provider.go",
+       "quote": "return false, ErrUserNotFound"
+      }
+     ],
+     "text": {
+      "en": "A user marked as disabled is treated as if they did not exist, so the password check does not let them in.",
+      "it": "Un utente segnato come disabilitato viene trattato come se non esistesse, quindi il controllo della password non lo fa entrare."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.39.28"
+}

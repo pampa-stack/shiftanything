@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LocalAI Desktop
+Comment=Run AI models locally
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/localai/profile/Applications/LocalAI-Launcher-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=local-ai-launcher
+X-ArtCraft-Launcher=true

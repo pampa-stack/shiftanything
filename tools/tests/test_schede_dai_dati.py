@@ -185,8 +185,8 @@ class PageTests(unittest.TestCase):
 
     def test_without_cards_the_page_is_what_it_was(self):
         for language, dom in self.baseline.items():
-            self.assertEqual(len(dom.find("div", class_="cell")), 591, language)
-            self.assertEqual(len(dom.find("template")), 591, language)
+            self.assertEqual(len(dom.find("div", class_="cell")), 603, language)
+            self.assertEqual(len(dom.find("template")), 603, language)
 
 
 class SourceTests(unittest.TestCase):

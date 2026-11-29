@@ -1,0 +1,6 @@
+title=LU
+WM_CLASS(STRING) = "locally-uncensored", "Locally-uncensored"
+WM_NAME(STRING) = "LU"
+_NET_WM_PID(CARDINAL) = 37
+  Width: 640
+  Height: 640

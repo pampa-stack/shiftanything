@@ -1,0 +1,363 @@
+{
+ "checked": {
+  "commit": "8ca9077040cc43cd790babcfccf19475622a3e9a",
+  "content_sha256": "925885c685c4d18487c55148f84b45918ce310b35935c9f20209d1a30c33b85f"
+ },
+ "commit": "8ca9077040cc43cd790babcfccf19475622a3e9a",
+ "generated_at": "2026-11-29",
+ "id": "ghidra",
+ "model": "claude-haiku-5-5",
+ "release": "Ghidra_12.2_build",
+ "repo": "https://github.com/NationalSecurityAgency/ghidra",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "71572f1e4aa0221f5b7321738770767b8488d7c7",
+       "lines": "71",
+       "path": "Ghidra/Framework/SoftwareModeling/src/main/java/ghidra/program/database/ProgramDB.java",
+       "quote": "public class ProgramDB extends DomainObjectAdapterDB implements Program, ChangeManager {"
+      }
+     ],
+     "text": {
+      "en": "The program is implemented by `ProgramDB`, which extends `DomainObjectAdapterDB` and implements `Program`.",
+      "it": "Il programma è implementato da `ProgramDB`, che estende `DomainObjectAdapterDB` e implementa `Program`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "788e69b67e10e6ec9855ea603c76b9687941519e",
+       "lines": "82",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompInterface.java",
+       "quote": "public class DecompInterface {"
+      },
+      {
+       "blob": "788e69b67e10e6ec9855ea603c76b9687941519e",
+       "lines": "134",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompInterface.java",
+       "quote": "protected DecompileProcess decompProcess;"
+      },
+      {
+       "blob": "5752ae88f3c0a36b6f5e9e192a5db202d3a5821d",
+       "lines": "95",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompileProcess.java",
+       "quote": "public DecompileProcess(String path) {"
+      }
+     ],
+     "text": {
+      "en": "`DecompInterface` manages the process `DecompileProcess`, which starts the external program from the path it receives.",
+      "it": "`DecompInterface` gestisce il processo `DecompileProcess`, che avvia il programma esterno dal percorso ricevuto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20ddd774313eafdac55c54d017bde44801a6f7e6",
+       "lines": "76",
+       "path": "Ghidra/Framework/Project/src/main/java/ghidra/framework/plugintool/PluginTool.java",
+       "quote": "The PluginTool also manages tasks that run in the background, and options used by the plugins."
+      },
+      {
+       "blob": "20ddd774313eafdac55c54d017bde44801a6f7e6",
+       "lines": "79",
+       "path": "Ghidra/Framework/Project/src/main/java/ghidra/framework/plugintool/PluginTool.java",
+       "quote": "public abstract class PluginTool extends AbstractDockingTool {"
+      }
+     ],
+     "text": {
+      "en": "`PluginTool` manages background tasks and plugin options.",
+      "it": "`PluginTool` gestisce i task in background e le opzioni dei plugin."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "71572f1e4aa0221f5b7321738770767b8488d7c7",
+       "lines": "69",
+       "path": "Ghidra/Framework/SoftwareModeling/src/main/java/ghidra/program/database/ProgramDB.java",
+       "quote": "Database implementation for Program."
+      }
+     ],
+     "text": {
+      "en": "An open program is managed as a database, meaning a collection of data that is saved and can be found again.",
+      "it": "Il programma aperto viene gestito come un database, cioè una raccolta di dati salvati e ritrovabili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5752ae88f3c0a36b6f5e9e192a5db202d3a5821d",
+       "lines": "95",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompileProcess.java",
+       "quote": "public DecompileProcess(String path) {"
+      },
+      {
+       "blob": "788e69b67e10e6ec9855ea603c76b9687941519e",
+       "lines": "44-46",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompInterface.java",
+       "quote": "it automatically respawns the process and reinitializes"
+      }
+     ],
+     "text": {
+      "en": "The decompiler runs as a separate program; if it closes abnormally, Ghidra restarts it on its own.",
+      "it": "Il decompilatore gira in un programma separato: se si chiude in modo anomalo, Ghidra lo riavvia da solo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7a97a642ec0443c0a477bd182d4d759798ff9d4b",
+       "lines": "69",
+       "path": "Ghidra/Features/Base/src/main/java/ghidra/program/flatapi/FlatProgramAPI.java",
+       "quote": "This class is used by GhidraScript."
+      },
+      {
+       "blob": "7a97a642ec0443c0a477bd182d4d759798ff9d4b",
+       "lines": "73",
+       "path": "Ghidra/Features/Base/src/main/java/ghidra/program/flatapi/FlatProgramAPI.java",
+       "quote": "public class FlatProgramAPI {"
+      }
+     ],
+     "text": {
+      "en": "Scripts use a ready-made set of functions, which is also used by GhidraScript.",
+      "it": "Gli script usano una raccolta di funzioni già pronte, che è usata anche da GhidraScript."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5012f9cc33185a13d131b787cabbbc21ff7c3cef",
+       "lines": "3",
+       "path": "Ghidra/Features/Base/data/base.theme.properties",
+       "quote": "color.bg.undefined = color.palette.lightgray"
+      },
+      {
+       "blob": "d6611555e57e5fc8872268fed74fef48252f65b3",
+       "lines": "36",
+       "path": "Ghidra/Framework/Gui/data/gui.palette.theme.properties",
+       "quote": "color.palette.lightgray = rgb(192, 192, 192)"
+      }
+     ],
+     "text": {
+      "en": "The background of areas without a color is `color.bg.undefined`, which points to `color.palette.lightgray`, that is rgb(192, 192, 192).",
+      "it": "Lo sfondo delle zone senza colore è `color.bg.undefined`, che punta a `color.palette.lightgray`, cioè rgb(192, 192, 192)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6611555e57e5fc8872268fed74fef48252f65b3",
+       "lines": "69-71",
+       "path": "Ghidra/Framework/Gui/data/gui.palette.theme.properties",
+       "quote": "[Dark Defaults]"
+      },
+      {
+       "blob": "d6611555e57e5fc8872268fed74fef48252f65b3",
+       "lines": "71",
+       "path": "Ghidra/Framework/Gui/data/gui.palette.theme.properties",
+       "quote": "color.palette.error = indianred"
+      }
+     ],
+     "text": {
+      "en": "The dark version redefines the same color names, for example `color.palette.error`, which becomes indianred.",
+      "it": "La versione scura ridefinisce gli stessi nomi di colore, per esempio `color.palette.error`, che diventa indianred."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ddb4fca6f7c068db56732ebc82db9e6d72606e82",
+       "lines": "4",
+       "path": "Ghidra/Framework/Gui/data/gui.theme.properties",
+       "quote": "color.bg = [color]system.color.bg.view"
+      }
+     ],
+     "text": {
+      "en": "The general background `color.bg` points to the system color `system.color.bg.view`.",
+      "it": "Lo sfondo generale `color.bg` punta al colore di sistema `system.color.bg.view`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d6611555e57e5fc8872268fed74fef48252f65b3",
+       "lines": "69-71",
+       "path": "Ghidra/Framework/Gui/data/gui.palette.theme.properties",
+       "quote": "[Dark Defaults]"
+      }
+     ],
+     "text": {
+      "en": "Ghidra also has a dark version of its colors, besides the normal one.",
+      "it": "Ghidra ha anche una versione scura dei colori, oltre a quella normale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5012f9cc33185a13d131b787cabbbc21ff7c3cef",
+       "lines": "5",
+       "path": "Ghidra/Features/Base/data/base.theme.properties",
+       "quote": "color.flowtype.fall.through = color.palette.red"
+      },
+      {
+       "blob": "5012f9cc33185a13d131b787cabbbc21ff7c3cef",
+       "lines": "6",
+       "path": "Ghidra/Features/Base/data/base.theme.properties",
+       "quote": "color.flowtype.jump.conditional = color.palette.green"
+      },
+      {
+       "blob": "5012f9cc33185a13d131b787cabbbc21ff7c3cef",
+       "lines": "7",
+       "path": "Ghidra/Features/Base/data/base.theme.properties",
+       "quote": "color.flowtype.jump.unconditional = color.palette.blue"
+      }
+     ],
+     "text": {
+      "en": "In the code, each jump type has its own color: green for a conditional jump, blue for an unconditional one, red for falling through to the next point.",
+      "it": "Nel codice ogni tipo di salto ha un suo colore: verde per il salto con condizione, blu per quello sempre fatto, rosso per il passaggio al punto successivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5012f9cc33185a13d131b787cabbbc21ff7c3cef",
+       "lines": "3",
+       "path": "Ghidra/Features/Base/data/base.theme.properties",
+       "quote": "color.bg.undefined = color.palette.lightgray"
+      },
+      {
+       "blob": "d6611555e57e5fc8872268fed74fef48252f65b3",
+       "lines": "36",
+       "path": "Ghidra/Framework/Gui/data/gui.palette.theme.properties",
+       "quote": "color.palette.lightgray = rgb(192, 192, 192)"
+      }
+     ],
+     "text": {
+      "en": "If an area has no chosen color, its background is light gray.",
+      "it": "Se una zona non ha un colore scelto, lo sfondo è grigio chiaro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4afd5adacd7ac14e858dda010af125eae031d95a",
+       "lines": "61",
+       "path": "Ghidra/Features/Base/src/main/java/ghidra/app/plugin/core/analysis/AutoAnalysisManager.java",
+       "quote": "Manages a pipeline or priority of tasks to run given some event has occurred."
+      },
+      {
+       "blob": "4afd5adacd7ac14e858dda010af125eae031d95a",
+       "lines": "63",
+       "path": "Ghidra/Features/Base/src/main/java/ghidra/app/plugin/core/analysis/AutoAnalysisManager.java",
+       "quote": "public class AutoAnalysisManager {"
+      }
+     ],
+     "text": {
+      "en": "`AutoAnalysisManager` keeps a priority queue of analysis tasks and runs them when an event happens.",
+      "it": "`AutoAnalysisManager` tiene una coda con priorità di task di analisi e li esegue quando succede un evento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "788e69b67e10e6ec9855ea603c76b9687941519e",
+       "lines": "45-46",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompInterface.java",
+       "quote": "it automatically respawns the process and reinitializes"
+      },
+      {
+       "blob": "788e69b67e10e6ec9855ea603c76b9687941519e",
+       "lines": "82",
+       "path": "Ghidra/Features/Decompiler/src/main/java/ghidra/app/decompiler/DecompInterface.java",
+       "quote": "public class DecompInterface {"
+      }
+     ],
+     "text": {
+      "en": "If the decompiler process closes abnormally, `DecompInterface` restarts it and reinitializes it at the next request.",
+      "it": "Se il processo del decompilatore si chiude in modo anomalo, `DecompInterface` lo riavvia e lo reinizializza alla prossima richiesta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c8d765bc33fdf0812e5e9846b49cb0f875a2289",
+       "lines": "1",
+       "path": "Ghidra/Processors/6502/data/languages/6502.slaspec",
+       "quote": "sleigh specification file for MOS 6502"
+      }
+     ],
+     "text": {
+      "en": "A processor is described by a `sleigh` file, for example the one for the MOS 6502.",
+      "it": "Un processore è descritto da un file `sleigh`, per esempio quello del MOS 6502."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3f1eea7b35d8551f2433f3074f68ba736d72673f",
+       "lines": "6",
+       "path": "README.md",
+       "quote": "analyze compiled code on a"
+      },
+      {
+       "blob": "3f1eea7b35d8551f2433f3074f68ba736d72673f",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "variety of platforms including Windows, macOS, and Linux."
+      }
+     ],
+     "text": {
+      "en": "Ghidra analyzes programs that are already compiled, meaning files ready for the computer, and runs on Windows, macOS and Linux.",
+      "it": "Ghidra analizza programmi già compilati, cioè file pronti per il computer, e gira su Windows, macOS e Linux."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f1eea7b35d8551f2433f3074f68ba736d72673f",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "assembly, decompilation, graphing, and scripting,"
+      }
+     ],
+     "text": {
+      "en": "Ghidra can show a program in several ways: as instructions, as more readable code (decompilation), as graphs and through scripts.",
+      "it": "Ghidra sa mostrare il programma in più modi: come istruzioni, come codice più leggibile (decompilazione), come grafici e con script."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f1eea7b35d8551f2433f3074f68ba736d72673f",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "user-interactive and automated modes."
+      }
+     ],
+     "text": {
+      "en": "It can be used interactively, with a person working on the program, or in automatic mode.",
+      "it": "Si può usare in modo interattivo, cioè con una persona che lavora sul programma, oppure in modo automatico."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "Ghidra_12.2_build"
+}

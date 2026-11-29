@@ -82,3 +82,19 @@ test('the catalog links are rewritten in the active language and keep their mean
   assert.equal(attributes.title, '40.336 · Stelle GitHub · 2026-11-27');
   assert.equal(attributes['aria-label'], attributes.title);
 });
+
+test('on load the page and every app detail template are rewritten', () => {
+  const fake = text => {
+    const attributes = {title: '12,277 · GitHub stars · 2026-11-27'};
+    return {children: [], textContent: text, getAttribute: name => attributes[name], setAttribute: (name, value) => { attributes[name] = value; }};
+  };
+  const inPage = fake('★ 12.3k');
+  const inTemplate = fake('★ 12.3k');
+  const document = {
+    documentElement: {lang: 'it'},
+    querySelectorAll: selector => selector === 'template' ? [{content: {querySelectorAll: () => [inTemplate]}}] : [inPage],
+  };
+  vm.runInNewContext(readFileSync(new URL('numbers.js', root), 'utf8'), {window: {}, document, Intl, Number, Math});
+  assert.equal(inPage.textContent, '★ 12,3k');
+  assert.equal(inTemplate.textContent, '★ 12,3k');
+});

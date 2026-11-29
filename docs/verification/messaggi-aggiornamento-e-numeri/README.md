@@ -23,6 +23,8 @@ Prova del 29 novembre 2026 su VPS1 (Ubuntu 24.04 x86_64), sul ramo `f/messaggi-a
 
 ## Come ripetere
 
-`start-app.py <it|en>` avvia l'app costruita su Xvfb `:97` senza rete (bwrap); serve un sysroot utente con WebKitGTK
-perché VPS1 non ha i pacchetti `-dev`. `banner.mjs <lingua> "<stato>" <png>` disegna la pagina con lo stato simulato.
-I percorsi dentro i due script sono quelli della sessione di prova.
+App vera: serve un sysroot utente con WebKitGTK (VPS1 non ha i pacchetti `-dev`; 135 pacchetti, 95 MB scaricati, nessun
+pacchetto di sistema installato), `cargo test --no-run` per costruire il binario, Xvfb con un display proprio e
+`bwrap --unshare-net` con la cartella `webkit2gtk-4.1` del sysroot montata su `/usr/lib/x86_64-linux-gnu/`.
+Messaggio: Chromium headless con `window.__TAURI__` simulato, che risponde `launcher_update_state` con
+`{status: 'error', error: 'package_changed', …}`. Gli script di sessione non sono nel repo: hanno percorsi fissi.

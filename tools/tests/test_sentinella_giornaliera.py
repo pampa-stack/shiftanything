@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -127,6 +128,16 @@ class DailyCommandTests(unittest.TestCase):
         self.assertIn("voci AI saltate", result.stdout)
         self.assertIn("voci AI cambiate: 0", result.stdout)
         self.assertIn("meetily", (self.root / "body.md").read_text(encoding="utf-8"))
+
+    def test_every_array_that_can_be_empty_is_expanded_the_way_bash_3_2_accepts(self):
+        # macOS ships bash 3.2: under `set -u` "${nome[@]}" of an empty array is "unbound variable" there (fixed in bash 4.4).
+        # No bash 3.2 here, so the script text is checked: arrays started empty must use ${nome[@]+"${nome[@]}"}.
+        text = COMMAND.read_text(encoding="utf-8")
+        empty = re.findall(r"local (\w+)=\(\)", text)
+        self.assertIn("ai_flags", empty)
+        for name in empty:
+            self.assertIsNone(re.search(r'(?<!\+)"\$\{%s\[@\]\}"' % name, text), name)  # the bare form, not the one after "+"
+            self.assertIn('${%s[@]+"${%s[@]}"}' % (name, name), text, name)
 
     def test_the_ai_check_is_skipped_when_the_branch_lacks_its_files(self):
         result, log = self.run_command(self.observed)

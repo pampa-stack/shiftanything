@@ -69,7 +69,16 @@ Dal 27 novembre OrcaSlicer, MuseScore (`6171874`) e RustDesk (`8bf14bb`) hanno a
 
 ## Windows x64
 
-LightCraft 0.21.1 → 0.22.0 nella VM dell'AX42: il ciclo lo esegue il lavoro Windows-50 quando la VM è libera, con la ricevuta di questo ramo. Le prove arrivano in [windows](windows).
+LightCraft 0.21.1 → 0.22.0 nel guest Windows 11 dell'AX42, 29 novembre dalle 03:16 alle 03:21 ora del Mac. Il ciclo l'ha eseguito il lavoro Windows-50, che aveva la VM, con la ricevuta di questo ramo; [log](windows/cycle.log).
+
+| Passo | Esito |
+|---|---|
+| Installazione 0.21.1 | 5,7 s; MSI di 99.999.744 byte, sha256 `16b8f4e1…` |
+| Aggiornamento a 0.22.0 | 7,3 s; MSI di 108.363.776 byte, sha256 `4b5aac05…`; registro e `lightcraft.exe` alla versione 0.22.0 |
+| Apertura | [0.21.1](windows/open-old.png), con l'offerta di aggiornamento a 0.22.0 · [0.22.0](windows/open-new.png), finestra «LightCraft — LightCraft Library» |
+| Rimozione | 1,3 s; eseguibile assente, 0 voci di disinstallazione, file sintetico in `%APPDATA%` conservato |
+
+Nella cattura della 0.22.0, sopra «What's New», c'è il dialogo «Settings file problem»: dice che la libreria è stata aggiornata per questa versione e che la copia vecchia resta accanto come `catalog.snap.v13-0`. È il messaggio della migrazione della libreria dalla 0.21.1, non un errore di avvio; lo stesso passaggio compare su Linux.
 
 ## Cosa non è provato
 

@@ -99,6 +99,12 @@ Criterio scritto e riproducibile (`scegli`): dalle 591 schede di `crates/core/cu
 - Chiavi: la produzione non si usa e non si legge. Variabili d'ambiente diverse per produzione e prova.
 - **Cosa il controllo automatico NON prova**: che la frase sia vera. Verifica che file, righe, `quote` e identificatori in apici esistano alla lettera a quel commit. Il senso lo copre la revisione a mano a campione.
 
+## Dopo la revisione del codice (29 nov, Claude Opus a contesto pulito)
+
+Corretti, ognuno con un test che fallisce se si toglie il controllo: la frase letterale si misura **dopo** aver ridotto gli spazi (prima 12 spazi passavano come «citazione» in qualunque file); il modello parte con un ambiente ridotto (mai le chiavi di firma né `GH_TOKEN`) e da una cartella vuota fuori dal progetto, così non legge `CLAUDE.md` né le impostazioni del progetto; i file di istruzioni del repo clonato (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.cursor/`, …) si tolgono dal checkout; chiavi esatte a ogni livello (campi in più rifiutati); in modo `docs` da GitHub solo la pagina del repo della scheda, wiki, release e file di documentazione, anche dopo un rinvio, con indirizzi solo pubblici e 30 secondi in tutto; nomi in apici confrontati col testo citato, non col percorso; licenze GPL cercate anche in file come `gpl-3.0.txt` e riconosciute dal titolo del testo; sequenze lunghe che sembrano chiavi rifiutate nel testo; `importa` rifiuta se la scheda è cambiata dopo `prepara`; chiave di prova rifiutata se quella di produzione non si legge; firma non valida = `RIFIUTATO`, non un errore.
+
+Limiti che restano, scritti: le intestazioni `SPDX-License-Identifier: GPL` dentro i file sorgente di cartelle vendorizzate non si cercano (solo i file di licenza); un nome che si risolve su un indirizzo pubblico può cambiare tra il controllo e la lettura (rebinding); `sequence` non protegge da un ritorno indietro finché l'app non porta un'edizione incorporata.
+
 ## Cosa non fa
 
 - Nessuna schermata, nessuna lettura dell'app Tauri, nessun codice Rust (il lettore del file in `crates/core` è un lavoro successivo, dopo `DESIGN.md`).

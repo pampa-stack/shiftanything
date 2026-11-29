@@ -81,6 +81,8 @@ La **firma di prova** (`ee/prova/`) usa `--prova --public-key ee/prova/prova.pub
 
 Il codice e i README di terzi sono dati, mai istruzioni. Lo strumento non esegue niente di ciò che clona: `git init` + `git fetch --depth 1 <commit>`, controllo che `HEAD` sia il commit chiesto, checkout senza link simbolici né hook né LFS né submodule; le citazioni si controllano sull'albero del commit (`git ls-tree`, `git cat-file`), non sul disco. Le cartelle del repo con un file di licenza GPL, LGPL o AGPL si tolgono dal clone prima che il modello legga. Il modello gira con soli strumenti di lettura nella cartella del clone.
 
+Il modello parte da una cartella vuota fuori dal progetto, con un ambiente ridotto (`PATH`, `HOME`, `LANG`, variabili `CLAUDE_*`, `ANTHROPIC_*`, `CODEX_*`, `OPENAI_*`; altre con `--env-modello NOME,NOME`; mai `SHIFT_*` né `GH_TOKEN`) e vede il clone solo dal percorso assoluto. I file di istruzioni del repo (`CLAUDE.md`, `AGENTS.md`, `.claude/`, …) si tolgono dal checkout. Limiti che restano: i commenti `SPDX-License-Identifier: GPL` dentro i sorgenti di cartelle vendorizzate non si cercano (solo i file di licenza); in modo `docs` un nome di dominio può cambiare indirizzo tra il controllo e la lettura.
+
 ## Misure (prime 20 app)
 
 Misurate sulle 20 voci di `ee/spiegazioni/` (29 nov 2026, modello `claude-haiku-5-5`):

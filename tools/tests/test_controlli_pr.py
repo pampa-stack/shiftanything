@@ -43,11 +43,12 @@ elif args[:1] == ["api"] and "-X" in args:
     statuses = load("statuses-" + sha + ".json", [])
     statuses.insert(0, entry)
     json.dump(statuses, open(os.path.join(home, "statuses-" + sha + ".json"), "w"))
+elif args[:1] == ["api"] and "/statuses?" in args[-1]:
+    log({"letto": args})
+    print(json.dumps(load("statuses-" + args[-1].split("/commits/")[1].split("/")[0] + ".json", [])))
 elif args[:1] == ["api"] and "--paginate" in args:
     pulls = load("pulls.json", [])
     print(json.dumps(pulls[:1]) + json.dumps(pulls[1:]))
-elif args[:1] == ["api"] and "/statuses?" in args[-1]:
-    print(json.dumps(load("statuses-" + args[-1].split("/commits/")[1].split("/")[0] + ".json", [])))
 else:
     sys.exit("gh finto: " + " ".join(args))
 '''
@@ -710,7 +711,58 @@ class CycleTests(unittest.TestCase):
             self.run_cycle()
         self.assertEqual(self.final("vps/test-python")["state"], "success")
         self.assertEqual(self.final("vps/edizione")["state"], "error")
-        self.assertEqual(self.final(checks.SUMMARY)["state"], "error")
+        summary = self.final(checks.SUMMARY)
+        self.assertEqual(summary["state"], "failure", "solo l'edizione in `error`: rosso, e non `error`, che farebbe rifare la PR intera")
+        self.assertIn("non eseguiti: edizione", summary["description"])
+
+    def test_an_edition_that_fails_to_run_in_a_full_cycle_is_retried_alone_and_the_pull_request_is_not_redone(self):
+        self.scenario({"head:edizione": {"sleep": 60}})
+        self.run_cycle(CONTROLLI_TEMPO_PASSO="1")
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "failure")
+        self.scenario({})
+        self.run_cycle()
+        self.assertEqual(len([entry for entry in self.runs() if entry["key"] == "head:test-python"]), 1, "gli altri passi non si rifanno")
+        self.assertEqual(self.final("vps/edizione")["state"], "success")
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "success")
+
+    def test_every_page_of_statuses_is_read(self):
+        checker = checks.Checker(checks.config_from(checks.parse(["--repo", REPO, "--copia", str(self.copy), "--stato", str(self.state)])))
+        with mock.patch.object(checks, "gh_api", return_value='[{"context": "a"}]\n[{"context": "b"}]') as api:
+            self.assertEqual([item["context"] for item in checker.statuses("a" * 40)], ["a", "b"])
+        self.assertIn("--paginate", api.call_args.args[0])
+
+    def test_a_red_edition_never_leaves_a_green_summary_even_if_the_other_statuses_cannot_be_read(self):
+        self.run_cycle()
+        path = self.fake / f"statuses-{self.head}.json"
+        kept = [post for post in json.loads(path.read_text(encoding="utf-8")) if post["context"] in (checks.SUMMARY, "vps/edizione")]
+        path.write_text(json.dumps(kept), encoding="utf-8")
+        self.advance_base()
+        self.scenario({"head:edizione": {"exit": 1, "out": "SENZA-CONFRONTO: catalogo_remoto.py check\n"}})
+        self.run_cycle()
+        self.assertEqual(self.final("vps/edizione")["state"], "failure")
+        self.assertEqual(self.final(checks.SUMMARY)["state"], "failure")
+        self.assertIn("falliti: edizione", self.final(checks.SUMMARY)["description"])
+
+    def test_an_edition_postponed_because_the_cycle_ran_out_of_time_is_not_a_failed_attempt(self):
+        self.run_cycle()
+        self.advance_base()
+        before = len(self.posts())
+        with mock.patch.object(checks.Checker, "merge_run", return_value=checks.Run("error", reason="tempo del giro scaduto")):
+            self.run_cycle()
+        self.assertEqual(self.posts()[before:], [], "niente status: il giro dopo lo rifà")
+
+    def test_conflicting_file_names_with_accents_are_readable(self):
+        seed = self.root / "seed"
+        self.git(seed, "checkout", "-q", "pr")
+        (seed / "novità.txt").write_text("PR\n", encoding="utf-8")
+        self.git(seed, "add", "-A")
+        self.git(seed, "commit", "-q", "-m", "con l'accento")
+        head = self.git(seed, "rev-parse", "HEAD")
+        self.git(seed, "push", "-q", str(self.root / "origin.git"), f"{head}:refs/pull/1/head")
+        self.write_pulls([self.pull(1, head)])
+        self.advance_base("novità.txt", "base\n")
+        self.run_cycle()
+        self.assertIn("conflitto con il ramo base: novità.txt", self.final("vps/edizione")["description"])
 
     def test_the_base_tip_is_the_branch_asked_for_and_not_one_that_ends_with_the_same_name(self):
         seed = self.root / "seed"

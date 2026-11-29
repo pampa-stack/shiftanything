@@ -40,3 +40,17 @@ Claude, sessione nuova in sola lettura, sul codice finito. Nessun problema grave
 | 8 | `expectedFailure` nasconde un ponte rotto; cancellare il file del ponte toglie il controllo | **Accolto il primo**, il secondo è un limite scritto. |
 | 9 | `SENZA-CONFRONTO` vale per ogni passo | **Accolto.** Solo `verifica-mcp` e `edizione`. |
 | 10 | `merge-tree --write-tree` richiede git 2.38 | **Accolto.** Controllo a inizio giro (uscita 7). |
+
+## Revisione ufficiale (fase 7, ordine della regia del 29 novembre)
+
+**GLM 5.4** (`opencode run -m zai-coding-plan/glm-5.4`, un'altra famiglia, sola lettura, sul diff e sul file). Nessun problema grave né buco di sicurezza. 6 rilievi e 3 note sui test:
+
+| # | Rilievo | Cosa ho fatto |
+|---|---|---|
+| 1 | `statuses()` legge una pagina sola (100): dopo molti ricontrolli i 9 passi escono dalla pagina e il riassunto resta verde con l'edizione rossa | **Fatto.** `--paginate` e unione delle pagine; se un passo non si legge e l'edizione è rossa il riassunto va a rosso lo stesso. Test su 2 pagine e sul riassunto con status mancanti. |
+| 2 | Edizione in `error` al primo giro: riassunto `error`, la PR si rifà intera fino a 3 volte; un ricontrollo a fine giro consuma un tentativo | **Fatto.** Se l'unico `error` è l'edizione il riassunto è `failure` e l'edizione si ritenta da sola; «tempo del giro scaduto» non scrive niente. Test su entrambi. |
+| 3 | Una PR che cancella `test_verify_mcp_ponte.py` ha `verifica-mcp` verde | **Non fatto, scritto** in `docs/controlli-pr.md`: il passo gira nel contenitore senza `.git`; si vede nel diff e `AGENTS.md` regola 31 lo vieta. |
+| 4 | L'uscita di cargo va in un file e si stampa alla fine: su timeout o memoria il log dell'edizione è vuoto | **Fatto.** `tee`, uscita di cargo da `PIPESTATUS`. |
+| 5 | I nomi dei file in conflitto con accenti escono fra virgolette e diventano `?` | **Fatto.** `merge-tree -z`. Test con `novità.txt`. |
+| 6 | Un guasto di `gh` dopo `base_tip` consuma un tentativo e perde il link al log | **Non fatto:** al massimo 3 tentativi per punta limitano il danno; un guasto di `gh` è raro e il giro dopo riprova. |
+| T | Test che provano meno di quanto dicono (sottostringhe dello script, uscita «saltati» scritta a mano) | **In parte.** Il comportamento vero dei due script è provato in `test_controlli_pr_passi.py` con programmi finti, e dal vivo nel contenitore (ponte: verde sul ramo sano, rosso sul rotto). |

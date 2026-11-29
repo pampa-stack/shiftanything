@@ -110,8 +110,7 @@ if [ -f tools/tests/test_catalogo_remoto.py ]; then
   python3 -m unittest discover -s tools/tests -p test_catalogo_remoto.py || { echo 'SENZA-CONFRONTO: test_catalogo_remoto.py'; rc=1; }
 fi
 if [ -f crates/core/src/shift_catalog.rs ]; then
-  cargo test -p artcraft-launcher-core --locked --message-format=short shift_catalog > /tmp/edizione-rust.log 2>&1; code=$?
-  cat /tmp/edizione-rust.log
+  cargo test -p artcraft-launcher-core --locked --message-format=short shift_catalog 2>&1 | tee /tmp/edizione-rust.log; code=${PIPESTATUS[0]}
   if [ $code -ne 0 ]; then echo 'SENZA-CONFRONTO: cargo test shift_catalog'; rc=1
   elif ! grep -Eq 'test result: ok\\. [1-9][0-9]* passed' /tmp/edizione-rust.log; then echo 'SENZA-CONFRONTO: cargo test shift_catalog non ha eseguito nessun test'; rc=1; fi
 fi
@@ -539,7 +538,7 @@ class Checker:
         return sorted(found, key=lambda info: info["updated"], reverse=True)
 
     def statuses(self, sha: str) -> list[dict]:
-        return json.loads(gh_api([f"repos/{self.cfg.repo}/commits/{sha}/statuses?per_page=100"]) or "[]")
+        return json_pages(gh_api(["--paginate", f"repos/{self.cfg.repo}/commits/{sha}/statuses?per_page=100"]))  # tutte le pagine: i ricontrolli ne scrivono sempre di nuovi
 
     def post(self, sha: str, context: str, state: str, description: str, url: str = "") -> None:
         description = safe_description(description)
@@ -759,11 +758,11 @@ class Checker:
 
     def merge_run(self, number: int, sha: str, tip: str, pr_deadline: float) -> Run:
         """Il passo dell'edizione sul risultato dell'unione della testa con la punta del ramo base (#96)."""
-        found = git(self.cfg.copy, "merge-tree", "--write-tree", "--name-only", "--no-messages", tip, sha, check=False)
-        lines = [line.strip() for line in found.stdout.split("\n")]
-        tree = lines[0] if lines else ""
+        found = git(self.cfg.copy, "merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", tip, sha, check=False)
+        parts = found.stdout.split("\0")  # con -z git non mette le virgolette ai nomi con caratteri non ASCII
+        tree = parts[0].strip()
         if found.returncode == 1 and SAFE_SHA.match(tree):
-            names = [re.sub(r"[^\w ./+-]", "?", line)[:80] for line in lines[1:] if line][:5]
+            names = [re.sub(r"[^\w ./+-]", "?", part)[:80] for part in parts[1:] if part][:5]
             return Run("fail", reason="conflitto con il ramo base: " + " ".join(names))
         if found.returncode != 0 or not SAFE_SHA.match(tree):
             return Run("error", reason="unione non calcolabile: " + found.stderr.strip()[:80].replace("\n", " "))
@@ -854,6 +853,8 @@ class Checker:
             self.say(f"PR {number} ({sha[:7]}): il ramo base è a {tip[:7]}, si rifà l'edizione")
             run = self.merge_run(number, sha, tip, started + self.cfg.pr_timeout)
             self.purge_sources()
+            if run.status == "error" and run.reason == "tempo del giro scaduto":
+                return "rimandata"  # il giro è finito: non è un tentativo fallito, si rifà al prossimo
             state, text = merge_verdict(judge(run, None), tip)
             log = f"Edizione della PR {number}: testa {sha}, unita con la punta {tip} del ramo base\n\n===== {EDITION_CONTEXT}: {state} · {text} =====\n{trim_log(clean_text(run.log))}"
             url = self.upload_log(number, sha, log, "-edizione")
@@ -884,6 +885,8 @@ class Checker:
                 continue
             item = latest.get(step.context)
             if not item or item.get("state") not in ("success", "failure", "error"):
+                if edition_state != "success":  # l'edizione è rossa sulla punta nuova: il riassunto non resta verde perché non si leggono gli altri passi
+                    self.post(sha, SUMMARY, "failure", f"falliti: edizione, gli altri passi non sono finiti o non si leggono ({step.key}) (edizione rifatta)", str((latest.get(SUMMARY) or {}).get("target_url") or ""))
                 return
             results[step.key] = (str(item["state"]), str(item.get("description", "")))
         state, text = summarize({step.key: results[step.key] for step in STEPS})
@@ -949,6 +952,8 @@ class Checker:
         verdicts = {step.key: judge(runs[step.key], bases.get(step.key)) for step in STEPS}
         verdicts[EDITION] = merge_verdict(verdicts[EDITION], tip)
         state, text = summarize(verdicts)
+        if state == "error" and [key for key, (item, _) in verdicts.items() if item == "error"] == [EDITION]:
+            state = "failure"  # `error` sul riassunto farebbe rifare la PR intera: l'edizione si ritenta da sola (refresh_edition)
         parts = [f"Controlli della PR {number} sulla testa {sha}\n"]
         for step in STEPS:
             parts.append(f"\n===== {step.context}: {verdicts[step.key][0]} · {verdicts[step.key][1]} =====\n{trim_log(clean_text(runs[step.key].log))}")

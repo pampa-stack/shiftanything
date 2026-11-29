@@ -1,0 +1,121 @@
+DMG figcraft-0.18.0-macos-universal.dmg bytes=111451767 sha256=bc0fd41e20156c4dfcf1b91c05776e6d5600959958ffdd03b801edda4d1277e5
+PASS GITHUB DIGEST v0.18.0 figcraft-0.18.0-macos-universal.dmg
+DMG figcraft-0.18.1-macos-universal.dmg bytes=111559702 sha256=de7bc22fb363c57a350927f5ca009bd444b19993bdeb2863b564e99f3fbae230
+PASS GITHUB DIGEST v0.18.1 figcraft-0.18.1-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.18.0 Dmg https://github.com/storytold/figcraft/releases/download/v0.18.0/figcraft-0.18.0-macos-universal.dmg 111451767 bc0fd41e20156c4dfcf1b91c05776e6d5600959958ffdd03b801edda4d1277e5
+PASS OFFICIAL v0.18.1 Dmg https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-macos-universal.dmg 111559702 de7bc22fb363c57a350927f5ca009bd444b19993bdeb2863b564e99f3fbae230
+NATIVE ORIGIN figcraft GitHub
+PASS OFFICIAL v0.18.0 Dmg https://github.com/storytold/figcraft/releases/download/v0.18.0/figcraft-0.18.0-macos-universal.dmg 111451767 bc0fd41e20156c4dfcf1b91c05776e6d5600959958ffdd03b801edda4d1277e5
+BUNDLE <worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app
+PASS NATIVE figcraft install: FigCraft installed: 0.18.0; package_bytes=111451767; elapsed=19.584s
+Identifier=ai.storyteller.figcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.18.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE figcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app
+PROCESSES 41937 <worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app/Contents/MacOS/FigCraft;
+VERSION WHILE OPEN 0.18.0
+WINDOWS [0] id:8690 "FigCraft" (1440x900 @ 36,46) screen:0
+TEXT FigCraft (pid 41937, ai.storyteller.figcraft)
+TEXT   Window: id:8690 "FigCraft" (1440x900 @ 36,46)
+TEXT   Visible elements: 26  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.figcraft (pid 41937)
+TEXT Window: "FigCraft", App: FigCraft.
+TEXT 
+TEXT Showing the first 25 of 26 elements.
+TEXT 0 standard window FigCraft
+TEXT 	1 tab (settable) Home, Value: 1
+TEXT 	2 button Nuovo file di design
+TEXT 	3 button Passa dal tema chiaro a quello scuro
+TEXT 	4 text field (settable) Cerca file e modelli
+TEXT 	5 tab (settable) Recenti, Value: 1
+TEXT 	6 tab (settable) Online, Value: 0
+TEXT 	7 tab (settable) Modelli, Value: 0
+TEXT 	8 button Preferenze
+TEXT 	9 text Recenti
+TEXT 	10 button Nuovo file di design
+TEXT 	11 button New board
+TEXT 	12 button Apri file
+TEXT 	13 text Partecipa con un codice
+TEXT 	14 text field (settable) Codice di partecipazione o link di invito, Placeholder: Codice o link di invito
+TEXT 	15 button Unisciti
+TEXT 	16 button Nascondi questi suggerimenti (Per iniziare nel menu Aiuto li mostra di nuovo)
+TEXT 	17 text Inizia da un modello
+TEXT 	18 button App mobile: Quattro schermate di un'app per sentieri con componenti e un flusso di prototipo
+TEXT 	19 button Landing page: Una pagina prodotto responsive: hero, funzionalità, figure, una citazione e un footer
+TEXT 	20 button Dashboard: Una schermata di analisi su una griglia: cifre, grafici disegnati con vettori e una tabella
+TEXT 	21 button Starter per design system: Stili di colore e di testo, variabili Chiaro e Scuro, pulsanti, campi di input e schede
+TEXT 	22 button Vedi tutti i modelli
+TEXT 	23 close button
+TEXT 	24 full screen button, Secondary Actions: zoom the window
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN figcraft ArtCraftApi
+OFFERED v0.18.1 newer_without_package=None
+PASS OFFICIAL v0.18.1 Dmg https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-macos-universal.dmg 111559702 de7bc22fb363c57a350927f5ca009bd444b19993bdeb2863b564e99f3fbae230
+BUNDLE <worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app
+PASS NATIVE figcraft update: FigCraft updated to 0.18.1; package_bytes=111559702; elapsed=14.888s
+Identifier=ai.storyteller.figcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.18.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE figcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app
+PROCESSES 42393 <worktree>/.proof123mac/profile-figcraft.8IpqsoOu/Applications/FigCraft.app/Contents/MacOS/FigCraft;
+VERSION WHILE OPEN 0.18.1
+WINDOWS [0] id:8703 "FigCraft" (1440x900 @ 36,46) screen:0
+TEXT FigCraft (pid 42393, ai.storyteller.figcraft)
+TEXT   Window: id:8703 "FigCraft" (1440x900 @ 36,46)
+TEXT   Visible elements: 26  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.figcraft (pid 42393)
+TEXT Window: "FigCraft", App: FigCraft.
+TEXT 
+TEXT Showing the first 25 of 26 elements.
+TEXT 0 standard window FigCraft
+TEXT 	1 tab (settable) Home, Value: 1
+TEXT 	2 button Nuovo file di design
+TEXT 	3 button Passa dal tema chiaro a quello scuro
+TEXT 	4 text field (settable) Cerca file e modelli
+TEXT 	5 tab (settable) Recenti, Value: 1
+TEXT 	6 tab (settable) Online, Value: 0
+TEXT 	7 tab (settable) Modelli, Value: 0
+TEXT 	8 button Preferenze
+TEXT 	9 text Recenti
+TEXT 	10 button Nuovo file di design
+TEXT 	11 button New board
+TEXT 	12 button Apri file
+TEXT 	13 text Partecipa con un codice
+TEXT 	14 text field (settable) Codice di partecipazione o link di invito, Placeholder: Codice o link di invito
+TEXT 	15 button Unisciti
+TEXT 	16 button Nascondi questi suggerimenti (Per iniziare nel menu Aiuto li mostra di nuovo)
+TEXT 	17 text Inizia da un modello
+TEXT 	18 button App mobile: Quattro schermate di un'app per sentieri con componenti e un flusso di prototipo
+TEXT 	19 button Landing page: Una pagina prodotto responsive: hero, funzionalità, figure, una citazione e un footer
+TEXT 	20 button Dashboard: Una schermata di analisi su una griglia: cifre, grafici disegnati con vettori e una tabella
+TEXT 	21 button Starter per design system: Stili di colore e di testo, variabili Chiaro e Scuro, pulsanti, campi di input e schede
+TEXT 	22 button Vedi tutti i modelli
+TEXT 	23 close button
+TEXT 	24 full screen button, Secondary Actions: zoom the window
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE figcraft remove: FigCraft was removed; package_bytes=0; elapsed=0.110s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.figcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE figcraft, private Trash and synthetic data preserved

@@ -1,0 +1,121 @@
+DMG effectcraft-0.25.1-macos-universal.dmg bytes=90485479 sha256=c54579332a66d8b0f3b9e01d8a712039516eed9f624bde9cefe6d134b3caec28
+PASS GITHUB DIGEST v0.25.1 effectcraft-0.25.1-macos-universal.dmg
+DMG effectcraft-0.26.0-macos-universal.dmg bytes=102578691 sha256=0e522f524168be056d575c216f8ff0c94ecf917f3b1f806e352c82af60209179
+PASS GITHUB DIGEST v0.26.0 effectcraft-0.26.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.25.1 Dmg https://github.com/storytold/effectcraft/releases/download/v0.25.1/effectcraft-0.25.1-macos-universal.dmg 90485479 c54579332a66d8b0f3b9e01d8a712039516eed9f624bde9cefe6d134b3caec28
+PASS OFFICIAL v0.26.0 Dmg https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-macos-universal.dmg 102578691 0e522f524168be056d575c216f8ff0c94ecf917f3b1f806e352c82af60209179
+NATIVE ORIGIN effectcraft GitHub
+PASS OFFICIAL v0.25.1 Dmg https://github.com/storytold/effectcraft/releases/download/v0.25.1/effectcraft-0.25.1-macos-universal.dmg 90485479 c54579332a66d8b0f3b9e01d8a712039516eed9f624bde9cefe6d134b3caec28
+BUNDLE <worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app
+PASS NATIVE effectcraft install: EffectCraft installed: 0.25.1; package_bytes=90485479; elapsed=13.367s
+Identifier=ai.storyteller.effectcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.25.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE effectcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app
+PROCESSES 37069 <worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app/Contents/MacOS/EffectCraft;37122 <worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app/Contents/MacOS/EffectCraft --internal-crash-reporter 37069-1795988061265894000 <worktree>/.proof123mac/profile-e;
+VERSION WHILE OPEN 0.25.1
+WINDOWS [0] id:8638 "EffectCraft - Untitled Project.ecproj" (1512x949 @ 0,33) screen:0
+TEXT EffectCraft (pid 37069, ai.storyteller.effectcraft)
+TEXT   Window: id:8638 "EffectCraft - Untitled Project.ecproj" (1512x949 @ 0,33)
+TEXT   Visible elements: 32  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.effectcraft (pid 37069)
+TEXT Window: "EffectCraft - Untitled Project.ecproj", App: EffectCraft.
+TEXT 
+TEXT Showing the first 25 of 32 elements.
+TEXT 0 standard window EffectCraft - Untitled Project.ecproj
+TEXT 	1 container About EffectCraft
+TEXT 	2 toggle button (settable) Home, Value: 1
+TEXT 	3 toggle button (settable) Selection Tool (V), Value: 1
+TEXT 	4 toggle button (settable) Hand Tool (H), Value: 0
+TEXT 	5 toggle button (settable) Zoom Tool (Z), Value: 0
+TEXT 	6 toggle button (settable) Orbit Around Cursor Tool (1), Value: 0
+TEXT 	7 toggle button (settable) Pan Under Cursor Tool (2), Value: 0
+TEXT 	8 toggle button (settable) Dolly Towards Cursor Tool (3), Value: 0
+TEXT 	9 toggle button (settable) Rotation Tool (W), Value: 0
+TEXT 	10 toggle button (settable) Pan Behind (Anchor Point) Tool (Y), Value: 0
+TEXT 	11 toggle button (settable) Rectangle Tool (Q), Value: 0
+TEXT 	12 toggle button (settable) Pen Tool (G), Value: 0
+TEXT 	13 toggle button (settable) Horizontal Type Tool (⌘T), Value: 0
+TEXT 	14 toggle button (settable) Brush Tool (⌘B), Value: 0
+TEXT 	15 toggle button (settable) Clone Stamp Tool (⌘B), Value: 0
+TEXT 	16 toggle button (settable) Eraser Tool (⌘B), Value: 0
+TEXT 	17 toggle button (settable) Roto Brush Tool (⌥W), Value: 0
+TEXT 	18 toggle button (settable) Puppet Position Pin Tool (⌘P), Value: 0
+TEXT 	19 checkbox (settable) Snapping, Value: 1
+TEXT 	20 toggle button (settable) Snapping options, Value: 0
+TEXT 	21 container Join the ArtCraft community on Discord
+TEXT 	22 toggle button (settable) EffectCraft on GitHub, Value: 0
+TEXT 	23 toggle button (settable) EffectCraft on getartcraft.com, Value: 0
+TEXT 	24 toggle button (settable) Appearance Mode: Dark, Value: 0
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN effectcraft ArtCraftApi
+OFFERED v0.26.0 newer_without_package=None
+PASS OFFICIAL v0.26.0 Dmg https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-macos-universal.dmg 102578691 0e522f524168be056d575c216f8ff0c94ecf917f3b1f806e352c82af60209179
+BUNDLE <worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app
+PASS NATIVE effectcraft update: EffectCraft updated to 0.26.0; package_bytes=102578691; elapsed=15.531s
+Identifier=ai.storyteller.effectcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.26.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE effectcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app
+PROCESSES 37591 <worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app/Contents/MacOS/EffectCraft;37648 <worktree>/.proof123mac/profile-effectcraft.fjMbFwc0/Applications/EffectCraft.app/Contents/MacOS/EffectCraft --internal-crash-reporter 37591-1795988096000019000 <worktree>/.proof123mac/profile-e;
+VERSION WHILE OPEN 0.26.0
+WINDOWS [0] id:8651 "EffectCraft - Untitled Project.ecproj" (1512x949 @ 0,33) screen:0
+TEXT EffectCraft (pid 37591, ai.storyteller.effectcraft)
+TEXT   Window: id:8651 "EffectCraft - Untitled Project.ecproj" (1512x949 @ 0,33)
+TEXT   Visible elements: 32  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.effectcraft (pid 37591)
+TEXT Window: "EffectCraft - Untitled Project.ecproj", App: EffectCraft.
+TEXT 
+TEXT Showing the first 25 of 32 elements.
+TEXT 0 standard window EffectCraft - Untitled Project.ecproj
+TEXT 	1 container About EffectCraft
+TEXT 	2 toggle button (settable) Home, Value: 1
+TEXT 	3 toggle button (settable) Selection Tool (V), Value: 1
+TEXT 	4 toggle button (settable) Hand Tool (H), Value: 0
+TEXT 	5 toggle button (settable) Zoom Tool (Z), Value: 0
+TEXT 	6 toggle button (settable) Orbit Around Cursor Tool (1), Value: 0
+TEXT 	7 toggle button (settable) Pan Under Cursor Tool (2), Value: 0
+TEXT 	8 toggle button (settable) Dolly Towards Cursor Tool (3), Value: 0
+TEXT 	9 toggle button (settable) Rotation Tool (W), Value: 0
+TEXT 	10 toggle button (settable) Pan Behind (Anchor Point) Tool (Y), Value: 0
+TEXT 	11 toggle button (settable) Rectangle Tool (Q), Value: 0
+TEXT 	12 toggle button (settable) Pen Tool (G), Value: 0
+TEXT 	13 toggle button (settable) Horizontal Type Tool (⌘T), Value: 0
+TEXT 	14 toggle button (settable) Brush Tool (⌘B), Value: 0
+TEXT 	15 toggle button (settable) Clone Stamp Tool (⌘B), Value: 0
+TEXT 	16 toggle button (settable) Eraser Tool (⌘B), Value: 0
+TEXT 	17 toggle button (settable) Roto Brush Tool (⌥W), Value: 0
+TEXT 	18 toggle button (settable) Puppet Position Pin Tool (⌘P), Value: 0
+TEXT 	19 checkbox (settable) Snapping, Value: 1
+TEXT 	20 toggle button (settable) Snapping options, Value: 0
+TEXT 	21 container Join the ArtCraft community on Discord
+TEXT 	22 toggle button (settable) EffectCraft on GitHub, Value: 0
+TEXT 	23 toggle button (settable) EffectCraft on getartcraft.com, Value: 0
+TEXT 	24 toggle button (settable) Appearance Mode: Dark, Value: 0
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE effectcraft remove: EffectCraft was removed; package_bytes=0; elapsed=0.160s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.effectcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE effectcraft, private Trash and synthetic data preserved

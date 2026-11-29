@@ -53,6 +53,7 @@
 	Open {version}	{version} öffnen
 	Open {installed} without updating. {latest} stays available.	{installed} ohne Aktualisierung öffnen. {latest} bleibt verfügbar.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} ist erschienen, aber ArtCraft Launcher kann es nicht über diese Installation installieren.
+	{latest} has no verified package for this system yet.	Für {latest} gibt es noch kein geprüftes Paket für dieses System.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher kann Version {version} nicht über diese Installation installieren.
 	Download for {os}	Für {os} herunterladen
 	Download	Herunterladen

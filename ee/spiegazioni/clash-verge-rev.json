@@ -1,0 +1,281 @@
+{
+ "checked": {
+  "commit": "c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b",
+  "content_sha256": "fd7e512a100a9bab18b57bbc2976d9e1742cdd4c262bc7046eacc3be2c52356a"
+ },
+ "commit": "c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b",
+ "design_none": {
+  "en": "The documentation only says that theme colors can be changed and shows a dark and a light preview. It does not describe a design system, so no detailed colors, components or themes are reported.",
+  "it": "La documentazione dice solo che si possono cambiare i colori del tema e mostra un'anteprima in tema scuro e una in tema chiaro. Non descrive un design system, quindi non riporto colori, componenti o temi dettagliati."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you use a network engine that is already included, through a graphical window, with profiles, system proxy settings and a backup of configurations.",
+    "it": "Serve a usare un motore di rete già incluso tramite una finestra grafica, con profili, impostazioni del proxy di sistema e copia di sicurezza delle configurazioni."
+   },
+   "cites": [
+    {
+     "quote": "A Clash Meta GUI built with Tauri",
+     "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+     "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The program does not collect user data: configurations and logs stay on your device.",
+    "it": "Il programma non raccoglie dati degli utenti: configurazioni e registri restano sul tuo dispositivo."
+   },
+   "cites": [
+    {
+     "quote": "Clash Verge Rev does not collect any user data; configuration and logs stay on",
+     "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+     "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Just download the package for your system from the releases page: there are versions for Windows, Linux and macOS 10.15 or later.",
+    "it": "Basta scaricare il pacchetto per il tuo sistema dalla pagina delle release: ci sono versioni per Windows, Linux e macOS 10.15 o successivo."
+   },
+   "cites": [
+    {
+     "quote": "We provide packages for Windows (x64/x86), Linux (x64/arm64), and macOS 10.15+ (Intel/Apple).",
+     "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+     "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+    },
+    {
+     "quote": "to download the installer that matches your platform.",
+     "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+     "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "clash-verge-rev",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v2.5.10",
+ "repo": "https://github.com/clash-verge-rev/clash-verge-rev",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Built on high-performance Rust with the Tauri 2 framework",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "The project is built with Rust and the `Tauri 2` framework.",
+      "it": "Il progetto è costruito con Rust e il framework `Tauri 2`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "core and supports switching to the",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "The `mihomo` core is included, and you can switch to the `Alpha` channel.",
+      "it": "Il core `mihomo` è incluso, e si può passare al canale `Alpha`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "run the development shell with:",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "For development you run `pnpm i`, `pnpm run prebuild` and then `pnpm dev`, after installing the Tauri prerequisites.",
+      "it": "Per lo sviluppo si eseguono `pnpm i`, `pnpm run prebuild` e poi `pnpm dev`, dopo aver installato i prerequisiti di Tauri."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Build smaller, faster, more secure desktop apps with a web frontend",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "It is a desktop computer app built with an approach that uses a window made of web technologies.",
+      "it": "È un'app per computer costruita con un approccio che usa una finestra fatta di tecnologie web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "A Clash Meta GUI built with Tauri",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      },
+      {
+       "quote": "core and supports switching to the",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "The graphical part relies on an included network engine, which can be switched to a test version.",
+      "it": "La parte grafica si appoggia a un motore di rete incluso, che si può cambiare con una versione di prova."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Issues and pull requests are welcome!",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "Anyone who wants to contribute can report problems or propose changes to the project.",
+      "it": "Chi vuole contribuire può segnalare problemi o proporre modifiche al progetto."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Visual editors for nodes and rules",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "Nodes and rules can be edited with visual editors built into the program.",
+      "it": "I nodi e le regole si possono modificare con editor visuali integrati nel programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Enhanced profile management (Merge and Script helpers)",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "Profile management includes the `Merge` and `Script` helpers and gives hints on configuration syntax.",
+      "it": "La gestione dei profili include gli helper `Merge` e `Script` e dà suggerimenti sulla sintassi della configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "System proxy controls, guard mode, and",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "The `TUN` mode and the system proxy control with `guard mode` act on the network at system level.",
+      "it": "La modalità `TUN` e il controllo del proxy di sistema con `guard mode` agiscono sulla rete a livello di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "WebDAV-based backup and sync for configurations",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "Configuration backup goes through `WebDAV`, a protocol for online files.",
+      "it": "Il backup delle configurazioni passa per `WebDAV`, un protocollo per i file online."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "A Clash Meta GUI built with Tauri",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "It is a program with graphical windows that lets you use a network engine already included in the installation.",
+      "it": "È un programma con finestre grafiche che serve a usare un motore di rete già incluso nell'installazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Enhanced profile management (Merge and Script helpers)",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "You can organize several configurations and add helpers that modify them, such as Merge and Script.",
+      "it": "Puoi organizzare più configurazioni e aggiungere aiuti che le modificano, come Merge e Script."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "System proxy controls, guard mode, and",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "You can set the system proxy, for example to route the computer's traffic through the program. There is also a mode that uses a virtual network adapter.",
+      "it": "Puoi impostare il proxy di sistema, ad esempio per far passare il traffico del computer dal programma. C'è anche una modalità che usa una scheda di rete virtuale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "WebDAV-based backup and sync for configurations",
+       "sha256": "d5328eddd3967f639d11bcc6478fcf225073f518700b916dbcb19a540a2b4ee8",
+       "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/c83f7ad529c7c9cb3d2d54a0955ef8c1b22a411b/docs/README_en.md"
+      }
+     ],
+     "text": {
+      "en": "You can save your configurations and sync them with an external server, so you can have them on another device too.",
+      "it": "Puoi salvare le tue configurazioni e sincronizzarle con un server esterno, per averle anche su un altro dispositivo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.5.10"
+}

@@ -197,7 +197,8 @@
 	Comparison data unavailable	Dati di confronto non disponibili
 	Complete requirements first, then documented coverage and name.	Prima i requisiti completi, poi copertura documentata e nome.
 	Confirmed	Confermata
-	Coverage counts confirmed features only. Partial and unverified remain separate.	La copertura conta solo le funzioni confermate. Parziali e non verificate restano separate.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	La copertura conta le funzioni confermate su quelle con uno stato documentato. Le funzioni non trovate compaiono come «Da verificare» e non la abbassano.
+	To verify: {n}	Da verificare: {n}
 	Documented coverage	Copertura documentata
 	Evidence checked	Fonti controllate
 	Features to compare	Funzioni da confrontare

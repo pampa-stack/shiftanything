@@ -60,7 +60,7 @@ MAX_TEXT = 600
 MAX_PATH = 300
 MAX_RANGE = 200
 MAX_BLOB = 1 << 20
-MAX_CLONE_KB = 1_500_000
+MAX_TREE_KB = 3 * 1024 * 1024  # tetto dell'albero di un clone depth 1, misurato dopo il fetch e prima del checkout (3 GiB)
 MIN_FREE_BYTES = 8 << 30
 QUOTE_MIN, QUOTE_MAX = 12, 160
 SECTIONS = ("logic", "code", "design")
@@ -165,8 +165,18 @@ def resolve_commit(url, tag, protocols=("https",)):
     return commit
 
 
-def fetch_commit(url, commit, dest, protocols=("https",)):
-    """Clone a un commit solo: `git init`, `fetch --depth 1 <commit>`, `HEAD == commit`, checkout senza symlink né hook."""
+def tree_size_kb(clone, commit):
+    """Quanto pesa l'albero del commit (somma delle dimensioni dei file, in KB, arrotondata per eccesso): si legge dall'indice git, senza checkout."""
+    total = 0
+    for line in run_git(["ls-tree", "-r", "-l", commit], cwd=clone, protocols=()).decode("utf-8", "replace").splitlines():
+        head = line.split("\t", 1)[0].split()
+        if len(head) == 4 and head[3].isdigit():
+            total += int(head[3])
+    return -(-total // 1024)
+
+
+def fetch_commit(url, commit, dest, protocols=("https",), max_kb=MAX_TREE_KB):
+    """Clone a un commit solo: `git init`, `fetch --depth 1 <commit>`, `HEAD == commit`, albero sotto `max_kb`, checkout senza symlink né hook."""
     if not SHA_RULE.fullmatch(commit):
         raise Refused("il commit non è di 40 caratteri esadecimali")
     dest = Path(dest)
@@ -178,6 +188,10 @@ def fetch_commit(url, commit, dest, protocols=("https",)):
     got = run_git(["rev-parse", "FETCH_HEAD^{commit}"], cwd=dest, protocols=protocols).decode().strip()
     if got != commit:
         raise Refused(f"il commit scaricato ({got}) non è quello atteso ({commit})")
+    size = tree_size_kb(dest, commit)
+    if size > max_kb:
+        shutil.rmtree(dest, ignore_errors=True)
+        raise Refused(f"l'albero del commit pesa {size} KB: oltre il tetto di {max_kb} KB, non si fa il checkout")
     run_git(["checkout", "-q", "--detach", commit], cwd=dest, protocols=protocols)
     return got
 
@@ -586,13 +600,41 @@ def check_claim(claim, where, level, ctx):
     return errors
 
 
+HAND_EDITED_RULE = re.compile(r"(logic|code|design)\.(base|advanced)\[([1-9][0-9]?)\]|faq\[([1-3])\]")
+
+
+def hand_edited_errors(entry):
+    """`hand_edited`: l'elenco (facoltativo) delle affermazioni o domande che una persona ha riscritto a mano dopo la risposta del modello,
+    nella forma `logic.advanced[1]` o `faq[2]` (numeri da 1). Ognuna deve esistere nella voce."""
+    listed = entry.get("hand_edited")
+    if listed is None:
+        return []
+    if not isinstance(listed, list) or not 1 <= len(listed) <= 12 or len(set(map(str, listed))) != len(listed):
+        return ["hand_edited: serve un elenco di 1-12 voci, senza ripetizioni"]
+    errors = []
+    sections = entry.get("sections") if isinstance(entry.get("sections"), dict) else {}
+    for item in listed:
+        found = HAND_EDITED_RULE.fullmatch(item) if isinstance(item, str) else None
+        if not found:
+            errors.append(f"hand_edited: {str(item)[:40]!r} non è nella forma sezione.livello[n] o faq[n]")
+            continue
+        if found.group(4):
+            ok = isinstance(entry.get("faq"), list) and int(found.group(4)) <= len(entry["faq"])
+        else:
+            level = (sections.get(found.group(1)) or {}).get(found.group(2))
+            ok = isinstance(level, list) and int(found.group(3)) <= len(level)
+        if not ok:
+            errors.append(f"hand_edited: {item} non esiste nella voce")
+    return errors
+
+
 def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=None):
     """Tutte le regole di una voce. Con `clone` (modo code) o `fetch` (modo docs) controlla anche ogni citazione. Alza Refused con tutti gli errori."""
     errors = []
     if not isinstance(entry, dict):
         raise Refused("la voce non è un oggetto")
     required = {"id", "repo", "release", "tag", "commit", "generated_at", "model", "sections"}
-    errors += key_errors(entry, required, {"mode", "checked", "design_none", "faq"}, "voce")
+    errors += key_errors(entry, required, {"mode", "checked", "design_none", "faq", "hand_edited"}, "voce")
     if errors:
         raise Refused("; ".join(errors))
     try:
@@ -679,6 +721,7 @@ def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=No
                 errors += text_errors(none.get(lang), f"design_none.{lang}")
     elif none is not None:
         errors.append("design_none solo se la sezione design è vuota")
+    errors += hand_edited_errors(entry)
     if stored:
         errors += seal_errors(entry)
     if errors:
@@ -980,8 +1023,8 @@ def license_permissive(license_text):
     return bool(parts) and all(part in PERMISSIVE for part in parts)
 
 
-def scegli(cards, n, size_kb=None, modo="code"):
-    """Le prime n schede per stelle con repo GitHub e release. Modo `code`: licenza permissiva e clone sotto il tetto (si legge il codice).
+def scegli(cards, n, modo="code"):
+    """Le prime n schede per stelle con repo GitHub e release. Modo `code`: licenza permissiva (si legge il codice; il tetto del clone si controlla dopo il fetch).
     Modo `docs`: licenza GPL, LGPL, AGPL o non dichiarata (si spiega solo dalla documentazione pubblica)."""
     rows = []
     for card in cards:
@@ -999,17 +1042,8 @@ def scegli(cards, n, size_kb=None, modo="code"):
     for card in rows:
         if len(chosen) >= n:
             break
-        size = size_kb(card) if size_kb and modo == "code" else None
-        if size is not None and size > MAX_CLONE_KB:
-            continue
         chosen.append(card)
     return chosen
-
-
-def github_size_kb(card):
-    owner, name = repo_parts(card["repo"])
-    done = subprocess.run(["gh", "api", f"repos/{owner}/{name}", "--jq", ".size"], capture_output=True, text=True, timeout=60)
-    return int(done.stdout.strip()) if done.returncode == 0 and done.stdout.strip().isdigit() else None
 
 
 # ───────────────────────── prompt ─────────────────────────
@@ -1412,7 +1446,7 @@ def build(out_dir, today=None, recheck=False):
     return edition
 
 
-def recheck_entry(entry, clone=None, card=None):
+def recheck_entry(entry, clone=None, card=None, lavoro=None):
     """La prova vera. Modo code: rifà il clone al commit della voce e ricontrolla ogni citazione. Modo docs: riscarica le pagine."""
     if entry.get("mode", "code") == "docs":
         hosts = docs_hosts(card or find_card(entry["id"]))
@@ -1420,13 +1454,14 @@ def recheck_entry(entry, clone=None, card=None):
         return
     temp = None
     if clone is None:
-        temp = LAVORO / f"_controllo-{check_id(entry['id'])}"
+        temp = Path(lavoro or LAVORO) / f"_controllo-{check_id(entry['id'])}"
         if temp.exists():
             shutil.rmtree(temp)
         owner, name = repo_parts(entry["repo"])
-        fetch_commit(f"https://github.com/{owner}/{name}", entry["commit"], temp / "repo")
-        clone = temp / "repo"
     try:
+        if clone is None:
+            fetch_commit(f"https://github.com/{owner}/{name}", entry["commit"], temp / "repo")
+            clone = temp / "repo"
         check_entry(entry, clone, read_readme(clone, entry["commit"]), stored=True)
     finally:
         if temp is not None:
@@ -1557,6 +1592,8 @@ def inside_root(path):
     path = Path(path).resolve()
     if ROOT.resolve() not in path.parents and path != ROOT.resolve():
         raise Refused(f"{path} è fuori dalla cartella del progetto: i cloni stanno dentro il worktree")
+    if path in (ROOT.resolve(), DATA_DIR.resolve(), EDITION.resolve().parent):
+        raise Refused(f"{path} non può essere una cartella di lavoro: ci stanno le voci e l'edizione, non i cloni")
     return path
 
 
@@ -1565,7 +1602,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     pick = commands.add_parser("scegli")
     pick.add_argument("--n", type=int, default=20)
-    pick.add_argument("--senza-rete", action="store_true")
+    pick.add_argument("--senza-rete", action="store_true", help="senza effetto (ora `scegli` non usa più la rete: il tetto del clone si controlla dopo il fetch)")
     pick.add_argument("--modo", choices=MODES, default="code")
     for name in ("prepara", "genera", "importa", "controlla", "pulisci"):
         sub = commands.add_parser(name)
@@ -1589,6 +1626,7 @@ def main(argv=None):
     batch.add_argument("--lavoro", default=str(LAVORO))
     batch.add_argument("--modo", choices=MODES, default="code", help="code: legge il codice (licenze permissive); docs: solo documentazione pubblica (GPL, LGPL, AGPL)")
     batch.add_argument("--ricomincia", action="store_true", help="rifà anche le app già spiegate alla release attuale")
+    batch.add_argument("--tieni", action="store_true", help="non cancella `<lavoro>/<id>` dopo ogni app (per guardare cosa ha letto e risposto il modello)")
     batch.add_argument("--paralleli", type=int, default=1, help=f"quante app insieme (da 1 a {MAX_PARALLELI}, predefinito 1): ognuna ha la sua cartella e il suo file, l'edizione non si tocca")
     tell = commands.add_parser("rifare")
     tell.add_argument("--rete", action="store_true")
@@ -1609,7 +1647,7 @@ def main(argv=None):
     try:
         if args.command == "scegli":
             cards = cr.read_json(CARDS)
-            for card in scegli(cards, args.n, None if args.senza_rete else github_size_kb, args.modo):
+            for card in scegli(cards, args.n, args.modo):
                 print(f"{card['id']}\t{card['stars']['count']}\t{card['license']}\t{card['release']['version']}\t{card['repo']}")
         elif args.command == "prepara":
             lavoro = inside_root(args.lavoro)
@@ -1630,19 +1668,19 @@ def main(argv=None):
             entry = cr.read_json(path)
             entry.pop("checked", None)
             seal(entry)  # recheck_entry pretende un sigillo coerente: il file si riscrive solo se ogni citazione passa
-            recheck_entry(entry)
+            recheck_entry(entry, lavoro=lavoro)
             write_entry(entry)
             print("citazioni verificate a quel commit")
         elif args.command == "lotto":
             lavoro = inside_root(args.lavoro)
             cards = cr.read_json(CARDS)
             by_id = {card["id"]: card for card in cards}
-            chosen = [find_card(i) for i in args.ids.split(",")] if args.ids else scegli(cards, args.n, github_size_kb, args.modo)
+            chosen = [find_card(i) for i in args.ids.split(",")] if args.ids else scegli(cards, args.n, args.modo)
             env_extra = [n for n in args.env_modello.split(",") if n]
             failed = run_batch(
                 chosen, load_entries(), lavoro,
                 lambda card: genera(by_id[card["id"]], args.modello, args.comando, lavoro, env_extra=env_extra, modo=args.modo),
-                ricomincia=args.ricomincia, paralleli=args.paralleli, keep="--tieni" in sys.argv,
+                ricomincia=args.ricomincia, paralleli=args.paralleli, keep=args.tieni,
             )
             return 1 if failed else 0
         elif args.command == "pulisci":

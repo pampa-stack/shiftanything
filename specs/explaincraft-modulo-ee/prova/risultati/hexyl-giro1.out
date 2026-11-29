@@ -1,0 +1,352 @@
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "block without EN, FILE, LINE",
+      "text": ""
+    },
+    {
+      "reason": "block without EN, FILE, LINE",
+      "text": ""
+    },
+    {
+      "reason": "block without EN, FILE, LINE",
+      "text": ""
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "L'app configura come visualizzare i dati binari."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "The app is an utility to display binary data.",
+        "it": "L'app è un'utility per visualizzare i dati binari."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "The app is dual-licensed under Apache-2.0 and MIT.",
+        "it": "L'app è dual-license, con licenza Apache-2.0 e MIT."
+      }
+    }
+  ],
+  "none": null,
+  "question": "logic.base",
+  "seconds": 115.804022848
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "`print_all` (it) is not in the cited line or path",
+      "text": "La funzione `print_all` in `src/lib.rs` gestisce l'output di un lettore di input."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "48fbc5bdde930f4fa33cea4992f3fe2ef9c6ace9",
+          "lines": "696-696",
+          "path": "src/lib.rs",
+          "quote": "let total_bytes = self.print_bytes_in_include_style(&mut buf)?;"
+        }
+      ],
+      "text": {
+        "en": "The function `print_bytes_in_include_style` in `src/lib.rs` handles the formatting of bytes in inclusion mode.",
+        "it": "La funzione `print_bytes_in_include_style` in `src/lib.rs` gestisce la formattazione dei byte nell'inclusione."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "48fbc5bdde930f4fa33cea4992f3fe2ef9c6ace9",
+          "lines": "696-696",
+          "path": "src/lib.rs",
+          "quote": "let total_bytes = self.print_bytes_in_include_style(&mut buf)?;"
+        }
+      ],
+      "text": {
+        "en": "The function `print_bytes_in_include_style` in `src/lib.rs` is used to handle the formatting of bytes in inclusion mode.",
+        "it": "La funzione `print_bytes_in_include_style` in `src/lib.rs` è utilizzata per gestire la formattazione dei byte nell'inclusione."
+      }
+    }
+  ],
+  "none": null,
+  "question": "logic.advanced",
+  "seconds": 50.814249288
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "The app uses a color scheme based on CP437 and CP1047 character tables."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "The app handles include modes like file or stdin."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "079a7c3797e7886fa396d23d5f844a40d80a3654",
+          "lines": "446-446",
+          "path": "src/main.rs",
+          "quote": "max_panels_fn(terminal_width, base_digits, group_size.into())"
+        }
+      ],
+      "text": {
+        "en": "The app parses command-line options for panel count and terminal width.",
+        "it": "The app parses command-line options for panel count and terminal width."
+      }
+    }
+  ],
+  "none": null,
+  "question": "code.base",
+  "seconds": 67.144387777
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "La funzione `main` in `src/main.rs` gestisce le opzioni di comando e il processing degli argomenti."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "Il `opt` struct in `src/main.rs` contiene le opzioni di comando e i parametri di input."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "48fbc5bdde930f4fa33cea4992f3fe2ef9c6ace9",
+          "lines": "696-696",
+          "path": "src/lib.rs",
+          "quote": "let total_bytes = self.print_bytes_in_include_style(&mut buf)?;"
+        }
+      ],
+      "text": {
+        "en": "The `print_bytes_in_include_style` function in `src/lib.rs` is used to format inclusion data.",
+        "it": "La funzione `print_bytes_in_include_style` in `src/lib.rs` è utilizzata per formattare i dati di inclusione."
+      }
+    }
+  ],
+  "none": null,
+  "question": "code.advanced",
+  "seconds": 69.166933593
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "L'offset di visualizzazione può essere modificato specificando un valore numerico per spostare la posizione nel file."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "079a7c3797e7886fa396d23d5f844a40d80a3654",
+          "lines": "472-472",
+          "path": "src/main.rs",
+          "quote": "let color_scheme = opt.color_scheme;"
+        }
+      ],
+      "text": {
+        "en": "hexyl's design system uses default colors and standard borders, with options to customize byte handling and display position.",
+        "it": "Il design sistema di hexyl utilizza colori predefiniti e bordi standard, con opzioni per personalizzare la gestione dei byte e la posizione di visualizzazione."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "079a7c3797e7886fa396d23d5f844a40d80a3654",
+          "lines": "385-385",
+          "path": "src/main.rs",
+          "quote": "let border_style = opt.border;"
+        }
+      ],
+      "text": {
+        "en": "The default border is in unicode style, showing Unicode characters for better readability.",
+        "it": "Il bordo predefinito è in stile unicode, mostrando caratteri Unicode per migliorare la leggibilità."
+      }
+    }
+  ],
+  "none": null,
+  "question": "design.base",
+  "seconds": 119.362607256
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "La scia di colore è definita nell'enumerazione `ColorScheme`"
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il campo `color_scheme` del tipo `ColorScheme` è definito nell'implementazione della struttura `Printer`"
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il builder `PrinterBuilder` permette di configurare il tema attraverso i campi `show_color` e `color_scheme`"
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il codice utilizza un sistema di colori basato su standard terminal con supporto per i colori normali e i colori \"bright"
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il codice definisce un'istanza di `ColorScheme` che può essere configurata tramite variabili ambientali."
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il codice utilizza un'istanza di `Printer` per visualizzare file in modo gestito con opzioni come `--display-offset`."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "design.advanced",
+  "seconds": 104.747586616
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "Hexyl uses colors to visualize binary data, with support for custom color schemes."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "Hexyl is a command-line tool for viewing binary files in a human-readable format.",
+        "it": "Hexyl is a command-line tool for viewing binary files in a human-readable format."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "Hexyl is dual-licensed under the Apache License 2.0 and the MIT License.",
+        "it": "Hexyl is dual-licensed under the Apache License 2.0 and the MIT License."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.1",
+  "seconds": 56.165021852
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"doc/hexyl.1.md\"",
+      "text": "Il programma richiede comandi per l'esecuzione, come --help e --version."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "The program requires an execution environment with package management tools.",
+        "it": "Il programma richiede un ambiente di esecuzione con strumenti di gestione pacchetti."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "211-211",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "DPKG_STAGING=\"${{ env.CICD_INTERMEDIATES_DIR }}/debian-package\""
+        }
+      ],
+      "text": {
+        "en": "The program has dependency requirements for Debian package creation.",
+        "it": "Il programma ha requisiti di dipendenza per la creazione di pacchetti Debian."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.2",
+  "seconds": 94.560746113
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "path: path not normalised",
+      "text": "Il programma legge vari ambienti di configurazione come variabili di ambiente."
+    },
+    {
+      "reason": "path: path not normalised",
+      "text": "Il programma ha una licenza Apache-2.0 o MIT."
+    },
+    {
+      "reason": "path: path not normalised",
+      "text": "Il programma legge parametri di comando come --panels e --terminal-width."
+    },
+    {
+      "reason": "file \"hexyl.1.md\" is not in the source",
+      "text": "L'applica il comando `hexyl` per visualizzare file in terminale."
+    },
+    {
+      "reason": "file \"hexyl.1.md\" is not in the source",
+      "text": "L'applica i flag `-o` e `-n` per modificare la posizione di visualizzazione del file."
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "L'applica il modo `--include` per leggere file da file invece che da terminale."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "faq.3",
+  "seconds": 98.193726561
+}

@@ -650,7 +650,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Comparison data unavailable	Az összehasonlítási adatok nem érhetők el
 	Complete requirements first, then documented coverage and name.	Előbb a teljesített követelmények, majd a dokumentált lefedettség és a név.
 	Confirmed	Megerősítve
-	Coverage counts confirmed features only. Partial and unverified remain separate.	A lefedettség csak a megerősített funkciókat számolja. A részleges és az ellenőrizetlen külön marad.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	A lefedettség a megerősített funkciókat a dokumentált állapotúak között számolja. A nem talált funkciók „Ellenőrizendő” címkével jelennek meg, és nem csökkentik.
+	To verify: {n}	Ellenőrizendő: {n}
 	Documented coverage	Dokumentált lefedettség
 	Evidence checked	Ellenőrzött bizonyítékok
 	Features to compare	Összehasonlítandó funkciók

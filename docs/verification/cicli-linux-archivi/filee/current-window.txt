@@ -1,0 +1,6 @@
+title=Filee
+WM_CLASS(STRING) = "Filee", "Filee"
+WM_NAME(STRING) = "Filee"
+_NET_WM_PID(CARDINAL) = 35
+  Width: 1080
+  Height: 760

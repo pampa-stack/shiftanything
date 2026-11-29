@@ -829,6 +829,7 @@ pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool)
 /// SHA-256 ([`crate::pending::reviewed_archive_digest`]), whatever GitHub said. GitHub publishes
 /// no digest for these files; a release saved before the receipt existed gets it here too.
 pub fn add_reviewed_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
+    crate::archivi_linux::add_digests(repo, tag, assets);
     for asset in assets {
         if let Some(digest) = crate::pending::reviewed_archive_digest(repo, tag, &asset.name) {
             asset.sha256 = Some(digest.to_string());

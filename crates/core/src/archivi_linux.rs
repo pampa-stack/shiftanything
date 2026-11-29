@@ -1,0 +1,349 @@
+//! App folders that their publishers ship as a `.tar.gz` and that the launcher installs on Linux
+//! x86_64 only.
+//!
+//! The rule is the one Windows MSIs and Umi-OCR follow (`docs/install-sources.md`, #104): a version
+//! is installed only with a receipt for its file (name, size, SHA-256), added in the change that
+//! records its install, open, update, reopen and removal on that system. A release without a receipt
+//! is never offered; the check offers the newest one that has one. Every recipe declares the layout of
+//! its folder (the program that starts it, what the user keeps, the libraries and programs it needs
+//! from the system), measured on the real archives (`docs/verification/cicli-linux-archivi`).
+//!
+//! The archive is a different package from the `bin/<app>` tarball (`PackageKind::TarGz`): it is
+//! [`PackageKind::TarGzFolder`], unpacked by the launcher's own `archive_tree`.
+//!
+//! Nothing here changes the answer for another system or another app: the hooks in
+//! [`crate::platform`] look at Linux x86_64 and at the ids below.
+
+use crate::PackageKind;
+use crate::pending::{ArchiveLayout, Receipt, SystemLibrary, UserFolder};
+use crate::release::{Asset, Release, download_prefix, is_hex64, release_tag_version};
+
+/// A program the app starts from the system, not from its folder, and the Debian/Ubuntu package with it.
+pub struct SystemProgram {
+    /// File name looked up in `PATH`.
+    pub name: &'static str,
+    /// Debian and Ubuntu package that installs it.
+    pub debian_package: &'static str,
+}
+
+/// How much a reviewed archive may unpack to: measured on the receipts' files with a margin, so an
+/// archive that is not the reviewed one fails the extraction instead of filling the disk.
+pub struct Limits {
+    /// Most entries (files, folders, links) the archive may hold.
+    pub entries: usize,
+    /// Most bytes of file content the archive may unpack to.
+    pub bytes: u64,
+}
+
+/// One reviewed `.tar.gz` app folder.
+pub struct ArchiveRecipe {
+    /// The catalog id.
+    pub id: &'static str,
+    /// The only repository whose releases are read for this app.
+    pub repo: &'static str,
+    /// How the folder is run and what of it is the user's.
+    pub layout: ArchiveLayout,
+    /// Path of the app's own icon (PNG) inside its folder, used when the catalog has none.
+    pub icon: Option<&'static str>,
+    /// Menu categories of the entry.
+    pub categories: &'static str,
+    /// The window class the app declares (`xprop WM_CLASS`).
+    pub wm_class: Option<&'static str>,
+    /// Programs the app needs from the system besides the libraries of `layout`.
+    pub programs: &'static [SystemProgram],
+    /// Bounds of the unpacking.
+    pub limits: Limits,
+    /// The archive has no folder around its files: the files go straight into the app folder.
+    pub flat: bool,
+    /// The files that completed the cycle, one per release.
+    pub receipts: &'static [Receipt],
+}
+
+/// The install identity of Filee: what native detection, the menu entry and the removal bind to.
+pub const FILEE: crate::CraftApp = crate::CraftApp {
+    id: "filee",
+    name: "Filee",
+    tagline: "Local drag-and-drop converter for images and other files",
+    repo: "KnifeLemon/Filee",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [106, 90, 205],
+    ink_light: [62, 50, 140],
+    ink_dark: [186, 176, 250],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Myeonggu Kim and Filee contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://filee.sh"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+// ARCHIVE-IDENTITIES-END
+
+/// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
+pub static RECIPES: &[ArchiveRecipe] = &[
+    // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
+    // program because the archive ships the (empty) marker `filee.portable`; nothing else is written
+    // inside the folder (`docs/verification/cicli-linux-archivi/filee/scritture.txt`).
+    ArchiveRecipe {
+        id: "filee",
+        repo: "KnifeLemon/Filee",
+        layout: ArchiveLayout {
+            entry: "Filee",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: Some("filee.png"),
+        categories: "Utility;FileTools;",
+        wm_class: Some("Filee"),
+        programs: &[],
+        limits: Limits { entries: 720, bytes: 400_000_000 },
+        flat: false,
+        receipts: &[
+            Receipt {
+                tag: "v2.4.1",
+                name: "Filee-2.4.1-linux-x64.tar.gz",
+                size: 132_047_012,
+                sha256: "2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea",
+            },
+            Receipt {
+                tag: "v2.5.0",
+                name: "Filee-2.5.0-linux-x64.tar.gz",
+                size: 146_489_623,
+                sha256: "ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900",
+            },
+        ],
+    },
+    // ARCHIVE-RECIPES-END
+];
+
+const NO_LIBRARIES: [SystemLibrary; 0] = [];
+
+/// The recipe of the first of `stems` that has one.
+pub fn recipe(stems: &[&str]) -> Option<&'static ArchiveRecipe> {
+    RECIPES.iter().find(|recipe| stems.contains(&recipe.id))
+}
+
+/// The recipe of an app, only when its repository is the reviewed one.
+pub fn recipe_of(id: &str, repo: &str) -> Option<&'static ArchiveRecipe> {
+    RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo)
+}
+
+/// The layout of the app `id`, for the installer's shared archive code.
+pub fn layout(id: &str) -> Option<&'static ArchiveLayout> {
+    RECIPES.iter().find(|recipe| recipe.id == id).map(|recipe| &recipe.layout)
+}
+
+/// Whether `asset` is the reviewed `.tar.gz` of `release`: the exact release, file name, URL, size
+/// and SHA-256 of one receipt. A digest that GitHub reports for the file must be the receipt's.
+pub fn asset_matches(recipe: &ArchiveRecipe, release: &Release, asset: &Asset) -> bool {
+    let Some(version) = release.version.as_ref() else {
+        return false;
+    };
+    let Some(receipt) = recipe.receipts.iter().find(|receipt| receipt.tag == release.tag) else {
+        return false;
+    };
+    !release.prerelease
+        && version.pre.is_empty()
+        && version.build.is_empty()
+        && release_tag_version(recipe.repo, &release.tag).as_ref() == Some(version)
+        && asset.name == receipt.name
+        && asset.url == format!("{}{}/{}", download_prefix(recipe.repo), release.tag, receipt.name)
+        && asset.size == receipt.size
+        && is_hex64(receipt.sha256)
+        && asset.sha256.as_deref() == Some(receipt.sha256)
+}
+
+/// Gives each asset of `repo`'s release `tag` that has a receipt the receipt's SHA-256 when the
+/// publisher's own list gave none. A digest that is already there stays, so a different one makes
+/// the asset fail [`asset_matches`] instead of being overwritten.
+pub fn add_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
+    let Some(recipe) = RECIPES.iter().find(|recipe| recipe.repo == repo) else {
+        return;
+    };
+    for asset in assets {
+        if asset.sha256.is_none()
+            && let Some(receipt) = recipe.receipts.iter().find(|receipt| receipt.tag == tag && receipt.name == asset.name)
+        {
+            asset.sha256 = Some(receipt.sha256.to_string());
+        }
+    }
+}
+
+/// The kind of package every recipe here installs.
+pub const KIND: PackageKind = PackageKind::TarGzFolder;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Arch, Os, Platform};
+
+    fn release_of(recipe: &ArchiveRecipe, receipt: &Receipt) -> (Release, Asset) {
+        let asset = Asset {
+            name: receipt.name.into(),
+            size: receipt.size,
+            url: format!("{}{}/{}", download_prefix(recipe.repo), receipt.tag, receipt.name),
+            sha256: Some(receipt.sha256.into()),
+        };
+        let release = Release {
+            tag: receipt.tag.into(),
+            version: release_tag_version(recipe.repo, receipt.tag),
+            assets: vec![asset.clone()],
+            ..Release::default()
+        };
+        (release, asset)
+    }
+
+    fn catalog(id: &str) -> &'static crate::curated::App {
+        crate::curated::apps().iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog"))
+    }
+
+    #[test]
+    fn every_recipe_is_a_catalogued_app_of_its_own_repository_with_two_distinct_stable_receipts() {
+        let mut ids = std::collections::BTreeSet::new();
+        for recipe in RECIPES {
+            assert!(ids.insert(recipe.id), "{} twice", recipe.id);
+            let app = catalog(recipe.id);
+            assert_eq!(app.repo, format!("https://github.com/{}", recipe.repo), "{}", recipe.id);
+            assert!(app.stars.as_ref().is_some_and(|stars| stars.count > 1_000), "{} needs more than 1000 stars", recipe.id);
+            assert!(recipe.receipts.len() >= 2, "{} needs the two releases of its cycle", recipe.id);
+            let tags: std::collections::BTreeSet<_> = recipe.receipts.iter().map(|receipt| receipt.tag).collect();
+            let sums: std::collections::BTreeSet<_> = recipe.receipts.iter().map(|receipt| receipt.sha256).collect();
+            assert_eq!((tags.len(), sums.len()), (recipe.receipts.len(), recipe.receipts.len()), "{}", recipe.id);
+            for receipt in recipe.receipts {
+                assert!(is_hex64(receipt.sha256) && receipt.sha256 == receipt.sha256.to_ascii_lowercase(), "{}", receipt.name);
+                assert!(receipt.name.ends_with(".tar.gz") && receipt.size > 1_000_000, "{}", receipt.name);
+                let version = release_tag_version(recipe.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
+                assert!(version.pre.is_empty() && version.build.is_empty(), "{} is not a stable release", receipt.tag);
+            }
+        }
+    }
+
+    #[test]
+    fn a_layout_stays_inside_its_folder_and_names_its_entry() {
+        for recipe in RECIPES {
+            let layout = &recipe.layout;
+            let inside =
+                |path: &str| !path.is_empty() && std::path::Path::new(path).components().all(|part| matches!(part, std::path::Component::Normal(_)));
+            assert!(inside(layout.entry) && !layout.entry.contains('/'), "{}", recipe.id);
+            assert!(layout.keep.iter().all(|path| inside(path)), "{}", recipe.id);
+            assert!(
+                layout.user_folders.iter().all(|folder| inside(folder.path) && folder.shipped.iter().all(|name| inside(name) && !name.contains('/'))),
+                "{}",
+                recipe.id
+            );
+            assert!(recipe.icon.is_none_or(inside), "{}", recipe.id);
+            assert!(recipe.limits.entries > 0 && recipe.limits.bytes > 0, "{}", recipe.id);
+            // The user's data are named by folder in `user_folders`; a `keep` entry is one file, so no
+            // path is on both lists.
+            for kept in layout.keep {
+                assert!(
+                    !layout.user_folders.iter().any(|folder| std::path::Path::new(kept).starts_with(folder.path)),
+                    "{} keeps {kept} twice",
+                    recipe.id
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn only_the_exact_reviewed_files_pass_the_asset_gate() {
+        for recipe in RECIPES {
+            for receipt in recipe.receipts {
+                let (release, asset) = release_of(recipe, receipt);
+                assert!(asset_matches(recipe, &release, &asset), "{} should pass", receipt.name);
+                let tampered = [
+                    Asset { size: asset.size + 1, ..asset.clone() },
+                    Asset { sha256: Some("0".repeat(64)), ..asset.clone() },
+                    Asset { sha256: None, ..asset.clone() },
+                    Asset { name: format!("other-{}", asset.name), ..asset.clone() },
+                    Asset { url: asset.url.replace(recipe.repo, "someone-else/fork"), ..asset.clone() },
+                ];
+                for bad in tampered {
+                    assert!(!asset_matches(recipe, &release, &bad), "{bad:?} must fail");
+                }
+                assert!(!asset_matches(recipe, &Release { prerelease: true, ..release.clone() }, &asset));
+                assert!(!asset_matches(recipe, &Release { tag: format!("{}-rc1", release.tag), ..release.clone() }, &asset));
+                assert!(!asset_matches(recipe, &Release { version: None, ..release.clone() }, &asset));
+            }
+            // A release whose file is right but whose tag has no receipt is refused.
+            let (mut unknown, asset) = release_of(recipe, &recipe.receipts[1]);
+            unknown.tag = "v0.0.1".into();
+            unknown.version = release_tag_version(recipe.repo, "v0.0.1");
+            assert!(!asset_matches(recipe, &unknown, &asset));
+        }
+    }
+
+    #[test]
+    fn a_digest_from_the_publisher_stays_and_a_missing_one_comes_from_the_receipt() {
+        for recipe in RECIPES {
+            let receipt = &recipe.receipts[0];
+            let name = receipt.name.to_string();
+            let asset =
+                |sha256: Option<&str>| Asset { name: name.clone(), size: receipt.size, url: String::new(), sha256: sha256.map(str::to_string) };
+            let mut assets = [asset(None), asset(Some(&"a".repeat(64)))];
+            add_digests(recipe.repo, receipt.tag, &mut assets);
+            assert_eq!(assets[0].sha256.as_deref(), Some(receipt.sha256));
+            assert_eq!(assets[1].sha256.as_deref(), Some("a".repeat(64).as_str()), "a different digest is never overwritten");
+            let mut other_tag = [asset(None)];
+            add_digests(recipe.repo, "v0.0.1", &mut other_tag);
+            assert_eq!(other_tag[0].sha256, None);
+            let mut other_repo = [asset(None)];
+            add_digests("someone-else/fork", receipt.tag, &mut other_repo);
+            assert_eq!(other_repo[0].sha256, None);
+        }
+    }
+
+    #[test]
+    fn the_archives_install_on_linux_x64_and_nowhere_else() {
+        use crate::platform::pick_asset;
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let all = [PackageKind::AppImage, PackageKind::TarGz, PackageKind::TarXz, KIND];
+        for recipe in RECIPES {
+            for receipt in recipe.receipts {
+                let (release, asset) = release_of(recipe, receipt);
+                let picked = pick_asset(&release, &[recipe.id], linux, &all).map(|(picked, kind)| (picked.name.clone(), kind));
+                assert_eq!(picked, Some((asset.name.clone(), KIND)), "{}", receipt.name);
+                // The app folder is its own kind: asking only for the old tarballs finds nothing.
+                assert!(pick_asset(&release, &[recipe.id], linux, &[PackageKind::AppImage, PackageKind::TarGz, PackageKind::TarXz]).is_none());
+                // A file of another size is not the reviewed one.
+                let mut changed = release.clone();
+                changed.assets[0].size -= 1;
+                assert!(pick_asset(&changed, &[recipe.id], linux, &all).is_none());
+                for platform in [
+                    Platform { os: Os::Linux, arch: Arch::Arm64 },
+                    Platform { os: Os::Windows, arch: Arch::X64 },
+                    Platform { os: Os::MacOs, arch: Arch::Arm64 },
+                    Platform { os: Os::MacOs, arch: Arch::X64 },
+                    Platform { os: Os::FreeBsd, arch: Arch::X64 },
+                ] {
+                    assert!(pick_asset(&release, &[recipe.id], platform, &all).is_none(), "{} on {platform:?}", recipe.id);
+                }
+            }
+            assert!(crate::platform::reviewed_recipe_on(&[recipe.id], linux));
+            assert!(!crate::platform::reviewed_recipe_on(&[recipe.id], Platform { os: Os::Windows, arch: Arch::X64 }));
+        }
+    }
+
+    #[test]
+    fn the_manifest_lists_exactly_the_apps_that_have_a_recipe_here() {
+        let manifest: serde_json::Value =
+            serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap();
+        let linux: Vec<&str> = manifest["linux"]["x64"].as_array().unwrap().iter().filter_map(|id| id.as_str()).collect();
+        for recipe in RECIPES {
+            assert!(linux.contains(&recipe.id), "{} has a recipe and a cycle but is not in the Linux manifest", recipe.id);
+        }
+    }
+
+    #[test]
+    fn no_other_app_gets_an_archive_recipe() {
+        assert!(recipe(&["umi-ocr"]).is_none());
+        assert!(recipe_of("filee", "someone-else/fork").is_none());
+        assert!(layout("nothing").is_none());
+    }
+}

@@ -295,6 +295,20 @@ struct Failure {
     put_back: Option<PutBack>,
 }
 
+/// What `process::is_running` looks for: the entry of the installed copy, or its folder for an
+/// app folder from a `.tar.gz` (see `archivi_gz::running_target`).
+fn running_target(app: &CraftApp, entry: &Path) -> PathBuf {
+    #[cfg(target_os = "linux")]
+    {
+        archivi_gz::running_target(app, entry)
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = app;
+        entry.to_path_buf()
+    }
+}
+
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
 /// way an update does. A macOS bundle is moved aside and moved back if the swap fails. An
 /// AppImage the launcher installed (`previous` records it) is renamed in whole, and the old file
@@ -412,6 +426,20 @@ fn install_at_with_profile(
             archive_tree::check_system(app, layout, job.paths)?;
         }
     }
+    if kind == PackageKind::TarGzFolder {
+        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset))
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
+        #[cfg(target_os = "linux")]
+        if let Some(recipe) = recipe {
+            archivi_gz::check_system(app, recipe, job.paths)?;
+        }
+    }
     if kind == PackageKind::MacTarGz {
         let ruffle = artcraft_launcher_core::curated::RUFFLE;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
@@ -464,7 +492,7 @@ fn install_at_with_profile(
     let destination = msi_update_folder(app, kind, existing, destination);
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
-        && process::is_running(Path::new(&inst.location))
+        && process::is_running(&running_target(app, Path::new(&inst.location)))
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -713,6 +741,14 @@ fn install_at_with_profile(
         PackageKind::TarGz => freebsd::install_tree(app, &file, job.paths).map(|(bin, files, root)| Some(record(&version, kind, bin, files, root))),
         #[cfg(target_os = "linux")]
         PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        #[cfg(target_os = "linux")]
+        PackageKind::TarGzFolder => match artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+            Some(recipe) => archivi_gz::install(app, &file, recipe, job.paths).map(|path| {
+                let files = linux::integrate(app, &path, &[], previous);
+                Some(record(&version, kind, path, files, false))
+            }),
+            None => Err("This archive has not been verified for this system.".into()),
+        },
         #[cfg(target_os = "linux")]
         PackageKind::TarXz => match artcraft_launcher_core::pending::archive_layout(app.id) {
             Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| {
@@ -1009,6 +1045,11 @@ fn destination(
     locations: &InstallLocations,
 ) -> Result<Option<PathBuf>, String> {
     if kind == PackageKind::PortableZip && previous.is_some_and(|record| record.kind == PackageKind::PortableZip) {
+        return Ok(None);
+    }
+    // An app folder always goes to the launcher's own apps folder: the folder the person chose is for
+    // AppImages and the like, and must not make an app that has no AppImage uninstallable.
+    if kind == PackageKind::TarGzFolder {
         return Ok(None);
     }
     if let Some(inst) = existing {
@@ -1473,7 +1514,7 @@ pub fn uninstall(
         return Err(msg);
     }
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
-        && process::is_running(&path)
+        && process::is_running(&running_target(app, &path))
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -1503,7 +1544,7 @@ pub fn uninstall(
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths),
         // A folder unpacked from a reviewed .tar.xz: everything goes except the settings files.
         #[cfg(target_os = "linux")]
-        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarXz) => {
+        InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
                 Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
                 None => Err("the launcher has no recipe for this archive".into()),
@@ -1961,6 +2002,7 @@ pub(crate) mod linux {
         // is never offered inside the sandbox. Release selection picks it for no other app.
         if !is_flatpak {
             kinds.push(PackageKind::TarXz);
+            kinds.push(PackageKind::TarGzFolder);
         }
         kinds
     }
@@ -2408,6 +2450,8 @@ pub(crate) mod linux {
 
 #[cfg(target_os = "linux")]
 mod archive_tree;
+#[cfg(target_os = "linux")]
+mod archivi_gz;
 
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;
@@ -5904,7 +5948,7 @@ mod tests {
 
         // The reviewed app folder runs on the host: offered outside the sandbox, after the others.
         for (appimage, flatpak, deb) in [(true, true, true), (false, false, false), (false, true, false)] {
-            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarXz));
+            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarGzFolder));
         }
         for flatpak in [true, false] {
             assert!(!order_available_kinds(true, false, flatpak, false, false, false).contains(&PackageKind::TarXz));

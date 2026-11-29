@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.8.4
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\wasabi-wallet-v2.8.4.json
+OFFICIAL https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4.msi bytes=99340288 sha256=fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f
+PINNED v2.8.4 from GitHub
+AFTER version=2.8.4 source=Msi location=C:\Program Files\WasabiWallet\wassabee.exe package={D225F5A0-233A-4A21-A410-EEA5F95DA2A1}
+VERIFIED Wasabi-2.8.4.msi v2.8.4 bytes=99340288 sha256=fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f
+PASS install 23.5s: Wasabi Wallet installed: 2.8.4
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\wasabi-wallet.txt
+### launch
+BEFORE version=2.8.4 source=Msi location=C:\Program Files\WasabiWallet\wassabee.exe package={D225F5A0-233A-4A21-A410-EEA5F95DA2A1}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name        Id MainWindowTitle FileVersion Path                                      
+----        -- --------------- ----------- ----                                      
+wassabee 12396 Wasabi Wallet   2.8.4.0     C:\Program Files\WasabiWallet\wassabee.exe
+
+
+
+### window
+WINDOW 152 85 1112 628 Wasabi Wallet
+### close
+
+Name        Id MainWindowTitle FileVersion Path                                      
+----        -- --------------- ----------- ----                                      
+wassabee 12396 Wasabi Wallet   2.8.4.0     C:\Program Files\WasabiWallet\wassabee.exe
+
+
+
+CLOSED 1
+### update v2.8.5
+BEFORE version=2.8.4 source=Msi location=C:\Program Files\WasabiWallet\wassabee.exe package={D225F5A0-233A-4A21-A410-EEA5F95DA2A1}
+RELEASE_JSON C:\sq\wax\releases\wasabi-wallet-v2.8.5.json
+OFFICIAL https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5.msi bytes=98742272 sha256=6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9
+AFTER version=2.8.5 source=Msi location=C:\Program Files\WasabiWallet\wassabee.exe package={5B13AB43-096D-4914-867B-05373B657E74}
+VERIFIED Wasabi-2.8.5.msi v2.8.5 bytes=98742272 sha256=6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9
+PASS update 21.6s: Wasabi Wallet updated to 2.8.5
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\WasabiWallet\wassabee.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=2.8.5 source=Msi location=C:\Program Files\WasabiWallet\wassabee.exe package={5B13AB43-096D-4914-867B-05373B657E74}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                      
+----       -- --------------- ----------- ----                                      
+wassabee 4764 Wasabi Wallet   2.8.5.0     C:\Program Files\WasabiWallet\wassabee.exe
+
+
+
+### window
+WINDOW 152 85 1112 628 Wasabi Wallet
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                      
+----       -- --------------- ----------- ----                                      
+wassabee 4764 Wasabi Wallet   2.8.5.0     C:\Program Files\WasabiWallet\wassabee.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=2.8.5 source=Msi location=C:\Program Files\WasabiWallet\wassabee.exe package={5B13AB43-096D-4914-867B-05373B657E74}
+AFTER none
+PASS uninstall 7.4s: Wasabi Wallet was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\wasabi-wallet.txt
+EXE_PRESENT C:\Program Files\WasabiWallet\wassabee.exe = False
+UNINSTALL_ENTRIES_LEFT=0

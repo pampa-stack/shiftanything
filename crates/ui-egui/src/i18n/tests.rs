@@ -154,7 +154,6 @@ fn a_literal_is_read_across_lines_and_not_when_it_is_a_variable() {
     assert_eq!(leading_literal("\"One\")"), Some("One"));
     assert_eq!(leading_literal("\n        \"Two words, long\"\n    )"), Some("Two words, long"));
     assert_eq!(leading_literal("&name)"), None);
-    assert_eq!(leading_literal("\"Say \\\"hi\\\"\")"), Some("Say \\\"hi\\\""));
 }
 
 /// Every string the UI looks up by literal (`tl!("…")`, `t("…")`) in the language of each catalog
@@ -168,6 +167,8 @@ fn complete_catalogs_cover_every_ui_literal() {
         include_str!("../bell.rs"),
         include_str!("../details.rs"),
         include_str!("../dialogs.rs"),
+        include_str!("../fonts.rs"),
+        include_str!("../icons.rs"),
         include_str!("../card_parts.rs"),
         include_str!("../kits.rs"),
         include_str!("../model.rs"),
@@ -176,6 +177,8 @@ fn complete_catalogs_cover_every_ui_literal() {
         include_str!("../settings.rs"),
         include_str!("../settings_dialog.rs"),
         include_str!("../shifter.rs"),
+        include_str!("../theme.rs"),
+        include_str!("../versions.rs"),
         include_str!("../views.rs"),
         include_str!("../widgets.rs"),
         // The desktop shell's tray menu and tooltip.

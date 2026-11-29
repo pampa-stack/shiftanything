@@ -143,6 +143,10 @@
 	Pin to top	Закріпити вгорі
 	Unpin	Відкріпити
 	Pinned	Закріплені
+	Version pinned to {version}. Click to unlock.	Версію закріплено на {version}. Натисніть, щоб розблокувати.
+	Unlock version?	Розблокувати версію?
+	{app} is pinned to {version}. Follow the latest release instead?	Для {app} закріплено версію {version}. Перейти на найновішу версію?
+	Unlock	Розблокувати
 	Pin {name} to top	Закріпити {name} вгорі
 	Unpin {name}	Відкріпити {name}
 	Reorder {name}	Змінити порядок: {name}

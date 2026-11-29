@@ -22,6 +22,7 @@ import subprocess
 import sys
 import threading
 import time
+import tomllib
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,13 +32,16 @@ IMAGE = "shiftanything-controlli-pr"
 LABEL = "controlli-pr"
 MAX_ATTEMPTS = 3
 GB = 2**30
-LOG_DISK_LIMIT = 64 * 2**20
+LOG_HEAD = 8 * 2**20
+LOG_TAIL = 8 * 2**20
+LINE_LIMIT = 2000
+CACHE_MAX_AGE = 7 * 24 * 3600
 LOG_STEP_LIMIT = 120_000
 MAX_DESCRIPTION = 140
 IMAGE_MAX_AGE = 7 * 24 * 3600
 SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
 SAFE_SHA = re.compile(r"^[0-9a-f]{40}$")
-SAFE_PIN = re.compile(r"^[A-Za-z0-9_.-]+==[A-Za-z0-9_.!+-]+$")
+SAFE_PIN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*==[A-Za-z0-9][A-Za-z0-9_.!+-]*$")
 SAFE_PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
 ALLOWED_SOURCES = ("registry+https://github.com/rust-lang/crates.io-index", "git+https://github.com/storytold/")
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
@@ -97,7 +101,7 @@ def clean_text(text: str) -> str:
 def extract_keys(kind: str, text: str) -> Counter:
     """Le righe che dicono cosa è rotto, contate. Niente righe e colonne: si spostano quando cambia il file."""
     keys: Counter = Counter()
-    lines = clean_text(text).split("\n")
+    lines = [line[:LINE_LIMIT] for line in clean_text(text).split("\n")]
     if kind == "unittest":
         for line in lines:
             if re.match(r"^(FAIL|ERROR): ", line):
@@ -107,8 +111,18 @@ def extract_keys(kind: str, text: str) -> Counter:
             match = re.match(r"^Diff in (.+?)(?::\d+)?:?$", line)
             if match:
                 keys[f"fmt: {match.group(1)}"] += 1
+            elif line.startswith("error"):
+                keys[f"fmt: {line.strip()}"] += 1
     elif kind == "cargo":
+        binary_now = ""
         for index, line in enumerate(lines):
+            stripped = line.strip()
+            if stripped.startswith("Running ") and stripped.endswith(")") and "(" in stripped:
+                binary_now = re.sub(r"-[0-9a-f]{12,}$", "", Path(stripped[stripped.rindex("(") + 1:-1]).name)
+                continue
+            if stripped.startswith("Doc-tests "):
+                binary_now = stripped.replace("Doc-tests ", "doc-tests ", 1)[:80]
+                continue
             short = re.match(r"^(\S[^:]*?):\d+:\d+: error(?:\[[^\]]+\])?: (.*)$", line)
             if short:
                 keys[f"{short.group(1)}: {short.group(2).strip()}"] += 1
@@ -124,9 +138,9 @@ def extract_keys(kind: str, text: str) -> Counter:
                 continue
             failed = re.match(r"^test (.+) \.\.\. FAILED$", line)
             if failed:
-                keys[f"test {failed.group(1)}"] += 1
+                keys[f"test {failed.group(1)}" + (f" [{binary_now}]" if binary_now else "")] += 1
                 continue
-            abnormal = re.search(r"process didn't exit successfully: `([^`]*)` \(([^)]*)\)", line)
+            abnormal = re.search(r"process didn't exit successfully: `([^`\n]{0,300})` \(([^)\n]{0,100})\)", line)
             if abnormal:
                 binary = re.sub(r"-[0-9a-f]{12,}$", "", Path(abnormal.group(1).split()[0]).name)
                 keys[f"uscita anomala: {binary} ({abnormal.group(2)})"] += 1
@@ -224,9 +238,13 @@ def decide(statuses: list[dict]) -> str:
 
 
 def lock_problems(lock_text: str) -> list[str]:
-    """Sorgenti di `Cargo.lock` che non sono crates.io né storytold: non si scaricano mai."""
-    bad = {match.group(1) for match in re.finditer(r'^source = "([^"]+)"', lock_text, re.M)
-           if not match.group(1).startswith(ALLOWED_SOURCES)}
+    """Sorgenti di `Cargo.lock` che non sono crates.io né storytold: non si scaricano mai. Il file si legge come TOML."""
+    try:
+        data = tomllib.loads(lock_text)
+    except tomllib.TOMLDecodeError:
+        return ["Cargo.lock illeggibile"]
+    packages = list(data.get("package", [])) + list((data.get("patch") or {}).get("unused", []))
+    bad = {str(item["source"]) for item in packages if isinstance(item, dict) and item.get("source") and not str(item["source"]).startswith(ALLOWED_SOURCES)}
     return sorted(re.sub(r"^(\w+\+https?://[^/?#]+).*$", r"\1", item) for item in bad)
 
 
@@ -335,21 +353,45 @@ def git(copy: Path, *args: str, env_extra: dict[str, str] | None = None, check: 
 
 
 def remove_tree(path: Path) -> None:
-    """Cancella una cartella anche se il codice della PR ne ha tolto i permessi (chmod) dentro il contenitore."""
-    def fix(function, target, _error):
-        for item in (target, os.path.dirname(target)):
-            try:
-                os.chmod(item, 0o700)
-            except OSError:
-                pass
-        try:
-            function(target)
-        except OSError:
-            pass
-    if sys.version_info >= (3, 12):
-        shutil.rmtree(path, onexc=fix)
-    else:
-        shutil.rmtree(path, onerror=fix)
+    """Cancella una cartella (o un file, o un collegamento) anche se il codice della PR ne ha tolto i permessi dentro il contenitore.
+
+    Non segue mai i collegamenti simbolici. Se qualcosa resta, solleva l'errore: non si va avanti con una cartella sporca."""
+    path = Path(path)
+    if path.is_symlink() or path.is_file():
+        path.unlink()
+        return
+    if not path.exists():
+        return
+    folders, stack = [], [str(path)]
+    while stack:
+        folder = stack.pop()
+        os.chmod(folder, 0o700)
+        folders.append(folder)
+        with os.scandir(folder) as entries:
+            items = list(entries)
+        for entry in items:
+            if entry.is_dir(follow_symlinks=False):
+                stack.append(entry.path)
+            else:
+                os.unlink(entry.path)
+    for folder in reversed(folders):
+        os.rmdir(folder)
+
+
+def sanitize_links(tree: Path) -> int:
+    """Toglie dall'albero estratto i collegamenti simbolici che escono dall'albero o non portano a niente: sull'host e nel contenitore
+    (dove l'albero sta in /work) devono dire la stessa cosa, e un file letto dall'host non deve poter finire altrove."""
+    root, removed = os.path.realpath(tree), 0
+    for folder, folders, files in os.walk(tree):
+        for name in folders + files:
+            link = os.path.join(folder, name)
+            if not os.path.islink(link):
+                continue
+            inside = not os.path.isabs(os.readlink(link)) and os.path.exists(link) and (os.path.realpath(link) + os.sep).startswith(root + os.sep)
+            if not inside:
+                os.unlink(link)
+                removed += 1
+    return removed
 
 
 def free_bytes(path: Path) -> int:
@@ -391,7 +433,7 @@ class Checker:
         fresh = len(have) == 3 and have[0] == digest and have[1].isdigit() and time.time() - int(have[1]) < IMAGE_MAX_AGE
         if not fresh:
             self.say("Immagine da costruire o aggiornare")
-            build = run_tool(["docker", "build", "--pull", "--label", f"dockerfile.sha256={digest}", "--label", f"built.epoch={int(time.time())}",
+            build = run_tool(["docker", "build", "--pull", "--no-cache", "--label", f"dockerfile.sha256={digest}", "--label", f"built.epoch={int(time.time())}",
                               "-t", IMAGE, str(dockerfile.parent)], timeout=3600, check=False)
             if build.returncode != 0:
                 if not have:
@@ -455,7 +497,7 @@ class Checker:
         command = ["docker", "run", "--rm", "--init", "--name", name, "--label", LABEL, "--log-driver", "none", "--user", f"{os.getuid()}:{os.getgid()}",
                    "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", self.cfg.memory, "--memory-swap", self.cfg.memory,
                    "--cpus", self.cfg.cpus, "--cpu-shares", "128", "--pids-limit", "4096", "--oom-score-adj", "1000", "--stop-timeout", "5",
-                   "--read-only", "--tmpfs", "/tmp:rw,exec,size=3g", "-w", "/work"]
+                   "--read-only", "--tmpfs", "/tmp:rw,exec,size=3g", "--tmpfs", "/cargo:rw,exec,size=256m,mode=1777", "-w", "/work"]
         if not network:
             command += ["--network", "none"]
         for source, target, readonly in mounts:
@@ -465,6 +507,12 @@ class Checker:
         for key, value in env.items():
             command += ["-e", f"{key}={value}"]
         return command + [IMAGE, "bash", "-c", "set -o pipefail; " + script]
+
+    def cargo_mounts(self) -> list[tuple[Path, str, bool]]:
+        """Solo `registry` e `git` della cache si salvano: `bin` e `config.toml` di CARGO_HOME stanno in memoria e muoiono col contenitore."""
+        for name in ("registry", "git"):
+            (self.cargo / name).mkdir(parents=True, exist_ok=True)
+        return [(self.cargo / "registry", "/cargo/registry", False), (self.cargo / "git", "/cargo/git", False)]
 
     def container_env(self, step_key: str, role: str, pins: list[str]) -> dict[str, str]:
         return {"HOME": "/tmp", "CARGO_HOME": "/cargo", "RUSTUP_TOOLCHAIN": "stable", "CARGO_TARGET_DIR": "/target", "CARGO_NET_OFFLINE": "true",
@@ -478,13 +526,25 @@ class Checker:
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=tool_env())
 
         def drain() -> None:
-            written = 0
+            """Tiene l'inizio e la fine dell'output: le righe che decidono (riassunto dei test, errori di compilazione) stanno in fondo."""
+            written, tail, dropped = 0, bytearray(), False
             with log_path.open("wb") as handle:
                 for chunk in iter(lambda: process.stdout.read(65536), b""):
-                    if written < LOG_DISK_LIMIT:
-                        handle.write(chunk[:LOG_DISK_LIMIT - written])
+                    if written < LOG_HEAD:
+                        take = chunk[:LOG_HEAD - written]
+                        handle.write(take)
                         handle.flush()
-                        written += len(chunk)
+                        written += len(take)
+                        chunk = chunk[len(take):]
+                    if chunk:
+                        tail += chunk
+                        if len(tail) > LOG_TAIL:
+                            del tail[:len(tail) - LOG_TAIL]
+                            dropped = True
+                if tail:
+                    if dropped:
+                        handle.write(b"\n[... output troncato ...]\n")
+                    handle.write(bytes(tail))
 
         reader = threading.Thread(target=drain, daemon=True)
         reader.start()
@@ -526,12 +586,12 @@ class Checker:
         wheels = base / "wheels"
         wheels.mkdir(exist_ok=True)
         parts = (["cargo fetch --locked"] if fetch_cargo else []) + (
-            ["python3 -m pip download --quiet --only-binary=:all: --dest /wheels " + " ".join(pins)] if pins else [])
+            ["python3 -m pip download --quiet --only-binary=:all: --index-url https://pypi.org/simple --dest /wheels -- " + " ".join(pins)] if pins else [])
         if not parts:
             return ""
         script = " && ".join(parts)
-        mounts = [(base / "src", "/work", True), (self.cargo, "/cargo", False), (wheels, "/wheels", False)]
-        env = {**self.container_env("prepare", role, pins), "CARGO_NET_OFFLINE": "false"}
+        mounts = [(base / "src", "/work", True), *self.cargo_mounts(), (wheels, "/wheels", False)]
+        env = {**self.container_env("prepare", role, pins), "CARGO_NET_OFFLINE": "false", "PIP_CONFIG_FILE": "/dev/null", "PIP_DISABLE_PIP_VERSION_CHECK": "1"}
         self.counter += 1
         name = f"controlli-{os.getpid()}-{self.counter}"
         timeout = self.budget(pr_deadline)
@@ -551,7 +611,7 @@ class Checker:
             return Run("error", reason="tempo del giro scaduto")
         target = self.cfg.state / "target" / role
         target.mkdir(parents=True, exist_ok=True)
-        mounts = [(base / "src", "/work", False), (self.cargo, "/cargo", False), (target, "/target", False), (base / "wheels", "/wheels", True)]
+        mounts = [(base / "src", "/work", False), *self.cargo_mounts(), (target, "/target", False), (base / "wheels", "/wheels", True)]
         self.counter += 1
         name = f"controlli-{os.getpid()}-{self.counter}"
         log_path = base / f"{step.key}.log"
@@ -560,14 +620,15 @@ class Checker:
                                           name, timeout, log_path)
         seconds = time.monotonic() - started
         text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
+        shown = trim_log(clean_text(text))
         if reason:
-            return Run("error", seconds, reason, log=text)
+            return Run("error", seconds, reason, log=shown)
         count = unittest_count(text) if step.kind == "unittest" else None
         if code == 0 and count == 0:
-            return Run("fail", seconds, keys=Counter({"nessun test eseguito": 1}), log=text)
+            return Run("fail", seconds, keys=Counter({"nessun test eseguito": 1}), log=shown)
         if code == 0:
-            return Run("ok", seconds, log=text)
-        return Run("fail", seconds, keys=extract_keys(step.kind, text), log=text)
+            return Run("ok", seconds, log=shown)
+        return Run("fail", seconds, keys=extract_keys(step.kind, text), log=shown)
 
     def purge_sources(self) -> None:
         """Cancella i sorgenti già estratti delle dipendenze: una PR non può lasciarli sporchi alla prossima."""
@@ -583,6 +644,7 @@ class Checker:
         git(self.cfg.copy, "read-tree", sha, env_extra=env)
         git(self.cfg.copy, "checkout-index", "-a", "-f", f"--prefix={dest}/", env_extra=env)
         index.unlink(missing_ok=True)
+        sanitize_links(dest)
         remove_tree(dest / ".cargo")
         trusted = self.cfg.copy / ".cargo"
         if trusted.is_dir():
@@ -604,11 +666,14 @@ class Checker:
 
     # --- cache dei risultati del ramo base
     def cache_path(self, base_sha: str, step: Step) -> Path:
-        return self.cfg.state / "base" / f"{self.image_id}-{base_sha[:16]}" / f"{step.key}.json"
+        script = hashlib.sha256(step.script.encode()).hexdigest()[:8]
+        return self.cfg.state / "base" / f"{self.image_id}-{base_sha[:16]}" / f"{step.key}-{script}.json"
 
     def cache_read(self, base_sha: str, step: Step) -> Run | None:
         path = self.cache_path(base_sha, step)
         try:
+            if time.time() - path.stat().st_mtime > CACHE_MAX_AGE:
+                return None
             data = json.loads(path.read_text(encoding="utf-8"))
             return Run(data["status"], data["seconds"], keys=Counter(data["keys"]))
         except (OSError, ValueError, KeyError):
@@ -647,35 +712,42 @@ class Checker:
             return self.publish(number, sha, runs, bases, started)
         except Exception as error:  # un guasto di una PR non ferma le altre
             self.say(f"PR {number}: errore interno: {error}")
+            for step in STEPS:
+                self.post(sha, step.context, "error", "errore interno del giro")
             self.post(sha, SUMMARY, "error", f"errore interno del giro: {type(error).__name__}")
             return "interno"
         finally:
-            remove_tree(head_dir)
-            remove_tree(self.work / f"base-{number}")
+            for leftover in (head_dir, self.work / f"base-{number}"):
+                try:
+                    remove_tree(leftover)
+                except OSError as error:
+                    self.say(f"Cartella non cancellata ({leftover.name}): {error}")
 
-    def head_runs(self, head_dir: Path, pr_deadline: float) -> dict[str, Run]:
-        source = head_dir / "src"
+    def inspect_tree(self, source: Path) -> tuple[dict[str, str], list[str]]:
+        """Regole sull'albero estratto, prima di scaricare qualunque cosa: sorgenti ammesse in `Cargo.lock`, ruote Python fissate bene.
+        Vale per la testa e per il punto di partenza. Restituisce i motivi di rifiuto per `cargo` e `wheels`, e le ruote."""
+        policy: dict[str, str] = {}
+        pins: list[str] = []
         lock = source / "Cargo.lock"
         problems = lock_problems(lock.read_text(encoding="utf-8", errors="replace")) if lock.is_file() else []
-        prepared: dict[str, str] = {}
-        pins: list[str] = []
+        if problems:
+            policy["cargo"] = "Cargo.lock: sorgente non ammessa: " + " ".join(problems)
         try:
             pins = read_pins(source)
         except ValueError as error:
-            prepared["wheels"] = str(error)
-        if problems:
-            prepared["cargo"] = "Cargo.lock: sorgente non ammessa: " + " ".join(problems)
-        reason = self.prepare("head", head_dir, pins, pr_deadline, fetch_cargo=not problems)
+            policy["wheels"] = str(error)
+        return policy, pins
+
+    def head_runs(self, head_dir: Path, pr_deadline: float) -> dict[str, Run]:
+        policy, pins = self.inspect_tree(head_dir / "src")
+        prepared: dict[str, str] = {}
+        reason = self.prepare("head", head_dir, [] if "wheels" in policy else pins, pr_deadline, fetch_cargo="cargo" not in policy)
         if reason:
-            if not problems:
-                prepared["cargo"] = reason
-            prepared.setdefault("wheels", reason)
+            prepared = {"cargo": reason, "wheels": reason}
         runs: dict[str, Run] = {}
         for step in STEPS:
-            if step.needs == ("cargo",) and problems:
-                runs[step.key] = Run("fail", reason=prepared["cargo"])
-            else:
-                runs[step.key] = self.run_step("head", step, head_dir, pins, pr_deadline, prepared)
+            refused = next((policy[need] for need in step.needs if need in policy), "")
+            runs[step.key] = Run("fail", reason=refused) if refused else self.run_step("head", step, head_dir, pins, pr_deadline, prepared)
             self.say(f"  {step.key}: {runs[step.key].status} {format_seconds(runs[step.key].seconds)}")
         return runs
 
@@ -693,14 +765,12 @@ class Checker:
         if missing:
             base_dir = self.work / f"base-{number}"
             self.extract(base_sha, base_dir / "src")
-            try:
-                base_pins = read_pins(base_dir / "src")
-            except ValueError:
-                base_pins = []
-            reason = self.prepare("base", base_dir, base_pins, pr_deadline)
+            policy, pins = self.inspect_tree(base_dir / "src")
+            reason = self.prepare("base", base_dir, [] if "wheels" in policy else pins, pr_deadline, fetch_cargo="cargo" not in policy)
             prepared = {"cargo": reason, "wheels": reason} if reason else {}
             for step in missing:
-                results[step.key] = self.run_step("base", step, base_dir, base_pins, pr_deadline, prepared)
+                refused = next((policy[need] for need in step.needs if need in policy), "")
+                results[step.key] = Run("error", reason="ramo base: " + refused) if refused else self.run_step("base", step, base_dir, pins, pr_deadline, prepared)
                 self.cache_write(base_sha, step, results[step.key])
                 self.say(f"  base {step.key}: {results[step.key].status}")
         return results

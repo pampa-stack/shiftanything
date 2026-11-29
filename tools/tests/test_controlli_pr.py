@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -82,12 +83,19 @@ elif args[0] == "rm":
     log({"rm": args})
 elif args[0] == "kill":
     log({"kill": args})
+    open(os.path.join(home, "killed-" + args[-1]), "w").write("1")
 elif args[0] == "run":
     env = {args[i + 1].split("=", 1)[0]: args[i + 1].split("=", 1)[1] for i, a in enumerate(args) if a == "-e"}
     key = "prepare" if env["CONTROLLI_STEP"] == "prepare" else env["CONTROLLI_ROLE"] + ":" + env["CONTROLLI_STEP"]
     log({"run": args, "key": key, "process_env": dict(os.environ)})
     scenario = load("scenario.json", {}).get(key, {})
-    time.sleep(scenario.get("sleep", 0))
+    name = args[args.index("--name") + 1]
+    waited = 0.0
+    while waited < scenario.get("sleep", 0):
+        if os.path.exists(os.path.join(home, "killed-" + name)):
+            sys.exit(137)
+        time.sleep(0.1)
+        waited += 0.1
     sys.stdout.write(scenario.get("out", "ok\n"))
     sys.exit(scenario.get("exit", 0))
 else:
@@ -182,23 +190,71 @@ class PureTests(unittest.TestCase):
     def test_cargo_lock_sources_and_wheel_pins(self):
         self.assertEqual(checks.lock_problems(LOCK_OK), [])
         self.assertEqual(checks.lock_problems(LOCK_BAD), ["git+https://169.254.169.254"])
+        self.assertEqual(checks.lock_problems(LOCK_OK.replace('source = "git+https://github.com/storytold/craft-libs?rev=abc#abc"', "source = 'git+http://10.0.0.5/x.git#abc'")), ["git+http://10.0.0.5"])
+        self.assertEqual(checks.lock_problems("[[package]]\n  source = \"git+https://evil.example/x#a\"\n"), ["git+https://evil.example"], "rientrato")
+        self.assertEqual(checks.lock_problems("questo non è toml ["), ["Cargo.lock illeggibile"])
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / "tools").mkdir()
             (Path(folder) / "tools" / "verify_mcp.py").write_text(MCP, encoding="utf-8")
             self.assertEqual(checks.read_pins(Path(folder)), ["mcp==1.30.0"])
-            (Path(folder) / "tools" / "verify_mcp.py").write_text(MCP.replace("mcp==1.30.0", "mcp @ https://evil.example/x.whl"), encoding="utf-8")
-            with self.assertRaises(ValueError):
-                checks.read_pins(Path(folder))
+            for hostile in ("mcp @ https://evil.example/x.whl", "-rx==y", "--index-url==x", "mcp==1.0 --extra-index-url http://x"):
+                (Path(folder) / "tools" / "verify_mcp.py").write_text(MCP.replace("mcp==1.30.0", hostile), encoding="utf-8")
+                with self.assertRaises(ValueError, msg=hostile):
+                    checks.read_pins(Path(folder))
 
-    def test_a_tree_the_pull_request_made_unwritable_is_still_removed(self):
+    def test_a_tree_the_pull_request_made_unreadable_is_still_removed_and_links_are_not_followed(self):
         with tempfile.TemporaryDirectory() as folder:
+            outside = Path(folder) / "fuori"
+            outside.mkdir()
+            os.chmod(outside, 0o755)
             tree = Path(folder) / "albero"
             (tree / "chiuso" / "dentro").mkdir(parents=True)
             (tree / "chiuso" / "dentro" / "file").write_text("x", encoding="utf-8")
-            os.chmod(tree / "chiuso" / "dentro", 0o500)
-            os.chmod(tree / "chiuso", 0o500)
+            (tree / "chiuso" / "verso-fuori").symlink_to(outside)
+            os.chmod(tree / "chiuso" / "dentro", 0o000)
+            os.chmod(tree / "chiuso", 0o111)
             checks.remove_tree(tree)
             self.assertFalse(tree.exists())
+            self.assertEqual(oct(outside.stat().st_mode & 0o777), "0o755", "il collegamento non si segue mai")
+
+    def test_links_that_leave_the_tree_or_point_nowhere_are_removed_and_inner_ones_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tree = Path(folder) / "albero"
+            tree.mkdir()
+            (tree / "vero.lock").write_text("x", encoding="utf-8")
+            (tree / "ok.lock").symlink_to("vero.lock")
+            (tree / "assoluto.lock").symlink_to("/work/vero.lock")
+            (tree / "fuori.lock").symlink_to("../fuori")
+            (tree / "cappio").symlink_to("cappio")
+            self.assertEqual(checks.sanitize_links(tree), 3)
+            self.assertEqual(sorted(path.name for path in tree.iterdir()), ["ok.lock", "vero.lock"])
+
+    def test_a_pathological_line_cannot_stall_the_analysis(self):
+        text = ("process didn't exit successfully: `x` (" * 8000 + "\n") * 3
+        started = time.monotonic()
+        checks.extract_keys("cargo", text)
+        self.assertLess(time.monotonic() - started, 5)
+
+    def test_failed_tests_carry_the_binary_so_two_crates_do_not_get_mixed(self):
+        text = ("     Running unittests src/lib.rs (/target/debug/deps/crate_a-0123456789abcdef)\ntest x ... FAILED\n"
+                "     Running unittests src/lib.rs (/target/debug/deps/crate_b-0123456789abcdef)\ntest x ... FAILED\n")
+        self.assertEqual(checks.extract_keys("cargo", text), Counter({"test x [crate_a]": 1, "test x [crate_b]": 1}))
+
+    def test_rustfmt_errors_are_keys_too(self):
+        self.assertEqual(checks.extract_keys("fmt", "error: expected one of `;`\n"), Counter({"fmt: error: expected one of `;`": 1}))
+
+    def test_a_cached_base_result_expires(self):
+        checker = checks.Checker(checks.config_from(checks.parse(["--copia", "/mnt/copia", "--stato", str(Path(tempfile.gettempdir()) / "stato-prova-cache")])))
+        with tempfile.TemporaryDirectory() as folder:
+            checker.cfg = checks.Config(repo=REPO, copy=Path("/mnt/copia"), state=Path(folder), authors=frozenset())
+            step = checks.STEPS[0]
+            checker.cache_write("a" * 40, step, checks.Run("fail", 1.0, keys=Counter({"k": 1})))
+            self.assertEqual(checker.cache_read("a" * 40, step).keys, Counter({"k": 1}))
+            old = time.time() - checks.CACHE_MAX_AGE - 10
+            os.utime(checker.cache_path("a" * 40, step), (old, old))
+            self.assertIsNone(checker.cache_read("a" * 40, step))
+            self.assertNotEqual(checker.cache_path("a" * 40, step), checker.cache_path("a" * 40, checks.Step(step.key, step.kind, step.script + " x")),
+                                "un passo cambiato non riusa il vecchio esito")
 
     def test_paginated_output_from_gh_is_joined(self):
         self.assertEqual(checks.json_pages('[{"a":1}]\n[{"a":2},{"a":3}][]'), [{"a": 1}, {"a": 2}, {"a": 3}])
@@ -235,7 +291,7 @@ class CycleTests(unittest.TestCase):
     def git(self, folder, *args):
         return subprocess.run([*GIT, "-C", str(folder), *args], check=True, capture_output=True, text=True).stdout.strip()
 
-    def build_repos(self, lock=LOCK_OK):
+    def build_repos(self, lock=LOCK_OK, base_lock=LOCK_OK):
         for name in ("seed", "origin.git", "copia"):
             shutil.rmtree(self.root / name, ignore_errors=True)
         seed = self.root / "seed"
@@ -245,7 +301,7 @@ class CycleTests(unittest.TestCase):
         (seed / ".cargo" / "config.toml").write_text('[alias]\nxtask = "run -p xtask --"\n', encoding="utf-8")
         (seed / "deploy" / "controlli-pr" / "Dockerfile").write_text("FROM ubuntu:24.04\n", encoding="utf-8")
         (seed / "tools" / "verify_mcp.py").write_text(MCP, encoding="utf-8")
-        (seed / "Cargo.lock").write_text(LOCK_OK, encoding="utf-8")
+        (seed / "Cargo.lock").write_text(base_lock, encoding="utf-8")
         self.git(self.root, "init", "-q", "-b", "main", str(seed))
         self.git(seed, "add", "-A")
         self.git(seed, "commit", "-q", "-m", "base")
@@ -325,6 +381,10 @@ class CycleTests(unittest.TestCase):
             self.assertNotIn("GH_TOKEN", entry["process_env"])
             self.assertEqual(args[args.index("--cap-drop") + 1], "ALL")
             self.assertIn("--read-only", args)
+            mounts = {part.split("dst=")[1].split(",")[0]: "readonly" in part for part in args if part.startswith("type=bind")}
+            writable = {dst for dst, readonly in mounts.items() if not readonly}
+            self.assertLessEqual(writable, {"/work", "/target", "/cargo/registry", "/cargo/git", "/wheels"}, "mai tutta la cache di cargo: bin e config.toml restano in memoria")
+            self.assertTrue(any(part.startswith("/cargo:rw") for part in args), "CARGO_HOME in memoria")
             self.assertEqual(args[args.index("--log-driver") + 1], "none")
             self.assertNotIn("docker.sock", json.dumps(args))
             if entry["key"] == "prepare":
@@ -370,6 +430,31 @@ class CycleTests(unittest.TestCase):
         self.run_cycle("--forza")
         self.assertEqual(len([entry for entry in self.runs() if entry["key"] == "base:rust-test"]), 1, "stesso punto di partenza, stesso risultato")
 
+    def test_the_decisive_lines_at_the_end_of_a_huge_output_are_not_lost(self):
+        self.scenario({"head:rust-test": {"exit": 101, "out": "rumore\n" * 500 + "test nuovo ... FAILED\n"}, "base:rust-test": {"exit": 101, "out": "rumore\n" * 500}})
+        with mock.patch.object(checks, "LOG_HEAD", 100), mock.patch.object(checks, "LOG_TAIL", 100):
+            self.run_cycle()
+        self.assertEqual(self.final("vps/rust-test")["state"], "failure")
+        self.assertIn("test nuovo", self.final("vps/rust-test")["description"])
+
+    def test_a_hostile_base_is_not_downloaded_and_the_comparison_says_so(self):
+        self.build_repos(base_lock=LOCK_BAD)
+        self.write_pulls([self.pull(1, self.head)])
+        self.scenario({"head:rust-test": {"exit": 101, "out": "test a ... FAILED\n"}})
+        self.run_cycle()
+        scripts = [entry["run"][-1] for entry in self.runs() if entry["key"] == "prepare"]
+        self.assertEqual(len(scripts), 2)
+        self.assertIn("cargo fetch", scripts[0])
+        self.assertNotIn("cargo fetch", scripts[1], "il punto di partenza ha una sorgente non ammessa: non si scarica")
+        self.assertEqual(self.final("vps/rust-test")["state"], "failure")
+        self.assertIn("non confrontabile", self.final("vps/rust-test")["description"])
+
+    def test_an_internal_failure_marks_every_status_as_error(self):
+        with mock.patch.object(checks.Checker, "extract", side_effect=RuntimeError("guasto")):
+            self.run_cycle()
+        for context in {step.context for step in checks.STEPS} | {checks.SUMMARY}:
+            self.assertEqual(self.final(context)["state"], "error", context)
+
     def test_zero_python_tests_is_a_failure(self):
         self.scenario({"head:test-python": {"exit": 0, "out": "Ran 0 tests in 0.000s\n\nOK\n"}})
         self.run_cycle()
@@ -389,11 +474,13 @@ class CycleTests(unittest.TestCase):
         self.assertEqual(self.final("vps/test-python")["state"], "success")
 
     def test_a_step_that_overruns_is_an_error_and_the_container_is_stopped(self):
-        self.scenario({"head:wasm": {"sleep": 4}})
+        self.scenario({"head:wasm": {"sleep": 60}})
+        started = time.monotonic()
         self.run_cycle(CONTROLLI_TEMPO_PASSO="1")
         self.assertEqual(self.final("vps/wasm")["state"], "error")
         self.assertIn("tempo scaduto", self.final("vps/wasm")["description"])
         self.assertTrue([entry for entry in self.log("docker.log") if "kill" in entry])
+        self.assertLess(time.monotonic() - started, 40, "il contenitore si ferma davvero, non si aspetta che finisca da solo")
         self.assertEqual(self.final(checks.SUMMARY)["state"], "error")
 
     def test_a_head_that_moved_is_skipped_without_writing_on_the_old_sha(self):

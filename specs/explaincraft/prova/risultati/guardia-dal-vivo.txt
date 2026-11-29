@@ -1,0 +1,22 @@
+senza chiave: GET /health                                                    -> 401
+chiave sbagliata: GET /health                                                -> 401
+chiave giusta: GET /health                                                   -> 200
+Host evil.example con chiave giusta                                          -> 421
+Origin https://evil.example con chiave giusta                                -> 403
+Sec-Fetch-Site: cross-site con chiave giusta                                 -> 403
+GET /local_repo/structure?path=/ con chiave                                  -> 404
+GET /codemap/file (lettura di file) con chiave                               -> 404
+GET /repo/index/status con chiave                                            -> 404
+DELETE /api/wiki_cache con chiave                                            -> 404
+POST /wiki/tasks type=github (clone fatto dal motore)                        -> 400
+POST /wiki/tasks provider=openai non scelto                                  -> 400
+POST /wiki/tasks modello cloud di Ollama                                     -> 400
+POST /wiki/tasks cartella fuori dai sorgenti (/etc)                          -> 400
+POST /wiki/tasks con .. che esce dalla cartella                              -> 400
+POST /wiki/tasks owner con .. (finirebbe nel nome del file di cache)         -> 400
+POST /wiki/tasks/x (percorso con un suffisso)                                -> 404
+POST /wiki/tasks sorgente con un link simbolico verso /etc/hostname          -> 400
+WebSocket /ws/chat (handshake)                                               -> 403
+
+ascolto:
+LISTEN 0      2048                                127.0.0.1:18001      0.0.0.0:*          

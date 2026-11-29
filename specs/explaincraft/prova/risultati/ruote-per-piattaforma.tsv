@@ -1,0 +1,24 @@
+pacchetto	windows-x64	macos-arm64	linux-x64	linux-arm64	note
+aiohttp==3.14.5	sì	sì	sì	sì	
+cffi==2.1.0	sì	sì	sì	sì	marker: platform_python_implementation != "PyPy"
+charset-normalizer==3.4.9	sì	sì	sì	sì	
+cryptography==50.0.0	sì	sì	sì	sì	
+faiss-cpu==1.14.3	sì	sì	sì	sì	
+frozenlist==1.8.0	sì	sì	sì	sì	
+grpcio==1.83.0	sì	sì	sì	sì	
+httptools==0.8.0	sì	sì	sì	sì	
+jiter==0.16.0	sì	sì	sì	sì	
+langid==1.1.6	NO	NO	NO	NO	
+markupsafe==3.0.3	sì	sì	sì	sì	
+multidict==6.9.1	sì	sì	sì	sì	
+numpy==2.4.6	sì	sì	sì	sì	
+propcache==0.5.2	sì	sì	sì	sì	
+protobuf==5.29.6	sì	sì	sì	sì	
+pydantic-core==2.46.4	sì	sì	sì	sì	
+pyyaml==6.0.3	sì	sì	sì	sì	
+regex==2026.7.19	sì	sì	sì	sì	
+tiktoken==0.13.0	sì	sì	sì	sì	
+uvloop==0.22.1	NO	sì	sì	sì	marker: (sys_platform != "win32" and sys_platform != "cygwin") and platform_python_implementation != "PyPy"
+watchfiles==1.2.0	sì	sì	sì	sì	
+websockets==17.0.1	sì	sì	sì	sì	
+yarl==1.25.1	sì	sì	sì	sì	

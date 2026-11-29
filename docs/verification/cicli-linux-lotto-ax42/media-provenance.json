@@ -57,6 +57,20 @@
       "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
     },
     {
+      "file": "input-remapper/current.png",
+      "sha256": "d3d336bf6f426b73d876c69d2f2331cd4de7d6bbfd3cc1359dd5760272d731e3",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "input-remapper/previous.png",
+      "sha256": "41ebfd7560e8920d1bc675a5c8dbdf3c3a16ce6da4639505544fc30a89c1d05e",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
       "file": "pdfsam-basic/current.png",
       "sha256": "ea4e64ed1f050c5839182b706bc8c5e6c3d017dc07bbad2aed4f57cf3c10b7b4",
       "macchina": "vm-linux",

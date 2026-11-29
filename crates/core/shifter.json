@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "suggested_software": [
     "Adobe After Effects",
     "Adobe Audition",
@@ -4743,7 +4743,38 @@
             "it": "Estrarre testo dalle immagini",
             "en": "Extract text from images"
           },
-          "source": "https://pdf.abbyy.com/finereader-pdf/"
+          "source": "https://pdf.abbyy.com/how-to/digitize-paper/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "pdf-text-edit",
+          "name": {
+            "it": "Modifica del testo nei PDF",
+            "en": "Edit text in PDFs"
+          },
+          "source": "https://help.abbyy.com/en-us/finereader/16/user_guide/edittext/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "compare-documents",
+          "name": {
+            "it": "Confronto tra documenti",
+            "en": "Compare documents"
+          },
+          "source": "https://pdf.abbyy.com/how-to/compare-documents/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "convert-word-excel",
+          "name": {
+            "it": "Conversione in Word ed Excel",
+            "en": "Convert to Word and Excel"
+          },
+          "source": "https://pdf.abbyy.com/how-to/create-and-convert-pdfs/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -4773,7 +4804,38 @@
             "it": "Comporre con MIDI",
             "en": "Compose with MIDI"
           },
-          "source": "https://www.ableton.com/en/live/"
+          "source": "https://www.ableton.com/en/live-manual/12/editing-midi/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "audio-warping",
+          "name": {
+            "it": "Warp e tempo dell'audio",
+            "en": "Audio warping and tempo"
+          },
+          "source": "https://www.ableton.com/en/live-manual/12/audio-clips-tempo-and-warping/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "recording-clips",
+          "name": {
+            "it": "Registrare clip audio e MIDI",
+            "en": "Record audio and MIDI clips"
+          },
+          "source": "https://www.ableton.com/en/live-manual/12/recording-new-clips/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mixer",
+          "name": {
+            "it": "Mixer e tracce",
+            "en": "Mixer and tracks"
+          },
+          "source": "https://www.ableton.com/en/live-manual/12/mixing/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -4816,7 +4878,8 @@
             "it": "Motion graphics",
             "en": "Motion graphics"
           },
-          "source": "https://www.adobe.com/products/aftereffects.html"
+          "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-basics/animation-basics.html",
+          "checked": "2026-11-29"
         },
         {
           "id": "composite",
@@ -4824,7 +4887,28 @@
             "it": "Compositing",
             "en": "Compositing"
           },
-          "source": "https://www.adobe.com/products/aftereffects.html"
+          "source": "https://helpx.adobe.com/after-effects/desktop/work-with-transparency-and-compositing/compositing-in-after-effects/compositing-transparency-overview-resources.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "expressions",
+          "name": {
+            "it": "Espressioni",
+            "en": "Expressions"
+          },
+          "source": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "motion-tracking",
+          "name": {
+            "it": "Tracking del movimento",
+            "en": "Motion tracking"
+          },
+          "source": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -4888,7 +4972,38 @@
             "it": "Misurare il traffico del sito",
             "en": "Measure website traffic"
           },
-          "source": "https://business.adobe.com/products/adobe-analytics.html"
+          "source": "https://experienceleague.adobe.com/en/docs/analytics/components/metrics/page-views",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "analysis-workspace",
+          "name": {
+            "it": "Analisi trascina e rilascia",
+            "en": "Drag-and-drop analysis workspace"
+          },
+          "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/home",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "segments",
+          "name": {
+            "it": "Segmenti di visitatori",
+            "en": "Visitor segments"
+          },
+          "source": "https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "attribution",
+          "name": {
+            "it": "Attribuzione delle conversioni",
+            "en": "Conversion attribution"
+          },
+          "source": "https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/panels/attribution",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -4931,7 +5046,38 @@
             "it": "Impaginazione",
             "en": "Page layout"
           },
-          "source": "https://www.adobe.com/products/indesign.html"
+          "source": "https://helpx.adobe.com/indesign/using/creating-documents.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "parent-pages",
+          "name": {
+            "it": "Pagine mastro (pagine parent)",
+            "en": "Parent pages (master pages)"
+          },
+          "source": "https://helpx.adobe.com/indesign/using/parent-pages.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "text-styles",
+          "name": {
+            "it": "Stili di carattere e paragrafo",
+            "en": "Character and paragraph styles"
+          },
+          "source": "https://helpx.adobe.com/indesign/using/paragraph-character-styles.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "pdf-export",
+          "name": {
+            "it": "Esportazione PDF per la stampa",
+            "en": "PDF export for print"
+          },
+          "source": "https://helpx.adobe.com/indesign/using/exporting-publishing-pdf.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -4978,7 +5124,38 @@
             "it": "Convertire più video in coda",
             "en": "Convert multiple videos in a queue"
           },
-          "source": "https://www.adobe.com/products/media-encoder.html"
+          "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/encode-export-video-audio.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "watch-folders",
+          "name": {
+            "it": "Cartelle controllate",
+            "en": "Watch folders"
+          },
+          "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/overview-media-encoder-user-interface.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "custom-presets",
+          "name": {
+            "it": "Preset personalizzati",
+            "en": "Custom presets"
+          },
+          "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/custom-encoding-presets.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export-settings",
+          "name": {
+            "it": "Impostazioni di esportazione",
+            "en": "Export settings"
+          },
+          "source": "https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5016,7 +5193,38 @@
             "it": "Trasferire file nella rete locale",
             "en": "Transfer files over a local network"
           },
-          "source": "https://www.airdroid.com/personal/"
+          "source": "https://www.airdroid.com/personal/file-transfer-management/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "remote-control",
+          "name": {
+            "it": "Controllo remoto del telefono Android",
+            "en": "Remote control of an Android phone"
+          },
+          "source": "https://www.airdroid.com/personal/remote-control-android-devices/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "screen-mirroring",
+          "name": {
+            "it": "Specchiare lo schermo del telefono",
+            "en": "Mirror the phone screen"
+          },
+          "source": "https://www.airdroid.com/personal/screen-mirroring/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "notifications-sms",
+          "name": {
+            "it": "Notifiche e SMS sul computer",
+            "en": "Notifications and SMS on the computer"
+          },
+          "source": "https://www.airdroid.com/personal/sms-notification-call-on-pc/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5046,7 +5254,38 @@
             "it": "Progettare una scheda elettronica",
             "en": "Design a circuit board"
           },
-          "source": "https://www.altium.com/altium-designer"
+          "source": "https://www.altium.com/documentation/altium-designer/pcb",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "interactive-routing",
+          "name": {
+            "it": "Routing interattivo",
+            "en": "Interactive routing"
+          },
+          "source": "https://www.altium.com/documentation/altium-designer/pcb/routing/interactive",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "design-rule-check",
+          "name": {
+            "it": "Controllo regole di progetto",
+            "en": "Design rule check"
+          },
+          "source": "https://www.altium.com/documentation/altium-designer/pcb/drc",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "schematic-validation",
+          "name": {
+            "it": "Validazione dello schema elettrico",
+            "en": "Schematic validation"
+          },
+          "source": "https://www.altium.com/documentation/altium-designer/schematic/design-validation",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5080,7 +5319,38 @@
             "it": "Fornire assistenza da remoto",
             "en": "Provide remote assistance"
           },
-          "source": "https://anydesk.com/en"
+          "source": "https://support.anydesk.com/docs/connect-to-a-remote-client",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "unattended-access",
+          "name": {
+            "it": "Accesso non presidiato",
+            "en": "Unattended access"
+          },
+          "source": "https://support.anydesk.com/docs/unattended-access",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "file-transfer",
+          "name": {
+            "it": "Trasferimento di file",
+            "en": "File transfer"
+          },
+          "source": "https://support.anydesk.com/docs/file-manager-and-file-transfer",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "session-recording",
+          "name": {
+            "it": "Registrazione della sessione",
+            "en": "Session recording"
+          },
+          "source": "https://support.anydesk.com/docs/session-recording",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5131,7 +5401,38 @@
             "it": "Esportazione e compressione",
             "en": "Export and compression"
           },
-          "source": "https://www.apple.com/final-cut-pro/compressor/"
+          "source": "https://support.apple.com/guide/compressor/built-in-presets-cpsr4c5ffdc9/6.0/mac/27",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "watch-folders",
+          "name": {
+            "it": "Cartelle di controllo",
+            "en": "Watch folders"
+          },
+          "source": "https://support.apple.com/guide/compressor/use-watch-folders-cpsra6b76395/6.0/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "effects",
+          "name": {
+            "it": "Effetti video e audio",
+            "en": "Video and audio effects"
+          },
+          "source": "https://support.apple.com/guide/compressor/add-and-remove-effects-cpsrb72504ce/6.0/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "hdr-color-space",
+          "name": {
+            "it": "Spazio colore e HDR",
+            "en": "Color space and HDR"
+          },
+          "source": "https://support.apple.com/guide/compressor/modify-color-space-and-hdr-metadata-cpsr6b7c489e/6.0/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5165,7 +5466,38 @@
             "it": "Analizzare dati geografici e fare mappe",
             "en": "Analyze geographic data and make maps"
           },
-          "source": "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
+          "source": "https://doc.esri.com/en/arcgis-pro/latest/help/mapping/map-authoring/maps.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "geoprocessing",
+          "name": {
+            "it": "Strumenti di geoelaborazione",
+            "en": "Geoprocessing tools"
+          },
+          "source": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/geoprocessing/basics/what-is-geoprocessing-.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "layouts",
+          "name": {
+            "it": "Layout di stampa delle mappe",
+            "en": "Map layouts for printing"
+          },
+          "source": "https://doc.esri.com/en/arcgis-pro/latest/help/layouts/layouts-in-arcgis-pro.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "editing",
+          "name": {
+            "it": "Modifica dei dati geografici",
+            "en": "Edit geographic data"
+          },
+          "source": "https://doc.esri.com/en/arcgis-pro/latest/help/editing/overview-of-desktop-editing.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5196,10 +5528,41 @@
         {
           "id": "bim",
           "name": {
-            "it": "Modello BIM",
-            "en": "BIM model"
+            "it": "Elementi costruttivi del modello",
+            "en": "Building elements of the model"
           },
-          "source": "https://graphisoft.com/solutions/archicad"
+          "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/040_ElementsVB/040_ElementsVB-6.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "schedules",
+          "name": {
+            "it": "Computi e abachi interattivi",
+            "en": "Interactive schedules"
+          },
+          "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/055_InteractiveSchedule/055_InteractiveSchedule-1.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "teamwork",
+          "name": {
+            "it": "Lavoro di squadra sullo stesso progetto",
+            "en": "Teamwork on one project"
+          },
+          "source": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/080_Collaboration/080_Collaboration-2.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "ifc",
+          "name": {
+            "it": "Importare ed esportare IFC",
+            "en": "Import and export IFC"
+          },
+          "source": "https://help.graphisoft.com/AC/30/INT/Topics/121_IFC/121_IFC-5.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5229,7 +5592,28 @@
             "it": "Tenere una bacheca operativa",
             "en": "Run a work board"
           },
-          "source": "https://asana.com/product"
+          "source": "https://developers.asana.com/reference/sections",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "custom-fields",
+          "name": {
+            "it": "Campi personalizzati",
+            "en": "Custom fields"
+          },
+          "source": "https://developers.asana.com/docs/custom-fields-guide",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "dependencies",
+          "name": {
+            "it": "Dipendenze tra attivita",
+            "en": "Task dependencies"
+          },
+          "source": "https://developers.asana.com/reference/adddependenciesfortask",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5288,7 +5672,38 @@
             "it": "Disegnare sprite e animarli",
             "en": "Draw and animate sprites"
           },
-          "source": "https://www.aseprite.org/"
+          "source": "https://www.aseprite.org/docs/animation/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "onion-skinning",
+          "name": {
+            "it": "Onion skinning",
+            "en": "Onion skinning"
+          },
+          "source": "https://www.aseprite.org/docs/onion-skinning/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "sprite-sheet",
+          "name": {
+            "it": "Esportare sprite sheet",
+            "en": "Export sprite sheets"
+          },
+          "source": "https://www.aseprite.org/docs/sprite-sheet/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "indexed-palette",
+          "name": {
+            "it": "Modalità indicizzata e palette",
+            "en": "Indexed color mode and palette"
+          },
+          "source": "https://www.aseprite.org/docs/color-mode/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5331,7 +5746,38 @@
             "it": "Ascoltare la propria raccolta musicale",
             "en": "Play your music collection"
           },
-          "source": "https://audirvana.com/"
+          "source": "https://help.audirvana.com/en/support/solutions/articles/202000050829-how-to-add-or-remove-my-music-in-audirv%C4%81na-",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "smart-playlist",
+          "name": {
+            "it": "Playlist intelligenti",
+            "en": "Smart playlists"
+          },
+          "source": "https://help.audirvana.com/en/support/solutions/articles/202000050836-how-to-create-a-smart-playlist-",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "upsampling",
+          "name": {
+            "it": "Upsampling e oversampling",
+            "en": "Upsampling and oversampling"
+          },
+          "source": "https://help.audirvana.com/en/support/solutions/articles/202000050818-how-to-setup-upsampling-in-audirv%C4%81na-",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "audio-plugins",
+          "name": {
+            "it": "Plugin audio per EQ e correzione",
+            "en": "Audio plugins for EQ and correction"
+          },
+          "source": "https://help.audirvana.com/en/support/solutions/articles/202000051049-how-to-use-plugins-for-eq-or-acoustic-correction-in-audirv%C4%81na-",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5361,7 +5807,38 @@
             "it": "Disegno 2D",
             "en": "2D drafting"
           },
-          "source": "https://www.autodesk.com/products/autocad/overview"
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-6B8B7254-94CD-42DB-8F27-1339CAECE9ED.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "layers",
+          "name": {
+            "it": "Livelli (layer)",
+            "en": "Layers"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-FA005756-B8F5-4A78-988F-31335A68D77C.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "dimensions",
+          "name": {
+            "it": "Quote e stili di quota",
+            "en": "Dimensions and dimension styles"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-9810D35D-E975-49E2-88EA-51FE4ACC92DB.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "layouts",
+          "name": {
+            "it": "Layout di stampa e viewport",
+            "en": "Layouts and viewports"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/files/GUID-DF5C5E9A-113E-456E-AFC4-4CEDAEE60A78.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5497,7 +5974,38 @@
             "it": "Modellare e animare in 3D",
             "en": "Model and animate in 3D"
           },
-          "source": "https://www.autodesk.com/products/maya/overview"
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Modeling/files/GUID-C8EC81A1-46B2-498C-A759-7DC304D8B687.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "keyframe-animation",
+          "name": {
+            "it": "Animazione con curve e keyframe",
+            "en": "Keyframe animation and curves"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Animation/files/GUID-6D38EAEA-6032-471E-BD0E-54A74D4443C0.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "skinning",
+          "name": {
+            "it": "Rigging e skinning dello scheletro",
+            "en": "Rigging and skin binding"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharacterAnimation/files/GUID-8DBA9E62-3854-4348-A0AD-1F981ECEA54F.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "ncloth",
+          "name": {
+            "it": "Simulazione di stoffe (nCloth)",
+            "en": "Cloth simulation (nCloth)"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-CharEffEnvBuild/files/GUID-ED791F1C-8412-4785-829F-9925F2604E8A.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5531,7 +6039,38 @@
             "it": "Pulizia di rilievi 3D",
             "en": "Clean 3D survey meshes"
           },
-          "source": "https://www.autodesk.com/products/recap/overview"
+          "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/clip_delete_points.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "auto-registration",
+          "name": {
+            "it": "Registrazione automatica delle scansioni",
+            "en": "Automatic scan registration"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2018/ENU/Reality-Capture/files/GUID-F863ED13-20A7-4873-AE42-2AAFDDF02295.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "ground-classification",
+          "name": {
+            "it": "Classificazione del terreno",
+            "en": "Ground classification"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/Edit_Point_Clouds/Classifications/auto_ground_classification.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export-formats",
+          "name": {
+            "it": "Esportazione in E57, PTS e RCP",
+            "en": "Export to E57, PTS and RCP"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/ENU/Reality-Capture/files/project_save_export.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5561,7 +6100,38 @@
             "it": "Fare il backup di file e cartelle",
             "en": "Back up files and folders"
           },
-          "source": "https://www.backblaze.com/cloud-backup/personal"
+          "source": "https://www.backblaze.com/computer-backup/docs/supported-backup-data",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "restore",
+          "name": {
+            "it": "Ripristino dei file",
+            "en": "File restore"
+          },
+          "source": "https://www.backblaze.com/computer-backup/docs/create-a-restore",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "version-history",
+          "name": {
+            "it": "Cronologia delle versioni",
+            "en": "Version history"
+          },
+          "source": "https://www.backblaze.com/computer-backup/docs/version-history",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "exclusions",
+          "name": {
+            "it": "Esclusioni di cartelle",
+            "en": "Folder exclusions"
+          },
+          "source": "https://www.backblaze.com/computer-backup/docs/back-up-select-folders",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5591,7 +6161,38 @@
             "it": "Rimappare tastiera e mouse",
             "en": "Remap keyboard and mouse"
           },
-          "source": "https://folivora.ai/"
+          "source": "https://docs.folivora.ai/docs/keyboard-shortcuts/low-level-remap/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "clipboard-manager",
+          "name": {
+            "it": "Cronologia degli appunti",
+            "en": "Clipboard history"
+          },
+          "source": "https://docs.folivora.ai/docs/actions/clipboard-manager/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "trackpad-gestures",
+          "name": {
+            "it": "Gesti trackpad e Magic Mouse",
+            "en": "Trackpad and Magic Mouse gestures"
+          },
+          "source": "https://docs.folivora.ai/docs/trackpad-mouse/magic-mouse-trackpad/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "window-snapping",
+          "name": {
+            "it": "Affiancare le finestre",
+            "en": "Window snapping"
+          },
+          "source": "https://docs.folivora.ai/docs/window-snapping/basic-setup/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5638,7 +6239,38 @@
             "it": "Annotare piante e tavole",
             "en": "Review and mark up drawings"
           },
-          "source": "https://www.bluebeam.com/"
+          "source": "https://support.bluebeam.com/user-manual/menus/window/markups-list.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "studio-sessions",
+          "name": {
+            "it": "Revisione collaborativa in sessione",
+            "en": "Collaborative review sessions"
+          },
+          "source": "https://support.bluebeam.com/user-manual/menus/window/attend-studio-session.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "page-scale",
+          "name": {
+            "it": "Scala e misure sulle tavole",
+            "en": "Drawing scale and measurements"
+          },
+          "source": "https://support.bluebeam.com/revu/how-to/set-the-page-scale-on-drawing.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "compare",
+          "name": {
+            "it": "Confronto tra revisioni",
+            "en": "Compare drawing revisions"
+          },
+          "source": "https://support.bluebeam.com/revu/features/compare-documents-vs-overlay-pages.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5668,7 +6300,38 @@
             "it": "Organizzare gli ebook",
             "en": "Organize ebooks"
           },
-          "source": "https://www.bookfusion.com/"
+          "source": "https://docs.bookfusion.com/docs/Smart%20Queries%20&%20Smart%20Shelves/Smart%20Shelves/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "reading-sync",
+          "name": {
+            "it": "Sincronizzare lettura tra dispositivi",
+            "en": "Sync reading across devices"
+          },
+          "source": "https://docs.bookfusion.com/docs/reading/reading-across-devices",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "calibre",
+          "name": {
+            "it": "Collegare Calibre",
+            "en": "Connect Calibre"
+          },
+          "source": "https://docs.bookfusion.com/docs/Calibre/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "text-to-speech",
+          "name": {
+            "it": "Ascoltare i libri (sintesi vocale)",
+            "en": "Listen to books (text to speech)"
+          },
+          "source": "https://docs.bookfusion.com/docs/text-to-speech-&-audio/overview",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5698,7 +6361,38 @@
             "it": "Pianificare i post social",
             "en": "Schedule social posts"
           },
-          "source": "https://buffer.com/"
+          "source": "https://support.buffer.com/articles/scheduling-posts-4Qdld7giAZ",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "calendar-view",
+          "name": {
+            "it": "Calendario dei contenuti",
+            "en": "Content calendar"
+          },
+          "source": "https://support.buffer.com/articles/how-to-use-buffers-calendar-feature-FSSKbH32DN",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "insights",
+          "name": {
+            "it": "Statistiche dei canali",
+            "en": "Channel insights"
+          },
+          "source": "https://support.buffer.com/articles/using-insights-in-buffer-x4gLauQU5a",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "approvals",
+          "name": {
+            "it": "Bozze e approvazione",
+            "en": "Drafts and approvals"
+          },
+          "source": "https://support.buffer.com/articles/managing-and-approving-draft-posts-57li7M8tDA",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5732,7 +6426,38 @@
             "it": "Correggere e sincronizzare i sottotitoli",
             "en": "Correct and sync captions"
           },
-          "source": "https://www.techsmith.com/camtasia/"
+          "source": "https://www.techsmith.com/learn/tutorials/camtasia/add-closed-captions/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "screen-recording",
+          "name": {
+            "it": "Registrare schermo e webcam",
+            "en": "Record screen and camera"
+          },
+          "source": "https://support.techsmith.com/hc/en-us/articles/39968968889101-How-to-Record-Audio-and-Video-with-Camtasia-Editor",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "annotations",
+          "name": {
+            "it": "Callout e annotazioni",
+            "en": "Callouts and annotations"
+          },
+          "source": "https://www.techsmith.com/learn/tutorials/camtasia/annotations/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "transitions",
+          "name": {
+            "it": "Transizioni",
+            "en": "Transitions"
+          },
+          "source": "https://www.techsmith.com/learn/tutorials/camtasia/video-transitions/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5770,7 +6495,38 @@
             "it": "Modello BIM",
             "en": "BIM model"
           },
-          "source": "https://www.chiefarchitect.com/"
+          "source": "https://www.chiefarchitect.com/support/article/KB-00579/controlling-wall-floor-and-ceiling-heights.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "framing",
+          "name": {
+            "it": "Armatura automatica",
+            "en": "Automatic framing"
+          },
+          "source": "https://www.chiefarchitect.com/support/article/KB-00465/general-framing-guidelines.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "layout-templates",
+          "name": {
+            "it": "Modelli di impaginazione tavole",
+            "en": "Layout templates"
+          },
+          "source": "https://www.chiefarchitect.com/support/article/KB-00737/creating-and-using-layout-templates.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "dwg-export",
+          "name": {
+            "it": "Esportazione DWG e DXF",
+            "en": "DWG and DXF export"
+          },
+          "source": "https://www.chiefarchitect.com/support/article/KB-00013/converting-plan-files-to-dwg-or-dxf.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5800,7 +6556,38 @@
             "it": "Configurare domini e HTTPS",
             "en": "Set up domains and HTTPS"
           },
-          "source": "https://www.cloudflare.com/application-services/"
+          "source": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "dns",
+          "name": {
+            "it": "Gestione record DNS",
+            "en": "DNS record management"
+          },
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "cache",
+          "name": {
+            "it": "Cache e CDN",
+            "en": "Caching and CDN"
+          },
+          "source": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "waf-custom-rules",
+          "name": {
+            "it": "Regole firewall (WAF)",
+            "en": "Firewall rules (WAF)"
+          },
+          "source": "https://developers.cloudflare.com/waf/custom-rules/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5830,7 +6617,38 @@
             "it": "Controllare i job pianificati",
             "en": "Monitor scheduled jobs"
           },
-          "source": "https://cronitor.io/cron-job-monitoring"
+          "source": "https://cronitor.io/docs/telemetry-api",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "heartbeat",
+          "name": {
+            "it": "Monitoraggio heartbeat",
+            "en": "Heartbeat monitoring"
+          },
+          "source": "https://cronitor.io/docs/heartbeat-monitoring",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "uptime-checks",
+          "name": {
+            "it": "Controllo di siti e API",
+            "en": "Website and API uptime checks"
+          },
+          "source": "https://cronitor.io/docs/uptime-monitoring",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "status-pages",
+          "name": {
+            "it": "Pagine di stato pubbliche",
+            "en": "Public status pages"
+          },
+          "source": "https://cronitor.io/docs/status-pages",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5860,7 +6678,38 @@
             "it": "Capire dove finisce lo spazio",
             "en": "Find what uses disk space"
           },
-          "source": "https://daisydiskapp.com/"
+          "source": "https://daisydiskapp.com/guide/4/en/DisksOverview/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "disk-map",
+          "name": {
+            "it": "Mappa a settori del disco",
+            "en": "Sunburst disk map"
+          },
+          "source": "https://daisydiskapp.com/guide/4/en/UnderstandingSunburst/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "collector",
+          "name": {
+            "it": "Raccolta ed eliminazione file",
+            "en": "Collector and file deletion"
+          },
+          "source": "https://daisydiskapp.com/guide/4/en/DeletingFiles/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "quick-look",
+          "name": {
+            "it": "Anteprima dei file",
+            "en": "File preview"
+          },
+          "source": "https://daisydiskapp.com/guide/4/en/Previewing/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5890,7 +6739,38 @@
             "it": "Osservare risorse e avvisi",
             "en": "Track resource usage and alerts"
           },
-          "source": "https://www.datadoghq.com/product/infrastructure-monitoring/"
+          "source": "https://www.datadoghq.com/product/infrastructure-monitoring/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "dashboards",
+          "name": {
+            "it": "Dashboard personalizzabili",
+            "en": "Custom dashboards"
+          },
+          "source": "https://www.datadoghq.com/product/platform/dashboards/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "log-management",
+          "name": {
+            "it": "Gestione dei log",
+            "en": "Log management"
+          },
+          "source": "https://www.datadoghq.com/product/log-management/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "apm-tracing",
+          "name": {
+            "it": "Tracciamento delle applicazioni",
+            "en": "Application tracing (APM)"
+          },
+          "source": "https://www.datadoghq.com/product/apm/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5941,7 +6821,38 @@
             "it": "Consultare e interrogare i database",
             "en": "Inspect and query databases"
           },
-          "source": "https://www.jetbrains.com/datagrip/"
+          "source": "https://www.jetbrains.com/help/datagrip/run-a-query.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "data-editor",
+          "name": {
+            "it": "Editor dei dati",
+            "en": "Data editor"
+          },
+          "source": "https://www.jetbrains.com/help/datagrip/data-editor-and-viewer.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export-data",
+          "name": {
+            "it": "Esportare i dati",
+            "en": "Export data"
+          },
+          "source": "https://www.jetbrains.com/help/datagrip/export-data.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "schema-comparison",
+          "name": {
+            "it": "Confronto degli schemi",
+            "en": "Schema comparison"
+          },
+          "source": "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -5984,7 +6895,38 @@
             "it": "Preparare clip e sottotitoli",
             "en": "Produce clips and captions"
           },
-          "source": "https://www.descript.com/"
+          "source": "https://help.descript.com/repurpose/create-clips-from-your-content",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "captions",
+          "name": {
+            "it": "Sottotitoli sul video",
+            "en": "Video captions"
+          },
+          "source": "https://help.descript.com/visuals/captions",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "text-editing",
+          "name": {
+            "it": "Montaggio da trascrizione",
+            "en": "Edit by editing the transcript"
+          },
+          "source": "https://help.descript.com/getting-started/edit-like-a-doc",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "studio-sound",
+          "name": {
+            "it": "Pulizia audio della voce",
+            "en": "Voice audio cleanup"
+          },
+          "source": "https://help.descript.com/effects-animations-transitions/studio-sound",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6022,7 +6964,38 @@
             "it": "Condividere cartelle di lavoro",
             "en": "Share work folders"
           },
-          "source": "https://www.dropbox.com/business"
+          "source": "https://help.dropbox.com/organize/team-folders",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "version-history",
+          "name": {
+            "it": "Cronologia versioni dei file",
+            "en": "File version history"
+          },
+          "source": "https://help.dropbox.com/delete-restore/version-history-overview",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "online-only",
+          "name": {
+            "it": "File solo online per risparmiare spazio",
+            "en": "Online-only files"
+          },
+          "source": "https://help.dropbox.com/desktop-web/smart-sync",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "file-requests",
+          "name": {
+            "it": "Raccogliere file da altri",
+            "en": "Collect files with requests"
+          },
+          "source": "https://help.dropbox.com/share/create-file-request",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6052,7 +7025,38 @@
             "it": "Catalogare articoli e fonti",
             "en": "Catalog research sources"
           },
-          "source": "https://endnote.com/"
+          "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/05groups_and_tags/the_groups_panel.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "full-text",
+          "name": {
+            "it": "Trovare il testo completo",
+            "en": "Find full text"
+          },
+          "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/07searchingonline/how_tofind_retrvefulltext.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "duplicates",
+          "name": {
+            "it": "Trovare i duplicati",
+            "en": "Find duplicates"
+          },
+          "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/04search/finding_duplicaterefs.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "cite-while-you-write",
+          "name": {
+            "it": "Citare mentre si scrive",
+            "en": "Cite while you write"
+          },
+          "source": "https://docs.endnote.com/docs/endnote/2025/v1/windows/en/content/09word/the_cwyw_cmmnds_word-win.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6082,7 +7086,38 @@
             "it": "Rendering",
             "en": "Rendering"
           },
-          "source": "https://www.chaos.com/enscape"
+          "source": "https://documentation.chaos.com/space/ENSCAPE/841777180/Single+Rendering",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "materials",
+          "name": {
+            "it": "Materiali PBR",
+            "en": "PBR materials"
+          },
+          "source": "https://documentation.chaos.com/space/ENSCAPE/841023490/Materials",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "asset-library",
+          "name": {
+            "it": "Libreria di asset 3D",
+            "en": "3D asset library"
+          },
+          "source": "https://documentation.chaos.com/space/ENSCAPE/841810013/Cosmos+Asset+Library",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "video-editor",
+          "name": {
+            "it": "Editor video",
+            "en": "Video editor"
+          },
+          "source": "https://documentation.chaos.com/space/ENSCAPE/842235911/Video+in+Enscape",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6112,7 +7147,38 @@
             "it": "Raccogliere note e documentazione",
             "en": "Collect notes and documentation"
           },
-          "source": "https://evernote.com/"
+          "source": "https://help.evernote.com/hc/en-us/articles/208314478-Take-notes",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "web-clipper",
+          "name": {
+            "it": "Web Clipper per salvare pagine",
+            "en": "Web Clipper"
+          },
+          "source": "https://help.evernote.com/hc/en-us/articles/209125877-Evernote-Web-Clipper-Quick-Start-Guide",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "notebooks",
+          "name": {
+            "it": "Quaderni per organizzare le note",
+            "en": "Organize with notebooks"
+          },
+          "source": "https://help.evernote.com/hc/en-us/articles/209005637-Organize-with-notebooks",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "annotate",
+          "name": {
+            "it": "Annotare immagini e PDF",
+            "en": "Annotate images and PDFs"
+          },
+          "source": "https://help.evernote.com/hc/en-us/articles/209005587-Annotate-images-and-PDFs",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6163,7 +7229,38 @@
             "it": "Correggere i sottotitoli",
             "en": "Fix subtitles"
           },
-          "source": "https://www.eztitles.com/"
+          "source": "https://eztitles.com/Webhelp/EZTitles/check_subtitles_ct.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "timecode",
+          "name": {
+            "it": "Temporizzazione dei sottotitoli",
+            "en": "Subtitle timing and timecode"
+          },
+          "source": "https://eztitles.com/Webhelp/EZTitles/enter_and_modify_timecode.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "shot-changes",
+          "name": {
+            "it": "Rilevamento dei cambi di inquadratura",
+            "en": "Shot change detection"
+          },
+          "source": "https://eztitles.com/Webhelp/EZTitles/shot_change_detection.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export-ebu-stl",
+          "name": {
+            "it": "Esportare in EBU STL",
+            "en": "Export to EBU STL"
+          },
+          "source": "https://eztitles.com/Webhelp/EZTitles/export_subtitles_ebu.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6193,7 +7290,38 @@
             "it": "Montaggio video",
             "en": "Video editing"
           },
-          "source": "https://www.apple.com/final-cut-pro/"
+          "source": "https://support.apple.com/guide/final-cut-pro/intro-to-the-magnetic-timeline-verb8fcfc133/mac",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "multicam",
+          "name": {
+            "it": "Montaggio multicamera",
+            "en": "Multicam editing"
+          },
+          "source": "https://support.apple.com/guide/final-cut-pro/intro-to-multicam-editing-ver23c76439/mac",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "color-correction",
+          "name": {
+            "it": "Correzione colore",
+            "en": "Color correction"
+          },
+          "source": "https://support.apple.com/guide/final-cut-pro/intro-to-color-correction-effects-verca9e937d/mac",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "proxy-media",
+          "name": {
+            "it": "File proxy per montare su Mac leggeri",
+            "en": "Proxy media workflow"
+          },
+          "source": "https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verb8e5f6fd/mac",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6249,7 +7377,38 @@
             "it": "Programmare la batteria",
             "en": "Program drums"
           },
-          "source": "https://www.image-line.com/fl-studio/"
+          "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "piano-roll",
+          "name": {
+            "it": "Piano roll",
+            "en": "Piano roll"
+          },
+          "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mixer",
+          "name": {
+            "it": "Mixer e effetti",
+            "en": "Mixer and effects"
+          },
+          "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "playlist",
+          "name": {
+            "it": "Playlist, arrangiamento del brano",
+            "en": "Playlist arrangement"
+          },
+          "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6283,7 +7442,38 @@
             "it": "Preparare e seguire fatture",
             "en": "Prepare and track invoices"
           },
-          "source": "https://www.freshbooks.com/invoice"
+          "source": "https://www.freshbooks.com/features/invoicing",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "time-tracking",
+          "name": {
+            "it": "Tracciamento del tempo",
+            "en": "Time tracking"
+          },
+          "source": "https://www.freshbooks.com/features/time-tracking",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "expenses",
+          "name": {
+            "it": "Registrazione delle spese",
+            "en": "Expense tracking"
+          },
+          "source": "https://www.freshbooks.com/features/expense-management",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "profit-loss-report",
+          "name": {
+            "it": "Rapporto profitti e perdite",
+            "en": "Profit and loss report"
+          },
+          "source": "https://www.freshbooks.com/financial-reporting",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6317,7 +7507,38 @@
             "it": "Pianificare i post social",
             "en": "Schedule social posts"
           },
-          "source": "https://www.hootsuite.com/"
+          "source": "https://help.hootsuite.com/s/article/create-and-schedule",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "bulk-scheduling",
+          "name": {
+            "it": "Pianificazione in blocco",
+            "en": "Bulk scheduling"
+          },
+          "source": "https://help.hootsuite.com/s/article/bulk-schedule",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "streams",
+          "name": {
+            "it": "Monitoraggio con gli stream",
+            "en": "Monitoring with streams"
+          },
+          "source": "https://help.hootsuite.com/s/article/overview-streams",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "inbox-analytics",
+          "name": {
+            "it": "Report sulla casella conversazioni",
+            "en": "Inbox performance reports"
+          },
+          "source": "https://help.hootsuite.com/s/article/inbox-analytics-report",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6348,10 +7569,41 @@
         {
           "id": "campaigns",
           "name": {
-            "it": "Gestire i flussi di campagne",
-            "en": "Manage campaign flows"
+            "it": "Gestire le campagne di marketing",
+            "en": "Manage marketing campaigns"
           },
-          "source": "https://www.hubspot.com/products/marketing"
+          "source": "https://knowledge.hubspot.com/campaigns/create-campaigns",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "workflows",
+          "name": {
+            "it": "Automazioni (workflow)",
+            "en": "Marketing automation workflows"
+          },
+          "source": "https://knowledge.hubspot.com/workflows/create-workflows",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "marketing-email",
+          "name": {
+            "it": "Email di marketing",
+            "en": "Marketing emails"
+          },
+          "source": "https://knowledge.hubspot.com/marketing-email/create-and-send-marketing-emails",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "forms",
+          "name": {
+            "it": "Moduli per raccogliere contatti",
+            "en": "Lead capture forms"
+          },
+          "source": "https://knowledge.hubspot.com/forms/create-and-edit-forms",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6378,18 +7630,40 @@
         {
           "id": "system",
           "name": {
-            "it": "Controllare CPU, memoria e rete",
-            "en": "Monitor CPU, memory and network"
+            "it": "Controllare l'uso della CPU",
+            "en": "Monitor CPU use"
           },
-          "source": "https://bjango.com/mac/istatmenus/"
+          "source": "https://bjango.com/help/istatmenus7/welcome/",
+          "checked": "2026-11-29"
         },
         {
           "id": "processes",
           "name": {
-            "it": "Controllare i processi in esecuzione",
-            "en": "Inspect running processes"
+            "it": "Memoria usata da ogni app",
+            "en": "Memory use by app"
           },
-          "source": "https://bjango.com/mac/istatmenus/"
+          "source": "https://bjango.com/help/istatmenus7/memory/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "fans",
+          "name": {
+            "it": "Controllo delle ventole",
+            "en": "Fan control"
+          },
+          "source": "https://bjango.com/help/istatmenus7/fans/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "smart",
+          "name": {
+            "it": "Salute dei dischi (S.M.A.R.T.)",
+            "en": "Drive health (S.M.A.R.T.)"
+          },
+          "source": "https://bjango.com/help/istatmenus7/smart/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6444,7 +7718,38 @@
             "it": "Modificare il codice",
             "en": "Edit code"
           },
-          "source": "https://www.jetbrains.com/ides/"
+          "source": "https://www.jetbrains.com/help/idea/auto-completing-code.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "refactoring",
+          "name": {
+            "it": "Refactoring del codice",
+            "en": "Code refactoring"
+          },
+          "source": "https://www.jetbrains.com/help/idea/refactoring-source-code.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "debugger",
+          "name": {
+            "it": "Debugger",
+            "en": "Debugger"
+          },
+          "source": "https://www.jetbrains.com/help/idea/debugging-code.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "git",
+          "name": {
+            "it": "Controllo versione Git",
+            "en": "Git version control"
+          },
+          "source": "https://www.jetbrains.com/help/idea/commit-and-push-changes.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6487,7 +7792,38 @@
             "it": "Organizzare issue e cicli",
             "en": "Organize issues and cycles"
           },
-          "source": "https://www.atlassian.com/software/jira"
+          "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-an-issue/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "sprints",
+          "name": {
+            "it": "Sprint",
+            "en": "Sprints"
+          },
+          "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-sprint/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "boards",
+          "name": {
+            "it": "Lavagne a colonne",
+            "en": "Boards with columns"
+          },
+          "source": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-jira-software-board/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "jql",
+          "name": {
+            "it": "Ricerca avanzata (JQL)",
+            "en": "Advanced search (JQL)"
+          },
+          "source": "https://support.atlassian.com/jira-software-cloud/docs/use-advanced-search-with-jira-query-language-jql/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6521,7 +7857,38 @@
             "it": "Presentare il prodotto con render",
             "en": "Render product presentations"
           },
-          "source": "https://www.keyshot.com/"
+          "source": "https://manuals.keyshot.com/kss2026/en-us/manual/configurator.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "environment-lighting",
+          "name": {
+            "it": "Illuminazione con ambienti HDRI",
+            "en": "Environment lighting (HDRI)"
+          },
+          "source": "https://manuals.keyshot.com/kss2026/en-us/manual/environments.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "animation",
+          "name": {
+            "it": "Animazione con timeline",
+            "en": "Timeline animation"
+          },
+          "source": "https://manuals.keyshot.com/kss2026/en-us/manual/working-with-animations.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "depth-of-field",
+          "name": {
+            "it": "Profondità di campo",
+            "en": "Depth of field"
+          },
+          "source": "https://manuals.keyshot.com/kss2026/en-us/manual/depth-of-field.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6551,7 +7918,38 @@
             "it": "Mixare e automatizzare",
             "en": "Mix and automate"
           },
-          "source": "https://www.apple.com/logic-pro/"
+          "source": "https://support.apple.com/guide/logicpro/mixing-overview-lgcpbc219818/mac",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "automation",
+          "name": {
+            "it": "Modalità di automazione",
+            "en": "Automation modes"
+          },
+          "source": "https://support.apple.com/guide/logicpro/choose-automation-modes-lgcpb1a6ab26/mac",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "piano-roll",
+          "name": {
+            "it": "Editor Piano Roll MIDI",
+            "en": "MIDI Piano Roll editor"
+          },
+          "source": "https://support.apple.com/guide/logicpro/overview-lgcpa9111b0d/mac",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "flex-time",
+          "name": {
+            "it": "Flex Time (tempo audio)",
+            "en": "Flex Time (audio timing)"
+          },
+          "source": "https://support.apple.com/guide/logicpro/flex-time-and-pitch-overview-lgcp15968647/mac",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6581,7 +7979,38 @@
             "it": "Diagrammi e mappe dei processi",
             "en": "Diagrams and process maps"
           },
-          "source": "https://lucid.co/lucidchart"
+          "source": "https://help.lucid.co/hc/en-us/articles/16300314888724-Create-a-flowchart-in-Lucidchart",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "import-files",
+          "name": {
+            "it": "Importare file Visio e altri",
+            "en": "Import Visio and other files"
+          },
+          "source": "https://help.lucid.co/hc/en-us/articles/16389149809428-Import-files-into-Lucidchart",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "collaboration",
+          "name": {
+            "it": "Modifica collaborativa in tempo reale",
+            "en": "Real-time collaboration"
+          },
+          "source": "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "data-linking",
+          "name": {
+            "it": "Collegare dati a un diagramma",
+            "en": "Link data to a diagram"
+          },
+          "source": "https://help.lucid.co/hc/en-us/articles/16493391394068-Link-data-to-a-Lucidchart-document",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6632,7 +8061,38 @@
             "it": "Rendering",
             "en": "Rendering"
           },
-          "source": "https://lumion.com/"
+          "source": "https://support.lumion.com/hc/en-us/articles/360003456634",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "ray-tracing",
+          "name": {
+            "it": "Ray tracing",
+            "en": "Ray tracing"
+          },
+          "source": "https://support.lumion.com/hc/en-us/articles/7442305609628",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "effects",
+          "name": {
+            "it": "Effetti per foto e filmati",
+            "en": "Photo and movie effects"
+          },
+          "source": "https://support.lumion.com/hc/en-us/articles/18454762855452",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "model-import",
+          "name": {
+            "it": "Importazione di modelli CAD e BIM",
+            "en": "CAD and BIM model import"
+          },
+          "source": "https://support.lumion.com/hc/en-us/articles/360003455174",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6662,7 +8122,38 @@
             "it": "Regolare un monitor esterno",
             "en": "Adjust an external monitor"
           },
-          "source": "https://lunar.fyi/"
+          "source": "https://github.com/alin23/Lunar",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "sync-mode",
+          "name": {
+            "it": "Luminosità sincronizzata",
+            "en": "Synced brightness"
+          },
+          "source": "https://lunar.fyi/pro",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "light-sensor",
+          "name": {
+            "it": "Sensore di luce esterno",
+            "en": "External ambient light sensor"
+          },
+          "source": "https://lunar.fyi/sensor",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "shortcuts",
+          "name": {
+            "it": "Automazioni con Comandi rapidi",
+            "en": "Shortcuts automations"
+          },
+          "source": "https://lunar.fyi/shortcuts",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6692,7 +8183,28 @@
             "it": "Affiancare le finestre",
             "en": "Arrange windows"
           },
-          "source": "https://magnet.crowdcafe.com/"
+          "source": "https://apps.apple.com/us/app/magnet/id441258766",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "spaces",
+          "name": {
+            "it": "Finestre negli Spaces attivi",
+            "en": "Windows in any active Space"
+          },
+          "source": "https://magnet.crowdcafe.com/faq.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "snap-edges",
+          "name": {
+            "it": "Aggancio ai bordi e agli angoli",
+            "en": "Snap to edges and corners"
+          },
+          "source": "https://magnet.crowdcafe.com/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6739,7 +8251,38 @@
             "it": "Gestire la newsletter",
             "en": "Run a newsletter"
           },
-          "source": "https://mailchimp.com/"
+          "source": "https://mailchimp.com/help/create-and-send-regular-email/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "segments",
+          "name": {
+            "it": "Segmentare i contatti",
+            "en": "Segment contacts"
+          },
+          "source": "https://mailchimp.com/help/getting-started-with-segments/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "automation-flows",
+          "name": {
+            "it": "Flussi di automazione",
+            "en": "Marketing automation flows"
+          },
+          "source": "https://mailchimp.com/help/create-customer-journey/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "landing-pages",
+          "name": {
+            "it": "Pagine di destinazione",
+            "en": "Landing pages"
+          },
+          "source": "https://mailchimp.com/help/about-landing-pages/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6777,7 +8320,38 @@
             "it": "Condividere cartelle di lavoro",
             "en": "Share work folders"
           },
-          "source": "https://www.microsoft.com/en-us/microsoft-365/onedrive/onedrive-for-business"
+          "source": "https://support.microsoft.com/en-us/onedrive/share-files-and-folders-in-microsoft-onedrive",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "files-on-demand",
+          "name": {
+            "it": "File solo online (Files On-Demand)",
+            "en": "Online-only files (Files On-Demand)"
+          },
+          "source": "https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "version-history",
+          "name": {
+            "it": "Cronologia versioni dei file",
+            "en": "File version history"
+          },
+          "source": "https://support.microsoft.com/en-us/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "restore-onedrive",
+          "name": {
+            "it": "Ripristinare tutto OneDrive a una data",
+            "en": "Restore the whole OneDrive"
+          },
+          "source": "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6807,7 +8381,38 @@
             "it": "Creare presentazioni a slide",
             "en": "Build slide presentations"
           },
-          "source": "https://www.microsoft.com/en-us/microsoft-365/powerpoint"
+          "source": "https://support.microsoft.com/en-us/powerpoint/training/create-a-presentation-in-powerpoint",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "transitions",
+          "name": {
+            "it": "Transizioni tra le slide",
+            "en": "Slide transitions"
+          },
+          "source": "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "animations",
+          "name": {
+            "it": "Animazioni degli oggetti",
+            "en": "Object animations"
+          },
+          "source": "https://support.microsoft.com/en-us/powerpoint/change-remove-or-turn-off-animation-effects-in-powerpoint",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "slide-master",
+          "name": {
+            "it": "Slide master e layout",
+            "en": "Slide master and layouts"
+          },
+          "source": "https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6854,7 +8459,38 @@
             "it": "Pianificare fasi e scadenze",
             "en": "Plan schedules and milestones"
           },
-          "source": "https://www.microsoft.com/en-us/microsoft-365/project/project-management-software"
+          "source": "https://support.microsoft.com/en-us/project/how-project-schedules-tasks-behind-the-scenes",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "critical-path",
+          "name": {
+            "it": "Percorso critico",
+            "en": "Critical path"
+          },
+          "source": "https://support.microsoft.com/en-us/project/show-the-critical-path-of-your-project-in-project",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "baseline",
+          "name": {
+            "it": "Baseline del piano",
+            "en": "Project baseline"
+          },
+          "source": "https://support.microsoft.com/en-us/project/set-and-save-a-baseline",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "resource-leveling",
+          "name": {
+            "it": "Livellamento delle risorse",
+            "en": "Resource leveling"
+          },
+          "source": "https://support.microsoft.com/en-us/project/distribute-project-work-evenly-level-resource-assignments",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6897,7 +8533,38 @@
             "it": "Mappare i processi",
             "en": "Map processes"
           },
-          "source": "https://miro.com/"
+          "source": "https://help.miro.com/hc/en-us/articles/4403634496402-Miro-for-mapping-diagramming",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "shapes",
+          "name": {
+            "it": "Forme per diagrammi di flusso",
+            "en": "Shapes for flowcharts"
+          },
+          "source": "https://help.miro.com/hc/en-us/articles/360017730713-Shapes",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "connection-lines",
+          "name": {
+            "it": "Linee di collegamento",
+            "en": "Connection lines"
+          },
+          "source": "https://help.miro.com/hc/en-us/articles/360017730733-Connection-lines",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mermaid",
+          "name": {
+            "it": "Diagrammi da codice Mermaid",
+            "en": "Mermaid diagrams from code"
+          },
+          "source": "https://help.miro.com/hc/en-us/articles/7004628130962-Create-Mermaid-diagrams",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6940,7 +8607,38 @@
             "it": "Trascrivere una conversazione",
             "en": "Transcribe a conversation"
           },
-          "source": "https://otter.ai/"
+          "source": "https://help.otter.ai/hc/en-us/articles/360048269733-Record-a-conversation",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "import-file",
+          "name": {
+            "it": "Importare audio o video",
+            "en": "Import audio or video files"
+          },
+          "source": "https://help.otter.ai/hc/en-us/articles/360047733574-Import-an-audio-or-video-file",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export-srt",
+          "name": {
+            "it": "Esportare in testo e SRT",
+            "en": "Export to text and SRT"
+          },
+          "source": "https://help.otter.ai/hc/en-us/articles/360047733634-Export-conversations",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "meeting-transcription",
+          "name": {
+            "it": "Trascrivere riunioni Meet e Zoom",
+            "en": "Transcribe Meet and Zoom meetings"
+          },
+          "source": "https://help.otter.ai/hc/en-us/articles/1500001857021-Otter-Chrome-extension",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -6975,10 +8673,41 @@
         {
           "id": "films",
           "name": {
-            "it": "Riprodurre film in locale o in streaming",
-            "en": "Play films locally or as a stream"
+            "it": "Player web di Plex",
+            "en": "Plex Web player"
           },
-          "source": "https://www.plex.tv/plex-pass/"
+          "source": "https://support.plex.tv/articles/200392226-plex-web-app-player/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "dvr",
+          "name": {
+            "it": "Registratore TV (DVR) e TV dal vivo",
+            "en": "Live TV and DVR"
+          },
+          "source": "https://support.plex.tv/articles/225877347-live-tv-dvr/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "hw-transcoding",
+          "name": {
+            "it": "Transcodifica con accelerazione hardware",
+            "en": "Hardware-accelerated transcoding"
+          },
+          "source": "https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mobile-downloads",
+          "name": {
+            "it": "Scaricare i video sul telefono per vederli offline",
+            "en": "Download media to a phone for offline viewing"
+          },
+          "source": "https://support.plex.tv/articles/download-ios-android/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7021,7 +8750,8 @@
             "it": "Gestire gli stack Docker",
             "en": "Manage Docker stacks"
           },
-          "source": "https://www.portainer.io/pricing"
+          "source": "https://docs.portainer.io/user/docker/stacks/add",
+          "checked": "2026-11-29"
         },
         {
           "id": "kubernetes",
@@ -7029,7 +8759,28 @@
             "it": "Esplorare le risorse Kubernetes",
             "en": "Inspect Kubernetes resources"
           },
-          "source": "https://www.portainer.io/pricing"
+          "source": "https://docs.portainer.io/user/kubernetes/applications",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "access-control",
+          "name": {
+            "it": "Controllo degli accessi per ruolo",
+            "en": "Role-based access control"
+          },
+          "source": "https://docs.portainer.io/advanced/docker-roles-and-permissions",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "app-templates",
+          "name": {
+            "it": "Modelli di stack pronti",
+            "en": "Stack templates"
+          },
+          "source": "https://docs.portainer.io/user/docker/templates/deploy-stack",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7072,7 +8823,38 @@
             "it": "Provare richieste API",
             "en": "Test API requests"
           },
-          "source": "https://www.postman.com/product/what-is-postman/"
+          "source": "https://learning.postman.com/docs/use/send-requests/create-requests/create-requests/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "collections",
+          "name": {
+            "it": "Raccolte di richieste",
+            "en": "Request collections"
+          },
+          "source": "https://learning.postman.com/docs/use/use-collections/overview/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "test-scripts",
+          "name": {
+            "it": "Test automatici delle risposte",
+            "en": "Automated response tests"
+          },
+          "source": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mock-servers",
+          "name": {
+            "it": "Server finti per le API",
+            "en": "API mock servers"
+          },
+          "source": "https://learning.postman.com/docs/design-apis/mock-apis/mock-servers/overview/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7102,7 +8884,38 @@
             "it": "Illustrazione digitale",
             "en": "Digital illustration"
           },
-          "source": "https://procreate.com/procreate"
+          "source": "https://help.procreate.com/procreate/handbook/brushes/brush-studio",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "layer-masks",
+          "name": {
+            "it": "Maschere e blocchi dei livelli",
+            "en": "Layer masks and locks"
+          },
+          "source": "https://help.procreate.com/procreate/handbook/layers/layers-mask",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "animation",
+          "name": {
+            "it": "Animazione a fotogrammi",
+            "en": "Frame animation"
+          },
+          "source": "https://help.procreate.com/procreate/handbook/animation/animation-interface",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "liquify",
+          "name": {
+            "it": "Deformare i pixel",
+            "en": "Liquify warping"
+          },
+          "source": "https://help.procreate.com/procreate/handbook/adjustments/adjustments-liquify",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7134,7 +8947,38 @@
             "it": "Registrare strumenti",
             "en": "Record instruments"
           },
-          "source": "https://www.avid.com/pro-tools"
+          "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=890",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "elastic-audio",
+          "name": {
+            "it": "Allungare o accorciare l'audio a tempo",
+            "en": "Time-stretch audio to tempo"
+          },
+          "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1438",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mix-automation",
+          "name": {
+            "it": "Automazione del mixaggio",
+            "en": "Mix automation"
+          },
+          "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=1672",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "midi",
+          "name": {
+            "it": "Sequenze MIDI",
+            "en": "MIDI sequencing"
+          },
+          "source": "https://resources.avid.com/SupportFiles/PT/Pro_Tools_Reference_Guide_2026.11.pdf#page=110",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7168,7 +9012,38 @@
             "it": "Fare ripasso programmato",
             "en": "Schedule revision"
           },
-          "source": "https://quizlet.com/upgrade"
+          "source": "https://help.quizlet.com/hc/en-us/articles/48324742264077-Studying-with-Spaced-Repetition",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "flashcards",
+          "name": {
+            "it": "Schede di studio (flashcard)",
+            "en": "Flashcards"
+          },
+          "source": "https://help.quizlet.com/hc/en-us/articles/360030988091-Studying-with-Flashcards",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "study-path",
+          "name": {
+            "it": "Percorso di studio personalizzato",
+            "en": "Personalized study path"
+          },
+          "source": "https://help.quizlet.com/hc/en-us/articles/360048314692-Setting-up-a-study-path",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "test",
+          "name": {
+            "it": "Verifiche di prova",
+            "en": "Practice test mode"
+          },
+          "source": "https://help.quizlet.com/hc/en-us/articles/360030642972-Studying-with-Test",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7198,7 +9073,38 @@
             "it": "Sincronizzare cartelle",
             "en": "Synchronize folders"
           },
-          "source": "https://www.resilio.com/sync/"
+          "source": "https://help.resilio.com/hc/en-us/articles/204754939-Comprehensive-guide-to-syncing-Desktop-Desktop",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "one-way",
+          "name": {
+            "it": "Sincronizzazione a senso unico",
+            "en": "One-way sync (read only)"
+          },
+          "source": "https://help.resilio.com/hc/en-us/articles/204754279-Is-one-way-synchronization-possible",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "selective-sync",
+          "name": {
+            "it": "Sincronizzazione selettiva",
+            "en": "Selective sync"
+          },
+          "source": "https://help.resilio.com/hc/en-us/articles/205458095-Selective-Sync",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "archive",
+          "name": {
+            "it": "Archivio versioni dei file",
+            "en": "File version archive"
+          },
+          "source": "https://help.resilio.com/hc/en-us/articles/204754239-Using-Archive-for-file-versioning-and-restoring-deleted-files",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7228,7 +9134,38 @@
             "it": "Modello BIM",
             "en": "BIM model"
           },
-          "source": "https://www.autodesk.com/products/revit/overview"
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-GetStarted/files/GUID-D8835F8E-1330-4DBC-8A55-AF5941056C58.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "families",
+          "name": {
+            "it": "Famiglie parametriche",
+            "en": "Parametric families"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-6DDC1D52-E847-4835-8F9A-466531E5FD29.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "worksharing",
+          "name": {
+            "it": "Lavoro in team sullo stesso modello",
+            "en": "Team worksharing on one model"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Collaborate/files/GUID-6ED32B4D-4BDE-4AB0-83A8-C2D284AD0950.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "schedules",
+          "name": {
+            "it": "Computi e abachi",
+            "en": "Schedules and quantities"
+          },
+          "source": "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-73090B70-8A13-4E12-909C-F25D724D5BA7.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7258,7 +9195,38 @@
             "it": "Registrare voce e ospiti",
             "en": "Record voices and guests"
           },
-          "source": "https://riverside.fm/"
+          "source": "https://support.riverside.com/hc/en-us/articles/5286767295133-Start-and-stop-a-recording",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "invite-guests",
+          "name": {
+            "it": "Invitare ospiti nello studio",
+            "en": "Invite guests to the studio"
+          },
+          "source": "https://support.riverside.com/hc/en-us/articles/5252390112413-Invite-participants-to-record-in-your-studio",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "local-tracks",
+          "name": {
+            "it": "Tracce locali separate",
+            "en": "Separate local tracks"
+          },
+          "source": "https://support.riverside.com/hc/en-us/articles/5599382543389-Glossary",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "in-person",
+          "name": {
+            "it": "Registrare ospiti in presenza",
+            "en": "Record in-person guests"
+          },
+          "source": "https://support.riverside.com/hc/en-us/articles/30009945147165-Record-in-person-and-hybrid-sessions",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7288,7 +9256,38 @@
             "it": "Creare suoni",
             "en": "Design sounds"
           },
-          "source": "https://xferrecords.com/products/serum-2"
+          "source": "https://xferrecords.com/web-manual/serum-2/creating-a-new-sound",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "oscillators",
+          "name": {
+            "it": "Oscillatori wavetable e campioni",
+            "en": "Wavetable and sample oscillators"
+          },
+          "source": "https://xferrecords.com/web-manual/serum-2/exploring-sound-design-in-serum",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "filters-routing",
+          "name": {
+            "it": "Filtri e instradamento",
+            "en": "Filters and routing"
+          },
+          "source": "https://xferrecords.com/web-manual/serum-2/routing-an-oscillator-or-filter",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "modulation",
+          "name": {
+            "it": "Modulazione con LFO e inviluppi",
+            "en": "LFO and envelope modulation"
+          },
+          "source": "https://xferrecords.com/web-manual/serum-2/exploring-serum",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7318,7 +9317,38 @@
             "it": "Preparare il G-code",
             "en": "Prepare G-code"
           },
-          "source": "https://www.simplify3d.com/"
+          "source": "https://www.simplify3d.com/resources/articles/3d-printing-gcode-tutorial/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "supports",
+          "name": {
+            "it": "Strutture di supporto",
+            "en": "Support structures"
+          },
+          "source": "https://www.simplify3d.com/resources/articles/adding-and-modifying-support-structures/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "variable-settings",
+          "name": {
+            "it": "Impostazioni diverse per zone del modello",
+            "en": "Different settings for different regions"
+          },
+          "source": "https://www.simplify3d.com/resources/articles/different-settings-for-different-regions-of-a-model/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "multi-extruder",
+          "name": {
+            "it": "Stampa con piu estrusori",
+            "en": "Printing with multiple extruders"
+          },
+          "source": "https://www.simplify3d.com/resources/articles/printing-with-multiple-extruders/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7361,7 +9391,38 @@
             "it": "Campionare i colori",
             "en": "Sample colors"
           },
-          "source": "https://sipapp.io/"
+          "source": "https://docs.sipapp.io/picker",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "color-formats",
+          "name": {
+            "it": "Formati colore per designer e sviluppatori",
+            "en": "Color formats"
+          },
+          "source": "https://docs.sipapp.io/color-formats",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "palettes",
+          "name": {
+            "it": "Palette di colori",
+            "en": "Color palettes"
+          },
+          "source": "https://docs.sipapp.io/palettes",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "contrast-checker",
+          "name": {
+            "it": "Verifica del contrasto",
+            "en": "Contrast checker"
+          },
+          "source": "https://docs.sipapp.io/contrast-checker",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7388,10 +9449,41 @@
         {
           "id": "bim",
           "name": {
-            "it": "Modello BIM",
-            "en": "BIM model"
+            "it": "Modello 3D con sezioni e prospetti",
+            "en": "3D model with sections and elevations"
           },
-          "source": "https://www.softplan.com/"
+          "source": "https://ww2.softplan.com/?page_id=12634",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "rendering-3d",
+          "name": {
+            "it": "Visualizzazione 3D",
+            "en": "3D visualization"
+          },
+          "source": "https://ww2.softplan.com/?page_id=12565",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "materials-list",
+          "name": {
+            "it": "Computo dei materiali",
+            "en": "Materials takeoff"
+          },
+          "source": "https://ww2.softplan.com/?page_id=188",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "review-viewer",
+          "name": {
+            "it": "Condivisione del modello 3D",
+            "en": "3D model sharing"
+          },
+          "source": "https://ww2.softplan.com/?page_id=677",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7421,7 +9513,38 @@
             "it": "Pubblicare dashboard interattive",
             "en": "Publish interactive dashboards"
           },
-          "source": "https://www.tableau.com/"
+          "source": "https://help.tableau.com/current/pro/desktop/en-us/dashboards.htm",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "publish-workbook",
+          "name": {
+            "it": "Pubblicare una cartella di lavoro",
+            "en": "Publish a workbook"
+          },
+          "source": "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_howto.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "joins",
+          "name": {
+            "it": "Unire dati da piu tabelle",
+            "en": "Join data from multiple tables"
+          },
+          "source": "https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "calculated-fields",
+          "name": {
+            "it": "Campi calcolati",
+            "en": "Calculated fields"
+          },
+          "source": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7464,7 +9587,38 @@
             "it": "Tenere una bacheca operativa",
             "en": "Run a work board"
           },
-          "source": "https://trello.com/"
+          "source": "https://support.atlassian.com/trello/docs/creating-a-new-board/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "automation",
+          "name": {
+            "it": "Automazioni sulle schede",
+            "en": "Card and board automation"
+          },
+          "source": "https://support.atlassian.com/trello/docs/automation-overview/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "calendar-view",
+          "name": {
+            "it": "Vista calendario",
+            "en": "Calendar view"
+          },
+          "source": "https://support.atlassian.com/trello/docs/calendar-view/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "checklists",
+          "name": {
+            "it": "Liste di controllo nelle schede",
+            "en": "Card checklists"
+          },
+          "source": "https://support.atlassian.com/trello/docs/adding-checklists-to-cards/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7515,7 +9669,38 @@
             "it": "Raccogliere feedback",
             "en": "Collect feedback"
           },
-          "source": "https://www.typeform.com/"
+          "source": "https://help.typeform.com/hc/en-us/articles/4418779919508-How-to-create-a-net-promoter-score-survey",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "branching",
+          "name": {
+            "it": "Logica condizionale tra domande",
+            "en": "Branching logic"
+          },
+          "source": "https://help.typeform.com/hc/en-us/articles/360029116392-What-is-branching-logic",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export",
+          "name": {
+            "it": "Esportare le risposte",
+            "en": "Export responses"
+          },
+          "source": "https://help.typeform.com/hc/en-us/articles/360029253572-Export-your-responses",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "calculations",
+          "name": {
+            "it": "Calcoli di punteggio o prezzo",
+            "en": "Score and price calculations"
+          },
+          "source": "https://help.typeform.com/hc/en-us/articles/360054424131-Add-a-price-or-score-calculation-to-your-form",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7553,7 +9738,8 @@
             "it": "Creare scene e prototipi",
             "en": "Build scenes and prototypes"
           },
-          "source": "https://unity.com/"
+          "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-scenes/creating-scenes",
+          "checked": "2026-11-29"
         },
         {
           "id": "delivery",
@@ -7561,7 +9747,28 @@
             "it": "Esportare e provare una build",
             "en": "Export and test a build"
           },
-          "source": "https://unity.com/"
+          "source": "https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-settings",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "prefabs",
+          "name": {
+            "it": "Prefab riutilizzabili",
+            "en": "Reusable prefabs"
+          },
+          "source": "https://docs.unity.com/en-us/engine/6000.3/manual/working-with-gameobjects/prefabs",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "animation",
+          "name": {
+            "it": "Animazione di modelli e oggetti",
+            "en": "Animation of models and assets"
+          },
+          "source": "https://docs.unity.com/en-us/engine/6000.3/manual/animation-section",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7599,7 +9806,38 @@
             "it": "Creare scene e prototipi",
             "en": "Build scenes and prototypes"
           },
-          "source": "https://www.unrealengine.com/"
+          "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/level-editor-in-unreal-engine",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "blueprints",
+          "name": {
+            "it": "Script visuali (Blueprint)",
+            "en": "Visual scripting (Blueprints)"
+          },
+          "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "nanite",
+          "name": {
+            "it": "Geometria virtualizzata (Nanite)",
+            "en": "Virtualized geometry (Nanite)"
+          },
+          "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "lumen",
+          "name": {
+            "it": "Illuminazione globale dinamica (Lumen)",
+            "en": "Dynamic global illumination (Lumen)"
+          },
+          "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7629,7 +9867,38 @@
             "it": "Gestire sessioni del terminale",
             "en": "Manage terminal sessions"
           },
-          "source": "https://www.warp.dev/"
+          "source": "https://docs.warp.dev/terminal/sessions/session-restoration/",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "blocks",
+          "name": {
+            "it": "Blocchi di comando e output",
+            "en": "Command and output blocks"
+          },
+          "source": "https://docs.warp.dev/terminal/blocks/block-basics/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "synchronized-inputs",
+          "name": {
+            "it": "Input sincronizzato su più pannelli",
+            "en": "Synchronized inputs"
+          },
+          "source": "https://docs.warp.dev/terminal/entry/synchronized-inputs/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "completions",
+          "name": {
+            "it": "Completamento con Tab",
+            "en": "Tab completions"
+          },
+          "source": "https://docs.warp.dev/terminal/command-completions/completions/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7659,7 +9928,38 @@
             "it": "Passare da una finestra all’altra",
             "en": "Switch between windows"
           },
-          "source": "https://manytricks.com/witch/"
+          "source": "https://manytricks.com/witch/help/actions.html",
+          "checked": "2026-11-29"
+        },
+        {
+          "id": "search",
+          "name": {
+            "it": "Ricerca di finestre",
+            "en": "Window search"
+          },
+          "source": "https://manytricks.com/witch/help/advanced.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "window-keys",
+          "name": {
+            "it": "Gestire finestre con la tastiera",
+            "en": "Manage windows with the keyboard"
+          },
+          "source": "https://manytricks.com/witch/help/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "appearance",
+          "name": {
+            "it": "Aspetto del pannello e preset",
+            "en": "Panel appearance and presets"
+          },
+          "source": "https://manytricks.com/witch/help/appear.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
         }
       ],
       "candidates": [
@@ -7688,6 +9988,1680 @@
               }
             }
           }
+        }
+      ]
+    },
+    {
+      "id": "conductor",
+      "name": "Conductor",
+      "aliases": [
+        "Conductor"
+      ],
+      "features": [
+        {
+          "id": "workspace-git-worktree",
+          "name": {
+            "it": "Workspace isolati con worktree Git",
+            "en": "Isolated workspaces via Git worktrees"
+          },
+          "source": "https://docs.conductor.build/concepts/git-worktrees",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "diff-viewer",
+          "name": {
+            "it": "Visualizzatore delle differenze",
+            "en": "Diff viewer"
+          },
+          "source": "https://docs.conductor.build/reference/diff-viewer",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "checkpoint",
+          "name": {
+            "it": "Checkpoint e ripristino dei turni",
+            "en": "Checkpoints and turn revert"
+          },
+          "source": "https://docs.conductor.build/reference/checkpoints",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "script-setup-progetto",
+          "name": {
+            "it": "Script di setup del progetto",
+            "en": "Project setup scripts"
+          },
+          "source": "https://docs.conductor.build/configure-your-project",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "orca",
+          "evidence": {}
+        },
+        {
+          "app_id": "t3code",
+          "evidence": {}
+        },
+        {
+          "app_id": "paseo",
+          "evidence": {}
+        },
+        {
+          "app_id": "aionui",
+          "evidence": {}
+        },
+        {
+          "app_id": "nimbalyst",
+          "evidence": {}
+        },
+        {
+          "app_id": "cloudcli",
+          "evidence": {}
+        },
+        {
+          "app_id": "vibe-kanban",
+          "evidence": {}
+        },
+        {
+          "app_id": "codenomad",
+          "evidence": {}
+        },
+        {
+          "app_id": "openchamber",
+          "evidence": {}
+        },
+        {
+          "app_id": "openhands-canvas",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "aliases": [
+        "ChatGPT",
+        "OpenAI ChatGPT"
+      ],
+      "features": [
+        {
+          "id": "progetti",
+          "name": {
+            "it": "Progetti",
+            "en": "Projects"
+          },
+          "source": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "memoria",
+          "name": {
+            "it": "Memoria",
+            "en": "Memory"
+          },
+          "source": "https://help.openai.com/en/articles/8590148-memory-faq",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "ricerca-approfondita",
+          "name": {
+            "it": "Ricerca approfondita",
+            "en": "Deep research"
+          },
+          "source": "https://help.openai.com/en/articles/10500283-deep-research",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "analisi-dati",
+          "name": {
+            "it": "Analisi dei dati",
+            "en": "Data analysis"
+          },
+          "source": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "jan",
+          "evidence": {
+            "progetti": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/projects",
+              "note": {
+                "it": "Ogni progetto raccoglie chat, un assistente con istruzioni e file condivisi.",
+                "en": "Each project groups its chats, an assistant with instructions and shared files."
+              }
+            },
+            "analisi-dati": {
+              "state": "partial",
+              "source": "https://jan.ai/docs/desktop/projects",
+              "note": {
+                "it": "Si possono interrogare i documenti caricati, anche xlsx; i grafici non sono descritti.",
+                "en": "Uploaded documents, including xlsx, can be queried in chat; no charts are described."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "alpaca",
+          "evidence": {}
+        },
+        {
+          "app_id": "anythingllm",
+          "evidence": {
+            "memoria": {
+              "state": "supported",
+              "source": "https://docs.anythingllm.com/features/memories",
+              "note": {
+                "it": "Conserva fatti su di te, a mano o estratti dalle chat, e li usa nelle risposte.",
+                "en": "Stores facts about you, by hand or extracted from chats, and uses them in replies."
+              }
+            },
+            "analisi-dati": {
+              "state": "partial",
+              "source": "https://docs.anythingllm.com/agent/usage/chart-generation",
+              "note": {
+                "it": "Una skill dell'agente fa grafici da un prompt o da un file CSV nello spazio di lavoro.",
+                "en": "An agent skill plots charts from a prompt or a CSV file in the workspace."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "osaurus",
+          "evidence": {
+            "progetti": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/PROJECTS.md",
+              "note": {
+                "it": "Un progetto raggruppa chat con istruzioni, conoscenza e memoria condivise.",
+                "en": "A project groups chats sharing instructions, knowledge and memory."
+              }
+            },
+            "memoria": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/MEMORY.md",
+              "note": {
+                "it": "La memoria sul dispositivo impara dalle chat e riporta il contesto utile; attiva di base.",
+                "en": "On-device memory learns from chats and brings back relevant context; on by default."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "librechat",
+          "evidence": {
+            "progetti": {
+              "state": "supported",
+              "source": "https://www.librechat.ai/docs/features/projects",
+              "note": {
+                "it": "Un progetto raggruppa chat che condividono istruzioni e file di riferimento.",
+                "en": "A project groups chats that share instructions and reference files."
+              }
+            },
+            "memoria": {
+              "state": "supported",
+              "source": "https://www.librechat.ai/docs/features/memory",
+              "note": {
+                "it": "I fatti salvati su di te entrano in ogni messaggio; non cerca nelle vecchie chat.",
+                "en": "Saved facts about you are added to every new message; not a search of old chats."
+              }
+            },
+            "analisi-dati": {
+              "state": "supported",
+              "source": "https://www.librechat.ai/docs/features/code_interpreter",
+              "note": {
+                "it": "Gli agenti eseguono codice in una sandbox per analizzare fogli caricati e fare grafici.",
+                "en": "Agents run code in a sandbox to analyze uploaded spreadsheets and produce charts."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "gpt4all",
+          "evidence": {
+            "analisi-dati": {
+              "state": "partial",
+              "source": "https://docs.gpt4all.io/gpt4all_desktop/cookbook/use-local-ai-models-to-privately-chat-with-microsoft-excel.html",
+              "note": {
+                "it": "I file Excel allegati diventano testo da interrogare e riassumere; senza grafici.",
+                "en": "Attached Excel files are converted to text so you can query and summarize them; no charts."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "deepchat",
+          "evidence": {}
+        },
+        {
+          "app_id": "atomic-chat",
+          "evidence": {
+            "progetti": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+              "note": {
+                "it": "I progetti ordinano le chat nella barra laterale; istruzioni e file condivisi non descritti.",
+                "en": "Projects organize conversations in the sidebar; shared instructions or files are not described."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "enchanted-llm",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "sublime-text",
+      "name": "Sublime Text",
+      "aliases": [
+        "Sublime",
+        "Sublime Text"
+      ],
+      "features": [
+        {
+          "id": "selezioni-multiple",
+          "name": {
+            "it": "Selezioni multiple",
+            "en": "Multiple selections"
+          },
+          "source": "https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "sistemi-di-build",
+          "name": {
+            "it": "Sistemi di build",
+            "en": "Build systems"
+          },
+          "source": "https://www.sublimetext.com/docs/build_systems.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "indicizzazione-simboli",
+          "name": {
+            "it": "Indicizzazione e vai alla definizione",
+            "en": "Symbol indexing and Goto Definition"
+          },
+          "source": "https://www.sublimetext.com/docs/indexing.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "progetti",
+          "name": {
+            "it": "Progetti",
+            "en": "Projects"
+          },
+          "source": "https://www.sublimetext.com/docs/projects.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "kate",
+          "evidence": {}
+        },
+        {
+          "app_id": "geany",
+          "evidence": {}
+        },
+        {
+          "app_id": "lapce",
+          "evidence": {}
+        },
+        {
+          "app_id": "neovide",
+          "evidence": {}
+        },
+        {
+          "app_id": "zed",
+          "evidence": {}
+        },
+        {
+          "app_id": "codeedit",
+          "evidence": {}
+        },
+        {
+          "app_id": "coteditor",
+          "evidence": {}
+        },
+        {
+          "app_id": "macvim",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "aliases": [
+        "NotebookLM",
+        "Google NotebookLM"
+      ],
+      "features": [
+        {
+          "id": "fonti-del-notebook",
+          "name": {
+            "it": "Fonti del notebook",
+            "en": "Notebook sources"
+          },
+          "source": "https://support.google.com/gemininotebook/answer/16215270?hl=en",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "chat-con-citazioni",
+          "name": {
+            "it": "Chat con citazioni",
+            "en": "Chat with citations"
+          },
+          "source": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "panoramica-audio",
+          "name": {
+            "it": "Panoramica audio",
+            "en": "Audio Overview"
+          },
+          "source": "https://support.google.com/gemininotebook/answer/16212820?hl=en",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mappe-mentali",
+          "name": {
+            "it": "Mappe mentali",
+            "en": "Mind Maps"
+          },
+          "source": "https://support.google.com/gemininotebook/answer/16212283?hl=en",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "anythingllm",
+          "evidence": {}
+        },
+        {
+          "app_id": "docsgpt",
+          "evidence": {}
+        },
+        {
+          "app_id": "gpt4all",
+          "evidence": {}
+        },
+        {
+          "app_id": "open-notebook",
+          "evidence": {}
+        },
+        {
+          "app_id": "ragflow",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "aliases": [
+        "Okta",
+        "Okta Workforce Identity"
+      ],
+      "features": [
+        {
+          "id": "sso",
+          "name": {
+            "it": "Accesso unico (SSO)",
+            "en": "Single sign-on (SSO)"
+          },
+          "source": "https://help.okta.com/oie/en-us/content/topics/apps/apps-about-sso.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mfa",
+          "name": {
+            "it": "Autenticazione a più fattori",
+            "en": "Multifactor authentication"
+          },
+          "source": "https://help.okta.com/en-us/content/topics/security/mfa/about-mfa.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "provisioning-utenti",
+          "name": {
+            "it": "Provisioning degli utenti (SCIM)",
+            "en": "User provisioning (SCIM)"
+          },
+          "source": "https://help.okta.com/en-us/content/topics/provisioning/lcm/con-okta-prov.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "workflows",
+          "name": {
+            "it": "Automazioni (Workflows)",
+            "en": "Workflows automation"
+          },
+          "source": "https://help.okta.com/wf/en-us/content/topics/workflows/learn/learn-workflows.htm",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "authentik-community",
+          "evidence": {}
+        },
+        {
+          "app_id": "pocket-id",
+          "evidence": {}
+        },
+        {
+          "app_id": "casdoor",
+          "evidence": {}
+        },
+        {
+          "app_id": "zitadel",
+          "evidence": {}
+        },
+        {
+          "app_id": "authelia",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "adobe-acrobat-reader",
+      "name": "Adobe Acrobat Reader",
+      "aliases": [
+        "Acrobat Reader",
+        "Adobe Reader"
+      ],
+      "features": [
+        {
+          "id": "compilazione-moduli",
+          "name": {
+            "it": "Compilazione di moduli PDF",
+            "en": "Filling PDF forms"
+          },
+          "source": "https://helpx.adobe.com/reader/desktop/fill-forms.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "firma-pdf",
+          "name": {
+            "it": "Firma dei PDF",
+            "en": "Signing PDFs"
+          },
+          "source": "https://helpx.adobe.com/reader/desktop/sign-pdfs.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "copia-contenuti",
+          "name": {
+            "it": "Copia di testo e immagini",
+            "en": "Copying text and images"
+          },
+          "source": "https://helpx.adobe.com/reader/desktop/copy-content-pdfs.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "ricerca-nel-pdf",
+          "name": {
+            "it": "Ricerca nel PDF",
+            "en": "Searching in a PDF"
+          },
+          "source": "https://helpx.adobe.com/reader/desktop/save-view-search-pdfs.html",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "evince",
+          "evidence": {}
+        },
+        {
+          "app_id": "okular",
+          "evidence": {}
+        },
+        {
+          "app_id": "papers",
+          "evidence": {}
+        },
+        {
+          "app_id": "sumatrapdf",
+          "evidence": {}
+        },
+        {
+          "app_id": "sioyek",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "snagit",
+      "name": "Snagit",
+      "aliases": [
+        "Snagit",
+        "TechSmith Snagit"
+      ],
+      "features": [
+        {
+          "id": "cattura-scorrevole",
+          "name": {
+            "it": "Cattura con scorrimento",
+            "en": "Scrolling capture"
+          },
+          "source": "https://www.techsmith.com/learn/tutorials/snagit/scrolling-capture/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "registrazione-video",
+          "name": {
+            "it": "Registrazione video dello schermo",
+            "en": "Screen video recording"
+          },
+          "source": "https://www.techsmith.com/learn/tutorials/snagit/how-to-capture-video/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "estrazione-testo-ocr",
+          "name": {
+            "it": "Estrazione del testo (OCR)",
+            "en": "Text extraction (OCR)"
+          },
+          "source": "https://www.techsmith.com/learn/tutorials/snagit/edit-image-text/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "oscura-informazioni",
+          "name": {
+            "it": "Oscuramento di informazioni sensibili",
+            "en": "Redact sensitive information"
+          },
+          "source": "https://www.techsmith.com/learn/tutorials/snagit/hide-sensitive-information/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "sharex",
+          "evidence": {}
+        },
+        {
+          "app_id": "screentogif",
+          "evidence": {}
+        },
+        {
+          "app_id": "esearch",
+          "evidence": {}
+        },
+        {
+          "app_id": "flameshot",
+          "evidence": {}
+        },
+        {
+          "app_id": "ksnip",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "textsniper",
+      "name": "TextSniper",
+      "aliases": [
+        "TextSniper"
+      ],
+      "features": [
+        {
+          "id": "cattura-testo-da-schermo",
+          "name": {
+            "it": "Cattura del testo dallo schermo",
+            "en": "Screen text capture"
+          },
+          "source": "https://textsniper.app/support",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "lingue-di-riconoscimento",
+          "name": {
+            "it": "Lingue di riconoscimento del testo",
+            "en": "Text recognition languages"
+          },
+          "source": "https://textsniper.app/release-notes",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "lettura-codici-qr",
+          "name": {
+            "it": "Lettura di codici QR e barcode",
+            "en": "QR code and barcode scanning"
+          },
+          "source": "https://apps.apple.com/us/app/textsniper-pdf-image-ocr/id1528890965",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "normcap",
+          "evidence": {}
+        },
+        {
+          "app_id": "frog",
+          "evidence": {}
+        },
+        {
+          "app_id": "umi-ocr",
+          "evidence": {}
+        },
+        {
+          "app_id": "esearch",
+          "evidence": {}
+        },
+        {
+          "app_id": "text-grab",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "aliases": [
+        "Cursor",
+        "Cursor IDE"
+      ],
+      "features": [
+        {
+          "id": "tab-completion",
+          "name": {
+            "it": "Completamento Tab",
+            "en": "Tab completion"
+          },
+          "source": "https://cursor.com/docs/tab/overview",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "agent",
+          "name": {
+            "it": "Agente di programmazione",
+            "en": "Coding agent"
+          },
+          "source": "https://cursor.com/docs/agent/overview",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "rules",
+          "name": {
+            "it": "Regole di progetto",
+            "en": "Project rules"
+          },
+          "source": "https://cursor.com/docs/context/rules",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mcp",
+          "name": {
+            "it": "Server MCP",
+            "en": "MCP servers"
+          },
+          "source": "https://cursor.com/docs/context/mcp",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "orca",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://orca.dev/docs/agents/supported",
+              "note": {
+                "it": "Orca esegue agenti CLI di terzi come Claude Code e Codex, senza un agente proprio.",
+                "en": "Orca runs third-party CLI agents such as Claude Code and Codex; it has no agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://orca.dev/docs/cli/skills",
+              "note": {
+                "it": "Orca registra endpoint MCP nelle impostazioni, usabili dagli agenti CLI che supportano MCP.",
+                "en": "Orca registers MCP endpoints in settings so agent CLIs that support MCP can use them."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "opencode",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://opencode.ai/docs/",
+              "note": {
+                "it": "OpenCode è un agente di programmazione disponibile come terminale, app desktop o web.",
+                "en": "OpenCode is a coding agent available as terminal, desktop or web app."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://opencode.ai/docs/rules/",
+              "note": {
+                "it": "OpenCode legge i file AGENTS.md come istruzioni di progetto persistenti.",
+                "en": "OpenCode reads AGENTS.md files as persistent project instructions."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://opencode.ai/docs/mcp-servers/",
+              "note": {
+                "it": "OpenCode si collega a server MCP locali e remoti ed espone i loro strumenti.",
+                "en": "OpenCode connects to local and remote MCP servers and exposes their tools."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "aionui",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/iOfficeAI/AionUi/main/readme.md",
+              "note": {
+                "it": "AionUi ha un agente integrato che legge file, scrive codice e automatizza compiti.",
+                "en": "AionUi has a built-in agent that reads files, writes code and automates tasks."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/iOfficeAI/AionUi/main/readme.md",
+              "note": {
+                "it": "AionUi gestisce gli strumenti MCP in un posto solo e li sincronizza a ogni agente.",
+                "en": "AionUi manages MCP tools in one place and syncs them to each agent."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "nimbalyst",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/nimbalyst/nimbalyst/main/README.md",
+              "note": {
+                "it": "Nimbalyst è uno spazio di lavoro che esegue agenti Claude Code e Codex, senza agente proprio.",
+                "en": "Nimbalyst is a workspace that runs Claude Code and Codex agents; it has no agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://nimbalyst.com/docs/setup-nimbalyst/mcp",
+              "note": {
+                "it": "Nimbalyst permette di aggiungere server MCP così l'agente raggiunge altri servizi.",
+                "en": "Nimbalyst lets you add MCP servers so the coding agent reaches other services."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "cloudcli",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/README.md",
+              "note": {
+                "it": "CloudCLI UI è un'interfaccia chat e terminale per Claude Code, Cursor CLI e Codex.",
+                "en": "CloudCLI UI is a chat and terminal front end for Claude Code, Cursor CLI and Codex."
+              }
+            },
+            "mcp": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/README.md",
+              "note": {
+                "it": "CloudCLI UI gestisce i server MCP della configurazione di Claude Code sottostante.",
+                "en": "CloudCLI UI manages the MCP servers of the underlying Claude Code config."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "zed",
+          "evidence": {
+            "tab-completion": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/edit-prediction",
+              "note": {
+                "it": "Zed suggerisce codice mentre scrivi con le previsioni di modifica, accettate con Tab.",
+                "en": "Zed suggests code as you type with edit predictions, accepted with Tab."
+              }
+            },
+            "agent": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/agent-panel",
+              "note": {
+                "it": "Zed ha un pannello agente dove gli agenti AI leggono, scrivono ed eseguono codice nel progetto.",
+                "en": "Zed has an agent panel where AI agents read, write and run code in the project."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/instructions",
+              "note": {
+                "it": "Zed dà all'agente istruzioni sempre attive da AGENTS.md e file di regole compatibili.",
+                "en": "Zed gives the agent always-on instructions from AGENTS.md and compatible rule files."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/mcp",
+              "note": {
+                "it": "Zed collega il suo agente ai server MCP per strumenti e prompt.",
+                "en": "Zed connects its agent to MCP servers for tools and prompts."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "aiderdesk",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://aiderdesk.dev/docs/agent-mode",
+              "note": {
+                "it": "AiderDesk esegue ogni task con un agente che pianifica e lavora, con approvazioni.",
+                "en": "AiderDesk runs every task with an agent that plans and executes work with approval gates."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://aiderdesk.dev/docs/configuration/project-specific-rules",
+              "note": {
+                "it": "AiderDesk include nel contesto dell'agente file di regole di progetto e globali.",
+                "en": "AiderDesk includes project and global rule files in the agent's context."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://aiderdesk.dev/docs/agent-mode/mcp-servers",
+              "note": {
+                "it": "L'agente di AiderDesk si collega a server MCP per usare strumenti esterni.",
+                "en": "AiderDesk's agent connects to MCP servers to gain external tools."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "codenomad",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/README.md",
+              "note": {
+                "it": "CodeNomad è uno spazio di lavoro attorno all'agente OpenCode, non un agente proprio.",
+                "en": "CodeNomad is a workspace around the OpenCode agent, not an agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/README.md",
+              "note": {
+                "it": "CodeNomad permette di gestire le connessioni MCP usate dall'agente OpenCode.",
+                "en": "CodeNomad lets you manage MCP connections used by the OpenCode agent."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "openchamber",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://docs.openchamber.dev/",
+              "note": {
+                "it": "OpenChamber è uno spazio visivo attorno all'agente OpenCode, non un agente proprio.",
+                "en": "OpenChamber is a visual workspace around the OpenCode agent, not an agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://docs.openchamber.dev/mcp/",
+              "note": {
+                "it": "OpenChamber permette di aggiungere server MCP locali o remoti dalle impostazioni.",
+                "en": "OpenChamber lets you add local or remote MCP servers in settings for its agents."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "openhands-canvas",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md",
+              "note": {
+                "it": "Agent Canvas esegue l'agente OpenHands e può ospitare anche agenti di terze parti.",
+                "en": "Agent Canvas runs the OpenHands coding agent and can also host third-party agents."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://docs.openhands.dev/overview/skills/repo",
+              "note": {
+                "it": "OpenHands carica sempre nel contesto le linee guida del repository (stile AGENTS.md).",
+                "en": "OpenHands loads repository guidelines (AGENTS.md style skills) always into context."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://docs.openhands.dev/overview/model-context-protocol",
+              "note": {
+                "it": "OpenHands, anche Agent Canvas, collega il suo agente a server MCP per strumenti esterni.",
+                "en": "OpenHands, including Agent Canvas, connects its agent to MCP servers for external tools."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "aliases": [
+        "LM Studio",
+        "LMStudio"
+      ],
+      "features": [
+        {
+          "id": "model-download",
+          "name": {
+            "it": "Download dei modelli",
+            "en": "Model download"
+          },
+          "source": "https://lmstudio.ai/docs/app/basics/download-model",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "chat-with-documents",
+          "name": {
+            "it": "Chat con documenti",
+            "en": "Chat with documents"
+          },
+          "source": "https://lmstudio.ai/docs/app/basics/rag",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mcp-host",
+          "name": {
+            "it": "Host MCP",
+            "en": "MCP host"
+          },
+          "source": "https://lmstudio.ai/docs/app/mcp",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "local-api-server",
+          "name": {
+            "it": "Server API locale",
+            "en": "Local API server"
+          },
+          "source": "https://lmstudio.ai/docs/developer/core/server",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "jan",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/manage-models",
+              "note": {
+                "it": "Jan ha un hub modelli integrato, collegato a Hugging Face, con download.",
+                "en": "Jan has a built-in model hub connected to Hugging Face, with download buttons."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/file-upload",
+              "note": {
+                "it": "Jan indicizza i documenti caricati in un progetto e li usa come contesto.",
+                "en": "Jan indexes documents uploaded to a project and uses them as chat context."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/mcp",
+              "note": {
+                "it": "Jan fa da host MCP e si collega a server MCP.",
+                "en": "Jan acts as an MCP host that connects to MCP servers."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/api-server",
+              "note": {
+                "it": "Jan ha un server compatibile OpenAI integrato, su localhost o in rete locale.",
+                "en": "Jan has a built-in OpenAI-compatible server, on localhost or the local network."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "alpaca",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://jeffser.com/alpaca/sections/models.html",
+              "note": {
+                "it": "Alpaca scarica i modelli Ollama dal suo gestore modelli.",
+                "en": "Alpaca pulls Ollama models from its model manager."
+              }
+            },
+            "chat-with-documents": {
+              "state": "partial",
+              "source": "https://jeffser.com/alpaca/sections/attachments.html",
+              "note": {
+                "it": "Alpaca allega file (PDF, DOCX, testo) a un messaggio come contesto; nessuna libreria indicizzata.",
+                "en": "Alpaca attaches document files (PDF, DOCX, text) to a message as context; no indexed library."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "osaurus",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://docs.osaurus.ai/models",
+              "note": {
+                "it": "Osaurus scarica modelli locali dalle impostazioni o da un indirizzo Hugging Face.",
+                "en": "Osaurus downloads local models from Settings, or from a pasted Hugging Face address."
+              }
+            },
+            "chat-with-documents": {
+              "state": "partial",
+              "source": "https://docs.osaurus.ai/knowledge",
+              "note": {
+                "it": "Osaurus fa cercare agli agenti cartelle di documenti: una libreria, non un allegato in chat.",
+                "en": "Osaurus lets agents search folders of documents; it is a library, not a chat attachment."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/REMOTE_MCP_PROVIDERS.md",
+              "note": {
+                "it": "Osaurus si collega come client MCP a server MCP remoti e stdio.",
+                "en": "Osaurus connects as an MCP client to remote and stdio MCP servers."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/README.md",
+              "note": {
+                "it": "Osaurus offre endpoint stile OpenAI, Anthropic e Ollama su 127.0.0.1:1337.",
+                "en": "Osaurus serves OpenAI, Anthropic and Ollama style endpoints on 127.0.0.1:1337."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "ollama",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://docs.ollama.com/cli",
+              "note": {
+                "it": "Ollama scarica i modelli con il comando ollama pull.",
+                "en": "Ollama downloads models with the ollama pull command."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://docs.ollama.com/faq",
+              "note": {
+                "it": "Ollama avvia un server locale sulla porta 11434; l'indirizzo si può aprire alla rete.",
+                "en": "Ollama runs a local server on port 11434; the bind address can be changed for the network."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "gpt4all",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://docs.gpt4all.io/gpt4all_desktop/models.html",
+              "note": {
+                "it": "GPT4All ha un esploratore modelli nell'app con tasto di download, da Hugging Face.",
+                "en": "GPT4All has an in-app model explorer with a download button, using Hugging Face models."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://docs.gpt4all.io/gpt4all_desktop/localdocs.html",
+              "note": {
+                "it": "LocalDocs di GPT4All indicizza una cartella e aggiunge i brani utili al prompt.",
+                "en": "GPT4All LocalDocs indexes a folder and adds matching snippets to the chat prompt."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://docs.gpt4all.io/gpt4all_api_server/home.html",
+              "note": {
+                "it": "GPT4All ha un server compatibile OpenAI, solo su localhost, da attivare nelle impostazioni.",
+                "en": "GPT4All has an OpenAI-compatible server, localhost only, switched on in settings."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "atomic-chat",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://atomic.chat",
+              "note": {
+                "it": "Atomic Chat scarica i modelli di Hugging Face con un clic.",
+                "en": "Atomic Chat downloads Hugging Face models in one click."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+              "note": {
+                "it": "Atomic Chat si collega a più server MCP per strumenti e accesso ai file.",
+                "en": "Atomic Chat connects to several MCP servers for tools and file access."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+              "note": {
+                "it": "Atomic Chat offre un'API compatibile OpenAI su localhost, apribile alla rete locale.",
+                "en": "Atomic Chat serves an OpenAI-compatible API on localhost, optionally exposed to the LAN."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "localai",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://localai.io/docs/models/",
+              "note": {
+                "it": "LocalAI installa i modelli dalla sua galleria, dall'interfaccia web o dalla CLI.",
+                "en": "LocalAI installs models from its gallery in the web interface or with the CLI."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://localai.io/docs/features/collections/",
+              "note": {
+                "it": "LocalAI indicizza i documenti caricati in raccolte che gli agenti consultano.",
+                "en": "LocalAI indexes uploaded documents in collections that agents search."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://localai.io/docs/features/mcp/",
+              "note": {
+                "it": "LocalAI collega modelli e agenti a server MCP esterni.",
+                "en": "LocalAI connects models and agents to external MCP servers."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/mudler/LocalAI/master/README.md",
+              "note": {
+                "it": "LocalAI esegue modelli sulle tue macchine con un'API in stile OpenAI e Anthropic.",
+                "en": "LocalAI runs models on your machines behind an OpenAI and Anthropic style API."
+              }
+            }
+          }
+        },
+        {
+          "app_id": "textgen",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://github.com/oobabooga/textgen/wiki/04-%E2%80%90-Model-Tab",
+              "note": {
+                "it": "textgen ha una scheda Modello da cui si scaricano nuovi modelli.",
+                "en": "textgen has a Model tab where new models can be downloaded."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/oobabooga/textgen/main/README.md",
+              "note": {
+                "it": "textgen allega file di testo, PDF e DOCX alla chat; nessuna libreria indicizzata.",
+                "en": "textgen attaches text, PDF and DOCX files to a chat; no indexed library."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://github.com/oobabooga/textgen/wiki/Tool-Calling-Tutorial",
+              "note": {
+                "it": "textgen si collega a server MCP HTTP e stdio e ne usa gli strumenti in chat.",
+                "en": "textgen connects to HTTP and stdio MCP servers and uses their tools in chat."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://github.com/oobabooga/textgen/wiki/12-%E2%80%90-OpenAI-API",
+              "note": {
+                "it": "textgen ha un'API compatibile OpenAI e Anthropic, avviata con il flag --api.",
+                "en": "textgen has an OpenAI and Anthropic compatible API, started with the --api flag."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "quicktime-player",
+      "name": "QuickTime Player",
+      "aliases": [
+        "QuickTime Player",
+        "QuickTime"
+      ],
+      "features": [
+        {
+          "id": "playback",
+          "name": {
+            "it": "Riproduzione video e audio",
+            "en": "Video and audio playback"
+          },
+          "source": "https://support.apple.com/guide/quicktime-player/open-and-play-a-file-qtp6cee0761b/10.5/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "screen-recording",
+          "name": {
+            "it": "Registrazione dello schermo",
+            "en": "Screen recording"
+          },
+          "source": "https://support.apple.com/guide/quicktime-player/record-your-screen-qtp97b08e666/10.5/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "trim",
+          "name": {
+            "it": "Taglio dei filmati",
+            "en": "Movie trimming"
+          },
+          "source": "https://support.apple.com/guide/quicktime-player/trim-a-movie-or-clip-qtpf2115f6fd/10.5/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "export",
+          "name": {
+            "it": "Esportazione dei filmati",
+            "en": "Movie export"
+          },
+          "source": "https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/10.5/mac/27",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "vlc",
+          "evidence": {}
+        },
+        {
+          "app_id": "showtime",
+          "evidence": {}
+        },
+        {
+          "app_id": "celluloid",
+          "evidence": {}
+        },
+        {
+          "app_id": "mpv",
+          "evidence": {}
+        },
+        {
+          "app_id": "losslesscut",
+          "evidence": {}
+        },
+        {
+          "app_id": "iina",
+          "evidence": {}
+        },
+        {
+          "app_id": "quickrecorder",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "hubspot-crm",
+      "name": "HubSpot CRM",
+      "aliases": [
+        "HubSpot CRM",
+        "HubSpot"
+      ],
+      "features": [
+        {
+          "id": "pipelines",
+          "name": {
+            "it": "Pipeline di vendita",
+            "en": "Deal pipelines"
+          },
+          "source": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "activity-logging",
+          "name": {
+            "it": "Registro delle attivita",
+            "en": "Activity logging"
+          },
+          "source": "https://knowledge.hubspot.com/records/manually-log-activities-on-records",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "tasks",
+          "name": {
+            "it": "Attivita e promemoria",
+            "en": "Tasks and reminders"
+          },
+          "source": "https://knowledge.hubspot.com/tasks/create-tasks",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "record-views-filters",
+          "name": {
+            "it": "Viste e filtri dei record",
+            "en": "Record views and filters"
+          },
+          "source": "https://knowledge.hubspot.com/records/view-and-filter-records",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "espocrm",
+          "evidence": {}
+        },
+        {
+          "app_id": "frappe-crm",
+          "evidence": {}
+        },
+        {
+          "app_id": "krayin",
+          "evidence": {}
+        },
+        {
+          "app_id": "suitecrm",
+          "evidence": {}
+        },
+        {
+          "app_id": "twenty",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "aliases": [
+        "Obsidian"
+      ],
+      "features": [
+        {
+          "id": "internal-links",
+          "name": {
+            "it": "Collegamenti interni",
+            "en": "Internal links"
+          },
+          "source": "https://obsidian.md/help/links",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "backlinks",
+          "name": {
+            "it": "Collegamenti inversi",
+            "en": "Backlinks"
+          },
+          "source": "https://obsidian.md/help/plugins/backlinks",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "graph-view",
+          "name": {
+            "it": "Vista a grafo",
+            "en": "Graph view"
+          },
+          "source": "https://obsidian.md/help/plugins/graph",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "canvas",
+          "name": {
+            "it": "Lavagna visuale",
+            "en": "Canvas"
+          },
+          "source": "https://obsidian.md/help/plugins/canvas",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "siyuan",
+          "evidence": {}
+        },
+        {
+          "app_id": "logseq",
+          "evidence": {}
+        },
+        {
+          "app_id": "logseq-db",
+          "evidence": {}
+        },
+        {
+          "app_id": "qownnotes",
+          "evidence": {}
+        },
+        {
+          "app_id": "silverbullet",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "openvpn-connect",
+      "name": "OpenVPN Connect",
+      "aliases": [
+        "OpenVPN Connect",
+        "OpenVPN"
+      ],
+      "features": [
+        {
+          "id": "import-profile",
+          "name": {
+            "it": "Importazione profili .ovpn",
+            "en": "Profile import"
+          },
+          "source": "https://openvpn.net/connect-docs/import-profile/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "mfa-totp",
+          "name": {
+            "it": "Autenticazione a due fattori",
+            "en": "Multi-factor authentication"
+          },
+          "source": "https://openvpn.net/connect-docs/mfa/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "pkcs12-certificates",
+          "name": {
+            "it": "Certificati PKCS #12",
+            "en": "PKCS #12 certificates"
+          },
+          "source": "https://openvpn.net/connect-docs/import-a-certificate/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "command-line",
+          "name": {
+            "it": "Riga di comando",
+            "en": "Command line"
+          },
+          "source": "https://openvpn.net/connect-docs/command-line/",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "wireguard-windows",
+          "evidence": {}
+        },
+        {
+          "app_id": "tunnelblick",
+          "evidence": {}
+        },
+        {
+          "app_id": "openvpn-gui",
+          "evidence": {}
+        },
+        {
+          "app_id": "softether-vpn-client",
+          "evidence": {}
+        },
+        {
+          "app_id": "outline-vpn",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "aliases": [
+        "Tailscale"
+      ],
+      "features": [
+        {
+          "id": "exit-nodes",
+          "name": {
+            "it": "Nodi di uscita",
+            "en": "Exit nodes"
+          },
+          "source": "https://tailscale.com/docs/features/exit-nodes",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "subnet-routers",
+          "name": {
+            "it": "Router di sottorete",
+            "en": "Subnet routers"
+          },
+          "source": "https://tailscale.com/docs/features/subnet-routers",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "magicdns",
+          "name": {
+            "it": "Nomi DNS automatici",
+            "en": "MagicDNS"
+          },
+          "source": "https://tailscale.com/docs/features/magicdns",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        },
+        {
+          "id": "tailscale-ssh",
+          "name": {
+            "it": "SSH gestito da Tailscale",
+            "en": "Tailscale SSH"
+          },
+          "source": "https://tailscale.com/docs/features/tailscale-ssh",
+          "checked": "2026-11-29",
+          "added": "2026-11-29"
+        }
+      ],
+      "candidates": [
+        {
+          "app_id": "headscale-ui",
+          "evidence": {}
+        },
+        {
+          "app_id": "netbird",
+          "evidence": {}
+        },
+        {
+          "app_id": "amnezia-vpn",
+          "evidence": {}
+        },
+        {
+          "app_id": "easytier",
+          "evidence": {}
+        },
+        {
+          "app_id": "trayscale",
+          "evidence": {}
         }
       ]
     }

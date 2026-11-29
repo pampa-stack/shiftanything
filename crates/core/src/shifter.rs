@@ -28,6 +28,12 @@ pub struct Feature {
     pub id: String,
     pub name: Text,
     pub source: String,
+    /// Day (YYYY-MM-DD) the official page in `source` was read; absent on features not yet re-read.
+    #[serde(default)]
+    pub checked: Option<String>,
+    /// Day the feature was added to the profile (#21). A feature added without evidence for any app starts unchecked.
+    #[serde(default)]
+    pub added: Option<String>,
 }
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Text {
@@ -98,6 +104,15 @@ impl Profile {
     }
     pub fn evidence(&self, app_id: &str, feature: &str) -> Option<&Evidence> {
         self.candidates.iter().find(|candidate| candidate.app_id == app_id)?.evidence.get(feature)
+    }
+    /// The features a comparison opens with: every feature the profile had before, plus the new ones (`added`) that some catalog
+    /// app has evidence for. A new feature with no evidence for any app (so "not verified") starts unchecked, because checking it
+    /// would lower every coverage already shown without proving anything; the user can still tick it.
+    pub fn default_selection(&self) -> Vec<String> {
+        let proven = |feature: &Feature| {
+            self.candidates.iter().any(|candidate| candidate.evidence.get(&feature.id).is_some_and(|evidence| evidence.state != State::Unverified))
+        };
+        self.features.iter().filter(|feature| feature.added.is_none() || proven(feature)).map(|feature| feature.id.clone()).collect()
     }
     pub fn compare(&self, selected: &[String], required: &[String]) -> Result<Vec<Score>, String> {
         let allowed: BTreeSet<_> = self.features.iter().map(|feature| feature.id.as_str()).collect();
@@ -272,6 +287,82 @@ mod tests {
         let scores = zoom.compare(&selected, &selected).unwrap();
         assert!(scores.iter().any(|score| score.app_id == "jitsi-meet" && score.coverage == Some(100) && score.missing_required.is_empty()));
         assert!(scores.iter().any(|score| score.app_id == "element" && score.supported == 0 && !score.missing_required.is_empty()));
+    }
+
+    #[test]
+    fn a_comparison_opens_with_old_features_and_proven_new_ones_so_unproven_new_ones_do_not_lower_every_coverage() {
+        // Old features (no `added`) are always checked, as before. New ones (`added`) are checked only with a proof of any kind:
+        // supported, partial or unsupported. An explicit "unverified" entry and no entry at all are both "no proof".
+        let profile: Profile = serde_json::from_value(serde_json::json!({
+            "id":"fixture", "name":"Fixture", "aliases":[],
+            "features":[
+                {"id":"old_unproven","name":{"it":"vecchia","en":"old"},"source":"https://example.org"},
+                {"id":"yes","name":{"it":"sì","en":"yes"},"source":"https://example.org","added":"2026-11-29"},
+                {"id":"some","name":{"it":"parte","en":"some"},"source":"https://example.org","added":"2026-11-29"},
+                {"id":"no","name":{"it":"no","en":"no"},"source":"https://example.org","added":"2026-11-29"},
+                {"id":"unverified","name":{"it":"boh","en":"unverified"},"source":"https://example.org","added":"2026-11-29"},
+                {"id":"nothing","name":{"it":"niente","en":"nothing"},"source":"https://example.org","added":"2026-11-29"}
+            ],
+            "candidates":[{"app_id":"one","evidence":{
+                "yes":{"state":"supported","source":"https://example.org","note":{"it":"sì","en":"yes"}},
+                "some":{"state":"partial","source":"https://example.org","note":{"it":"parte","en":"some"}},
+                "unverified":{"state":"unverified","source":"https://example.org","note":{"it":"boh","en":"unverified"}}
+            }},{"app_id":"two","evidence":{
+                "no":{"state":"unsupported","source":"https://example.org","note":{"it":"no","en":"no"}}
+            }}]
+        }))
+        .unwrap();
+        assert_eq!(profile.default_selection(), ["old_unproven", "yes", "some", "no"]);
+        // Relation: opening with the default selection never gives a lower coverage than ticking everything.
+        let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
+        let default = profile.default_selection();
+        let coverage = |selected: &[String], app: &str| profile.score(app, selected, &[]).coverage.unwrap_or(0);
+        assert!(coverage(&default, "one") > coverage(&all, "one"));
+        // A profile with only new features and no evidence yet opens with nothing checked.
+        let empty: Profile = serde_json::from_value(serde_json::json!({
+            "id":"empty", "name":"Empty", "aliases":[],
+            "features":[{"id":"a","name":{"it":"a","en":"a"},"source":"https://example.org","added":"2026-11-29"}],
+            "candidates":[{"app_id":"one","evidence":{}}]
+        }))
+        .unwrap();
+        assert!(empty.default_selection().is_empty());
+    }
+
+    #[test]
+    fn profiles_the_new_work_did_not_touch_open_with_every_feature_checked_as_before() {
+        let data = data().unwrap();
+        for profile in data.profiles.iter().filter(|profile| profile.features.iter().all(|feature| feature.added.is_none())) {
+            assert_eq!(profile.default_selection().len(), profile.features.len(), "{}", profile.id);
+        }
+        // Loom has a feature with no evidence from before the work: it stays checked, so its coverages do not move.
+        let loom = data.profile_named("Loom").unwrap();
+        let all: Vec<String> = loom.features.iter().map(|feature| feature.id.clone()).collect();
+        assert_eq!(loom.default_selection(), all);
+        assert!(
+            loom.features.iter().any(|feature| !loom.candidates.iter().any(|candidate| candidate.evidence.contains_key(&feature.id))),
+            "Loom still has a feature with no proof"
+        );
+        // The value the comparison showed before the work (83 % for openscreen); it moves only when new Loom evidence is written.
+        let openscreen = loom.compare(&loom.default_selection(), &[]).unwrap().into_iter().find(|score| score.app_id == "openscreen").unwrap();
+        assert_eq!(openscreen.coverage, Some(83));
+    }
+
+    #[test]
+    fn the_catalog_opens_every_profile_with_old_and_proven_features_and_ticking_the_rest_can_only_lower_coverage() {
+        let data = data().unwrap();
+        for profile in &data.profiles {
+            let default = profile.default_selection();
+            let all: Vec<String> = profile.features.iter().map(|feature| feature.id.clone()).collect();
+            if default.is_empty() || default.len() == all.len() {
+                continue;
+            }
+            let with_default = profile.compare(&default, &[]).unwrap();
+            let with_all = profile.compare(&all, &[]).unwrap();
+            for score in &with_default {
+                let other = with_all.iter().find(|other| other.app_id == score.app_id).unwrap();
+                assert!(score.coverage >= other.coverage, "{}/{}", profile.id, score.app_id);
+            }
+        }
     }
 
     #[test]

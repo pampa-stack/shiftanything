@@ -1,0 +1,82 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.19.1
+BEFORE none
+RELEASE_JSON C:\sq\w89\releases\gridcraft-v0.19.1.json
+OFFICIAL https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64.msi bytes=41926656 sha256=a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c
+PINNED v0.19.1 from GitHub
+AFTER version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={350A3C70-D25D-45B0-A442-64A296932257}
+VERIFIED gridcraft-0.19.1-windows-x64.msi v0.19.1 bytes=41926656 sha256=a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c
+PASS install 5.7s: GridCraft installed: 0.19.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa89\gridcraft.txt
+### launch
+BEFORE version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={350A3C70-D25D-45B0-A442-64A296932257}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gridcraft 3292 Book1           0.19.1     
+
+
+
+### kill
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gridcraft 3292 Book1           0.19.1     
+
+
+
+KILLED 1
+### update v0.20.0
+BEFORE version=0.19.1 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={350A3C70-D25D-45B0-A442-64A296932257}
+RELEASE_JSON C:\sq\w89\releases\gridcraft-v0.20.0.json
+OFFICIAL https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-windows-x64.msi bytes=50204672 sha256=1c257edf62fad88e4bf0a737e22a635230b9181cb4452725c0aeb69c4e7e388d
+AFTER version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={543B9E28-823D-4A78-AC76-81EBD016CDD5}
+VERIFIED gridcraft-0.20.0-windows-x64.msi v0.20.0 bytes=50204672 sha256=1c257edf62fad88e4bf0a737e22a635230b9181cb4452725c0aeb69c4e7e388d
+PASS update 4.7s: GridCraft updated to 0.20.0
+EXIT=0
+### signature
+
+
+Status : Valid
+Signer : CN=Learning Machines Inc, O=Learning Machines Inc, L=Atlanta, S=Georgia, C=US
+
+
+
+
+### launch
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={543B9E28-823D-4A78-AC76-81EBD016CDD5}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open new
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gridcraft 9936 Book1           0.20.0     
+
+
+
+### kill
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gridcraft 9936 Book1           0.20.0     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={543B9E28-823D-4A78-AC76-81EBD016CDD5}
+AFTER none
+PASS uninstall 1.3s: GridCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa89\gridcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

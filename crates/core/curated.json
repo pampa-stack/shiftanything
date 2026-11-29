@@ -1226,7 +1226,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://orca.dev/docs/agents/supported",
+              "note": {
+                "it": "Orca esegue agenti CLI di terzi come Claude Code e Codex, senza un agente proprio.",
+                "en": "Orca runs third-party CLI agents such as Claude Code and Codex; it has no agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://orca.dev/docs/cli/skills",
+              "note": {
+                "it": "Orca registra endpoint MCP nelle impostazioni, usabili dagli agenti CLI che supportano MCP.",
+                "en": "Orca registers MCP endpoints in settings so agent CLIs that support MCP can use them."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -3783,7 +3805,37 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://opencode.ai/docs/",
+              "note": {
+                "it": "OpenCode è un agente di programmazione disponibile come terminale, app desktop o web.",
+                "en": "OpenCode is a coding agent available as terminal, desktop or web app."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://opencode.ai/docs/rules/",
+              "note": {
+                "it": "OpenCode legge i file AGENTS.md come istruzioni di progetto persistenti.",
+                "en": "OpenCode reads AGENTS.md files as persistent project instructions."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://opencode.ai/docs/mcp-servers/",
+              "note": {
+                "it": "OpenCode si collega a server MCP locali e remoti ed espone i loro strumenti.",
+                "en": "OpenCode connects to local and remote MCP servers and exposes their tools."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23212,7 +23264,66 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "chatgpt",
+          "evidence": {
+            "progetti": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/projects",
+              "note": {
+                "it": "Ogni progetto raccoglie chat, un assistente con istruzioni e file condivisi.",
+                "en": "Each project groups its chats, an assistant with instructions and shared files."
+              }
+            },
+            "analisi-dati": {
+              "state": "partial",
+              "source": "https://jan.ai/docs/desktop/projects",
+              "note": {
+                "it": "Si possono interrogare i documenti caricati, anche xlsx; i grafici non sono descritti.",
+                "en": "Uploaded documents, including xlsx, can be queried in chat; no charts are described."
+              }
+            }
+          }
+        },
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/manage-models",
+              "note": {
+                "it": "Jan ha un hub modelli integrato, collegato a Hugging Face, con download.",
+                "en": "Jan has a built-in model hub connected to Hugging Face, with download buttons."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/file-upload",
+              "note": {
+                "it": "Jan indicizza i documenti caricati in un progetto e li usa come contesto.",
+                "en": "Jan indexes documents uploaded to a project and uses them as chat context."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/mcp",
+              "note": {
+                "it": "Jan fa da host MCP e si collega a server MCP.",
+                "en": "Jan acts as an MCP host that connects to MCP servers."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://jan.ai/docs/desktop/api-server",
+              "note": {
+                "it": "Jan ha un server compatibile OpenAI integrato, su localhost o in rete locale.",
+                "en": "Jan has a built-in OpenAI-compatible server, on localhost or the local network."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23294,7 +23405,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://jeffser.com/alpaca/sections/models.html",
+              "note": {
+                "it": "Alpaca scarica i modelli Ollama dal suo gestore modelli.",
+                "en": "Alpaca pulls Ollama models from its model manager."
+              }
+            },
+            "chat-with-documents": {
+              "state": "partial",
+              "source": "https://jeffser.com/alpaca/sections/attachments.html",
+              "note": {
+                "it": "Alpaca allega file (PDF, DOCX, testo) a un messaggio come contesto; nessuna libreria indicizzata.",
+                "en": "Alpaca attaches document files (PDF, DOCX, text) to a message as context; no indexed library."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23368,7 +23501,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "chatgpt",
+          "evidence": {
+            "memoria": {
+              "state": "supported",
+              "source": "https://docs.anythingllm.com/features/memories",
+              "note": {
+                "it": "Conserva fatti su di te, a mano o estratti dalle chat, e li usa nelle risposte.",
+                "en": "Stores facts about you, by hand or extracted from chats, and uses them in replies."
+              }
+            },
+            "analisi-dati": {
+              "state": "partial",
+              "source": "https://docs.anythingllm.com/agent/usage/chart-generation",
+              "note": {
+                "it": "Una skill dell'agente fa grafici da un prompt o da un file CSV nello spazio di lavoro.",
+                "en": "An agent skill plots charts from a prompt or a CSV file in the workspace."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23442,7 +23597,66 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "chatgpt",
+          "evidence": {
+            "progetti": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/PROJECTS.md",
+              "note": {
+                "it": "Un progetto raggruppa chat con istruzioni, conoscenza e memoria condivise.",
+                "en": "A project groups chats sharing instructions, knowledge and memory."
+              }
+            },
+            "memoria": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/MEMORY.md",
+              "note": {
+                "it": "La memoria sul dispositivo impara dalle chat e riporta il contesto utile; attiva di base.",
+                "en": "On-device memory learns from chats and brings back relevant context; on by default."
+              }
+            }
+          }
+        },
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://docs.osaurus.ai/models",
+              "note": {
+                "it": "Osaurus scarica modelli locali dalle impostazioni o da un indirizzo Hugging Face.",
+                "en": "Osaurus downloads local models from Settings, or from a pasted Hugging Face address."
+              }
+            },
+            "chat-with-documents": {
+              "state": "partial",
+              "source": "https://docs.osaurus.ai/knowledge",
+              "note": {
+                "it": "Osaurus fa cercare agli agenti cartelle di documenti: una libreria, non un allegato in chat.",
+                "en": "Osaurus lets agents search folders of documents; it is a library, not a chat attachment."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/docs/REMOTE_MCP_PROVIDERS.md",
+              "note": {
+                "it": "Osaurus si collega come client MCP a server MCP remoti e stdio.",
+                "en": "Osaurus connects as an MCP client to remote and stdio MCP servers."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/osaurus-ai/osaurus/main/README.md",
+              "note": {
+                "it": "Osaurus offre endpoint stile OpenAI, Anthropic e Ollama su 127.0.0.1:1337.",
+                "en": "Osaurus serves OpenAI, Anthropic and Ollama style endpoints on 127.0.0.1:1337."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23505,7 +23719,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://docs.ollama.com/cli",
+              "note": {
+                "it": "Ollama scarica i modelli con il comando ollama pull.",
+                "en": "Ollama downloads models with the ollama pull command."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://docs.ollama.com/faq",
+              "note": {
+                "it": "Ollama avvia un server locale sulla porta 11434; l'indirizzo si può aprire alla rete.",
+                "en": "Ollama runs a local server on port 11434; the bind address can be changed for the network."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23580,7 +23816,37 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "chatgpt",
+          "evidence": {
+            "progetti": {
+              "state": "supported",
+              "source": "https://www.librechat.ai/docs/features/projects",
+              "note": {
+                "it": "Un progetto raggruppa chat che condividono istruzioni e file di riferimento.",
+                "en": "A project groups chats that share instructions and reference files."
+              }
+            },
+            "memoria": {
+              "state": "supported",
+              "source": "https://www.librechat.ai/docs/features/memory",
+              "note": {
+                "it": "I fatti salvati su di te entrano in ogni messaggio; non cerca nelle vecchie chat.",
+                "en": "Saved facts about you are added to every new message; not a search of old chats."
+              }
+            },
+            "analisi-dati": {
+              "state": "supported",
+              "source": "https://www.librechat.ai/docs/features/code_interpreter",
+              "note": {
+                "it": "Gli agenti eseguono codice in una sandbox per analizzare fogli caricati e fare grafici.",
+                "en": "Agents run code in a sandbox to analyze uploaded spreadsheets and produce charts."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23695,7 +23961,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/iOfficeAI/AionUi/main/readme.md",
+              "note": {
+                "it": "AionUi ha un agente integrato che legge file, scrive codice e automatizza compiti.",
+                "en": "AionUi has a built-in agent that reads files, writes code and automates tasks."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/iOfficeAI/AionUi/main/readme.md",
+              "note": {
+                "it": "AionUi gestisce gli strumenti MCP in un posto solo e li sincronizza a ogni agente.",
+                "en": "AionUi manages MCP tools in one place and syncs them to each agent."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23775,7 +24063,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/nimbalyst/nimbalyst/main/README.md",
+              "note": {
+                "it": "Nimbalyst è uno spazio di lavoro che esegue agenti Claude Code e Codex, senza agente proprio.",
+                "en": "Nimbalyst is a workspace that runs Claude Code and Codex agents; it has no agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://nimbalyst.com/docs/setup-nimbalyst/mcp",
+              "note": {
+                "it": "Nimbalyst permette di aggiungere server MCP così l'agente raggiunge altri servizi.",
+                "en": "Nimbalyst lets you add MCP servers so the coding agent reaches other services."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -23856,7 +24166,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/README.md",
+              "note": {
+                "it": "CloudCLI UI è un'interfaccia chat e terminale per Claude Code, Cursor CLI e Codex.",
+                "en": "CloudCLI UI is a chat and terminal front end for Claude Code, Cursor CLI and Codex."
+              }
+            },
+            "mcp": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/siteboon/claudecodeui/main/README.md",
+              "note": {
+                "it": "CloudCLI UI gestisce i server MCP della configurazione di Claude Code sottostante.",
+                "en": "CloudCLI UI manages the MCP servers of the underlying Claude Code config."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -24316,6 +24648,43 @@
               }
             }
           }
+        },
+        {
+          "profile": "cursor",
+          "evidence": {
+            "tab-completion": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/edit-prediction",
+              "note": {
+                "it": "Zed suggerisce codice mentre scrivi con le previsioni di modifica, accettate con Tab.",
+                "en": "Zed suggests code as you type with edit predictions, accepted with Tab."
+              }
+            },
+            "agent": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/agent-panel",
+              "note": {
+                "it": "Zed ha un pannello agente dove gli agenti AI leggono, scrivono ed eseguono codice nel progetto.",
+                "en": "Zed has an agent panel where AI agents read, write and run code in the project."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/instructions",
+              "note": {
+                "it": "Zed dà all'agente istruzioni sempre attive da AGENTS.md e file di regole compatibili.",
+                "en": "Zed gives the agent always-on instructions from AGENTS.md and compatible rule files."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://zed.dev/docs/ai/mcp",
+              "note": {
+                "it": "Zed collega il suo agente ai server MCP per strumenti e prompt.",
+                "en": "Zed connects its agent to MCP servers for tools and prompts."
+              }
+            }
+          }
         }
       ],
       "kit": [
@@ -24486,7 +24855,50 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "chatgpt",
+          "evidence": {
+            "analisi-dati": {
+              "state": "partial",
+              "source": "https://docs.gpt4all.io/gpt4all_desktop/cookbook/use-local-ai-models-to-privately-chat-with-microsoft-excel.html",
+              "note": {
+                "it": "I file Excel allegati diventano testo da interrogare e riassumere; senza grafici.",
+                "en": "Attached Excel files are converted to text so you can query and summarize them; no charts."
+              }
+            }
+          }
+        },
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://docs.gpt4all.io/gpt4all_desktop/models.html",
+              "note": {
+                "it": "GPT4All ha un esploratore modelli nell'app con tasto di download, da Hugging Face.",
+                "en": "GPT4All has an in-app model explorer with a download button, using Hugging Face models."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://docs.gpt4all.io/gpt4all_desktop/localdocs.html",
+              "note": {
+                "it": "LocalDocs di GPT4All indicizza una cartella e aggiunge i brani utili al prompt.",
+                "en": "GPT4All LocalDocs indexes a folder and adds matching snippets to the chat prompt."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://docs.gpt4all.io/gpt4all_api_server/home.html",
+              "note": {
+                "it": "GPT4All ha un server compatibile OpenAI, solo su localhost, da attivare nelle impostazioni.",
+                "en": "GPT4All has an OpenAI-compatible server, localhost only, switched on in settings."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -31086,7 +31498,37 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://aiderdesk.dev/docs/agent-mode",
+              "note": {
+                "it": "AiderDesk esegue ogni task con un agente che pianifica e lavora, con approvazioni.",
+                "en": "AiderDesk runs every task with an agent that plans and executes work with approval gates."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://aiderdesk.dev/docs/configuration/project-specific-rules",
+              "note": {
+                "it": "AiderDesk include nel contesto dell'agente file di regole di progetto e globali.",
+                "en": "AiderDesk includes project and global rule files in the agent's context."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://aiderdesk.dev/docs/agent-mode/mcp-servers",
+              "note": {
+                "it": "L'agente di AiderDesk si collega a server MCP per usare strumenti esterni.",
+                "en": "AiderDesk's agent connects to MCP servers to gain external tools."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -31322,7 +31764,50 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "chatgpt",
+          "evidence": {
+            "progetti": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+              "note": {
+                "it": "I progetti ordinano le chat nella barra laterale; istruzioni e file condivisi non descritti.",
+                "en": "Projects organize conversations in the sidebar; shared instructions or files are not described."
+              }
+            }
+          }
+        },
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://atomic.chat",
+              "note": {
+                "it": "Atomic Chat scarica i modelli di Hugging Face con un clic.",
+                "en": "Atomic Chat downloads Hugging Face models in one click."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+              "note": {
+                "it": "Atomic Chat si collega a più server MCP per strumenti e accesso ai file.",
+                "en": "Atomic Chat connects to several MCP servers for tools and file access."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/AtomicBot-ai/Atomic-Chat/main/README.md",
+              "note": {
+                "it": "Atomic Chat offre un'API compatibile OpenAI su localhost, apribile alla rete locale.",
+                "en": "Atomic Chat serves an OpenAI-compatible API on localhost, optionally exposed to the LAN."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -32079,7 +32564,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/README.md",
+              "note": {
+                "it": "CodeNomad è uno spazio di lavoro attorno all'agente OpenCode, non un agente proprio.",
+                "en": "CodeNomad is a workspace around the OpenCode agent, not an agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "partial",
+              "source": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/README.md",
+              "note": {
+                "it": "CodeNomad permette di gestire le connessioni MCP usate dall'agente OpenCode.",
+                "en": "CodeNomad lets you manage MCP connections used by the OpenCode agent."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -34632,7 +35139,45 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://localai.io/docs/models/",
+              "note": {
+                "it": "LocalAI installa i modelli dalla sua galleria, dall'interfaccia web o dalla CLI.",
+                "en": "LocalAI installs models from its gallery in the web interface or with the CLI."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://localai.io/docs/features/collections/",
+              "note": {
+                "it": "LocalAI indicizza i documenti caricati in raccolte che gli agenti consultano.",
+                "en": "LocalAI indexes uploaded documents in collections that agents search."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://localai.io/docs/features/mcp/",
+              "note": {
+                "it": "LocalAI collega modelli e agenti a server MCP esterni.",
+                "en": "LocalAI connects models and agents to external MCP servers."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/mudler/LocalAI/master/README.md",
+              "note": {
+                "it": "LocalAI esegue modelli sulle tue macchine con un'API in stile OpenAI e Anthropic.",
+                "en": "LocalAI runs models on your machines behind an OpenAI and Anthropic style API."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -35768,7 +36313,29 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "partial",
+              "source": "https://docs.openchamber.dev/",
+              "note": {
+                "it": "OpenChamber è uno spazio visivo attorno all'agente OpenCode, non un agente proprio.",
+                "en": "OpenChamber is a visual workspace around the OpenCode agent, not an agent of its own."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://docs.openchamber.dev/mcp/",
+              "note": {
+                "it": "OpenChamber permette di aggiungere server MCP locali o remoti dalle impostazioni.",
+                "en": "OpenChamber lets you add local or remote MCP servers in settings for its agents."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -35858,7 +36425,37 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "cursor",
+          "evidence": {
+            "agent": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/README.md",
+              "note": {
+                "it": "Agent Canvas esegue l'agente OpenHands e può ospitare anche agenti di terze parti.",
+                "en": "Agent Canvas runs the OpenHands coding agent and can also host third-party agents."
+              }
+            },
+            "rules": {
+              "state": "supported",
+              "source": "https://docs.openhands.dev/overview/skills/repo",
+              "note": {
+                "it": "OpenHands carica sempre nel contesto le linee guida del repository (stile AGENTS.md).",
+                "en": "OpenHands loads repository guidelines (AGENTS.md style skills) always into context."
+              }
+            },
+            "mcp": {
+              "state": "supported",
+              "source": "https://docs.openhands.dev/overview/model-context-protocol",
+              "note": {
+                "it": "OpenHands, anche Agent Canvas, collega il suo agente a server MCP per strumenti esterni.",
+                "en": "OpenHands, including Agent Canvas, connects its agent to MCP servers for external tools."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },
@@ -37559,7 +38156,45 @@
       }
     ],
     "functions": {
-      "compare": [],
+      "compare": [
+        {
+          "profile": "lm-studio",
+          "evidence": {
+            "model-download": {
+              "state": "supported",
+              "source": "https://github.com/oobabooga/textgen/wiki/04-%E2%80%90-Model-Tab",
+              "note": {
+                "it": "textgen ha una scheda Modello da cui si scaricano nuovi modelli.",
+                "en": "textgen has a Model tab where new models can be downloaded."
+              }
+            },
+            "chat-with-documents": {
+              "state": "supported",
+              "source": "https://raw.githubusercontent.com/oobabooga/textgen/main/README.md",
+              "note": {
+                "it": "textgen allega file di testo, PDF e DOCX alla chat; nessuna libreria indicizzata.",
+                "en": "textgen attaches text, PDF and DOCX files to a chat; no indexed library."
+              }
+            },
+            "mcp-host": {
+              "state": "supported",
+              "source": "https://github.com/oobabooga/textgen/wiki/Tool-Calling-Tutorial",
+              "note": {
+                "it": "textgen si collega a server MCP HTTP e stdio e ne usa gli strumenti in chat.",
+                "en": "textgen connects to HTTP and stdio MCP servers and uses their tools in chat."
+              }
+            },
+            "local-api-server": {
+              "state": "supported",
+              "source": "https://github.com/oobabooga/textgen/wiki/12-%E2%80%90-OpenAI-API",
+              "note": {
+                "it": "textgen ha un'API compatibile OpenAI e Anthropic, avviata con il flag --api.",
+                "en": "textgen has an OpenAI and Anthropic compatible API, started with the --api flag."
+              }
+            }
+          }
+        }
+      ],
       "kit": [],
       "find": []
     },

@@ -32,7 +32,7 @@ impl LauncherUi {
             self.comparison.manual_name = None;
             self.comparison.query.clear();
             self.comparison.app_query.clear();
-            self.comparison.selected = profile.features.iter().map(|feature| feature.id.clone()).collect();
+            self.comparison.selected = profile.default_selection();
             self.comparison.required.clear();
             self.page = crate::Page::Shifter;
         }

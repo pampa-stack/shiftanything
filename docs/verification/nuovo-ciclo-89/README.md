@@ -14,7 +14,7 @@ Prove del 29 novembre 2026 sul ramo `f/nuovo-ciclo-6-app-89`. Ogni ciclo usa il 
 
 ## Hash
 
-I 12 pacchetti delle 6 app sono stati scaricati dalle release ufficiali su GitHub sull'AX42 e misurati sul file: [hashes-computed.tsv](hashes-computed.tsv). Tutti coincidono con il digest che GitHub pubblica per l'asset; per GridCraft anche con il `SHA256SUMS.txt` della release (`sha256sum -c`, 3 file OK per versione). In questa PR entra solo la ricevuta di `gridcraft-0.20.0-windows-x64.msi` (50.204.672 byte, sha256 `1c257edf…`); la 0.19.1 resta, così l'aggiornamento dalla versione precedente resta provabile.
+Sull'AX42 ho scaricato dalle release ufficiali 11 pacchetti delle 6 app e i 2 `SHA256SUMS.txt` di GridCraft, e li ho misurati sul file: [hashes-computed.tsv](hashes-computed.tsv). Tutti i 13 file coincidono, byte e SHA-256, con il digest che GitHub pubblica per l'asset ([github-digests.tsv](github-digests.tsv), letto con `gh api`). I 6 pacchetti di GridCraft coincidono anche con il `SHA256SUMS.txt` della loro release ([sha256sums-check.txt](sha256sums-check.txt)). In questa PR entra solo la ricevuta di `gridcraft-0.20.0-windows-x64.msi` (50.204.672 byte, sha256 `1c257edf…`); la 0.19.1 resta, così l'aggiornamento dalla versione precedente resta provabile.
 
 **Magpie** non riceve ricevute: dalla #59 su Mac la garanzia è la firma Apple dell'autore (`magpie_mac_asset`: file, repository e forma del tag fissi, digest dell'editore, al massimo 96 MiB; a ogni installazione team `LY7MVTUDZG` e notarizzazione). La v0.1.5076 rientra in quelle regole: `magpie-darwin-arm64.dmg` di 47.767.880 byte, tag `v0.1.5076`, digest pubblicato `54bc967b…`, uguale al file scaricato. Il ciclo dal vivo su Mac resta da fare con le altre.
 
@@ -22,13 +22,13 @@ I 12 pacchetti delle 6 app sono stati scaricati dalle release ufficiali su GitHu
 
 ## Windows x64 (VM Windows 11 sull'AX42)
 
-GridCraft v0.19.1 → v0.20.0, 29 novembre 13:00–13:05 ora della VM. Strumento: [shift89_windows_msi.rs](windows/shift89_windows_msi.rs), copia di `crates/native/examples/verify_windows_msi.rs` con una sola differenza: `install <tag>` fissa quella release e la installa con `InstallChosen`. Il motivo: il catalogo dal vivo ora offre subito la release più recente rivista (0.20.0), quindi l'installazione «della vecchia» con il comando normale installava la 0.20.0 (primo tentativo, scartato e rimosso). Passi: [common.ps1](windows/common.ps1), [step-a.ps1](windows/step-a.ps1), [step-b.ps1](windows/step-b.ps1), [step-c.ps1](windows/step-c.ps1); catture via QMP con [qmpshot.py](windows/qmpshot.py). [Log](windows/gridcraft/cycle.log).
+GridCraft v0.19.1 → v0.20.0, 29 novembre (catture alle 12:53 e alle 13:04 ora della VM). Strumento: [shift89_windows_msi.rs](windows/shift89_windows_msi.rs), copia di `crates/native/examples/verify_windows_msi.rs` con una sola differenza: `install <tag>` fissa quella release e la installa con `InstallChosen`. Il motivo: il catalogo dal vivo ora offre subito la release più recente rivista (0.20.0), quindi l'installazione «della vecchia» con il comando normale installava la 0.20.0 (primo tentativo: lo strumento se ne è accorto ed è uscito con errore; la 0.20.0 è stata rimossa prima del ciclo registrato, [log](windows/gridcraft/first-attempt-and-reset.log)). Un secondo tentativo con `InstallChosen` senza aspettare la release fissata è stato rifiutato dal launcher («the selected version isn't available yet») e non ha installato niente. Issue per lo strumento del repo: #103. Passi: [common.ps1](windows/common.ps1), [step-a.ps1](windows/step-a.ps1), [step-b.ps1](windows/step-b.ps1), [step-c.ps1](windows/step-c.ps1); catture via QMP con [qmpshot.py](windows/qmpshot.py). [Log](windows/gridcraft/cycle.log).
 
 | Passo | Esito |
 |---|---|
-| Installazione 0.19.1 | 5,7 s; MSI di 41.926.656 byte, sha256 `a6d8532f…`, uguale alla ricevuta |
+| Installazione 0.19.1 | 5,7 s; MSI di 41.926.656 byte. Il motore controlla byte e SHA-256 contro la ricevuta (`a6d8532f…`); la riga `VERIFIED` del log stampa il digest della release, non un hash ricalcolato nella VM (#103). L'hash calcolato sul file è quello dell'AX42 |
 | Apertura 0.19.1 | processo `gridcraft` FileVersion 0.19.1, finestra «Book1» ([cattura](windows/gridcraft/open-old.png)) |
-| Aggiornamento a 0.20.0 | 4,7 s; MSI di 50.204.672 byte, sha256 `1c257edf…`; firma Authenticode valida, Learning Machines Inc |
+| Aggiornamento a 0.20.0 | 4,7 s; MSI di 50.204.672 byte, controllato contro la ricevuta nuova (`1c257edf…`); `gridcraft.exe` installato ha firma Authenticode valida, Learning Machines Inc |
 | Apertura 0.20.0 | processo `gridcraft` FileVersion 0.20.0, finestra «Book1» ([cattura](windows/gridcraft/open-new.png)) |
 | Rimozione | 1,3 s; eseguibile assente, 0 voci di disinstallazione, file sintetico in `%APPDATA%\ShiftQa89` conservato |
 

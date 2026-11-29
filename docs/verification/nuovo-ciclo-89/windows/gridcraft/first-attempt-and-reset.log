@@ -1,0 +1,33 @@
+### job s89w-a
+### detect
+BEFORE none
+EXIT=0
+### install v0.19.1
+BEFORE none
+RELEASE_JSON C:\sq\w89\releases\gridcraft-v0.19.1.json
+OFFICIAL https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-windows-x64.msi bytes=41926656 sha256=a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c
+AFTER version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={543B9E28-823D-4A78-AC76-81EBD016CDD5}
+Error: "installed copy differs from the official package: transferred=Some(50204672)"
+EXIT=1
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa89\gridcraft.txt
+### launch
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={543B9E28-823D-4A78-AC76-81EBD016CDD5}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+### job s89w-0
+   Compiling artcraft-launcher-native v0.22.0 (C:\sq\w89\src\crates\native)
+    Finished `release` profile [optimized] target(s) in 22.62s
+W89_BUILD_PASS
+### reset: remove the 0.20.0 the first attempt installed
+### uninstall
+BEFORE version=0.20.0 source=Msi location=C:\Program Files\ArtCraft\GridCraft\gridcraft.exe package={543B9E28-823D-4A78-AC76-81EBD016CDD5}
+AFTER none
+PASS uninstall 1.4s: GridCraft was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+MARKER_REMOVED

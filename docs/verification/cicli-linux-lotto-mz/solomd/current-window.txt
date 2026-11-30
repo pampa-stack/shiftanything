@@ -1,0 +1,6 @@
+title=Welcome.md — SoloMD
+WM_CLASS(STRING) = "SoloMD", "SoloMD"
+WM_NAME(COMPOUND_TEXT) = "Welcome.md — SoloMD"
+_NET_WM_PID(CARDINAL) = 5277
+  Width: 480
+  Height: 360

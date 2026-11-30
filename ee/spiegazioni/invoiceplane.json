@@ -1,0 +1,619 @@
+{
+ "checked": {
+  "commit": "aaeea1e4825785c6138fa84be49ac373bac4f0af",
+  "content_sha256": "64e8a9659b01e9dd6bf861c08b0efc53fb988da2728d06fac83fb4df8e44e0be"
+ },
+ "commit": "aaeea1e4825785c6138fa84be49ac373bac4f0af",
+ "faq": [
+  {
+   "answer": {
+    "en": "InvoicePlane is a web app you install on your own server to manage invoices, quotes, clients and payments. It can also email an invoice: if it is not a Sumex invoice, it passes the generated PDF to the sending function; for Sumex invoices it generates the Sumex document.",
+    "it": "InvoicePlane è un'app web che si installa su un proprio server per gestire fatture, preventivi, clienti e pagamenti. Permette anche di inviare una fattura via email: se non è Sumex, passa alla funzione di invio il PDF generato; per le fatture Sumex genera il documento Sumex."
+   },
+   "cites": [
+    {
+     "blob": "be9aa3ad6a866567db9c08b499a8b6f0d3c5dcd0",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "self-hosted web application designed to help you manage invoices"
+    },
+    {
+     "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+     "lines": "63",
+     "path": "application/helpers/mailer_helper.php",
+     "quote": "$invoice = generate_invoice_pdf($invoice_id, false, $invoice_template);"
+    },
+    {
+     "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+     "lines": "65",
+     "path": "application/helpers/mailer_helper.php",
+     "quote": "$invoice = generate_invoice_sumex($invoice_id, false, $invoice_template, true);"
+    },
+    {
+     "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+     "lines": "107",
+     "path": "application/helpers/mailer_helper.php",
+     "quote": "return phpmail_send($from, $to, $subject, $message, $invoice, $cc, $bcc, $attachments);"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are in the ipconfig.php file in the app folder. Uploaded files are in the uploads folder, with a temp subfolder for temporary files. If the Sumex function is enabled, the XML is sent to the address set in SUMEX_URL. Opening the updates page in the settings, the browser contacts the ids.invoiceplane.com site for the version and news. Invoice data is in the database named in the settings.",
+    "it": "Le impostazioni stanno nel file ipconfig.php nella cartella dell'app. I file caricati stanno nella cartella uploads, con una sottocartella temp per i temporanei. Se la funzione Sumex è attiva, l'XML viene inviato all'indirizzo indicato in SUMEX_URL. Aprendo la pagina degli aggiornamenti nelle impostazioni, il browser contatta il sito ids.invoiceplane.com per la versione e le notizie. I dati delle fatture stanno nel database indicato nelle impostazioni."
+   },
+   "cites": [
+    {
+     "blob": "d2a3b749a0dabf40ad3a8c9859a8bbda4c955362",
+     "lines": "40",
+     "path": "application/modules/settings/views/partial_settings_updates.php",
+     "quote": "ids.invoiceplane.com/updatecheck?cv="
+    },
+    {
+     "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+     "lines": "292",
+     "path": "index.php",
+     "quote": "define('IPCONFIG_FILE', FCPATH . 'ipconfig.php');"
+    },
+    {
+     "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+     "lines": "299",
+     "path": "index.php",
+     "quote": "define('UPLOADS_TEMP_FOLDER', UPLOADS_FOLDER . 'temp' . DIRECTORY_SEPARATOR);"
+    },
+    {
+     "blob": "c562fabe5c594c97fe05e8d36a51a0a2561c96b1",
+     "lines": "98",
+     "path": "ipconfig.php.example",
+     "quote": "# Set the url where post the xml to get a generated pdf"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a web server (Apache or Nginx) with PHP 8.2 or later and a MariaDB database. To remove index.php from addresses, URL rewriting such as mod_rewrite is needed.",
+    "it": "Serve un web server (Apache o Nginx) con PHP 8.2 o successivo e un database MariaDB. Per togliere index.php dagli indirizzi serve la riscrittura degli URL, come mod_rewrite."
+   },
+   "cites": [
+    {
+     "blob": "7934c191415b6706bead2c98f54ba01ee0098046",
+     "lines": "27",
+     "path": ".github/docs/INSTALLATION.md",
+     "quote": "- **Web Server:** Apache or Nginx"
+    },
+    {
+     "blob": "7934c191415b6706bead2c98f54ba01ee0098046",
+     "lines": "28",
+     "path": ".github/docs/INSTALLATION.md",
+     "quote": "- **PHP:** Version **8.2 or higher** (PHP 8.3 and 8.4 supported)"
+    },
+    {
+     "blob": "7934c191415b6706bead2c98f54ba01ee0098046",
+     "lines": "29",
+     "path": ".github/docs/INSTALLATION.md",
+     "quote": "- **Database:** MariaDB"
+    },
+    {
+     "blob": "be9aa3ad6a866567db9c08b499a8b6f0d3c5dcd0",
+     "lines": "86",
+     "path": "README.md",
+     "quote": "Enable `mod_rewrite` on your web server."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "invoiceplane",
+ "model": "claude-haiku-5-5",
+ "release": "v1.7.2",
+ "repo": "https://github.com/InvoicePlane/InvoicePlane",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "24",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "$this->setCacheHeaders();"
+      },
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "25",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "$this->check_setup_security();"
+      },
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "30",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "$this->filter_input();"
+      }
+     ],
+     "text": {
+      "en": "The `Admin_Controller` constructor calls `setCacheHeaders` and `check_setup_security`, and for POST requests calls `filter_input`.",
+      "it": "Il costruttore di `Admin_Controller` chiama `setCacheHeaders` e `check_setup_security`, e per le richieste POST chiama `filter_input`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "34",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "protected function setCacheHeaders()"
+      },
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "37",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "set_header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0')"
+      },
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "41",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "set_header('X-Frame-Options: ' . env('X_FRAME_OPTIONS', 'SAMEORIGIN'))"
+      }
+     ],
+     "text": {
+      "en": "`setCacheHeaders` sets Cache-Control to no-store and X-Frame-Options to the value read from env.",
+      "it": "`setCacheHeaders` imposta Cache-Control su no-store e X-Frame-Options con il valore letto da env."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+       "lines": "237",
+       "path": "index.php",
+       "quote": "define('FCPATH', dirname(__FILE__) . DIRECTORY_SEPARATOR);"
+      },
+      {
+       "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+       "lines": "296",
+       "path": "index.php",
+       "quote": "define('UPLOADS_FOLDER', FCPATH . 'uploads' . DIRECTORY_SEPARATOR);"
+      }
+     ],
+     "text": {
+      "en": "`index.php` defines `FCPATH` and then `UPLOADS_FOLDER` as constants, building the uploads folder from `FCPATH`.",
+      "it": "`index.php` definisce `FCPATH` e poi `UPLOADS_FOLDER` come costanti, costruendo la cartella degli upload a partire da `FCPATH`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb930dcd3b24d568a1541c144c5c50b783f85bee",
+       "lines": "37",
+       "path": "application/core/MY_Model.php",
+       "quote": "class MY_Model extends CI_Model"
+      },
+      {
+       "blob": "cb930dcd3b24d568a1541c144c5c50b783f85bee",
+       "lines": "44",
+       "path": "application/core/MY_Model.php",
+       "quote": "public $default_limit = 15;"
+      }
+     ],
+     "text": {
+      "en": "`MY_Model` extends `CI_Model` and sets `default_limit` to 15.",
+      "it": "`MY_Model` estende `CI_Model` e imposta `default_limit` a 15."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+       "lines": "19",
+       "path": "index.php",
+       "quote": "$dotenv = Dotenv\\Dotenv::createImmutable(__DIR__, 'ipconfig.php');"
+      },
+      {
+       "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+       "lines": "20",
+       "path": "index.php",
+       "quote": "$dotenv->load();"
+      },
+      {
+       "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+       "lines": "338",
+       "path": "index.php",
+       "quote": "require_once BASEPATH . 'core/CodeIgniter.php';"
+      }
+     ],
+     "text": {
+      "en": "The index.php file reads the settings from the ipconfig.php file and then loads the framework.",
+      "it": "Il file index.php legge le impostazioni dal file ipconfig.php e poi carica il framework."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e5d3c59b9825376e2618427ad61e7dbfdf5f7b8",
+       "lines": "79",
+       "path": "application/config/database.php",
+       "quote": "env('DB_HOSTNAME'),"
+      },
+      {
+       "blob": "6e5d3c59b9825376e2618427ad61e7dbfdf5f7b8",
+       "lines": "84",
+       "path": "application/config/database.php",
+       "quote": "'dbdriver'     => 'mysqli',"
+      },
+      {
+       "blob": "c562fabe5c594c97fe05e8d36a51a0a2561c96b1",
+       "lines": "44",
+       "path": "ipconfig.php.example",
+       "quote": "# These database settings are set during the initial setup"
+      }
+     ],
+     "text": {
+      "en": "The database connection uses host and credentials read from the settings, through variables such as DB_HOSTNAME.",
+      "it": "La connessione al database usa host e credenziali letti dalle impostazioni, tramite variabili come DB_HOSTNAME."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "542c96488f880f5369c1acfdde731e379be7a658",
+       "lines": "26",
+       "path": "composer.json",
+       "quote": "\"vlucas/phpdotenv\": \"^5.6.4\""
+      },
+      {
+       "blob": "43b56c5a971a1e35cf5618da76c7116377974cc0",
+       "lines": "18",
+       "path": "index.php",
+       "quote": "require __DIR__ . '/vendor/autoload.php';"
+      }
+     ],
+     "text": {
+      "en": "The PHP libraries are declared in composer.json and loaded by index.php from the vendor folder.",
+      "it": "Le librerie PHP sono dichiarate in composer.json e caricate da index.php dalla cartella vendor."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b0b65619329bacb459d11da06eaed2dd8449ac9e",
+       "lines": "8",
+       "path": "assets/invoiceplane/sass/style.scss",
+       "quote": "@import \"ip_variables\";"
+      },
+      {
+       "blob": "b0b65619329bacb459d11da06eaed2dd8449ac9e",
+       "lines": "9",
+       "path": "assets/invoiceplane/sass/style.scss",
+       "quote": "@import \"variables\";"
+      },
+      {
+       "blob": "b0b65619329bacb459d11da06eaed2dd8449ac9e",
+       "lines": "17",
+       "path": "assets/invoiceplane/sass/style.scss",
+       "quote": "@import \"../../core/scss/bootstrap\";"
+      }
+     ],
+     "text": {
+      "en": "`style.scss` imports `ip_variables` and `variables` before importing `bootstrap`.",
+      "it": "`style.scss` importa `ip_variables` e `variables` prima di importare `bootstrap`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "12",
+       "path": "assets/invoiceplane_blue/sass/_ip_variables.scss",
+       "quote": "$color_blue: #3A87AD;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "18",
+       "path": "assets/invoiceplane_blue/sass/_ip_variables.scss",
+       "quote": "$color_status_sent: #3A87AD;"
+      }
+     ],
+     "text": {
+      "en": "In the invoiceplane_blue variant, the sent status uses the same hex value as `$color_blue`.",
+      "it": "Nella variante invoiceplane_blue lo stato inviato usa lo stesso valore esadecimale di `$color_blue`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7cb7b80ba0cbe947f1d86fec6bf3e5f212afd96c",
+       "lines": "1",
+       "path": "assets/invoiceplane/invoiceplane.theme",
+       "quote": "TITLE='InvoicePlane Default'"
+      },
+      {
+       "blob": "7cb7b80ba0cbe947f1d86fec6bf3e5f212afd96c",
+       "lines": "2",
+       "path": "assets/invoiceplane/invoiceplane.theme",
+       "quote": "DESCRIPTION='The default InvoicePlane theme.'"
+      }
+     ],
+     "text": {
+      "en": "The default theme is declared in `invoiceplane.theme` with the title InvoicePlane Default and a short description.",
+      "it": "Il tema predefinito è dichiarato in `invoiceplane.theme` con titolo InvoicePlane Default e una breve descrizione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "17",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_status_draft: #999999;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "18",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_status_sent: #3A87AD;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "19",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_status_viewed: #F89406;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "20",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_status_paid_approved: #468847;"
+      }
+     ],
+     "text": {
+      "en": "Statuses have fixed colours: grey for draft, blue for sent, orange for viewed, green for paid or approved.",
+      "it": "Gli stati hanno colori fissi: grigio per la bozza, blu per l'inviato, arancione per il visualizzato, verde per il pagato o approvato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "11",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_grey: #999999;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "12",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_blue: #3A87AD;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "13",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_yellow: #F89406;"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "15",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$color_red: #B94A48;"
+      }
+     ],
+     "text": {
+      "en": "The base colours are named variables in a dedicated file: grey, blue, orange (in the variable named yellow) and red.",
+      "it": "I colori di base sono variabili con nome dedicato, come grigio, blu, arancione (nella variabile giallo) e rosso, definite in un file apposito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "27",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$font-family-sans-serif: -apple-system, system-ui, BlinkMacSystemFont"
+      },
+      {
+       "blob": "06be498cc2268aa463f10fc04350f19300195b43",
+       "lines": "29",
+       "path": "assets/invoiceplane/sass/_ip_variables.scss",
+       "quote": "$font-family-monospace: Menlo, Monaco, Consolas"
+      }
+     ],
+     "text": {
+      "en": "Text uses a list of system fonts as its base, with fallbacks, and there is a variable for a monospace font.",
+      "it": "Il testo usa come base un elenco di font di sistema con alcune alternative di riserva, e c'è una variabile per il font a spaziatura fissa."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d6b3fedee42c0414e5f73d097301b76222eaf156",
+       "lines": "17",
+       "path": "application/core/Admin_Controller.php",
+       "quote": "class Admin_Controller extends User_Controller"
+      },
+      {
+       "blob": "786c36cd908e2af8af7c32b1b0ffe9cf4288582f",
+       "lines": "17",
+       "path": "application/core/User_Controller.php",
+       "quote": "class User_Controller extends Base_Controller"
+      },
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "17",
+       "path": "application/core/Base_Controller.php",
+       "quote": "class Base_Controller extends MX_Controller"
+      }
+     ],
+     "text": {
+      "en": "`Admin_Controller` extends `User_Controller`, which in turn extends `Base_Controller`.",
+      "it": "`Admin_Controller` estende `User_Controller`, che a sua volta estende `Base_Controller`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "786c36cd908e2af8af7c32b1b0ffe9cf4288582f",
+       "lines": "49",
+       "path": "application/core/User_Controller.php",
+       "quote": "private function revalidate_user_type(string $required_val): void"
+      },
+      {
+       "blob": "786c36cd908e2af8af7c32b1b0ffe9cf4288582f",
+       "lines": "58",
+       "path": "application/core/User_Controller.php",
+       "quote": "->get('ip_users')"
+      },
+      {
+       "blob": "786c36cd908e2af8af7c32b1b0ffe9cf4288582f",
+       "lines": "63",
+       "path": "application/core/User_Controller.php",
+       "quote": "(int) $current->user_active !== 1"
+      },
+      {
+       "blob": "786c36cd908e2af8af7c32b1b0ffe9cf4288582f",
+       "lines": "64",
+       "path": "application/core/User_Controller.php",
+       "quote": "(string) $current->user_type !== $required_val"
+      }
+     ],
+     "text": {
+      "en": "`revalidate_user_type` reads `user_type` and `user_active` from the `ip_users` table and ends the session if the role does not match, if the user is inactive, or if the user is missing.",
+      "it": "`revalidate_user_type` legge `user_type` e `user_active` dalla tabella `ip_users` e termina la sessione se il ruolo non corrisponde, se l'utente è inattivo o se manca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "29",
+       "path": "application/core/Base_Controller.php",
+       "quote": "$this->config->load('invoice_plane');"
+      },
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "52",
+       "path": "application/core/Base_Controller.php",
+       "quote": "$this->load->database();"
+      },
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "57",
+       "path": "application/core/Base_Controller.php",
+       "quote": "$this->load->model('settings/mdl_settings');"
+      },
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "75",
+       "path": "application/core/Base_Controller.php",
+       "quote": "$this->load->module('layout');"
+      }
+     ],
+     "text": {
+      "en": "`Base_Controller` loads the `invoice_plane` configuration, the database and the `mdl_settings` model before loading the layout.",
+      "it": "`Base_Controller` carica la configurazione `invoice_plane`, il database e il modello `mdl_settings` prima di caricare il layout."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "be9aa3ad6a866567db9c08b499a8b6f0d3c5dcd0",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "self-hosted web application designed to help you manage invoices"
+      }
+     ],
+     "text": {
+      "en": "InvoicePlane is a web app you install on your own server, used to manage invoices, quotes, clients and payments.",
+      "it": "InvoicePlane è un'app web che si installa su un proprio server e serve a gestire fatture, preventivi, clienti e pagamenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+       "lines": "62",
+       "path": "application/helpers/mailer_helper.php",
+       "quote": "if ($db_invoice->sumex_id == null) {"
+      },
+      {
+       "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+       "lines": "63",
+       "path": "application/helpers/mailer_helper.php",
+       "quote": "$invoice = generate_invoice_pdf($invoice_id, false, $invoice_template);"
+      },
+      {
+       "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+       "lines": "65",
+       "path": "application/helpers/mailer_helper.php",
+       "quote": "$invoice = generate_invoice_sumex($invoice_id, false, $invoice_template, true);"
+      },
+      {
+       "blob": "af7ad4254fef8ff7f24d96b9d1ddb44082e66ab3",
+       "lines": "107",
+       "path": "application/helpers/mailer_helper.php",
+       "quote": "return phpmail_send($from, $to, $subject, $message, $invoice, $cc, $bcc, $attachments);"
+      }
+     ],
+     "text": {
+      "en": "For example, when an invoice is sent by email and is not a Sumex invoice, the app creates the PDF and passes it to the sending function; for Sumex invoices it generates the Sumex document instead.",
+      "it": "Ad esempio, quando una fattura viene inviata via email e non è di tipo Sumex, l'app crea il PDF e lo passa alla funzione di invio; per le fatture Sumex genera invece il documento Sumex."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "48",
+       "path": "application/core/Base_Controller.php",
+       "quote": "if ( ! env_bool('SETUP_COMPLETED')) {"
+      },
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "49",
+       "path": "application/core/Base_Controller.php",
+       "quote": "redirect('/welcome');"
+      },
+      {
+       "blob": "13f0663cf1e5a0aee2cf1ecaabeb174ad9c23182",
+       "lines": "52",
+       "path": "application/core/Base_Controller.php",
+       "quote": "$this->load->database();"
+      }
+     ],
+     "text": {
+      "en": "If setup is not marked as completed, the app does not load the database and settings and redirects to the welcome page.",
+      "it": "Se il setup non risulta completato, l'app non carica database e impostazioni e rimanda alla pagina welcome."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.7.2"
+}

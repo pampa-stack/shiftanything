@@ -1,0 +1,665 @@
+{
+ "checked": {
+  "commit": "86ea7242ca218c1d576db2756bb22dc165cc7325",
+  "content_sha256": "87cb85cfc08dd2efc9d2466ef1b9f26e844e99d117a20ffb4755641842a9fa4a"
+ },
+ "commit": "86ea7242ca218c1d576db2756bb22dc165cc7325",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is an open-source bitcoin wallet for computers, built with privacy in mind, where no third party holds the funds.",
+    "it": "È un portafoglio bitcoin per computer, open source, pensato per la privacy e senza custodia dei fondi da parte di terzi."
+   },
+   "cites": [
+    {
+     "blob": "2bb444799127cc8c7a37a4b51cece997c9121f8b",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "An open-source, non-custodial, privacy-focused Bitcoin wallet for desktop."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your data sits in a user folder. On Windows it is a Client subfolder inside a WalletWasabi folder, in the application data area; on Linux and macOS it is a hidden, lowercase folder in the home directory named with a leading dot, walletwasabi, containing client. Settings and local data are kept there. Update checks require the anonymity network, which is enabled by default.",
+    "it": "I dati stanno in una cartella dell'utente. Su Windows è una sottocartella chiamata Client dentro la cartella WalletWasabi, nella cartella delle app dell'utente; su Linux e macOS è una cartella nascosta nella home, tutta in minuscolo, chiamata walletwasabi con dentro client. Lì stanno le impostazioni e i dati locali. Il controllo degli aggiornamenti richiede la rete anonima, che è attiva di default."
+   },
+   "cites": [
+    {
+     "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+     "lines": "41",
+     "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+     "quote": "directory = Path.Combine(localAppData, appName);"
+    },
+    {
+     "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+     "lines": "29",
+     "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+     "quote": "directory = Path.Combine(home, \".\" + appName.ToLowerInvariant());"
+    },
+    {
+     "blob": "96fe62d1230310c7b4ede7a84c4f1c30c605305e",
+     "lines": "19",
+     "path": "WalletWasabi.Client/Configuration/PersistentConfigManager.cs",
+     "quote": "UseTor : GetDefaultTorMode(),"
+    },
+    {
+     "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+     "lines": "506",
+     "path": "WalletWasabi.Client/Global.cs",
+     "quote": "Logger.LogInfo(\"Update manager requires Tor. Aborting...\");"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Windows, macOS or Linux and an internet connection, because the program connects to the bitcoin network. Running your own bitcoin node is optional: without one, the program synchronizes with peers on the network.",
+    "it": "Serve un computer con Windows, macOS o Linux e una connessione internet, perché il programma si collega alla rete bitcoin. Un nodo bitcoin proprio è facoltativo: se manca, il programma si sincronizza con i nodi della rete."
+   },
+   "cites": [
+    {
+     "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+     "lines": "189",
+     "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+     "quote": "RuntimeInformation.IsOSPlatform(OSPlatform.Windows)"
+    },
+    {
+     "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+     "lines": "204",
+     "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+     "quote": ".With(new MacOSPlatformOptions { ShowInDock = true })"
+    },
+    {
+     "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+     "lines": "522",
+     "path": "WalletWasabi.Client/Global.cs",
+     "quote": "RuntimeInformation.IsOSPlatform(OSPlatform.Linux) && !PlatformInformation.IsDebianBasedOS()"
+    },
+    {
+     "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+     "lines": "455",
+     "path": "WalletWasabi.Client/Global.cs",
+     "quote": "No Bitcoin Node RPC was configured. Trying P2P synchronization."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "wasabi-wallet",
+ "model": "claude-haiku-5-5",
+ "release": "v2.8.5",
+ "repo": "https://github.com/WalletWasabi/WalletWasabi",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "56",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "public static int Main(string[] args)"
+      },
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "79",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "var app = WasabiAppBuilder"
+      },
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "87",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "var exitCode = app.RunAsGui();"
+      }
+     ],
+     "text": {
+      "en": "`Main` in `Program` creates the builder with `WasabiAppBuilder` and starts it with `RunAsGui`.",
+      "it": "`Main` in `Program` crea il builder con `WasabiAppBuilder` e lo avvia con `RunAsGui`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "58",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "public Global(string dataDir, Config config)"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "113",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "var walletDirectories = new WalletDirectories(Config.Network, DataDir);"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "114",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "WalletManager = new WalletManager(Config.Network, walletDirectories, walletFactory);"
+      }
+     ],
+     "text": {
+      "en": "The `Global` constructor creates `WalletDirectories` from the data folder and passes the result to `WalletManager`.",
+      "it": "Il costruttore di `Global` crea `WalletDirectories` con la cartella dati e passa il risultato a `WalletManager`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "83",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "var networkWorkFolderPath = Path.Combine(DataDir, \"BitcoinStore\", Network.ToString());"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "89",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "FilterStore = new FilterStore(Path.Combine(networkWorkFolderPath, \"IndexStore\")"
+      }
+     ],
+     "text": {
+      "en": "Bitcoin data is kept under `BitcoinStore`, in a subfolder per network, and the filter index sits in `IndexStore`.",
+      "it": "I dati bitcoin stanno sotto `BitcoinStore`, con una sottocartella per rete, e l'indice dei filtri sta in `IndexStore`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "153",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "public static string DataDir { get; } = GetStringValue("
+      },
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "155",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "EnvironmentHelpers.GetDataDir(Path.Combine(\"WalletWasabi\", \"Client\"))"
+      }
+     ],
+     "text": {
+      "en": "In `Config`, the `DataDir` property uses `GetDataDir` to choose the base folder of the program.",
+      "it": "In `Config`, la proprietà `DataDir` usa `GetDataDir` per scegliere la cartella base del programma."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "79",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "var app = WasabiAppBuilder"
+      },
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "87",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "var exitCode = app.RunAsGui();"
+      }
+     ],
+     "text": {
+      "en": "The desktop entry point builds the app with a builder and then starts it in graphical mode.",
+      "it": "Il punto di avvio per desktop crea l'app con un builder e poi la avvia in modalità grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+       "lines": "41",
+       "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+       "quote": "directory = Path.Combine(localAppData, appName);"
+      },
+      {
+       "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+       "lines": "29",
+       "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+       "quote": "directory = Path.Combine(home, \".\" + appName.ToLowerInvariant());"
+      },
+      {
+       "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+       "lines": "55",
+       "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+       "quote": "Directory.CreateDirectory(directory);"
+      }
+     ],
+     "text": {
+      "en": "Program data lives in a user folder whose path differs between Windows and other systems, and the code creates it when missing.",
+      "it": "I dati del programma stanno in una cartella dell'utente, con un percorso diverso tra Windows e gli altri sistemi, e il codice la crea se manca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "lines": "203",
+       "path": "WalletWasabi.Client/WasabiApplication.cs",
+       "quote": "CreateConfigFileIfNotExists(Path.Combine(Config.DataDir, \"Config.TestNet.json\"),"
+      },
+      {
+       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "lines": "207",
+       "path": "WalletWasabi.Client/WasabiApplication.cs",
+       "quote": "CreateConfigFileIfNotExists(Path.Combine(Config.DataDir, \"Config.json\"),"
+      }
+     ],
+     "text": {
+      "en": "The program creates a settings file for each bitcoin network when that file does not exist.",
+      "it": "Il programma crea un file di impostazioni per ciascuna rete bitcoin, se il file non esiste."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "lines": "461",
+       "path": "WalletWasabi.Client/WasabiApplication.cs",
+       "quote": "Logger.Configure(Path.Combine(Config.DataDir, \"Logs.txt\"), logLevel, Config.LogModes);"
+      }
+     ],
+     "text": {
+      "en": "Operating messages are written to a log file inside the data folder.",
+      "it": "I messaggi di funzionamento vengono scritti in un file di registro nella cartella dati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "62f23c6eb999c6851602a984ce7d4bcb3a31c8b7",
+       "lines": "16",
+       "path": "WalletWasabi.Fluent/Helpers/ThemeHelper.cs",
+       "quote": "public static void ApplyTheme(Theme theme)"
+      },
+      {
+       "blob": "62f23c6eb999c6851602a984ce7d4bcb3a31c8b7",
+       "lines": "21",
+       "path": "WalletWasabi.Fluent/Helpers/ThemeHelper.cs",
+       "quote": "current.RequestedThemeVariant = theme == Theme.Light ? ThemeVariant.Light : ThemeVariant.Dark;"
+      }
+     ],
+     "text": {
+      "en": "`ApplyTheme` in `ThemeHelper` sets the `RequestedThemeVariant` of the application to light or dark.",
+      "it": "`ApplyTheme` in `ThemeHelper` imposta `RequestedThemeVariant` dell'applicazione su chiaro o scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c02e37b6bc7880c0254ce0439f83f4b9a0313b29",
+       "lines": "3",
+       "path": "WalletWasabi.Fluent/Styles/Themes/ThemeVariants.axaml",
+       "quote": "ResourceDictionary.ThemeDictionaries>"
+      },
+      {
+       "blob": "c02e37b6bc7880c0254ce0439f83f4b9a0313b29",
+       "lines": "4",
+       "path": "WalletWasabi.Fluent/Styles/Themes/ThemeVariants.axaml",
+       "quote": "x:Key='Default' />"
+      },
+      {
+       "blob": "c02e37b6bc7880c0254ce0439f83f4b9a0313b29",
+       "lines": "5",
+       "path": "WalletWasabi.Fluent/Styles/Themes/ThemeVariants.axaml",
+       "quote": "x:Key='Dark' />"
+      }
+     ],
+     "text": {
+      "en": "`ThemeVariants` holds the `Default` (light) and `Dark` (dark) dictionaries inside `ThemeDictionaries`.",
+      "it": "`ThemeVariants` raccoglie il dizionario `Default` (chiaro) e `Dark` (scuro) dentro `ThemeDictionaries`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86de7c82be9d5d7ebc2f5aa5cc3e1827bb936970",
+       "lines": "15",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Dark.axaml",
+       "quote": "x:Key=\"SystemBaseHighColor\">#FFFFFFFF"
+      },
+      {
+       "blob": "58be89cb29e7e525276416840ac3f2388c79cc0a",
+       "lines": "15",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Light.axaml",
+       "quote": "x:Key=\"SystemBaseHighColor\">#FF000000"
+      }
+     ],
+     "text": {
+      "en": "`SystemBaseHighColor` is white in the dark theme and black in the light theme.",
+      "it": "`SystemBaseHighColor` è bianco nel tema scuro e nero in quello chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ff77a8994838372ceffa921805fd43391a66ab3b",
+       "lines": "6",
+       "path": "WalletWasabi.Fluent/Controls/ThemeImage.cs",
+       "quote": "public class ThemeImage: Image"
+      },
+      {
+       "blob": "ff77a8994838372ceffa921805fd43391a66ab3b",
+       "lines": "10",
+       "path": "WalletWasabi.Fluent/Controls/ThemeImage.cs",
+       "quote": "ActualThemeVariantChanged += OnThemeVariantChanged;"
+      },
+      {
+       "blob": "ff77a8994838372ceffa921805fd43391a66ab3b",
+       "lines": "20",
+       "path": "WalletWasabi.Fluent/Controls/ThemeImage.cs",
+       "quote": "InvalidateVisual();"
+      }
+     ],
+     "text": {
+      "en": "`ThemeImage` redraws the image when the active theme variant changes, through `ActualThemeVariantChanged`.",
+      "it": "`ThemeImage` ridisegna l'immagine quando cambia la variante di tema attiva, tramite `ActualThemeVariantChanged`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "247",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "ThemeHelper.ApplyTheme(uiConfig.DarkModeEnabled ? Theme.Dark : Theme.Light);"
+      },
+      {
+       "blob": "c02e37b6bc7880c0254ce0439f83f4b9a0313b29",
+       "lines": "5",
+       "path": "WalletWasabi.Fluent/Styles/Themes/ThemeVariants.axaml",
+       "quote": "x:Key='Dark' />"
+      },
+      {
+       "blob": "def1a0622461e1843ef092b963eeb4e3e1e77192",
+       "lines": "279",
+       "path": "WalletWasabi.Fluent.Desktop/Program.cs",
+       "quote": "return UiConfig.LoadFile(Path.Combine(dataDir, \"UiConfig.json\"));"
+      }
+     ],
+     "text": {
+      "en": "The interface has two themes, light and dark, and the one in use depends on a saved setting.",
+      "it": "L'interfaccia ha due temi, chiaro e scuro, e quello in uso dipende da un'impostazione salvata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86de7c82be9d5d7ebc2f5aa5cc3e1827bb936970",
+       "lines": "7",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Dark.axaml",
+       "quote": "x:Key=\"SystemAccentColor\">#FF29903B"
+      },
+      {
+       "blob": "58be89cb29e7e525276416840ac3f2388c79cc0a",
+       "lines": "7",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Light.axaml",
+       "quote": "x:Key=\"SystemAccentColor\">#FF1AB248"
+      },
+      {
+       "blob": "8e1f7b032ccd48e5f2e8a78c3f16fee81daf810b",
+       "lines": "31",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Base.axaml",
+       "quote": "x:Key=\"ActionButtonBackgroundColor\" Color=\"{StaticResource SystemAccentColor}\""
+      }
+     ],
+     "text": {
+      "en": "The green accent is defined in each theme, and the action buttons use it as their background color.",
+      "it": "Il verde dell'accento è definito in ciascun tema, e i pulsanti di azione lo usano come colore di sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e1f7b032ccd48e5f2e8a78c3f16fee81daf810b",
+       "lines": "7",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Base.axaml",
+       "quote": "x:Key=\"ControlCornerRadius\">5"
+      },
+      {
+       "blob": "8e1f7b032ccd48e5f2e8a78c3f16fee81daf810b",
+       "lines": "8",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Base.axaml",
+       "quote": "x:Key=\"OverlayCornerRadius\">10"
+      }
+     ],
+     "text": {
+      "en": "Controls have rounded corners with a radius of 5, while overlay elements use a radius of 10.",
+      "it": "I controlli hanno angoli arrotondati di raggio 5, mentre gli elementi sovrapposti usano raggio 10."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e1f7b032ccd48e5f2e8a78c3f16fee81daf810b",
+       "lines": "71",
+       "path": "WalletWasabi.Fluent/Styles/Themes/Base.axaml",
+       "quote": "x:Key=\"WarningMessageForeground\">#DDA73E"
+      }
+     ],
+     "text": {
+      "en": "Warning messages use an amber color defined in the shared base theme.",
+      "it": "I messaggi di avviso usano un colore ambra definito nel tema base."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "581",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "public async Task InitializeAsync(bool initializeSleepInhibitor, TerminateService terminateService, CancellationToken cancellationToken)"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "597",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "StartTorProcessManagerAsync(linkedCtsToken),"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "604",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "await ConfigureSynchronizerAsync(linkedCtsToken).ConfigureAwait(false);"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "623",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "await HostedServices.StartAllAsync(linkedCtsToken)"
+      }
+     ],
+     "text": {
+      "en": "The `InitializeAsync` method of the `Global` class waits in parallel for the anonymity network process manager and the store setup, among other steps configures the synchronizer, and then calls `HostedServices.StartAllAsync`.",
+      "it": "Il metodo `InitializeAsync` della classe `Global` attende in parallelo il gestore del processo della rete anonima e l'inizializzazione dello store, tra l'altro configura il sincronizzatore, e poi chiama `HostedServices.StartAllAsync`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "lines": "29",
+       "path": "WalletWasabi.Client/WasabiApplication.cs",
+       "quote": "Directory.CreateDirectory(Config.DataDir);"
+      },
+      {
+       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "lines": "31",
+       "path": "WalletWasabi.Client/WasabiApplication.cs",
+       "quote": "Config = new Config(LoadOrCreateConfigs(), wasabiAppBuilder.Arguments);"
+      },
+      {
+       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "lines": "34",
+       "path": "WalletWasabi.Client/WasabiApplication.cs",
+       "quote": "Global = new Global(Config.DataDir, Config);"
+      }
+     ],
+     "text": {
+      "en": "The `WasabiApplication` constructor creates the data folder, loads the settings with `LoadOrCreateConfigs` and then creates `Global`.",
+      "it": "Il costruttore di `WasabiApplication` crea la cartella dati, carica le configurazioni con `LoadOrCreateConfigs` e poi crea `Global`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "370",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "// CLI arguments have higher precedence than environment variables."
+      },
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "403",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "string envKey = $\"WASABI_{key.ToUpperInvariant()}\";"
+      },
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "368",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "private static bool GetOverrideValue(string key, string[] cliArgs"
+      }
+     ],
+     "text": {
+      "en": "A setting can be overridden by a command line argument or by an environment variable with the `WASABI_` prefix, and the command line wins.",
+      "it": "Un'impostazione può essere sovrascritta da un argomento di riga di comando o da una variabile d'ambiente con prefisso `WASABI_`, e la riga di comando prevale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "750",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "private List<IBroadcaster> CreateBroadcasters("
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "759",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "result.Insert(0, new RpcBroadcaster(_bitcoinRpcClient));"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "762",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "if (Network != Network.RegTest)"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "764",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "var external = ExternalTransactionBroadcaster.GetSortedBroadcasters(Config.ExternalTransactionBroadcaster, Network)"
+      }
+     ],
+     "text": {
+      "en": "`CreateBroadcasters` puts the RPC broadcaster first in the branch that exists when an RPC client is present, and adds the external broadcasters chosen through `ExternalTransactionBroadcaster` when the network is not RegTest.",
+      "it": "`CreateBroadcasters` inserisce il broadcaster RPC in prima posizione nel ramo che esiste quando c'è un client RPC, e aggiunge i broadcaster esterni scelti tramite `ExternalTransactionBroadcaster` quando la rete non è RegTest."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2bb444799127cc8c7a37a4b51cece997c9121f8b",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "An open-source, non-custodial, privacy-focused Bitcoin wallet for desktop."
+      }
+     ],
+     "text": {
+      "en": "This is an open-source bitcoin wallet for computers, built with privacy in mind, where no third party holds the funds.",
+      "it": "Il programma è un portafoglio bitcoin per computer, open source, pensato per la privacy e senza custodia dei fondi da parte di terzi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "109",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "The BTC/USD exchange rate provider. Available providers are MempoolSpace (default), Gemini"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "494",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "TimeSpan.FromMinutes(20),"
+      }
+     ],
+     "text": {
+      "en": "The bitcoin to dollar rate is refreshed at intervals of 20 minutes, taken from online services.",
+      "it": "Il cambio tra bitcoin e dollaro viene aggiornato a intervalli di 20 minuti, prendendo i dati da servizi online."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "455",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "No Bitcoin Node RPC was configured. Trying P2P synchronization."
+      }
+     ],
+     "text": {
+      "en": "When no bitcoin node is configured, the program connects directly to the bitcoin peer network to synchronize.",
+      "it": "Se non è configurato un nodo bitcoin, il programma si collega direttamente alla rete bitcoin tra pari per sincronizzarsi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "613",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "Config.TryGetCoordinatorUri(out var coordinatorUri)"
+      },
+      {
+       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
+       "lines": "174",
+       "path": "WalletWasabi.Client/Configuration/Config.cs",
+       "quote": "return coordinatorUri.Host != \"api.wasabiwallet.io\";"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "615",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "RegisterCoinJoinComponents(coordinatorUri);"
+      }
+     ],
+     "text": {
+      "en": "If the coordinator address is valid and differs from the api.wasabiwallet.io host, the program starts the coin mixing (coinjoin) components.",
+      "it": "Se l'indirizzo del coordinatore è valido e non è quello dell'host api.wasabiwallet.io, il programma avvia i componenti di miscelazione delle monete (coinjoin)."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.8.5"
+}

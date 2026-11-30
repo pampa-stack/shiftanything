@@ -1,6 +1,6 @@
 # Prova dal vivo di #161: il pacchetto della distribuzione con lo stesso nome
 
-Il 30 novembre 2026, in un guest Ubuntu 24.04.5 usa e getta (QEMU/KVM, 2 vCPU, utente senza privilegi, `pkexec` con una regola polkit che esiste solo lì), con **il pacchetto `input-remapper` 2.0.1-1 che Ubuntu offre** (`apt-cache madison`: `archive.ubuntu.com noble/universe`) e il launcher di questo ramo. Il guest è stato cancellato a fine lavoro.
+Il 30 novembre 2026 (binari costruiti dal commit di unione con la base 37eafe86), in un guest Ubuntu 24.04.5 usa e getta (QEMU/KVM, 2 vCPU, utente senza privilegi, `pkexec` con una regola polkit che esiste solo lì), con **il pacchetto `input-remapper` 2.0.1-1 che Ubuntu offre** (`apt-cache madison`: `archive.ubuntu.com noble/universe`) e il launcher di questo ramo. Il guest è stato cancellato a fine lavoro.
 
 **Cosa non è il prodotto.** Input Remapper non è nel catalogo (la ricetta è stata tolta con #160). Per questa prova l'albero di prova ha la ricetta rimessa (`strumento/proof-tree.patch`, l'inverso del commit che l'ha tolta); la correzione sotto prova (rilevamento, decisione, registro, guardia, interfaccia) è il codice del ramo, senza modifiche.
 

@@ -2,21 +2,21 @@
   "catture": [
     {
       "file": "card-from-sources.png",
-      "sha256": "8d713338a5aa2c9853d8711548b48ce38f2000d68adacf5f299246c44ee8b20f",
+      "sha256": "2ee5292dd78ee0ea7ed004504385b06bf421905cd2ef4e50354db19f13272e0e",
       "macchina": "vm-linux",
       "cattura": "finestra",
       "come": "Xvfb senza gestore di finestre, finestra del launcher (build di debug), guest Ubuntu 24.04 usa e getta, ritaglio alla sola finestra"
     },
     {
       "file": "card-origin-unknown.png",
-      "sha256": "0dc9167194e4e51e7c823831128baf427416626f3edac9e2b3c4ae5e63f1c96c",
+      "sha256": "2825d2001b1801a7a21c9e2fda0c3e44ff30ca7846ca20b720f77b8c1f62ca30",
       "macchina": "vm-linux",
       "cattura": "finestra",
       "come": "Xvfb senza gestore di finestre, finestra del launcher (build di debug), guest Ubuntu 24.04 usa e getta, ritaglio alla sola finestra"
     },
     {
       "file": "menu-uninstall-off.png",
-      "sha256": "1b686b5c8691d1cfee7a17f23883d37d4c9f2c5ee7c95a02732a2183da65ab59",
+      "sha256": "7dada111a11179acf0074e9022c169375e6cc738b10ea2d7c469fe65462bd68a",
       "macchina": "vm-linux",
       "cattura": "finestra",
       "come": "Xvfb senza gestore di finestre, finestra del launcher (build di debug), guest Ubuntu 24.04 usa e getta, ritaglio alla sola finestra"

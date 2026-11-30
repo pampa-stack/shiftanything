@@ -3,7 +3,7 @@
 DETECTED before install: not installed
 DPKG before install: 
 STATUS release=2.2.1 installable=None window-offers=Unavailable
-JOB install 4090 ms: Ok("Input Remapper installed: 2.2.1")
+JOB install 4414 ms: Ok("Input Remapper installed: 2.2.1")
 DETECTED after install: source=Deb version=Some("2.2.1") package=Some("input-remapper") externally_managed=false left_alone=None
 RECORD Some(OwnedPackage { package: "input-remapper", version: "2.2.1" })
 DPKG after install: installed 2.2.1

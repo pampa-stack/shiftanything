@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE Sniffnet_Windows_x64.msi bytes=21233664 sha256=3f4dacf273b0e5270d4055a6561c5b0e1e0747ef6530f984cc42389ebc401700
+PROP UpgradeCode={352ADDB7-26A5-46BB-B25B-94E379BC2408}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={03272003-B238-460D-88E8-B9922E0A4700}
+PROP ProductName=Sniffnet
+PROP ProductVersion=1.5.1
+MSIEXEC_INSTALL_EXIT=0
+REG {03272003-B238-460D-88E8-B9922E0A4700} | DisplayName=Sniffnet | Publisher=(persona fisica, omesso) | DisplayVersion=1.5.1 | InstallLocation=C:\Program Files\Sniffnet\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Sniffnet
+EXE sniffnet.exe FileVersion=1.5.1 Signed=Valid
+LNK Sniffnet.lnk -> C:\Program Files\Sniffnet\sniffnet.exe
+LNK Sniffnet.lnk -> C:\Program Files\Sniffnet\sniffnet.exe
+MSIEXEC_REMOVE {03272003-B238-460D-88E8-B9922E0A4700} EXIT=0
+LEFT 0 uninstall records

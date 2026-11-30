@@ -1,0 +1,132 @@
+[
+ {
+  "id": "sniffnet",
+  "repo": "GyulyVGC/sniffnet",
+  "old": "v1.5.1",
+  "new": "v1.6.0",
+  "proc": "sniffnet",
+  "exes": [
+   "C:\\Program Files\\Sniffnet\\sniffnet.exe"
+  ],
+  "names": [
+   "Sniffnet"
+  ]
+ },
+ {
+  "id": "wealthfolio",
+  "repo": "wealthfolio/wealthfolio",
+  "old": "v3.13.0",
+  "new": "v3.13.1",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "github-desktop",
+  "repo": "desktop/desktop",
+  "old": "release-3.7.0",
+  "new": "release-3.7.1",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "dbx",
+  "repo": "t8y2/dbx",
+  "old": "v0.6.75",
+  "new": "v0.6.76",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "geolibre",
+  "repo": "opengeos/GeoLibre",
+  "old": "v3.10.1",
+  "new": "v3.11.0",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "markflowy",
+  "repo": "drl990114/MarkFlowy",
+  "old": "v1.4.0",
+  "new": "v1.4.1",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "quicklook",
+  "repo": "QL-Win/QuickLook",
+  "old": "4.5.0",
+  "new": "4.6.0",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "ilspy",
+  "repo": "icsharpcode/ILSpy",
+  "old": "v11.1",
+  "new": "v11.2",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "owncloud-client",
+  "repo": "owncloud/client",
+  "old": "v7.1.1",
+  "new": "v7.2.0",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ },
+ {
+  "id": "freelens",
+  "repo": "freelensapp/freelens",
+  "old": "v2.0.0",
+  "new": "v2.1.0",
+  "proc": "PENDING-PROBE",
+  "exes": [
+   "PENDING-PROBE"
+  ],
+  "names": [
+   "PENDING-PROBE"
+  ]
+ }
+]

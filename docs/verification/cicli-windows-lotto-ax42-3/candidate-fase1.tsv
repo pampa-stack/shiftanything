@@ -1,0 +1,157 @@
+repo	stelle_search_o_catalogo	licenza_letta	release_con_msi_x64	esito	motivo
+GyulyVGC/sniffnet	43339 (catalogo)	MIT OR Apache-2.0	v1.6.0 / v1.5.1: Sniffnet_Windows_x64.msi (in release anche arm64 e x86)	scelta, sondata	nel catalogo, non verificata su Windows; sonda VM superata per entrambe le versioni prima dello stop (Program Files, rimozione pulita, hash uguali al digest); editore registrato persona fisica (solo in ricetta)
+desktop/desktop	22147 (catalogo)	MIT	release-3.7.1 / release-3.7.0: GitHubDesktopSetup-x64.msi	scelta, sonda da fare	nel catalogo, tag release- gia' letto da release_tag_version; pacchetti scaricati sull'host, hash uguali al digest; sonda rimandata a VM libera (rischio installazione per utente)
+t8y2/dbx	31945 (search)	Apache-2.0 (file letto)	v0.6.76 / v0.6.75: DBX_<v>_x64_en-US.msi (nella stessa release anche un MSI x64 beta, fuori ricevuta)	scelta, sonda da fare	client di database desktop; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa
+readest/readest	26839 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+mountain-loop/yaak	19571 (search)	MIT (file letto)	nessun MSI	scartata	installer Windows non MSI (tag v2026.9.x annuali)
+wealthfolio/wealthfolio	9835 (search)	AGPL-3.0 (file letto)	v3.13.1 / v3.13.0: Wealthfolio_<v>_x64_en-US.msi	scelta, sonda da fare	finanza personale locale; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa; sorgente non letta
+EcoPasteHub/EcoPaste	7632 (search)	Apache-2.0 (file letto)	nessun MSI, una sola stabile	scartata	installer Windows non MSI
+spieglt/FlyingCarpet	5396 (search)	GPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+codeforreal1/compressO	5017 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+Splode/pomotroid	5640 (search)	MIT (file letto)	nessun MSI	scartata	installer Windows non MSI
+opengeos/GeoLibre	9152 (search)	MIT (da search; file da rileggere in scheda)	v3.11.0 / v3.10.1: GeoLibre.Desktop_<v>_x64_en-US.msi	scelta, sonda da fare	piattaforma GIS desktop; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa (categoria gis)
+FortoGraphy/prism-download-manager	2760 (search)	MIT (da search)	v1.2.13 / v1.2.12: Prism_<v>_x64_en-US.msi	riserva, sonda da fare	gestore di scaricamenti generico (non da servizi di streaming); pacchetti e hash sull'host pronti
+TabularisDB/tabularis	5578 (search)	Apache-2.0 (da search)	v0.34.0 / v0.33.1: tabularis_<v>_x64_en-US.msi	riserva, sonda da fare	secondo client di database: subentra solo se dbx non passa; pacchetti e hash sull'host pronti
+KnifeLemon/Filee	nel catalogo (filee)	MIT	nessun MSI	scartata	installer Windows non MSI
+DevToys-app/DevToys	32333 (search)	MIT	nessuna stabile in elenco	scartata	nessuna release stabile controllabile in questa passata
+STranslate/STranslate	8784 (search)	MIT	nessun MSI	scartata	installer Windows non MSI
+SteveTheKiller/KillerPDF	4512 (search)	GPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+Ruben2776/PicView	3838 (search)	NOASSERTION	nessun MSI	scartata	installer Windows non MSI
+SnapXL/SnapX	1078 (search)	GPL-3.0	nessuna stabile in elenco	scartata	nessuna release stabile controllabile in questa passata
+jenius-apps/ambie	2244 (search)	MIT	nessun MSI	scartata	installer Windows non MSI
+obsproject/obs-studio	nel catalogo (obs)	GPL-2.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+hoppscotch/hoppscotch	non in catalogo	-	release senza asset	scartata	pacchetti desktop fuori da GitHub Releases
+dbgate/dbgate	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+xiaoyifang/goldendict-ng	non in catalogo	-	una sola stabile, nessun MSI	scartata	installer Windows non MSI
+Sigil-Ebook/Sigil	nel catalogo (sigil)	GPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+OpenBoard-org/OpenBoard	nel catalogo (openboard)	-	nessun MSI	scartata	installer Windows non MSI
+mgba-emu/mgba	non in catalogo	-	nessun MSI, release ferme al 2025	scartata	installer Windows non MSI e push vecchio
+martpie/museeks	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+Taiko2k/Tauon	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+streetwriters/notesnook	14982 (search)	GPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+vnotex/vnote	13074 (search)	LGPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+sabrogden/Ditto	7551 (search)	GPL-3.0	tag a quattro numeri, nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+CrossPaste/crosspaste-desktop	2752 (search)	AGPL-3.0	tag a quattro numeri, nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+nuttyartist/notes	4268 (search)	MPL-2.0	nessun MSI, release ferme al 2024	scartata	installer Windows non MSI e push vecchio
+tagspaces/tagspaces	5400 (search)	AGPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+freeplane/freeplane	nel catalogo (freeplane)	GPL-2.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+massCodeIO/massCode	7117 (search)	AGPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+CapSoftware/Cap	25816 (search)	AGPL-3.0 con parti MIT (file letto)	tag cap-v*, release senza asset	scartata	tag non letto da version::parse senza regola nuova e nessun pacchetto in release
+aleksey-hoffman/sigma-file-manager	7085 (search)	GPL-3.0 (sommario letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+Achilng/floral-notepaper	5684 (search)	MIT (file letto)	nessun MSI	scartata	installer Windows non MSI
+jimuzhe/tiez-clipboard	3162 (search)	GPL-3.0 (file letto)	nessuna stabile in elenco	scartata	nessuna release stabile controllabile in questa passata; sorgente non letta
+UniClipboard/UniClipboard	2098 (search)	AGPL-3.0 (file letto)	tag desktop/v*-build.*, nessun MSI	scartata	tag non letto da version::parse senza regola nuova; sorgente non letta
+flectar/mail	2089 (search)	AGPL-3.0 (file letto)	solo alpha, nessun MSI	scartata	nessuna release stabile; sorgente non letta
+JosefNemec/Playnite	14642 (search)	MIT	nessun MSI	scartata	installer Windows non MSI
+ARahim3/DigUp	6588 (search)	MIT	nessun MSI	scartata	installer Windows non MSI
+ClassIsland/ClassIsland	2949 (search)	GPL-3.0	tag a quattro numeri, nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+Umbra9179/clipboard-history-manager-windows	1599 (search)	MIT	nessun MSI	scartata	installer Windows non MSI
+louis-e/arnis	18919 (search)	Apache-2.0	nessun MSI	scartata	installer Windows non MSI
+aardappel/treesheets	3221 (search)	Zlib	nessun MSI	scartata	installer Windows non MSI
+CapSoftware/Cap	25816 (search)	testo misto (file letto)	da controllare	riserva	scheda nuova solo se la licenza risulta chiara e l'MSI c'e'
+gitbutlerapp/gitbutler	22056 (search)	FSL-1.1-MIT (file letto)	non controllata	scartata	licenza Functional Source, fuori dall'insieme dei lotti (MIT, Apache, GPL, AGPL, MPL, BSD)
+duplicati/duplicati	nel catalogo	GPL (catalogo)	v2.4.1.x: piu' MSI (gui e agent, x64/x86/arm64)	scartata	tag v2.4.1.2_stable_2026-11-30 non letto da version::parse senza regola nuova; anche delivery self-hosted, non desktop
+dbeaver/dbeaver	nel catalogo	Apache-2.0	nessun MSI (12 asset)	scartata	installer Windows non MSI
+laurent22/joplin	nel catalogo	AGPL-3.0	nessun MSI (20 asset)	scartata	installer Windows non MSI
+TriliumNext/Trilium	nel catalogo	AGPL-3.0	nessun MSI	scartata	installer Windows non MSI
+Flow-Launcher/Flow.Launcher	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+hluk/CopyQ	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+ShareX/ShareX	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+super-productivity/super-productivity	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+mltframework/shotcut	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+xournalpp/xournalpp	nel catalogo	GPL-2.0	nessun MSI	scartata	installer Windows non MSI
+peazip/PeaZip	nel catalogo	LGPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+actualbudget/actual	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+TheJoeFin/Text-Grab	non in catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+saber-notes/saber	non in catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+OpenRefine/OpenRefine	nel catalogo	BSD-3-Clause	nessun MSI	scartata	installer Windows non MSI
+localsend/localsend	nel catalogo	Apache-2.0	nessun MSI	scartata	installer Windows non MSI
+nextcloud/desktop	nel catalogo	-	release GitHub senza asset (0)	scartata	pacchetti Windows fuori da GitHub Releases
+winscp/winscp	non in catalogo	-	nessuna release stabile su GitHub	scartata	pacchetti Windows fuori da GitHub Releases
+strawberrymusicplayer/strawberry	nel catalogo	-	nessun MSI (37 asset)	scartata	installer Windows non MSI
+WinMerge/winmerge	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+bitwarden/clients	non in catalogo	-	nessun MSI nelle release desktop	scartata	installer Windows non MSI
+sumatrapdfreader/sumatrapdf	nel catalogo	-	release senza asset	scartata	pacchetti Windows fuori da GitHub Releases
+HandBrake/HandBrake	nel catalogo	GPL-2.0	nessun MSI	scartata	installer Windows non MSI
+mifi/lossless-cut	nel catalogo	GPL-2.0	nessun MSI	scartata	installer Windows non MSI
+scummvm/scummvm	nel catalogo	-	release senza asset	scartata	pacchetti Windows fuori da GitHub Releases
+dosbox-staging/dosbox-staging	nel catalogo	-	nessun MSI	scartata	installer Windows non MSI
+libretro/RetroArch	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+thewh1teagle/vibe	nel catalogo	MIT	una sola stabile, nessun MSI	scartata	installer Windows non MSI
+OpenWhispr/openwhispr	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+xushengfeng/eSearch	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+Sylinko/Everywhere	non in catalogo	AGPL-3.0	una sola stabile, nessun MSI	scartata	installer Windows non MSI
+ThinkInAIXYZ/deepchat	nel catalogo	Apache-2.0	una sola stabile, nessun MSI	scartata	installer Windows non MSI; anche strumento per agenti
+getopenscreen/openscreen	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+kando-menu/kando	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+JannisX11/blockbench	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+Orama-Interactive/Pixelorama	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI
+flxzt/rnote	nel catalogo	GPL-3.0	nessun MSI (release vecchie)	scartata	installer Windows non MSI
+kopia/kopia	nel catalogo	Apache-2.0	nessun MSI	scartata	installer Windows non MSI
+dail8859/NotepadNext	nel catalogo	GPL-3.0	tag v0.15/v0.14 a due numeri, nessun MSI	scartata	installer Windows non MSI
+Zettlr/Zettlr	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+darktable-org/darktable	nel catalogo	GPL-3.0	nessun MSI, tag release-	scartata	installer Windows non MSI
+alicevision/Meshroom	nel catalogo	MPL-2.0	release senza asset recenti	scartata	nessun pacchetto Windows in release
+Lymphatus/caesium-image-compressor	non in catalogo	GPL-3.0	nessun MSI, release ferme al 2025	scartata	installer Windows non MSI e push vecchio
+chaiNNer-org/chaiNNer	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI
+metabrainz/picard	nel catalogo	GPL-2.0	nessun MSI, tag release-	scartata	installer Windows non MSI
+microsoft/PowerToys	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI (exe per utente/macchina)
+siyuan-note/siyuan	nel catalogo	AGPL-3.0	nessuna stabile in elenco	scartata	nessun pacchetto stabile controllabile in questa passata
+drl990114/MarkFlowy	2447 (search)	AGPL-3.0 (da search)	v1.4.1 / v1.4.0: MarkFlowy_v<v>_x64.msi (in release anche offline_installer)	scelta, sonda da fare	redattore Markdown locale; pacchetti standard scaricati sull'host, hash uguali al digest; scheda nuova se passa; sorgente non letta
+QL-Win/QuickLook	25972 (repo API)	GPL-3.0 (API; file da rileggere in scheda)	4.6.0 / 4.5.0: QuickLook-<v>.msi	scelta, sonda da fare	anteprima file con la barra spaziatrice; pacchetti e hash sull'host pronti; scheda nuova se passa; sorgente non letta
+freelensapp/freelens	da rilevare in scheda	MIT (file letto)	v2.1.0 / v2.0.0: Freelens-<v>-windows-amd64.msi	scelta, sonda da fare	ambiente Kubernetes per il pubblico infra (precedente Headlamp); pacchetti e hash sull'host pronti; scheda nuova se passa
+rclone/rclone-ui	2474 (search)	Apache-2.0	nessun MSI	scartata	installer Windows non MSI
+kanriapp/kanri	2094 (search)	GPL-3.0	tag app-v*, MSI presente	scartata	tag app-v0.8.2 non letto da version::parse senza regola nuova; sorgente non letta
+franciscoBSalgueiro/en-croissant	2074 (search)	GPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+tareqimbasher/NetPad	2284 (search)	MIT	v0.12.0 / v0.11.0: netpad_vnext-<v>-win-x64.msi	riserva lontana	nome file vnext (canale di anteprima) e release ferme ad aprile 2026; subentra solo a esaurimento delle altre riserve
+JabRef/jabref	non in catalogo	-	nessuna stabile in elenco	scartata	pacchetti stabili fuori da GitHub Releases
+greenshot/greenshot	non in catalogo	-	nessuna stabile in elenco	scartata	nessuna release stabile controllabile in questa passata
+GopeedLab/gopeed	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+sftwrdotdev/Markpad	1462 (search)	BSD-3-Clause	nessun MSI	scartata	installer Windows non MSI
+padloc/padloc	2948 (search)	NOASSERTION	MSI presente ma release ferme al 2023	scartata	ultima release oltre tre anni fa (gestore di password: binario vecchio)
+PasteBar/PasteBarApp	2205 (search)	NOASSERTION	MSI presente ma ultima release giugno 2025	scartata	ultima release oltre un anno fa
+webadderallorg/Recordly	nel catalogo (recordly)	AGPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+moneymanagerex/moneymanagerex	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+dynobo/normcap	nel catalogo (normcap)	-	MSI presente ma ultima release agosto 2025	scartata	ultima release oltre un anno fa
+anefzaoui/misterdownloadmanager	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+WerWolv/ImHex	non in catalogo	-	v1.38.1 / v1.38.0: imhex-<v>-Windows-x86_64.msi	riserva lontana	chiede OpenGL (la VM non ha scheda video, precedenti dune3d e Alacritty); release dicembre 2025; subentra solo a esaurimento delle altre riserve
+alexx2000/doublecmd	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+FarGroup/FarManager	non in catalogo	-	tag ci/v*, MSI presenti	scartata	solo build continue notturne, nessun canale stabile con tag leggibile
+warmuuh/milkman	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+AppFlowy-IO/AppFlowy	nel catalogo (appflowy)	AGPL-3.0	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
+anyproto/anytype-ts	non in catalogo	-	solo alpha recenti, nessun MSI	scartata	installer Windows non MSI e canale alpha
+jurplel/qView	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+iterate-ch/cyberduck	non in catalogo	-	tag release-9-6-0, tre MSI (app e duck)	scartata	tag non letto da version::parse senza regola nuova
+ActivityWatch/activitywatch	nel catalogo (activitywatch)	MPL-2.0	nessun MSI	scartata	installer Windows non MSI
+Ollm/OpenComic	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+PintaProject/Pinta	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+mixxxdj/mixxx	non in catalogo	-	release senza asset	scartata	pacchetti Windows fuori da GitHub Releases
+Tichau/FileConverter	non in catalogo	-	v2.2 / v2.1: FileConverter-<v>-x64-setup.msi	riserva lontana	release lente (febbraio 2026 e febbraio 2025); subentra solo a esaurimento delle altre riserve
+xmichelo/Beeftext	non in catalogo	-	nessun MSI, release ferme al 2022	scartata	installer Windows non MSI e push vecchio
+icsharpcode/ILSpy	27211 (lotto 1)	MIT (file letto)	v11.2 / v11.1: ILSpy_Installer_<v>.0.<build>-x64.msi	scelta, sonda da fare	scarto del lotto 1 riesaminato: era nel motivo cumulativo di nicchia con OpenGL e demo, ma e' un decompilatore .NET WPF per il pubblico re (come Cutter in catalogo), senza OpenGL; pacchetti e digest (pagina web) uguali; versione registrata a quattro numeri, ricetta con four_part_version da confermare in sonda; sorgente non letta
+owncloud/client	da rilevare in scheda	GPL-2.0 (file COPYING letto)	v7.2.0 / v7.1.1: ownCloud-<v>.<build>.x64.msi (in release anche la variante .GPO.msi, fuori ricevuta)	scelta, sonda da fare	client di sincronizzazione file per server ownCloud; pacchetti e digest (pagina web) uguali; scheda nuova (id owncloud-client, categoria sistema come Nextcloud) se passa; sorgente non letta
+Nheko-Reborn/nheko	da rilevare in scheda	GPL-3.0 (file letto)	v0.12.1 / v0.12.0: nheko-v<v>.msi	riserva lontana	ultima release agosto 2025 (oltre un anno); sorgente non letta
+Cimbali/pympress	1708 (lotto 1)	da rileggere	MSI presente, ultima release maggio 2025	riserva lontana	scarto del lotto 1 nel gruppo sistema riesaminato (e' un presentatore PDF), ma ultima release oltre un anno fa
+element-hq/element-desktop	nel catalogo (element)	-	nessun MSI	scartata	installer Windows non MSI
+Kong/insomnia	non in catalogo	-	tag core@*, nessun MSI	scartata	installer Windows non MSI e tag di monorepo
+Faster3ck/Converseen	non in catalogo	-	tag a quattro numeri e tre MSI setup	scartata	tag non letto da version::parse senza regola nuova
+TurboWarp/desktop	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+hydrogen-music/hydrogen	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+saga-soft/novelWriter	non in catalogo	-	nessun MSI (setup exe)	scartata	installer Windows non MSI; repo trasferita da vkbo
+pawelsalawa/letos	non in catalogo	-	nessun MSI (setup exe)	scartata	installer Windows non MSI; repo trasferita (SQLiteStudio)
+pot-app/pot-desktop	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+gaphor/gaphor	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+variar/klogg	non in catalogo	-	solo build continue, nessun MSI	scartata	nessun canale stabile con pacchetto MSI
+balena-io/etcher	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+juzzlin/Heimer	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+mockoon/mockoon	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+qarmin/czkawka	nel catalogo (czkawka)	-	nessun MSI	scartata	installer Windows non MSI
+arsenetar/dupeguru	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+leozide/leocad	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+LibrePCB/LibrePCB	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+LibreSprite/LibreSprite	nel catalogo (libresprite)	-	nessun MSI	scartata	installer Windows non MSI
+qTox/qTox	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+authpass/authpass	non in catalogo	-	tag uploaded/v*, nessun MSI	scartata	tag non letto da version::parse senza regola nuova
+moonlight-stream/moonlight-qt	nel catalogo (moonlight)	-	nessun MSI	scartata	installer Windows non MSI
+TigerVNC/tigervnc	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
+ente/ente (auth)	nel catalogo (ente-auth)	-	nessun MSI (installer exe)	scartata	installer Windows non MSI

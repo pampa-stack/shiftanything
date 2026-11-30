@@ -331,7 +331,8 @@ fn remove_toml_table(text: &str, name: &str) -> String {
         // Dotted keys (`mcp_servers.<name>.command = …`) name this server only at the
         // top level or inside `[mcp_servers]`; under another table they belong to that
         // table (e.g. `[profiles.x]`) and are kept.
-        let dotted_key = (in_servers || !trimmed.starts_with('[') && current_is_root) && (trimmed.starts_with(&dotted) || trimmed.starts_with(&dotted_quoted));
+        let dotted_key =
+            (in_servers || !trimmed.starts_with('[') && current_is_root) && (trimmed.starts_with(&dotted) || trimmed.starts_with(&dotted_quoted));
         let inline_entry = in_servers && (trimmed.starts_with(&inline) || trimmed.starts_with(&inline_quoted));
         if !skipping && !dotted_key && !inline_entry {
             out.push_str(line);

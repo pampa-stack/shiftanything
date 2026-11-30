@@ -46,7 +46,10 @@ fn existing_content_and_comments_survive_and_undo_restores() {
     assert_eq!(root["mcpServers"]["mine"]["command"], "x");
     assert_eq!(root["other"], 1);
     assert!(backup_dir(&r).read_dir().unwrap().next().is_some());
-    assert!(!path.with_file_name(".claude.json.bak-211").exists() || true);
+    // No backup file ever lands next to the configuration itself.
+    let siblings: Vec<String> =
+        std::fs::read_dir(path.parent().unwrap()).unwrap().flatten().filter_map(|e| e.file_name().into_string().ok()).collect();
+    assert!(!siblings.iter().any(|n| n.contains(".bak-211")), "{siblings:?}");
     undo(&r, &path, "markitdown").unwrap();
     let root: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     assert!(root["mcpServers"].get("markitdown").is_none());

@@ -107,6 +107,14 @@ fn roots_for(isolated: bool, root: &Path, project: Option<PathBuf>) -> Result<Ai
 /// move the write somewhere else after the check.
 fn validate_project(project: Option<&str>) -> Result<Option<PathBuf>, String> {
     let Some(text) = project else { return Ok(None) };
+    let _ = text;
+    let home = AiRoots::system(None).and_then(|r| r.home.canonicalize().ok()).ok_or("this computer has no home directory")?;
+    validate_project_in(project, &home).map(Some)
+}
+
+/// [`validate_project`] against a given home, so tests never touch the real one.
+fn validate_project_in(project: Option<&str>, home: &Path) -> Result<PathBuf, String> {
+    let text = project.ok_or("no project folder chosen")?;
     let path = PathBuf::from(text);
     if !path.is_absolute() {
         return Err("the project folder must be an absolute path".into());
@@ -115,11 +123,11 @@ fn validate_project(project: Option<&str>) -> Result<Option<PathBuf>, String> {
     if !real.is_dir() {
         return Err("the project folder is not a directory".into());
     }
-    let home = AiRoots::system(None).and_then(|r| r.home.canonicalize().ok()).ok_or("this computer has no home directory")?;
+    let home = home.canonicalize().unwrap_or_else(|_| home.to_path_buf());
     if !real.starts_with(&home) {
         return Err("the project folder must be inside your home folder".into());
     }
-    Ok(Some(real))
+    Ok(real)
 }
 
 fn writable(dir: &Path) -> bool {
@@ -514,19 +522,19 @@ mod tests {
 
     #[test]
     fn project_folders_must_be_absolute_real_directories() {
-        // Projects must live inside the home folder, so the fixture does too.
-        let home = AiRoots::system(None).unwrap().home;
-        let dir = tempfile::tempdir_in(&home).unwrap();
+        // The home is a fixture folder: the real one is never touched.
+        let home = tempfile::tempdir().unwrap();
+        let dir = tempfile::tempdir_in(home.path()).unwrap();
         assert_eq!(validate_project(None).unwrap(), None);
-        assert!(validate_project(Some("relative/path")).is_err());
-        assert!(validate_project(Some(&dir.path().join("missing").to_string_lossy())).is_err());
+        assert!(validate_project_in(Some("relative/path"), home.path()).is_err());
+        assert!(validate_project_in(Some(&dir.path().join("missing").to_string_lossy()), home.path()).is_err());
         let file = dir.path().join("file");
         std::fs::write(&file, "x").unwrap();
-        assert!(validate_project(Some(&file.to_string_lossy())).is_err());
-        let real = validate_project(Some(&dir.path().to_string_lossy())).unwrap().unwrap();
+        assert!(validate_project_in(Some(&file.to_string_lossy()), home.path()).is_err());
+        let real = validate_project_in(Some(&dir.path().to_string_lossy()), home.path()).unwrap();
         assert_eq!(real, dir.path().canonicalize().unwrap());
         assert!(writable(&real));
-        assert!(validate_project(Some("/etc")).unwrap_err().contains("inside your home"));
+        assert!(validate_project_in(Some("/etc"), home.path()).unwrap_err().contains("inside your home"));
     }
 
     #[test]

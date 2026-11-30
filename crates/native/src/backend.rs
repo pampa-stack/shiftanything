@@ -2167,6 +2167,10 @@ fn owned_system_package(found: Option<&Installed>) -> Option<crate::manifest::Ow
         let found = found.filter(|f| f.source == artcraft_launcher_core::InstallSource::Deb)?;
         let package = found.package.clone()?;
         let version = crate::detect::linux::installed_deb_version(&package)?;
+        // Only the version that was looked at: an `apt upgrade` that came in between isn't recorded as the launcher's.
+        if artcraft_launcher_core::version::parse_package(&version) != found.version {
+            return None;
+        }
         Some(crate::manifest::OwnedPackage { package, version })
     }
     #[cfg(not(target_os = "linux"))]

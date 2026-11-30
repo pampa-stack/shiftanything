@@ -67,6 +67,15 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
                 &[("app", app)],
             ),
         ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+                ),
+                &[("app", app)],
+            ),
+        ),
         LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => (
             tl!("Origin can't be told").to_string(),
             fmt(
@@ -131,7 +140,7 @@ mod tests {
         let (short, full) = left_alone_note(&e).expect("a source's package is explained");
         assert!(full.contains("PhotoCraft") && full.contains("noble/universe · archive.ubuntu.com") && full.contains("software sources"), "{full}");
         assert_ne!(short, "");
-        for why in [UnknownOrigin::NoIndex, UnknownOrigin::OtherVersion, UnknownOrigin::NoAnswer] {
+        for why in [UnknownOrigin::NoIndex, UnknownOrigin::OtherVersion, UnknownOrigin::SameNumber, UnknownOrigin::NoAnswer] {
             set(&mut e, LeftAlone::UnknownOrigin(why));
             let (unknown_short, unknown) = left_alone_note(&e).unwrap();
             assert!(unknown.contains("PhotoCraft") && unknown.contains("leaves it alone"), "{why:?}: {unknown}");

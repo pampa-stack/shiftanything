@@ -17,18 +17,18 @@ Perché non il campo `Maintainer` né `Origin`: il `Maintainer` è l'indirizzo d
 
 ### Come si decide (nell'ordine; dopo la critica e le indicazioni di MAIN)
 
-Una sola chiamata: `apt-cache madison dpkg <pacchetti installati che il catalogo conosce>`. Non si legge `apt-cache policy`: la sua intestazione è tradotta (`Paketdateien:`) e non serve.
+Una chiamata per il rilevamento: `apt-cache madison dpkg <pacchetti installati che il catalogo conosce>` (se ne aggiunge una per il proprietario del binario, `owned_install`, quando il nome non è nell'elenco, e una nella guardia prima di `apt-get`). Non si legge `apt-cache policy`: la sua intestazione è tradotta (`Paketdateien:`) e non serve.
 
 1. **Registro del launcher per primo.** `Manifest.system_packages[app]` = nome del pacchetto e **versione grezza di dpkg** (epoca e revisione comprese, letta con `dpkg-query` dopo l'installazione). Se nome e versione coincidono con quelli installati, il pacchetto è suo, anche se un archivio offre la stessa versione. → *gestito.*
 2. **Un archivio offre la versione installata** (riga di `madison` con quella versione). → *della distribuzione*: `FromSources { origin: "noble/universe · archive.ubuntu.com" }`.
 3. **Canarino.** `madison` deve elencare almeno una versione di `dpkg`, che ogni sistema dpkg ha installato e ogni archivio di distribuzione offre. Se `apt-cache` non risponde (`NoAnswer`) o il canarino non c'è (`NoIndex`: `apt update` mai eseguito, o è rimasto solo l'elenco di un terzo), «nessun archivio offre questo» non prova niente: → *origine sconosciuta*, non lo prende in carico, e lo dice.
 4. **Elenchi buoni, nessuna versione del nome in nessun archivio.** → *non è di nessuna sorgente*: gestito come oggi (i DEB di terzi con nome proprio — `clash-verge`, `vibe`, `pdfsam-basic` — non cambiano).
-5. **Elenchi buoni, il nome c'è ma non la versione installata** (`OtherVersion`): una versione vecchia del sistema già superata da un aggiornamento, un repository che elenca solo l'ultima, o un file messo a mano. → *origine sconosciuta*, con il suo motivo.
+5. **Elenchi buoni, il nome c'è ma non la versione installata.** Se una sorgente elenca **lo stesso numero di versione con un'altra revisione** (`2.0.1-1` installato, `2.0.1-1ubuntu0.1` negli elenchi) è con ogni probabilità il pacchetto del sistema già superato (`SameNumber`): *origine sconosciuta*, **mai adottato**, qualunque release esista (la revisione di Ubuntu ha il numero di una release upstream: senza questa regola l'adozione lo scambierebbe per uno del launcher). Altrimenti (`OtherVersion`): un repository che elenca solo l'ultima versione, o un file messo a mano → *origine sconosciuta*, adottabile (caso 6).
 6. **Adozione (richiesta di MAIN).** Un pacchetto del caso 5 la cui versione è quella di una release pubblicata dell'app, che ha un `.deb` che il launcher installerebbe su quel sistema (`pick_asset` per `Deb` sulla lista delle release, quella salvata se ha meno di un'ora, altrimenti chiesta; una ricerca senza esito non si ripete per un'ora salvo controllo premuto), è del launcher: si scrive il registro e si rileva di nuovo. Chi aveva installato col launcher prima del registro continua a ricevere aggiornamenti. Il nome del pacchetto non si legge dal `.deb` della release (non è scaricato al rilevamento): vale il nome con cui `candidate_names` l'ha trovato; al momento dell'installazione la guardia (sotto) legge quello vero con `dpkg-deb -f`.
 
 «Non lo prende in carico» vuol dire tre cose, tutte dette all'utente: nessun «Aggiorna» (stato `Installed`, come un Flatpak di repository), nessun «Installa» sopra, nessuna rimozione (non l'ha messo lui; «Disinstalla…» resta nel menu, spento, con il motivo al passaggio). «Apri» resta.
 
-**Guardia prima di `apt-get`.** Comunque vada il rilevamento (può fallire per un timeout e vedere «non installato»), prima di installare un `.deb` il launcher legge il nome vero con `dpkg-deb -f <file> Package`; se quel pacchetto è installato, fa la stessa domanda ad apt (risposta fresca) e rifiuta se non è del launcher, **prima** di chiedere la password. Vale anche per i membri di un'installazione in gruppo (il loro posto nel gruppo si libera).
+**Guardia prima di `apt-get`.** Comunque vada il rilevamento (può fallire per un timeout e vedere «non installato»), prima di installare un `.deb` il launcher legge il nome vero con `dpkg-deb -f <file> Package` (se non riesce a leggerlo **non installa**); se quel pacchetto è installato, fa la stessa domanda ad apt (risposta fresca) e rifiuta se non è del launcher, **prima** di chiedere la password. Vale anche per i membri di un'installazione in gruppo (il loro posto nel gruppo si libera).
 
 ## Dove
 
@@ -41,7 +41,7 @@ Una sola chiamata: `apt-cache madison dpkg <pacchetti installati che il catalogo
 
 ## Arch e RPM
 
-- **Arch:** già coperto. `pacman -Q` che trova un pacchetto con lo stesso nome ma non l'id di bundle della release (`is_release_arch_package`) lo lascia a pacman (`pacman_update_hint`, nome del repository dato da `pacman -Si`). Il lavoro aggiunge solo il test che lo fissa per un pacchetto di repository con lo stesso nome dell'app (`input-remapper`, nome del catalogo): non ho verificato se Arch lo ha nei suoi repository, il test usa il nome come caso di collisione.
+- **Arch:** già coperto. `pacman -Q` che trova un pacchetto con lo stesso nome ma non l'id di bundle della release (`is_release_arch_package`) lo lascia a pacman (`pacman_update_hint`, nome del repository dato da `pacman -Si`). I test esistenti di `install.rs` (nomi AUR e di repository che non sono quello della release) lo fissano già; questo lavoro non li cambia e non li ha rifatti per Arch.
 - **RPM: limite dichiarato, non risolto.** `rpm` non registra da quale repository viene un pacchetto; lo sa `dnf` (storia in `/var/lib/dnf`) ma la documentazione di dnf che ho letto (command_ref) non elenca i tag di `repoquery` che lo danno, e sull'AX42 non c'è un guest Fedora o openSUSE per misurarlo. Non si mette in produzione una supposizione: l'RPM resta com'è, la PR lo dice, il ticket resta aperto per questa parte. Se `left_alone` è presente su un `Rpm` (oggi mai), il rifiuto vale già.
 
 ## Non cambia
@@ -54,7 +54,11 @@ Delle 215 app del catalogo con un `CraftApp`, **39** hanno un nome che `apt-cach
 
 ## Rischio noto
 
-Un `.deb` installato dal launcher prima di questo lavoro non è nel registro: se il suo nome è in un archivio e la sua versione non è un archivio ma è una release pubblicata con un `.deb`, l'adozione (caso 6) lo riconosce al primo controllo (serve la rete, o la lista salvata); se la lista non c'è o non lo riconosce resta «origine sconosciuta» e il motivo lo dice. Con indice assente, un `.deb` installato a mano e non registrato non si aggiorna dal launcher finché non c'è l'indice: è voluto (non presentare una supposizione come certezza). Un PPA che elenca solo l'ultima versione fa cadere una versione più vecchia nel caso 5, con un testo che non dice «messo a mano».
+Un `.deb` installato dal launcher prima di questo lavoro non è nel registro: se il suo nome è in un archivio e la sua versione non è un archivio ma è una release pubblicata con un `.deb`, l'adozione (caso 6) lo riconosce al primo controllo (serve la rete, o la lista salvata); se la lista non c'è o non lo riconosce resta «origine sconosciuta» e il motivo lo dice. Con indice assente, un `.deb` installato a mano e non registrato non si aggiorna dal launcher finché non c'è l'indice: è voluto (non presentare una supposizione come certezza). Un PPA che elenca solo l'ultima versione fa cadere una versione più vecchia nel caso 5 (`OtherVersion`), con un testo che non dice «messo a mano».
+
+**Limite noto (caso 4):** con gli elenchi buoni, un pacchetto di distribuzione che nessun archivio elenca più (componente `universe` spento, pacchetto tolto dopo un aggiornamento di release, `apt update` fallito per un solo repository) è preso per «di nessuna sorgente» e gestito come prima; il canarino `dpkg` non lo vede. Chiedere anche lì il registro o una release nota toglierebbe gli aggiornamenti a chi ha installato col launcher prima del registro e non ha una release in lista: non l'ho fatto, lo scrivo.
+
+**Adozione e budget GitHub:** l'adozione chiede prima la lista salvata e poi GitHub; un controllo dell'intero catalogo in una macchina senza il feed consuma il budget del launcher (60 richieste l'ora) prima che arrivi l'app, e allora l'adozione aspetta il controllo dopo.
 
 ## Test
 

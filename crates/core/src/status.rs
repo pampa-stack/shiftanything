@@ -94,9 +94,13 @@ pub enum UnknownOrigin {
     /// apt has no usable package lists here (`apt update` never ran, or only a third-party list is
     /// left), so "no source offers this" proves nothing.
     NoIndex,
-    /// The lists have other versions of this package, not the installed one: an older package of the
-    /// system, one of a repository that lists only its latest, or a file put in by hand.
+    /// The lists have other versions of this package, not the installed one: one of a repository that
+    /// lists only its latest, or a file put in by hand.
     OtherVersion,
+    /// A source offers the installed version number with another revision (`2.0.1-1` installed, the
+    /// lists have `2.0.1-1ubuntu0.1`): most likely the system's own package, already superseded. Never
+    /// taken back as the launcher's, whatever releases exist.
+    SameNumber,
     /// apt didn't answer.
     NoAnswer,
 }

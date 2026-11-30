@@ -300,7 +300,7 @@ impl NativeState {
                                 .zip(release.version.as_ref())
                                 .is_some_and(|(old, new)| artcraft_launcher_core::version::is_update(new, old))
                     });
-                InventoryEntry {
+                let mut entry = InventoryEntry {
                     id: app.id.into(),
                     detected: self.detected.contains_key(app.id),
                     installed: installed.is_some(),
@@ -308,16 +308,15 @@ impl NativeState {
                     installable,
                     update_available,
                     can_open: None,
-                    can_remove: installed
-                        .and_then(|copy| copy.left_alone.as_ref())
-                        .map(|_| false)
-                        .or_else(|| naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none()))),
+                    can_remove: naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none())),
                     installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
-                    left_alone: installed.and_then(|copy| copy.left_alone.as_ref()).map(|why| why.code().to_string()),
+                    left_alone: None,
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
-                }
+                };
+                entry.note_left_alone(installed);
+                entry
             })
             .collect();
         for id in artcraft_launcher_core::flathub::IDS {

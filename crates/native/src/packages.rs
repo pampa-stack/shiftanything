@@ -211,17 +211,34 @@ pub fn decide_origin(name: &str, version: &str, apt: &AptView, owned: Option<Own
     if apt.offered(APT_CANARY).next().is_none() {
         return Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex));
     }
-    apt.offered(name).next().map(|_| LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion))
+    let installed_number = artcraft_launcher_core::version::parse_package(version);
+    let mut offers = apt.offered(name).peekable();
+    offers.peek()?;
+    // A source that lists the same version number with another revision makes it the system's own package, superseded.
+    let same_number =
+        installed_number.is_some() && offers.any(|offer| artcraft_launcher_core::version::parse_package(&offer.version) == installed_number);
+    Some(LeftAlone::UnknownOrigin(if same_number { UnknownOrigin::SameNumber } else { UnknownOrigin::OtherVersion }))
 }
 
-/// `http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages` → `noble/universe · archive.ubuntu.com`.
+/// The first non-empty line of `dpkg-query -W -f '${Version}\n'`, without its line end: the version
+/// exactly as dpkg prints it, which is what the launcher's record and apt's lists are compared with.
+pub fn first_version(text: &str) -> Option<String> {
+    text.lines().map(str::trim).find(|line| !line.is_empty()).map(str::to_string)
+}
+
+/// `http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages` → `noble/universe · archive.ubuntu.com`; a local or
+/// CD source (`file:/srv/repo ./ Packages`, no suite) is just where it is.
 fn describe_source(source: &str) -> String {
-    let mut parts = source.split_whitespace();
-    let (url, suite) = (parts.next().unwrap_or_default(), parts.next());
-    let host = url.split_once("://").map_or(url, |(_, rest)| rest).split('/').next().unwrap_or_default();
-    match suite {
-        Some(suite) => format!("{suite} · {host}"),
-        None => host.to_string(),
+    // A CD's label has spaces: `cdrom:[Ubuntu 24.04 LTS]/ noble/main amd64 Packages`.
+    let (url, rest) = match source.strip_prefix("cdrom:[").and_then(|rest| rest.split_once("]/")) {
+        Some((_label, rest)) => ("cdrom", rest),
+        None => source.split_once(char::is_whitespace).map_or((source, ""), |(url, rest)| (url, rest)),
+    };
+    let suite = rest.split_whitespace().next();
+    let place = url.split_once("://").map_or(url, |(_, rest)| rest.split('/').next().unwrap_or_default());
+    match suite.filter(|suite| !suite.starts_with('.') && *suite != "/") {
+        Some(suite) => format!("{suite} · {place}"),
+        None => place.to_string(),
     }
 }
 
@@ -452,6 +469,29 @@ mod tests {
         assert_eq!(decide_origin("clash-verge", "2.0.3", &view, None), None);
         // 2.2.1 isn't offered, the sources list 2.0.1-1: an older package, a repository's latest only, or a file by hand.
         assert_eq!(decide_origin("input-remapper", "2.2.1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion)));
+    }
+
+    /// The system's own package, superseded by an update that is in the lists, has the same version number
+    /// with another revision: it must never be mistaken for a package the launcher delivered.
+    #[test]
+    fn a_source_listing_the_same_version_number_with_another_revision_is_the_systems_and_never_adopted() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let lists = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+            input-remapper | 2.0.1-1ubuntu0.1 | http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n";
+        let view = apt(&["input-remapper"], Some(lists));
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber)));
+        // Another number is the other case.
+        assert_eq!(decide_origin("input-remapper", "2.2.1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion)));
+    }
+
+    #[test]
+    fn dpkgs_version_line_loses_its_line_end_and_sources_are_described_where_they_are() {
+        assert_eq!(first_version("2.0.1-1\n").as_deref(), Some("2.0.1-1"));
+        assert_eq!(first_version("\n  1:2.0.34-1ubuntu2 \r\n").as_deref(), Some("1:2.0.34-1ubuntu2"));
+        assert_eq!(first_version(""), None);
+        assert_eq!(describe_source("http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages"), "noble/universe · archive.ubuntu.com");
+        assert_eq!(describe_source("file:/srv/repo ./ Packages"), "file:/srv/repo");
+        assert_eq!(describe_source("cdrom:[Ubuntu 24.04 LTS]/ noble/main amd64 Packages"), "noble/main · cdrom");
     }
 
     #[test]

@@ -663,7 +663,10 @@ impl LauncherUi {
         }
         // A system package the launcher leaves alone says so, and why on hover (#161).
         if let Some((short, full)) = crate::card_parts::left_alone_note(&entry) {
-            ui.add(egui::Label::new(RichText::new(short).size(12.5).color(t.muted)).selectable(false)).on_hover_text(full);
+            // The whole reason is the accessible name (a hover text can't be reached by keyboard), and its start is the visible line.
+            let note = ui.add(egui::Label::new(RichText::new(&short).size(12.5).color(t.muted)).selectable(false));
+            note.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, format!("{short}. {full}")));
+            note.on_hover_text(full);
             ui.add_space(8.0);
         }
         // Until a version is known, the sentence that says why (no release yet, installed…) stays.
@@ -1518,7 +1521,10 @@ impl LauncherUi {
         let leave = crate::card_parts::left_alone_note(entry);
         let remove = ui.add_enabled(leave.is_none(), egui::Button::new(RichText::new(tl!("Uninstall…")).color(Tokens::get(ui.ctx()).bad)));
         let remove = match &leave {
-            Some((_, why)) => remove.on_disabled_hover_text(why),
+            Some((_, why)) => {
+                remove.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, false, format!("{} {why}", tl!("Uninstall…"))));
+                remove.on_disabled_hover_text(why)
+            }
             None => remove,
         };
         if remove.clicked() {

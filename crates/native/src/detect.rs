@@ -1078,7 +1078,7 @@ pub mod linux {
         let bin = bin.to_str()?;
         let t = Duration::from_secs(5);
         let name = packages::parse_dpkg_search(&capture("dpkg-query", &["-S", bin], t)?, bin)?;
-        let version = capture("dpkg-query", &["-W", "-f", "${Version}\n", &name], t).filter(|v| !v.trim().is_empty())?;
+        let version = packages::first_version(&capture("dpkg-query", &["-W", "-f", "${Version}\n", &name], t)?)?;
         Some(Package { manager: InstallSource::Deb, name, version, user: false, origin: None, installation: None })
     }
 

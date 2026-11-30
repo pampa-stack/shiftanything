@@ -1417,6 +1417,9 @@ pub fn left_alone_message(app: &str, why: &artcraft_launcher_core::LeftAlone) ->
         LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => format!(
             "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
         ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber) => format!(
+            "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+        ),
         LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => format!(
             "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
         ),
@@ -2020,8 +2023,15 @@ pub(crate) mod linux {
             return None;
         }
         let t = std::time::Duration::from_secs(10);
-        let file = file.to_str()?;
-        let name = crate::process::capture("dpkg-deb", &["-f", file, "Package"], t)?.trim().to_string();
+        // A file whose package name can't be read is not installed: apt-get would take the file over whatever is there.
+        let name =
+            file.to_str().and_then(|file| crate::process::capture("dpkg-deb", &["-f", file, "Package"], t)).map(|text| text.trim().to_string());
+        let Some(name) = name.filter(|name| !name.is_empty()) else {
+            return Some(format!(
+                "{} wasn't installed: the package file's name couldn't be read, so it can't be checked against what is installed.",
+                app.name
+            ));
+        };
         let version = crate::detect::linux::installed_deb_version(&name)?;
         let asked = vec![name.clone()];
         let view = crate::packages::AptView::from_output(&asked, crate::detect::linux::ask_madison(&asked).as_deref());
@@ -6307,6 +6317,17 @@ mod foreign_package_guard_tests {
         // No lists, no answer: it can't be told to be the launcher's, so apt-get isn't run either.
         assert!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some("")), None).is_some());
         assert!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(None), None).is_some());
+    }
+
+    /// A file whose package name can't be read is never handed to apt-get.
+    #[test]
+    fn a_file_whose_package_name_cant_be_read_is_not_installed() {
+        let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let missing = std::path::Path::new("/nonexistent/photocraft-0.5.0-linux-x86_64.deb");
+        let refusal = super::linux::foreign_deb_refusal(app, artcraft_launcher_core::PackageKind::Deb, missing, None);
+        assert!(refusal.is_some_and(|why| why.contains("PhotoCraft") && why.contains("couldn't be read")));
+        // Another kind of package is not this guard's.
+        assert_eq!(super::linux::foreign_deb_refusal(app, artcraft_launcher_core::PackageKind::AppImage, missing, None), None);
     }
 
     #[test]

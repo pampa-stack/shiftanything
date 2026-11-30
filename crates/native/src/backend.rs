@@ -2402,8 +2402,9 @@ fn planned_asset_on(
             None => install::choose_kinds(app, existing, record, &options.kinds),
         }
     };
-    // A copy that is already installed keeps its updates where the app is no longer offered (#204).
-    if existing.is_some() {
+    // A copy that is already installed (or a kept download of one) keeps its updates where the
+    // app is no longer offered (#204).
+    if existing.is_some() || record.is_some() {
         pick_asset_for_update(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
     } else {
         pick_asset(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
@@ -2890,7 +2891,7 @@ fn with_package_here(
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
-        || !artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform)
+        || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
         || artcraft_launcher_core::platform::has_package_for(app, release, platform)
     {
@@ -2903,9 +2904,15 @@ fn with_package_here(
         return latest;
     }
     let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
+    let has_copy = shared.has_copy(app);
     let stand_in = source.versions(&query).ok().or_else(|| source.saved_versions(&query)).and_then(|releases| {
         artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
-            artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
+            // An installed copy keeps the stand-in search where the app is no longer offered (#204).
+            if has_copy {
+                artcraft_launcher_core::platform::has_package_for_update(app, candidate, platform)
+            } else {
+                artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
+            }
         })
     });
     let mut asked = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner);

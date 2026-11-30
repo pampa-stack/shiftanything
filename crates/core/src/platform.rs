@@ -869,13 +869,28 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
 /// counts: its distro packages are published too, but they are not what the receipt covers, so
 /// a release whose AppImage has no receipt is "without a package" and the check falls back.
 pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
+    has_package_for_inner(app, release, platform, false)
+}
+
+/// [`has_package_for`] for a copy that is already installed (#204): the offer gate does not
+/// apply, so the stand-in check (#105) still finds a release with a package for an installed
+/// app on a system where it is no longer offered.
+pub fn has_package_for_update(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
+    has_package_for_inner(app, release, platform, true)
+}
+
+fn has_package_for_inner(app: &crate::CraftApp, release: &Release, platform: Platform, for_update: bool) -> bool {
     let stems: Vec<&str> = app.stems().collect();
     let mut kinds: Vec<PackageKind> =
         platform.download_kinds().iter().chain(&[PackageKind::TarXz, PackageKind::TarGzFolder]).copied().filter(|kind| app.installs(*kind)).collect();
     if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
         kinds.retain(|kind| *kind == PackageKind::AppImage);
     }
-    pick_asset(release, &stems, platform, &kinds).is_some()
+    if for_update {
+        pick_asset_for_update(release, &stems, platform, &kinds).is_some()
+    } else {
+        pick_asset(release, &stems, platform, &kinds).is_some()
+    }
 }
 
 /// Whether the card may offer an install on `platform`: a verified GitHub recipe or a Flathub route.
@@ -1445,6 +1460,9 @@ mod tests {
         };
         let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
         assert!(pick_asset(&release, &["photocraft"], intel, &[PackageKind::Dmg]).is_none(), "no new install on Mac Intel");
+        let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == "photocraft").expect("PhotoCraft is in the catalog");
+        assert!(!has_package_for(app, &release, intel), "no package for a new install on Mac Intel");
+        assert!(has_package_for_update(app, &release, intel), "a package for the installed copy on Mac Intel");
         let (asset, kind) = pick_asset_for_update(&release, &["photocraft"], intel, &[PackageKind::Dmg]).expect("an installed copy still updates");
         assert_eq!(asset.name, receipt.name);
         assert_eq!(kind, PackageKind::Dmg);

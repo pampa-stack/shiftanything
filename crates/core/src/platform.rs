@@ -475,9 +475,10 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
     pick_asset_inner(release, stems, platform, kinds, false)
 }
 
-/// [`pick_asset`] for a copy that is already installed (#204): the offer gate
-/// ([`recipe_platform_verified`]) does not apply, so an installed app keeps its updates on a
-/// system where it is no longer offered to new installs. The package rules still apply: only a
+/// [`pick_asset`] for a copy that is already installed (#204): for one of the 15 official
+/// Craft apps the offer gate ([`recipe_platform_verified`]) does not apply, so an installed app
+/// keeps its updates on a system where it is no longer offered to new installs. For every other
+/// app the gate applies as usual, installed or not. The package rules always apply: only a
 /// package that matches the platform's tokens (for example a universal macOS build on Intel) is
 /// picked, and nothing is picked where no compatible package exists.
 pub fn pick_asset_for_update<'a>(
@@ -486,7 +487,7 @@ pub fn pick_asset_for_update<'a>(
     platform: Platform,
     kinds: &[PackageKind],
 ) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, true)
+    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems))
 }
 
 fn pick_asset_inner<'a>(
@@ -904,6 +905,31 @@ const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
+/// The 15 official Craft apps (#204): the only apps whose installed copies keep their updates
+/// where the offer gate no longer passes. Everywhere else the gate applies, new or installed.
+pub const OFFICIAL_CRAFT_SUITE: [&str; 15] = [
+    "photocraft",
+    "vectorcraft",
+    "filmcraft",
+    "lightcraft",
+    "pdfcraft",
+    "effectcraft",
+    "anicraft",
+    "designcraft",
+    "figcraft",
+    "soundcraft",
+    "wordcraft",
+    "deckcraft",
+    "cadcraft",
+    "gridcraft",
+    "texturecraft",
+];
+
+/// Whether `stems` belong to one of the 15 official Craft apps (#204).
+pub fn official_craft_suite(stems: &[&str]) -> bool {
+    stems.iter().any(|stem| OFFICIAL_CRAFT_SUITE.contains(stem))
+}
+
 pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 37] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -1399,29 +1425,10 @@ mod tests {
         }
     }
 
-    /// The 15 official Craft apps (#204), in the order `VERIFIED_SYSTEMS` names them.
-    const OFFICIAL_CRAFT_APPS: [&str; 15] = [
-        "photocraft",
-        "vectorcraft",
-        "filmcraft",
-        "lightcraft",
-        "pdfcraft",
-        "effectcraft",
-        "anicraft",
-        "designcraft",
-        "figcraft",
-        "soundcraft",
-        "wordcraft",
-        "deckcraft",
-        "cadcraft",
-        "gridcraft",
-        "texturecraft",
-    ];
-
     #[test]
     fn the_official_craft_apps_are_offered_only_where_the_list_proves_them() {
         let list = verified_list();
-        for id in OFFICIAL_CRAFT_APPS {
+        for id in OFFICIAL_CRAFT_SUITE {
             assert!(!SUITE_OFFERED_WITHOUT_LIST.contains(&id), "{id} is still a written exception");
             let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog"));
             let stems: Vec<&str> = app.stems().collect();
@@ -1466,10 +1473,48 @@ mod tests {
         let (asset, kind) = pick_asset_for_update(&release, &["photocraft"], intel, &[PackageKind::Dmg]).expect("an installed copy still updates");
         assert_eq!(asset.name, receipt.name);
         assert_eq!(kind, PackageKind::Dmg);
+        // A FreeBSD copy updates with the tarball the generic rule takes there.
+        let tarball = Release {
+            version: crate::version::parse("0.23.1"),
+            tag: "v0.23.1".to_string(),
+            assets: vec![Asset {
+                name: "photocraft-0.23.1-freebsd-x86_64.tar.gz".into(),
+                size: 1,
+                url: "https://example.invalid/photocraft-0.23.1-freebsd-x86_64.tar.gz".into(),
+                sha256: None,
+            }],
+            ..Release::default()
+        };
+        let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };
+        assert!(pick_asset(&tarball, &["photocraft"], freebsd, &[PackageKind::TarGz]).is_none(), "no new install on FreeBSD");
+        let (asset, kind) =
+            pick_asset_for_update(&tarball, &["photocraft"], freebsd, &[PackageKind::TarGz]).expect("an installed copy still updates");
+        assert_eq!(asset.name, "photocraft-0.23.1-freebsd-x86_64.tar.gz");
+        assert_eq!(kind, PackageKind::TarGz);
         // Where no compatible package exists, an update picks nothing either.
-        for platform in [Platform { os: Os::Linux, arch: Arch::Arm64 }, Platform { os: Os::FreeBsd, arch: Arch::X64 }] {
-            assert!(pick_asset_for_update(&release, &["photocraft"], platform, platform.download_kinds()).is_none(), "{platform:?}");
-        }
+        assert!(pick_asset_for_update(&release, &["photocraft"], Platform { os: Os::Linux, arch: Arch::Arm64 }, &[PackageKind::AppImage]).is_none());
+    }
+
+    /// The update bypass is only for the 15 official Craft apps (#204): an installed copy of any
+    /// other app gets no package where the offer gate does not pass. Ruffle's universal tarball
+    /// is taken on Mac Intel only through the bypass, so it must stay refused there.
+    #[test]
+    fn an_installed_non_craft_app_gets_no_update_where_it_is_not_offered() {
+        let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let tarball = Release {
+            version: crate::version::parse("0.8.0"),
+            tag: "v0.8.0".to_string(),
+            assets: vec![Asset {
+                name: "ruffle-0.8.0-macos-universal.tar.gz".into(),
+                size: 1,
+                url: "https://example.invalid/ruffle-0.8.0-macos-universal.tar.gz".into(),
+                sha256: None,
+            }],
+            ..Release::default()
+        };
+        assert!(!official_craft_suite(&["ruffle"]));
+        assert!(pick_asset(&tarball, &["ruffle"], intel, &[PackageKind::TarGz]).is_none());
+        assert!(pick_asset_for_update(&tarball, &["ruffle"], intel, &[PackageKind::TarGz]).is_none(), "no update bypass outside the 15");
     }
 
     #[test]

@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use artcraft_launcher_core::catalog::{LAUNCHER, LAUNCHER_ID};
 use artcraft_launcher_core::feed::{Feed, FeedAnswer};
-use artcraft_launcher_core::platform::{Arch, Os, Platform, pick_asset, pick_asset_for_update};
+use artcraft_launcher_core::platform::{Arch, Os, Platform, official_craft_suite, pick_asset, pick_asset_for_update};
 use artcraft_launcher_core::protocol::{
     Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, Origin, PAUSED_BY_CONNECTION,
     PERMISSION_DECLINED, PausedDownload, Source, VersionTrack, is_paused,
@@ -2891,7 +2891,7 @@ fn with_package_here(
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
-        || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
+        || !((shared.has_copy(app) && official_craft_suite(&stems)) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
         || artcraft_launcher_core::platform::has_package_for(app, release, platform)
     {

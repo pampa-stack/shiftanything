@@ -1,0 +1,575 @@
+{
+ "checked": {
+  "commit": "16a7b4a5fe05ac881a7e12e3d8b9aea96a2c537f",
+  "content_sha256": "69b93b6ad5bad51317f747ecbcbf4f15a0805668a32b5c7f9bbfc50a021c3866"
+ },
+ "commit": "16a7b4a5fe05ac881a7e12e3d8b9aea96a2c537f",
+ "faq": [
+  {
+   "answer": {
+    "en": "Clipy keeps a history of what you copy on the Mac, so you can pick up an earlier text or image from the app menu.",
+    "it": "Clipy tiene una cronologia di ciò che copi sul Mac, così puoi riprendere un testo o un'immagine copiati prima dal menu dell'app."
+   },
+   "cites": [
+    {
+     "blob": "791cb7b8609c26627efc756067e9f324d3c9d105",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "Clipy is a Clipboard extension app for macOS."
+    },
+    {
+     "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+     "lines": "94",
+     "path": "Clipy/Sources/AppDelegate.swift",
+     "quote": "@objc func selectClipMenuItem(_ sender: NSMenuItem) {"
+    },
+    {
+     "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+     "lines": "71",
+     "path": "Clipy/Sources/Services/ClipService.swift",
+     "quote": "let changeCount = NSPasteboard.general.changeCount"
+    },
+    {
+     "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+     "lines": "204",
+     "path": "Clipy/Sources/Services/ClipService.swift",
+     "quote": "guard let content = PasteboardContent(image: image) else { return }"
+    }
+   ],
+   "question": {
+    "en": "What is Clipy for?",
+    "it": "A cosa serve Clipy?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The history stays in a store inside the app support folder on your Mac. The program does, however, contact clipy-app.com to look for updates and sends usage statistics and crash reports to Firebase; the policy says these can be turned off in Preferences.",
+    "it": "La cronologia resta in un archivio dentro la cartella di supporto delle app del tuo Mac. Il programma però contatta clipy-app.com per cercare aggiornamenti e invia a Firebase statistiche d'uso e segnalazioni di crash; la policy dice che si possono disattivare nelle Preferenze."
+   },
+   "cites": [
+    {
+     "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+     "lines": "34",
+     "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+     "quote": "return applicationSupportDirectory.appendingPathComponent(\"sqlite.db\")"
+    },
+    {
+     "blob": "4023b63c522424638d1cceae1be8e55b8eb60c20",
+     "lines": "47",
+     "path": "Clipy/Sources/Dependencies/Sparkle.swift",
+     "quote": "updaterController.startUpdater()"
+    },
+    {
+     "blob": "4a49fbd76104238dfce61916fcaea736f9febb2d",
+     "lines": "73",
+     "path": "Clipy/Sources/Dependencies/Firebase.swift",
+     "quote": "Analytics.logEvent(event.name, parameters: event.parameters)"
+    },
+    {
+     "blob": "bf58a8e43d3105a71a2f2e1493f51512fe5acbbc",
+     "lines": "53",
+     "path": "PRIVACY.md",
+     "quote": "Firebase Analytics is enabled by default. You can disable analytics in Clipy's"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need macOS 13 Ventura or later. If automatic pasting is on, the app checks the Accessibility permission at launch, and macOS may ask you to grant it.",
+    "it": "Serve macOS 13 Ventura o successivo. Se attivi l'incolla automatica, l'app controlla il permesso di Accessibilità all'avvio, e il Mac può chiederti di concederlo."
+   },
+   "cites": [
+    {
+     "blob": "791cb7b8609c26627efc756067e9f324d3c9d105",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "__Requirement__: macOS 13 Ventura or later"
+    },
+    {
+     "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+     "lines": "155",
+     "path": "Clipy/Sources/AppDelegate.swift",
+     "quote": "// Check Accessibility Permission"
+    },
+    {
+     "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+     "lines": "156",
+     "path": "Clipy/Sources/AppDelegate.swift",
+     "quote": "if pastesAutomatically {"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use Clipy?",
+    "it": "Cosa mi serve per usare Clipy?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "clipy",
+ "model": "claude-haiku-5-5",
+ "release": "1.4.2",
+ "repo": "https://github.com/Clipy/Clipy",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ce5e93b7e9bf2f6f81f3e941a02e00fcbc5540d2",
+       "lines": "25",
+       "path": "Clipy/Sources/ClipyApp.swift",
+       "quote": "prepareDependencies { values in"
+      },
+      {
+       "blob": "ce5e93b7e9bf2f6f81f3e941a02e00fcbc5540d2",
+       "lines": "26",
+       "path": "Clipy/Sources/ClipyApp.swift",
+       "quote": "try! values.bootstrapDatabase()"
+      },
+      {
+       "blob": "ce5e93b7e9bf2f6f81f3e941a02e00fcbc5540d2",
+       "lines": "20",
+       "path": "Clipy/Sources/ClipyApp.swift",
+       "quote": "private let migration = DatabaseMigration()"
+      }
+     ],
+     "text": {
+      "en": "`ClipyApp` calls `prepareDependencies` and inside the block runs `bootstrapDatabase`, then the migration through `DatabaseMigration`.",
+      "it": "`ClipyApp` chiama `prepareDependencies` e dentro il blocco esegue `bootstrapDatabase`, poi la migrazione tramite `DatabaseMigration`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "47",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "private var clipService"
+      },
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "49",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "private var hotKeyService"
+      },
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "53",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "private var menuManager"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` receives services such as `clipService`, `hotKeyService` and `menuManager` through properties marked with the Dependency attribute.",
+      "it": "`AppDelegate` riceve servizi come `clipService`, `hotKeyService` e `menuManager` tramite proprietà con l'attributo Dependency."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "44",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "mutating func bootstrapDatabase() throws {"
+      },
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "76",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "if #available(macOS 14, *), SQLiteDataDatabase.isCloudKitEnabled {"
+      },
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "82",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "startImmediately: false"
+      }
+     ],
+     "text": {
+      "en": "`bootstrapDatabase` configures defaultDatabase and, when the CloudKit condition is true, creates a SyncEngine with `startImmediately` set to false.",
+      "it": "`bootstrapDatabase` configura defaultDatabase e, se la condizione CloudKit è vera, crea un SyncEngine con `startImmediately` impostato a false."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "148",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "func applicationDidFinishLaunching(_ aNotification: Notification) {"
+      },
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "172",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "clipService.startMonitoring()"
+      },
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "173",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "hotKeyService.setupDefaultHotKeys()"
+      }
+     ],
+     "text": {
+      "en": "At startup, AppDelegate turns on clipboard monitoring and the keyboard shortcuts.",
+      "it": "All'avvio, AppDelegate attiva il monitoraggio degli appunti e i tasti di scelta rapida."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "34",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "return applicationSupportDirectory.appendingPathComponent(\"sqlite.db\")"
+      }
+     ],
+     "text": {
+      "en": "History data ends up in a local store, meaning a file inside folders on your Mac.",
+      "it": "I dati della cronologia finiscono in un archivio locale, cioè un file dentro le cartelle del tuo Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "54",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "@Shared(.maximumHistoryCount)"
+      }
+     ],
+     "text": {
+      "en": "Settings are read from shared values, for example the maximum number of history items.",
+      "it": "Le preferenze vengono lette da valori condivisi, per esempio il numero massimo di elementi in cronologia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce5e93b7e9bf2f6f81f3e941a02e00fcbc5540d2",
+       "lines": "27",
+       "path": "Clipy/Sources/ClipyApp.swift",
+       "quote": "if !sqliteDatabaseExists {"
+      },
+      {
+       "blob": "ce5e93b7e9bf2f6f81f3e941a02e00fcbc5540d2",
+       "lines": "28",
+       "path": "Clipy/Sources/ClipyApp.swift",
+       "quote": "migration.migrateFromRealmToSQLiteData()"
+      }
+     ],
+     "text": {
+      "en": "If the new database file does not exist yet, the app moves data over from the old storage system.",
+      "it": "Se il file del nuovo database non esiste ancora, l'app migra i dati dal vecchio sistema di archiviazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7371bf299737c6d4e57ff634ad077fb1693d0391",
+       "lines": "5",
+       "path": "Clipy/Resources/Assets.xcassets/Colors/AccentColor.colorset/Contents.json",
+       "quote": "\"color-space\" : \"srgb\","
+      },
+      {
+       "blob": "a982db0198d83bfd3fd0e856134006c970e5cea9",
+       "lines": "5",
+       "path": "Clipy/Resources/Assets.xcassets/Colors/title.colorset/Contents.json",
+       "quote": "\"color-space\" : \"srgb\","
+      }
+     ],
+     "text": {
+      "en": "AccentColor and title are color sets in Assets.xcassets with sRGB components written as hexadecimal values.",
+      "it": "AccentColor e title sono color set in Assets.xcassets con componenti sRGB espresse come valori esadecimali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9119d6f4f63859c32d4a371df1bf0f15fd3fee1",
+       "lines": "16",
+       "path": "Clipy/Sources/Views/DesignableView/CPYDesignableView.swift",
+       "quote": "@IBDesignable class CPYDesignableView: NSView {"
+      },
+      {
+       "blob": "a9119d6f4f63859c32d4a371df1bf0f15fd3fee1",
+       "lines": "29",
+       "path": "Clipy/Sources/Views/DesignableView/CPYDesignableView.swift",
+       "quote": "@IBInspectable var borderWidth: CGFloat = 0 {"
+      }
+     ],
+     "text": {
+      "en": "`CPYDesignableView` extends NSView and makes backgroundColor, borderColor, `borderWidth` and cornerRadius editable through IBInspectable.",
+      "it": "`CPYDesignableView` estende NSView e rende backgroundColor, borderColor, `borderWidth` e cornerRadius modificabili con IBInspectable."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9119d6f4f63859c32d4a371df1bf0f15fd3fee1",
+       "lines": "53",
+       "path": "Clipy/Sources/Views/DesignableView/CPYDesignableView.swift",
+       "quote": "override func draw(_ dirtyRect: NSRect) {"
+      },
+      {
+       "blob": "a9119d6f4f63859c32d4a371df1bf0f15fd3fee1",
+       "lines": "56",
+       "path": "Clipy/Sources/Views/DesignableView/CPYDesignableView.swift",
+       "quote": "NSBezierPath(roundedRect: bounds, xRadius: cornerRadius, yRadius: cornerRadius).fill()"
+      }
+     ],
+     "text": {
+      "en": "`draw` uses NSBezierPath to paint a rounded rectangle, first the background and then the border.",
+      "it": "`draw` disegna con NSBezierPath un rettangolo arrotondato, prima lo sfondo e poi il bordo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7371bf299737c6d4e57ff634ad077fb1693d0391",
+       "lines": "8",
+       "path": "Clipy/Resources/Assets.xcassets/Colors/AccentColor.colorset/Contents.json",
+       "quote": "\"blue\" : \"0xD2\","
+      },
+      {
+       "blob": "a982db0198d83bfd3fd0e856134006c970e5cea9",
+       "lines": "8",
+       "path": "Clipy/Resources/Assets.xcassets/Colors/title.colorset/Contents.json",
+       "quote": "\"blue\" : \"0x44\","
+      }
+     ],
+     "text": {
+      "en": "The declared colors are few: a blue for the accent and a dark gray for titles.",
+      "it": "I colori dichiarati sono pochi: un blu per l'accento e un grigio scuro per i titoli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9119d6f4f63859c32d4a371df1bf0f15fd3fee1",
+       "lines": "34",
+       "path": "Clipy/Sources/Views/DesignableView/CPYDesignableView.swift",
+       "quote": "@IBInspectable var cornerRadius: CGFloat = 0 {"
+      },
+      {
+       "blob": "a9119d6f4f63859c32d4a371df1bf0f15fd3fee1",
+       "lines": "53",
+       "path": "Clipy/Sources/Views/DesignableView/CPYDesignableView.swift",
+       "quote": "override func draw(_ dirtyRect: NSRect) {"
+      }
+     ],
+     "text": {
+      "en": "A view drawn in code has a background, a border and rounded corners, and these values can be adjusted in the editor.",
+      "it": "Una vista disegnata dal codice ha sfondo, bordo e angoli arrotondati, e questi valori si possono regolare nell'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e131ee61f925f82623191b8fb282d82666a2684e",
+       "lines": "16",
+       "path": "Clipy/Sources/Extensions/NSImage+NSColor.swift",
+       "quote": "static func create(with color: NSColor, size: NSSize) -> NSImage {"
+      },
+      {
+       "blob": "e131ee61f925f82623191b8fb282d82666a2684e",
+       "lines": "19",
+       "path": "Clipy/Sources/Extensions/NSImage+NSColor.swift",
+       "quote": "color.drawSwatch(in: NSRect(x: 0, y: 0, width: size.width, height: size.height))"
+      }
+     ],
+     "text": {
+      "en": "To fill an image with a solid color, the code has a helper function.",
+      "it": "Per riempire un'immagine con un colore pieno, il codice ha una funzione di supporto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "71",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "let changeCount = NSPasteboard.general.changeCount"
+      },
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "72",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "guard changeCount != self?.cachedChangeCount else { continue }"
+      },
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "74",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "self?.create()"
+      }
+     ],
+     "text": {
+      "en": "startMonitoring starts a task that compares `changeCount` at 500 millisecond intervals and calls `create` when the value changes.",
+      "it": "startMonitoring avvia un task che confronta `changeCount` a intervalli di 500 millisecondi e chiama `create` quando il valore cambia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "184",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "let types = PasteboardAvailableType.availableTypes("
+      },
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "192",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "guard !isExcludedApplication("
+      },
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "208",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "private func save(_ content: PasteboardContent) {"
+      }
+     ],
+     "text": {
+      "en": "create reads the available types with `availableTypes`, drops excluded apps, and then passes the content to `save`.",
+      "it": "create legge i tipi disponibili con `availableTypes`, scarta le app escluse e poi passa il contenuto a `save`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c868442db6642af679aa590d8a139889c02c5002",
+       "lines": "18",
+       "path": "Clipy/Sources/Repositories/PasteboardHistoryRepository.swift",
+       "quote": "protocol PasteboardHistoryRepositoryProtocol {"
+      },
+      {
+       "blob": "c868442db6642af679aa590d8a139889c02c5002",
+       "lines": "36",
+       "path": "Clipy/Sources/Repositories/PasteboardHistoryRepository.swift",
+       "quote": "final class PasteboardHistoryRepository: PasteboardHistoryRepositoryProtocol {"
+      }
+     ],
+     "text": {
+      "en": "`PasteboardHistoryRepository` implements the `PasteboardHistoryRepositoryProtocol` protocol and offers methods such as save and fetchContent.",
+      "it": "`PasteboardHistoryRepository` implementa il protocollo `PasteboardHistoryRepositoryProtocol` e offre metodi come save e fetchContent."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "19",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "static func databaseURL() throws -> URL {"
+      },
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "27",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "applicationSupportDirectory.append(path: bundleIdentifier)"
+      },
+      {
+       "blob": "6b49a06d81a61fa2162a8097b43d437f5daaa51a",
+       "lines": "34",
+       "path": "Clipy/Sources/Database/SQLiteDataDatabase.swift",
+       "quote": "return applicationSupportDirectory.appendingPathComponent(\"sqlite.db\")"
+      }
+     ],
+     "text": {
+      "en": "`databaseURL` builds the path of `sqlite.db` inside Application Support, with a subfolder named after the bundle identifier when one is available.",
+      "it": "`databaseURL` costruisce il percorso di `sqlite.db` dentro Application Support, con una sottocartella per il bundle identifier quando è disponibile."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "71",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "let changeCount = NSPasteboard.general.changeCount"
+      },
+      {
+       "blob": "07e5a1c5bf871f0fcdf59d742f787e6e1c4c0f1d",
+       "lines": "94",
+       "path": "Clipy/Sources/AppDelegate.swift",
+       "quote": "@objc func selectClipMenuItem(_ sender: NSMenuItem) {"
+      }
+     ],
+     "text": {
+      "en": "Clipy checks the Mac clipboard and saves what you copy into a history, so you can pick an item again from the menu.",
+      "it": "Clipy controlla gli appunti del Mac e salva in una cronologia quello che copi, così puoi riprendere un elemento dal menu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "70",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "for await _ in continuousClock.timer(interval: .milliseconds(500)) {"
+      }
+     ],
+     "text": {
+      "en": "The check runs at half-second intervals, so a copy is noticed within half a second at most.",
+      "it": "Il controllo parte a intervalli di mezzo secondo, quindi una copia viene notata al massimo dopo mezzo secondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "81",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "for await _ in continuousClock.timer(interval: .seconds(60)) {"
+      },
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "83",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "pasteboardHistoryRepository.deleteOverflowingHistories("
+      }
+     ],
+     "text": {
+      "en": "When the history goes past its set limit, the extra items are removed, and the check runs once a minute.",
+      "it": "Quando la cronologia supera il limite impostato, gli elementi in eccesso vengono rimossi, e il controllo gira una volta al minuto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd822f680e292a16915c596a795c9ccfc95d22a4",
+       "lines": "100",
+       "path": "Clipy/Sources/Services/ClipService.swift",
+       "quote": "guard clearsHistoryOnQuit else { return }"
+      }
+     ],
+     "text": {
+      "en": "If the clear-on-quit option is enabled, the history is erased when you close the app.",
+      "it": "Se l'opzione di svuotamento all'uscita è attiva, la cronologia viene cancellata quando chiudi l'app."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.4.2"
+}

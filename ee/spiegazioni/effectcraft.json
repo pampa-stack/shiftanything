@@ -1,0 +1,539 @@
+{
+ "checked": {
+  "commit": "f5ce0dc56803a47ea9e483f400ab1c24426caa50",
+  "content_sha256": "7e72e363f5898100a9a4070dc6efba7f8b35a49217e2a02c7643e92714890cc8"
+ },
+ "commit": "f5ce0dc56803a47ea9e483f400ab1c24426caa50",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for making animated titles and motion graphics: layers, keyframe animation, effects and video export.",
+    "it": "Serve a creare titoli animati e grafica in movimento: livelli, animazioni con fotogrammi chiave, effetti ed esportazione del video."
+   },
+   "cites": [
+    {
+     "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+     "lines": "73",
+     "path": "README.md",
+     "quote": "EffectCraft is for animated titles, motion graphics and compositing work"
+    },
+    {
+     "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+     "lines": "130",
+     "path": "README.md",
+     "quote": "308 built-in effects across its categories"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Projects are .ecproj files, readable versioned JSON. The code also runs a new-version check at startup, which may send data to an external service; the address does not appear in the cited lines. The control channel, when enabled, listens on localhost.",
+    "it": "I progetti sono file .ecproj, un JSON leggibile con versione. Il codice mostra anche un controllo di nuova versione all'avvio, che può inviare dati verso un servizio esterno; l'indirizzo non compare nelle righe citate. Il canale di controllo, quando attivato, ascolta su localhost."
+   },
+   "cites": [
+    {
+     "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+     "lines": "234",
+     "path": "README.md",
+     "quote": "Projects are saved as `.ecproj`, readable versioned JSON."
+    },
+    {
+     "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+     "lines": "131",
+     "path": "apps/effectcraft/src/main.rs",
+     "quote": "Whether the app looks for a newer release when it starts."
+    },
+    {
+     "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+     "lines": "10",
+     "path": "apps/effectcraft/src/main.rs",
+     "quote": "starts a localhost JSON-lines control server;"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "To try it, download an installer from the project's Releases page. To build it from source you need Rust 1.95 or newer.",
+    "it": "Per provarla basta scaricare un installer dalla pagina Releases del progetto. Per compilarla da sorgente serve Rust 1.95 o più recente."
+   },
+   "cites": [
+    {
+     "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+     "lines": "192",
+     "path": "README.md",
+     "quote": "Installers for each version are on the"
+    },
+    {
+     "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+     "lines": "210",
+     "path": "README.md",
+     "quote": "To build it yourself you need"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "effectcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.25.1",
+ "repo": "https://github.com/storytold/effectcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "db11fea116f495a3cfd712801994c5bff90a65cc",
+       "lines": "2",
+       "path": "crates/project/Cargo.toml",
+       "quote": "name = \"effectcraft-project\""
+      },
+      {
+       "blob": "db11fea116f495a3cfd712801994c5bff90a65cc",
+       "lines": "17",
+       "path": "crates/project/Cargo.toml",
+       "quote": "craft-ecproj-format = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The `effectcraft-project` crate declares `craft-ecproj-format` as a dependency, the crate for the file format.",
+      "it": "Il crate `effectcraft-project` dichiara come dipendenza `craft-ecproj-format`, il crate del formato di file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "204",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "let result = run_desktop(&reporter);"
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "194",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "Builds the session, loads settings, plugins"
+      }
+     ],
+     "text": {
+      "en": "In `main.rs`, the `main` function hands the actual startup to `run_desktop`, which builds the session, settings and plugins.",
+      "it": "Nel file `main.rs` la funzione `main` delega a `run_desktop` l'avvio vero e proprio, che costruisce la sessione, le impostazioni e i plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "138",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "A control-channel port from 1 to 65535"
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "140",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "fn control_port(name: &str, value: Option<&str>)"
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "144",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "filter(|&p| p != 0)"
+      }
+     ],
+     "text": {
+      "en": "`control_port` accepts ports from 1 to 65535 and rejects port 0 with an error message.",
+      "it": "`control_port` accetta porte da 1 a 65535 e rifiuta la porta 0 con un messaggio d'errore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "3",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "The EffectCraft engine: session, undo history, editor state and the command registry every frontend"
+      },
+      {
+       "blob": "db11fea116f495a3cfd712801994c5bff90a65cc",
+       "lines": "3",
+       "path": "crates/project/Cargo.toml",
+       "quote": "The EffectCraft document: project items, compositions, layers and the After-Effects-style property tree"
+      },
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "1",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "The EffectCraft egui frontend (swappable): docking panels, the Composition viewer, the"
+      }
+     ],
+     "text": {
+      "en": "The program is split into several folders, each with one job: the engine, colour, the project document and the graphical interface.",
+      "it": "Il programma è diviso in più cartelle, ciascuna con un compito: il motore, il colore, il progetto e l'interfaccia grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db11fea116f495a3cfd712801994c5bff90a65cc",
+       "lines": "3",
+       "path": "crates/project/Cargo.toml",
+       "quote": "The EffectCraft document: project items, compositions, layers and the After-Effects-style property tree"
+      },
+      {
+       "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+       "lines": "234",
+       "path": "README.md",
+       "quote": "Projects are saved as `.ecproj`, readable versioned JSON."
+      }
+     ],
+     "text": {
+      "en": "A project is made of items, compositions and layers, and is saved as a readable file.",
+      "it": "Un progetto è fatto di elementi, composizioni e livelli, e viene salvato in un file leggibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+       "lines": "91",
+       "path": "README.md",
+       "quote": "Video and audio decoding and encoding are pure Rust"
+      }
+     ],
+     "text": {
+      "en": "Video and audio are decoded and encoded by code written in Rust, not by FFmpeg.",
+      "it": "Video e audio vengono decodificati e codificati con codice scritto in Rust, senza FFmpeg."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "49",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "53",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub panel_bg: Color32,"
+      },
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "73",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub tl_bg: Color32,"
+      }
+     ],
+     "text": {
+      "en": "`Tokens` gathers colours, sizes and the theme kind in one struct; `panel_bg` and `tl_bg` are two of its fields.",
+      "it": "`Tokens` raccoglie in una sola struttura colori, dimensioni e tipo di tema; `panel_bg` e `tl_bg` sono due dei suoi campi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "17",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum ThemeKind {"
+      },
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "25",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn from_name(s: &str)"
+      }
+     ],
+     "text": {
+      "en": "`ThemeKind` is the enum of themes, and `from_name` converts a text name into one of these values.",
+      "it": "`ThemeKind` è l'enum dei temi e `from_name` converte un nome testuale in uno di questi valori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "34",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "The settings value (`appearance.theme`, `appearance.darkTheme`, `appearance.lightTheme`)."
+      }
+     ],
+     "text": {
+      "en": "The theme value in settings corresponds to the keys `appearance.theme`, `appearance.darkTheme` and `appearance.lightTheme`.",
+      "it": "Il valore del tema nelle impostazioni corrisponde alle chiavi `appearance.theme`, `appearance.darkTheme` e `appearance.lightTheme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "15",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {"
+      },
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "17",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "accent: Some([0xe0, 0x36, 0x8f]),"
+      },
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "12",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "EffectCraft as craft-update knows it, with its 128 px icon and accent colour"
+      }
+     ],
+     "text": {
+      "en": "`UPDATE_APP` holds a fixed accent colour, 0xe0, 0x36, 0x8f, which the update prompt shows together with the icon.",
+      "it": "`UPDATE_APP` contiene un colore d'accento fisso, 0xe0, 0x36, 0x8f, che il messaggio di aggiornamento mostra insieme all'icona."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "17",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum ThemeKind {"
+      }
+     ],
+     "text": {
+      "en": "The app has three themes: dark (the default), darker and light.",
+      "it": "L'app ha tre temi: scuro (quello predefinito), più scuro e chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "109",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Settings ▸ Appearance ▸ Use Gradients: panel tab strips and buttons get a soft vertical"
+      }
+     ],
+     "text": {
+      "en": "In Settings, under Appearance, you can turn on a soft gradient for panel tabs and buttons.",
+      "it": "Nelle impostazioni, in Appearance, si può attivare una sfumatura leggera per le schede dei pannelli e per i pulsanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Design tokens. Every widget reads colours/sizes from"
+      }
+     ],
+     "text": {
+      "en": "Every component takes its colours and sizes from one shared set of values, so a theme applies everywhere.",
+      "it": "Ogni componente prende colori e dimensioni da un unico insieme di valori, quindi un tema si applica ovunque."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e18d834eeb233fe51bd30bb4933b1721355d795c",
+       "lines": "5",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "are Inter + JetBrains Mono (OFL)."
+      }
+     ],
+     "text": {
+      "en": "The interface fonts are Inter and JetBrains Mono, both under the OFL licence.",
+      "it": "I caratteri dell'interfaccia sono Inter e JetBrains Mono, entrambi con licenza OFL."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "6",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "frontend-only commands) so every gesture is also available to agents."
+      },
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "54",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "use effectcraft_engine::Session;"
+      }
+     ],
+     "text": {
+      "en": "The egui frontend sends gestures to the engine through `Session`; commands reserved for the interface follow a different path.",
+      "it": "Il frontend egui invia i gesti al motore tramite `Session`; i comandi riservati all'interfaccia seguono un percorso diverso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "2",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "name = \"effectcraft-engine\""
+      },
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "16",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "effectcraft-color = { workspace = true }"
+      },
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "18",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "effectcraft-project = { workspace = true }"
+      },
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "23",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "effectcraft-render = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The `effectcraft-engine` crate lists `effectcraft-project`, `effectcraft-color` and `effectcraft-render` among its dependencies, plus effectcraft-lottie and effectcraft-psd.",
+      "it": "Il crate `effectcraft-engine` dichiara tra le sue dipendenze `effectcraft-project`, `effectcraft-color` e `effectcraft-render`, oltre a effectcraft-lottie e effectcraft-psd."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "135",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "control_port.is_none()"
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "204",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "let result = run_desktop(&reporter);"
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "194",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "Builds the session, loads settings, plugins"
+      }
+     ],
+     "text": {
+      "en": "startup_update_check returns true when no control port was given, and `main` starts the app through `run_desktop`.",
+      "it": "startup_update_check restituisce vero quando non è stata passata una porta di controllo, e la funzione `main` avvia l'app passando da `run_desktop`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+       "lines": "153",
+       "path": "README.md",
+       "quote": "A dedicated Render Queue, with Render Settings and Output Modules"
+      },
+      {
+       "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+       "lines": "73",
+       "path": "README.md",
+       "quote": "EffectCraft is for animated titles, motion graphics and compositing work"
+      }
+     ],
+     "text": {
+      "en": "EffectCraft is a program for animated graphics and motion titles. You build a composition from layers, animate properties with keyframes and produce a final video.",
+      "it": "EffectCraft è un programma per grafica animata e titoli in movimento. Si costruisce una composizione con livelli, si animano le proprietà con fotogrammi chiave e si produce un video finale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "7",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "Without a project the app starts with an empty Untitled Project, as After Effects does;"
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "8",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "`--demo` opens the demo project instead"
+      }
+     ],
+     "text": {
+      "en": "If you start the app without a project, it opens an empty one. With the --demo option, a ready sample project opens instead.",
+      "it": "Se avvii l'app senza un progetto, si apre un progetto vuoto. Con l'opzione --demo si apre invece un progetto di esempio già pronto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "131",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "Whether the app looks for a newer release when it starts."
+      },
+      {
+       "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+       "lines": "134",
+       "path": "apps/effectcraft/src/main.rs",
+       "quote": "fn startup_update_check(control_port: Option<u16>)"
+      }
+     ],
+     "text": {
+      "en": "The app checks for a newer version when it starts, except when an agent starts it with a control port.",
+      "it": "L'app controlla da sola se è uscita una versione nuova quando parte, tranne quando un agente la avvia con una porta di controllo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "3",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "The EffectCraft engine: session, undo history, editor state and the command registry every frontend"
+      },
+      {
+       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
+       "lines": "6",
+       "path": "crates/ui-egui/src/lib.rs",
+       "quote": "frontend-only commands) so every gesture is also available to agents."
+      }
+     ],
+     "text": {
+      "en": "Menu actions, command-line calls and agent tools all go through the same internal engine.",
+      "it": "Comandi dal menu, dalla riga di comando e dagli strumenti per agenti passano dallo stesso motore interno."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.25.1"
+}

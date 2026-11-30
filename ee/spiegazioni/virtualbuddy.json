@@ -1,0 +1,645 @@
+{
+ "checked": {
+  "commit": "729a4773ac14cc1b7292c614d27474bbf0cb011a",
+  "content_sha256": "2f8eaed965ae369a7bd057df9d4aa2ed7798663e94412a94c22d350a2bb20fa5"
+ },
+ "commit": "729a4773ac14cc1b7292c614d27474bbf0cb011a",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you run macOS, and some Linux distributions, on an Apple Silicon Mac, for example to test apps on several macOS versions.",
+    "it": "Serve a far girare macOS, e alcune distribuzioni Linux, su un Mac con chip Apple Silicon, per esempio per provare le app su più versioni di macOS."
+   },
+   "cites": [
+    {
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "VirtualBuddy can virtualize macOS 12 and later on Apple Silicon"
+    },
+    {
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "41",
+     "path": "README.md",
+     "quote": "Ability to boot some ARM-based Linux distros"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Virtual machines are kept in a library folder that by default sits in your user's application support folder. Some communications do leave the Mac, though: the app checks for updates against a feed address, and macOS versions are downloaded from Apple's servers.",
+    "it": "Le macchine virtuali stanno in una cartella di libreria che, di default, si trova nella cartella di supporto delle applicazioni del tuo utente. Però alcune comunicazioni escono verso servizi esterni: l'app controlla gli aggiornamenti verso un indirizzo di feed, e le versioni di macOS vengono scaricate dai server di Apple."
+   },
+   "cites": [
+    {
+     "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+     "lines": "194",
+     "path": "VirtualCore/Source/Settings/VBSettings.swift",
+     "quote": "static let defaultVirtualBuddyLibraryURL: URL = {"
+    },
+    {
+     "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+     "lines": "197",
+     "path": "VirtualCore/Source/Settings/VBSettings.swift",
+     "quote": "for: .applicationSupportDirectory,"
+    },
+    {
+     "blob": "819da9b0be2afe5b84fd1874f9f52fdff5043845",
+     "lines": "100",
+     "path": "VirtualBuddy/Bootstrap/SoftwareUpdateController.swift",
+     "quote": "settings.updateChannel.appCastURL.absoluteString"
+    },
+    {
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "43",
+     "path": "README.md",
+     "quote": "Select from a collection of restore images available on"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need an Apple Silicon Mac running macOS 13 or later. To build the app from source, Xcode 16 is required.",
+    "it": "Serve un Mac con chip Apple Silicon e macOS 13 o successivo. Per compilare l'app dal codice sorgente serve Xcode 16."
+   },
+   "cites": [
+    {
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "Apple Silicon Mac"
+    },
+    {
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "- macOS 13 or later"
+    },
+    {
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "86",
+     "path": "README.md",
+     "quote": "is required for building on"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "virtualbuddy",
+ "model": "claude-haiku-5-5",
+ "release": "2.2.1",
+ "repo": "https://github.com/insidegui/VirtualBuddy",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "33",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "public struct VBSettings: Hashable, Sendable {"
+      },
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "164",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "func write(to defaults: UserDefaults) throws {"
+      },
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "42",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "public var libraryURL: URL {"
+      }
+     ],
+     "text": {
+      "en": "`VBSettings` persists its values through `write` into `UserDefaults`, including `libraryURL`.",
+      "it": "`VBSettings` salva con `write` i valori su `UserDefaults`, tra cui `libraryURL`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "34",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "struct LiveGuestConnection: GuestConnection {"
+      },
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "35",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "let connection: VMConnection"
+      },
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "36",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "{ connection.state }"
+      },
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "48",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "connection.bulkTransferOffers.mapped { offer in"
+      }
+     ],
+     "text": {
+      "en": "`LiveGuestConnection` wraps a `VMConnection` and exposes async streams for state, requests and file offers.",
+      "it": "`LiveGuestConnection` avvolge un `VMConnection` ed espone flussi asincroni per stati, richieste e offerte di file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "114",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "static func writeClipboard("
+      },
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "117",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "encoder.outputFormat = .binary"
+      },
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "118",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "try encoder.encode(items).write(to: url, options: .atomic)"
+      }
+     ],
+     "text": {
+      "en": "GuestPayloadIO has `writeClipboard`, which writes the clipboard items as a binary property list to a URL.",
+      "it": "GuestPayloadIO ha `writeClipboard`, che scrive gli elementi della clipboard come plist binario in un URL."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c37879dc9027a5e3f0a083e86c70a02c4e08fe8f",
+       "lines": "5",
+       "path": "VirtualInstallation/Source/VIVirtualMachineInstaller.swift",
+       "quote": "public final class VIVirtualMachineInstaller: @unchecked Sendable {"
+      },
+      {
+       "blob": "c37879dc9027a5e3f0a083e86c70a02c4e08fe8f",
+       "lines": "57",
+       "path": "VirtualInstallation/Source/VIVirtualMachineInstaller.swift",
+       "quote": "client.startVirtualMachineInstallation("
+      },
+      {
+       "blob": "c37879dc9027a5e3f0a083e86c70a02c4e08fe8f",
+       "lines": "45",
+       "path": "VirtualInstallation/Source/VIVirtualMachineInstaller.swift",
+       "quote": "continuation.resume()"
+      }
+     ],
+     "text": {
+      "en": "`VIVirtualMachineInstaller` has an install method that starts the installation with `startVirtualMachineInstallation` and waits for the outcome.",
+      "it": "`VIVirtualMachineInstaller` ha un metodo install che avvia l'installazione con `startVirtualMachineInstallation` e attende il risultato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "102bc6cd950a2ec47cf5bb4d8dcdf0b0ffc6f021",
+       "lines": "22",
+       "path": "VirtualBuddy/Bootstrap/VirtualBuddyAppDelegate.swift",
+       "quote": "final class VirtualBuddyAppDelegate"
+      },
+      {
+       "blob": "c37879dc9027a5e3f0a083e86c70a02c4e08fe8f",
+       "lines": "5",
+       "path": "VirtualInstallation/Source/VIVirtualMachineInstaller.swift",
+       "quote": "public final class VIVirtualMachineInstaller: @unchecked Sendable {"
+      },
+      {
+       "blob": "c2987c388b89acc29ffe70b0f548f9f59af0568c",
+       "lines": "22",
+       "path": "VirtualWormhole/Source/GuestConnection.swift",
+       "quote": "protocol GuestConnection: Sendable {"
+      }
+     ],
+     "text": {
+      "en": "The app is split into several parts: the main application, a module that installs macOS into a virtual machine, and a module that talks to the guest system.",
+      "it": "L'app è divisa in più parti: l'applicazione principale, un modulo che installa macOS nella macchina e un modulo che comunica con il sistema ospite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "33",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "public struct VBSettings: Hashable, Sendable {"
+      },
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "164",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "func write(to defaults: UserDefaults) throws {"
+      },
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "42",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "public var libraryURL: URL {"
+      }
+     ],
+     "text": {
+      "en": "The settings are values saved in the user's preferences, including the library path.",
+      "it": "Le impostazioni sono valori salvati nelle preferenze dell'utente, incluso il percorso della libreria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "194",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "static let defaultVirtualBuddyLibraryURL: URL = {"
+      },
+      {
+       "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
+       "lines": "197",
+       "path": "VirtualCore/Source/Settings/VBSettings.swift",
+       "quote": "for: .applicationSupportDirectory,"
+      }
+     ],
+     "text": {
+      "en": "By default the library lives in the user's application support folder.",
+      "it": "Di default la libreria sta nella cartella di supporto delle applicazioni dell'utente."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d90b065476c9903cfaadccae12aaf9a4196c14ec",
+       "lines": "6",
+       "path": "VirtualBuddy/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"reference\" : \"systemOrangeColor\""
+      }
+     ],
+     "text": {
+      "en": "In the asset catalog, the accent color references `systemOrangeColor`.",
+      "it": "Nel catalogo degli asset, il colore d'accento richiama `systemOrangeColor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f6956780aae1b555e607737b64d63f458f6b2093",
+       "lines": "8",
+       "path": "VirtualUI/Resources/VirtualUI.xcassets/StatusItemPanelChromeBorder.colorset/Contents.json",
+       "quote": "\"blue\" : \"0.686\","
+      },
+      {
+       "blob": "f6956780aae1b555e607737b64d63f458f6b2093",
+       "lines": "19",
+       "path": "VirtualUI/Resources/VirtualUI.xcassets/StatusItemPanelChromeBorder.colorset/Contents.json",
+       "quote": "\"value\" : \"dark\""
+      },
+      {
+       "blob": "f6956780aae1b555e607737b64d63f458f6b2093",
+       "lines": "26",
+       "path": "VirtualUI/Resources/VirtualUI.xcassets/StatusItemPanelChromeBorder.colorset/Contents.json",
+       "quote": "\"blue\" : \"0.251\","
+      }
+     ],
+     "text": {
+      "en": "The status bar panel border colorset uses 0.686 in light mode and 0.251 in dark mode.",
+      "it": "Il colorset del bordo della barra di stato ha valore 0.686 in chiaro e 0.251 in scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05ef3cce4dc5d4397f2a6fe6314e1136fb709a0a",
+       "lines": "6",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeOpacity.swift",
+       "quote": "func colorSchemeOpacity(light: Double, dark: Double) -> some View {"
+      },
+      {
+       "blob": "05ef3cce4dc5d4397f2a6fe6314e1136fb709a0a",
+       "lines": "14",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeOpacity.swift",
+       "quote": "private var colorScheme"
+      },
+      {
+       "blob": "05ef3cce4dc5d4397f2a6fe6314e1136fb709a0a",
+       "lines": "24",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeOpacity.swift",
+       "quote": "return darkOpacity"
+      }
+     ],
+     "text": {
+      "en": "`colorSchemeOpacity` is a `View` extension that reads `colorScheme` from the environment and applies different opacity in light and dark.",
+      "it": "`colorSchemeOpacity` è un'estensione di `View` che legge `colorScheme` dall'ambiente e applica opacità diverse in chiaro e in scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d05aaab69d4dba2e2f315d3ae28dfcddba454f1b",
+       "lines": "22",
+       "path": "VirtualCore/Source/Models/BlurHashToken.swift",
+       "quote": "static let vbBlurHashSize = 4"
+      },
+      {
+       "blob": "d05aaab69d4dba2e2f315d3ae28dfcddba454f1b",
+       "lines": "27",
+       "path": "VirtualCore/Source/Models/BlurHashToken.swift",
+       "quote": "static let virtualBuddyBackground = BlurHashToken("
+      },
+      {
+       "blob": "d05aaab69d4dba2e2f315d3ae28dfcddba454f1b",
+       "lines": "33",
+       "path": "VirtualCore/Source/Models/BlurHashToken.swift",
+       "quote": "static let virtualBuddyBackgroundLinux = BlurHashToken("
+      }
+     ],
+     "text": {
+      "en": "`BlurHashToken` sets `vbBlurHashSize` to 4 and has two built-in backgrounds, `virtualBuddyBackground` and `virtualBuddyBackgroundLinux`.",
+      "it": "`BlurHashToken` imposta `vbBlurHashSize` a 4 e ha due sfondi predefiniti, `virtualBuddyBackground` e `virtualBuddyBackgroundLinux`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d90b065476c9903cfaadccae12aaf9a4196c14ec",
+       "lines": "6",
+       "path": "VirtualBuddy/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"reference\" : \"systemOrangeColor\""
+      }
+     ],
+     "text": {
+      "en": "The interface accent is orange, taken from macOS's built-in orange system color.",
+      "it": "L'accento dell'interfaccia è un arancione, preso dal colore di sistema arancione di macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "102bc6cd950a2ec47cf5bb4d8dcdf0b0ffc6f021",
+       "lines": "34",
+       "path": "VirtualBuddy/Bootstrap/VirtualBuddyAppDelegate.swift",
+       "quote": "NSApp?.appearance = NSAppearance(named: .darkAqua)"
+      }
+     ],
+     "text": {
+      "en": "When it starts, the app sets its appearance to dark.",
+      "it": "All'avvio l'app imposta l'aspetto scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05ef3cce4dc5d4397f2a6fe6314e1136fb709a0a",
+       "lines": "6",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeOpacity.swift",
+       "quote": "func colorSchemeOpacity(light: Double, dark: Double) -> some View {"
+      },
+      {
+       "blob": "05ef3cce4dc5d4397f2a6fe6314e1136fb709a0a",
+       "lines": "24",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeOpacity.swift",
+       "quote": "return darkOpacity"
+      },
+      {
+       "blob": "08d2b074bf999c3ba35070984231a9a4c9a33742",
+       "lines": "6",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeBlendMode.swift",
+       "quote": "func colorSchemeBlendMode(light: BlendMode, dark: BlendMode) -> some View {"
+      },
+      {
+       "blob": "08d2b074bf999c3ba35070984231a9a4c9a33742",
+       "lines": "32",
+       "path": "VirtualUI/Source/Components/LiquidGlassCompat/ColorSchemeBlendMode.swift",
+       "quote": ".blendMode(currentBlendMode)"
+      }
+     ],
+     "text": {
+      "en": "Some elements change their opacity or blend mode depending on whether the system uses light or dark mode.",
+      "it": "Alcuni elementi cambiano opacità o modo di fusione a seconda che il sistema sia in tema chiaro o scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d05aaab69d4dba2e2f315d3ae28dfcddba454f1b",
+       "lines": "26",
+       "path": "VirtualCore/Source/Models/BlurHashToken.swift",
+       "quote": "Hardcoded VirtualBuddy orange background blur hash."
+      },
+      {
+       "blob": "d05aaab69d4dba2e2f315d3ae28dfcddba454f1b",
+       "lines": "27",
+       "path": "VirtualCore/Source/Models/BlurHashToken.swift",
+       "quote": "static let virtualBuddyBackground = BlurHashToken("
+      }
+     ],
+     "text": {
+      "en": "The code includes a default blurred background image, described as orange.",
+      "it": "Nel codice c'è un'immagine sfocata di sfondo predefinita, descritta come arancione."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "102bc6cd950a2ec47cf5bb4d8dcdf0b0ffc6f021",
+       "lines": "22",
+       "path": "VirtualBuddy/Bootstrap/VirtualBuddyAppDelegate.swift",
+       "quote": "final class VirtualBuddyAppDelegate"
+      },
+      {
+       "blob": "102bc6cd950a2ec47cf5bb4d8dcdf0b0ffc6f021",
+       "lines": "28",
+       "path": "VirtualBuddy/Bootstrap/VirtualBuddyAppDelegate.swift",
+       "quote": "let library = VMLibraryController()"
+      }
+     ],
+     "text": {
+      "en": "The app delegate, `VirtualBuddyAppDelegate`, creates a `VMLibraryController` as a stored property.",
+      "it": "Il delegato dell'app, `VirtualBuddyAppDelegate`, crea come proprietà un `VMLibraryController`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b3cc49782bf7da2e4a0a8d178ac59e1d630fa6ce",
+       "lines": "28",
+       "path": "DeepLinkSecurity/Source/DeepLinkSentinel.swift",
+       "quote": "Open URL requests that fail authentication are not delivered."
+      },
+      {
+       "blob": "b3cc49782bf7da2e4a0a8d178ac59e1d630fa6ce",
+       "lines": "4",
+       "path": "DeepLinkSecurity/Source/DeepLinkSentinel.swift",
+       "quote": "public final class DeepLinkSentinel: ObservableObject {"
+      }
+     ],
+     "text": {
+      "en": "`DeepLinkSentinel` drops URL calls that do not pass the authentication check.",
+      "it": "Le richieste di URL che non superano l'autenticazione non vengono consegnate da `DeepLinkSentinel`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "75fbd7e9448bea7dfec1cc4534ef446d4faa19e3",
+       "lines": "116",
+       "path": "VirtualBuddy/Automation/DeepLinkHandler.swift",
+       "quote": "effectiveOptions.autoBoot = true"
+      },
+      {
+       "blob": "75fbd7e9448bea7dfec1cc4534ef446d4faa19e3",
+       "lines": "130",
+       "path": "VirtualBuddy/Automation/DeepLinkHandler.swift",
+       "quote": "sessionManager.launch(vm, library: library, options: options)"
+      }
+     ],
+     "text": {
+      "en": "A boot command sets `autoBoot` to true before handing the machine to `sessionManager.launch`.",
+      "it": "Un comando di avvio imposta `autoBoot` a vero prima di passare la macchina a `sessionManager.launch`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "102bc6cd950a2ec47cf5bb4d8dcdf0b0ffc6f021",
+       "lines": "83",
+       "path": "VirtualBuddy/Bootstrap/VirtualBuddyAppDelegate.swift",
+       "quote": "guard await sessionManager.prepareForTermination() else {"
+      },
+      {
+       "blob": "102bc6cd950a2ec47cf5bb4d8dcdf0b0ffc6f021",
+       "lines": "85",
+       "path": "VirtualBuddy/Bootstrap/VirtualBuddyAppDelegate.swift",
+       "quote": "return cancelTermination(for: sender)"
+      }
+     ],
+     "text": {
+      "en": "On quit, `VirtualBuddyAppDelegate` asks `sessionManager` to run `prepareForTermination`, and cancels termination if that fails.",
+      "it": "Alla chiusura, `VirtualBuddyAppDelegate` chiede a `sessionManager` di prepararsi con `prepareForTermination`; se non riesce annulla la chiusura."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "VirtualBuddy can virtualize macOS 12 and later on Apple Silicon"
+      },
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "41",
+       "path": "README.md",
+       "quote": "Ability to boot some ARM-based Linux distros"
+      },
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "Apple Silicon Mac"
+      }
+     ],
+     "text": {
+      "en": "VirtualBuddy lets you run macOS and some Linux distributions on a Mac with an Apple Silicon chip.",
+      "it": "VirtualBuddy permette di far girare macOS e alcune distribuzioni Linux su un Mac con chip Apple Silicon."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "which will automatically download and install the selected version"
+      },
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "43",
+       "path": "README.md",
+       "quote": "Select from a collection of restore images available on"
+      }
+     ],
+     "text": {
+      "en": "You can choose a macOS version from a list, and the app downloads and installs it by itself.",
+      "it": "Puoi scegliere una versione di macOS da un elenco e l'app la scarica e la installa da sola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "76",
+       "path": "README.md",
+       "quote": "share folders directly by configuring them in the VM settings"
+      },
+      {
+       "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+       "lines": "76",
+       "path": "README.md",
+       "quote": "When both the Virtual Machine and the host are running macOS 13 or later"
+      }
+     ],
+     "text": {
+      "en": "You can share folders between the Mac and the virtual machine by setting them in its settings, when both run macOS 13 or later.",
+      "it": "Puoi condividere cartelle tra il Mac e la macchina virtuale, impostandole nelle sue impostazioni, quando entrambi usano macOS 13 o successivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "477fc651bad28050615c818f19acfdcb667b0a94",
+       "lines": "3",
+       "path": "Documentation/ManagedPreferences.md",
+       "quote": "VirtualBuddy supports administrator policies delivered through MDM-managed preferences."
+      },
+      {
+       "blob": "477fc651bad28050615c818f19acfdcb667b0a94",
+       "lines": "18",
+       "path": "Documentation/ManagedPreferences.md",
+       "quote": "Shared folder controls are disabled with an organization policy message."
+      }
+     ],
+     "text": {
+      "en": "An administrator can set rules that switch off some features, such as folder sharing.",
+      "it": "Un amministratore può impostare regole che disattivano alcune funzioni, come la condivisione delle cartelle."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2.2.1"
+}

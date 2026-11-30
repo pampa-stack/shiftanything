@@ -1,0 +1,417 @@
+{
+ "checked": {
+  "commit": "ffa336f08dc7627c32059f23a3868b52ec696851",
+  "content_sha256": "6b7ffd42e6ae368f48cc86f2548da1ecd4df7254f82bfd0d33f67de2b879fb60"
+ },
+ "commit": "ffa336f08dc7627c32059f23a3868b52ec696851",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a simple text editor for the Mac: you open, edit and save plain text files.",
+    "it": "È un editor di testo semplice per Mac: apri, modifichi e salvi file di testo."
+   },
+   "cites": [
+    {
+     "blob": "2941645b04c36f8224a140dc7dfc4ab0e85e0038",
+     "lines": "3",
+     "path": "README.md",
+     "quote": "CotEditor is a lightweight plain text editor designed for macOS."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings, such as themes, are stored in folders inside Application Support on your Mac. The update code uses the Sparkle library and is set to read the list of available versions from the coteditor.com site, so something does leave the app toward an external service. The cited lines show no other data sending.",
+    "it": "Le impostazioni, come i temi, sono salvate in cartelle dentro Application Support sul tuo Mac. Il codice di aggiornamento usa la libreria Sparkle ed è configurato per leggere le versioni disponibili dal sito coteditor.com, quindi qui qualcosa esce verso un servizio esterno. Le righe citate non mostrano altri invii di dati."
+   },
+   "cites": [
+    {
+     "blob": "7a3dd9ce4a6eb44cc94439d9d2c1270497251816",
+     "lines": "70",
+     "path": "CotEditor/Sources/Setting Managers/SettingFileManaging.swift",
+     "quote": "static func applicationSupportDirectory(component subDirectory: String) -> URL {"
+    },
+    {
+     "blob": "ec30323c59ae1ce0a5730e0357cca7a5b12f9a33",
+     "lines": "29",
+     "path": "CotEditor/Sources/Application/UpdaterManager.swift",
+     "quote": "import Sparkle"
+    },
+    {
+     "blob": "ec30323c59ae1ce0a5730e0357cca7a5b12f9a33",
+     "lines": "44",
+     "path": "CotEditor/Sources/Application/UpdaterManager.swift",
+     "quote": "private nonisolated static let feedURLString"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS Tahoe 26 or later. The project supports the two latest major macOS releases.",
+    "it": "Serve un Mac con macOS Tahoe 26 o successivo. Il progetto supporta le ultime due grandi versioni di macOS."
+   },
+   "cites": [
+    {
+     "blob": "2941645b04c36f8224a140dc7dfc4ab0e85e0038",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "__Requirement__: macOS Tahoe 26 or later"
+    },
+    {
+     "blob": "2941645b04c36f8224a140dc7dfc4ab0e85e0038",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "CotEditor supports the latest two major macOS releases."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "coteditor",
+ "model": "claude-haiku-5-5",
+ "release": "7.2.0",
+ "repo": "https://github.com/coteditor/CotEditor",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "59",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "var text: Style"
+      },
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "62",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "var selection: SystemDefaultStyle"
+      },
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "67",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "var keywords: Style"
+      }
+     ],
+     "text": {
+      "en": "`Theme` contains `Style` fields such as `text` and `keywords`, plus a `SystemDefaultStyle` field.",
+      "it": "`Theme` contiene campi `Style` come `text` e `keywords`, più un campo `SystemDefaultStyle`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8790ae4e22cec118a4dee88747944157e5844cc",
+       "lines": "34",
+       "path": "CotEditor/Sources/Models/Theme+Syntax.swift",
+       "quote": "func style(for type: SyntaxType) -> Style? {"
+      },
+      {
+       "blob": "f8790ae4e22cec118a4dee88747944157e5844cc",
+       "lines": "36",
+       "path": "CotEditor/Sources/Models/Theme+Syntax.swift",
+       "quote": "The syntax keys and theme keys must be the same."
+      }
+     ],
+     "text": {
+      "en": "`style` returns the style for a `SyntaxType`; the comment says the keys must match.",
+      "it": "`style` restituisce lo stile per un `SyntaxType`; il commento dice che le chiavi devono coincidere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0325c64b00a1d6a5ca422e71e4e79f25477e660a",
+       "lines": "55",
+       "path": "CotEditor/Sources/Setting Managers/SyntaxManager.swift",
+       "quote": "static let directoryName: String = \"Syntaxes\""
+      }
+     ],
+     "text": {
+      "en": "`SyntaxManager` uses the `directoryName` constant with the value `Syntaxes`.",
+      "it": "`SyntaxManager` usa la costante `directoryName` con valore `Syntaxes`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7a3dd9ce4a6eb44cc94439d9d2c1270497251816",
+       "lines": "70",
+       "path": "CotEditor/Sources/Setting Managers/SettingFileManaging.swift",
+       "quote": "static func applicationSupportDirectory(component subDirectory: String) -> URL {"
+      }
+     ],
+     "text": {
+      "en": "`SettingFileManaging` computes the Application Support folder for a given subfolder.",
+      "it": "`SettingFileManaging` calcola la cartella di Application Support per una data sottocartella."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "43",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "static let directoryName: String = \"Themes\""
+      }
+     ],
+     "text": {
+      "en": "The app reads the bundled themes from the Themes subfolder of its package.",
+      "it": "L'app legge i temi inclusi dalla sottocartella Themes del proprio pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "afbe9d5ab6bb4d77a25c4e2a64a35354b6e0f303",
+       "lines": "6",
+       "path": "CotEditor/Resources/Themes/Classic.cottheme",
+       "quote": "\"color\" : \"#ffffff\""
+      },
+      {
+       "blob": "baf2f54f7dfb6a782bff1b88c790a24f25bd7f10",
+       "lines": "45",
+       "path": "CotEditor/Sources/Models/Settings/Theme+PayloadRepresentable.swift",
+       "quote": "decoder.allowsJSON5 = true"
+      }
+     ],
+     "text": {
+      "en": "A theme file is JSON that assigns a color to each element; in the Classic theme the background is white.",
+      "it": "Un file tema è un JSON che assegna un colore a ciascun elemento; nel tema Classic lo sfondo è bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7a3dd9ce4a6eb44cc94439d9d2c1270497251816",
+       "lines": "70",
+       "path": "CotEditor/Sources/Setting Managers/SettingFileManaging.swift",
+       "quote": "static func applicationSupportDirectory(component subDirectory: String) -> URL {"
+      }
+     ],
+     "text": {
+      "en": "User settings are managed in a folder inside Application Support.",
+      "it": "Le impostazioni dell'utente vengono gestite in una cartella dentro Application Support."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "aaa8e96aab099bdfbb7925aa2d1ca2810b5b0b01",
+       "lines": "37",
+       "path": "CotEditor/Sources/Utilities/Libraries/RegexTheme.swift",
+       "quote": "invisible: .tertiaryLabelColor"
+      }
+     ],
+     "text": {
+      "en": "`RegexTheme` assigns the `tertiaryLabelColor` color to invisible characters.",
+      "it": "`RegexTheme` assegna ai caratteri invisibili il colore `tertiaryLabelColor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05074b35a8cbe3a43b3ab438dd045f37c5f1f921",
+       "lines": "37",
+       "path": "CotEditor/Sources/Utilities/AppKit/NSColor+NamedColors.swift",
+       "quote": "final var componentBased: NSColor {"
+      }
+     ],
+     "text": {
+      "en": "`componentBased` converts a semantic color into a color with components such as RGB.",
+      "it": "`componentBased` converte un colore semantico in un colore con componenti come RGB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "42",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "var usesSystemSetting: Bool"
+      }
+     ],
+     "text": {
+      "en": "SystemDefaultStyle has a `usesSystemSetting` field that follows the system setting.",
+      "it": "SystemDefaultStyle ha il campo `usesSystemSetting`, che segue l'impostazione di sistema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "afbe9d5ab6bb4d77a25c4e2a64a35354b6e0f303",
+       "lines": "6",
+       "path": "CotEditor/Resources/Themes/Classic.cottheme",
+       "quote": "\"color\" : \"#ffffff\""
+      }
+     ],
+     "text": {
+      "en": "A theme is a file that assigns colors to text elements; in the Classic theme the background is white.",
+      "it": "Un tema è un file che assegna colori agli elementi del testo; nel tema Classic lo sfondo è bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05074b35a8cbe3a43b3ab438dd045f37c5f1f921",
+       "lines": "30",
+       "path": "CotEditor/Sources/Utilities/AppKit/NSColor+NamedColors.swift",
+       "quote": "static let textHighlighterColor: NSColor = .accent.withAlphaComponent(0.4)"
+      }
+     ],
+     "text": {
+      "en": "Text highlighting uses the system accent color at 40 percent opacity.",
+      "it": "L'evidenziazione del testo usa il colore di accento di sistema con opacità del 40 per cento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "83",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "func userDefaultSettingName(inDarkMode: Bool) -> String {"
+      }
+     ],
+     "text": {
+      "en": "The app can pick the default theme based on the system dark mode.",
+      "it": "L'app può scegliere il tema predefinito in base alla modalità scura del sistema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "83",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "func userDefaultSettingName(inDarkMode: Bool) -> String {"
+      }
+     ],
+     "text": {
+      "en": "`ThemeManager` has the method `userDefaultSettingName`, which takes the `inDarkMode` parameter.",
+      "it": "`ThemeManager` ha il metodo `userDefaultSettingName`, che riceve il parametro `inDarkMode`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "baf2f54f7dfb6a782bff1b88c790a24f25bd7f10",
+       "lines": "45",
+       "path": "CotEditor/Sources/Models/Settings/Theme+PayloadRepresentable.swift",
+       "quote": "decoder.allowsJSON5 = true"
+      }
+     ],
+     "text": {
+      "en": "Theme is decoded from JSON with JSONDecoder, which also accepts JSON5.",
+      "it": "Theme viene decodificato da JSON con JSONDecoder, che accetta anche JSON5."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "57",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "self.bundledSettingNames = Bundle.main.urls(forResourcesWithExtension"
+      }
+     ],
+     "text": {
+      "en": "`bundledSettingNames` is filled with the themes found in the app bundle.",
+      "it": "`bundledSettingNames` viene riempito con i temi presenti nel bundle dell'app."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2941645b04c36f8224a140dc7dfc4ab0e85e0038",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "CotEditor is a lightweight plain text editor designed for macOS."
+      }
+     ],
+     "text": {
+      "en": "CotEditor is a simple editor for plain text, made for the Mac.",
+      "it": "CotEditor è un editor di testo semplice, pensato per il Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2941645b04c36f8224a140dc7dfc4ab0e85e0038",
+       "lines": "61",
+       "path": "README.md",
+       "quote": "CotEditor supports the latest two major macOS releases."
+      }
+     ],
+     "text": {
+      "en": "The project supports the two most recent major macOS releases.",
+      "it": "Il progetto supporta le ultime due grandi versioni di macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "29",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "struct Theme: Equatable, Sendable {"
+      },
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "67",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "var keywords: Style"
+      }
+     ],
+     "text": {
+      "en": "A theme is a structure with colors for text, background and keywords.",
+      "it": "Un tema è una struttura con colori per il testo, lo sfondo e le parole chiave."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "74",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "name.hasSuffix(\"(Dark)\")"
+      }
+     ],
+     "text": {
+      "en": "Themes whose name ends with (Dark) are recognized as dark themes.",
+      "it": "I temi il cui nome finisce con (Dark) vengono riconosciuti come temi scuri."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "7.2.0"
+}

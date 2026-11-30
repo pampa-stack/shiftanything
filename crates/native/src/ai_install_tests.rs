@@ -88,7 +88,7 @@ fn secret_values_need_explicit_consent() {
     install_mcp(&r, AiTool::Cursor, InstallScope::Global, &s, &BTreeMap::new(), false).unwrap();
     let path = r.config_path(AiTool::Cursor, InstallScope::Global).unwrap();
     let text = std::fs::read_to_string(&path).unwrap();
-    assert!(text.contains("${API_KEY}") && !text.contains("sk-live"), "{text}");
+    assert!(text.contains("${env:API_KEY}") && !text.contains("sk-live"), "{text}");
     remove_mcp(&r, AiTool::Cursor, InstallScope::Global, &s).unwrap();
     install_mcp(&r, AiTool::Cursor, InstallScope::Global, &s, &values, true).unwrap();
     assert!(std::fs::read_to_string(&path).unwrap().contains("sk-live-secret"));

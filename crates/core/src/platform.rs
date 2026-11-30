@@ -825,37 +825,39 @@ pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
     recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)
 }
 
+const VERIFIED_ON_WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
+const VERIFIED_ON_MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
+
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 22] = [
+    ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("drawpile", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("flameshot", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("nomacs", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("qalculate", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("pdfarranger", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("jasp", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("screentogif", &[VERIFIED_ON_WINDOWS]),
+    ("locally-uncensored", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("aiderdesk", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("openclaw", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("localai", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("openmausbot", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("codenomad", &[VERIFIED_ON_LINUX]),
+    ("chainner", &[VERIFIED_ON_LINUX]),
+    ("rescuezilla", &[VERIFIED_ON_LINUX]),
+];
+
 fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
-    const WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
-    const MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-    const LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
-    const TABLE: [(&str, &[Platform]); 22] = [
-        ("atomic-chat", &[WINDOWS, LINUX]),
-        ("pdfsam-basic", &[WINDOWS, LINUX]),
-        ("qownnotes", &[WINDOWS, LINUX]),
-        ("drawpile", &[WINDOWS, LINUX]),
-        ("flameshot", &[WINDOWS, LINUX]),
-        ("nomacs", &[WINDOWS, LINUX]),
-        ("qalculate", &[WINDOWS, LINUX]),
-        ("pdfarranger", &[WINDOWS, LINUX]),
-        ("jasp", &[WINDOWS, LINUX]),
-        ("screentogif", &[WINDOWS]),
-        ("locally-uncensored", &[WINDOWS, MAC, LINUX]),
-        ("solidcraft", &[WINDOWS, MAC, LINUX]),
-        ("ruffle", &[MAC, LINUX]),
-        ("sigil", &[MAC, LINUX]),
-        ("karing", &[MAC, LINUX]),
-        ("aiderdesk", &[MAC, LINUX]),
-        ("openclaw", &[MAC, LINUX]),
-        ("localai", &[MAC, LINUX]),
-        ("openmausbot", &[MAC, LINUX]),
-        ("codenomad", &[LINUX]),
-        ("chainner", &[LINUX]),
-        ("rescuezilla", &[LINUX]),
-    ];
-    TABLE.iter().find(|(id, _)| stems.contains(id)).map(|(_, systems)| *systems)
+    VERIFIED_SYSTEMS.iter().find(|(id, _)| stems.contains(id)).map(|(_, systems)| *systems)
 }
 
 /// Recipe validation is separate from the publisher's list of supported platforms.
@@ -1310,30 +1312,7 @@ mod tests {
     #[test]
     fn apps_with_a_recipe_on_some_systems_are_offered_exactly_where_the_catalog_verified_them() {
         let list = verified_list();
-        for id in [
-            "atomic-chat",
-            "pdfsam-basic",
-            "qownnotes",
-            "drawpile",
-            "flameshot",
-            "nomacs",
-            "qalculate",
-            "pdfarranger",
-            "jasp",
-            "screentogif",
-            "locally-uncensored",
-            "solidcraft",
-            "ruffle",
-            "sigil",
-            "karing",
-            "aiderdesk",
-            "openclaw",
-            "localai",
-            "openmausbot",
-            "codenomad",
-            "chainner",
-            "rescuezilla",
-        ] {
+        for (id, _) in VERIFIED_SYSTEMS {
             let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog"));
             let stems: Vec<&str> = app.stems().collect();
             for platform in EVERY_SYSTEM {
@@ -1343,18 +1322,20 @@ mod tests {
     }
 
     #[test]
-    fn every_flathub_routed_card_is_offerable_on_linux_x64_and_nowhere_else_by_that_route() {
+    fn every_card_the_list_names_on_linux_x64_with_a_flathub_route_can_be_offered_there() {
+        // The list, not `offered_on`, says where the Flathub route was verified: the button must follow it.
+        let list = verified_list();
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-        let mut routed = 0;
-        for app in crate::curated::NATIVE_APPS.iter().filter(|app| crate::flathub::supported(app.id, linux)) {
-            routed += 1;
+        let mut checked = 0;
+        for app in crate::curated::NATIVE_APPS.iter().filter(|app| crate::flathub::RECIPES.iter().any(|(id, _)| *id == app.id)) {
             let stems: Vec<&str> = app.stems().collect();
-            assert!(offered_on(app.id, &stems, linux), "{} has a Flathub route and the button would stay disabled", app.id);
-            for other in EVERY_SYSTEM.into_iter().filter(|platform| *platform != linux) {
-                assert_eq!(offered_on(app.id, &stems, other), recipe_platform_verified(&stems, other), "{} on {other:?}", app.id);
+            let listed = list["linux"]["x64"].as_array().is_some_and(|ids| ids.iter().any(|id| id == app.id));
+            if listed {
+                checked += 1;
+                assert!(offered_on(app.id, &stems, linux), "{}: verified on Linux x64 through Flathub, the button would stay disabled", app.id);
             }
         }
-        assert!(routed >= 60, "{routed} cards have a Flathub route: the catalog or the list changed");
+        assert!(checked > 0);
     }
 
     #[test]

@@ -94,7 +94,7 @@ Test esistenti cambiati perché il comportamento è cambiato di proposito, ognun
 
 - **Linux .deb, .rpm, Arch, Flatpak, tarball** delle 19 app: restano sulla regola generica, nessun ciclo.
 - **Intel Mac**: le ricevute valgono anche lì (stesso DMG universale), nessun ciclo. **Linux arm64, Windows**: nessuna modifica.
-- **macOS, 4 app**: SoundCraft, FilmCraft, LightCraft e SolidCraft non sono state provate sul Pro (motivi sopra) e restano sulla regola generica. Le altre 11: la finestra oltre la schermata iniziale e un'app aperta in mezzo all'uso normale del Mac non sono provate.
+- **macOS, 4 app**: SoundCraft, FilmCraft, LightCraft e SolidCraft non hanno un ciclo con apertura sul Pro (motivi sopra; SolidCraft ha il ciclo dei pacchetti del 27 nov senza apertura, #171) e restano sulla regola generica. Le altre 11: la finestra oltre la schermata iniziale e un'app aperta in mezzo all'uso normale del Mac non sono provate.
 - **Le 20 app Linux con un cancello proprio** e le 36 app Mac di terzi: restano fuori, col cancello e il motivo in [perimetro.md](perimetro.md).
 - **La finestra oltre l'apertura**: le catture mostrano la schermata iniziale di ogni app, non le sue funzioni.
 - **Richieste a GitHub**: con le 18 app che ora hanno `reviewed_recipe_on` su Linux, il ripiego di #105 chiede la lista delle versioni di ognuna quando l'ultima release non ha ricevuta; la lista salvata vale un'ora, ma con la quota anonima (60 richieste all'ora) il carico c'è. Non misurato.

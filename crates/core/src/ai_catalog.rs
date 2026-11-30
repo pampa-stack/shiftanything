@@ -203,8 +203,8 @@ pub fn is_declared(spdx: Option<&str>) -> bool {
 /// «e» as a conjunction is correct and cannot be banned wholesale: the stampo «e» for «è» is caught by the
 /// other words in the same sentence (e.g. «puo») and by the rewrite; here only unambiguous forms.
 const ACCENTI_VIETATI: [&str; 25] = [
-    "puo", "gia", "perche", "cioe", "cosi", "piu", "sara", "avra", "cio", "pero", "affinche", "poiche",
-    "giu", "dovra", "potra", "fara", "vorra", "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche",
+    "puo", "gia", "perche", "cioe", "cosi", "piu", "sara", "avra", "cio", "pero", "affinche", "poiche", "giu", "dovra", "potra", "fara", "vorra",
+    "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche",
 ];
 /// Stampo sentence describing any entry as a standalone installable tool: it betrays the kind (a guide is not installed).
 const STAMPO_INSTALLABILE: [&str; 2] = ["si installa e si usa come strumento a parte", "installed and used as a tool of its own"];
@@ -365,7 +365,12 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
         }
         let tutto = format!(
             "{} {} {} {} {} {}",
-            entry.text.beginner.it, entry.text.beginner.en, entry.text.intermediate.it, entry.text.intermediate.en, entry.text.expert.it, entry.text.expert.en
+            entry.text.beginner.it,
+            entry.text.beginner.en,
+            entry.text.intermediate.it,
+            entry.text.intermediate.en,
+            entry.text.expert.it,
+            entry.text.expert.en
         )
         .to_lowercase();
         if STAMPO_INSTALLABILE.iter().any(|stampo| tutto.contains(stampo)) {

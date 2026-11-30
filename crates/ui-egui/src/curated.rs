@@ -371,7 +371,7 @@ impl LauncherUi {
             entry.installed.is_none()
                 && self.platform.is_some_and(|platform| {
                     let stems: Vec<_> = entry.app.stems().collect();
-                    !artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform)
+                    !artcraft_launcher_core::platform::offered_on(entry.app.id, &stems, platform)
                 })
         });
         if unsupported || missing_recipe {

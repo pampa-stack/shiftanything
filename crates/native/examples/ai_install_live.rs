@@ -103,7 +103,8 @@ fn main() -> Result<(), String> {
         "undo" => {
             for tool in &tools {
                 let path = roots.config_path(*tool, scope)?;
-                undo(&roots, &path)?;
+                let owner = spec.mcp.as_ref().map(|m| m.name.clone()).unwrap_or_default();
+                undo(&roots, &path, &owner)?;
                 println!("{} undone ({})", tool.program_id(), path.display());
             }
         }

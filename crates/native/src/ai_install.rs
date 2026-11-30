@@ -70,6 +70,9 @@ fn bytes_hash(bytes: &[u8]) -> String {
 /// One recorded write: the backup taken before it and the hash of the file as written.
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 struct BackupEntry {
+    /// The server whose install/remove made this write: undo may only invert its own.
+    #[serde(default)]
+    owner: String,
     file: Option<String>,
     after: String,
     undone: bool,
@@ -107,19 +110,24 @@ pub fn backup(roots: &AiRoots, config: &Path) -> Result<Option<String>, String> 
 }
 
 /// Record a finished write in the manifest, so [`undo`] can invert exactly this write.
-pub fn note_write(roots: &AiRoots, config: &Path, backup_file: Option<String>) -> Result<(), String> {
+pub fn note_write(roots: &AiRoots, config: &Path, backup_file: Option<String>, owner: &str) -> Result<(), String> {
     let mut entries = load_manifest(roots, config);
-    entries.push(BackupEntry { file: backup_file, after: file_hash(config).unwrap_or_default(), undone: false });
+    entries.push(BackupEntry { owner: owner.to_string(), file: backup_file, after: file_hash(config).unwrap_or_default(), undone: false });
     save_manifest(roots, config, &entries)
 }
 
 /// Undo the most recent not-yet-undone write to `config`. Refused when the file changed
 /// since that write, so undo never erases newer changes by the client or the user.
-pub fn undo(roots: &AiRoots, config: &Path) -> Result<(), String> {
+pub fn undo(roots: &AiRoots, config: &Path, owner: &str) -> Result<(), String> {
     let mut entries = load_manifest(roots, config);
-    let Some(index) = entries.iter().rposition(|e| !e.undone) else {
+    let Some(index) = entries.iter().rposition(|e| !e.undone && e.owner == owner) else {
         return Err(format!("no backup to restore for {}", config.display()));
     };
+    // Only the newest write on the file can be inverted: undoing an older one would
+    // silently remove a later install of another entry on the same file.
+    if entries.iter().rposition(|e| !e.undone) != Some(index) {
+        return Err("a later install changed this file after this one; undo that one first".into());
+    }
     if file_hash(config).as_deref() != Some(entries[index].after.as_str()) {
         return Err(format!("{} changed since the install; undo is refused so newer changes are kept", config.display()));
     }
@@ -222,7 +230,7 @@ pub fn install_mcp(
         let next = insert_toml_table(&text, spec);
         toml::from_str::<toml::Value>(&next).map_err(|e| format!("internal: rendered TOML does not parse ({e})"))?;
         crate::paths::write_atomic(&path, next.as_bytes())?;
-        note_write(roots, &path, bak)?;
+        note_write(roots, &path, bak, &spec.name)?;
         return Ok(Detection::Installed);
     }
     let mut root = read_json_config(&path)?.unwrap_or_default();
@@ -247,7 +255,7 @@ pub fn install_mcp(
     let bak = backup(roots, &path)?;
     let text = serde_json::to_string_pretty(&Value::Object(root)).map_err(|e| e.to_string())?;
     crate::paths::write_atomic(&path, text.as_bytes())?;
-    note_write(roots, &path, bak)?;
+    note_write(roots, &path, bak, &spec.name)?;
     Ok(Detection::Installed)
 }
 
@@ -273,7 +281,7 @@ pub fn remove_mcp(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &Mcp
         }
         let bak = backup(roots, &path)?;
         crate::paths::write_atomic(&path, next.as_bytes())?;
-        note_write(roots, &path, bak)?;
+        note_write(roots, &path, bak, &spec.name)?;
         // Re-read what was actually written and confirm the entry is gone.
         if mcp_state(roots, tool, scope, spec)? != Detection::NotInstalled {
             return Err(format!("the `{}` server is still in {} after removal", spec.name, path.display()));
@@ -287,7 +295,7 @@ pub fn remove_mcp(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &Mcp
     let bak = backup(roots, &path)?;
     let text = serde_json::to_string_pretty(&Value::Object(root)).map_err(|e| e.to_string())?;
     crate::paths::write_atomic(&path, text.as_bytes())?;
-    note_write(roots, &path, bak)?;
+    note_write(roots, &path, bak, &spec.name)?;
     Ok(Detection::NotInstalled)
 }
 

@@ -484,7 +484,8 @@ pub fn ai_undo(
     }
     let roots = roots_for(isolated, &root, project_path)?;
     let path = roots.config_path(tool, scope)?;
-    undo(&roots, &path)
+    let owner = artcraft_launcher_core::ai_install::install_spec(&entry_id).and_then(|s| s.mcp.as_ref()).map(|m| m.name.clone()).unwrap_or_default();
+    undo(&roots, &path, &owner)
 }
 
 /// The native folder picker («Scegli cartella»). `None` when the user cancels.

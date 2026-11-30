@@ -47,7 +47,7 @@ fn existing_content_and_comments_survive_and_undo_restores() {
     assert_eq!(root["other"], 1);
     assert!(backup_dir(&r).read_dir().unwrap().next().is_some());
     assert!(!path.with_file_name(".claude.json.bak-211").exists() || true);
-    undo(&r, &path).unwrap();
+    undo(&r, &path, "markitdown").unwrap();
     let root: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     assert!(root["mcpServers"].get("markitdown").is_none());
     // TOML: a comment and another table survive install and removal.
@@ -200,7 +200,7 @@ fn undo_refuses_when_the_file_changed_after_our_write() {
     std::fs::write(&path, "{}").unwrap();
     install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &spec(), &BTreeMap::new(), false).unwrap();
     std::fs::write(&path, "{\"mcpServers\": {\"other\": {\"command\": \"x\"}}}").unwrap();
-    assert!(undo(&r, &path).unwrap_err().contains("changed since"));
+    assert!(undo(&r, &path, "markitdown").unwrap_err().contains("changed since"));
     assert!(std::fs::read_to_string(&path).unwrap().contains("other"));
 }
 
@@ -215,14 +215,17 @@ fn two_installs_on_one_file_undo_in_reverse_and_only_once_each() {
     let mut second = spec();
     second.name = "other-server".into();
     install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &second, &BTreeMap::new(), false).unwrap();
+    // Undoing the first entry while the second is newer is refused: B is not touched.
+    assert!(undo(&r, &path, "markitdown").unwrap_err().contains("later install"));
+    assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &second).unwrap(), Detection::Installed);
     // Undo removes only the second install; the first stays.
-    undo(&r, &path).unwrap();
+    undo(&r, &path, "other-server").unwrap();
     assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &spec()).unwrap(), Detection::Installed);
     assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &second).unwrap(), Detection::NotInstalled);
     // A second undo removes the first; a third has nothing left and refuses.
-    undo(&r, &path).unwrap();
+    undo(&r, &path, "markitdown").unwrap();
     assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &spec()).unwrap(), Detection::NotInstalled);
-    assert!(undo(&r, &path).is_err());
+    assert!(undo(&r, &path, "markitdown").is_err());
     // Backups live in the launcher's folder, never next to the configuration.
     assert!(backup_dir(&r).starts_with(&r.config_dir));
     assert!(!dir.path().join("home").join(".claude.json.bak-211").exists());

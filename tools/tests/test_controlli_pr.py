@@ -15,6 +15,8 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 import controlli_pr as checks
 
 ROOT = Path(__file__).resolve().parents[2]

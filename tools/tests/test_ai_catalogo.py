@@ -11,6 +11,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 import ai_catalogo as tool
 
 OGGI = datetime.date(2026, 11, 29)

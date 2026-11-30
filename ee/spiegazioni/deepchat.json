@@ -1,0 +1,587 @@
+{
+ "checked": {
+  "commit": "ef05d5368f8680d0f532eb55a0c732d7a7a24518",
+  "content_sha256": "4aa253e1cb884cdcdd5648fe4642b2359c9251aacd3daa9fb2b08400859a1dab"
+ },
+ "commit": "ef05d5368f8680d0f532eb55a0c732d7a7a24518",
+ "faq": [
+  {
+   "answer": {
+    "en": "DeepChat is for chatting with AI models and agents, including tools and sessions that can be resumed later.",
+    "it": "DeepChat serve a chattare con modelli di intelligenza artificiale e con agenti, anche con strumenti e sessioni che si possono riprendere più tardi."
+   },
+   "cites": [
+    {
+     "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "DeepChat is an open-source, local-first AI agent desktop client"
+    },
+    {
+     "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+     "lines": "56",
+     "path": "README.md",
+     "quote": "so context, tool calls, requests, and results stay recoverable"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "App files sit in the data folder that Electron assigns to the app, and settings go through the `SettingsStore` storage layer. Among the outbound connections shown by the cited files are requests to the model providers you configure and Ollama model downloads managed by the app.",
+    "it": "I file dell'app stanno nella cartella dati che Electron assegna all'app, e le impostazioni passano dal deposito `SettingsStore`. Tra le uscite verso servizi esterni che i file citati mostrano ci sono le richieste ai fornitori di modelli che configuri e i download di modelli Ollama gestiti dall'app."
+   },
+   "cites": [
+    {
+     "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+     "lines": "34",
+     "path": "src/main/appMain.ts",
+     "quote": "process.env.DEEPCHAT_USER_DATA_DIR = app.getPath('userData')"
+    },
+    {
+     "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+     "lines": "117",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "通用 `SettingsStore` 和 `SecretStore` 只提供底层存储"
+    },
+    {
+     "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+     "lines": "87",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "Provider/model 配置、实例、请求和认证"
+    },
+    {
+     "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+     "lines": "145",
+     "path": "README.md",
+     "quote": "Control and manage Ollama model downloads"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Windows, macOS or Linux and, for online models, an API key from a provider; alternatively you need Ollama set up locally.",
+    "it": "Ti serve un computer con Windows, macOS o Linux e, per i modelli online, una chiave API di un fornitore; in alternativa serve Ollama configurato in locale."
+   },
+   "cites": [
+    {
+     "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+     "lines": "164",
+     "path": "README.md",
+     "quote": "Multi-Platform Support**: Windows, macOS, Linux"
+    },
+    {
+     "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+     "lines": "116",
+     "path": "README.md",
+     "quote": "Add your API keys or configure local Ollama"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "deepchat",
+ "model": "claude-haiku-5-5",
+ "release": "v1.1.4",
+ "repo": "https://github.com/ThinkInAIXYZ/deepchat",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "113",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`MainDatabase` 只负责连接、事务、schema、诊断、修复、备份和 reopen"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "98",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "SQLite 连接、schema，以及各模块自己的 table 访问"
+      }
+     ],
+     "text": {
+      "en": "`MainDatabase` handles connection, transactions, schema and backups, while tables stay with each module.",
+      "it": "`MainDatabase` gestisce connessione, transazioni, schema e backup, mentre le tabelle restano ai singoli moduli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "142",
+       "path": "src/main/appMain.ts",
+       "quote": "const requestUpdateInstall = async (installAction: () => void): Promise<void> => {"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "154",
+       "path": "src/main/appMain.ts",
+       "quote": "actionClaim = await activeMainProcess.stop('update_install')"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "163",
+       "path": "src/main/appMain.ts",
+       "quote": "await actionClaim.run(installAction)"
+      }
+     ],
+     "text": {
+      "en": "`requestUpdateInstall` stops the app process before running the update installation.",
+      "it": "`requestUpdateInstall` ferma il processo dell'app prima di eseguire l'installazione dell'aggiornamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "22",
+       "path": "src/main/appMain.ts",
+       "quote": "export function startApp(): void {"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "56",
+       "path": "src/main/appMain.ts",
+       "quote": "process.on('uncaughtException', (error) => {"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "57",
+       "path": "src/main/appMain.ts",
+       "quote": "reportMainProcessFatal('process.uncaught_exception', error)"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "55",
+       "path": "src/main/appMain.ts",
+       "quote": "Handle unhandled exceptions to prevent app crash or error dialogs"
+      }
+     ],
+     "text": {
+      "en": "`startApp` registers a handler for uncaught exceptions that passes them to `reportMainProcessFatal`.",
+      "it": "`startApp` registra un gestore per le eccezioni non gestite, che le passa a `reportMainProcessFatal`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "84",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "window、tab、tray、shortcut、floating、browser、renderer binding"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "85",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Session 生命周期、Turn、查询、长期数据和删除规则"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "87",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Provider/model 配置、实例、请求和认证"
+      }
+     ],
+     "text": {
+      "en": "The program is split into parts: windows, chat sessions, models and data.",
+      "it": "Il programma è diviso in parti: finestre, sessioni di chat, modelli e dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "98",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "SQLite 连接、schema，以及各模块自己的 table 访问"
+      },
+      {
+       "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+       "lines": "82",
+       "path": "README.md",
+       "quote": "Local data storage and network proxy support"
+      }
+     ],
+     "text": {
+      "en": "App data goes into a local SQLite database, and each module handles its own tables.",
+      "it": "I dati dell'app finiscono in un database SQLite locale, e ciascun modulo gestisce le proprie tabelle."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "122",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Renderer 调用使用 `src/shared/contracts/` 中的 typed route"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "123",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "各模块在自己的 `routes.ts` 创建 route map"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "124",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "发给 renderer 的通知使用 typed event envelope"
+      }
+     ],
+     "text": {
+      "en": "The interface talks to the program through requests and notifications with defined types.",
+      "it": "L'interfaccia parla con il programma tramite richieste e notifiche con tipi definiti."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "307",
+       "path": "docs/design-system.md",
+       "quote": "`--dc-motion-fast` | 140ms | hover、轻量内容切换"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "308",
+       "path": "docs/design-system.md",
+       "quote": "`--dc-motion-default` | 220ms | 面板开合、toggle"
+      }
+     ],
+     "text": {
+      "en": "Motion uses fixed durations, for example `--dc-motion-fast` at 140 milliseconds and `--dc-motion-default` at 220.",
+      "it": "I movimenti usano durate fisse, per esempio `--dc-motion-fast` a 140 millisecondi e `--dc-motion-default` a 220."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "296",
+       "path": "docs/design-system.md",
+       "quote": "`--dc-z-modal` | 100 | Dialog"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "299",
+       "path": "docs/design-system.md",
+       "quote": "禁止使用 `--dc-z-toast`"
+      }
+     ],
+     "text": {
+      "en": "The `--dc-z-modal` layer is 100 for dialogs, while `--dc-z-toast` must not be used for popovers.",
+      "it": "Il livello `--dc-z-modal` vale 100 per le finestre di dialogo, mentre `--dc-z-toast` non va usato per i popover."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "570",
+       "path": "docs/design-system.md",
+       "quote": "按钮一律用 `DcButton`"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "542",
+       "path": "docs/design-system.md",
+       "quote": "`DcButton`（唯一按钮）"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "546",
+       "path": "docs/design-system.md",
+       "quote": "`loading` 内建 Spinner"
+      }
+     ],
+     "text": {
+      "en": "`DcButton` is the single component for buttons, with icon, tooltip, label and loading state.",
+      "it": "`DcButton` è il componente unico per i pulsanti, con icona, tooltip, etichetta e stato di caricamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "547",
+       "path": "docs/design-system.md",
+       "quote": "`DcStatusPill` | `@dc-ui/components/status-pill` | 六状态"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "547",
+       "path": "docs/design-system.md",
+       "quote": "六状态（neutral/active/success/warning/danger/disabled）"
+      }
+     ],
+     "text": {
+      "en": "`DcStatusPill` shows status with six values: neutral, active, success, warning, danger and disabled.",
+      "it": "`DcStatusPill` mostra lo stato con sei valori: neutro, attivo, successo, avviso, pericolo e disabilitato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "231",
+       "path": "docs/design-system.md",
+       "quote": "通过 `.dark` / `[data-theme='dark']` 选择器触发"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "231",
+       "path": "docs/design-system.md",
+       "quote": "同时保留 `prefers-color-scheme` 媒体查询作为系统级兜底"
+      }
+     ],
+     "text": {
+      "en": "The interface has a light and a dark theme, and the dark one can also follow the system setting.",
+      "it": "L'interfaccia ha un tema chiaro e uno scuro, e quello scuro può seguire anche l'impostazione del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "70",
+       "path": "docs/design-system.md",
+       "quote": "`background` | `#ffffff` | `#191b1d` | Main reading canvas"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "83",
+       "path": "docs/design-system.md",
+       "quote": "Blue primary actions; white foreground"
+      }
+     ],
+     "text": {
+      "en": "The background is white in the light theme and a very dark grey in the dark one, while action buttons are blue.",
+      "it": "Lo sfondo è bianco nel tema chiaro e grigio molto scuro in quello scuro, mentre i pulsanti di azione sono blu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "272",
+       "path": "docs/design-system.md",
+       "quote": "基准 `--radius: 0.75rem`（12px）"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "267",
+       "path": "docs/design-system.md",
+       "quote": "`--radius-sm` | `calc(var(--radius) - 4px)` | 8px"
+      },
+      {
+       "blob": "c51b03d12cde767b0392f5b4faf3a78d2bf77da9",
+       "lines": "270",
+       "path": "docs/design-system.md",
+       "quote": "`--radius-xl` | `calc(var(--radius) + 4px)` | 16px"
+      }
+     ],
+     "text": {
+      "en": "Rounded corners start from a base size of 12 pixels, with variants from 8 to 16 pixels.",
+      "it": "Gli angoli arrotondati partono da una misura base di 12 pixel, con varianti da 8 a 16 pixel."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "22",
+       "path": "src/main/appMain.ts",
+       "quote": "export function startApp(): void {"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "84",
+       "path": "src/main/appMain.ts",
+       "quote": "const gotSingleInstanceLock = app.requestSingleInstanceLock()"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "116",
+       "path": "src/main/appMain.ts",
+       "quote": "app.on('open-url', (event, url) => {"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "48",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "负责 Electron 进程入口、single-instance、deeplink 缓存和退出请求"
+      }
+     ],
+     "text": {
+      "en": "`startApp` checks the single instance with `gotSingleInstanceLock`, then handles deep links.",
+      "it": "`startApp` controlla l'istanza unica con `gotSingleInstanceLock`, poi gestisce i deep link."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "172",
+       "path": "src/main/appMain.ts",
+       "quote": "app.whenReady().then(async () => {"
+      },
+      {
+       "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
+       "lines": "175",
+       "path": "src/main/appMain.ts",
+       "quote": "mainProcess = await startMainProcess("
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "52",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`startMainProcess()` 只返回 `MainProcessControl`"
+      }
+     ],
+     "text": {
+      "en": "When Electron is ready, appMain calls `startMainProcess`, which returns a `MainProcessControl`.",
+      "it": "Quando Electron è pronto, appMain chiama `startMainProcess`, che restituisce un `MainProcessControl`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "71",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`AgentManager` 根据 `AgentDescriptor.kind` 选择两套独立实现"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "76",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "一个已载入的 Session 只有一个对应 instance"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "73",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "`DeepChatAgentRuntime`、`DeepChatAgentInstance` 和 `DeepChatLoopEngine`"
+      }
+     ],
+     "text": {
+      "en": "`AgentManager` picks between a DeepChat agent and an ACP agent by type, and a loaded session has one agent instance.",
+      "it": "`AgentManager` sceglie tra un agente DeepChat e un agente ACP in base al tipo, e una sessione caricata ha una sola istanza di agente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "27",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "它创建模块、传入明确依赖、注册 route"
+      },
+      {
+       "blob": "a43eabde627d1c49a720eac38340747aa058e355",
+       "lines": "28",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "也不提供按名称查找模块的方法"
+      }
+     ],
+     "text": {
+      "en": "The composition file creates the modules, passes their explicit dependencies and registers routes, but offers no lookup of modules by name.",
+      "it": "Il file composition crea i moduli, collega le loro dipendenze e registra le route, ma non offre una ricerca dei moduli per nome."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "DeepChat is an open-source, local-first AI agent desktop client"
+      }
+     ],
+     "text": {
+      "en": "DeepChat is a desktop app, open source and built to work locally, that brings together chats with AI models, tools and agents.",
+      "it": "DeepChat è un'app desktop open source, pensata per lavorare in locale, che riunisce chat con modelli di intelligenza artificiale, strumenti e agenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+       "lines": "116",
+       "path": "README.md",
+       "quote": "Add your API keys or configure local Ollama"
+      }
+     ],
+     "text": {
+      "en": "To start, enter the API key of a model provider or set up Ollama on your computer.",
+      "it": "Per iniziare inserisci la chiave API di un fornitore di modelli oppure configura Ollama sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+       "lines": "209",
+       "path": "README.md",
+       "quote": "Remote endpoints can bind to one DeepChat session"
+      },
+      {
+       "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+       "lines": "209",
+       "path": "README.md",
+       "quote": "Supported channels include Telegram, Feishu/Lark, QQBot, Discord, and WeChat iLink"
+      }
+     ],
+     "text": {
+      "en": "You can also control a DeepChat session from messaging apps such as Telegram or Discord.",
+      "it": "Puoi anche controllare una sessione di DeepChat da app di messaggistica come Telegram o Discord."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "so context, tool calls, requests, and results stay recoverable"
+      }
+     ],
+     "text": {
+      "en": "Sessions can be resumed later, because the program keeps the context and tool results.",
+      "it": "Le sessioni possono essere riprese più tardi, perché il programma conserva il contesto e i risultati degli strumenti."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.1.4"
+}

@@ -1,0 +1,593 @@
+{
+ "checked": {
+  "commit": "d42ec3be6c4354b85d894b68f8c1571bdbfa6026",
+  "content_sha256": "02e73b5cda912427ea5f7ac9926977534e20d9b982f5a64898cc9aeb2eb40e9a"
+ },
+ "commit": "d42ec3be6c4354b85d894b68f8c1571bdbfa6026",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for writing and editing Markdown files on a Mac. The README presents it as a free, open source editor for macOS.",
+    "it": "Serve a scrivere e modificare file Markdown su Mac. Il README la presenta come editor gratuito e open source per macOS."
+   },
+   "cites": [
+    {
+     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+     "lines": "10",
+     "path": "README.md",
+     "quote": "MarkEdit is a free and **open-source** Markdown editor, for macOS."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The README says the app does not collect any user data. Theme choices are read from the app preferences, and extension secrets go to the macOS Keychain, without syncing between devices. The README also says the app checks for updates by itself, which is a communication with an online service.",
+    "it": "Il README dichiara che l'app non raccoglie dati dell'utente. Le scelte di tema si leggono dalle preferenze dell'app, e i segreti delle estensioni finiscono nel Keychain di macOS, senza sincronizzazione tra dispositivi. Il README dice anche che l'app controlla da sola gli aggiornamenti: è una comunicazione verso un servizio online."
+   },
+   "cites": [
+    {
+     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+     "lines": "35",
+     "path": "README.md",
+     "quote": "Privacy-focused: doesn't collect any user data"
+    },
+    {
+     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+     "lines": "55",
+     "path": "README.md",
+     "quote": "MarkEdit checks for updates automatically"
+    },
+    {
+     "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+     "lines": "308",
+     "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+     "quote": "withName(AppPreferences.Editor.lightTheme)"
+    },
+    {
+     "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
+     "lines": "90",
+     "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
+     "quote": "kSecAttrSynchronizable as String: false,"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 26.0 or later, as the README badge shows. For older macOS versions the README points to separate releases.",
+    "it": "Serve un Mac con macOS 26.0 o successivo, come indica il badge del README. Per le versioni più vecchie di macOS il README rimanda a release separate."
+   },
+   "cites": [
+    {
+     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "Platform-macOS_26.0+"
+    },
+    {
+     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+     "lines": "57",
+     "path": "README.md",
+     "quote": "For older macOS:"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "markedit",
+ "model": "claude-haiku-5-5",
+ "release": "1.37.1",
+ "repo": "https://github.com/MarkEdit-app/MarkEdit",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1ee839cd7c38789fd9eebcab821778b6b41d6ebb",
+       "lines": "12",
+       "path": "MarkEditCore/Sources/EditorConfig.swift",
+       "quote": "public struct EditorConfig: Encodable, Sendable {"
+      },
+      {
+       "blob": "1ee839cd7c38789fd9eebcab821778b6b41d6ebb",
+       "lines": "102",
+       "path": "MarkEditCore/Sources/EditorConfig.swift",
+       "quote": "public func encode(to encoder: any Encoder) throws {"
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "169",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "Reconfigure, window.config might have changed"
+      }
+     ],
+     "text": {
+      "en": "`EditorConfig` is an Encodable struct that collects the settings and sends them to the web view.",
+      "it": "`EditorConfig` è una struct Encodable che raccoglie le impostazioni e le invia alla vista web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "59",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "export async function resetEditor("
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "94",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "tryGetEditor()?.destroy();"
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "96",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "state: EditorState.create({"
+      }
+     ],
+     "text": {
+      "en": "`resetEditor` destroys the previous view through `tryGetEditor` and creates a new EditorView using `EditorState`.",
+      "it": "`resetEditor` chiude la vista precedente con `tryGetEditor` e crea un nuovo EditorView usando `EditorState`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
+       "lines": "30",
+       "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
+       "quote": "actor KeychainSecretStorage {"
+      },
+      {
+       "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
+       "lines": "120",
+       "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
+       "quote": "SecItemAdd(attributes as CFDictionary, nil)"
+      },
+      {
+       "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
+       "lines": "124",
+       "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
+       "quote": "SecItemUpdate(query as CFDictionary, attributes as CFDictionary)"
+      }
+     ],
+     "text": {
+      "en": "`KeychainSecretStorage` is an actor that stores values through the `SecItemAdd` and `SecItemUpdate` calls.",
+      "it": "`KeychainSecretStorage` è un actor che salva i valori con le chiamate `SecItemAdd` e `SecItemUpdate`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "202",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "guard let path = Bundle.main.executablePath else {"
+      },
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "206",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "return FileManager.default.isExecutableFile(atPath: path) ? path : nil"
+      }
+     ],
+     "text": {
+      "en": "installerPath uses the app executable as the installer, after checking that it is executable.",
+      "it": "installerPath usa l'eseguibile dell'app come installer, dopo aver controllato che sia eseguibile."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+       "lines": "41",
+       "path": "README.md",
+       "quote": "Complex editing like multi-caret and code folding is built on"
+      }
+     ],
+     "text": {
+      "en": "Advanced editing features, such as multiple cursors and code folding, are built with CodeMirror 6.",
+      "it": "Le funzioni di modifica avanzate, come più cursori e il ripiegamento del codice, sono costruite con CodeMirror 6."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ee839cd7c38789fd9eebcab821778b6b41d6ebb",
+       "lines": "6",
+       "path": "MarkEditCore/Sources/EditorConfig.swift",
+       "quote": "Don't modify this file manually, it's auto generated."
+      }
+     ],
+     "text": {
+      "en": "The file that defines the editor configuration is generated automatically and should not be edited by hand.",
+      "it": "Il file che definisce la configurazione dell'editor è generato automaticamente e non va modificato a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ee839cd7c38789fd9eebcab821778b6b41d6ebb",
+       "lines": "12",
+       "path": "MarkEditCore/Sources/EditorConfig.swift",
+       "quote": "public struct EditorConfig: Encodable, Sendable {"
+      },
+      {
+       "blob": "1ee839cd7c38789fd9eebcab821778b6b41d6ebb",
+       "lines": "27",
+       "path": "MarkEditCore/Sources/EditorConfig.swift",
+       "quote": "let fontSize: Double"
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "169",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "Reconfigure, window.config might have changed"
+      }
+     ],
+     "text": {
+      "en": "Editor settings such as theme, text size and line numbers pass from the Mac side to the web side.",
+      "it": "Le impostazioni dell'editor, come tema, dimensione del testo e numeri di riga, passano dalla parte Mac alla parte web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "59",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "export async function resetEditor("
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "94",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "tryGetEditor()?.destroy();"
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "95",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "window.editor = new EditorView({"
+      }
+     ],
+     "text": {
+      "en": "When the editor is reset with new text, the previous web view is destroyed and created again.",
+      "it": "Quando l'editor viene reimpostato con un nuovo testo, la vista web precedente viene distrutta e ricreata."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "12",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "let editorTheme: String"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "15",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "let colorPattern: [String]"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "32",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "Illustration of the theme's color pattern."
+      }
+     ],
+     "text": {
+      "en": "`AppTheme` holds `editorTheme`, the editor theme name, and `colorPattern`, the color list used for the preview.",
+      "it": "`AppTheme` contiene `editorTheme`, il nome del tema dell'editor, e `colorPattern`, la lista di colori per l'anteprima."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "77c27e9bd632496608d023656102773c3eb8e2bb",
+       "lines": "1",
+       "path": "CoreEditor/src/styling/themes/colors.ts",
+       "quote": "const lightBase = {"
+      },
+      {
+       "blob": "77c27e9bd632496608d023656102773c3eb8e2bb",
+       "lines": "12",
+       "path": "CoreEditor/src/styling/themes/colors.ts",
+       "quote": "const darkBase = {"
+      }
+     ],
+     "text": {
+      "en": "In colors.ts, `lightBase` and `darkBase` are two sets of base colors, one for the light theme and one for the dark theme.",
+      "it": "In colors.ts, `lightBase` e `darkBase` sono due set di colori di base, uno per il tema chiaro e uno per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe6dd3bbe8b06f383534655b7853d05bec88f01d",
+       "lines": "39",
+       "path": "CoreEditor/src/styling/themes/index.ts",
+       "quote": "export function loadTheme(name: string): EditorTheme {"
+      },
+      {
+       "blob": "fe6dd3bbe8b06f383534655b7853d05bec88f01d",
+       "lines": "40",
+       "path": "CoreEditor/src/styling/themes/index.ts",
+       "quote": "return (themes[name] ?? GitHubLight)();"
+      }
+     ],
+     "text": {
+      "en": "`loadTheme` looks up the theme by name in the `themes` map and falls back to `GitHubLight` when the name is unknown.",
+      "it": "`loadTheme` cerca il tema per nome nella mappa `themes` e ripiega su `GitHubLight` se il nome non esiste."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "98",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "static var allCases: [AppTheme] {"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "23",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "static func withName(_ name: String) -> Self {"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "24",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "allCases.first { $0.editorTheme == name } ?? GitHubLight"
+      }
+     ],
+     "text": {
+      "en": "`allCases` lists the sixteen themes, and `withName` falls back to `GitHubLight` when no name matches.",
+      "it": "`allCases` elenca i sedici temi, e `withName` ripiega su `GitHubLight` se il nome non trova corrispondenze."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "98",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "static var allCases: [AppTheme] {"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "11",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "let isDark: Bool"
+      }
+     ],
+     "text": {
+      "en": "MarkEdit lists sixteen editor themes, some light and some dark.",
+      "it": "MarkEdit elenca sedici temi per l'editor, alcuni chiari e altri scuri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "14",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "let windowBackground: NSColor"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "147",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "windowBackground: NSColor(hexCode: 0x1f1f24),"
+      }
+     ],
+     "text": {
+      "en": "The chosen theme also sets the window background color.",
+      "it": "Il tema scelto imposta anche il colore di sfondo della finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "20",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "NSApplication.shared.isDarkMode ? darkTheme : lightTheme"
+      }
+     ],
+     "text": {
+      "en": "Windows follow the light or dark appearance of macOS.",
+      "it": "Le finestre seguono il tema chiaro o scuro di macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "308",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "withName(AppPreferences.Editor.lightTheme)"
+      },
+      {
+       "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
+       "lines": "312",
+       "path": "MarkEditMac/Sources/Main/AppTheme.swift",
+       "quote": "withName(AppPreferences.Editor.darkTheme)"
+      }
+     ],
+     "text": {
+      "en": "The editor theme is chosen with two separate settings, one for light and one for dark.",
+      "it": "Il tema dell'editor si sceglie con due impostazioni separate, una per il chiaro e una per lo scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "17",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "final class UpdateService: NSObject, UpdateInstalling {"
+      },
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "15",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "XPC service that stages updates and starts the detached installer."
+      }
+     ],
+     "text": {
+      "en": "`UpdateService` is an XPC service that prepares updates and starts the installer in a detached way.",
+      "it": "`UpdateService` è un servizio XPC che prepara gli aggiornamenti e avvia l'installer in modo distaccato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "209",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "Spawns a new session that survives the XPC service."
+      },
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "218",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "let flagsResult = posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETSID))"
+      }
+     ],
+     "text": {
+      "en": "spawnDetached uses posix_spawn with the SETSID attribute to create a session separate from the app.",
+      "it": "spawnDetached usa posix_spawn con l'attributo SETSID per creare una sessione separata dall'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "151",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "let process = Process()"
+      },
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "153",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "process.arguments = [\"-x\", \"-k\", archivePath, directory.path(percentEncoded: false)]"
+      }
+     ],
+     "text": {
+      "en": "extract runs the system ditto utility to unpack the downloaded archive into the staging folder.",
+      "it": "extract lancia l'utility di sistema ditto per scompattare l'archivio scaricato nella cartella di staging."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "163",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "/// Removes quarantine so Gatekeeper permits relaunch."
+      },
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "176",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "_ = removexattr(path, \"com.apple.quarantine\", XATTR_NOFOLLOW)"
+      }
+     ],
+     "text": {
+      "en": "clearQuarantine removes the quarantine attribute from the extracted files so Gatekeeper allows the relaunch.",
+      "it": "clearQuarantine rimuove l'attributo di quarantena dai file estratti, così Gatekeeper permette il riavvio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "MarkEdit is a free and **open-source** Markdown editor, for macOS."
+      }
+     ],
+     "text": {
+      "en": "MarkEdit is a free, open source Markdown editor for macOS.",
+      "it": "MarkEdit è un editor Markdown gratuito e open source per macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+       "lines": "35",
+       "path": "README.md",
+       "quote": "Privacy-focused: doesn't collect any user data"
+      }
+     ],
+     "text": {
+      "en": "The README says the app does not collect any user data.",
+      "it": "Il README dichiara che l'app non raccoglie dati dell'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "179853eecc4f16d19dc214737d15e91e88514908",
+       "lines": "55",
+       "path": "README.md",
+       "quote": "MarkEdit checks for updates automatically"
+      }
+     ],
+     "text": {
+      "en": "The app checks by itself whether updates are available.",
+      "it": "L'app controlla da sola se sono disponibili aggiornamenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50682f4bb33f353a74830de31dcf2bff027fa2de",
+       "lines": "15",
+       "path": "UpdateInstaller/UpdateService.swift",
+       "quote": "XPC service that stages updates and starts the detached installer."
+      }
+     ],
+     "text": {
+      "en": "When an update exists, a separate component prepares the new version and starts the installation.",
+      "it": "Quando c'è un aggiornamento, un componente separato prepara la nuova versione e avvia l'installazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.37.1"
+}

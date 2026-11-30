@@ -1,0 +1,569 @@
+{
+ "checked": {
+  "commit": "4acc293c2ec941ac1400837ee7e3ab51780399f8",
+  "content_sha256": "0cba2dc10c66e119456bc831aa04836617a21b85542eeaa542855a305f924797"
+ },
+ "commit": "4acc293c2ec941ac1400837ee7e3ab51780399f8",
+ "faq": [
+  {
+   "answer": {
+    "en": "FigCraft is for designing interfaces and prototypes, as a native app that also works offline.",
+    "it": "FigCraft serve a progettare interfacce e prototipi, come app nativa che funziona anche senza connessione."
+   },
+   "cites": [
+    {
+     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "Interface design and prototyping: open source, collaborative and built in pure Rust."
+    },
+    {
+     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "in a native app that opens instantly and works offline."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The .figcraft files stay on your computer, and the README says there is no telemetry. Settings live in the folder named by FIGCRAFT_CONFIG_DIR, in a portable folder or in the system folder. The Windows block lists an update dependency. The collaboration server handles files and share links.",
+    "it": "I file .figcraft restano sul tuo computer, e il README dichiara nessuna telemetria. Le impostazioni stanno nella cartella indicata da FIGCRAFT_CONFIG_DIR, in una cartella portabile o in quella di sistema. Nel blocco per Windows compare una dipendenza di aggiornamento. Il server di collaborazione gestisce file e link di condivisione."
+   },
+   "cites": [
+    {
+     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+     "lines": "80",
+     "path": "README.md",
+     "quote": "No account, no telemetry, and nothing leaves your computer unless you share a file"
+    },
+    {
+     "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+     "lines": "23",
+     "path": "apps/figcraft/Cargo.toml",
+     "quote": "The suite's settings folder: `FIGCRAFT_CONFIG_DIR`, a portable marker, then the platform folder."
+    },
+    {
+     "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+     "lines": "40",
+     "path": "apps/figcraft/Cargo.toml",
+     "quote": "craft-update = { workspace = true }"
+    },
+    {
+     "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+     "lines": "34",
+     "path": "docs/architecture.md",
+     "quote": "collaboration server (files, share links, persistence"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running macOS, Windows, Linux or FreeBSD, or a browser for the web version. No account is needed.",
+    "it": "Serve un computer con macOS, Windows, Linux o FreeBSD, oppure un browser per la versione web. Non serve un account."
+   },
+   "cites": [
+    {
+     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "macOS · Windows · Linux · FreeBSD · Web"
+    },
+    {
+     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+     "lines": "80",
+     "path": "README.md",
+     "quote": "No account, no telemetry, and nothing leaves your computer unless you share a file"
+    },
+    {
+     "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+     "lines": "34",
+     "path": "docs/architecture.md",
+     "quote": "Desktop app (eframe + wgpu), command line"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "figcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.18.1",
+ "repo": "https://github.com/storytold/figcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "11",
+       "path": "docs/architecture.md",
+       "quote": "`cargo xtask layers` enforces the layering"
+      },
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "11",
+       "path": "docs/architecture.md",
+       "quote": "a crate may depend only on"
+      }
+     ],
+     "text": {
+      "en": "The `cargo xtask layers` command checks the layering: a crate may depend on lower layers.",
+      "it": "Il comando `cargo xtask layers` controlla la stratificazione: un crate può dipendere da strati più bassi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "40",
+       "path": "docs/architecture.md",
+       "quote": "A `Document` holds pages, a persistent map of nodes"
+      },
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "42",
+       "path": "docs/architecture.md",
+       "quote": "styles, variable collections, comments, versions"
+      }
+     ],
+     "text": {
+      "en": "The `Document` struct also collects styles, variable collections, comments and versions.",
+      "it": "La struct `Document` raccoglie anche stili, collezioni di variabili, commenti e versioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+       "lines": "14",
+       "path": "apps/figcraft/Cargo.toml",
+       "quote": "figcraft-engine = { workspace = true }"
+      },
+      {
+       "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+       "lines": "15",
+       "path": "apps/figcraft/Cargo.toml",
+       "quote": "figcraft-ui-egui = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "`figcraft-engine` and `figcraft-ui-egui` are dependencies of the desktop app.",
+      "it": "`figcraft-engine` e `figcraft-ui-egui` sono dipendenze dell'app desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "78",
+       "path": "docs/architecture.md",
+       "quote": "Workspace lints deny `unwrap`, `expect`, `panic!` and friends in shipped code"
+      }
+     ],
+     "text": {
+      "en": "Workspace lints forbid `unwrap`, `expect` and `panic!` in shipped code.",
+      "it": "Le regole del workspace vietano `unwrap`, `expect` e `panic!` nel codice rilasciato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "5",
+       "path": "docs/architecture.md",
+       "quote": "Engine first, a thin swappable UI, everything a command"
+      },
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "12",
+       "path": "docs/architecture.md",
+       "quote": "Nothing below L6 depends on egui, eframe, rfd or winit"
+      }
+     ],
+     "text": {
+      "en": "The app is split into layers: an engine that runs the commands and an interface that can be swapped out.",
+      "it": "L'app è divisa in strati: un motore che esegue i comandi e un'interfaccia che si può sostituire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "26",
+       "path": "docs/architecture.md",
+       "quote": "Native `.figcraft` (zip of `document.json` + images; streamed JSON)"
+      },
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "68",
+       "path": "docs/architecture.md",
+       "quote": "`.figcraft` is the native format (atomic saves, autosave checkpoints"
+      }
+     ],
+     "text": {
+      "en": "A drawing is saved to a .figcraft file, a zip archive with the document inside.",
+      "it": "Un disegno si salva in un file .figcraft, che è un archivio zip con il documento dentro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+       "lines": "14",
+       "path": "apps/figcraft/Cargo.toml",
+       "quote": "figcraft-engine = { workspace = true }"
+      },
+      {
+       "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+       "lines": "15",
+       "path": "apps/figcraft/Cargo.toml",
+       "quote": "figcraft-ui-egui = { workspace = true }"
+      },
+      {
+       "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
+       "lines": "16",
+       "path": "apps/figcraft/Cargo.toml",
+       "quote": "figcraft-collab-net = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The desktop version is made of the engine, the interface and the collaboration module.",
+      "it": "La versione per computer è composta dal motore, dall'interfaccia e dal modulo di collaborazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "33",
+       "path": "docs/architecture.md",
+       "quote": "Live sessions over the network: the WebSocket transport"
+      }
+     ],
+     "text": {
+      "en": "Shared real-time sessions travel over a continuous network connection.",
+      "it": "Le sessioni condivise in tempo reale passano da una connessione in rete, con un canale continuo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "8",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "100",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn light() -> Self {"
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` struct collects the interface colours in two versions, light and dark.",
+      "it": "La struct `Tokens` raccoglie i colori dell'interfaccia in due versioni, chiara e scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "17",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "At least 3:1 against the panels, fields"
+      }
+     ],
+     "text": {
+      "en": "Dimmed text must have at least 3:1 contrast against panels and fields.",
+      "it": "Il testo attenuato deve avere almeno 3:1 di contrasto con pannelli e campi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "61",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const ACCENT: Color32 = Color32::from_rgb(0x00, 0x87, 0x5F);"
+      },
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "58",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const BRAND: Color32 = Color32::from_rgb(0x02, 0xDA, 0x96);"
+      }
+     ],
+     "text": {
+      "en": "`ACCENT` is the outline green and `BRAND` the solid-surface green.",
+      "it": "`ACCENT` è il verde per i contorni, `BRAND` quello per le superfici piene."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "69",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn set_canvas_page(ctx: &Context, page: Color32) {"
+      },
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "68",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "whichever green contrasts more with it"
+      }
+     ],
+     "text": {
+      "en": "`set_canvas_page` picks whichever of the two greens contrasts more with the page.",
+      "it": "`set_canvas_page` sceglie tra i due verdi quello che contrasta di più con la pagina."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Design tokens (UI3 light and dark) and fonts."
+      },
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "100",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn light() -> Self {"
+      }
+     ],
+     "text": {
+      "en": "The interface has a light and a dark theme, both defined by a set of colours.",
+      "it": "L'interfaccia ha un tema chiaro e uno scuro, entrambi definiti da un insieme di colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "57",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "FigCraft's brand green for solid surfaces."
+      },
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "58",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const BRAND: Color32 = Color32::from_rgb(0x02, 0xDA, 0x96);"
+      }
+     ],
+     "text": {
+      "en": "The brand green fills solid surfaces and is the base colour of FigCraft.",
+      "it": "Il verde del marchio riempie le superfici piene ed è il colore di base di FigCraft."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "59",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Contrast-safe green for thin selection outlines and white-on-green labels."
+      },
+      {
+       "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
+       "lines": "60",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "It reaches 4.5:1 on white and 3:1 on the dark canvas."
+      }
+     ],
+     "text": {
+      "en": "Thin outlines use a darker green, chosen to stay readable on white.",
+      "it": "Per i contorni sottili c'è un verde più scuro, pensato per restare leggibile su bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f56f535649fdcbc29b6ce7710163faa008a9ac89",
+       "lines": "1",
+       "path": "crates/engine/src/content/templates/design_system.rs",
+       "quote": "Design system starter: colour and text styles"
+      },
+      {
+       "blob": "f56f535649fdcbc29b6ce7710163faa008a9ac89",
+       "lines": "1",
+       "path": "crates/engine/src/content/templates/design_system.rs",
+       "quote": "a Theme variable collection with Light and Dark"
+      }
+     ],
+     "text": {
+      "en": "The code also includes a design system template for projects, with colours for light and dark themes.",
+      "it": "Il codice contiene anche un modello di design system per i progetti, con colori per il tema chiaro e scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "40",
+       "path": "docs/architecture.md",
+       "quote": "A `Document` holds pages, a persistent map of nodes"
+      }
+     ],
+     "text": {
+      "en": "The document is represented by the `Document` struct, which holds pages and a persistent map of nodes.",
+      "it": "Il documento è rappresentato dalla struct `Document`, che contiene pagine e una mappa persistente di nodi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "Snapshots are cheap (`Arc` and structural sharing)"
+      }
+     ],
+     "text": {
+      "en": "Undo uses cheap snapshots built with `Arc`, so you can step back many times.",
+      "it": "L'annullamento usa snapshot economici costruiti con `Arc`, quindi si può tornare indietro più volte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "50",
+       "path": "docs/architecture.md",
+       "quote": "Every user-visible behaviour is a command in"
+      },
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "53",
+       "path": "docs/architecture.md",
+       "quote": "MCP server all dispatch the same ids, so agents can do anything a person can"
+      }
+     ],
+     "text": {
+      "en": "Whether an action comes from a menu, a key press, a terminal call or an agent, it reaches the engine as the same command identifier.",
+      "it": "Che un'azione arrivi da un menu, da un tasto, da un comando da terminale o da un agente, raggiunge il motore con lo stesso identificativo di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "23",
+       "path": "docs/architecture.md",
+       "quote": "the WebAssembly sandbox (wasmi, metered, memory cap, no file system, network or clock)"
+      }
+     ],
+     "text": {
+      "en": "Plugins compiled to WebAssembly execute inside an isolated environment that limits memory use and cannot reach files, the network or timers.",
+      "it": "I plugin WebAssembly girano in una sandbox con limiti di memoria e senza accesso a file, rete o orologio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "Interface design and prototyping: open source, collaborative and built in pure Rust."
+      }
+     ],
+     "text": {
+      "en": "FigCraft is a program for designing interfaces and prototypes, as a native app that opens right away.",
+      "it": "FigCraft è un programma per progettare interfacce e prototipi, come app nativa che si apre subito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "19",
+       "path": "README.md",
+       "quote": "in a native app that opens instantly and works offline."
+      },
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "80",
+       "path": "README.md",
+       "quote": "No account, no telemetry, and nothing leaves your computer unless you share a file"
+      }
+     ],
+     "text": {
+      "en": "It works without a connection and needs no account to start.",
+      "it": "Funziona anche senza connessione e non richiede un account per cominciare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "45",
+       "path": "README.md",
+       "quote": "editing the Ridgeline hiking app"
+      },
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "46",
+       "path": "README.md",
+       "quote": "auto layout screens built from components"
+      }
+     ],
+     "text": {
+      "en": "The sample project shows a hiking app made of screens built from components.",
+      "it": "Il progetto d'esempio mostra un'app di escursioni fatta di schermate costruite con componenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "84",
+       "path": "README.md",
+       "quote": "so the same engine runs from the UI, the CLI, a JSON control channel or an MCP server."
+      },
+      {
+       "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
+       "lines": "32",
+       "path": "docs/architecture.md",
+       "quote": "MCP server (JSON-RPC over stdio), headless or bridged to a running app"
+      }
+     ],
+     "text": {
+      "en": "The same command engine can be driven from the interface, from the command line or from an MCP server.",
+      "it": "Lo stesso motore dei comandi si può usare dall'interfaccia, da riga di comando o da un server MCP."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.18.1"
+}

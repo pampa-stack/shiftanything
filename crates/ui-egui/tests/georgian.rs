@@ -42,6 +42,12 @@ impl Backend for Fake {
     }
 }
 
+/// Where the example app's card goes (#172): right after LightCraft's, as the app these scenarios
+/// used to update sat among the others, so cards are above and below it.
+fn example_place() -> usize {
+    SUITE.iter().position(|app| app.id == "lightcraft").expect("LightCraft is in the suite") + 1
+}
+
 struct NoHost;
 impl Host for NoHost {}
 
@@ -69,11 +75,11 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     let versions = [
-        // MaterialCraft and LightCraft wait for updates: on macOS PhotoCraft and EffectCraft install
+        // ExampleCraft and LightCraft wait for updates: on macOS PhotoCraft and EffectCraft install
         // only a disk image with a receipt (#123), and LightCraft stays on the generic rule on Mac
         // until it has receipts (#123). SoundCraft, on the same generic rule, is the app with a
         // download only (a release, nothing installed); CADCraft is the one with no release.
-        ("materialcraft", "0.5.0"),
+        ("examplecraft", "0.5.0"),
         ("vectorcraft", "0.7.0"),
         ("filmcraft", "0.4.0"),
         ("effectcraft", "0.4.0"),
@@ -93,8 +99,8 @@ fn events() -> Vec<Event> {
         });
     }
     ev.push(Event::Latest { app: "cadcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
-    let installed = [("materialcraft", "0.4.1"), ("effectcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("lightcraft", "0.5.0")];
-    for app in &SUITE {
+    let installed = [("examplecraft", "0.4.1"), ("effectcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("lightcraft", "0.5.0")];
+    for app in SUITE.iter().chain(std::iter::once(&artcraft_launcher_core::catalog::EXAMPLE_APP)) {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
             left_alone: None,
             version: version::parse(v),
@@ -139,6 +145,9 @@ fn harness_language(
                 let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), s);
                 // These scenarios exercise management; discovery has separate catalog coverage.
                 launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
+                // The tests' example app (#172) has no card in the catalog: it takes the place in the list that
+                // the app these scenarios used to update had, below LightCraft with cards above and below it.
+                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, example_place());
                 *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
@@ -194,7 +203,7 @@ fn georgian_switches_persists_and_keeps_install_actions() {
     // doesn't depend on where the button was last drawn.
     h.get_by_label("მზადაა").click_accesskit();
     h.run_steps(3);
-    h.get_by_label("პროცედურული მასალების დიზაინი");
+    h.get_by_label("მოძრავი გრაფიკა და ეფექტები");
     h.get_by_label_contains("შემოწმდა 3 წუთის წინ · წყარო: ArtCraft API");
     h.get_by_label("განახლება ვერსიამდე 0.5.0");
     // Product names stay in English.
@@ -212,7 +221,7 @@ fn georgian_switches_persists_and_keeps_install_actions() {
             _ => vec![],
         })
         .collect();
-    assert_eq!(installs, ["lightcraft", "materialcraft"]);
+    assert_eq!(installs, ["lightcraft", "examplecraft"]);
 
     let (mut table, _) = harness_language(ViewMode::Table, egui::Theme::Light, true, &restored.language);
     table.run_steps(6);

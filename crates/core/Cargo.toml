@@ -10,6 +10,11 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+# The tests' example app (`catalog::EXAMPLE_APP`, #172). Only a `[dev-dependencies]` entry turns it on,
+# so no shipped binary holds it; the crate's own tests see it through `cfg(test)`.
+test-support = []
+
 [dependencies]
 serde = { workspace = true }
 serde_json = { workspace = true }

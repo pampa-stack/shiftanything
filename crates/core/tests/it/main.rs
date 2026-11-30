@@ -44,3 +44,14 @@ fn the_cards_of_the_file_join_the_one_set_and_cannot_be_installed() {
     let known = Request { id: "r2".into(), operation: Operation::Install, apps: vec!["photocraft".into()] };
     assert!(known.validate().is_ok(), "the built-in recipes still do");
 }
+
+/// The tests' example app (#172) is compiled only for tests: this binary is built like a shipped one
+/// unless `test-support` is on (a `cargo test --workspace` turns it on for every crate), and then
+/// `by_id` must not find it. Run on its own with `cargo test -p artcraft-launcher-core`.
+#[cfg(not(feature = "test-support"))]
+#[test]
+fn without_the_test_feature_the_example_app_is_nowhere() {
+    assert!(artcraft_launcher_core::CraftApp::by_id("examplecraft").is_none());
+    assert!(artcraft_launcher_core::catalog::SUITE.iter().all(|app| app.id != "examplecraft"));
+    assert!(artcraft_launcher_core::hosted_catalog::apps().iter().all(|app| app.id != "examplecraft"));
+}

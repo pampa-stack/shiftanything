@@ -38,6 +38,8 @@ name = "verify_windows_msi"
 test = true
 
 [dev-dependencies]
+# `catalog::EXAMPLE_APP`: the example app of the tests, compiled only for them (#172).
+artcraft-launcher-core = { workspace = true, features = ["test-support"] }
 base64 = "0.22"
 ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "fast", "pem"] }
 # Scoped MCP → egui approval → native installer fixture, without a desktop window.

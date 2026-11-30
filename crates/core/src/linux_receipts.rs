@@ -51,7 +51,7 @@ pub const APPS: &[(&str, &str)] = &[
 /// entry here is not such an app any more.
 pub const EXEMPT: &[(&str, &str)] = &[(
     "materialcraft",
-    "Its cycle passed (docs/verification/ricevute-altre-app-123/linux/materialcraft) but it is the example app without receipts that the engine and window tests use for releases nobody has cycled, as Windows tests do (windows_materialcraft); it is not on the verified Linux list. Its receipts go in with tests that name another example app.",
+    "Its cycle passed (docs/verification/ricevute-altre-app-123/linux/materialcraft) but it is not on the verified Linux list yet. The tests that only need an app with no receipts use the example app (catalog::EXAMPLE_APP); the few that go through the catalog's own list (discovery, `Command::Configure`) still name this one, and move with its receipts (#172).",
 )];
 
 /// The reviewed AppImages, newest release first for each app. Each pair is the two releases of an

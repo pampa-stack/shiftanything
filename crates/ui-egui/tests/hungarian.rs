@@ -38,6 +38,12 @@ impl Backend for Fake {
     }
 }
 
+/// Where the example app's card goes (#172): right after LightCraft's, as the app these scenarios
+/// used to update sat among the others, so cards are above and below it.
+fn example_place() -> usize {
+    SUITE.iter().position(|app| app.id == "lightcraft").expect("LightCraft is in the suite") + 1
+}
+
 struct DesktopHost;
 impl Host for DesktopHost {
     fn has_tray(&self) -> bool {
@@ -70,14 +76,14 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
-    for (i, app) in SUITE.iter().enumerate() {
+    for (i, app) in SUITE.iter().chain(std::iter::once(&artcraft_launcher_core::catalog::EXAMPLE_APP)).enumerate() {
         let latest = LatestRelease::Found(release(app.id, "0.5.0", NOW - 40 * 86_400 - i as i64 * 600));
         ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::ArtCraftApi });
-        // MaterialCraft has the update: on macOS PhotoCraft installs only a disk image with a
-        // receipt (#123).
-        let installed = matches!(app.id, "materialcraft" | "lightcraft").then(|| Installed {
+        // The example app has the update: on macOS PhotoCraft installs only a disk image with a
+        // receipt (#123), and a made-up release is taken for the example app on every system.
+        let installed = matches!(app.id, "examplecraft" | "lightcraft").then(|| Installed {
             left_alone: None,
-            version: version::parse(if app.id == "materialcraft" { "0.4.1" } else { "0.5.0" }),
+            version: version::parse(if app.id == "examplecraft" { "0.4.1" } else { "0.5.0" }),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
             package: None,
@@ -111,6 +117,9 @@ fn harness_on(view: ViewMode, os: Os) -> Harness<'static, Option<LauncherUi>> {
                 let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), settings.clone());
                 // These scenarios exercise management; discovery has separate catalog coverage.
                 launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
+                // The tests' example app (#172) has no card in the catalog: it takes the place of the app
+                // these scenarios used to update, below LightCraft with cards above and below it.
+                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, example_place());
                 *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
@@ -137,7 +146,7 @@ fn hungarian_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Alkalmazásaim");
-    h.get_by_label("Procedurális anyagtervezés");
+    h.get_by_label("Fotók rendszerezése és RAW-előhívás");
     h.get_by_label("Frissítés: 0.5.0");
     h.get_by_label_contains("Ellenőrzőösszeg ellenőrzése…");
     h.get_by_label_contains("Ellenőrizve: 3 perce · ArtCraft API");

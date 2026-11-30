@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "0018a9b1e280f8a09a63d63d32866a56047d6570",
-  "content_sha256": "66a457f365cecb2112e5df4f23de8fe61d6d584a4c2a9181f44ef1090cae366a"
+  "content_sha256": "b21d5fb2abfc55b528ed6f81376d31e78e6f54b6b066fd8a4565485940fe4afa"
  },
  "commit": "0018a9b1e280f8a09a63d63d32866a56047d6570",
  "faq": [
@@ -25,21 +25,15 @@
   },
   {
    "answer": {
-    "en": "Settings are in the wg-dashboard.ini file, in the folder set by the CONFIGURATION_PATH variable or in the current one. The default database is an SQLite file in the db folder. The update command brings WGDashboard to the newest version taken from the online repository.",
-    "it": "Le impostazioni stanno nel file wg-dashboard.ini, nella cartella indicata dalla variabile CONFIGURATION_PATH o in quella corrente. Il database predefinito è un file SQLite nella cartella db. Il comando di aggiornamento porta WGDashboard alla versione più recente presa dal repository online."
+    "en": "The database connection reads wg-dashboard.ini from the current folder and creates the db folder in that same folder. The default database is an SQLite file inside db. Ping sends the target address to an online geolocation service over HTTP without encryption. The update endpoint queries the latest release of the online repository.",
+    "it": "La connessione al database legge wg-dashboard.ini dalla cartella corrente e crea la cartella db nella stessa cartella. Il database predefinito è un file SQLite dentro db. Il ping invia l'indirizzo di destinazione a un servizio online di geolocalizzazione via HTTP senza cifratura. L'endpoint di aggiornamento interroga l'ultima release del repository online."
    },
    "cites": [
     {
-     "blob": "4a4a30df1d8c49cc45b6fb5688698e50436762d2",
-     "lines": "16",
-     "path": "src/modules/DashboardConfig.py",
-     "quote": "ConfigurationPath = os.getenv('CONFIGURATION_PATH', '.')"
-    },
-    {
-     "blob": "4a4a30df1d8c49cc45b6fb5688698e50436762d2",
-     "lines": "17",
-     "path": "src/modules/DashboardConfig.py",
-     "quote": "ConfigurationFilePath = os.path.join(ConfigurationPath, 'wg-dashboard.ini')"
+     "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+     "lines": "7",
+     "path": "src/modules/DatabaseConnection.py",
+     "quote": "parser.read_file(open('wg-dashboard.ini', \"r+\"))"
     },
     {
      "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
@@ -48,10 +42,16 @@
      "quote": "sqlitePath = os.path.join(\"db\")"
     },
     {
-     "blob": "39f67ef869b40337086fd466f66db41d8bcd7e81",
-     "lines": "55",
-     "path": "src/wgd.sh",
-     "quote": "update: To update WGDashboard to the newest version from GitHub."
+     "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+     "lines": "1406",
+     "path": "src/dashboard.py",
+     "quote": "requests.get(f\"http://ip-api.com/json/{result.address}?field=city\")"
+    },
+    {
+     "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+     "lines": "1470",
+     "path": "src/dashboard.py",
+     "quote": "req.urlopen(\"https://api.github.com/repos/WGDashboard/WGDashboard/releases/latest\", timeout=5)"
     }
    ],
    "question": {
@@ -61,8 +61,8 @@
   },
   {
    "answer": {
-    "en": "You need a Linux server from the Debian or Red Hat families for the install script, with WireGuard tools and Python. Alternatively, you can use the container image, which includes WireGuard tools and Python.",
-    "it": "Serve un server Linux di una delle famiglie Debian o Red Hat, per lo script di installazione, con gli strumenti WireGuard e Python. In alternativa si può usare l'immagine container, che include gli strumenti WireGuard e Python."
+    "en": "You need a Linux server from the Debian or Red Hat families for the install script, with WireGuard tools and Python. The script also mentions experimental support for a lightweight Linux distribution. Alternatively, you can use the container image built from the image build file.",
+    "it": "Serve un server Linux di una delle famiglie Debian o Red Hat per lo script di installazione, con gli strumenti WireGuard e Python. Lo script indica anche un supporto sperimentale per una distribuzione Linux leggera. In alternativa si può usare l'immagine container costruita dal file di costruzione."
    },
    "cites": [
     {
@@ -72,16 +72,16 @@
      "quote": "Currently the install script only support Debian-based, Red Hat-based OS"
     },
     {
+     "blob": "39f67ef869b40337086fd466f66db41d8bcd7e81",
+     "lines": "66",
+     "path": "src/wgd.sh",
+     "quote": "With experimental support for Alpine Linux."
+    },
+    {
      "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
      "lines": "155",
      "path": "src/dashboard.py",
      "quote": "if which('wg') is not None and which('wg-quick') is not None:"
-    },
-    {
-     "blob": "acdce9d3e871cbdeba5c9a087f7d1bd3bec680dc",
-     "lines": "120",
-     "path": "docker/Dockerfile",
-     "quote": "tzdata wireguard-tools envsubst"
     },
     {
      "blob": "acdce9d3e871cbdeba5c9a087f7d1bd3bec680dc",
@@ -228,8 +228,8 @@
       }
      ],
      "text": {
-      "en": "The web interfaces are two applications built in separate stages of the image build file, one for administration and one for clients.",
-      "it": "Le interfacce web sono due applicazioni costruite in fasi separate del file di costruzione dell'immagine, una per l'amministrazione e una per i client."
+      "en": "The web interfaces are built in the same stage of the image build file, with two build commands one after the other: one for administration and one for clients.",
+      "it": "Le interfacce web sono costruite nella stessa fase del file di costruzione, con due comandi di costruzione uno dopo l'altro: una per l'amministrazione e una per i client."
      }
     },
     {
@@ -414,20 +414,20 @@
      "cites": [
       {
        "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
-       "lines": "8",
-       "path": "src/static/client/src/assets/main.css",
-       "quote": "src: url(./fonts/Plus_Jakarta_Sans/PlusJakartaSans-VariableFont_wght.ttf) format('ttf');"
-      },
-      {
-       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
        "lines": "18",
        "path": "src/static/client/src/assets/main.css",
        "quote": "font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont"
+      },
+      {
+       "blob": "132489be97c841cf316a4d7ee94b045d31406929",
+       "lines": "2",
+       "path": "src/static/app/src/css/dashboard.css",
+       "quote": "\"Segoe UI Emoji\", \"Segoe UI Symbol\";"
       }
      ],
      "text": {
-      "en": "Text uses the Plus Jakarta Sans font, loaded from font files included with the app.",
-      "it": "Il testo usa il font Plus Jakarta Sans, caricato da file inclusi nell'app."
+      "en": "The Plus Jakarta Sans font is used by the client portal, while the admin panel uses the system fonts of the computer.",
+      "it": "Il font Plus Jakarta Sans è usato dal portale client, mentre il pannello di amministrazione usa i font di sistema del computer."
      }
     }
    ]

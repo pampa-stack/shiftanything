@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "e06081942be5e2a2298931101119b03fdaffd90d",
-  "content_sha256": "e4915cd2866991c2fadfae92a8d0decb6704f596a6c865d0a6014b746255e60f"
+  "content_sha256": "91461e40ee94aa702d72042f8d715b54a558514d939f98c8c100d2ff3da2848a"
  },
  "commit": "e06081942be5e2a2298931101119b03fdaffd90d",
  "design_none": {
@@ -35,15 +35,15 @@
   },
   {
    "answer": {
-    "en": "Default settings are kept in an application.properties file. Inside the container, data files are kept in the folder named by DATA_DIR. The server receives information about exploited vulnerabilities from several external sources. In the development compose file, telemetry submission is set to false.",
-    "it": "Le impostazioni predefinite stanno in un file application.properties. Nel container i file di dati stanno nella cartella indicata da DATA_DIR. Il server riceve informazioni sulle vulnerabilità sfruttate da più fonti esterne. Nel file compose di sviluppo l'invio della telemetria è impostato a false."
+    "en": "Default settings are kept in the application.properties file. Inside the container, data files are kept in the folder named by DATA_DIR. Telemetry is on by default at first startup and can be turned off through the REST API or the admin interface. Once a day the server refreshes vulnerability data from external advisory sources for software packages.",
+    "it": "Le impostazioni predefinite stanno nel file application.properties. Nel container i file di dati stanno nella cartella indicata da DATA_DIR. La telemetria è attiva di default al primo avvio e può essere disattivata dall'API REST o dall'interfaccia di amministrazione. Una volta al giorno il server aggiorna i dati di vulnerabilità da fonti esterne di avvisi sui pacchetti software."
    },
    "cites": [
     {
-     "blob": "30b29513812826139429c41501dad28b0199a8ab",
-     "lines": "13",
-     "path": "docs/adr/018-dissolve-alpine-config.md",
-     "quote": "Properties are plain strings, defaults live in"
+     "blob": "e7395fefd5ac1eaa756ef2815b781307db025aa4",
+     "lines": "948",
+     "path": "apiserver/src/main/resources/application.properties",
+     "quote": "dt.telemetry.submission.default-enabled=true"
     },
     {
      "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
@@ -52,16 +52,16 @@
      "quote": "ARG DATA_DIR=/data/"
     },
     {
-     "blob": "3ae125c6da819bb6469bf607d2cf2a4c3469f2c6",
-     "lines": "14",
-     "path": "docs/adr/030-known-exploited-vulnerability-monitoring.md",
-     "quote": "Dependency-Track retrieves known exploited vulnerability information from multiple sources"
+     "blob": "e7395fefd5ac1eaa756ef2815b781307db025aa4",
+     "lines": "942",
+     "path": "apiserver/src/main/resources/application.properties",
+     "quote": "it can be toggled via the REST API or the admin UI"
     },
     {
-     "blob": "6de05df49e2889a2bede0a5a75d36eb0a9d894b6",
-     "lines": "68",
-     "path": "dev/compose.yaml",
-     "quote": "DT_TELEMETRY_SUBMISSION_DEFAULT_ENABLED"
+     "blob": "e7395fefd5ac1eaa756ef2815b781307db025aa4",
+     "lines": "850",
+     "path": "apiserver/src/main/resources/application.properties",
+     "quote": "dt.task.github-advisory-vuln-data-source-mirror.cron=0 2 * * *"
     }
    ],
    "question": {

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "d7ce0a736ccba833f7ffa4ca2d4eea78bec30dea",
-  "content_sha256": "071f7a00a0a1fcb88fc7053d2c7eea2a85ce2655fdad7db938adde539d10e931"
+  "content_sha256": "068b1cbbf8fa6f4c742dd28c35fda9217c5b536ca505ad1b6404447a7776d489"
  },
  "commit": "d7ce0a736ccba833f7ffa4ca2d4eea78bec30dea",
  "faq": [
@@ -31,15 +31,15 @@
   },
   {
    "answer": {
-    "en": "Settings are kept in the mixpost_settings database table. Uploaded files go to the disk named by MIXPOST_DISK, which defaults to public. When you publish, content is sent to the social networks you linked. The app has a route that downloads external media files.",
-    "it": "Le impostazioni stanno nella tabella mixpost_settings del database. I file caricati vanno nel disco indicato da MIXPOST_DISK, che di default è public. Quando pubblichi, i contenuti vengono inviati ai social network collegati. Una route permette di scaricare file multimediali esterni."
+    "en": "Settings are kept in the app database. Uploaded files go to the disk named by MIXPOST_DISK, which defaults to public. Photos and GIFs found through the online services Unsplash and Tenor are downloaded to the app disk when you pick them. The scheduler periodically imports account data, audience statistics and metrics from social networks.",
+    "it": "Le impostazioni stanno nel database dell'app. I file caricati vanno nel disco indicato da MIXPOST_DISK, che di default è public. Le foto e le GIF cercate sui servizi online Unsplash e Tenor, quando le scegli, vengono scaricate sul disco dell'app. Il pianificatore importa a intervalli i dati degli account dai social network, incluse statistiche di pubblico e metriche."
    },
    "cites": [
     {
-     "blob": "df4fe739fa7c9a8b13824c7588118a934eff4161",
-     "lines": "10",
-     "path": "src/Models/Setting.php",
-     "quote": "public $table = 'mixpost_settings';"
+     "blob": "98d71ff3b9efd4820c4b172a8223d98764965a9e",
+     "lines": "74",
+     "path": "config/mixpost.php",
+     "quote": "The media component is integrated with third-party services Unsplash.com and Tenor.com"
     },
     {
      "blob": "98d71ff3b9efd4820c4b172a8223d98764965a9e",
@@ -48,16 +48,16 @@
      "quote": "'disk' => env('MIXPOST_DISK', 'public'),"
     },
     {
-     "blob": "a3419fedfa21107583f190da34aefce6a263579a",
-     "lines": "30",
-     "path": "src/Actions/AccountPublishPost.php",
-     "quote": "$response = $this->connectProvider($account)->publishPost("
+     "blob": "3a9fdbb290904eef3c4ec53411514460e951c4a7",
+     "lines": "54",
+     "path": "src/Http/Requests/MediaDownloadExternal.php",
+     "quote": "$result = Http::get($item['url']);"
     },
     {
-     "blob": "bc79440d871fab1589b2cc75d55c89f045af75eb",
-     "lines": "84",
-     "path": "routes/web.php",
-     "quote": "Route::post('download', MediaDownloadExternalController::class)->name('download');"
+     "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
+     "lines": "12",
+     "path": "src/Schedule.php",
+     "quote": "$schedule->command('mixpost:import-account-data')->everyTwoHours();"
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a server with PHP 8.2 or later and the Laravel framework in version 10.47, 11 or 12, plus a database and a web browser for the interface. Scheduled publishing needs the server to run the scheduled commands once a minute, and linking a social network needs its keys, such as client id and client secret.",
-    "it": "Serve un server con PHP 8.2 o successivo e il framework Laravel nelle versioni 10.47, 11 o 12, un database e un browser per l'interfaccia. Per pubblicare in orario serve che il server esegua i comandi programmati una volta al minuto, e per collegare un social network servono le sue chiavi, come client id e client secret."
+    "en": "You need a server with PHP 8.2 or later, the extensions the package requires, a database and a web browser for the interface. A queue worker must also be running, because publishing goes through a queue and posts do not start without one. The package uses the Horizon queue manager. For most social networks you need the service keys, for example client id and client secret.",
+    "it": "Serve un server con PHP 8.2 o successivo, con le estensioni richieste dal pacchetto, un database e un browser per l'interfaccia. Serve anche un worker delle code in esecuzione, perché la pubblicazione passa dalla coda: senza di esso i post non partono. Il pacchetto usa il gestore delle code Horizon. Per la maggior parte dei social network servono le chiavi del servizio, per esempio client id e client secret."
    },
    "cites": [
     {
@@ -79,15 +79,15 @@
     },
     {
      "blob": "78de120dd52b6b808bb76ae0f74985439657aa57",
-     "lines": "26",
+     "lines": "30",
      "path": "composer.json",
-     "quote": "\"illuminate/contracts\": \"^10.47|^11.0|^12.0\","
+     "quote": "\"laravel/horizon\": \"^5.0\","
     },
     {
-     "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
-     "lines": "11",
-     "path": "src/Schedule.php",
-     "quote": "$schedule->command('mixpost:run-scheduled-posts')->everyMinute();"
+     "blob": "c268373d5518113052c641a059ba18f7b294595e",
+     "lines": "34",
+     "path": "src/Actions/PublishPost.php",
+     "quote": "->onQueue('publish-post')"
     },
     {
      "blob": "3f912b8f860e1857d66a0cea81a6ab7d67e92786",
@@ -452,20 +452,20 @@
      "cites": [
       {
        "blob": "ade19271acec48b751f0a808235e92802bd5f826",
-       "lines": "37",
+       "lines": "62",
        "path": "resources/css/custom.css",
-       "quote": "@utility row-px {"
+       "quote": "@apply max-w-(--container-6xl);"
       },
       {
        "blob": "ade19271acec48b751f0a808235e92802bd5f826",
-       "lines": "61",
+       "lines": "38",
        "path": "resources/css/custom.css",
-       "quote": "@utility m-container {"
+       "quote": "@apply px-3 sm:px-6 lg:px-8;"
       }
      ],
      "text": {
-      "en": "Shared utility classes fix the page width and the side spacing.",
-      "it": "Alcune classi di utilità condivise fissano la larghezza delle pagine e gli spazi laterali."
+      "en": "Shared classes set a maximum page width, and row-px adds inner spacing to rows.",
+      "it": "Alcune classi condivise fissano la larghezza massima delle pagine, e la classe row-px dà spazio interno alle righe."
      }
     }
    ]

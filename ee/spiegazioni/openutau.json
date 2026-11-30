@@ -1,14 +1,14 @@
 {
  "checked": {
   "commit": "bc194b6fe4897427a73066390b286e11205fd10f",
-  "content_sha256": "c5bd45e876d59c2c1c9ef4509f546b3eb20bd5ec7d1be924b4050f9bff712386"
+  "content_sha256": "044c8b1728af68e9f25efc1d9953e4cd2c542e37da37415efa23738dd2273d62"
  },
  "commit": "bc194b6fe4897427a73066390b286e11205fd10f",
  "faq": [
   {
    "answer": {
-    "en": "OpenUtau is a free and open-source editor for making songs and covers. It lets you hear a precomputed preview before playback.",
-    "it": "OpenUtau è un editor gratuito e open source per creare canzoni e cover. Permette di ascoltare un'anteprima già calcolata prima della riproduzione."
+    "en": "OpenUtau is a free and open-source editor for making songs and covers. Pre-rendering computes the voice ahead of playback.",
+    "it": "OpenUtau è un editor gratuito e open source per creare canzoni e cover. Il pre-rendering calcola la voce in anticipo rispetto alla riproduzione."
    },
    "cites": [
     {
@@ -37,21 +37,15 @@
   },
   {
    "answer": {
-    "en": "Settings are kept in a preferences file inside the app's data folder. On macOS the data folder sits inside Library in the user's home folder. On Linux it is the folder named by the XDG_DATA_HOME variable or, if that is missing, .local and share inside the home folder. On an installed Windows copy it is in the user's personal folder, usually Documents. The program also has an automatic updater with a release channel: stable, beta or alpha.",
-    "it": "Le impostazioni stanno in un file di preferenze dentro la cartella dei dati di OpenUtau. Su macOS la cartella dei dati sta dentro Library, nella home dell'utente. Su Linux sta nella cartella indicata dalla variabile XDG_DATA_HOME oppure, se questa manca, in .local e share dentro la home. Su Windows installato sta nella cartella personale dell'utente, cioè Documenti. Il programma ha anche un aggiornatore automatico con canale di rilascio: stabile, beta o alpha."
+    "en": "Settings and app files are kept in a data folder. When the program is not installed on Windows, that folder is the program folder. When it is installed on Windows, it is the user's personal folder, that is the Documents folder. Among the outside connections there is an automatic updater: it queries the list of releases on GitHub and can download the update.",
+    "it": "Le impostazioni e i file dell'app stanno in una cartella dei dati. Quando il programma non è installato, su Windows, quella cartella è la cartella del programma. Se è installato su Windows, è la cartella personale dell'utente, cioè la cartella Documenti. Tra le uscite verso l'esterno c'è l'aggiornatore automatico: interroga l'elenco delle release su GitHub e può scaricare l'aggiornamento."
    },
    "cites": [
     {
      "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
-     "lines": "20",
+     "lines": "55",
      "path": "OpenUtau.Core/Util/PathManager.cs",
-     "quote": "DataPath = Path.Combine(userHome, \"Library\", \"OpenUtau\");"
-    },
-    {
-     "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
-     "lines": "32",
-     "path": "OpenUtau.Core/Util/PathManager.cs",
-     "quote": "string dataHome = Environment.GetEnvironmentVariable(\"XDG_DATA_HOME\");"
+     "quote": "DataPath = appDir;"
     },
     {
      "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
@@ -60,10 +54,16 @@
      "quote": "string dataHome = Environment.GetFolderPath(Environment.SpecialFolder.Personal);"
     },
     {
-     "blob": "be6efb1ed711c4e38ded3811c65e1c7f6943c430",
-     "lines": "258",
-     "path": "OpenUtau.Core/Util/Preferences.cs",
-     "quote": "Release channel for the auto updater: \"stable\", \"beta\" or \"alpha\"."
+     "blob": "5db11db9c0e26ce88368db8553cfbcef3fbd9530",
+     "lines": "128",
+     "path": "OpenUtau/ViewModels/UpdaterViewModel.cs",
+     "quote": "SelectRelease() {"
+    },
+    {
+     "blob": "5db11db9c0e26ce88368db8553cfbcef3fbd9530",
+     "lines": "235",
+     "path": "OpenUtau/ViewModels/UpdaterViewModel.cs",
+     "quote": "await sparkle.InitAndBeginDownload(updateInfo.Updates.First());"
     }
    ],
    "question": {
@@ -248,9 +248,15 @@
      "cites": [
       {
        "blob": "b454c4c7fff92b659ca5184a5698ed5461cacf87",
-       "lines": "164",
+       "lines": "154",
        "path": "OpenUtau/Colors/Brushes.axaml",
-       "quote": "<SolidColorBrush x:Key=\"WarningBrush\""
+       "quote": "<SolidColorBrush x:Key=\"SelectedTrackAccentBrush\""
+      },
+      {
+       "blob": "b454c4c7fff92b659ca5184a5698ed5461cacf87",
+       "lines": "155",
+       "path": "OpenUtau/Colors/Brushes.axaml",
+       "quote": "Color=\"#4EA6EA\" />"
       },
       {
        "blob": "b454c4c7fff92b659ca5184a5698ed5461cacf87",
@@ -260,8 +266,8 @@
       }
      ],
      "text": {
-      "en": "The brushes in Brushes.axaml are `SolidColorBrush` and gradient values that read colours through `DynamicResource`.",
-      "it": "I pennelli in Brushes.axaml sono `SolidColorBrush` e gradienti che leggono i colori con `DynamicResource`."
+      "en": "The brushes in Brushes.axaml are `SolidColorBrush` and gradients; many read colours through `DynamicResource`, while the SelectedTrack brushes have fixed hex values.",
+      "it": "I pennelli in Brushes.axaml sono `SolidColorBrush` e gradienti; molti leggono i colori con `DynamicResource`, mentre i pennelli SelectedTrack hanno valori esadecimali fissi."
      }
     },
     {

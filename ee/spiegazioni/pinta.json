@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "b3df1e579f6b3dd23193d2f6877deced20d8063b",
-  "content_sha256": "a30c6334091155f63e8041f45bab23661811addc1c0f4b9dfbcaacaae706a1e6"
+  "content_sha256": "5c170dfe6b764dcd43c30d12e8df62c2dd8ca2901ef236e1c071ba8a6fc9f665"
  },
  "commit": "b3df1e579f6b3dd23193d2f6877deced20d8063b",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Settings are kept in a file called settings.xml, inside a Pinta folder in the operating system's application data folder. The code shows two connections to outside services: the add-in manager uses the network to refresh its list, and some help actions open web pages in the browser. Both start when you use them.",
-    "it": "Le impostazioni stanno in un file chiamato settings.xml, dentro una cartella Pinta nella cartella dei dati dell'applicazione del tuo sistema operativo. Il codice mostra due uscite verso l'esterno: il gestore dei componenti aggiuntivi accede alla rete per aggiornare il suo elenco, e alcune azioni di aiuto aprono pagine web nel browser. Entrambe partono quando le usi."
+    "en": "Settings are kept in a file called settings.xml, inside a Pinta folder in the operating system's application data folder. The saved palette is kept there too, in a file called palette.txt. The code also shows one link to an outside service: the add-in manager reads its list from unencrypted http web addresses.",
+    "it": "Le impostazioni stanno in un file chiamato settings.xml, dentro una cartella Pinta nella cartella dei dati dell'applicazione del sistema operativo. Anche la tavolozza salvata sta lì, in un file palette.txt. Il codice mostra anche un collegamento verso l'esterno: il gestore dei componenti aggiuntivi legge l'elenco da indirizzi web http non cifrati."
    },
    "cites": [
     {
@@ -48,16 +48,16 @@
      "quote": "private const string SETTINGS_FILE = \"settings.xml\";"
     },
     {
-     "blob": "6e6248b395f0e762f2256cf5c8f45ffe563f20d6",
-     "lines": "119",
-     "path": "Pinta.Gui.Addins/AddinManagerDialog.cs",
-     "quote": "First update the available addins in a background thread, since this involves network access."
+     "blob": "eaee30af42cd2475e9266938993af2db5da87043",
+     "lines": "54",
+     "path": "Pinta.Core/Managers/PaletteManager.cs",
+     "quote": "private const string PALETTE_FILE = \"palette.txt\";"
     },
     {
-     "blob": "812e0f59dc6f20a3f82a2b92a71b90b33ea895f9",
-     "lines": "107",
-     "path": "Pinta.Core/Actions/HelpActions.cs",
-     "quote": "await system.LaunchUri (\"https://github.com/PintaProject/Pinta/issues\");"
+     "blob": "5414f36a624456e6322b5ebb499eaa1f080dfbca",
+     "lines": "95",
+     "path": "Pinta/AddinSetupService.cs",
+     "quote": "return \"http://pintaproject.github.io/Pinta-Community-Addins/repository/All/main.mrep\";"
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a computer with Linux, Windows or macOS. To build it from the source code you need .NET 8, the GTK libraries and libadwaita.",
-    "it": "Serve un computer con Linux, Windows o macOS. Per compilarla dal codice servono .NET 8, le librerie GTK e libadwaita."
+    "en": "You need a computer with Linux, Windows or macOS. To build it from the source code you need .NET 8, the GTK libraries and libadwaita; on Linux the documentation lists GTK 4.18 and libadwaita 1.7 as minimum versions.",
+    "it": "Serve un computer con Linux, Windows o macOS. Per compilarla dal codice servono .NET 8, le librerie GTK e libadwaita; su Linux la documentazione indica come versioni minime GTK 4.18 e libadwaita 1.7."
    },
    "cites": [
     {
@@ -87,7 +87,7 @@
      "blob": "00acc2f4a0f2d98d10634435be4b0e67f161b152",
      "lines": "70",
      "path": "readme.md",
-     "quote": "Minimum library versions:"
+     "quote": "Minimum library versions: `gtk` >= 4.18 and `libadwaita` >= 1.7"
     }
    ],
    "question": {
@@ -108,9 +108,15 @@
      "cites": [
       {
        "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
-       "lines": "39",
+       "lines": "76",
        "path": "Pinta/Main.cs",
-       "quote": "public static int Main (string[] args)"
+       "quote": "root_command.SetAction (parseResult => {"
+      },
+      {
+       "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
+       "lines": "87",
+       "path": "Pinta/Main.cs",
+       "quote": "private static void OpenMainWindow (int threads, IEnumerable<string> files, bool debug, string locale_dir)"
       },
       {
        "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
@@ -120,8 +126,8 @@
       }
      ],
      "text": {
-      "en": "`Main` sets `OnUnhandledException` as the handler for unhandled exceptions.",
-      "it": "`Main` imposta `OnUnhandledException` come gestore delle eccezioni non gestite."
+      "en": "`Main` builds the root command, and when it runs it calls `OpenMainWindow`, which sets `OnUnhandledException` as the handler for unhandled exceptions.",
+      "it": "`Main` crea il comando radice e, quando viene eseguito, chiama `OpenMainWindow`, che imposta `OnUnhandledException` come gestore delle eccezioni non gestite."
      }
     },
     {

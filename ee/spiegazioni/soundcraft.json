@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "a52bbdccbe15342f44e0de1906bf71a621e7a68f",
-  "content_sha256": "ed255f099b165d138bc04d2be06658587c8548da22c3edf55f70996f1671a1d8"
+  "content_sha256": "ea3a440c4c1c57c65f882b170bbc4b2e6e62858a1f9bab91f9de57ef2bc7945c"
  },
  "commit": "a52bbdccbe15342f44e0de1906bf71a621e7a68f",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Settings, autosaves, presets and logs are kept in a per-user folder that depends on the operating system. On macOS it is the Application Support folder inside the user library, under SoundCraft. On Windows it is the APPDATA folder of the user, under SoundCraft. On Linux it is the user configuration folder, in a soundcraft subfolder. The program has a check for updates at startup, declared in its configuration file with a condition tied to Windows.",
-    "it": "Impostazioni, salvataggi automatici, preset e registri stanno in una cartella dell'utente che dipende dal sistema. Su macOS è nella cartella Application Support della libreria utente, sotto SoundCraft. Su Windows è nella cartella APPDATA dell'utente, sotto SoundCraft. Su Linux è nella cartella di configurazione dell'utente, in una sottocartella soundcraft. Il programma prevede un controllo degli aggiornamenti all'avvio, dichiarato nel file di configurazione con una condizione legata a Windows."
+    "en": "Settings, autosaves, presets and logs are kept in a per-user folder that depends on the operating system. On macOS it is the Application Support folder inside the user library, under SoundCraft. On Windows it is the APPDATA folder of the user, under SoundCraft. On Linux it is the user configuration folder, in a soundcraft subfolder. The app includes an update component in the native versions, not in the browser version.",
+    "it": "Impostazioni, salvataggi automatici, preset e registri stanno in una cartella dell'utente che dipende dal sistema. Su macOS è nella cartella Application Support della libreria utente, sotto SoundCraft. Su Windows è nella cartella APPDATA dell'utente, sotto SoundCraft. Su Linux è nella cartella di configurazione dell'utente, in una sottocartella soundcraft. L'app include un componente di aggiornamento nelle versioni native, non in quella per il browser."
    },
    "cites": [
     {
@@ -54,10 +54,10 @@
      "quote": "Platform::Windows => env(\"APPDATA\").map(|a| PathBuf::from(a).join(\"SoundCraft\")),"
     },
     {
-     "blob": "7d56d51a201433b397382aaf27baeecc5c42a63c",
-     "lines": "58",
-     "path": "Cargo.toml",
-     "quote": "craft-update: app-specific pretend versions apply to startup and manual checks."
+     "blob": "51d9e6bdba519801c5d4784b272ec6f2d7065c1f",
+     "lines": "38",
+     "path": "crates/ui-egui/Cargo.toml",
+     "quote": "craft-update = { workspace = true }"
     }
    ],
    "question": {

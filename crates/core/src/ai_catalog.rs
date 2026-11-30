@@ -199,6 +199,47 @@ pub fn is_declared(spdx: Option<&str>) -> bool {
     !matches!(spdx.unwrap_or("").to_ascii_uppercase().as_str(), "" | "NOASSERTION" | "NONE" | "OTHER")
 }
 
+/// #209 exit criteria: words that always want an accent in Italian (without one, they are a mistake).
+/// «e» as a conjunction is correct and cannot be banned wholesale: the stampo «e» for «è» is caught by the
+/// other words in the same sentence (e.g. «puo») and by the rewrite; here only unambiguous forms.
+const ACCENTI_VIETATI: [&str; 25] = [
+    "puo", "gia", "perche", "cioe", "cosi", "piu", "sara", "avra", "cio", "pero", "affinche", "poiche",
+    "giu", "dovra", "potra", "fara", "vorra", "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche",
+];
+/// Stampo sentence describing any entry as a standalone installable tool: it betrays the kind (a guide is not installed).
+const STAMPO_INSTALLABILE: [&str; 2] = ["si installa e si usa come strumento a parte", "installed and used as a tool of its own"];
+
+/// The sentences of a text: split on . ! ? followed by whitespace or end. A dot inside «AGPL-3.0» does not split.
+fn frasi(testo: &str) -> Vec<String> {
+    let chars: Vec<char> = testo.chars().collect();
+    let mut out = Vec::new();
+    let mut corrente = String::new();
+    for indice in 0..chars.len() {
+        let carattere = chars[indice];
+        corrente.push(carattere);
+        if matches!(carattere, '.' | '!' | '?') && chars.get(indice + 1).is_none_or(|c| c.is_whitespace()) {
+            let pezzo = corrente.trim().trim_end_matches(['.', '!', '?']).trim().to_string();
+            if !pezzo.is_empty() {
+                out.push(pezzo);
+            }
+            corrente.clear();
+        }
+    }
+    let pezzo = corrente.trim().trim_end_matches(['.', '!', '?']).trim().to_string();
+    if !pezzo.is_empty() {
+        out.push(pezzo);
+    }
+    out
+}
+
+fn frase_normale(testo: &str) -> String {
+    testo.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn parole_it(testo: &str) -> Vec<String> {
+    testo.to_lowercase().split(|c: char| !c.is_alphabetic()).filter(|p| !p.is_empty()).map(String::from).collect()
+}
+
 /// Programs that document support for this kind of entry, in the order of `ai-programmi.json`.
 pub fn compatible_with(kind: &str, programs: &Programs) -> Vec<Compatible> {
     let feature = match kind {
@@ -300,11 +341,60 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
                 }
             }
         }
+        // #209 exit criteria: our own texts, not templates.
+        let nome_basso = entry.name.to_lowercase();
+        for (lingua, value) in [("it", &entry.text.beginner.it), ("en", &entry.text.beginner.en)] {
+            if !nome_basso.is_empty() && value.to_lowercase().trim_start().starts_with(&format!("{nome_basso}:")) {
+                return no("E_BEGINNER_STAMPO", format!("{id}: beginner/{lingua} nella forma «nome: categoria»"));
+            }
+        }
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            let parole = parole_it(&text.it);
+            let mut senza_acc: Vec<&str> = ACCENTI_VIETATI.iter().copied().filter(|v| parole.iter().any(|p| p == v)).collect();
+            senza_acc.sort_unstable();
+            if !senza_acc.is_empty() {
+                return no("E_ACCENTI", format!("{id}: {livello}/it parole senza accento: {}", senza_acc.join(", ")));
+            }
+        }
+        if entry.copyleft || !entry.license.declared {
+            for (lingua, value) in [("it", &entry.text.expert.it), ("en", &entry.text.expert.en)] {
+                if frasi(value).len() != 1 {
+                    return no("E_ESPERTO_FRASI", format!("{id}: expert/{lingua} dev'essere una frase sola (copyleft o licenza assente)"));
+                }
+            }
+        }
+        let tutto = format!(
+            "{} {} {} {} {} {}",
+            entry.text.beginner.it, entry.text.beginner.en, entry.text.intermediate.it, entry.text.intermediate.en, entry.text.expert.it, entry.text.expert.en
+        )
+        .to_lowercase();
+        if STAMPO_INSTALLABILE.iter().any(|stampo| tutto.contains(stampo)) {
+            return no("E_KIND_TESTO", format!("{id}: testo stampo che descrive la voce come strumento installabile a parte"));
+        }
         if entry.compatible != compatible_with(&entry.kind, programs) {
             return no("E_PROGRAMMA", format!("{id}: i programmi non sono quelli della documentazione ufficiale per «{}»", entry.kind));
         }
         if entry.compatible.iter().any(|program| !program_ids.contains(program.program.as_str())) {
             return no("E_PROGRAMMA", format!("{id}: programma sconosciuto"));
+        }
+    }
+    // No sentence (or whole text) identical across more than 3 entries: the licence uses a formula with the name, so it varies.
+    let mut ripetute: std::collections::BTreeMap<(&str, &str, String), BTreeSet<&str>> = std::collections::BTreeMap::new();
+    for entry in &catalog.entries {
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            for (lingua, value) in [("it", &text.it), ("en", &text.en)] {
+                let mut chiavi = vec![frase_normale(value)];
+                chiavi.extend(frasi(value).iter().map(|frase| frase_normale(frase)));
+                for chiave in chiavi {
+                    ripetute.entry((livello, lingua, chiave)).or_default().insert(entry.id.as_str());
+                }
+            }
+        }
+    }
+    for ((livello, lingua, chiave), ids) in &ripetute {
+        if ids.len() > 3 {
+            let breve: String = chiave.chars().take(50).collect();
+            return no("E_FRASE_DOPPIA", format!("{livello}/{lingua}: «{breve}» ripetuta su {} voci (al massimo 3)", ids.len()));
         }
     }
     Ok(catalog.entries.len())
@@ -363,6 +453,40 @@ mod tests {
             seen += 1;
         }
         assert!(seen >= 15, "only {seen} bad files: the folder is not the one the Python script writes");
+    }
+
+    fn valido_value() -> serde_json::Value {
+        serde_json::from_str(&std::fs::read_to_string(fixtures().join("valido.json")).unwrap()).unwrap()
+    }
+
+    fn check_value(value: &serde_json::Value) -> Result<usize, String> {
+        let catalog: Catalog = serde_json::from_value(value.clone()).unwrap();
+        check(&catalog, programs().unwrap(), categories().unwrap(), &apps())
+    }
+
+    #[test]
+    fn intermediate_over_the_max_is_refused() {
+        let mut value = valido_value();
+        value["entries"][0]["text"]["intermediate"]["it"] = serde_json::Value::String("a".repeat(MAX_INTERMEDIATE + 1));
+        assert!(check_value(&value).unwrap_err().starts_with("E_TESTO:"));
+    }
+
+    #[test]
+    fn copyleft_or_undeclared_expert_must_be_one_sentence() {
+        let mut value = valido_value();
+        value["entries"][1]["text"]["expert"]["en"] = "One sentence. And a second one.".into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_ESPERTO_FRASI:"));
+    }
+
+    #[test]
+    fn a_sentence_on_more_than_three_entries_is_refused() {
+        let mut value = valido_value();
+        let mut quarto = value["entries"][0].clone();
+        quarto["id"] = "ai-example-org--quattro".into();
+        quarto["repo"] = "https://github.com/example-org/quattro".into();
+        quarto["name"] = "quattro".into();
+        value["entries"].as_array_mut().unwrap().push(quarto);
+        assert!(check_value(&value).unwrap_err().starts_with("E_FRASE_DOPPIA:"));
     }
 
     #[test]

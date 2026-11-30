@@ -46,6 +46,15 @@ LIVELLI = ("base", "avanz")
 MAX_PRINCIPIANTE = 90  # la card mostra 2 righe di testo (circa 45 caratteri l'una): oltre si taglia con «…»
 MAX_INTERMEDIO = 200  # #207: il livello intermedio sta tra la card e il testo esperto
 MAX_ESPERTO = 420
+# Criteri di uscita #209: parole che in italiano vogliono sempre l'accento (senza, sono un errore).
+# «e» congiunzione è corretta e non si può vietare in blocco: lo stampo «e» per «è» è preso dalle altre
+# parole della stessa frase (es. «puo») e dalla riscrittura; qui solo forme non ambigue.
+ACCENTI_VIETATI = {
+    "puo", "gia", "perche", "cioe", "cosi", "piu", "sara", "avra", "cio", "pero", "affinche", "poiche",
+    "giu", "dovra", "potra", "fara", "vorra", "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche",
+}
+# Frase stampo che descrive qualunque voce come strumento installabile a parte: tradisce il kind (una guida non si installa).
+STAMPO_INSTALLABILE = ("si installa e si usa come strumento a parte", "installed and used as a tool of its own")
 RISERVATI = {
     "sponsors", "topics", "orgs", "marketplace", "features", "apps", "settings", "login", "about", "pricing",
     "collections", "trending", "enterprise", "customer-stories", "readme", "security", "site", "contact", "explore",
@@ -135,6 +144,15 @@ def testo_copiato(testo, fonti, lunghezza=8):
     return any(tuple(mio[i:i + lunghezza]) in altrui for i in range(len(mio) - lunghezza + 1))
 
 
+def frasi(testo):
+    """Le frasi di un testo: si spezza su . ! ? seguiti da spazio o fine. Un punto dentro «AGPL-3.0» non spezza."""
+    return [pezzo.strip() for pezzo in re.split(r"[.!?]+(?:\s+|$)", testo) if pezzo.strip()]
+
+
+def frase_normale(testo):
+    return re.sub(r"\s+", " ", testo.lower()).strip()
+
+
 def compatibili(tipo, programmi):
     """Programmi la cui documentazione ufficiale dice che supportano questo tipo di voce."""
     funzione = {"mcp": "mcp", "skill": "skill"}.get(tipo)
@@ -218,12 +236,41 @@ def controlla(ai, programmi, categorie, app_curate):
                 valore = testi.get(livello, {}).get(lingua)
                 if not isinstance(valore, str) or not valore.strip() or len(valore) > massimo:
                     no("E_TESTO", f"{etichetta}: testo {livello}/{lingua} mancante, vuoto o oltre {massimo} caratteri")
+        # Criteri di uscita #209: testi nostri, non stampi.
+        nome_basso = voce.get("name", "").lower()
+        for lingua in ("it", "en"):
+            inizio = testi.get("beginner", {}).get(lingua, "").lower().lstrip()
+            if nome_basso and inizio.startswith(nome_basso + ":"):
+                no("E_BEGINNER_STAMPO", f"{etichetta}: beginner/{lingua} nella forma «nome: categoria»")
+        for livello in ("beginner", "intermediate", "expert"):
+            valore_it = testi.get(livello, {}).get("it", "")
+            senza_acc = sorted(set(re.findall(r"[a-zàèéìòù]+", valore_it.lower())) & ACCENTI_VIETATI)
+            if senza_acc:
+                no("E_ACCENTI", f"{etichetta}: {livello}/it parole senza accento: {', '.join(senza_acc)}")
+        if voce.get("copyleft") or not licenza.get("declared"):
+            for lingua in ("it", "en"):
+                if len(frasi(testi.get("expert", {}).get(lingua, ""))) != 1:
+                    no("E_ESPERTO_FRASI", f"{etichetta}: expert/{lingua} dev'essere una frase sola (copyleft o licenza assente)")
+        tutto = " ".join(testi.get(liv, {}).get(ling, "") for liv in ("beginner", "intermediate", "expert") for ling in ("it", "en")).lower()
+        if any(stampo in tutto for stampo in STAMPO_INSTALLABILE):
+            no("E_KIND_TESTO", f"{etichetta}: testo stampo che descrive la voce come strumento installabile a parte")
         attesi = compatibili(voce["kind"], programmi)
         if voce.get("compatible") != attesi:
             no("E_PROGRAMMA", f"{etichetta}: i programmi non sono quelli della documentazione ufficiale per «{voce['kind']}»")
         for programma in voce.get("compatible", []):
             if programma["program"] not in ammessi_programma:
                 no("E_PROGRAMMA", f"{etichetta}: programma sconosciuto")
+    # Nessuna frase (o testo intero) uguale su più di 3 voci: la licenza usa una formula col nome, così varia.
+    ripetute = {}
+    for voce in voci:
+        for livello in ("beginner", "intermediate", "expert"):
+            for lingua in ("it", "en"):
+                valore = voce["text"][livello][lingua]
+                for chiave in {frase_normale(valore)} | {frase_normale(frase) for frase in frasi(valore)}:
+                    ripetute.setdefault((livello, lingua, chiave), set()).add(voce["id"])
+    for (livello, lingua, chiave), ids in ripetute.items():
+        if len(ids) > 3:
+            no("E_FRASE_DOPPIA", f"{livello}/{lingua}: «{chiave[:50]}» ripetuta su {len(ids)} voci (al massimo 3)")
     return len(voci)
 
 
@@ -246,14 +293,38 @@ def costruisci(candidati, testi, programmi, categorie, app_curate, oggi):
         else:
             ammessi.append((nome, fatti))
     ammessi.sort(key=lambda coppia: (-coppia[1]["stelle"], coppia[0].lower()))
-    rapporto["oltre_il_tetto"] = [nome for nome, _ in ammessi[TETTO:]]
     testi_per_nome = {chiave.lower(): valore for chiave, valore in voci_testo.items()}
+    quote = testi.get("quote")
+    if quote is not None:
+        # Selezione editoriale riproducibile (#209): per categoria le voci CON testi, le più stelle fino alla quota.
+        # I candidati senza testi non sono un errore: sono la scelta di non tenerli (restano nel rapporto).
+        per_categoria = {}
+        for nome, fatti in ammessi:
+            redazione = testi_per_nome.get(nome.lower())
+            if not redazione:
+                rapporto["da_scrivere"].append(nome)
+                continue
+            per_categoria.setdefault(redazione["category"], []).append((nome, fatti, redazione))
+        selezionati, oltre_quota = [], []
+        for categoria, gruppo in per_categoria.items():
+            tetto_categoria = quote.get(categoria, TETTO)
+            selezionati.extend(gruppo[:tetto_categoria])
+            oltre_quota.extend(nome for nome, _, _ in gruppo[tetto_categoria:])
+        rapporto["oltre_quota"] = sorted(oltre_quota)
+        selezionati.sort(key=lambda terna: (-terna[1]["stelle"], terna[0].lower()))
+        rapporto["oltre_il_tetto"] = [nome for nome, _, _ in selezionati[TETTO:]]
+        da_costruire = selezionati[:TETTO]
+    else:
+        rapporto["oltre_il_tetto"] = [nome for nome, _ in ammessi[TETTO:]]
+        da_costruire = []
+        for nome, fatti in ammessi[:TETTO]:
+            redazione = testi_per_nome.get(nome.lower())
+            if not redazione:
+                rapporto["da_scrivere"].append(nome)
+                continue
+            da_costruire.append((nome, fatti, redazione))
     voci = []
-    for nome, fatti in ammessi[:TETTO]:
-        redazione = testi_per_nome.get(nome.lower())
-        if not redazione:
-            rapporto["da_scrivere"].append(nome)
-            continue
+    for nome, fatti, redazione in da_costruire:
         spdx = fatti.get("licenza")
         dichiarata = licenza_dichiarata(spdx)
         if not dichiarata:
@@ -286,7 +357,7 @@ def costruisci(candidati, testi, programmi, categorie, app_curate, oggi):
                     copiati.append(f"{voce['id']} ({livello}/{lingua})")
     if copiati:
         raise Errore("E_COPIATO: testi che ripetono 8 parole di fila di una fonte di terzi: " + ", ".join(copiati))
-    if rapporto["da_scrivere"]:
+    if quote is None and rapporto["da_scrivere"]:
         raise Errore("E_DA_SCRIVERE: mancano i testi di " + ", ".join(rapporto["da_scrivere"]))
     ai = {
         "format": 1,

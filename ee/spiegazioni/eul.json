@@ -1,0 +1,683 @@
+{
+ "checked": {
+  "commit": "9f05506d2a1c7c9185559cb1fcf4cf0f61afb91d",
+  "content_sha256": "76d0858dab0bd3793347bc108083239638de039b223530b468475c8a45cd13eb"
+ },
+ "commit": "9f05506d2a1c7c9185559cb1fcf4cf0f61afb91d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It shows some computer data, such as processor, memory and network, in the macOS menu bar, and lets you choose which items stay active.",
+    "it": "Mostra nella barra dei menu di macOS alcuni dati del computer, come processore, memoria e rete, e permette di scegliere quali voci tenere attive."
+   },
+   "cites": [
+    {
+     "blob": "2ba418a48a4534f27f41b87b4d8a8f161316af2d",
+     "lines": "12",
+     "path": "eul/StatusBar/StatusBarManager.swift",
+     "quote": "class StatusBarManager {"
+    },
+    {
+     "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+     "lines": "14",
+     "path": "eul/Store/SharedStore.swift",
+     "quote": "static let cpu = CpuStore()"
+    },
+    {
+     "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+     "lines": "19",
+     "path": "eul/Store/SharedStore.swift",
+     "quote": "static let memory = MemoryStore()"
+    },
+    {
+     "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+     "lines": "57",
+     "path": "eul/Store/ComponentsStore.swift",
+     "quote": "func toggleActiveComponent(at index: Int) {"
+    }
+   ],
+   "question": {
+    "en": "What is eul for?",
+    "it": "A cosa serve eul?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Preferences stay saved on your Mac. The code also shows two calls to GitHub: one to check the latest version, and one to download the update, which runs when automatic updating is enabled.",
+    "it": "Le preferenze restano salvate sul tuo Mac. Il codice mostra anche due chiamate verso GitHub: una per controllare l'ultima versione e una per scaricare l'aggiornamento, che parte quando è attivo l'aggiornamento automatico."
+   },
+   "cites": [
+    {
+     "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+     "lines": "193",
+     "path": "eul/Store/PreferenceStore.swift",
+     "quote": "UserDefaults.standard.set(data, forKey: userDefaultsKey)"
+    },
+    {
+     "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+     "lines": "107",
+     "path": "eul/Store/PreferenceStore.swift",
+     "quote": "let url = URL(string: \"https://api.github.com/repos/"
+    },
+    {
+     "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+     "lines": "120",
+     "path": "eul/Store/PreferenceStore.swift",
+     "quote": "if self.upgradeMethod == .autoUpdate {"
+    },
+    {
+     "blob": "7a9baadb552e5947e0a821a453c7922b6522f9c0",
+     "lines": "68",
+     "path": "eul/Utilities/AutoUpdate.swift",
+     "quote": "guard let url = URL(string: \"https://github.com/gao-sun/eul/releases/latest/download/eul.app.zip\") else {"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 10.15 or a later version.",
+    "it": "Serve un Mac con macOS 10.15 o una versione successiva."
+   },
+   "cites": [
+    {
+     "blob": "c2a054d501023437794ad008352199505d8ce7ba",
+     "lines": "18",
+     "path": "README.md",
+     "quote": "macOS 10.15 minimum for SwiftUI support"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "eul",
+ "model": "claude-haiku-5-5",
+ "release": "v1.6.2",
+ "repo": "https://github.com/gao-sun/eul",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2ba418a48a4534f27f41b87b4d8a8f161316af2d",
+       "lines": "36",
+       "path": "eul/StatusBar/StatusBarManager.swift",
+       "quote": "func subscribe() {"
+      },
+      {
+       "blob": "2ba418a48a4534f27f41b87b4d8a8f161316af2d",
+       "lines": "38",
+       "path": "eul/StatusBar/StatusBarManager.swift",
+       "quote": "activeCancellable = SharedStore.components.$activeComponents.sink {"
+      },
+      {
+       "blob": "2ba418a48a4534f27f41b87b4d8a8f161316af2d",
+       "lines": "69",
+       "path": "eul/StatusBar/StatusBarManager.swift",
+       "quote": "func render(components _: [EulComponent]) {"
+      },
+      {
+       "blob": "2ba418a48a4534f27f41b87b4d8a8f161316af2d",
+       "lines": "63",
+       "path": "eul/StatusBar/StatusBarManager.swift",
+       "quote": "func refresh() {"
+      }
+     ],
+     "text": {
+      "en": "`subscribe` connects published values from `SharedStore` to the `render` and `refresh` methods using `sink`.",
+      "it": "`subscribe` collega con `sink` i valori pubblicati da `SharedStore` ai metodi `render` e `refresh`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5afec00bf1d4cd136fea111baa7b1da014e93034",
+       "lines": "17",
+       "path": "eul/Store/TopStore.swift",
+       "quote": "class TopStore: ObservableObject {"
+      },
+      {
+       "blob": "5afec00bf1d4cd136fea111baa7b1da014e93034",
+       "lines": "32",
+       "path": "eul/Store/TopStore.swift",
+       "quote": "func updateRAM(shouldStart: Bool) {"
+      },
+      {
+       "blob": "5afec00bf1d4cd136fea111baa7b1da014e93034",
+       "lines": "154",
+       "path": "eul/Store/TopStore.swift",
+       "quote": "updateRAM(shouldStart: $0)"
+      },
+      {
+       "blob": "5afec00bf1d4cd136fea111baa7b1da014e93034",
+       "lines": "163",
+       "path": "eul/Store/TopStore.swift",
+       "quote": "let task = shellPipe(commandString) { string in"
+      }
+     ],
+     "text": {
+      "en": "`TopStore` starts the top command through parseTerminalCommand and `shellPipe` when `updateRAM` receives true.",
+      "it": "`TopStore` lancia il comando top passando da parseTerminalCommand e `shellPipe` quando `updateRAM` riceve il valore vero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "71",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": "private func getTemp() {"
+      },
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "72",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": "temp = (SmcControl.shared.cpuDieTemperature ?? 0) > 0"
+      },
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "74",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": ": SmcControl.shared.cpuProximityTemperature"
+      }
+     ],
+     "text": {
+      "en": "`getTemp` reads the temperature from `SmcControl` and, if `cpuDieTemperature` is missing or not positive, uses `cpuProximityTemperature`.",
+      "it": "`getTemp` legge la temperatura da `SmcControl` e, se `cpuDieTemperature` non è positiva o manca, usa `cpuProximityTemperature`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "199",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "func writeToContainer() {"
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "200",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "Container.set(PreferenceEntry(temperatureUnit: temperatureUnit))"
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "202",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "WidgetCenter.shared.reloadAllTimelines()"
+      }
+     ],
+     "text": {
+      "en": "`PreferenceStore` writes the temperature unit into the `Container` store and reloads the widgets with `reloadAllTimelines`.",
+      "it": "`PreferenceStore` scrive l'unità di temperatura nel contenitore `Container` e ricarica i widget con `reloadAllTimelines`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+       "lines": "11",
+       "path": "eul/Store/SharedStore.swift",
+       "quote": "enum SharedStore {"
+      },
+      {
+       "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+       "lines": "23",
+       "path": "eul/Store/SharedStore.swift",
+       "quote": "static let preference = PreferenceStore()"
+      },
+      {
+       "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+       "lines": "61",
+       "path": "eul/Store/SharedStore.swift",
+       "quote": "func withGlobalEnvironmentObjects() -> some View {"
+      }
+     ],
+     "text": {
+      "en": "One single file gathers all the data and settings containers, so the parts of the app find them in the same place.",
+      "it": "Un unico file raccoglie tutti i contenitori dei dati e delle impostazioni, così le parti dell'app li trovano nello stesso posto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "14",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": "class CpuStore: ObservableObject, Refreshable {"
+      },
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "97",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": "initObserver(for: .StoreShouldRefresh)"
+      },
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "77",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": "@objc func refresh() {"
+      }
+     ],
+     "text": {
+      "en": "The processor has its own data store that updates when a refresh signal arrives.",
+      "it": "Il processore ha un suo archivio dei dati che si aggiorna quando arriva un segnale di refresh."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "493d61e2d57942b1f89ff315a4a1f6c171bbd18d",
+       "lines": "85",
+       "path": "eul/Store/CpuStore.swift",
+       "quote": "Container.set(CpuEntry("
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "200",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "Container.set(PreferenceEntry(temperatureUnit: temperatureUnit))"
+      },
+      {
+       "blob": "7c0896f3de5d9b132bb13a9056bf70384800be12",
+       "lines": "12",
+       "path": "SharedLibrary/Utilities/Container.swift",
+       "quote": "public static let defaults = UserDefaults(suiteName: \"com.gaosun.eul.shared\")"
+      }
+     ],
+     "text": {
+      "en": "Processor data and preferences are also written to a shared save area, called the container.",
+      "it": "I dati del processore e le preferenze vengono anche scritti in un'area di salvataggio condivisa, detta contenitore."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "11",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "public extension Color {"
+      },
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "33",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "static let border = Color(NSColor.controlColor)"
+      },
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "38",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "static let info = Color(NSColor.disabledControlTextColor)"
+      },
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "41",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "static let thirdary = Color.secondary.opacity(0.7)"
+      }
+     ],
+     "text": {
+      "en": "`Color` gets an extension with the static values `border`, text, `info` and `thirdary`.",
+      "it": "`Color` riceve un'estensione con i valori statici `border`, text, `info` e `thirdary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "32",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "private static var isDark: Bool { NSApp.effectiveAppearance.name == NSAppearance.Name.darkAqua }"
+      }
+     ],
+     "text": {
+      "en": "`isDark` checks whether the active appearance of `NSApp` is the dark one.",
+      "it": "`isDark` controlla se l'aspetto attivo di `NSApp` è quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "11e400bb63701e823eb86f3704ac0b43bb7017ee",
+       "lines": "17",
+       "path": "eul/ViewModifier/PreferredColorScheme.swift",
+       "quote": "struct PreferredColorScheme: ViewModifier {"
+      },
+      {
+       "blob": "11e400bb63701e823eb86f3704ac0b43bb7017ee",
+       "lines": "21",
+       "path": "eul/ViewModifier/PreferredColorScheme.swift",
+       "quote": "if #available(OSX 11, *), let colorScheme = preferenceStore.appearanceMode.colorScheme {"
+      },
+      {
+       "blob": "11e400bb63701e823eb86f3704ac0b43bb7017ee",
+       "lines": "22",
+       "path": "eul/ViewModifier/PreferredColorScheme.swift",
+       "quote": "return AnyView(content.preferredColorScheme(colorScheme))"
+      }
+     ],
+     "text": {
+      "en": "`PreferredColorScheme` applies `preferredColorScheme` to the view when `appearanceMode` has a value.",
+      "it": "`PreferredColorScheme` applica `preferredColorScheme` alla vista quando `appearanceMode` ha un valore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+       "lines": "4",
+       "path": "BatteryWidget/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"idiom\" : \"universal\""
+      },
+      {
+       "blob": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+       "lines": "8",
+       "path": "BatteryWidget/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"author\" : \"xcode\","
+      }
+     ],
+     "text": {
+      "en": "The accent color file of the battery widget defines no color values: it has the universal entry.",
+      "it": "Il file del colore di accento del widget batteria non definisce valori di colore: ha l'indicazione universale."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "36",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "static let text = Color(NSColor.textColor)"
+      },
+      {
+       "blob": "43887ff6e32c7c6739dea082c06de942e46d06bc",
+       "lines": "35",
+       "path": "SharedLibrary/Extension/Color.swift",
+       "quote": "static let controlBackground = Color(NSColor.controlBackgroundColor)"
+      }
+     ],
+     "text": {
+      "en": "The app's colors come from the standard macOS colors for text and background.",
+      "it": "I colori dell'app vengono presi dai colori standard di macOS per il testo e per lo sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "47d991a5934a831053f75718768e486d603f8c17",
+       "lines": "26",
+       "path": "eul/Schema/Preference.swift",
+       "quote": "enum appearance: String, StringEnum {"
+      },
+      {
+       "blob": "47d991a5934a831053f75718768e486d603f8c17",
+       "lines": "51",
+       "path": "eul/Schema/Preference.swift",
+       "quote": "return NSAppearance(named: .aqua)"
+      },
+      {
+       "blob": "47d991a5934a831053f75718768e486d603f8c17",
+       "lines": "53",
+       "path": "eul/Schema/Preference.swift",
+       "quote": "return NSAppearance(named: .darkAqua)"
+      }
+     ],
+     "text": {
+      "en": "The app has three theme modes: automatic, light and dark.",
+      "it": "L'app prevede tre modi per il tema: automatico, chiaro e scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f6ae61c1b43da684840cb9acb34b1f66e0b8dbd6",
+       "lines": "32",
+       "path": "SharedLibrary/Components/ProgressBarView.swift",
+       "quote": ".foregroundColor(.controlBackground)"
+      },
+      {
+       "blob": "f6ae61c1b43da684840cb9acb34b1f66e0b8dbd6",
+       "lines": "35",
+       "path": "SharedLibrary/Components/ProgressBarView.swift",
+       "quote": ".foregroundColor(.primary)"
+      }
+     ],
+     "text": {
+      "en": "Progress bars use a background color and a main color for the fill.",
+      "it": "Le barre di avanzamento usano un colore di sfondo e un colore principale per il riempimento."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "13",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "class ComponentsStore<Component: JSONCodabble & Equatable>: ObservableObject {"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "16",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "@Published var activeComponents: [Component]"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "102",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "func saveToDefaults() {"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "105",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "UserDefaults.standard.set(data, forKey: userDefaultsKey)"
+      }
+     ],
+     "text": {
+      "en": "`ComponentsStore` keeps `activeComponents` and availableComponents as published properties and saves its state with `saveToDefaults` into `UserDefaults`.",
+      "it": "`ComponentsStore` tiene `activeComponents` e availableComponents come proprietà pubblicate e salva lo stato con `saveToDefaults` in `UserDefaults`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "57",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "func toggleActiveComponent(at index: Int) {"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "59",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "availableComponents.append(activeComponents[index])"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "62",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { // wait for rendering, will crash w/o delay"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "15",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "@Published var isActiveComponentToggling = false"
+      }
+     ],
+     "text": {
+      "en": "`toggleActiveComponent` moves the chosen item from `activeComponents` to `availableComponents` and raises the `isActiveComponentToggling` flag for a moment.",
+      "it": "`toggleActiveComponent` sposta l'elemento scelto da `activeComponents` ad `availableComponents` e alza il flag `isActiveComponentToggling` per un attimo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "102",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "func checkUpdate() {"
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "107",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "let url = URL(string: \"https://api.github.com/repos/"
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "115",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "let tagName = JSON(data as Any)[\"tag_name\"].string,"
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "39",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "var version: String? {"
+      }
+     ],
+     "text": {
+      "en": "`checkUpdate` asks GitHub for the latest release and compares its `tag_name` with the app `version`.",
+      "it": "`checkUpdate` chiede a GitHub l'ultima release e confronta il suo `tag_name` con la versione dell'app, `version`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7a9baadb552e5947e0a821a453c7922b6522f9c0",
+       "lines": "12",
+       "path": "eul/Utilities/AutoUpdate.swift",
+       "quote": "enum AutoUpdate {"
+      },
+      {
+       "blob": "7a9baadb552e5947e0a821a453c7922b6522f9c0",
+       "lines": "67",
+       "path": "eul/Utilities/AutoUpdate.swift",
+       "quote": "static func downloadLatest(completion: @escaping (Bool) -> Void) {"
+      },
+      {
+       "blob": "7a9baadb552e5947e0a821a453c7922b6522f9c0",
+       "lines": "68",
+       "path": "eul/Utilities/AutoUpdate.swift",
+       "quote": "guard let url = URL(string: \"https://github.com/gao-sun/eul/releases/latest/download/eul.app.zip\") else {"
+      },
+      {
+       "blob": "7a9baadb552e5947e0a821a453c7922b6522f9c0",
+       "lines": "108",
+       "path": "eul/Utilities/AutoUpdate.swift",
+       "quote": "static func unzip(completion: @escaping (Bool) -> Void) {"
+      }
+     ],
+     "text": {
+      "en": "`AutoUpdate` downloads the latest release zip from GitHub with `downloadLatest` and unpacks it with the `unzip` command.",
+      "it": "`AutoUpdate` scarica lo zip dell'ultima release da GitHub con `downloadLatest` e lo decomprime con il comando `unzip`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2ba418a48a4534f27f41b87b4d8a8f161316af2d",
+       "lines": "12",
+       "path": "eul/StatusBar/StatusBarManager.swift",
+       "quote": "class StatusBarManager {"
+      },
+      {
+       "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+       "lines": "14",
+       "path": "eul/Store/SharedStore.swift",
+       "quote": "static let cpu = CpuStore()"
+      },
+      {
+       "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+       "lines": "19",
+       "path": "eul/Store/SharedStore.swift",
+       "quote": "static let memory = MemoryStore()"
+      },
+      {
+       "blob": "6e04dfbb67788f465379483cf44c417778d8b800",
+       "lines": "20",
+       "path": "eul/Store/SharedStore.swift",
+       "quote": "static let network = NetworkStore()"
+      }
+     ],
+     "text": {
+      "en": "The app puts some computer data in the macOS menu bar: processor, memory and network.",
+      "it": "L'app mette nella barra dei menu di macOS alcuni dati del computer: processore, memoria e rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "57",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "func toggleActiveComponent(at index: Int) {"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "67",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "func toggleAvailableComponent(at index: Int) {"
+      },
+      {
+       "blob": "ea2a8665f849a2ddfdb432c0d7a5e0053a87e3e6",
+       "lines": "16",
+       "path": "eul/Store/ComponentsStore.swift",
+       "quote": "@Published var activeComponents: [Component]"
+      }
+     ],
+     "text": {
+      "en": "Items can be moved from the active list to the available list, and back again.",
+      "it": "Le voci si possono spostare dall'elenco di quelle attive a quello di quelle disponibili, e viceversa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "193",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "UserDefaults.standard.set(data, forKey: userDefaultsKey)"
+      },
+      {
+       "blob": "05b7b61307b31ef71ef9a65920bd1bf5d91d5603",
+       "lines": "135",
+       "path": "eul/Store/PreferenceStore.swift",
+       "quote": "func loadFromDefaults() {"
+      }
+     ],
+     "text": {
+      "en": "Preferences are saved on the Mac and read back from there.",
+      "it": "Le preferenze vengono salvate sul Mac e lette di nuovo da lì."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.6.2"
+}

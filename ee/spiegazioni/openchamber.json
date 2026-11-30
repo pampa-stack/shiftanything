@@ -1,0 +1,605 @@
+{
+ "checked": {
+  "commit": "1c088021165e025bddc9ba6fee9aa19de67127da",
+  "content_sha256": "c451656513696afd53ca22a6ca04cacf1f6d40febb9d647021ffaadcbaec2626"
+ },
+ "commit": "1c088021165e025bddc9ba6fee9aa19de67127da",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for running AI coding agents, reviewing the changes they make, and taking them through to release.",
+    "it": "Serve a far lavorare agenti di programmazione IA, a rivedere le modifiche che fanno e a portarle fino al rilascio."
+   },
+   "cites": [
+    {
+     "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "Start agent work, see what changed"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It depends on how you run it: with Docker, data folders are linked from the host computer, and themes are saved on the server you connect to.",
+    "it": "Dipende da come la usi: con Docker le cartelle di dati sono collegate dal computer che ospita il server, e i temi vengono salvati sul server a cui ti colleghi."
+   },
+   "cites": [
+    {
+     "blob": "adb8b93505700fce60083aa78faee8c1a8a2971c",
+     "lines": "15",
+     "path": "docker-compose.yml",
+     "quote": "./data/openchamber:/home/openchamber/.config/openchamber"
+    },
+    {
+     "blob": "4808ee8dbfa5289a4677d04410c3bc3b3cdbd4d5",
+     "lines": "23",
+     "path": "docs/CUSTOM_THEMES.md",
+     "quote": "The theme is saved on the connected server"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "For the desktop version, just download the release: it already includes the OpenCode program it needs. With Docker, you must set a password before starting the container.",
+    "it": "Per la versione desktop basta scaricare la release: include già il programma OpenCode necessario. Con Docker bisogna impostare una password prima di avviare il contenitore."
+   },
+   "cites": [
+    {
+     "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+     "lines": "83",
+     "path": "README.md",
+     "quote": "Download the latest release from"
+    },
+    {
+     "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+     "lines": "83",
+     "path": "README.md",
+     "quote": "Desktop bundles the matching OpenCode CLI"
+    },
+    {
+     "blob": "adb8b93505700fce60083aa78faee8c1a8a2971c",
+     "lines": "25",
+     "path": "docker-compose.yml",
+     "quote": "Set OPENCHAMBER_UI_PASSWORD before exposing OpenChamber through Docker"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "openchamber",
+ "model": "claude-haiku-5-5",
+ "release": "v2.8.1",
+ "repo": "https://github.com/openchamber/openchamber",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b44e6b9e6f46caebbc1d3c1d2d8c59e630070abc",
+       "lines": "15",
+       "path": "packages/ui/src/components/providers/ThemeProvider.tsx",
+       "quote": "React.useLayoutEffect(() => {"
+      },
+      {
+       "blob": "b44e6b9e6f46caebbc1d3c1d2d8c59e630070abc",
+       "lines": "16",
+       "path": "packages/ui/src/components/providers/ThemeProvider.tsx",
+       "quote": "applyTypography();"
+      },
+      {
+       "blob": "b44e6b9e6f46caebbc1d3c1d2d8c59e630070abc",
+       "lines": "45",
+       "path": "packages/ui/src/components/providers/ThemeProvider.tsx",
+       "quote": "window.addEventListener('openchamber:zoom', handleZoom);"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` uses `useLayoutEffect` to call `applyTypography` and applyPadding, and listens for the `openchamber:zoom` event on the window.",
+      "it": "`ThemeProvider` usa `useLayoutEffect` per richiamare `applyTypography` e applyPadding, e ascolta l'evento `openchamber:zoom` sulla finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "22",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "const MODE_OPTIONS"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "23",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "{ value: 'system', labelKey: 'settings.openchamber.visual.option.themeMode.system' },"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "25",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "{ value: 'dark', labelKey: 'settings.openchamber.visual.option.themeMode.dark' },"
+      }
+     ],
+     "text": {
+      "en": "In `ThemeAppearancePicker`, the `MODE_OPTIONS` list holds three modes: system, light and dark.",
+      "it": "In `ThemeAppearancePicker` la lista `MODE_OPTIONS` contiene tre modalità: system, light e dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "36",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "const filterThemes = (themes"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "40",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "if (name.startsWith(needle)) return 0;"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "41",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "word.startsWith(needle)"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "42",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "return name.includes(needle) ? 2 : -1;"
+      }
+     ],
+     "text": {
+      "en": "`filterThemes` ranks results: 0 when the name starts with the query, 1 when a word starts with it, 2 when it contains it, otherwise the theme is dropped.",
+      "it": "`filterThemes` assegna un punteggio: 0 se il nome inizia con la ricerca, 1 se una parola inizia così, 2 se la contiene, altrimenti esclude il tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "14",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "const TOKEN_VARS = ["
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "15",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "['--oc-bg', 'background'],"
+      }
+     ],
+     "text": {
+      "en": "`TOKEN_VARS` maps CSS variables such as `--oc-bg` to theme fields such as `background`.",
+      "it": "`TOKEN_VARS` associa variabili CSS come `--oc-bg` a campi del tema come `background`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "616346d47523e1dcc38557d2a8079a2ba6ed6014",
+       "lines": "9",
+       "path": "package.json",
+       "quote": "\"packages/*\","
+      },
+      {
+       "blob": "b03c3fcf3e2a8499c027c98ecad1955d7c60ecc0",
+       "lines": "5",
+       "path": "packages/electron/package.json",
+       "quote": "Electron desktop runtime for OpenChamber"
+      }
+     ],
+     "text": {
+      "en": "The project is one repository holding several packages, including the web app and the desktop app.",
+      "it": "Il progetto è un unico repository con più pacchetti, tra cui quelli per la web app e per il desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "adb8b93505700fce60083aa78faee8c1a8a2971c",
+       "lines": "3",
+       "path": "docker-compose.yml",
+       "quote": "image: ghcr.io/openchamber/openchamber:latest"
+      },
+      {
+       "blob": "adb8b93505700fce60083aa78faee8c1a8a2971c",
+       "lines": "9",
+       "path": "docker-compose.yml",
+       "quote": "container_name: openchamber"
+      }
+     ],
+     "text": {
+      "en": "With the docker-compose file you start a container named openchamber, built from a ready-made image.",
+      "it": "Con il file docker-compose si avvia un contenitore chiamato openchamber, a partire da un'immagine già pronta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b44e6b9e6f46caebbc1d3c1d2d8c59e630070abc",
+       "lines": "16",
+       "path": "packages/ui/src/components/providers/ThemeProvider.tsx",
+       "quote": "applyTypography();"
+      },
+      {
+       "blob": "b44e6b9e6f46caebbc1d3c1d2d8c59e630070abc",
+       "lines": "17",
+       "path": "packages/ui/src/components/providers/ThemeProvider.tsx",
+       "quote": "applyPadding();"
+      }
+     ],
+     "text": {
+      "en": "The ThemeProvider component applies text size and spacing whenever those settings change.",
+      "it": "Il componente ThemeProvider applica dimensione del testo e spaziatura quando cambiano le impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "20",
+       "path": "Dockerfile",
+       "quote": "The server imports @openchamber/sdk at runtime"
+      },
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "77",
+       "path": "Dockerfile",
+       "quote": "COPY --from=builder /app/packages/sdk/dist ./packages/sdk/dist"
+      }
+     ],
+     "text": {
+      "en": "Inside the container the server uses the SDK package, which the Dockerfile builds before copying it.",
+      "it": "Nel contenitore il server usa il pacchetto SDK, che il Dockerfile compila prima di copiarlo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "14",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "const TOKEN_VARS = ["
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "15",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "['--oc-bg', 'background'],"
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "42",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "['--surface-background', 'background'],"
+      }
+     ],
+     "text": {
+      "en": "`TOKEN_VARS` maps both `--oc-bg` and `--surface-background` to the `background` field of the theme.",
+      "it": "`TOKEN_VARS` associa sia `--oc-bg` sia `--surface-background` al campo `background` del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "71",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "const SYNTAX_TOKEN_VARS = ["
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "72",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "['--oc-syntax-keyword', '--syntax-keyword', 'syntaxKeyword'],"
+      }
+     ],
+     "text": {
+      "en": "`SYNTAX_TOKEN_VARS` maps `--oc-syntax-keyword` to `syntaxKeyword`, with an alias `--syntax-keyword`.",
+      "it": "`SYNTAX_TOKEN_VARS` associa `--oc-syntax-keyword` a `syntaxKeyword`, con un alias `--syntax-keyword`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "3",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "export type ThemeRoot = {"
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "5",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "colorScheme: string;"
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "10",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "ocTheme?: string;"
+      }
+     ],
+     "text": {
+      "en": "`ThemeRoot` describes an element with `colorScheme` in its style and `ocTheme` in its dataset.",
+      "it": "`ThemeRoot` descrive un elemento con `colorScheme` nello stile e `ocTheme` nei dataset."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "22",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "const MODE_OPTIONS"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "25",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "{ value: 'dark', labelKey: 'settings.openchamber.visual.option.themeMode.dark' },"
+      }
+     ],
+     "text": {
+      "en": "`MODE_OPTIONS` in `ThemeAppearancePicker` lists system, light and dark, each with its translation key.",
+      "it": "`MODE_OPTIONS` in `ThemeAppearancePicker` elenca system, light e dark, ciascuno con la sua chiave di traduzione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "23",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "{ value: 'system', labelKey: 'settings.openchamber.visual.option.themeMode.system' },"
+      },
+      {
+       "blob": "95dbadcbd592b23d09b061938bf40bfe10646ff0",
+       "lines": "24",
+       "path": "packages/ui/src/components/sections/openchamber/ThemeAppearancePicker.tsx",
+       "quote": "{ value: 'light', labelKey: 'settings.openchamber.visual.option.themeMode.light' },"
+      }
+     ],
+     "text": {
+      "en": "The theme can be light, dark, or follow the system settings.",
+      "it": "Il tema può essere chiaro, scuro, oppure seguire le impostazioni del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4808ee8dbfa5289a4677d04410c3bc3b3cdbd4d5",
+       "lines": "3",
+       "path": "docs/CUSTOM_THEMES.md",
+       "quote": "Create a theme by copying the JSON example below"
+      },
+      {
+       "blob": "4808ee8dbfa5289a4677d04410c3bc3b3cdbd4d5",
+       "lines": "7",
+       "path": "docs/CUSTOM_THEMES.md",
+       "quote": "Import a VS Code theme"
+      }
+     ],
+     "text": {
+      "en": "Themes are color files: you can import them from VS Code or write one by hand in JSON.",
+      "it": "I temi sono file di colori: se ne possono importare da VS Code oppure scriverne uno a mano in JSON."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "14",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "const TOKEN_VARS = ["
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "42",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "['--surface-background', 'background'],"
+      }
+     ],
+     "text": {
+      "en": "Each theme color is linked to several parts of the interface, such as the background and surfaces.",
+      "it": "Ogni colore del tema è collegato a più punti dell'interfaccia, per esempio sfondo e superfici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "71",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "const SYNTAX_TOKEN_VARS = ["
+      },
+      {
+       "blob": "3d5230d740a45c94e2c323df765c25255ad191db",
+       "lines": "72",
+       "path": "packages/sdk/src/ui/theme.ts",
+       "quote": "['--oc-syntax-keyword', '--syntax-keyword', 'syntaxKeyword'],"
+      }
+     ],
+     "text": {
+      "en": "Code syntax colors also have their own group: keywords, strings, numbers and others.",
+      "it": "Anche i colori della sintassi del codice hanno un gruppo proprio: parola chiave, stringa, numero e altri."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b03c3fcf3e2a8499c027c98ecad1955d7c60ecc0",
+       "lines": "5",
+       "path": "packages/electron/package.json",
+       "quote": "Electron desktop runtime for OpenChamber"
+      }
+     ],
+     "text": {
+      "en": "The @openchamber/electron package is declared as a desktop runtime built on Electron.",
+      "it": "Il pacchetto @openchamber/electron è dichiarato come runtime desktop basato su Electron."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7b95a28373320493f3eae2a64ec9779717337cd",
+       "lines": "9",
+       "path": "packages/web/package.json",
+       "quote": "\"openchamber\": \"./build/bin/cli.js\""
+      }
+     ],
+     "text": {
+      "en": "The @openchamber/web package declares the `openchamber` command, pointing to `build/bin/cli.js`.",
+      "it": "Il pacchetto @openchamber/web dichiara il comando `openchamber`, puntato a `build/bin/cli.js`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "15",
+       "path": "Dockerfile",
+       "quote": "RUN bun install --frozen-lockfile --ignore-scripts"
+      },
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "17",
+       "path": "Dockerfile",
+       "quote": "FROM deps AS builder"
+      },
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "24",
+       "path": "Dockerfile",
+       "quote": "RUN bun run build:web"
+      },
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "28",
+       "path": "Dockerfile",
+       "quote": "FROM oven/bun:1.4.5 AS runtime"
+      }
+     ],
+     "text": {
+      "en": "The Dockerfile has several stages: `deps` installs dependencies, `builder` builds the web app, and `runtime` is the final image.",
+      "it": "Il Dockerfile ha più fasi: `deps` installa le dipendenze, `builder` compila la web app e `runtime` è l'immagine finale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "65",
+       "path": "Dockerfile",
+       "quote": "ENV NODE_ENV=production"
+      },
+      {
+       "blob": "f355d289997c162c0ac91d3909192958c7318a90",
+       "lines": "68",
+       "path": "Dockerfile",
+       "quote": "ENV LANG=C.UTF-8"
+      }
+     ],
+     "text": {
+      "en": "In the final image, NODE_ENV is set to production and LANG to C.UTF-8.",
+      "it": "Nell'immagine finale NODE_ENV è impostato su production e LANG su C.UTF-8."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+       "lines": "14",
+       "path": "README.md",
+       "quote": "Start agent work, see what changed"
+      }
+     ],
+     "text": {
+      "en": "With the app you can start an AI agent's task, see what it changed, and follow it through review to release.",
+      "it": "Con l'app puoi avviare il lavoro di un agente IA, vedere cosa ha cambiato e seguirlo fino alla revisione e al rilascio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "on desktop, web, VS Code, and mobile"
+      },
+      {
+       "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+       "lines": "55",
+       "path": "README.md",
+       "quote": "Open the same projects and sessions"
+      }
+     ],
+     "text": {
+      "en": "The app is meant for desktop, browser, VS Code and phone, and the same project reopens from one device to another.",
+      "it": "L'app è pensata per computer, browser, VS Code e telefono, e lo stesso progetto si riapre da un dispositivo all'altro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+       "lines": "35",
+       "path": "README.md",
+       "quote": "OpenChamber checks the result after every turn"
+      }
+     ],
+     "text": {
+      "en": "A session can be given a final goal: after each reply the app checks the result and keeps the agent going until the goal is reached, the agent gets stuck, or the set limit is hit.",
+      "it": "Si può dare a una sessione un obiettivo finale: dopo ogni risposta l'app controlla il risultato e fa continuare l'agente finché l'obiettivo è raggiunto, l'agente si blocca o si raggiunge il limite impostato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb467d6b0871bc8eed501a7023194d6fe44fc668",
+       "lines": "67",
+       "path": "README.md",
+       "quote": "Run a prompt once, daily, weekly, or on a cron schedule"
+      }
+     ],
+     "text": {
+      "en": "A job can run once, every day, every week, or on a cron-style schedule.",
+      "it": "Un lavoro può essere eseguito una sola volta, ogni giorno, ogni settimana o secondo una pianificazione cron."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.8.1"
+}

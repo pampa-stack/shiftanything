@@ -1,0 +1,661 @@
+{
+ "checked": {
+  "commit": "8220c8dd191e5f212bf5d77048e62975b2e2de4d",
+  "content_sha256": "5af1b6e1a64ffaa26820ea3bdf937b7d242a27c39ba93c8a0f4504f2e4d050fa"
+ },
+ "commit": "8220c8dd191e5f212bf5d77048e62975b2e2de4d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It creates short links: when someone opens the short one, they are sent to the original address, and the app counts how many clicks it gets.",
+    "it": "A creare link corti: quando qualcuno apre quello corto, viene portato all'indirizzo originale, e l'app conta quanti clic riceve."
+   },
+   "cites": [
+    {
+     "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+     "lines": "21",
+     "path": "yourls-go.php",
+     "quote": "yourls_redirect_shorturl($url, $keyword);"
+    },
+    {
+     "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+     "lines": "669",
+     "path": "includes/functions-shorturls.php",
+     "quote": "$res->clicks,"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the database set in the installation configuration: the app writes every link created there and reads it when needed.",
+    "it": "Nel database che indichi nella configurazione dell'installazione: l'app vi scrive ogni link creato e lo legge quando serve."
+   },
+   "cites": [
+    {
+     "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+     "lines": "148",
+     "path": "includes/Database/YDB.php",
+     "quote": "$this->connect($dsn);"
+    },
+    {
+     "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+     "lines": "303",
+     "path": "includes/functions-shorturls.php",
+     "quote": "$insert = $ydb->fetchAffected("
+    },
+    {
+     "blob": "4d55ab6e3d03e9003ecf26f6bd5ee68b5b548559",
+     "lines": "25",
+     "path": "includes/load-yourls.php",
+     "quote": "require_once YOURLS_CONFIGFILE;"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A server running the PHP programming language, version 8.1 or newer, plus a MySQL database, as listed in the project file.",
+    "it": "Un server con il linguaggio di programmazione PHP nella versione 8.1 o successiva e un database MySQL, come indicato nel file del progetto."
+   },
+   "cites": [
+    {
+     "blob": "0dade84bbcc94aa49e006a2ca52ed55f271fc629",
+     "lines": "19",
+     "path": "composer.json",
+     "quote": "\"php\": \"^8.1\","
+    },
+    {
+     "blob": "0dade84bbcc94aa49e006a2ca52ed55f271fc629",
+     "lines": "25",
+     "path": "composer.json",
+     "quote": "\"ext-pdo_mysql\": \"*\","
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "yourls",
+ "model": "claude-haiku-5-5",
+ "release": "1.10.6",
+ "repo": "https://github.com/YOURLS/YOURLS",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4d55ab6e3d03e9003ecf26f6bd5ee68b5b548559",
+       "lines": "8",
+       "path": "includes/load-yourls.php",
+       "quote": "require __DIR__ . '/vendor/autoload.php';"
+      },
+      {
+       "blob": "4d55ab6e3d03e9003ecf26f6bd5ee68b5b548559",
+       "lines": "25",
+       "path": "includes/load-yourls.php",
+       "quote": "require_once YOURLS_CONFIGFILE;"
+      },
+      {
+       "blob": "4d55ab6e3d03e9003ecf26f6bd5ee68b5b548559",
+       "lines": "27",
+       "path": "includes/load-yourls.php",
+       "quote": "$config->define_core_constants();"
+      }
+     ],
+     "text": {
+      "en": "`load-yourls.php` loads the autoloader, then requires the file named by `YOURLS_CONFIGFILE` and calls `define_core_constants`.",
+      "it": "`load-yourls.php` richiama l'autoloader, poi richiede il file indicato da `YOURLS_CONFIGFILE` e chiama `define_core_constants`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d97d9ae2f039ef734defee0a00233446884a7674",
+       "lines": "21",
+       "path": "includes/Config/Init.php",
+       "quote": "public function __construct(InitDefaults $actions) {"
+      },
+      {
+       "blob": "d97d9ae2f039ef734defee0a00233446884a7674",
+       "lines": "31",
+       "path": "includes/Config/Init.php",
+       "quote": "if ($actions->default_timezone === true) {"
+      },
+      {
+       "blob": "d97d9ae2f039ef734defee0a00233446884a7674",
+       "lines": "32",
+       "path": "includes/Config/Init.php",
+       "quote": "date_default_timezone_set( 'UTC' );"
+      }
+     ],
+     "text": {
+      "en": "The `Init` class receives an `InitDefaults` object and, when the timezone option is on, sets UTC with `date_default_timezone_set`.",
+      "it": "La classe `Init` riceve un oggetto `InitDefaults` e, se il fuso orario è attivo, imposta UTC con `date_default_timezone_set`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+       "lines": "20",
+       "path": "includes/Database/YDB.php",
+       "quote": "class YDB extends ExtendedPdo {"
+      },
+      {
+       "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+       "lines": "454",
+       "path": "includes/Database/YDB.php",
+       "quote": "return $this->fetch_wrapper('fetchAll', $statement, $values);"
+      },
+      {
+       "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+       "lines": "579",
+       "path": "includes/Database/YDB.php",
+       "quote": "public function fetch_wrapper(string $method, ...$args): mixed {"
+      },
+      {
+       "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+       "lines": "582",
+       "path": "includes/Database/YDB.php",
+       "quote": "$pre = yourls_apply_filter('shunt_fetch_wrapper', yourls_shunt_default(), $method, ...$args);"
+      }
+     ],
+     "text": {
+      "en": "The `YDB` class extends `ExtendedPdo`; for example `fetchAll` passes the query to `fetch_wrapper`, which first applies the `shunt_fetch_wrapper` filter unless bypass is active.",
+      "it": "La classe `YDB` estende `ExtendedPdo`; per esempio `fetchAll` passa la query a `fetch_wrapper`, che prima applica il filtro `shunt_fetch_wrapper` se il bypass non è attivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9aaff9e331e390845732dda6af49bd4985f65cea",
+       "lines": "61",
+       "path": "includes/functions-plugins.php",
+       "quote": "$yourls_filters = [];"
+      },
+      {
+       "blob": "9aaff9e331e390845732dda6af49bd4985f65cea",
+       "lines": "78",
+       "path": "includes/functions-plugins.php",
+       "quote": "yourls_add_filter('some_hook', 'function_handler_for_hook');"
+      }
+     ],
+     "text": {
+      "en": "`yourls_add_filter` registers a function on a hook; filters are collected in the `$yourls_filters` variable.",
+      "it": "`yourls_add_filter` registra una funzione su un hook; i filtri sono raccolti nella variabile `$yourls_filters`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "2",
+       "path": "yourls-go.php",
+       "quote": "define( 'YOURLS_GO', true );"
+      },
+      {
+       "blob": "8f5420653918191c7b1d41a4ef81d689088ca6d0",
+       "lines": "10",
+       "path": "yourls-api.php",
+       "quote": "define( 'YOURLS_API', true );"
+      }
+     ],
+     "text": {
+      "en": "The project has two entry points: one for short links and one for API requests.",
+      "it": "Il progetto ha due punti d'ingresso: uno per i link corti e uno per le richieste di tipo API."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "3",
+       "path": "yourls-go.php",
+       "quote": "require_once( dirname( __FILE__ ) . '/includes/load-yourls.php' );"
+      },
+      {
+       "blob": "8f5420653918191c7b1d41a4ef81d689088ca6d0",
+       "lines": "11",
+       "path": "yourls-api.php",
+       "quote": "require_once( dirname( __FILE__ ) . '/includes/load-yourls.php' );"
+      },
+      {
+       "blob": "4d55ab6e3d03e9003ecf26f6bd5ee68b5b548559",
+       "lines": "25",
+       "path": "includes/load-yourls.php",
+       "quote": "require_once YOURLS_CONFIGFILE;"
+      }
+     ],
+     "text": {
+      "en": "Both load the same startup file, which reads the configuration before going further.",
+      "it": "Entrambi caricano lo stesso file di avvio, che legge la configurazione prima di andare avanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+       "lines": "20",
+       "path": "includes/Database/YDB.php",
+       "quote": "class YDB extends ExtendedPdo {"
+      },
+      {
+       "blob": "6be405e1d401e56746863809f277f880691bf2a1",
+       "lines": "148",
+       "path": "includes/Database/YDB.php",
+       "quote": "$this->connect($dsn);"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "3",
+       "path": "includes/functions-shorturls.php",
+       "quote": "Functions relative to short URLs: adding, editing, etc"
+      }
+     ],
+     "text": {
+      "en": "Link data goes through a dedicated class that connects to the database; functions are grouped into files by topic, such as the ones for short links.",
+      "it": "I dati dei link passano per una classe dedicata che si collega al database; le funzioni sono raggruppate in file per argomento, come quelle sui link corti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9aaff9e331e390845732dda6af49bd4985f65cea",
+       "lines": "75",
+       "path": "includes/functions-plugins.php",
+       "quote": "Registers a filtering function"
+      },
+      {
+       "blob": "9aaff9e331e390845732dda6af49bd4985f65cea",
+       "lines": "61",
+       "path": "includes/functions-plugins.php",
+       "quote": "$yourls_filters = [];"
+      }
+     ],
+     "text": {
+      "en": "Extensions can change how the app behaves: they are registered as filters that the app applies at the planned points.",
+      "it": "Le estensioni possono cambiare il comportamento dell'app: vengono registrate come filtri che l'app applica nei punti previsti."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "5",
+       "path": "css/style.css",
+       "quote": "background:#e3f3ff;"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "11",
+       "path": "css/style.css",
+       "quote": "max-width:950px;"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "14",
+       "path": "css/style.css",
+       "quote": "background:white;"
+      }
+     ],
+     "text": {
+      "en": "In style.css, #wrap has a maximum width of 950px and a white background, while the page background is a hex value written directly in the rule.",
+      "it": "In style.css, #wrap ha un massimo di 950px di larghezza e sfondo bianco, mentre lo sfondo della pagina è un valore esadecimale scritto direttamente nella regola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "88",
+       "path": "css/style.css",
+       "quote": "input.primary {"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "90",
+       "path": "css/style.css",
+       "quote": "background:#fafafe;"
+      }
+     ],
+     "text": {
+      "en": "The `input.primary` rule in style.css sets a nearly white background for inputs marked as primary.",
+      "it": "La regola `input.primary` in style.css imposta uno sfondo quasi bianco per gli input marcati come primary."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "200f493588e86e5c2fd844ef5a1d32ff875713c3",
+       "lines": "18",
+       "path": "css/share.css",
+       "quote": "height:140px;"
+      },
+      {
+       "blob": "200f493588e86e5c2fd844ef5a1d32ff875713c3",
+       "lines": "13",
+       "path": "css/share.css",
+       "quote": "border:2px solid #88c0eb;"
+      },
+      {
+       "blob": "200f493588e86e5c2fd844ef5a1d32ff875713c3",
+       "lines": "53",
+       "path": "css/share.css",
+       "quote": "#share_tw {background:transparent url(../images/twitter.svg) left center no-repeat;}"
+      }
+     ],
+     "text": {
+      "en": "In share.css, the div.share boxes have a fixed height of 140px and a light blue border, while the logos are CSS backgrounds.",
+      "it": "In share.css le caselle div.share hanno altezza fissa di 140px e un bordo azzurro, mentre i loghi sono sfondi CSS."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "5",
+       "path": "css/style.css",
+       "quote": "background:#e3f3ff;"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "11",
+       "path": "css/style.css",
+       "quote": "max-width:950px;"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "14",
+       "path": "css/style.css",
+       "quote": "background:white;"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "21",
+       "path": "css/style.css",
+       "quote": "border-radius:20px;"
+      }
+     ],
+     "text": {
+      "en": "The page has a light blue background and, in the middle, a white box with rounded corners and a maximum width.",
+      "it": "La pagina ha uno sfondo azzurro chiaro e, al centro, un riquadro bianco con angoli arrotondati e una larghezza massima."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "29",
+       "path": "css/style.css",
+       "quote": "color: #2a85b3;"
+      },
+      {
+       "blob": "d475bcafaeae461cfa2bc8d3dd8bc90018a4a0bd",
+       "lines": "20",
+       "path": "css/style.css",
+       "quote": "border-top:3px solid #2a85b3;"
+      }
+     ],
+     "text": {
+      "en": "Links and the box border use the same deep blue.",
+      "it": "I link e il bordo del riquadro usano lo stesso azzurro blu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "200f493588e86e5c2fd844ef5a1d32ff875713c3",
+       "lines": "13",
+       "path": "css/share.css",
+       "quote": "border:2px solid #88c0eb;"
+      },
+      {
+       "blob": "200f493588e86e5c2fd844ef5a1d32ff875713c3",
+       "lines": "53",
+       "path": "css/share.css",
+       "quote": "#share_tw {background:transparent url(../images/twitter.svg) left center no-repeat;}"
+      },
+      {
+       "blob": "200f493588e86e5c2fd844ef5a1d32ff875713c3",
+       "lines": "54",
+       "path": "css/share.css",
+       "quote": "#share_fb {background:transparent url(../images/facebook.svg) left center no-repeat;}"
+      }
+     ],
+     "text": {
+      "en": "In the share section, Twitter and Facebook show their logos as backgrounds, and the boxes have a light blue border.",
+      "it": "Nella condivisione, Twitter e Facebook mostrano il proprio logo come sfondo, e le caselle hanno un bordo azzurro chiaro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "14",
+       "path": "yourls-go.php",
+       "quote": "if( yourls_is_page($keyword) ) {"
+      },
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "20",
+       "path": "yourls-go.php",
+       "quote": "if( $url = yourls_get_keyword_longurl( $keyword ) ) {"
+      },
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "21",
+       "path": "yourls-go.php",
+       "quote": "yourls_redirect_shorturl($url, $keyword);"
+      },
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "27",
+       "path": "yourls-go.php",
+       "quote": "yourls_redirect( YOURLS_SITE, 302 );"
+      }
+     ],
+     "text": {
+      "en": "`yourls-go.php` first checks whether the word is a page via `yourls_is_page`, then looks up the URL with `yourls_get_keyword_longurl` and redirects; if nothing is found, it sends the visitor to the home page with code 302.",
+      "it": "`yourls-go.php` controlla prima se la parola è una pagina con `yourls_is_page`, poi cerca l'URL con `yourls_get_keyword_longurl` e reindirizza; se non trova nulla, manda alla home con codice 302."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "32",
+       "path": "includes/functions-shorturls.php",
+       "quote": "function yourls_add_new_link( $url, $keyword = '', $title = '', $row_id = 1 ) {"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "78",
+       "path": "includes/functions-shorturls.php",
+       "quote": "if ( !yourls_allow_duplicate_longurls() && ($url_exists = yourls_long_url_exists( $url )) ) {"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "108",
+       "path": "includes/functions-shorturls.php",
+       "quote": "if ( !yourls_keyword_is_free( $keyword ) ) {"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "138",
+       "path": "includes/functions-shorturls.php",
+       "quote": "if (yourls_insert_link_in_db( $url, $keyword, $title )){"
+      }
+     ],
+     "text": {
+      "en": "`yourls_add_new_link` checks duplicates with `yourls_long_url_exists`, checks that the keyword is free with `yourls_keyword_is_free`, and saves with `yourls_insert_link_in_db`.",
+      "it": "`yourls_add_new_link` controlla i duplicati con `yourls_long_url_exists`, verifica che la keyword sia libera con `yourls_keyword_is_free` e salva con `yourls_insert_link_in_db`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "122",
+       "path": "includes/functions-shorturls.php",
+       "quote": "$id = yourls_get_next_decimal();"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "125",
+       "path": "includes/functions-shorturls.php",
+       "quote": "$keyword = yourls_int2string( $id );"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "128",
+       "path": "includes/functions-shorturls.php",
+       "quote": "} while ( !yourls_keyword_is_free($keyword) );"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "130",
+       "path": "includes/functions-shorturls.php",
+       "quote": "yourls_update_next_decimal($id);"
+      }
+     ],
+     "text": {
+      "en": "Without a keyword, yourls_add_new_link takes the value from `yourls_get_next_decimal`, converts it with `yourls_int2string`, repeats until it finds a free keyword, and updates the counter with `yourls_update_next_decimal`.",
+      "it": "Senza keyword, yourls_add_new_link prende il valore da `yourls_get_next_decimal`, lo converte con `yourls_int2string`, ripete finché trova una keyword libera e aggiorna il contatore con `yourls_update_next_decimal`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bd9723758aac4bd886d4fbceffae74890933c2aa",
+       "lines": "17",
+       "path": "includes/functions-api.php",
+       "quote": "function yourls_api_action_shorturl() {"
+      },
+      {
+       "blob": "bd9723758aac4bd886d4fbceffae74890933c2aa",
+       "lines": "21",
+       "path": "includes/functions-api.php",
+       "quote": "$return = yourls_add_new_link( $url, $keyword, $title );"
+      },
+      {
+       "blob": "bd9723758aac4bd886d4fbceffae74890933c2aa",
+       "lines": "23",
+       "path": "includes/functions-api.php",
+       "quote": "unset( $return['html'] );"
+      }
+     ],
+     "text": {
+      "en": "`yourls_api_action_shorturl` in functions-api.php calls `yourls_add_new_link` and then removes the html field, which only the web interface needs.",
+      "it": "`yourls_api_action_shorturl` in functions-api.php chiama `yourls_add_new_link` e poi toglie il campo html, che serve solo all'interfaccia web."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0dade84bbcc94aa49e006a2ca52ed55f271fc629",
+       "lines": "3",
+       "path": "composer.json",
+       "quote": "\"description\": \"Your Own URL Shortener\","
+      },
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "21",
+       "path": "yourls-go.php",
+       "quote": "yourls_redirect_shorturl($url, $keyword);"
+      }
+     ],
+     "text": {
+      "en": "YOURLS is a link shortener: it creates a short address that, when opened, leads to the long one.",
+      "it": "YOURLS è un accorciatore di link: crea un indirizzo corto che, quando viene aperto, porta a quello lungo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd26075dba9d87a527d17c3f7a613dbee5c94056",
+       "lines": "20",
+       "path": "yourls-go.php",
+       "quote": "if( $url = yourls_get_keyword_longurl( $keyword ) ) {"
+      }
+     ],
+     "text": {
+      "en": "Example: if you shorten the address of a news page, whoever opens the short link lands directly on that page.",
+      "it": "Esempio: se accorci l'indirizzo di una pagina di notizie, chi apre il link corto arriva direttamente a quella pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "122",
+       "path": "includes/functions-shorturls.php",
+       "quote": "$id = yourls_get_next_decimal();"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "125",
+       "path": "includes/functions-shorturls.php",
+       "quote": "$keyword = yourls_int2string( $id );"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "130",
+       "path": "includes/functions-shorturls.php",
+       "quote": "yourls_update_next_decimal($id);"
+      }
+     ],
+     "text": {
+      "en": "If you do not pick a name for the short link, the app creates one itself, using a counter that goes up with each link and turns it into letters and digits.",
+      "it": "Se non scegli tu il nome del link corto, l'app ne crea uno da sola, usando un numero che aumenta a ogni link e trasformandolo in lettere e cifre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "78",
+       "path": "includes/functions-shorturls.php",
+       "quote": "if ( !yourls_allow_duplicate_longurls() && ($url_exists = yourls_long_url_exists( $url )) ) {"
+      },
+      {
+       "blob": "ecce29a4a262c58b9ea5885bf97bf3e6f5e34cd3",
+       "lines": "87",
+       "path": "includes/functions-shorturls.php",
+       "quote": "$return['shorturl'] = yourls_link($url_exists->keyword);"
+      }
+     ],
+     "text": {
+      "en": "If the address has already been shortened, the app does not create a second link and shows the existing one, unless the configuration allows duplicates.",
+      "it": "Se l'indirizzo è già stato accorciato, l'app non ne crea un secondo link: mostra quello esistente, a meno che la configurazione permetta i duplicati."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.10.6"
+}

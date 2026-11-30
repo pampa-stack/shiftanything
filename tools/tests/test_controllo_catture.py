@@ -379,6 +379,13 @@ class TreeAndPushTests(unittest.TestCase):
         trovate = cc.scansiona_albero(self.radice, cc.Elenco())
         self.assertEqual(sorted(t.percorso for t in trovate), ["docs/verification/a/intero.png", "docs/verification/a/travestito.dat"])
 
+    def test_the_tree_scan_skips_only_the_work_folder_of_the_explanations(self):
+        self.scrivi(self.radice, "ee/lavoro/app/repo/anteprima.png", png(2940, 1912))
+        self.scrivi(self.radice, "ee/spiegazioni/anteprima.png", png(2940, 1912))
+        self.scrivi(self.radice, "altro/ee/lavoro/anteprima.png", png(2940, 1912))
+        trovate = cc.scansiona_albero(self.radice, cc.Elenco())
+        self.assertEqual(sorted(t.percorso for t in trovate), ["altro/ee/lavoro/anteprima.png", "ee/spiegazioni/anteprima.png"])
+
     def git(self, cartella: Path, *argomenti: str) -> str:
         return subprocess.run([*GIT, "-C", str(cartella), *argomenti], check=True, capture_output=True, text=True).stdout.strip()
 

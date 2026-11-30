@@ -1,0 +1,633 @@
+{
+ "checked": {
+  "commit": "bde8a36dc188f7846aeafc2910969e7d0fbc8e7c",
+  "content_sha256": "e4e7e432331fe034f33e3b231463094be5c38cb7917498eca00e3b7bd60d3183"
+ },
+ "commit": "bde8a36dc188f7846aeafc2910969e7d0fbc8e7c",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to tidy messy data tables: you load a file, clean it and enrich it from the browser.",
+    "it": "Serve a sistemare tabelle di dati disordinate: si carica un file, lo si pulisce e lo si arricchisce dal browser."
+   },
+   "cites": [
+    {
+     "blob": "455fc978442a7065ffcccd5aa0d167b839ac40c9",
+     "lines": "10",
+     "path": "README.md",
+     "quote": "OpenRefine is a Java-based power tool that allows you to load data, understand it,"
+    },
+    {
+     "blob": "455fc978442a7065ffcccd5aa0d167b839ac40c9",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "All from a web browser and the comfort and privacy of your own computer."
+    }
+   ],
+   "question": {
+    "en": "What is this program for?",
+    "it": "A cosa serve questo programma?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your data stays on your computer: the data folder has a default location that depends on the operating system.",
+    "it": "I dati restano sul tuo computer: la cartella dei dati ha una posizione predefinita che dipende dal sistema operativo."
+   },
+   "cites": [
+    {
+     "blob": "3153245f2742a307a465ea5ecffccc68125aed1f",
+     "lines": "32",
+     "path": "refine",
+     "quote": "Path to the data directory. Default: OS dependent."
+    },
+    {
+     "blob": "455fc978442a7065ffcccd5aa0d167b839ac40c9",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "All from a web browser and the comfort and privacy of your own computer."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Java 11 or a newer version, plus a web browser.",
+    "it": "Servono Java 11 o una versione più recente e un browser web."
+   },
+   "cites": [
+    {
+     "blob": "3153245f2742a307a465ea5ecffccc68125aed1f",
+     "lines": "546",
+     "path": "refine",
+     "quote": "OpenRefine requires Java version 11 or later."
+    },
+    {
+     "blob": "455fc978442a7065ffcccd5aa0d167b839ac40c9",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "All from a web browser and the comfort and privacy of your own computer."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "openrefine",
+ "model": "claude-haiku-5-5",
+ "release": "3.10.1",
+ "repo": "https://github.com/OpenRefine/OpenRefine",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "68",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "public abstract class ProjectManager {"
+      },
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "159",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "protected abstract Project loadProject(long id);"
+      },
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "224",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "protected abstract void saveProject(Project project) throws IOException;"
+      },
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "216",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "public abstract void saveMetadata(ProjectMetadata metadata, long projectId) throws Exception;"
+      }
+     ],
+     "text": {
+      "en": "`ProjectManager` is an abstract class: `loadProject`, `saveProject` and `saveMetadata` must be implemented by a subclass.",
+      "it": "`ProjectManager` è una classe astratta: `loadProject`, `saveProject` e `saveMetadata` devono essere implementati da una sottoclasse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d4517644a447717ba3bf7e92dfd77602be9535e7",
+       "lines": "64",
+       "path": "modules/core/src/main/java/com/google/refine/commands/Command.java",
+       "quote": "The super class of all calls that the client side can invoke"
+      },
+      {
+       "blob": "d4517644a447717ba3bf7e92dfd77602be9535e7",
+       "lines": "70",
+       "path": "modules/core/src/main/java/com/google/refine/commands/Command.java",
+       "quote": "final static public CSRFTokenFactory csrfFactory = new CSRFTokenFactory(3600, 32);"
+      },
+      {
+       "blob": "c661baaf29d54d726c9b740dfad174909751ba54",
+       "lines": "53",
+       "path": "modules/core/src/main/java/com/google/refine/commands/CSRFTokenFactory.java",
+       "quote": "expireAfterWrite(timeToLive, TimeUnit.SECONDS)"
+      }
+     ],
+     "text": {
+      "en": "`Command` is the base class for browser commands and creates `csrfFactory` with tokens valid for 3600 seconds.",
+      "it": "`Command` è la classe base dei comandi del browser e crea `csrfFactory` con token validi per 3600 secondi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c661baaf29d54d726c9b740dfad174909751ba54",
+       "lines": "90",
+       "path": "modules/core/src/main/java/com/google/refine/commands/CSRFTokenFactory.java",
+       "quote": "public boolean validToken(String token) {"
+      },
+      {
+       "blob": "c661baaf29d54d726c9b740dfad174909751ba54",
+       "lines": "92",
+       "path": "modules/core/src/main/java/com/google/refine/commands/CSRFTokenFactory.java",
+       "quote": "Instant cutoff = Instant.now().minusSeconds(timeToLive);"
+      },
+      {
+       "blob": "c661baaf29d54d726c9b740dfad174909751ba54",
+       "lines": "93",
+       "path": "modules/core/src/main/java/com/google/refine/commands/CSRFTokenFactory.java",
+       "quote": "return map.containsKey(token) && map.get(token).isAfter(cutoff);"
+      }
+     ],
+     "text": {
+      "en": "`validToken` checks that the token is in the cache and not older than the time limit.",
+      "it": "`validToken` controlla che il token sia nella cache e non più vecchio del limite di tempo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c8fbe88c3dae189c991060ee41ab9da159b89d1",
+       "lines": "14",
+       "path": "main/src/com/google/refine/commands/GetCSRFTokenCommand.java",
+       "quote": "public class GetCSRFTokenCommand extends Command {"
+      },
+      {
+       "blob": "2c8fbe88c3dae189c991060ee41ab9da159b89d1",
+       "lines": "18",
+       "path": "main/src/com/google/refine/commands/GetCSRFTokenCommand.java",
+       "quote": "respondJSON(response, Collections.singletonMap(\"token\", csrfFactory.getFreshToken()));"
+      }
+     ],
+     "text": {
+      "en": "doGet in `GetCSRFTokenCommand` replies in JSON with a new token, created by `getFreshToken`.",
+      "it": "doGet di `GetCSRFTokenCommand` risponde in JSON con un token nuovo, creato da `getFreshToken`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "64",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "ProjectManager is responsible for loading and saving the workspace and projects."
+      },
+      {
+       "blob": "b58322b7f67bd9991cc08f45b593f1685ed7c839",
+       "lines": "58",
+       "path": "modules/core/src/main/java/com/google/refine/history/History.java",
+       "quote": "Track done and undone changes."
+      },
+      {
+       "blob": "5550ec9fa607d9a4f019466f4c97b9fd1c7d479a",
+       "lines": "55",
+       "path": "modules/core/src/main/java/com/google/refine/model/Row.java",
+       "quote": "Class representing a single Row which contains a list of"
+      }
+     ],
+     "text": {
+      "en": "The program is split into parts: one manages projects, one manages the history of changes, and one holds rows with their cells.",
+      "it": "Il programma è diviso in parti: una gestisce i progetti, una la storia delle modifiche e una le righe con le celle."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3153245f2742a307a465ea5ecffccc68125aed1f",
+       "lines": "93",
+       "path": "refine",
+       "quote": "check_running() {"
+      },
+      {
+       "blob": "3153245f2742a307a465ea5ecffccc68125aed1f",
+       "lines": "96",
+       "path": "refine",
+       "quote": "CHECK_STR=\"<title>OpenRefine</title>\""
+      }
+     ],
+     "text": {
+      "en": "The start script checks whether the program is already running by looking for a title in the browser page.",
+      "it": "Lo script di avvio controlla se il programma è già in funzione cercando un titolo nella pagina del browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b773b22798347f16d7c51a182764a085cd573ecd",
+       "lines": "186",
+       "path": "modules/core/src/main/java/com/google/refine/model/Project.java",
+       "quote": "writer.write(\"rowCount=\");"
+      },
+      {
+       "blob": "b773b22798347f16d7c51a182764a085cd573ecd",
+       "lines": "189",
+       "path": "modules/core/src/main/java/com/google/refine/model/Project.java",
+       "quote": "for (Row row : rows) {"
+      },
+      {
+       "blob": "b773b22798347f16d7c51a182764a085cd573ecd",
+       "lines": "190",
+       "path": "modules/core/src/main/java/com/google/refine/model/Project.java",
+       "quote": "row.save(writer, options);"
+      }
+     ],
+     "text": {
+      "en": "Saving a project writes the row count first, then writes each row in sequence.",
+      "it": "Il salvataggio di un progetto scrive prima il numero di righe, poi ogni riga in sequenza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b773b22798347f16d7c51a182764a085cd573ecd",
+       "lines": "84",
+       "path": "modules/core/src/main/java/com/google/refine/model/Project.java",
+       "quote": "return System.currentTimeMillis() + Math.round(Math.random() * 1000000000000L);"
+      }
+     ],
+     "text": {
+      "en": "A project's identifier is made by adding the system time to a random number.",
+      "it": "L'identificatore di un progetto nasce sommando l'ora di sistema a un numero casuale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "44",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--fill-primary: #ebeef8;"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "72",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "background: var(--background-primary);"
+      }
+     ],
+     "text": {
+      "en": "`theme.css` defines variables such as `--fill-primary`, and `common.css` reads `--background-primary`.",
+      "it": "`theme.css` definisce variabili come `--fill-primary`, e `common.css` legge `--background-primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "129",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": ".button, a.button, input[type=\"file\"]::file-selector-button {"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "142",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "background: linear-gradient(#f9f9f9, #e3e3e3);"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "146",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": ".button:hover, a.button:hover, input[type=\"file\"]::file-selector-button:hover {"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "147",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "border: 1px solid #666;"
+      }
+     ],
+     "text": {
+      "en": "The `.button` class has a gradient background and changes its border on hover.",
+      "it": "Il pulsante `.button` ha uno sfondo a gradiente e cambia bordo quando il mouse passa sopra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "211",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": ".list-table th, .list-table td {"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "215",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "padding: var(--padding-tighter) var(--padding-tight);"
+      }
+     ],
+     "text": {
+      "en": "The `.list-table` class sets cell spacing using padding variables.",
+      "it": "La classe `.list-table` dà alle celle una spaziatura decisa da variabili di padding."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "61",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--padding-normal: 7px;"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "72",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "background: var(--background-primary);"
+      }
+     ],
+     "text": {
+      "en": "The basic colours and sizes are collected in one style file, and other styles reuse them.",
+      "it": "I colori e le misure di base sono raccolti in un unico file di stile, e gli altri stili li riusano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "35",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--text-primary: black;"
+      },
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "39",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--link-primary: #11c;"
+      },
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "43",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--background-primary: #fff;"
+      }
+     ],
+     "text": {
+      "en": "Text is black, links are blue and the background is white.",
+      "it": "Il testo è nero, i link sono blu e lo sfondo è bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "129",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": ".button, a.button, input[type=\"file\"]::file-selector-button {"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "137",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "border: 1px solid #bbb;"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "141",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "border-radius: 3px;"
+      },
+      {
+       "blob": "0c2210a3c56de91df88d5df9d16f8a03dd1294b9",
+       "lines": "142",
+       "path": "main/webapp/modules/core/styles/common.css",
+       "quote": "background: linear-gradient(#f9f9f9, #e3e3e3);"
+      }
+     ],
+     "text": {
+      "en": "Buttons have a grey border, slightly rounded corners and a background gradient between two light greys.",
+      "it": "I pulsanti hanno un bordo grigio, angoli leggermente arrotondati e uno sfondo sfumato tra due grigi chiari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "55",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--dialog-border: #c1d9ff;"
+      },
+      {
+       "blob": "f8cbdb7ab6a66866329271e5fe7c51c6116fd6bc",
+       "lines": "56",
+       "path": "main/webapp/modules/core/styles/theme.css",
+       "quote": "--dialog-header: #e0edfe;"
+      }
+     ],
+     "text": {
+      "en": "Dialog windows have a pale header and a light blue border.",
+      "it": "Le finestre di dialogo hanno un'intestazione chiara e un bordo azzurro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "99",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "While each project's metadata is loaded completely at start-up"
+      },
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "103",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "transient protected Map<Long, Project> _projects;"
+      }
+     ],
+     "text": {
+      "en": "`ProjectManager` keeps the metadata of every project in memory and loads a project's full data only when it is needed.",
+      "it": "`ProjectManager` tiene in memoria i metadati di tutti i progetti e carica i dati completi di un progetto solo quando servono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "298",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "Save most overdue projects first"
+      },
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "299",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "records.sort((o1, o2) -> Long.compare(o2.overdue, o1.overdue));"
+      }
+     ],
+     "text": {
+      "en": "saveProjects saves the most overdue modified projects first, by sorting its save records.",
+      "it": "saveProjects salva per primi i progetti modificati da più tempo, ordinando i record di salvataggio per ritardo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b58322b7f67bd9991cc08f45b593f1685ed7c839",
+       "lines": "133",
+       "path": "modules/core/src/main/java/com/google/refine/history/History.java",
+       "quote": "public void addEntry(HistoryEntry entry) {"
+      },
+      {
+       "blob": "b58322b7f67bd9991cc08f45b593f1685ed7c839",
+       "lines": "144",
+       "path": "modules/core/src/main/java/com/google/refine/history/History.java",
+       "quote": "// Any new change will clear all future entries."
+      },
+      {
+       "blob": "b58322b7f67bd9991cc08f45b593f1685ed7c839",
+       "lines": "145",
+       "path": "modules/core/src/main/java/com/google/refine/history/History.java",
+       "quote": "List<HistoryEntry> futureEntries = _futureEntries;"
+      }
+     ],
+     "text": {
+      "en": "`addEntry` empties the `_futureEntries` list when a new change arrives.",
+      "it": "`addEntry` svuota la lista `_futureEntries` quando arriva una nuova modifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c65a697ffffbb19fcd61532a38b04e0ab0cd75e3",
+       "lines": "156",
+       "path": "modules/core/src/main/java/com/google/refine/history/HistoryEntry.java",
+       "quote": "public void apply(Project project) {"
+      },
+      {
+       "blob": "c65a697ffffbb19fcd61532a38b04e0ab0cd75e3",
+       "lines": "158",
+       "path": "modules/core/src/main/java/com/google/refine/history/HistoryEntry.java",
+       "quote": "ProjectManager.singleton.getHistoryEntryManager().loadChange(this);"
+      },
+      {
+       "blob": "c65a697ffffbb19fcd61532a38b04e0ab0cd75e3",
+       "lines": "162",
+       "path": "modules/core/src/main/java/com/google/refine/history/HistoryEntry.java",
+       "quote": "getChange().apply(project);"
+      },
+      {
+       "blob": "c65a697ffffbb19fcd61532a38b04e0ab0cd75e3",
+       "lines": "168",
+       "path": "modules/core/src/main/java/com/google/refine/history/HistoryEntry.java",
+       "quote": "_manager.saveChange(this);"
+      }
+     ],
+     "text": {
+      "en": "`apply` loads the change if it is missing, applies it to the project and then saves it with `saveChange`.",
+      "it": "`apply` carica la modifica se manca, la applica al progetto e poi la salva con `saveChange`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "455fc978442a7065ffcccd5aa0d167b839ac40c9",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "OpenRefine is a Java-based power tool that allows you to load data, understand it,"
+      },
+      {
+       "blob": "455fc978442a7065ffcccd5aa0d167b839ac40c9",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "All from a web browser and the comfort and privacy of your own computer."
+      }
+     ],
+     "text": {
+      "en": "OpenRefine is a program for working on data tables: you load a file, clean it and enrich it, all from a browser page.",
+      "it": "OpenRefine è un programma per lavorare su tabelle di dati: si carica un file, lo si pulisce e lo si arricchisce, tutto da una pagina del browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3153245f2742a307a465ea5ecffccc68125aed1f",
+       "lines": "672",
+       "path": "refine",
+       "quote": "REFINE_INTERFACE=\"127.0.0.1\""
+      },
+      {
+       "blob": "3153245f2742a307a465ea5ecffccc68125aed1f",
+       "lines": "668",
+       "path": "refine",
+       "quote": "REFINE_PORT=\"3333\""
+      }
+     ],
+     "text": {
+      "en": "By default the program starts on your own computer, at a local address, on port 3333.",
+      "it": "Di default il programma parte sul tuo computer, a un indirizzo locale, sulla porta 3333."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b58322b7f67bd9991cc08f45b593f1685ed7c839",
+       "lines": "58",
+       "path": "modules/core/src/main/java/com/google/refine/history/History.java",
+       "quote": "Track done and undone changes. Done changes can be undone; undone changes can be redone."
+      }
+     ],
+     "text": {
+      "en": "Each change is recorded as a step, so it can be undone or redone.",
+      "it": "Ogni modifica viene registrata come un passo, quindi si può annullare o rifare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "69a41955c2ab89c8b78f3ab1ff8abaee1d42a415",
+       "lines": "181",
+       "path": "modules/core/src/main/java/com/google/refine/ProjectManager.java",
+       "quote": "Saves a project and its metadata to the data store"
+      }
+     ],
+     "text": {
+      "en": "A project is saved to a data store, so it can be picked up again later.",
+      "it": "Un progetto viene salvato in un archivio dei dati, così si può riprendere più tardi."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.10.1"
+}

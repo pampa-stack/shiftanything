@@ -1,0 +1,705 @@
+{
+ "checked": {
+  "commit": "f3cb9ab2065042ba6b31beee4204221ff9006d50",
+  "content_sha256": "cec7ec17cc81e7485afccc527e8aca5fd61b8bf58fd057081307b983b242837a"
+ },
+ "commit": "f3cb9ab2065042ba6b31beee4204221ff9006d50",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a program for making pixel art. You can draw, create animations, and export the images in several formats.",
+    "it": "È un programma per creare pixel art. Puoi disegnare, creare animazioni e poi esportare le immagini in più formati."
+   },
+   "cites": [
+    {
+     "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "a powerful and accessible open-source pixel art multitool"
+    },
+    {
+     "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "**Advanced Animation Support:** Create animations with a timeline"
+    },
+    {
+     "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+     "lines": "70",
+     "path": "README.md",
+     "quote": "**Export & Import:** Support for various formats such as PNG"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Global palettes you create end up as files in the app's data folder, and settings such as the theme go into a configuration file. The files I read include a request to lospec.com, sent when you import a palette from Lospec. I did not search the whole codebase, so I cannot rule out other sends to online services, updates or reports.",
+    "it": "Le palette globali che crei finiscono come file in una cartella dati dell'app, e le impostazioni come il tema vanno in un file di configurazione. Nei file letti c'è una richiesta verso lospec.com, che parte quando importi una palette da Lospec. Non ho cercato in tutto il codice, quindi non posso escludere altri invii verso servizi online, aggiornamenti o segnalazioni."
+   },
+   "cites": [
+    {
+     "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+     "lines": "18",
+     "path": "src/Autoload/Palettes.gd",
+     "quote": "var palettes_write_path := Global.home_data_directory.path_join(\"Palettes\")"
+    },
+    {
+     "blob": "e10fbe0c03124b12f0e289ccbcbeea851f5c0fb3",
+     "lines": "155",
+     "path": "src/Autoload/Global.gd",
+     "quote": "var home_data_directory := OS.get_data_dir().path_join(HOME_SUBDIR_NAME)"
+    },
+    {
+     "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+     "lines": "154",
+     "path": "src/Autoload/Themes.gd",
+     "quote": "Global.config_cache.save(Global.CONFIG_PATH)"
+    },
+    {
+     "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+     "lines": "758",
+     "path": "src/Autoload/Palettes.gd",
+     "quote": "var api_url := \"https://lospec.com/palette-list/\" + palette_name + \".json\""
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You can download a stable version from one of the channels listed in the README, such as Steam, Itch.io or GitHub releases. To run the source code, you need Godot 4.7.1.",
+    "it": "Puoi scaricare una versione stabile da uno dei canali del README, come Steam, Itch.io o le release su GitHub. Se vuoi eseguire il codice sorgente, serve Godot 4.7.1."
+   },
+   "cites": [
+    {
+     "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+     "lines": "39",
+     "path": "README.md",
+     "quote": "Stable versions:"
+    },
+    {
+     "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+     "lines": "56",
+     "path": "README.md",
+     "quote": "Pixelorama uses Godot 4.7.1, so you will need to have it in order to run the project."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "pixelorama",
+ "model": "claude-haiku-5-5",
+ "release": "1.2.4",
+ "repo": "https://github.com/Orama-Interactive/Pixelorama",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "1",
+       "path": "src/Palette/Palette.gd",
+       "quote": "class_name Palette"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "26",
+       "path": "src/Palette/Palette.gd",
+       "quote": "var colors: Dictionary[int, PaletteColor] = {}"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "25",
+       "path": "src/Palette/Palette.gd",
+       "quote": "Sparse colors dictionary. Actual color position in the palette is determined by its index."
+      }
+     ],
+     "text": {
+      "en": "The `Palette` class keeps colors in a sparse dictionary, where the index sets the position rather than insertion order.",
+      "it": "La classe `Palette` tiene i colori in un dizionario sparso, dove conta l'indice e non l'ordine d'inserimento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "106",
+       "path": "src/Palette/Palette.gd",
+       "quote": "func serialize() -> String:"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "111",
+       "path": "src/Palette/Palette.gd",
+       "quote": "return JSON.stringify(serialize_data, \" \")"
+      }
+     ],
+     "text": {
+      "en": "`serialize` collects the comment, colors, width and height into a dictionary and converts it to text with `JSON.stringify`.",
+      "it": "`serialize` raccoglie commento, colori, larghezza e altezza in un dizionario e lo converte in testo con `JSON.stringify`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "203",
+       "path": "src/Palette/Palette.gd",
+       "quote": "func add_color(new_color: Color, start_index := 0) -> void:"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "207",
+       "path": "src/Palette/Palette.gd",
+       "quote": "# If palette is full automatically increase the palette height"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "212",
+       "path": "src/Palette/Palette.gd",
+       "quote": "# Find the first empty index since start index and insert a new color"
+      }
+     ],
+     "text": {
+      "en": "`add_color` adds a row when is_full reports the grid as full, then places the color in the first free slot.",
+      "it": "`add_color` aggiunge una riga alla griglia quando is_full indica che è piena, poi inserisce il colore nel primo spazio libero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6cce964bf422f7e2e08c62604555340d31ce8b7f",
+       "lines": "21",
+       "path": "src/Shaders/ColorReplace.gdshader",
+       "quote": "bool similar_colors(vec4 c1, vec4 c2, float tol) {"
+      },
+      {
+       "blob": "6cce964bf422f7e2e08c62604555340d31ce8b7f",
+       "lines": "8",
+       "path": "src/Shaders/ColorReplace.gdshader",
+       "quote": "uniform float tolerance : hint_range(0.0, 1.0);"
+      },
+      {
+       "blob": "6cce964bf422f7e2e08c62604555340d31ce8b7f",
+       "lines": "46",
+       "path": "src/Shaders/ColorReplace.gdshader",
+       "quote": "COLOR0 = mix(original_color, col, selection_color.a);"
+      }
+     ],
+     "text": {
+      "en": "The `ColorReplace` shader compares colors with `similar_colors` using `tolerance`, then blends the result with the original according to the selection's alpha channel.",
+      "it": "Lo shader `ColorReplace` confronta i colori con `similar_colors` usando `tolerance` e mescola il risultato con l'originale secondo il canale alpha della selezione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+       "lines": "57",
+       "path": "README.md",
+       "quote": "As of right now, most of the code is written using GDScript"
+      },
+      {
+       "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "Pixelorama uses Godot 4.7.1, so you will need to have it in order to run the project."
+      }
+     ],
+     "text": {
+      "en": "Most of the program is written in GDScript, the language of the Godot engine, and the project uses Godot 4.7.1.",
+      "it": "Il programma è scritto soprattutto in GDScript, il linguaggio del motore Godot, e il progetto usa Godot 4.7.1."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "35",
+       "path": "project.godot",
+       "quote": "Global=\"*res://src/Autoload/Global.gd\""
+      },
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "41",
+       "path": "project.godot",
+       "quote": "Export=\"*res://src/Autoload/Export.gd\""
+      },
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "42",
+       "path": "project.godot",
+       "quote": "Palettes=\"*res://src/Autoload/Palettes.gd\""
+      },
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "45",
+       "path": "project.godot",
+       "quote": "Themes=\"*res://src/Autoload/Themes.gd\""
+      }
+     ],
+     "text": {
+      "en": "The main functions live in separate files: one for general state, one for palettes, one for export and one for themes.",
+      "it": "Le funzioni principali stanno in file separati: uno per lo stato generale, uno per le palette, uno per l'esportazione e uno per i temi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "106",
+       "path": "src/Palette/Palette.gd",
+       "quote": "func serialize() -> String:"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "111",
+       "path": "src/Palette/Palette.gd",
+       "quote": "return JSON.stringify(serialize_data, \" \")"
+      }
+     ],
+     "text": {
+      "en": "A palette is saved as a text file holding its comment, width, height and colors.",
+      "it": "Una palette viene salvata come file di testo con commento, larghezza, altezza e colori."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "306",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "static func generate_theme(theme_var: Themes.ThemeVariation) -> Theme:"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "307",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "var theme := theme_var.theme.duplicate(true) as Theme"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "308",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "var palette := generate_palette("
+      }
+     ],
+     "text": {
+      "en": "`generate_theme` duplicates the base `Theme` with `duplicate(true)`, then sets the colors computed by `generate_palette`.",
+      "it": "`generate_theme` duplica il `Theme` di base con `duplicate(true)`, poi imposta i colori calcolati da `generate_palette`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "4",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "static var theme_properties: Dictionary[String, Array] = {"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "244",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "class ThemeProperty:"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "264",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "func set_color(theme: Theme, color: Color) -> void:"
+      }
+     ],
+     "text": {
+      "en": "`theme_properties` maps groups such as Background, Primary and Accent to lists of `ThemeProperty` entries, which know how to write a color into the theme.",
+      "it": "`theme_properties` associa gruppi come Background, Primary e Accent a liste di `ThemeProperty`, che sanno come scrivere il colore nel tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "311",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "if not theme_var.has_custom_colors():"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "322",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "if not theme.has_color(&\"clear_color\", &\"Misc\"):"
+      }
+     ],
+     "text": {
+      "en": "When `has_custom_colors` is false, generate_theme sets a few fixed colors and returns without using theme_properties.",
+      "it": "Quando `has_custom_colors` è falso, generate_theme imposta pochi colori fissi e termina senza usare theme_properties."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "197",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "&\"font_disabled_color\", &\"Button\", Theme.DATA_TYPE_COLOR, false, _halve_alpha"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "373",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "new_color.a /= 2.0"
+      }
+     ],
+     "text": {
+      "en": "Disabled button text goes through `_halve_alpha`, which halves the alpha channel, meaning the color's transparency.",
+      "it": "I testi disabilitati dei pulsanti passano da `_halve_alpha`, che dimezza il canale alpha, cioè la trasparenza del colore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "17",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "var themes: Array[ThemeVariation] = ["
+      },
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "18",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "ThemeVariation.new(MAIN_THEME, \"Dark\"),"
+      },
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "26",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "ThemeVariation.new(MAIN_THEME, \"Rose\", Color(\"a53753\"), Color(\"f69bb2\")),"
+      }
+     ],
+     "text": {
+      "en": "Pixelorama includes a list of ready-made themes, such as Dark, Light, Gray, Caramel and Rose.",
+      "it": "Pixelorama ha un elenco di temi già pronti, come Dark, Light, Gray, Caramel e Rose."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "337",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "static func generate_palette("
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "342",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "var primary := get_surface_color(base_color, contrast, 0.15)"
+      },
+      {
+       "blob": "d7b3ba7bb0f2779e99dd647214b7c4078871873b",
+       "lines": "347",
+       "path": "src/Classes/ThemeUtils.gd",
+       "quote": "var accent2 := accent.lerp(background, accent2_weight)"
+      }
+     ],
+     "text": {
+      "en": "A theme starts from two colors, a base color and an accent color, and the program works out the other interface colors from them.",
+      "it": "Un tema parte da due colori, quello di base e quello di accento, e il programma calcola da questi gli altri colori dell'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "131",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "func apply_theme(base_theme_var: ThemeVariation) -> void:"
+      },
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "151",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "Global.control.theme = theme"
+      }
+     ],
+     "text": {
+      "en": "The selected theme is applied to the main interface control.",
+      "it": "Il tema scelto viene applicato al controllo principale dell'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "6",
+       "path": "src/Palette/Palette.gd",
+       "quote": "const DEFAULT_WIDTH := 8"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "7",
+       "path": "src/Palette/Palette.gd",
+       "quote": "const DEFAULT_HEIGHT := 8"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "63",
+       "path": "src/Palette/Palette.gd",
+       "quote": "func edit(new_name: String, new_width: int, new_height: int, new_comment: String) -> void:"
+      }
+     ],
+     "text": {
+      "en": "A palette starts with a grid of 8 columns by 8 rows, and its size can be changed.",
+      "it": "Una palette parte con una griglia di 8 colonne per 8 righe, e le sue dimensioni si possono cambiare."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "35",
+       "path": "project.godot",
+       "quote": "Global=\"*res://src/Autoload/Global.gd\""
+      },
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "42",
+       "path": "project.godot",
+       "quote": "Palettes=\"*res://src/Autoload/Palettes.gd\""
+      },
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "41",
+       "path": "project.godot",
+       "quote": "Export=\"*res://src/Autoload/Export.gd\""
+      },
+      {
+       "blob": "6433120acbc465f1fadd007f6816825f9d997eff",
+       "lines": "45",
+       "path": "project.godot",
+       "quote": "Themes=\"*res://src/Autoload/Themes.gd\""
+      }
+     ],
+     "text": {
+      "en": "The project file declares `Global`, `Palettes`, `Export` and `Themes` as autoloads, so these scripts load at startup.",
+      "it": "Il file di progetto dichiara come autoload `Global`, `Palettes`, `Export` e `Themes`, quindi questi script vengono caricati all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "475",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "func _load_palettes() -> void:"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "477",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "var search_locations := Global.path_join_array(Global.data_directories, \"Palettes\")"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "481",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "# get overwritten by those of the same name in user files"
+      }
+     ],
+     "text": {
+      "en": "`_load_palettes` reads palettes from the data folders and imports them; user files replace default ones that share the same name.",
+      "it": "`_load_palettes` legge le palette dalle cartelle dati e le importa; i file nelle cartelle utente sostituiscono quelli predefiniti con lo stesso nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "548",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "func import_palette_from_path(path: String, make_copy := false, is_initialising := false) -> void:"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "556",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "if palette_ext in Global.SUPPORTED_IMAGE_TYPES:"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "561",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "elif palette_ext == \"gpl\":"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "564",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "elif palette_ext == \"pal\":"
+      }
+     ],
+     "text": {
+      "en": "`import_palette_from_path` picks the reader from the file extension: images, gpl, pal or json.",
+      "it": "`import_palette_from_path` sceglie il lettore in base all'estensione del file: immagini, gpl, pal o json."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "155",
+       "path": "src/Palette/Palette.gd",
+       "quote": "func save_to_file(custom_path: String = path) -> Error:"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "156",
+       "path": "src/Palette/Palette.gd",
+       "quote": "if is_project_palette:"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "157",
+       "path": "src/Palette/Palette.gd",
+       "quote": "# Project palettes are not a physical file so nothing needs to be saved"
+      }
+     ],
+     "text": {
+      "en": "Project palettes are not written to files: `save_to_file` returns right away when `is_project_palette` is true.",
+      "it": "Le palette di progetto non vengono scritte su file: `save_to_file` esce subito se `is_project_palette` è vero."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "a powerful and accessible open-source pixel art multitool"
+      },
+      {
+       "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "**Fully Open-Source:** Pixelorama is open-source, licensed under the MIT license"
+      }
+     ],
+     "text": {
+      "en": "Pixelorama is a program for drawing pixel art, meaning images made of small colored squares. It is free software released under the MIT license.",
+      "it": "Pixelorama è un programma per disegnare pixel art, cioè immagini fatte di piccoli quadratini colorati. È un progetto libero con licenza MIT."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee488dd0f85caffa36afbbc9d0a0d8e217933809",
+       "lines": "65",
+       "path": "README.md",
+       "quote": "**Palette Management:** Bring color into your canvas by choosing from pre-made palettes"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "181",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "func create_new_palette("
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "18",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "var palettes_write_path := Global.home_data_directory.path_join(\"Palettes\")"
+      },
+      {
+       "blob": "acf11dc1370688c2b156b04e31daacb3473d6f78",
+       "lines": "156",
+       "path": "src/Palette/Palette.gd",
+       "quote": "if is_project_palette:"
+      }
+     ],
+     "text": {
+      "en": "You can use color palettes: some come ready-made, and you can also create or import your own. Global palettes you create are saved as files in the app's data folder, while palettes tied to a single project are not.",
+      "it": "Puoi usare tavolozze di colori: alcune sono già pronte, altre le crei tu o le importi. Le tavolozze globali che crei vengono salvate come file in una cartella dei dati dell'app, mentre quelle legate a un solo progetto no."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "154",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "Global.config_cache.save(Global.CONFIG_PATH)"
+      },
+      {
+       "blob": "e10fbe0c03124b12f0e289ccbcbeea851f5c0fb3",
+       "lines": "138",
+       "path": "src/Autoload/Global.gd",
+       "quote": "const CONFIG_PATH := \"user://config.ini\""
+      },
+      {
+       "blob": "7ada4487433049fa39e6eac63819b4fb9e9ad705",
+       "lines": "89",
+       "path": "src/Autoload/Themes.gd",
+       "quote": "var theme_id: int = Global.config_cache.get_value("
+      }
+     ],
+     "text": {
+      "en": "The app remembers some choices, such as the theme, in a settings file.",
+      "it": "L'app ricorda alcune scelte, come il tema, in un file di impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "756",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "func import_lospec_palette(url: String) -> void:"
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "758",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "var api_url := \"https://lospec.com/palette-list/\" + palette_name + \".json\""
+      },
+      {
+       "blob": "c4fccc21b95ef275779218fdd87bb178aef629ff",
+       "lines": "769",
+       "path": "src/Autoload/Palettes.gd",
+       "quote": "func _on_lospec_palette_downloaded("
+      }
+     ],
+     "text": {
+      "en": "You can import a palette from the Lospec website: the app downloads it from the internet and adds it to your palette list.",
+      "it": "Puoi importare una palette dal sito Lospec: l'app la scarica da internet e la aggiunge alla tua lista di palette."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.2.4"
+}

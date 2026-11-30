@@ -1,0 +1,47 @@
+2026-11-30T01:12:28+00:00	HOST Linux x86_64 disk-avail-bytes=54419353600 image=shift-archivi-audio
+DIGESTS sha256sum=receipt=launcher=github 7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439
+OFFICIAL 26.01 https://github.com/DISTRHO/Cardinal/releases/download/26.01/Cardinal-linux-x86_64-26.01.tar.gz bytes=1112002961 sha256=7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/cardinal/profile/data/shiftanything/apps/cardinal version=26.1.0 archive=Cardinal-linux-x86_64-26.01.tar.gz bytes=1112002961 sha256=7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439 identity-file-sha256=21a1d89202bfaef54200b8b428bdb3a299097e397bc8da1809dec2810519d728
+PASS cardinal install 168493 ms Cardinal installed: 26.1.0
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 30 01:15 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 30 01:15 ..
+-rw------- 1 ubuntu ubuntu  401 Nov 30 01:15 ai.storyteller.cardinal.desktop
+[Desktop Entry]
+Type=Application
+Name=Cardinal
+Comment=Patch a virtual modular synthesizer, including in the standalone application
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/cardinal/profile/data/shiftanything/apps/cardinal/CardinalNative" %F
+Terminal=false
+Categories=AudioVideo;Audio;Midi;
+StartupWMClass=ai.storyteller.cardinal
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+dbus-run-session: ignoring unknown child process 22
+DIGESTS sha256sum=receipt=launcher=github 7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439
+OFFICIAL 26.01 https://github.com/DISTRHO/Cardinal/releases/download/26.01/Cardinal-linux-x86_64-26.01.tar.gz bytes=1112002961 sha256=7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439
+PASS cardinal open-old 5021 ms Launch request accepted
+CAPTURE open-old attempts=1 area=817848 non_blank=1 identical_in_a_row=0
+GUI open-old window=6291458 title=DISTRHO: Cardinal
+2026-11-30T01:15:51+00:00	CONTAINER open-old exit=0
+DIGESTS sha256sum=receipt=launcher=github 657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25
+OFFICIAL 26.02 https://github.com/DISTRHO/Cardinal/releases/download/26.02/Cardinal-linux-x86_64-26.02.tar.gz bytes=1113893699 sha256=657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25
+DIGESTS sha256sum=receipt=launcher=github 7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439
+OFFICIAL 26.01 https://github.com/DISTRHO/Cardinal/releases/download/26.01/Cardinal-linux-x86_64-26.01.tar.gz bytes=1112002961 sha256=7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/cardinal/profile/data/shiftanything/apps/cardinal version=26.2.0 archive=Cardinal-linux-x86_64-26.02.tar.gz bytes=1113893699 sha256=657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25 identity-file-sha256=65916a1082bc68c2a8684350030100bb2344b5024568edfa6842b08c52f27fb6
+PASS cardinal update 206015 ms Cardinal updated to 26.2.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+dbus-run-session: ignoring unknown child process 22
+DIGESTS sha256sum=receipt=launcher=github 657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25
+OFFICIAL 26.02 https://github.com/DISTRHO/Cardinal/releases/download/26.02/Cardinal-linux-x86_64-26.02.tar.gz bytes=1113893699 sha256=657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25
+PASS cardinal open-new 5087 ms Launch request accepted
+CAPTURE open-new attempts=1 area=817848 non_blank=1 identical_in_a_row=0
+GUI open-new window=6291458 title=DISTRHO: Cardinal
+2026-11-30T01:19:59+00:00	CONTAINER open-new exit=0
+DIGESTS sha256sum=receipt=launcher=github 657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25
+OFFICIAL 26.02 https://github.com/DISTRHO/Cardinal/releases/download/26.02/Cardinal-linux-x86_64-26.02.tar.gz bytes=1113893699 sha256=657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25
+PASS cardinal remove 7617 ms Cardinal was removed
+2026-11-30T01:20:07+00:00	PASS NATIVE APP FOLDER CYCLE cardinal; DATA KEPT
+2026-11-30T01:20:07+00:00	profile removed

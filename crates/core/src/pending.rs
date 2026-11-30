@@ -142,7 +142,7 @@ pub const UMI_OCR_LAYOUT: ArchiveLayout = ArchiveLayout {
 
 /// The layout of a reviewed archive recipe, by catalog id.
 pub fn archive_layout(id: &str) -> Option<&'static ArchiveLayout> {
-    (id == crate::curated::UMI_OCR.id).then_some(&UMI_OCR_LAYOUT)
+    if id == crate::curated::UMI_OCR.id { Some(&UMI_OCR_LAYOUT) } else { crate::archivi_linux::layout(id) }
 }
 
 /// The libraries the bundled Qt xcb plugin needs and a stock Ubuntu 24.04 lacks, with their

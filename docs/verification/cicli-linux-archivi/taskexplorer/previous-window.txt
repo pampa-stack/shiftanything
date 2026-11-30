@@ -1,0 +1,6 @@
+title=TaskExplorer v2.0.1
+WM_CLASS(STRING) = "TaskExplorer", "TaskExplorer"
+WM_NAME(STRING) = "TaskExplorer v2.0.1"
+_NET_WM_PID(CARDINAL) = 35
+  Width: 853
+  Height: 533

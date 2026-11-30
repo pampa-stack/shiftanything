@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenRefine
+Comment=Clean, transform and reconcile tabular data in a local browser page
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/openrefine/profile/data/shiftanything/apps/openrefine/refine" %F
+Terminal=false
+Categories=Utility;Office;
+StartupWMClass=ai.storyteller.openrefine
+X-ArtCraft-Launcher=true

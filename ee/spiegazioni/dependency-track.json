@@ -1,0 +1,411 @@
+{
+ "checked": {
+  "commit": "e06081942be5e2a2298931101119b03fdaffd90d",
+  "content_sha256": "91461e40ee94aa702d72042f8d715b54a558514d939f98c8c100d2ff3da2848a"
+ },
+ "commit": "e06081942be5e2a2298931101119b03fdaffd90d",
+ "design_none": {
+  "en": "This repository holds the server. The graphical interface lives in a separate project, so the design section stays empty.",
+  "it": "Questo repository contiene il server. L'interfaccia grafica è in un progetto separato, quindi la sezione design resta vuota."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "Dependency-Track helps an organization follow the risks of the software components it uses. It receives vulnerability information and shows whether a vulnerability is already being exploited.",
+    "it": "Dependency-Track serve a seguire i rischi dei componenti software che un'organizzazione usa. Riceve informazioni sulle vulnerabilità e mostra se una vulnerabilità risulta già sfruttata."
+   },
+   "cites": [
+    {
+     "blob": "d393d57719babf1706448db4f77f25bfad5914b8",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "Component Analysis platform that allows organizations"
+    },
+    {
+     "blob": "3ae125c6da819bb6469bf607d2cf2a4c3469f2c6",
+     "lines": "16",
+     "path": "docs/adr/030-known-exploited-vulnerability-monitoring.md",
+     "quote": "The 'Vulnerability' panel shows whether this vulnerability"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Default settings are kept in the application.properties file. Inside the container, data files are kept in the folder named by DATA_DIR. Telemetry is on by default at first startup and can be turned off through the REST API or the admin interface. Once a day the server refreshes vulnerability data from external advisory sources for software packages.",
+    "it": "Le impostazioni predefinite stanno nel file application.properties. Nel container i file di dati stanno nella cartella indicata da DATA_DIR. La telemetria è attiva di default al primo avvio e può essere disattivata dall'API REST o dall'interfaccia di amministrazione. Una volta al giorno il server aggiorna i dati di vulnerabilità da fonti esterne di avvisi sui pacchetti software."
+   },
+   "cites": [
+    {
+     "blob": "e7395fefd5ac1eaa756ef2815b781307db025aa4",
+     "lines": "948",
+     "path": "apiserver/src/main/resources/application.properties",
+     "quote": "dt.telemetry.submission.default-enabled=true"
+    },
+    {
+     "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+     "lines": "23",
+     "path": "apiserver/src/main/docker/Dockerfile",
+     "quote": "ARG DATA_DIR=/data/"
+    },
+    {
+     "blob": "e7395fefd5ac1eaa756ef2815b781307db025aa4",
+     "lines": "942",
+     "path": "apiserver/src/main/resources/application.properties",
+     "quote": "it can be toggled via the REST API or the admin UI"
+    },
+    {
+     "blob": "e7395fefd5ac1eaa756ef2815b781307db025aa4",
+     "lines": "850",
+     "path": "apiserver/src/main/resources/application.properties",
+     "quote": "dt.task.github-advisory-vuln-data-source-mirror.cron=0 2 * * *"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Linux system, including inside a container, with a Java 25 runtime and a PostgreSQL database. The graphical interface is a separate project, started on its own.",
+    "it": "Serve un sistema Linux, anche dentro un container, con un runtime Java 25 e un database PostgreSQL. L'interfaccia grafica è un progetto separato, da avviare a parte."
+   },
+   "cites": [
+    {
+     "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+     "lines": "27",
+     "path": "apiserver/src/main/docker/Dockerfile",
+     "quote": "FROM eclipse-temurin:25.0.5_8-jdk-alpine"
+    },
+    {
+     "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+     "lines": "37",
+     "path": "apiserver/src/main/docker/Dockerfile",
+     "quote": "FROM alpine:3.24.4"
+    },
+    {
+     "blob": "6de05df49e2889a2bede0a5a75d36eb0a9d894b6",
+     "lines": "76",
+     "path": "dev/compose.yaml",
+     "quote": "postgres:18-alpine"
+    },
+    {
+     "blob": "d393d57719babf1706448db4f77f25bfad5914b8",
+     "lines": "56",
+     "path": "README.md",
+     "quote": "Frontend repository"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "dependency-track",
+ "model": "claude-haiku-5-5",
+ "release": "5.2.2",
+ "repo": "https://github.com/DependencyTrack/dependency-track",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "45",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "public final class SessionTokenService {"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "60",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "this.dataSource = DataSourceRegistry.getInstance().getDefault();"
+      }
+     ],
+     "text": {
+      "en": "The class `SessionTokenService` takes the default data source from `DataSourceRegistry` in its constructor.",
+      "it": "La classe `SessionTokenService` prende la sorgente dati predefinita da `DataSourceRegistry` nel suo costruttore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "63",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "public String createSession(long userId) {"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "73",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "SECURE_RANDOM.nextBytes(tokenBytes);"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "48",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "private static final int TOKEN_BYTES = 32;"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "78",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "INSERT INTO \"USER_SESSION\""
+      }
+     ],
+     "text": {
+      "en": "The `createSession` method generates 32 random bytes with `SECURE_RANDOM` and inserts the row into `USER_SESSION`.",
+      "it": "Il metodo `createSession` genera 32 byte casuali con `SECURE_RANDOM` e inserisce la riga in `USER_SESSION`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2510a8292785b133a06067b3dc35193729472313",
+       "lines": "29",
+       "path": "common/pagination/src/main/java/org/dependencytrack/common/pagination/PageTokenEncoder.java",
+       "quote": "Encode a page token."
+      },
+      {
+       "blob": "2510a8292785b133a06067b3dc35193729472313",
+       "lines": "36",
+       "path": "common/pagination/src/main/java/org/dependencytrack/common/pagination/PageTokenEncoder.java",
+       "quote": "String encode(@Nullable PageToken pageToken);"
+      },
+      {
+       "blob": "2510a8292785b133a06067b3dc35193729472313",
+       "lines": "39",
+       "path": "common/pagination/src/main/java/org/dependencytrack/common/pagination/PageTokenEncoder.java",
+       "quote": "Decode a page token."
+      },
+      {
+       "blob": "2510a8292785b133a06067b3dc35193729472313",
+       "lines": "47",
+       "path": "common/pagination/src/main/java/org/dependencytrack/common/pagination/PageTokenEncoder.java",
+       "quote": "decode(@Nullable String encoded"
+      }
+     ],
+     "text": {
+      "en": "The `PageTokenEncoder` interface declares `encode` to encode and `decode` to decode pagination tokens.",
+      "it": "L'interfaccia `PageTokenEncoder` dichiara `encode` per codificare e `decode` per decodificare i token di paginazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+       "lines": "102",
+       "path": "apiserver/src/main/docker/Dockerfile",
+       "quote": "org.dependencytrack.Application"
+      },
+      {
+       "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+       "lines": "101",
+       "path": "apiserver/src/main/docker/Dockerfile",
+       "quote": "-cp 'dependency-track-apiserver.jar:lib/*:lib-external/*'"
+      }
+     ],
+     "text": {
+      "en": "The container command starts the class `org.dependencytrack.Application` with the JVM, using a classpath of the program file and libraries.",
+      "it": "Il comando del container avvia con la JVM la classe `org.dependencytrack.Application`, con classpath su JAR e librerie."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7b1c9f8507d7eacb3f0a03a076b0cb3734ad73f4",
+       "lines": "14",
+       "path": "dex/README.md",
+       "quote": "contains the actual engine implementation"
+      },
+      {
+       "blob": "b98114b9295770c36fb080323142f01456a833ba",
+       "lines": "8",
+       "path": "docs/adr/010-vulnerability-datasource-extension-point.md",
+       "quote": "functionality that so far has lived in separate services back into the API server codebase"
+      }
+     ],
+     "text": {
+      "en": "The code is split into separate parts. Some functions that used to run as their own services were brought back into the server.",
+      "it": "Il codice è diviso in parti separate. Alcune funzioni, che prima stavano in servizi a parte, sono state riportate nel server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+       "lines": "87",
+       "path": "apiserver/src/main/docker/Dockerfile",
+       "quote": "COPY ./target/dependency-track-apiserver.jar ./src/main/docker/logback-json.xml ./"
+      },
+      {
+       "blob": "0e2f010d43db73cfd526dec81cf22f6d83c55846",
+       "lines": "35",
+       "path": "apiserver/src/main/docker/Dockerfile",
+       "quote": "RUN ./create-jre.sh -i ./dependency-track-apiserver.jar -o ./jre"
+      }
+     ],
+     "text": {
+      "en": "The container holds the program file and a Java runtime that is built while the image is made.",
+      "it": "Il container contiene il file del programma e un runtime Java costruito durante la build dell'immagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "48",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "private static final int TOKEN_BYTES = 32;"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "74",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "Base64.getUrlEncoder().withoutPadding().encodeToString(tokenBytes);"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "78",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "INSERT INTO \"USER_SESSION\""
+      }
+     ],
+     "text": {
+      "en": "Sessions use a random token of 32 bytes and are recorded in the sessions table.",
+      "it": "Le sessioni usano un token casuale di 32 byte e vengono registrate nella tabella delle sessioni."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f6a6451819ea8ba1d94da50d35c417340b5081b",
+       "lines": "7",
+       "path": "docs/adr/002-workflow-orchestration.md",
+       "quote": "By dropping the Kafka dependency"
+      },
+      {
+       "blob": "8f6a6451819ea8ba1d94da50d35c417340b5081b",
+       "lines": "15",
+       "path": "docs/adr/002-workflow-orchestration.md",
+       "quote": "opted for leveraging the existing Postgres infrastructure instead"
+      }
+     ],
+     "text": {
+      "en": "After dropping the message broker, asynchronous work runs through the PostgreSQL database that is already in place.",
+      "it": "Dopo aver eliminato il broker di messaggi, il lavoro asincrono passa per il database PostgreSQL già presente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "58",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "getOptionalValue(\"dt.auth.session-timeout-ms\", long.class)"
+      },
+      {
+       "blob": "6a3554b588e023a2dc8155f2ed1ee9bedcb63173",
+       "lines": "59",
+       "path": "alpine/alpine-server/src/main/java/alpine/server/auth/SessionTokenService.java",
+       "quote": "orElse(Duration.ofHours(8).toMillis()));"
+      }
+     ],
+     "text": {
+      "en": "Session expiry is read from the property `dt.auth.session-timeout-ms`, with a default of eight hours.",
+      "it": "La scadenza delle sessioni viene letta dalla proprietà `dt.auth.session-timeout-ms`, con valore predefinito di otto ore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3ae125c6da819bb6469bf607d2cf2a4c3469f2c6",
+       "lines": "34",
+       "path": "docs/adr/030-known-exploited-vulnerability-monitoring.md",
+       "quote": "Information about KEVs are saved per source"
+      },
+      {
+       "blob": "3ae125c6da819bb6469bf607d2cf2a4c3469f2c6",
+       "lines": "35",
+       "path": "docs/adr/030-known-exploited-vulnerability-monitoring.md",
+       "quote": "Multiple sources can report the same vulnerability as known to be exploited"
+      }
+     ],
+     "text": {
+      "en": "Exploitation reports are saved per source, and more than one source may flag the same issue.",
+      "it": "Le segnalazioni di sfruttamento sono salvate per fonte, e più fonti possono segnalare la stessa vulnerabilità."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d393d57719babf1706448db4f77f25bfad5914b8",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Component Analysis platform that allows organizations"
+      }
+     ],
+     "text": {
+      "en": "Dependency-Track helps keep the risks of the components used in a software project under control, starting from their list.",
+      "it": "Dependency-Track aiuta a tenere sotto controllo i rischi dei componenti usati in un software, partendo dalla loro distinta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f6a6451819ea8ba1d94da50d35c417340b5081b",
+       "lines": "24",
+       "path": "docs/adr/002-workflow-orchestration.md",
+       "quote": "One of the core workflows in Dependency-Track is processing uploaded BOMs"
+      }
+     ],
+     "text": {
+      "en": "One central process is handling the component lists that a user uploads.",
+      "it": "Un processo centrale è l'elaborazione delle distinte dei componenti caricate dall'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3ae125c6da819bb6469bf607d2cf2a4c3469f2c6",
+       "lines": "16",
+       "path": "docs/adr/030-known-exploited-vulnerability-monitoring.md",
+       "quote": "The 'Vulnerability' panel shows whether this vulnerability"
+      },
+      {
+       "blob": "3ae125c6da819bb6469bf607d2cf2a4c3469f2c6",
+       "lines": "14",
+       "path": "docs/adr/030-known-exploited-vulnerability-monitoring.md",
+       "quote": "Dependency-Track retrieves known exploited vulnerability information from multiple sources"
+      }
+     ],
+     "text": {
+      "en": "The app shows whether a vulnerability is already exploited and which sources report it.",
+      "it": "L'app mostra se una vulnerabilità risulta già sfruttata e da quali fonti è segnalata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "5.2.2"
+}

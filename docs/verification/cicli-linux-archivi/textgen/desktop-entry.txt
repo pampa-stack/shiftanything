@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=textgen
+Comment=Chat and analyze images with local models, with controls for the engine and the model settings
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/textgen/profile/data/shiftanything/apps/textgen/textgen" %F
+Icon=/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/textgen/profile/data/shiftanything/apps/textgen/app/css/icon.png
+Terminal=false
+Categories=Utility;
+StartupWMClass=ai.storyteller.textgen
+X-ArtCraft-Launcher=true

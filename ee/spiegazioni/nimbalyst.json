@@ -1,0 +1,591 @@
+{
+ "checked": {
+  "commit": "bb0ae8760dbb4ee9b4a83b694478374ab77e1ea0",
+  "content_sha256": "429563230423048ae39a4152eba549aae311a13171359d70eaf24fa536b0cc4f"
+ },
+ "commit": "bb0ae8760dbb4ee9b4a83b694478374ab77e1ea0",
+ "faq": [
+  {
+   "answer": {
+    "en": "The desktop version of Nimbalyst is for writing and reviewing documents, diagrams, tables and tasks together with a coding agent, and for seeing changes in red and green.",
+    "it": "La versione desktop di Nimbalyst serve a scrivere e rivedere documenti, diagrammi, tabelle e attività insieme a un agente di programmazione, e a vedere le modifiche in rosso e verde."
+   },
+   "cites": [
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "3",
+     "path": "README.md",
+     "quote": "Desktop app for macOS, Windows, and Linux"
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "You and the coding agent edit the same files."
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "Approve agent changes as red/green diffs"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the desktop version, the local database on macOS is in the Application Support folder inside Library, in your user folder. In the desktop version, statistics settings are under Settings, then Advanced, then Analytics, where you can turn them off. In the desktop version, the app checks for updates automatically. In the desktop version, it sends anonymous usage statistics to an external analytics service.",
+    "it": "Nella versione desktop il database locale su macOS sta nella cartella Application Support dentro Library, nella cartella utente. Nella versione desktop le impostazioni sulle statistiche sono in Impostazioni, poi Avanzate, poi Analytics, dove puoi disattivarle. Nella versione desktop l'app controlla automaticamente gli aggiornamenti. Nella versione desktop invia statistiche d'uso anonime a un servizio esterno di analisi."
+   },
+   "cites": [
+    {
+     "blob": "1e7cf9278005a3ae351672dff1d391f98bf1c3f8",
+     "lines": "11",
+     "path": "docs/DATABASE_SCHEMA.md",
+     "quote": "**Database Location**: `~/Library/Application Support/@nimbalyst/electron/pglite-db/` (macOS)"
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "125",
+     "path": "README.md",
+     "quote": "You can opt out at any time in **Settings → Advanced → Analytics**."
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "112",
+     "path": "README.md",
+     "quote": "Nimbalyst automatically checks for updates and notifies you when a new version is available."
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "118",
+     "path": "README.md",
+     "quote": "Nimbalyst sends **anonymous usage analytics** to PostHog so we can understand how the app is used and prioritize improvements."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The desktop version needs macOS 13 or later on Apple Silicon, Windows 10 or later, or Linux: on Debian and Ubuntu the .deb package is used. In the desktop version, collaboration connects to a sync server, which is a separate project.",
+    "it": "La versione desktop richiede macOS 13 o successivo su Apple Silicon, Windows 10 o successivo, oppure Linux: su Debian e Ubuntu si usa il pacchetto .deb. Nella versione desktop la collaborazione si collega a un server di sincronizzazione, che è un progetto separato."
+   },
+   "cites": [
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "93",
+     "path": "README.md",
+     "quote": "macOS Apple Silicon 13+ |"
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "95",
+     "path": "README.md",
+     "quote": "Nimbalyst-Windows.exe) | Windows 10+ |"
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "96",
+     "path": "README.md",
+     "quote": "Linux (Debian, Ubuntu) |"
+    },
+    {
+     "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+     "lines": "158",
+     "path": "README.md",
+     "quote": "The collaboration sync server (talked to at"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "nimbalyst",
+ "model": "claude-haiku-5-5",
+ "release": "v0.84.5",
+ "repo": "https://github.com/nimbalyst/nimbalyst",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "131",
+       "path": "README.md",
+       "quote": "Nimbalyst is a TypeScript / Electron monorepo using pnpm workspaces."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the repository is a TypeScript monorepo managed with pnpm workspaces.",
+      "it": "Nella versione desktop il repository è un monorepo TypeScript gestito con pnpm workspaces."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "11691b3b8b4da21115a6dc9b09fa1eaa6cf29b58",
+       "lines": "212",
+       "path": "packages/electron/package.json",
+       "quote": "\"asar\": true,"
+      },
+      {
+       "blob": "11691b3b8b4da21115a6dc9b09fa1eaa6cf29b58",
+       "lines": "213",
+       "path": "packages/electron/package.json",
+       "quote": "\"asarUnpack\": ["
+      },
+      {
+       "blob": "11691b3b8b4da21115a6dc9b09fa1eaa6cf29b58",
+       "lines": "214",
+       "path": "packages/electron/package.json",
+       "quote": "\"node_modules/**/*.node\","
+      }
+     ],
+     "text": {
+      "en": "In the electron package of the desktop version, the `asar` field is enabled and `asarUnpack` lists the `.node` files to keep outside the archive.",
+      "it": "Nel pacchetto electron della versione desktop il campo `asar` è attivo e `asarUnpack` indica i file `.node` da lasciare fuori dall'archivio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e7cf9278005a3ae351672dff1d391f98bf1c3f8",
+       "lines": "9",
+       "path": "docs/DATABASE_SCHEMA.md",
+       "quote": "Nimbalyst uses **PGLite** (PostgreSQL in WebAssembly) for all data persistence."
+      },
+      {
+       "blob": "1e7cf9278005a3ae351672dff1d391f98bf1c3f8",
+       "lines": "9",
+       "path": "docs/DATABASE_SCHEMA.md",
+       "quote": "The database runs in a Node.js worker thread"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the local database is PGLite, running in a worker thread.",
+      "it": "Nella versione desktop il database locale è PGLite, eseguito in un worker thread."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e7cf9278005a3ae351672dff1d391f98bf1c3f8",
+       "lines": "17",
+       "path": "docs/DATABASE_SCHEMA.md",
+       "quote": "ai_sessions ||--o{ session_files : \"has\""
+      },
+      {
+       "blob": "1e7cf9278005a3ae351672dff1d391f98bf1c3f8",
+       "lines": "97",
+       "path": "docs/DATABASE_SCHEMA.md",
+       "quote": "Stores AI chat conversation sessions with complete message history and provider configurations."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the `ai_sessions` table stores chat sessions with their message history.",
+      "it": "Nella versione desktop la tabella `ai_sessions` conserva le sessioni di chat con la cronologia dei messaggi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "151",
+       "path": "README.md",
+       "quote": "- `packages/ios` — Native iOS app (SwiftUI)"
+      },
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "152",
+       "path": "README.md",
+       "quote": "- `packages/electron` — Desktop application (Electron)"
+      },
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "153",
+       "path": "README.md",
+       "quote": "- `packages/runtime` — Cross-platform runtime services (AI, sync, Lexical editor)"
+      },
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "156",
+       "path": "README.md",
+       "quote": "- `packages/extensions` — Built-in extensions"
+      }
+     ],
+     "text": {
+      "en": "The code of the desktop version is split into packages: the desktop app, the iOS app, the shared runtime and the built-in extensions.",
+      "it": "Il codice della versione desktop è diviso in pacchetti: l'app desktop, l'app iOS, il runtime comune e le estensioni incluse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d0d6660692bba72e4d186a1051ae3f128ea07dc",
+       "lines": "26",
+       "path": "docs/EXTENSION_ARCHITECTURE.md",
+       "quote": "All editors (including built-in ones) communicate through the `EditorHost` interface"
+      },
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "Every editor, including the built-in ones, goes through the same `EditorHost` contract"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, all editors, including the included ones, talk to the app through one shared interface.",
+      "it": "Nella versione desktop tutti gli editor, anche quelli inclusi, parlano con l'app attraverso la stessa interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d0d6660692bba72e4d186a1051ae3f128ea07dc",
+       "lines": "29",
+       "path": "docs/EXTENSION_ARCHITECTURE.md",
+       "quote": "interface EditorHost {"
+      },
+      {
+       "blob": "5d0d6660692bba72e4d186a1051ae3f128ea07dc",
+       "lines": "31",
+       "path": "docs/EXTENSION_ARCHITECTURE.md",
+       "quote": "saveContent(content: string): void;"
+      },
+      {
+       "blob": "5d0d6660692bba72e4d186a1051ae3f128ea07dc",
+       "lines": "35",
+       "path": "docs/EXTENSION_ARCHITECTURE.md",
+       "quote": "onThemeChanged(callback): void;"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the editor interface includes saving content and being told when the theme changes.",
+      "it": "Nella versione desktop l'interfaccia degli editor prevede il salvataggio del contenuto e l'avviso dei cambi di tema."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "7",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "All theme tokens are defined in"
+      },
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "73",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "| `var(--nim-bg)` | `bg-nim` |"
+      },
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "97",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "Built-in themes are defined in `packages/runtime/src/editor/themes/NimbalystTheme.css`."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the `--nim-bg` variables are defined in the NimbalystTheme.css file of the runtime, which every other package uses.",
+      "it": "Nella versione desktop le variabili `--nim-bg` sono definite nel file NimbalystTheme.css del runtime, che usano tutti gli altri pacchetti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "69",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "is exposed as a Tailwind utility via the monorepo"
+      },
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "73",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "| `var(--nim-bg)` | `bg-nim` |"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, each `--nim-bg` variable has a matching Tailwind class, such as `bg-nim`.",
+      "it": "Nella versione desktop ogni variabile `--nim-bg` ha una classe Tailwind corrispondente, come `bg-nim`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "9",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "(`light`, `dark`, `crystal-dark`) and any custom themes contributed by extensions."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the built-in themes are `light`, `dark` and `crystal-dark`, and extensions can add more.",
+      "it": "Nella versione desktop i temi integrati sono `light`, `dark` e `crystal-dark`, e le estensioni possono aggiungerne altri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "10636a17a86bf93acdd0b489786051acee3b061c",
+       "lines": "59",
+       "path": "docs/DARK_MODE_GUIDE.md",
+       "quote": "use the `.dark-theme` class which is applied to both dark and crystal-dark themes:"
+      },
+      {
+       "blob": "10636a17a86bf93acdd0b489786051acee3b061c",
+       "lines": "62",
+       "path": "docs/DARK_MODE_GUIDE.md",
+       "quote": "Only use this for structural differences, not colors"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the `.dark-theme` class applies to the dark and crystal-dark themes and is for structural differences rather than color.",
+      "it": "Nella versione desktop la classe `.dark-theme` vale per i temi scuri e crystal-dark, e serve per differenze di struttura, non di colore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "8",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "Variables describe purpose, not presentation"
+      },
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "9",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "All variables are redefined per built-in theme"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, colors have purpose-based names such as background and text, and all the variables change together when you switch theme.",
+      "it": "Nella versione desktop i colori hanno nomi di scopo, come sfondo e testo, e tutte le variabili cambiano insieme quando cambi tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "10",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "Never hardcode colors — always use a variable or its Tailwind class equivalent."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, code should not write fixed colors and should use the theme variables or their Tailwind classes instead.",
+      "it": "Nella versione desktop il codice non deve scrivere colori fissi, ma usare le variabili del tema o le loro classi Tailwind."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "91",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "use `--nim-primary` for container backgrounds."
+      },
+      {
+       "blob": "a22e7a68f17044eb8f17743f39477b0098f30fdc",
+       "lines": "91",
+       "path": "docs/CSS_VARIABLES.md",
+       "quote": "reserved for buttons and interactive accents."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the action color is reserved for buttons and interactive elements, not for container backgrounds.",
+      "it": "Nella versione desktop il colore dell'azione è riservato a pulsanti ed elementi interattivi, non agli sfondi dei contenitori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "10636a17a86bf93acdd0b489786051acee3b061c",
+       "lines": "81",
+       "path": "docs/DARK_MODE_GUIDE.md",
+       "quote": "Each Electron window (About, Session Manager, etc.) receives theme updates via IPC."
+      }
+     ],
+     "text": {
+      "en": "Each separate window of the desktop version receives theme updates through internal messages.",
+      "it": "Ogni finestra separata della versione desktop riceve gli aggiornamenti del tema tramite messaggi interni."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "11691b3b8b4da21115a6dc9b09fa1eaa6cf29b58",
+       "lines": "10",
+       "path": "packages/electron/package.json",
+       "quote": "\"main\": \"out/main/index.js\","
+      }
+     ],
+     "text": {
+      "en": "In the electron package of the desktop version, the `main` field points to the startup file.",
+      "it": "Nel pacchetto electron della versione desktop il campo `main` punta al file di avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2fcc4fee87c6047227af52e29390e08181b89f0b",
+       "lines": "43",
+       "path": "packages/electron/src/main/services/analytics/AnalyticsService.ts",
+       "quote": "Singleton analytics service for server side (electron) events."
+      },
+      {
+       "blob": "2fcc4fee87c6047227af52e29390e08181b89f0b",
+       "lines": "47",
+       "path": "packages/electron/src/main/services/analytics/AnalyticsService.ts",
+       "quote": "export class AnalyticsService {"
+      },
+      {
+       "blob": "2fcc4fee87c6047227af52e29390e08181b89f0b",
+       "lines": "61",
+       "path": "packages/electron/src/main/services/analytics/AnalyticsService.ts",
+       "quote": "public static getInstance(): AnalyticsService {"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, `AnalyticsService` is a singleton class read through `getInstance`.",
+      "it": "Nella versione desktop `AnalyticsService` è una classe singleton, letta tramite `getInstance`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2fcc4fee87c6047227af52e29390e08181b89f0b",
+       "lines": "85",
+       "path": "packages/electron/src/main/services/analytics/AnalyticsService.ts",
+       "quote": "public sendEvent(eventName: string"
+      },
+      {
+       "blob": "2fcc4fee87c6047227af52e29390e08181b89f0b",
+       "lines": "92",
+       "path": "packages/electron/src/main/services/analytics/AnalyticsService.ts",
+       "quote": "// Check PostHog client initialization"
+      },
+      {
+       "blob": "2fcc4fee87c6047227af52e29390e08181b89f0b",
+       "lines": "98",
+       "path": "packages/electron/src/main/services/analytics/AnalyticsService.ts",
+       "quote": "// Check analytics enabled state"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, `sendEvent` checks that the client is ready and that statistics are enabled before it sends the event.",
+      "it": "Nella versione desktop `sendEvent` verifica che il client sia pronto e che le statistiche siano attive, prima di inviare l'evento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c6de30aa2141b223d84c31e5870cec25c1887e0",
+       "lines": "5",
+       "path": "docs/STATE_PERSISTENCE.md",
+       "quote": "When loading state from disk (electron-store, workspace state, etc.)"
+      },
+      {
+       "blob": "0c6de30aa2141b223d84c31e5870cec25c1887e0",
+       "lines": "49",
+       "path": "docs/STATE_PERSISTENCE.md",
+       "quote": "- Uses `normalizeWorkspaceState()` which deep-merges with `createDefaultWorkspaceState()`"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, state loaded from disk is merged with default values using `normalizeWorkspaceState` and `createDefaultWorkspaceState`.",
+      "it": "Nella versione desktop, lo stato caricato dal disco viene unito ai valori predefiniti con `normalizeWorkspaceState` e `createDefaultWorkspaceState`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "Desktop app for macOS, Windows, and Linux"
+      },
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "You and the coding agent edit the same files."
+      }
+     ],
+     "text": {
+      "en": "The desktop version of Nimbalyst is a free program for Mac, Windows and Linux where you edit documents and files together with a coding agent.",
+      "it": "La versione desktop di Nimbalyst è un programma gratuito per Mac, Windows e Linux, in cui modifichi documenti e file insieme a un agente di programmazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "Run several coding agents at once, each isolated in its own git worktree."
+      }
+     ],
+     "text": {
+      "en": "The desktop version can run several agents at the same time, each in its own separate workspace.",
+      "it": "La versione desktop può far lavorare più agenti nello stesso momento, ciascuno nel proprio spazio di lavoro separato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Step through the agent's proposed edits in the rendered document and accept or reject each one."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version you can go through the changes the agent suggests in the document and accept or reject them one at a time.",
+      "it": "Nella versione desktop puoi scorrere le modifiche proposte dall'agente nel documento e accettarle o rifiutarle una per una."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "32459d475302b9c70fb3a215e6ec5185642d1618",
+       "lines": "30",
+       "path": "README.md",
+       "quote": "Content and status in markdown, workflows in slash commands, everything in your git repo."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, content is kept as ordinary files inside the git repository, with no proprietary store to leave.",
+      "it": "Nella versione desktop i contenuti sono file normali dentro il repository git, senza un archivio proprietario da cui uscire."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.84.5"
+}

@@ -1,0 +1,591 @@
+{
+ "checked": {
+  "commit": "53414af0c1caba2a606e512848486366baa9c366",
+  "content_sha256": "154f2ed9d8c48c3abcfbfdabe29fdcd7b98bc9fd1e2f35d0cbce22e48d825b5c"
+ },
+ "commit": "53414af0c1caba2a606e512848486366baa9c366",
+ "faq": [
+  {
+   "answer": {
+    "en": "Finicky is a Mac program that opens links in the browser you pick, following rules you write yourself in a settings file.",
+    "it": "Finicky è un'app per Mac che apre i link nel browser che scegli, seguendo regole che scrivi tu in un file di configurazione."
+   },
+   "cites": [
+    {
+     "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "Route any URL to your preferred browser with powerful matching rules"
+    },
+    {
+     "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "Finicky is a macOS application that allows you to set up rules"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your settings live in the configuration file .finicky.js in your home folder. If you turn on file logging, messages go to a Logs folder inside your user Library. The update check sends the installed version to an update server. If a link belongs to a link shortening service, Finicky can ask that service for the final destination with a HEAD request.",
+    "it": "Le impostazioni stanno nel file di configurazione .finicky.js, nella cartella home dell'utente. Se attivi il log su file, i messaggi vanno in una cartella Logs nella libreria dell'utente. Il controllo aggiornamenti invia la versione installata a un server. Se un link è di un servizio di accorciamento, Finicky può chiedere a quel servizio la destinazione finale con una richiesta HEAD."
+   },
+   "cites": [
+    {
+     "blob": "4773916508f85fb9e0656e22c6d3a9c957cd7bee",
+     "lines": "74",
+     "path": "apps/finicky/src/shorturl/resolver.go",
+     "quote": "req, err := http.NewRequest(\"HEAD\", originalURL, nil)"
+    },
+    {
+     "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+     "lines": "179",
+     "path": "apps/finicky/src/version/version.go",
+     "quote": "apiUrl := fmt.Sprintf(\"%s/update-check?version=%s\", apiHost, currentVersion)"
+    },
+    {
+     "blob": "324bc281e9cf2c445f9384fa07863999d2bdead9",
+     "lines": "77",
+     "path": "apps/finicky/src/logger/logger.go",
+     "quote": "logDir := filepath.Join(homeDir, \"Library\", \"Logs\", \"Finicky\")"
+    },
+    {
+     "blob": "0df7c27d6bc6522c198b44b9b46c3d4f50293023",
+     "lines": "70",
+     "path": "apps/finicky/src/config/configfiles.go",
+     "quote": "\"~/.finicky.js\","
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 12 or later, because Finicky uses the Cocoa framework. Then you write a configuration file in JavaScript or TypeScript and set Finicky as the default browser.",
+    "it": "Serve un Mac con macOS 12 o versione successiva, perché Finicky usa il framework Cocoa. Poi scrivi un file di configurazione in JavaScript o TypeScript e imposti Finicky come browser predefinito."
+   },
+   "cites": [
+    {
+     "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+     "lines": "5",
+     "path": "apps/finicky/src/main.go",
+     "quote": "#cgo LDFLAGS: -framework Cocoa -framework CoreServices"
+    },
+    {
+     "blob": "3d7c56d4ffe338cce7bdd81fc2988128f26ec3cc",
+     "lines": "50",
+     "path": "scripts/build.sh",
+     "quote": "export CGO_LDFLAGS=\"-mmacosx-version-min=12.0\""
+    },
+    {
+     "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "allow it to be set as the default browser"
+    },
+    {
+     "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+     "lines": "33",
+     "path": "README.md",
+     "quote": "Create a JavaScript or TypeScript configuration file"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "finicky",
+ "model": "claude-haiku-5-5",
+ "release": "v4.2.2",
+ "repo": "https://github.com/johnste/finicky",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "260",
+       "path": "apps/finicky/src/main.go",
+       "quote": "//export HandleURL"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "275",
+       "path": "apps/finicky/src/main.go",
+       "quote": "if strings.HasPrefix(urlString,"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "277",
+       "path": "apps/finicky/src/main.go",
+       "quote": "if decodedBytes, err := base64.StdEncoding.DecodeString(encodedURL); err == nil {"
+      }
+     ],
+     "text": {
+      "en": "If the value starts with the Finicky prefix, `HandleURL` tries to decode it as base64 with `base64.StdEncoding`; other values pass through unchanged.",
+      "it": "Se il valore inizia con il prefisso di Finicky, `HandleURL` prova a decodificarlo in base64 con `base64.StdEncoding`; gli altri valori passano senza essere modificati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "316",
+       "path": "apps/finicky/src/main.go",
+       "quote": "openResult, err := vm.RunString(\"finickyConfigAPI.openUrl(url, opener, finalConfig)\")"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "327",
+       "path": "apps/finicky/src/main.go",
+       "quote": "var browserResult browser.BrowserResult"
+      }
+     ],
+     "text": {
+      "en": "evaluateURL runs `finickyConfigAPI.openUrl` in the goja VM and reads the result as `BrowserResult`.",
+      "it": "evaluateURL esegue `finickyConfigAPI.openUrl` nella VM goja e legge il risultato come `BrowserResult`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+       "lines": "179",
+       "path": "apps/finicky/src/version/version.go",
+       "quote": "apiUrl := fmt.Sprintf(\"%s/update-check?version=%s\", apiHost, currentVersion)"
+      },
+      {
+       "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+       "lines": "94",
+       "path": "apps/finicky/src/version/version.go",
+       "quote": "if err := os.WriteFile(cacheFile, data, 0644); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "checkForUpdates in `version.go` sends the installed version to `apiHost` and saves the result in a local file.",
+      "it": "checkForUpdates in `version.go` invia la versione installata a `apiHost` e salva l'esito in un file locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+       "lines": "36",
+       "path": "apps/finicky/src/version/version.go",
+       "quote": "// These will be set via ldflags during build"
+      },
+      {
+       "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+       "lines": "174",
+       "path": "apps/finicky/src/version/version.go",
+       "quote": "apiHost is not set, won't check for updates"
+      }
+     ],
+     "text": {
+      "en": "`apiHost` in `version.go` stays empty unless it is set during the build, and the update check does not run.",
+      "it": "`apiHost` in `version.go` resta vuoto se non viene impostato in fase di build, e il controllo aggiornamenti non parte."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "20cb0ff1749169ec40654b69831d918fbaa6b947",
+       "lines": "1",
+       "path": "apps/finicky/src/go.mod",
+       "quote": "module finicky"
+      },
+      {
+       "blob": "52d8ba572e7be94f18cfb89d4b5156b96faf2125",
+       "lines": "3",
+       "path": "packages/config-api/package.json",
+       "quote": "\"check-types\": \"tsc --noEmit\","
+      },
+      {
+       "blob": "c79e16653f542496d9c4513f8c1fe835955ce8e5",
+       "lines": "15",
+       "path": "packages/finicky-ui/package.json",
+       "quote": "\"svelte\": \"^5.20.2\","
+      }
+     ],
+     "text": {
+      "en": "The project has several parts: a Mac program written in Go, a configuration part in TypeScript, and a web interface.",
+      "it": "Il progetto ha più parti: un programma per Mac scritto in Go, una parte di configurazione in TypeScript e un'interfaccia web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "32",
+       "path": "apps/finicky/src/main.go",
+       "quote": "//go:embed assets/finickyConfigAPI.js"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "33",
+       "path": "apps/finicky/src/main.go",
+       "quote": "var embeddedFiles embed.FS"
+      },
+      {
+       "blob": "3d7c56d4ffe338cce7bdd81fc2988128f26ec3cc",
+       "lines": "15",
+       "path": "scripts/build.sh",
+       "quote": "cp packages/config-api/dist/finickyConfigAPI.js apps/finicky/src/assets/finickyConfigAPI.js"
+      }
+     ],
+     "text": {
+      "en": "The Mac program embeds a JavaScript file prepared by the configuration part.",
+      "it": "Il programma Mac include un file JavaScript preparato dalla parte di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "316",
+       "path": "apps/finicky/src/main.go",
+       "quote": "openResult, err := vm.RunString(\"finickyConfigAPI.openUrl(url, opener, finalConfig)\")"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "174",
+       "path": "apps/finicky/src/main.go",
+       "quote": "browser.LaunchBrowser(*browserConfig, dryRun, urlInfo.OpenInBackground)"
+      }
+     ],
+     "text": {
+      "en": "When a link arrives, the program passes it to the configuration and then opens the chosen browser.",
+      "it": "Quando arriva un link, il programma lo passa alla configurazione e poi apre il browser scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d7c56d4ffe338cce7bdd81fc2988128f26ec3cc",
+       "lines": "30",
+       "path": "scripts/build.sh",
+       "quote": "cp -r packages/finicky-ui/dist/* apps/finicky/src/assets/templates"
+      },
+      {
+       "blob": "3d7c56d4ffe338cce7bdd81fc2988128f26ec3cc",
+       "lines": "41",
+       "path": "scripts/build.sh",
+       "quote": "# Build the application"
+      }
+     ],
+     "text": {
+      "en": "The build script prepares the configuration and the interface, then compiles the Mac app.",
+      "it": "Lo script di build prepara la configurazione e l'interfaccia, poi compila l'app per Mac."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "18",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "--bg-primary: #1a1a1a;"
+      },
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "21",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "--text-primary: #ffffff;"
+      }
+     ],
+     "text": {
+      "en": "CSS variables such as `--bg-primary` are defined in the :root block of app.css.",
+      "it": "Le variabili CSS come `--bg-primary` sono definite nel blocco :root di app.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "37",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "@media (prefers-color-scheme: light) {"
+      },
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "39",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "--bg-primary: #ffffff;"
+      }
+     ],
+     "text": {
+      "en": "Inside the `prefers-color-scheme` light media query, `--bg-primary` becomes #ffffff.",
+      "it": "Nella media query per `prefers-color-scheme` light, `--bg-primary` diventa #ffffff."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "7",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "color-scheme: dark;"
+      },
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "37",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "@media (prefers-color-scheme: light) {"
+      }
+     ],
+     "text": {
+      "en": "The base block sets `color-scheme` to dark, then the light media query changes the variables.",
+      "it": "Il blocco base imposta `color-scheme` su dark, poi la media query light cambia le variabili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7421c6cae0ef72ed68a103a7c9df9d23d7e12132",
+       "lines": "14",
+       "path": "packages/finicky-ui/src/reset.css",
+       "quote": "@media (prefers-reduced-motion: no-preference) {"
+      },
+      {
+       "blob": "7421c6cae0ef72ed68a103a7c9df9d23d7e12132",
+       "lines": "16",
+       "path": "packages/finicky-ui/src/reset.css",
+       "quote": "interpolate-size: allow-keywords;"
+      }
+     ],
+     "text": {
+      "en": "The reset.css file sets `interpolate-size` to `allow-keywords` inside a media query for `prefers-reduced-motion`.",
+      "it": "Il file reset.css imposta `interpolate-size` su `allow-keywords` dentro una media query per `prefers-reduced-motion`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "7",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "color-scheme: dark;"
+      },
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "37",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "@media (prefers-color-scheme: light) {"
+      }
+     ],
+     "text": {
+      "en": "The window changes colors depending on whether the system is in light or dark mode.",
+      "it": "La finestra cambia colori a seconda che il sistema sia in modalità chiara o scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "80fa097874f8a43d9f07a980e1bb579b6e22b602",
+       "lines": "34",
+       "path": "packages/finicky-ui/src/app.css",
+       "quote": "--accent-color: #b654ff;"
+      }
+     ],
+     "text": {
+      "en": "The accent color of the interface is purple.",
+      "it": "Il colore di accento dell'interfaccia è un viola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7421c6cae0ef72ed68a103a7c9df9d23d7e12132",
+       "lines": "8",
+       "path": "packages/finicky-ui/src/reset.css",
+       "quote": "/* 2. Remove default margin */"
+      },
+      {
+       "blob": "7421c6cae0ef72ed68a103a7c9df9d23d7e12132",
+       "lines": "34",
+       "path": "packages/finicky-ui/src/reset.css",
+       "quote": "max-width: 100%;"
+      }
+     ],
+     "text": {
+      "en": "The reset.css file removes default margins and keeps images inside the window.",
+      "it": "Il file reset.css toglie i margini predefiniti e fa stare le immagini nella finestra."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "79",
+       "path": "apps/finicky/src/main.go",
+       "quote": "configPathPtr := flag.String(\"config\", \"\", \"Path to custom configuration file\")"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "81",
+       "path": "apps/finicky/src/main.go",
+       "quote": "dryRunPtr := flag.Bool(\"dry-run\", false, \"Simulate without actually opening browsers\")"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "73",
+       "path": "apps/finicky/src/main.go",
+       "quote": "func main() {"
+      }
+     ],
+     "text": {
+      "en": "`main` in `main.go` defines the `config` and `dry-run` flags with the flag package.",
+      "it": "`main` in `main.go` crea i flag `config` e `dry-run` con il pacchetto flag."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "293",
+       "path": "apps/finicky/src/main.go",
+       "quote": "resolvedURL, err := shorturl.ResolveURL(url)"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "296",
+       "path": "apps/finicky/src/main.go",
+       "quote": "Failed to resolve short URL"
+      }
+     ],
+     "text": {
+      "en": "evaluateURL calls `ResolveURL` before evaluating the configuration and logs a message if resolution fails.",
+      "it": "evaluateURL chiama `ResolveURL` prima di valutare la configurazione e registra un messaggio se la risoluzione fallisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+       "lines": "247",
+       "path": "apps/finicky/src/version/version.go",
+       "quote": "shouldCheckForUpdates, err := vm.RunString(\"finickyConfigAPI.getOption('checkForUpdates', finalConfig, true)\")"
+      },
+      {
+       "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
+       "lines": "252",
+       "path": "apps/finicky/src/version/version.go",
+       "quote": "if shouldCheckForUpdates.ToBoolean() {"
+      }
+     ],
+     "text": {
+      "en": "CheckForUpdatesIfEnabled reads the `checkForUpdates` option from the configuration and calls `checkForUpdates` when it is true.",
+      "it": "CheckForUpdatesIfEnabled legge l'opzione `checkForUpdates` dalla configurazione e chiama `checkForUpdates` quando il valore risulta vero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa7fc99ad454c61919cf9a403c5ce1827bffe815",
+       "lines": "32",
+       "path": "packages/config-api/src/index.ts",
+       "quote": "ConfigSchema.parse(config);"
+      },
+      {
+       "blob": "aa7fc99ad454c61919cf9a403c5ce1827bffe815",
+       "lines": "37",
+       "path": "packages/config-api/src/index.ts",
+       "quote": "console.error(fromError(ex).toString());"
+      }
+     ],
+     "text": {
+      "en": "validateConfig in `index.ts` checks the configuration with `ConfigSchema` and prints the error if the check fails.",
+      "it": "validateConfig in `index.ts` controlla la configurazione con `ConfigSchema` e stampa l'errore se la verifica fallisce."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "Finicky is a macOS application that allows you to set up rules"
+      }
+     ],
+     "text": {
+      "en": "Finicky is a Mac program that picks which browser opens when a link is followed.",
+      "it": "Finicky è un'app per Mac che decide quale browser aprire quando si apre un link."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+       "lines": "33",
+       "path": "README.md",
+       "quote": "Create a JavaScript or TypeScript configuration file"
+      }
+     ],
+     "text": {
+      "en": "The rules are written in JavaScript or TypeScript, inside a settings file.",
+      "it": "Le regole si scrivono in JavaScript o TypeScript, dentro un file di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "Open all bsky.app urls in Firefox"
+      }
+     ],
+     "text": {
+      "en": "For example, links to bsky.app open in Firefox.",
+      "it": "Esempio: i link di bsky.app si aprono in Firefox."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "316",
+       "path": "apps/finicky/src/main.go",
+       "quote": "openResult, err := vm.RunString(\"finickyConfigAPI.openUrl(url, opener, finalConfig)\")"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "174",
+       "path": "apps/finicky/src/main.go",
+       "quote": "browser.LaunchBrowser(*browserConfig, dryRun, urlInfo.OpenInBackground)"
+      }
+     ],
+     "text": {
+      "en": "When a link arrives, Finicky hands it to the configuration, which chooses the browser to open.",
+      "it": "Quando arriva un link, Finicky lo passa alla configurazione, che sceglie il browser da aprire."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.2.2"
+}

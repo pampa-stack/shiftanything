@@ -1,0 +1,621 @@
+{
+ "checked": {
+  "commit": "99f845c691382f9d6e38d224cd19b617ac49096d",
+  "content_sha256": "4ad401e17184bd283f754fe9aea57423b8e0c60b1b58b9e71cf3d7f3de5c41c0"
+ },
+ "commit": "99f845c691382f9d6e38d224cd19b617ac49096d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for making presentations: slides with themes, shapes, pictures, tables and charts, which can be opened and saved as .pptx files and shown full screen. It is still a test version under development.",
+    "it": "Serve a creare presentazioni: diapositive con temi, forme, immagini, tabelle e grafici, da aprire e salvare come file .pptx e da mostrare a schermo intero. È una versione di prova, ancora in sviluppo."
+   },
+   "cites": [
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Build decks with themes, layouts, shapes, pictures, tables, charts"
+    },
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "85",
+     "path": "README.md",
+     "quote": "open and save .pptx presentations"
+    },
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "and present them full"
+    },
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "69",
+     "path": "README.md",
+     "quote": "DeckCraft is in alpha, heading for beta"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app's settings and files are kept in the user's configuration folder, in the files ui.json and prefs.json. At start-up the program checks with an update service of the app whether a newer version exists. If the user chooses the download option, the browser opens the releases page. There is also a control channel on a local server (localhost), enabled with an option at start-up, which stays on the computer.",
+    "it": "Le impostazioni e i file dell'app stanno nella cartella di configurazione dell'utente, nei file ui.json e prefs.json. All'avvio il programma controlla presso un servizio di aggiornamenti dell'app se esiste una versione più recente. Se l'utente sceglie il download, il browser apre la pagina delle versioni. C'è anche un canale di controllo su un server locale (localhost), attivabile con un'opzione all'avvio, che resta sul computer."
+   },
+   "cites": [
+    {
+     "blob": "caa250c0e85c0655524cd673fd433aef6afc2507",
+     "lines": "1",
+     "path": "apps/deckcraft/src/app_dirs.rs",
+     "quote": "`ui.json`, `prefs.json`, `logs/`, the crash"
+    },
+    {
+     "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+     "lines": "1",
+     "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+     "quote": "One background check at start-up (and on demand from Help) for a newer release"
+    },
+    {
+     "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+     "lines": "122",
+     "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+     "quote": "ctx.open_url(egui::OpenUrl::new_tab(crate::UPDATE_APP.releases_url()))"
+    },
+    {
+     "blob": "7641870b6d9b063147a90402509dce73b205836d",
+     "lines": "7",
+     "path": "apps/deckcraft/src/main.rs",
+     "quote": "starts a localhost JSON-lines control server"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Windows, macOS, Linux or FreeBSD, or a modern browser for the web version. On Windows the app uses DirectX 12 by default, so a graphics card that supports it is needed. On Linux, when installed from a tar.gz archive, some graphics and system libraries have to be installed separately.",
+    "it": "Serve un computer con Windows, macOS, Linux o FreeBSD, oppure un browser moderno per la versione web. Su Windows l'app usa DirectX 12 per impostazione, quindi serve una scheda grafica che lo supporti. Su Linux, installando da archivio tar.gz, alcune librerie grafiche e di sistema vanno installate a parte."
+   },
+   "cites": [
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Native on macOS, Windows, Linux"
+    },
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "and FreeBSD, and in the browser"
+    },
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "216",
+     "path": "README.md",
+     "quote": "the desktop app initializes only DirectX 12 by default"
+    },
+    {
+     "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+     "lines": "260",
+     "path": "README.md",
+     "quote": "a tarball install or a musl system has to provide it itself"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "deckcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.20.0",
+ "repo": "https://github.com/storytold/deckcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0d1e4a8465d82b685511a6e2ccb4d570f5c0c2da",
+       "lines": "2",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "name = \"deckcraft-engine\""
+      },
+      {
+       "blob": "26b88ebfabe6397c9c93ec808d8ea53124f59c78",
+       "lines": "4",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "The egui UI, the CLI, the control channel"
+      }
+     ],
+     "text": {
+      "en": "The crate `deckcraft-engine` exposes the commands to the graphical interface, the command line and the MCP server.",
+      "it": "Il crate `deckcraft-engine` espone i comandi all'interfaccia grafica, alla riga di comando e al server MCP."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dfcd6c5c1bdd8e86d6dd16b7784ca0a191ef7179",
+       "lines": "2",
+       "path": "crates/ui-egui/Cargo.toml",
+       "quote": "name = \"deckcraft-ui-egui\""
+      },
+      {
+       "blob": "dfcd6c5c1bdd8e86d6dd16b7784ca0a191ef7179",
+       "lines": "6",
+       "path": "crates/ui-egui/Cargo.toml",
+       "quote": "nothing below depends on it"
+      }
+     ],
+     "text": {
+      "en": "The crate `deckcraft-ui-egui` is the graphical interface; its description says that no lower part depends on it.",
+      "it": "Il crate `deckcraft-ui-egui` è l'interfaccia grafica; la sua descrizione dice che nessuna parte sottostante dipende da essa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7641870b6d9b063147a90402509dce73b205836d",
+       "lines": "112",
+       "path": "apps/deckcraft/src/main.rs",
+       "quote": "fn services(native_wayland: bool) -> Services {"
+      },
+      {
+       "blob": "7641870b6d9b063147a90402509dce73b205836d",
+       "lines": "113",
+       "path": "apps/deckcraft/src/main.rs",
+       "quote": "On native Wayland, egui-winit owns the clipboard"
+      }
+     ],
+     "text": {
+      "en": "The function `services` connects the app to opening, saving and the clipboard, and for the clipboard it takes into account whether the window is native Wayland.",
+      "it": "La funzione `services` collega all'app apertura, salvataggio e appunti, e per gli appunti tiene conto se la finestra è nativa Wayland."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7641870b6d9b063147a90402509dce73b205836d",
+       "lines": "88",
+       "path": "apps/deckcraft/src/main.rs",
+       "quote": "fn load_prefs(app: &mut SlideApp) {"
+      },
+      {
+       "blob": "fb175b9eb57529a50ce8f6e057bad440920b39b9",
+       "lines": "37",
+       "path": "crates/ui-egui/src/settings.rs",
+       "quote": "pub fn load(dir: &Path) -> (Option<UiState>, Option<Prefs>) {"
+      }
+     ],
+     "text": {
+      "en": "`load_prefs` reads the settings with the `load` function of the settings module.",
+      "it": "`load_prefs` legge le impostazioni con la funzione `load` del modulo settings."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0d1e4a8465d82b685511a6e2ccb4d570f5c0c2da",
+       "lines": "6",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "DeckCraft engine: sessions, undo history, selection, the command registry every frontend dispatches through, and pointer tools"
+      },
+      {
+       "blob": "dfcd6c5c1bdd8e86d6dd16b7784ca0a191ef7179",
+       "lines": "6",
+       "path": "crates/ui-egui/Cargo.toml",
+       "quote": "DeckCraft egui frontend (PowerPoint-style UI)"
+      },
+      {
+       "blob": "6d2f572ebf728735c610da6dd8f50236dfdab31a",
+       "lines": "6",
+       "path": "apps/deckcraft-cli/Cargo.toml",
+       "quote": "DeckCraft on the command line: render, convert, run commands, inspect, and serve MCP"
+      }
+     ],
+     "text": {
+      "en": "The project is split into parts: an engine that manages presentations and commands, a graphical interface, a command line tool and a server for digital assistants.",
+      "it": "Il progetto è diviso in parti: un motore che gestisce presentazioni e comandi, un'interfaccia grafica, una riga di comando e un server per assistenti digitali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "built in pure Rust"
+      }
+     ],
+     "text": {
+      "en": "The program is written in Rust, a programming language.",
+      "it": "Il programma è scritto in Rust, un linguaggio di programmazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "85",
+       "path": "README.md",
+       "quote": "open and save .pptx presentations"
+      }
+     ],
+     "text": {
+      "en": "The code reads and writes .pptx files, a very widely used presentation format.",
+      "it": "Il codice legge e scrive file .pptx, un formato di presentazioni molto diffuso."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "16",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "56",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn light() -> Self {"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "88",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn dark() -> Self {"
+      }
+     ],
+     "text": {
+      "en": "The type `Tokens` holds the interface colours; the functions `light` and `dark` build the two sets.",
+      "it": "Il tipo `Tokens` raccoglie i colori dell'interfaccia; le funzioni `light` e `dark` costruiscono i due set."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "132",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn apply(ctx: &egui::Context, t: &Tokens) {"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "140",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "v.window_corner_radius = CornerRadius::same(10);"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "159",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "v.window_shadow = egui::epaint::Shadow"
+      }
+     ],
+     "text": {
+      "en": "The function `apply` copies the tokens into egui's style, with rounded corners, shadows and control colours.",
+      "it": "La funzione `apply` copia i token nello stile di egui, con angoli arrotondati, ombre e colori dei controlli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "181",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn install_fonts_with(ctx: &egui::Context"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "173",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "UI fonts: Inter (from craft-fonts) when embedded"
+      }
+     ],
+     "text": {
+      "en": "`install_fonts_with` loads Inter for the interface, a font for CJK languages and then egui's fonts.",
+      "it": "`install_fonts_with` carica Inter per l'interfaccia, un font per le lingue CJK e poi i font di egui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0f76b186dfbf0ec6c9188ef0c5bdc939664fb15",
+       "lines": "58",
+       "path": "crates/model/src/theme.rs",
+       "quote": "pub struct Theme {"
+      },
+      {
+       "blob": "d0f76b186dfbf0ec6c9188ef0c5bdc939664fb15",
+       "lines": "60",
+       "path": "crates/model/src/theme.rs",
+       "quote": "pub colors: ColorScheme,"
+      },
+      {
+       "blob": "d0f76b186dfbf0ec6c9188ef0c5bdc939664fb15",
+       "lines": "61",
+       "path": "crates/model/src/theme.rs",
+       "quote": "pub fonts: FontScheme,"
+      },
+      {
+       "blob": "d0f76b186dfbf0ec6c9188ef0c5bdc939664fb15",
+       "lines": "62",
+       "path": "crates/model/src/theme.rs",
+       "quote": "pub format: FormatScheme,"
+      }
+     ],
+     "text": {
+      "en": "The type `Theme` holds the fields `colors`, `fonts` and `format`, for colours, fonts and style.",
+      "it": "Il tipo `Theme` contiene i campi `colors`, `fonts` e `format`, per colori, font e stile."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Design tokens (light, PowerPoint-like; and dark) and fonts for the UI."
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "56",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn light() -> Self {"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "88",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn dark() -> Self {"
+      }
+     ],
+     "text": {
+      "en": "The app has a light theme and a dark theme, with the colours defined in the file theme.rs.",
+      "it": "L'app ha un tema chiaro e uno scuro, con i colori definiti nel file theme.rs."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "35",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "DeckCraft's accent (tabs underline, selected thumbnail, primary buttons)."
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "72",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: Color32::from_rgb(0xD9, 0x5A, 0x1A),"
+      }
+     ],
+     "text": {
+      "en": "The accent colour is orange: it shows on active tabs, selected thumbnails and action buttons.",
+      "it": "Il colore d'accento è arancione: si vede su linguette attive, miniature selezionate e pulsanti di azione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "18",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Window background (title bar, tab row, side panes)."
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "59",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "chrome: Color32::from_rgb(0xF5, 0xF5, 0xF5),"
+      },
+      {
+       "blob": "25f10b123fba7adfc045f5b637c4d9f3e90e1c29",
+       "lines": "91",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "chrome: Color32::from_rgb(0x26, 0x26, 0x26),"
+      }
+     ],
+     "text": {
+      "en": "The window background is light grey in the light theme and dark grey in the dark theme.",
+      "it": "Lo sfondo della finestra è grigio chiaro nel tema chiaro e grigio scuro in quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "73",
+       "path": "README.md",
+       "quote": "eight original themes with colour and font schemes"
+      },
+      {
+       "blob": "d0f76b186dfbf0ec6c9188ef0c5bdc939664fb15",
+       "lines": "70",
+       "path": "crates/model/src/theme.rs",
+       "quote": "builtin_themes().into_iter().next().unwrap_or_else"
+      }
+     ],
+     "text": {
+      "en": "There are eight original themes, each with its own colours and fonts, and the default theme is the first in the list.",
+      "it": "Ci sono otto temi originali, ciascuno con colori e font propri, e il tema predefinito è il primo della lista."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "26b88ebfabe6397c9c93ec808d8ea53124f59c78",
+       "lines": "4",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "The egui UI, the CLI, the control channel"
+      },
+      {
+       "blob": "26b88ebfabe6397c9c93ec808d8ea53124f59c78",
+       "lines": "5",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "and MCP all go through"
+      }
+     ],
+     "text": {
+      "en": "Actions from the interface, the command line, the control channel and the MCP server all go through `Session::execute`.",
+      "it": "Le azioni dell'interfaccia, della riga di comando, del canale di controllo e del server MCP passano tutte da `Session::execute`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "26b88ebfabe6397c9c93ec808d8ea53124f59c78",
+       "lines": "5",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "Pointer tools reduce to commands too"
+      },
+      {
+       "blob": "26b88ebfabe6397c9c93ec808d8ea53124f59c78",
+       "lines": "6",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "gesture is journaled, undoable and replayable"
+      }
+     ],
+     "text": {
+      "en": "Pointer gestures are reduced to commands, so they are recorded, undoable and replayable.",
+      "it": "I gesti del puntatore sono ridotti a comandi, quindi vengono registrati, annullabili e ripetibili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+       "lines": "63",
+       "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+       "quote": "pub(crate) fn tick(app: &mut SlideApp, ctx: &egui::Context) {"
+      },
+      {
+       "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+       "lines": "70",
+       "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+       "quote": "} else if rt.enabled {"
+      },
+      {
+       "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+       "lines": "71",
+       "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+       "quote": "rt.updater.check_at_start();"
+      }
+     ],
+     "text": {
+      "en": "`tick` calls `check_at_start` when the runtime is enabled and the stable service is active.",
+      "it": "`tick` chiama `check_at_start` quando il runtime è abilitato e il servizio stabile è attivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+       "lines": "45",
+       "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+       "quote": "pub(crate) fn request_check(app: &mut SlideApp) -> Result<(), String> {"
+      },
+      {
+       "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+       "lines": "47",
+       "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+       "quote": "return Err(NIGHTLY_UPDATES.into());"
+      },
+      {
+       "blob": "63102f2ae211ff10775400069084afa15787c3ff",
+       "lines": "44",
+       "path": "crates/ui-egui/src/dialogs/updates_ui.rs",
+       "quote": "the Launcher owns the install"
+      }
+     ],
+     "text": {
+      "en": "`request_check` records a request for a check; in the Nightly build it returns `NIGHTLY_UPDATES` as an error.",
+      "it": "`request_check` registra una richiesta di verifica; nella build Nightly restituisce `NIGHTLY_UPDATES` come errore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "Build decks with themes, layouts, shapes, pictures, tables, charts"
+      }
+     ],
+     "text": {
+      "en": "DeckCraft is a program for making presentations: slides with themes, shapes, pictures, tables and charts.",
+      "it": "DeckCraft è un programma per creare presentazioni: diapositive con temi, forme, immagini, tabelle e grafici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "69",
+       "path": "README.md",
+       "quote": "DeckCraft is in alpha, heading for beta"
+      }
+     ],
+     "text": {
+      "en": "It is a test version still in development, not the final release.",
+      "it": "È una versione di prova ancora in sviluppo, non la versione finale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "24",
+       "path": "README.md",
+       "quote": "Every button is also a command"
+      }
+     ],
+     "text": {
+      "en": "All buttons are also commands, so the program can be driven from the command line or by digital assistants.",
+      "it": "Tutti i pulsanti sono anche comandi, quindi il programma si può guidare dalla riga di comando o da assistenti digitali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+       "lines": "86",
+       "path": "README.md",
+       "quote": "Unsaved work is kept by AutoRecover"
+      }
+     ],
+     "text": {
+      "en": "Work that is not yet saved is kept by automatic recovery.",
+      "it": "Il lavoro non ancora salvato viene conservato dal recupero automatico."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.20.0"
+}

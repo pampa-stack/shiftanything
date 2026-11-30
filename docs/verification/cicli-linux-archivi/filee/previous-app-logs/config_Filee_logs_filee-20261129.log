@@ -1,0 +1,7 @@
+22:02:59.668 INFO Program: Filee 2.4.1 starting: /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee/Filee (portable), integrity unknown, Ubuntu 24.04.5 LTS X64, 0 argument(s)
+22:03:00.024 ERRO Program: Avalonia [OpenGL]: Unable to initialize GLX-based rendering: Avalonia.OpenGL.OpenGlException: Renderer 'llvmpipe (LLVM 20.1.2, 256 bits)' is blacklisted by 'llvmpipe'
+   at Avalonia.X11.Glx.GlxDisplay..ctor(X11Info x11, IList`1 probeProfiles)
+   at Avalonia.X11.Glx.GlxPlatformGraphics.TryCreate(X11Info x11, IList`1 glProfiles)
+22:03:01.650 INFO App: Filee 2.4.1 started
+22:03:01.667 INFO TriggerService: Global input hook started
+22:03:23.333 INFO UpdateService: Update check failed: Resource temporarily unavailable (api.github.com:443)

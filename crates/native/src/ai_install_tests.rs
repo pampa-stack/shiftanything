@@ -127,7 +127,7 @@ fn clone_marks_and_removes_only_ours() {
     let dest = dir.path().join("proj").join("ai-tools").join("y");
     clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
     assert!(dest.join("README.md").is_file());
-    assert_eq!(remove_clone(&dest, "ai-other").unwrap_err().contains("kept"), true);
+    assert!(remove_clone(&dest, "ai-other").unwrap_err().contains("kept"));
     assert_eq!(remove_clone(&dest, "ai-x--y").unwrap(), Detection::NotInstalled);
     assert!(!dest.exists());
 }

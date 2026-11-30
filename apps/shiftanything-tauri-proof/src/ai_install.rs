@@ -163,7 +163,8 @@ fn tool_found(roots: &AiRoots, tool: AiTool) -> bool {
         AiTool::Cursor => "cursor",
         AiTool::VsCode => "code",
     };
-    std::env::var_os("PATH").into_iter().flat_map(std::env::split_paths).any(|dir| {
+    let Some(paths) = std::env::var_os("PATH") else { return false };
+    std::env::split_paths(&paths).any(|dir| {
         let candidate = dir.join(name);
         let Ok(metadata) = std::fs::metadata(&candidate) else { return false };
         if !metadata.is_file() {

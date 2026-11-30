@@ -15,7 +15,7 @@ Undici voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, 
 
 | Voce | Cosa fa | Limite |
 |---|---|---|
-| `test-python` | `unittest discover` su `tools/tests` | con 0 test eseguiti è rosso; i test `.mjs` non girano (niente Node) |
+| `test-python` | `unittest discover` su `tools/tests` | con 0 test eseguiti è rosso; i test `.mjs` non girano (`unittest` non li trova; Node c'è per un test Python che controlla `catalog.js`). Nell'immagine restano saltati solo 13 test, ognuno col suo motivo: 8 che chiedono Chromium (`SHIFT_CHROME`), 4 che chiedono `mcp` (girano in `verifica-mcp`), 1 che chiede la cartella di design `doop-design`. Se manca `jsonschema`, `cryptography` o `node` il test `test_ambiente_prove` è rosso: uno skip nasconderebbe un'immagine rotta |
 | `verifica-mcp` | `tools/verify_mcp.py` con le ruote fissate nel file, poi `tools/tests/test_verify_mcp_ponte.py` nello stesso venv (#99) | rosso se un test fallisce, **salta** o è segnato «atteso come rotto» (nel venv `mcp` c'è, quindi non deve saltare); se la PR non ha quel file, non succede niente |
 | `rust-fmt`, `rust-clippy`, `rust-test` | `fmt --check`, clippy `-D warnings`, test con `--no-fail-fast`, su tutto il workspace (Linux) | |
 | `wasm` | `cargo xtask wasm` e clippy per `wasm32` come il job `web` | non fa `packaging/web/package.sh` (serve `trunk`) |
@@ -40,7 +40,7 @@ Solo PR con ramo **dello stesso repo** (mai fork) e autore in `CONTROLLI_AUTORI`
 
 ## Cosa serve sulla macchina (VPS2)
 
-1. Docker, con l'utente del timer (`ubuntu`) nel gruppo `docker`. L'immagine `shiftanything-controlli-pr` (3,6 GB, su `/`) si costruisce da sola alla prima volta e si ricostruisce ogni 7 giorni o quando cambia `deploy/controlli-pr/Dockerfile`: il Rust stabile resta aggiornato.
+1. Docker, con l'utente del timer (`ubuntu`) nel gruppo `docker`. L'immagine `shiftanything-controlli-pr` (4,0 GB, su `/`) si costruisce da sola alla prima volta e si ricostruisce ogni 7 giorni o quando cambia `deploy/controlli-pr/Dockerfile`: il Rust stabile resta aggiornato.
 2. `gh` con il login dell'utente del timer. Bastano gli scope `repo` (status) e `gist` (log). Il login attuale ha anche `workflow`: un token ridotto è meglio.
 3. Copia dedicata del repo, mai quella dei worktree di Orca: `gh repo clone pampa-stack/shiftanything /mnt/dati/lavori/shiftanything-controlli`.
 4. Spazio: 10 GB liberi su `/mnt/dati` e 6 GB su `/` (dove Docker tiene l'immagine). Sotto soglia il giro esce con codice 6 e non tocca le PR.
@@ -109,7 +109,8 @@ Tetti: 45 minuti per passo, 2 ore per PR, 3 ore per giro (`CONTROLLI_TEMPO_PASSO
 - `vps/edizione` e i test del ponte MCP non si confrontano col ramo base: se il ramo base è rosso per l'edizione, ogni PR aperta diventa rossa finché non entra la correzione (una PR che la porta diventa verde).
 - Due PR con la stessa testa e basi diverse si pestano lo status `vps/edizione` (è uno per commit): la punta scritta cambia a ogni giro e l'edizione si rifà a ogni giro.
 - Se una PR cancella `test_verify_mcp_ponte.py` il passo non lo nota (senza file non succede niente); si vede nel diff e la regola 31 di `AGENTS.md` lo vieta.
-- Nell'immagine non c'è il pacchetto `cryptography`: i test di firma di `test_catalogo_remoto.py` (`SigningTests`) si saltano in silenzio, quelli sui dati veri (`RealDataTests`) no.
+- Dal 30 nov 2026 (#144) l'immagine ha `cryptography` (venv `/opt/test-venv`, versione fissa, la stessa di `tools/tests/requirements.txt`) e Node 24 LTS (tarball ufficiale con SHA-256 nel Dockerfile): i 33 test di firma (`SigningTests` e altri) girano davvero, e sono saltati solo i 13 del passo `test-python`. Prima erano 46, e il passo era verde senza averli fatti girare. Per aggiornare una versione si cambiano insieme le righe `ARG` del Dockerfile e `requirements.txt`.
+- I test si isolano da soli dalla configurazione di git di chi li lancia (`tools/tests/isola_git.py`) e dalle soglie di disco dell'ambiente (`/tmp` dell'immagine è un tmpfs da 3 GB): lo stesso giro dà lo stesso esito sul Pro, su VPS1, su VPS2 e nell'immagine. Per un Mac: `python3 -m pip install -r tools/tests/requirements.txt`; senza, i test che li chiedono saltano col motivo scritto.
 - Ogni ricontrollo dell'edizione compila `core`: con il ramo base che si muove spesso e molte PR aperte costa una compilazione per PR a ogni mossa.
 - Il confronto col ramo base usa righe-chiave dell'output (nome del test, messaggio di clippy senza riga). Un test già rotto sul base che ora fallisce per un motivo nuovo non si vede.
 - Gli status `vps/*` li può scrivere chiunque abbia lo stesso token: non sono un controllo obbligatorio affidabile (e il ramo base non ne richiede).

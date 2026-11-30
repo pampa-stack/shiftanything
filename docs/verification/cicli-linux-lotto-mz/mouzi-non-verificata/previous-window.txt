@@ -1,0 +1,6 @@
+title=Mouzi Settings
+WM_CLASS(STRING) = "mouzi", "Mouzi"
+WM_NAME(STRING) = "Mouzi Settings"
+_NET_WM_PID(CARDINAL) = 6184
+  Width: 900
+  Height: 650

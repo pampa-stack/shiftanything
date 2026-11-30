@@ -1,0 +1,44 @@
+2026-11-30T20:32:17+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=16573878272
+DIGESTS launcher=sha256sum=github 25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+OFFICIAL v0.9.1 AppImage https://github.com/zealdocs/zeal/releases/download/v0.9.1/Zeal-0.9.1-x86_64.AppImage bytes=135678456 sha256=25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 0, minor: 9, patch: 1 }) Launcher "/home/qa/Applications/Zeal-0.9.1-x86_64.AppImage"
+FILE /home/qa/Applications/Zeal-0.9.1-x86_64.AppImage version=0.9.1 bytes=135678456 sha256=25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+PASS zeal install 3330 ms "Zeal installed: 0.9.1"
+total 132508
+drwxr-xr-x 2 qa qa      4096 Nov 30 20:32 .
+drwxr-x--- 9 qa qa      4096 Nov 30 20:32 ..
+-rwxr-xr-x 1 qa qa 135678456 Nov 30 20:32 Zeal-0.9.1-x86_64.AppImage
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github 25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+OFFICIAL v0.9.1 AppImage https://github.com/zealdocs/zeal/releases/download/v0.9.1/Zeal-0.9.1-x86_64.AppImage bytes=135678456 sha256=25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+DETECTED before open-old: Some("0.9.1") Some((Launcher, "/home/qa/Applications/Zeal-0.9.1-x86_64.AppImage"))
+PASS zeal open-old 5008 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=540000 non_blank=1 identical_in_a_row=1
+GUI open-old window=4194328 title=New tab - Zeal
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=1
+DIGESTS launcher=sha256sum=github fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+OFFICIAL v0.9.2 AppImage https://github.com/zealdocs/zeal/releases/download/v0.9.2/Zeal-0.9.2-x86_64.AppImage bytes=134593016 sha256=fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+DIGESTS launcher=sha256sum=github 25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+OFFICIAL v0.9.1 AppImage https://github.com/zealdocs/zeal/releases/download/v0.9.1/Zeal-0.9.1-x86_64.AppImage bytes=135678456 sha256=25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746
+DETECTED before update: Some("0.9.1") Some((Launcher, "/home/qa/Applications/Zeal-0.9.1-x86_64.AppImage"))
+DETECTED after update: Some(Version { major: 0, minor: 9, patch: 2 }) Launcher "/home/qa/Applications/Zeal-0.9.2-x86_64.AppImage"
+FILE /home/qa/Applications/Zeal-0.9.2-x86_64.AppImage version=0.9.2 bytes=134593016 sha256=fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+PASS zeal update 3090 ms "Zeal updated to 0.9.2"
+total 131448
+drwxr-xr-x 2 qa qa      4096 Nov 30 20:37 .
+drwxr-x--- 9 qa qa      4096 Nov 30 20:32 ..
+-rwxr-xr-x 1 qa qa 134593016 Nov 30 20:37 Zeal-0.9.2-x86_64.AppImage
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+OFFICIAL v0.9.2 AppImage https://github.com/zealdocs/zeal/releases/download/v0.9.2/Zeal-0.9.2-x86_64.AppImage bytes=134593016 sha256=fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+DETECTED before open-new: Some("0.9.2") Some((Launcher, "/home/qa/Applications/Zeal-0.9.2-x86_64.AppImage"))
+PASS zeal open-new 5033 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=540000 non_blank=1 identical_in_a_row=2
+GUI open-new window=4194328 title=New tab - Zeal
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=2
+DIGESTS launcher=sha256sum=github fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+OFFICIAL v0.9.2 AppImage https://github.com/zealdocs/zeal/releases/download/v0.9.2/Zeal-0.9.2-x86_64.AppImage bytes=134593016 sha256=fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452
+DETECTED before remove: Some("0.9.2") Some((Launcher, "/home/qa/Applications/Zeal-0.9.2-x86_64.AppImage"))
+PASS zeal remove 160 ms "Zeal was removed"
+2026-11-30T20:41:44+00:00	PASS NATIVE CYCLE zeal; DATA KEPT

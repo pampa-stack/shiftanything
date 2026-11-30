@@ -865,7 +865,7 @@ const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 22] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 27] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -888,6 +888,11 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 22] = [
     ("codenomad", &[VERIFIED_ON_LINUX]),
     ("chainner", &[VERIFIED_ON_LINUX]),
     ("rescuezilla", &[VERIFIED_ON_LINUX]),
+    ("sonic-visualiser", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("rocketchat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("zeal", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("solomd", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("opendeck", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
 ];
 
 fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
@@ -1212,18 +1217,13 @@ mod tests {
             "ksnip",
             "frescobaldi",
             "pdf4qt",
-            "sonic-visualiser",
             "mumble",
             "logseq",
             "mattermost",
-            "rocketchat",
-            "zeal",
             "yubico-authenticator",
             "blinko",
             "lap",
             "lrcget",
-            "solomd",
-            "opendeck",
             "beekeeper-studio",
             "clypra",
             "wasabi-wallet",

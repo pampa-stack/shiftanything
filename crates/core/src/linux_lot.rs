@@ -57,6 +57,23 @@ pub const RECIPES: &[LotRecipe] = &[
         package: "rescuezilla",
         executable: "/usr/sbin/rescuezilla",
     },
+    LotRecipe {
+        id: "rocketchat",
+        repo: "RocketChat/Rocket.Chat.Electron",
+        kind: PackageKind::Deb,
+        package: "rocketchat",
+        executable: "/opt/Rocket.Chat/rocketchat-desktop",
+    },
+    LotRecipe { id: "opendeck", repo: "nekename/OpenDeck", kind: PackageKind::Deb, package: "opendeck", executable: "opendeck" },
+    LotRecipe { id: "solomd", repo: "zhitongblog/solomd", kind: PackageKind::Deb, package: "solo-md", executable: "SoloMD" },
+    LotRecipe { id: "zeal", repo: "zealdocs/zeal", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe {
+        id: "sonic-visualiser",
+        repo: "sonic-visualiser/sonic-visualiser",
+        kind: PackageKind::Deb,
+        package: "sonic-visualiser",
+        executable: "sonic-visualiser",
+    },
     // LOT-APPS-END
 ];
 
@@ -104,6 +121,22 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("chainner", "v0.26.1", "chaiNNer_0.26.1-x64-linux-debian.deb", 105_493_614, "1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315"),
     ("rescuezilla", "2.6.1", "rescuezilla_2.6.1-1_all.deb", 544_874, "add3a4cd132581588a08aa189f2ad925231ad2ec051a829ea681971b55608664"),
     ("rescuezilla", "2.6.2", "rescuezilla_2.6.2-1_all.deb", 571_846, "5a97b79660f644662f6a16080743ec1f5e3ae80aa8a6a602377aa22982c1842b"),
+    ("rocketchat", "4.19.3", "rocketchat-4.19.3-linux-amd64.deb", 98_373_952, "4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d"),
+    ("rocketchat", "4.19.4", "rocketchat-4.19.4-linux-amd64.deb", 98_392_656, "de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c"),
+    ("opendeck", "v2.14.2", "opendeck_2.14.2_amd64.deb", 39_682_718, "0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406"),
+    ("opendeck", "v2.14.3", "opendeck_2.14.3_amd64.deb", 39_526_008, "436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c"),
+    ("solomd", "v5.4.6", "SoloMD_5.4.6_amd64.deb", 17_418_730, "0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260"),
+    ("solomd", "v5.4.7", "SoloMD_5.4.7_amd64.deb", 17_447_216, "f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7"),
+    ("zeal", "v0.9.1", "Zeal-0.9.1-x86_64.AppImage", 135_678_456, "25de0c73f9e45b6a3b50406f80c1b6580fe7f941381ea75e6739a51636ecb746"),
+    ("zeal", "v0.9.2", "Zeal-0.9.2-x86_64.AppImage", 134_593_016, "fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452"),
+    ("sonic-visualiser", "sv_v5.2", "sonic-visualiser_5.2_amd64.deb", 4_978_208, "ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72"),
+    (
+        "sonic-visualiser",
+        "sv_v5.2.1",
+        "sonic-visualiser_5.2.1_amd64.deb",
+        4_975_082,
+        "32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf",
+    ),
     // LOT-RECEIPTS-END
 ];
 

@@ -1,0 +1,12 @@
+== /usr/share/applications/rocketchat-desktop.desktop
+[Desktop Entry]
+Name=Rocket.Chat
+Exec=/opt/Rocket.Chat/rocketchat-desktop %U
+Terminal=false
+Type=Application
+Icon=rocketchat-desktop
+StartupWMClass=Rocket.Chat
+Comment=Official OSX, Windows, and Linux Desktop Clients for Rocket.Chat
+GenericName=Rocket.Chat
+Categories=GNOME;GTK;Network;InstantMessaging;
+MimeType=x-scheme-handler/rocketchat;x-scheme-handler/callto;x-scheme-handler/tel;

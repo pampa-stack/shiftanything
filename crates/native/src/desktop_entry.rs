@@ -18,6 +18,9 @@ pub const MARKER: &str = "X-ArtCraft-Launcher=true";
 
 /// The menu categories and the window class each app's own `.desktop` file declares.
 pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
+    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+        return (recipe.categories, recipe.wm_class);
+    }
     if let Some(meta) = artcraft_launcher_core::hosted_catalog::metadata(app.id) {
         return (meta.desktop_categories.as_str(), Some(meta.startup_wm_class.as_str()));
     }
@@ -169,6 +172,11 @@ pub fn render(app: &CraftApp, appimage: &Path, icon: bool) -> Option<String> {
     text.push_str(" %F\n");
     if icon {
         text.push_str(&format!("Icon={}\n", app.linux_desktop_id()));
+    } else if let (Some(file), Some(folder)) =
+        (artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.icon), appimage.parent())
+    {
+        // No icon from the catalog: the app's own, from its folder.
+        text.push_str(&format!("Icon={}\n", value(&folder.join(file).display().to_string())));
     }
     text.push_str("Terminal=false\n");
     text.push_str(&format!("Categories={categories}\n"));

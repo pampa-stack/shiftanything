@@ -1,0 +1,45 @@
+2026-11-29T22:46:55+00:00	HOST Linux x86_64 disk-avail-bytes=55942750208 image=shift-archivi-openrefine
+DIGESTS sha256sum=receipt=launcher=github bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+OFFICIAL 3.10.0 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.0/openrefine-linux-3.10.0.tar.gz bytes=148771610 sha256=bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/openrefine/profile/data/shiftanything/apps/openrefine version=3.10.0 archive=openrefine-linux-3.10.0.tar.gz bytes=148771610 sha256=bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173 identity-file-sha256=7870b58aa1d99dad0e0ccec73a861b03fd37a4ea21fb5e4392373d3e8f46e067
+PASS openrefine install 8991 ms OpenRefine installed: 3.10.0
+total 12
+drwxr-xr-x 2 ubuntu ubuntu 4096 Nov 29 22:47 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 22:47 ..
+-rw------- 1 ubuntu ubuntu  385 Nov 29 22:47 ai.storyteller.openrefine.desktop
+[Desktop Entry]
+Type=Application
+Name=OpenRefine
+Comment=Clean, transform and reconcile tabular data in a local browser page
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/openrefine/profile/data/shiftanything/apps/openrefine/refine" %F
+Terminal=false
+Categories=Utility;Office;
+StartupWMClass=ai.storyteller.openrefine
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS sha256sum=receipt=launcher=github bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+OFFICIAL 3.10.0 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.0/openrefine-linux-3.10.0.tar.gz bytes=148771610 sha256=bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+PASS openrefine open-old 5029 ms Launch request accepted
+CAPTURE open-old attempts=4 area=786432 non_blank=1 identical_in_a_row=3
+GUI open-old window=8388612 title=OpenRefine
+2026-11-29T22:50:26+00:00	CONTAINER open-old exit=0
+DIGESTS sha256sum=receipt=launcher=github 806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba
+OFFICIAL 3.10.1 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.1/openrefine-linux-3.10.1.tar.gz bytes=148777227 sha256=806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba
+DIGESTS sha256sum=receipt=launcher=github bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+OFFICIAL 3.10.0 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.0/openrefine-linux-3.10.0.tar.gz bytes=148771610 sha256=bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/openrefine/profile/data/shiftanything/apps/openrefine version=3.10.1 archive=openrefine-linux-3.10.1.tar.gz bytes=148777227 sha256=806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba identity-file-sha256=b1bee728e85b4aa44967427707ecdb501a6b4aa3d87608ba7b29115c858f0957
+PASS openrefine update 9388 ms OpenRefine updated to 3.10.1
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS sha256sum=receipt=launcher=github 806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba
+OFFICIAL 3.10.1 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.1/openrefine-linux-3.10.1.tar.gz bytes=148777227 sha256=806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba
+PASS openrefine open-new 5032 ms Launch request accepted
+CAPTURE open-new attempts=4 area=786432 non_blank=1 identical_in_a_row=3
+GUI open-new window=8388612 title=OpenRefine
+2026-11-29T22:52:03+00:00	CONTAINER open-new exit=0
+DIGESTS sha256sum=receipt=launcher=github 806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba
+OFFICIAL 3.10.1 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.1/openrefine-linux-3.10.1.tar.gz bytes=148777227 sha256=806e38e415fa98c2dee400de575992514557a4e37e82c670b7cd2e34d667c4ba
+PASS openrefine remove 120 ms OpenRefine was removed
+2026-11-29T22:52:04+00:00	PASS NATIVE APP FOLDER CYCLE openrefine; DATA KEPT
+2026-11-29T22:52:04+00:00	profile removed

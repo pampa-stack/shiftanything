@@ -1,0 +1,15 @@
+# AnythingLLM v1.19.0 (AppImage, extract-and-run, --no-sandbox), guest Ubuntu 24.04 stock, rete spenta, 6 minuti
+# finestre visibili dopo 30..360 s: solo il gestore di finestre (xfwm4); processi: il principale e 4 di Chromium, nessun renderer
+# storage/boot_output.log (prime righe, con il nome della cartella del guest):
+[2026-11-30T02:59:00.613Z] FATAL createWindow error: Error: Command failed: curl https://binaries.prisma.sh/all_commits/61e140623197a131c2a6189271ffee05a7aa9a59/debian-openssl-3.0.x/libquery_engine.so.node.gz --create-dirs -o $HOME/.config/anythingllm-desktop/storage/.prisma/engines/61e140623197a131c2a6189271ffee05a7aa9a59/libquery_engine-debian-openssl-3.0.x.so.node.gz > /dev/null
+/bin/sh: 1: curl: not found
+
+    at genericNodeError (node:internal/errors:984:15)
+    at wrappedFn (node:internal/errors:538:14)
+    at checkExecSyncError (node:child_process:906:11)
+    at Object.execSync (node:child_process:978:15)
+    at Object.execSync (node:electron/js2c/node_init:2:16318)
+    at /tmp/appimage_extracted/resources/app.asar/dist-electron/main/index.js:39:168304
+    at YZ (/tmp/appimage_extracted/resources/app.asar/dist-electron/main/index.js:39:168556)
+    at async HZ (/tmp/appimage_extracted/resources/app.asar/dist-electron/main/index.js:39:170964)
+    at async S0 (/tmp/appimage_extracted/resources/app.asar/dist-electron/main/index.js:39:315199)

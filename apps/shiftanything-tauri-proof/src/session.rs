@@ -92,6 +92,7 @@ fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release
     let allowed = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
+        Os::Linux if artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some() => &[PackageKind::TarGzFolder],
         Os::Linux
             if platform.arch == artcraft_launcher_core::Arch::X64
                 && artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == PackageKind::Deb) =>

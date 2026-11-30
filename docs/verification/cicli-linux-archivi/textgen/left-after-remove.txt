@@ -1,0 +1,275 @@
+.
+./.archivi-ciclo-proof
+./data
+./data/applications
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/apps/textgen
+./data/shiftanything/apps/textgen/user_data
+./data/shiftanything/apps/textgen/user_data/CMD_FLAGS.txt
+./data/shiftanything/apps/textgen/user_data/cache
+./data/shiftanything/apps/textgen/user_data/cache/electron
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0202198af90af862_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/05a21cb5750e5eca_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/08a223b4860672a4_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0b18bf938a840b2f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0ba50c1cc7b50d9e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0c45621af4441795_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0cd748d649c6c584_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0d0690bcc8cf4ad4_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/0de80ab3d860f069_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/14bd53f6ce2662c1_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/15d460abe27af62b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/1694a29b3818e196_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/17777a2b7ad9ee08_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/17803edd682d0139_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/182ede838035d114_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/1a1f7d53061cf1d7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/1ab0ddacd9fb52f3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/1ac191562d3de31a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/1c19a339a052f98a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/1f7b0719bedbe62b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/2218e527ce9968f8_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/23b79958d0de941f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/265f70e3739d612d_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/2b75ef425ec1387b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/30277cebfa4fb8e6_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/306bb99802255fd7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/314816fa736ce8cc_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/32310264eefa2b9d_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/34951a53fe91067e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/362515cbefd56080_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/36f4eb8c8a98fa34_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/3758f1810fa4a94b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/397c7f834c51c5ad_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/3b25c24b1859f36b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/3caaf676e5d1f3fb_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/3ea88de77d089003_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/417ae1f611ffdb18_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/454ddf31d3015d8c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/46123e29af4e9b0b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/47818e397580bedb_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/495394e430892841_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/4c0b89b845e59c96_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/4d432de9dbe904e5_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/4e6234828b7d113c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/4ed92fe3e8305303_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/4f055101cd39335f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/5061d2334aed1d6a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/52d322538fab1fd7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/5338a2b61e58038e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/53eb4b178476a5b3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/559c42b718c12941_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/56c6503f6eb6ec94_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/57a0fd275e4a8e21_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/5887a27f7bce7c96_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/5b67f6b8dbf37bd9_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/5dc118c15d7f9829_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/60edfff11cab9b95_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/612be34d6dd6a7e7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/62382752f734f85d_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/67495925e2b41cb2_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/687e940c631f4564_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/697bff3b92d13963_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/6d293292a295dcdd_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/6f79f24b4fb8eb2e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/7746f23fd0a0fc56_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/785bf0aa2c6d2c80_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/800fb11d2b574ba2_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/80c473cc28849c3e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/85d7bdf4b5d2c400_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/8acdd998933a7cf3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/8bca49f7d71a8ff6_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/8ed52bc1f84b2bf0_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/8ffbc39e01262dca_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/911145b7ef81ab6f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/91fef090ebba5ca3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/92b76cd513d93bd6_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/932552b84acfd7dc_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/974abc59da0e3c45_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/9983186c57be5727_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/9bbc822cc95a998d_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/a0c87d531e44b0b7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/a6cb03b2a6095840_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/a7bd3921dbfb6a08_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/a9d4f99eabfabfe7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/aece412fe9e6054c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/b31425cc909031f3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/b5cfe4b65b635f3a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/b84cf425febe6c0e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/bb739b144c47fdcc_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/bc661ea126a43abf_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/bfdec2474de1816c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/c0d73d3295314385_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/c2553ba17b97d41c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/c458444dc73793bf_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/c4b4b540336fc352_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/c86421906fed43e7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/ccb753f732792bc3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/d289fafd83c4daba_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/d402032a676612b1_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/d7ae5706a6c4c401_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/dc546aa430136c9c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/e2c3de1eaa53a7c3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/e4fae0aa66b8bc65_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/e5b961a921fc6b7b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/e65be48650029566_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/ec365feb68284744_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/eea3692ea9b2fb9f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/eefd268d09645a53_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/ef937c7dafdf844c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/f161d807aedd4d85_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/f2f2a0ff7c235312_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/f5fb5ba3af625efd_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/fa3fce061ead23b0_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/fbbfe9407eea095b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/fdc92f68bd298942_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/index-dir
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/Cache_Data/index-dir/the-real-index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/No_Vary_Search
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/No_Vary_Search/journal.baj
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cache/No_Vary_Search/snapshot.baf
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/00f53f08d9513c13_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/0128eb0c94fcd212_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/0129b4a17c2fef55_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/0846fd530e92ec8a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/0a201614a580290a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/0bf67abfce28a0df_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/10e6745f779d7b73_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/148e31390106567f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/15a5a9939bfd1251_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/20fa1c9f75962ef2_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/2121c3d5f179acf2_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/2200ffd7434ecce7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/22b4544e5ba2601e_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/23026f08620ad005_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/2402576813db7963_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/2a1966d139ea6efd_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/30a6376cd3ceb6bf_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/3315ffea0f6b634d_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/40101b9e482aabd5_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/4209466712082e4b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/439d4c46d6362dd2_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/441d6ef15bb40691_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/442785268d1199f4_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/5420cad7f8c2ee97_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/5f6295c33a9a8dc9_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/67c0f487cf908bd0_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/69d4931f20274ee6_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/7ce1b3481f7ccc3a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/81c3f7f01553580b_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/8941997e527b7109_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/8b7f5f42b80485e7_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/8eb169c944c12177_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/8f4359aa0ff69705_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/9224637688e7a873_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/95866fee706b754f_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/a0f133f15447b4b0_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/a285b9b0845e9ee9_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/a69f16182d4d60e4_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/a7991137d4797b58_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/a8a30ea80740ec64_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/a8bf03707421ebc9_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/ab547fbc714000c2_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/b8b5ec016c8f7655_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/c349368d8c03eecd_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/c365041e871461bf_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/cce8343148b89308_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/d065123cfd711727_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/d7646f0712f49cb3_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/dbf6e3ab69052752_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/dde342f74e6b7d43_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/e8ab7c88d5844968_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/eb45af3b31b14cd4_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/f2f51db74f292770_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/f73bf5312643b70c_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/fa970e5c805ef091_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/fcba58a238d4128a_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/ffa76e921e194275_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/index-dir
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/js/index-dir/the-real-index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/wasm
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/wasm/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/wasm/index-dir
+./data/shiftanything/apps/textgen/user_data/cache/electron/Code Cache/wasm/index-dir/the-real-index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cookies
+./data/shiftanything/apps/textgen/user_data/cache/electron/Cookies-journal
+./data/shiftanything/apps/textgen/user_data/cache/electron/Crashpad
+./data/shiftanything/apps/textgen/user_data/cache/electron/Crashpad/client_id
+./data/shiftanything/apps/textgen/user_data/cache/electron/DIPS
+./data/shiftanything/apps/textgen/user_data/cache/electron/DIPS-wal
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnGraphiteCache
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnGraphiteCache/data_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnGraphiteCache/data_1
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnGraphiteCache/data_2
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnGraphiteCache/data_3
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnGraphiteCache/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnWebGPUCache
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnWebGPUCache/data_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnWebGPUCache/data_1
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnWebGPUCache/data_2
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnWebGPUCache/data_3
+./data/shiftanything/apps/textgen/user_data/cache/electron/DawnWebGPUCache/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Dictionaries
+./data/shiftanything/apps/textgen/user_data/cache/electron/GPUCache
+./data/shiftanything/apps/textgen/user_data/cache/electron/GPUCache/data_0
+./data/shiftanything/apps/textgen/user_data/cache/electron/GPUCache/data_1
+./data/shiftanything/apps/textgen/user_data/cache/electron/GPUCache/data_2
+./data/shiftanything/apps/textgen/user_data/cache/electron/GPUCache/data_3
+./data/shiftanything/apps/textgen/user_data/cache/electron/GPUCache/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local State
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage/leveldb
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage/leveldb/000003.log
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage/leveldb/CURRENT
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage/leveldb/LOCK
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage/leveldb/LOG
+./data/shiftanything/apps/textgen/user_data/cache/electron/Local Storage/leveldb/MANIFEST-000001
+./data/shiftanything/apps/textgen/user_data/cache/electron/Network Persistent State
+./data/shiftanything/apps/textgen/user_data/cache/electron/Preferences
+./data/shiftanything/apps/textgen/user_data/cache/electron/Session Storage
+./data/shiftanything/apps/textgen/user_data/cache/electron/Session Storage/000003.log
+./data/shiftanything/apps/textgen/user_data/cache/electron/Session Storage/CURRENT
+./data/shiftanything/apps/textgen/user_data/cache/electron/Session Storage/LOCK
+./data/shiftanything/apps/textgen/user_data/cache/electron/Session Storage/LOG
+./data/shiftanything/apps/textgen/user_data/cache/electron/Session Storage/MANIFEST-000001
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary/cache
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary/cache/index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary/cache/index-dir
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary/cache/index-dir/the-real-index
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary/db
+./data/shiftanything/apps/textgen/user_data/cache/electron/Shared Dictionary/db-journal
+./data/shiftanything/apps/textgen/user_data/cache/electron/SharedStorage
+./data/shiftanything/apps/textgen/user_data/cache/electron/SharedStorage-wal
+./data/shiftanything/apps/textgen/user_data/cache/electron/Trust Tokens
+./data/shiftanything/apps/textgen/user_data/cache/electron/Trust Tokens-journal
+./data/shiftanything/apps/textgen/user_data/cache/electron/blob_storage
+./data/shiftanything/apps/textgen/user_data/cache/electron/blob_storage/da8647e4-f272-4d90-bcfb-2d769cf17a44
+./data/shiftanything/apps/textgen/user_data/cache/gradio
+./data/shiftanything/apps/textgen/user_data/characters
+./data/shiftanything/apps/textgen/user_data/characters/Synthetic.yaml
+./data/shiftanything/apps/textgen/user_data/logs
+./data/shiftanything/apps/textgen/user_data/logs/instruct
+./data/shiftanything/apps/textgen/user_data/logs/instruct/20261129-23-22-04.json
+./data/shiftanything/apps/textgen/user_data/logs/notebook
+./data/shiftanything/apps/textgen/user_data/logs/notebook/2026-11-29_23h20m11s.txt
+./data/shiftanything/apps/textgen/user_data/loras
+./data/shiftanything/apps/textgen/user_data/loras/synthetic-lora.bin
+./data/shiftanything/apps/textgen/user_data/models
+./data/shiftanything/apps/textgen/user_data/models/synthetic-model.gguf
+./data/shiftanything/apps/textgen/user_data/presets
+./data/shiftanything/apps/textgen/user_data/presets/Synthetic.yaml
+./data/shiftanything/apps/textgen/user_data/settings.yaml
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/textgen.end.log
+./data/shiftanything/logs/apps/textgen.log
+./synthetic.txt

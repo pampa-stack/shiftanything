@@ -88,7 +88,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
   «Alternativa a» diventa «Funziona con» (i programmi supportati); «Dimensione download» diventa
   «Si installa» (nel progetto o globale) oppure «Installato» con il posto e la versione. Il tasto
   principale ha gli stessi stati delle App: Installa, Installato · Gestisci (verde), Aggiorna a x.y (giallo).
-- **Testo per principianti o da esperti:** un selettore «Spiegazioni: Principiante | Esperto» in alto
+- **Testo per principianti o da esperti:** un selettore «Spiegazioni: Principiante | Intermedio | Esperto» in alto
   a destra cambia il testo di tutte le schede insieme. Il livello della voce («Principiante»,
   «Intermedio», «Esperto») è un'altra cosa: è l'etichetta sulla scheda e uno dei filtri.
 - **I 5 filtri** (in più c'è il segmento Tutto · Repo · MCP · Skill, come Tutte · Base · Avanzate nelle App):
@@ -123,7 +123,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - Scheda «Starter kit» della sezione AI. La colonna di sinistra elenca i **percorsi per obiettivo**:
   Inizia con Claude Code, Automatizza la tua azienda, Agenti che lavorano da soli, Siti e pagine web,
   Documenti e ricerca, Codice più sicuro. A 900 px la colonna diventa il menu «Percorso per obiettivo».
-- Ogni percorso ha **3 livelli** (Principiante, Intermedio, Avanzato) e **da 3 a 5 voci in ordine**.
+- Ogni percorso ha **3 livelli** (Principiante, Intermedio, Esperto) e **da 3 a 5 voci in ordine**.
   Ogni voce mostra numero, icona, nome, tipo, perché serve e stato: «Da installare» oppure
   «✓ Già installato» (verde, con la spunta).
 - **«Installa tutto il livello · n»** installa solo le voci mancanti, una alla volta, e usa la
@@ -177,6 +177,15 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 Segnaposto: lo scheletro della sezione (colonna, tre schede vuote) sbiadito sotto un riquadro con
 «In arrivo», una frase su cosa sarà, «Avvisami quando apre» (l'avviso arriva negli annunci dell'app,
 nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda finta.
+
+## Decisioni di Pampa del 30 novembre 2026
+
+- **Livelli: tre ovunque.** Principiante, Intermedio ed Esperto, con gli stessi nomi, nel selettore
+  delle spiegazioni della sezione AI, nel livello di ogni voce (etichetta e filtro) e nello Starter kit.
+  I dati della sezione AI che oggi hanno due livelli vanno portati a tre (#115, #118).
+- **Classifica AI e voci AI per gli agenti** vanno avanti come nella sezione App (#134, #133).
+- **SH*FTER: la percentuale resta com'è** (regola (d) della PR #131): si calcola anche con una sola
+  funzione provata, con «Da verificare: n» accanto. Nessuna soglia minima (#85).
 
 ## Stati vuoti ed errori
 
@@ -270,7 +279,7 @@ nel catalogo.
 | Per chi installarla · Solo per me · Per tutti gli utenti | Who to install it for · Just for me · For all users |
 | Questo pacchetto installa sempre per tutti gli utenti | This package always installs for all users |
 | Percorsi per obiettivo | Paths by goal |
-| Principiante · Intermedio · Avanzato | Beginner · Intermediate · Advanced |
+| Principiante · Intermedio · Esperto | Beginner · Intermediate · Expert |
 | Installa tutto il livello · n | Install the whole level · n |
 | Fermato al passo n · Riprova dal passo n | Stopped at step n · Retry from step n |
 | Spiega · Cronologia | Explain · History |

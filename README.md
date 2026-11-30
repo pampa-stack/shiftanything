@@ -70,4 +70,4 @@ cargo build -p shiftanything-tauri-proof --locked
 
 ## Credits and licenses
 
-The launcher code is dual-licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE). The original ArtCraft engine is copyright © 2026 ArtCraft Team and contributors. See [ATTRIBUTION.md](ATTRIBUTION.md), [NOTICE](NOTICE) and the [archived upstream README](docs/upstream/README-artcraft-0.20.3.md) for credits. Sh*ftAnything is a Promptica mark. Third-party marks and media belong to their respective holders.
+The launcher code is dual-licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE). The Sh*ftAnything icon ([`assets/shiftanything/icon.png`](assets/shiftanything/icon.png)) has the same licence as the code — MIT or Apache-2.0, at your option (see [`assets/shiftanything/LICENSE`](assets/shiftanything/LICENSE)). The original ArtCraft engine is copyright © 2026 ArtCraft Team and contributors. See [ATTRIBUTION.md](ATTRIBUTION.md), [NOTICE](NOTICE) and the [archived upstream README](docs/upstream/README-artcraft-0.20.3.md) for credits. Sh*ftAnything is a Promptica mark. Third-party marks and media belong to their respective holders.

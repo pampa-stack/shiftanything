@@ -117,7 +117,8 @@ def extract_functions(text):
     found = {}
     _headings, items = page_candidates(text)
     for raw in items:
-        name = re.sub(r"[*_`\[\]()]", "", raw).strip(" .:;-")
+        name = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", raw)
+        name = re.sub(r"[*_`]", "", name).strip(" .:;-")
         if len(name.split()) >= 2 and is_user_function(name) and (key := slug(name)):
             found.setdefault(key, name)
     return found
@@ -130,8 +131,13 @@ def _tokens(fid):
 def matches(fid, candidates):
     """Vero se la funzione di scheda e' tra le candidate (stesse parole, ordine libero)."""
     mine = _tokens(fid)
-    return any(mine == _tokens(other) or mine <= _tokens(other) or _tokens(other) <= mine
-               for other in candidates)
+    def ok(other):
+        theirs = _tokens(other)
+        if mine == theirs:
+            return True
+        small, big = (mine, theirs) if len(mine) < len(theirs) else (theirs, mine)
+        return len(small) >= 2 and small <= big and len(big) - len(small) <= 1
+    return any(ok(other) for other in candidates)
 
 
 def official_urls(app):
@@ -158,6 +164,8 @@ def context7_pages(app, fetch_json_fn=fetch_json):
     except (OSError, ValueError) as error:
         return [], f"context7_error:{type(error).__name__}"
     wanted = repo.group(1).lower()
+    if not isinstance(data, dict):
+        return [], "context7_bad_reply"
     for result in data.get("results") or []:
         if str(result.get("id", "")).lower().strip("/") == wanted:
             return [f"https://context7.com{result['id']}"], "found"
@@ -215,7 +223,8 @@ def confronta(app, found, as_of, aiuti):
             "aiuti_ricerca": aiuti,
             "prima": {"funzioni": len(prima),
                       "supported": sum(1 for v in prima.values() if v["state"] == "supported")},
-            "dopo": {"candidate_trovate": len(found), "invariate": len(prima) - len(scomparse)},
+            "dopo": {"candidate_trovate": len(found),
+                     "invariate": sum(1 for fid in prima if matches(fid, found))},
             "nuove_proposte_unverified": nuove, "scomparse_segnalate": scomparse}
 
 
@@ -229,27 +238,38 @@ def run(catalog, selected, as_of, fetch_text_fn=fetch_text, fetch_json_fn=fetch_
         if not urls:
             skipped.append({"id": app["id"], "reason": "no_official_source"})
             continue
-        found = {}
+        found, fallite = {}, []
         for url in urls:
             try:
                 text = fetch_text_fn(url)
             except (OSError, ValueError):
+                fallite.append(url)
                 continue
             for fid, name in extract_functions(text).items():
                 found.setdefault(fid, (name, url))
         if not found:
-            skipped.append({"id": app["id"], "reason": "no_functions_extracted"})
+            skipped.append({"id": app["id"],
+                            "reason": "page_fetch_failed" if fallite else "no_functions_extracted"})
             continue
-        # Tetto deterministico per app: oltre, la ricevuta conta le troncate.
-        troncate = max(0, len(found) - 40)
-        if troncate:
-            found = dict(sorted(found.items())[:40])
-        c7, c7_state = context7_fn(app, fetch_json_fn)
-        dw, dw_state = deepwiki_fn(app)
+        try:
+            c7, c7_state = context7_fn(app, fetch_json_fn)
+        except Exception as error:  # un aiuto guasto non ferma le ricevute
+            c7, c7_state = [], f"context7_error:{type(error).__name__}"
+        try:
+            dw, dw_state = deepwiki_fn(app)
+        except Exception as error:
+            dw, dw_state = [], f"deepwiki_error:{type(error).__name__}"
         aiuti = {"context7": {"state": c7_state, "pages": c7},
                  "deepwiki": {"state": dw_state, "pages_count": len(dw)}}
         receipt = confronta(app, found, as_of, aiuti)
+        # Tetto solo sulle proposte in ricevuta: il confronto usa tutte le candidate.
+        troncate = max(0, len(receipt["nuove_proposte_unverified"]) - 40)
+        receipt["nuove_proposte_unverified"] = receipt["nuove_proposte_unverified"][:40]
         receipt["candidate_troncate"] = troncate
+        receipt["pagine_fallite"] = fallite
+        if fallite:  # con pagine mancanti le scomparse non sono prove: solo avviso
+            receipt["scomparse_segnalate"] = []
+            receipt["scomparse_non_verificabili"] = len(confronta(app, found, as_of, aiuti)["scomparse_segnalate"])
         receipts.append(receipt)
     return {"schema": 1, "as_of": as_of, "receipts": receipts, "skipped": skipped}
 

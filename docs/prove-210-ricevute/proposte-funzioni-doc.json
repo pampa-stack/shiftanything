@@ -4,16 +4,16 @@
   "apps": {
     "photocraft": [
       {
-        "id": "appimage-arm64any-distro-64-bit-arm",
-        "name": "AppImage ARM64Any distro on 64-bit ARM.photocraft-0.23.1-linux-aarch64.AppImage",
+        "id": "appimage-arm64-any-distro-64-bit",
+        "name": "AppImage (ARM64)Any distro on 64-bit ARM.photocraft-0.23.1-linux-aarch64.AppImage",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "debian-package-x8664debian-ubuntu-derivatives-photocraft",
-        "name": "Debian package x8664Debian, Ubuntu and derivatives.photocraft-0.23.1-linux-x8664.deb",
+        "id": "debian-package-x8664-debian-ubuntu-derivatives",
+        "name": "Debian package (x8664)Debian, Ubuntu and derivatives.photocraft-0.23.1-linux-x8664.deb",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
@@ -28,16 +28,16 @@
         "via": "official_docs"
       },
       {
-        "id": "flatpak-arm64sandboxed-64-bit-arm-photocraft",
-        "name": "Flatpak ARM64Sandboxed, on 64-bit ARM.photocraft-0.23.1-linux-aarch64.flatpak",
+        "id": "flatpak-arm64-sandboxed-64-bit-arm",
+        "name": "Flatpak (ARM64)Sandboxed, on 64-bit ARM.photocraft-0.23.1-linux-aarch64.flatpak",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "installer-arm64windows-11-arm-laptops-photocraft",
-        "name": "Installer ARM64Windows 11 on ARM laptops.photocraft-0.23.1-windows-arm64.msi",
+        "id": "installer-arm64-windows-11-arm-laptops",
+        "name": "Installer (ARM64)Windows 11 on ARM laptops.photocraft-0.23.1-windows-arm64.msi",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
@@ -60,24 +60,16 @@
         "via": "official_docs"
       },
       {
-        "id": "portable-arm64unzip-run-windows-arm-photocraft",
-        "name": "Portable ARM64Unzip and run on Windows on ARM.photocraft-0.23.1-windows-arm64-portable.zip",
+        "id": "rpm-package-arm64-fedora-rhel-opensuse",
+        "name": "RPM package (ARM64)Fedora, RHEL and openSUSE on ARM.photocraft-0.23.1-linux-aarch64.rpm",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "rpm-package-arm64fedora-rhel-opensuse-arm",
-        "name": "RPM package ARM64Fedora, RHEL and openSUSE on ARM.photocraft-0.23.1-linux-aarch64.rpm",
-        "state": "unverified",
-        "source": "https://getartcraft.com/apps/photocraft",
-        "found_on": "2026-11-30",
-        "via": "official_docs"
-      },
-      {
-        "id": "rpm-package-x8664fedora-rhel-opensuse-photocraft",
-        "name": "RPM package x8664Fedora, RHEL and openSUSE.photocraft-0.23.1-linux-x8664.rpm",
+        "id": "rpm-package-x8664-fedora-rhel-opensuse",
+        "name": "RPM package (x8664)Fedora, RHEL and openSUSE.photocraft-0.23.1-linux-x8664.rpm",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
@@ -92,24 +84,24 @@
         "via": "official_docs"
       },
       {
-        "id": "tarball-arm64plain-binaries-64-bit-arm",
-        "name": "Tarball ARM64Plain binaries for 64-bit ARM.photocraft-0.23.1-linux-aarch64.tar.gz",
+        "id": "tarball-arm64-plain-binaries-64-bit",
+        "name": "Tarball (ARM64)Plain binaries for 64-bit ARM.photocraft-0.23.1-linux-aarch64.tar.gz",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "tarball-risc-v-64plain-binaries-64",
-        "name": "Tarball RISC-V 64Plain binaries for 64-bit RISC-V.photocraft-0.23.1-linux-riscv64.tar.gz",
+        "id": "tarball-risc-v-64-plain-binaries",
+        "name": "Tarball (RISC-V 64)Plain binaries for 64-bit RISC-V.photocraft-0.23.1-linux-riscv64.tar.gz",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "tarball-x8664plain-binaries-unpack-anywhere-photocraft",
-        "name": "Tarball x8664Plain binaries to unpack anywhere.photocraft-0.23.1-linux-x8664.tar.gz",
+        "id": "tarball-x8664-plain-binaries-unpack-anywhere",
+        "name": "Tarball (x8664)Plain binaries to unpack anywhere.photocraft-0.23.1-linux-x8664.tar.gz",
         "state": "unverified",
         "source": "https://getartcraft.com/apps/photocraft",
         "found_on": "2026-11-30",
@@ -248,6 +240,22 @@
         "via": "official_docs"
       },
       {
+        "id": "delete-notes-id",
+        "name": "DELETE /notes/:id",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "delete-notes-id-revisions",
+        "name": "DELETE /notes/:id/revisions",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
         "id": "delete-resources-id",
         "name": "DELETE /resources/:id",
         "state": "unverified",
@@ -266,6 +274,14 @@
       {
         "id": "delete-tags-id",
         "name": "DELETE /tags/:id",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "delete-tags-id-notes-noteid",
+        "name": "DELETE /tags/:id/notes/:noteid",
         "state": "unverified",
         "source": "https://joplinapp.org/help/api/references/rest_api/",
         "found_on": "2026-11-30",
@@ -320,6 +336,46 @@
         "via": "official_docs"
       },
       {
+        "id": "get-folders-id-notes",
+        "name": "GET /folders/:id/notes",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-notes",
+        "name": "GET /notes",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-notes-id",
+        "name": "GET /notes/:id",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-notes-id-resources",
+        "name": "GET /notes/:id/resources",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-notes-id-tags",
+        "name": "GET /notes/:id/tags",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
         "id": "get-resources",
         "name": "GET /resources",
         "state": "unverified",
@@ -338,6 +394,22 @@
       {
         "id": "get-resources-id-file",
         "name": "GET /resources/:id/file",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-resources-id-notes",
+        "name": "GET /resources/:id/notes",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-retrieve-items-notes-notebooks-etc",
+        "name": "GET: To retrieve items (notes, notebooks, etc.)",
         "state": "unverified",
         "source": "https://joplinapp.org/help/api/references/rest_api/",
         "found_on": "2026-11-30",
@@ -376,6 +448,14 @@
         "via": "official_docs"
       },
       {
+        "id": "get-tags-id-notes",
+        "name": "GET /tags/:id/notes",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
         "id": "item-type-ids",
         "name": "Item type IDs",
         "state": "unverified",
@@ -386,6 +466,14 @@
       {
         "id": "post-folders",
         "name": "POST /folders",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/api/references/rest_api/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "post-notes",
+        "name": "POST /notes",
         "state": "unverified",
         "source": "https://joplinapp.org/help/api/references/rest_api/",
         "found_on": "2026-11-30",
@@ -483,7 +571,7 @@
       },
       {
         "id": "kdenlive-websocket-server-enabled-built-from",
-        "name": "Kdenlive with WebSocket server enabled built from IO-AtelierTech/kdenlive",
+        "name": "Kdenlive with WebSocket server enabled (built from IO-AtelierTech/kdenlive)",
         "state": "unverified",
         "source": "https://github.com/IO-AtelierTech/kdenlive-automation",
         "found_on": "2026-11-30",
@@ -563,9 +651,17 @@
       },
       {
         "id": "uv-package-management-recommended",
-        "name": "uv for package management recommended",
+        "name": "uv for package management (recommended)",
         "state": "unverified",
         "source": "https://github.com/IO-AtelierTech/kdenlive-automation",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "versioned-editing-recipes-advisory-durable-timeline",
+        "name": "Versioned editing recipes and advisory, durable timeline diagnostics",
+        "state": "unverified",
+        "source": "https://github.com/AMMIROSOH/Kdenlive-mcp",
         "found_on": "2026-11-30",
         "via": "official_docs"
       }
@@ -580,8 +676,8 @@
         "via": "official_docs"
       },
       {
-        "id": "arch-linux-arch-linux",
-        "name": "Arch Linux#arch-linux",
+        "id": "arch-linux",
+        "name": "Arch Linux",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -628,10 +724,18 @@
         "via": "official_docs"
       },
       {
-        "id": "continuous-nightly-builds-continuous-nightly-builds",
-        "name": "Continuous, Nightly builds#continuous-nightly-builds",
+        "id": "continuous-nightly-builds",
+        "name": "Continuous, Nightly builds",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "create-compact-database-files",
+        "name": "Create and compact database files",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
@@ -652,8 +756,8 @@
         "via": "official_docs"
       },
       {
-        "id": "db-browser-sqlite-db-browser-sqlite",
-        "name": "DB Browser for SQLite#db-browser-for-sqlite",
+        "id": "db-browser-sqlite",
+        "name": "DB Browser for SQLite",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -741,7 +845,7 @@
       },
       {
         "id": "macos-10-15-catalina-14-0",
-        "name": "macOS 10.15 Catalina - 14.0 Sonoma are tested and known to work",
+        "name": "macOS 10.15 (Catalina) - 14.0 (Sonoma) are tested and known to work",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -772,32 +876,24 @@
         "via": "official_docs"
       },
       {
-        "id": "nightly-builds-nightly-builds",
-        "name": "Nightly builds#nightly-builds",
+        "id": "nix-packages",
+        "name": "Nix Packages",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "nix-packages-nix-packages",
-        "name": "Nix Packages#nix-packages",
+        "id": "old-project-page",
+        "name": "Old project page",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "old-project-page-old-project-page",
-        "name": "Old project page#old-project-page",
-        "state": "unverified",
-        "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
-        "found_on": "2026-11-30",
-        "via": "official_docs"
-      },
-      {
-        "id": "other-linux-other-linux",
-        "name": "Other Linux#other-linux",
+        "id": "other-linux",
+        "name": "Other Linux",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -876,8 +972,16 @@
         "via": "official_docs"
       },
       {
-        "id": "snap-nightlies-snap-nightlies",
-        "name": "Snap Nightlies#snap-nightlies",
+        "id": "snap-nightlies",
+        "name": "Snap Nightlies",
+        "state": "unverified",
+        "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "snap-packages",
+        "name": "Snap packages",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -886,320 +990,320 @@
     ],
     "ollama": [
       {
-        "id": "1panelhttps-github-com-1panel-dev-1panel",
-        "name": "1Panelhttps://github.com/1Panel-dev/1Panel/ - Web-based Linux server management",
+        "id": "1panel-web-based-linux-server-management",
+        "name": "1Panel - Web-based Linux server management",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "ai-studiohttps-github-com-mindworkai-ai",
-        "name": "AI Studiohttps://github.com/MindWorkAI/AI-Studio - Multi-provider desktop IDE",
+        "id": "ai-st-completion-sublime-text-4",
+        "name": "AI ST Completion - Sublime Text 4 AI assistant",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "alpacahttps-github-com-jeffser-alpaca-gtk4",
-        "name": "Alpacahttps://github.com/Jeffser/Alpaca - GTK4 client for Linux and macOS",
+        "id": "ai-studio-multi-provider-desktop-ide",
+        "name": "AI Studio - Multi-provider desktop IDE",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "any-llmhttps-github-com-mozilla-ai",
-        "name": "any-llmhttps://github.com/mozilla-ai/any-llm - Unified LLM interface by Mozilla",
+        "id": "ai-toolkit-vs-code-microsoft-official",
+        "name": "AI Toolkit for VS Code - Microsoft-official VS Code extension",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "archyvehttps-github-com-nickthecook-archyve-rag",
-        "name": "Archyvehttps://github.com/nickthecook/archyve - RAG-enabling document library",
+        "id": "aichat-all-one-llm-cli-shell",
+        "name": "aichat - All-in-one LLM CLI with Shell Assistant, RAG, and AI tools",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "argohttps-github-com-xark-argo-argo",
-        "name": "ARGOhttps://github.com/xark-argo/argo - RAG and deep research on Mac/Windows/Linux",
+        "id": "alpaca-gtk4-client-linux-macos",
+        "name": "Alpaca - GTK4 client for Linux and macOS",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "big-agihttps-github-com-enricoros-big",
-        "name": "big-AGIhttps://github.com/enricoros/big-AGI - AI suite for professionals",
+        "id": "any-agent-unified-agent-framework-interface",
+        "name": "any-agent - Unified agent framework interface by Mozilla",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "bionic-gpthttps-github-com-bionic-gpt",
-        "name": "Bionic GPThttps://github.com/bionic-gpt/bionic-gpt - On-premise AI platform",
+        "id": "any-llm-unified-llm-interface-by",
+        "name": "any-llm - Unified LLM interface by Mozilla",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "boltai-machttps-boltai-com-ai-chat",
-        "name": "BoltAI for Machttps://boltai.com - AI chat client for Mac",
+        "id": "anythingllm-all-one-ai-app-mac",
+        "name": "AnythingLLM - All-in-one AI app for Mac, Windows, and Linux",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "building-from-sourcehttps-github-com-ollama",
-        "name": "Building from sourcehttps://github.com/ollama/ollama/blob/main/docs/development.md",
+        "id": "appflowy-ai-collaborative-workspace-self-hostable",
+        "name": "AppFlowy - AI collaborative workspace, self-hostable Notion alternative",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "casibasehttps-casibase-org-ai-knowledge-base",
-        "name": "Casibasehttps://casibase.org - AI knowledge base with RAG and SSO",
+        "id": "archyve-rag-enabling-document-library",
+        "name": "Archyve - RAG-enabling document library",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "chatbot-uihttps-github-com-ivanfioravanti-chatbot",
-        "name": "Chatbot UIhttps://github.com/ivanfioravanti/chatbot-ollama - ChatGPT-style web interface",
+        "id": "argo-rag-deep-research-mac-windows",
+        "name": "ARGO - RAG and deep research on Mac/Windows/Linux",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "chatboxhttps-github-com-bin-huang-chatbox",
-        "name": "Chatboxhttps://github.com/Bin-Huang/Chatbox - Desktop and web AI client",
+        "id": "astrbot-multi-platform-chatbot-rag-plugins",
+        "name": "AstrBot - Multi-platform chatbot with RAG and plugins",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "chathttps-github-com-swuecho-chat-chat",
-        "name": "chathttps://github.com/swuecho/chat - Chat web app for teams",
+        "id": "autogpt-autonomous-ai-agent-platform",
+        "name": "AutoGPT - Autonomous AI agent platform",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "chatollamahttps-github-com-sugarforever-chat-ollama",
-        "name": "ChatOllamahttps://github.com/sugarforever/chat-ollama - Chatbot with knowledge bases",
+        "id": "big-agi-ai-suite-professionals",
+        "name": "big-AGI - AI suite for professionals",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "cherry-studiohttps-github-com-kangfenmao-cherry",
-        "name": "Cherry Studiohttps://github.com/kangfenmao/cherry-studio - Multi-provider desktop client",
+        "id": "bionic-gpt-premise-ai-platform",
+        "name": "Bionic GPT - On-premise AI platform",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "cheshire-cathttps-github-com-cheshire-cat",
-        "name": "Cheshire Cathttps://github.com/cheshire-cat-ai/core - AI assistant framework",
+        "id": "boltai-mac-ai-chat-client-mac",
+        "name": "BoltAI for Mac - AI chat client for Mac",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "chipperhttps-github-com-tilmangriesel-chipper-ai",
-        "name": "Chipperhttps://github.com/TilmanGriesel/chipper - AI interface with Haystack RAG",
+        "id": "brainsoup-native-client-rag-multi-agent",
+        "name": "BrainSoup - Native client with RAG and multi-agent automation",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "cli-referencehttps-docs-ollama-com-cli",
-        "name": "CLI referencehttps://docs.ollama.com/cli",
+        "id": "building-from-source",
+        "name": "Building from source",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "clinehttps-github-com-cline-cline-vs",
-        "name": "Clinehttps://github.com/cline/cline - VS Code extension for multi-file/whole-repo coding",
+        "id": "casibase-ai-knowledge-base-rag-sso",
+        "name": "Casibase - AI knowledge base with RAG and SSO",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "cmdhhttps-github-com-pgibler-cmdh-natural",
-        "name": "cmdhhttps://github.com/pgibler/cmdh - Natural language to shell commands",
+        "id": "chat-chat-web-app-teams",
+        "name": "chat - Chat web app for teams",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "confichathttps-github-com-1runeberg-confichat-privacy",
-        "name": "ConfiChathttps://github.com/1runeberg/confichat - Privacy-focused with optional encryption",
+        "id": "chatbot-ui-chatgpt-style-web-interface",
+        "name": "Chatbot UI - ChatGPT-style web interface",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "crewaihttps-github-com-crewaiinc-crewai-multi",
-        "name": "crewAIhttps://github.com/crewAIInc/crewAI - Multi-agent orchestration framework",
+        "id": "chatbox-desktop-web-ai-client",
+        "name": "Chatbox - Desktop and web AI client",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "dify-aihttps-github-com-langgenius-dify",
-        "name": "Dify.AIhttps://github.com/langgenius/dify - LLM app development platform",
+        "id": "chatollama-chatbot-knowledge-bases",
+        "name": "ChatOllama - Chatbot with knowledge bases",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "elixir-langchainhttps-github-com-brainlid-langchain",
-        "name": "Elixir LangChainhttps://github.com/brainlid/langchain - Elixir LangChain",
+        "id": "cherry-studio-multi-provider-desktop-client",
+        "name": "Cherry Studio - Multi-provider desktop client",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "ellama-emacs-clienthttps-github-com-s",
-        "name": "Ellama Emacs clienthttps://github.com/s-kostyaev/ellama - LLM tool for Emacs",
+        "id": "cheshire-cat-ai-assistant-framework",
+        "name": "Cheshire Cat - AI assistant framework",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "enchantedhttps-github-com-augustdev-enchanted-native",
-        "name": "Enchantedhttps://github.com/AugustDev/enchanted - Native macOS and iOS client",
+        "id": "chipper-ai-interface-haystack-rag",
+        "name": "Chipper - AI interface with Haystack RAG",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "gollamahttps-github-com-sammcj-gollama-go",
-        "name": "gollamahttps://github.com/sammcj/gollama - Go-based model manager for Ollama",
+        "id": "cli-reference",
+        "name": "CLI reference",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "google-cloudhttps-cloud-google-com-run",
-        "name": "Google Cloudhttps://cloud.google.com/run/docs/tutorials/gpu-gemma2-with-ollama",
+        "id": "cline-vs-code-extension-multi-file",
+        "name": "Cline - VS Code extension for multi-file/whole-repo coding",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "gptel-emacs-clienthttps-github-com-karthink",
-        "name": "gptel Emacs clienthttps://github.com/karthink/gptel - LLM client for Emacs",
+        "id": "cmdh-natural-language-shell-commands",
+        "name": "cmdh - Natural language to shell commands",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "guix-channelhttps-codeberg-org-tusharhero-ollama",
-        "name": "Guix channelhttps://codeberg.org/tusharhero/ollama-guix",
+        "id": "confichat-privacy-focused-optional-encryption",
+        "name": "ConfiChat - Privacy-focused with optional encryption",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "helm-charthttps-artifacthub-io-packages-helm",
-        "name": "Helm Charthttps://artifacthub.io/packages/helm/ollama-helm/ollama",
+        "id": "continue-open-source-ai-code-assistant",
+        "name": "Continue - Open-source AI code assistant for any IDE",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "hexabothttps-github-com-hexastack-hexabot-conversational",
-        "name": "Hexabothttps://github.com/hexastack/hexabot - Conversational AI builder",
+        "id": "copilot-obsidian-ai-assistant-obsidian",
+        "name": "Copilot for Obsidian - AI assistant for Obsidian",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "hillnotehttps-hillnote-com-markdown-first-ai",
-        "name": "Hillnotehttps://hillnote.com - Markdown-first AI workspace",
+        "id": "crewai-multi-agent-orchestration-framework",
+        "name": "crewAI - Multi-agent orchestration framework",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "hollamahttps-github-com-fmaclen-hollama-minimal",
-        "name": "Hollamahttps://github.com/fmaclen/hollama - Minimal web interface",
+        "id": "dify-ai-llm-app-development-platform",
+        "name": "Dify.AI - LLM app development platform",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "importing-modelshttps-docs-ollama-com-import",
-        "name": "Importing modelshttps://docs.ollama.com/import",
+        "id": "discord-ollama-chat-bot-typescript-discord",
+        "name": "Discord-Ollama Chat Bot - TypeScript Discord bot",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "intellibarhttps-intellibar-app-ai-powered-assistant",
-        "name": "IntelliBarhttps://intellibar.app/ - AI-powered assistant for macOS",
+        "id": "elixir-langchain-elixir-langchain",
+        "name": "Elixir LangChain - Elixir LangChain",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "kangaroohttps-github-com-dbkangaroo-kangaroo-ai",
-        "name": "Kangaroohttps://github.com/dbkangaroo/kangaroo - AI-powered SQL client",
+        "id": "ellama-emacs-client-llm-tool-emacs",
+        "name": "Ellama Emacs client - LLM tool for Emacs",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "kerlig-aihttps-www-kerlig-com-ai",
-        "name": "Kerlig AIhttps://www.kerlig.com/ - AI writing assistant for macOS",
+        "id": "enchanted-native-macos-ios-client",
+        "name": "Enchanted - Native macOS and iOS client",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "langchaindarthttps-github-com-davidmigloz-langchaindart-dart",
-        "name": "LangChainDarthttps://github.com/davidmigloz/langchaindart - Dart LangChain",
+        "id": "firebase-genkit-google-ai-framework",
+        "name": "Firebase Genkit - Google AI framework",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1208,8 +1312,8 @@
     ],
     "node-red": [
       {
-        "id": "about-https-nodered-org-about",
-        "name": "About ↗https://nodered.org/about/",
+        "id": "about",
+        "name": "About ↗",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/node-red/node-red/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1281,7 +1385,7 @@
       },
       {
         "id": "can-be-modified-use-other-models",
-        "name": "Can be modified to use other models in the future e.g., Claude, Gemini, LLaMA",
+        "name": "Can be modified to use other models in the future (e.g., Claude, Gemini, LLaMA)",
         "state": "unverified",
         "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
         "found_on": "2026-11-30",
@@ -1305,7 +1409,7 @@
       },
       {
         "id": "commit-changes-git-commit-m-add",
-        "name": "Commit your changes git commit -m 'Add some AmazingFeature'",
+        "name": "Commit your changes (git commit -m 'Add some AmazingFeature')",
         "state": "unverified",
         "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
         "found_on": "2026-11-30",
@@ -1313,7 +1417,7 @@
       },
       {
         "id": "component-configuration-lowest-priority",
-        "name": "Component Configuration lowest priority",
+        "name": "Component Configuration (lowest priority)",
         "state": "unverified",
         "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
         "found_on": "2026-11-30",
@@ -1345,7 +1449,7 @@
       },
       {
         "id": "configure-component-openai-api-key-component",
-        "name": "Configure the component with your OpenAI API key Component Image",
+        "name": "Configure the component with your OpenAI API key [Component Image]",
         "state": "unverified",
         "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
         "found_on": "2026-11-30",
@@ -1353,15 +1457,15 @@
       },
       {
         "id": "configuring-authentication-mcpapikey-mcpoauthenabled",
-        "name": "Configuring authentication MCPAPIKEY or MCPOAUTHENABLED",
+        "name": "Configuring authentication (MCPAPIKEY or MCPOAUTHENABLED)",
         "state": "unverified",
         "source": "https://github.com/gmag11/NodeRed-MCP",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "copyright-license-copyright-license",
-        "name": "Copyright and license#copyright-and-license",
+        "id": "copyright-license",
+        "name": "Copyright and license",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/node-red/node-red/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1369,7 +1473,7 @@
       },
       {
         "id": "create-branch-feature-git-checkout-b",
-        "name": "Create a branch for your feature git checkout -b feature/AmazingFeature",
+        "name": "Create a branch for your feature (git checkout -b feature/AmazingFeature)",
         "state": "unverified",
         "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
         "found_on": "2026-11-30",
@@ -1384,8 +1488,8 @@
         "via": "official_docs"
       },
       {
-        "id": "custom-nodes-integrations-https-flows-nodered",
-        "name": "Custom Nodes & Integrations ↗https://flows.nodered.org/search?type=node",
+        "id": "custom-nodes-integrations",
+        "name": "Custom Nodes & Integrations ↗",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/node-red/node-red/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1400,8 +1504,8 @@
         "via": "official_docs"
       },
       {
-        "id": "dave-conway-jones-ceejayhttp-twitter-com",
-        "name": "Dave Conway-Jones @ceejayhttp://twitter.com/ceejay",
+        "id": "dave-conway-jones-ceejay",
+        "name": "Dave Conway-Jones @ceejay",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/node-red/node-red/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1432,8 +1536,8 @@
         "via": "official_docs"
       },
       {
-        "id": "documentation-https-nodered-org-docs",
-        "name": "Documentation ↗https://nodered.org/docs/",
+        "id": "documentation",
+        "name": "Documentation ↗",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/node-red/node-red/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1521,7 +1625,7 @@
       },
       {
         "id": "forwards-result-mcp-server-local-remote",
-        "name": "Forwards the result to mcp-server local or remote",
+        "name": "Forwards the result to mcp-server (local or remote)",
         "state": "unverified",
         "source": "https://github.com/moises-paschoalick/node-red-mcp-server",
         "found_on": "2026-11-30",
@@ -1595,7 +1699,7 @@
       },
       {
         "id": "basic-portainer-operation-support-settings-version",
-        "name": "Basic Portainer operation support settings, version, environments",
+        "name": "Basic Portainer operation support (settings, version, environments...)",
         "state": "unverified",
         "source": "https://github.com/portainer/portainer-mcp",
         "found_on": "2026-11-30",
@@ -1610,8 +1714,16 @@
         "via": "official_docs"
       },
       {
-        "id": "contribute-projectcontributing-md",
-        "name": "Contribute to the projectCONTRIBUTING.md",
+        "id": "community-https-www-portainer-io-join",
+        "name": "Community: https://www.portainer.io/join-our-community",
+        "state": "unverified",
+        "source": "https://raw.githubusercontent.com/portainer/portainer/HEAD/README.md",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "contribute-project",
+        "name": "Contribute to the project",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/portainer/portainer/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1638,6 +1750,14 @@
         "name": "deploy it as a container",
         "state": "unverified",
         "source": "https://github.com/portainer/portainer-mcp",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "deploy-portainer",
+        "name": "Deploy Portainer",
+        "state": "unverified",
+        "source": "https://raw.githubusercontent.com/portainer/portainer/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
@@ -1715,15 +1835,15 @@
       },
       {
         "id": "find-out-more-about-portainer-business",
-        "name": "Find out more about Portainer Business Edition featureshttps://www.portainer.io/features",
+        "name": "Find out more about Portainer Business Edition features",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/portainer/portainer/HEAD/README.md",
         "found_on": "2026-11-30",
         "via": "official_docs"
       },
       {
-        "id": "get-started-portainer-behttps-www-portainer",
-        "name": "Get started with Portainer BEhttps://www.portainer.io/get-started",
+        "id": "get-started-portainer-be",
+        "name": "Get started with Portainer BE",
         "state": "unverified",
         "source": "https://raw.githubusercontent.com/portainer/portainer/HEAD/README.md",
         "found_on": "2026-11-30",
@@ -1780,6 +1900,22 @@
       {
         "id": "known-issues",
         "name": "Known issues",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/api/access",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "kubernetes-operation-support",
+        "name": "Kubernetes operation support",
+        "state": "unverified",
+        "source": "https://github.com/portainer/portainer-mcp",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "kubernetes-roles-bindings",
+        "name": "Kubernetes roles and bindings",
         "state": "unverified",
         "source": "https://docs.portainer.io/api/access",
         "found_on": "2026-11-30",

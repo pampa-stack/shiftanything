@@ -80,12 +80,11 @@ class TestAggiornaFunzioniDoc(unittest.TestCase):
 
     def test_aggancio_sentinella_doc_changes(self):
         report = {"doc_changes": [{"id": "ollama"}], "doc_checked": ["x"]}
-        path = Path(self.id().replace(".", "_") + ".json")
-        path.write_text(json.dumps(report))
-        try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "report.json"
+            path.write_text(json.dumps(report))
             self.assertEqual(af.selected_from_report(path), {"ollama"})
-        finally:
-            path.unlink()
 
     def test_nessuna_fonte_ufficiale_saltata(self):
         scheda = {"id": "vuota", "name": "Vuota", "repo": "", "agent": [], "functions": {}}
@@ -94,6 +93,13 @@ class TestAggiornaFunzioniDoc(unittest.TestCase):
                         deepwiki_fn=no_aiuti, context7_fn=no_aiuti)
         self.assertEqual(result["skipped"], [{"id": "vuota", "reason": "no_official_source"}])
 
+
+    def test_context7_risposta_lista_non_interrompe(self):
+        self.assertEqual(af.context7_pages(app(), lambda url: [])[1], "context7_bad_reply")
+
+    def test_link_markdown_non_corrompe_il_nome(self):
+        found = af.extract_functions("- [Export photos to PDF](https://example.org/x)\n")
+        self.assertIn("export-photos-pdf", found)
 
 if __name__ == "__main__":
     unittest.main()

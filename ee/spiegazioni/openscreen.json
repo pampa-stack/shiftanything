@@ -1,0 +1,633 @@
+{
+ "checked": {
+  "commit": "eb36b98b205b0b28e69935570f72267fd05b689c",
+  "content_sha256": "420d107980bc310ff69953e600540583fadae07ccc386a6d9024183b1e5c1bba"
+ },
+ "commit": "eb36b98b205b0b28e69935570f72267fd05b689c",
+ "faq": [
+  {
+   "answer": {
+    "en": "It records a screen or a window, with microphone, webcam and system audio.",
+    "it": "Serve a registrare lo schermo o una finestra, con microfono, webcam e audio di sistema."
+   },
+   "cites": [
+    {
+     "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+     "lines": "51",
+     "path": "electron/app-settings.ts",
+     "quote": "kind: \"screen\" | \"window\";"
+    },
+    {
+     "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+     "lines": "13",
+     "path": "electron/app-settings.ts",
+     "quote": "micEnabled: boolean;"
+    },
+    {
+     "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+     "lines": "16",
+     "path": "electron/app-settings.ts",
+     "quote": "camEnabled: boolean;"
+    },
+    {
+     "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+     "lines": "21",
+     "path": "electron/app-settings.ts",
+     "quote": "systemAudioEnabled: boolean;"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Recording settings are kept in recording-settings.json in the app data folder. Data leaves the computer for update checks to GitHub, for anonymous usage counts with no identifiers sent to PostHog, and the transcription model is downloaded on first use.",
+    "it": "Le impostazioni di registrazione stanno in recording-settings.json, nella cartella dati dell'app. Verso l'esterno escono il controllo degli aggiornamenti su GitHub, un conteggio d'uso anonimo inviato a PostHog senza identificativi e il download del modello di trascrizione al primo uso."
+   },
+   "cites": [
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "40",
+     "path": "electron-builder.json5",
+     "quote": "\"provider\": \"github\","
+    },
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "129",
+     "path": "electron-builder.json5",
+     "quote": "the STT model (ggml-small-q8_0.bin) is downloaded into the"
+    },
+    {
+     "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
+     "lines": "4",
+     "path": "electron/usage-ping.ts",
+     "quote": "No identifier leaves the machine: no install ID, no hardware hash, no cookie. PostHog"
+    },
+    {
+     "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+     "lines": "80",
+     "path": "electron/app-settings.ts",
+     "quote": "path.join(userData, \"recording-settings.json\")"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a desktop computer: macOS 13 or later, Windows (version 1903 or later for the Store package), or Linux with a Vulkan driver. The system must grant the app permission to record the screen.",
+    "it": "Serve un computer desktop: macOS 13 o successivo, Windows (per il pacchetto Store almeno la versione 1903 di Windows 10) oppure Linux con un driver Vulkan. Il sistema deve dare all'app il permesso di registrare lo schermo."
+   },
+   "cites": [
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "191",
+     "path": "electron-builder.json5",
+     "quote": "\"minimumSystemVersion\": \"13.0\","
+    },
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "223",
+     "path": "electron-builder.json5",
+     "quote": "OpenScreen needs screen recording permission to detect and capture windows."
+    },
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "465",
+     "path": "electron-builder.json5",
+     "quote": "An execution alias needs Windows 10 1709 (16299); the app needs 1903."
+    },
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "263",
+     "path": "electron-builder.json5",
+     "quote": "Sans AUCUN ICD Vulkan installé"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "openscreen",
+ "model": "claude-haiku-5-5",
+ "release": "2.4.0",
+ "repo": "https://github.com/getopenscreen/openscreen",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5d04e8ccd6e0f720eeae8f456f07c9eccd2e2f6c",
+       "lines": "41",
+       "path": "electron/main.ts",
+       "quote": "import { runCli } from \"./cli/cliMain\";"
+      },
+      {
+       "blob": "3a0f3a54c34dc90a6bc93fc4af14fba7041453e5",
+       "lines": "2",
+       "path": "electron/cli/cliMain.ts",
+       "quote": "renderer window (windowType=cli-export | cli-record) that reuses the app's"
+      }
+     ],
+     "text": {
+      "en": "`runCli` is imported by the main process and starts the command-line mode, which uses a hidden window.",
+      "it": "`runCli` è importato dal processo principale e avvia la modalità da riga di comando con una finestra nascosta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b558774acc2973de5732d5bb316d553ca271e457",
+       "lines": "52",
+       "path": "electron/ai-edition/llm-config-store.ts",
+       "quote": "export class LlmConfigStore {"
+      },
+      {
+       "blob": "b558774acc2973de5732d5bb316d553ca271e457",
+       "lines": "60",
+       "path": "electron/ai-edition/llm-config-store.ts",
+       "quote": "this.credentialsPath = path.join(userDataPath, \"llm-credentials.enc\");"
+      },
+      {
+       "blob": "b558774acc2973de5732d5bb316d553ca271e457",
+       "lines": "74",
+       "path": "electron/ai-edition/llm-config-store.ts",
+       "quote": "const decrypted = safeStorage.decryptString(encrypted);"
+      }
+     ],
+     "text": {
+      "en": "`LlmConfigStore` reads the encrypted credentials and decrypts them with `safeStorage` when the store is created.",
+      "it": "`LlmConfigStore` legge le credenziali cifrate e le decifra con `safeStorage` quando lo store viene creato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b0b7c557e3513bcecf62ab0cabc41ef4b79e0a6",
+       "lines": "35",
+       "path": "electron/diagnostics/main-log-file.ts",
+       "quote": "export class MainLogFile {"
+      },
+      {
+       "blob": "5b0b7c557e3513bcecf62ab0cabc41ef4b79e0a6",
+       "lines": "25",
+       "path": "electron/diagnostics/main-log-file.ts",
+       "quote": "const DEFAULT_MAX_FILE_BYTES = 5 * 1024 * 1024;"
+      },
+      {
+       "blob": "5b0b7c557e3513bcecf62ab0cabc41ef4b79e0a6",
+       "lines": "9",
+       "path": "electron/diagnostics/main-log-file.ts",
+       "quote": "`main.log` becomes `main.old.log` (replacing the previous one) and starts over,"
+      },
+      {
+       "blob": "5b0b7c557e3513bcecf62ab0cabc41ef4b79e0a6",
+       "lines": "12",
+       "path": "electron/diagnostics/main-log-file.ts",
+       "quote": "Writes are synchronous so the last lines before a native crash reach the disk."
+      }
+     ],
+     "text": {
+      "en": "`MainLogFile` writes the log to disk synchronously and rotates `main.log` past `DEFAULT_MAX_FILE_BYTES`, about 5 MB.",
+      "it": "`MainLogFile` scrive il log su disco in modo sincrono e ruota `main.log` oltre `DEFAULT_MAX_FILE_BYTES`, circa 5 MB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "458334c266bab69143019db646ab83e51130ad53",
+       "lines": "32",
+       "path": "electron/ai-edition/provider-registry.ts",
+       "quote": "export const PROVIDER_DEFINITIONS: ProviderDefinition[] = ["
+      },
+      {
+       "blob": "458334c266bab69143019db646ab83e51130ad53",
+       "lines": "35",
+       "path": "electron/ai-edition/provider-registry.ts",
+       "quote": "label: \"Claude API\","
+      },
+      {
+       "blob": "458334c266bab69143019db646ab83e51130ad53",
+       "lines": "40",
+       "path": "electron/ai-edition/provider-registry.ts",
+       "quote": "\"ANTHROPIC_LLM_API_KEY\", \"ANTHROPIC_API_KEY\""
+      }
+     ],
+     "text": {
+      "en": "`PROVIDER_DEFINITIONS` is the static list of AI providers, with a name, a default model and environment variables for the key.",
+      "it": "`PROVIDER_DEFINITIONS` è l'elenco statico dei fornitori di intelligenza artificiale, con nome, modello predefinito e variabili d'ambiente per la chiave."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6159d23b6b5907a2c12a89610ba01c4a116b945a",
+       "lines": "181",
+       "path": "package.json",
+       "quote": "\"main\": \"dist-electron/main.js\","
+      },
+      {
+       "blob": "6159d23b6b5907a2c12a89610ba01c4a116b945a",
+       "lines": "165",
+       "path": "package.json",
+       "quote": "\"electron\": \"41.2.1\","
+      },
+      {
+       "blob": "6159d23b6b5907a2c12a89610ba01c4a116b945a",
+       "lines": "137",
+       "path": "package.json",
+       "quote": "\"react\": \"^18.3.1\","
+      }
+     ],
+     "text": {
+      "en": "The app is built with Electron: its entry file is dist-electron/main.js and the interface uses React.",
+      "it": "L'app è costruita con Electron: il file di avvio è dist-electron/main.js e l'interfaccia usa React."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+       "lines": "124",
+       "path": "electron-builder.json5",
+       "quote": "Native capture helpers + whisper-stt-server binaries"
+      }
+     ],
+     "text": {
+      "en": "For capture and transcription, the installer contains native programs kept separate from the interface.",
+      "it": "Per la cattura e la trascrizione l'installazione contiene programmi nativi separati dall'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+       "lines": "129",
+       "path": "electron-builder.json5",
+       "quote": "the STT model (ggml-small-q8_0.bin) is downloaded into the"
+      },
+      {
+       "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+       "lines": "130",
+       "path": "electron-builder.json5",
+       "quote": "// userData cache on first use by electron/stt/modelManager.ts, so no model"
+      }
+     ],
+     "text": {
+      "en": "The transcription model is not included in the installer: it is downloaded on first use.",
+      "it": "Il modello di trascrizione non è incluso nell'installazione: viene scaricato al primo uso."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "49",
+       "path": "src/styles/design-tokens.css",
+       "quote": "--accent-on: #04221a;"
+      }
+     ],
+     "text": {
+      "en": "The token `--accent-on` is #04221a, a very dark green, and is meant for content placed on top of the accent.",
+      "it": "Il token `--accent-on` vale #04221a, un verde molto scuro, e serve per il contenuto posto sopra l'accento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "6",
+       "path": "src/styles/design-tokens.css",
+       "quote": ":root:root (doubled pseudo-class) deliberately outranks a plain"
+      },
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "7",
+       "path": "src/styles/design-tokens.css",
+       "quote": "src/index.css's shadcn/Tailwind base ALSO declares"
+      }
+     ],
+     "text": {
+      "en": "The selector `:root:root` is written twice so that it outranks the base declarations of Tailwind and shadcn.",
+      "it": "Il selettore `:root:root` è scritto due volte per prevalere sulle dichiarazioni di base di Tailwind e shadcn."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da7b521d460420556ac1edf2b8aa735fba178416",
+       "lines": "8",
+       "path": "design/components/forms/Button.jsx",
+       "quote": "export function Button({"
+      },
+      {
+       "blob": "da7b521d460420556ac1edf2b8aa735fba178416",
+       "lines": "29",
+       "path": "design/components/forms/Button.jsx",
+       "quote": "background: 'var(--accent)',"
+      }
+     ],
+     "text": {
+      "en": "The `Button` component uses `var(--accent)` as the background of the primary variant.",
+      "it": "Il componente `Button` usa `var(--accent)` come sfondo della variante primary."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d8f07b719d712967e5673ceaf2358aa113122a29",
+       "lines": "164",
+       "path": "design/DESIGN.md",
+       "quote": "The token tables above predate `tokens/v4.css`; where they disagree, `tokens/v4.css` (and the app's `src/styles/design-tokens.css`) wins."
+      }
+     ],
+     "text": {
+      "en": "DESIGN.md warns that the colour tables may be out of date: where they conflict, `tokens/v4.css` wins.",
+      "it": "DESIGN.md avverte che le tabelle dei colori possono essere superate: in caso di conflitto vale `tokens/v4.css`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d8f07b719d712967e5673ceaf2358aa113122a29",
+       "lines": "4",
+       "path": "design/DESIGN.md",
+       "quote": "Surface: Desktop web (Electron)"
+      },
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "2",
+       "path": "src/styles/design-tokens.css",
+       "quote": "Single source of truth for tokens used by the new editor shell."
+      }
+     ],
+     "text": {
+      "en": "The design system describes the desktop app and the editing window, not a website.",
+      "it": "Il sistema di design descrive l'app desktop e la finestra di modifica, non un sito web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "3",
+       "path": "src/styles/design-tokens.css",
+       "quote": "Mint #10b981 is the sole chromatic accent. Red is reserved for"
+      }
+     ],
+     "text": {
+      "en": "The main interface colour is a mint green, used for the primary actions.",
+      "it": "Il colore principale dell'interfaccia è un verde menta, usato per le azioni principali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d8f07b719d712967e5673ceaf2358aa113122a29",
+       "lines": "102",
+       "path": "design/DESIGN.md",
+       "quote": "REC, cut, skip, trim, and transcript highlight only."
+      }
+     ],
+     "text": {
+      "en": "Red is reserved for recording (REC), cuts and skips, and it is not a brand colour.",
+      "it": "Il rosso è riservato alla registrazione (REC), ai tagli e ai salti, e non è un colore del marchio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da7b521d460420556ac1edf2b8aa735fba178416",
+       "lines": "5",
+       "path": "design/components/forms/Button.jsx",
+       "quote": "variants: primary (emerald fill)"
+      },
+      {
+       "blob": "da7b521d460420556ac1edf2b8aa735fba178416",
+       "lines": "35",
+       "path": "design/components/forms/Button.jsx",
+       "quote": "background: 'var(--surface-1)',"
+      }
+     ],
+     "text": {
+      "en": "The primary button uses the mint accent, while the secondary button has a light surface background and a border.",
+      "it": "Il pulsante principale usa il verde d'accento, mentre quello secondario ha uno sfondo di superficie chiara e un bordo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "35",
+       "path": "electron/app-settings.ts",
+       "quote": "export const DEFAULT_RECORDING_PREFERENCES: RecordingPreferences = {"
+      },
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "46",
+       "path": "electron/app-settings.ts",
+       "quote": "autoZoomEnabled: true,"
+      }
+     ],
+     "text": {
+      "en": "`DEFAULT_RECORDING_PREFERENCES` sets the starting values, and `autoZoomEnabled` starts as true.",
+      "it": "`DEFAULT_RECORDING_PREFERENCES` fissa i valori iniziali; `autoZoomEnabled` parte da vero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "727fdff51f957274c61e60d4fe4209bc9cc30feb",
+       "lines": "15",
+       "path": "electron/ipc/exportJobs.ts",
+       "quote": "export class ExportJobs {"
+      },
+      {
+       "blob": "727fdff51f957274c61e60d4fe4209bc9cc30feb",
+       "lines": "31",
+       "path": "electron/ipc/exportJobs.ts",
+       "quote": "An export is already running in this window."
+      },
+      {
+       "blob": "727fdff51f957274c61e60d4fe4209bc9cc30feb",
+       "lines": "41",
+       "path": "electron/ipc/exportJobs.ts",
+       "quote": "owner.once(\"destroyed\", onDestroyed);"
+      }
+     ],
+     "text": {
+      "en": "`ExportJobs` refuses a second export in the same window and cancels the job when the window is destroyed.",
+      "it": "`ExportJobs` non fa partire un secondo export nella stessa finestra e annulla il job quando la finestra viene chiusa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3dd4daaebbe736bf5c63638e9cf8b53105201d3d",
+       "lines": "49",
+       "path": "electron/auto-updater.ts",
+       "quote": "async function getUpdater() {"
+      },
+      {
+       "blob": "3dd4daaebbe736bf5c63638e9cf8b53105201d3d",
+       "lines": "59",
+       "path": "electron/auto-updater.ts",
+       "quote": "autoUpdater.autoDownload = false;"
+      },
+      {
+       "blob": "3dd4daaebbe736bf5c63638e9cf8b53105201d3d",
+       "lines": "82",
+       "path": "electron/auto-updater.ts",
+       "quote": "Download the pending update. Separate from the check so the user approves the transfer."
+      }
+     ],
+     "text": {
+      "en": "`getUpdater` sets `autoDownload` to false, so updates are not downloaded on their own and the user approves the download.",
+      "it": "`getUpdater` imposta `autoDownload` a falso, quindi gli aggiornamenti non vengono scaricati da soli: il download richiede l'approvazione dell'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
+       "lines": "84",
+       "path": "electron/usage-ping.ts",
+       "quote": "export function doNotTrack(env"
+      },
+      {
+       "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
+       "lines": "85",
+       "path": "electron/usage-ping.ts",
+       "quote": "return isSet(env.DO_NOT_TRACK);"
+      },
+      {
+       "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
+       "lines": "80",
+       "path": "electron/usage-ping.ts",
+       "quote": "const isSet = (value: string | undefined) =>"
+      }
+     ],
+     "text": {
+      "en": "`doNotTrack` returns true when DO_NOT_TRACK is set to something other than empty, 0 or false.",
+      "it": "`doNotTrack` restituisce vero quando la variabile DO_NOT_TRACK è impostata su un valore diverso da vuoto, 0 o false."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "51",
+       "path": "electron/app-settings.ts",
+       "quote": "kind: \"screen\" | \"window\";"
+      },
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "13",
+       "path": "electron/app-settings.ts",
+       "quote": "micEnabled: boolean;"
+      },
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "16",
+       "path": "electron/app-settings.ts",
+       "quote": "camEnabled: boolean;"
+      },
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "21",
+       "path": "electron/app-settings.ts",
+       "quote": "systemAudioEnabled: boolean;"
+      }
+     ],
+     "text": {
+      "en": "The app records a screen or a window and can include microphone, webcam and system audio.",
+      "it": "L'app registra lo schermo o una finestra e può includere microfono, webcam e audio di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "26",
+       "path": "electron/app-settings.ts",
+       "quote": "Whether the editor decorates a fresh take with automatic zooms when it imports it."
+      },
+      {
+       "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
+       "lines": "32",
+       "path": "electron/app-settings.ts",
+       "quote": "autoZoomEnabled: boolean;"
+      }
+     ],
+     "text": {
+      "en": "When it imports a recording, the editor can add automatic zooms. This is a preference saved with the other settings.",
+      "it": "Quando importa una registrazione, l'editor può aggiungere zoom automatici. È una preferenza salvata con le altre impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b558774acc2973de5732d5bb316d553ca271e457",
+       "lines": "21",
+       "path": "electron/ai-edition/llm-config-store.ts",
+       "quote": "when false, the agent's write tools are refused and the model is"
+      },
+      {
+       "blob": "b558774acc2973de5732d5bb316d553ca271e457",
+       "lines": "32",
+       "path": "electron/ai-edition/llm-config-store.ts",
+       "quote": "allowAgentEdits?: boolean;"
+      }
+     ],
+     "text": {
+      "en": "With the edit option turned off, the chat assistant's write tools are refused.",
+      "it": "Con l'opzione di modifica disattivata, gli strumenti di scrittura dell'assistente di chat vengono rifiutati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3a0f3a54c34dc90a6bc93fc4af14fba7041453e5",
+       "lines": "1",
+       "path": "electron/cli/cliMain.ts",
+       "quote": "Headless CLI mode: boots Electron without HUD/tray/menu, drives a hidden"
+      },
+      {
+       "blob": "3a0f3a54c34dc90a6bc93fc4af14fba7041453e5",
+       "lines": "2",
+       "path": "electron/cli/cliMain.ts",
+       "quote": "renderer window (windowType=cli-export | cli-record) that reuses the app's"
+      }
+     ],
+     "text": {
+      "en": "There is also a command-line mode that records or exports using a hidden window.",
+      "it": "C'è anche una modalità da riga di comando che registra o esporta usando una finestra nascosta."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.4.0"
+}

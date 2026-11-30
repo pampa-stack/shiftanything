@@ -1,0 +1,575 @@
+{
+ "checked": {
+  "commit": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+  "content_sha256": "3e41d0e968a5099f8f90a0b5eed3c9b4ee0d0166d8c3ff8f7f203f6fbe1a2f40"
+ },
+ "commit": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for drawing in two dimensions, with commands typed in the command line or chosen from menus, and it saves to DXF, the program's main format.",
+    "it": "Serve a disegnare in due dimensioni, con comandi digitati nella riga di comando o scelti dai menu, e a salvare in DXF, il formato principale del programma."
+   },
+   "cites": [
+    {
+     "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+     "lines": "46",
+     "path": "docs/architecture.md",
+     "quote": "2D work happens in the WCS; there is no UCS yet."
+    },
+    {
+     "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+     "lines": "50",
+     "path": "docs/architecture.md",
+     "quote": "Every user-visible action is a `CommandSpec`"
+    },
+    {
+     "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+     "lines": "66",
+     "path": "docs/architecture.md",
+     "quote": "DXF is the native path:"
+    }
+   ],
+   "question": {
+    "en": "What is this program for?",
+    "it": "A cosa serve questo programma?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings, logs, autosaves and workspace data are kept in the user profile folder; on Linux, for example, under ~/.config/cadcraft. The control channel token is kept in a private user folder. The manifest declares an update component (craft-update), but the cited lines do not say which servers it contacts.",
+    "it": "Impostazioni, registri, salvataggi automatici e spazi di lavoro stanno nella cartella del profilo utente; su Linux, per esempio, in una cartella sotto ~/.config/cadcraft. Il token del canale di controllo sta in una cartella privata dell'utente. Il manifest dichiara un componente di aggiornamento (craft-update), ma le righe citate non dicono quali server contatta."
+   },
+   "cites": [
+    {
+     "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
+     "lines": "196",
+     "path": "README.md",
+     "quote": "settings, logs, autosaves, workspace data,"
+    },
+    {
+     "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
+     "lines": "223",
+     "path": "README.md",
+     "quote": "to `logs/cadcraft.log` in the"
+    },
+    {
+     "blob": "43c1e7832c3057e2ad0c0d1740592313410445e0",
+     "lines": "26",
+     "path": "crates/mcp/src/control_token.rs",
+     "quote": "On Unix the runtime dir (`XDG_RUNTIME_DIR`, already `0700` and per-user) is preferred"
+    },
+    {
+     "blob": "cd1d1541243282a600426660597cecac086dcd6c",
+     "lines": "44",
+     "path": "apps/cadcraft/Cargo.toml",
+     "quote": "craft-update = { workspace = true }"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The desktop app runs on Windows, macOS, Linux or FreeBSD, and is distributed as builds downloadable from the GitHub releases. It uses wgpu graphics (DirectX 12 on Windows) and the fonts installed on the system. There is also a browser version.",
+    "it": "L'app desktop gira su Windows, macOS, Linux o FreeBSD, ed è distribuita come build scaricabili dalle release su GitHub. Usa la grafica wgpu (DirectX 12 su Windows) e i font installati nel sistema. C'è anche una versione per il browser."
+   },
+   "cites": [
+    {
+     "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+     "lines": "27",
+     "path": "docs/architecture.md",
+     "quote": "Desktop app (eframe/wgpu; DirectX 12 by default on Windows)"
+    },
+    {
+     "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+     "lines": "29",
+     "path": "docs/architecture.md",
+     "quote": "WASM build of the same UI"
+    },
+    {
+     "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
+     "lines": "153",
+     "path": "README.md",
+     "quote": "it uses the TrueType/OpenType fonts installed on your"
+    },
+    {
+     "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
+     "lines": "337",
+     "path": "README.md",
+     "quote": "has every build listed below"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "cadcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.21.0",
+ "repo": "https://github.com/storytold/cadcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "24",
+       "path": "docs/architecture.md",
+       "quote": "`Session`, the command registry"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "96",
+       "path": "docs/architecture.md",
+       "quote": "interactive input run under `catch_unwind`, restoring the drawing if a panic escapes."
+      }
+     ],
+     "text": {
+      "en": "`Session` runs the commands, and interactive input goes through `catch_unwind`, which restores the drawing if a panic escapes.",
+      "it": "`Session` esegue i comandi, e l'input interattivo passa da `catch_unwind`, che ripristina il disegno se un panic sfugge."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "59",
+       "path": "docs/architecture.md",
+       "quote": "`render::build` turns a space into a display list once per change"
+      }
+     ],
+     "text": {
+      "en": "`render::build` turns a drawing space into a list of primitives to draw, once per change.",
+      "it": "`render::build` trasforma uno spazio del disegno in una lista di primitive da disegnare, una volta per modifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "60",
+       "path": "docs/architecture.md",
+       "quote": "The R-tree (`spatial.rs`) is patched"
+      }
+     ],
+     "text": {
+      "en": "The R-tree index in `spatial.rs` is corrected in the chunks that changed after an edit, so object picking stays fast.",
+      "it": "L'indice R-tree di `spatial.rs` viene corretto nei blocchi cambiati dopo una modifica, così la ricerca degli oggetti resta rapida."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "66",
+       "path": "docs/architecture.md",
+       "quote": "`dxf` parses tags, `io::dxf_read` maps them to the document, and"
+      }
+     ],
+     "text": {
+      "en": "`dxf` reads the DXF tags, then `io::dxf_read` maps them into the drawing document.",
+      "it": "`dxf` legge i tag DXF, poi `io::dxf_read` li trasforma nel documento del disegno."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "24",
+       "path": "docs/architecture.md",
+       "quote": "`Session`, the command registry"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "18",
+       "path": "docs/architecture.md",
+       "quote": "The drawing database: header, symbol tables"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "25",
+       "path": "docs/architecture.md",
+       "quote": "The swappable egui front end"
+      }
+     ],
+     "text": {
+      "en": "The code is split into separate pieces called crates: a command engine, a drawing database, graphics and the interface.",
+      "it": "Il codice è diviso in pezzi separati, chiamati crate: un motore dei comandi, un database del disegno, la grafica e l'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
+       "lines": "299",
+       "path": "README.md",
+       "quote": "Nothing below `ui-egui` knows about egui, so the front end can be replaced."
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "32",
+       "path": "docs/architecture.md",
+       "quote": "`cargo xtask layers` enforces the layering"
+      }
+     ],
+     "text": {
+      "en": "The graphical interface can be replaced: the rest of the code does not depend on egui, the graphics library in use.",
+      "it": "L'interfaccia grafica si può sostituire: il resto del codice non dipende da egui, la libreria grafica usata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "59",
+       "path": "docs/architecture.md",
+       "quote": "`render::build` turns a space into a display list once per change"
+      }
+     ],
+     "text": {
+      "en": "When the drawing changes, the program prepares a list of what to draw and passes it to the graphics card.",
+      "it": "Quando il disegno cambia, il programma prepara la lista di ciò che va disegnato e la manda alla scheda grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "96",
+       "path": "docs/architecture.md",
+       "quote": "interactive input run under `catch_unwind`, restoring the drawing if a panic escapes."
+      }
+     ],
+     "text": {
+      "en": "Interactive input and commands run under a protection layer: if a serious error escapes, the drawing is restored.",
+      "it": "Gli input interattivi e i comandi girano in una protezione: se un errore grave esce, il disegno viene ripristinato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "70",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "130",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const DARK: Tokens = Tokens {"
+      },
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "179",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const LIGHT: Tokens = Tokens {"
+      }
+     ],
+     "text": {
+      "en": "`Tokens` collects the interface colours, and `DARK` and `LIGHT` are the two constant values of this type.",
+      "it": "`Tokens` raccoglie i colori dell'interfaccia, e `DARK` e `LIGHT` sono i due valori costanti di questo tipo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "18",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum ThemePref {"
+      },
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "46",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn resolve(self, system: Option<Theme>) -> Theme {"
+      }
+     ],
+     "text": {
+      "en": "The `ThemePref` type has a `resolve` function, which chooses the theme to show from the user's value and the system's value.",
+      "it": "Il tipo `ThemePref` ha la funzione `resolve`, che sceglie il tema da mostrare dal valore dell'utente e da quello del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "78ecca19ea566d16c80a33c9925dc292b7c3b30b",
+       "lines": "18",
+       "path": "apps/cadcraft/src/desktop_theme.rs",
+       "quote": "const POLL: Duration = Duration::from_secs(4);"
+      },
+      {
+       "blob": "78ecca19ea566d16c80a33c9925dc292b7c3b30b",
+       "lines": "22",
+       "path": "apps/cadcraft/src/desktop_theme.rs",
+       "quote": "pub struct DesktopTheme {"
+      }
+     ],
+     "text": {
+      "en": "`DesktopTheme` holds the desktop theme: a thread queries the D-Bus portal at four-second intervals.",
+      "it": "`DesktopTheme` tiene il tema del desktop: un thread interroga il portale D-Bus a intervalli di quattro secondi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c090937c719b762f37216579ad758137514910d6",
+       "lines": "94",
+       "path": "apps/cadcraft/src/main.rs",
+       "quote": "fn follow_desktop(raw: &mut egui::RawInput, desktop: Option<egui::Theme>) {"
+      },
+      {
+       "blob": "c090937c719b762f37216579ad758137514910d6",
+       "lines": "96",
+       "path": "apps/cadcraft/src/main.rs",
+       "quote": "raw.system_theme = desktop;"
+      }
+     ],
+     "text": {
+      "en": "`follow_desktop` copies the desktop answer into the `system_theme` field of the graphics input, when there is an answer.",
+      "it": "`follow_desktop` copia la risposta del desktop nel campo `system_theme` dell'input grafico, quando la risposta c'è."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "22",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "The default: CADCraft's original look."
+      },
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "177",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Light grey chrome with dark text."
+      }
+     ],
+     "text": {
+      "en": "The interface has a dark theme, which is the default, and a light theme with light grey background and dark text.",
+      "it": "L'interfaccia ha un tema scuro, quello predefinito, e un tema chiaro con sfondo grigio chiaro e testo scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "19",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Follow the operating system's light/dark appearance, live."
+      },
+      {
+       "blob": "78ecca19ea566d16c80a33c9925dc292b7c3b30b",
+       "lines": "4",
+       "path": "apps/cadcraft/src/desktop_theme.rs",
+       "quote": "This asks the desktop itself:"
+      }
+     ],
+     "text": {
+      "en": "The theme can follow the operating system, or stay light or dark. On Linux the program asks the desktop for the theme.",
+      "it": "Il tema può seguire quello del sistema operativo, oppure restare chiaro o scuro. Su Linux il programma chiede il tema al desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "6",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "the drawing area keeps its model-space colours in both"
+      }
+     ],
+     "text": {
+      "en": "The drawing area keeps the same colours in both themes, because drawing colours are not part of the theme.",
+      "it": "L'area di disegno mantiene gli stessi colori nei due temi, perché i colori del disegno non fanno parte del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0fe89784d5056a657835826f614af9f82abe281",
+       "lines": "2",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "every widget reads them from here."
+      }
+     ],
+     "text": {
+      "en": "All interface components take their colours from one single place.",
+      "it": "Tutti i componenti dell'interfaccia prendono i colori da un unico punto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "50",
+       "path": "docs/architecture.md",
+       "quote": "Every user-visible action is a `CommandSpec`"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "51",
+       "path": "docs/architecture.md",
+       "quote": "command name in lower case, label, menu path, shortcut,"
+      }
+     ],
+     "text": {
+      "en": "A command is a `CommandSpec` with a lowercase name, label, menu path and shortcut, and commands are registered in the engine registry.",
+      "it": "Un comando è un `CommandSpec` con nome in minuscolo, etichetta, percorso di menu e scorciatoia, e i comandi sono registrati nel registro del motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "18",
+       "path": "docs/architecture.md",
+       "quote": "copy-on-write `EntityStore`"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "Entity collections are copy-on-write, so undo is a whole-drawing snapshot that costs little."
+      }
+     ],
+     "text": {
+      "en": "The `EntityStore` collection is copy-on-write, so undo keeps a snapshot of the whole drawing at low cost.",
+      "it": "La collezione `EntityStore` è copy-on-write, quindi l'annullamento salva un'istantanea dell'intero disegno, con costo ridotto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "32",
+       "path": "docs/architecture.md",
+       "quote": "`cargo xtask layers` enforces the layering"
+      }
+     ],
+     "text": {
+      "en": "The `xtask` command checks that the layers below L5 do not depend on egui, eframe, winit, wgpu or rfd.",
+      "it": "Il comando `xtask` controlla che i livelli sotto L5 non dipendano da egui, eframe, winit, wgpu o rfd."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "43c1e7832c3057e2ad0c0d1740592313410445e0",
+       "lines": "1",
+       "path": "crates/mcp/src/control_token.rs",
+       "quote": "A per-session credential for the loopback control channel."
+      },
+      {
+       "blob": "43c1e7832c3057e2ad0c0d1740592313410445e0",
+       "lines": "6",
+       "path": "crates/mcp/src/control_token.rs",
+       "quote": "writes it to a file only the desktop user can read."
+      }
+     ],
+     "text": {
+      "en": "The local control channel uses a per-session token, written to a file that only the desktop user can read, so another account cannot use it.",
+      "it": "Il controllo via rete locale usa un token per sessione, scritto in un file che solo l'utente del desktop può leggere, così un altro account non può usarlo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "46",
+       "path": "docs/architecture.md",
+       "quote": "2D work happens in the WCS; there is no UCS yet."
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "43",
+       "path": "docs/architecture.md",
+       "quote": "There are no 3D solids, surfaces, meshes"
+      }
+     ],
+     "text": {
+      "en": "CADCraft is for drawing in two dimensions, on fixed drawing coordinates. The model does not yet contain solid 3D objects.",
+      "it": "CADCraft serve a disegnare in due dimensioni, con coordinate fisse del disegno. Non ci sono ancora solidi 3D pieni nel modello."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "50",
+       "path": "docs/architecture.md",
+       "quote": "Every user-visible action is a `CommandSpec`"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "55",
+       "path": "docs/architecture.md",
+       "quote": "channel and MCP all reach the same commands."
+      }
+     ],
+     "text": {
+      "en": "Every action the user sees is an internal command. The command line, menus, toolbar and agents all reach the same commands.",
+      "it": "Le azioni che l'utente vede sono tutte comandi interni. La riga di comando, i menu, la barra e gli agenti raggiungono gli stessi comandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "66",
+       "path": "docs/architecture.md",
+       "quote": "DXF is the native path:"
+      },
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "75",
+       "path": "docs/architecture.md",
+       "quote": "DWG is converted to DXF in memory by shared `craft-dwg` and read through"
+      }
+     ],
+     "text": {
+      "en": "The main format is DXF. DWG files open after being converted to DXF, and drawings can be saved as DXF or DWG.",
+      "it": "Il formato principale è DXF. I file DWG si aprono convertendoli in DXF, e il disegno si salva in DXF o DWG."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f53355f9f97aa11e85f19080897d9ca668d8bf8",
+       "lines": "88",
+       "path": "docs/architecture.md",
+       "quote": "for headless batch work."
+      }
+     ],
+     "text": {
+      "en": "The program can be driven by agents or scripts without showing its window.",
+      "it": "Il programma può essere guidato da agenti o da script senza mostrare la finestra."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.21.0"
+}

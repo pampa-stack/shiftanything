@@ -1,0 +1,595 @@
+{
+ "checked": {
+  "commit": "dfbac8d3d9c967003e74b4ffc5610f7d45e8f666",
+  "content_sha256": "1284b084b823f329b6a925c5051d378349d9a3a343ff5338817ccce6ffc910bd"
+ },
+ "commit": "dfbac8d3d9c967003e74b4ffc5610f7d45e8f666",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for talking by voice with other people in real time, by connecting to a server. The program you use and the server are two separate parts.",
+    "it": "Serve a parlare a voce con altre persone in tempo reale, collegandoti a un server. Il programma che usi e il server sono due parti separate."
+   },
+   "cites": [
+    {
+     "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "Mumble is an Open Source, low-latency and high-quality voice-chat program"
+    },
+    {
+     "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "There are two modules in Mumble; the client (mumble) and the server"
+    }
+   ],
+   "question": {
+    "en": "What is Mumble for?",
+    "it": "A cosa serve Mumble?"
+   }
+  },
+  {
+   "answer": {
+    "en": "App files, such as user.qss, are kept in the data folder the system picks through AppDataLocation. If the program crashes and you confirm the upload, the crash report is uploaded over the network to an external service, together with the operating system name and version and the description you write.",
+    "it": "I file dell'app, come user.qss, stanno nella cartella dati scelta dal sistema tramite AppDataLocation. Se il programma si chiude male e confermi l'invio, il rapporto di crash viene caricato in rete verso un servizio esterno, insieme al nome e alla versione del sistema operativo e alla descrizione che scrivi."
+   },
+   "cites": [
+    {
+     "blob": "06cab015838b2d36d8709286a5ea1028dd08e07c",
+     "lines": "142",
+     "path": "src/mumble/Global.cpp",
+     "quote": "qdBasePath.setPath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));"
+    },
+    {
+     "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+     "lines": "131",
+     "path": "src/mumble/Themes.cpp",
+     "quote": "return Global::get().qdBasePath.absolutePath()"
+    },
+    {
+     "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+     "lines": "200",
+     "path": "src/mumble/CrashReporter.cpp",
+     "quote": "if (exec() == QDialog::Accepted) {"
+    },
+    {
+     "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+     "lines": "211",
+     "path": "src/mumble/CrashReporter.cpp",
+     "quote": ".arg(boundary, OSInfo::getOS(), OSInfo::getOSVersion());"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer with Windows 7 or later, Linux, FreeBSD, OpenBSD or macOS. To talk you also need a Mumble server to connect to.",
+    "it": "Un computer con Windows 7 o successivo, Linux, FreeBSD, OpenBSD o macOS. Per parlare serve anche un server Mumble a cui collegarti."
+   },
+   "cites": [
+    {
+     "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+     "lines": "18",
+     "path": "README.md",
+     "quote": "The client works on Windows, Linux, FreeBSD, OpenBSD, and macOS,"
+    },
+    {
+     "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "we mean 7 and newer."
+    },
+    {
+     "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "There are two modules in Mumble; the client (mumble) and the server"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "mumble",
+ "model": "claude-haiku-5-5",
+ "release": "1.5.939",
+ "repo": "https://github.com/mumble-voip/mumble",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "116",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "QVector< QDir > Themes::getSearchDirectories() {"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "109",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "return ThemeInfo::scanDirectories(getSearchDirectories());"
+      }
+     ],
+     "text": {
+      "en": "`Themes::getSearchDirectories` builds the list of theme search folders, and `ThemeInfo::scanDirectories` reads them.",
+      "it": "`Themes::getSearchDirectories` costruisce la lista delle cartelle di ricerca dei temi, e `ThemeInfo::scanDirectories` le legge."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b97d8aec2dce6fbee020074bb37a934d3a324fef",
+       "lines": "28",
+       "path": "src/mumble/MumbleApplication.cpp",
+       "quote": "QString MumbleApplication::applicationVersionRootPath() {"
+      },
+      {
+       "blob": "b97d8aec2dce6fbee020074bb37a934d3a324fef",
+       "lines": "29",
+       "path": "src/mumble/MumbleApplication.cpp",
+       "quote": "QString versionRoot = EnvUtils::getenv(QLatin1String(\"MUMBLE_VERSION_ROOT\"));"
+      },
+      {
+       "blob": "b97d8aec2dce6fbee020074bb37a934d3a324fef",
+       "lines": "33",
+       "path": "src/mumble/MumbleApplication.cpp",
+       "quote": "return this->applicationDirPath();"
+      }
+     ],
+     "text": {
+      "en": "`MumbleApplication::applicationVersionRootPath` uses the MUMBLE_VERSION_ROOT variable when it is set, otherwise the executable folder.",
+      "it": "`MumbleApplication::applicationVersionRootPath` usa la variabile MUMBLE_VERSION_ROOT se è impostata, altrimenti la cartella dell'eseguibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "10ba15cf06d426106ca1fe1f15d02e16e88d503f",
+       "lines": "56",
+       "path": "src/mumble/ApplicationPaletteTemplate.h",
+       "quote": "%(properties)s"
+      },
+      {
+       "blob": "10ba15cf06d426106ca1fe1f15d02e16e88d503f",
+       "lines": "6",
+       "path": "src/mumble/ApplicationPaletteTemplate.h",
+       "quote": "// See scripts/generate-ApplicationPalette-class.py"
+      }
+     ],
+     "text": {
+      "en": "The `ApplicationPaletteTemplate.h` file is a template with a placeholder for the properties, and its header comment points to the generator script.",
+      "it": "Il file `ApplicationPaletteTemplate.h` è un modello con un segnaposto per le proprietà, e il suo commento in testa rimanda allo script di generazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "7",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "#include \"MainWindow.h\""
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "102",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "if (Global::get().mw) {"
+      }
+     ],
+     "text": {
+      "en": "The theme code works together with the main window of the program.",
+      "it": "Il codice dei temi lavora insieme alla finestra principale del programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e9ae67b7d95b415556f0e98cebc3f875e0ca609",
+       "lines": "31",
+       "path": "src/mumble/Themes.h",
+       "quote": "@note Can only apply a theme before MainWindow etc. is opened"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "96",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "bool Themes::apply() {"
+      }
+     ],
+     "text": {
+      "en": "At startup the theme is applied before the main window opens.",
+      "it": "All'avvio il tema viene applicato prima che la finestra principale si apra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06cab015838b2d36d8709286a5ea1028dd08e07c",
+       "lines": "155",
+       "path": "src/mumble/Global.cpp",
+       "quote": "if (!qdBasePath.exists(QLatin1String(\"Plugins\")))"
+      },
+      {
+       "blob": "06cab015838b2d36d8709286a5ea1028dd08e07c",
+       "lines": "157",
+       "path": "src/mumble/Global.cpp",
+       "quote": "if (!qdBasePath.exists(QLatin1String(\"Overlay\")))"
+      },
+      {
+       "blob": "06cab015838b2d36d8709286a5ea1028dd08e07c",
+       "lines": "159",
+       "path": "src/mumble/Global.cpp",
+       "quote": "if (!qdBasePath.exists(QLatin1String(\"Themes\")))"
+      }
+     ],
+     "text": {
+      "en": "At startup, Mumble creates the Plugins, Overlay and Themes folders in the data folder if they are missing.",
+      "it": "All'avvio, se mancano, Mumble crea le cartelle Plugins, Overlay e Themes nella cartella dati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "10ba15cf06d426106ca1fe1f15d02e16e88d503f",
+       "lines": "23",
+       "path": "src/mumble/ApplicationPaletteTemplate.h",
+       "quote": "Class enabling theming of QApplication::palette from stylesheets."
+      },
+      {
+       "blob": "136c38aefd58410c73361daf917b366fe18f3cff",
+       "lines": "31",
+       "path": "themes/Default/Dark.qss",
+       "quote": "qproperty-highlight: #298ce1;"
+      },
+      {
+       "blob": "136c38aefd58410c73361daf917b366fe18f3cff",
+       "lines": "18",
+       "path": "themes/Default/Dark.qss",
+       "quote": "ApplicationPalette {"
+      }
+     ],
+     "text": {
+      "en": "The `ApplicationPalette` class lets the stylesheet set Qt palette colors through properties such as `qproperty-highlight`.",
+      "it": "La classe `ApplicationPalette` permette al foglio di stile di impostare i colori della palette Qt tramite proprietà come `qproperty-highlight`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "96",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "bool Themes::apply() {"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "97",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "const bool result = applyConfigured();"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "93",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "qApp->setStyleSheet(themeQss + QLatin1String"
+      }
+     ],
+     "text": {
+      "en": "`Themes::apply` calls `applyConfigured`, which reads the theme file, and then passes the text to `setStyleSheet` with the user style appended.",
+      "it": "`Themes::apply` chiama `applyConfigured`, che legge il file del tema, e poi passa il testo a `setStyleSheet` accodando lo stile utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "003bf8cc9dcd5dbc64c2f0ade104289b15d8a854",
+       "lines": "31",
+       "path": "src/mumble/ThemeInfo.h",
+       "quote": "A single style can refer to multiple run-time platform specific qss"
+      },
+      {
+       "blob": "003bf8cc9dcd5dbc64c2f0ade104289b15d8a854",
+       "lines": "28",
+       "path": "src/mumble/ThemeInfo.h",
+       "quote": "Multiple styles can for example be used to differentiate light/dark"
+      }
+     ],
+     "text": {
+      "en": "`ThemeInfo` groups several styles per theme, each one a StyleInfo, such as light and dark variants.",
+      "it": "`ThemeInfo` raccoglie più stili per tema, come StyleInfo per le varianti chiara e scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "136c38aefd58410c73361daf917b366fe18f3cff",
+       "lines": "13",
+       "path": "themes/Default/Dark.qss",
+       "quote": "YOU SHOULD NOT MODIFY THIS FILE"
+      },
+      {
+       "blob": "136c38aefd58410c73361daf917b366fe18f3cff",
+       "lines": "14",
+       "path": "themes/Default/Dark.qss",
+       "quote": "Edit the files in the \"source\" folder instead."
+      }
+     ],
+     "text": {
+      "en": "The `Dark.qss` file says not to edit it by hand and to use the files in the source folder.",
+      "it": "Il file `Dark.qss` dice di non modificarlo a mano e di usare i file della cartella source."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "136c38aefd58410c73361daf917b366fe18f3cff",
+       "lines": "58",
+       "path": "themes/Default/Dark.qss",
+       "quote": "selection-background-color: #298ce1;"
+      },
+      {
+       "blob": "003bf8cc9dcd5dbc64c2f0ade104289b15d8a854",
+       "lines": "28",
+       "path": "src/mumble/ThemeInfo.h",
+       "quote": "Multiple styles can for example be used to differentiate light/dark"
+      }
+     ],
+     "text": {
+      "en": "The look of the app is written in theme files; the dark theme, for example, sets the blue used for selections.",
+      "it": "L'aspetto dell'app è scritto in file di tema: il tema scuro, per esempio, decide il blu usato per le selezioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "119",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "// Built-in themes contained in the binary have the lowest priority"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "121",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "// Next come themes found in the applications Themes directory"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "124",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "// Highest priority have themes located in the user directory"
+      }
+     ],
+     "text": {
+      "en": "Themes can live in three places: built into the program, in the app folder, and in your user folder, which takes precedence.",
+      "it": "I temi possono stare in tre posti: quelli inclusi nel programma, quelli nella cartella dell'app e quelli nella tua cartella utente, che ha la precedenza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "90",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "Themes: allowing user stylesheet at"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "93",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "qApp->setStyleSheet(themeQss + QLatin1String"
+      }
+     ],
+     "text": {
+      "en": "If a user.qss file is in the data folder, its content is added after the theme and can change how it looks.",
+      "it": "Se nella cartella dati c'è un file user.qss, il suo contenuto viene aggiunto dopo il tema e può cambiarne l'aspetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "97",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "const bool result = applyConfigured();"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "49",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "Applying fallback style sheet"
+      }
+     ],
+     "text": {
+      "en": "If the chosen theme fails to load, Mumble uses a backup theme built into the program.",
+      "it": "Se il tema scelto non si carica, Mumble usa un tema di riserva incluso nel programma."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c129d26e2144c625af3a6401a2ae8d13cd69a832",
+       "lines": "45",
+       "path": "src/mumble/Global.h",
+       "quote": "struct Global Q_DECL_FINAL {"
+      },
+      {
+       "blob": "c129d26e2144c625af3a6401a2ae8d13cd69a832",
+       "lines": "98",
+       "path": "src/mumble/Global.h",
+       "quote": "QDir qdBasePath;"
+      }
+     ],
+     "text": {
+      "en": "The struct `Global` holds the shared state of the program, including the data folder path `qdBasePath`.",
+      "it": "La struct `Global` raccoglie lo stato condiviso del programma, incluso il percorso della cartella dati `qdBasePath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25a8e5a7c8ff60ea37330673492d34dce2bd3716",
+       "lines": "65",
+       "path": "src/mumble/ServerHandler.cpp",
+       "quote": "int ServerHandler::nextConnectionID = -1;"
+      },
+      {
+       "blob": "25a8e5a7c8ff60ea37330673492d34dce2bd3716",
+       "lines": "66",
+       "path": "src/mumble/ServerHandler.cpp",
+       "quote": "QMutex ServerHandler::nextConnectionIDMutex;"
+      }
+     ],
+     "text": {
+      "en": "`ServerHandler` keeps a static counter `nextConnectionID` that starts at -1, next to the mutex `nextConnectionIDMutex`.",
+      "it": "`ServerHandler` tiene un contatore statico `nextConnectionID` che parte da -1, accanto al mutex `nextConnectionIDMutex`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7825e9fcf0467d9ac082a056a79fc3b28d26f0d8",
+       "lines": "21",
+       "path": "src/mumble/AudioInput.cpp",
+       "quote": "#include <opus.h>"
+      },
+      {
+       "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+       "lines": "15",
+       "path": "README.md",
+       "quote": "written on top of Qt and Opus."
+      }
+     ],
+     "text": {
+      "en": "The `AudioInput` file includes the `opus.h` header of the Opus library.",
+      "it": "Il file `AudioInput` include l'intestazione `opus.h` della libreria Opus."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+       "lines": "112",
+       "path": "src/mumble/CrashReporter.cpp",
+       "quote": "QFile qfCrashDump(Global::get().qdBasePath.filePath(QLatin1String(\"mumble.dmp\")));"
+      },
+      {
+       "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+       "lines": "200",
+       "path": "src/mumble/CrashReporter.cpp",
+       "quote": "if (exec() == QDialog::Accepted) {"
+      },
+      {
+       "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+       "lines": "201",
+       "path": "src/mumble/CrashReporter.cpp",
+       "quote": "Uploading crash report"
+      }
+     ],
+     "text": {
+      "en": "CrashReporter::run reads `mumble.dmp` from the data folder and starts the upload with a `QProgressDialog` after acceptance.",
+      "it": "CrashReporter::run legge `mumble.dmp` dalla cartella dati e avvia l'invio con un `QProgressDialog` dopo l'accettazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+       "lines": "14",
+       "path": "README.md",
+       "quote": "Mumble is an Open Source, low-latency and high-quality voice-chat program"
+      }
+     ],
+     "text": {
+      "en": "Mumble is an open source program for talking by voice with other people in real time, with little delay.",
+      "it": "Mumble è un programma open source per parlare a voce con altre persone in tempo reale, con poco ritardo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "629489f1fb5bf264de048599c5fb94e35c1cf921",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "There are two modules in Mumble; the client (mumble) and the server"
+      }
+     ],
+     "text": {
+      "en": "There are two programs: the one you use to talk and the server you connect to.",
+      "it": "Ci sono due programmi: quello che usi per parlare e il server a cui ti colleghi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+       "lines": "112",
+       "path": "src/mumble/CrashReporter.cpp",
+       "quote": "QFile qfCrashDump(Global::get().qdBasePath.filePath(QLatin1String(\"mumble.dmp\")));"
+      },
+      {
+       "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+       "lines": "200",
+       "path": "src/mumble/CrashReporter.cpp",
+       "quote": "if (exec() == QDialog::Accepted) {"
+      }
+     ],
+     "text": {
+      "en": "If the program closes unexpectedly, it may ask whether to send an error report, which goes out when you confirm.",
+      "it": "Se il programma si chiude in modo anomalo, può chiederti se inviare una segnalazione di errore, che parte solo se confermi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06cab015838b2d36d8709286a5ea1028dd08e07c",
+       "lines": "142",
+       "path": "src/mumble/Global.cpp",
+       "quote": "qdBasePath.setPath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));"
+      },
+      {
+       "blob": "06cab015838b2d36d8709286a5ea1028dd08e07c",
+       "lines": "147",
+       "path": "src/mumble/Global.cpp",
+       "quote": "QDir::root().mkpath(qdBasePath.absolutePath());"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "131",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "return Global::get().qdBasePath.absolutePath()"
+      }
+     ],
+     "text": {
+      "en": "App files, such as user.qss, live in a dedicated folder on your computer, created if it is missing.",
+      "it": "I file dell'app, come user.qss, stanno in una cartella dedicata sul computer, creata se manca."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.5.939"
+}

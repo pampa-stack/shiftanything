@@ -1,0 +1,623 @@
+{
+ "checked": {
+  "commit": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+  "content_sha256": "6267ccdef32de64dd8343e50dc05bc7190f6fb783328b6b0161706a96096c9b1"
+ },
+ "commit": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to create and edit spreadsheets with formulas, tables and charts, and to open and save Excel XLSX or CSV files.",
+    "it": "Serve a creare e modificare fogli di calcolo con formule, tabelle e grafici, e ad aprire e salvare file in formato Excel XLSX o CSV."
+   },
+   "cites": [
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "91",
+     "path": "README.md",
+     "quote": "XLSX is the native format: styles, themes, formulas (including dynamic arrays),"
+    },
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "98",
+     "path": "README.md",
+     "quote": "A dependency-graph calculation engine with dynamic arrays and spilling,"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The desktop app keeps its logs in a folder next to its settings, for example ~/.config/gridcraft/logs on Linux. The README says there is no telemetry. The code does show an update check at startup and on request, which may contact an external service; which service it is has not been verified in this analysis.",
+    "it": "I log dell'app desktop stanno in una cartella accanto alle impostazioni, per esempio ~/.config/gridcraft/logs su Linux. Il README dichiara che non c'è telemetria. Il codice però mostra un controllo di aggiornamenti all'avvio e a richiesta, che può contattare un servizio esterno; quale servizio sia non è verificato in questa analisi."
+   },
+   "cites": [
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "157",
+     "path": "README.md",
+     "quote": "The desktop app writes its log to standard error"
+    },
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "158",
+     "path": "README.md",
+     "quote": "next to its settings:"
+    },
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "107",
+     "path": "README.md",
+     "quote": "no telemetry."
+    },
+    {
+     "blob": "143357d8370302f746f8b3118c3f12aa5ec01db3",
+     "lines": "32",
+     "path": "Cargo.toml",
+     "quote": "craft-update: app-specific pretend versions apply to startup and manual checks."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with macOS, Windows, Linux or BSD, or a browser for the web version. To build it from the source code you need Rust 1.95 or newer.",
+    "it": "Serve un computer con macOS, Windows, Linux o BSD, oppure un browser per la versione web. Per compilarla dal codice sorgente serve Rust 1.95 o più recente."
+   },
+   "cites": [
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "It runs natively on macOS,"
+    },
+    {
+     "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "and in the browser via WebAssembly."
+    },
+    {
+     "blob": "143357d8370302f746f8b3118c3f12aa5ec01db3",
+     "lines": "10",
+     "path": "Cargo.toml",
+     "quote": "rust-version = \"1.95\""
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "gridcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.20.0",
+ "repo": "https://github.com/storytold/gridcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "34",
+       "path": "docs/architecture.md",
+       "quote": "`Session::execute(id, params)`"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "37",
+       "path": "docs/architecture.md",
+       "quote": "catches escaped panics and restores the workbook"
+      }
+     ],
+     "text": {
+      "en": "`Session::execute` is the command entry point: it catches escaped panics and restores the workbook, the selection and the undo history.",
+      "it": "`Session::execute` è il punto d'ingresso dei comandi: intercetta i panic sfuggiti e ripristina cartella di lavoro, selezione e cronologia di annullamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c137f357cf8c12c4e6ed54c18894342b0635d230",
+       "lines": "4",
+       "path": "crates/ui-egui/src/desktop_theme.rs",
+       "quote": "The XDG Desktop Portal's"
+      },
+      {
+       "blob": "c137f357cf8c12c4e6ed54c18894342b0635d230",
+       "lines": "21",
+       "path": "crates/ui-egui/src/desktop_theme.rs",
+       "quote": "Whether the desktop asks applications to draw dark."
+      },
+      {
+       "blob": "c137f357cf8c12c4e6ed54c18894342b0635d230",
+       "lines": "21",
+       "path": "crates/ui-egui/src/desktop_theme.rs",
+       "quote": "`None` when it says nothing, and when"
+      }
+     ],
+     "text": {
+      "en": "The `desktop_theme` module asks the desktop through the XDG portal whether it prefers dark; prefers_dark returns None when the desktop gives no answer.",
+      "it": "Il modulo `desktop_theme` chiede al desktop, tramite il portale XDG, se preferisce il tema scuro; la funzione prefers_dark restituisce None quando il desktop non dà una risposta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c137f357cf8c12c4e6ed54c18894342b0635d230",
+       "lines": "13",
+       "path": "crates/ui-egui/src/desktop_theme.rs",
+       "quote": "const POLL: Duration = Duration::from_secs(4);"
+      },
+      {
+       "blob": "c137f357cf8c12c4e6ed54c18894342b0635d230",
+       "lines": "61",
+       "path": "crates/ui-egui/src/desktop_theme.rs",
+       "quote": "The desktop's new answer if it changed since the last call"
+      }
+     ],
+     "text": {
+      "en": "The theme check repeats using the constant `POLL` of four seconds, and changes pass through a queue that the interface reads.",
+      "it": "Il controllo del tema si ripete con la costante `POLL`, di quattro secondi, e i cambiamenti passano a una coda letta dall'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "18",
+       "path": "docs/architecture.md",
+       "quote": "The function library: `FnSpec` registry"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "18",
+       "path": "docs/architecture.md",
+       "quote": "(name, arity, category, scalar args, signature, description)"
+      }
+     ],
+     "text": {
+      "en": "The `functions` crate holds the `FnSpec` registry, with the name, arity and category of the functions, plus pure implementations.",
+      "it": "Il crate `functions` contiene il registro `FnSpec`, con nome, numero di argomenti e categoria delle funzioni, insieme alle implementazioni pure."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "9",
+       "path": "docs/architecture.md",
+       "quote": "An engine-first Cargo workspace."
+      },
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "192",
+       "path": "README.md",
+       "quote": "egui frontend is a separate crate, so the UI can be swapped without touching the engine."
+      }
+     ],
+     "text": {
+      "en": "The project is split into parts for calculation, files, interface drawing and commands. Changing the interface does not touch the calculation engine.",
+      "it": "Il progetto è diviso in parti: calcoli, file, grafica dell'interfaccia e comandi. Cambiare l'interfaccia non tocca il motore dei calcoli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "33",
+       "path": "docs/architecture.md",
+       "quote": "Every action is a command."
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "33",
+       "path": "docs/architecture.md",
+       "quote": "The UI, CLI, control channel and MCP call"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "34",
+       "path": "docs/architecture.md",
+       "quote": "`Session::execute(id, params)`"
+      }
+     ],
+     "text": {
+      "en": "Actions from the interface, the command line, the control channel and the MCP server all reach the same command entry point.",
+      "it": "Le azioni dell'interfaccia, della riga di comando, del canale di controllo e del server MCP finiscono tutte nello stesso punto di ingresso dei comandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "marks dependents of changed cells dirty through the dependency graph"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "46",
+       "path": "docs/architecture.md",
+       "quote": "evaluates in topological order"
+      }
+     ],
+     "text": {
+      "en": "When a cell changes, the program marks its dependent cells for recalculation and then evaluates them in topological order.",
+      "it": "Quando una cella cambia, il programma segna da ricalcolare le celle che ne dipendono e poi le valuta in ordine topologico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "50",
+       "path": "docs/architecture.md",
+       "quote": "sniffs content (XLSX, XLSB, ODS) before trusting the extension"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "51",
+       "path": "docs/architecture.md",
+       "quote": "imports that lose data return warnings shown to the user"
+      }
+     ],
+     "text": {
+      "en": "When opening a file, the program checks the content before the extension and shows warnings when an import loses data.",
+      "it": "Aprendo un file, il programma controlla il contenuto prima dell'estensione e mostra avvisi quando un'importazione perde dati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "46",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "48",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub window: Color32,"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "47",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub dark: bool,"
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` type in theme.rs collects interface colours such as `window` and accent, with a `dark` field that marks the theme.",
+      "it": "Il tipo `Tokens` in theme.rs raccoglie i colori dell'interfaccia, come `window` e accent, e ha un campo `dark` che indica il tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "146",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "The eight category colours, in the order of"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "95",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub cat: [Color32; 8],"
+      }
+     ],
+     "text": {
+      "en": "The eight category colours are listed by the Cat enum, and the `cat` field of `Tokens` holds the matching eight colours.",
+      "it": "Le otto categorie di colore sono elencate dall'enum Cat, e il campo `cat` di `Tokens` contiene i relativi otto colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "60",
+       "path": "docs/architecture.md",
+       "quote": "`theme::contrast_tests` holds every"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "14",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "which holds them to WCAG 2"
+      }
+     ],
+     "text": {
+      "en": "The `contrast_tests` test checks WCAG 2 contrast for text and background pairs in both themes.",
+      "it": "Il test `contrast_tests` verifica il contrasto WCAG 2 delle coppie testo e sfondo in entrambi i temi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "24",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "mod font_setup;"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "4",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "the UI uses the platform UI font"
+      }
+     ],
+     "text": {
+      "en": "The `font_setup` module is declared in theme.rs, and the interface uses the platform UI font.",
+      "it": "Il modulo `font_setup` è dichiarato in theme.rs, e l'interfaccia usa il font di sistema della piattaforma."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "58",
+       "path": "docs/architecture.md",
+       "quote": "each with a light and a dark value"
+      }
+     ],
+     "text": {
+      "en": "The interface colours come in a light version and a dark version.",
+      "it": "I colori dell'interfaccia hanno una versione chiara e una scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "58",
+       "path": "docs/architecture.md",
+       "quote": "The sheet stays white in both"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "12",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Chrome colours belong in"
+      }
+     ],
+     "text": {
+      "en": "The worksheet stays white in both themes, while the outer part of the interface changes colour.",
+      "it": "Il foglio di lavoro resta bianco in entrambi i temi, mentre la parte esterna dell'interfaccia cambia colore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "60",
+       "path": "docs/architecture.md",
+       "quote": "`theme::contrast_tests` holds every"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "61",
+       "path": "docs/architecture.md",
+       "quote": "foreground/background pair to WCAG 2"
+      },
+      {
+       "blob": "1910a8aa9315c0b44fa7685e563df8a472307412",
+       "lines": "14",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "which holds them to WCAG 2"
+      }
+     ],
+     "text": {
+      "en": "Automated tests check that text and background have enough contrast in both themes.",
+      "it": "Test automatici controllano che testo e sfondo abbiano contrasto sufficiente in entrambi i temi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c137f357cf8c12c4e6ed54c18894342b0635d230",
+       "lines": "21",
+       "path": "crates/ui-egui/src/desktop_theme.rs",
+       "quote": "Whether the desktop asks applications to draw dark."
+      }
+     ],
+     "text": {
+      "en": "The app can follow the light or dark theme choice made on the computer.",
+      "it": "L'app può seguire la scelta di tema chiaro o scuro fatta sul computer."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "42",
+       "path": "docs/architecture.md",
+       "quote": "Undo retains at most 100 steps"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "42",
+       "path": "docs/architecture.md",
+       "quote": "trims older steps when its estimated retained cell storage"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "43",
+       "path": "docs/architecture.md",
+       "quote": "exceeds 128 MiB"
+      }
+     ],
+     "text": {
+      "en": "Undo keeps at most 100 steps and drops the oldest ones when the estimated cell storage exceeds 128 MiB.",
+      "it": "La cronologia di annulla conserva al massimo 100 passi e, quando la stima della memoria delle celle supera 128 MiB, elimina i passi più vecchi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "21",
+       "path": "docs/architecture.md",
+       "quote": "dependency-graph recalculation with dynamic arrays, spills and cycle detection; single-threaded"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "45",
+       "path": "docs/architecture.md",
+       "quote": "marks dependents of changed cells dirty through the dependency graph"
+      }
+     ],
+     "text": {
+      "en": "Recalculation uses a dependency graph, handles dynamic arrays and spills, detects cycles and runs on a single thread.",
+      "it": "Il ricalcolo usa un grafo delle dipendenze, gestisce array dinamici e spill, rileva i cicli e lavora su un solo thread."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "99",
+       "path": "README.md",
+       "quote": "500+ worksheet functions plus LET, LAMBDA, MAP, REDUCE, SCAN, BYROW, BYCOL and MAKEARRAY"
+      }
+     ],
+     "text": {
+      "en": "The function library has more than 500 worksheet functions, including LET, LAMBDA and array functions such as MAP and REDUCE.",
+      "it": "La libreria di funzioni conta più di 500 funzioni di foglio, tra cui LET, LAMBDA e le funzioni su array come MAP e REDUCE."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "105",
+       "path": "README.md",
+       "quote": "command that agents can run over a JSON control channel"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "27",
+       "path": "docs/architecture.md",
+       "quote": "MCP server over stdio (hand-written JSON-RPC), headless or bridged to a running app"
+      }
+     ],
+     "text": {
+      "en": "The JSON control channel and the MCP server let outside programs run the commands; the MCP server is written by hand over JSON-RPC.",
+      "it": "Il canale di controllo JSON e il server MCP permettono a programmi esterni di eseguire i comandi; il server MCP è scritto a mano in JSON-RPC."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "Spreadsheets and data; an open-source, high-performance modern spreadsheet application"
+      },
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "It runs natively on macOS,"
+      },
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "and in the browser via WebAssembly."
+      }
+     ],
+     "text": {
+      "en": "GridCraft is a spreadsheet program made to run on computers with macOS, Windows, Linux and BSD, and also in the browser through its web version.",
+      "it": "GridCraft è un programma per fare fogli di calcolo, pensato per funzionare su computer con macOS, Windows, Linux e BSD, e anche nel browser tramite la versione web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "88",
+       "path": "README.md",
+       "quote": "Ribbon, formula bar, Name Box, sheet tabs, keyboard shortcuts, fill handle,"
+      },
+      {
+       "blob": "4fc0e313973add7ddcfb97c1a31110237823d1c7",
+       "lines": "3",
+       "path": "docs/architecture.md",
+       "quote": "Target:** Microsoft Excel (Microsoft 365)"
+      }
+     ],
+     "text": {
+      "en": "The program aims to resemble Microsoft Excel, with a command ribbon, a formula bar, sheet tabs and shortcuts that an Excel user would expect.",
+      "it": "Il programma punta ad assomigliare a Microsoft Excel: barra dei comandi, barra delle formule, schede dei fogli e scorciatoie sono quelle che un utente Excel si aspetta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "91",
+       "path": "README.md",
+       "quote": "XLSX is the native format: styles, themes, formulas (including dynamic arrays),"
+      },
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "93",
+       "path": "README.md",
+       "quote": "CSV and TSV too."
+      }
+     ],
+     "text": {
+      "en": "The main file format is XLSX, the Excel format, and the program also reads and writes CSV and TSV.",
+      "it": "I file principali sono in formato XLSX, quello di Excel, e il programma legge e scrive anche CSV e TSV."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "104",
+       "path": "README.md",
+       "quote": "Every ribbon button, menu item, dialog, keystroke and mouse gesture is a"
+      },
+      {
+       "blob": "9e624bc01cbbdf982c25947c5a2fa3c4bd2ceead",
+       "lines": "105",
+       "path": "README.md",
+       "quote": "command that agents can run over a JSON control channel"
+      }
+     ],
+     "text": {
+      "en": "Buttons and menu items in the interface are commands that an outside program, or an AI agent, can run.",
+      "it": "I pulsanti e i menu dell'interfaccia sono comandi che un programma esterno, o un agente AI, può eseguire."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.20.0"
+}

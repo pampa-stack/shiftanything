@@ -1,0 +1,671 @@
+{
+ "checked": {
+  "commit": "065cc1404ba43019b22a2577d529134c3e01931b",
+  "content_sha256": "e28a8a4e0e5fcdd6ab137c6754ad8eee417d8b1d7f6680e70e55cd26903a9355"
+ },
+ "commit": "065cc1404ba43019b22a2577d529134c3e01931b",
+ "faq": [
+  {
+   "answer": {
+    "en": "OpenToonz is used to create 2D animation, meaning drawings that move in two dimensions. It comes from Toonz and was later customized by Studio Ghibli.",
+    "it": "OpenToonz serve a creare animazioni 2D, cioè disegni che si muovono su due dimensioni. Il progetto è nato da Toonz e poi è stato personalizzato dallo studio Ghibli."
+   },
+   "cites": [
+    {
+     "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "OpenToonz is a 2D animation software published by"
+    },
+    {
+     "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "based on **Toonz Studio"
+    }
+   ],
+   "question": {
+    "en": "What is this program for?",
+    "it": "A cosa serve questo programma?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Projects go into folders chosen in the settings, for example Documents or Desktop. The cache sits in the standard system cache folder. Layout settings sit in the profile folder, while configuration files are in stuff/config. A crash report is written to a folder on the computer, and the GitHub bug report page opens when the user clicks the button. Updates and usage statistics were not verified in this analysis.",
+    "it": "I progetti vanno nelle cartelle scelte nelle impostazioni, per esempio Documenti o Desktop. La cache sta nella cartella standard del sistema. Le impostazioni dei layout stanno nella cartella del profilo, mentre i file di configurazione stanno in stuff/config. Il rapporto di crash viene scritto in una cartella del computer, e la pagina GitHub delle segnalazioni si apre solo quando l'utente clicca il pulsante. Aggiornamenti e statistiche d'uso non sono stati verificati in questa analisi."
+   },
+   "cites": [
+    {
+     "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+     "lines": "548",
+     "path": "toonz/sources/toonz/crashhandler.cpp",
+     "quote": "TFilePath fpCrsh = ToonzFolder::getCrashReportFolder() + fileName;"
+    },
+    {
+     "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+     "lines": "490",
+     "path": "toonz/sources/toonz/crashhandler.cpp",
+     "quote": "void CrashHandler::openWebpage() {"
+    },
+    {
+     "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+     "lines": "458",
+     "path": "toonz/sources/toonz/crashhandler.cpp",
+     "quote": "connect(webBtn, SIGNAL(clicked()), this, SLOT(openWebpage()));"
+    },
+    {
+     "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+     "lines": "31",
+     "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+     "quote": "return getProfileFolder()"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need to install the program from the installer published on the official site. The program draws with OpenGL, the computer's 3D graphics interface, so a compatible graphics card is needed. On Windows the program requests desktop OpenGL. Full requirements are on the official site.",
+    "it": "Serve installare il programma dal pacchetto di installazione pubblicato sul sito ufficiale. Il programma disegna con OpenGL, la grafica 3D del computer, quindi serve una scheda grafica compatibile. Su Windows il programma chiede OpenGL desktop. I requisiti completi sono sul sito ufficiale."
+   },
+   "cites": [
+    {
+     "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+     "lines": "25",
+     "path": "README.md",
+     "quote": "Please download and install OpenToonz from the latest installer at"
+    },
+    {
+     "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Please refer to the OpenToonz site at"
+    },
+    {
+     "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+     "lines": "403",
+     "path": "toonz/sources/toonz/crashhandler.cpp",
+     "quote": "glGetString(GL_VENDOR);"
+    },
+    {
+     "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+     "lines": "369",
+     "path": "toonz/sources/toonz/main.cpp",
+     "quote": "a.setAttribute(Qt::AA_UseDesktopOpenGL, true);"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "opentoonz",
+ "model": "claude-haiku-5-5",
+ "release": "v1.8.0",
+ "repo": "https://github.com/opentoonz/opentoonz",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "249",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "int main(int argc, char *argv[]) {"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "261",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "CrashHandler::install();"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "327",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "QApplication a(argc, argv);"
+      }
+     ],
+     "text": {
+      "en": "`main` calls `CrashHandler::install`, then creates `QApplication` with the command line arguments.",
+      "it": "`main` chiama `CrashHandler::install`, poi crea `QApplication` con gli argomenti della riga di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "206",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "TProjectManager *projectManager = TProjectManager::instance();"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "214",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "projectManager->addProjectsRoot(*it);"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "217",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "projectManager->createSandboxIfNeeded();"
+      }
+     ],
+     "text": {
+      "en": "`TProjectManager::instance` receives the project roots through `addProjectsRoot` and then calls `createSandboxIfNeeded`.",
+      "it": "`TProjectManager::instance` riceve le radici dei progetti con `addProjectsRoot` e poi chiama `createSandboxIfNeeded`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "110",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "TFilePath ToonzFolder::getCacheRootFolder() {"
+      },
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "113",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "QStandardPaths::writableLocation(QStandardPaths::CacheLocation);"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "232",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "TImageCache::instance()->setRootDir(cacheDir);"
+      }
+     ],
+     "text": {
+      "en": "`ToonzFolder::getCacheRootFolder` provides the folder used by `TImageCache::instance` through `setRootDir`.",
+      "it": "`ToonzFolder::getCacheRootFolder` fornisce la cartella per `TImageCache::instance`, usando `setRootDir`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cad9027552ba34dac8496c814f1357df1386b3bc",
+       "lines": "21",
+       "path": "plugins/blur/blur.cpp",
+       "quote": "TOONZ_EXPORT int toonz_plugin_init(toonz::host_interface_t *hostif);"
+      },
+      {
+       "blob": "cad9027552ba34dac8496c814f1357df1386b3bc",
+       "lines": "30",
+       "path": "plugins/blur/blur.cpp",
+       "quote": "ifactory_ = hostif;"
+      }
+     ],
+     "text": {
+      "en": "`toonz_plugin_init` receives an interface from the main program and stores it in `ifactory_`.",
+      "it": "`toonz_plugin_init` riceve un'interfaccia dal programma principale e la salva nella variabile `ifactory_`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7cf979a63ac2f7b3e7f90db60a70311e8b255587",
+       "lines": "5",
+       "path": "toonz/sources/CMakeLists.txt",
+       "quote": "Set C++17 globally"
+      },
+      {
+       "blob": "7cf979a63ac2f7b3e7f90db60a70311e8b255587",
+       "lines": "144",
+       "path": "toonz/sources/CMakeLists.txt",
+       "quote": "get_filename_component(SDKROOT ../../thirdparty/ ABSOLUTE)"
+      },
+      {
+       "blob": "cad9027552ba34dac8496c814f1357df1386b3bc",
+       "lines": "30",
+       "path": "plugins/blur/blur.cpp",
+       "quote": "ifactory_ = hostif;"
+      }
+     ],
+     "text": {
+      "en": "The code is written in a programming language and split into several parts: the main program, plugins and third-party libraries.",
+      "it": "Il codice è scritto in un linguaggio di programmazione ed è diviso in più parti: il programma principale, i plugin e le librerie di terze parti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "249",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "int main(int argc, char *argv[]) {"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "176",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "TFilePath stuffDir = TEnv::getStuffDir();"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "327",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "QApplication a(argc, argv);"
+      }
+     ],
+     "text": {
+      "en": "At launch the program reads its system folders and then creates the object that runs the graphical part.",
+      "it": "All'avvio il programma legge le cartelle di sistema e poi crea l'oggetto che gestisce la parte grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "35",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "int location = Preferences::instance()->getProjectRoot();"
+      },
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "58",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "if (documents) {"
+      },
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "64",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "if (desktop) {"
+      }
+     ],
+     "text": {
+      "en": "Projects are folders that the program looks for in places chosen in the settings, for example Documents or Desktop.",
+      "it": "I progetti sono cartelle che il programma cerca nei posti scelti nelle impostazioni, per esempio Documenti o Desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "113",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "QStandardPaths::writableLocation(QStandardPaths::CacheLocation);"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "232",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "TImageCache::instance()->setRootDir(cacheDir);"
+      }
+     ],
+     "text": {
+      "en": "The image cache is placed in the standard cache folder of the operating system.",
+      "it": "La cache delle immagini si trova nella cartella standard della cache del sistema operativo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a2bfa4f4f07804eeeb236be70726bab3e4e337dd",
+       "lines": "12",
+       "path": "stuff/config/qss/Default/less/themes/default/default-theme.less",
+       "quote": "@import '../../_main.less';"
+      },
+      {
+       "blob": "a2bfa4f4f07804eeeb236be70726bab3e4e337dd",
+       "lines": "32",
+       "path": "stuff/config/qss/Default/less/themes/default/default-theme.less",
+       "quote": "@bg-color: #484848;"
+      },
+      {
+       "blob": "a2bfa4f4f07804eeeb236be70726bab3e4e337dd",
+       "lines": "46",
+       "path": "stuff/config/qss/Default/less/themes/default/default-theme.less",
+       "quote": "@hl-color: #4f7bc7;"
+      }
+     ],
+     "text": {
+      "en": "The default theme in `default-theme.less` imports `_main.less` and defines color variables such as `@bg-color`, @text-color and `@hl-color`.",
+      "it": "Il tema predefinito in `default-theme.less` importa `_main.less` e definisce variabili colore come `@bg-color`, @text-color e `@hl-color`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2fc22c29cdabb1037f6642c7b436a86c5ef5cb4",
+       "lines": "10",
+       "path": "stuff/config/qss/Default/less/themes/others/dark-theme.less",
+       "quote": "@import '../default/default-theme.less';"
+      },
+      {
+       "blob": "e2fc22c29cdabb1037f6642c7b436a86c5ef5cb4",
+       "lines": "19",
+       "path": "stuff/config/qss/Default/less/themes/others/dark-theme.less",
+       "quote": "@ui-contrast: 0.8;"
+      },
+      {
+       "blob": "e2fc22c29cdabb1037f6642c7b436a86c5ef5cb4",
+       "lines": "23",
+       "path": "stuff/config/qss/Default/less/themes/others/dark-theme.less",
+       "quote": "@bg-color: #303030;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme in `dark-theme.less` imports the default theme and overrides `@bg-color` and `@ui-contrast`.",
+      "it": "Il tema scuro in `dark-theme.less` importa il tema predefinito e sovrascrive `@bg-color` e `@ui-contrast`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "092796995d89b93c996553091c99d833d323481d",
+       "lines": "5",
+       "path": "stuff/config/qss/Default/less/layouts/_palette.less",
+       "quote": "PaletteViewer {"
+      },
+      {
+       "blob": "092796995d89b93c996553091c99d833d323481d",
+       "lines": "44",
+       "path": "stuff/config/qss/Default/less/layouts/_palette.less",
+       "quote": "#StudioPalette {"
+      }
+     ],
+     "text": {
+      "en": "The file `_palette.less` defines the styling of the `PaletteViewer` and `StudioPalette` components.",
+      "it": "Il file `_palette.less` definisce lo stile dei componenti `PaletteViewer` e `StudioPalette`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2079c685496dc2a54c1095f85818e35e6b505ff9",
+       "lines": "2",
+       "path": "doc/how_to_stylesheet.md",
+       "quote": "that can be compiled into Qt stylesheets"
+      },
+      {
+       "blob": "2079c685496dc2a54c1095f85818e35e6b505ff9",
+       "lines": "68",
+       "path": "doc/how_to_stylesheet.md",
+       "quote": "$ lessc -x less/themes/others/light-theme.less stuff/config/qss/Light/Light.qss"
+      }
+     ],
+     "text": {
+      "en": "The LESS files are compiled with `lessc` into Qt stylesheets, as the documentation describes.",
+      "it": "I file LESS vengono compilati con `lessc` in fogli di stile Qt, come indicato nella documentazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a2bfa4f4f07804eeeb236be70726bab3e4e337dd",
+       "lines": "32",
+       "path": "stuff/config/qss/Default/less/themes/default/default-theme.less",
+       "quote": "@bg-color: #484848;"
+      },
+      {
+       "blob": "a2bfa4f4f07804eeeb236be70726bab3e4e337dd",
+       "lines": "40",
+       "path": "stuff/config/qss/Default/less/themes/default/default-theme.less",
+       "quote": "@text-color: #dfdfdf;"
+      }
+     ],
+     "text": {
+      "en": "The interface colors are written in style files: for example the default theme background is a dark grey.",
+      "it": "I colori dell'interfaccia sono scritti in file di stile: per esempio lo sfondo del tema predefinito è un grigio scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2079c685496dc2a54c1095f85818e35e6b505ff9",
+       "lines": "64",
+       "path": "doc/how_to_stylesheet.md",
+       "quote": "$ lessc -x less/themes/others/blue-theme.less stuff/config/qss/Blue/Blue.qss"
+      },
+      {
+       "blob": "2079c685496dc2a54c1095f85818e35e6b505ff9",
+       "lines": "68",
+       "path": "doc/how_to_stylesheet.md",
+       "quote": "$ lessc -x less/themes/others/light-theme.less stuff/config/qss/Light/Light.qss"
+      }
+     ],
+     "text": {
+      "en": "The program has several color themes, such as blue, dark or light, each compiled from a separate file.",
+      "it": "Il programma ha più temi di colore, per esempio blu, scuro o chiaro, ognuno compilato da un file separato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2fc22c29cdabb1037f6642c7b436a86c5ef5cb4",
+       "lines": "23",
+       "path": "stuff/config/qss/Default/less/themes/others/dark-theme.less",
+       "quote": "@bg-color: #303030;"
+      },
+      {
+       "blob": "a2bfa4f4f07804eeeb236be70726bab3e4e337dd",
+       "lines": "32",
+       "path": "stuff/config/qss/Default/less/themes/default/default-theme.less",
+       "quote": "@bg-color: #484848;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme uses a darker background, colour #303030, compared with the default theme.",
+      "it": "Il tema scuro usa uno sfondo più scuro, con il colore #303030, rispetto al tema predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2079c685496dc2a54c1095f85818e35e6b505ff9",
+       "lines": "73",
+       "path": "doc/how_to_stylesheet.md",
+       "quote": "to separate the layout structure from theme colors"
+      },
+      {
+       "blob": "2079c685496dc2a54c1095f85818e35e6b505ff9",
+       "lines": "75",
+       "path": "doc/how_to_stylesheet.md",
+       "quote": "Each theme is compiled with the same base layout"
+      }
+     ],
+     "text": {
+      "en": "All themes use the same base layout and change mainly the colors, which keeps them consistent.",
+      "it": "Tutti i temi usano lo stesso schema di base, cambiando solo i colori, così restano coerenti tra loro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "150",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "static void initToonzEnv(QHash<QString, QString> &argPathValues) {"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "176",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "TFilePath stuffDir = TEnv::getStuffDir();"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "180",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "else if (!TFileStatus(stuffDir).isDirectory())"
+      }
+     ],
+     "text": {
+      "en": "`initToonzEnv` checks that `stuffDir` exists as a folder before startup continues.",
+      "it": "`initToonzEnv` controlla che `stuffDir` esista come cartella prima di continuare l'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "261",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "CrashHandler::install();"
+      },
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "516",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "signal(SIGSEGV, signalHandler);"
+      }
+     ],
+     "text": {
+      "en": "`CrashHandler::install` registers `signalHandler` as the handler for crash signals such as SIGSEGV.",
+      "it": "`CrashHandler::install` registra `signalHandler` come gestore dei segnali di crash come SIGSEGV."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "34",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "TFilePathSet ToonzFolder::getProjectsFolders() {"
+      },
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "35",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "int location = Preferences::instance()->getProjectRoot();"
+      },
+      {
+       "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+       "lines": "39",
+       "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+       "quote": "projectPaths & 0x08;"
+      }
+     ],
+     "text": {
+      "en": "`ToonzFolder::getProjectsFolders` builds the list of project folders and chooses locations from bits read by `getProjectRoot`.",
+      "it": "`ToonzFolder::getProjectsFolders` costruisce l'elenco delle cartelle progetto e sceglie le sedi in base ai bit letti da `getProjectRoot`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "535",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "bool CrashHandler::trigger(const QString reason, bool showDialog) {"
+      },
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "546",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "strftime(fileName, 128, \"Crash-%Y%m%d-%H%M%S.log\", tm);"
+      },
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "548",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "TFilePath fpCrsh = ToonzFolder::getCrashReportFolder() + fileName;"
+      }
+     ],
+     "text": {
+      "en": "`CrashHandler::trigger` creates a log file named with date and time and places it in the folder given by `getCrashReportFolder`.",
+      "it": "`CrashHandler::trigger` crea un file di log con data e ora e lo mette nella cartella indicata da `getCrashReportFolder`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "OpenToonz is a 2D animation software published by"
+      }
+     ],
+     "text": {
+      "en": "OpenToonz is a program for making 2D animation, meaning drawings that move in two dimensions.",
+      "it": "OpenToonz è un programma per creare animazioni 2D, cioè disegni animati su due dimensioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+       "lines": "15",
+       "path": "README.md",
+       "quote": "originally developed in Italy by"
+      },
+      {
+       "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "and customized by"
+      },
+      {
+       "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "over many years of production"
+      }
+     ],
+     "text": {
+      "en": "The program comes from Toonz, software first developed in Italy and later adapted by Studio Ghibli over many years of production.",
+      "it": "Il programma deriva da Toonz, un software nato in Italia e poi personalizzato dallo studio Ghibli per molti anni di produzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "217",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "projectManager->createSandboxIfNeeded();"
+      }
+     ],
+     "text": {
+      "en": "At startup the program creates a sandbox test project folder if one does not exist yet.",
+      "it": "All'avvio il programma prepara una cartella di prova chiamata sandbox, se non esiste ancora."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "423",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "A crash report has been generated."
+      },
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "490",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "void CrashHandler::openWebpage() {"
+      }
+     ],
+     "text": {
+      "en": "If the program crashes, it shows a window with the error report and a button to open the bug report page.",
+      "it": "Se il programma si blocca, mostra una finestra con il rapporto dell'errore e un pulsante per aprire la pagina delle segnalazioni."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.8.0"
+}

@@ -1,0 +1,537 @@
+{
+ "checked": {
+  "commit": "b5b0140e67a192b9eaeed7f7fd3a981e63cd80b8",
+  "content_sha256": "7927b99e8a4a3d185f4f93907be6cf0a43d08c85999cc81c632c3f6eca1534f9"
+ },
+ "commit": "b5b0140e67a192b9eaeed7f7fd3a981e63cd80b8",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a Mac app that keeps your assistant, agents, memory, tools and keys on your computer, and it can work fully offline with local models.",
+    "it": "È un'app per Mac che tiene sul tuo computer assistente, agenti, memoria, strumenti e chiavi, e che può lavorare anche senza connessione con modelli locali."
+   },
+   "cites": [
+    {
+     "blob": "3a16648ab41513890ed9b25c2a2cbf5d7353f954",
+     "lines": "53",
+     "path": "README.md",
+     "quote": "Your agents, memory, tools, and keys live locally"
+    },
+    {
+     "blob": "3a16648ab41513890ed9b25c2a2cbf5d7353f954",
+     "lines": "53",
+     "path": "README.md",
+     "quote": "work fully offline with local models"
+    }
+   ],
+   "question": {
+    "en": "What is Osaurus for?",
+    "it": "A cosa serve Osaurus?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Everything Osaurus saves is kept in the ~/.osaurus folder on your Mac. Anonymous usage statistics leave the Mac and go to Aptabase, and crash reports go to Sentry. You can turn usage statistics off in Settings, Privacy and Security, Data Collection; crash reporting has its own separate switch.",
+    "it": "Tutto ciò che Osaurus salva sta nella cartella ~/.osaurus sul tuo Mac. Escono dal Mac anche le statistiche d'uso anonime, inviate tramite Aptabase, e le segnalazioni di crash, inviate a Sentry. Le statistiche si spengono in Impostazioni, Privacy e sicurezza, Raccolta dati; le segnalazioni di crash hanno un interruttore separato."
+   },
+   "cites": [
+    {
+     "blob": "16f05b8988cbbcf0c9078210d31af4e03fe7fc74",
+     "lines": "31",
+     "path": "docs/STORAGE.md",
+     "quote": "Everything Osaurus persists lives under"
+    },
+    {
+     "blob": "d58e3f39f899d2e82aeef57e7a182eb5e82bbe12",
+     "lines": "9",
+     "path": "docs/TELEMETRY.md",
+     "quote": "Analytics are sent via [Aptabase]"
+    },
+    {
+     "blob": "d58e3f39f899d2e82aeef57e7a182eb5e82bbe12",
+     "lines": "11",
+     "path": "docs/TELEMETRY.md",
+     "quote": "Crash reporting (Sentry) is a **separate, independent** switch and is"
+    },
+    {
+     "blob": "d58e3f39f899d2e82aeef57e7a182eb5e82bbe12",
+     "lines": "25",
+     "path": "docs/TELEMETRY.md",
+     "quote": "Off anytime** in **Settings → Privacy & Security → Data Collection"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac with an Apple Silicon chip is required. When the app starts for the first time, there are three paths: a private model run on the Mac (which must be downloaded), the Osaurus Cloud service (no download needed), or an AI account you already hold.",
+    "it": "Serve un Mac con chip Apple Silicon. Al primo avvio scegli se usare un modello sul Mac, che va scaricato, il servizio Osaurus Cloud, che non richiede download, oppure un account AI che hai già."
+   },
+   "cites": [
+    {
+     "blob": "3a16648ab41513890ed9b25c2a2cbf5d7353f954",
+     "lines": "53",
+     "path": "README.md",
+     "quote": "Native Swift on Apple Silicon"
+    },
+    {
+     "blob": "3a16648ab41513890ed9b25c2a2cbf5d7353f954",
+     "lines": "65",
+     "path": "README.md",
+     "quote": "When you first launch Osaurus, you choose how it runs"
+    },
+    {
+     "blob": "3a16648ab41513890ed9b25c2a2cbf5d7353f954",
+     "lines": "65",
+     "path": "README.md",
+     "quote": "Osaurus Cloud (nothing to download)"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "osaurus",
+ "model": "claude-haiku-5-5",
+ "release": "1.0.14",
+ "repo": "https://github.com/osaurus-ai/osaurus",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "23",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "public final class AppDelegate: NSObject, NSApplicationDelegate"
+      },
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "25",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "let serverController = ServerController()"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` is a public class that holds a `serverController` property, created as `ServerController()`.",
+      "it": "`AppDelegate` è una classe pubblica che tiene una proprietà `serverController`, creata come `ServerController()`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "63",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "public func applicationWillFinishLaunching(_ notification: Notification)"
+      },
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "57",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "Runs before AppKit shows its first window."
+      }
+     ],
+     "text": {
+      "en": "`applicationWillFinishLaunching` runs before AppKit shows the first window, so launch settings that affect window painting are set there.",
+      "it": "`applicationWillFinishLaunching` viene eseguito prima che AppKit mostri la prima finestra, quindi lì si impostano le opzioni che influiscono sul disegno all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "89",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "ProcessInfo.processInfo.disableAutomaticTermination("
+      },
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "90",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "Osaurus local LLM HTTP server (long-running)"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` calls `disableAutomaticTermination` with a reason that names the local HTTP server, so macOS does not suspend or quit the idle process.",
+      "it": "`AppDelegate` chiama `disableAutomaticTermination` con una motivazione che nomina il server HTTP locale, così macOS non sospende o chiude il processo in inattività."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "36",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "private var telemetryConsentDeferredToActivation = false"
+      },
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "33",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "Set when a silent (login-item/CLI) launch skipped the telemetry consent"
+      }
+     ],
+     "text": {
+      "en": "The flag `telemetryConsentDeferredToActivation` is set when a silent launch skips the telemetry consent, which is asked at the next foreground activation.",
+      "it": "Il flag `telemetryConsentDeferredToActivation` si alza quando un avvio silenzioso salta il consenso alla telemetria, che viene chiesto alla prima attivazione in primo piano."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "26",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "private var statusItem: NSStatusItem?"
+      },
+      {
+       "blob": "73013f7f524a4a61d51ec59ca5430d6809afbf8c",
+       "lines": "27",
+       "path": "Packages/OsaurusCore/AppDelegate.swift",
+       "quote": "private var popover: NSPopover?"
+      }
+     ],
+     "text": {
+      "en": "The app is a Mac application that places an icon in the menu bar, with a small pop-up panel.",
+      "it": "L'app è un'applicazione per Mac che mette un'icona nella barra dei menu, con un piccolo pannello a comparsa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16f05b8988cbbcf0c9078210d31af4e03fe7fc74",
+       "lines": "108",
+       "path": "docs/STORAGE.md",
+       "quote": "Memory (identity, pinned facts, episodes, transcript, FTS5 mirrors) | SQLite"
+      },
+      {
+       "blob": "16f05b8988cbbcf0c9078210d31af4e03fe7fc74",
+       "lines": "115",
+       "path": "docs/STORAGE.md",
+       "quote": "Workflow runs | SQLite | SQLCipher"
+      }
+     ],
+     "text": {
+      "en": "Data is not kept in one store: memory and workflow runs each have their own database, in SQLite by default.",
+      "it": "I dati non stanno in un unico archivio: la memoria e le esecuzioni dei flussi di lavoro hanno ciascuna un proprio database, in SQLite di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16f05b8988cbbcf0c9078210d31af4e03fe7fc74",
+       "lines": "66",
+       "path": "docs/STORAGE.md",
+       "quote": "Conversations are the exception: they live in the osaurus-sync store"
+      },
+      {
+       "blob": "16f05b8988cbbcf0c9078210d31af4e03fe7fc74",
+       "lines": "66",
+       "path": "docs/STORAGE.md",
+       "quote": "which is always encrypted with its own Keychain key"
+      }
+     ],
+     "text": {
+      "en": "Conversations are an exception: they sit in the sync store, which is encrypted with its own key.",
+      "it": "Le conversazioni fanno eccezione: stanno nell'archivio di sincronizzazione, cifrato con una chiave propria."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "62",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "public var colors: ThemeSemanticColors"
+      },
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "64",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "public var radius: ThemeRadii"
+      }
+     ],
+     "text": {
+      "en": "`CustomTheme` is a struct with a `colors` field typed `ThemeSemanticColors` and a `radius` field typed `ThemeRadii`, alongside typography and other groups.",
+      "it": "`CustomTheme` è una struct con campi `colors` di tipo `ThemeSemanticColors` e `radius` di tipo `ThemeRadii`, oltre a typography e altri gruppi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "58",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "public static let currentSchemaVersion = 7"
+      },
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "56",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "Complete theme document (schema 7, semantic roles)"
+      }
+     ],
+     "text": {
+      "en": "The constant `currentSchemaVersion` is 7, and the type comment calls it schema 7 with semantic roles.",
+      "it": "La costante `currentSchemaVersion` vale 7, e il commento del tipo lo descrive come schema 7 con ruoli semantici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "104",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "self.colors = colors ?? (isDark ? ThemeSemanticColors.darkDefaults"
+      }
+     ],
+     "text": {
+      "en": "In the initializer, when no colors are passed, the `isDark` flag selects the dark or light default colors.",
+      "it": "Nel costruttore, se non viene passato alcun colore, il flag `isDark` sceglie i valori di colore predefiniti scuri oppure chiari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1bde0f548d95c3d76c523fd56fa4a3b33d727751",
+       "lines": "21",
+       "path": "Packages/OsaurusCore/DevelopmentDesign/DesignInspectorResources/semantic-tokens.json",
+       "quote": "\"color.surface.canvas\": {"
+      },
+      {
+       "blob": "1bde0f548d95c3d76c523fd56fa4a3b33d727751",
+       "lines": "23",
+       "path": "Packages/OsaurusCore/DevelopmentDesign/DesignInspectorResources/semantic-tokens.json",
+       "quote": "\"light\": \"#F5F5F7\","
+      }
+     ],
+     "text": {
+      "en": "The token file `semantic-tokens.json` lists tokens such as `color.surface.canvas`, with one hex value for light mode and one for dark mode.",
+      "it": "Il file dei token `semantic-tokens.json` elenca token come `color.surface.canvas`, con un valore esadecimale per il tema chiaro e uno per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c86f08ce7cd2850b269dda8a19abc1445b32abf",
+       "lines": "586",
+       "path": "Packages/OsaurusCore/Package.swift",
+       "quote": "+ (designInspectorBuild ? [] : [\"DevelopmentDesign\"]),"
+      }
+     ],
+     "text": {
+      "en": "The DevelopmentDesign folder is included in the build when the `designInspectorBuild` condition is active, otherwise it is excluded.",
+      "it": "La cartella DevelopmentDesign entra nella build quando la condizione `designInspectorBuild` è attiva, altrimenti resta esclusa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+       "lines": "4",
+       "path": "App/osaurus/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"idiom\" : \"universal\""
+      }
+     ],
+     "text": {
+      "en": "The AccentColor asset in Xcassets has a colors entry with the universal idiom and no color value written in the file.",
+      "it": "L'asset AccentColor in Xcassets contiene una voce colors con idiom universal e nessun valore di colore scritto nel file."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "5",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "The Light and Dark seed documents, expressed as semantic roles: surfaces,"
+      }
+     ],
+     "text": {
+      "en": "Osaurus uses a set of colors and styles defined by role, such as surfaces and text, in a light and a dark version.",
+      "it": "Osaurus usa un insieme di colori e stili definiti per ruolo, come superfici e testo, in due versioni: chiara e scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "9",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "they are not user-editable."
+      },
+      {
+       "blob": "dcdea7fef220485b8b0a1b0adb3187eef044375f",
+       "lines": "8",
+       "path": "Packages/OsaurusCore/Models/Theme/CustomTheme.swift",
+       "quote": "The bundled design library writes its token values onto these seeds"
+      }
+     ],
+     "text": {
+      "en": "Theme colors are not edited by hand in the app: they come from the bundled design library, so users cannot customize them.",
+      "it": "I colori del tema non si modificano a mano nell'app: arrivano dalla libreria di design integrata, quindi l'utente non può personalizzarli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1bde0f548d95c3d76c523fd56fa4a3b33d727751",
+       "lines": "3",
+       "path": "Packages/OsaurusCore/DevelopmentDesign/DesignInspectorResources/semantic-tokens.json",
+       "quote": "Engineering wiring only. Temporary starting values; not the final visual design."
+      }
+     ],
+     "text": {
+      "en": "The file that lists the color values says itself that the values are temporary starting points, not the final design.",
+      "it": "I valori dei colori nel file di lavoro del design sono dichiarati provvisori dal file stesso e non sono ancora quelli definitivi."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "3",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "Its whole tool surface is `ToolRegistry.orchestratorRoutingToolNames`"
+      },
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "12",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "no file reading or writing, no shell, no sandbox"
+      }
+     ],
+     "text": {
+      "en": "The Orchestrator's tool surface is named `orchestratorRoutingToolNames`, and the document says it has no direct file, shell or sandbox work.",
+      "it": "La superficie di strumenti dell'Orchestratore è indicata come `orchestratorRoutingToolNames`, e il documento esclude lettura file, shell e sandbox dal suo lavoro diretto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "5",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "`configurator_handoff` — anything about Osaurus itself"
+      },
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "5",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "The Orchestrator never changes a setting itself."
+      }
+     ],
+     "text": {
+      "en": "Settings requests go through `configurator_handoff` to the Configurator, and the Orchestrator never changes a setting itself.",
+      "it": "Le richieste sulle impostazioni passano a `configurator_handoff`, che porta il lavoro al Configurator; l'Orchestratore non cambia mai un'impostazione da sé."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "56",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "Local Orchestrator Handoff is on by default"
+      },
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "56",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "unload the chat model → load the helper → run → unload the helper → load the chat model back"
+      }
+     ],
+     "text": {
+      "en": "With a different local helper model, Local Orchestrator Handoff unloads the chat model, loads the helper, runs it and then reloads the chat model.",
+      "it": "Con un modello locale diverso, Local Orchestrator Handoff scarica il modello della chat, carica quello dell'aiutante, lo esegue e poi ricarica il modello della chat."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "54",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "no unload/reload — nothing is resident"
+      }
+     ],
+     "text": {
+      "en": "When the Orchestrator uses a cloud model, nothing is unloaded or reloaded locally, because nothing is resident.",
+      "it": "Quando il modello dell'Orchestratore è in cloud, non avviene alcuno scaricamento né ricaricamento locale, perché non c'è nulla di residente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "3",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "It is a router: when a request needs no tool it answers itself"
+      },
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "12",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "no file reading or writing, no shell, no sandbox"
+      }
+     ],
+     "text": {
+      "en": "Behind the app is one central assistant, the Orchestrator. If a request needs no tools, it answers; otherwise it passes the request on and does no hands-on work itself.",
+      "it": "Dietro l'app c'è un assistente centrale, l'Orchestratore. Se la richiesta non ha bisogno di strumenti, risponde lui; altrimenti la smista e non fa lavoro pratico da sé."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "5",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "Changes are planned, shown on an approval card, and applied only after you confirm"
+      }
+     ],
+     "text": {
+      "en": "When you ask to change a setting, the app first shows a plan on an approval card and applies the change only after you confirm.",
+      "it": "Quando chiedi di cambiare un'impostazione, l'app prima mostra un piano con una scheda di approvazione e applica la modifica soltanto dopo la tua conferma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "834f4f42209669ebc795a662a07e49918fb39d87",
+       "lines": "41",
+       "path": "docs/ORCHESTRATOR.md",
+       "quote": "max output tokens (8192), turns (24), and time (900 s) per subagent"
+      }
+     ],
+     "text": {
+      "en": "Helper agents have limits on reply length, number of turns and time: the cap is 8192 output tokens, 24 turns and 900 seconds per subagent.",
+      "it": "Gli agenti di supporto hanno limiti sulla lunghezza della risposta, sul numero di turni e sul tempo: il limite è di 8192 token di output, 24 turni e 900 secondi per sottoagente."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.0.14"
+}

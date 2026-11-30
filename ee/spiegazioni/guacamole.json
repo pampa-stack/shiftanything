@@ -1,0 +1,563 @@
+{
+ "checked": {
+  "commit": "0537c89cd783681b986ff8f8c4e0b97ec6873371",
+  "content_sha256": "0daeb90cb8b587081f68ef44765c5ba17d0c86ee8097e5eac0ef52c09734b865"
+ },
+ "commit": "0537c89cd783681b986ff8f8c4e0b97ec6873371",
+ "faq": [
+  {
+   "answer": {
+    "en": "The Guacamole web application lets you use a remote computer from the browser, with no programs to install on your own device. It is for reaching a distant desktop from an ordinary web page.",
+    "it": "L'applicazione web Guacamole permette di usare un computer remoto dal browser, senza programmi da installare sul proprio dispositivo. Serve a entrare in un desktop lontano da una normale pagina web."
+   },
+   "cites": [
+    {
+     "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+     "lines": "6",
+     "path": "guacamole-docker/README.md",
+     "quote": "because no plugins or client software are required."
+    },
+    {
+     "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+     "lines": "8",
+     "path": "guacamole-docker/README.md",
+     "quote": "Thanks to HTML5, once Guacamole is installed on a server"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in the guacamole.properties file inside the folder named by GUACAMOLE_HOME. In the image the variable points to the guacamole folder, inside etc on Linux. At each start the script links the files of that folder into a temporary folder named guacamole-home. While the image is built, database drivers are downloaded from the vendors' sites.",
+    "it": "Le impostazioni stanno nel file guacamole.properties dentro la cartella indicata dalla variabile GUACAMOLE_HOME. Nell'immagine la variabile punta alla cartella guacamole, dentro etc su Linux. A ciascun avvio lo script collega i file di quella cartella in una cartella temporanea chiamata guacamole-home. Durante la costruzione dell'immagine vengono scaricati i driver del database dai siti dei fornitori."
+   },
+   "cites": [
+    {
+     "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
+     "lines": "36",
+     "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
+     "quote": "Only the guacamole.properties file will be copied instead of"
+    },
+    {
+     "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
+     "lines": "63",
+     "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
+     "quote": "mktemp -p /tmp -d guacamole-home.XXXXXXXXXX"
+    },
+    {
+     "blob": "991f9183634cf4249524fd518dd7d8aa5bd5225c",
+     "lines": "102",
+     "path": "Dockerfile",
+     "quote": "GUACAMOLE_HOME=/etc/guacamole"
+    },
+    {
+     "blob": "a5fe6c77879eb41e7a05e6054285c0d7c2809832",
+     "lines": "23",
+     "path": "guacamole-docker/build.d/020-download-drivers.sh",
+     "quote": "Downloads all JDBC drivers required by the various supported databases"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with Java 21 to run the web application, a second service called guacd that is already running, and a database among MySQL, PostgreSQL or SQL Server. To connect, a web browser on your own device is enough.",
+    "it": "Serve un server con Java 21 per far partire l'applicazione web, un secondo servizio chiamato guacd, già in esecuzione, e un database tra MySQL, PostgreSQL o SQL Server. Per collegarsi basta un browser web sul proprio dispositivo."
+   },
+   "cites": [
+    {
+     "blob": "991f9183634cf4249524fd518dd7d8aa5bd5225c",
+     "lines": "28",
+     "path": "Dockerfile",
+     "quote": "ARG TOMCAT_JRE=jdk21"
+    },
+    {
+     "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+     "lines": "15",
+     "path": "guacamole-docker/README.md",
+     "quote": "[guacd image]"
+    },
+    {
+     "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+     "lines": "16",
+     "path": "guacamole-docker/README.md",
+     "quote": "Docker container providing either a PostgreSQL, MySQL or SQLServer database."
+    },
+    {
+     "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+     "lines": "9",
+     "path": "guacamole-docker/README.md",
+     "quote": "access your desktops is a web browser."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "guacamole",
+ "model": "claude-haiku-5-5",
+ "release": "1.6.0",
+ "repo": "https://github.com/apache/guacamole-client",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "509332f8509b34a5cd012aa766795ab5b4da751b",
+       "lines": "36",
+       "path": "guacamole-docker/bin/entrypoint.sh",
+       "quote": "for SCRIPT in /opt/guacamole/entrypoint.d/*.sh; do"
+      },
+      {
+       "blob": "509332f8509b34a5cd012aa766795ab5b4da751b",
+       "lines": "37",
+       "path": "guacamole-docker/bin/entrypoint.sh",
+       "quote": "source \"$SCRIPT\""
+      }
+     ],
+     "text": {
+      "en": "The `entrypoint.sh` file loads the scripts of the `entrypoint.d` folder with `source` inside a for loop.",
+      "it": "Il file `entrypoint.sh` carica con `source` gli script della cartella `entrypoint.d`, in un ciclo for."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
+       "lines": "23",
+       "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
+       "quote": "Automatically generates a temporary, skeleton GUACAMOLE_HOME to be used for"
+      },
+      {
+       "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
+       "lines": "62",
+       "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
+       "quote": "rm -rf /tmp/guacamole-home.*"
+      }
+     ],
+     "text": {
+      "en": "The script `100-generate-guacamole-home.sh` rebuilds a temporary GUACAMOLE_HOME at each start, deleting the earlier ones.",
+      "it": "Lo script `100-generate-guacamole-home.sh` ricrea a ciascun avvio una GUACAMOLE_HOME temporanea, cancellando quelle precedenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "991f9183634cf4249524fd518dd7d8aa5bd5225c",
+       "lines": "99",
+       "path": "Dockerfile",
+       "quote": "Environment variable defaults"
+      },
+      {
+       "blob": "991f9183634cf4249524fd518dd7d8aa5bd5225c",
+       "lines": "101",
+       "path": "Dockerfile",
+       "quote": "ENABLE_FILE_ENVIRONMENT_PROPERTIES=true"
+      }
+     ],
+     "text": {
+      "en": "In the Dockerfile the `ENABLE_FILE_ENVIRONMENT_PROPERTIES` variable is true by default.",
+      "it": "Nel Dockerfile la variabile `ENABLE_FILE_ENVIRONMENT_PROPERTIES` vale true per impostazione predefinita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d63c88b908d1c64b258014f3072d5c379874e45",
+       "lines": "4",
+       "path": "guacamole/src/main/frontend/package.json",
+       "quote": "\"build\": \"webpack --progress\""
+      }
+     ],
+     "text": {
+      "en": "The frontend defines a `build` script in `package.json` that starts compiling the files.",
+      "it": "Il frontend ha uno script `build` in `package.json` che avvia la compilazione dei file."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "15",
+       "path": "guacamole-docker/README.md",
+       "quote": "[guacd image]"
+      },
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "16",
+       "path": "guacamole-docker/README.md",
+       "quote": "Docker container providing either a PostgreSQL, MySQL or SQLServer database."
+      }
+     ],
+     "text": {
+      "en": "Besides the web page, it needs a second service called guacd and a database.",
+      "it": "Oltre alla pagina web servono un secondo servizio chiamato guacd e un database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
+       "lines": "23",
+       "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
+       "quote": "Automatically generates a temporary, skeleton GUACAMOLE_HOME to be used for"
+      },
+      {
+       "blob": "e31b4e3edc36de4bc382982520271e0b44416bf6",
+       "lines": "23",
+       "path": "guacamole-docker/entrypoint.d/999-start-tomcat.sh",
+       "quote": "Starts Tomcat. This script replaces the current process"
+      }
+     ],
+     "text": {
+      "en": "On startup, the image prepares a temporary configuration folder and then starts the web server.",
+      "it": "All'avvio, l'immagine prepara una cartella di configurazione temporanea e poi fa partire il server web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "509332f8509b34a5cd012aa766795ab5b4da751b",
+       "lines": "36",
+       "path": "guacamole-docker/bin/entrypoint.sh",
+       "quote": "for SCRIPT in /opt/guacamole/entrypoint.d/*.sh; do"
+      },
+      {
+       "blob": "509332f8509b34a5cd012aa766795ab5b4da751b",
+       "lines": "37",
+       "path": "guacamole-docker/bin/entrypoint.sh",
+       "quote": "source \"$SCRIPT\""
+      }
+     ],
+     "text": {
+      "en": "The entry script runs the scripts inside the entrypoint.d folder one after another.",
+      "it": "Lo script di ingresso esegue uno dopo l'altro gli script contenuti nella cartella entrypoint.d."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "61",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "button.danger, a.button.danger {"
+      },
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "62",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "background: #A43;"
+      },
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "65",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "button.danger:hover, a.button.danger:hover {"
+      },
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "66",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "background: #C54;"
+      }
+     ],
+     "text": {
+      "en": "The `button.danger` style sets the background to #A43 and uses #C54 on hover.",
+      "it": "Lo stile `button.danger` imposta lo sfondo #A43 e, al passaggio del mouse, usa #C54."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f51a667f9e2948b340524f24587c58e9ad278c97",
+       "lines": "47",
+       "path": "guacamole/src/main/frontend/src/app/form/types/ColorScheme.js",
+       "quote": "this.background = template.background || '#000000';"
+      },
+      {
+       "blob": "f51a667f9e2948b340524f24587c58e9ad278c97",
+       "lines": "55",
+       "path": "guacamole/src/main/frontend/src/app/form/types/ColorScheme.js",
+       "quote": "this.foreground = template.foreground || '#999999';"
+      }
+     ],
+     "text": {
+      "en": "`ColorScheme` defaults to #000000 for the background and #999999 for the foreground, in the `background` and `foreground` fields.",
+      "it": "`ColorScheme` ha come sfondo predefinito #000000 e come testo #999999, nei campi `background` e `foreground`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f51a667f9e2948b340524f24587c58e9ad278c97",
+       "lines": "65",
+       "path": "guacamole/src/main/frontend/src/app/form/types/ColorScheme.js",
+       "quote": "this.colors = template.colors || ["
+      },
+      {
+       "blob": "f51a667f9e2948b340524f24587c58e9ad278c97",
+       "lines": "77",
+       "path": "guacamole/src/main/frontend/src/app/form/types/ColorScheme.js",
+       "quote": "// Intense colors"
+      }
+     ],
+     "text": {
+      "en": "The palette is the `colors` array, with normal colors and intense colors.",
+      "it": "La tavolozza è l'array `colors`, con colori normali e colori intensi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3f0cba857f3953bb0047e3de8f2283e15e0097b",
+       "lines": "62",
+       "path": "doc/guacamole-branding-example/css/example.css",
+       "quote": "Changes the default color and fonts of the submit buttons, along with font"
+      },
+      {
+       "blob": "a3f0cba857f3953bb0047e3de8f2283e15e0097b",
+       "lines": "67",
+       "path": "doc/guacamole-branding-example/css/example.css",
+       "quote": "border: 1px solid rgba(0,255,145,1.1);"
+      }
+     ],
+     "text": {
+      "en": "The customization example in doc changes button color and font and adds a green border; it is not the app's default design.",
+      "it": "L'esempio di personalizzazione in doc cambia colore e font dei pulsanti e aggiunge un bordo verde; non è il design predefinito dell'app."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4d452980b786ec52038edc62c76caf31a16d180a",
+       "lines": "20",
+       "path": "guacamole/src/main/frontend/src/app/client/styles/client.css",
+       "quote": "body.client {"
+      },
+      {
+       "blob": "4d452980b786ec52038edc62c76caf31a16d180a",
+       "lines": "21",
+       "path": "guacamole/src/main/frontend/src/app/client/styles/client.css",
+       "quote": "background: black;"
+      }
+     ],
+     "text": {
+      "en": "The remote computer view has a black background.",
+      "it": "La vista del computer remoto ha lo sfondo nero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "48",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "background-color: #5A5A5A;"
+      },
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "53",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "background-color: #2C2C2C;"
+      }
+     ],
+     "text": {
+      "en": "When the mouse hovers over a button it gets lighter, and when you press it, it gets darker.",
+      "it": "Al passaggio del mouse un pulsante si schiarisce e, quando lo premi, si scurisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "61",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "button.danger, a.button.danger {"
+      },
+      {
+       "blob": "2f2ce9e2e05008aaebee08d5e16e9157e9585de1",
+       "lines": "62",
+       "path": "guacamole/src/main/frontend/src/app/index/styles/buttons.css",
+       "quote": "background: #A43;"
+      }
+     ],
+     "text": {
+      "en": "Buttons for dangerous actions are reddish.",
+      "it": "I pulsanti per le azioni pericolose sono di colore rossastro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9c91478f14215c5d56ca140e252d18562c7778be",
+       "lines": "32",
+       "path": "guacamole-common/src/main/java/org/apache/guacamole/net/GuacamoleTunnel.java",
+       "quote": "public interface GuacamoleTunnel {"
+      },
+      {
+       "blob": "9c91478f14215c5d56ca140e252d18562c7778be",
+       "lines": "45",
+       "path": "guacamole-common/src/main/java/org/apache/guacamole/net/GuacamoleTunnel.java",
+       "quote": "Acquires exclusive read access to the Guacamole instruction"
+      }
+     ],
+     "text": {
+      "en": "A connection is a tunnel that reads and writes the protocol instruction stream, represented by the `GuacamoleTunnel` interface.",
+      "it": "Una connessione è un tunnel che legge e scrive il flusso di istruzioni del protocollo, rappresentato dall'interfaccia `GuacamoleTunnel`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9c91478f14215c5d56ca140e252d18562c7778be",
+       "lines": "99",
+       "path": "guacamole-common/src/main/java/org/apache/guacamole/net/GuacamoleTunnel.java",
+       "quote": "UUID getUUID();"
+      },
+      {
+       "blob": "9c91478f14215c5d56ca140e252d18562c7778be",
+       "lines": "95",
+       "path": "guacamole-common/src/main/java/org/apache/guacamole/net/GuacamoleTunnel.java",
+       "quote": "Returns the unique identifier associated with this GuacamoleTunnel."
+      }
+     ],
+     "text": {
+      "en": "The tunnel exposes the `getUUID` method, which returns a unique identifier tied to that tunnel.",
+      "it": "Il tunnel espone il metodo `getUUID`, che restituisce un identificatore univoco legato a quel tunnel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c960661a4c80b778be79ecbfaaa7331f9e07b25",
+       "lines": "33",
+       "path": "guacamole-common/src/main/java/org/apache/guacamole/protocol/GuacamoleConfiguration.java",
+       "quote": "public class GuacamoleConfiguration implements Serializable {"
+      },
+      {
+       "blob": "5c960661a4c80b778be79ecbfaaa7331f9e07b25",
+       "lines": "144",
+       "path": "guacamole-common/src/main/java/org/apache/guacamole/protocol/GuacamoleConfiguration.java",
+       "quote": "public String getParameter(String name) {"
+      }
+     ],
+     "text": {
+      "en": "The `GuacamoleConfiguration` class holds the protocol name and parameters, readable through `getParameter`.",
+      "it": "La classe `GuacamoleConfiguration` contiene il nome del protocollo e i parametri, leggibili con `getParameter`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9766face396fee00124acb7bb2bc7ee1e3c46f1",
+       "lines": "327",
+       "path": "guacamole-ext/src/main/java/org/apache/guacamole/token/TokenFilter.java",
+       "quote": "public String filterStrict(String input)"
+      },
+      {
+       "blob": "a9766face396fee00124acb7bb2bc7ee1e3c46f1",
+       "lines": "329",
+       "path": "guacamole-ext/src/main/java/org/apache/guacamole/token/TokenFilter.java",
+       "quote": "return filter(input, true);"
+      },
+      {
+       "blob": "a9766face396fee00124acb7bb2bc7ee1e3c46f1",
+       "lines": "228",
+       "path": "guacamole-ext/src/main/java/org/apache/guacamole/token/TokenFilter.java",
+       "quote": "Fail outright if strict mode is enabled"
+      }
+     ],
+     "text": {
+      "en": "`filterStrict` runs the filter in strict mode, so a token without a value makes the call fail.",
+      "it": "`filterStrict` chiama il filtro in modalità strict, quindi un token senza valore fa fallire l'operazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "6",
+       "path": "guacamole-docker/README.md",
+       "quote": "because no plugins or client software are required."
+      },
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "8",
+       "path": "guacamole-docker/README.md",
+       "quote": "Thanks to HTML5, once Guacamole is installed on a server"
+      }
+     ],
+     "text": {
+      "en": "Guacamole lets you use a faraway computer from the browser, without installing programs on your own device.",
+      "it": "Guacamole permette di usare un computer lontano dal browser, senza installare programmi sul proprio dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "26",
+       "path": "guacamole-docker/README.md",
+       "quote": "Once the Guacamole image is running, Guacamole will be accessible at"
+      },
+      {
+       "blob": "991f9183634cf4249524fd518dd7d8aa5bd5225c",
+       "lines": "104",
+       "path": "Dockerfile",
+       "quote": "Start Guacamole under Tomcat, listening on 0.0.0.0:8080"
+      }
+     ],
+     "text": {
+      "en": "After the image starts, the page opens in the browser at the server address, on port 8080.",
+      "it": "Dopo l'avvio dell'immagine, la pagina si apre nel browser all'indirizzo del server, sulla porta 8080."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "22",
+       "path": "guacamole-docker/README.md",
+       "quote": "Beware that you will need to initialize the database manually"
+      },
+      {
+       "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+       "lines": "18",
+       "path": "guacamole-docker/README.md",
+       "quote": "The name of the database and all associated credentials"
+      }
+     ],
+     "text": {
+      "en": "Guacamole needs a database for its access credentials, and it must be set up by hand before first use.",
+      "it": "Il database serve a Guacamole per le credenziali di accesso e va preparato a mano prima del primo uso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.6.0"
+}

@@ -1,0 +1,589 @@
+{
+ "checked": {
+  "commit": "07b8c22c6c84e568ee405301737056fd53998ca5",
+  "content_sha256": "d6c17d1a0212b29d2f35a8fb88eaf517994b141e11697d59ebbb8817480df151"
+ },
+ "commit": "07b8c22c6c84e568ee405301737056fd53998ca5",
+ "faq": [
+  {
+   "answer": {
+    "en": "For all versions, FamiStudio is for composing music for an 8-bit console. In the computer version you build songs with instruments and samples, then export audio and video.",
+    "it": "Per tutte le versioni, FamiStudio serve a comporre musica per una console a 8 bit. Nella versione per computer si creano canzoni con strumenti e campioni, e si esportano audio e video."
+   },
+   "cites": [
+    {
+     "blob": "bc0f83e421fd0db1f6e8bfc0ceb5fd202a85c842",
+     "lines": "3",
+     "path": "Docs/docs/basics.md",
+     "quote": "A FamiStudio project contains:"
+    },
+    {
+     "blob": "5038e5898a81da8085c2ce66808a20479f89e9e4",
+     "lines": "3",
+     "path": "Docs/docs/export.md",
+     "quote": "The export dialog is access through the main toolbar"
+    },
+    {
+     "blob": "5038e5898a81da8085c2ce66808a20479f89e9e4",
+     "lines": "31",
+     "path": "Docs/docs/export.md",
+     "quote": "Video export is a great way to add a visual element"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the computer version, settings are in the FamiStudio.ini file: on Windows under AppData and Local, on Linux under .config, on macOS under Library and Application Support, inside a FamiStudio folder. In the settings code shared by the versions, the update check is on by default.",
+    "it": "Nella versione per computer, le impostazioni stanno nel file FamiStudio.ini: su Windows in AppData e Local, su Linux in .config, su macOS in Library e Application Support, dentro una cartella FamiStudio. Nel codice delle impostazioni comune alle versioni, il controllo aggiornamenti è attivo di default."
+   },
+   "cites": [
+    {
+     "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+     "lines": "147",
+     "path": "Docs/docs/config.md",
+     "quote": "On Windows it will be in"
+    },
+    {
+     "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+     "lines": "148",
+     "path": "Docs/docs/config.md",
+     "quote": "On Linux it will be in"
+    },
+    {
+     "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+     "lines": "149",
+     "path": "Docs/docs/config.md",
+     "quote": "On MacOS it will be in"
+    },
+    {
+     "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+     "lines": "51",
+     "path": "FamiStudio/Source/App/Common/Settings.cs",
+     "quote": "public static bool CheckUpdates = true;"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "For the computer, you need Windows 8 64-bit or newer, and on macOS the .NET 8.0 runtime. For the phone, you need Android 8.0 or newer. The installation page lists software and hardware as requirements for the computer versions, and does not mention databases, queues or workers.",
+    "it": "Per il computer servono Windows 8 a 64 bit o più recente, e su macOS il runtime .NET 8.0. Per il telefono serve Android 8.0 o più recente. La pagina di installazione indica come requisiti il software e l'hardware del computer; non cita database, code o worker."
+   },
+   "cites": [
+    {
+     "blob": "4305d146abc5c6f61d7c6ed0acb2b40d7923cfd5",
+     "lines": "5",
+     "path": "Docs/docs/install.md",
+     "quote": "For all 3 desktop platforms, FamiStudio requires the following"
+    },
+    {
+     "blob": "4305d146abc5c6f61d7c6ed0acb2b40d7923cfd5",
+     "lines": "7",
+     "path": "Docs/docs/install.md",
+     "quote": "Windows 8 (64-bit) or newer"
+    },
+    {
+     "blob": "4305d146abc5c6f61d7c6ed0acb2b40d7923cfd5",
+     "lines": "51",
+     "path": "Docs/docs/install.md",
+     "quote": "On MacOS, you will need to install the .NET 8.0 Runtime"
+    },
+    {
+     "blob": "7ac3467aa7395f2cd90c5c4f13c96cc8d0526cad",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "support a minimum version API level of 26"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "famistudio",
+ "model": "claude-haiku-5-5",
+ "release": "4.5.4",
+ "repo": "https://github.com/BleuBleu/FamiStudio",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "252",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public static void Initialize()"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "254",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "Localization.LocalizeStatic(typeof(Settings));"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "256",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "InitShortcuts();"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `Initialize` runs the localization step first and then calls `InitShortcuts`.",
+      "it": "Nel codice comune, `Initialize` esegue prima la localizzazione e poi chiama `InitShortcuts`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "260",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "private static void InitShortcuts()"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "408",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "AllShortcuts.Sort((c1, c2) => c1.ConfigName.CompareTo(c2.ConfigName))"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `InitShortcuts` sorts the shortcut list by configuration name.",
+      "it": "Nel codice comune, `InitShortcuts` ordina l'elenco delle scorciatoie per nome di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "775",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public static string GetAutoSaveFilePath()"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "777",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "Path.Combine(Settings.GetConfigFilePath()"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `GetAutoSaveFilePath` builds the AutoSaves folder from `GetConfigFilePath`.",
+      "it": "Nel codice comune, `GetAutoSaveFilePath` costruisce la cartella AutoSaves partendo da `GetConfigFilePath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "780",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "private static string GetConfigFilePath()"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "782",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "if (Platform.IsPortableMode)"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "788",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "return Platform.SettingsDirectory"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `GetConfigFilePath` uses the program folder when `Platform.IsPortableMode` is true, otherwise `Platform.SettingsDirectory`.",
+      "it": "Nel codice comune, `GetConfigFilePath` usa la cartella del programma quando `Platform.IsPortableMode` è vero, altrimenti `Platform.SettingsDirectory`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7ac3467aa7395f2cd90c5c4f13c96cc8d0526cad",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "The main FamiStudio application is written in C#"
+      },
+      {
+       "blob": "7ac3467aa7395f2cd90c5c4f13c96cc8d0526cad",
+       "lines": "15",
+       "path": "README.md",
+       "quote": "The Setup project (Windows only)"
+      }
+     ],
+     "text": {
+      "en": "For all versions, the code is split into several parts: the program itself, some audio libraries written in another language, and an installer for Windows.",
+      "it": "Per tutte le versioni, il codice è diviso in più parti: il programma vero e proprio, alcune librerie audio scritte in un altro linguaggio, e un programma di installazione per Windows."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "652",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "if (Platform.IsCommandLine)"
+      },
+      {
+       "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+       "lines": "145",
+       "path": "Docs/docs/config.md",
+       "quote": "All FamiStudio settings are saved in"
+      }
+     ],
+     "text": {
+      "en": "In the command-line version, settings are not saved, while the other versions do save them.",
+      "it": "Nella versione da riga di comando le impostazioni non vengono salvate, mentre nelle altre versioni sì."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+       "lines": "147",
+       "path": "Docs/docs/config.md",
+       "quote": "On Windows it will be in"
+      },
+      {
+       "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+       "lines": "148",
+       "path": "Docs/docs/config.md",
+       "quote": "On Linux it will be in"
+      }
+     ],
+     "text": {
+      "en": "In the computer version, the settings file sits in a different folder depending on the operating system.",
+      "it": "Nella versione per computer, il file delle impostazioni sta in una cartella diversa a seconda del sistema operativo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "5",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public class Theme"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "7",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static Color DarkGreyColor1"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "12",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static Color DarkGreyColor6"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `Theme` defines the dark greys as `DarkGreyColor1` and `DarkGreyColor6`.",
+      "it": "Nel codice comune, `Theme` definisce i grigi scuri come `DarkGreyColor1` e `DarkGreyColor6`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "34",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static readonly Color[,] CustomColors = new Color[17, 6]"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `CustomColors` is a 17 by 6 matrix of colors in several hues.",
+      "it": "Nel codice comune, `CustomColors` è una matrice di 17 per 6 colori, con sfumature di tinte diverse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "175",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static void Initialize()"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "186",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "CustomColors[i, j] = Color.FromArgb("
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "187",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "Math.Min(255, color.R + 60)"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `Initialize` adds sixty to the red, green and blue parts of the `CustomColors` colors, capped at 255.",
+      "it": "Nel codice comune, `Initialize` aumenta di sessanta i componenti rosso, verde e blu dei colori di `CustomColors`, fermandosi a 255."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "206",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static Color EnforceThemeColor(Color color)"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "218",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "var dist = ColorDistance(color, CustomColors[i, j]);"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "197",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static float ColorDistance(Color c0, Color c1)"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `EnforceThemeColor` returns the closest color from `CustomColors`, measuring the distance with `ColorDistance`.",
+      "it": "Nel codice comune, `EnforceThemeColor` restituisce il colore di `CustomColors` più vicino, misurando la distanza con `ColorDistance`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "7",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static Color DarkGreyColor1"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "14",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "public static Color LightGreyColor1"
+      }
+     ],
+     "text": {
+      "en": "In the code shared by the versions, the theme defines dark greys and light greys.",
+      "it": "Nel codice comune alle versioni, il tema definisce grigi scuri e grigi chiari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0f5a241b0047246b1d45475f993f4ffbf033d81",
+       "lines": "106",
+       "path": "FamiStudio/Source/App/Common/Controls/ColorPicker.cs",
+       "quote": "c.FillRectangle(x0, y0, x1, y1, Theme.CustomColors[i, j]);"
+      },
+      {
+       "blob": "a0f5a241b0047246b1d45475f993f4ffbf033d81",
+       "lines": "80",
+       "path": "FamiStudio/Source/App/Common/Controls/ColorPicker.cs",
+       "quote": "var newColor = Theme.CustomColors[colorIndexX, colorIndexY];"
+      }
+     ],
+     "text": {
+      "en": "In the shared color picker, a grid of colored squares lets you choose a color by pressing the mouse.",
+      "it": "Nel selettore colori comune, una griglia di quadretti colorati permette di scegliere un colore premendo il mouse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "185",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "Make everything more pastel"
+      },
+      {
+       "blob": "b40f4b93ff1992dd5ae3a8c2f841eaa6aaf74342",
+       "lines": "187",
+       "path": "FamiStudio/Source/App/Common/Theme.cs",
+       "quote": "Math.Min(255, color.R + 60)"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, the palette colors are made lighter, as the code comment says.",
+      "it": "Nel codice comune, i colori della tavolozza vengono resi più chiari, come dice il commento del codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "64c77c1f0e720abe75941f6b9628943c3fa783e1",
+       "lines": "7",
+       "path": "FamiStudio/Source/App/Droid/Resources/values/colors.xml",
+       "quote": "DarkGreyColor1\">#191c1f"
+      }
+     ],
+     "text": {
+      "en": "In the Android version, the dark greys are also written in a resources file, as hex values.",
+      "it": "Nella versione Android, i grigi scuri sono scritti anche in un file di risorse, con valori esadecimali."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "11",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "static class Settings"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "51",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public static bool CheckUpdates = true;"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "57",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public static bool AutoSaveCopy = true;"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `Settings` keeps the app options in static fields, such as `CheckUpdates` and `AutoSaveCopy`.",
+      "it": "Nel codice comune, `Settings` raccoglie le opzioni dell'app in campi statici, come `CheckUpdates` e `AutoSaveCopy`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "648",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public static void Save()"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "652",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "if (Platform.IsCommandLine)"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `Save` returns early in the command-line version because of `Platform.IsCommandLine`.",
+      "it": "Nel codice comune, `Save` esce subito nella versione da riga di comando, grazie a `Platform.IsCommandLine`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "24",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public const int SettingsVersion = 11;"
+      },
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "13",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "Version in case we need to do deprecation"
+      }
+     ],
+     "text": {
+      "en": "In the shared code, `SettingsVersion` is 11 and is used to handle settings files from earlier versions.",
+      "it": "Nel codice comune, `SettingsVersion` vale 11 e serve a gestire i file di impostazioni di versioni precedenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "bc0f83e421fd0db1f6e8bfc0ceb5fd202a85c842",
+       "lines": "3",
+       "path": "Docs/docs/basics.md",
+       "quote": "A FamiStudio project contains:"
+      },
+      {
+       "blob": "bc0f83e421fd0db1f6e8bfc0ceb5fd202a85c842",
+       "lines": "8",
+       "path": "Docs/docs/basics.md",
+       "quote": "A list of Arpeggios"
+      }
+     ],
+     "text": {
+      "en": "According to the basic guide, which covers computer and phone, a project holds songs, instruments, sound samples and arpeggios.",
+      "it": "Secondo la guida di base, valida per computer e telefono, un progetto contiene canzoni, strumenti, campioni sonori e arpeggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bc0f83e421fd0db1f6e8bfc0ceb5fd202a85c842",
+       "lines": "10",
+       "path": "Docs/docs/basics.md",
+       "quote": "which are on one of the five Channels supported by the NES"
+      }
+     ],
+     "text": {
+      "en": "For computer and phone, according to the basic guide, songs are built from patterns, each placed on one of the console's five channels.",
+      "it": "Per computer e telefono, secondo la guida di base, le canzoni sono fatte di schemi, ciascuno su uno dei cinque canali della console a 8 bit."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bc0f83e421fd0db1f6e8bfc0ceb5fd202a85c842",
+       "lines": "16",
+       "path": "Docs/docs/basics.md",
+       "quote": "**left mouse button** adds and removes stuff"
+      }
+     ],
+     "text": {
+      "en": "In the computer version, the left mouse button adds and removes items such as notes and patterns.",
+      "it": "Nella versione per computer, il tasto sinistro del mouse aggiunge e toglie elementi come note e schemi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9983be6a5db36d8ecca1272fd7d74a71e20ce27",
+       "lines": "57",
+       "path": "FamiStudio/Source/App/Common/Settings.cs",
+       "quote": "public static bool AutoSaveCopy = true;"
+      },
+      {
+       "blob": "ccf2a9f266fe3046a1bae187c144aae39c6ab68e",
+       "lines": "25",
+       "path": "Docs/docs/config.md",
+       "quote": "Save a backup copy of the current project every 2 minutes"
+      }
+     ],
+     "text": {
+      "en": "In the settings code shared by the versions, automatic backup copies are turned on by default.",
+      "it": "Nel codice delle impostazioni, comune alle versioni, il salvataggio automatico di una copia di backup è attivo di default."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "4.5.4"
+}

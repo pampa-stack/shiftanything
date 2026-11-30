@@ -1,0 +1,629 @@
+{
+ "checked": {
+  "commit": "8765c302647828d221afb0855dcd69895764ef1c",
+  "content_sha256": "4e517a4c577cefede9c6fca88e360e0842d86d9b991fec6d37817c1b2c2bc122"
+ },
+ "commit": "8765c302647828d221afb0855dcd69895764ef1c",
+ "faq": [
+  {
+   "answer": {
+    "en": "The desktop version of SoloMD is an editor for Markdown and text files: you open, write and save notes on your computer. It also has optional features, such as chatting with your notes and git-based history.",
+    "it": "La versione desktop di SoloMD è un editor per file Markdown e di testo: apri, scrivi e salvi le note sul tuo computer. Ha anche funzioni opzionali, come la chat con le note e la cronologia tramite git."
+   },
+   "cites": [
+    {
+     "blob": "ebfcb2569c649c0e08277a8100cc830044d1c1df",
+     "lines": "46",
+     "path": "app/src-tauri/tauri.conf.json",
+     "quote": "SoloMD is a lightweight, distraction-free editor for Markdown and plain text files."
+    },
+    {
+     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+     "lines": "404",
+     "path": "app/src/stores/settings.ts",
+     "quote": "the agent is read-only by default."
+    },
+    {
+     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+     "lines": "444",
+     "path": "app/src/stores/settings.ts",
+     "quote": "v2.2: AutoGit per-note version history"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings: in the app's local storage (desktop version), under the key solomd.settings.v1. AI provider keys: in the system keychain, that is Keychain on macOS, Credential Manager on Windows and libsecret on Linux. Notes: in the folders you choose. Outgoing connections: anonymous telemetry is on by default and can be turned off; the update check is also on by default and reads release information from SoloMD's sites, GitHub or Gitee.",
+    "it": "Impostazioni: nello spazio locale dell'app (versione desktop), sotto la chiave solomd.settings.v1. Chiavi dei servizi AI: nel portachiavi di sistema, cioè Keychain su macOS, Credential Manager su Windows e libsecret su Linux. Note: nelle cartelle che scegli. Uscite verso l'esterno: la telemetria anonima è attiva di default e si può disattivare; anche il controllo aggiornamenti è attivo di default e legge le informazioni di rilascio dai siti di SoloMD, di GitHub o di Gitee."
+   },
+   "cites": [
+    {
+     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+     "lines": "1000",
+     "path": "app/src/stores/settings.ts",
+     "quote": "telemetryEnabled: true,"
+    },
+    {
+     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+     "lines": "971",
+     "path": "app/src/stores/settings.ts",
+     "quote": "autoCheckUpdate: true,"
+    },
+    {
+     "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
+     "lines": "5",
+     "path": "app/src-tauri/src/ai_keystore.rs",
+     "quote": "macOS (Keychain), Windows (Credential Manager) and Linux (libsecret),"
+    },
+    {
+     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+     "lines": "12",
+     "path": "app/src/stores/settings.ts",
+     "quote": "const LS_KEY = 'solomd.settings.v1';"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The desktop version needs a computer running macOS 10.15 or later, or Windows or Linux. No own servers are needed: the search index is a SQLite file bundled in the program. GitHub sync needs an account and a personal token, kept in the system keychain.",
+    "it": "Per la versione desktop serve un computer con macOS 10.15 o successivo, oppure Windows o Linux. Non servono server propri: l'indice di ricerca è un file SQLite incluso nel programma. Per la sincronizzazione con GitHub serve un account e un token personale, salvato nel portachiavi di sistema."
+   },
+   "cites": [
+    {
+     "blob": "ebfcb2569c649c0e08277a8100cc830044d1c1df",
+     "lines": "89",
+     "path": "app/src-tauri/tauri.conf.json",
+     "quote": "\"minimumSystemVersion\": \"10.15\""
+    },
+    {
+     "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
+     "lines": "5",
+     "path": "app/src-tauri/src/ai_keystore.rs",
+     "quote": "macOS (Keychain), Windows (Credential Manager) and Linux (libsecret),"
+    },
+    {
+     "blob": "a07817f4954c29144060701671dfff2b5f248b57",
+     "lines": "132",
+     "path": "app/src-tauri/Cargo.toml",
+     "quote": "rusqlite = { version = \"0.32\", features = [\"bundled\", \"blob\"] }"
+    },
+    {
+     "blob": "76baf7a11946a5567e1ab879c619e73546a6c8b5",
+     "lines": "57",
+     "path": "app/src-tauri/src/lib.rs",
+     "quote": "PAT in OS keychain, config in .solomd/sync.json."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "solomd",
+ "model": "claude-haiku-5-5",
+ "release": "v5.4.6",
+ "repo": "https://github.com/zhitongblog/solomd",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2b607f31a302cc5ed22e5e784cfd9f829d8fbb1c",
+       "lines": "38",
+       "path": "app/src/main.ts",
+       "quote": "const app = createApp(rootComponent);"
+      },
+      {
+       "blob": "2b607f31a302cc5ed22e5e784cfd9f829d8fbb1c",
+       "lines": "39",
+       "path": "app/src/main.ts",
+       "quote": "app.use(createPinia());"
+      },
+      {
+       "blob": "2b607f31a302cc5ed22e5e784cfd9f829d8fbb1c",
+       "lines": "54",
+       "path": "app/src/main.ts",
+       "quote": "function mountApp(): void {"
+      }
+     ],
+     "text": {
+      "en": "The `main` entry point creates the app with `createApp`, registers `createPinia` and then calls `mountApp`.",
+      "it": "Il punto di ingresso `main` crea l'app con `createApp`, registra `createPinia` e poi chiama `mountApp`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "97d4d3f8330dd9ef6cd67747e5587b5fe4988efa",
+       "lines": "155",
+       "path": "app/src/App.vue",
+       "quote": "const autoCommit = useAutoCommit();"
+      },
+      {
+       "blob": "97d4d3f8330dd9ef6cd67747e5587b5fe4988efa",
+       "lines": "159",
+       "path": "app/src/App.vue",
+       "quote": "const githubSync = useGithubSync();"
+      },
+      {
+       "blob": "97d4d3f8330dd9ef6cd67747e5587b5fe4988efa",
+       "lines": "160",
+       "path": "app/src/App.vue",
+       "quote": "githubSync.start();"
+      }
+     ],
+     "text": {
+      "en": "The App component calls `useAutoCommit` and `useGithubSync`, and starts the GitHub sync module with `start`.",
+      "it": "Il componente App richiama `useAutoCommit` e `useGithubSync`, e avvia il modulo di sincronizzazione GitHub con `start`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76baf7a11946a5567e1ab879c619e73546a6c8b5",
+       "lines": "18",
+       "path": "app/src-tauri/src/lib.rs",
+       "quote": "pub mod ai_keystore;"
+      },
+      {
+       "blob": "76baf7a11946a5567e1ab879c619e73546a6c8b5",
+       "lines": "19",
+       "path": "app/src-tauri/src/lib.rs",
+       "quote": "pub mod ai_proxy;"
+      },
+      {
+       "blob": "76baf7a11946a5567e1ab879c619e73546a6c8b5",
+       "lines": "42",
+       "path": "app/src-tauri/src/lib.rs",
+       "quote": "pub mod rest_api;"
+      },
+      {
+       "blob": "76baf7a11946a5567e1ab879c619e73546a6c8b5",
+       "lines": "40",
+       "path": "app/src-tauri/src/lib.rs",
+       "quote": "bearer-token auth, opt-in via Settings"
+      }
+     ],
+     "text": {
+      "en": "The lib file declares the Rust modules `ai_keystore`, `ai_proxy` and `rest_api`; the last one uses a token and is switched on in the settings.",
+      "it": "Il file lib dichiara i moduli Rust `ai_keystore`, `ai_proxy` e `rest_api`; quest'ultimo usa un token ed è attivato dalle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a07817f4954c29144060701671dfff2b5f248b57",
+       "lines": "129",
+       "path": "app/src-tauri/Cargo.toml",
+       "quote": "vectors stored in a single SQLite file per"
+      },
+      {
+       "blob": "a07817f4954c29144060701671dfff2b5f248b57",
+       "lines": "130",
+       "path": "app/src-tauri/Cargo.toml",
+       "quote": "`bundled` ships libsqlite3 so we don't depend on a system"
+      },
+      {
+       "blob": "a07817f4954c29144060701671dfff2b5f248b57",
+       "lines": "132",
+       "path": "app/src-tauri/Cargo.toml",
+       "quote": "rusqlite = { version = \"0.32\", features = [\"bundled\", \"blob\"] }"
+      }
+     ],
+     "text": {
+      "en": "Semantic search stores vectors in one SQLite file per workspace through `rusqlite`, with the `bundled` feature including libsqlite3.",
+      "it": "La ricerca semantica salva i vettori in un file SQLite per workspace tramite `rusqlite`, con la feature `bundled` che include libsqlite3."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2fa1916454dc54334ff370b28a75265600fd10bf",
+       "lines": "69",
+       "path": "app/package.json",
+       "quote": "\"vue\": \"^3.5.13\""
+      },
+      {
+       "blob": "a07817f4954c29144060701671dfff2b5f248b57",
+       "lines": "54",
+       "path": "app/src-tauri/Cargo.toml",
+       "quote": "tauri = { version = \"2\", features = [\"protocol-asset\", \"image-png\"] }"
+      },
+      {
+       "blob": "fe70476dcbb2830eb691177be3f1f351f7381b91",
+       "lines": "102",
+       "path": "app/src-tauri/src/main.rs",
+       "quote": "runner::run_with(initial_file);"
+      }
+     ],
+     "text": {
+      "en": "The desktop version has two parts: a web interface written with Vue and a native program written in Rust that starts it.",
+      "it": "La versione desktop ha due parti: un'interfaccia web scritta con Vue e un programma nativo scritto in Rust che la avvia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe70476dcbb2830eb691177be3f1f351f7381b91",
+       "lines": "96",
+       "path": "app/src-tauri/src/main.rs",
+       "quote": "let rt = tokio::runtime::Builder::new_multi_thread()"
+      },
+      {
+       "blob": "fe70476dcbb2830eb691177be3f1f351f7381b91",
+       "lines": "102",
+       "path": "app/src-tauri/src/main.rs",
+       "quote": "runner::run_with(initial_file);"
+      }
+     ],
+     "text": {
+      "en": "At startup the desktop version creates a multi-threaded async runtime and then hands control to the runner module.",
+      "it": "All'avvio la versione desktop crea un runtime asincrono multi-thread e poi passa il controllo al modulo runner."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2b607f31a302cc5ed22e5e784cfd9f829d8fbb1c",
+       "lines": "3",
+       "path": "app/src/main.ts",
+       "quote": "import App from './App.vue';"
+      },
+      {
+       "blob": "2b607f31a302cc5ed22e5e784cfd9f829d8fbb1c",
+       "lines": "38",
+       "path": "app/src/main.ts",
+       "quote": "const app = createApp(rootComponent);"
+      },
+      {
+       "blob": "2b607f31a302cc5ed22e5e784cfd9f829d8fbb1c",
+       "lines": "55",
+       "path": "app/src/main.ts",
+       "quote": "app.mount('#app');"
+      }
+     ],
+     "text": {
+      "en": "The frontend creates the Vue app and mounts it on the page, using the App component as the normal start screen.",
+      "it": "Il frontend crea l'app Vue e la monta nella pagina, usando il componente App come schermata di avvio normale."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "134",
+       "path": "app/src/styles/tokens.css",
+       "quote": ":root[data-theme=\"dark\"]:not([data-custom-theme]) {"
+      },
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "118",
+       "path": "app/src/styles/tokens.css",
+       "quote": ":root:not([data-custom-theme]):is(:not([data-theme]), [data-theme=\"light\"]) {"
+      }
+     ],
+     "text": {
+      "en": "In `tokens.css` the dark palette applies through the selector for the data-theme attribute set to dark, and the light palette through an `:is` selector that also covers the case with no attribute.",
+      "it": "In `tokens.css` la palette scura si applica tramite il selettore per l'attributo data-theme con valore dark, e la chiara tramite un selettore `:is` che copre anche il caso senza attributo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "14",
+       "path": "app/src/styles/tokens.css",
+       "quote": "App.vue sets `data-custom-theme` on <html> while one is active."
+      },
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "118",
+       "path": "app/src/styles/tokens.css",
+       "quote": ":root:not([data-custom-theme]):is(:not([data-theme]), [data-theme=\"light\"]) {"
+      }
+     ],
+     "text": {
+      "en": "While a custom theme is active, `App.vue` sets `data-custom-theme` on the page root, and the default theme rules no longer apply.",
+      "it": "Quando un tema personalizzato è attivo, `App.vue` imposta `data-custom-theme` sulla radice della pagina e le regole dei temi predefiniti non si applicano più."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30c6905544ec3cc44c16b7366c31990bb41f0d36",
+       "lines": "65",
+       "path": "app/src/lib/themes.ts",
+       "quote": "function lazyTheme(build: () => Extension): () => Extension {"
+      },
+      {
+       "blob": "30c6905544ec3cc44c16b7366c31990bb41f0d36",
+       "lines": "62",
+       "path": "app/src/lib/themes.ts",
+       "quote": "Only the active one is ever needed"
+      },
+      {
+       "blob": "30c6905544ec3cc44c16b7366c31990bb41f0d36",
+       "lines": "74",
+       "path": "app/src/lib/themes.ts",
+       "quote": "const nordTheme = lazyTheme(() => mkTheme("
+      }
+     ],
+     "text": {
+      "en": "Editor themes are built by `lazyTheme` on first use, through `mkTheme`.",
+      "it": "I temi dell'editor vengono costruiti da `lazyTheme` al primo uso, tramite `mkTheme`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "17",
+       "path": "app/src/styles/tokens.css",
+       "quote": "tokens, never inline a hex or a shadow."
+      },
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "7",
+       "path": "app/src/styles/tokens.css",
+       "quote": "5.0 semantic tokens DERIVED from the long-standing theme variables"
+      },
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "67",
+       "path": "app/src/styles/tokens.css",
+       "quote": "--accent-strong: var(--accent);"
+      }
+     ],
+     "text": {
+      "en": "The desktop version takes colors, spacing and corner radii from one central token file: components should use those values rather than hand-written colors.",
+      "it": "La versione desktop prende colori, spazi e angoli da un file centrale di token: i componenti devono usare quei valori e non colori scritti a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1d2319fa6c2b1683ca440f2e28fcf1d8317c96ba",
+       "lines": "11",
+       "path": "app/src/types.ts",
+       "quote": "export type Theme ="
+      },
+      {
+       "blob": "1d2319fa6c2b1683ca440f2e28fcf1d8317c96ba",
+       "lines": "20",
+       "path": "app/src/types.ts",
+       "quote": "| 'dracula';"
+      },
+      {
+       "blob": "30c6905544ec3cc44c16b7366c31990bb41f0d36",
+       "lines": "74",
+       "path": "app/src/lib/themes.ts",
+       "quote": "const nordTheme = lazyTheme(() => mkTheme("
+      }
+     ],
+     "text": {
+      "en": "The desktop version offers nine themes: light, dark and seven others, which also change the text colors in the editor.",
+      "it": "La versione desktop offre nove temi: chiaro, scuro e altri sette, che cambiano anche i colori del testo nell'editor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30c6905544ec3cc44c16b7366c31990bb41f0d36",
+       "lines": "145",
+       "path": "app/src/lib/themes.ts",
+       "quote": "export function themeFamily(theme: Theme): 'light' | 'dark' {"
+      },
+      {
+       "blob": "30c6905544ec3cc44c16b7366c31990bb41f0d36",
+       "lines": "163",
+       "path": "app/src/lib/themes.ts",
+       "quote": "export function mermaidThemeFor(theme: Theme): 'dark' | 'default' {"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version the light or dark family of a theme is computed by themeFamily, and mermaidThemeFor returns the diagram theme, either dark or default.",
+      "it": "Nella versione desktop la famiglia chiara o scura di un tema è calcolata da themeFamily, e mermaidThemeFor restituisce il tema del diagramma tra dark e default."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "12",
+       "path": "app/src/stores/settings.ts",
+       "quote": "const LS_KEY = 'solomd.settings.v1';"
+      },
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "896",
+       "path": "app/src/stores/settings.ts",
+       "quote": "load() keeps it off for a stored blob that"
+      }
+     ],
+     "text": {
+      "en": "Settings are kept in local storage under the key `LS_KEY`, and `load()` respects values already saved by earlier versions.",
+      "it": "Le impostazioni sono salvate nello storage locale sotto la chiave `LS_KEY`, e `load()` rispetta i valori già salvati da versioni precedenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2729bf8ea10b5d039e778674af617e647ee2dd3",
+       "lines": "131",
+       "path": "app/src/lib/telemetry.ts",
+       "quote": "export function track(event: string, props?: EventProps): void {"
+      },
+      {
+       "blob": "c2729bf8ea10b5d039e778674af617e647ee2dd3",
+       "lines": "135",
+       "path": "app/src/lib/telemetry.ts",
+       "quote": "if (!settings.telemetryEnabled) return;"
+      },
+      {
+       "blob": "c2729bf8ea10b5d039e778674af617e647ee2dd3",
+       "lines": "132",
+       "path": "app/src/lib/telemetry.ts",
+       "quote": "if (IS_APP_STORE_BUILD) return;"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version the `track` function returns early when the build is meant for stores or when `telemetryEnabled` is off.",
+      "it": "Nella versione desktop la funzione `track` esce subito se la build è destinata agli store o se `telemetryEnabled` è spento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0532a25e19a7c07869365bccf32b265d2dce4fc4",
+       "lines": "165",
+       "path": "app/src/lib/check-update.ts",
+       "quote": "export async function checkForUpdate(): Promise<UpdateResult> {"
+      },
+      {
+       "blob": "0532a25e19a7c07869365bccf32b265d2dce4fc4",
+       "lines": "172",
+       "path": "app/src/lib/check-update.ts",
+       "quote": "let info = await fetchFromStatsProxy();"
+      },
+      {
+       "blob": "0532a25e19a7c07869365bccf32b265d2dce4fc4",
+       "lines": "171",
+       "path": "app/src/lib/check-update.ts",
+       "quote": "Try our own proxy first (no rate limit, edge-cached)."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version `checkForUpdate` asks the site proxy for release information first, through `fetchFromStatsProxy`.",
+      "it": "Nella versione desktop `checkForUpdate` chiede le informazioni di rilascio prima al proxy del sito, tramite `fetchFromStatsProxy`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
+       "lines": "64",
+       "path": "app/src-tauri/src/ai_keystore.rs",
+       "quote": "On desktop (macOS / Windows / Linux) keyring is primary."
+      },
+      {
+       "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
+       "lines": "65",
+       "path": "app/src-tauri/src/ai_keystore.rs",
+       "quote": "is a runtime safety net there too: the first time a keyring call reports a"
+      },
+      {
+       "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
+       "lines": "18",
+       "path": "app/src-tauri/src/ai_keystore.rs",
+       "quote": "encrypted with XChaCha20-Poly1305 via the same"
+      }
+     ],
+     "text": {
+      "en": "AI provider keys go through the system keychain using `keyring`; if that is unavailable, `USE_FILE_FALLBACK` switches to an encrypted file store.",
+      "it": "Le chiavi dei servizi AI passano dal portachiavi di sistema tramite `keyring`; se questo non è disponibile, `USE_FILE_FALLBACK` passa a un archivio su file cifrato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ebfcb2569c649c0e08277a8100cc830044d1c1df",
+       "lines": "46",
+       "path": "app/src-tauri/tauri.conf.json",
+       "quote": "SoloMD is a lightweight, distraction-free editor for Markdown and plain text files."
+      }
+     ],
+     "text": {
+      "en": "The desktop version of SoloMD is an editor for Markdown and text files: you open a note, write, save, and the file changes on your computer.",
+      "it": "La versione desktop di SoloMD è un editor per file Markdown e di testo: apri una nota, scrivi, salvi, e il file cambia sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "334",
+       "path": "app/src/stores/settings.ts",
+       "quote": "Restore previously-open tabs + pane layout at startup"
+      },
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "1002",
+       "path": "app/src/stores/settings.ts",
+       "quote": "restoreSession: true,"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, the tabs you had open come back at restart, because restore is on by default.",
+      "it": "Nella versione desktop, al riavvio tornano aperte le schede che avevi, perché il ripristino è attivo di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "444",
+       "path": "app/src/stores/settings.ts",
+       "quote": "v2.2: AutoGit per-note version history"
+      },
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "445",
+       "path": "app/src/stores/settings.ts",
+       "quote": "autoGitEnabled: boolean;"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, if AutoGit is on, the history of notes can be saved in a git repository on your computer.",
+      "it": "Nella versione desktop, se la funzione AutoGit è attiva, la cronologia delle note può essere salvata in un repository git sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "404",
+       "path": "app/src/stores/settings.ts",
+       "quote": "the agent is read-only by default."
+      },
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "405",
+       "path": "app/src/stores/settings.ts",
+       "quote": "agentAllowWrite: boolean;"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version the agent that works with notes does not write by default; writing is turned on with a separate setting.",
+      "it": "Nella versione desktop l'agente che lavora con le note non scrive per default; la scrittura si attiva con un'impostazione separata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.4.6"
+}

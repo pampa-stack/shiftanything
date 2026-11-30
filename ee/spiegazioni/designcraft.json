@@ -1,0 +1,535 @@
+{
+ "checked": {
+  "commit": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+  "content_sha256": "7109f0317cd11d0686cc2133e46cc98ac46a12d88aec54f2179e7ddfcac7e37a"
+ },
+ "commit": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for laying out documents such as a magazine, with pages and text. It runs on macOS, on Windows and Linux, and also in the browser.",
+    "it": "Serve a impaginare documenti come una rivista, con pagine e testi. Gira su macOS, su Windows e Linux, e anche nel browser."
+   },
+   "cites": [
+    {
+     "blob": "92dcae7bfbddb6b2cac02f08c14bf4dcb8a64178",
+     "lines": "71",
+     "path": "README.md",
+     "quote": "Every page below was laid out by DesignCraft from code"
+    },
+    {
+     "blob": "92dcae7bfbddb6b2cac02f08c14bf4dcb8a64178",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Windows and Linux, and in the browser via WebAssembly."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings and recovery data sit in a settings folder, or beside the program when a special file is present. The log stays a file on the computer, which can be attached to an error report. The Windows manifest also includes a component named craft-update, an update component.",
+    "it": "Impostazioni e dati di recupero stanno in una cartella delle impostazioni, oppure accanto al programma se c'è un file speciale. Il registro resta un file sul computer, che si può allegare a una segnalazione di errore. Nel manifest per Windows c'è anche un componente chiamato craft-update, cioè un componente di aggiornamento."
+   },
+   "cites": [
+    {
+     "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+     "lines": "11",
+     "path": "apps/designcraft/src/profile.rs",
+     "quote": "The settings folder. A Launcher nightly profile replaces every data root at once"
+    },
+    {
+     "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+     "lines": "7",
+     "path": "apps/designcraft/src/profile.rs",
+     "quote": "recovery data are kept in [`PORTABLE_DATA_DIR`] beside it."
+    },
+    {
+     "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+     "lines": "5",
+     "path": "apps/designcraft/src/logging.rs",
+     "quote": "so the file is what a bug report can attach:"
+    },
+    {
+     "blob": "359e00470aead5b19caaf4d228112397c8575f96",
+     "lines": "40",
+     "path": "apps/designcraft/Cargo.toml",
+     "quote": "craft-update = { workspace = true }"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with macOS, Windows or Linux, or a browser. You also need a graphics driver that supports DirectX 12, Vulkan, Metal or OpenGL.",
+    "it": "Serve un computer con macOS, Windows o Linux, oppure un browser. Serve anche un driver grafico che supporti DirectX 12, Vulkan, Metal o OpenGL."
+   },
+   "cites": [
+    {
+     "blob": "92dcae7bfbddb6b2cac02f08c14bf4dcb8a64178",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Windows and Linux, and in the browser via WebAssembly."
+    },
+    {
+     "blob": "92dcae7bfbddb6b2cac02f08c14bf4dcb8a64178",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "It runs natively on macOS,"
+    },
+    {
+     "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+     "lines": "9",
+     "path": "apps/designcraft/src/main.rs",
+     "quote": "The graphics backend (DirectX 12, Vulkan, Metal or OpenGL)"
+    }
+   ],
+   "question": {
+    "en": "What does it need to run?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "designcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.22.0",
+ "repo": "https://github.com/storytold/designcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "18",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": "config_dir_with(std::env::consts::OS, |key| std::env::var_os(key), executable_dir().as_deref())"
+      },
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "6",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": "A file with this name next to the executable makes the install portable"
+      }
+     ],
+     "text": {
+      "en": "The `config_dir_with` function takes the environment variables and the executable folder, then chooses the settings folder.",
+      "it": "La funzione `config_dir_with` riceve le variabili d'ambiente e la cartella dell'eseguibile, poi sceglie la cartella delle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "38",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "Per-target level filter parsed from env_logger-style directives."
+      },
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "40",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "pub struct Filter {"
+      }
+     ],
+     "text": {
+      "en": "The `Filter` type assigns a log level to each target, using env_logger style directives.",
+      "it": "Il tipo `Filter` assegna un livello di log a ciascun target, con direttive in stile env_logger."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "61",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "let (req, rrx) = ControlRequest::new(method, params);"
+      },
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "17",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "use designcraft_ui_egui::ControlRequest;"
+      }
+     ],
+     "text": {
+      "en": "Control requests become `ControlRequest` values, built inside the serve function.",
+      "it": "Le richieste di controllo diventano valori `ControlRequest`, costruiti nella funzione serve."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "359e00470aead5b19caaf4d228112397c8575f96",
+       "lines": "14",
+       "path": "apps/designcraft/Cargo.toml",
+       "quote": "designcraft-engine = { workspace = true }"
+      },
+      {
+       "blob": "359e00470aead5b19caaf4d228112397c8575f96",
+       "lines": "15",
+       "path": "apps/designcraft/Cargo.toml",
+       "quote": "designcraft-ui-egui = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The desktop program is made of a layout engine and a graphical interface, kept as separate modules.",
+      "it": "Il programma per computer è composto da un motore di impaginazione e da un'interfaccia grafica, che sono moduli separati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "124",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "if let Err(e) = preserve_documents_on_exit(&mut self.app) {"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "128",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "save_prefs(&self.app);"
+      }
+     ],
+     "text": {
+      "en": "When the app exits, the open documents are kept and the preferences are saved.",
+      "it": "All'uscita dall'app vengono conservati i documenti aperti e salvate le preferenze."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "6",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": "A file with this name next to the executable makes the install portable"
+      },
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "7",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": "recovery data are kept in [`PORTABLE_DATA_DIR`] beside it."
+      }
+     ],
+     "text": {
+      "en": "If a special file sits next to the program, the settings and recovery data go into a folder beside it.",
+      "it": "Se accanto al programma c'è un file speciale, le impostazioni e i dati di recupero vanno in una cartella accanto ad esso."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "46",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "48",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub app_bar: Color32,"
+      },
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "105",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "app_bar: hex(0x262626),"
+      }
+     ],
+     "text": {
+      "en": "The `Tokens` type stores colours as `Color32` values, built with the `hex` function.",
+      "it": "Il tipo `Tokens` contiene i colori come valori `Color32`, creati con la funzione `hex`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "103",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "let dark = Tokens {"
+      },
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "172",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "tab_strip: hex(0x424242),"
+      }
+     ],
+     "text": {
+      "en": "Colour building starts from a Dark set, and the Medium Dark theme changes many of its values.",
+      "it": "La costruzione dei colori parte da un set Dark, e il tema Medium Dark ne modifica molti valori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "9",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum Brightness {"
+      },
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "40",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "b.id().eq_ignore_ascii_case(s) || b.label().eq_ignore_ascii_case(s)"
+      }
+     ],
+     "text": {
+      "en": "The `Brightness` type reads a theme name from text, accepting either the id or the label, ignoring case.",
+      "it": "Il tipo `Brightness` legge il nome del tema da testo, accettando identificativo o etichetta senza distinguere maiuscole."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "15",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Accessibility: black chrome, white text, yellow selection and focus."
+      }
+     ],
+     "text": {
+      "en": "The high-contrast theme uses black and white, with yellow for selection and focus.",
+      "it": "Il tema ad alto contrasto usa nero e bianco, con giallo per la selezione e il fuoco."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "20",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const ALL: [Brightness; 5] = [Brightness::Dark, Brightness::MediumDark, Brightness::MediumLight, Brightness::Light, Brightness::HighContrast];"
+      }
+     ],
+     "text": {
+      "en": "The app has four interface brightness levels, plus a high-contrast theme.",
+      "it": "L'app ha quattro livelli di luminosità dell'interfaccia, più un tema ad alto contrasto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "147",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "app_bar: hex(0x535353),"
+      }
+     ],
+     "text": {
+      "en": "The Medium Dark theme uses medium greys for the top bar.",
+      "it": "Il tema Medium Dark usa grigi medi per la barra in alto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "44",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "/// Every colour the UI uses. Widgets never hard-code colours."
+      }
+     ],
+     "text": {
+      "en": "All interface colours are defined in one set, rather than written inside individual controls.",
+      "it": "Tutti i colori dell'interfaccia sono definiti in un unico insieme, senza valori scritti dentro ai singoli controlli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0dcb417a4548f6366f1aa35ffbce31de7089b3",
+       "lines": "210",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "input: hex(0xffffff),"
+      }
+     ],
+     "text": {
+      "en": "The light theme uses white for text input fields.",
+      "it": "Il tema chiaro usa il bianco per i campi di testo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "123",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "nightly_session::finish_once(&self.session, self.unclean_notice_shown);"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "124",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "if let Err(e) = preserve_documents_on_exit(&mut self.app) {"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "128",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "save_prefs(&self.app);"
+      }
+     ],
+     "text": {
+      "en": "On exit, `finish_once` closes the Nightly session, `preserve_documents_on_exit` keeps the open documents and `save_prefs` writes the preferences.",
+      "it": "All'uscita, `finish_once` chiude la sessione Nightly, `preserve_documents_on_exit` conserva i documenti aperti e `save_prefs` scrive le preferenze."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "24",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "pub const MAX_CONNECTIONS: usize = 16;"
+      },
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "36",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "std::thread::spawn(move || accept_loop(listener, tx, ctx));"
+      }
+     ],
+     "text": {
+      "en": "The control_server module accepts at most `MAX_CONNECTIONS` connections at once and starts `accept_loop` in a thread.",
+      "it": "Il modulo control_server accetta al massimo `MAX_CONNECTIONS` connessioni contemporanee e avvia `accept_loop` in un thread."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "20",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "Longest accepted request line"
+      },
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "22",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "pub const MAX_LINE: usize = 4 * 1024 * 1024;"
+      }
+     ],
+     "text": {
+      "en": "Requests are limited to 4 MiB, set by the constant `MAX_LINE`.",
+      "it": "Le richieste hanno un limite di 4 MiB, fissato dalla costante `MAX_LINE`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "30",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "pub const KEEP: usize = 2;"
+      },
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "32",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "pub const MAX_FILE_BYTES: u64 = 16 * 1024 * 1024;"
+      }
+     ],
+     "text": {
+      "en": "The log is bounded by `KEEP` (two previous copies) and by `MAX_FILE_BYTES` (16 MiB).",
+      "it": "Il registro è limitato da `KEEP` (due copie precedenti) e da `MAX_FILE_BYTES` (16 MiB)."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "92dcae7bfbddb6b2cac02f08c14bf4dcb8a64178",
+       "lines": "71",
+       "path": "README.md",
+       "quote": "Every page below was laid out by DesignCraft from code"
+      }
+     ],
+     "text": {
+      "en": "DesignCraft is a page layout program: the sample magazine in the app was composed by the program itself.",
+      "it": "DesignCraft è un programma di impaginazione: la rivista d'esempio dell'app è stata composta dal programma stesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "5",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "starts a localhost JSON-lines control server"
+      },
+      {
+       "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
+       "lines": "1",
+       "path": "apps/designcraft/src/control_server.rs",
+       "quote": "Loopback JSON-lines control server: one request per line, one reply per line."
+      }
+     ],
+     "text": {
+      "en": "If started with the --control option, the program can be driven by another program on the same computer.",
+      "it": "Se avviato con l'opzione --control, il programma può essere comandato da un altro programma sullo stesso computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "5",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "so the file is what a bug report can attach:"
+      }
+     ],
+     "text": {
+      "en": "The program writes a log file that can be attached to a bug report.",
+      "it": "Il programma scrive un file di registro, che si può allegare a una segnalazione di errore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "7",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "Each start moves the previous log to"
+      },
+      {
+       "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
+       "lines": "30",
+       "path": "apps/designcraft/src/logging.rs",
+       "quote": "pub const KEEP: usize = 2;"
+      }
+     ],
+     "text": {
+      "en": "On start, the previous log is moved aside and the program keeps two copies of it.",
+      "it": "All'avvio il registro precedente viene spostato da parte e il programma ne conserva due copie."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.22.0"
+}

@@ -1,0 +1,443 @@
+{
+ "checked": {
+  "commit": "93a0071b826c088f55ff177d20de1e9cc7ae3374",
+  "content_sha256": "c8bb2572bf9efd4e55a237ef02da6b3ada3dd3fe0cddd2eb8511c7441d3c0ab8"
+ },
+ "commit": "93a0071b826c088f55ff177d20de1e9cc7ae3374",
+ "design_none": {
+  "en": "The design section is empty: the prepared material has no files on colors, tokens, components or themes, so no design system is described.",
+  "it": "La sezione design è vuota: nel materiale preparato non ci sono file dedicati a colori, token, componenti o temi, quindi non viene descritto un design system."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It shows the next calendar meeting in the top bar of the Mac, opens it with one click and warns you before it starts.",
+    "it": "Mostra la prossima riunione del calendario nella barra in alto del Mac, la apre con un clic e avvisa prima che inizi."
+   },
+   "cites": [
+    {
+     "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "is a lightweight macOS menu-bar app that shows your current"
+    },
+    {
+     "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "Join the current or next online meeting with one click."
+    },
+    {
+     "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+     "lines": "69",
+     "path": "README.md",
+     "quote": "Receive macOS notifications before meetings."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are saved under keys written in the code, using the Defaults library. The Google sign-in is saved in the Mac Keychain; the code shows the link to the Google sign-in site and the requests that read the Google calendar.",
+    "it": "Le impostazioni sono salvate con chiavi scritte nel codice, tramite la libreria Defaults. L'accesso a Google viene salvato nel Portachiavi del Mac; il codice mostra il collegamento al sito di accesso di Google e le richieste per leggere il calendario Google."
+   },
+   "cites": [
+    {
+     "blob": "34c5c77c0b8ec75b493099f7412d8aa772faf160",
+     "lines": "11",
+     "path": "MeetingBar/Extensions/DefaultsKeys.swift",
+     "quote": "extension Defaults.Keys {"
+    },
+    {
+     "blob": "6f8b026a15e0ea532da3260d0286e671c49cfcdc",
+     "lines": "42",
+     "path": "MeetingBar/Utilities/Keychain.swift",
+     "quote": "static func save(data: Data, for service: String) -> Bool {"
+    },
+    {
+     "blob": "53f2d6b02b709aebe19e9eae0c333c9a2d63acbd",
+     "lines": "107",
+     "path": "MeetingBar/Calendar/Providers/Google/GoogleCalendarEventStore.swift",
+     "quote": "\"https://accounts.google.com\""
+    },
+    {
+     "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+     "lines": "95",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "Google Calendar via AppAuth + REST"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 12.0 or later, a calendar synced with the Calendar app or a Google account to connect, and the first start with the guided setup.",
+    "it": "Serve un Mac con macOS 12.0 o successivo, un calendario sincronizzato con l'app Calendario oppure un account Google da collegare, e il primo avvio con la procedura guidata."
+   },
+   "cites": [
+    {
+     "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "MeetingBar requires **macOS 12.0 or later**."
+    },
+    {
+     "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+     "lines": "44",
+     "path": "README.md",
+     "quote": "use any calendar account synchronized with Calendar.app"
+    },
+    {
+     "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+     "lines": "47",
+     "path": "README.md",
+     "quote": "After installation, open MeetingBar and go through onboarding"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "meetingbar",
+ "model": "claude-haiku-5-5",
+ "release": "v5.0.0",
+ "repo": "https://github.com/leits/MeetingBar",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0325dafd602659c5f52feb4d841b6ff55ee5fb21",
+       "lines": "52",
+       "path": "MeetingBar/Calendar/CalendarRepository.swift",
+       "quote": "public final class CalendarRepository {"
+      },
+      {
+       "blob": "0325dafd602659c5f52feb4d841b6ff55ee5fb21",
+       "lines": "55",
+       "path": "MeetingBar/Calendar/CalendarRepository.swift",
+       "quote": "public private(set) var activeProvider: EventStore"
+      },
+      {
+       "blob": "0325dafd602659c5f52feb4d841b6ff55ee5fb21",
+       "lines": "80",
+       "path": "MeetingBar/Calendar/CalendarRepository.swift",
+       "quote": "public func switchProvider("
+      }
+     ],
+     "text": {
+      "en": "`CalendarRepository` holds the active provider and changes it with `switchProvider`.",
+      "it": "`CalendarRepository` tiene il provider attivo e lo cambia con `switchProvider`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53f2d6b02b709aebe19e9eae0c333c9a2d63acbd",
+       "lines": "100",
+       "path": "MeetingBar/Calendar/Providers/Google/GoogleCalendarEventStore.swift",
+       "quote": "final class GCEventStore: NSObject,"
+      },
+      {
+       "blob": "53f2d6b02b709aebe19e9eae0c333c9a2d63acbd",
+       "lines": "157",
+       "path": "MeetingBar/Calendar/Providers/Google/GoogleCalendarEventStore.swift",
+       "quote": "private static let session: URLSession = {"
+      },
+      {
+       "blob": "53f2d6b02b709aebe19e9eae0c333c9a2d63acbd",
+       "lines": "175",
+       "path": "MeetingBar/Calendar/Providers/Google/GoogleCalendarEventStore.swift",
+       "quote": "static let shared = GCEventStore()"
+      }
+     ],
+     "text": {
+      "en": "`GCEventStore` exposes `shared` as the single instance for Google and uses its own `session` of URLSession.",
+      "it": "`GCEventStore` espone `shared` come istanza unica per Google e usa una `session` di URLSession dedicata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53f2d6b02b709aebe19e9eae0c333c9a2d63acbd",
+       "lines": "160",
+       "path": "MeetingBar/Calendar/Providers/Google/GoogleCalendarEventStore.swift",
+       "quote": "Every request must fail within a bounded time so the next refresh"
+      }
+     ],
+     "text": {
+      "en": "Requests to Google must end within a limited time so the next refresh can run.",
+      "it": "Le richieste a Google devono concludersi entro un tempo limitato, così l'aggiornamento successivo può ripartire."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "68",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "process lifecycle, OS integration"
+      },
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "79",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "calendar data: models, events, filtering, selection, providers"
+      },
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "98",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "meeting URL detection, opening, services catalog"
+      },
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "105",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "UN notification scheduling + actions"
+      }
+     ],
+     "text": {
+      "en": "The project is split into folders by job: startup, calendar, meeting links and notifications.",
+      "it": "Il progetto è diviso in cartelle per compito: avvio, calendario, link delle riunioni e notifiche."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "29",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Combine pipeline merges 3 triggers:"
+      },
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "30",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Defaults changes"
+      },
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "31",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "3-minute timer"
+      },
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "32",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "manual refresh (refreshSubject)"
+      }
+     ],
+     "text": {
+      "en": "Calendar data starts from three triggers: a settings change, a three-minute timer and a manual refresh.",
+      "it": "I dati dei calendari partono da tre attivatori: un cambio delle impostazioni, un timer di tre minuti e un aggiornamento manuale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3fa5e928dd4e633e8b321a73c95bb7051b9d6994",
+       "lines": "140",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "every persistent setting key"
+      },
+      {
+       "blob": "34c5c77c0b8ec75b493099f7412d8aa772faf160",
+       "lines": "11",
+       "path": "MeetingBar/Extensions/DefaultsKeys.swift",
+       "quote": "extension Defaults.Keys {"
+      }
+     ],
+     "text": {
+      "en": "Settings are stored with one key for each option.",
+      "it": "Le impostazioni sono salvate con una chiave per ciascuna opzione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fa07158fc24f5a8cd11f7816cb7a5503156afdd6",
+       "lines": "35",
+       "path": "MeetingBar/App/AppDelegate.swift",
+       "quote": "func applicationDidFinishLaunching(_: Notification) {"
+      },
+      {
+       "blob": "fa07158fc24f5a8cd11f7816cb7a5503156afdd6",
+       "lines": "57",
+       "path": "MeetingBar/App/AppDelegate.swift",
+       "quote": "statusBarItem = StatusBarItemController()"
+      },
+      {
+       "blob": "fa07158fc24f5a8cd11f7816cb7a5503156afdd6",
+       "lines": "68",
+       "path": "MeetingBar/App/AppDelegate.swift",
+       "quote": "let manager = await CalendarSync()"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` starts the app in `applicationDidFinishLaunching`, creates the status bar item and then starts sync with `CalendarSync`.",
+      "it": "`AppDelegate` avvia l'app in `applicationDidFinishLaunching`, crea la barra di stato e poi avvia la sincronizzazione con `CalendarSync`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "674",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "enum MeetingLinkDetector {"
+      },
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "742",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "private static func collectCandidates("
+      }
+     ],
+     "text": {
+      "en": "`MeetingLinkDetector` collects link candidates with `collectCandidates`.",
+      "it": "`MeetingLinkDetector` raccoglie i candidati di link con `collectCandidates`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "115",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "enum MeetingLinkSource: Hashable, Sendable {"
+      },
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "143",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "var priority: Int {"
+      },
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "145",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "case .providerConferenceData: return 60"
+      },
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "146",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "case .eventURL: return 50"
+      }
+     ],
+     "text": {
+      "en": "The `priority` of `MeetingLinkSource` gives 60 to structured provider data and 50 to the event URL.",
+      "it": "Il `priority` di `MeetingLinkSource` dà 60 ai dati strutturati del provider e 50 all'URL dell'evento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "179",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "enum MeetingLinkCandidatePolicy {"
+      },
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "196",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "static func best(from candidates: [MeetingLinkCandidate]) -> MeetingLinkCandidate? {"
+      },
+      {
+       "blob": "0951616019301e5245b176682beaa21befe08e27",
+       "lines": "201",
+       "path": "MeetingBar/Meetings/MeetingLinkDetector.swift",
+       "quote": "Returns candidates ranked best-to-worst, deduplicated by URL string."
+      }
+     ],
+     "text": {
+      "en": "`MeetingLinkCandidatePolicy` has `best` for the top candidate and `ranked` for the list without duplicate URLs.",
+      "it": "`MeetingLinkCandidatePolicy` ha `best` per il candidato migliore e `ranked` per l'elenco senza URL doppi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "is a lightweight macOS menu-bar app that shows your current"
+      }
+     ],
+     "text": {
+      "en": "MeetingBar is a light app for the Mac that sits in the top bar and shows the next calendar meeting.",
+      "it": "MeetingBar è un'app leggera per il Mac che sta nella barra in alto e mostra la prossima riunione del calendario."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+       "lines": "61",
+       "path": "README.md",
+       "quote": "Join the current or next online meeting with one click."
+      }
+     ],
+     "text": {
+      "en": "With one click you can join the meeting happening now or the next one.",
+      "it": "Con un clic puoi entrare nella riunione in corso oppure in quella successiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+       "lines": "69",
+       "path": "README.md",
+       "quote": "Receive macOS notifications before meetings."
+      }
+     ],
+     "text": {
+      "en": "The app can warn you with a system notification before a meeting starts.",
+      "it": "L'app può avvisarti con una notifica del sistema prima dell'inizio di una riunione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "39506b6dbbc5d18ac1b97a94cfec52f7e4dc9ef0",
+       "lines": "45",
+       "path": "README.md",
+       "quote": "connect Google Calendar directly from MeetingBar."
+      }
+     ],
+     "text": {
+      "en": "Calendars come from the Mac calendar or from a connected Google account.",
+      "it": "I calendari arrivano dal calendario del Mac oppure da un account Google collegato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.0.0"
+}

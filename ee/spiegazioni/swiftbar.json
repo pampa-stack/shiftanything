@@ -1,0 +1,555 @@
+{
+ "checked": {
+  "commit": "05cb6cb1123bc7227ee2b39f390f8bccb839fed0",
+  "content_sha256": "868a20eb806e9305d5bb02c81b5b0c986faf4c29fa9f0a0a8befbd517c529ec2"
+ },
+ "commit": "05cb6cb1123bc7227ee2b39f390f8bccb839fed0",
+ "faq": [
+  {
+   "answer": {
+    "en": "It shows small items in the macOS menu bar. Each item comes from a script you write, which can run again at regular intervals.",
+    "it": "Mostra piccole voci nella barra dei menu di macOS. Ciascuna voce nasce da uno script che scrivi tu e che può essere rieseguito a intervalli regolari."
+   },
+   "cites": [
+    {
+     "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "Add custom menu bar programs on macOS in three easy steps:"
+    },
+    {
+     "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+     "lines": "85",
+     "path": "README.md",
+     "quote": "Plugin is an executable script in the language of your choice"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app settings, including the plugin folder, are kept in the macOS preferences. At launch the app starts its automatic update component. There is a setting for crash reports, enabled by default. When you import a plugin from a web address, the app downloads the file.",
+    "it": "Le impostazioni dell'app, inclusa la cartella dei plugin, restano nelle preferenze di macOS. All'avvio l'app avvia il componente di aggiornamento automatico. C'è un'impostazione per le segnalazioni di crash, attiva per impostazione predefinita. Quando importi un plugin da un indirizzo web, l'app scarica il file."
+   },
+   "cites": [
+    {
+     "blob": "f2c2c0ef320103492b6cdabe06d0e346801e76a5",
+     "lines": "213",
+     "path": "SwiftBar/PreferencesStore.swift",
+     "quote": "UserDefaults.standard.setValue(value, forKey: key.rawValue)"
+    },
+    {
+     "blob": "c372a4c21950ceca561fbddc1b58640a837a18a2",
+     "lines": "132",
+     "path": "SwiftBar/AppDelegate.swift",
+     "quote": "try softwareUpdater.start()"
+    },
+    {
+     "blob": "f2c2c0ef320103492b6cdabe06d0e346801e76a5",
+     "lines": "186",
+     "path": "SwiftBar/PreferencesStore.swift",
+     "quote": "collectCrashReports = PreferencesStore.getValue(key: .CollectCrashReports) as? Bool ?? true"
+    },
+    {
+     "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+     "lines": "801",
+     "path": "SwiftBar/Plugin/PluginManger.swift",
+     "quote": "let downloadTask = URLSession.shared.downloadTask(with: url) { fileURL, _, _ in"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running macOS 12 Monterey or later. To create a plugin you need an executable script, written in the language you prefer.",
+    "it": "Serve un computer con macOS 12 Monterey o successivo. Per creare un plugin serve uno script eseguibile, scritto nel linguaggio che preferisci."
+   },
+   "cites": [
+    {
+     "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+     "lines": "28",
+     "path": "README.md",
+     "quote": "Runs on macOS Monterey (12) and later."
+    },
+    {
+     "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+     "lines": "85",
+     "path": "README.md",
+     "quote": "Plugin is an executable script in the language of your choice"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "swiftbar",
+ "model": "claude-haiku-5-5",
+ "release": "v2.1.1",
+ "repo": "https://github.com/swiftbar/SwiftBar",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "15",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "struct PluginFileState: Equatable {"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "16",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "let size: UInt64"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "17",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "let modificationDate: Date?"
+      }
+     ],
+     "text": {
+      "en": "`PluginFileState` holds the size and the modification date of a plugin file.",
+      "it": "`PluginFileState` tiene la dimensione e la data di modifica di un file del plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "278",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "class PluginManager: ObservableObject {"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "296",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "var filePluginStates: [String: PluginFileState] = [:]"
+      }
+     ],
+     "text": {
+      "en": "`PluginManager` keeps in `filePluginStates` a dictionary of `PluginFileState` values with string keys.",
+      "it": "`PluginManager` conserva in `filePluginStates` un dizionario di `PluginFileState` con chiave testuale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2c2c0ef320103492b6cdabe06d0e346801e76a5",
+       "lines": "28",
+       "path": "SwiftBar/PreferencesStore.swift",
+       "quote": "class PreferencesStore: ObservableObject {"
+      },
+      {
+       "blob": "f2c2c0ef320103492b6cdabe06d0e346801e76a5",
+       "lines": "213",
+       "path": "SwiftBar/PreferencesStore.swift",
+       "quote": "UserDefaults.standard.setValue(value, forKey: key.rawValue)"
+      },
+      {
+       "blob": "f2c2c0ef320103492b6cdabe06d0e346801e76a5",
+       "lines": "31",
+       "path": "SwiftBar/PreferencesStore.swift",
+       "quote": "case PluginDirectory"
+      }
+     ],
+     "text": {
+      "en": "`PreferencesStore` saves preferences with `UserDefaults` through the `setValue` method, and the plugin folder has the key `PluginDirectory`.",
+      "it": "`PreferencesStore` salva le preferenze con `UserDefaults` tramite il metodo `setValue`, e la cartella dei plugin ha la chiave `PluginDirectory`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ff4d72096f7562bf3839ea864a1991af1ce9b75e",
+       "lines": "86",
+       "path": "SwiftBar/Utility/RunScript.swift",
+       "quote": "@discardableResult func runScript(to command: String,"
+      },
+      {
+       "blob": "ff4d72096f7562bf3839ea864a1991af1ce9b75e",
+       "lines": "128",
+       "path": "SwiftBar/Utility/RunScript.swift",
+       "quote": "let shell = delegate.prefs.shell"
+      }
+     ],
+     "text": {
+      "en": "`runScript` starts a script as a system process, and the shell to use comes from the preferences.",
+      "it": "`runScript` avvia uno script come processo di sistema, e la shell da usare arriva dalle preferenze."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c3c0f0e41cbdc6811c1206914c7f69295f6fd436",
+       "lines": "3",
+       "path": "SwiftBar/main.swift",
+       "quote": "let delegate = AppDelegate()"
+      },
+      {
+       "blob": "c3c0f0e41cbdc6811c1206914c7f69295f6fd436",
+       "lines": "4",
+       "path": "SwiftBar/main.swift",
+       "quote": "NSApplication.shared.delegate = delegate"
+      },
+      {
+       "blob": "c3c0f0e41cbdc6811c1206914c7f69295f6fd436",
+       "lines": "6",
+       "path": "SwiftBar/main.swift",
+       "quote": "_ = NSApplicationMain(CommandLine.argc, CommandLine.unsafeArgv)"
+      }
+     ],
+     "text": {
+      "en": "The start file creates the object that manages the app, connects it to the application, and then starts the application.",
+      "it": "Il file di avvio crea l'oggetto che gestisce l'app, lo collega all'applicazione e poi avvia l'applicazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "299",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "private static let directoryChangeDebounceInterval: TimeInterval = 0.5"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "849",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "DispatchQueue.main.asyncAfter(deadline: .now() + Self.directoryChangeDebounceInterval, execute: workItem)"
+      }
+     ],
+     "text": {
+      "en": "When files in the plugin folder change, the app waits half a second and then reloads the plugins.",
+      "it": "Quando i file nella cartella dei plugin cambiano, l'app aspetta mezzo secondo e poi ricarica i plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2c2c0ef320103492b6cdabe06d0e346801e76a5",
+       "lines": "213",
+       "path": "SwiftBar/PreferencesStore.swift",
+       "quote": "UserDefaults.standard.setValue(value, forKey: key.rawValue)"
+      }
+     ],
+     "text": {
+      "en": "The app settings are saved in the macOS preferences.",
+      "it": "Le impostazioni dell'app vengono salvate nelle preferenze di macOS."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "71e3d435bff2b22e3df36691000e9e091b05e678",
+       "lines": "46",
+       "path": "SwiftBar/Utility/String+ANSIColor.swift",
+       "quote": "func colorizedWithANSIColor() -> NSMutableAttributedString {"
+      },
+      {
+       "blob": "71e3d435bff2b22e3df36691000e9e091b05e678",
+       "lines": "75",
+       "path": "SwiftBar/Utility/String+ANSIColor.swift",
+       "quote": "mutating func attributesForANSICodes(codes: String) {"
+      }
+     ],
+     "text": {
+      "en": "`colorizedWithANSIColor` returns an attributed text built from a string containing ANSI codes.",
+      "it": "`colorizedWithANSIColor` restituisce un testo con attributi a partire da una stringa con codici ANSI."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "71e3d435bff2b22e3df36691000e9e091b05e678",
+       "lines": "3",
+       "path": "SwiftBar/Utility/String+ANSIColor.swift",
+       "quote": "private var ANSIForeground: [Int: NSColor] = ["
+      },
+      {
+       "blob": "71e3d435bff2b22e3df36691000e9e091b05e678",
+       "lines": "7",
+       "path": "SwiftBar/Utility/String+ANSIColor.swift",
+       "quote": "31: .systemRed,"
+      }
+     ],
+     "text": {
+      "en": "`ANSIForeground` maps text codes to NSColor values, for example code 31 to the system red.",
+      "it": "`ANSIForeground` associa i codici del testo a colori NSColor, per esempio il codice 31 al rosso di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35951737fd051b4f846ecd341812f020cce131e7",
+       "lines": "8",
+       "path": "SwiftBar/Utility/NSColor.swift",
+       "quote": "public static func webColor(from colorString: String?) -> NSColor? {"
+      },
+      {
+       "blob": "35951737fd051b4f846ecd341812f020cce131e7",
+       "lines": "12",
+       "path": "SwiftBar/Utility/NSColor.swift",
+       "quote": "return fromHexString(hex: colorString)"
+      },
+      {
+       "blob": "35951737fd051b4f846ecd341812f020cce131e7",
+       "lines": "4",
+       "path": "SwiftBar/Utility/NSColor.swift",
+       "quote": "private static let cssColors: [String: String] = ["
+      }
+     ],
+     "text": {
+      "en": "`webColor` uses `fromHexString` for values that start with a hash sign and looks up names in the `cssColors` table.",
+      "it": "`webColor` usa `fromHexString` per i valori che iniziano con il cancelletto e cerca i nomi nella tabella `cssColors`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+       "lines": "4",
+       "path": "SwiftBar/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"idiom\" : \"universal\""
+      }
+     ],
+     "text": {
+      "en": "The AccentColor folder in the asset catalogue has one universal entry with no colour values.",
+      "it": "La cartella AccentColor del catalogo risorse ha una sola voce universale senza valori di colore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "71e3d435bff2b22e3df36691000e9e091b05e678",
+       "lines": "7",
+       "path": "SwiftBar/Utility/String+ANSIColor.swift",
+       "quote": "31: .systemRed,"
+      },
+      {
+       "blob": "71e3d435bff2b22e3df36691000e9e091b05e678",
+       "lines": "8",
+       "path": "SwiftBar/Utility/String+ANSIColor.swift",
+       "quote": "32: .systemGreen,"
+      }
+     ],
+     "text": {
+      "en": "Coloured text in menu items uses macOS system colours, for example red and green for ANSI codes.",
+      "it": "Il testo colorato nelle voci usa colori di sistema di macOS, per esempio rosso e verde per i codici ANSI."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35951737fd051b4f846ecd341812f020cce131e7",
+       "lines": "8",
+       "path": "SwiftBar/Utility/NSColor.swift",
+       "quote": "public static func webColor(from colorString: String?) -> NSColor? {"
+      },
+      {
+       "blob": "35951737fd051b4f846ecd341812f020cce131e7",
+       "lines": "11",
+       "path": "SwiftBar/Utility/NSColor.swift",
+       "quote": "if colorString.hasPrefix(\"#\") {"
+      },
+      {
+       "blob": "35951737fd051b4f846ecd341812f020cce131e7",
+       "lines": "4",
+       "path": "SwiftBar/Utility/NSColor.swift",
+       "quote": "private static let cssColors: [String: String] = ["
+      }
+     ],
+     "text": {
+      "en": "A menu item colour can be a hex code that starts with a hash sign, or a colour name.",
+      "it": "Il colore di una voce può essere un codice esadecimale che inizia con il cancelletto, oppure un nome di colore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "183",
+       "path": "README.md",
+       "quote": "Current macOS appearance"
+      },
+      {
+       "blob": "d667addbfce62ec80cfc457253cf1ce410344355",
+       "lines": "212",
+       "path": "SwiftBar/Plugin/Plugin.swift",
+       "quote": "Environment.Variables.osAppearance.rawValue: AppShared.isDarkTheme"
+      }
+     ],
+     "text": {
+      "en": "The app reads whether macOS is in light or dark mode and passes it to the script as a variable, so the script can adapt its colours.",
+      "it": "L'app legge se macOS è in modalità chiara o scura e lo passa allo script come variabile, così lo script può adattare i colori."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "278",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "class PluginManager: ObservableObject {"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "613",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "let discoveredFilePlugins = getPluginList()"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "614",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "let freshFilePlugins = getLoadablePluginList(from: discoveredFilePlugins)"
+      }
+     ],
+     "text": {
+      "en": "`PluginManager` collects the files with `getPluginList` and filters them with `getLoadablePluginList` before loading.",
+      "it": "`PluginManager` raccoglie i file con `getPluginList` e li filtra con `getLoadablePluginList` prima di caricarli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "606",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "func loadPlugins() {"
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "643",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "let fileSyncResult = syncFilePlugins("
+      },
+      {
+       "blob": "6b614006fa811382318baeb44295f4fc1faaba72",
+       "lines": "646",
+       "path": "SwiftBar/Plugin/PluginManger.swift",
+       "quote": "previousFileStates: filePluginStates,"
+      }
+     ],
+     "text": {
+      "en": "`loadPlugins` calls `syncFilePlugins` with the previous file states, to decide which plugins to load again.",
+      "it": "`loadPlugins` chiama `syncFilePlugins` passandogli lo stato precedente dei file, per decidere quali plugin caricare di nuovo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5570aa52f9b6b285811852aa705f6ac924da608c",
+       "lines": "5",
+       "path": "SwiftBar/Plugin/ExecutablePlugin.swift",
+       "quote": "class ExecutablePlugin: TimerArmingPlugin {"
+      },
+      {
+       "blob": "5570aa52f9b6b285811852aa705f6ac924da608c",
+       "lines": "168",
+       "path": "SwiftBar/Plugin/ExecutablePlugin.swift",
+       "quote": "func invoke() -> String? {"
+      },
+      {
+       "blob": "5570aa52f9b6b285811852aa705f6ac924da608c",
+       "lines": "171",
+       "path": "SwiftBar/Plugin/ExecutablePlugin.swift",
+       "quote": "let out = try runScript(to: file, env: env,"
+      }
+     ],
+     "text": {
+      "en": "`ExecutablePlugin` runs the script with `runScript` inside the `invoke` method.",
+      "it": "`ExecutablePlugin` esegue lo script con `runScript` dentro il metodo `invoke`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "Add custom menu bar programs on macOS in three easy steps:"
+      },
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "47",
+       "path": "README.md",
+       "quote": "To add a new plugin to SwiftBar, you need to create an executable script"
+      }
+     ],
+     "text": {
+      "en": "The app places small items in the macOS menu bar. Each item comes from a script you write and put in a folder.",
+      "it": "L'app mette piccole voci nella barra dei menu di macOS. Ciascuna voce nasce da uno script che scrivi tu e metti in una cartella."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "69",
+       "path": "README.md",
+       "quote": "Refresh interval (optional). Should be a number"
+      },
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "79",
+       "path": "README.md",
+       "quote": "Example filename: `date.1m.sh`"
+      }
+     ],
+     "text": {
+      "en": "The file name can hold the refresh time: in date.1m.sh, the part 1m makes the script run again at one-minute intervals.",
+      "it": "Il nome del file può contenere il tempo di aggiornamento: in date.1m.sh la parte 1m fa rieseguire lo script a intervalli di un minuto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "94",
+       "path": "README.md",
+       "quote": "responsible for what you see in the menu bar"
+      },
+      {
+       "blob": "3c7b52a4724e46f9827628fc3239090af97107c6",
+       "lines": "97",
+       "path": "README.md",
+       "quote": "is everything before first"
+      }
+     ],
+     "text": {
+      "en": "Lines printed before the first divider become the title in the bar; the lines after it become the menu that opens on click.",
+      "it": "Le righe stampate prima del primo trattino diventano il titolo nella barra; quelle dopo diventano il menu che si apre al clic."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.1.1"
+}

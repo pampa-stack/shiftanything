@@ -1,0 +1,555 @@
+{
+ "checked": {
+  "commit": "4092e306ab6cfa9748875053fbb41c4c7cd5af2d",
+  "content_sha256": "1366b5ab2d5852f4f590b15ac2059e8c4e361f5a319719b1ff003344275c7f05"
+ },
+ "commit": "4092e306ab6cfa9748875053fbb41c4c7cd5af2d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to manage a firewall and a computer's network from a panel in the browser. The project describes it as an open source firewall.",
+    "it": "Serve a gestire un firewall e la rete di un computer da un pannello nel browser. Il progetto la descrive come firewall open source."
+   },
+   "cites": [
+    {
+     "blob": "5b6f03d2e6eff99d0f516dcb2a732d8e198076de",
+     "lines": "6",
+     "path": "README.md",
+     "quote": "creating the best open source firewall available."
+    },
+    {
+     "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+     "lines": "90",
+     "path": "src/etc/rc.bootup",
+     "quote": "interfaces_configure(true);"
+    },
+    {
+     "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
+     "lines": "20",
+     "path": "src/www/head.inc",
+     "quote": "<!doctype html>"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in a configuration file inside the system's folder. Crash reports are sent when the user chooses to send them, to an online service. The sample configuration also lists online time servers.",
+    "it": "Le impostazioni stanno in un file di configurazione nella cartella del sistema. Le segnalazioni di crash vengono inviate quando l'utente sceglie di inviarle, a un servizio online. La configurazione di esempio indica anche server dell'orario online."
+   },
+   "cites": [
+    {
+     "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+     "lines": "320",
+     "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+     "quote": "$this->config_file = $app->application->configDir . '/config.xml';"
+    },
+    {
+     "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+     "lines": "117",
+     "path": "src/www/crash_reporter.php",
+     "quote": "if ($pconfig['Submit'] == 'yes') {"
+    },
+    {
+     "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+     "lines": "70",
+     "path": "src/www/crash_reporter.php",
+     "quote": "curl_setopt($ch, CURLOPT_URL, 'https://crash.opnsense.org/');"
+    },
+    {
+     "blob": "fd5a84fe61012c1090281f9dea301a1747badacb",
+     "lines": "28",
+     "path": "src/etc/config.xml.sample",
+     "quote": "<timeservers>0.opnsense.pool.ntp.org 1.opnsense.pool.ntp.org"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer or virtual machine with network interfaces to assign: at startup the system reports when they are missing. The panel opens in a web browser, and the sample configuration uses an encrypted connection.",
+    "it": "Serve un computer o una macchina virtuale con interfacce di rete da assegnare: all'avvio il sistema segnala quando mancano. Il pannello si apre da un browser web e la configurazione di esempio usa una connessione cifrata."
+   },
+   "cites": [
+    {
+     "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+     "lines": "74",
+     "path": "src/etc/rc.bootup",
+     "quote": "Default interfaces not found -- Running interface assignment option."
+    },
+    {
+     "blob": "fd5a84fe61012c1090281f9dea301a1747badacb",
+     "lines": "30",
+     "path": "src/etc/config.xml.sample",
+     "quote": "<protocol>https</protocol>"
+    },
+    {
+     "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
+     "lines": "20",
+     "path": "src/www/head.inc",
+     "quote": "<!doctype html>"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "opnsense",
+ "model": "claude-haiku-5-5",
+ "release": "26.7.10",
+ "repo": "https://github.com/opnsense/core",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "43",
+       "path": "src/www/guiconfig.inc",
+       "quote": "require_once('csrf.inc');"
+      },
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "46",
+       "path": "src/www/guiconfig.inc",
+       "quote": "header('X-Frame-Options: SAMEORIGIN');"
+      }
+     ],
+     "text": {
+      "en": "`guiconfig.inc` loads `csrf.inc` and then sets security headers such as `X-Frame-Options`.",
+      "it": "`guiconfig.inc` carica `csrf.inc` e poi imposta intestazioni di sicurezza come `X-Frame-Options`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d92f3471e15fbf9676ed5f8fc09b0c4531f9e0c6",
+       "lines": "100",
+       "path": "src/www/index.php",
+       "quote": "header('Location: /ui/core/dashboard');"
+      }
+     ],
+     "text": {
+      "en": "`index.php` sends the browser to the `dashboard` page using a `Location` header.",
+      "it": "`index.php` invia il browser alla pagina `dashboard` con un'intestazione `Location`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+       "lines": "117",
+       "path": "src/www/crash_reporter.php",
+       "quote": "if ($pconfig['Submit'] == 'yes') {"
+      },
+      {
+       "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+       "lines": "160",
+       "path": "src/www/crash_reporter.php",
+       "quote": "upload_crash_report($files_to_upload, $user_agent);"
+      }
+     ],
+     "text": {
+      "en": "`crash_reporter` calls `upload_crash_report` in the branch where `Submit` equals `yes`.",
+      "it": "`crash_reporter` chiama `upload_crash_report` nel ramo in cui `Submit` vale `yes`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d765f5675a551b45f1a6f94bb9bc7f2332d5f18d",
+       "lines": "42",
+       "path": "src/opnsense/mvc/app/controllers/OPNsense/Base/ApiControllerBase.php",
+       "quote": "class ApiControllerBase extends ControllerRoot"
+      },
+      {
+       "blob": "d765f5675a551b45f1a6f94bb9bc7f2332d5f18d",
+       "lines": "47",
+       "path": "src/opnsense/mvc/app/controllers/OPNsense/Base/ApiControllerBase.php",
+       "quote": "var $max_configd_streams = 15;"
+      }
+     ],
+     "text": {
+      "en": "`ApiControllerBase` extends `ControllerRoot` and sets `max_configd_streams` to 15.",
+      "it": "`ApiControllerBase` estende `ControllerRoot` e fissa `max_configd_streams` a 15."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+       "lines": "31",
+       "path": "src/www/crash_reporter.php",
+       "quote": "require_once 'guiconfig.inc';"
+      }
+     ],
+     "text": {
+      "en": "The crash report page loads the shared guiconfig.inc file near the start.",
+      "it": "La pagina delle segnalazioni di crash carica all'inizio il file comune guiconfig.inc."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "42",
+       "path": "src/www/guiconfig.inc",
+       "quote": "CSRF BEGIN: CHECK MUST BE EXECUTED FIRST; NO EXCEPTIONS"
+      },
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "43",
+       "path": "src/www/guiconfig.inc",
+       "quote": "require_once('csrf.inc');"
+      }
+     ],
+     "text": {
+      "en": "A security check against forged requests must run before everything else, as a code comment says.",
+      "it": "Un controllo di sicurezza contro richieste falsificate deve girare prima del resto, come indica un commento del codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d92f3471e15fbf9676ed5f8fc09b0c4531f9e0c6",
+       "lines": "100",
+       "path": "src/www/index.php",
+       "quote": "header('Location: /ui/core/dashboard');"
+      }
+     ],
+     "text": {
+      "en": "The start page sends the user to the dashboard.",
+      "it": "La pagina iniziale invia l'utente alla dashboard."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "94",
+       "path": "src/www/guiconfig.inc",
+       "quote": "function get_themed_filename($url, $exists = false)"
+      },
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "104",
+       "path": "src/www/guiconfig.inc",
+       "quote": "foreach ([\"/themes/{$theme}/build/\", '/'] as $pattern) {"
+      }
+     ],
+     "text": {
+      "en": "`get_themed_filename` tries the theme's build folder first and then the root.",
+      "it": "`get_themed_filename` prova prima la cartella build del tema e poi la radice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
+       "lines": "37",
+       "path": "src/www/head.inc",
+       "quote": "cache_safe(get_themed_filename('/css/main.css'))"
+      }
+     ],
+     "text": {
+      "en": "`head.inc` loads `main.css` through `get_themed_filename`.",
+      "it": "`head.inc` carica `main.css` tramite `get_themed_filename`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e8efb62174a54895b0cfd7f6b683c76819e980e8",
+       "lines": "82",
+       "path": "src/opnsense/www/js/opnsense_theme.js",
+       "quote": "$nav.css('width', '415px');"
+      }
+     ],
+     "text": {
+      "en": "`opnsense_theme.js` widens the sidebar to 415px when the mouse enters.",
+      "it": "`opnsense_theme.js` porta la barra laterale a 415px quando il mouse entra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "01b5056210052ecf2416989c490b83d538e5303f",
+       "lines": "1",
+       "path": "src/opnsense/www/themes/opnsense-auto/build/css.link",
+       "quote": "../../opnsense/build/css"
+      }
+     ],
+     "text": {
+      "en": "`css.link` points to the build folder of the standard theme.",
+      "it": "`css.link` punta alla cartella di build del tema standard."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fd5a84fe61012c1090281f9dea301a1747badacb",
+       "lines": "4",
+       "path": "src/etc/config.xml.sample",
+       "quote": "<theme>opnsense</theme>"
+      },
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "98",
+       "path": "src/www/guiconfig.inc",
+       "quote": "$theme = 'opnsense';"
+      }
+     ],
+     "text": {
+      "en": "The look of the interface depends on the theme chosen in the configuration, and the standard theme is called opnsense.",
+      "it": "L'aspetto dell'interfaccia dipende dal tema scelto nella configurazione, e il tema standard si chiama opnsense."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "94",
+       "path": "src/www/guiconfig.inc",
+       "quote": "function get_themed_filename($url, $exists = false)"
+      },
+      {
+       "blob": "08b680ff7e73fd5826b4a55463fae80aabbb57bb",
+       "lines": "104",
+       "path": "src/www/guiconfig.inc",
+       "quote": "foreach ([\"/themes/{$theme}/build/\", '/'] as $pattern) {"
+      }
+     ],
+     "text": {
+      "en": "If the theme does not have a file, the interface uses the one from the standard folder.",
+      "it": "Se il tema non ha un file, l'interfaccia usa quello della cartella standard."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
+       "lines": "37",
+       "path": "src/www/head.inc",
+       "quote": "cache_safe(get_themed_filename('/css/main.css'))"
+      }
+     ],
+     "text": {
+      "en": "The base style of the pages is loaded from the main.css file of the theme.",
+      "it": "Lo stile di base delle pagine viene caricato dal file main.css del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "17315ee560a5b4e7ca1cc1888177e8cde72091ef",
+       "lines": "1",
+       "path": "src/opnsense/www/js/theme.js",
+       "quote": "/* Empty placeholder for theme javascript override */"
+      },
+      {
+       "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
+       "lines": "120",
+       "path": "src/www/head.inc",
+       "quote": "get_themed_filename('/js/theme.js', true)"
+      }
+     ],
+     "text": {
+      "en": "The theme's JavaScript file is a placeholder meant for customizing behavior.",
+      "it": "Il file JavaScript del tema è un segnaposto, pensato per personalizzare il comportamento."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+       "lines": "49",
+       "path": "src/etc/rc.bootup",
+       "quote": "foreach ($inc_files as $inc_file) {"
+      },
+      {
+       "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+       "lines": "50",
+       "path": "src/etc/rc.bootup",
+       "quote": "require_once $inc_file;"
+      }
+     ],
+     "text": {
+      "en": "The `rc.bootup` script loads the system files with `require_once` inside a loop.",
+      "it": "Lo script `rc.bootup` carica con `require_once` i file di sistema in un ciclo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+       "lines": "89",
+       "path": "src/etc/rc.bootup",
+       "quote": "interfaces_hardware(true);"
+      },
+      {
+       "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+       "lines": "90",
+       "path": "src/etc/rc.bootup",
+       "quote": "interfaces_configure(true);"
+      }
+     ],
+     "text": {
+      "en": "In `rc.bootup`, `interfaces_hardware` is called before `interfaces_configure`.",
+      "it": "In `rc.bootup`, `interfaces_hardware` viene chiamata prima di `interfaces_configure`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+       "lines": "39",
+       "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+       "quote": "class Config extends Singleton"
+      },
+      {
+       "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+       "lines": "320",
+       "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+       "quote": "$this->config_file = $app->application->configDir . '/config.xml';"
+      }
+     ],
+     "text": {
+      "en": "The `Config` class uses the `config.xml` file as its configuration, in the application's configuration folder.",
+      "it": "La classe `Config` usa il file `config.xml` come configurazione, nella cartella di configurazione dell'applicazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+       "lines": "315",
+       "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+       "quote": "protected function init()"
+      },
+      {
+       "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+       "lines": "326",
+       "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+       "quote": "} catch (\\Exception $e) {"
+      },
+      {
+       "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+       "lines": "336",
+       "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+       "quote": "$this->restoreBackup($backup);"
+      }
+     ],
+     "text": {
+      "en": "If reading the file fails, `init` tries to restore a backup using `restoreBackup`.",
+      "it": "Se la lettura del file fallisce, `init` prova a ripristinare un backup con `restoreBackup`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5b6f03d2e6eff99d0f516dcb2a732d8e198076de",
+       "lines": "6",
+       "path": "README.md",
+       "quote": "creating the best open source firewall available."
+      },
+      {
+       "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
+       "lines": "20",
+       "path": "src/www/head.inc",
+       "quote": "<!doctype html>"
+      }
+     ],
+     "text": {
+      "en": "OPNsense is an open source firewall that you manage from a panel in the browser.",
+      "it": "OPNsense è un firewall open source che si gestisce da un pannello nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+       "lines": "88",
+       "path": "src/etc/rc.bootup",
+       "quote": "apply default policy before interface setup"
+      },
+      {
+       "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+       "lines": "90",
+       "path": "src/etc/rc.bootup",
+       "quote": "interfaces_configure(true);"
+      }
+     ],
+     "text": {
+      "en": "At startup the system first applies the firewall's default policy, then sets up the network interfaces.",
+      "it": "All'avvio il sistema applica prima la politica predefinita del firewall, poi configura le interfacce di rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+       "lines": "127",
+       "path": "src/www/crash_reporter.php",
+       "quote": "write_config('Updated crash reporter contact email.');"
+      },
+      {
+       "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
+       "lines": "320",
+       "path": "src/opnsense/mvc/app/library/OPNsense/Core/Config.php",
+       "quote": "$this->config_file = $app->application->configDir . '/config.xml';"
+      }
+     ],
+     "text": {
+      "en": "Settings are saved in a configuration file: for example, the contact email for crash reports is written there.",
+      "it": "Le impostazioni si salvano in un file di configurazione: per esempio il contatto email per le segnalazioni di crash viene scritto lì."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+       "lines": "117",
+       "path": "src/www/crash_reporter.php",
+       "quote": "if ($pconfig['Submit'] == 'yes') {"
+      },
+      {
+       "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
+       "lines": "70",
+       "path": "src/www/crash_reporter.php",
+       "quote": "curl_setopt($ch, CURLOPT_URL, 'https://crash.opnsense.org/');"
+      }
+     ],
+     "text": {
+      "en": "A crash report is sent when the user chooses to submit it from the dedicated page.",
+      "it": "Una segnalazione di crash viene inviata quando l'utente sceglie di inviarla dalla pagina dedicata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "26.7.10"
+}

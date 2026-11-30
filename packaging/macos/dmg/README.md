@@ -7,8 +7,8 @@ these files into the image; nothing here is generated at build time, so the DMG 
 
 | File | What |
 |---|---|
-| `background.svg` | Source of the background: the ArtCraft mark in black (`docs/brand/artcraft-mark-black.svg`, linked, not copied) whole on the mark's blue (`#4e7bfb`), Ink and Paper. The mark is a trademark: it stays exactly as supplied, never cropped or recoloured (`docs/brand/LICENSE-brand.txt`), unlike the cropped icons on the other apps' DMGs. Its text (Inter, Geist Mono from `assets/fonts`) is outlined, so rendering it needs no fonts. No paper grain: noise doesn't compress, and this keeps `background.tiff` small. |
-| `background.tiff` | The background at 1x (660 × 400 px, 72 dpi) and 2x (1320 × 800 px, 144 dpi) in one HiDPI TIFF (16-colour palette, Deflate, sRGB). Goes to `.background/background.tiff`. |
+| `background.svg` | Source of the background: the Sh*ftAnything icon (`assets/shiftanything/icon.png`, linked, not copied) as a rounded badge on a navy panel, then Ink and Paper. No ArtCraft mark or logo (#151): `tools/tests/test_icone_marchio.py` checks it. Its text says «Sh*ftAnything», «LAUNCHER» and the install hint, the same words as the MSI wizard's art; it is outlined (Inter and Geist Mono from `assets/fonts`), so rendering it needs no fonts. No paper grain: noise doesn't compress, and this keeps `background.tiff` small. |
+| `background.tiff` | The background at 1x (660 × 400 px, 72 dpi) and 2x (1320 × 800 px, 144 dpi) in one HiDPI TIFF (192-colour palette: the icon has gradients, Deflate, sRGB). Goes to `.background/background.tiff`. |
 | `dmg-layout.DS_Store` | Finder's view settings for the volume: window size, icon size 128, ArtCraft Launcher.app at (326, 205), `Applications` at (574, 205), and the background. Goes to `.DS_Store` in the image; named so it isn't mistaken for (or ignored like) a Finder-generated `.DS_Store`. |
 | `generate.py` | Writes `background.tiff` and `dmg-layout.DS_Store` from the SVG and the layout above. |
 
@@ -40,7 +40,7 @@ Both outputs are byte-for-byte reproducible and carry nothing from the machine t
 SVG renders without any fonts, and `dmg-layout.DS_Store` is written from scratch, its background
 alias holding only the volume name and `/.background/background.tiff`. If you add text to the SVG,
 outline it (`usvg --skip-system-fonts --use-font-file assets/fonts/Inter-Variable.ttf
---use-font-file assets/fonts/GeistMono-Variable.ttf` converts text to paths). The window is
+--use-font-file assets/fonts/GeistMono-Variable.ttf` converts text to paths: put the `<text>` elements alone in a copy of the SVG, run usvg on it and paste its `<g id="text">` group back; usvg on the whole file would embed the icon). The window is
 660 × 432 with Finder's 32 pt title bar; the content area is 660 × 400.
 
 This follows the other Craft apps' `packaging/macos/dmg/` (storytold/wordcraft#21,

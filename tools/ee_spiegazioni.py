@@ -184,8 +184,10 @@ def resolve_source(card, protocols=("https",)):
     row = source_row(card)
     if row.get("tag") not in (None, "ultima-stabile"):
         # Un tag fisso vale per una sola versione della scheda: se la scheda va avanti, la riga si rifà a mano, mai si spiega codice vecchio in silenzio.
-        if row.get("versione") != card["release"]["version"]:
-            raise Refused(f"{card.get('id')}: la riga di ee/sorgenti.json è per la versione {row.get('versione')!r}, la scheda è alla {card['release']['version']!r}: aggiorna il tag")
+        if not isinstance(row["tag"], str):
+            raise Refused(f"{card.get('id')}: il tag di ee/sorgenti.json non è un testo")
+        if row.get("versione") != (card.get("release") or {}).get("version"):
+            raise Refused(f"{card.get('id')}: la riga di ee/sorgenti.json è per la versione {row.get('versione')!r}, la scheda è alla {(card.get('release') or {}).get('version')!r}: aggiorna il tag")
         return {"repo": url, "tag": row["tag"], "commit": resolve_commit(url, row["tag"], protocols=protocols), "rule": "fisso"}
     if row.get("tag") == "ultima-stabile":
         # La versione della scheda non è del codice: un tag con lo stesso nome nel repo del codice sarebbe un'altra cosa.

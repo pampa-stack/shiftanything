@@ -734,6 +734,9 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         self.write_sources({"alfa": {k: v for k, v in riga.items() if k != "versione"}})
         with self.assertRaises(cr.Refused):
             self.resolve(card)
+        self.write_sources({"alfa": {**riga, "tag": 5}})
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
 
     def test_una_versione_corta_non_cerca_il_suffisso(self):
         git(self.local[self.CODICE], "tag", "cli-5.3")

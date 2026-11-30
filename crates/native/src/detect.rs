@@ -322,6 +322,7 @@ pub mod macos {
             location: path.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })
@@ -1148,6 +1149,7 @@ pub mod freebsd {
             location: bin.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })

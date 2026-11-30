@@ -1,7 +1,7 @@
 """Le sezioni App · AI · Explain · Creator | Prompticraft nelle pagine Tauri (#115), con i componenti che ci sono (`specs/sezioni-nuove/DESIGN.md`).
 
 Doop disegna le schede (anche quelle AI: `ai_scheda.py` e `ai_pagine.py`); qui si aggiunge solo ciò che serve a separare le sezioni:
-- la barra delle sezioni (`nav`), con App e AI accese e Explain, Creator e Prompticraft spente con «In arrivo»;
+- la barra delle sezioni (`nav`), con App accesa e AI, Explain, Creator e Prompticraft spente con «In arrivo» (0.23: la sezione AI non era nella 0.22 e Pampa non l'ha ancora approvata su Doop);
 - `data-sections` su ogni opzione dei filtri e su ogni voce della barra laterale, `data-only-section` sugli elementi che esistono in una
   sezione sola (schede Le mie app, SH*FTER, Trova app e Kit nella sezione App; Installati, Starter kit e Classifica spente, il selettore
   delle spiegazioni, il segmento per tipo e i filtri per stelle, livello e programma nella sezione AI);
@@ -30,7 +30,7 @@ PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 # (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
-    ("ai", {"it": "AI", "en": "AI"}, True),
+    ("ai", {"it": "AI", "en": "AI"}, False),
     ("explain", {"it": "Explain", "en": "Explain"}, False),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
     ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, False),

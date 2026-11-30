@@ -55,7 +55,7 @@ class Pagine(unittest.TestCase):
                     self.assertIn(parola, bottone.lower())
                 self.assertNotIn(f'data-native-app="{identificativo}"', pagina)
 
-    def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_tre_sono_spente(self):
+    def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_quattro_sono_spente(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
             barra = re.search(r'<nav class="sections" aria-label="([^"]+)">(.*?)</nav>', pagina, re.S)
@@ -75,10 +75,10 @@ class Pagine(unittest.TestCase):
                 if not acceso:
                     self.assertIn("aria-describedby=\"section-soon-note\"", attributi)
                     self.assertRegex(testo, "In arrivo|Coming soon")
-            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 2, nome)
-            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 3, nome)
+            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 1, nome)
+            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 4, nome)
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator", "prompticraft"])
-        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai"])
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app"])
 
     def test_le_schede_della_sezione_ai_che_non_ci_sono_ancora_sono_spente_e_lo_dicono(self):
         for nome in ("it", "en"):

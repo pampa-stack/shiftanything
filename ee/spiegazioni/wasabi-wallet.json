@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "86ea7242ca218c1d576db2756bb22dc165cc7325",
-  "content_sha256": "fb7635c5c0db33e9258ea86639a5767a0b2d1f094ea57ec1a1bc2711c0be301c"
+  "content_sha256": "87cb85cfc08dd2efc9d2466ef1b9f26e844e99d117a20ffb4755641842a9fa4a"
  },
  "commit": "86ea7242ca218c1d576db2756bb22dc165cc7325",
  "faq": [
@@ -25,33 +25,33 @@
   },
   {
    "answer": {
-    "en": "Your data stays in the program data folder, which the code builds from a subfolder named WalletWasabi with a Client folder inside. Settings and local data are kept there. The program uses online services to check for updates, which is enabled by default, and for the bitcoin to dollar rate.",
-    "it": "I dati restano nella cartella dati del programma, che il codice costruisce a partire da una sottocartella chiamata WalletWasabi con dentro Client: lì stanno le impostazioni e i dati locali. Il programma usa servizi online per controllare gli aggiornamenti, attivi di default, e per il cambio tra bitcoin e dollaro."
+    "en": "Your data sits in a user folder. On Windows it is a Client subfolder inside a WalletWasabi folder, in the application data area; on Linux and macOS it is a hidden, lowercase folder in the home directory named with a leading dot, walletwasabi, containing client. Settings and local data are kept there. Update checks require the anonymity network, which is enabled by default.",
+    "it": "I dati stanno in una cartella dell'utente. Su Windows è una sottocartella chiamata Client dentro la cartella WalletWasabi, nella cartella delle app dell'utente; su Linux e macOS è una cartella nascosta nella home, tutta in minuscolo, chiamata walletwasabi con dentro client. Lì stanno le impostazioni e i dati locali. Il controllo degli aggiornamenti richiede la rete anonima, che è attiva di default."
    },
    "cites": [
     {
-     "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
-     "lines": "155",
-     "path": "WalletWasabi.Client/Configuration/Config.cs",
-     "quote": "EnvironmentHelpers.GetDataDir(Path.Combine(\"WalletWasabi\", \"Client\"))"
+     "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+     "lines": "41",
+     "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+     "quote": "directory = Path.Combine(localAppData, appName);"
     },
     {
-     "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
-     "lines": "527",
-     "path": "WalletWasabi.Client/Global.cs",
-     "quote": "Service(\"Wasabi Version AutoUpdater\","
+     "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+     "lines": "29",
+     "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+     "quote": "directory = Path.Combine(home, \".\" + appName.ToLowerInvariant());"
     },
     {
      "blob": "96fe62d1230310c7b4ede7a84c4f1c30c605305e",
-     "lines": "22",
+     "lines": "19",
      "path": "WalletWasabi.Client/Configuration/PersistentConfigManager.cs",
-     "quote": "DownloadNewVersion : true,"
+     "quote": "UseTor : GetDefaultTorMode(),"
     },
     {
-     "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
-     "lines": "109",
-     "path": "WalletWasabi.Client/Configuration/Config.cs",
-     "quote": "The BTC/USD exchange rate provider. Available providers are MempoolSpace (default), Gemini"
+     "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+     "lines": "506",
+     "path": "WalletWasabi.Client/Global.cs",
+     "quote": "Logger.LogInfo(\"Update manager requires Tor. Aborting...\");"
     }
    ],
    "question": {
@@ -221,21 +221,27 @@
     {
      "cites": [
       {
-       "blob": "1a98e6a942472a9a696644e12ccde9a17cfed314",
-       "lines": "155",
-       "path": "WalletWasabi.Client/Configuration/Config.cs",
-       "quote": "EnvironmentHelpers.GetDataDir(Path.Combine(\"WalletWasabi\", \"Client\"))"
+       "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+       "lines": "41",
+       "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+       "quote": "directory = Path.Combine(localAppData, appName);"
       },
       {
-       "blob": "d80dffd331db086831e7827f4b3336231ace821b",
+       "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
        "lines": "29",
-       "path": "WalletWasabi.Client/WasabiApplication.cs",
-       "quote": "Directory.CreateDirectory(Config.DataDir);"
+       "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+       "quote": "directory = Path.Combine(home, \".\" + appName.ToLowerInvariant());"
+      },
+      {
+       "blob": "57f9c9fdcb25ab6d348aa886f3f749559a705e6e",
+       "lines": "55",
+       "path": "WalletWasabi/Helpers/EnvironmentHelpers.cs",
+       "quote": "Directory.CreateDirectory(directory);"
       }
      ],
      "text": {
-      "en": "Program data lives in a dedicated folder whose location the program computes, and the folder is created if it is missing.",
-      "it": "I dati del programma stanno in una cartella dedicata, il cui percorso viene calcolato dal programma e creata se manca."
+      "en": "Program data lives in a user folder whose path differs between Windows and other systems, and the code creates it when missing.",
+      "it": "I dati del programma stanno in una cartella dell'utente, con un percorso diverso tra Windows e gli altri sistemi, e il codice la crea se manca."
      }
     },
     {
@@ -476,14 +482,20 @@
       },
       {
        "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "604",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "await ConfigureSynchronizerAsync(linkedCtsToken).ConfigureAwait(false);"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
        "lines": "623",
        "path": "WalletWasabi.Client/Global.cs",
        "quote": "await HostedServices.StartAllAsync(linkedCtsToken)"
       }
      ],
      "text": {
-      "en": "The `InitializeAsync` method of the `Global` class waits in parallel for the anonymity network process manager and the store setup, then calls `HostedServices.StartAllAsync`.",
-      "it": "Il metodo `InitializeAsync` della classe `Global` attende in parallelo il gestore del processo della rete anonima e l'inizializzazione dello store, poi chiama `HostedServices.StartAllAsync`."
+      "en": "The `InitializeAsync` method of the `Global` class waits in parallel for the anonymity network process manager and the store setup, among other steps configures the synchronizer, and then calls `HostedServices.StartAllAsync`.",
+      "it": "Il metodo `InitializeAsync` della classe `Global` attende in parallelo il gestore del processo della rete anonima e l'inizializzazione dello store, tra l'altro configura il sincronizzatore, e poi chiama `HostedServices.StartAllAsync`."
      }
     },
     {
@@ -554,14 +566,20 @@
       },
       {
        "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
+       "lines": "762",
+       "path": "WalletWasabi.Client/Global.cs",
+       "quote": "if (Network != Network.RegTest)"
+      },
+      {
+       "blob": "7e9b467a0e3e8f6f3399e1efd226f4e7e9ecee9c",
        "lines": "764",
        "path": "WalletWasabi.Client/Global.cs",
        "quote": "var external = ExternalTransactionBroadcaster.GetSortedBroadcasters(Config.ExternalTransactionBroadcaster, Network)"
       }
      ],
      "text": {
-      "en": "`CreateBroadcasters` puts the RPC broadcaster first in the list and adds the external broadcasters selected through `ExternalTransactionBroadcaster`.",
-      "it": "`CreateBroadcasters` mette il broadcaster RPC in prima posizione nella lista e aggiunge i broadcaster esterni scelti tramite `ExternalTransactionBroadcaster`."
+      "en": "`CreateBroadcasters` puts the RPC broadcaster first in the branch that exists when an RPC client is present, and adds the external broadcasters chosen through `ExternalTransactionBroadcaster` when the network is not RegTest.",
+      "it": "`CreateBroadcasters` inserisce il broadcaster RPC in prima posizione nel ramo che esiste quando c'è un client RPC, e aggiunge i broadcaster esterni scelti tramite `ExternalTransactionBroadcaster` quando la rete non è RegTest."
      }
     }
    ],

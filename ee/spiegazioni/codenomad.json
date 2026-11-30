@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "07bd7187838fa312cf8ef7286bec84649036fa43",
-  "content_sha256": "52568bd22ea620cc4f1cdda70a2e8b9fe9af17bd27218460e641f15bd9a46b91"
+  "content_sha256": "38e62bcad571060801f9a8e39d6954a8d653f559554e1e040e03992fe0f74cb0"
  },
  "commit": "07bd7187838fa312cf8ef7286bec84649036fa43",
  "faq": [
@@ -67,33 +67,33 @@
   },
   {
    "answer": {
-    "en": "You need Git available to the program and OpenCode 2.2.3 or later. The global OpenCode service handles storage and the database. Desktop apps exist for Windows.",
-    "it": "Servono Git, disponibile per il programma, e OpenCode 2.2.3 o successivo. Il servizio globale di OpenCode gestisce archiviazione e database. Le app desktop esistono per Windows."
+    "en": "For the desktop app, download the package for your system: on Windows a ZIP or an installer, on macOS a ZIP for Intel or Apple Silicon, on Linux a deb or an AppImage. To use it from a browser, the CodeNomad server connects the browser interface to your projects; see the server README.",
+    "it": "Per l'app desktop scarica il pacchetto per il tuo sistema: su Windows è uno ZIP o un installer, su macOS uno ZIP per Intel o per Apple Silicon, su Linux un pacchetto deb o un AppImage. Per usarla dal browser serve il server di CodeNomad, che collega l'interfaccia del browser ai tuoi progetti: vedi il README del server."
    },
    "cites": [
     {
-     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
-     "lines": "23",
-     "path": "packages/server/README.md",
-     "quote": "for repository identity, Git operations and worktree management"
+     "blob": "0998e4faab3ce4b983398e8362f72d83e79fd457",
+     "lines": "44",
+     "path": "README.md",
+     "quote": "| macOS | ZIP, separate Intel and Apple Silicon builds | ZIP, separate Intel and Apple Silicon builds |"
+    },
+    {
+     "blob": "0998e4faab3ce4b983398e8362f72d83e79fd457",
+     "lines": "45",
+     "path": "README.md",
+     "quote": "| Windows | ZIP (x64) | Installer (x64) |"
+    },
+    {
+     "blob": "0998e4faab3ce4b983398e8362f72d83e79fd457",
+     "lines": "46",
+     "path": "README.md",
+     "quote": "| Linux | deb (x64) | AppImage (x64) |"
     },
     {
      "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
-     "lines": "24",
+     "lines": "3",
      "path": "packages/server/README.md",
-     "quote": "install `opencode` **2.2.3 or later** (minimum version; **2.2.7** is recommended)"
-    },
-    {
-     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
-     "lines": "25",
-     "path": "packages/server/README.md",
-     "quote": "The global daemon owns its platform-default storage, database, and service registration"
-    },
-    {
-     "blob": "18f81c8b8c2318f79d4651b6841f56ac34dab523",
-     "lines": "12",
-     "path": "dev-docs/SETTINGS.md",
-     "quote": "Windows uses in-process toast events"
+     "quote": "connects the desktop and browser UI to your projects"
     }
    ],
    "question": {

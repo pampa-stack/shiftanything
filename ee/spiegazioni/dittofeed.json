@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "fe2b311643f63cad4c9851a87359d1ed0b152070",
-  "content_sha256": "0644431c631d5835a9d5cea019c62a60a342881d6a2d10de61833bd7a0c7a8dd"
+  "content_sha256": "d6e565ff870e9a902f640dcab46e4cac6513d31d9282b233aef11955df47a5dd"
  },
  "commit": "fe2b311643f63cad4c9851a87359d1ed0b152070",
  "faq": [
@@ -31,21 +31,15 @@
   },
   {
    "answer": {
-    "en": "Data is kept in Docker volumes defined in the docker-compose file: one for PostgreSQL and one for ClickHouse. Settings come as environment variables in the same file. The code has a telemetry setting: it is off in development, while outside development it is on by default. Email and text message sending use third-party services you connect.",
-    "it": "I dati stanno in volumi Docker definiti nel file docker-compose: uno per PostgreSQL e uno per ClickHouse. Le impostazioni arrivano come variabili d'ambiente nello stesso file. Il codice ha un'impostazione per la telemetria: è disattivata in sviluppo, mentre fuori dallo sviluppo è attiva di default. Per l'invio di email e messaggi di testo si collegano servizi di terzi."
+    "en": "With the lite file, the PostgreSQL database keeps its data in the Docker volume named postgres. In production telemetry is on by default: it sends message counts per workspace to a third-party service, using a key fixed in the code. It is turned off with the dittofeedTelemetryDisabled setting.",
+    "it": "Con il file lite, il database PostgreSQL salva i dati nel volume Docker postgres. In produzione la telemetria è attiva di default: invia conteggi di messaggi per workspace a un servizio di terzi, con una chiave fissa nel codice. Si spegne con l'impostazione dittofeedTelemetryDisabled."
    },
    "cites": [
     {
-     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-     "lines": "159",
-     "path": "docker-compose.yaml",
+     "blob": "1954b407b0a354da2dfa1e6de679354feb0a0c21",
+     "lines": "120",
+     "path": "docker-compose.lite.yaml",
      "quote": "postgres:/var/lib/postgresql/data"
-    },
-    {
-     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-     "lines": "290",
-     "path": "docker-compose.yaml",
-     "quote": "clickhouse_lib:/var/lib/clickhouse"
     },
     {
      "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
@@ -54,10 +48,16 @@
      "quote": "rawConfig.dittofeedTelemetryDisabled === \"true\" ||"
     },
     {
-     "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
-     "lines": "55",
-     "path": "packages/api/package.json",
-     "quote": "\"twilio\": \"^4.22.0\","
+     "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+     "lines": "100",
+     "path": "packages/backend-lib/src/resiliency.ts",
+     "quote": "uniq(message_id) as count from user_events_v2"
+    },
+    {
+     "blob": "94b8e482d5ff7da1379da335d3efb2cad31f67c6",
+     "lines": "58",
+     "path": "packages/backend-lib/src/logger.ts",
+     "quote": "mixin: HyperDX.getPinoMixinFunction,"
     }
    ],
    "question": {
@@ -67,33 +67,33 @@
   },
   {
    "answer": {
-    "en": "You need a computer or server with Docker and Docker Compose, because the docker-compose file starts the API service, the worker, the web page, PostgreSQL, ClickHouse and Temporal. The worker needs Temporal to receive the jobs it runs.",
-    "it": "Serve un computer o un server con Docker e Docker Compose, perché il file docker-compose avvia il servizio API, il worker, la pagina web, PostgreSQL, ClickHouse e Temporal. Il worker ha bisogno di Temporal per ricevere i lavori da eseguire."
+    "en": "You need Docker. For installation, use the docker-compose.lite.yaml file, which starts the lite service from a ready image with NODE_ENV set to production, together with a database, ClickHouse and Temporal. The main docker-compose.yaml file is for development.",
+    "it": "Serve Docker. Per l'installazione si usa il file docker-compose.lite.yaml, che avvia il servizio lite da immagine pronta con NODE_ENV in produzione, insieme a un database, a ClickHouse e a Temporal. Il file docker-compose.yaml principale è per lo sviluppo."
    },
    "cites": [
     {
-     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-     "lines": "150",
-     "path": "docker-compose.yaml",
-     "quote": "image: \"postgres:15\""
+     "blob": "1954b407b0a354da2dfa1e6de679354feb0a0c21",
+     "lines": "10",
+     "path": "docker-compose.lite.yaml",
+     "quote": "NODE_ENV: production"
     },
     {
      "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "7",
+     "path": "docker-compose.yaml",
+     "quote": "NODE_ENV: development"
+    },
+    {
+     "blob": "1954b407b0a354da2dfa1e6de679354feb0a0c21",
+     "lines": "14",
+     "path": "docker-compose.lite.yaml",
+     "quote": "TEMPORAL_ADDRESS: ${TEMPORAL_ADDRESS:-temporal:7233}"
+    },
+    {
+     "blob": "1954b407b0a354da2dfa1e6de679354feb0a0c21",
      "lines": "124",
-     "path": "docker-compose.yaml",
-     "quote": "image: temporalio/auto-setup:1.18.5"
-    },
-    {
-     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-     "lines": "281",
-     "path": "docker-compose.yaml",
+     "path": "docker-compose.lite.yaml",
      "quote": "image: clickhouse/clickhouse-server:24.12.6.70-alpine"
-    },
-    {
-     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-     "lines": "57",
-     "path": "docker-compose.yaml",
-     "quote": "dockerfile: ./packages/worker/Dockerfile"
     }
    ],
    "question": {
@@ -229,17 +229,11 @@
        "lines": "2",
        "path": "packages/backend-lib/package.json",
        "quote": "\"name\": \"backend-lib\","
-      },
-      {
-       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-       "lines": "21",
-       "path": "docker-compose.yaml",
-       "quote": "dockerfile: ./packages/dashboard/Dockerfile"
       }
      ],
      "text": {
-      "en": "The code is split into separate folders: one for the service that receives requests, one for background work, one for the web page and one for shared code.",
-      "it": "Il codice è diviso in cartelle separate: una per il servizio che riceve le richieste, una per il lavoro in background, una per la pagina web e una per il codice comune."
+      "en": "The code is split into separate folders for the service, background work, the web page and shared code.",
+      "it": "Il codice è diviso in cartelle separate per il servizio, il lavoro in background, la pagina web e il codice comune."
      }
     },
     {
@@ -281,6 +275,38 @@
       "en": "If a setting is not written, the code uses a default value, for example the standard database port.",
       "it": "Se un'impostazione non viene scritta, il codice usa un valore di default, per esempio la porta standard del database."
      }
+    },
+    {
+     "cites": [
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "39",
+       "path": "docker-compose.yaml",
+       "quote": "dockerfile: ./packages/api/Dockerfile"
+      },
+      {
+       "blob": "282b68fb97970293f8885f11b3374d1fb616b02c",
+       "lines": "19",
+       "path": "packages/lite/package.json",
+       "quote": "\"api\": \"0.0.3\","
+      },
+      {
+       "blob": "282b68fb97970293f8885f11b3374d1fb616b02c",
+       "lines": "21",
+       "path": "packages/lite/package.json",
+       "quote": "\"dashboard\": \"0.1.0\","
+      },
+      {
+       "blob": "1954b407b0a354da2dfa1e6de679354feb0a0c21",
+       "lines": "22",
+       "path": "docker-compose.lite.yaml",
+       "quote": "image: ${IMAGE_REPOSITORY:-dittofeed/dittofeed-lite}:${IMAGE_TAG:-v0.22.0}"
+      }
+     ],
+     "text": {
+      "en": "With the main file each part has its own container. The lite file starts one lite service that includes the api and dashboard packages.",
+      "it": "Con il file principale ciascuna parte ha un contenitore proprio. Il file lite avvia un servizio lite che include i pacchetti api e dashboard."
+     }
     }
    ]
   },
@@ -316,26 +342,32 @@
      "cites": [
       {
        "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "8",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "import ThemeOption from \"./theme\";"
+      },
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
        "lines": "33",
        "path": "packages/dashboard/src/themeCustomization/palette.js",
        "quote": "const paletteColor = ThemeOption(colors);"
       },
       {
        "blob": "d6d7b1fe3f8409bc66db141e84b1c449b1d89c73",
-       "lines": "4",
-       "path": "packages/dashboard/src/themeCustomization/theme/index.js",
-       "quote": "const { blue, red, gold, cyan, green, grey } = colors;"
-      },
-      {
-       "blob": "d6d7b1fe3f8409bc66db141e84b1c449b1d89c73",
        "lines": "3",
        "path": "packages/dashboard/src/themeCustomization/theme/index.js",
        "quote": "const Theme = (colors) => {"
+      },
+      {
+       "blob": "d6d7b1fe3f8409bc66db141e84b1c449b1d89c73",
+       "lines": "4",
+       "path": "packages/dashboard/src/themeCustomization/theme/index.js",
+       "quote": "const { blue, red, gold, cyan, green, grey } = colors;"
       }
      ],
      "text": {
-      "en": "`ThemeOption` takes the `blue` and `red` scales and derives the theme entries from them.",
-      "it": "`ThemeOption` riceve le scale `blue` e `red` e ne ricava le voci del tema."
+      "en": "`ThemeOption` is the import of `Theme`: it receives the whole colors object, and `Theme` uses `blue`, `red`, `gold`, `cyan`, `green` and `grey`.",
+      "it": "`ThemeOption` è l'import di `Theme`: riceve l'intero oggetto dei colori, e `Theme` usa `blue`, `red`, `gold`, `cyan`, `green` e `grey`."
      }
     },
     {
@@ -547,6 +579,96 @@
       "en": "`buildApp` registers the routes through `router` and adds a documentation page with `fastifySwaggerUI`.",
       "it": "`buildApp` registra le rotte con `router` e aggiunge una pagina di documentazione con `fastifySwaggerUI`."
      }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "216",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "export async function emitGlobalSignals() {"
+      },
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "227",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "if (!dittofeedTelemetryDisabled) {"
+      },
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "228",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "await emitPublicSignals({"
+      }
+     ],
+     "text": {
+      "en": "`emitGlobalSignals` calls `emitPublicSignals` when `dittofeedTelemetryDisabled` is false.",
+      "it": "`emitGlobalSignals` chiama `emitPublicSignals` quando `dittofeedTelemetryDisabled` è falso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "96",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "uniq(user_id) as count from user_events_v2"
+      },
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "100",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "uniq(message_id) as count from user_events_v2"
+      },
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "137",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "// Sort workspaces by createdAt and take the first ID"
+      },
+      {
+       "blob": "f8eb5dcc09556cb2883f80243190d7d5b192e83a",
+       "lines": "93",
+       "path": "packages/backend-lib/src/resiliency.ts",
+       "quote": "async function emitPublicSignals({ workspaces }: { workspaces: Workspace[] }) {"
+      }
+     ],
+     "text": {
+      "en": "`emitPublicSignals` counts unique users and messages per workspace and writes the first workspace to the logs.",
+      "it": "`emitPublicSignals` conta utenti unici e messaggi per workspace e scrive nei log il primo workspace."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "94b8e482d5ff7da1379da335d3efb2cad31f67c6",
+       "lines": "47",
+       "path": "packages/backend-lib/src/logger.ts",
+       "quote": "export function publicLogger(): Logger {"
+      },
+      {
+       "blob": "94b8e482d5ff7da1379da335d3efb2cad31f67c6",
+       "lines": "49",
+       "path": "packages/backend-lib/src/logger.ts",
+       "quote": "const level = config().dittofeedTelemetryDisabled"
+      },
+      {
+       "blob": "94b8e482d5ff7da1379da335d3efb2cad31f67c6",
+       "lines": "51",
+       "path": "packages/backend-lib/src/logger.ts",
+       "quote": ": config().logLevel;"
+      },
+      {
+       "blob": "94b8e482d5ff7da1379da335d3efb2cad31f67c6",
+       "lines": "58",
+       "path": "packages/backend-lib/src/logger.ts",
+       "quote": "mixin: HyperDX.getPinoMixinFunction,"
+      }
+     ],
+     "text": {
+      "en": "`publicLogger` has a transport to a third-party service using a key fixed in the code, and the silent level when `dittofeedTelemetryDisabled` is true.",
+      "it": "`publicLogger` ha un trasporto verso un servizio di terzi con una chiave fissa nel codice, e il livello silent quando `dittofeedTelemetryDisabled` è vero."
+     }
     }
    ],
    "base": [
@@ -585,15 +707,21 @@
        "quote": "dockerfile: ./packages/worker/Dockerfile"
       },
       {
+       "blob": "1954b407b0a354da2dfa1e6de679354feb0a0c21",
+       "lines": "22",
+       "path": "docker-compose.lite.yaml",
+       "quote": "image: ${IMAGE_REPOSITORY:-dittofeed/dittofeed-lite}:${IMAGE_TAG:-v0.22.0}"
+      },
+      {
        "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
-       "lines": "21",
+       "lines": "7",
        "path": "docker-compose.yaml",
-       "quote": "dockerfile: ./packages/dashboard/Dockerfile"
+       "quote": "NODE_ENV: development"
       }
      ],
      "text": {
-      "en": "The app is split into several parts that run separately: a service that receives requests, a worker that runs background tasks, and a web page to manage everything.",
-      "it": "L'app è divisa in più parti che girano separatamente: un servizio che riceve le richieste, un lavoratore che esegue i compiti in background e una pagina web per gestire tutto."
+      "en": "The app can start in two ways. The main file starts the parts separately, meant for development: a service that receives requests, a worker for background tasks and a web page. The lite file starts a lite service from a ready image.",
+      "it": "L'app può partire in due modi. Il file principale avvia le parti separatamente, pensato per lo sviluppo: un servizio che riceve le richieste, un lavoratore per i compiti in background e una pagina web. Il file lite avvia un servizio lite da immagine pronta."
      }
     },
     {

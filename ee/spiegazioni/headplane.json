@@ -1,14 +1,14 @@
 {
  "checked": {
   "commit": "05e3ee33f6d3b347013654c69186791347be8bd9",
-  "content_sha256": "e38888c4d99b3c7f3dc543df5c5e5153757809a4b5ad6ce2300127a58df69588"
+  "content_sha256": "6ce7315b55bf8e7edb83bd54cf5ef3c579552197c5fe7e50e860205c79cfcbe7"
  },
  "commit": "05e3ee33f6d3b347013654c69186791347be8bd9",
  "faq": [
   {
    "answer": {
-    "en": "Headplane is a web panel for Headscale. From the panel you can manage devices, networks and access rules.",
-    "it": "Headplane è un pannello web per Headscale. Dal pannello puoi gestire dispositivi, reti e regole di accesso."
+    "en": "Headplane is a web panel for Headscale. From the panel you can manage devices, networks and access rules. Sign-in can also use an external service, as an option.",
+    "it": "Headplane è un pannello web per Headscale. Dal pannello puoi gestire dispositivi, reti e regole di accesso. L'accesso può avvenire anche con un servizio esterno, come opzione."
    },
    "cites": [
     {
@@ -22,6 +22,18 @@
      "lines": "23",
      "path": "README.md",
      "quote": "you to manage your nodes, networks, and ACLs with ease."
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "211",
+     "path": "config.example.yaml",
+     "quote": "OIDC Configuration for simpler authentication"
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "212",
+     "path": "config.example.yaml",
+     "quote": "(This is optional, but recommended for the best experience)"
     }
    ],
    "question": {
@@ -31,8 +43,8 @@
   },
   {
    "answer": {
-    "en": "Settings are in the config.yaml file, which by default is looked for in the etc system folder, inside a headplane subfolder (Linux). Data is kept by default in the headplane folder inside lib, itself inside var (Linux). Headplane contacts the Headscale server at the address you set. The profile picture can come from the sign-in provider or from an online image service, as you choose.",
-    "it": "Le impostazioni stanno nel file config.yaml, che di default si cerca nella cartella etc di sistema, dentro la sottocartella headplane (percorso Linux). I dati stanno di default nella cartella headplane dentro lib, a sua volta dentro var (percorso Linux). Headplane contatta il server Headscale all'indirizzo che configuri. La foto profilo può arrivare dal provider di accesso o da un servizio online di immagini, a scelta."
+    "en": "Settings are in the config.yaml file, which by default is looked for in the etc system folder, inside a headplane subfolder (Linux). Data, including the internal database, is kept in the data folder set in the configuration. Headplane contacts the Headscale server at the address you set. If you enable the agent, it stores its own data in its work folder.",
+    "it": "Le impostazioni stanno nel file config.yaml, che di default si cerca nella cartella di sistema etc, dentro la sottocartella headplane (percorso Linux). I dati, incluso il database interno, stanno nella cartella dati indicata nella configurazione. Headplane contatta il server Headscale all'indirizzo che configuri. Se attivi l'agente, questo salva i propri dati nella sua cartella di lavoro."
    },
    "cites": [
     {
@@ -42,10 +54,10 @@
      "quote": "for a the file at `/etc/headplane/config.yaml`"
     },
     {
-     "blob": "8c7cc6fcaa5cac8b0705b8bd38355170fb3d1b75",
-     "lines": "11",
-     "path": "docs/configuration/index.md",
-     "quote": "Headplane also stores stuff in the"
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "72",
+     "path": "config.example.yaml",
+     "quote": "is stored in this directory, including the internal database and"
     },
     {
      "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
@@ -55,9 +67,9 @@
     },
     {
      "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
-     "lines": "280",
+     "lines": "151",
      "path": "config.example.yaml",
-     "quote": "\"oidc\" or \"gravatar\" as of 0.6.1."
+     "quote": "The work_dir represents where the agent will store its data to be able"
     }
    ],
    "question": {
@@ -67,8 +79,8 @@
   },
   {
    "answer": {
-    "en": "You need a Linux system, Node.js and an installed Headscale server, version 0.27 or later. The build script installs the dependencies with pnpm, so it downloads them.",
-    "it": "Serve un sistema Linux, Node.js e un server Headscale installato, in versione 0.27 o successiva. Lo script di compilazione installa le dipendenze con pnpm, quindi le scarica."
+    "en": "For a native install you need a Linux system, Node.js and pnpm in the versions the project specifies, plus Go to build it. You also need an installed Headscale server, version 0.27 or later.",
+    "it": "Per l'installazione nativa serve un sistema Linux, con Node.js e pnpm nelle versioni indicate dal progetto, e Go per compilare. Serve anche un server Headscale installato, in versione 0.27 o successiva."
    },
    "cites": [
     {
@@ -78,22 +90,22 @@
      "quote": "A Linux-based operating system (e.g, Ubuntu, Debian, CentOS, Fedora)"
     },
     {
-     "blob": "9a628addc237c3ebccebf843316e8cd1692d49d8",
-     "lines": "122",
-     "path": "build.sh",
-     "quote": "die \"node not installed\""
+     "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+     "lines": "22",
+     "path": "docs/install/native-mode.md",
+     "quote": "(only needed to build Headplane)"
+    },
+    {
+     "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+     "lines": "23",
+     "path": "docs/install/native-mode.md",
+     "quote": "matching the `engines` field in the"
     },
     {
      "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
      "lines": "26",
      "path": "docs/install/native-mode.md",
      "quote": "Headscale version 0.27.0 or later installed and running"
-    },
-    {
-     "blob": "9a628addc237c3ebccebf843316e8cd1692d49d8",
-     "lines": "160",
-     "path": "build.sh",
-     "quote": "pnpm install --frozen-lockfile"
     }
    ],
    "question": {
@@ -251,11 +263,17 @@
        "lines": "17",
        "path": "docs/configuration/index.md",
        "quote": "It is also possible to override the configuration file using environment variables."
+      },
+      {
+       "blob": "8c7cc6fcaa5cac8b0705b8bd38355170fb3d1b75",
+       "lines": "28",
+       "path": "docs/configuration/index.md",
+       "quote": "This functionality is NOT enabled by default!"
       }
      ],
      "text": {
-      "en": "At startup the program reads a configuration file, and some environment variables can override it.",
-      "it": "All'avvio il programma legge un file di configurazione, che alcune variabili d'ambiente possono sostituire."
+      "en": "At startup the program reads a configuration file; environment variables can override its values, but this feature has to be enabled with HEADPLANE_LOAD_ENV_OVERRIDES.",
+      "it": "All'avvio il programma legge un file di configurazione; le variabili d'ambiente possono ridefinire o sovrascrivere i suoi valori, ma questa funzione va attivata con HEADPLANE_LOAD_ENV_OVERRIDES."
      }
     },
     {
@@ -458,8 +476,8 @@
       }
      ],
      "text": {
-      "en": "Cards have a thin border, a shadow and rounded corners.",
-      "it": "Le schede hanno un bordo sottile, un'ombra e angoli arrotondati."
+      "en": "Cards usually have a shadow, a thin border and rounded corners.",
+      "it": "Le schede hanno di norma un'ombra, un bordo sottile e angoli arrotondati."
      }
     }
    ]
@@ -561,11 +579,17 @@
        "lines": "21",
        "path": "README.md",
        "quote": "By default, it does not ship with a web UI, which is where"
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "93",
+       "path": "config.example.yaml",
+       "quote": "(All API requests are routed through this URL)"
       }
      ],
      "text": {
-      "en": "By default Headscale comes without a web page, and Headplane adds that page to the server.",
-      "it": "Di default Headscale non include una pagina web: Headplane aggiunge questa pagina al server."
+      "en": "Headplane is a separate service that talks to Headscale through its API, and adds the web page that Headscale does not include by default.",
+      "it": "Headplane è un servizio separato che parla con Headscale tramite la sua API, e aggiunge la pagina web che Headscale non include di default."
      }
     },
     {
@@ -575,11 +599,23 @@
        "lines": "96",
        "path": "docs/install/native-mode.md",
        "quote": "In order to log in, you'll need to supply a Headscale API key."
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "41",
+       "path": "config.example.yaml",
+       "quote": "Optional proxy authentication mode."
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "211",
+       "path": "config.example.yaml",
+       "quote": "OIDC Configuration for simpler authentication"
       }
      ],
      "text": {
-      "en": "To sign in you need an API key created inside Headscale.",
-      "it": "Per entrare serve una chiave API creata dentro Headscale."
+      "en": "To sign in you usually need a Headscale API key; external sign-in (OIDC) or sign-in through a proxy are also possible if configured.",
+      "it": "Per entrare si usa di norma una chiave API di Headscale; sono possibili anche un accesso esterno (OIDC) o un accesso tramite proxy, se configurati."
      }
     },
     {

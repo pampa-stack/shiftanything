@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "6e79ef68ec0a524d71e8330e9f37daa86baa6524",
-  "content_sha256": "b1254b45812e9fd47056ce5b525f5d5d6a484ace3a98469eca30a87d92a2b3b0"
+  "content_sha256": "56ea37039f3e92a100748631727da0de5ff213b23be16b890c2a4b82a2fb7d7d"
  },
  "commit": "6e79ef68ec0a524d71e8330e9f37daa86baa6524",
  "faq": [
@@ -25,8 +25,8 @@
   },
   {
    "answer": {
-    "en": "The program keeps its local database in the file db.sqlite3, inside the app data folder the system creates for the app with identifier net.lrclib.lrcget. Downloaded lyrics are also saved as files next to the songs. The app sends requests to the LRCLIB service at the address set in its configuration, and the window allows connections to any address.",
-    "it": "Il database locale del programma è il file db.sqlite3, dentro la cartella dati che il sistema assegna all'app con identificatore net.lrclib.lrcget. I testi scaricati vengono salvati anche come file accanto ai brani. L'app invia richieste al servizio LRCLIB, all'indirizzo impostato nella configurazione, e la finestra consente connessioni verso qualsiasi indirizzo."
+    "en": "The program's local database is the db.sqlite3 file, in the app data folder the system assigns to the app (identifier net.lrclib.lrcget). Exporting TXT or LRC files and writing into the audio file are optional. Title, album, artist and duration of the track are sent to LRCLIB for lookups.",
+    "it": "Il database locale del programma è il file db.sqlite3, nella cartella dati che il sistema assegna all'app (identificatore net.lrclib.lrcget). Esportazione in file TXT o LRC e scrittura nel file audio sono facoltative. Verso LRCLIB partono titolo, album, artista e durata del brano per le ricerche."
    },
    "cites": [
     {
@@ -37,21 +37,21 @@
     },
     {
      "blob": "df527f5e1292605dd904e023083474db073c63d4",
-     "lines": "301",
+     "lines": "729",
      "path": "src-tauri/src/main.rs",
-     "quote": "lrclib_instance: &str,"
+     "quote": "let export_formats = auto_export.map(AutoExportOptions::formats).transpose()?;"
     },
     {
-     "blob": "22afaee752dd13ad5a1d3891ae818a8dd509d1d7",
-     "lines": "86",
-     "path": "src-tauri/tauri.conf.json",
-     "quote": "asset: *; style-src 'unsafe-inline'"
+     "blob": "df527f5e1292605dd904e023083474db073c63d4",
+     "lines": "835",
+     "path": "src-tauri/src/main.rs",
+     "quote": ".map(|config| config.try_embed_lyrics)"
     },
     {
-     "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
-     "lines": "5",
-     "path": "README.md",
-     "quote": "save them to the same directory as your music files"
+     "blob": "df527f5e1292605dd904e023083474db073c63d4",
+     "lines": "736",
+     "path": "src-tauri/src/main.rs",
+     "quote": "let lrclib_response = lrclib::get::request_raw("
     }
    ],
    "question": {
@@ -235,6 +235,12 @@
        "quote": "let sqlite_path = app_dir.join(\"db.sqlite3\");"
       },
       {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "31",
+       "path": "src-tauri/src/db.rs",
+       "quote": "db.pragma_update(None, \"journal_mode\", \"WAL\")?;"
+      },
+      {
        "blob": "df527f5e1292605dd904e023083474db073c63d4",
        "lines": "295",
        "path": "src-tauri/src/main.rs",
@@ -242,8 +248,8 @@
       }
      ],
      "text": {
-      "en": "Settings and the local database are kept in a single file in the app's data folder.",
-      "it": "Le impostazioni e il database locale stanno in un file di database nella cartella dati dell'app."
+      "en": "Settings and the local database are kept in the app data folder, as the db.sqlite3 file with its WAL side files.",
+      "it": "Le impostazioni e il database locale stanno nella cartella dati dell'app, nel file db.sqlite3 con i file accessori di WAL."
      }
     }
    ]
@@ -455,11 +461,17 @@
        "lines": "31",
        "path": "src-tauri/src/state.rs",
        "quote": "pub player: std::sync::Mutex<Option<Player>>,"
+      },
+      {
+       "blob": "42c4a6209af059f0fe60013d0d3f3714b04fb951",
+       "lines": "32",
+       "path": "src-tauri/src/state.rs",
+       "quote": "pub queued_notifications: std::sync::Mutex<Vec<Notify>>,"
       }
      ],
      "text": {
-      "en": "The `AppState` struct keeps the database connection and the player behind two mutexes.",
-      "it": "La struct `AppState` tiene la connessione al database e il player dietro due mutex."
+      "en": "The `AppState` struct keeps the database connection, the player and queued notifications, each behind a mutex.",
+      "it": "La struct `AppState` tiene la connessione al database, il player e le notifiche in coda, ciascuno dietro un mutex."
      }
     },
     {
@@ -547,41 +559,47 @@
     {
      "cites": [
       {
-       "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
-       "lines": "5",
-       "path": "README.md",
-       "quote": "save them to the same directory as your music files"
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "794",
+       "path": "src-tauri/src/main.rs",
+       "quote": "// Internal save has succeeded: export errors remain part of the success log string."
       },
       {
-       "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
-       "lines": "5",
-       "path": "README.md",
-       "quote": "download lyrics to a LRC files having the same name"
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "729",
+       "path": "src-tauri/src/main.rs",
+       "quote": "let export_formats = auto_export.map(AutoExportOptions::formats).transpose()?;"
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "835",
+       "path": "src-tauri/src/main.rs",
+       "quote": ".map(|config| config.try_embed_lyrics)"
       }
      ],
      "text": {
-      "en": "Downloaded lyrics are saved in the same folder as the songs, using the same base name.",
-      "it": "I testi scaricati vengono salvati nella stessa cartella dei brani, con lo stesso nome."
+      "en": "Downloaded lyrics go into the local database. TXT or LRC files are created if automatic export is enabled, and the text enters the track if the writing option is on.",
+      "it": "I testi scaricati vanno nel database locale. File TXT o LRC si creano se l'esportazione automatica è attiva, e il testo entra nel brano se l'opzione di scrittura è abilitata."
      }
     },
     {
      "cites": [
       {
        "blob": "df527f5e1292605dd904e023083474db073c63d4",
-       "lines": "724",
+       "lines": "1195",
        "path": "src-tauri/src/main.rs",
-       "quote": "async fn download_lyrics("
+       "quote": "async fn publish_lyrics("
       },
       {
        "blob": "df527f5e1292605dd904e023083474db073c63d4",
-       "lines": "736",
+       "lines": "1310",
        "path": "src-tauri/src/main.rs",
-       "quote": "let lrclib_response = lrclib::get::request_raw("
+       "quote": "async fn flag_lyrics("
       }
      ],
      "text": {
-      "en": "The command that downloads the lyrics of one track asks LRCLIB for the matching text.",
-      "it": "Il comando per scaricare i testi di un brano chiede a LRCLIB il testo corrispondente."
+      "en": "Publishing a lyric or flagging one sends the lyrics or the flag reason to LRCLIB.",
+      "it": "Pubblicare un testo o segnalarlo invia a LRCLIB il testo o il motivo della segnalazione."
      }
     }
    ]

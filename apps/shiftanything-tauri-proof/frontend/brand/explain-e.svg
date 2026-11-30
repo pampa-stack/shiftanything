@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="ExplainCraft">
+  <rect x="4" y="3" width="40" height="38" rx="8" fill="#141619" stroke="#5F6672" stroke-width="2"/>
+  <rect x="4" y="35" width="40" height="6" rx="3" fill="#0A0B0D"/>
+  <text x="24" y="31" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="24" font-weight="700" fill="#78BAFF">E</text>
+</svg>

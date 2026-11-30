@@ -1,0 +1,625 @@
+{
+ "checked": {
+  "commit": "075192303955afb63d361fcbb5f38194d0efb9e2",
+  "content_sha256": "e33b779058b48d1eceae8b5ff24885deae365b67cf436803bf90598e0cef120d"
+ },
+ "commit": "075192303955afb63d361fcbb5f38194d0efb9e2",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is live chat software for websites, where visitors write and operators reply. A chat can be handled by a bot or wait for an operator.",
+    "it": "È un software di chat dal vivo per siti web, dove i visitatori scrivono e gli operatori rispondono. Una chat può essere gestita da un bot oppure restare in attesa di un operatore."
+   },
+   "cites": [
+    {
+     "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+     "lines": "728",
+     "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+     "quote": "const STATUS_PENDING_CHAT = 0;"
+    },
+    {
+     "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+     "lines": "733",
+     "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+     "quote": "const STATUS_BOT_CHAT = 5;"
+    },
+    {
+     "blob": "096425939b7061987999c8b54ecc530753df209a",
+     "lines": "35",
+     "path": "lhc_web/modules/lhchat/addmsguser.php",
+     "quote": "(in_array($chat->status,$validStatuses))"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are in the settings.ini.php file, in the settings folder of lhc_web. Chat data is in the database named by the LHC_DB_HOST variable. Outward, the code can call an IP geolocation service if the administrator configures it. The installation points to a socket script loaded from a content delivery network (CDN).",
+    "it": "Le impostazioni stanno nel file settings.ini.php, nella cartella settings di lhc_web. I dati della chat stanno nel database indicato dalla variabile LHC_DB_HOST. Verso l'esterno, il codice può chiamare un servizio di geolocalizzazione IP, se l'amministratore lo configura. Nell'installazione è indicato uno script socket caricato da una rete di distribuzione di contenuti (CDN)."
+   },
+   "cites": [
+    {
+     "blob": "2c357a1a7eb979edf77024eb2e8fb104b286d81d",
+     "lines": "252",
+     "path": "lhc_web/lib/core/lhcore/lhmodule.php",
+     "quote": "file_exists('settings/settings.ini.php') ? include"
+    },
+    {
+     "blob": "c272be7565d49e48a0206ae5d10080b6d5a314b3",
+     "lines": "134",
+     "path": "lhc_web/settings/settings.ini.default.php",
+     "quote": "'host' => getenv('LHC_DB_HOST')"
+    },
+    {
+     "blob": "a66ab41b1f4295bc00aba54d510c69717f29b9f3",
+     "lines": "703",
+     "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchatonlineuser.php",
+     "quote": "self::executeRequest('http://api.ipstack.com/'"
+    },
+    {
+     "blob": "75ba523c70b8e1e67fa088d4a81cb17342bbc010",
+     "lines": "1720",
+     "path": "lhc_web/modules/lhinstall/install.php",
+     "quote": "'sharing_nodejs_sllocation','https://cdn.jsdelivr.net/npm/socket.io-client@2/dist/socket.io.js'"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It needs PHP 8.2 or newer with the pdo_mysql extension and a MySQL database. The project's reference image is Linux, with PHP 8.5 and an Apache web server.",
+    "it": "Serve PHP 8.2 o più recente con l'estensione pdo_mysql e un database MySQL. L'immagine di riferimento del progetto è Linux, con PHP 8.5 e un server web Apache."
+   },
+   "cites": [
+    {
+     "blob": "5eda61b369512de73cd92e91e0b45a42d1aa5571",
+     "lines": "102",
+     "path": "lhc_web/composer.json",
+     "quote": "\"php\": \">=8.2\","
+    },
+    {
+     "blob": "75ba523c70b8e1e67fa088d4a81cb17342bbc010",
+     "lines": "74",
+     "path": "lhc_web/modules/lhinstall/install.php",
+     "quote": "if (!extension_loaded ('pdo_mysql' ))"
+    },
+    {
+     "blob": "56847565b0cb20dbd1d54000f9f8ef34e77533df",
+     "lines": "54",
+     "path": "Dockerfile",
+     "quote": "FROM php:8.5-apache AS runtime"
+    },
+    {
+     "blob": "56847565b0cb20dbd1d54000f9f8ef34e77533df",
+     "lines": "60",
+     "path": "Dockerfile",
+     "quote": "RUN apt-get update && apt-get install -y --no-install-recommends wget gnupg"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "live-helper-chat",
+ "model": "claude-haiku-5-5",
+ "release": "5.02v",
+ "repo": "https://github.com/LiveHelperChat/livehelperchat",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9d1315182fd708be7fcb7b24b2b9783cf3adc190",
+       "lines": "1803",
+       "path": "lhc_web/lib/core/lhchat/lhchat.php",
+       "quote": "public static function getSession()"
+      },
+      {
+       "blob": "9d1315182fd708be7fcb7b24b2b9783cf3adc190",
+       "lines": "1809",
+       "path": "lhc_web/lib/core/lhchat/lhchat.php",
+       "quote": "new ezcPersistentCodeManager( './pos/lhchat' )"
+      }
+     ],
+     "text": {
+      "en": "`getSession` creates a persistence session that uses `ezcPersistentCodeManager` with the pos folder.",
+      "it": "`getSession` crea una sessione di persistenza che usa `ezcPersistentCodeManager` con la cartella pos."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd9783fe1e13c59d3c215c4c4f5d109f93a606a0",
+       "lines": "3",
+       "path": "lhc_web/lib/core/lhcore/lhsys.php",
+       "quote": "class CSCacheAPC {"
+      },
+      {
+       "blob": "dd9783fe1e13c59d3c215c4c4f5d109f93a606a0",
+       "lines": "81",
+       "path": "lhc_web/lib/core/lhcore/lhsys.php",
+       "quote": "$cacheEngineClassName = erConfigClassLhConfig::getInstance()->getSetting( 'cacheEngine', 'className' );"
+      },
+      {
+       "blob": "c272be7565d49e48a0206ae5d10080b6d5a314b3",
+       "lines": "803",
+       "path": "lhc_web/settings/settings.ini.default.php",
+       "quote": "'className' => false,"
+      }
+     ],
+     "text": {
+      "en": "`CSCacheAPC` reads the cache class name from the cacheEngine setting. In the default settings the value is false.",
+      "it": "`CSCacheAPC` legge il nome della classe di cache dall'impostazione cacheEngine. Nelle impostazioni di default il valore è false."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9d1315182fd708be7fcb7b24b2b9783cf3adc190",
+       "lines": "1860",
+       "path": "lhc_web/lib/core/lhchat/lhchat.php",
+       "quote": "->enqueue('lhc_stats_resque', 'erLhcoreClassChatStatsResque'"
+      },
+      {
+       "blob": "7ebdd0c1843a0fbefcc9a2d26c336334acf81523",
+       "lines": "381",
+       "path": "lhc_web/lib/core/lhchat/lhchathelper.php",
+       "quote": "if ($background == false && class_exists('erLhcoreClassExtensionLhcphpresque'))"
+      }
+     ],
+     "text": {
+      "en": "The code queues chat statistics under the name `lhc_stats_resque` through a queue extension. Elsewhere it checks that the extension class exists.",
+      "it": "Il codice mette in coda le statistiche con il nome `lhc_stats_resque` tramite un'estensione per le code. In un altro punto controlla che la classe dell'estensione esista."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4024a27831006c2a11dff8f29324777a16941f68",
+       "lines": "21",
+       "path": "lhc_web/cron.php",
+       "quote": "if (php_sapi_name() != 'cli') {"
+      },
+      {
+       "blob": "4024a27831006c2a11dff8f29324777a16941f68",
+       "lines": "38",
+       "path": "lhc_web/cron.php",
+       "quote": "$input = new ezcConsoleInput();"
+      }
+     ],
+     "text": {
+      "en": "The cron.php file refuses to run outside the command line and reads its options with `ezcConsoleInput`.",
+      "it": "Il file cron.php rifiuta di girare fuori dalla riga di comando e legge le sue opzioni con `ezcConsoleInput`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "414a2291127f104ac796162ecec0d3e5e7d944e1",
+       "lines": "48",
+       "path": "lhc_web/index.php",
+       "quote": "$Result = erLhcoreClassModule::moduleInit();"
+      },
+      {
+       "blob": "5eda61b369512de73cd92e91e0b45a42d1aa5571",
+       "lines": "102",
+       "path": "lhc_web/composer.json",
+       "quote": "\"php\": \">=8.2\","
+      }
+     ],
+     "text": {
+      "en": "It is a PHP application. The index.php file receives the request, starts the module and passes the result to the page template.",
+      "it": "È un'applicazione PHP. Il file index.php riceve la richiesta, avvia il modulo e passa il risultato al template della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "21",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "$chat = erLhcoreClassModelChat::fetchAndLock("
+      },
+      {
+       "blob": "2c357a1a7eb979edf77024eb2e8fb104b286d81d",
+       "lines": "661",
+       "path": "lhc_web/lib/core/lhcore/lhmodule.php",
+       "quote": "public static function moduleInit($params = array())"
+      }
+     ],
+     "text": {
+      "en": "Features are grouped into modules: handling visitor messages lives in the lhchat folder.",
+      "it": "Le funzioni sono raccolte in moduli: la gestione dei messaggi dei visitatori sta nella cartella lhchat."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+       "lines": "7",
+       "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+       "quote": "public static $dbTable = 'lh_chat';"
+      },
+      {
+       "blob": "80fe69ceeed9b881655389bf6fb6611aac2d8915",
+       "lines": "13",
+       "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelmsg.php",
+       "quote": "public static $dbTable = 'lh_msg';"
+      },
+      {
+       "blob": "75ba523c70b8e1e67fa088d4a81cb17342bbc010",
+       "lines": "74",
+       "path": "lhc_web/modules/lhinstall/install.php",
+       "quote": "if (!extension_loaded ('pdo_mysql' ))"
+      }
+     ],
+     "text": {
+      "en": "Data is kept in a MySQL database. The tables are lh_chat for chats and lh_msg for messages.",
+      "it": "I dati sono in un database MySQL. Le tabelle sono lh_chat per le chat e lh_msg per i messaggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2ddfe41e5c7d036f77636e657e0cde5da0f7cf5",
+       "lines": "28",
+       "path": "docker-compose.json",
+       "quote": "\"./lhc_web:/var/www/html\""
+      },
+      {
+       "blob": "56847565b0cb20dbd1d54000f9f8ef34e77533df",
+       "lines": "54",
+       "path": "Dockerfile",
+       "quote": "FROM php:8.5-apache AS runtime"
+      }
+     ],
+     "text": {
+      "en": "The docker-compose.json file links the lhc_web folder to the html folder of the container, and the Dockerfile builds an image with PHP 8.5 and an Apache web server.",
+      "it": "Il file docker-compose.json collega la cartella lhc_web alla cartella html del container, e il Dockerfile costruisce un'immagine con PHP 8.5 e un server web Apache."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c6d5ffb13df7cf64288ba4718f5b8c6ff926973e",
+       "lines": "22",
+       "path": "lhc_web/design/defaulttheme/css/app.css",
+       "quote": "--lhc-sidebar-li-active-link-bg: #EEE;"
+      },
+      {
+       "blob": "4a3311db4cfb799e303adcebc18d8c6319b95f1a",
+       "lines": "7",
+       "path": "lhc_web/design/defaulttheme/css/app-dark.css",
+       "quote": "[data-bs-theme=dark]{"
+      },
+      {
+       "blob": "4a3311db4cfb799e303adcebc18d8c6319b95f1a",
+       "lines": "17",
+       "path": "lhc_web/design/defaulttheme/css/app-dark.css",
+       "quote": "--lhc-main-menu-link-hover: var(--bs-link-hover-color-rgb);"
+      }
+     ],
+     "text": {
+      "en": "`app.css` defines CSS variables with the lhc prefix, and `app-dark.css` redefines them under the dark data-bs-theme selector.",
+      "it": "`app.css` definisce variabili CSS con prefisso lhc, e `app-dark.css` le ridefinisce sotto il selettore data-bs-theme dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31830cdc32fa14349acb389127ca472d8ff5f9fc",
+       "lines": "26",
+       "path": "lhc_web/design/defaulttheme/widget/react-app/package.json",
+       "quote": "\"react\": \"^19.2.1\","
+      },
+      {
+       "blob": "31830cdc32fa14349acb389127ca472d8ff5f9fc",
+       "lines": "18",
+       "path": "lhc_web/design/defaulttheme/widget/react-app/package.json",
+       "quote": "\"bootstrap.native\": \"^5.1.6\","
+      },
+      {
+       "blob": "31830cdc32fa14349acb389127ca472d8ff5f9fc",
+       "lines": "28",
+       "path": "lhc_web/design/defaulttheme/widget/react-app/package.json",
+       "quote": "\"react-i18next\": \"^16.4.0\","
+      }
+     ],
+     "text": {
+      "en": "The widget uses `react` at version 19 together with `bootstrap.native` and `react-i18next`.",
+      "it": "Il widget usa `react` alla versione 19 insieme a `bootstrap.native` e `react-i18next`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "69c79e54cc3c505b53141091e19c7713e2095bef",
+       "lines": "2",
+       "path": "lhc_web/design/defaulttheme/js/svelte/package.json",
+       "quote": "\"name\": \"svelte-app\","
+      },
+      {
+       "blob": "69c79e54cc3c505b53141091e19c7713e2095bef",
+       "lines": "19",
+       "path": "lhc_web/design/defaulttheme/js/svelte/package.json",
+       "quote": "\"svelte\": \"^5.45.8\""
+      }
+     ],
+     "text": {
+      "en": "There is also a svelte folder with the `svelte` package at version 5.",
+      "it": "È presente anche una cartella svelte con il pacchetto `svelte` in versione 5."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c6d5ffb13df7cf64288ba4718f5b8c6ff926973e",
+       "lines": "31",
+       "path": "lhc_web/design/defaulttheme/css/app.css",
+       "quote": "--lhc-msg-body-op-bg: #3267e4;"
+      },
+      {
+       "blob": "c6d5ffb13df7cf64288ba4718f5b8c6ff926973e",
+       "lines": "14",
+       "path": "lhc_web/design/defaulttheme/css/app.css",
+       "quote": "--lhc-page-content-wrapper-bg: #FFF;"
+      }
+     ],
+     "text": {
+      "en": "The interface colors are stored as named variables, for example the background color of operator messages.",
+      "it": "I colori dell'interfaccia sono salvati come variabili con un nome, per esempio il colore di sfondo dei messaggi dell'operatore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86f3871aabd2d1b95e608bd7a9a63d9d3b7567ad",
+       "lines": "2",
+       "path": "lhc_web/design/defaulttheme/tpl/pagelayouts/parts/page_head_css.tpl.php",
+       "quote": "(int)erLhcoreClassModelUserSetting::getSetting('dark_mode',0) == 1"
+      },
+      {
+       "blob": "4a3311db4cfb799e303adcebc18d8c6319b95f1a",
+       "lines": "7",
+       "path": "lhc_web/design/defaulttheme/css/app-dark.css",
+       "quote": "[data-bs-theme=dark]{"
+      }
+     ],
+     "text": {
+      "en": "There is a dark mode. If the user turns it on in their settings, a style sheet that changes the colors is loaded.",
+      "it": "Esiste una modalità scura. Se l'utente la attiva nelle sue impostazioni, si carica un foglio di stile che cambia i colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86f3871aabd2d1b95e608bd7a9a63d9d3b7567ad",
+       "lines": "3",
+       "path": "lhc_web/design/defaulttheme/tpl/pagelayouts/parts/page_head_css.tpl.php",
+       "quote": "vendor/bootstrap/css/bootstrap.min.css;css/material_font.css;css/app.css;css/app-dark.css"
+      }
+     ],
+     "text": {
+      "en": "The look is built on Bootstrap, with the app's style sheets loaded on top.",
+      "it": "La grafica è costruita su Bootstrap, con i fogli di stile dell'app caricati sopra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4180857ce010502c22c2b93f86bc78d6be351a07",
+       "lines": "6",
+       "path": "lhc_web/design/customtheme/README.md",
+       "quote": "Template/Image/CSS is overridden by creating the same path file in a custom theme"
+      }
+     ],
+     "text": {
+      "en": "The look can be customized by creating, in the customtheme folder, a file with the same relative path as the original.",
+      "it": "Si può personalizzare l'aspetto creando, nella cartella customtheme, un file con lo stesso percorso relativo di quello originale."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2c357a1a7eb979edf77024eb2e8fb104b286d81d",
+       "lines": "661",
+       "path": "lhc_web/lib/core/lhcore/lhmodule.php",
+       "quote": "public static function moduleInit($params = array())"
+      },
+      {
+       "blob": "2c357a1a7eb979edf77024eb2e8fb104b286d81d",
+       "lines": "694",
+       "path": "lhc_web/lib/core/lhcore/lhmodule.php",
+       "quote": "self::$currentModuleName = preg_replace("
+      },
+      {
+       "blob": "414a2291127f104ac796162ecec0d3e5e7d944e1",
+       "lines": "50",
+       "path": "lhc_web/index.php",
+       "quote": "$tpl = erLhcoreClassTemplate::getInstance('pagelayouts/main.php');"
+      }
+     ],
+     "text": {
+      "en": "`moduleInit` reads the module name from the URL and cleans it with a regular expression. The result then goes to the `main.php` template.",
+      "it": "`moduleInit` legge il nome del modulo dall'URL e lo ripulisce con una espressione regolare. Il risultato va poi al template `main.php`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "19",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "$db->beginTransaction();"
+      },
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "21",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "$chat = erLhcoreClassModelChat::fetchAndLock("
+      },
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "35",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "(in_array($chat->status,$validStatuses))"
+      }
+     ],
+     "text": {
+      "en": "The `addmsguser` module opens a transaction with `beginTransaction`, loads the chat with `fetchAndLock` and checks that the status is one of the valid ones before saving the message.",
+      "it": "Il modulo `addmsguser` apre una transazione con `beginTransaction`, carica la chat con `fetchAndLock` e controlla che lo stato sia tra quelli validi prima di salvare il messaggio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7315eff85932abf0e82e1720bb395fc38ba27ea5",
+       "lines": "3",
+       "path": "lhc_web/lib/core/lhchat/lhchateventdispatcher.php",
+       "quote": "class erLhcoreClassChatEventDispatcher {"
+      },
+      {
+       "blob": "7315eff85932abf0e82e1720bb395fc38ba27ea5",
+       "lines": "17",
+       "path": "lhc_web/lib/core/lhchat/lhchateventdispatcher.php",
+       "quote": "public function listen($event, $callback)"
+      },
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "57",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "erLhcoreClassChatEventDispatcher::getInstance()->dispatch('chat.before_msg_user_saved'"
+      }
+     ],
+     "text": {
+      "en": "The `erLhcoreClassChatEventDispatcher` registers callbacks with `listen`, and `addmsguser` fires the 'chat.before_msg_user_saved' event before saving the message.",
+      "it": "Il dispatcher `erLhcoreClassChatEventDispatcher` registra callback con `listen`, e `addmsguser` lancia l'evento 'chat.before_msg_user_saved' prima di salvare il messaggio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "48",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "$msg->msg = trim($messageText);"
+      },
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "21",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "$chat = erLhcoreClassModelChat::fetchAndLock("
+      }
+     ],
+     "text": {
+      "en": "When the visitor writes, the message is saved in the conversation of their chat. Example: a question typed in the chat box ends up in the same conversation.",
+      "it": "Quando il visitatore scrive, il messaggio viene salvato nella conversazione della sua chat. Esempio: una domanda digitata nel box della chat finisce nella stessa conversazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+       "lines": "728",
+       "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+       "quote": "const STATUS_PENDING_CHAT = 0;"
+      },
+      {
+       "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+       "lines": "729",
+       "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+       "quote": "const STATUS_ACTIVE_CHAT = 1;"
+      },
+      {
+       "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+       "lines": "730",
+       "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+       "quote": "const STATUS_CLOSED_CHAT = 2;"
+      },
+      {
+       "blob": "5e67236eac7039b13d9a1e155a92688e77d7157a",
+       "lines": "733",
+       "path": "lhc_web/lib/models/lhchat/erlhcoreclassmodelchat.php",
+       "quote": "const STATUS_BOT_CHAT = 5;"
+      }
+     ],
+     "text": {
+      "en": "A chat has a status: it can be waiting, active, closed or handled by the bot.",
+      "it": "Una chat ha uno stato: può essere in attesa, attiva, chiusa oppure gestita dal bot."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "70",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "if ($chat->gbot_id > 0 && (!isset($chat->chat_variables_array['gbot_disabled'])"
+      },
+      {
+       "blob": "096425939b7061987999c8b54ecc530753df209a",
+       "lines": "71",
+       "path": "lhc_web/modules/lhchat/addmsguser.php",
+       "quote": "erLhcoreClassGenericBotWorkflow::userMessageAdded($chat, $msg);"
+      },
+      {
+       "blob": "fbc639b27edfa2c473d12b01945907d318a460cf",
+       "lines": "185",
+       "path": "lhc_web/lib/core/lhgenericbot/lhgenericbotworkflow.php",
+       "quote": "Execute rest workflow if chat is in full bot mode"
+      }
+     ],
+     "text": {
+      "en": "If a bot is linked to the chat and is not turned off, the visitor's message is passed to the bot engine.",
+      "it": "Se alla chat è collegato un bot che non è disattivato, il messaggio del visitatore viene passato al motore del bot."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f5e1ba0ab8057caa4157d5da28479abc8c1c4656",
+       "lines": "248",
+       "path": "lhc_web/modules/lhchat/startchat.php",
+       "quote": "// Assign department instantly"
+      },
+      {
+       "blob": "9d1315182fd708be7fcb7b24b2b9783cf3adc190",
+       "lines": "74",
+       "path": "lhc_web/lib/core/lhchat/lhchat.php",
+       "quote": "public static function getPendingChats($limit = 50, $offset = 0,"
+      }
+     ],
+     "text": {
+      "en": "A chat can be assigned to a department right at the start, and the list of waiting chats uses a limit and an offset.",
+      "it": "Una chat può essere assegnata subito a un reparto scelto all'avvio, e l'elenco delle chat in attesa usa un limite e uno scostamento."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "5.02v"
+}

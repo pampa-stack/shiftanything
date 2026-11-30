@@ -10,6 +10,7 @@ pub mod agent_control;
 pub mod ai_catalog;
 pub mod archivi_linux;
 pub mod args;
+pub mod auto_check;
 pub mod catalog;
 pub mod details;
 pub mod distro;

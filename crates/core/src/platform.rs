@@ -470,8 +470,31 @@ fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kin
 }
 
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
-/// platform's tokens in order (native before emulated).
+/// platform's tokens in order (native before emulated). Only for an app whose recipe is verified
+/// on `platform`, or whose exact package passed the automatic check of this run (#208).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    pick_asset_with(release, stems, platform, kinds, crate::auto_check::active())
+}
+
+/// [`pick_asset`] against the automatic checks in `auto`, for a caller that keeps its own.
+pub fn pick_asset_with<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+    auto: &crate::auto_check::AutoChecked,
+) -> Option<(&'a Asset, PackageKind)> {
+    if recipe_platform_verified(stems, platform) {
+        return select_asset(release, stems, platform, kinds);
+    }
+    // Not proven here: only the very package the signed automatic check passed on.
+    select_asset(release, stems, platform, kinds).filter(|(asset, kind)| crate::auto_check::passed(auto, stems, platform, release, asset, *kind))
+}
+
+/// The package the launcher would take for `app` on `platform`, by its recipes alone, without
+/// asking whether the app was proven there. What the automatic check runs (#208): a candidate is
+/// not an installable release until `pick_asset` admits it.
+pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
     use crate::curated::{
         ACTIVITYWATCH, AUDACITY, CRYPTOMATOR, DRAWIO, ENTE_AUTH, HANDBRAKE, IINA, JOPLIN, KEEPASSXC, KOPIA, LOCALSEND, MEETILY, NEOVIDE, OBS_STUDIO,
         PINTA, RIZZO_PII, SHOTCUT, STATS, TERMIX, TRANSMISSION, WHISPERING, ZED,
@@ -479,9 +502,6 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
 
     use crate::curated::NEXTCLOUD_DESKTOP;
 
-    if !recipe_platform_verified(stems, platform) {
-        return None;
-    }
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
         return picked;
     }

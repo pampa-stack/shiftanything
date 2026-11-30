@@ -125,8 +125,8 @@
       "source": "https://easyappointments.org/documentation/rest-api/"
     },
     "ebook2audiobook": {
-      "source": "https://github.com/DrewThomasson/ebook2audiobook#readme",
-      "hash": "c3342cd170e9291f8299b382770d0817fb1cdf9f"
+      "hash": "c3342cd170e9291f8299b382770d0817fb1cdf9f",
+      "source": "https://github.com/DrewThomasson/ebook2audiobook#readme"
     },
     "effectcraft": {
       "hash": "e7f90846dd730a6799764db51e7dc55c7ac66301",
@@ -141,8 +141,8 @@
       "source": "https://docs.espocrm.com/development/api/"
     },
     "figcraft": {
-      "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md",
-      "hash": "a9958a42fedfa90a81915c070ecdfe83e00f2e88"
+      "hash": "a9958a42fedfa90a81915c070ecdfe83e00f2e88",
+      "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md"
     },
     "filmcraft": {
       "hash": "26443586ec5721c6c4b91c5b5af046b3cf843b15",
@@ -177,8 +177,8 @@
       "source": "https://docs.frappe.io/framework/user/en/guides/integration/rest_api"
     },
     "frappe-helpdesk": {
-      "source": "https://docs.frappe.io/helpdesk/ai-agents",
-      "hash": "41762f522442ad0a81894c6f545fb8c9eeba9fb460c4035861ab477aae5d2419"
+      "hash": "41762f522442ad0a81894c6f545fb8c9eeba9fb460c4035861ab477aae5d2419",
+      "source": "https://docs.frappe.io/helpdesk/ai-agents"
     },
     "free": {
       "hash": "7ea7f005fb01f361e74acb9740c61826cdd3d6543202ea103a2d1015f821b296",
@@ -241,16 +241,16 @@
       "source": "https://healthchecks.io/docs/api/"
     },
     "hermes-agent": {
-      "source": "https://hermes-agent.nousresearch.com/docs/reference/cli-commands",
-      "hash": "a1a9f9da5ae46a9a1c5a17f544513bde2c42419de9fa442f7275e86742aa3bb5"
+      "hash": "a1a9f9da5ae46a9a1c5a17f544513bde2c42419de9fa442f7275e86742aa3bb5",
+      "source": "https://hermes-agent.nousresearch.com/docs/reference/cli-commands"
     },
     "heyform": {
       "hash": "9871b63489b78ba46ab787a5d92d015da3809e2fe47cd1f63ecab8952fe24f97",
       "source": "https://docs.heyform.net/rest-api"
     },
     "hyperframes": {
-      "source": "https://hyperframes.heygen.com/studio",
-      "hash": "05546371866669b317261bc00cde367406bf340cbd6270c35990bb67256be13c"
+      "hash": "05546371866669b317261bc00cde367406bf340cbd6270c35990bb67256be13c",
+      "source": "https://hyperframes.heygen.com/studio"
     },
     "iina": {
       "hash": "0edf197257ba1fa729a4933e349861e8ac21d2c2",
@@ -365,12 +365,12 @@
       "source": "https://github.com/mifi/lossless-cut/blob/v3.70.2/docs/cli.md"
     },
     "magpie": {
-      "source": "https://usemagpie.ai/docs/start",
-      "hash": "469e948be096f2053b14e54083cc49cbf9174826f9de805971373d080e703e64"
+      "hash": "469e948be096f2053b14e54083cc49cbf9174826f9de805971373d080e703e64",
+      "source": "https://usemagpie.ai/docs/start"
     },
     "mailcraft": {
-      "source": "https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md",
-      "hash": "f47f7d6fd3317191a01c699a4e5ea8c5239845bc"
+      "hash": "f47f7d6fd3317191a01c699a4e5ea8c5239845bc",
+      "source": "https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md"
     },
     "matomo": {
       "hash": "ca593159c21f5e2b8af3172fa8f1c88749f94f2f33417ccd082334f192609c5f",
@@ -445,8 +445,8 @@
       "source": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md#orchestrate-openmausbot-over-mcp"
     },
     "openpencil": {
-      "source": "https://openpencil.dev/programmable/mcp-server",
-      "hash": "b6d6f793ae460ccf53833d254358e4baf63fff336658900ab504698797f7ff9e"
+      "hash": "b6d6f793ae460ccf53833d254358e4baf63fff336658900ab504698797f7ff9e",
+      "source": "https://openpencil.dev/programmable/mcp-server"
     },
     "openproject": {
       "hash": "36f5caff843e42a4f0b21259c1ba5bafd19df5ea2f813763ac6d83d6d50fb79c",
@@ -493,8 +493,8 @@
       "source": "https://github.com/arkohut/pensieve/tree/master/skills/pensieve-search"
     },
     "photocraft": {
-      "source": "https://github.com/storytold/photocraft/blob/main/docs/control-protocol.md",
-      "hash": "dc3daef5540d7cf8dbe555eefdb3b3a51a7ecb8f"
+      "hash": "dc3daef5540d7cf8dbe555eefdb3b3a51a7ecb8f",
+      "source": "https://github.com/storytold/photocraft/blob/main/docs/control-protocol.md"
     },
     "pi-hole": {
       "hash": "4d63c9f75c4fe1fab3fd5f6962a569739dd6ddf7959753e3601692a3675d99d5",
@@ -549,16 +549,16 @@
       "source": "https://github.com/simple-login/app/blob/v4.83.7/docs/api.md"
     },
     "solidcraft": {
-      "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md",
-      "hash": "60bf7e9e42751515ca6b88f2599b1ade3b3e0eef"
+      "hash": "62c8987e6ba6044c83a849675885976cc124df24",
+      "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md"
     },
     "soundcraft": {
       "hash": "26d367fd5325c68799c781d190b51fba5d7b2fe8",
       "source": "https://github.com/storytold/soundcraft/blob/main/docs/mcp.md"
     },
     "subtitle-edit": {
-      "source": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md",
-      "hash": "f6e26d4ef27192f928a03a74f371c26bcc277601"
+      "hash": "f6e26d4ef27192f928a03a74f371c26bcc277601",
+      "source": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md"
     },
     "suitecrm": {
       "hash": "d1a6ee88d293e7c571dd8b7a6075c2085678fe7f4ed221e83cb00027d8c05f4b",
@@ -577,8 +577,8 @@
       "source": "https://github.com/TheJoeFin/Text-Grab#command-line-interface"
     },
     "texturecraft": {
-      "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md",
-      "hash": "9049d6e612e3f345e77c3726c42d27412d89c852"
+      "hash": "9049d6e612e3f345e77c3726c42d27412d89c852",
+      "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md"
     },
     "trilium": {
       "hash": "b1787b4460485aa461c747dd39da9ac6eebbdbbb43b2a3e9fa30748d487f3afe",
@@ -589,8 +589,8 @@
       "source": "https://docs.umami.is/docs/mcp"
     },
     "vectorcraft": {
-      "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md",
-      "hash": "a9e9d9649ab0953d7e99e56c20dd5f38814efa20"
+      "hash": "a9e9d9649ab0953d7e99e56c20dd5f38814efa20",
+      "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md"
     },
     "vibe-kanban": {
       "hash": "e49495de4b72daef49bf67467d6307c7079dcd90a5b4802acb616452fcaf244a",

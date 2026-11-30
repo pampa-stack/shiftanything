@@ -1,0 +1,415 @@
+{
+ "checked": {
+  "commit": "7115fb3cdcf8b6304764adb6a36706936d883a4b",
+  "content_sha256": "ad4cd419361a3b367272099a4cd3fa7da554c6ae6f60af28e2a1491e2b483e94"
+ },
+ "commit": "7115fb3cdcf8b6304764adb6a36706936d883a4b",
+ "design_none": {
+  "en": "This repo is a PHP server that answers through REST APIs and terminal commands, so there is no design system to describe.",
+  "it": "Questo repo è un server PHP che risponde con API REST e comandi da terminale, quindi non c'è un design system da descrivere."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you shorten links and use them under your own domain. When someone opens a link, the program sends them to the long address and records the visit.",
+    "it": "Permette di accorciare i link e di usarli sotto un dominio tuo. Quando qualcuno apre un link, il programma lo porta all'indirizzo lungo e registra la visita."
+   },
+   "cites": [
+    {
+     "blob": "b922144ec1e4f397dd7250f69882cec87846d2b5",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "that can be used to serve shortened URLs under your own domain"
+    },
+    {
+     "blob": "a929f290d75e4edee7e1e7af9ba2f3721c607c07",
+     "lines": "15",
+     "path": "module/Core/src/Action/RedirectAction.php",
+     "quote": "class RedirectAction extends AbstractTrackingAction"
+    },
+    {
+     "blob": "0c68b3e4971894adff4979dbba864d0f769f5b3a",
+     "lines": "36",
+     "path": "module/Core/src/Visit/Entity/Visit.php",
+     "quote": "public static function forValidShortUrl(ShortUrl $shortUrl, Visitor $visitor, bool $anonymize = true): self"
+    }
+   ],
+   "question": {
+    "en": "What is Shlink for?",
+    "it": "A cosa serve Shlink?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings come from environment variables. By default the data sits in a SQLite file in the data folder. Among the outputs to external services, the code shows a download of the GeoLite2 database for location lookup, and a Matomo server address setting.",
+    "it": "Le impostazioni arrivano dalle variabili d'ambiente. Di default i dati stanno in un file SQLite nella cartella data. Tra le uscite verso servizi esterni ci sono il download del database GeoLite2 per la geolocalizzazione e un indirizzo di server Matomo che si può impostare."
+   },
+   "cites": [
+    {
+     "blob": "f4b71cd5137c00801c6f0b7217422e147059ef9f",
+     "lines": "93",
+     "path": "module/Core/src/Config/EnvVars.php",
+     "quote": "return env($this->value) ?? $this->loadFromFileEnv() ?? $this->defaultValue();"
+    },
+    {
+     "blob": "9b6a33775a7056b30352997249d188a7606de534",
+     "lines": "58",
+     "path": "config/autoload/entity-manager.global.php",
+     "quote": "'path' => 'data/database.sqlite',"
+    },
+    {
+     "blob": "e3e98fc688d53786eff73fa470b7b2521ddcdd8d",
+     "lines": "20",
+     "path": "module/CLI/src/Command/Visit/DownloadGeoLiteDbCommand.php",
+     "quote": "tries to download an up-to-date copy if so"
+    },
+    {
+     "blob": "f4b71cd5137c00801c6f0b7217422e147059ef9f",
+     "lines": "52",
+     "path": "module/Core/src/Config/EnvVars.php",
+     "quote": "case MATOMO_BASE_URL = 'MATOMO_BASE_URL';"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need PHP 8.4 or 8.5 with some extensions (json, curl, pdo, intl, gd and gmp or bcmath) and a database among MySQL, MariaDB, PostgreSQL, MicrosoftSQL or SQLite.",
+    "it": "Serve PHP 8.4 o 8.5 con alcune estensioni (json, curl, pdo, intl, gd e gmp o bcmath) e un database tra MySQL, MariaDB, PostgreSQL, MicrosoftSQL o SQLite."
+   },
+   "cites": [
+    {
+     "blob": "b922144ec1e4f397dd7250f69882cec87846d2b5",
+     "lines": "39",
+     "path": "README.md",
+     "quote": "* PHP 8.4 or 8.5"
+    },
+    {
+     "blob": "b922144ec1e4f397dd7250f69882cec87846d2b5",
+     "lines": "40",
+     "path": "README.md",
+     "quote": "The next PHP extensions: json, curl, pdo, intl, gd and gmp/bcmath."
+    },
+    {
+     "blob": "b922144ec1e4f397dd7250f69882cec87846d2b5",
+     "lines": "43",
+     "path": "README.md",
+     "quote": "* MySQL, MariaDB, PostgreSQL, MicrosoftSQL or SQLite."
+    }
+   ],
+   "question": {
+    "en": "What do I need to run it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "shlink",
+ "model": "claude-haiku-5-5",
+ "release": "v5.1.9",
+ "repo": "https://github.com/shlinkio/shlink",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9901889065c04e3c0a3954f2f8101510fed2c224",
+       "lines": "5",
+       "path": "public/index.php",
+       "quote": "(require __DIR__ . '/../config/run.php')();"
+      },
+      {
+       "blob": "5de0df1638ca222a18453e9decff12e335ca2067",
+       "lines": "10",
+       "path": "config/run.php",
+       "quote": "$container = include __DIR__ . '/container.php';"
+      },
+      {
+       "blob": "5de0df1638ca222a18453e9decff12e335ca2067",
+       "lines": "11",
+       "path": "config/run.php",
+       "quote": "$app = $container->get(Application::class);"
+      },
+      {
+       "blob": "5de0df1638ca222a18453e9decff12e335ca2067",
+       "lines": "13",
+       "path": "config/run.php",
+       "quote": "$app->run();"
+      }
+     ],
+     "text": {
+      "en": "`index.php` calls `run.php`, which builds the container, gets `Application` and calls `run`.",
+      "it": "`index.php` richiama `run.php`, che crea il container, ottiene `Application` e chiama `run`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce44f81770b03df9d33fc76cf42499f9be93dd2c",
+       "lines": "12",
+       "path": "config/config.php",
+       "quote": "return new ConfigAggregator\\ConfigAggregator("
+      },
+      {
+       "blob": "ce44f81770b03df9d33fc76cf42499f9be93dd2c",
+       "lines": "36",
+       "path": "config/config.php",
+       "quote": "cachedConfigFile: 'data/cache/app_config.php',"
+      }
+     ],
+     "text": {
+      "en": "`config.php` merges the configuration with `ConfigAggregator` and saves the result in a cache file named app_config.php.",
+      "it": "`config.php` unisce le configurazioni con `ConfigAggregator` e salva il risultato in cache, nel file app_config.php."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a38bac3ddfc6329be55fc4f45af43865efebb8b9",
+       "lines": "30",
+       "path": "config/autoload/routes.config.php",
+       "quote": "ConfigProvider::applyRoutesPrefix(["
+      },
+      {
+       "blob": "a38bac3ddfc6329be55fc4f45af43865efebb8b9",
+       "lines": "27",
+       "path": "config/autoload/routes.config.php",
+       "quote": "// The order of the routes defined here matters. Changing it might cause path conflicts"
+      }
+     ],
+     "text": {
+      "en": "REST routes are defined in `routes.config.php` with `applyRoutesPrefix`, and changing the order of the list can cause path conflicts.",
+      "it": "Le rotte REST sono definite in `routes.config.php` con `applyRoutesPrefix`, e cambiare l'ordine dell'elenco può causare conflitti di percorso."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ce44f81770b03df9d33fc76cf42499f9be93dd2c",
+       "lines": "25",
+       "path": "config/config.php",
+       "quote": "Core\\ConfigProvider::class,"
+      },
+      {
+       "blob": "ce44f81770b03df9d33fc76cf42499f9be93dd2c",
+       "lines": "26",
+       "path": "config/config.php",
+       "quote": "CLI\\ConfigProvider::class,"
+      },
+      {
+       "blob": "ce44f81770b03df9d33fc76cf42499f9be93dd2c",
+       "lines": "27",
+       "path": "config/config.php",
+       "quote": "Rest\\ConfigProvider::class,"
+      }
+     ],
+     "text": {
+      "en": "The program is split into three blocks that are registered separately: the core, the command line and the REST API.",
+      "it": "Il programma è diviso in tre blocchi registrati separatamente: il nucleo, la riga di comando e le API REST."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f4b71cd5137c00801c6f0b7217422e147059ef9f",
+       "lines": "93",
+       "path": "module/Core/src/Config/EnvVars.php",
+       "quote": "return env($this->value) ?? $this->loadFromFileEnv() ?? $this->defaultValue();"
+      },
+      {
+       "blob": "f4b71cd5137c00801c6f0b7217422e147059ef9f",
+       "lines": "97",
+       "path": "module/Core/src/Config/EnvVars.php",
+       "quote": "If so, it loads its value as a file,"
+      }
+     ],
+     "text": {
+      "en": "Settings are read from environment variables; if the plain one is missing, the variant with the _FILE suffix is tried and the content of the named file is read.",
+      "it": "Le impostazioni si leggono dalle variabili d'ambiente; se manca quella normale, si prova la variante con suffisso _FILE e si legge il contenuto del file indicato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f4b71cd5137c00801c6f0b7217422e147059ef9f",
+       "lines": "129",
+       "path": "module/Core/src/Config/EnvVars.php",
+       "quote": "self::DB_DRIVER => 'sqlite',"
+      },
+      {
+       "blob": "9b6a33775a7056b30352997249d188a7606de534",
+       "lines": "58",
+       "path": "config/autoload/entity-manager.global.php",
+       "quote": "'path' => 'data/database.sqlite',"
+      },
+      {
+       "blob": "9b6a33775a7056b30352997249d188a7606de534",
+       "lines": "19",
+       "path": "config/autoload/entity-manager.global.php",
+       "quote": "'postgres' => 'pdo_pgsql',"
+      },
+      {
+       "blob": "9b6a33775a7056b30352997249d188a7606de534",
+       "lines": "20",
+       "path": "config/autoload/entity-manager.global.php",
+       "quote": "'mssql' => 'pdo_sqlsrv',"
+      }
+     ],
+     "text": {
+      "en": "By default the database is a SQLite file in the data folder; with other settings PostgreSQL or SQL Server can be used.",
+      "it": "Di default il database è un file SQLite nella cartella data; con altre impostazioni si può usare PostgreSQL o SQL Server."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a929f290d75e4edee7e1e7af9ba2f3721c607c07",
+       "lines": "15",
+       "path": "module/Core/src/Action/RedirectAction.php",
+       "quote": "class RedirectAction extends AbstractTrackingAction"
+      },
+      {
+       "blob": "a929f290d75e4edee7e1e7af9ba2f3721c607c07",
+       "lines": "29",
+       "path": "module/Core/src/Action/RedirectAction.php",
+       "quote": "return $this->redirectResponseHelper->buildRedirectResponse($longUrl);"
+      }
+     ],
+     "text": {
+      "en": "The redirect is handled by `RedirectAction`, which extends `AbstractTrackingAction` and builds the response with `buildRedirectResponse`.",
+      "it": "Il redirect è gestito da `RedirectAction`, che estende `AbstractTrackingAction` e costruisce la risposta con `buildRedirectResponse`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a38bac3ddfc6329be55fc4f45af43865efebb8b9",
+       "lines": "99",
+       "path": "config/autoload/routes.config.php",
+       "quote": "'name' => CoreAction\\RedirectAction::class,"
+      },
+      {
+       "blob": "a38bac3ddfc6329be55fc4f45af43865efebb8b9",
+       "lines": "104",
+       "path": "config/autoload/routes.config.php",
+       "quote": "TrimTrailingSlashMiddleware::class,"
+      }
+     ],
+     "text": {
+      "en": "In the short link route, `TrimTrailingSlashMiddleware` is listed before `RedirectAction`.",
+      "it": "Nella rotta del link corto, `TrimTrailingSlashMiddleware` è elencato prima di `RedirectAction`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9a18365cbfa5526dd3e69649cf41325a0539090a",
+       "lines": "68",
+       "path": "module/Core/src/Visit/Listener/ShortUrlVisitsCountTracker.php",
+       "quote": "$platformClass instanceof PostgreSQLPlatform => $this->incrementForPostgres($conn, $shortUrlId, $isBot),"
+      },
+      {
+       "blob": "9a18365cbfa5526dd3e69649cf41325a0539090a",
+       "lines": "69",
+       "path": "module/Core/src/Visit/Listener/ShortUrlVisitsCountTracker.php",
+       "quote": "$platformClass instanceof SQLitePlatform || $platformClass instanceof SQLServerPlatform"
+      },
+      {
+       "blob": "9a18365cbfa5526dd3e69649cf41325a0539090a",
+       "lines": "122",
+       "path": "module/Core/src/Visit/Listener/ShortUrlVisitsCountTracker.php",
+       "quote": "// For engines without a specific UPSERT syntax, do a regular locked select followed by an insert or update"
+      }
+     ],
+     "text": {
+      "en": "`ShortUrlVisitsCountTracker` picks the query by platform: `PostgreSQLPlatform` uses an upsert with ON CONFLICT, while `SQLitePlatform` and `SQLServerPlatform` do a select followed by an insert or update.",
+      "it": "`ShortUrlVisitsCountTracker` sceglie la query in base alla piattaforma: `PostgreSQLPlatform` usa un upsert con ON CONFLICT, mentre `SQLitePlatform` e `SQLServerPlatform` fanno una select seguita da insert o update."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b922144ec1e4f397dd7250f69882cec87846d2b5",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "A PHP-based self-hosted URL shortener"
+      },
+      {
+       "blob": "b922144ec1e4f397dd7250f69882cec87846d2b5",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "that can be used to serve shortened URLs under your own domain"
+      }
+     ],
+     "text": {
+      "en": "Shlink is a program that shortens links and that you install on your own server, so short links use your own domain.",
+      "it": "Shlink è un programma che accorcia i link e che installi su un tuo server, così i link corti usano il tuo dominio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a929f290d75e4edee7e1e7af9ba2f3721c607c07",
+       "lines": "15",
+       "path": "module/Core/src/Action/RedirectAction.php",
+       "quote": "class RedirectAction extends AbstractTrackingAction"
+      },
+      {
+       "blob": "a929f290d75e4edee7e1e7af9ba2f3721c607c07",
+       "lines": "29",
+       "path": "module/Core/src/Action/RedirectAction.php",
+       "quote": "return $this->redirectResponseHelper->buildRedirectResponse($longUrl);"
+      },
+      {
+       "blob": "0c68b3e4971894adff4979dbba864d0f769f5b3a",
+       "lines": "36",
+       "path": "module/Core/src/Visit/Entity/Visit.php",
+       "quote": "public static function forValidShortUrl(ShortUrl $shortUrl, Visitor $visitor, bool $anonymize = true): self"
+      }
+     ],
+     "text": {
+      "en": "When someone opens a short link, Shlink sends them to the long address and records the visit.",
+      "it": "Quando qualcuno apre un link corto, Shlink lo manda all'indirizzo lungo e registra la visita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9a18365cbfa5526dd3e69649cf41325a0539090a",
+       "lines": "26",
+       "path": "module/Core/src/Visit/Listener/ShortUrlVisitsCountTracker.php",
+       "quote": "// Track entities that are going to be created during this flush operation"
+      },
+      {
+       "blob": "9a18365cbfa5526dd3e69649cf41325a0539090a",
+       "lines": "95",
+       "path": "module/Core/src/Visit/Listener/ShortUrlVisitsCountTracker.php",
+       "quote": "ON CONFLICT (short_url_id, potential_bot, slot_id) DO UPDATE"
+      }
+     ],
+     "text": {
+      "en": "When a visit is saved to the database, the counter of that link is updated too.",
+      "it": "Quando una visita viene salvata nel database, anche il contatore di quel link viene aggiornato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.1.9"
+}

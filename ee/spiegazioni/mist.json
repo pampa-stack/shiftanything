@@ -1,0 +1,573 @@
+{
+ "checked": {
+  "commit": "3b39f592659bd5329f914f3e61f6753dc7670e9c",
+  "content_sha256": "dc5a8e97a6e0fca3070930b1f0b3f238488f3f8fc714ac800db13521d3174a5b"
+ },
+ "commit": "3b39f592659bd5329f914f3e61f6753dc7670e9c",
+ "faq": [
+  {
+   "answer": {
+    "en": "Mist downloads the macOS versions offered by Apple catalogs: the firmware file (.ipsw) for Macs with Apple chips and, for Intel Macs, installers that can be turned into a disk image, ISO or package.",
+    "it": "Mist scarica le versioni di macOS offerte dai cataloghi Apple: il file firmware (.ipsw) per i Mac con chip Apple e, per i Mac Intel, gli installer che si possono trasformare in immagine disco, ISO o pacchetto."
+   },
+   "cites": [
+    {
+     "blob": "8fbe2284692a6f4dc31517ec85c0bfecab91ee19",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "Download a Firmware Restore file (.ipsw)"
+    },
+    {
+     "blob": "8fbe2284692a6f4dc31517ec85c0bfecab91ee19",
+     "lines": "40",
+     "path": "README.md",
+     "quote": "Generate a Bootable Disk Image (.iso)"
+    },
+    {
+     "blob": "4a17932d2b436d3a491b274dedf2486cf1be2bd9",
+     "lines": "49",
+     "path": "Mist/Model/CatalogType.swift",
+     "quote": "func url(for seedType: CatalogSeedType) -> String {"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Interface preferences, such as showing betas, are handled with AppStorage. The code defines a cache folder for downloads. Mist checks for app updates at startup through Sparkle and uses the api.ipsw.me address for the firmware list.",
+    "it": "Le preferenze dell'interfaccia, come mostrare le beta, sono gestite con AppStorage. Il codice definisce una cartella di cache per i download. Mist controlla gli aggiornamenti dell'app all'avvio tramite Sparkle e usa l'indirizzo api.ipsw.me per l'elenco dei firmware."
+   },
+   "cites": [
+    {
+     "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+     "lines": "18",
+     "path": "Mist/Views/ContentView.swift",
+     "quote": "private var showCompatible: Bool = false"
+    },
+    {
+     "blob": "9bf39055bff58a3cfd013ce78721da65b0de08a9",
+     "lines": "40",
+     "path": "Mist/Extensions/String+Extension.swift",
+     "quote": "static let cacheDirectory: String"
+    },
+    {
+     "blob": "d259acbd751cd23f2d1d3ad00437c71a9243a622",
+     "lines": "16",
+     "path": "Mist/Helpers/SparkleUpdater.swift",
+     "quote": "SPUStandardUpdaterController(startingUpdater: true"
+    },
+    {
+     "blob": "b5a1f11bd41bb67025637512ef32636d60c9634b",
+     "lines": "44",
+     "path": "Mist/Model/Firmware.swift",
+     "quote": "static let firmwaresURL: String"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac running macOS Monterey 12 or later. For some downloads you may need to allow Full Disk Access in System Settings.",
+    "it": "Serve un Mac con macOS Monterey 12 o successivo. Per alcuni download può servire il permesso Accesso completo al disco nelle Impostazioni di Sistema."
+   },
+   "cites": [
+    {
+     "blob": "8fbe2284692a6f4dc31517ec85c0bfecab91ee19",
+     "lines": "62",
+     "path": "README.md",
+     "quote": "Runs on macOS Monterey"
+    },
+    {
+     "blob": "8fbe2284692a6f4dc31517ec85c0bfecab91ee19",
+     "lines": "55",
+     "path": "README.md",
+     "quote": "you may require allowing"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "mist",
+ "model": "claude-haiku-5-5",
+ "release": "v0.40",
+ "repo": "https://github.com/ninxsoft/Mist",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "691d6e65c7252b1b777580b85b416795aefa3bca",
+       "lines": "11",
+       "path": "Mist/MistApp.swift",
+       "quote": "struct MistApp: App {"
+      },
+      {
+       "blob": "691d6e65c7252b1b777580b85b416795aefa3bca",
+       "lines": "39",
+       "path": "Mist/MistApp.swift",
+       "quote": "SettingsView(sparkleUpdater: sparkleUpdater)"
+      }
+     ],
+     "text": {
+      "en": "`MistApp` declares the main window with WindowGroup, the `Settings` panel and the log window.",
+      "it": "`MistApp` dichiara la finestra principale con WindowGroup, il pannello `Settings` e la finestra del log."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a47e72d3f33180b95bdc197b2e122012b966cd64",
+       "lines": "20",
+       "path": "Mist/Helpers/PrivilegedHelperTool.swift",
+       "quote": "static func isInstalled() -> Bool {"
+      },
+      {
+       "blob": "a47e72d3f33180b95bdc197b2e122012b966cd64",
+       "lines": "39",
+       "path": "Mist/Helpers/PrivilegedHelperTool.swift",
+       "quote": "guard availableLaunchDaemon == installedLaunchDaemon else {"
+      }
+     ],
+     "text": {
+      "en": "`isInstalled` runs launchctl and compares the installed plist with the one inside the app bundle.",
+      "it": "`isInstalled` esegue launchctl e confronta il plist installato con quello contenuto nel pacchetto dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "25b8296a267bab53f4276d877a96a7ef74344d35",
+       "lines": "11",
+       "path": "Shared/ShellExecutor.swift",
+       "quote": "class ShellExecutor: NSObject {"
+      },
+      {
+       "blob": "25b8296a267bab53f4276d877a96a7ef74344d35",
+       "lines": "57",
+       "path": "Shared/ShellExecutor.swift",
+       "quote": "let terminationStatus: Int32 = process.terminationStatus"
+      }
+     ],
+     "text": {
+      "en": "`ShellExecutor` launches a Process and returns output, error and exit code as a HelperToolCommandResponse.",
+      "it": "`ShellExecutor` lancia un Process e restituisce output, errore e codice di uscita come HelperToolCommandResponse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cc7bea7e61266a068f71a1416935e32b52237b51",
+       "lines": "16",
+       "path": "Mist/Helpers/LogManager.swift",
+       "quote": "@Published var logEntries: [LogEntry] = []"
+      },
+      {
+       "blob": "cc7bea7e61266a068f71a1416935e32b52237b51",
+       "lines": "18",
+       "path": "Mist/Helpers/LogManager.swift",
+       "quote": "private let logger: Logger = .init(subsystem"
+      }
+     ],
+     "text": {
+      "en": "`LogManager` keeps the entries in `logEntries` and also sends them to the macOS logging system through `Logger`.",
+      "it": "`LogManager` tiene le voci in `logEntries` e le invia anche al sistema di log di macOS tramite `Logger`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "691d6e65c7252b1b777580b85b416795aefa3bca",
+       "lines": "11",
+       "path": "Mist/MistApp.swift",
+       "quote": "struct MistApp: App {"
+      },
+      {
+       "blob": "756b95927397702619dd625fbafe26c934ac8578",
+       "lines": "9",
+       "path": "MistHelperTool/main.swift",
+       "quote": "import SecureXPC"
+      }
+     ],
+     "text": {
+      "en": "Mist is a Swift app with a SwiftUI interface, alongside a separate service program that uses the SecureXPC library.",
+      "it": "Mist è un'app scritta in Swift con interfaccia SwiftUI, affiancata da un programma di servizio separato che usa la libreria SecureXPC."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "133",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "RefreshView(firmwares: $firmwares, installers: $installers)"
+      }
+     ],
+     "text": {
+      "en": "The refresh button opens a window over the list, where the available versions are reloaded.",
+      "it": "Il pulsante di aggiornamento apre una finestra sopra l'elenco, dove vengono ricaricate le versioni disponibili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18e3331698463ca74128d5bfbb4ffd15b24b9fc6",
+       "lines": "63",
+       "path": "Mist/Helpers/DownloadManager.swift",
+       "quote": "try FileManager.default.moveItem(at: url, to: destination)"
+      },
+      {
+       "blob": "9bf39055bff58a3cfd013ce78721da65b0de08a9",
+       "lines": "38",
+       "path": "Mist/Extensions/String+Extension.swift",
+       "quote": "static let temporaryDirectory: String"
+      }
+     ],
+     "text": {
+      "en": "When a download finishes, Mist moves the downloaded file to the chosen destination. There is also a temporary working folder.",
+      "it": "Quando un download finisce, Mist sposta il file scaricato nella destinazione scelta. Esiste anche una cartella temporanea di lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "18",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "private var showCompatible: Bool = false"
+      }
+     ],
+     "text": {
+      "en": "Some preferences, such as showing betas, are saved through AppStorage.",
+      "it": "Alcune preferenze, come mostrare le beta, sono salvate tramite AppStorage."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "21c10acf2dfafc411adbc4400f3ea6da89ef3c2d",
+       "lines": "19",
+       "path": "Mist/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"value\" : \"light\""
+      },
+      {
+       "blob": "21c10acf2dfafc411adbc4400f3ea6da89ef3c2d",
+       "lines": "46",
+       "path": "Mist/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"red\" : \"98\""
+      }
+     ],
+     "text": {
+      "en": "`AccentColor.colorset` holds three sRGB variants: a generic one and two for light and dark appearance.",
+      "it": "`AccentColor.colorset` contiene tre varianti sRGB: una generica e due per luminosità chiara e scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "81adabdd4fd9efb86525e327eceacad83afeaeb8",
+       "lines": "10",
+       "path": "Mist/Views/Components/CodesigningPickerView.swift",
+       "quote": "struct CodesigningPickerView: View {"
+      },
+      {
+       "blob": "81adabdd4fd9efb86525e327eceacad83afeaeb8",
+       "lines": "38",
+       "path": "Mist/Views/Components/CodesigningPickerView.swift",
+       "quote": ".pickerStyle(.menu)"
+      },
+      {
+       "blob": "81adabdd4fd9efb86525e327eceacad83afeaeb8",
+       "lines": "40",
+       "path": "Mist/Views/Components/CodesigningPickerView.swift",
+       "quote": ".disabled(!enabled)"
+      }
+     ],
+     "text": {
+      "en": "`CodesigningPickerView` combines a Toggle and a menu-style `Picker`, with `enabled` controlling `disabled`.",
+      "it": "`CodesigningPickerView` combina Toggle e `Picker` in stile menu, con `enabled` che controlla `disabled`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "8",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "import SwiftUI"
+      },
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "119",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "Label(\"Refresh\", systemImage"
+      }
+     ],
+     "text": {
+      "en": "`ContentView` imports `SwiftUI` and uses `Label` with `systemImage` for the toolbar icons.",
+      "it": "`ContentView` importa `SwiftUI` e usa `Label` con `systemImage` per le icone della barra degli strumenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "21c10acf2dfafc411adbc4400f3ea6da89ef3c2d",
+       "lines": "19",
+       "path": "Mist/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"value\" : \"light\""
+      },
+      {
+       "blob": "21c10acf2dfafc411adbc4400f3ea6da89ef3c2d",
+       "lines": "37",
+       "path": "Mist/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"value\" : \"dark\""
+      }
+     ],
+     "text": {
+      "en": "The app defines an accent color with one variant for the light theme and one for the dark theme.",
+      "it": "L'app definisce un colore di accento con una variante per il tema chiaro e una per il tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "119",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "Label(\"Refresh\", systemImage"
+      }
+     ],
+     "text": {
+      "en": "The top toolbar has an icon button that refreshes the list.",
+      "it": "La barra in alto ha un pulsante con icona che serve ad aggiornare l'elenco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "8",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "import SwiftUI"
+      },
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "131",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": ".searchable(text: $searchString)"
+      }
+     ],
+     "text": {
+      "en": "The interface is built with standard SwiftUI components, such as lists, search bars and buttons.",
+      "it": "L'interfaccia è costruita con componenti standard di SwiftUI, come liste, barre di ricerca e pulsanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "81adabdd4fd9efb86525e327eceacad83afeaeb8",
+       "lines": "40",
+       "path": "Mist/Views/Components/CodesigningPickerView.swift",
+       "quote": ".disabled(!enabled)"
+      },
+      {
+       "blob": "81adabdd4fd9efb86525e327eceacad83afeaeb8",
+       "lines": "34",
+       "path": "Mist/Views/Components/CodesigningPickerView.swift",
+       "quote": "No codesigning identities found in keychain"
+      }
+     ],
+     "text": {
+      "en": "The signing identity menu is disabled when the switch next to it is off.",
+      "it": "Il menu per scegliere la firma si disattiva quando l'interruttore accanto è spento."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "28",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "private var filteredFirmwares: [Firmware] {"
+      },
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "42",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "filteredFirmwares = filteredFirmwares.filter { !$0.beta }"
+      }
+     ],
+     "text": {
+      "en": "`ContentView` builds `filteredFirmwares` and filteredInstallers by applying, in order, text search, the beta filter and the compatibility filter.",
+      "it": "`ContentView` costruisce `filteredFirmwares` e filteredInstallers applicando in ordine ricerca testuale, filtro beta e filtro di compatibilità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18e3331698463ca74128d5bfbb4ffd15b24b9fc6",
+       "lines": "19",
+       "path": "Mist/Helpers/DownloadManager.swift",
+       "quote": "func download(_ url: URL, to destination: URL"
+      },
+      {
+       "blob": "18e3331698463ca74128d5bfbb4ffd15b24b9fc6",
+       "lines": "24",
+       "path": "Mist/Helpers/DownloadManager.swift",
+       "quote": "let semaphore: DispatchSemaphore = .init(value: 0)"
+      }
+     ],
+     "text": {
+      "en": "The `download` method of `DownloadManager` uses a `DispatchSemaphore` to wait for the end of each attempt.",
+      "it": "Il metodo `download` di `DownloadManager` usa un `DispatchSemaphore` per attendere la fine di ciascun tentativo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b53dd86fb7855131d52f8ea4e85b88b6bc205fa9",
+       "lines": "15",
+       "path": "Mist/Helpers/TaskManager.swift",
+       "quote": "@Published var taskGroups: [(section: MistTaskSection, tasks: [MistTask])]"
+      },
+      {
+       "blob": "b53dd86fb7855131d52f8ea4e85b88b6bc205fa9",
+       "lines": "55",
+       "path": "Mist/Helpers/TaskManager.swift",
+       "quote": "section: .setup,"
+      }
+     ],
+     "text": {
+      "en": "`TaskManager` keeps `taskGroups` as a list of sections, each with its own tasks.",
+      "it": "`TaskManager` tiene `taskGroups` come lista di sezioni, ciascuna con le proprie attività."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e37cc85f6da6956ea6cbb5095ad0e3d6b920e9f1",
+       "lines": "654",
+       "path": "Mist/Model/Installer.swift",
+       "quote": "var name: String {"
+      },
+      {
+       "blob": "e37cc85f6da6956ea6cbb5095ad0e3d6b920e9f1",
+       "lines": "791",
+       "path": "Mist/Model/Installer.swift",
+       "quote": "var beta: Bool {"
+      }
+     ],
+     "text": {
+      "en": "`Installer` derives the release `name` from the version and treats a build ending in a letter as beta, through `beta`.",
+      "it": "`Installer` ricava il nome della release dalla versione e considera beta una build che termina con una lettera, tramite `beta`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "14",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "private var downloadType: DownloadType = .firmware"
+      }
+     ],
+     "text": {
+      "en": "When Mist opens, the download list uses the firmware type, which is the default option.",
+      "it": "All'apertura Mist mostra l'elenco dei download con il tipo impostato su firmware, che è l'opzione predefinita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "18",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "private var showCompatible: Bool = false"
+      },
+      {
+       "blob": "080929325a6b98a3481406b36a6a55dbe4110754",
+       "lines": "42",
+       "path": "Mist/Views/ContentView.swift",
+       "quote": "filteredFirmwares = filteredFirmwares.filter { !$0.beta }"
+      }
+     ],
+     "text": {
+      "en": "You can hide beta versions and, by turning on the matching option, show the ones compatible with your Mac.",
+      "it": "Puoi nascondere le versioni beta e, attivando l'opzione apposita, mostrare quelle compatibili con il tuo Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756b95927397702619dd625fbafe26c934ac8578",
+       "lines": "68",
+       "path": "MistHelperTool/main.swift",
+       "quote": "guard getppid() == 1 else {"
+      },
+      {
+       "blob": "756b95927397702619dd625fbafe26c934ac8578",
+       "lines": "73",
+       "path": "MistHelperTool/main.swift",
+       "quote": "let server: XPCServer = try XPCServer.forMachService()"
+      },
+      {
+       "blob": "a47e72d3f33180b95bdc197b2e122012b966cd64",
+       "lines": "15",
+       "path": "Mist/Helpers/PrivilegedHelperTool.swift",
+       "quote": "static let installedURL: URL = .init(fileURLWithPath: .helperURL)"
+      }
+     ],
+     "text": {
+      "en": "Some file operations are handed off to a separate service program, installed in the system, that receives the app's requests.",
+      "it": "Alcune operazioni sui file vengono delegate a un programma di servizio separato, installato nel sistema, che riceve le richieste dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18e3331698463ca74128d5bfbb4ffd15b24b9fc6",
+       "lines": "73",
+       "path": "Mist/Helpers/DownloadManager.swift",
+       "quote": "guard retries < retriesMaximum else {"
+      },
+      {
+       "blob": "18e3331698463ca74128d5bfbb4ffd15b24b9fc6",
+       "lines": "84",
+       "path": "Mist/Helpers/DownloadManager.swift",
+       "quote": "downloadTask(withResumeData: data"
+      }
+     ],
+     "text": {
+      "en": "If a download is interrupted, Mist retries a limited number of times before stopping with an error.",
+      "it": "Se un download si interrompe, Mist riprova un numero limitato di volte prima di fermarsi con un errore."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.40"
+}

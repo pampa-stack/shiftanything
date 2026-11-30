@@ -11,6 +11,7 @@ pub mod ai_catalog;
 pub mod archivi_linux;
 pub mod args;
 pub mod catalog;
+pub mod creator;
 pub mod details;
 pub mod distro;
 pub mod feed;

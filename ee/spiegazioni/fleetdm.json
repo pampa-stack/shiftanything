@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "74050d0ebf40a13febb3b1a1d9273072a9a9a9a0",
-  "content_sha256": "00c94fbe838d6ccf24476dbf85e88c3ae9afc2cccbb8a349d18b6476cffeed02"
+  "content_sha256": "f11605fcd1a6da7294b5d880aca201cb0fb66d9c6b916a2d182ac9eec3843177"
  },
  "commit": "74050d0ebf40a13febb3b1a1d9273072a9a9a9a0",
  "faq": [
@@ -25,8 +25,8 @@
   },
   {
    "answer": {
-    "en": "Main data is kept in a MySQL database; settings come from a configuration file or from environment variables. Usage statistics can go to fleetdm.com, depending on the license and the setting, and so can a request to explain an SQL query.",
-    "it": "I dati principali stanno in un database MySQL; le impostazioni arrivano da un file di configurazione oppure dalle variabili d'ambiente. Verso fleetdm.com possono uscire le statistiche d'uso, a seconda della licenza e dell'impostazione, e una richiesta per spiegare una query SQL."
+    "en": "Fleet keeps some metadata in a MySQL database, while most data can go directly to external log tools such as Splunk or ElasticSearch; settings come from a configuration file or from environment variables. Usage statistics can go to fleetdm.com, depending on the license and the setting, and so can a request to explain an SQL query.",
+    "it": "Fleet tiene alcuni metadati in un database MySQL, mentre il grosso dei dati può andare direttamente a strumenti esterni di log come Splunk o ElasticSearch; le impostazioni arrivano da un file di configurazione oppure dalle variabili d'ambiente. Verso fleetdm.com possono uscire le statistiche d'uso, a seconda della licenza e dell'impostazione, e una richiesta per spiegare una query SQL."
    },
    "cites": [
     {
@@ -39,7 +39,7 @@
      "blob": "2a996a717a09e2627177368fe93ac3490ea78d2a",
      "lines": "14",
      "path": "docs/Get started/FAQ.md",
-     "quote": "That's done using a MySQL database"
+     "quote": "That's done using a MySQL database, but the bulk of the data flows directly into a tool like Splunk or ElasticSearch."
     },
     {
      "blob": "ee5e2249db25b75958c8c1ffa60aeeb28a523ff0",
@@ -226,12 +226,12 @@
        "blob": "2a996a717a09e2627177368fe93ac3490ea78d2a",
        "lines": "14",
        "path": "docs/Get started/FAQ.md",
-       "quote": "That's done using a MySQL database"
+       "quote": "That's done using a MySQL database, but the bulk of the data flows directly into a tool like Splunk or ElasticSearch."
       }
      ],
      "text": {
-      "en": "Fleet's main data is stored in a MySQL database.",
-      "it": "I dati principali di Fleet sono salvati in un database MySQL."
+      "en": "Fleet keeps some metadata in a MySQL database, while most of the data can be sent directly to external log tools such as Splunk or ElasticSearch.",
+      "it": "Fleet tiene alcuni metadati in un database MySQL, mentre il grosso dei dati può essere inviato direttamente a strumenti esterni di log come Splunk o ElasticSearch."
      }
     }
    ]

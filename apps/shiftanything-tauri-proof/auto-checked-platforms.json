@@ -1,0 +1,15 @@
+{
+  "linux": {
+    "x64": {
+      "rocketchat": {
+        "asset": "rocketchat-4.19.4-linux-x86_64.AppImage",
+        "date": "2026-11-30",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "31618829fe8ddb346fe4a5b5027f5e48df0a78ed4e897c1cce1dde3cd6806f80",
+        "source": "digest",
+        "tag": "4.19.4"
+      }
+    }
+  }
+}

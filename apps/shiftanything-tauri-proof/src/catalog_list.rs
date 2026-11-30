@@ -12,6 +12,7 @@ use std::{collections::BTreeSet, sync::OnceLock};
 compile_error!("catalog-test-endpoint is for test builds only: it must not be enabled in a release build");
 
 static ACTIVE: OnceLock<Active> = OnceLock::new();
+static OFFERED: OnceLock<std::collections::BTreeMap<(String, String), BTreeSet<String>>> = OnceLock::new();
 /// What the page draws from the file (#81): `{new: [card…], patches: [{id, …}…]}`, as JSON.
 static PAGE: OnceLock<String> = OnceLock::new();
 static NONE: BTreeSet<String> = BTreeSet::new();
@@ -19,9 +20,21 @@ const NO_CARDS: &str = r#"{"new":[],"patches":[]}"#;
 
 /// The list built into the app, as the v2 file sees it: the same verified apps, the v2 edition's sequence and no known bytes.
 fn bundled() -> Catalog {
-    Catalog::bundled_v2(include_str!("../verified-platforms.json"), include_str!("../catalog-edition.json")).unwrap_or_else(|why| {
+    Catalog::bundled_v2_with(
+        include_str!("../verified-platforms.json"),
+        include_str!("../catalog-edition.json"),
+        Some(include_str!("../auto-checked-platforms.json")),
+    )
+    .unwrap_or_else(|why| {
         eprintln!("Invalid embedded verified-apps list: {why}");
-        Catalog { sequence: 0, date: "1970-01-01".into(), verified: Default::default(), body_sha256: String::new(), cards: Vec::new() }
+        Catalog {
+            sequence: 0,
+            date: "1970-01-01".into(),
+            verified: Default::default(),
+            body_sha256: String::new(),
+            cards: Vec::new(),
+            auto_checked: Default::default(),
+        }
     })
 }
 
@@ -87,6 +100,8 @@ fn build(paths: &Paths) -> (Active, Merged) {
 pub fn init(isolated: bool, root: &std::path::Path) {
     ACTIVE.get_or_init(|| {
         let (active, merged) = chosen(isolated, root);
+        // The automatic checks of this run (#208): chosen once, before anything asks for a package.
+        let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
         let page = serde_json::json!({"new": merged.new, "patches": merged.patches});
         let _ = PAGE.set(serde_json::to_string(&page).unwrap_or_else(|_| NO_CARDS.into()));
         active
@@ -125,6 +140,30 @@ pub fn info() -> &'static CatalogInfo {
 pub fn verified(platform: Option<Platform>) -> &'static BTreeSet<String> {
     let Some((system, architecture)) = platform_names(platform) else { return &NONE };
     active().ids(&system, &architecture).unwrap_or(&NONE)
+}
+
+/// App ids offered «Installa» on this system (#208): proven, or passed the
+/// automatic check. Internal only: the page shows the same button for both.
+pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
+    let Some((system, architecture)) = platform_names(platform) else { return &NONE };
+    let offered = OFFERED.get_or_init(|| {
+        let mut map: std::collections::BTreeMap<(String, String), BTreeSet<String>> = Default::default();
+        for (system, architectures) in &active().verified {
+            for architecture in architectures.keys() {
+                let mut ids: BTreeSet<String> = active().ids(system, architecture).cloned().unwrap_or_default();
+                ids.extend(active().auto_ids(system, architecture));
+                map.insert((system.clone(), architecture.clone()), ids);
+            }
+        }
+        for (system, architectures) in &active().auto {
+            for architecture in architectures.keys() {
+                let entry = map.entry((system.clone(), architecture.clone())).or_default();
+                entry.extend(active().auto_ids(system, architecture));
+            }
+        }
+        map
+    });
+    offered.get(&(system, architecture)).unwrap_or(&NONE)
 }
 
 /// Test builds only: a loopback server and a public key from a file, to prove the whole path

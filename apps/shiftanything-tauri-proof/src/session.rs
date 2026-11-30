@@ -83,9 +83,10 @@ pub struct Snapshot {
 }
 
 /// Completed package cycles, distinct from today's package availability. The list is the one built
-/// into the app or a newer signed one chosen at start-up (see `catalog_list`).
+/// into the app or a newer signed one chosen at start-up (see `catalog_list`). Since #208 the same
+/// «Installa» also covers apps that passed the automatic check: no new label anywhere.
 fn verified_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
-    crate::catalog_list::verified(platform)
+    crate::catalog_list::offered(platform)
 }
 
 fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
@@ -105,9 +106,11 @@ fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release
     };
     let stems: Vec<_> = app.stems().collect();
     let kinds: Vec<_> = allowed.iter().copied().filter(|kind| app.installs(*kind)).collect();
-    if !artcraft_launcher_native::install::recipe_system_supported(app) || !recipe_platform_verified(&stems, platform) {
+    if !artcraft_launcher_native::install::recipe_system_supported(app) {
         return None;
     }
+    // `pick_asset` itself applies the offer rule: proven here, or the exact package that passed
+    // the automatic check of this run (#208). Without either it takes nothing.
     pick_asset(release, &stems, platform, &kinds).map(|(asset, _)| asset)
 }
 

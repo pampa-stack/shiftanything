@@ -72,6 +72,7 @@ pub struct Snapshot {
     inventory: Inventory,
     release_assets: BTreeMap<String, ReleaseAsset>,
     verified_installs: &'static BTreeSet<String>,
+    offered_installs: &'static BTreeSet<String>,
     catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
     install_checks_pending: BTreeSet<String>,
     pending: Option<Request>,
@@ -83,9 +84,15 @@ pub struct Snapshot {
 }
 
 /// Completed package cycles, distinct from today's package availability. The list is the one built
-/// into the app or a newer signed one chosen at start-up (see `catalog_list`). Since #208 the same
-/// «Installa» also covers apps that passed the automatic check: no new label anywhere.
+/// into the app or a newer signed one chosen at start-up (see `catalog_list`).
 fn verified_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
+    crate::catalog_list::verified(platform)
+}
+
+/// Offered «Installa» on this system (#208): proven, or passed the automatic check. The button is
+/// the same for both and no label tells them apart; `verified_installs` stays proven-only for the
+/// status text that says so.
+fn offered_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
     crate::catalog_list::offered(platform)
 }
 
@@ -279,7 +286,7 @@ impl NativeState {
 
     fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
-        let verified = verified_installs(platform);
+        let verified = offered_installs(platform);
         let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
             .iter()
             .map(|app| {
@@ -401,7 +408,7 @@ impl NativeState {
             automation::publish(&inventory);
         }
         let platform = self.backend.platform();
-        let verified = verified_installs(platform);
+        let verified = offered_installs(platform);
         let install_checks_pending = if self.enabled {
             inventory
                 .apps
@@ -435,7 +442,8 @@ impl NativeState {
         Snapshot {
             platform,
             release_assets,
-            verified_installs: verified,
+            verified_installs: verified_installs(platform),
+            offered_installs: verified,
             catalog: crate::catalog_list::info(),
             install_checks_pending,
             detected: self.detected.clone(),

@@ -124,7 +124,12 @@ fn chosen(isolated: bool, root: &std::path::Path) -> (Active, Merged) {
 }
 
 fn active() -> &'static Active {
-    ACTIVE.get_or_init(|| bundled_only(None).0)
+    ACTIVE.get_or_init(|| {
+        let (active, _) = bundled_only(None);
+        // Same first choice as `init`: the run's automatic checks stand from the first read.
+        let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
+        active
+    })
 }
 
 /// The script the window runs before the page's own: what the page draws from the signed file (#81).

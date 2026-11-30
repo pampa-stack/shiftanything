@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "927ec459039bb97cdbe7b92e5d94e70bc645eca3",
-  "content_sha256": "7dfac0f05e2da50045a8dd5be0fcdeea02aa3818f218e0ab36646d3c4458aa74"
+  "content_sha256": "40f5502a591d83ce9920186beb82cc31ecfb2b635b74d3fae590a4d8985243b8"
  },
  "commit": "927ec459039bb97cdbe7b92e5d94e70bc645eca3",
  "faq": [
@@ -37,8 +37,8 @@
   },
   {
    "answer": {
-    "en": "The index (metadata, full text and vectors) lives in the OS configuration folder on your computer. The program checks for new versions through GitHub's release service; the check is on by default and can be turned off in settings. Model and OCR pack downloads come from their configured source.",
-    "it": "L'indice (metadati, testo completo e vettori) sta nella cartella di configurazione del sistema operativo, sul tuo computer. Il programma controlla le nuove versioni presso il servizio di rilascio di GitHub; il controllo è attivo di default e si può disattivare nelle impostazioni. I modelli e i pacchetti OCR vengono scaricati dalla loro sorgente configurata."
+    "en": "The index lives in the OS configuration folder, on your computer. The KENSAKU_DATA_DIR variable or a portable marker next to the executable moves that folder. The app downloads and installs signed updates by itself, without asking, then restarts. Models are downloaded from their configured source, that is Hugging Face or a mirror.",
+    "it": "L'indice sta nella cartella di configurazione del sistema operativo, sul tuo computer. La variabile KENSAKU_DATA_DIR o un marcatore portable accanto all'eseguibile spostano quella cartella. L'app scarica e installa da sola gli aggiornamenti firmati, senza chiedere, poi si riavvia. I modelli si scaricano dalla sorgente configurata, cioè Hugging Face o un mirror."
    },
    "cites": [
     {
@@ -48,16 +48,16 @@
      "quote": "The index (metadata, full-text, embeddings) lives in your OS config directory."
     },
     {
-     "blob": "d70fd8ac5cd4fc4fd460bc59e3dcb0d77ed1b2da",
-     "lines": "11",
-     "path": "docs/PRIVACY.md",
-     "quote": "Kensaku checks GitHub's public releases API for a newer version about once"
+     "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+     "lines": "75",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "`KENSAKU_DATA_DIR` overrides the location. A `portable` or `kensaku.portable`"
     },
     {
      "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
-     "lines": "238",
+     "lines": "241",
      "path": "src-tauri/src/config.rs",
-     "quote": "Enabled by default; users can opt out in settings."
+     "quote": "Download and install signed updates without asking, then restart once"
     },
     {
      "blob": "d70fd8ac5cd4fc4fd460bc59e3dcb0d77ed1b2da",
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "The desktop version runs on Windows, macOS and Linux. The desktop version includes its database inside the program, so nothing needs to be installed separately. On Linux, the accurate OCR engine of the desktop version needs the libonnxruntime library; without it the program switches to a backup engine. The background daemon, used by the command-line tool and the MCP server, is meant for Unix systems.",
-    "it": "La versione desktop funziona su Windows, macOS e Linux. La versione desktop include il database nel programma, quindi non va installato a parte. Su Linux, per il motore OCR accurato della versione desktop, serve la libreria libonnxruntime; senza di essa il programma passa a un motore di riserva. Il daemon in background, usato dalla riga di comando e dal server MCP, è pensato per sistemi Unix."
+    "en": "The desktop version runs on Windows, macOS and Linux. The desktop version includes its database inside the program, so nothing needs to be installed separately. In the desktop version, the accurate OCR engine needs the libonnxruntime library at runtime; if it is missing, the program switches to a backup engine. The background daemon, used by the command-line tool and the MCP server, is meant for Unix systems.",
+    "it": "La versione desktop funziona su Windows, macOS e Linux. La versione desktop include il database nel programma, quindi non va installato a parte. Nella versione desktop, il motore OCR accurato richiede la libreria libonnxruntime a runtime; se manca, il programma passa a un motore di riserva. Il daemon in background, usato dalla riga di comando e dal server MCP, è pensato per sistemi Unix."
    },
    "cites": [
     {
@@ -515,11 +515,23 @@
        "lines": "16",
        "path": "src/App.css",
        "quote": "the one hue is the system-blue keyboard focus ring."
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "59",
+       "path": "src/App.css",
+       "quote": "--pink: #c4566a;"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "61",
+       "path": "src/App.css",
+       "quote": "--danger: #d70015;"
       }
      ],
      "text": {
-      "en": "Colors are mostly neutral, and the one bright tone is the blue ring that marks keyboard focus.",
-      "it": "I colori sono in gran parte neutri, e l'unico tono acceso è il blu dell'anello di focus da tastiera."
+      "en": "Colors are mostly neutral. According to the file's comment, the one hue is the blue keyboard focus ring, but the file also defines pink, olive, danger and warning colors.",
+      "it": "I colori sono in gran parte neutri. Secondo il commento del file, il tono acceso è il blu del focus da tastiera, ma il file definisce anche rosa, oliva, pericolo e avviso."
      }
     }
    ]
@@ -675,21 +687,33 @@
     {
      "cites": [
       {
-       "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
-       "lines": "84",
-       "path": "README.md",
-       "quote": "Closing the window keeps the index warm; reopening is instant."
-      },
-      {
        "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
        "lines": "144",
        "path": "src-tauri/src/config.rs",
        "quote": "Closing the window keeps the app running in the tray instead of"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "154",
+       "path": "src-tauri/src/config.rs",
+       "quote": "Quitting is explicit: the tray menu's Quit item, or turning this off."
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "156",
+       "path": "src-tauri/src/config.rs",
+       "quote": "pub close_to_background: bool,"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "251",
+       "path": "src-tauri/src/config.rs",
+       "quote": "fn default_true() -> bool {"
       }
      ],
      "text": {
-      "en": "Closing the window leaves the program running in the background, so opening it again takes very little time.",
-      "it": "Chiudendo la finestra il programma resta attivo in background, così riaprirlo richiede pochissimo tempo."
+      "en": "Closing the window keeps the program running in the background: this is the default, and it can be turned off.",
+      "it": "Chiudendo la finestra il programma resta attivo in background: è il comportamento predefinito e si può disattivare."
      }
     },
     {

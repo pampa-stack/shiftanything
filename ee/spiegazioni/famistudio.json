@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "07b8c22c6c84e568ee405301737056fd53998ca5",
-  "content_sha256": "d6c17d1a0212b29d2f35a8fb88eaf517994b141e11697d59ebbb8817480df151"
+  "content_sha256": "aa0013ed05863e8590bd4c95bb4cb78663f5ce09f140358c1fd6c76c1f1d95bd"
  },
  "commit": "07b8c22c6c84e568ee405301737056fd53998ca5",
  "faq": [
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "For the computer, you need Windows 8 64-bit or newer, and on macOS the .NET 8.0 runtime. For the phone, you need Android 8.0 or newer. The installation page lists software and hardware as requirements for the computer versions, and does not mention databases, queues or workers.",
-    "it": "Per il computer servono Windows 8 a 64 bit o più recente, e su macOS il runtime .NET 8.0. Per il telefono serve Android 8.0 o più recente. La pagina di installazione indica come requisiti il software e l'hardware del computer; non cita database, code o worker."
+    "en": "For the computer, you need Windows 8 64-bit or newer, and on macOS the .NET 8.0 runtime. For the phone, you need Android 8.0 or newer.",
+    "it": "Per il computer servono Windows 8 a 64 bit o più recente, e su macOS il runtime .NET 8.0. Per il telefono serve Android 8.0 o più recente."
    },
    "cites": [
     {

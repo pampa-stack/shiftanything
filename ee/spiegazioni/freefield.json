@@ -1,14 +1,14 @@
 {
  "checked": {
   "commit": "12012ec475eb7667d51a314eb085e5360e1bd77c",
-  "content_sha256": "8aeaddfdadd4faf6e5008442b5d95b49b0a804ac3607c50f55c090e1d4b4d244"
+  "content_sha256": "975697843659df3d68d00d1da6a25d64af70474dc6e25c10f72de77060247894"
  },
  "commit": "12012ec475eb7667d51a314eb085e5360e1bd77c",
  "faq": [
   {
    "answer": {
-    "en": "The web interface is for making images, videos, visual effects and audio with open AI models. You pick an app, fill in its form and find the result in the history. The work runs on a graphics card, on Modal or on your own GPU.",
-    "it": "L'interfaccia web serve a creare immagini, video, effetti visivi e audio con modelli di intelligenza artificiale aperti. Scegli un'app, compili il suo modulo e trovi il risultato nella cronologia. I calcoli girano su una scheda grafica, su Modal oppure su una GPU propria."
+    "en": "The web interface is for making images, videos, visual effects and audio with open AI models. You pick an app, fill in its form and find the result in the history. The work runs on Modal or on your own GPU.",
+    "it": "L'interfaccia web serve a creare immagini, video, effetti visivi e audio con modelli di intelligenza artificiale aperti. Scegli un'app, compili il suo modulo e trovi il risultato nella cronologia. I calcoli girano su Modal oppure su una GPU propria."
    },
    "cites": [
     {
@@ -31,33 +31,33 @@
   },
   {
    "answer": {
-    "en": "Settings live in the .env file in the project folder, which the server start command reads. Run history, with input and output files, is kept in the out folder of the project, or in the folder named by FREEFIELD_OUT. Models are downloaded into the Modal volume. While the backend is built, custom node packs are cloned from Git repositories.",
-    "it": "Le impostazioni stanno nel file .env nella cartella del progetto, che il comando di avvio del server legge. La cronologia delle esecuzioni, con i file di input e risultati, sta nella cartella out del progetto, o in quella indicata da FREEFIELD_OUT. I modelli vengono scaricati nel volume di Modal. Durante la costruzione del backend, i nodi personalizzati vengono clonati da repository Git."
+    "en": "Settings live in the .env file in the project folder. Run history, with input and output files, is kept in the out folder of the project, or in the folder named by FREEFIELD_OUT. The values you enter and any uploaded files are sent to the backend named in COMFY_BASE_URL. Model files are downloaded from Hugging Face.",
+    "it": "Le impostazioni stanno nel file .env della cartella del progetto. La cronologia, con i file di input e risultati, sta nella cartella out del progetto, o in quella indicata da FREEFIELD_OUT. I valori che inserisci e i file caricati vengono inviati al backend indicato in COMFY_BASE_URL. I modelli vengono scaricati da Hugging Face."
    },
    "cites": [
     {
-     "blob": "43317d56f7781edc9920192f74652004f3c11c4d",
-     "lines": "15",
-     "path": "package.json",
-     "quote": "node --env-file-if-exists=.env --experimental-strip-types --disable-warning=ExperimentalWarning server/server.ts"
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "240",
+     "path": "README.md",
+     "quote": "in .env (made by step 1)"
     },
     {
-     "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
-     "lines": "45",
-     "path": "server/server.ts",
-     "quote": "const outDir = process.env.FREEFIELD_OUT"
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "310",
+     "path": "README.md",
+     "quote": "kept in `out/history/<id>/` (inputs, outputs and a `meta.json` with"
     },
     {
-     "blob": "5c4a0131090772c8da856fd4142c1da973caca60",
-     "lines": "42",
-     "path": "infra/modal_app.py",
-     "quote": "Fetch every model a pack needs into the volume"
+     "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+     "lines": "245",
+     "path": "server/runner.ts",
+     "quote": "(f) => this.comfy.assets.fromBytes(f.bytes"
     },
     {
      "blob": "47d3c200d1c6aaaa461d586b4bebdd8f2abc3cfa",
-     "lines": "69",
+     "lines": "102",
      "path": "infra/common.py",
-     "quote": "git clone {repo} {target} && cd {target} && git checkout {commit}"
+     "quote": "path = hf_hub_download(repo_id=m"
     }
    ],
    "question": {
@@ -67,33 +67,33 @@
   },
   {
    "answer": {
-    "en": "You need Node.js 22.6 or newer to run the server and the web interface. The backend that generates content runs in a Linux container (Debian) on Modal, with the GPU chosen in FREEFIELD_GPU. Models under a protected licence need a Hugging Face token, set as HF_TOKEN.",
-    "it": "Serve Node.js 22.6 o più recente per avviare il server e l'interfaccia web. Il backend che genera i contenuti gira in un contenitore Linux (Debian) su Modal, con la GPU scelta in FREEFIELD_GPU. Per i modelli con licenza protetta serve un token di Hugging Face, in HF_TOKEN."
+    "en": "You need Node 22.6 or newer and Python 3.10 or newer. Then you need a Modal account, which runs the backend on the GPU named in FREEFIELD_GPU, or your own GPU, using the local_backend script that sets up ComfyUI and the gateway on your machine. Models under a protected licence need a Hugging Face token, set as HF_TOKEN.",
+    "it": "Servono Node 22.6 o più recente e Python 3.10 o più recente. Poi serve un account Modal, che esegue il backend sulla GPU indicata in FREEFIELD_GPU, oppure una GPU propria, con lo script local_backend che installa ComfyUI e il gateway sulla propria macchina. Per i modelli con licenza protetta serve un token di Hugging Face, in HF_TOKEN."
    },
    "cites": [
     {
-     "blob": "43317d56f7781edc9920192f74652004f3c11c4d",
-     "lines": "9",
-     "path": "package.json",
-     "quote": "\"node\": \">=22.6.0\""
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "221",
+     "path": "README.md",
+     "quote": "You need Node 22.6+, Python 3.10+ and a"
     },
     {
-     "blob": "47d3c200d1c6aaaa461d586b4bebdd8f2abc3cfa",
-     "lines": "56",
-     "path": "infra/common.py",
-     "quote": "modal.Image.debian_slim(python_version"
-    },
-    {
-     "blob": "5c4a0131090772c8da856fd4142c1da973caca60",
-     "lines": "13",
-     "path": "infra/modal_app.py",
-     "quote": "FREEFIELD_GPU=L40S modal deploy infra/modal_app.py"
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "249",
+     "path": "README.md",
+     "quote": "on your machine: ComfyUI at the pinned commit"
     },
     {
      "blob": "47d3c200d1c6aaaa461d586b4bebdd8f2abc3cfa",
      "lines": "34",
      "path": "infra/common.py",
      "quote": "HF_TOKEN, for gated repos (LTX-2.5, FLUX 3 Klein)"
+    },
+    {
+     "blob": "5c4a0131090772c8da856fd4142c1da973caca60",
+     "lines": "13",
+     "path": "infra/modal_app.py",
+     "quote": "FREEFIELD_GPU=L40S modal deploy infra/modal_app.py"
     }
    ],
    "question": {
@@ -455,15 +455,15 @@
        "quote": "LoRAs are left out: ComfyUI re-patches them without"
       },
       {
-       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
-       "lines": "215",
-       "path": "server/runner.ts",
-       "quote": "loaded last and unloads everything from VRAM when they differ"
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "334",
+       "path": "README.md",
+       "quote": "only the unload-between-apps step is skipped"
       }
      ],
      "text": {
-      "en": "`modelKey` summarises an app's base models, leaving LoRAs out: when that summary changes, the GPU gets emptied.",
-      "it": "`modelKey` riassume i modelli base di un'app lasciando fuori i LoRA: se il riassunto cambia, la GPU viene svuotata."
+      "en": "With the gateway in front of the backend, `modelKey` summarises an app's base models, leaving LoRAs out: when that summary changes, the GPU gets emptied.",
+      "it": "Con il gateway davanti al backend, `modelKey` riassume i modelli base di un'app lasciando fuori i LoRA: se il riassunto cambia, la GPU viene svuotata."
      }
     },
     {
@@ -541,11 +541,17 @@
        "lines": "215",
        "path": "server/runner.ts",
        "quote": "loaded last and unloads everything from VRAM when they differ"
+      },
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "334",
+       "path": "README.md",
+       "quote": "only the unload-between-apps step is skipped"
       }
      ],
      "text": {
-      "en": "If the app you launch next uses different models, the program asks the backend to free the graphics card memory.",
-      "it": "Se l'app che lanci dopo usa modelli diversi, il programma chiede al backend di liberare la memoria della scheda grafica."
+      "en": "With the gateway in front of the backend, if the app you launch next uses different models, the program asks for the graphics card memory to be freed.",
+      "it": "Con il gateway davanti al backend, se l'app che lanci dopo usa modelli diversi, il programma chiede di liberare la memoria della scheda grafica."
      }
     },
     {

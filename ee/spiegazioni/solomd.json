@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "8765c302647828d221afb0855dcd69895764ef1c",
-  "content_sha256": "4e517a4c577cefede9c6fca88e360e0842d86d9b991fec6d37817c1b2c2bc122"
+  "content_sha256": "822f46f76a133e47fbbafc512f6dc0c905e82b224a53fbac9696a9a917d278d5"
  },
  "commit": "8765c302647828d221afb0855dcd69895764ef1c",
  "faq": [
@@ -37,21 +37,15 @@
   },
   {
    "answer": {
-    "en": "Settings: in the app's local storage (desktop version), under the key solomd.settings.v1. AI provider keys: in the system keychain, that is Keychain on macOS, Credential Manager on Windows and libsecret on Linux. Notes: in the folders you choose. Outgoing connections: anonymous telemetry is on by default and can be turned off; the update check is also on by default and reads release information from SoloMD's sites, GitHub or Gitee.",
-    "it": "Impostazioni: nello spazio locale dell'app (versione desktop), sotto la chiave solomd.settings.v1. Chiavi dei servizi AI: nel portachiavi di sistema, cioè Keychain su macOS, Credential Manager su Windows e libsecret su Linux. Note: nelle cartelle che scegli. Uscite verso l'esterno: la telemetria anonima è attiva di default e si può disattivare; anche il controllo aggiornamenti è attivo di default e legge le informazioni di rilascio dai siti di SoloMD, di GitHub o di Gitee."
+    "en": "Settings and notes: in the app's space and in the folders you choose. AI keys in the system keychain, or in an encrypted file in the config folder if the keychain fails. Anonymous telemetry (anonymous ID, OS, version) to the SoloMD site, on by default, can be turned off. Update check on by default, with a network check of the geographic area. Optional features (AI with your own key, sync, spell checker, image upload, theme store) contact external services.",
+    "it": "Impostazioni e note: nello spazio dell'app e nelle cartelle che scegli. Chiavi AI nel portachiavi di sistema, o in un file cifrato nella cartella di configurazione se il portachiavi non va. Telemetria anonima (identificativo anonimo, sistema, versione) verso il sito di SoloMD, attiva di default e disattivabile. Controllo aggiornamenti attivo di default, con una verifica di rete sulla zona geografica. Funzioni opzionali (AI con la tua chiave, sincronizzazione, correttore, immagini, negozio di temi) contattano servizi esterni."
    },
    "cites": [
     {
-     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
-     "lines": "1000",
-     "path": "app/src/stores/settings.ts",
-     "quote": "telemetryEnabled: true,"
-    },
-    {
-     "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
-     "lines": "971",
-     "path": "app/src/stores/settings.ts",
-     "quote": "autoCheckUpdate: true,"
+     "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
+     "lines": "17",
+     "path": "app/src-tauri/src/ai_keystore.rs",
+     "quote": "are persisted to `<app_config_dir>/solomd-ai-keys.json`, each value"
     },
     {
      "blob": "6ae3a68a953b6ea1a3579037d781c3e475c5ea8a",
@@ -60,10 +54,16 @@
      "quote": "macOS (Keychain), Windows (Credential Manager) and Linux (libsecret),"
     },
     {
+     "blob": "c2729bf8ea10b5d039e778674af617e647ee2dd3",
+     "lines": "151",
+     "path": "app/src/lib/telemetry.ts",
+     "quote": "anon_id: anonId,"
+    },
+    {
      "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
-     "lines": "12",
+     "lines": "971",
      "path": "app/src/stores/settings.ts",
-     "quote": "const LS_KEY = 'solomd.settings.v1';"
+     "quote": "autoCheckUpdate: true,"
     }
    ],
    "question": {
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "The desktop version needs a computer running macOS 10.15 or later, or Windows or Linux. No own servers are needed: the search index is a SQLite file bundled in the program. GitHub sync needs an account and a personal token, kept in the system keychain.",
-    "it": "Per la versione desktop serve un computer con macOS 10.15 o successivo, oppure Windows o Linux. Non servono server propri: l'indice di ricerca è un file SQLite incluso nel programma. Per la sincronizzazione con GitHub serve un account e un token personale, salvato nel portachiavi di sistema."
+    "en": "The desktop version needs a computer running macOS 10.15 or later, or Windows or Linux. No own servers are needed: the SQLite library is compiled into the program, and the search index is a SQLite file created for each workspace. GitHub sync needs an account and a personal token, kept in the system keychain.",
+    "it": "Per la versione desktop serve un computer con macOS 10.15 o successivo, oppure Windows o Linux. Non servono server propri: la libreria SQLite è compilata nel programma, e l'indice di ricerca è un file SQLite creato per ciascun workspace. Per la sincronizzazione con GitHub serve un account e un token personale, salvato nel portachiavi di sistema."
    },
    "cites": [
     {
@@ -340,8 +340,8 @@
       }
      ],
      "text": {
-      "en": "While a custom theme is active, `App.vue` sets `data-custom-theme` on the page root, and the default theme rules no longer apply.",
-      "it": "Quando un tema personalizzato è attivo, `App.vue` imposta `data-custom-theme` sulla radice della pagina e le regole dei temi predefiniti non si applicano più."
+      "en": "While a CSS theme from the theme store is active, `App.vue` sets `data-custom-theme` on the page root and the default 5.0 palette does not apply.",
+      "it": "Quando è attivo un tema CSS preso dal negozio, `App.vue` imposta `data-custom-theme` sulla radice della pagina e la palette 5.0 predefinita non si applica."
      }
     },
     {
@@ -376,26 +376,20 @@
      "cites": [
       {
        "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
+       "lines": "16",
+       "path": "app/src/styles/tokens.css",
+       "quote": "Rule for everything under app/src/ui/ and every 5.0 surface"
+      },
+      {
+       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
        "lines": "17",
        "path": "app/src/styles/tokens.css",
        "quote": "tokens, never inline a hex or a shadow."
-      },
-      {
-       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
-       "lines": "7",
-       "path": "app/src/styles/tokens.css",
-       "quote": "5.0 semantic tokens DERIVED from the long-standing theme variables"
-      },
-      {
-       "blob": "2146c4d3e6a1903804abf3314912cd4a2b55544d",
-       "lines": "67",
-       "path": "app/src/styles/tokens.css",
-       "quote": "--accent-strong: var(--accent);"
       }
      ],
      "text": {
-      "en": "The desktop version takes colors, spacing and corner radii from one central token file: components should use those values rather than hand-written colors.",
-      "it": "La versione desktop prende colori, spazi e angoli da un file centrale di token: i componenti devono usare quei valori e non colori scritti a mano."
+      "en": "The token rule applies to the ui folder and to the 5.0 surfaces of the desktop version: there tokens are used instead of hand-written colors. Other parts of the interface are not covered by the rule.",
+      "it": "La regola dei token vale per la cartella ui e per le superfici 5.0 della versione desktop: lì si usano i token e non colori scritti a mano. Altre parti dell'interfaccia non sono coperte dalla regola."
      }
     },
     {
@@ -458,14 +452,20 @@
       },
       {
        "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
-       "lines": "896",
+       "lines": "889",
        "path": "app/src/stores/settings.ts",
-       "quote": "load() keeps it off for a stored blob that"
+       "quote": "function defaults(): Settings {"
+      },
+      {
+       "blob": "618cf3f98d50bf594d3343e96d6af17e6ce2bf26",
+       "lines": "901",
+       "path": "app/src/stores/settings.ts",
+       "quote": "these only fill keys a stored blob does not have."
       }
      ],
      "text": {
-      "en": "Settings are kept in local storage under the key `LS_KEY`, and `load()` respects values already saved by earlier versions.",
-      "it": "Le impostazioni sono salvate nello storage locale sotto la chiave `LS_KEY`, e `load()` rispetta i valori già salvati da versioni precedenti."
+      "en": "Settings are kept in local storage under the key `LS_KEY`; the `defaults()` function supplies missing values and does not rewrite saved ones.",
+      "it": "Le impostazioni sono salvate nello storage locale sotto la chiave `LS_KEY`; la funzione `defaults()` fornisce i valori mancanti e non riscrive quelli già salvati."
      }
     },
     {

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "0537c89cd783681b986ff8f8c4e0b97ec6873371",
-  "content_sha256": "0daeb90cb8b587081f68ef44765c5ba17d0c86ee8097e5eac0ef52c09734b865"
+  "content_sha256": "9b39110e1cbbdaa8dca0a0de60bcf81cb761b6dd857b5703475024a894d17101"
  },
  "commit": "0537c89cd783681b986ff8f8c4e0b97ec6873371",
  "faq": [
@@ -31,21 +31,21 @@
   },
   {
    "answer": {
-    "en": "Settings live in the guacamole.properties file inside the folder named by GUACAMOLE_HOME. In the image the variable points to the guacamole folder, inside etc on Linux. At each start the script links the files of that folder into a temporary folder named guacamole-home. While the image is built, database drivers are downloaded from the vendors' sites.",
-    "it": "Le impostazioni stanno nel file guacamole.properties dentro la cartella indicata dalla variabile GUACAMOLE_HOME. Nell'immagine la variabile punta alla cartella guacamole, dentro etc su Linux. A ciascun avvio lo script collega i file di quella cartella in una cartella temporanea chiamata guacamole-home. Durante la costruzione dell'immagine vengono scaricati i driver del database dai siti dei fornitori."
+    "en": "The database chosen with environment variables (MySQL, PostgreSQL or SQL Server) must be set up by hand before first use. Settings live in the guacamole.properties file in the folder named by GUACAMOLE_HOME, which in the image is guacamole inside etc on Linux. At startup the script copies that file into a temporary folder, and environment variables are read as settings.",
+    "it": "Il database scelto con le variabili d'ambiente (MySQL, PostgreSQL o SQL Server) va inizializzato a mano prima del primo uso. Le impostazioni stanno nel file guacamole.properties nella cartella indicata da GUACAMOLE_HOME, che nell'immagine è guacamole dentro etc su Linux. All'avvio lo script copia quel file in una cartella temporanea e le variabili d'ambiente vengono lette come impostazioni."
    },
    "cites": [
+    {
+     "blob": "a6e7e16707fabc9ba55b77b01b6287b29057b420",
+     "lines": "22",
+     "path": "guacamole-docker/README.md",
+     "quote": "Beware that you will need to initialize the database manually"
+    },
     {
      "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
      "lines": "36",
      "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
      "quote": "Only the guacamole.properties file will be copied instead of"
-    },
-    {
-     "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
-     "lines": "63",
-     "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
-     "quote": "mktemp -p /tmp -d guacamole-home.XXXXXXXXXX"
     },
     {
      "blob": "991f9183634cf4249524fd518dd7d8aa5bd5225c",
@@ -54,10 +54,10 @@
      "quote": "GUACAMOLE_HOME=/etc/guacamole"
     },
     {
-     "blob": "a5fe6c77879eb41e7a05e6054285c0d7c2809832",
-     "lines": "23",
-     "path": "guacamole-docker/build.d/020-download-drivers.sh",
-     "quote": "Downloads all JDBC drivers required by the various supported databases"
+     "blob": "0040274a9eaf4d9958ed2f1511bb02edeb9c390e",
+     "lines": "107",
+     "path": "guacamole-docker/entrypoint.d/100-generate-guacamole-home.sh",
+     "quote": "configuration properties to be automatically read from"
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a server with Java 21 to run the web application, a second service called guacd that is already running, and a database among MySQL, PostgreSQL or SQL Server. To connect, a web browser on your own device is enough.",
-    "it": "Serve un server con Java 21 per far partire l'applicazione web, un secondo servizio chiamato guacd, già in esecuzione, e un database tra MySQL, PostgreSQL o SQL Server. Per collegarsi basta un browser web sul proprio dispositivo."
+    "en": "In the reference image the server uses Java 21, a default value in the Dockerfile, and a database among MySQL, PostgreSQL or SQL Server is required. guacd is also needed, as a separate service that must already be running. To connect, a web browser on your own device is enough.",
+    "it": "Nell'immagine di riferimento il server usa Java 21, valore predefinito del Dockerfile, e serve un database tra MySQL, PostgreSQL o SQL Server. Serve anche guacd, un servizio separato che deve essere già in esecuzione. Per collegarsi basta un browser web sul proprio dispositivo."
    },
    "cites": [
     {
@@ -286,6 +286,12 @@
      "cites": [
       {
        "blob": "f51a667f9e2948b340524f24587c58e9ad278c97",
+       "lines": "27",
+       "path": "guacamole/src/main/frontend/src/app/form/types/ColorScheme.js",
+       "quote": "converted to the color scheme format used by Guacamole's terminal"
+      },
+      {
+       "blob": "f51a667f9e2948b340524f24587c58e9ad278c97",
        "lines": "47",
        "path": "guacamole/src/main/frontend/src/app/form/types/ColorScheme.js",
        "quote": "this.background = template.background || '#000000';"
@@ -298,8 +304,8 @@
       }
      ],
      "text": {
-      "en": "`ColorScheme` defaults to #000000 for the background and #999999 for the foreground, in the `background` and `foreground` fields.",
-      "it": "`ColorScheme` ha come sfondo predefinito #000000 e come testo #999999, nei campi `background` e `foreground`."
+      "en": "In the remote terminal, `ColorScheme` describes the emulator palette: default background #000000 and text #999999, in the `background` and `foreground` fields.",
+      "it": "Nel terminale remoto, `ColorScheme` descrive la tavolozza dell'emulatore: sfondo predefinito #000000 e testo #999999, nei campi `background` e `foreground`."
      }
     },
     {
@@ -318,8 +324,8 @@
       }
      ],
      "text": {
-      "en": "The palette is the `colors` array, with normal colors and intense colors.",
-      "it": "La tavolozza è l'array `colors`, con colori normali e colori intensi."
+      "en": "In the remote terminal the palette is the `colors` array, with normal colors and intense colors.",
+      "it": "Nel terminale remoto la tavolozza è l'array `colors`, con colori normali e colori intensi."
      }
     },
     {

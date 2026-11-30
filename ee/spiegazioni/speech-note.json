@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "ed46a65876b540b89c5372a8ac9f4ade069b7e41",
-  "content_sha256": "ee9760b22850b6c526e19c40a2b4b653984576ec828f7c8b6352a4c0858f55e0"
+  "content_sha256": "fef929edae2bcbf51c861ea92c010d97faa567b1dadd420eb193e630e20c4dbb"
  },
  "commit": "ed46a65876b540b89c5372a8ac9f4ade069b7e41",
  "faq": [
@@ -31,33 +31,33 @@
   },
   {
    "answer": {
-    "en": "In the desktop variant the code declares a cache_dir function and a ref_voices folder for reference voices. Settings go through the settings module, which includes the standard system paths helper. The README says no data is sent over the network, but the code contains a downloader and a command to fetch content from a web address.",
-    "it": "Nella variante desktop il codice dichiara la funzione cache_dir e una cartella ref_voices per le voci di riferimento. Le impostazioni passano dal modulo settings, che include l'helper dei percorsi standard del sistema. Il README dichiara che nessun dato viene inviato in rete, ma il codice contiene un downloader e un comando per scaricare contenuti da un indirizzo web."
+    "en": "Settings are kept in the standard system configuration folder, in a subfolder named after the organization and the app. Models are kept by default in a speech-models folder inside the standard cache, but the path can be changed in the settings. The app downloads models from the internet only when the user chooses them; text and voice stay processed locally.",
+    "it": "Le impostazioni stanno nella cartella di configurazione standard del sistema, in una sottocartella con il nome dell'organizzazione e dell'app. I modelli stanno di default nella cartella speech-models dentro la cache standard, ma il percorso è configurabile dalle impostazioni. L'app scarica i modelli da internet solo quando l'utente li sceglie; testo e voce restano elaborati in locale."
    },
    "cites": [
     {
-     "blob": "436065e9dc1751aa6a78187d47889211c2105108",
-     "lines": "946",
-     "path": "src/dsnote_app.h",
-     "quote": "static QString cache_dir();"
-    },
-    {
-     "blob": "436065e9dc1751aa6a78187d47889211c2105108",
-     "lines": "596",
-     "path": "src/dsnote_app.h",
-     "quote": "inline static const auto *const s_ref_voices_dir_name = \"ref_voices\";"
+     "blob": "a81bafc2eb74f5c203ab36e440c64dcb933c3d7c",
+     "lines": "291",
+     "path": "src/settings.cpp",
+     "quote": "QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)};"
     },
     {
      "blob": "a81bafc2eb74f5c203ab36e440c64dcb933c3d7c",
-     "lines": "22",
+     "lines": "301",
      "path": "src/settings.cpp",
-     "quote": "#include <QStandardPaths>"
+     "quote": "auto dir = value(QStringLiteral(\"service/models_dir\"),"
     },
     {
-     "blob": "8991eee1dceabc8b0e16fc986aff240902df992d",
-     "lines": "28",
-     "path": "README.md",
-     "quote": "No data is sent to the Internet."
+     "blob": "a81bafc2eb74f5c203ab36e440c64dcb933c3d7c",
+     "lines": "311",
+     "path": "src/settings.cpp",
+     "quote": "QStandardPaths::CacheLocation)}"
+    },
+    {
+     "blob": "edb20718d8f95219f7580cfd64d61b291995b109",
+     "lines": "797",
+     "path": "src/models_manager.cpp",
+     "quote": "auto url = urls.at(part < 0 ? 0 : part);"
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a Linux computer for the desktop variant, or the dedicated mobile system for the sfos variant. The build requires an audio service compatible with libpulse and by default downloads the speech recognition library during compilation.",
-    "it": "Serve un computer Linux per la variante desktop, oppure il sistema mobile dedicato per la variante sfos. La build richiede un servizio audio compatibile con libpulse e per default scarica la libreria di riconoscimento vocale durante la compilazione."
+    "en": "You need a Linux computer for the desktop variant, or the dedicated mobile device for the sfos variant. You need an audio service compatible with libpulse. Models are not included in the package: they are downloaded from the graphical model browser, and the app tracks the size of each model during the download.",
+    "it": "Serve un computer Linux per la variante desktop, oppure il dispositivo mobile dedicato per la variante sfos. Serve un servizio audio compatibile con libpulse. I modelli non sono inclusi nel pacchetto: si scaricano dal browser grafico dei modelli, e il programma tiene traccia della dimensione di ciascun modello durante il download."
    },
    "cites": [
     {
@@ -84,10 +84,16 @@
      "quote": "pkg_search_module(pulse REQUIRED libpulse)"
     },
     {
-     "blob": "dca21faf6b5a4be749eec3c53d6cdab025819cd7",
-     "lines": "22",
-     "path": "CMakeLists.txt",
-     "quote": "option(DOWNLOAD_LIBSTT \"download libstt binary and install shared lib\" ON)"
+     "blob": "8991eee1dceabc8b0e16fc986aff240902df992d",
+     "lines": "56",
+     "path": "README.md",
+     "quote": "does not include checkpoint files for supported models"
+    },
+    {
+     "blob": "edb20718d8f95219f7580cfd64d61b291995b109",
+     "lines": "770",
+     "path": "src/models_manager.cpp",
+     "quote": "model.downloaded_part_data += model.size;"
     }
    ],
    "question": {
@@ -419,11 +425,17 @@
        "lines": "39",
        "path": "src/downloader.cpp",
        "quote": "bool downloader::download_to_file(const QUrl &url, const QString &output_path) {"
+      },
+      {
+       "blob": "edb20718d8f95219f7580cfd64d61b291995b109",
+       "lines": "797",
+       "path": "src/models_manager.cpp",
+       "quote": "auto url = urls.at(part < 0 ? 0 : part);"
       }
      ],
      "text": {
-      "en": "The program can download a file from a web address and save it to disk.",
-      "it": "Il programma può scaricare un file da un indirizzo web e salvarlo su disco."
+      "en": "The program can download the models from a web address and save them to disk when the user chooses them.",
+      "it": "Il programma può scaricare i modelli da un indirizzo web e salvarli su disco, quando l'utente li sceglie."
      }
     }
    ]

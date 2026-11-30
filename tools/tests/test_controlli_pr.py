@@ -347,7 +347,9 @@ class CycleTests(unittest.TestCase):
 
     def run_cycle(self, *extra, **env):
         environment = {"PATH": f"{self.bin}:{os.environ['PATH']}", "CONTROLLI_SONDA": "0.1", "GH_TOKEN": "hunter2-segreto",
-                       "CONTROLLI_LIBERO_DATI_GB": "0", "CONTROLLI_LIBERO_RADICE_GB": "0", **env}
+                       # Le tre soglie di disco sono dell'ambiente (nell'immagine dei controlli lo stato sta in un tmpfs da 3 GB, sotto i 4 GB
+                       # della soglia di stop): nei test non decidono l'esito. Il test dello stop per disco le rimette.
+                       "CONTROLLI_LIBERO_DATI_GB": "0", "CONTROLLI_LIBERO_RADICE_GB": "0", "CONTROLLI_LIBERO_STOP_GB": "0", **env}
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.dict(os.environ, environment), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = checks.main(["--repo", REPO, "--copia", str(self.copy), "--stato", str(self.state), *extra])
@@ -525,6 +527,15 @@ class CycleTests(unittest.TestCase):
         self.assertEqual(code, 6, out + err)
         self.assertEqual(self.posts(), [])
         self.assertEqual(self.runs(), [])
+
+    def test_a_step_is_stopped_when_the_disk_runs_low_while_it_runs(self):
+        self.scenario({"head:wasm": {"sleep": 60}})
+        started = time.monotonic()
+        self.run_cycle(CONTROLLI_LIBERO_STOP_GB="99999999")
+        self.assertEqual(self.final("vps/wasm")["state"], "error")
+        self.assertIn("disco quasi pieno", self.final("vps/wasm")["description"])
+        self.assertTrue([entry for entry in self.log("docker.log") if "kill" in entry])
+        self.assertLess(time.monotonic() - started, 40)
 
     def test_containers_left_by_a_dead_cycle_are_removed(self):
         (self.fake / "orphans.json").write_text(json.dumps(["abc", "def"]), encoding="utf-8")

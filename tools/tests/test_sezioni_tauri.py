@@ -9,6 +9,8 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dipendenze_prove import richiede_node  # noqa: E402
 import ai_scheda
 import etichette_tauri
 import sezioni_tauri
@@ -126,6 +128,9 @@ class Pagine(unittest.TestCase):
         self.assertIn(sezioni_tauri.MARCA_JS, script)
         self.assertIn("(data.section || 'app') === section", script)
         self.assertIn(sezioni_tauri.marca_js(), script)
+
+    @richiede_node
+    def test_catalog_js_ha_una_sintassi_valida(self):
         self.assertEqual(subprocess.run(["node", "--check", str(FRONT / "catalog.js")], capture_output=True).returncode, 0)
 
     def test_la_patch_di_catalog_js_si_ferma_se_doop_cambia_le_righe(self):

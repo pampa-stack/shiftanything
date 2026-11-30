@@ -10,6 +10,8 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dipendenze_prove import richiede_jsonschema  # noqa: E402
 import agente_schema as schema
 import unisci_controlli_agente as merge
 
@@ -31,6 +33,7 @@ def catalog(count=6):
     return apps
 
 
+@richiede_jsonschema
 class MergeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

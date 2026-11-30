@@ -1,5 +1,7 @@
 # Design: sezioni nuove di Sh*ftAnything (App · AI · Explain · Creator · Prompticraft)
 
+Tavole approvate da Pampa il 30 novembre 2026 (01-09, 01b, 03b, 07b).
+
 Fase 2b della pipeline per [#119](https://github.com/pampa-stack/shiftanything/issues/119), con
 [#114](https://github.com/pampa-stack/shiftanything/issues/114) (sezione AI),
 [#118](https://github.com/pampa-stack/shiftanything/issues/118) (Starter kit) e

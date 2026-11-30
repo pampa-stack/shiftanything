@@ -684,7 +684,8 @@
     // The AI entries (#115): a broken file is said in the section, never an empty list.
     const aiIds = new Set([...document.querySelectorAll('.catalog-grid [data-section="ai"]')].map(node => node.dataset.app));
     const aiEntries = ai.data?.entries;
-    if (!aiEntries || aiEntries.length !== aiIds.size || aiEntries.some(entry => !aiIds.has(entry.id))) {
+    // 0.23: with the AI voice «Coming soon» the section is already off with its own reason; a broken file is only said when the voice is active.
+    if (document.querySelector('[data-section-tab="ai"]') && (!aiEntries || aiEntries.length !== aiIds.size || aiEntries.some(entry => !aiIds.has(entry.id)))) {
       // The reason stays in the status bar (poll() writes it on every update) and the AI item is off but still focusable, with the reason as its description.
       aiNotice = (it ? 'Sezione AI non disponibile: ' : 'AI section unavailable: ') + (ai.error || (it ? 'elenco e pagina diversi' : 'list and page differ'));
       const note = document.createElement('span');

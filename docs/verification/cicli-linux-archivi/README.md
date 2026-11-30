@@ -100,11 +100,18 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 - **Aggiornamento con l'app aperta.** Non provato: il processo gira da `/tmp/Cardinal/Cardinal`, non dalla cartella dell'app, e il controllo «app in esecuzione» non lo collegherebbe a questa cartella.
 - **Tempi.** Installazione 2,5-3,5 minuti, aggiornamento 3-4,5 minuti (6 giri), sulla macchina di prova (carico medio circa 10).
 
-## Non verificate
+## Non verificate (4 app), con il motivo
 
-- **eSearch** (15.8.0, `.tar.gz` con cartella `eSearch-15.8.0-linux-x64/`, 372 MB, programma `e-search`): nel guest, con `--no-sandbox`, parte (7 processi dopo 45 secondi) ma non mostra nessuna finestra: l'app resta
-  nella barra di sistema e aspetta la scorciatoia della cattura schermo. Una finestra di 1279×799 esiste per il server grafico ma non è visibile (l'unica visibile è quella del gestore di finestre, cattura vuota).
-  Senza finestra non c'è niente da catturare e leggere: non verificata, nessuna ricetta. L'app è GPL-3.0: non ne abbiamo letto il sorgente. Provata solo la 15.8.0.
+Le tre del lotto #139 che il mandato chiedeva di riprovare, più eSearch. Nessuna ricetta accesa per nessuna delle quattro. Prove in [non-verificate/](non-verificate).
+
+| App | Perché | Cosa è stato provato |
+|---|---|---|
+| Sonic Visualiser 5.0.1 → 5.2.1 | L'AppImage usa il vecchio runtime (`a01f60b`): non conosce `--appimage-extract-and-run` (già provato nel #139: «not yet implemented») e vuole FUSE 2. Su Ubuntu 24.04 desktop `libfuse2t64` non c'è: `apt-get install -s --no-install-recommends ubuntu-desktop-minimal` porta `fuse3` e `libfuse3-3`, non `libfuse2t64`. Il launcher, per un AppImage, non controlla le librerie di sistema. | Solo il controllo dello stock. Non ho dato FUSE al guest (servirebbero `/dev/fuse`, `SYS_ADMIN` e niente `no-new-privileges`): una prova così non direbbe che l'app parte su un Ubuntu desktop appena installato. |
+| Nimbalyst 0.83.0 → 0.84.5 | Il pacchetto ha un difetto: al primo avvio il processo principale esce con «Failed to load native module: pty.node … Cannot find module './prebuilds/linux-x64//pty.node'» (modulo `node-pty` assente nell'AppImage). Il #139 vedeva solo «nessuna finestra in 7 minuti e mezzo»; la causa non era la rete lenta. | v0.84.5, 6 minuti, [riprova.txt](non-verificate/nimbalyst/riprova.txt). Non provata la 0.83.0. |
+| AnythingLLM 1.19.0 → 1.20.0 | Al primo avvio l'app lancia `curl` per scaricare dal sito di Prisma il motore del suo database (`binaries.prisma.sh`) e, se non riesce, esce con «FATAL createWindow error … curl: not found» senza aprire la finestra. Nel guest mancano `curl` (non è nello stock di Ubuntu 24.04 desktop) e la rete. | v1.19.0, 6 minuti, [riprova.txt](non-verificate/anythingllm/riprova.txt). Non provato con `curl` e rete accesi: servirebbe un guest con rete e `curl`, e il launcher non controlla `curl` per un AppImage, quindi su un computer senza `curl` l'app non mostrerebbe la finestra. |
+| eSearch 15.8.0 | Parte solo nella barra di sistema: nel guest ci sono 7 processi dopo 45 secondi ma nessuna finestra visibile (la finestra 1279×799 esiste per il server grafico, non è mappata). Come nel #139. L'app è GPL-3.0: non ne abbiamo letto il sorgente. | Solo la 15.8.0, `.tar.gz` (cartella `eSearch-15.8.0-linux-x64/`, 372 MB, programma `e-search`, `--no-sandbox`). |
+
+Risultato: 5 app verificate su 6 richieste.
 
 ## Come sono stati fatti i cicli
 

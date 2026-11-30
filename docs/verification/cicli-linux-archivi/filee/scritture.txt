@@ -1,0 +1,12 @@
+## inside the app folder, newer than the install
+## in the profile, outside the app folder and the launcher's own data
+./config/Filee/logs/filee-20261129.log
+./config/Filee/settings.json
+./config/Thunar/accels.scm
+./config/Thunar/uca.xml
+./config/autostart/filee.desktop
+./data/Thunar/sendto/filee.desktop
+./data/kio/servicemenus/filee.desktop
+./data/nautilus/scripts/Filee
+./data/nemo/actions/filee.nemo_action
+./runtime/.dotnet/shm/global/Filee-7804A56A5C76

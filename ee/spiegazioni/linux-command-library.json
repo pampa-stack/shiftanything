@@ -1,0 +1,579 @@
+{
+ "checked": {
+  "commit": "7fd306ec589905d4c688292a9ffb3de301088485",
+  "content_sha256": "f0f4d9ee2826c57613e5a24f7b13b7b8b6ba95cbab8d67e192093b9c55fdefc0"
+ },
+ "commit": "7fd306ec589905d4c688292a9ffb3de301088485",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a reference manual for the Linux command line: it explains commands with more than nine thousand manual pages, examples and practical tips, even without a connection.",
+    "it": "È un manuale di consultazione per la riga di comando di Linux: spiega i comandi con oltre novemila pagine di manuale, esempi e consigli pratici, anche senza connessione."
+   },
+   "cites": [
+    {
+     "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "The app currently has **9408** manual pages, **30+** basic categories"
+    },
+    {
+     "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+     "lines": "105",
+     "path": "README.md",
+     "quote": "Some command examples are adapted from tldr-pages"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the Linux graphical version, settings are in the config.toml file, in the lcl folder of the user configuration directory. The Omarchy theme is read from local folders. The other variants have their own settings system: on Android the androidx.preference dependency is declared in the viewmodels module. The README says the app works offline and includes no tracking software.",
+    "it": "Nella versione grafica per Linux le impostazioni stanno nel file config.toml, nella cartella lcl della configurazione utente. Il tema Omarchy viene letto da cartelle locali. Le altre varianti hanno un proprio sistema di impostazioni: per Android è dichiarata la dipendenza androidx.preference nel modulo viewmodels. Il README dichiara che l'app funziona offline e non contiene software di tracciamento."
+   },
+   "cites": [
+    {
+     "blob": "68831e741f3699b49de3ed82d73d03172d893b4d",
+     "lines": "11",
+     "path": "linuxApp/src/AppConfig.cpp",
+     "quote": "return base + \"/lcl/config.toml\";"
+    },
+    {
+     "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+     "lines": "19",
+     "path": "linuxApp/src/OmarchyTheme.cpp",
+     "quote": "dirs << home + \"/.local/state/omarchy/current/theme\";"
+    },
+    {
+     "blob": "ab3cc70c70a7d0425dcaae527bd0b233e1098aae",
+     "lines": "72",
+     "path": "viewmodels/build.gradle.kts",
+     "quote": "implementation(libs.androidx.preference)"
+    },
+    {
+     "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "It works 100% offline, doesn't need an internet connection and has no tracking software."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Linux, macOS or Windows for the terminal and graphical versions, or an Android or iOS phone. The README says no internet connection is needed, so no online services such as databases or queues are required.",
+    "it": "Serve un computer con Linux, macOS o Windows per la versione da terminale e per quella grafica, oppure un telefono Android o iOS. Il README dichiara che non serve una connessione internet, quindi non servono servizi online come database o code."
+   },
+   "cites": [
+    {
+     "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "Native CLI and GUI binaries for Linux, macOS, and Windows"
+    },
+    {
+     "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+     "lines": "1",
+     "path": "README.md",
+     "quote": "Linux Command Library (Android+iOS+Desktop GUI and CLI+Web)"
+    },
+    {
+     "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "It works 100% offline, doesn't need an internet connection and has no tracking software."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "linux-command-library",
+ "model": "claude-haiku-5-5",
+ "release": "v4.9.2",
+ "repo": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
+       "lines": "48",
+       "path": "cli/build.gradle.kts",
+       "quote": "val generateEmbeddedAssets ="
+      },
+      {
+       "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
+       "lines": "70",
+       "path": "cli/build.gradle.kts",
+       "quote": "// Split commands into chunks to avoid compiler limits (100 commands per chunk)"
+      }
+     ],
+     "text": {
+      "en": "The `generateEmbeddedAssets` task creates code files holding blocks of at most 100 commands each.",
+      "it": "Il task `generateEmbeddedAssets` crea file di codice con blocchi di al massimo 100 comandi ciascuno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
+       "lines": "25",
+       "path": "cli/build.gradle.kts",
+       "quote": "entryPoint = \"com.linuxcommandlibrary.nativecli.main\""
+      }
+     ],
+     "text": {
+      "en": "For the terminal program, `entryPoint` names the main function of the nativecli package.",
+      "it": "Per il programma da terminale, `entryPoint` indica la funzione main del pacchetto nativecli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1abf4132674077fadb51b775b44a25331cca1136",
+       "lines": "66",
+       "path": "common/build.gradle.kts",
+       "quote": "val generateVersionFile ="
+      },
+      {
+       "blob": "1abf4132674077fadb51b775b44a25331cca1136",
+       "lines": "82",
+       "path": "common/build.gradle.kts",
+       "quote": "const val APP_VERSION = \"$appVersion\""
+      },
+      {
+       "blob": "1abf4132674077fadb51b775b44a25331cca1136",
+       "lines": "77",
+       "path": "common/build.gradle.kts",
+       "quote": "dir.resolve(\"Version.kt\").writeText("
+      }
+     ],
+     "text": {
+      "en": "The `generateVersionFile` task writes a Version.kt file with the `APP_VERSION` constant.",
+      "it": "Il task `generateVersionFile` scrive un file Version.kt con la costante `APP_VERSION`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "18",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "qt_add_executable(lcl-gui"
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "59",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "install(FILES \"${LCL_NATIVE_DIR}/liblcl.so\" DESTINATION"
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "40",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "target_link_libraries(lcl-gui PRIVATE"
+      }
+     ],
+     "text": {
+      "en": "The Linux window program is an executable named `lcl-gui`, linked to the shared liblcl library.",
+      "it": "La finestra grafica per Linux è un eseguibile chiamato `lcl-gui`, che viene collegato alla libreria condivisa liblcl."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ab3cc70c70a7d0425dcaae527bd0b233e1098aae",
+       "lines": "57",
+       "path": "viewmodels/build.gradle.kts",
+       "quote": "api(project(\":common\"))"
+      },
+      {
+       "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
+       "lines": "34",
+       "path": "cli/build.gradle.kts",
+       "quote": "implementation(project(\":common\"))"
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "40",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "target_link_libraries(lcl-gui PRIVATE"
+      }
+     ],
+     "text": {
+      "en": "The terminal program and the Linux window program are two separate programs that share parts of the code.",
+      "it": "Il programma da terminale e la finestra grafica per Linux sono due programmi separati che condividono parti di codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
+       "lines": "50",
+       "path": "cli/build.gradle.kts",
+       "quote": "val assetsDir = file(\"../assets\")"
+      },
+      {
+       "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
+       "lines": "48",
+       "path": "cli/build.gradle.kts",
+       "quote": "val generateEmbeddedAssets ="
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "54",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "Markdown assets to install"
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "60",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "install(DIRECTORY \"${LCL_ASSETS_DIR}/\" DESTINATION"
+      }
+     ],
+     "text": {
+      "en": "In the command-line program, the command texts are embedded into the program during the build; the Linux GUI installs them as files in a shared data folder.",
+      "it": "Nella riga di comando i testi dei comandi sono inseriti nel programma durante la compilazione; la GUI per Linux li installa come file in una cartella di condivisione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1abf4132674077fadb51b775b44a25331cca1136",
+       "lines": "66",
+       "path": "common/build.gradle.kts",
+       "quote": "val generateVersionFile ="
+      },
+      {
+       "blob": "1abf4132674077fadb51b775b44a25331cca1136",
+       "lines": "82",
+       "path": "common/build.gradle.kts",
+       "quote": "const val APP_VERSION = \"$appVersion\""
+      }
+     ],
+     "text": {
+      "en": "The app version number is written into a code file during the build.",
+      "it": "Il numero di versione dell'app viene scritto in un file di codice durante la compilazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "21",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val BrandRed = Color(0xFFe45151)"
+      },
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "44",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val darkColors = darkColorScheme("
+      },
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "65",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val lightColors = lightColorScheme("
+      }
+     ],
+     "text": {
+      "en": "`LinuxTheme` builds `darkColorScheme` and `lightColorScheme` starting from the `BrandRed` constant.",
+      "it": "`LinuxTheme` costruisce `darkColorScheme` e `lightColorScheme` partendo dalla costante `BrandRed`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c21a78571c57c927fe6004970ef9f33f6a9ec76",
+       "lines": "6",
+       "path": "composeApp/src/desktopMain/kotlin/com/linuxcommandlibrary/app/ui/theme/DynamicColors.desktop.kt",
+       "quote": "actual fun dynamicThemeColors(darkTheme: Boolean): DynamicThemeColors? = null"
+      },
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "86",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val dynamicColors = dynamicThemeColors(darkMode)"
+      }
+     ],
+     "text": {
+      "en": "On desktop the `dynamicThemeColors` function returns null, so the built-in scheme is used.",
+      "it": "Su desktop la funzione `dynamicThemeColors` restituisce null, quindi viene usato lo schema integrato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "434ed92fdb30ec85cec49f95e46cd33fdd5dacad",
+       "lines": "11",
+       "path": "cli/src/commonMain/kotlin/com/linuxcommandlibrary/nativecli/Theme.kt",
+       "quote": "object Theme {"
+      },
+      {
+       "blob": "434ed92fdb30ec85cec49f95e46cd33fdd5dacad",
+       "lines": "13",
+       "path": "cli/src/commonMain/kotlin/com/linuxcommandlibrary/nativecli/Theme.kt",
+       "quote": "private val primary = brightRed"
+      },
+      {
+       "blob": "434ed92fdb30ec85cec49f95e46cd33fdd5dacad",
+       "lines": "14",
+       "path": "cli/src/commonMain/kotlin/com/linuxcommandlibrary/nativecli/Theme.kt",
+       "quote": "private val secondary = red"
+      }
+     ],
+     "text": {
+      "en": "The `Theme` object of the command-line program sets bright red as `primary` and red as `secondary`.",
+      "it": "L'oggetto `Theme` della riga di comando assegna il rosso brillante a `primary` e il rosso normale a `secondary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9083d1390b5fa45146d91a56f61554218ee8123d",
+       "lines": "3",
+       "path": "iosApp/iosApp/Theme.swift",
+       "quote": "extension Color {"
+      },
+      {
+       "blob": "9083d1390b5fa45146d91a56f61554218ee8123d",
+       "lines": "5",
+       "path": "iosApp/iosApp/Theme.swift",
+       "quote": "static let brandRed = Color(red: 0xE4 / 255.0, green: 0x51 / 255.0, blue: 0x51 / 255.0)"
+      }
+     ],
+     "text": {
+      "en": "On iOS the `Color` extension defines `brandRed` with RGB components 0xE4, 0x51 and 0x51.",
+      "it": "Su iOS l'estensione `Color` definisce `brandRed` con componenti RGB 0xE4, 0x51 e 0x51."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "21",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val BrandRed = Color(0xFFe45151)"
+      },
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "44",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val darkColors = darkColorScheme("
+      },
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "77",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "m_background = colorOf(colors, \"background\", \"#1a1b26\");"
+      },
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "82",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "m_accent = colorOf(colors, \"accent\", \"#7aa2f7\");"
+      }
+     ],
+     "text": {
+      "en": "The brand red and the light and dark themes apply to the Compose app, that is Android and desktop. The Linux GUI, without an external theme, uses a fixed dark palette with a blue accent.",
+      "it": "Il rosso di marca e i temi chiaro e scuro valgono per l'app Compose, cioè Android e desktop. La GUI per Linux, senza un tema esterno, usa una palette scura fissa con accento blu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "11",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "Omarchy 4 first, then the Omarchy 3 location, then an explicit override for testing."
+      },
+      {
+       "blob": "9d0e03815146001fea07f9f117a1f178559988a9",
+       "lines": "34",
+       "path": "linuxApp/src/AppConfig.h",
+       "quote": "bool m_followOmarchy = true;"
+      },
+      {
+       "blob": "dae5cef88fe520cd007a572573c8d778a6092c63",
+       "lines": "19",
+       "path": "linuxApp/src/OmarchyTheme.h",
+       "quote": "Every key is optional: with no theme at all the"
+      }
+     ],
+     "text": {
+      "en": "In the Linux GUI the colors can follow the Omarchy theme, read from its local folders; the follow_omarchy option is on by default. If no theme is found, the built-in values stay.",
+      "it": "Nella GUI per Linux i colori possono seguire il tema Omarchy, letto dalle sue cartelle locali; l'opzione follow_omarchy è attiva di default. Se il tema non si trova, restano i valori integrati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9083d1390b5fa45146d91a56f61554218ee8123d",
+       "lines": "9",
+       "path": "iosApp/iosApp/Theme.swift",
+       "quote": "Share Tech Mono — bundled custom font for command/code rendering."
+      },
+      {
+       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
+       "lines": "89",
+       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
+       "quote": "val techMonoFont = FontFamily("
+      },
+      {
+       "blob": "9d0e03815146001fea07f9f117a1f178559988a9",
+       "lines": "35",
+       "path": "linuxApp/src/AppConfig.h",
+       "quote": "QString m_fontFamily = QStringLiteral(\"monospace\");"
+      }
+     ],
+     "text": {
+      "en": "In the Compose and iOS apps, commands and code use a fixed-width font bundled in the app; the Linux GUI uses the system monospace font by default.",
+      "it": "Nelle app Compose e iOS, comandi e codice usano un font a spaziatura fissa incluso nell'app; la GUI per Linux usa per impostazione predefinita il monospace di sistema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "68831e741f3699b49de3ed82d73d03172d893b4d",
+       "lines": "11",
+       "path": "linuxApp/src/AppConfig.cpp",
+       "quote": "return base + \"/lcl/config.toml\";"
+      },
+      {
+       "blob": "68831e741f3699b49de3ed82d73d03172d893b4d",
+       "lines": "21",
+       "path": "linuxApp/src/AppConfig.cpp",
+       "quote": "m_fontScale = qBound(0.5, toml.number({}, QStringLiteral(\"font_scale\"), m_fontScale), 4.0);"
+      }
+     ],
+     "text": {
+      "en": "The `AppConfig` class reads the config.toml file and loads values such as font_scale, clamped between 0.5 and 4.0.",
+      "it": "La classe `AppConfig` legge il file config.toml e carica valori come font_scale, limitati tra 0.5 e 4.0."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dae5cef88fe520cd007a572573c8d778a6092c63",
+       "lines": "25",
+       "path": "linuxApp/src/OmarchyTheme.h",
+       "quote": "class OmarchyTheme : public QObject {"
+      },
+      {
+       "blob": "dae5cef88fe520cd007a572573c8d778a6092c63",
+       "lines": "91",
+       "path": "linuxApp/src/OmarchyTheme.h",
+       "quote": "QFileSystemWatcher m_watcher;"
+      }
+     ],
+     "text": {
+      "en": "The `OmarchyTheme` class inherits from `QObject` and holds a `QFileSystemWatcher` named `m_watcher`.",
+      "it": "La classe `OmarchyTheme` eredita da `QObject` e tiene un `QFileSystemWatcher` chiamato `m_watcher`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "63",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "void OmarchyTheme::reload()"
+      },
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "65",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "const QString dir = m_config->followOmarchy() ? themeDir() : QString();"
+      },
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "131",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "const QColor overridden(m_config->colorOverrides().value(name));"
+      }
+     ],
+     "text": {
+      "en": "`OmarchyTheme::reload` re-reads the theme files; a value present in the configuration takes precedence over the theme value.",
+      "it": "`OmarchyTheme::reload` rilegge i file del tema; un valore presente nella configurazione prevale su quello del tema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "The app currently has **9408** manual pages, **30+** basic categories"
+      },
+      {
+       "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "It works 100% offline, doesn't need an internet connection"
+      }
+     ],
+     "text": {
+      "en": "The app is a reference collection of Linux commands: it holds more than nine thousand manual pages and works without an internet connection.",
+      "it": "L'app è una raccolta di consultazione dei comandi Linux: contiene oltre novemila pagine di manuale e funziona senza connessione a internet."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+       "lines": "71",
+       "path": "README.md",
+       "quote": "Network, Search & Find, Git, SSH, Video & Audio, Package manager"
+      }
+     ],
+     "text": {
+      "en": "Commands are grouped into categories, including networking, search, Git, SSH and video and audio.",
+      "it": "I comandi sono divisi in categorie, tra cui rete, ricerca, Git, SSH e video e audio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f83b776de774f8197789dbe359b8320f610686e0",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "Set file permissions via octal notation, Running commands in the background, Scheduling tasks with cron"
+      }
+     ],
+     "text": {
+      "en": "Practical tips are included too, for example on file permissions, commands in the background and scheduling with cron.",
+      "it": "Ci sono anche consigli pratici, per esempio sui permessi dei file, sui comandi in background e sulla pianificazione con cron."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.9.2"
+}

@@ -1,0 +1,629 @@
+{
+ "checked": {
+  "commit": "cd0a4483a224707f72a0fc3112359089c1446b55",
+  "content_sha256": "2a921f4c0600e63bce3207705dee600c0b2c04af6d4477a75181291f925974a4"
+ },
+ "commit": "cd0a4483a224707f72a0fc3112359089c1446b55",
+ "faq": [
+  {
+   "answer": {
+    "en": "DefectDojo is used to collect security check results, follow vulnerabilities until they are fixed, and produce reports.",
+    "it": "DefectDojo serve a raccogliere i risultati dei controlli di sicurezza, a seguire le vulnerabilità fino alla correzione e a produrre report."
+   },
+   "cites": [
+    {
+     "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+     "lines": "53",
+     "path": "README.md",
+     "quote": "DefectDojo orchestrates end-to-end security testing, vulnerability tracking,"
+    },
+    {
+     "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+     "lines": "54",
+     "path": "README.md",
+     "quote": "deduplication, remediation, and reporting."
+    },
+    {
+     "blob": "8593de56481aef020d0d227337c29accd8290792",
+     "lines": "296",
+     "path": "dojo/settings/settings.dist.py",
+     "quote": "List of acceptable file types that can be (re)imported"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The app's data lives in the Docker volume of the PostgreSQL database. Among the outbound connections to external services are: the image registry, which logs time, image, Docker client and IP address of downloads, and a promotional message downloaded from a Google bucket, on by default and switchable with DD_OS_MESSAGE_ENABLED.",
+    "it": "I dati dell'app stanno nel volume Docker del database PostgreSQL. Tra le uscite verso servizi esterni ci sono: il registro delle immagini Docker, che registra data, immagine, client Docker e indirizzo IP di chi scarica, e il messaggio promozionale scaricato da un bucket di Google, attivo di default e disattivabile con DD_OS_MESSAGE_ENABLED."
+   },
+   "cites": [
+    {
+     "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+     "lines": "11",
+     "path": "docker-compose.yml",
+     "quote": "client and IP address. The address is used to identify the organization or network, then"
+    },
+    {
+     "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+     "lines": "143",
+     "path": "docker-compose.yml",
+     "quote": "defectdojo_postgres:/var/lib/postgresql/data"
+    },
+    {
+     "blob": "ddaa8beceba74d2507152a53d1273bfab9c7db67",
+     "lines": "16",
+     "path": "dojo/announcement/os_message.py",
+     "quote": "BUCKET_URL = \"https://storage.googleapis.com/defectdojo-os-messages-prod/open_source_message.md\""
+    },
+    {
+     "blob": "8593de56481aef020d0d227337c29accd8290792",
+     "lines": "174",
+     "path": "dojo/settings/settings.dist.py",
+     "quote": "DD_OS_MESSAGE_ENABLED=(bool, True),"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer or server with Docker Compose: the project starts with the docker compose up command and downloads its images from the registry registry.defectdojo.com. The first start can take up to three minutes, and the admin credentials appear in the initializer logs. Login uses local accounts in the open source edition.",
+    "it": "Serve un computer o un server con Docker Compose: il progetto si avvia con il comando docker compose up e scarica le immagini dal registro registry.defectdojo.com. Il primo avvio può richiedere fino a tre minuti, e le credenziali dell'amministratore compaiono nei log dell'inizializzatore. L'accesso usa account locali nella versione open source."
+   },
+   "cites": [
+    {
+     "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+     "lines": "68",
+     "path": "README.md",
+     "quote": "git clone https://github.com/DefectDojo/django-DefectDojo && cd django-DefectDojo && docker compose up"
+    },
+    {
+     "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+     "lines": "24",
+     "path": "docker-compose.yml",
+     "quote": "image: \"${DD_IMAGE_REGISTRY:-registry.defectdojo.com}/defectdojo/defectdojo-nginx:${NGINX_VERSION:-latest}\""
+    },
+    {
+     "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+     "lines": "75",
+     "path": "README.md",
+     "quote": "Obtain admin credentials in the initializer logs. The first initialization can take up to 3 minutes to run."
+    },
+    {
+     "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+     "lines": "87",
+     "path": "README.md",
+     "quote": "Authentication: local accounts in Open Source."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "defectdojo-community",
+ "model": "claude-haiku-5-5",
+ "release": "3.5.300",
+ "repo": "https://github.com/DefectDojo/django-DefectDojo",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "40",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "env = environ.FileAwareEnv("
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "41",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "# Set casting and default values"
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "64",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "DD_SESSION_COOKIE_AGE=(int, 1209600),  # 14 days"
+      }
+     ],
+     "text": {
+      "en": "Settings go through `FileAwareEnv` from django-environ, which reads DD_ variables: the values written in the file are defaults that environment variables override, such as `DD_SESSION_COOKIE_AGE`.",
+      "it": "Le impostazioni passano per `FileAwareEnv` della libreria django-environ, che legge le variabili DD_: i valori scritti nel file sono predefiniti che le variabili d'ambiente sovrascrivono, come `DD_SESSION_COOKIE_AGE`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "383",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "if Path(root(\"dojo/settings/.env.prod\")).is_file() or \"DD_ENV_PATH\" in os.environ:"
+      }
+     ],
+     "text": {
+      "en": "The file reads `.env.prod` when it exists, or the path given in `DD_ENV_PATH`.",
+      "it": "Il file legge `.env.prod` se esiste, oppure il percorso indicato in `DD_ENV_PATH`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bd31d5779b5212188548cb65e57968fe2d7a6a91",
+       "lines": "171",
+       "path": "dojo/models.py",
+       "quote": "from dojo.product.models import ("
+      },
+      {
+       "blob": "bd31d5779b5212188548cb65e57968fe2d7a6a91",
+       "lines": "179",
+       "path": "dojo/models.py",
+       "quote": "from dojo.test.models import ("
+      },
+      {
+       "blob": "bd31d5779b5212188548cb65e57968fe2d7a6a91",
+       "lines": "143",
+       "path": "dojo/models.py",
+       "quote": "from dojo.user.models import ("
+      }
+     ],
+     "text": {
+      "en": "The `models` module imports the product, test and user classes from their own modules.",
+      "it": "Il modulo `models` importa le classi di prodotto, test e utente dai rispettivi moduli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb9e5d82f5e64c3d4d5c64ad0ae596840a8fbec6",
+       "lines": "61",
+       "path": "dojo/api_v3/api.py",
+       "quote": "from dojo.finding.api_v3.routes import build_findings_router"
+      },
+      {
+       "blob": "eb9e5d82f5e64c3d4d5c64ad0ae596840a8fbec6",
+       "lines": "72",
+       "path": "dojo/api_v3/api.py",
+       "quote": "api.add_router(\"\", build_findings_router())"
+      }
+     ],
+     "text": {
+      "en": "The findings router in API v3 is built by `build_findings_router` and added to the instance with add_router.",
+      "it": "Il router delle segnalazioni nella API v3 viene costruito da `build_findings_router` e aggiunto all'istanza con add_router."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+       "lines": "23",
+       "path": "docker-compose.yml",
+       "quote": "dockerfile: \"Dockerfile.nginx-alpine\""
+      },
+      {
+       "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+       "lines": "136",
+       "path": "docker-compose.yml",
+       "quote": "image: postgres:18.6-alpine"
+      },
+      {
+       "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+       "lines": "145",
+       "path": "docker-compose.yml",
+       "quote": "image: valkey/valkey:9.1.2-alpine"
+      },
+      {
+       "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+       "lines": "81",
+       "path": "docker-compose.yml",
+       "quote": "/entrypoint-celery-beat.sh"
+      }
+     ],
+     "text": {
+      "en": "The app runs as several programs that work together: a web server, a PostgreSQL database, a Valkey service and background workers.",
+      "it": "L'app gira come più programmi che collaborano: un server web, un database PostgreSQL, un servizio Valkey e lavoratori in background."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+       "lines": "56",
+       "path": "docker-compose.yml",
+       "quote": "entrypoint: ['/wait-for-it.sh', '${DD_DATABASE_HOST:-postgres}:${DD_DATABASE_PORT:-5432}', '-t', '30', '--', '/entrypoint-uwsgi.sh']"
+      }
+     ],
+     "text": {
+      "en": "Before the web server starts, a check waits up to 30 seconds for the database to be reachable.",
+      "it": "Prima di avviare il server web, un controllo attende fino a 30 secondi che il database sia raggiungibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "3",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "It is not recommended to edit file 'settings.dist.py', for production deployments."
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "4",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "Any customization of variables need to be done via environmental variables"
+      }
+     ],
+     "text": {
+      "en": "The base settings sit in a file that should not be edited in production: they are changed with environment variables or a local file.",
+      "it": "Le impostazioni di base stanno in un file che non va modificato in produzione: si cambiano con variabili d'ambiente o con un file locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "64",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "DD_SESSION_COOKIE_AGE=(int, 1209600),  # 14 days"
+      }
+     ],
+     "text": {
+      "en": "A login session stays valid for 14 days by default.",
+      "it": "Una sessione di accesso resta valida per 14 giorni di default."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "27",
+       "path": "components/tailwind.css",
+       "quote": "@theme static {"
+      },
+      {
+       "blob": "263925a904a768349714a2c97bf8a12bfada0841",
+       "lines": "32",
+       "path": "components/package.json",
+       "quote": "\"tailwindcss\": \"^4.3\""
+      }
+     ],
+     "text": {
+      "en": "The colors are declared in a `@theme static` block of Tailwind 4, whose version is listed in the package file.",
+      "it": "I colori sono dichiarati in un blocco `@theme static` di Tailwind 4, la cui versione è indicata nel file del pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "216",
+       "path": "components/tailwind.css",
+       "quote": ".btn-primary {"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "217",
+       "path": "components/tailwind.css",
+       "quote": "@apply bg-dd-primary-700 text-dd-on-primary hover:bg-dd-primary-800 focus:ring-dd-interactive-700;"
+      }
+     ],
+     "text": {
+      "en": "Component classes such as `btn-primary` are written with `@apply` and point to the color tokens.",
+      "it": "Le classi di componente come `btn-primary` sono scritte con `@apply` e richiamano i token di colore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "6",
+       "path": "components/tailwind.css",
+       "quote": "Scan Django templates and JS for class usage"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "7",
+       "path": "components/tailwind.css",
+       "quote": "@source \"../dojo/templates/**/*.html\";"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "8",
+       "path": "components/tailwind.css",
+       "quote": "@source \"../dojo/static/dojo/js/**/*.js\";"
+      }
+     ],
+     "text": {
+      "en": "Tailwind scans the HTML templates and JavaScript files to find the classes in use.",
+      "it": "Tailwind scansiona i template HTML e i file JavaScript per trovare le classi usate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "203",
+       "path": "components/tailwind.css",
+       "quote": "Templates can keep using btn, card, alert, etc."
+      }
+     ],
+     "text": {
+      "en": "Class names such as `btn`, `card` and `alert` remain usable in the templates.",
+      "it": "Nomi di classe come `btn`, `card` e `alert` restano usabili nei template."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "11",
+       "path": "components/tailwind.css",
+       "quote": "DefectDojo Design Tokens"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "38",
+       "path": "components/tailwind.css",
+       "quote": "--color-dd-primary-700: #cc3a00;"
+      }
+     ],
+     "text": {
+      "en": "The app's colors are defined as variables with clear names, for example the primary orange.",
+      "it": "I colori dell'app sono definiti come variabili con nomi chiari, per esempio l'arancione primario."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "16",
+       "path": "components/tailwind.css",
+       "quote": "Orange is reserved for actions (primary buttons) and"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "17",
+       "path": "components/tailwind.css",
+       "quote": "(the active sidebar item)"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "19",
+       "path": "components/tailwind.css",
+       "quote": "rides the teal secondary (dd-interactive), so orange keeps its"
+      }
+     ],
+     "text": {
+      "en": "Orange is reserved for actions, such as buttons, and for the active sidebar item; links and selected states use teal.",
+      "it": "L'arancione è riservato alle azioni, come i pulsanti, e alla voce attiva del menu laterale; link e stati selezionati usano il teal."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "63",
+       "path": "components/tailwind.css",
+       "quote": "Surfaces: white cards on a Paper ground, Dust on the app frame"
+      },
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "13",
+       "path": "components/tailwind.css",
+       "quote": "Light theme of the DefectDojo brand: warm Dust on the app frame, a"
+      }
+     ],
+     "text": {
+      "en": "Surfaces are white cards on a light background, with the frame in a warmer color named Dust in the file.",
+      "it": "Le superfici sono carte bianche su uno sfondo chiaro, con la cornice in un colore più caldo, chiamato Dust nel file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d83f48c8052f7d3fd617d1620053eee4b2e8b3b",
+       "lines": "189",
+       "path": "components/tailwind.css",
+       "quote": "Type: Inter for the interface, JetBrains Mono for labels and code"
+      }
+     ],
+     "text": {
+      "en": "Interface text uses the Inter font, and labels use JetBrains Mono.",
+      "it": "Il testo dell'interfaccia usa il font Inter e le etichette usano JetBrains Mono."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "99",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "Max seconds the 'async_wait' deduplication execution mode will wait for"
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "101",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "DD_DEDUPLICATION_ASYNC_WAIT_TIMEOUT=(int, 60),"
+      }
+     ],
+     "text": {
+      "en": "In the deduplication mode with waiting, the response waits at most the time set in `DD_DEDUPLICATION_ASYNC_WAIT_TIMEOUT`, which is 60 seconds by default.",
+      "it": "Nella modalità di deduplicazione con attesa la risposta aspetta al massimo il tempo impostato in `DD_DEDUPLICATION_ASYNC_WAIT_TIMEOUT`, cioè 60 secondi di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "241",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "PostgreSQL advisory lock; see dojo/importers/import_lock.py"
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "243",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "DD_SERIALIZE_TEST_IMPORTS=(bool, True),"
+      }
+     ],
+     "text": {
+      "en": "Imports into the same test are queued through a PostgreSQL advisory lock, enabled with `DD_SERIALIZE_TEST_IMPORTS`.",
+      "it": "Gli import nello stesso test sono in fila grazie a un lock consultivo di PostgreSQL, attivo con `DD_SERIALIZE_TEST_IMPORTS`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb9e5d82f5e64c3d4d5c64ad0ae596840a8fbec6",
+       "lines": "9",
+       "path": "dojo/api_v3/api.py",
+       "quote": "Auth is the pluggable ordered list"
+      },
+      {
+       "blob": "eb9e5d82f5e64c3d4d5c64ad0ae596840a8fbec6",
+       "lines": "49",
+       "path": "dojo/api_v3/api.py",
+       "quote": "auth=[TokenAuth(), django_auth],"
+      }
+     ],
+     "text": {
+      "en": "API v3 tries `TokenAuth` first and then `django_auth`, so the authentication methods form an ordered list.",
+      "it": "L'API v3 prova prima `TokenAuth` e poi `django_auth`, quindi i metodi di autenticazione formano una lista ordinata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc00dc8c2e3566dcc5e33faa67a87a840a26156f",
+       "lines": "8",
+       "path": "dojo/management/commands/force_token_reset.py",
+       "quote": "Rotate (reset) the DRF API token for a target user."
+      },
+      {
+       "blob": "fc00dc8c2e3566dcc5e33faa67a87a840a26156f",
+       "lines": "8",
+       "path": "dojo/management/commands/force_token_reset.py",
+       "quote": "Requires an acting user (superuser or global owner)."
+      },
+      {
+       "blob": "fc00dc8c2e3566dcc5e33faa67a87a840a26156f",
+       "lines": "42",
+       "path": "dojo/management/commands/force_token_reset.py",
+       "quote": "reset_token_for_user(acting_user=acting_user, target_user=target_user)"
+      }
+     ],
+     "text": {
+      "en": "The `force_token_reset` command replaces a user's API token with a new one and requires an acting user (superuser or global owner), through `reset_token_for_user`.",
+      "it": "Il comando `force_token_reset` sostituisce il token API di un utente con uno nuovo e richiede un utente che agisce (superuser o global owner), tramite `reset_token_for_user`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+       "lines": "53",
+       "path": "README.md",
+       "quote": "DefectDojo orchestrates end-to-end security testing, vulnerability tracking,"
+      },
+      {
+       "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+       "lines": "54",
+       "path": "README.md",
+       "quote": "deduplication, remediation, and reporting."
+      }
+     ],
+     "text": {
+      "en": "DefectDojo gathers the results of security checks run with several tools and helps follow vulnerabilities until they are fixed.",
+      "it": "DefectDojo raccoglie i risultati dei controlli di sicurezza fatti con più strumenti e aiuta a seguire le vulnerabilità fino alla correzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "296",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "List of acceptable file types that can be (re)imported"
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "297",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "DD_FILE_IMPORT_TYPES=(list, [\".xml\", \".csv\", \".nessus\", \".json\", \".jsonl\""
+      }
+     ],
+     "text": {
+      "en": "You can upload reports from many tools as xml, csv or json files, and the app keeps a list of the file types it accepts.",
+      "it": "Puoi caricare report di molti strumenti in file come xml, csv o json, e l'app tiene un elenco dei tipi di file che accetta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91931021d703f233b849a01e2194f966171ac5ea",
+       "lines": "54",
+       "path": "README.md",
+       "quote": "deduplication, remediation, and reporting."
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "99",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "Max seconds the 'async_wait' deduplication execution mode will wait for"
+      }
+     ],
+     "text": {
+      "en": "When new results arrive, the app can compare them with those already recorded to recognize duplicates.",
+      "it": "Quando arrivano nuovi risultati, l'app può confrontarli con quelli già registrati per riconoscere i doppioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "240",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "Imports and reimports into one test run one at a time: a second one waits for the first to"
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "243",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "DD_SERIALIZE_TEST_IMPORTS=(bool, True),"
+      }
+     ],
+     "text": {
+      "en": "If two uploads reach the same test, the second waits for the first to finish, and this waiting is on by default.",
+      "it": "Se due caricamenti arrivano nello stesso test, il secondo aspetta che il primo finisca, e questa attesa è attiva di default."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.5.300"
+}

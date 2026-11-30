@@ -1,0 +1,639 @@
+{
+ "checked": {
+  "commit": "05e3ee33f6d3b347013654c69186791347be8bd9",
+  "content_sha256": "6ce7315b55bf8e7edb83bd54cf5ef3c579552197c5fe7e50e860205c79cfcbe7"
+ },
+ "commit": "05e3ee33f6d3b347013654c69186791347be8bd9",
+ "faq": [
+  {
+   "answer": {
+    "en": "Headplane is a web panel for Headscale. From the panel you can manage devices, networks and access rules. Sign-in can also use an external service, as an option.",
+    "it": "Headplane è un pannello web per Headscale. Dal pannello puoi gestire dispositivi, reti e regole di accesso. L'accesso può avvenire anche con un servizio esterno, come opzione."
+   },
+   "cites": [
+    {
+     "blob": "4d1e65970161c6e1233b5e317dcc7108dee4767b",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "Headplane is a feature-complete web UI for Headscale, allowing"
+    },
+    {
+     "blob": "4d1e65970161c6e1233b5e317dcc7108dee4767b",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "you to manage your nodes, networks, and ACLs with ease."
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "211",
+     "path": "config.example.yaml",
+     "quote": "OIDC Configuration for simpler authentication"
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "212",
+     "path": "config.example.yaml",
+     "quote": "(This is optional, but recommended for the best experience)"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are in the config.yaml file, which by default is looked for in the etc system folder, inside a headplane subfolder (Linux). Data, including the internal database, is kept in the data folder set in the configuration. Headplane contacts the Headscale server at the address you set. If you enable the agent, it stores its own data in its work folder.",
+    "it": "Le impostazioni stanno nel file config.yaml, che di default si cerca nella cartella di sistema etc, dentro la sottocartella headplane (percorso Linux). I dati, incluso il database interno, stanno nella cartella dati indicata nella configurazione. Headplane contatta il server Headscale all'indirizzo che configuri. Se attivi l'agente, questo salva i propri dati nella sua cartella di lavoro."
+   },
+   "cites": [
+    {
+     "blob": "8c7cc6fcaa5cac8b0705b8bd38355170fb3d1b75",
+     "lines": "8",
+     "path": "docs/configuration/index.md",
+     "quote": "for a the file at `/etc/headplane/config.yaml`"
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "72",
+     "path": "config.example.yaml",
+     "quote": "is stored in this directory, including the internal database and"
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "92",
+     "path": "config.example.yaml",
+     "quote": "The URL to your Headscale instance"
+    },
+    {
+     "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+     "lines": "151",
+     "path": "config.example.yaml",
+     "quote": "The work_dir represents where the agent will store its data to be able"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "For a native install you need a Linux system, Node.js and pnpm in the versions the project specifies, plus Go to build it. You also need an installed Headscale server, version 0.27 or later.",
+    "it": "Per l'installazione nativa serve un sistema Linux, con Node.js e pnpm nelle versioni indicate dal progetto, e Go per compilare. Serve anche un server Headscale installato, in versione 0.27 o successiva."
+   },
+   "cites": [
+    {
+     "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+     "lines": "20",
+     "path": "docs/install/native-mode.md",
+     "quote": "A Linux-based operating system (e.g, Ubuntu, Debian, CentOS, Fedora)"
+    },
+    {
+     "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+     "lines": "22",
+     "path": "docs/install/native-mode.md",
+     "quote": "(only needed to build Headplane)"
+    },
+    {
+     "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+     "lines": "23",
+     "path": "docs/install/native-mode.md",
+     "quote": "matching the `engines` field in the"
+    },
+    {
+     "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+     "lines": "26",
+     "path": "docs/install/native-mode.md",
+     "quote": "Headscale version 0.27.0 or later installed and running"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "headplane",
+ "model": "claude-haiku-5-5",
+ "release": "v0.8.2",
+ "repo": "https://github.com/tale/headplane",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0aaf79696419beb7cf454ed66a87aa08ac04347e",
+       "lines": "42",
+       "path": "app/server/app.ts",
+       "quote": "config = await loadConfig();"
+      },
+      {
+       "blob": "0aaf79696419beb7cf454ed66a87aa08ac04347e",
+       "lines": "44",
+       "path": "app/server/app.ts",
+       "quote": "if (error instanceof ConfigError) {"
+      }
+     ],
+     "text": {
+      "en": "`loadConfig` is called in app.ts, and a `ConfigError` gets its own log message compared with other failures.",
+      "it": "`loadConfig` è chiamato in app.ts, e un `ConfigError` riceve un messaggio di log dedicato rispetto agli altri errori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54734e33111d9b924bf6b639198c1491882d72c9",
+       "lines": "32",
+       "path": "app/server/context.ts",
+       "quote": "const db = await createDbClient(join(config.server.data_path, \"hp_persist.db\"));"
+      }
+     ],
+     "text": {
+      "en": "`createDbClient` opens the `hp_persist.db` file inside the folder given by `data_path`.",
+      "it": "`createDbClient` apre il file `hp_persist.db` dentro la cartella indicata da `data_path`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a70e3d68a1fc9a986e8f37822f486bf2fcec9bb",
+       "lines": "3",
+       "path": "drizzle.config.ts",
+       "quote": "dialect: \"sqlite\","
+      },
+      {
+       "blob": "4a70e3d68a1fc9a986e8f37822f486bf2fcec9bb",
+       "lines": "4",
+       "path": "drizzle.config.ts",
+       "quote": "schema: \"./app/server/db/schema.ts\","
+      }
+     ],
+     "text": {
+      "en": "defineConfig in drizzle.config.ts sets the `sqlite` dialect and points the schema to the schema.ts file in the db folder.",
+      "it": "defineConfig in drizzle.config.ts dichiara il dialetto `sqlite` e lo schema nel file schema.ts, dentro la cartella db."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b51a6f54e490761792ac5f8b4e3e8caa9d708083",
+       "lines": "13",
+       "path": "app/server/feature.ts",
+       "quote": "{ state: \"disabled\"; reason: string };"
+      },
+      {
+       "blob": "54734e33111d9b924bf6b639198c1491882d72c9",
+       "lines": "88",
+       "path": "app/server/context.ts",
+       "quote": "if (agents.state === \"enabled\") {"
+      },
+      {
+       "blob": "54734e33111d9b924bf6b639198c1491882d72c9",
+       "lines": "89",
+       "path": "app/server/context.ts",
+       "quote": "disposers.push(() => agents.value.dispose());"
+      }
+     ],
+     "text": {
+      "en": "`Feature` in feature.ts is a union with enabled and disabled states; in createAppContext, when `agents.state` is enabled, the agent shutdown step is added.",
+      "it": "`Feature` in feature.ts è un'unione con stati enabled e disabled; in createAppContext, se `agents.state` è enabled, viene aggiunta la chiusura dell'agente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "81124df5e40c4483a0d1eaf20c60cc62fc8a0eec",
+       "lines": "77",
+       "path": "package.json",
+       "quote": "\"typescript\": \"7.0.2\","
+      },
+      {
+       "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+       "lines": "52",
+       "path": "docs/install/native-mode.md",
+       "quote": "the resulting application runs with Node.js"
+      },
+      {
+       "blob": "9a628addc237c3ebccebf843316e8cd1692d49d8",
+       "lines": "178",
+       "path": "build.sh",
+       "quote": "go build -o \"$AGENT_OUTPUT\" ./cmd/hp_agent"
+      }
+     ],
+     "text": {
+      "en": "The project uses TypeScript for the web app and Go for the agent, and the web app runs on Node.js.",
+      "it": "Il progetto usa TypeScript per l'app web e Go per l'agente, e l'app web gira con Node.js."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9a628addc237c3ebccebf843316e8cd1692d49d8",
+       "lines": "157",
+       "path": "build.sh",
+       "quote": "build_app() {"
+      },
+      {
+       "blob": "9a628addc237c3ebccebf843316e8cd1692d49d8",
+       "lines": "175",
+       "path": "build.sh",
+       "quote": "build_agent() {"
+      }
+     ],
+     "text": {
+      "en": "The build.sh script has separate steps for the web part and for the agent.",
+      "it": "Lo script build.sh ha passaggi separati per la parte web e per l'agente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0aaf79696419beb7cf454ed66a87aa08ac04347e",
+       "lines": "3",
+       "path": "app/server/app.ts",
+       "quote": "// Loads configuration, builds the per-process app context, and exports"
+      },
+      {
+       "blob": "8c7cc6fcaa5cac8b0705b8bd38355170fb3d1b75",
+       "lines": "17",
+       "path": "docs/configuration/index.md",
+       "quote": "It is also possible to override the configuration file using environment variables."
+      },
+      {
+       "blob": "8c7cc6fcaa5cac8b0705b8bd38355170fb3d1b75",
+       "lines": "28",
+       "path": "docs/configuration/index.md",
+       "quote": "This functionality is NOT enabled by default!"
+      }
+     ],
+     "text": {
+      "en": "At startup the program reads a configuration file; environment variables can override its values, but this feature has to be enabled with HEADPLANE_LOAD_ENV_OVERRIDES.",
+      "it": "All'avvio il programma legge un file di configurazione; le variabili d'ambiente possono ridefinire o sovrascrivere i suoi valori, ma questa funzione va attivata con HEADPLANE_LOAD_ENV_OVERRIDES."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "92",
+       "path": "config.example.yaml",
+       "quote": "The URL to your Headscale instance"
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "93",
+       "path": "config.example.yaml",
+       "quote": "(All API requests are routed through this URL)"
+      }
+     ],
+     "text": {
+      "en": "Headplane talks to Headscale through the address you write in the configuration file, and all API requests go through it.",
+      "it": "Headplane parla con Headscale tramite l'indirizzo che scrivi nel file di configurazione, e tutte le richieste API passano da lì."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fcafb774ab35b60f1aa1754e92b59dca313d2cbd",
+       "lines": "31",
+       "path": "app/tailwind.css",
+       "quote": "--radius-md: 0.5rem;"
+      },
+      {
+       "blob": "fcafb774ab35b60f1aa1754e92b59dca313d2cbd",
+       "lines": "35",
+       "path": "app/tailwind.css",
+       "quote": "--shadow-surface: 0 1px 2px 0 rgb(0 0 0 / 0.04)"
+      }
+     ],
+     "text": {
+      "en": "`--radius-md` and `--shadow-surface` are tokens defined in the @theme block of tailwind.css.",
+      "it": "`--radius-md` e `--shadow-surface` sono token definiti nel blocco @theme di tailwind.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9bad648ebb1367a3a181a1760b4837b9f9c6756b",
+       "lines": "10",
+       "path": "app/components/button.tsx",
+       "quote": "export default function Button({ variant = \"light\", className, ...props }: ButtonProps) {"
+      },
+      {
+       "blob": "9bad648ebb1367a3a181a1760b4837b9f9c6756b",
+       "lines": "14",
+       "path": "app/components/button.tsx",
+       "quote": "className={cn("
+      }
+     ],
+     "text": {
+      "en": "`Button` in button.tsx picks classes based on `variant`, which defaults to `light`, and merges them with `cn`.",
+      "it": "`Button` in button.tsx sceglie le classi in base a `variant`, che di default vale `light`, e le unisce con `cn`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f3f99f889527596d1dcf72c81c7e5715ed1df57e",
+       "lines": "5",
+       "path": "app/utils/color-scheme.ts",
+       "quote": "let cookie = createCookie(\"color_scheme\", {"
+      },
+      {
+       "blob": "f3f99f889527596d1dcf72c81c7e5715ed1df57e",
+       "lines": "6",
+       "path": "app/utils/color-scheme.ts",
+       "quote": "maxAge: 34560000,"
+      }
+     ],
+     "text": {
+      "en": "`createCookie` creates the `color_scheme` cookie with `maxAge` set to 34560000 seconds, about 400 days.",
+      "it": "`createCookie` crea il cookie `color_scheme` con `maxAge` di 34560000 secondi, circa 400 giorni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d0f87afb666deb2eb1cf2f2bc85465814f0e469b",
+       "lines": "63",
+       "path": "app/routes/acls/components/theme.ts",
+       "quote": "export const headplaneTheme = [editorTheme, syntaxHighlighting(highlightStyle)];"
+      },
+      {
+       "blob": "d0f87afb666deb2eb1cf2f2bc85465814f0e469b",
+       "lines": "7",
+       "path": "app/routes/acls/components/theme.ts",
+       "quote": "backgroundColor: \"var(--cm-bg)\","
+      },
+      {
+       "blob": "d0f87afb666deb2eb1cf2f2bc85465814f0e469b",
+       "lines": "50",
+       "path": "app/routes/acls/components/theme.ts",
+       "quote": "[t.keyword], color: \"var(--cm-keyword)\""
+      }
+     ],
+     "text": {
+      "en": "`headplaneTheme` in theme.ts combines the editor styles with syntax highlighting, using colors tied to the `--cm-bg` and `--cm-keyword` variables.",
+      "it": "`headplaneTheme` in theme.ts unisce gli stili dell'editor con l'evidenziazione della sintassi, con colori legati alle variabili `--cm-bg` e `--cm-keyword`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fcafb774ab35b60f1aa1754e92b59dca313d2cbd",
+       "lines": "30",
+       "path": "app/tailwind.css",
+       "quote": "chips, badges, inline elements"
+      },
+      {
+       "blob": "fcafb774ab35b60f1aa1754e92b59dca313d2cbd",
+       "lines": "31",
+       "path": "app/tailwind.css",
+       "quote": "buttons, inputs, interactive controls"
+      },
+      {
+       "blob": "fcafb774ab35b60f1aa1754e92b59dca313d2cbd",
+       "lines": "32",
+       "path": "app/tailwind.css",
+       "quote": "cards, panels, dialogs, popovers"
+      }
+     ],
+     "text": {
+      "en": "Corners come in three sizes: small for chips and badges, medium for buttons and fields, large for cards and windows.",
+      "it": "Gli angoli hanno tre misure: piccola per chip e badge, media per pulsanti e campi, grande per schede e finestre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fcafb774ab35b60f1aa1754e92b59dca313d2cbd",
+       "lines": "6",
+       "path": "app/tailwind.css",
+       "quote": "back to the user's OS preference when neither is set"
+      },
+      {
+       "blob": "f3f99f889527596d1dcf72c81c7e5715ed1df57e",
+       "lines": "3",
+       "path": "app/utils/color-scheme.ts",
+       "quote": "export type ColorScheme = \"dark\" | \"light\" | \"system\";"
+      },
+      {
+       "blob": "f3f99f889527596d1dcf72c81c7e5715ed1df57e",
+       "lines": "5",
+       "path": "app/utils/color-scheme.ts",
+       "quote": "let cookie = createCookie(\"color_scheme\", {"
+      }
+     ],
+     "text": {
+      "en": "The theme can be light, dark or follow the system. If the user does not choose, the operating system preference applies, and the choice is saved in a cookie.",
+      "it": "Il tema può essere chiaro, scuro o quello del sistema. Se l'utente non sceglie, vale la preferenza del sistema operativo; la scelta si salva in un cookie."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9bad648ebb1367a3a181a1760b4837b9f9c6756b",
+       "lines": "7",
+       "path": "app/components/button.tsx",
+       "quote": "variant?: \"heavy\" | \"light\" | \"danger\" | \"ghost\";"
+      }
+     ],
+     "text": {
+      "en": "Buttons come in four styles: solid, light, danger and subtle.",
+      "it": "Esistono quattro stili di pulsante: pieno, chiaro, di pericolo e discreto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cc990e0d33091f2920949ab3822e66cd3e8e9280",
+       "lines": "16",
+       "path": "app/components/card.tsx",
+       "quote": "w-full max-w-md rounded-lg p-5"
+      },
+      {
+       "blob": "cc990e0d33091f2920949ab3822e66cd3e8e9280",
+       "lines": "18",
+       "path": "app/components/card.tsx",
+       "quote": "variant === \"flat\" ? \"shadow-none\" : \"shadow\","
+      },
+      {
+       "blob": "cc990e0d33091f2920949ab3822e66cd3e8e9280",
+       "lines": "19",
+       "path": "app/components/card.tsx",
+       "quote": "border border-mist-200 dark:border-mist-800"
+      }
+     ],
+     "text": {
+      "en": "Cards usually have a shadow, a thin border and rounded corners.",
+      "it": "Le schede hanno di norma un'ombra, un bordo sottile e angoli arrotondati."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "54734e33111d9b924bf6b639198c1491882d72c9",
+       "lines": "31",
+       "path": "app/server/context.ts",
+       "quote": "export async function createAppContext(config: HeadplaneConfig) {"
+      },
+      {
+       "blob": "54734e33111d9b924bf6b639198c1491882d72c9",
+       "lines": "75",
+       "path": "app/server/context.ts",
+       "quote": "const hsLive = createLiveStore([nodesResource, usersResource]);"
+      }
+     ],
+     "text": {
+      "en": "`createAppContext` in context.ts builds the per-process context with the database, the Headscale client, authentication, OIDC and the live data store.",
+      "it": "`createAppContext` in context.ts costruisce il contesto del processo con database, client Headscale, autenticazione, OIDC e store dei dati live."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0aaf79696419beb7cf454ed66a87aa08ac04347e",
+       "lines": "80",
+       "path": "app/server/app.ts",
+       "quote": "const routerContext = new RouterContextProvider();"
+      },
+      {
+       "blob": "0aaf79696419beb7cf454ed66a87aa08ac04347e",
+       "lines": "83",
+       "path": "app/server/app.ts",
+       "quote": "routerContext.set(authContext, ctx.auth);"
+      }
+     ],
+     "text": {
+      "en": "getLoadContext in app.ts creates a `RouterContextProvider` and registers services such as `authContext` in it.",
+      "it": "getLoadContext in app.ts crea un `RouterContextProvider` e vi registra servizi come `authContext`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53f008412d27f0f43299c22323a95ead16b9ecea",
+       "lines": "65",
+       "path": "app/server/hp-agent.ts",
+       "quote": "export async function createAgentManager("
+      },
+      {
+       "blob": "53f008412d27f0f43299c22323a95ead16b9ecea",
+       "lines": "170",
+       "path": "app/server/hp-agent.ts",
+       "quote": "const child = spawn(executablePath, [], {"
+      },
+      {
+       "blob": "53f008412d27f0f43299c22323a95ead16b9ecea",
+       "lines": "157",
+       "path": "app/server/hp-agent.ts",
+       "quote": "HEADPLANE_AGENT_TS_SERVER: headscaleUrl,"
+      }
+     ],
+     "text": {
+      "en": "`createAgentManager` in hp-agent.ts starts the agent process with `spawn` and passes `HEADPLANE_AGENT_TS_SERVER` and HEADPLANE_AGENT_HOSTNAME as environment variables.",
+      "it": "`createAgentManager` in hp-agent.ts avvia il processo agente con `spawn` e gli passa `HEADPLANE_AGENT_TS_SERVER` e HEADPLANE_AGENT_HOSTNAME come variabili d'ambiente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4d1e65970161c6e1233b5e317dcc7108dee4767b",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Headplane is a feature-complete web UI for Headscale, allowing"
+      },
+      {
+       "blob": "4d1e65970161c6e1233b5e317dcc7108dee4767b",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "you to manage your nodes, networks, and ACLs with ease."
+      }
+     ],
+     "text": {
+      "en": "Headplane is a web panel for Headscale. With the panel you can manage devices, networks and access rules.",
+      "it": "Headplane è un pannello web per Headscale. Con il pannello puoi gestire dispositivi, reti e regole di accesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d1e65970161c6e1233b5e317dcc7108dee4767b",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "By default, it does not ship with a web UI, which is where"
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "93",
+       "path": "config.example.yaml",
+       "quote": "(All API requests are routed through this URL)"
+      }
+     ],
+     "text": {
+      "en": "Headplane is a separate service that talks to Headscale through its API, and adds the web page that Headscale does not include by default.",
+      "it": "Headplane è un servizio separato che parla con Headscale tramite la sua API, e aggiunge la pagina web che Headscale non include di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7018d61a8b693b244595b6853788e2769f385b3",
+       "lines": "96",
+       "path": "docs/install/native-mode.md",
+       "quote": "In order to log in, you'll need to supply a Headscale API key."
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "41",
+       "path": "config.example.yaml",
+       "quote": "Optional proxy authentication mode."
+      },
+      {
+       "blob": "cd853eb34471c9a797345cac711f1d59fd78174a",
+       "lines": "211",
+       "path": "config.example.yaml",
+       "quote": "OIDC Configuration for simpler authentication"
+      }
+     ],
+     "text": {
+      "en": "To sign in you usually need a Headscale API key; external sign-in (OIDC) or sign-in through a proxy are also possible if configured.",
+      "it": "Per entrare si usa di norma una chiave API di Headscale; sono possibili anche un accesso esterno (OIDC) o un accesso tramite proxy, se configurati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d1e65970161c6e1233b5e317dcc7108dee4767b",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "Machine management, including expiry, network routing, name, and owner management"
+      }
+     ],
+     "text": {
+      "en": "Example: you can manage the expiry, the name and the owner of a device.",
+      "it": "Esempio: puoi gestire la scadenza, il nome e il proprietario di un dispositivo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.8.2"
+}

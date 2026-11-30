@@ -1,0 +1,629 @@
+{
+ "checked": {
+  "commit": "27d16486999a678ba680c5520cb34216d0c59aab",
+  "content_sha256": "cea3c6cfc0d186da902294cf8d7dd9d7eff2ab0c4e02a1c1e5d92e6760c5fe55"
+ },
+ "commit": "27d16486999a678ba680c5520cb34216d0c59aab",
+ "faq": [
+  {
+   "answer": {
+    "en": "The web version of the WireGuard Portal server lets you manage, from a browser, the devices connected to a WireGuard network. The web version can turn devices on or off without interrupting those already connected. The web version can also email each device its configuration and a code to scan.",
+    "it": "Il server WireGuard Portal, nella sua versione web, serve a gestire da un browser i dispositivi collegati a una rete WireGuard. La versione web permette di attivare o disattivare i dispositivi senza interrompere quelli già connessi. La versione web può anche inviare ai dispositivi un'email con la configurazione e un codice da inquadrare."
+   },
+   "cites": [
+    {
+     "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "is a simple, web-based configuration portal for"
+    },
+    {
+     "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+     "lines": "15",
+     "path": "README.md",
+     "quote": "This allows for the seamless activation or deactivation of new users without disturbing existing VPN"
+    },
+    {
+     "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "Sends email to the client with QR-code and client config"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "For the web version, settings are read from the config.yaml file in the config folder, or from environment variables. For the web version, the default database is a single sqlite.db file in the data folder. In the container, the host data folder is mounted into the program's data folder. For the web version, one optional outbound connection is the webhook, active when its address is set.",
+    "it": "Per la versione web le impostazioni vengono lette dal file config.yaml nella cartella config, oppure dalle variabili d'ambiente. Per la versione web il database predefinito è un singolo file sqlite.db nella cartella data. Nel container, la cartella data dell'host viene collegata a quella del programma. Per la versione web c'è un'uscita verso l'esterno facoltativa: il webhook, attivo quando si imposta il suo indirizzo."
+   },
+   "cites": [
+    {
+     "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+     "lines": "237",
+     "path": "internal/config/config.go",
+     "quote": "cfgFileName := \"config/config.yaml\""
+    },
+    {
+     "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+     "lines": "151",
+     "path": "internal/config/config.go",
+     "quote": "getEnvStr(\"WG_PORTAL_DATABASE_DSN\", \"data/sqlite.db\")"
+    },
+    {
+     "blob": "c5611e0ba55cf126dc57b92055408ddbde7d959f",
+     "lines": "18",
+     "path": "docker-compose.yml",
+     "quote": "- ./data:/app/data"
+    },
+    {
+     "blob": "f15de707c98c0f89e7da6754b838d0546a113f49",
+     "lines": "7",
+     "path": "internal/config/webhook.go",
+     "quote": "// Url is the URL to send the webhook to. If empty, no webhook will be sent."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The web version needs a Linux system, because the project does not support other operating systems. It also needs an SQL database: SQLite by default, or other databases supported by the program. In the container, the web version uses the host network and needs WireGuard tools, which the image installs.",
+    "it": "Per la versione web serve un sistema Linux, perché il progetto non supporta altri sistemi operativi. Serve anche un database SQL: SQLite per impostazione predefinita, oppure altri database supportati dal programma. Nel container la versione web usa la rete dell'host e richiede gli strumenti WireGuard, che l'immagine installa."
+   },
+   "cites": [
+    {
+     "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+     "lines": "52",
+     "path": "README.md",
+     "quote": "Support for operating systems other than linux."
+    },
+    {
+     "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+     "lines": "18",
+     "path": "README.md",
+     "quote": "The configuration portal supports using a database (SQLite, MySQL, MsSQL, or Postgres), OAuth or LDAP"
+    },
+    {
+     "blob": "c5611e0ba55cf126dc57b92055408ddbde7d959f",
+     "lines": "13",
+     "path": "docker-compose.yml",
+     "quote": "# Use host network mode for WireGuard and the UI. Ensure that access to the UI is properly secured."
+    },
+    {
+     "blob": "c34d9965b193529bb4fcb8ba50d5e7b01f279b97",
+     "lines": "55",
+     "path": "Dockerfile",
+     "quote": "RUN apk add --no-cache bash curl iptables nftables openresolv wireguard-tools tzdata"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "wg-portal",
+ "model": "claude-haiku-5-5",
+ "release": "v2.3.1",
+ "repo": "https://github.com/h44z/wg-portal",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "75",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "eventBus := evbus.New(queueSize)"
+      },
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "83",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "userManager, err := users.NewUserManager(cfg, eventBus, database, database, database)"
+      },
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "33",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "// main entry point for WireGuard Portal"
+      }
+     ],
+     "text": {
+      "en": "The event bus `eventBus` is created in `main` and passed to the user manager.",
+      "it": "Il bus di eventi `eventBus` nasce in `main` ed è passato al gestore degli utenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e659217bbf9e834ac63dcb234fc343856305452",
+       "lines": "10",
+       "path": "internal/domain/crypto.go",
+       "quote": "gorm:\"serializer:encstr\""
+      },
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "46",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "schema.RegisterSerializer(\"encstr\", dbEncryptedSerializer)"
+      },
+      {
+       "blob": "287408435e2d6578dae68c8be4721ae840078124",
+       "lines": "28",
+       "path": "internal/config/database.go",
+       "quote": "passphrase used to encrypt sensitive data (WireGuard keys) in the database."
+      }
+     ],
+     "text": {
+      "en": "Private keys are encrypted by the `encstr` serializer, which is registered at startup with the encryption passphrase.",
+      "it": "Le chiavi private sono cifrate dal serializzatore `encstr`, registrato all'avvio con la passphrase di cifratura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "327d54a8f4e82060ddbc937f530eac70ef2a7909",
+       "lines": "25",
+       "path": "internal/adapters/wireguard.go",
+       "quote": "// NewWireGuardRepository creates a new WgRepo instance."
+      },
+      {
+       "blob": "327d54a8f4e82060ddbc937f530eac70ef2a7909",
+       "lines": "28",
+       "path": "internal/adapters/wireguard.go",
+       "quote": "wg, err := wgctrl.New()"
+      },
+      {
+       "blob": "327d54a8f4e82060ddbc937f530eac70ef2a7909",
+       "lines": "30",
+       "path": "internal/adapters/wireguard.go",
+       "quote": "panic(\"failed to init wgctrl: \" + err.Error())"
+      }
+     ],
+     "text": {
+      "en": "`NewWireGuardRepository` opens the connection through `wgctrl`; if creation fails, the code calls `panic`.",
+      "it": "`NewWireGuardRepository` apre la connessione con `wgctrl`; se la creazione fallisce, il codice va in `panic`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db90796b629d5a9849a6293a192e40604cd36e7a",
+       "lines": "19",
+       "path": "internal/adapters/metrics.go",
+       "quote": "type MetricsServer struct {"
+      },
+      {
+       "blob": "db90796b629d5a9849a6293a192e40604cd36e7a",
+       "lines": "41",
+       "path": "internal/adapters/metrics.go",
+       "quote": "mux.Handle(\"/metrics\", promhttp.HandlerFor(reg, promhttp.HandlerOpts{Registry: reg}))"
+      }
+     ],
+     "text": {
+      "en": "`MetricsServer` is an HTTP server with a metrics registry and the `metrics` route.",
+      "it": "`MetricsServer` è un server HTTP con un registro di metriche e il percorso `metrics`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "Self-hosted - the whole application is a single binary"
+      },
+      {
+       "blob": "c34d9965b193529bb4fcb8ba50d5e7b01f279b97",
+       "lines": "33",
+       "path": "Dockerfile",
+       "quote": "COPY --from=frontend /build/dist/ ./internal/app/api/core/frontend-dist/"
+      }
+     ],
+     "text": {
+      "en": "The program is a single executable file, and the website's visual part is included in that file during the build.",
+      "it": "Il programma è un unico file eseguibile, e la parte grafica del sito è inclusa nel file durante la costruzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "15",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "\"github.com/h44z/wg-portal/internal/adapters\""
+      },
+      {
+       "blob": "6e659217bbf9e834ac63dcb234fc343856305452",
+       "lines": "1",
+       "path": "internal/domain/crypto.go",
+       "quote": "package domain"
+      },
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "1",
+       "path": "internal/config/config.go",
+       "quote": "package config"
+      }
+     ],
+     "text": {
+      "en": "The code is split into separate folders for adapters, domain and configuration.",
+      "it": "Il codice è diviso in cartelle separate per adattatori, dominio e configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "150",
+       "path": "internal/config/config.go",
+       "quote": "getEnvStr(\"WG_PORTAL_DATABASE_TYPE\", \"sqlite\")"
+      },
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "151",
+       "path": "internal/config/config.go",
+       "quote": "getEnvStr(\"WG_PORTAL_DATABASE_DSN\", \"data/sqlite.db\")"
+      }
+     ],
+     "text": {
+      "en": "Data goes into a database. If no setting is changed, the database is a single file on disk.",
+      "it": "I dati vanno in un database. Se non si cambia impostazione, il database è un singolo file sul disco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "47a8aadb4264f91433b59596501057302d55e6a8",
+       "lines": "27",
+       "path": "internal/adapters/mailer.go",
+       "quote": "// Send sends a mail using SMTP."
+      },
+      {
+       "blob": "f15de707c98c0f89e7da6754b838d0546a113f49",
+       "lines": "7",
+       "path": "internal/config/webhook.go",
+       "quote": "// Url is the URL to send the webhook to. If empty, no webhook will be sent."
+      }
+     ],
+     "text": {
+      "en": "The program can send emails and can call an outside service when its address is set.",
+      "it": "Il programma può inviare email e può chiamare un servizio esterno quando è impostato il suo indirizzo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e135faebb62230812ea912625ba5dd6a8fcc6e86",
+       "lines": "63",
+       "path": "frontend/src/App.vue",
+       "quote": "document.documentElement.setAttribute('data-bs-theme', bsTheme);"
+      },
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "68",
+       "path": "frontend/src/assets/base.css",
+       "quote": "[data-bs-theme=dark] .vue-tags-input .ti-tag {"
+      }
+     ],
+     "text": {
+      "en": "The theme is written to the `data-bs-theme` attribute on the root element, and the dark label rules read that attribute.",
+      "it": "Il tema viene scritto nell'attributo `data-bs-theme` dell'elemento radice, e le regole scure delle etichette leggono quell'attributo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d12373e98f0bdf6c90722fe6537816ea529f9db",
+       "lines": "4",
+       "path": "frontend/src/assets/custom.scss",
+       "quote": "@import \"bootswatch/dist/lux/variables\";"
+      },
+      {
+       "blob": "5d12373e98f0bdf6c90722fe6537816ea529f9db",
+       "lines": "2",
+       "path": "frontend/src/assets/custom.scss",
+       "quote": "$web-font-path: false;"
+      }
+     ],
+     "text": {
+      "en": "The `custom.scss` file imports a visual theme and a CSS framework, and turns off external web fonts.",
+      "it": "Il file `custom.scss` importa un tema grafico e un framework CSS, e disattiva i font web esterni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d12373e98f0bdf6c90722fe6537816ea529f9db",
+       "lines": "8",
+       "path": "frontend/src/assets/custom.scss",
+       "quote": "// fix strange border width bug in bootswatch 5.3"
+      },
+      {
+       "blob": "5d12373e98f0bdf6c90722fe6537816ea529f9db",
+       "lines": "10",
+       "path": "frontend/src/assets/custom.scss",
+       "quote": "--bs-border-width: 1px;"
+      }
+     ],
+     "text": {
+      "en": "The file sets `--bs-border-width` to 1px to fix a border issue.",
+      "it": "Il file imposta la variabile `--bs-border-width` a 1px per correggere un difetto dei bordi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "86",
+       "path": "frontend/src/assets/base.css",
+       "quote": "/* if a tag or the user input is a duplicate, it should be crossed out */"
+      },
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "87",
+       "path": "frontend/src/assets/base.css",
+       "quote": ".vue-tags-input .ti-duplicate span,"
+      }
+     ],
+     "text": {
+      "en": "CSS rules draw a line through the text of duplicate tags.",
+      "it": "Le regole CSS tracciano una riga sul testo dei tag duplicati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e135faebb62230812ea912625ba5dd6a8fcc6e86",
+       "lines": "49",
+       "path": "frontend/src/App.vue",
+       "quote": "return localStorage.getItem('wgTheme') || 'auto';"
+      },
+      {
+       "blob": "e135faebb62230812ea912625ba5dd6a8fcc6e86",
+       "lines": "55",
+       "path": "frontend/src/App.vue",
+       "quote": "window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';"
+      }
+     ],
+     "text": {
+      "en": "The interface can be light or dark: by default it follows the device settings, and the choice is remembered in the browser.",
+      "it": "L'interfaccia può essere chiara o scura: di default segue le impostazioni del dispositivo, e la scelta si ricorda nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c59e41fda22bf979b2c5f1e1b356359768f3122",
+       "lines": "18",
+       "path": "frontend/src/main.js",
+       "quote": "import \"@fontsource/nunito-sans/400.css\";"
+      },
+      {
+       "blob": "5d12373e98f0bdf6c90722fe6537816ea529f9db",
+       "lines": "1",
+       "path": "frontend/src/assets/custom.scss",
+       "quote": "// disable external web fonts"
+      }
+     ],
+     "text": {
+      "en": "The text uses a font included in the package, without loading it from outside sites.",
+      "it": "Il testo usa un carattere incluso nel pacchetto, senza caricarlo da siti esterni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "76",
+       "path": "frontend/src/assets/base.css",
+       "quote": "/* the styles if a tag is invalid */"
+      },
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "78",
+       "path": "frontend/src/assets/base.css",
+       "quote": "background-color: #e88a74;"
+      },
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "86",
+       "path": "frontend/src/assets/base.css",
+       "quote": "/* if a tag or the user input is a duplicate, it should be crossed out */"
+      }
+     ],
+     "text": {
+      "en": "Invalid labels turn red, and duplicate ones are crossed out.",
+      "it": "Le etichette non valide diventano rosse e quelle doppie vengono barrate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e6ccbfd79ac5ff12ad19c264a73bb634f9b0878d",
+       "lines": "22",
+       "path": "frontend/src/assets/base.css",
+       "quote": "background-color: #f7f7f9 !important;"
+      }
+     ],
+     "text": {
+      "en": "The field for entering labels has a light grey background.",
+      "it": "Il campo per inserire le etichette ha uno sfondo grigio chiaro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "33",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "// main entry point for WireGuard Portal"
+      },
+      {
+       "blob": "de4a49f34d72159b890f6167e98107ac5857501f",
+       "lines": "184",
+       "path": "cmd/wg-portal/main.go",
+       "quote": "go webSrv.Run(ctx, cfg.Web.ListeningAddress)"
+      }
+     ],
+     "text": {
+      "en": "The `main` entry point creates the services one after another and starts the web server in a goroutine.",
+      "it": "Il punto di ingresso `main` crea i servizi uno dopo l'altro e avvia il server web in una goroutine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "232",
+       "path": "internal/config/config.go",
+       "quote": "func GetConfig() (*Config, error) {"
+      },
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "233",
+       "path": "internal/config/config.go",
+       "quote": "cfg := defaultConfig()"
+      },
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "235",
+       "path": "internal/config/config.go",
+       "quote": "// override config values from YAML file"
+      }
+     ],
+     "text": {
+      "en": "`GetConfig` starts from the values of `defaultConfig` and then overrides them with those read from the YAML file.",
+      "it": "`GetConfig` parte dai valori di `defaultConfig` e poi sovrascrive quelli letti dal file YAML."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa3f1fc5062ed24e4f0e5051fbe7ec9845218c83",
+       "lines": "150",
+       "path": "internal/config/config.go",
+       "quote": "getEnvStr(\"WG_PORTAL_DATABASE_TYPE\", \"sqlite\")"
+      }
+     ],
+     "text": {
+      "en": "The default database type is `sqlite`, and it can be changed with the `WG_PORTAL_DATABASE_TYPE` variable.",
+      "it": "Il tipo di database predefinito è `sqlite`, cambiabile con la variabile `WG_PORTAL_DATABASE_TYPE`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b265c20280da38e12d051723c954043a4ea3aefb",
+       "lines": "32",
+       "path": "internal/domain/peer.go",
+       "quote": "type Peer struct {"
+      },
+      {
+       "blob": "b265c20280da38e12d051723c954043a4ea3aefb",
+       "lines": "48",
+       "path": "internal/domain/peer.go",
+       "quote": "gorm:\"index;column:user_identifier\""
+      },
+      {
+       "blob": "b265c20280da38e12d051723c954043a4ea3aefb",
+       "lines": "50",
+       "path": "internal/domain/peer.go",
+       "quote": "gorm:\"index;column:interface_identifier\""
+      }
+     ],
+     "text": {
+      "en": "The `Peer` type has a field for the owner and one for the interface, both indexed in the database.",
+      "it": "Il tipo `Peer` ha un campo per il proprietario e uno per l'interfaccia, entrambi indicizzati nel database."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+       "lines": "28",
+       "path": "README.md",
+       "quote": "Enable / Disable clients seamlessly"
+      },
+      {
+       "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+       "lines": "15",
+       "path": "README.md",
+       "quote": "This allows for the seamless activation or deactivation of new users without disturbing existing VPN"
+      }
+     ],
+     "text": {
+      "en": "The portal lets you turn devices on or off from a web page, without interrupting the ones already connected.",
+      "it": "Il portale permette di attivare o disattivare i dispositivi da una pagina web, senza interrompere quelli già connessi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+       "lines": "18",
+       "path": "README.md",
+       "quote": "The configuration portal supports using a database (SQLite, MySQL, MsSQL, or Postgres), OAuth or LDAP"
+      }
+     ],
+     "text": {
+      "en": "People who sign in to the portal can use users saved in the database or an external sign-in service.",
+      "it": "Chi accede al portale può usare utenti salvati nel database oppure un servizio di accesso esterno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+       "lines": "25",
+       "path": "README.md",
+       "quote": "Automatically selects IP from the network pool assigned to the client"
+      }
+     ],
+     "text": {
+      "en": "The portal automatically picks a free address from the network assigned to the device.",
+      "it": "Il portale sceglie in automatico un indirizzo libero dalla rete assegnata al dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "Sends email to the client with QR-code and client config"
+      }
+     ],
+     "text": {
+      "en": "The device receives an email with a code to scan with a phone, plus the configuration.",
+      "it": "Il dispositivo riceve per email un messaggio con un codice da inquadrare con il telefono e la configurazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.3.1"
+}

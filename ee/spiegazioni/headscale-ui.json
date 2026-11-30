@@ -1,0 +1,569 @@
+{
+ "checked": {
+  "commit": "ce7569c8473b70f6f8359385f2dbd6af66f21e55",
+  "content_sha256": "03512039bc045760e2b96512bd8a81f8a730dcd752dfca71f3044bcaa58418cb"
+ },
+ "commit": "ce7569c8473b70f6f8359385f2dbd6af66f21e55",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you manage a headscale server from the browser: the coordination server that connects your devices. From the interface you can manage users and devices.",
+    "it": "Serve a gestire dal browser un server headscale, il server di coordinamento che collega i tuoi dispositivi. Dall'interfaccia puoi gestire utenti e dispositivi."
+   },
+   "cites": [
+    {
+     "blob": "224e0ecd45c8ef28958af9bfbf0d3521b0d5ba1c",
+     "lines": "2",
+     "path": "README.md",
+     "quote": "A web frontend for the"
+    },
+    {
+     "blob": "224e0ecd45c8ef28958af9bfbf0d3521b0d5ba1c",
+     "lines": "2",
+     "path": "README.md",
+     "quote": "Tailscale-compatible coordination server"
+    },
+    {
+     "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+     "lines": "7",
+     "path": "src/lib/common/apiFunctions.svelte",
+     "quote": "export async function getUsers() {"
+    },
+    {
+     "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+     "lines": "248",
+     "path": "src/lib/common/apiFunctions.svelte",
+     "quote": "export async function getDevices()"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings (server address, API key, theme and sort orders) are saved in the browser's localStorage under keys such as headscaleURL and headscaleAPIKey, so they stay in the browser you use. The network requests shown in the code go to the headscale server address you set.",
+    "it": "Le impostazioni (indirizzo del server, chiave API, tema e ordinamenti) sono salvate nel localStorage del browser, con chiavi come headscaleURL e headscaleAPIKey, quindi restano nel browser che usi. Le richieste di rete mostrate nel codice vanno all'indirizzo del server headscale che hai impostato."
+   },
+   "cites": [
+    {
+     "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+     "lines": "26",
+     "path": "src/lib/common/Stores.svelte",
+     "quote": "URLStore.set(localStorage.getItem('headscaleURL') || '');"
+    },
+    {
+     "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+     "lines": "30",
+     "path": "src/lib/common/Stores.svelte",
+     "quote": "APIKeyStore.subscribe((val) => localStorage.setItem('headscaleAPIKey', val));"
+    },
+    {
+     "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+     "lines": "14",
+     "path": "src/lib/common/Stores.svelte",
+     "quote": "deviceSortStore.set(localStorage.getItem('headscaleDeviceSort') || 'id');"
+    },
+    {
+     "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+     "lines": "344",
+     "path": "src/lib/common/apiFunctions.svelte",
+     "quote": "await fetch(headscaleURL + endpointURL + '?user=' + userID, {"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a headscale server reachable from the browser and an API key created on that server. The app runs in the browser on the client side and is compiled into static files that a web server must host. The project's production image is based on Alpine Linux.",
+    "it": "Serve un server headscale raggiungibile dal browser e una chiave API creata su quel server. L'app gira nel browser lato client ed è compilata in file statici che un web server deve ospitare. L'immagine di produzione del progetto è basata su Alpine Linux."
+   },
+   "cites": [
+    {
+     "blob": "1981e4da790a278e50073eaac63c947cb1391861",
+     "lines": "73",
+     "path": "src/lib/settings/ServerSettings.svelte",
+     "quote": "Generate an API key for your headscale instance and place it here."
+    },
+    {
+     "blob": "08deed646d2ceacf6bc37d459687fcd879af3380",
+     "lines": "8",
+     "path": "documentation/architecture.md",
+     "quote": "All Headscale-UI features and functions should be client side only."
+    },
+    {
+     "blob": "08deed646d2ceacf6bc37d459687fcd879af3380",
+     "lines": "2",
+     "path": "documentation/architecture.md",
+     "quote": "designed to compile to static HTML/JS/CSS"
+    },
+    {
+     "blob": "a371d3aed229d6dd12ea8fea6b8e9937ec06708d",
+     "lines": "33",
+     "path": "docker/production/dockerfile",
+     "quote": "FROM alpine:latest"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "headscale-ui",
+ "model": "claude-haiku-5-5",
+ "release": "2026.03.17",
+ "repo": "https://github.com/gurucomputing/headscale-ui",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c8cacf0895342e5b27842850d40b3efc28f5a4ab",
+       "lines": "1",
+       "path": "src/routes/+layout.js",
+       "quote": "export const prerender = true;"
+      }
+     ],
+     "text": {
+      "en": "The layout file exports `prerender` set to true, so the pages are generated at build time.",
+      "it": "Il file del layout esporta `prerender` impostato a true, quindi le pagine vengono generate in fase di build."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb70239aac4bf6f0d01f3913443145dd096665c3",
+       "lines": "1",
+       "path": "svelte.config.js",
+       "quote": "import adapter from '@sveltejs/adapter-static';"
+      },
+      {
+       "blob": "eb70239aac4bf6f0d01f3913443145dd096665c3",
+       "lines": "8",
+       "path": "svelte.config.js",
+       "quote": "fallback: 'index.html',"
+      }
+     ],
+     "text": {
+      "en": "In the configuration file the static adapter sets `fallback` to `index.html`.",
+      "it": "Nel file di configurazione l'adattatore statico ha `fallback` impostato su `index.html`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "10",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "themeStore.set(localStorage.getItem('headscaleTheme') || 'hsui');"
+      },
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "11",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "themeStore.subscribe((val) => localStorage.setItem('headscaleTheme', val));"
+      }
+     ],
+     "text": {
+      "en": "The `Stores.svelte` component reads preferences from localStorage on startup and registers subscriptions that write them back when they change.",
+      "it": "Il componente `Stores.svelte` legge le preferenze da localStorage all'avvio e registra iscrizioni che le riscrivono quando cambiano."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "08deed646d2ceacf6bc37d459687fcd879af3380",
+       "lines": "2",
+       "path": "documentation/architecture.md",
+       "quote": "designed to compile to static HTML/JS/CSS"
+      },
+      {
+       "blob": "8cb6b9ebfca16f5ac0092a453ed44e2a45ab8b7f",
+       "lines": "6",
+       "path": "package.json",
+       "quote": "\"build\": \"vite build\","
+      }
+     ],
+     "text": {
+      "en": "The project is designed to be compiled into static files, which a web server can host.",
+      "it": "Il progetto è pensato per essere compilato in file statici, che un web server può ospitare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22522d9162692942aea1ff3a4bea6e186ef23803",
+       "lines": "6",
+       "path": "src/routes/settings.html/+page.svelte",
+       "quote": "import ServerSettings from '$lib/settings/ServerSettings.svelte';"
+      },
+      {
+       "blob": "3c38750e29b46003dbf7d8e4ee63fa5d04fc973c",
+       "lines": "7",
+       "path": "src/routes/devices.html/+page.svelte",
+       "quote": "import CreateDevice from '$lib/devices/CreateDevice.svelte';"
+      }
+     ],
+     "text": {
+      "en": "Pages sit in the routes folder, and reusable components live in the lib folder, which pages import from.",
+      "it": "Le pagine stanno nella cartella routes e i componenti riutilizzabili nella cartella lib, da cui le pagine li importano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "343db909419659b75e2192afaabb90b9e20fcefb",
+       "lines": "2",
+       "path": "src/routes/+layout.svelte",
+       "quote": "import '../app.css';"
+      },
+      {
+       "blob": "343db909419659b75e2192afaabb90b9e20fcefb",
+       "lines": "3",
+       "path": "src/routes/+layout.svelte",
+       "quote": "import Nav from '$lib/common/nav.svelte';"
+      },
+      {
+       "blob": "343db909419659b75e2192afaabb90b9e20fcefb",
+       "lines": "5",
+       "path": "src/routes/+layout.svelte",
+       "quote": "import Stores from '$lib/common/Stores.svelte';"
+      },
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "10",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "themeStore.set(localStorage.getItem('headscaleTheme') || 'hsui');"
+      }
+     ],
+     "text": {
+      "en": "The main layout loads the stylesheet, includes the sidebar component, and includes the component that reads the preferences saved in the browser.",
+      "it": "Il layout principale carica il foglio di stile, include il componente della barra laterale e il componente che legge le preferenze salvate nel browser."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1bba43a182207cd41cd424b85be0687d5c08d2c8",
+       "lines": "12",
+       "path": "tailwind.config.cjs",
+       "quote": "\"primary\": \"#065f46\","
+      },
+      {
+       "blob": "1bba43a182207cd41cd424b85be0687d5c08d2c8",
+       "lines": "16",
+       "path": "tailwind.config.cjs",
+       "quote": "\"base-100\": \"#FFFFFF\","
+      },
+      {
+       "blob": "1bba43a182207cd41cd424b85be0687d5c08d2c8",
+       "lines": "19",
+       "path": "tailwind.config.cjs",
+       "quote": "\"warning\": \"#FBBD23\","
+      },
+      {
+       "blob": "1bba43a182207cd41cd424b85be0687d5c08d2c8",
+       "lines": "20",
+       "path": "tailwind.config.cjs",
+       "quote": "\"error\": \"#F87272\","
+      }
+     ],
+     "text": {
+      "en": "The hsui theme explicitly sets values for primary, base-100, warning and error.",
+      "it": "Nel tema hsui sono impostati esplicitamente i valori di primary, base-100, warning ed error."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac22f8bac6f37fa8c50fb6db492201faadcd63b6",
+       "lines": "3",
+       "path": "src/lib/settings/ThemeSettings.svelte",
+       "quote": "let themes = ['hsui', 'light', 'dark', 'cupcake'"
+      },
+      {
+       "blob": "ac22f8bac6f37fa8c50fb6db492201faadcd63b6",
+       "lines": "8",
+       "path": "src/lib/settings/ThemeSettings.svelte",
+       "quote": "{#each themes as localTheme}"
+      },
+      {
+       "blob": "ac22f8bac6f37fa8c50fb6db492201faadcd63b6",
+       "lines": "7",
+       "path": "src/lib/settings/ThemeSettings.svelte",
+       "quote": "bind:value={$themeStore}"
+      }
+     ],
+     "text": {
+      "en": "The ThemeSettings component builds a selector from the theme names and binds the chosen value to `themeStore`.",
+      "it": "Il componente ThemeSettings crea un selettore con i nomi dei temi e lega il valore scelto a `themeStore`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "6",
+       "path": "src/app.css",
+       "quote": ".form-input {"
+      },
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "7",
+       "path": "src/app.css",
+       "quote": "@apply shadow appearance-none border rounded w-full bg-base-100 py-2 px-3 text-base-content text-sm mb-3 leading-tight focus:outline-none;"
+      },
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "10",
+       "path": "src/app.css",
+       "quote": ".card-primary {"
+      },
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "11",
+       "path": "src/app.css",
+       "quote": "@apply grid grid-cols-1 divide-y p-2 max-w-screen-lg"
+      }
+     ],
+     "text": {
+      "en": "The `form-input` and `card-primary` classes are defined in app.css with the @apply directive, which groups several utility classes into one rule.",
+      "it": "Le classi `form-input` e `card-primary` sono definite in app.css con la direttiva @apply, che raccoglie più classi di utilità in una sola regola."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1bba43a182207cd41cd424b85be0687d5c08d2c8",
+       "lines": "12",
+       "path": "tailwind.config.cjs",
+       "quote": "\"primary\": \"#065f46\","
+      },
+      {
+       "blob": "1bba43a182207cd41cd424b85be0687d5c08d2c8",
+       "lines": "13",
+       "path": "tailwind.config.cjs",
+       "quote": "\"secondary\": \"#0369a1\","
+      },
+      {
+       "blob": "ac22f8bac6f37fa8c50fb6db492201faadcd63b6",
+       "lines": "3",
+       "path": "src/lib/settings/ThemeSettings.svelte",
+       "quote": "let themes = ['hsui', 'light', 'dark', 'cupcake'"
+      }
+     ],
+     "text": {
+      "en": "The app has a custom theme called hsui, with dark green as the primary color and blue as the secondary, and the theme list also includes the built-in themes.",
+      "it": "L'app ha un tema personalizzato chiamato hsui, con verde scuro come colore primario e blu come secondario, e l'elenco dei temi include anche quelli predefiniti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "10",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "themeStore.set(localStorage.getItem('headscaleTheme') || 'hsui');"
+      },
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "11",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "themeStore.subscribe((val) => localStorage.setItem('headscaleTheme', val));"
+      }
+     ],
+     "text": {
+      "en": "The theme choice is saved in the browser under the headscaleTheme key and restored when the app opens.",
+      "it": "La scelta del tema viene salvata nel browser con la chiave headscaleTheme e ripristinata quando l'app si apre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "1",
+       "path": "src/app.css",
+       "quote": "/* Write your global styles here, in PostCSS syntax */"
+      },
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "6",
+       "path": "src/app.css",
+       "quote": ".form-input {"
+      },
+      {
+       "blob": "897b8f54dfd8c10d63b7d2f690ad19879a61d90a",
+       "lines": "10",
+       "path": "src/app.css",
+       "quote": ".card-primary {"
+      }
+     ],
+     "text": {
+      "en": "Input fields and cards have their styles defined in the app's global stylesheet, which is where shared styles are meant to be written.",
+      "it": "Campi di inserimento e schede hanno gli stili definiti nel foglio globale dell'app, che è il punto in cui scrivere gli stili condivisi."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "7",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "export async function getUsers() {"
+      },
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "43",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "headscaleUsers = data.users;"
+      },
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "49",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "userStore.set(headscaleUsers);"
+      }
+     ],
+     "text": {
+      "en": "The function `getUsers` reads the user list from the server response and saves it in the `userStore` store.",
+      "it": "La funzione `getUsers` legge la lista degli utenti dalla risposta del server e la salva nello store `userStore`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "437",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "export async function newDevice(key: string, userId: string)"
+      },
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "530",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "export async function removeDevice(deviceID: string)"
+      }
+     ],
+     "text": {
+      "en": "Device operations are separate functions, such as `newDevice` and `removeDevice`, exported from the `apiFunctions` module.",
+      "it": "Le operazioni sui dispositivi sono funzioni separate, come `newDevice` e `removeDevice`, esportate dal modulo `apiFunctions`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "26",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "URLStore.set(localStorage.getItem('headscaleURL') || '');"
+      },
+      {
+       "blob": "460e835b294c5aa210bf8fe715e643a3cdfa6889",
+       "lines": "30",
+       "path": "src/lib/common/Stores.svelte",
+       "quote": "APIKeyStore.subscribe((val) => localStorage.setItem('headscaleAPIKey', val));"
+      }
+     ],
+     "text": {
+      "en": "Connection settings stay in the browser's localStorage under the keys `headscaleURL` and `headscaleAPIKey`.",
+      "it": "Le impostazioni di connessione restano nel localStorage del browser sotto le chiavi `headscaleURL` e `headscaleAPIKey`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "224e0ecd45c8ef28958af9bfbf0d3521b0d5ba1c",
+       "lines": "2",
+       "path": "README.md",
+       "quote": "A web frontend for the"
+      },
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "7",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "export async function getUsers() {"
+      },
+      {
+       "blob": "960b36797a551ec08626c9702d28ad12927b266e",
+       "lines": "248",
+       "path": "src/lib/common/apiFunctions.svelte",
+       "quote": "export async function getDevices()"
+      }
+     ],
+     "text": {
+      "en": "Headscale UI is a web app for managing a headscale server from the browser: users and devices can be viewed and changed.",
+      "it": "Headscale UI è un'app web per gestire dal browser un server headscale: si vedono e si cambiano utenti e dispositivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1981e4da790a278e50073eaac63c947cb1391861",
+       "lines": "31",
+       "path": "src/lib/settings/ServerSettings.svelte",
+       "quote": "// test api settings on page load"
+      },
+      {
+       "blob": "1981e4da790a278e50073eaac63c947cb1391861",
+       "lines": "14",
+       "path": "src/lib/settings/ServerSettings.svelte",
+       "quote": "function TestServerSettings() {"
+      },
+      {
+       "blob": "1981e4da790a278e50073eaac63c947cb1391861",
+       "lines": "86",
+       "path": "src/lib/settings/ServerSettings.svelte",
+       "quote": "{#if apiStatus === 'failed'}"
+      }
+     ],
+     "text": {
+      "en": "When you open the Settings page, the app immediately tests the API key and shows whether the connection to the server works.",
+      "it": "Quando apri la pagina Impostazioni, l'app prova subito la chiave API e mostra se il collegamento al server funziona."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "598e474f2579175d19f4cd6cfef534e2b5b95c4b",
+       "lines": "13",
+       "path": "documentation/route_queries.md",
+       "quote": "When this parameter exists, it will automatically open the New Device form"
+      },
+      {
+       "blob": "3c38750e29b46003dbf7d8e4ee63fa5d04fc973c",
+       "lines": "30",
+       "path": "src/routes/devices.html/+page.svelte",
+       "quote": "newDeviceKey = $page.url.searchParams.get('nodekey') ?? ''"
+      }
+     ],
+     "text": {
+      "en": "If you open a registration link that includes a device key, the new device form opens already filled in.",
+      "it": "Se apri un link di registrazione con la chiave del dispositivo, il modulo per il nuovo dispositivo si apre già compilato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2026.03.17"
+}

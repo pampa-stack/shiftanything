@@ -1,0 +1,597 @@
+{
+ "checked": {
+  "commit": "bee419cbf6e2132ad89d811c6bfacbea1c8dbde4",
+  "content_sha256": "5de900caf29fcae3d7b9ec0cc4021c2b3ebb1970e2fbc98b66b7c5a8de1227f0"
+ },
+ "commit": "bee419cbf6e2132ad89d811c6bfacbea1c8dbde4",
+ "faq": [
+  {
+   "answer": {
+    "en": "The desktop version of Rocket.Chat is an app for using Rocket.Chat servers in a window of its own on the computer. In the desktop version you can add several servers and switch between them with a narrow icon bar. The desktop version shows the servers and is not a server itself.",
+    "it": "La versione desktop di Rocket.Chat è un'app per usare i server Rocket.Chat in una finestra propria sul computer. Nella versione desktop si possono aggiungere più server e passare da uno all'altro con una barra di icone stretta. La versione desktop mostra i server e non è un server."
+   },
+   "cites": [
+    {
+     "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+     "lines": "3",
+     "path": "DESIGN.md",
+     "quote": "description: Native desktop shell around one or more Rocket.Chat server webviews."
+    },
+    {
+     "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+     "lines": "169",
+     "path": "DESIGN.md",
+     "quote": "The desktop shell is a tool rail: a quiet 44-pixel column of workspaces"
+    },
+    {
+     "blob": "1c375df89f95c8c9369aec0f75229792a7a5b56d",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "Desktop application for [Rocket.Chat][] available for macOS, Windows and Linux"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the desktop version settings and the server list are kept in localStorage and in a local store; an overridden-settings.json file, next to the app or in the user data folder, can force them. In the desktop version, when a server is added, the app asks Rocket.Chat for supported versions, sending the domain and an identifier. In the desktop version the startup check depends on a setting and reads the project's releases. In the desktop version error reports go to an external service if the user turns them on; they start off.",
+    "it": "Nella versione desktop impostazioni e lista dei server stanno nel localStorage e in un archivio locale; il file overridden-settings.json, accanto all'app o nella cartella dei dati utente, può forzarle. Nella versione desktop, aggiungendo un server, l'app chiede a Rocket.Chat le versioni supportate, con dominio e identificativo. Nella versione desktop il controllo all'avvio dipende da un'impostazione e legge i rilasci del progetto. Nella versione desktop le segnalazioni di errore vanno a un servizio esterno se l'utente le attiva; all'inizio sono spente."
+   },
+   "cites": [
+    {
+     "blob": "b475e0c8dfe114e2b0556b54a29242db3dda8607",
+     "lines": "283",
+     "path": "src/servers/supportedVersions/main.ts",
+     "quote": "urls.supportedVersions({ domain, uniqueId })"
+    },
+    {
+     "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+     "lines": "45",
+     "path": "src/app/main/data.ts",
+     "quote": "app.getAppPath(),"
+    },
+    {
+     "blob": "68e264dd275ec7ecfee7ba6ca0475a0bb94bcfc7",
+     "lines": "181",
+     "path": "electron-builder.json",
+     "quote": "\"provider\": \"github\","
+    },
+    {
+     "blob": "dc9a580a0aeb701f9ded5d1c7dee0ba2a38400e3",
+     "lines": "17",
+     "path": "src/ui/reducers/isReportEnabled.ts",
+     "quote": "> = (state = false, action) => {"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The desktop version needs a computer running Windows 10 or later, macOS 12 or later, or Linux (Ubuntu 22.04 or equivalent, 64-bit), plus the address of a Rocket.Chat server you can access.",
+    "it": "Nella versione desktop serve un computer con Windows 10 o successivo, macOS 12 o successivo, oppure Linux (Ubuntu 22.04 o equivalente, a 64 bit), più l'indirizzo di un server Rocket.Chat a cui si ha accesso."
+   },
+   "cites": [
+    {
+     "blob": "1c375df89f95c8c9369aec0f75229792a7a5b56d",
+     "lines": "19",
+     "path": "README.md",
+     "quote": "Windows  | 10                          | x64, ia32, arm64"
+    },
+    {
+     "blob": "1c375df89f95c8c9369aec0f75229792a7a5b56d",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "12 (Monterey)"
+    },
+    {
+     "blob": "1c375df89f95c8c9369aec0f75229792a7a5b56d",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Ubuntu 22.04+ or equivalent"
+    },
+    {
+     "blob": "cca27782c991a69e1c03475ed88d1f8c1b780456",
+     "lines": "14",
+     "path": "src/servers/common.ts",
+     "quote": "export type Server = {"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "rocketchat",
+ "model": "claude-haiku-5-5",
+ "release": "4.19.4",
+ "repo": "https://github.com/RocketChat/Rocket.Chat.Electron",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "183",
+       "path": "src/main.ts",
+       "quote": "await setupNavigation();"
+      },
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "185",
+       "path": "src/main.ts",
+       "quote": "await setupUpdates();"
+      }
+     ],
+     "text": {
+      "en": "The startup file calls `setupUpdates` after `setupNavigation`.",
+      "it": "Il file di avvio chiama `setupUpdates` dopo `setupNavigation`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "135",
+       "path": "src/main.ts",
+       "quote": "createMainReduxStore();"
+      },
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "149",
+       "path": "src/main.ts",
+       "quote": "await mergePersistableValues(localStorage);"
+      }
+     ],
+     "text": {
+      "en": "`createMainReduxStore` creates the state before the saved settings are loaded.",
+      "it": "`createMainReduxStore` crea lo stato prima che vengano caricate le impostazioni salvate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "55b5fe7f569a590167587d784fd2617996dbb285",
+       "lines": "37",
+       "path": "src/updates/reducers.ts",
+       "quote": "export const doCheckForUpdatesOnStartup: Reducer<"
+      },
+      {
+       "blob": "55b5fe7f569a590167587d784fd2617996dbb285",
+       "lines": "43",
+       "path": "src/updates/reducers.ts",
+       "quote": "const { doCheckForUpdatesOnStartup } = action.payload;"
+      }
+     ],
+     "text": {
+      "en": "`doCheckForUpdatesOnStartup` reads its value from the payload of the UPDATES_READY action.",
+      "it": "`doCheckForUpdatesOnStartup` legge il suo valore dal payload dell'azione UPDATES_READY."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f510b1678169e34bf177c80d2731a642858c86a5",
+       "lines": "26",
+       "path": "src/ui/components/hooks/useShellTheme.ts",
+       "quote": "userThemePreference === 'auto' ? machineTheme : userThemePreference;"
+      },
+      {
+       "blob": "f510b1678169e34bf177c80d2731a642858c86a5",
+       "lines": "28",
+       "path": "src/ui/components/hooks/useShellTheme.ts",
+       "quote": "return resolvedTheme === 'light' ? 'light' : 'dark';"
+      }
+     ],
+     "text": {
+      "en": "`useShellTheme` returns the light theme when the resolved theme is light, otherwise the dark one.",
+      "it": "`useShellTheme` restituisce il tema chiaro se il tema risolto è chiaro, altrimenti quello scuro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "131",
+       "path": "src/main.ts",
+       "quote": "await app.whenReady();"
+      },
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "159",
+       "path": "src/main.ts",
+       "quote": "createRootWindow();"
+      }
+     ],
+     "text": {
+      "en": "The startup file waits until the system is ready before it creates the app window.",
+      "it": "Il file di avvio aspetta che il sistema sia pronto prima di creare la finestra dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "54",
+       "path": "src/main.ts",
+       "quote": "import { setupServers } from './servers/main';"
+      },
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "83",
+       "path": "src/main.ts",
+       "quote": "import { setupUpdates } from './updates/main';"
+      },
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "19",
+       "path": "src/main.ts",
+       "quote": "import { setupDownloads } from './downloads/main';"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders by function, such as updates, servers and downloads.",
+      "it": "Il codice è diviso in cartelle per funzione, come aggiornamenti, server e download."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "205",
+       "path": "src/main.ts",
+       "quote": "watchAndPersistChanges();"
+      }
+     ],
+     "text": {
+      "en": "Settings are saved while they change, thanks to a function called from the startup file.",
+      "it": "Le impostazioni vengono salvate mentre cambiano, grazie a una funzione richiamata dal file di avvio."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "208",
+       "path": "DESIGN.md",
+       "quote": "Every color in the desktop shell resolves to a `--rcx-color-*` custom property emitted by `PaletteStyleTag`."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version colors come from the Fuselage palette through `PaletteStyleTag`, which sets the `--rcx-color-*` CSS variables.",
+      "it": "Nella versione desktop i colori arrivano dalla palette Fuselage tramite `PaletteStyleTag`, che imposta le variabili CSS `--rcx-color-*`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f510b1678169e34bf177c80d2731a642858c86a5",
+       "lines": "26",
+       "path": "src/ui/components/hooks/useShellTheme.ts",
+       "quote": "userThemePreference === 'auto' ? machineTheme : userThemePreference;"
+      },
+      {
+       "blob": "f510b1678169e34bf177c80d2731a642858c86a5",
+       "lines": "28",
+       "path": "src/ui/components/hooks/useShellTheme.ts",
+       "quote": "return resolvedTheme === 'light' ? 'light' : 'dark';"
+      }
+     ],
+     "text": {
+      "en": "`useShellTheme` reads `machineTheme` and `userThemePreference` to choose the theme of the bar.",
+      "it": "`useShellTheme` legge `machineTheme` e `userThemePreference` per scegliere il tema della barra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20de0fbae022c37a1b9febfff13dba6267ad4eb3",
+       "lines": "9",
+       "path": "src/app/reducers/machineTheme.ts",
+       "quote": "state = 'light',"
+      },
+      {
+       "blob": "20de0fbae022c37a1b9febfff13dba6267ad4eb3",
+       "lines": "13",
+       "path": "src/app/reducers/machineTheme.ts",
+       "quote": "case APP_MACHINE_THEME_SET: {"
+      }
+     ],
+     "text": {
+      "en": "`machineTheme` starts as the light theme and is replaced by the `APP_MACHINE_THEME_SET` action.",
+      "it": "`machineTheme` parte dal tema light e viene sostituito dall'azione `APP_MACHINE_THEME_SET`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7cf4d3f7b92fff42e744176e699a56f7ab61d9e",
+       "lines": "6",
+       "path": "src/servers/preload/themeAppearance.ts",
+       "quote": "// No-op: Theme appearance is now managed globally via userThemePreference"
+      },
+      {
+       "blob": "b7cf4d3f7b92fff42e744176e699a56f7ab61d9e",
+       "lines": "7",
+       "path": "src/servers/preload/themeAppearance.ts",
+       "quote": "This function is kept for backwards compatibility with the desktop-api interface"
+      }
+     ],
+     "text": {
+      "en": "setUserThemeAppearance does nothing and is kept for compatibility with the existing interface.",
+      "it": "setUserThemeAppearance non fa nulla ed è mantenuta per compatibilità con l'interfaccia esistente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "278",
+       "path": "DESIGN.md",
+       "quote": "Exactly 44 pixels. Never grows, never collapses, never shows labels inline; labels live in tooltips."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version servers sit in a narrow 44-pixel bar, and names appear in tooltips shown when the mouse hovers over them.",
+      "it": "Nella versione desktop i server stanno in una barra stretta di 44 pixel, e i nomi compaiono nei suggerimenti che si vedono passando il mouse."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "189",
+       "path": "DESIGN.md",
+       "quote": "**Action Blue** (`#156ff5`, oklch(57% 0.21 257), Fuselage `primary-500`)"
+      },
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "308",
+       "path": "DESIGN.md",
+       "quote": "`backgroundDangerDefault` = `danger-500` (`#ec0d2a`)"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version action buttons are blue, and buttons for dangerous actions are red.",
+      "it": "Nella versione desktop i pulsanti di azione sono blu, mentre quelli per le azioni pericolose sono rossi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "181",
+       "path": "DESIGN.md",
+       "quote": "themed light / dark / auto via `PaletteStyleTag` (resolved against `machineTheme` and `userThemePreference`)"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version the theme can be light or dark, or an automatic choice.",
+      "it": "Nella versione desktop il tema può essere chiaro o scuro, oppure una scelta automatica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "178",
+       "path": "DESIGN.md",
+       "quote": "Flat by default, depth through tonal tint shifts"
+      },
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "261",
+       "path": "DESIGN.md",
+       "quote": "The shell does not author `box-shadow` in any CSS it owns."
+      }
+     ],
+     "text": {
+      "en": "In the desktop version depth is shown by shades of gray, without shadows of the bar's own.",
+      "it": "Nella versione desktop la profondità si vede dalle sfumature di grigio, senza ombre proprie della barra."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+       "lines": "89",
+       "path": "src/app/main/data.ts",
+       "quote": "...electronStoreValues,"
+      },
+      {
+       "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+       "lines": "90",
+       "path": "src/app/main/data.ts",
+       "quote": "...localStorageValues,"
+      },
+      {
+       "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+       "lines": "91",
+       "path": "src/app/main/data.ts",
+       "quote": "...userDataPersistableOverrides,"
+      },
+      {
+       "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+       "lines": "92",
+       "path": "src/app/main/data.ts",
+       "quote": "...appAsarPersistableOverrides,"
+      }
+     ],
+     "text": {
+      "en": "mergePersistableValues merges, in order, the initial values, the saved values, the localStorage values and then the override files.",
+      "it": "mergePersistableValues combina, nell'ordine, i valori iniziali, quelli salvati, quelli del localStorage e poi i file di sovrascrittura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+       "lines": "271",
+       "path": "src/app/main/data.ts",
+       "quote": "watch(selectPersistableValues, (values) => {"
+      },
+      {
+       "blob": "091f764cbae744a34643f7495d1881be8b072dc1",
+       "lines": "272",
+       "path": "src/app/main/data.ts",
+       "quote": "persistValues(values);"
+      }
+     ],
+     "text": {
+      "en": "watchAndPersistChanges saves the settings at the moment they change.",
+      "it": "watchAndPersistChanges salva le impostazioni nel momento in cui cambiano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "62829ac9f8866f777cb37a5c88ff55899528d99c",
+       "lines": "63",
+       "path": "src/errors.ts",
+       "quote": "process.on('uncaughtException', (error: Error) => {"
+      },
+      {
+       "blob": "62829ac9f8866f777cb37a5c88ff55899528d99c",
+       "lines": "64",
+       "path": "src/errors.ts",
+       "quote": "console.error('Uncaught Exception:', error);"
+      },
+      {
+       "blob": "62829ac9f8866f777cb37a5c88ff55899528d99c",
+       "lines": "71",
+       "path": "src/errors.ts",
+       "quote": "console.error('Critical error detected, app cannot continue');"
+      }
+     ],
+     "text": {
+      "en": "setupMainErrorHandling logs unhandled errors of the app process to the console and, for critical ones, states that the app cannot continue.",
+      "it": "setupMainErrorHandling registra nella console gli errori non gestiti del processo dell'app e, per quelli critici, dichiara che l'app non può continuare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7ec9fcc3778bb3383259f6c4c37c0c3e997bbd5e",
+       "lines": "268",
+       "path": "src/updates/main.ts",
+       "quote": "const UPDATE_CHECK_RETRY_DELAYS_MS = [2_000, 5_000];"
+      },
+      {
+       "blob": "7ec9fcc3778bb3383259f6c4c37c0c3e997bbd5e",
+       "lines": "293",
+       "path": "src/updates/main.ts",
+       "quote": "return checkForUpdatesWithRetry(attempt + 1);"
+      }
+     ],
+     "text": {
+      "en": "`checkForUpdatesWithRetry` retries the update check after an error, waiting 2 and then 5 seconds.",
+      "it": "`checkForUpdatesWithRetry` riprova il controllo degli aggiornamenti dopo un errore, con attese di 2 e poi 5 secondi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "3",
+       "path": "DESIGN.md",
+       "quote": "description: Native desktop shell around one or more Rocket.Chat server webviews."
+      },
+      {
+       "blob": "1c375df89f95c8c9369aec0f75229792a7a5b56d",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "Desktop application for [Rocket.Chat][] available for macOS, Windows and Linux"
+      }
+     ],
+     "text": {
+      "en": "The desktop version of Rocket.Chat is an app that shows Rocket.Chat servers in a window of its own on the computer.",
+      "it": "La versione desktop di Rocket.Chat è un'app che mostra i server Rocket.Chat in una finestra propria sul computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "3",
+       "path": "DESIGN.md",
+       "quote": "description: Native desktop shell around one or more Rocket.Chat server webviews."
+      },
+      {
+       "blob": "6e0b9976e42dcc954df5b9c47702b102c306f8b9",
+       "lines": "169",
+       "path": "DESIGN.md",
+       "quote": "The desktop shell is a tool rail: a quiet 44-pixel column of workspaces"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version you can connect several servers and switch between them with a narrow bar of icons that is 44 pixels wide.",
+      "it": "Nella versione desktop si possono collegare più server e passare da uno all'altro con una barra di icone stretta, larga 44 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "149",
+       "path": "src/main.ts",
+       "quote": "await mergePersistableValues(localStorage);"
+      },
+      {
+       "blob": "8c2694e2ace74d6cf446cf45ca4c55bb61bb4682",
+       "lines": "150",
+       "path": "src/main.ts",
+       "quote": "await setupServers(localStorage);"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version, at startup the app first reads the saved settings and then starts the servers.",
+      "it": "Nella versione desktop, all'avvio l'app legge prima le impostazioni salvate e poi fa partire i server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7ec9fcc3778bb3383259f6c4c37c0c3e997bbd5e",
+       "lines": "524",
+       "path": "src/updates/main.ts",
+       "quote": "autoUpdater.autoDownload = false;"
+      },
+      {
+       "blob": "7ec9fcc3778bb3383259f6c4c37c0c3e997bbd5e",
+       "lines": "404",
+       "path": "src/updates/main.ts",
+       "quote": "listen(UPDATES_DOWNLOAD_REQUESTED, async () => {"
+      }
+     ],
+     "text": {
+      "en": "In the desktop version the app does not download a new release by itself and waits for the user to ask.",
+      "it": "Nella versione desktop l'app non scarica da sola una nuova versione e aspetta che l'utente lo chieda."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "4.19.4"
+}

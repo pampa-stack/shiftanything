@@ -1,0 +1,737 @@
+{
+ "checked": {
+  "commit": "927ec459039bb97cdbe7b92e5d94e70bc645eca3",
+  "content_sha256": "40f5502a591d83ce9920186beb82cc31ecfb2b635b74d3fae590a4d8985243b8"
+ },
+ "commit": "927ec459039bb97cdbe7b92e5d94e70bc645eca3",
+ "faq": [
+  {
+   "answer": {
+    "en": "The desktop version of Kensaku finds files on your computer by name, by text inside documents and by meaning. The desktop version opens with a keyboard shortcut and keeps running in the background.",
+    "it": "La versione desktop di Kensaku trova i file sul tuo computer per nome, per testo dentro i documenti e per significato. La versione desktop si apre con una scorciatoia da tastiera e resta in esecuzione in background."
+   },
+   "cites": [
+    {
+     "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+     "lines": "52",
+     "path": "README.md",
+     "quote": "Kensaku searches names, text inside files, and meaning"
+    },
+    {
+     "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+     "lines": "70",
+     "path": "README.md",
+     "quote": "Kensaku is one app, three platforms, free and MIT-licensed."
+    },
+    {
+     "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+     "lines": "100",
+     "path": "README.md",
+     "quote": "Starts in the tray and summons with a keystroke."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The index lives in the OS configuration folder, on your computer. The KENSAKU_DATA_DIR variable or a portable marker next to the executable moves that folder. The app downloads and installs signed updates by itself, without asking, then restarts. Models are downloaded from their configured source, that is Hugging Face or a mirror.",
+    "it": "L'indice sta nella cartella di configurazione del sistema operativo, sul tuo computer. La variabile KENSAKU_DATA_DIR o un marcatore portable accanto all'eseguibile spostano quella cartella. L'app scarica e installa da sola gli aggiornamenti firmati, senza chiedere, poi si riavvia. I modelli si scaricano dalla sorgente configurata, cioè Hugging Face o un mirror."
+   },
+   "cites": [
+    {
+     "blob": "d70fd8ac5cd4fc4fd460bc59e3dcb0d77ed1b2da",
+     "lines": "7",
+     "path": "docs/PRIVACY.md",
+     "quote": "The index (metadata, full-text, embeddings) lives in your OS config directory."
+    },
+    {
+     "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+     "lines": "75",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "`KENSAKU_DATA_DIR` overrides the location. A `portable` or `kensaku.portable`"
+    },
+    {
+     "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+     "lines": "241",
+     "path": "src-tauri/src/config.rs",
+     "quote": "Download and install signed updates without asking, then restart once"
+    },
+    {
+     "blob": "d70fd8ac5cd4fc4fd460bc59e3dcb0d77ed1b2da",
+     "lines": "15",
+     "path": "docs/PRIVACY.md",
+     "quote": "Model downloads fetch files from their configured source"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The desktop version runs on Windows, macOS and Linux. The desktop version includes its database inside the program, so nothing needs to be installed separately. In the desktop version, the accurate OCR engine needs the libonnxruntime library at runtime; if it is missing, the program switches to a backup engine. The background daemon, used by the command-line tool and the MCP server, is meant for Unix systems.",
+    "it": "La versione desktop funziona su Windows, macOS e Linux. La versione desktop include il database nel programma, quindi non va installato a parte. Nella versione desktop, il motore OCR accurato richiede la libreria libonnxruntime a runtime; se manca, il programma passa a un motore di riserva. Il daemon in background, usato dalla riga di comando e dal server MCP, è pensato per sistemi Unix."
+   },
+   "cites": [
+    {
+     "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+     "lines": "70",
+     "path": "README.md",
+     "quote": "Kensaku is one app, three platforms, free and MIT-licensed."
+    },
+    {
+     "blob": "c97c46288cad14c0211b89d99c807866ea6dabe5",
+     "lines": "40",
+     "path": "src-tauri/Cargo.toml",
+     "quote": "rusqlite = { version = \"0.43\", features = [\"bundled\"] }"
+    },
+    {
+     "blob": "c97c46288cad14c0211b89d99c807866ea6dabe5",
+     "lines": "53",
+     "path": "src-tauri/Cargo.toml",
+     "quote": "needs `libonnxruntime` at runtime; when it is absent the accurate OCR path"
+    },
+    {
+     "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+     "lines": "17",
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "Owns a warm index for CLI/MCP clients. Unix only in practice."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "kensaku",
+ "model": "claude-haiku-5-5",
+ "release": "v1.0.20",
+ "repo": "https://github.com/yjid/kensaku",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "102",
+       "path": "src-tauri/src/config.rs",
+       "quote": "pub struct KensakuConfig {"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "240",
+       "path": "src-tauri/src/config.rs",
+       "quote": "pub auto_update: bool,"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "238",
+       "path": "src-tauri/src/config.rs",
+       "quote": "Enabled by default; users can opt out in settings."
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "137",
+       "path": "src-tauri/src/config.rs",
+       "quote": "pub mcp_allow_reindex: bool,"
+      }
+     ],
+     "text": {
+      "en": "`KensakuConfig` in config.rs has fields such as `auto_update` and `mcp_allow_reindex`, and the update check is on by default.",
+      "it": "`KensakuConfig` in config.rs ha campi come `auto_update` e `mcp_allow_reindex`, e il controllo aggiornamenti è attivo di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "273",
+       "path": "src-tauri/src/config.rs",
+       "quote": "fn resolve_config_dir("
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "278",
+       "path": "src-tauri/src/config.rs",
+       "quote": "if let Some(dir) = env"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "285",
+       "path": "src-tauri/src/config.rs",
+       "quote": "&& (exe_dir.join(\"portable\").is_file() || exe_dir.join(\"kensaku.portable\").is_file())"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "290",
+       "path": "src-tauri/src/config.rs",
+       "quote": "config_dir.join(\"kensaku\")"
+      }
+     ],
+     "text": {
+      "en": "`resolve_config_dir` checks the KENSAKU_DATA_DIR variable first, then a portable marker next to the executable, and finally the system config folder holding a kensaku folder.",
+      "it": "`resolve_config_dir` controlla prima la variabile KENSAKU_DATA_DIR, poi un marcatore portable accanto all'eseguibile, e infine la cartella di configurazione del sistema con dentro la cartella kensaku."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dab954524851eb630a08cf449b85d85dd430d47f",
+       "lines": "14",
+       "path": "src-tauri/src/crashlog.rs",
+       "quote": "const MAX_BYTES: u64 = 256 * 1024;"
+      },
+      {
+       "blob": "dab954524851eb630a08cf449b85d85dd430d47f",
+       "lines": "19",
+       "path": "src-tauri/src/crashlog.rs",
+       "quote": "const FILE_NAME: &str = \"crash.log\";"
+      },
+      {
+       "blob": "dab954524851eb630a08cf449b85d85dd430d47f",
+       "lines": "13",
+       "path": "src-tauri/src/crashlog.rs",
+       "quote": "Rotate once the active log would grow past this size."
+      }
+     ],
+     "text": {
+      "en": "The crash.log file handled in crashlog.rs is rotated once it would grow past 256 * 1024 bytes.",
+      "it": "Il file crash.log, gestito in crashlog.rs, viene ruotato quando supera 256 * 1024 byte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e2a91c14dbceced8781fb57e13f0b212472d9be",
+       "lines": "1",
+       "path": "src/lib/updater.ts",
+       "quote": "import { check, type Update } from \"@tauri-apps/plugin-updater\";"
+      },
+      {
+       "blob": "1e2a91c14dbceced8781fb57e13f0b212472d9be",
+       "lines": "33",
+       "path": "src/lib/updater.ts",
+       "quote": "supported = await invoke<boolean>(\"updater_supported\");"
+      },
+      {
+       "blob": "1e2a91c14dbceced8781fb57e13f0b212472d9be",
+       "lines": "21",
+       "path": "src/lib/updater.ts",
+       "quote": "must update through their own package, never through the"
+      },
+      {
+       "blob": "c97c46288cad14c0211b89d99c807866ea6dabe5",
+       "lines": "26",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "tauri-plugin-updater = \"2\""
+      }
+     ],
+     "text": {
+      "en": "`updater.ts` imports `check` from the updater plugin and asks the backend through `updater_supported` whether the app can update itself; some installs must update through their own package.",
+      "it": "`updater.ts` importa `check` dal plugin di aggiornamento e chiede al backend, con `updater_supported`, se l'app può aggiornarsi da sola; alcune installazioni devono usare il proprio pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2184ba88b20a7ed73ec4064fba13037b1525dc0",
+       "lines": "25",
+       "path": "package.json",
+       "quote": "\"react\": \"^19.1.0\","
+      },
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "10",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "No indexing logic lives in the webview."
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "9",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub mod indexer;"
+      }
+     ],
+     "text": {
+      "en": "The interface is written in React, while indexing does not run in the webview and lives on the Rust side.",
+      "it": "La parte grafica è scritta in React, mentre l'indicizzazione non gira nella finestra e sta nel lato Rust."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "6",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Kensaku is a local index with four retrieval tiers and three clients"
+      },
+      {
+       "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+       "lines": "105",
+       "path": "README.md",
+       "quote": "Compatible agents can search the same local index over MCP."
+      }
+     ],
+     "text": {
+      "en": "The project has three parts: the desktop version with a window, a command-line program, and an MCP server for AI agents.",
+      "it": "Il progetto ha tre parti: la versione desktop con finestra, un programma da riga di comando e un server MCP per gli agenti AI."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "82",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "| `metadata.db` | SQLite in WAL mode: roots, nodes, semantic units, usage, meta. |"
+      },
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "83",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Tantivy content index, schema v4."
+      },
+      {
+       "blob": "d70fd8ac5cd4fc4fd460bc59e3dcb0d77ed1b2da",
+       "lines": "7",
+       "path": "docs/PRIVACY.md",
+       "quote": "The index (metadata, full-text, embeddings) lives in your OS config directory."
+      }
+     ],
+     "text": {
+      "en": "The index data is kept in a local database and a content index, inside the OS configuration folder.",
+      "it": "I dati dell'indice stanno in un database locale e in un indice dei contenuti, dentro la cartella di configurazione del sistema operativo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "81",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "| `config.json` | Settings"
+      }
+     ],
+     "text": {
+      "en": "The settings are kept in a file called config.json.",
+      "it": "Le impostazioni stanno in un file chiamato config.json."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "33",
+       "path": "src/App.css",
+       "quote": "--bg: #fbfbfd;"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "75",
+       "path": "src/App.css",
+       "quote": "--bg: #0b0b0c;"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "83",
+       "path": "src/App.css",
+       "quote": "--accent: #f5f5f7;"
+      }
+     ],
+     "text": {
+      "en": "Colors are CSS custom properties such as `--bg` and `--accent`, with different values in light and dark themes, in App.css.",
+      "it": "I colori sono variabili CSS come `--bg` e `--accent`, con valori diversi nel tema chiaro e in quello scuro, in App.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "112",
+       "path": "src/App.css",
+       "quote": "@theme inline {"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "113",
+       "path": "src/App.css",
+       "quote": "--color-bg: var(--bg);"
+      }
+     ],
+     "text": {
+      "en": "The `@theme inline` block in App.css maps `--color-bg` to the `--bg` variable.",
+      "it": "Il blocco `@theme inline` in App.css collega `--color-bg` alla variabile `--bg`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8cd5e1bd97df425e5293270974bee133785f222",
+       "lines": "43",
+       "path": "src/hooks/useTheme.ts",
+       "quote": "document.documentElement.dataset.theme = t;"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "31",
+       "path": "src/App.css",
+       "quote": "[data-theme=\"light\"] {"
+      }
+     ],
+     "text": {
+      "en": "The theme is written to `dataset.theme` on the document root, and the `data-theme` selectors in App.css read it.",
+      "it": "Il tema viene scritto in `dataset.theme` sulla radice del documento, e i selettori `data-theme` in App.css lo leggono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54acd0e12982901248c0f18bfa6d618e1cef3ab4",
+       "lines": "1",
+       "path": "public/theme-boot.js",
+       "quote": "Resolve the theme before first paint to avoid a flash."
+      },
+      {
+       "blob": "54acd0e12982901248c0f18bfa6d618e1cef3ab4",
+       "lines": "31",
+       "path": "public/theme-boot.js",
+       "quote": "if (paintTheme) document.documentElement.dataset.theme = paintTheme;"
+      },
+      {
+       "blob": "54acd0e12982901248c0f18bfa6d618e1cef3ab4",
+       "lines": "6",
+       "path": "public/theme-boot.js",
+       "quote": "so the webview can run under a strict CSP"
+      }
+     ],
+     "text": {
+      "en": "The theme-boot.js script picks the theme before the first paint, without inline script, so the page can run under a strict security policy.",
+      "it": "Lo script theme-boot.js sceglie il tema prima del primo disegno, senza script inline, così la pagina può girare con una politica di sicurezza severa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "21",
+       "path": "src/App.css",
+       "quote": "Bound as --r-small/control/panel/sheet."
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "22",
+       "path": "src/App.css",
+       "quote": "never a literal: a `rounded-[Npx]` cannot be audited and"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "27",
+       "path": "src/App.css",
+       "quote": "No raw colors in components."
+      }
+     ],
+     "text": {
+      "en": "Corner radii are tokens such as `--r-small`, and the file asks for no hand-written values in components.",
+      "it": "I raggi d'angolo sono token come `--r-small`, e il file chiede di non scrivere valori fissi a mano nei componenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f8cd5e1bd97df425e5293270974bee133785f222",
+       "lines": "4",
+       "path": "src/hooks/useTheme.ts",
+       "quote": "export type Theme = \"light\" | \"dark\";"
+      },
+      {
+       "blob": "f8cd5e1bd97df425e5293270974bee133785f222",
+       "lines": "69",
+       "path": "src/hooks/useTheme.ts",
+       "quote": "First run (setup not finished, no pick yet): match the OS instead"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "31",
+       "path": "src/App.css",
+       "quote": "[data-theme=\"light\"] {"
+      }
+     ],
+     "text": {
+      "en": "The app has two themes, light and dark, and on first run it follows the operating system theme if you have not picked one yet.",
+      "it": "L'app ha due temi, chiaro e scuro, e alla prima esecuzione segue il tema del sistema operativo se non hai ancora scelto nulla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "11",
+       "path": "src/App.css",
+       "quote": "Inter (UI) · JetBrains Mono (meta) · Instrument Serif"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "13",
+       "path": "src/App.css",
+       "quote": "Scale: 11 meta · 13 body · 15 lead · 20 title ·"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "14",
+       "path": "src/App.css",
+       "quote": "34 query · 64 hero. Nothing in between."
+      }
+     ],
+     "text": {
+      "en": "Text uses three font families and a small set of fixed sizes, such as 11, 13, 15, 20, 34 and 64.",
+      "it": "I testi usano tre famiglie di caratteri e un numero ristretto di dimensioni fisse, come 11, 13, 15, 20, 34 e 64."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "15",
+       "path": "src/App.css",
+       "quote": "Apple neutrals only. Selection and focus are graphite;"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "16",
+       "path": "src/App.css",
+       "quote": "the one hue is the system-blue keyboard focus ring."
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "59",
+       "path": "src/App.css",
+       "quote": "--pink: #c4566a;"
+      },
+      {
+       "blob": "6d6faf30208c9f080ca784bc2924abdf32579ff8",
+       "lines": "61",
+       "path": "src/App.css",
+       "quote": "--danger: #d70015;"
+      }
+     ],
+     "text": {
+      "en": "Colors are mostly neutral. According to the file's comment, the one hue is the blue keyboard focus ring, but the file also defines pink, olive, danger and warning colors.",
+      "it": "I colori sono in gran parte neutri. Secondo il commento del file, il tono acceso è il blu del focus da tastiera, ma il file definisce anche rosa, oliva, pericolo e avviso."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "33",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub struct AppState {"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "34",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub indexer: Arc<IndexerManager>,"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "35",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub daemon: Option<crate::daemon::DaemonClient>,"
+      }
+     ],
+     "text": {
+      "en": "`AppState` in lib.rs groups the `IndexerManager` indexer with an optional `DaemonClient` for talking to the daemon process.",
+      "it": "`AppState` in lib.rs raccoglie l'indicizzatore `IndexerManager` e un client opzionale `DaemonClient` per parlare con il processo daemon."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "60",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "The GUI's own lock, separate from `kensaku.lock`."
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "67",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "KensakuConfig::config_dir().join(\"kensaku-gui.lock\")"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "76",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn acquire_instance_lock() -> Result<Option<std::fs::File>, String> {"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "73",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "another instance already holds the lock."
+      }
+     ],
+     "text": {
+      "en": "The `kensaku-gui.lock` file stops a second window from opening: `acquire_instance_lock` returns Ok(None) when the lock is already held.",
+      "it": "Il file di lock `kensaku-gui.lock` impedisce di aprire due finestre: `acquire_instance_lock` restituisce Ok(None) se il lock è già occupato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "97",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "A file works on every OS and needs no sockets; the"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "100",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "KensakuConfig::config_dir().join(\"window.request\")"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "108",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn request_window_and_exit(command: &str) -> ! {"
+      },
+      {
+       "blob": "0a07d68ad87c8636ee454ef88c8ba31b60559200",
+       "lines": "98",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "running app polls for it."
+      }
+     ],
+     "text": {
+      "en": "A second launch writes the `window.request` file through `request_window_and_exit` and then exits; the instance already running checks that file.",
+      "it": "Un secondo avvio scrive il file `window.request` tramite `request_window_and_exit` e poi termina; l'istanza già aperta lo controlla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "31",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "The IPC protocol is newline-delimited JSON-RPC 2.0 over a Unix domain socket or"
+      },
+      {
+       "blob": "ac5d56f08a73ef022f302fec41455c50612f0583",
+       "lines": "32",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Every request carries the"
+      }
+     ],
+     "text": {
+      "en": "The daemon uses JSON-RPC 2.0 over a Unix socket or a Windows named pipe, and each request carries an access token.",
+      "it": "Il daemon usa JSON-RPC 2.0 su socket Unix o su named pipe di Windows, e ciascuna richiesta porta un token di controllo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+       "lines": "52",
+       "path": "README.md",
+       "quote": "Kensaku searches names, text inside files, and meaning"
+      }
+     ],
+     "text": {
+      "en": "The desktop version finds files by name, by text inside documents and by meaning, and highlights the words it finds.",
+      "it": "La versione desktop trova i file per nome, per testo dentro i documenti e per significato, ed evidenzia le parole trovate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "\"big videos from last month\" is a valid query."
+      },
+      {
+       "blob": "adc63a751a7723b6912f1416e8ac910b01f403b8",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "No filters to click."
+      }
+     ],
+     "text": {
+      "en": "You can describe the file you want in plain words, for example 'big videos from last month', without setting any filters.",
+      "it": "Puoi descrivere a parole il file che cerchi, per esempio con una frase come «big videos from last month», e non devi usare filtri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "144",
+       "path": "src-tauri/src/config.rs",
+       "quote": "Closing the window keeps the app running in the tray instead of"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "154",
+       "path": "src-tauri/src/config.rs",
+       "quote": "Quitting is explicit: the tray menu's Quit item, or turning this off."
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "156",
+       "path": "src-tauri/src/config.rs",
+       "quote": "pub close_to_background: bool,"
+      },
+      {
+       "blob": "367bc1d4b80d4ec0c8a8b5ccdbc050d8859138d9",
+       "lines": "251",
+       "path": "src-tauri/src/config.rs",
+       "quote": "fn default_true() -> bool {"
+      }
+     ],
+     "text": {
+      "en": "Closing the window keeps the program running in the background: this is the default, and it can be turned off.",
+      "it": "Chiudendo la finestra il programma resta attivo in background: è il comportamento predefinito e si può disattivare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d70fd8ac5cd4fc4fd460bc59e3dcb0d77ed1b2da",
+       "lines": "8",
+       "path": "docs/PRIVACY.md",
+       "quote": "No account, no sign-in, no cloud search."
+      }
+     ],
+     "text": {
+      "en": "No account or sign-in is needed, and search does not go through an online service.",
+      "it": "Non servono account né accesso, e la ricerca non passa da un servizio online."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.0.20"
+}

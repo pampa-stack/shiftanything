@@ -295,6 +295,19 @@ struct Failure {
     put_back: Option<PutBack>,
 }
 
+/// Whether `app`, installed with `entry` as its program, is running. For an app folder from a `.tar.gz`
+/// a process that runs from the folder counts (see `archivi_gz::folder_in_use`), not only one with the
+/// entry in its command line: the app's script often ends in a `java` or `python`.
+fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
+    #[cfg(target_os = "linux")]
+    if let Some(folder) = archivi_gz::app_folder(app, entry) {
+        return archivi_gz::folder_in_use(&folder);
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = app;
+    process::is_running(entry)
+}
+
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
 /// way an update does. A macOS bundle is moved aside and moved back if the swap fails. An
 /// AppImage the launcher installed (`previous` records it) is renamed in whole, and the old file
@@ -412,6 +425,20 @@ fn install_at_with_profile(
             archive_tree::check_system(app, layout, job.paths)?;
         }
     }
+    if kind == PackageKind::TarGzFolder {
+        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset))
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
+        #[cfg(target_os = "linux")]
+        if let Some(recipe) = recipe {
+            archivi_gz::check_system(app, recipe, job.paths)?;
+        }
+    }
     if kind == PackageKind::MacTarGz {
         let ruffle = artcraft_launcher_core::curated::RUFFLE;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
@@ -464,7 +491,7 @@ fn install_at_with_profile(
     let destination = msi_update_folder(app, kind, existing, destination);
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
-        && process::is_running(Path::new(&inst.location))
+        && is_app_running(app, Path::new(&inst.location))
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -725,6 +752,14 @@ fn install_at_with_profile(
         PackageKind::TarGz => freebsd::install_tree(app, &file, job.paths).map(|(bin, files, root)| Some(record(&version, kind, bin, files, root))),
         #[cfg(target_os = "linux")]
         PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        #[cfg(target_os = "linux")]
+        PackageKind::TarGzFolder => match artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+            Some(recipe) => archivi_gz::install(app, &file, recipe, job.paths).map(|path| {
+                let files = linux::integrate(app, &path, &[], previous);
+                Some(record(&version, kind, path, files, false))
+            }),
+            None => Err("This archive has not been verified for this system.".into()),
+        },
         #[cfg(target_os = "linux")]
         PackageKind::TarXz => match artcraft_launcher_core::pending::archive_layout(app.id) {
             Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| {
@@ -1027,6 +1062,11 @@ fn destination(
     locations: &InstallLocations,
 ) -> Result<Option<PathBuf>, String> {
     if kind == PackageKind::PortableZip && previous.is_some_and(|record| record.kind == PackageKind::PortableZip) {
+        return Ok(None);
+    }
+    // An app folder always goes to the launcher's own apps folder: the folder the person chose is for
+    // AppImages and the like, and must not make an app that has no AppImage uninstallable.
+    if kind == PackageKind::TarGzFolder {
         return Ok(None);
     }
     if let Some(inst) = existing {
@@ -1523,7 +1563,7 @@ pub fn uninstall(
         return Err(msg);
     }
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
-        && process::is_running(&path)
+        && is_app_running(app, &path)
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -1553,7 +1593,7 @@ pub fn uninstall(
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths),
         // A folder unpacked from a reviewed .tar.xz: everything goes except the settings files.
         #[cfg(target_os = "linux")]
-        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarXz) => {
+        InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
                 Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
                 None => Err("the launcher has no recipe for this archive".into()),
@@ -2011,6 +2051,7 @@ pub(crate) mod linux {
         // is never offered inside the sandbox. Release selection picks it for no other app.
         if !is_flatpak {
             kinds.push(PackageKind::TarXz);
+            kinds.push(PackageKind::TarGzFolder);
         }
         kinds
     }
@@ -2493,6 +2534,8 @@ pub(crate) mod linux {
 
 #[cfg(target_os = "linux")]
 mod archive_tree;
+#[cfg(target_os = "linux")]
+mod archivi_gz;
 
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;
@@ -4567,6 +4610,51 @@ mod tests {
     }
 
     #[test]
+    fn an_app_folder_ignores_the_install_folder_chosen_for_appimages() {
+        // The folder the person chose is for AppImages and the like; an app that only comes as a folder from a
+        // `.tar.gz` goes to the launcher's own apps folder and must not be refused because of it.
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let locations = InstallLocations { root: Some(dir.path().display().to_string()), ..Default::default() };
+        assert_eq!(destination(app, PackageKind::TarGzFolder, None, None, &locations).unwrap(), None);
+        // The `bin/<app>` tarball keeps refusing a custom folder.
+        assert!(destination(app, PackageKind::TarGz, None, None, &locations).unwrap_err().contains("aren't supported"));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_app_folder_counts_as_running_when_a_process_runs_from_it_whatever_its_command_line_says() {
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("filee");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("Filee");
+        std::fs::write(&entry, b"").unwrap();
+        assert!(!is_app_running(app, &entry));
+        // What the app's script ends in (a `java` or a `python`) has neither the entry nor the folder in its command line.
+        let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        assert!(is_app_running(app, &entry), "a process whose working folder is the app folder is the app");
+        child.kill().unwrap();
+        child.wait().unwrap();
+        assert!(!is_app_running(app, &entry));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_appimage_of_the_same_app_does_not_make_its_shared_folder_count_as_running() {
+        // A copy installed as an AppImage sits in a folder shared with other apps: a process running from that folder is
+        // not this app, and must not stop its update or removal.
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let entry = dir.path().join("Filee-x86_64.AppImage");
+        std::fs::write(&entry, b"").unwrap();
+        let mut other = std::process::Command::new("sleep").arg("30").current_dir(dir.path()).spawn().unwrap();
+        assert!(!is_app_running(app, &entry));
+        other.kill().unwrap();
+        other.wait().unwrap();
+    }
+
+    #[test]
     fn updates_stay_beside_the_launchers_copy_and_new_installs_use_the_chosen_folder() {
         let dir = tempfile::tempdir().unwrap();
         let app = CraftApp::by_id("photocraft").unwrap();
@@ -6006,7 +6094,7 @@ mod tests {
 
         // The reviewed app folder runs on the host: offered outside the sandbox, after the others.
         for (appimage, flatpak, deb) in [(true, true, true), (false, false, false), (false, true, false)] {
-            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarXz));
+            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarGzFolder));
         }
         for flatpak in [true, false] {
             assert!(!order_available_kinds(true, false, flatpak, false, false, false).contains(&PackageKind::TarXz));

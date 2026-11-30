@@ -1,0 +1,46 @@
+2026-11-29T22:02:49+00:00	HOST Linux x86_64 disk-avail-bytes=57735290880 image=shift-archivi-min
+DIGESTS sha256sum=receipt=launcher=github 2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea
+OFFICIAL v2.4.1 https://github.com/KnifeLemon/Filee/releases/download/v2.4.1/Filee-2.4.1-linux-x64.tar.gz bytes=132047012 sha256=2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee version=2.4.1 archive=Filee-2.4.1-linux-x64.tar.gz bytes=132047012 sha256=2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea identity-file-sha256=f0364b36fa832a0eb7b4077f44d7dacf31d6e59b0e9a76820c4b0737082fef8d
+PASS filee install 7395 ms Filee installed: 2.4.1
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 22:02 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 22:02 ..
+-rw------- 1 ubuntu ubuntu  481 Nov 29 22:02 ai.storyteller.filee.desktop
+[Desktop Entry]
+Type=Application
+Name=Filee
+Comment=Local drag-and-drop converter for images and other files
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee/Filee" %F
+Icon=/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee/filee.png
+Terminal=false
+Categories=Utility;FileTools;
+StartupWMClass=Filee
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS sha256sum=receipt=launcher=github 2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea
+OFFICIAL v2.4.1 https://github.com/KnifeLemon/Filee/releases/download/v2.4.1/Filee-2.4.1-linux-x64.tar.gz bytes=132047012 sha256=2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea
+PASS filee open-old 5019 ms Launch request accepted
+CAPTURE open-old attempts=7 area=820800 non_blank=1 identical_in_a_row=6
+GUI open-old window=4194327 title=Filee
+2026-11-29T22:04:08+00:00	CONTAINER open-old exit=0
+DIGESTS sha256sum=receipt=launcher=github ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900
+OFFICIAL v2.5.0 https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-linux-x64.tar.gz bytes=146489623 sha256=ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900
+DIGESTS sha256sum=receipt=launcher=github 2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea
+OFFICIAL v2.4.1 https://github.com/KnifeLemon/Filee/releases/download/v2.4.1/Filee-2.4.1-linux-x64.tar.gz bytes=132047012 sha256=2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee version=2.5.0 archive=Filee-2.5.0-linux-x64.tar.gz bytes=146489623 sha256=ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900 identity-file-sha256=910482bd61f38a53a2cfb4d5622ed56efc5ac0011068af8cbb8bae1c4d8a6702
+PASS filee update 12949 ms Filee updated to 2.5.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS sha256sum=receipt=launcher=github ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900
+OFFICIAL v2.5.0 https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-linux-x64.tar.gz bytes=146489623 sha256=ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900
+PASS filee open-new 5017 ms Launch request accepted
+CAPTURE open-new attempts=7 area=820800 non_blank=1 identical_in_a_row=6
+GUI open-new window=4194337 title=Filee
+2026-11-29T22:05:33+00:00	CONTAINER open-new exit=0
+DIGESTS sha256sum=receipt=launcher=github ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900
+OFFICIAL v2.5.0 https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-linux-x64.tar.gz bytes=146489623 sha256=ada7ee9cbb00452d93e58813543f223e53d362f9f6389ab83ad938d2a5264900
+PASS filee remove 320 ms Filee was removed
+2026-11-29T22:05:34+00:00	PASS NATIVE APP FOLDER CYCLE filee; DATA KEPT
+2026-11-29T22:05:34+00:00	profile removed

@@ -1,0 +1,499 @@
+{
+ "checked": {
+  "commit": "f759dc848ec986d82f294082ff14009e8c4e90a6",
+  "content_sha256": "7113ae79ce709d4235bff426cf8a9a8333b3c6ca858e211315693463d3764676"
+ },
+ "commit": "f759dc848ec986d82f294082ff14009e8c4e90a6",
+ "design_none": {
+  "en": "The repo has no colors, themes or styles of its own: the setup, profile and token views use layout components from a package.",
+  "it": "Nel repo non ci sono colori, temi o stili propri: le viste di setup, profilo e token usano componenti di layout di un pacchetto."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a web app to install on your own server to manage newsletters and marketing emails.",
+    "it": "È un'app web da installare sul proprio server per gestire newsletter ed email di marketing."
+   },
+   "cites": [
+    {
+     "blob": "9de3798c1291f31058d56b38b8cdd89afd27405b",
+     "lines": "4",
+     "path": "composer.json",
+     "quote": "SendPortal. Open-source self-hosted email marketing. Manage your own newsletters at a fraction of the cost."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in the .env file in the app folder, copied from the .env.example template. The database named in DB_CONNECTION keeps the app data. The app keeps track of messages. Campaigns are sent through a third-party email sending service, which receives the messages to send. MAIL_MAILER is a separate setting. Paths are relative to the app folder.",
+    "it": "Le impostazioni stanno nel file .env della cartella dell'app, copiato dal modello .env.example. Il database indicato in DB_CONNECTION conserva i dati dell'app. L'app tiene traccia dei messaggi. Le campagne partono attraverso un servizio di invio email di terzi, che riceve i messaggi da inviare. MAIL_MAILER è un'impostazione separata. I percorsi sono relativi alla cartella dell'app."
+   },
+   "cites": [
+    {
+     "blob": "479421c88efa83494ef3affbfe1b3e4013a78305",
+     "lines": "24",
+     "path": "app/Setup/Env.php",
+     "quote": "return copy(base_path('.env.example'), base_path('.env'));"
+    },
+    {
+     "blob": "1a8046e8129e280655fa41f36ae91f15ff9cd2be",
+     "lines": "18",
+     "path": "config/database.php",
+     "quote": "'default' => env('DB_CONNECTION', 'mysql'),"
+    },
+    {
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "email campaigns, message tracking, reports"
+    },
+    {
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "SendPortal integrates with"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server running PHP 8.3 or later and a MySQL or PostgreSQL database. Sending campaigns also requires a connected third-party email sending service. By default queues are synchronous, so jobs run right away in the same process.",
+    "it": "Serve un server con PHP 8.3 o successivo e un database MySQL o PostgreSQL. Per inviare le campagne serve anche un servizio di invio email di terzi collegato all'app. Di default le code sono sincrone, quindi i lavori girano subito nello stesso processo."
+   },
+   "cites": [
+    {
+     "blob": "9de3798c1291f31058d56b38b8cdd89afd27405b",
+     "lines": "7",
+     "path": "composer.json",
+     "quote": "\"php\": \"^8.3\","
+    },
+    {
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "33",
+     "path": "README.md",
+     "quote": "MySQL (≥ 5.7) or PostgreSQL (≥ 10)"
+    },
+    {
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "SendPortal integrates with"
+    },
+    {
+     "blob": "00b76d651812116a377978d7bda5df3a48c5f9ba",
+     "lines": "16",
+     "path": "config/queue.php",
+     "quote": "'default' => env('QUEUE_CONNECTION', 'sync'),"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "sendportal",
+ "model": "claude-haiku-5-5",
+ "release": "v4.0.0.1",
+ "repo": "https://github.com/mettle/sendportal",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5e921c9b71a5538b4711b30e7e5e99578ae10ca7",
+       "lines": "47",
+       "path": "routes/web.php",
+       "quote": "$apiTokenRouter->get('/', [ApiTokenController::class, 'index'])->name('index');"
+      },
+      {
+       "blob": "5e921c9b71a5538b4711b30e7e5e99578ae10ca7",
+       "lines": "49",
+       "path": "routes/web.php",
+       "quote": "$apiTokenRouter->delete('{tokenid}', [ApiTokenController::class, 'destroy'])->name('destroy');"
+      }
+     ],
+     "text": {
+      "en": "The token routes are defined in the `web.php` file and point to `ApiTokenController`.",
+      "it": "Le route dei token sono definite nel file `web.php` e puntano a `ApiTokenController`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0ed9988fa6eb85408389504c844e589c481e164",
+       "lines": "9",
+       "path": "app/Http/Controllers/Auth/ApiTokenController.php",
+       "quote": "use App\\Repositories\\ApiTokenRepository;"
+      },
+      {
+       "blob": "a0ed9988fa6eb85408389504c844e589c481e164",
+       "lines": "16",
+       "path": "app/Http/Controllers/Auth/ApiTokenController.php",
+       "quote": "class ApiTokenController extends Controller"
+      },
+      {
+       "blob": "a0ed9988fa6eb85408389504c844e589c481e164",
+       "lines": "43",
+       "path": "app/Http/Controllers/Auth/ApiTokenController.php",
+       "quote": "$newToken = Str::random(32);"
+      },
+      {
+       "blob": "a0ed9988fa6eb85408389504c844e589c481e164",
+       "lines": "45",
+       "path": "app/Http/Controllers/Auth/ApiTokenController.php",
+       "quote": "$this->apiTokensRepo->store("
+      }
+     ],
+     "text": {
+      "en": "The `ApiTokenController` generates the token with `Str::random` and passes it to the `store` method of `ApiTokenRepository`.",
+      "it": "Il controller `ApiTokenController` genera il token con `Str::random` e lo passa al metodo `store` di `ApiTokenRepository`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "24733b4e973baf94e6e745f2f30a85a628cdd6dc",
+       "lines": "8",
+       "path": "app/Repositories/ApiTokenRepository.php",
+       "quote": "use Sendportal\\Base\\Repositories\\BaseTenantRepository;"
+      },
+      {
+       "blob": "24733b4e973baf94e6e745f2f30a85a628cdd6dc",
+       "lines": "10",
+       "path": "app/Repositories/ApiTokenRepository.php",
+       "quote": "class ApiTokenRepository extends BaseTenantRepository"
+      }
+     ],
+     "text": {
+      "en": "The `ApiTokenRepository` extends `BaseTenantRepository`, imported from the Sendportal Base namespace.",
+      "it": "Il repository `ApiTokenRepository` estende `BaseTenantRepository`, importata dal namespace Sendportal Base."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a1a3f1d72686f4aaa95c6bca545c2a3c31c9b28",
+       "lines": "18",
+       "path": "database/migrations/2020_11_13_120125_create_api_tokens_table.php",
+       "quote": "Schema::create('api_tokens', function (Blueprint $table) {"
+      },
+      {
+       "blob": "8a1a3f1d72686f4aaa95c6bca545c2a3c31c9b28",
+       "lines": "20",
+       "path": "database/migrations/2020_11_13_120125_create_api_tokens_table.php",
+       "quote": "$table->string('api_token')->unique();"
+      },
+      {
+       "blob": "8a1a3f1d72686f4aaa95c6bca545c2a3c31c9b28",
+       "lines": "22",
+       "path": "database/migrations/2020_11_13_120125_create_api_tokens_table.php",
+       "quote": "$table->unsignedInteger('workspace_id')->index();"
+      }
+     ],
+     "text": {
+      "en": "The `api_tokens` table has a unique `api_token` column and an indexed `workspace_id` column.",
+      "it": "La tabella `api_tokens` ha la colonna `api_token` unica e la colonna `workspace_id` indicizzata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1a8046e8129e280655fa41f36ae91f15ff9cd2be",
+       "lines": "18",
+       "path": "config/database.php",
+       "quote": "'default' => env('DB_CONNECTION', 'mysql'),"
+      },
+      {
+       "blob": "54299aabf8ade237c98d2ab199f1c3624ae30f59",
+       "lines": "16",
+       "path": "config/mail.php",
+       "quote": "'default' => env('MAIL_MAILER', 'smtp'),"
+      },
+      {
+       "blob": "4e0f66cda64c5f324c991d95992a5792523f043a",
+       "lines": "21",
+       "path": "config/session.php",
+       "quote": "'driver' => env('SESSION_DRIVER', 'file'),"
+      }
+     ],
+     "text": {
+      "en": "Settings are split by topic, such as database, mail and sessions.",
+      "it": "Le impostazioni sono divise per argomento, come database, posta e sessioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5e921c9b71a5538b4711b30e7e5e99578ae10ca7",
+       "lines": "105",
+       "path": "routes/web.php",
+       "quote": "Route::middleware(['auth', 'verified', RequireWorkspace::class])->group("
+      }
+     ],
+     "text": {
+      "en": "The app pages require login, email verification and the RequireWorkspace check.",
+      "it": "Le pagine dell'app richiedono il login, la verifica dell'email e il controllo RequireWorkspace."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a1a3f1d72686f4aaa95c6bca545c2a3c31c9b28",
+       "lines": "18",
+       "path": "database/migrations/2020_11_13_120125_create_api_tokens_table.php",
+       "quote": "Schema::create('api_tokens', function (Blueprint $table) {"
+      },
+      {
+       "blob": "8a1a3f1d72686f4aaa95c6bca545c2a3c31c9b28",
+       "lines": "20",
+       "path": "database/migrations/2020_11_13_120125_create_api_tokens_table.php",
+       "quote": "$table->string('api_token')->unique();"
+      }
+     ],
+     "text": {
+      "en": "API tokens are stored in a table called api_tokens, with a column that rejects duplicate values.",
+      "it": "I token API sono salvati in una tabella chiamata api_tokens, con una colonna che non accetta valori duplicati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "18",
+       "path": "app/Livewire/Setup.php",
+       "quote": "class Setup extends Component"
+      },
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "22",
+       "path": "app/Livewire/Setup.php",
+       "quote": "public $steps = ["
+      },
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "98",
+       "path": "app/Livewire/Setup.php",
+       "quote": "$completed = $handler->run($data);"
+      },
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "119",
+       "path": "app/Livewire/Setup.php",
+       "quote": "return app()->make($step['handler']);"
+      }
+     ],
+     "text": {
+      "en": "The `Setup` component keeps the list of steps and calls `run` on the handler of the active step.",
+      "it": "Il componente `Setup` tiene la lista dei passi e chiama `run` sull'handler del passo attivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "29",
+       "path": "app/Setup/Admin.php",
+       "quote": "$user = User::create(["
+      },
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "36",
+       "path": "app/Setup/Admin.php",
+       "quote": "$workspace = Workspace::create(["
+      },
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "41",
+       "path": "app/Setup/Admin.php",
+       "quote": "$user->workspaces()->attach($workspace->id, ["
+      },
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "42",
+       "path": "app/Setup/Admin.php",
+       "quote": "'role' => Workspace::ROLE_OWNER,"
+      }
+     ],
+     "text": {
+      "en": "The administrator step creates `User` and `Workspace` and attaches the user to the workspace with the `ROLE_OWNER` role.",
+      "it": "Il passo amministratore crea `User` e `Workspace` e collega l'utente al workspace con il ruolo `ROLE_OWNER`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
+       "lines": "9",
+       "path": "routes/api.php",
+       "quote": "Route::middleware(["
+      },
+      {
+       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
+       "lines": "10",
+       "path": "routes/api.php",
+       "quote": "config('sendportal-host.throttle_middleware'),"
+      },
+      {
+       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
+       "lines": "14",
+       "path": "routes/api.php",
+       "quote": "Sendportal::apiRoutes();"
+      },
+      {
+       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
+       "lines": "18",
+       "path": "routes/api.php",
+       "quote": "Sendportal::publicApiRoutes();"
+      }
+     ],
+     "text": {
+      "en": "The API routes protected by the request limit and by RequireWorkspace are the ones in the authenticated group; `publicApiRoutes` stays outside that group.",
+      "it": "Le route API protette dal limite di richieste e da RequireWorkspace sono quelle del gruppo autenticato; `publicApiRoutes` resta fuori da quel gruppo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "374da341f26b8efab5b8cb689372ce489f99789e",
+       "lines": "39",
+       "path": "app/Models/ApiToken.php",
+       "quote": "public static function resolveWorkspaceId($rawHeaderValue): ?int"
+      },
+      {
+       "blob": "374da341f26b8efab5b8cb689372ce489f99789e",
+       "lines": "41",
+       "path": "app/Models/ApiToken.php",
+       "quote": "$apiTokenInstance = self::where('api_token', $rawHeaderValue)->first();"
+      },
+      {
+       "blob": "374da341f26b8efab5b8cb689372ce489f99789e",
+       "lines": "43",
+       "path": "app/Models/ApiToken.php",
+       "quote": "return $apiTokenInstance->workspace_id ?? null;"
+      }
+     ],
+     "text": {
+      "en": "The `ApiToken` model has a `resolveWorkspaceId` method that, given the token value, returns the workspace id.",
+      "it": "Il modello `ApiToken` ha un metodo `resolveWorkspaceId` che, dato il valore del token, restituisce l'id dello spazio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "23",
+       "path": "app/Livewire/Setup.php",
+       "quote": "['name' => 'Environment File', 'completed' => false, 'handler' => Env::class, 'view' => Env::VIEW],"
+      },
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "24",
+       "path": "app/Livewire/Setup.php",
+       "quote": "['name' => 'Application Key', 'completed' => false, 'handler' => Key::class, 'view' => Key::VIEW],"
+      },
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "26",
+       "path": "app/Livewire/Setup.php",
+       "quote": "['name' => 'Database Connection', 'completed' => false, 'handler' => Database::class, 'view' => Database::VIEW],"
+      },
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "29",
+       "path": "app/Setup/Admin.php",
+       "quote": "$user = User::create(["
+      }
+     ],
+     "text": {
+      "en": "On first opening, a step-by-step setup prepares the app: the steps include the settings file, the key, the database and the administrator account.",
+      "it": "Alla prima apertura una procedura guidata a passi prepara l'app: tra i passi ci sono il file delle impostazioni, la chiave, il database e l'account amministratore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "27",
+       "path": "app/Setup/Admin.php",
+       "quote": "public function run(?array $input): bool"
+      },
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "36",
+       "path": "app/Setup/Admin.php",
+       "quote": "$workspace = Workspace::create(["
+      },
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "42",
+       "path": "app/Setup/Admin.php",
+       "quote": "'role' => Workspace::ROLE_OWNER,"
+      }
+     ],
+     "text": {
+      "en": "The account created by the setup procedure becomes the owner of the workspace created along with it.",
+      "it": "L'account creato dalla procedura di setup diventa proprietario dello spazio di lavoro creato con esso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5e921c9b71a5538b4711b30e7e5e99578ae10ca7",
+       "lines": "56",
+       "path": "routes/web.php",
+       "quote": "->middleware(['auth', 'verified', RequireWorkspace::class, OwnsCurrentWorkspace::class])"
+      },
+      {
+       "blob": "5e921c9b71a5538b4711b30e7e5e99578ae10ca7",
+       "lines": "68",
+       "path": "routes/web.php",
+       "quote": "$invitationsRouter->post('/', 'WorkspaceInvitationsController@store')->name('store');"
+      }
+     ],
+     "text": {
+      "en": "The pages for managing users and invitations in a workspace are protected by access checks.",
+      "it": "Le pagine per gestire utenti e inviti dello spazio di lavoro sono protette da controlli di accesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a0ed9988fa6eb85408389504c844e589c481e164",
+       "lines": "43",
+       "path": "app/Http/Controllers/Auth/ApiTokenController.php",
+       "quote": "$newToken = Str::random(32);"
+      }
+     ],
+     "text": {
+      "en": "A new API token is a random string of 32 characters.",
+      "it": "Un nuovo token API è una stringa casuale di 32 caratteri."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.0.0.1"
+}

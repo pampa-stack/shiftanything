@@ -1,12 +1,12 @@
 {
  "checked": {
   "commit": "f759dc848ec986d82f294082ff14009e8c4e90a6",
-  "content_sha256": "05cf24dcd64ce65e57b66eac1414b2792c9f227823aa264079535c9c7cfe20e2"
+  "content_sha256": "7113ae79ce709d4235bff426cf8a9a8333b3c6ca858e211315693463d3764676"
  },
  "commit": "f759dc848ec986d82f294082ff14009e8c4e90a6",
  "design_none": {
-  "en": "The design section is empty: the only interface page shown in the code is the API token page, which uses layout components from the Sendportal package and does not define its own colors or themes.",
-  "it": "La sezione design resta vuota: l'unica pagina con interfaccia mostrata nel codice è quella dei token API, che usa componenti di layout del pacchetto Sendportal e non definisce colori o temi propri."
+  "en": "The repo has no colors, themes or styles of its own: the setup, profile and token views use layout components from a package.",
+  "it": "Nel repo non ci sono colori, temi o stili propri: le viste di setup, profilo e token usano componenti di layout di un pacchetto."
  },
  "faq": [
   {
@@ -29,8 +29,8 @@
   },
   {
    "answer": {
-    "en": "Settings live in the .env file in the app folder, copied from the .env.example template. The database named in DB_CONNECTION keeps the app data. Login sessions live in the sessions folder inside the framework folder of storage. Emails go through the mail service named in MAIL_MAILER, SMTP by default, which receives the messages sent. Paths are relative to the app folder.",
-    "it": "Le impostazioni stanno nel file .env della cartella dell'app, copiato dal modello .env.example. Il database indicato in DB_CONNECTION conserva i dati dell'app. Le sessioni di accesso stanno nella cartella sessions dentro la cartella framework dello storage. Le email passano dal servizio di posta indicato in MAIL_MAILER, di default SMTP, che riceve i messaggi inviati. I percorsi sono relativi alla cartella dell'app."
+    "en": "Settings live in the .env file in the app folder, copied from the .env.example template. The database named in DB_CONNECTION keeps the app data. The app keeps track of messages. Campaigns are sent through a third-party email sending service, which receives the messages to send. MAIL_MAILER is a separate setting. Paths are relative to the app folder.",
+    "it": "Le impostazioni stanno nel file .env della cartella dell'app, copiato dal modello .env.example. Il database indicato in DB_CONNECTION conserva i dati dell'app. L'app tiene traccia dei messaggi. Le campagne partono attraverso un servizio di invio email di terzi, che riceve i messaggi da inviare. MAIL_MAILER è un'impostazione separata. I percorsi sono relativi alla cartella dell'app."
    },
    "cites": [
     {
@@ -46,16 +46,16 @@
      "quote": "'default' => env('DB_CONNECTION', 'mysql'),"
     },
     {
-     "blob": "4e0f66cda64c5f324c991d95992a5792523f043a",
-     "lines": "62",
-     "path": "config/session.php",
-     "quote": "'files' => storage_path('framework/sessions'),"
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "email campaigns, message tracking, reports"
     },
     {
-     "blob": "54299aabf8ade237c98d2ab199f1c3624ae30f59",
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
      "lines": "16",
-     "path": "config/mail.php",
-     "quote": "'default' => env('MAIL_MAILER', 'smtp'),"
+     "path": "README.md",
+     "quote": "SendPortal integrates with"
     }
    ],
    "question": {
@@ -65,8 +65,8 @@
   },
   {
    "answer": {
-    "en": "You need a server running PHP 8.3 or later, the Laravel 13 framework and a MySQL database. By default queues are synchronous, so jobs run right away in the same process.",
-    "it": "Serve un server con PHP 8.3 o successivo, il framework Laravel 13 e un database MySQL. Di default le code sono sincrone, quindi i lavori girano subito nello stesso processo."
+    "en": "You need a server running PHP 8.3 or later and a MySQL or PostgreSQL database. Sending campaigns also requires a connected third-party email sending service. By default queues are synchronous, so jobs run right away in the same process.",
+    "it": "Serve un server con PHP 8.3 o successivo e un database MySQL o PostgreSQL. Per inviare le campagne serve anche un servizio di invio email di terzi collegato all'app. Di default le code sono sincrone, quindi i lavori girano subito nello stesso processo."
    },
    "cites": [
     {
@@ -76,16 +76,16 @@
      "quote": "\"php\": \"^8.3\","
     },
     {
-     "blob": "9de3798c1291f31058d56b38b8cdd89afd27405b",
-     "lines": "9",
-     "path": "composer.json",
-     "quote": "\"laravel/framework\": \"^13.0\","
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "33",
+     "path": "README.md",
+     "quote": "MySQL (≥ 5.7) or PostgreSQL (≥ 10)"
     },
     {
-     "blob": "1a8046e8129e280655fa41f36ae91f15ff9cd2be",
-     "lines": "47",
-     "path": "config/database.php",
-     "quote": "'driver' => 'mysql',"
+     "blob": "e5035178aae1f14111a27ba5e0f58dfa4f9f1753",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "SendPortal integrates with"
     },
     {
      "blob": "00b76d651812116a377978d7bda5df3a48c5f9ba",
@@ -344,12 +344,6 @@
      "cites": [
       {
        "blob": "c07f900055f578fdc161e9a611145132144b3baa",
-       "lines": "5",
-       "path": "routes/api.php",
-       "quote": "use App\\Http\\Middleware\\RequireWorkspace;"
-      },
-      {
-       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
        "lines": "9",
        "path": "routes/api.php",
        "quote": "Route::middleware(["
@@ -359,11 +353,23 @@
        "lines": "10",
        "path": "routes/api.php",
        "quote": "config('sendportal-host.throttle_middleware'),"
+      },
+      {
+       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
+       "lines": "14",
+       "path": "routes/api.php",
+       "quote": "Sendportal::apiRoutes();"
+      },
+      {
+       "blob": "c07f900055f578fdc161e9a611145132144b3baa",
+       "lines": "18",
+       "path": "routes/api.php",
+       "quote": "Sendportal::publicApiRoutes();"
       }
      ],
      "text": {
-      "en": "API routes go through a configurable request limit and the `RequireWorkspace` middleware.",
-      "it": "Le route API passano da un limite di richieste configurabile e dal middleware `RequireWorkspace`."
+      "en": "The API routes protected by the request limit and by RequireWorkspace are the ones in the authenticated group; `publicApiRoutes` stays outside that group.",
+      "it": "Le route API protette dal limite di richieste e da RequireWorkspace sono quelle del gruppo autenticato; `publicApiRoutes` resta fuori da quel gruppo."
      }
     },
     {
@@ -403,6 +409,18 @@
        "quote": "['name' => 'Environment File', 'completed' => false, 'handler' => Env::class, 'view' => Env::VIEW],"
       },
       {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "24",
+       "path": "app/Livewire/Setup.php",
+       "quote": "['name' => 'Application Key', 'completed' => false, 'handler' => Key::class, 'view' => Key::VIEW],"
+      },
+      {
+       "blob": "23222279193d4b6ac4a64a1e5df4a58cae248c66",
+       "lines": "26",
+       "path": "app/Livewire/Setup.php",
+       "quote": "['name' => 'Database Connection', 'completed' => false, 'handler' => Database::class, 'view' => Database::VIEW],"
+      },
+      {
        "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
        "lines": "29",
        "path": "app/Setup/Admin.php",
@@ -410,12 +428,18 @@
       }
      ],
      "text": {
-      "en": "On first opening, a guided setup prepares the settings file and then creates the administrator account.",
-      "it": "Alla prima apertura una procedura guidata prepara il file delle impostazioni e poi crea l'account amministratore."
+      "en": "On first opening, a step-by-step setup prepares the app: the steps include the settings file, the key, the database and the administrator account.",
+      "it": "Alla prima apertura una procedura guidata a passi prepara l'app: tra i passi ci sono il file delle impostazioni, la chiave, il database e l'account amministratore."
      }
     },
     {
      "cites": [
+      {
+       "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
+       "lines": "27",
+       "path": "app/Setup/Admin.php",
+       "quote": "public function run(?array $input): bool"
+      },
       {
        "blob": "098475aa4c2325aad2904b493f0ed9a5cb225662",
        "lines": "36",
@@ -430,8 +454,8 @@
       }
      ],
      "text": {
-      "en": "The person who creates the account also becomes the owner of a workspace, called a workspace.",
-      "it": "Chi crea l'account diventa anche proprietario di uno spazio di lavoro, chiamato workspace."
+      "en": "The account created by the setup procedure becomes the owner of the workspace created along with it.",
+      "it": "L'account creato dalla procedura di setup diventa proprietario dello spazio di lavoro creato con esso."
      }
     },
     {

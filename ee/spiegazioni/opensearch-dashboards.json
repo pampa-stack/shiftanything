@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "73911ce80af1364fa32301e220ec34910a58c0d3",
-  "content_sha256": "ab102f02ee3813f9ca5ea9ca6b53d27bd178c628bfcc57e8dae3681686c46e01"
+  "content_sha256": "5b10f42c3ee99d1effa51c83dcc805535ab095980a423595f4572818c878aa2e"
  },
  "commit": "73911ce80af1364fa32301e220ec34910a58c0d3",
  "faq": [
@@ -31,21 +31,21 @@
   },
   {
    "answer": {
-    "en": "Settings are in the file opensearch_dashboards.yml, inside the config folder of the project. Saved searches, visualizations and dashboards go to the OpenSearch index named in that file, so they stay on the cluster and not on the app's computer. The telemetry document says these features have not been enabled yet. The same file has an option to turn off search usage telemetry.",
-    "it": "Le impostazioni stanno nel file opensearch_dashboards.yml, nella cartella config del progetto. Le ricerche, le visualizzazioni e le dashboard salvate finiscono nell'indice di OpenSearch indicato in quel file, quindi nel cluster e non sul computer dell'app. Il documento sulla telemetria dice che queste funzioni non sono ancora attive. Nel file c'è anche un'opzione per disattivare la telemetria d'uso delle ricerche."
+    "en": "Settings are in the file opensearch_dashboards.yml, in the config folder. Saved searches and dashboards go to the OpenSearch index named there. The OpenSearch online maps service is included by default in the maps_legacy plugin. The telemetry document says these features are not yet enabled, and the telemetry plugin has a manifest named opensearch_dashboards_back.json. The comment on search usage telemetry says turning it off reduces the load on the OpenSearch cluster.",
+    "it": "Le impostazioni stanno nel file opensearch_dashboards.yml, nella cartella config. Ricerche e dashboard salvate vanno nell'indice OpenSearch indicato lì. Il servizio di mappe online di OpenSearch è incluso di default nel plugin maps_legacy. Il documento sulla telemetria dice che le funzioni non sono ancora attive, e il plugin telemetry ha un manifest chiamato opensearch_dashboards_back.json. Il commento sulla telemetria d'uso delle ricerche dice che disattivarla serve a ridurre il carico sul cluster OpenSearch."
    },
    "cites": [
-    {
-     "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
-     "lines": "1",
-     "path": "config/opensearch_dashboards.yml",
-     "quote": "# OpenSearch Dashboards is served by a back end server."
-    },
     {
      "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
      "lines": "28",
      "path": "config/opensearch_dashboards.yml",
      "quote": "# OpenSearch Dashboards uses an index in OpenSearch to store saved searches, visualizations and"
+    },
+    {
+     "blob": "4ed5b4522c12497556826275280bc9a9d93159b1",
+     "lines": "36",
+     "path": "src/plugins/maps_legacy/config.ts",
+     "quote": "includeOpenSearchMapsService: schema.boolean({ defaultValue: true }),"
     },
     {
      "blob": "1669c29abb8bb282fec792f3ea5fffe1b0eb95ef",
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "It needs an OpenSearch cluster to read data from and a web browser to use the interface. The package requires Node.js from 14.20.1 up to 23, not included. The project Dockerfile runs apt-get commands on a Node base image.",
-    "it": "Serve un cluster OpenSearch da cui leggere i dati e un browser web per usare l'interfaccia. Il pacchetto richiede Node.js in una versione tra la 14.20.1 e la 23, esclusa. Il file Dockerfile del progetto esegue comandi apt-get su un'immagine di base Node."
+    "en": "You need an OpenSearch cluster to read data from and a web browser to use the app. The package declares Node.js versions from 14.20.1 up to and including 22.",
+    "it": "Servono un cluster OpenSearch da cui leggere i dati e un browser web per usare l'app. Il pacchetto dichiara versioni di Node.js da 14.20.1 fino alla 22 compresa."
    },
    "cites": [
     {
@@ -78,22 +78,16 @@
      "quote": "\"node\": \">=14.20.1 <23\","
     },
     {
-     "blob": "76469502c4ed3cc9b46298844b88ffc777837c00",
-     "lines": "5",
-     "path": "Dockerfile",
-     "quote": "RUN apt-get update &&"
+     "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+     "lines": "3",
+     "path": "package.json",
+     "quote": "\"description\": \"OpenSearch Dashboards is a browser based analytics"
     },
     {
      "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
      "lines": "25",
      "path": "config/opensearch_dashboards.yml",
      "quote": "The URLs of the OpenSearch instances to use for all your queries."
-    },
-    {
-     "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
-     "lines": "3",
-     "path": "package.json",
-     "quote": "\"description\": \"OpenSearch Dashboards is a browser based analytics"
     }
    ],
    "question": {
@@ -240,8 +234,8 @@
       }
      ],
      "text": {
-      "en": "The server has two methods: setup, which prepares the services, and start, which starts them.",
-      "it": "L'avvio del server ha due metodi: setup, che prepara i servizi, e start, che li avvia."
+      "en": "Among the server's methods are setup, which prepares the services, and start, which starts them.",
+      "it": "Tra i metodi del server ci sono setup, che prepara i servizi, e start, che li avvia."
      }
     },
     {
@@ -310,8 +304,8 @@
       }
      ],
      "text": {
-      "en": "The `theme_tags` file imports tags from the shared package and exposes `parseThemeTags`, which splits a comma-separated string into tags.",
-      "it": "Il file `theme_tags` importa i tag dal pacchetto condiviso e offre `parseThemeTags`, che divide una stringa separata da virgole."
+      "en": "For developers, the `theme_tags` file imports tags from the shared package and exposes `parseThemeTags`, which splits a comma-separated string.",
+      "it": "Per chi sviluppa, il file `theme_tags` importa i tag dal pacchetto condiviso e offre `parseThemeTags`, che divide una stringa separata da virgole."
      }
     },
     {
@@ -330,8 +324,8 @@
       }
      ],
      "text": {
-      "en": "The guide says to change `DEFAULT_THEME_VERSION` to choose the default theme version.",
-      "it": "La guida indica di cambiare `DEFAULT_THEME_VERSION` per scegliere la versione di tema predefinita."
+      "en": "For developers, the guide says to change `DEFAULT_THEME_VERSION` to choose the default theme version.",
+      "it": "Per chi sviluppa, la guida indica di cambiare `DEFAULT_THEME_VERSION` per scegliere la versione di tema predefinita."
      }
     },
     {
@@ -350,8 +344,8 @@
       }
      ],
      "text": {
-      "en": "Theme tags must match entry SCSS files, and the optimizer builds one CSS file per combination of mode and theme.",
-      "it": "I tag di tema devono corrispondere a file SCSS di ingresso, e l'ottimizzatore produce un file CSS per ciascuna combinazione di modalità e tema."
+      "en": "For developers, theme tags must match entry SCSS files, and the optimizer builds one CSS file per combination of mode and theme.",
+      "it": "Per chi sviluppa, i tag di tema devono corrispondere a file SCSS di ingresso, e l'ottimizzatore produce un file CSS per ciascuna combinazione di modalità e tema."
      }
     },
     {
@@ -364,8 +358,8 @@
       }
      ],
      "text": {
-      "en": "The guide says that the JSON theme variables should not be used directly by other components.",
-      "it": "La guida dice che le variabili di tema in JSON non andrebbero usate direttamente da altri componenti."
+      "en": "For developers, the guide says that the JSON theme variables should not be used directly by other components.",
+      "it": "Per chi sviluppa, la guida dice che le variabili di tema in JSON non andrebbero usate direttamente da altri componenti."
      }
     }
    ],
@@ -380,8 +374,8 @@
       }
      ],
      "text": {
-      "en": "Each theme comes in a light and a dark version.",
-      "it": "Ciascun tema esiste in versione chiara e in versione scura."
+      "en": "For developers, each theme comes in a light and a dark version.",
+      "it": "Per chi sviluppa, ciascun tema esiste in versione chiara e in versione scura."
      }
     },
     {
@@ -394,8 +388,8 @@
       }
      ],
      "text": {
-      "en": "The starting theme is the version named v8 in the code.",
-      "it": "Il tema di partenza è la versione chiamata v8 nel codice."
+      "en": "For developers, the starting theme is the version named v8 in the code.",
+      "it": "Per chi sviluppa, il tema di partenza è la versione chiamata v8 nel codice."
      }
     },
     {
@@ -414,8 +408,8 @@
       }
      ],
      "text": {
-      "en": "The configuration file can set dark mode and the theme version.",
-      "it": "Nel file di configurazione si possono impostare la modalità scura e la versione del tema."
+      "en": "For developers, the server configuration file can set dark mode and the theme version.",
+      "it": "Per chi sviluppa, il file di configurazione del server può impostare la modalità scura e la versione del tema."
      }
     },
     {
@@ -428,8 +422,8 @@
       }
      ],
      "text": {
-      "en": "Images and logos change between light and dark, not between themes.",
-      "it": "Le immagini e i loghi cambiano tra chiaro e scuro, non tra un tema e l'altro."
+      "en": "For developers, images and logos change between light and dark, not between themes.",
+      "it": "Per chi sviluppa, le immagini e i loghi cambiano tra chiaro e scuro, non tra un tema e l'altro."
      }
     }
    ]

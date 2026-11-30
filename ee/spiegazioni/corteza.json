@@ -1,14 +1,14 @@
 {
  "checked": {
   "commit": "1efa247161219536392f1a48bc85e15f80488a92",
-  "content_sha256": "a0f04974b6e6c929215b32ab7fd8ffc3b02792422d9cceddcebb86e07e797a17"
+  "content_sha256": "21f28e6bc1941b1887ec9f8f52f0de3d4907883d3ce435861da952f947b5af92"
  },
  "commit": "1efa247161219536392f1a48bc85e15f80488a92",
  "faq": [
   {
    "answer": {
-    "en": "Corteza is a server for building apps that manage data: modules made of records, automatic workflows and permissions for the people who use the app. The web apps enabled by default are administration, composition, workflows, reports and privacy.",
-    "it": "Corteza è un server per costruire app che gestiscono dati: moduli fatti di record, flussi di lavoro automatici e permessi per chi usa l'app. Le app web attive di default sono amministrazione, composizione, flussi, report e privacy."
+    "en": "Corteza is a server for building apps that manage data: modules made of records, automatic workflows and permissions for the people who use the app. The list of web apps planned in the example configuration is administration, composition, workflows, reports and privacy.",
+    "it": "Corteza è un server per costruire app che gestiscono dati: moduli fatti di record, flussi di lavoro automatici e permessi per chi usa l'app. L'elenco delle app web previsto nella configurazione di esempio è amministrazione, composizione, flussi, report e privacy."
    },
    "cites": [
     {
@@ -43,8 +43,8 @@
   },
   {
    "answer": {
-    "en": "Records are kept in the database named by the DB_DSN variable. Uploaded files go to the folder set by STORAGE_PATH, by default a folder called store. If you set the error-reporting variable, error data can be sent to an outside service. Emails go through an SMTP server that you configure or that a provider runs.",
-    "it": "I record stanno nel database indicato dalla variabile DB_DSN. I file caricati vanno nella cartella indicata da STORAGE_PATH, di default una cartella chiamata store. Se imposti la variabile della segnalazione errori, i dati di errore possono andare a un servizio esterno. Le email passano da un server SMTP che configuri tu o che sia di un fornitore."
+    "en": "Records are kept in the database named by the DB_DSN variable. Uploaded files go to the data folder set by STORAGE_PATH in the server image; in the example configuration the path is the store folder inside var. If the object storage integration is configured, files go to a cloud archive instead of local storage.",
+    "it": "I record stanno nel database indicato dalla variabile DB_DSN. I file caricati vanno nella cartella data indicata da STORAGE_PATH nell'immagine del server; nella configurazione di esempio il percorso è la cartella store dentro var. Se si configura l'integrazione di archiviazione a oggetti, i file vanno in un archivio cloud invece che in locale."
    },
    "cites": [
     {
@@ -54,22 +54,22 @@
      "quote": "Connection pool and retry settings can be added to the query string of the DSN"
     },
     {
-     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
-     "lines": "1037",
-     "path": "server/.env.example",
-     "quote": "Location where uploaded files are stored."
+     "blob": "11d0e6c1dee3ab49ac8cd94106a81ca249095eda",
+     "lines": "35",
+     "path": "server/Dockerfile",
+     "quote": "ENV STORAGE_PATH \"/data\""
     },
     {
      "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
-     "lines": "1127",
+     "lines": "1040",
      "path": "server/.env.example",
-     "quote": "Set to enable Sentry client."
+     "quote": "STORAGE_PATH=var/store"
     },
     {
      "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
-     "lines": "332",
+     "lines": "1032",
      "path": "server/.env.example",
-     "quote": "Configure your local SMTP server or use one of the available providers."
+     "quote": "The MinIO integration allows you to replace local storage with cloud storage"
     }
    ],
    "question": {
@@ -450,6 +450,26 @@
      "text": {
       "en": "`Activate` starts the internal services and the watchers that keep listening.",
       "it": "`Activate` avvia i servizi interni e i watcher che restano in ascolto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+       "lines": "1127",
+       "path": "server/.env.example",
+       "quote": "Set to enable Sentry client."
+      },
+      {
+       "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+       "lines": "332",
+       "path": "server/.env.example",
+       "quote": "Configure your local SMTP server or use one of the available providers."
+      }
+     ],
+     "text": {
+      "en": "The server can send errors to an outside service when error reporting is enabled, and it can send emails through an SMTP server you configure.",
+      "it": "Il server può inviare errori a un servizio esterno quando la segnalazione è attivata, e può inviare email tramite un server SMTP che configuri."
      }
     }
    ],

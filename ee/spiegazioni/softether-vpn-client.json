@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "7d831acbfb967bdbbb17c9e579abdda380644148",
-  "content_sha256": "126652bdcf58594be1a047f3ad106b5253c681cef7cfd455180eb23cfbefcf0e"
+  "content_sha256": "301367d08490e95fbca2f96aa16d5e97239e8bf71463f6268bfca2f2d2293e09"
  },
  "commit": "7d831acbfb967bdbbb17c9e579abdda380644148",
  "faq": [
@@ -79,10 +79,16 @@
   },
   {
    "answer": {
-    "en": "You need a Windows computer from Windows 98 onward, as the startup message in the code says. On macOS you also need the virtual network driver, otherwise the program shows a warning and closes. You also need a SoftEther VPN server, with address and account, to connect to.",
-    "it": "Serve un computer Windows dalla versione 98 in su, come indica il messaggio di avvio del codice. Su macOS serve anche il driver di rete virtuale, altrimenti il programma mostra un avviso e si chiude. Serve poi un server SoftEther VPN, con indirizzo e account, a cui connettersi."
+    "en": "The program has a Windows version: only on Windows does it check that the system version is supported (the message mentions old and recent Windows releases). On macOS it needs the virtual network driver tun and tap, otherwise the program shows a warning and closes. It needs a SoftEther VPN server with address and account.",
+    "it": "Il programma ha una versione per Windows: solo su Windows controlla che la versione del sistema sia supportata, e il messaggio del codice cita versioni vecchie e recenti di Windows. Su macOS serve il driver di rete virtuale tun e tap, altrimenti il programma mostra un avviso e si chiude. Serve un server SoftEther VPN con indirizzo e account."
    },
    "cites": [
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "11052",
+     "path": "src/Cedar/Client.c",
+     "quote": "if (OS_IS_WINDOWS(info->OsType))"
+    },
     {
      "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
      "lines": "11060",
@@ -286,6 +292,12 @@
      "cites": [
       {
        "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "11052",
+       "path": "src/Cedar/Client.c",
+       "quote": "if (OS_IS_WINDOWS(info->OsType))"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
        "lines": "11047",
        "path": "src/Cedar/Client.c",
        "quote": "void CiCheckOs()"
@@ -298,8 +310,8 @@
       }
      ],
      "text": {
-      "en": "At startup the program checks the Windows version and, if it is not supported, shows a warning and closes.",
-      "it": "All'avvio il programma controlla la versione di Windows e, se non è supportata, mostra un avviso e si chiude."
+      "en": "At startup, if the system is Windows, the program checks that the version is supported and otherwise shows a warning and closes.",
+      "it": "All'avvio, se il sistema è Windows, il programma controlla che la versione sia supportata e altrimenti mostra un avviso e si chiude."
      }
     }
    ]

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "8a61deea47da83b9556764fa37ba790ba41908d4",
-  "content_sha256": "994d2466043c7d378397b11db99791bdea38be9ec8911266a0a981160eebd4d4"
+  "content_sha256": "3c10c7986422062d20bf9791d431c4df59d7b12a3551e19452439a3c6cc8c6f1"
  },
  "commit": "8a61deea47da83b9556764fa37ba790ba41908d4",
  "faq": [
@@ -31,16 +31,10 @@
   },
   {
    "answer": {
-    "en": "Settings are saved as app preferences on the Mac. The colour name cache sits in the user's Application Support folder on macOS. Over the internet, Pika checks for updates automatically, a setting that is on by default, and downloads the colour name list from a third-party service.",
-    "it": "Le impostazioni sono salvate come preferenze dell'app sul Mac. La cache dei nomi dei colori sta nella cartella Application Support dell'utente su macOS. Verso internet Pika controlla gli aggiornamenti in automatico, impostazione attiva di default, e scarica la lista dei nomi dei colori da un servizio di terzi."
+    "en": "The colour name cache sits in the user's Application Support folder on macOS. The api.color.pizza service is queried at launch and then periodically. In the build with updates, Pika sets up automatic checks for new versions.",
+    "it": "La cache dei nomi dei colori sta nella cartella Application Support dell'utente su macOS. Il servizio api.color.pizza viene interrogato all'avvio e poi periodicamente. Nella build con aggiornamenti, Pika prepara il controllo automatico delle nuove versioni."
    },
    "cites": [
-    {
-     "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
-     "lines": "142",
-     "path": "Pika/Constants/Defaults.swift",
-     "quote": "static let colorHistory = Key<[ColorPair]>"
-    },
     {
      "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
      "lines": "319",
@@ -48,16 +42,22 @@
      "quote": "FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)"
     },
     {
-     "blob": "e02ccd6d2f79b4e14756ca16ff18bdb0fc1b0330",
-     "lines": "56",
-     "path": "Pika/Info.plist",
-     "quote": "SUEnableAutomaticChecks"
-    },
-    {
      "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
      "lines": "72",
      "path": "Pika/Services/LoadColors.swift",
      "quote": "private let apiBase"
+    },
+    {
+     "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+     "lines": "115",
+     "path": "Pika/Services/LoadColors.swift",
+     "quote": "Kicks off the first refresh, then keeps the data current"
+    },
+    {
+     "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+     "lines": "87",
+     "path": "Pika/AppDelegate.swift",
+     "quote": "let updateController = UpdateController(delegate: self)"
     }
    ],
    "question": {
@@ -254,12 +254,6 @@
      "cites": [
       {
        "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
-       "lines": "27",
-       "path": "Pika/Services/LoadColors.swift",
-       "quote": "Loads the colour list bundled with the app"
-      },
-      {
-       "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
        "lines": "47",
        "path": "Pika/Services/LoadColors.swift",
        "quote": "A snapshot list is bundled with the app"
@@ -269,11 +263,23 @@
        "lines": "49",
        "path": "Pika/Services/LoadColors.swift",
        "quote": "the currently-selected list is refreshed from the network"
+      },
+      {
+       "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+       "lines": "75",
+       "path": "Pika/Services/LoadColors.swift",
+       "quote": "private let refreshInterval: TimeInterval = 6 * 60 * 60"
+      },
+      {
+       "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+       "lines": "160",
+       "path": "Pika/Services/LoadColors.swift",
+       "quote": "refresh at most twice an hour"
       }
      ],
      "text": {
-      "en": "The colour name list starts from the file bundled with the app and is refreshed from the internet at launch.",
-      "it": "La lista dei nomi dei colori parte dal file incluso nell'app e viene aggiornata da internet all'avvio."
+      "en": "The colour name list starts from the file bundled with the app and is refreshed from the internet, among other times at launch, periodically and when the app becomes active again.",
+      "it": "La lista dei nomi dei colori parte dal file incluso nell'app, viene aggiornata da internet tra l'altro all'avvio, periodicamente e quando l'app torna attiva."
      }
     },
     {
@@ -444,14 +450,20 @@
       },
       {
        "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
+       "lines": "14",
+       "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
+       "quote": "let bgColor = Color.pikaControlBackground(for: colorScheme)"
+      },
+      {
+       "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
        "lines": "35",
        "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
        "quote": "foregroundStyle(fgColor.opacity(0.8))"
       }
      ],
      "text": {
-      "en": "Round buttons are white in dark mode and black in light mode, slightly see-through.",
-      "it": "I pulsanti rotondi sono bianchi con il tema scuro e neri con il tema chiaro, leggermente trasparenti."
+      "en": "Round buttons have a circle filled with the control background grey, and the icon is white in dark mode and black in light mode.",
+      "it": "I pulsanti rotondi hanno un cerchio riempito con il grigio di sfondo dei controlli, e l'icona è bianca nel tema scuro e nera in quello chiaro."
      }
     },
     {
@@ -541,15 +553,15 @@
     {
      "cites": [
       {
-       "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
-       "lines": "142",
-       "path": "Pika/Constants/Defaults.swift",
-       "quote": "static let colorHistory = Key<[ColorPair]>"
+       "blob": "95db15e8daa837421bed2f20e6195f209aa51b57",
+       "lines": "13",
+       "path": "Pika/Services/Eyedroppers.swift",
+       "quote": "if let latest = Defaults[.palettes].first?.pairs.first {"
       }
      ],
      "text": {
-      "en": "The `colorHistory` key holds a list of colour pairs.",
-      "it": "La chiave `colorHistory` contiene una lista di coppie di colori."
+      "en": "At launch the app reads the first pair of the `palettes` list to set the starting colours.",
+      "it": "All'avvio l'app legge la prima coppia della lista `palettes` per impostare i colori di partenza."
      }
     }
    ],

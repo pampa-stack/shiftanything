@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "4ded890fd4fb48f539ea95bf52911942b9269cb1",
-  "content_sha256": "55f2c4925d295e081234eb73046e6ddc78c427de4dbd5a9efbd1ab9a8887cdc2"
+  "content_sha256": "5ffb5f63304d1ed648619ccedb628757863513b4521af442463d514c0187e7f1"
  },
  "commit": "4ded890fd4fb48f539ea95bf52911942b9269cb1",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Settings live in the configuration folder, which on Linux is the .config folder inside the home directory. The default repository, where the copies go, is the .plakar folder in the home directory. At startup the program checks a releases feed for security updates, on by default, and this can be turned off. It can also download package recipes from web addresses.",
-    "it": "Le impostazioni stanno nella cartella di configurazione, che su Linux è la cartella .config dentro la home. Il deposito predefinito, dove vanno le copie, è la cartella .plakar nella home. All'avvio il programma controlla un feed di rilasci per gli aggiornamenti di sicurezza, attivo di default, che si può disattivare. Può anche scaricare ricette di pacchetti da indirizzi web."
+    "en": "Settings are kept in the plakar folder inside .config, on Linux. The default repository, where the copies go, is the .plakar folder in the home directory. If the user has logged in, after commands such as backup, check, restore and sync the program can send a report to the plakar service. The update check is on by default, at most once in 24 hours, and can be turned off.",
+    "it": "Le impostazioni stanno nella cartella plakar dentro .config, su Linux. Il deposito predefinito, dove vanno le copie, è la cartella .plakar nella home. Se l'utente ha fatto l'accesso, dopo comandi come backup, check, restore e sync il programma può inviare un report al servizio di plakar. Il controllo aggiornamenti è attivo di default, al massimo una volta in 24 ore, e si può disattivare."
    },
    "cites": [
     {
@@ -48,16 +48,16 @@
      "quote": "repositoryPath = \"fs:\" + filepath.Join(userDefault.HomeDir, \".plakar\")"
     },
     {
+     "blob": "bc509ebe272f4361d3027768192aba1534a824db",
+     "lines": "102",
+     "path": "reporting/reporting.go",
+     "quote": "token, _ := reporter.ctx.GetCookies().GetAuthToken()"
+    },
+    {
      "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
      "lines": "539",
      "path": "main.go",
      "quote": "By default, plakar checks for security updates on the releases feed once every 24h."
-    },
-    {
-     "blob": "5f92272a0073d4e1f6171fa5c4a69442a1c332f9",
-     "lines": "17",
-     "path": "subcommands/pkg/fetch.go",
-     "quote": "res, err := http.Get(name)"
     }
    ],
    "question": {
@@ -67,27 +67,27 @@
   },
   {
    "answer": {
-    "en": "You need the plakar program on a computer, used from a terminal or from the web interface in a browser. The code has a cache folder path specific to Windows and a background process, cached, that rebuilds the repository state. Remote storage needs network access and CA certificates on the system.",
-    "it": "Serve il programma plakar su un computer, usato da terminale o dal browser con la web UI. Il codice prevede una cartella cache specifica per Windows e un processo di fondo, cached, che ricostruisce lo stato del deposito. Per gli archivi remoti servono la rete e i certificati CA di sistema."
+    "en": "You need the plakar program, used from a terminal. The web interface is optional and is a separate command. Remote repositories, reached through integrations, need a network connection. The code also handles Windows paths.",
+    "it": "Serve il programma plakar, da usare dal terminale. L'interfaccia web è facoltativa ed è un comando separato. Per i depositi remoti, tramite integrazioni, serve una connessione di rete. Il codice gestisce anche i percorsi di Windows."
    },
    "cites": [
     {
      "blob": "00b40b864a77dc62f7017d5e958635f575769ae1",
-     "lines": "268",
+     "lines": "295",
      "path": "utils/utils.go",
-     "quote": "cacheDir = os.Getenv(\"LocalAppData\")"
+     "quote": "configDir = os.Getenv(\"LocalAppData\")"
     },
     {
-     "blob": "48618e2fe1a17bba179160d45eae0bde092e9ccf",
-     "lines": "49",
-     "path": "cached/cached.go",
-     "quote": "client, err := newClient(ctx, filepath.Join(ctx.CacheDir, \"cached.sock\"), false)"
+     "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+     "lines": "189",
+     "path": "main.go",
+     "quote": "renderer = tui.New(ctx)"
     },
     {
-     "blob": "531193107c7e9686abf41aa100d1b96eff4d9bdc",
-     "lines": "26",
-     "path": "Dockerfile",
-     "quote": "CA certificates for HTTPS connections to remote repositories"
+     "blob": "0838876fefb8366fed5bfa4fbfe82bf9b1331fd8",
+     "lines": "47",
+     "path": "subcommands/ui/ui.go",
+     "quote": "return &Ui{} }, 0, \"ui\")"
     },
     {
      "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
@@ -248,8 +248,8 @@
       }
      ],
      "text": {
-      "en": "When the terminal is interactive the text interface is used; otherwise the plain output is used.",
-      "it": "Se il terminale è interattivo viene usata l'interfaccia a testo; altrimenti si usa l'output semplice."
+      "en": "When the terminal is interactive the text interface is used, unless options such as silent, stdio, quiet or trace force the plain output.",
+      "it": "Se il terminale è interattivo viene usata l'interfaccia a testo, a meno che opzioni come silent, stdio, quiet o trace forzino l'output semplice."
      }
     }
    ]
@@ -278,8 +278,8 @@
       }
      ],
      "text": {
-      "en": "The `components-DLioOiRN` file sets `--xy-node-background-color-default` for the light theme and, inside the `dark` class, for the dark theme.",
-      "it": "Il file `components-DLioOiRN` imposta `--xy-node-background-color-default` per il tema chiaro e, dentro la classe `dark`, per quello scuro."
+      "en": "The `components-DLioOiRN` file sets `--xy-node-background-color-default`: these are default values of a third-party graph library, for the light theme and, inside the `dark` class, for the dark theme.",
+      "it": "Il file `components-DLioOiRN` imposta `--xy-node-background-color-default`: sono valori predefiniti di una libreria di grafi di terzi, per il tema chiaro e, dentro la classe `dark`, per quello scuro."
      }
     },
     {
@@ -292,8 +292,8 @@
       }
      ],
      "text": {
-      "en": "Nodes take their corner radius from a variable, `--xy-node-border-radius-default`, set to 3 pixels.",
-      "it": "I nodi prendono il raggio degli angoli da una variabile, `--xy-node-border-radius-default`, impostata a 3 pixel."
+      "en": "Nodes take their corner radius from `--xy-node-border-radius-default`, set to 3 pixels: this is a default of the third-party graph library, not a project design choice.",
+      "it": "I nodi prendono il raggio degli angoli da `--xy-node-border-radius-default`, impostato a 3 pixel: è un valore predefinito della libreria di grafi di terzi, non una scelta di design del progetto."
      }
     },
     {
@@ -340,12 +340,18 @@
       }
      ],
      "text": {
-      "en": "For graph nodes in the web interface, the background is white in the light theme and dark grey in the dark theme.",
-      "it": "Nei nodi dei grafi della web UI lo sfondo è bianco nel tema chiaro e grigio scuro nel tema scuro."
+      "en": "In the web interface graphs, nodes have a white background in the light theme and dark grey in the dark theme: these are default values of a third-party graph library bundled in, not design choices of the project.",
+      "it": "Nei grafi della web UI, i nodi hanno sfondo bianco nel tema chiaro e grigio scuro nel tema scuro: sono valori predefiniti di una libreria di grafi di terzi inclusa nel bundle, non scelte di design del progetto."
      }
     },
     {
      "cites": [
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "16",
+       "path": "ui/tui/view.go",
+       "quote": "Foreground(lipgloss.Color(\"#FF0000\"))"
+      },
       {
        "blob": "24241f10a975d6a0c470541454b1951199501abf",
        "lines": "17",
@@ -357,11 +363,17 @@
        "lines": "18",
        "path": "ui/tui/view.go",
        "quote": "Foreground(lipgloss.Color(\"1\")) // red"
+      },
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "19",
+       "path": "ui/tui/view.go",
+       "quote": "Foreground(lipgloss.Color(\"8\")) // gray (optional)"
       }
      ],
      "text": {
-      "en": "In the text interface there are few colors: green for a positive result, red for errors.",
-      "it": "Nell'interfaccia a testo i colori sono pochi: verde per l'esito positivo, rosso per gli errori."
+      "en": "In the text interface the colors are few: among them are green for a positive result, red for errors, a red cross mark and a muted grey.",
+      "it": "Nell'interfaccia a testo i colori sono pochi: tra i colori ci sono il verde per l'esito positivo, il rosso per gli errori, una crocetta rossa e un grigio attenuato."
      }
     },
     {

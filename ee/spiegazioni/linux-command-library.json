@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "7fd306ec589905d4c688292a9ffb3de301088485",
-  "content_sha256": "b009f5ac77717e98e1c3b01bc58d11c8098c542c406f4eb475df005d2bee0c4c"
+  "content_sha256": "f0f4d9ee2826c57613e5a24f7b13b7b8b6ba95cbab8d67e192093b9c55fdefc0"
  },
  "commit": "7fd306ec589905d4c688292a9ffb3de301088485",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Settings are in the config.toml file, inside the lcl folder of the user configuration directory: on Linux that is the folder given by XDG_CONFIG_HOME or, if that variable is empty, the .config folder in the home directory. The desktop theme is read from local files. The README says the app works offline and includes no tracking software.",
-    "it": "Le impostazioni stanno nel file config.toml, dentro la cartella lcl della configurazione utente: su Linux è la cartella indicata da XDG_CONFIG_HOME oppure, se questa variabile è vuota, la cartella .config nella home. Il tema del desktop viene letto da file locali. Il README dichiara che l'app funziona offline e non contiene software di tracciamento."
+    "en": "In the Linux graphical version, settings are in the config.toml file, in the lcl folder of the user configuration directory. The Omarchy theme is read from local folders. The other variants have their own settings system: on Android the androidx.preference dependency is declared in the viewmodels module. The README says the app works offline and includes no tracking software.",
+    "it": "Nella versione grafica per Linux le impostazioni stanno nel file config.toml, nella cartella lcl della configurazione utente. Il tema Omarchy viene letto da cartelle locali. Le altre varianti hanno un proprio sistema di impostazioni: per Android è dichiarata la dipendenza androidx.preference nel modulo viewmodels. Il README dichiara che l'app funziona offline e non contiene software di tracciamento."
    },
    "cites": [
     {
@@ -42,16 +42,16 @@
      "quote": "return base + \"/lcl/config.toml\";"
     },
     {
-     "blob": "68831e741f3699b49de3ed82d73d03172d893b4d",
-     "lines": "10",
-     "path": "linuxApp/src/AppConfig.cpp",
-     "quote": "const QString base = xdg.isEmpty() ? QDir::homePath() + \"/.config\" : QString::fromUtf8(xdg);"
-    },
-    {
      "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
      "lines": "19",
      "path": "linuxApp/src/OmarchyTheme.cpp",
      "quote": "dirs << home + \"/.local/state/omarchy/current/theme\";"
+    },
+    {
+     "blob": "ab3cc70c70a7d0425dcaae527bd0b233e1098aae",
+     "lines": "72",
+     "path": "viewmodels/build.gradle.kts",
+     "quote": "implementation(libs.androidx.preference)"
     },
     {
      "blob": "f83b776de774f8197789dbe359b8320f610686e0",
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a computer with Linux, macOS or Windows for the terminal and window versions, or an Android phone. No internet connection is needed because the content is included in the program, so no external services such as databases or queues are required.",
-    "it": "Serve un computer con Linux, macOS o Windows per la versione da terminale e per quella grafica, oppure un telefono Android. Non serve una connessione a internet, perché i contenuti sono inclusi nel programma, quindi non servono servizi esterni come database o code."
+    "en": "You need a computer with Linux, macOS or Windows for the terminal and graphical versions, or an Android or iOS phone. The README says no internet connection is needed, so no online services such as databases or queues are required.",
+    "it": "Serve un computer con Linux, macOS o Windows per la versione da terminale e per quella grafica, oppure un telefono Android o iOS. Il README dichiara che non serve una connessione internet, quindi non servono servizi online come database o code."
    },
    "cites": [
     {
@@ -79,15 +79,9 @@
     },
     {
      "blob": "f83b776de774f8197789dbe359b8320f610686e0",
-     "lines": "42",
+     "lines": "1",
      "path": "README.md",
-     "quote": "### Android screenshots"
-    },
-    {
-     "blob": "fb0b9e1a19f3b9b4641f4742aeff5027fed0a158",
-     "lines": "48",
-     "path": "cli/build.gradle.kts",
-     "quote": "val generateEmbeddedAssets ="
+     "quote": "Linux Command Library (Android+iOS+Desktop GUI and CLI+Web)"
     },
     {
      "blob": "f83b776de774f8197789dbe359b8320f610686e0",
@@ -237,11 +231,23 @@
        "lines": "48",
        "path": "cli/build.gradle.kts",
        "quote": "val generateEmbeddedAssets ="
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "54",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "Markdown assets to install"
+      },
+      {
+       "blob": "bb9f37bf9b2ae2b0ed1df9f9546d23a18abb5e49",
+       "lines": "60",
+       "path": "linuxApp/CMakeLists.txt",
+       "quote": "install(DIRECTORY \"${LCL_ASSETS_DIR}/\" DESTINATION"
       }
      ],
      "text": {
-      "en": "Command and basics texts are separate text files that are embedded into the program during the build.",
-      "it": "I testi dei comandi e delle basi sono file di testo separati, inseriti nel programma durante la compilazione."
+      "en": "In the command-line program, the command texts are embedded into the program during the build; the Linux GUI installs them as files in a shared data folder.",
+      "it": "Nella riga di comando i testi dei comandi sono inseriti nel programma durante la compilazione; la GUI per Linux li installa come file in una cartella di condivisione."
      }
     },
     {
@@ -377,35 +383,47 @@
        "quote": "val darkColors = darkColorScheme("
       },
       {
-       "blob": "8c10b0365ab00031c72197aba452706c630127f8",
-       "lines": "65",
-       "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
-       "quote": "val lightColors = lightColorScheme("
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "77",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "m_background = colorOf(colors, \"background\", \"#1a1b26\");"
+      },
+      {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "82",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "m_accent = colorOf(colors, \"accent\", \"#7aa2f7\");"
       }
      ],
      "text": {
-      "en": "The brand color is red, and the app has both a light and a dark version.",
-      "it": "Il colore di marca è un rosso, e l'app ha sia una versione chiara sia una scura."
+      "en": "The brand red and the light and dark themes apply to the Compose app, that is Android and desktop. The Linux GUI, without an external theme, uses a fixed dark palette with a blue accent.",
+      "it": "Il rosso di marca e i temi chiaro e scuro valgono per l'app Compose, cioè Android e desktop. La GUI per Linux, senza un tema esterno, usa una palette scura fissa con accento blu."
      }
     },
     {
      "cites": [
       {
+       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
+       "lines": "11",
+       "path": "linuxApp/src/OmarchyTheme.cpp",
+       "quote": "Omarchy 4 first, then the Omarchy 3 location, then an explicit override for testing."
+      },
+      {
+       "blob": "9d0e03815146001fea07f9f117a1f178559988a9",
+       "lines": "34",
+       "path": "linuxApp/src/AppConfig.h",
+       "quote": "bool m_followOmarchy = true;"
+      },
+      {
        "blob": "dae5cef88fe520cd007a572573c8d778a6092c63",
        "lines": "19",
        "path": "linuxApp/src/OmarchyTheme.h",
        "quote": "Every key is optional: with no theme at all the"
-      },
-      {
-       "blob": "3399fc4935eac5ce1298767c6a8e1169e1493a9e",
-       "lines": "65",
-       "path": "linuxApp/src/OmarchyTheme.cpp",
-       "quote": "const QString dir = m_config->followOmarchy() ? themeDir() : QString();"
       }
      ],
      "text": {
-      "en": "In the Linux window version the colors can follow the desktop theme when the option is on; without a theme the built-in values stay.",
-      "it": "Nella versione grafica per Linux i colori possono seguire il tema del desktop, se l'opzione è attiva; senza tema restano i valori integrati."
+      "en": "In the Linux GUI the colors can follow the Omarchy theme, read from its local folders; the follow_omarchy option is on by default. If no theme is found, the built-in values stay.",
+      "it": "Nella GUI per Linux i colori possono seguire il tema Omarchy, letto dalle sue cartelle locali; l'opzione follow_omarchy è attiva di default. Se il tema non si trova, restano i valori integrati."
      }
     },
     {
@@ -421,11 +439,17 @@
        "lines": "89",
        "path": "composeApp/src/commonMain/kotlin/com/linuxcommandlibrary/app/ui/theme/LinuxTheme.kt",
        "quote": "val techMonoFont = FontFamily("
+      },
+      {
+       "blob": "9d0e03815146001fea07f9f117a1f178559988a9",
+       "lines": "35",
+       "path": "linuxApp/src/AppConfig.h",
+       "quote": "QString m_fontFamily = QStringLiteral(\"monospace\");"
       }
      ],
      "text": {
-      "en": "Commands and code are shown with a fixed-width font bundled in the app.",
-      "it": "Comandi e codice sono mostrati con un carattere a spaziatura fissa incluso nell'app."
+      "en": "In the Compose and iOS apps, commands and code use a fixed-width font bundled in the app; the Linux GUI uses the system monospace font by default.",
+      "it": "Nelle app Compose e iOS, comandi e codice usano un font a spaziatura fissa incluso nell'app; la GUI per Linux usa per impostazione predefinita il monospace di sistema."
      }
     }
    ]

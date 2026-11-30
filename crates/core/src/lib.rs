@@ -35,7 +35,7 @@ pub mod version;
 pub use catalog::{CraftApp, SUITE};
 pub use platform::{Arch, Os, PackageKind, Platform};
 pub use release::{Asset, Release};
-pub use status::{AppStatus, InstallSource, Installed, Latest};
+pub use status::{AppStatus, InstallSource, Installed, Latest, LeftAlone, UnknownOrigin};
 
 pub mod curated;
 

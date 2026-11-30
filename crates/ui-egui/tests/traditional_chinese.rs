@@ -97,6 +97,7 @@ fn events() -> Vec<Event> {
     let installed = [("materialcraft", "0.4.1"), ("effectcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("lightcraft", "0.5.0")];
     for app in &SUITE {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),

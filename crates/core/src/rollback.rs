@@ -53,6 +53,7 @@ mod tests {
 
     fn copy(v: &str, source: InstallSource) -> Installed {
         Installed {
+            left_alone: None,
             version: version::parse(v),
             source,
             location: String::new(),

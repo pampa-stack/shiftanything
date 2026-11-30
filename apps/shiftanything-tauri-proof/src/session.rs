@@ -300,7 +300,7 @@ impl NativeState {
                                 .zip(release.version.as_ref())
                                 .is_some_and(|(old, new)| artcraft_launcher_core::version::is_update(new, old))
                     });
-                InventoryEntry {
+                let mut entry = InventoryEntry {
                     id: app.id.into(),
                     detected: self.detected.contains_key(app.id),
                     installed: installed.is_some(),
@@ -312,8 +312,11 @@ impl NativeState {
                     installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
+                    left_alone: None,
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
-                }
+                };
+                entry.note_left_alone(installed);
+                entry
             })
             .collect();
         for id in artcraft_launcher_core::flathub::IDS {
@@ -332,6 +335,7 @@ impl NativeState {
                     installed_version: state.installed_version_label,
                     latest_version: None,
                     newer_without_package: None,
+                    left_alone: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
@@ -821,6 +825,7 @@ mod tests {
             installed_version: None,
             latest_version: Some("33.0.3".into()),
             newer_without_package: None,
+            left_alone: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -838,6 +843,7 @@ mod tests {
                 installed_version: Some("33.0.2".into()),
                 latest_version: None,
                 newer_without_package: None,
+                left_alone: None,
                 job: None,
             },
         );

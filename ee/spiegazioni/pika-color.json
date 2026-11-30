@@ -1,0 +1,629 @@
+{
+ "checked": {
+  "commit": "8a61deea47da83b9556764fa37ba790ba41908d4",
+  "content_sha256": "994d2466043c7d378397b11db99791bdea38be9ec8911266a0a981160eebd4d4"
+ },
+ "commit": "8a61deea47da83b9556764fa37ba790ba41908d4",
+ "faq": [
+  {
+   "answer": {
+    "en": "Pika is a colour picker for macOS. It takes a colour from any point on screen, shows it in several formats and checks how easily text reads on its background.",
+    "it": "Pika è un selettore di colori per macOS. Prende un colore da qualsiasi punto dello schermo, lo mostra in più formati e controlla quanto un testo si legge sul suo sfondo."
+   },
+   "cites": [
+    {
+     "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "native colour picker for macOS"
+    },
+    {
+     "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "Check contrast between a foreground and background with WCAG 2 or APCA"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are saved as app preferences on the Mac. The colour name cache sits in the user's Application Support folder on macOS. Over the internet, Pika checks for updates automatically, a setting that is on by default, and downloads the colour name list from a third-party service.",
+    "it": "Le impostazioni sono salvate come preferenze dell'app sul Mac. La cache dei nomi dei colori sta nella cartella Application Support dell'utente su macOS. Verso internet Pika controlla gli aggiornamenti in automatico, impostazione attiva di default, e scarica la lista dei nomi dei colori da un servizio di terzi."
+   },
+   "cites": [
+    {
+     "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
+     "lines": "142",
+     "path": "Pika/Constants/Defaults.swift",
+     "quote": "static let colorHistory = Key<[ColorPair]>"
+    },
+    {
+     "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+     "lines": "319",
+     "path": "Pika/Services/LoadColors.swift",
+     "quote": "FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)"
+    },
+    {
+     "blob": "e02ccd6d2f79b4e14756ca16ff18bdb0fc1b0330",
+     "lines": "56",
+     "path": "Pika/Info.plist",
+     "quote": "SUEnableAutomaticChecks"
+    },
+    {
+     "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+     "lines": "72",
+     "path": "Pika/Services/LoadColors.swift",
+     "quote": "private let apiBase"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac running macOS Sonoma (version 14) or later. The Pro loupe needs the screen recording permission. Names and updates use online services, while the colour names also work offline with the bundled list.",
+    "it": "Un Mac con macOS Sonoma (versione 14) o successivo. La lente della modalità Pro richiede il permesso di registrazione dello schermo. Per nomi e aggiornamenti servono servizi online, mentre i nomi dei colori funzionano anche senza, con la lista inclusa."
+   },
+   "cites": [
+    {
+     "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+     "lines": "45",
+     "path": "README.md",
+     "quote": "macOS Sonoma (Version 14) and newer"
+    },
+    {
+     "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+     "lines": "58",
+     "path": "README.md",
+     "quote": "Pro adds a live loupe and needs Screen Recording"
+    },
+    {
+     "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+     "lines": "47",
+     "path": "Pika/Services/LoadColors.swift",
+     "quote": "A snapshot list is bundled with the app"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "pika-color",
+ "model": "claude-haiku-5-5",
+ "release": "2.0.3",
+ "repo": "https://github.com/superhighfives/pika",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+       "lines": "82",
+       "path": "Pika/AppDelegate.swift",
+       "quote": "func applicationDidFinishLaunching(_: Notification) {"
+      },
+      {
+       "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+       "lines": "101",
+       "path": "Pika/AppDelegate.swift",
+       "quote": "eyedroppers = Eyedroppers()"
+      },
+      {
+       "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+       "lines": "115",
+       "path": "Pika/AppDelegate.swift",
+       "quote": "ColorNamesManager.shared.updateOnLaunch()"
+      }
+     ],
+     "text": {
+      "en": "`applicationDidFinishLaunching` creates `Eyedroppers` and starts `ColorNamesManager` through `updateOnLaunch`.",
+      "it": "`applicationDidFinishLaunching` crea `Eyedroppers` e avvia `ColorNamesManager` tramite `updateOnLaunch`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a184a1dcac7326e3d6e8255586b970500d4c6db8",
+       "lines": "234",
+       "path": "Pika/Services/Eyedropper.swift",
+       "quote": "private func commitPick(_ selectedColor: NSColor, chainContrasting: Bool, useCustom: Bool) {"
+      },
+      {
+       "blob": "a184a1dcac7326e3d6e8255586b970500d4c6db8",
+       "lines": "237",
+       "path": "Pika/Services/Eyedropper.swift",
+       "quote": "let normalizedColor = selectedColor.usingColorSpace(.extendedSRGB)"
+      },
+      {
+       "blob": "a184a1dcac7326e3d6e8255586b970500d4c6db8",
+       "lines": "254",
+       "path": "Pika/Services/Eyedropper.swift",
+       "quote": "set(normalizedColor)"
+      }
+     ],
+     "text": {
+      "en": "`commitPick` converts the picked colour to the extended sRGB space and hands it to `set`.",
+      "it": "`commitPick` porta il colore scelto nello spazio esteso sRGB e lo passa a `set`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7659f878e36846cff3a7930015d73bd3ff303c13",
+       "lines": "9",
+       "path": "Pika/Services/ColorPickSession.swift",
+       "quote": "protocol ColorPickSession: AnyObject {"
+      },
+      {
+       "blob": "7659f878e36846cff3a7930015d73bd3ff303c13",
+       "lines": "33",
+       "path": "Pika/Services/ColorPickSession.swift",
+       "quote": "Wraps `NSColorSampler`"
+      },
+      {
+       "blob": "7659f878e36846cff3a7930015d73bd3ff303c13",
+       "lines": "35",
+       "path": "Pika/Services/ColorPickSession.swift",
+       "quote": "final class SystemColorPickSession: ColorPickSession {"
+      }
+     ],
+     "text": {
+      "en": "`ColorPickSession` is a protocol that `SystemColorPickSession` implements, wrapping the system sampler.",
+      "it": "`ColorPickSession` è un protocollo implementato da `SystemColorPickSession`, che avvolge il campionatore di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e3087ba159bf69c3f3e2fbf47627d1d39718a48",
+       "lines": "8",
+       "path": "Pika/Services/URLSchemeHandler.swift",
+       "quote": "final class URLSchemeHandler: NSObject {"
+      },
+      {
+       "blob": "2e3087ba159bf69c3f3e2fbf47627d1d39718a48",
+       "lines": "33",
+       "path": "Pika/Services/URLSchemeHandler.swift",
+       "quote": "handleFormat(task: task)"
+      }
+     ],
+     "text": {
+      "en": "`URLSchemeHandler` receives pika events and, for the format case, calls `handleFormat`.",
+      "it": "`URLSchemeHandler` riceve gli eventi pika e, per il caso format, chiama `handleFormat`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+       "lines": "22",
+       "path": "Pika/AppDelegate.swift",
+       "quote": "let windowCoordinator = WindowCoordinator()"
+      },
+      {
+       "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+       "lines": "23",
+       "path": "Pika/AppDelegate.swift",
+       "quote": "let statusBarController = StatusBarController()"
+      },
+      {
+       "blob": "06b7303236903163afc72a156c1e4ae6beb4885c",
+       "lines": "82",
+       "path": "Pika/AppDelegate.swift",
+       "quote": "func applicationDidFinishLaunching(_: Notification) {"
+      }
+     ],
+     "text": {
+      "en": "At launch, a central object prepares the windows and the menu bar icon.",
+      "it": "All'avvio un oggetto centrale prepara le finestre e l'icona nella barra dei menu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
+       "lines": "142",
+       "path": "Pika/Constants/Defaults.swift",
+       "quote": "static let colorHistory = Key<[ColorPair]>"
+      },
+      {
+       "blob": "876c5a8958470a48b7551de9a528e76ff22e2105",
+       "lines": "118",
+       "path": "Pika/Services/ColorSpacePreference.swift",
+       "quote": "Whether `key` has been written"
+      }
+     ],
+     "text": {
+      "en": "Settings are written to the Mac's preferences, so they stay in place after a restart.",
+      "it": "Le impostazioni vengono scritte nelle preferenze del Mac, così restano anche dopo un riavvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+       "lines": "27",
+       "path": "Pika/Services/LoadColors.swift",
+       "quote": "Loads the colour list bundled with the app"
+      },
+      {
+       "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+       "lines": "47",
+       "path": "Pika/Services/LoadColors.swift",
+       "quote": "A snapshot list is bundled with the app"
+      },
+      {
+       "blob": "caa85883d0fa44559b411c6afe248a0ede35aa01",
+       "lines": "49",
+       "path": "Pika/Services/LoadColors.swift",
+       "quote": "the currently-selected list is refreshed from the network"
+      }
+     ],
+     "text": {
+      "en": "The colour name list starts from the file bundled with the app and is refreshed from the internet at launch.",
+      "it": "La lista dei nomi dei colori parte dal file incluso nell'app e viene aggiornata da internet all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7659f878e36846cff3a7930015d73bd3ff303c13",
+       "lines": "33",
+       "path": "Pika/Services/ColorPickSession.swift",
+       "quote": "the default picker and the guaranteed fallback"
+      },
+      {
+       "blob": "bbdca934feb90f2cfee6631d882c44eb7ab77379",
+       "lines": "13",
+       "path": "Pika/Services/PickerLoupeCapture.swift",
+       "quote": "Screen capture for the Pro picker's loupe"
+      }
+     ],
+     "text": {
+      "en": "The colour picker can use the system sampler or its own loupe.",
+      "it": "Il selettore di colori può usare il campionatore di sistema oppure una lente propria."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8db58394cb1e979a6c2f4ffa4eeb3a3025e302e3",
+       "lines": "4",
+       "path": "Pika/Extensions/Color+PikaControl.swift",
+       "quote": "static func pikaControlBackground(for colorScheme: ColorScheme) -> Color {"
+      },
+      {
+       "blob": "8db58394cb1e979a6c2f4ffa4eeb3a3025e302e3",
+       "lines": "5",
+       "path": "Pika/Extensions/Color+PikaControl.swift",
+       "quote": "colorScheme == .dark"
+      },
+      {
+       "blob": "8db58394cb1e979a6c2f4ffa4eeb3a3025e302e3",
+       "lines": "6",
+       "path": "Pika/Extensions/Color+PikaControl.swift",
+       "quote": "? Color(red: 27 / 255, green: 27 / 255, blue: 27 / 255)"
+      }
+     ],
+     "text": {
+      "en": "`pikaControlBackground` picks the control background from `colorScheme`, using fixed grey values.",
+      "it": "`pikaControlBackground` sceglie il fondo del controllo in base a `colorScheme`, con valori grigi fissi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
+       "lines": "3",
+       "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
+       "quote": "struct CircleButtonStyle: ButtonStyle {"
+      },
+      {
+       "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
+       "lines": "24",
+       "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
+       "quote": "radius: configuration.isPressed ? 1 : 2,"
+      },
+      {
+       "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
+       "lines": "34",
+       "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
+       "quote": "opacity(isVisible ? (configuration.isPressed ? 0.8 : 1.0) : 0.0)"
+      }
+     ],
+     "text": {
+      "en": "`CircleButtonStyle` changes its shadow and opacity while the button is pressed.",
+      "it": "`CircleButtonStyle` cambia l'ombra e l'opacità quando il pulsante è premuto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "77fb0a4f3c24b669de90d22600f1ccbc627800fe",
+       "lines": "3",
+       "path": "Pika/Views/ComplianceToggle.swift",
+       "quote": "struct ComplianceToggle: View {"
+      },
+      {
+       "blob": "77fb0a4f3c24b669de90d22600f1ccbc627800fe",
+       "lines": "50",
+       "path": "Pika/Views/ComplianceToggle.swift",
+       "quote": ".foregroundStyle(isCompliant ? .primary"
+      }
+     ],
+     "text": {
+      "en": "`ComplianceToggle` shows a tick or a cross icon and colours its content as primary or secondary.",
+      "it": "`ComplianceToggle` mostra un'icona di spunta o una X e colora il contenuto come primario o secondario."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5db24cdc3ed29af058657f94c8496b408e08848d",
+       "lines": "114",
+       "path": "Pika/Views/PaletteComponents.swift",
+       "quote": "struct PaletteTabBar: View {"
+      },
+      {
+       "blob": "5db24cdc3ed29af058657f94c8496b408e08848d",
+       "lines": "188",
+       "path": "Pika/Views/PaletteComponents.swift",
+       "quote": "Color.black.opacity(0.05)"
+      }
+     ],
+     "text": {
+      "en": "`PaletteTabBar` gives the palette bar background black at 5 percent opacity.",
+      "it": "`PaletteTabBar` dà allo sfondo della barra delle tavolozze un nero al 5 per cento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "208a81fd5fdee5189881a8c699853f59dee1bb0d",
+       "lines": "6",
+       "path": "Pika/Assets/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "systemBlueColor"
+      },
+      {
+       "blob": "5db24cdc3ed29af058657f94c8496b408e08848d",
+       "lines": "225",
+       "path": "Pika/Views/PaletteComponents.swift",
+       "quote": "Color.accentColor.opacity(0.1)"
+      }
+     ],
+     "text": {
+      "en": "The accent colour is the macOS system blue, also used to highlight the selected tab.",
+      "it": "Il colore di accento è il blu di sistema di macOS, usato anche per evidenziare la scheda selezionata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8db58394cb1e979a6c2f4ffa4eeb3a3025e302e3",
+       "lines": "5",
+       "path": "Pika/Extensions/Color+PikaControl.swift",
+       "quote": "colorScheme == .dark"
+      },
+      {
+       "blob": "8db58394cb1e979a6c2f4ffa4eeb3a3025e302e3",
+       "lines": "6",
+       "path": "Pika/Extensions/Color+PikaControl.swift",
+       "quote": "? Color(red: 27 / 255, green: 27 / 255, blue: 27 / 255)"
+      }
+     ],
+     "text": {
+      "en": "Control backgrounds are light grey in light mode and dark grey in dark mode.",
+      "it": "Lo sfondo dei controlli è grigio chiaro con il tema chiaro e grigio scuro con il tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
+       "lines": "13",
+       "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
+       "quote": "let fgColor = colorScheme == .dark ? Color.white : .black"
+      },
+      {
+       "blob": "97312abce1535a5ddaabc6f6cabc0c2abea0be1a",
+       "lines": "35",
+       "path": "Pika/ButtonStyles/CircleButtonStyle.swift",
+       "quote": "foregroundStyle(fgColor.opacity(0.8))"
+      }
+     ],
+     "text": {
+      "en": "Round buttons are white in dark mode and black in light mode, slightly see-through.",
+      "it": "I pulsanti rotondi sono bianchi con il tema scuro e neri con il tema chiaro, leggermente trasparenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "74418b3324b1a14f5a8915bfc173e0a7e0e44134",
+       "lines": "32",
+       "path": "Pika/Views/Toast.swift",
+       "quote": ".clipShape(.rect(cornerRadius: 4))"
+      },
+      {
+       "blob": "74418b3324b1a14f5a8915bfc173e0a7e0e44134",
+       "lines": "44",
+       "path": "Pika/Views/Toast.swift",
+       "quote": "try? await Task.sleep(for: .seconds(1))"
+      }
+     ],
+     "text": {
+      "en": "A short notice appears in a box with rounded corners and disappears by itself after one second.",
+      "it": "Un avviso breve compare in un riquadro con angoli arrotondati e scompare da solo dopo un secondo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f7c2f9355cd6b6645f0b6aa0f343826157c0109",
+       "lines": "4",
+       "path": "Pika/Services/ColorPair.swift",
+       "quote": "struct ColorPair: Codable, Identifiable, Equatable {"
+      },
+      {
+       "blob": "8f7c2f9355cd6b6645f0b6aa0f343826157c0109",
+       "lines": "87",
+       "path": "Pika/Services/ColorPair.swift",
+       "quote": "static let maxHistory = 20"
+      }
+     ],
+     "text": {
+      "en": "`ColorPair` sets the history limit: `maxHistory` is 20 entries.",
+      "it": "`ColorPair` fissa il limite della cronologia: `maxHistory` vale 20 voci."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "95db15e8daa837421bed2f20e6195f209aa51b57",
+       "lines": "40",
+       "path": "Pika/Services/Eyedroppers.swift",
+       "quote": "func recordHistory() {"
+      },
+      {
+       "blob": "95db15e8daa837421bed2f20e6195f209aa51b57",
+       "lines": "48",
+       "path": "Pika/Services/Eyedroppers.swift",
+       "quote": "var updated = [pair] + history"
+      }
+     ],
+     "text": {
+      "en": "`recordHistory` puts the current pair at the start of the history list.",
+      "it": "`recordHistory` mette la coppia corrente in testa all'elenco della cronologia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
+       "lines": "127",
+       "path": "Pika/Constants/Defaults.swift",
+       "quote": "sRGB, so a picked hex matches the one in CSS"
+      },
+      {
+       "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
+       "lines": "129",
+       "path": "Pika/Constants/Defaults.swift",
+       "quote": "static let colorSpace = NSSecureCodingKey"
+      }
+     ],
+     "text": {
+      "en": "The `colorSpace` key defaults to sRGB, chosen so that hex values match web colours.",
+      "it": "La chiave `colorSpace` ha come valore predefinito sRGB, scelto perché l'esadecimale corrisponde a quello del web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e3052559121c75bcec5675381e3d4e3569e6e8cd",
+       "lines": "142",
+       "path": "Pika/Constants/Defaults.swift",
+       "quote": "static let colorHistory = Key<[ColorPair]>"
+      }
+     ],
+     "text": {
+      "en": "The `colorHistory` key holds a list of colour pairs.",
+      "it": "La chiave `colorHistory` contiene una lista di coppie di colori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "Pick colours from anywhere on screen"
+      },
+      {
+       "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+       "lines": "53",
+       "path": "README.md",
+       "quote": "a design file, a website or a screenshot"
+      }
+     ],
+     "text": {
+      "en": "Pika lets you take a colour from any spot on your display, for example from a graphics file, a web page or a screenshot.",
+      "it": "Pika serve a scegliere un colore da qualsiasi punto dello schermo, per esempio da un file grafico, da un sito web o da uno screenshot."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Check contrast between a foreground and background with WCAG 2 or APCA"
+      }
+     ],
+     "text": {
+      "en": "Pika shows the contrast between a text colour and its background, using either the WCAG 2 or the APCA standard.",
+      "it": "Pika mostra il contrasto tra il colore del testo e quello dello sfondo, usando lo standard WCAG 2 oppure APCA."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b229034d40f852403b500d4cfa9fa097d8d364c6",
+       "lines": "11",
+       "path": "Pika/Extensions/WCAGCompliance.swift",
+       "quote": "WCAG 2.0 level AA requires a contrast ratio"
+      },
+      {
+       "blob": "b229034d40f852403b500d4cfa9fa097d8d364c6",
+       "lines": "19",
+       "path": "Pika/Extensions/WCAGCompliance.swift",
+       "quote": "ratio45: ratio >= 4.5,"
+      }
+     ],
+     "text": {
+      "en": "For normal text, the WCAG check counts a ratio of at least 4.5 to 1 as enough.",
+      "it": "Per il testo normale, il controllo WCAG considera sufficiente un rapporto di almeno 4,5 a 1."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e39f4f729b46036e13d36466f8b94654a06d760a",
+       "lines": "59",
+       "path": "README.md",
+       "quote": "Click a value to type, drag or two-finger scroll to scrub"
+      }
+     ],
+     "text": {
+      "en": "You can click a value to type it, or drag it, even with two fingers on the trackpad, to change it.",
+      "it": "Puoi cliccare un valore per scriverlo oppure trascinarlo, anche con due dita sul trackpad, per cambiarlo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2.0.3"
+}

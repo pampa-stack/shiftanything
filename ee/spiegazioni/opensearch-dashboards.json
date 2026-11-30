@@ -1,0 +1,567 @@
+{
+ "checked": {
+  "commit": "73911ce80af1364fa32301e220ec34910a58c0d3",
+  "content_sha256": "ab102f02ee3813f9ca5ea9ca6b53d27bd178c628bfcc57e8dae3681686c46e01"
+ },
+ "commit": "73911ce80af1364fa32301e220ec34910a58c0d3",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you explore data stored in OpenSearch through charts, searches and dashboards, meaning pages that group several charts together. You use it from a web browser.",
+    "it": "Serve a esplorare i dati salvati in OpenSearch con grafici, ricerche e dashboard, cioè pagine che raccolgono più grafici insieme. Si usa da un browser web."
+   },
+   "cites": [
+    {
+     "blob": "a9821ad69023145154bb58d9e81441093275701f",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "OpenSearch Dashboards is an open-source data visualization tool designed to work with OpenSearch."
+    },
+    {
+     "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+     "lines": "3",
+     "path": "package.json",
+     "quote": "\"description\": \"OpenSearch Dashboards is a browser based analytics"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are in the file opensearch_dashboards.yml, inside the config folder of the project. Saved searches, visualizations and dashboards go to the OpenSearch index named in that file, so they stay on the cluster and not on the app's computer. The telemetry document says these features have not been enabled yet. The same file has an option to turn off search usage telemetry.",
+    "it": "Le impostazioni stanno nel file opensearch_dashboards.yml, nella cartella config del progetto. Le ricerche, le visualizzazioni e le dashboard salvate finiscono nell'indice di OpenSearch indicato in quel file, quindi nel cluster e non sul computer dell'app. Il documento sulla telemetria dice che queste funzioni non sono ancora attive. Nel file c'è anche un'opzione per disattivare la telemetria d'uso delle ricerche."
+   },
+   "cites": [
+    {
+     "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+     "lines": "1",
+     "path": "config/opensearch_dashboards.yml",
+     "quote": "# OpenSearch Dashboards is served by a back end server."
+    },
+    {
+     "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+     "lines": "28",
+     "path": "config/opensearch_dashboards.yml",
+     "quote": "# OpenSearch Dashboards uses an index in OpenSearch to store saved searches, visualizations and"
+    },
+    {
+     "blob": "1669c29abb8bb282fec792f3ea5fffe1b0eb95ef",
+     "lines": "2",
+     "path": "docs/telemetry/telemetry.md",
+     "quote": "These features hasn't been enabled yet."
+    },
+    {
+     "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+     "lines": "277",
+     "path": "config/opensearch_dashboards.yml",
+     "quote": "Set the value of this setting to false to suppress search usage telemetry"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It needs an OpenSearch cluster to read data from and a web browser to use the interface. The package requires Node.js from 14.20.1 up to 23, not included. The project Dockerfile runs apt-get commands on a Node base image.",
+    "it": "Serve un cluster OpenSearch da cui leggere i dati e un browser web per usare l'interfaccia. Il pacchetto richiede Node.js in una versione tra la 14.20.1 e la 23, esclusa. Il file Dockerfile del progetto esegue comandi apt-get su un'immagine di base Node."
+   },
+   "cites": [
+    {
+     "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+     "lines": "542",
+     "path": "package.json",
+     "quote": "\"node\": \">=14.20.1 <23\","
+    },
+    {
+     "blob": "76469502c4ed3cc9b46298844b88ffc777837c00",
+     "lines": "5",
+     "path": "Dockerfile",
+     "quote": "RUN apt-get update &&"
+    },
+    {
+     "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+     "lines": "25",
+     "path": "config/opensearch_dashboards.yml",
+     "quote": "The URLs of the OpenSearch instances to use for all your queries."
+    },
+    {
+     "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+     "lines": "3",
+     "path": "package.json",
+     "quote": "\"description\": \"OpenSearch Dashboards is a browser based analytics"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "opensearch-dashboards",
+ "model": "claude-haiku-5-5",
+ "release": "3.10.0",
+ "repo": "https://github.com/opensearch-project/OpenSearch-Dashboards",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "158",
+       "path": "src/core/server/server.ts",
+       "quote": "const { pluginTree, uiPlugins, requiredEnginePlugins } = await this.plugins.discover({"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "166",
+       "path": "src/core/server/server.ts",
+       "quote": "await this.configService.validate();"
+      }
+     ],
+     "text": {
+      "en": "In the setup method the server calls `discover` to find plugins before `validate` runs on the configuration.",
+      "it": "Nel metodo setup il server chiama `discover` per cercare i plugin prima di `validate` sulla configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "81",
+       "path": "src/core/server/server.ts",
+       "quote": "export class Server {"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "122",
+       "path": "src/core/server/server.ts",
+       "quote": "const core = {"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "130",
+       "path": "src/core/server/server.ts",
+       "quote": "this.http = new HttpService(core);"
+      }
+     ],
+     "text": {
+      "en": "The constructor of the `Server` class builds a `core` object and passes it to the services it creates.",
+      "it": "Il costruttore della classe `Server` crea un oggetto `core` e lo passa ai servizi creati al suo interno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "291",
+       "path": "src/core/server/server.ts",
+       "quote": "const savedObjectsStart = await this.savedObjects.start({"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "328",
+       "path": "src/core/server/server.ts",
+       "quote": "const pluginsStart = await this.plugins.start(this.coreStart);"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "338",
+       "path": "src/core/server/server.ts",
+       "quote": "await this.http.start({ dynamicConfigService: dynamicConfigServiceStart });"
+      }
+     ],
+     "text": {
+      "en": "In the `start` method the server starts `savedObjects` before `plugins`, and starts `http` after the plugins.",
+      "it": "Nel metodo `start` il server avvia `savedObjects` prima di `plugins` e avvia `http` dopo i plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1669c29abb8bb282fec792f3ea5fffe1b0eb95ef",
+       "lines": "93",
+       "path": "docs/telemetry/telemetry.md",
+       "quote": "This method is used to create a new UsageCollector based on the CollectorOptions arguments."
+      },
+      {
+       "blob": "1669c29abb8bb282fec792f3ea5fffe1b0eb95ef",
+       "lines": "95",
+       "path": "docs/telemetry/telemetry.md",
+       "quote": "This method is used to register a new collection to the collectorSet."
+      }
+     ],
+     "text": {
+      "en": "The `makeUsageCollector` method creates a usage collection, and `registerCollector` registers it.",
+      "it": "Il metodo `makeUsageCollector` crea una raccolta di dati d'uso, e `registerCollector` la registra."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "131",
+       "path": "src/core/server/server.ts",
+       "quote": "this.rendering = new RenderingService(core);"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "134",
+       "path": "src/core/server/server.ts",
+       "quote": "this.opensearch = new OpenSearchService(core);"
+      }
+     ],
+     "text": {
+      "en": "The server creates several separate services, such as one for OpenSearch and one for rendering.",
+      "it": "Il server crea tanti servizi separati, come quello per OpenSearch e quello per il rendering."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "151",
+       "path": "src/core/server/server.ts",
+       "quote": "public async setup() {"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "278",
+       "path": "src/core/server/server.ts",
+       "quote": "public async start() {"
+      }
+     ],
+     "text": {
+      "en": "The server has two methods: setup, which prepares the services, and start, which starts them.",
+      "it": "L'avvio del server ha due metodi: setup, che prepara i servizi, e start, che li avvia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+       "lines": "171",
+       "path": "package.json",
+       "quote": "\"packages/*\","
+      },
+      {
+       "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+       "lines": "172",
+       "path": "package.json",
+       "quote": "\"examples/*\","
+      }
+     ],
+     "text": {
+      "en": "The package file declares workspaces, the package folders that make up the project.",
+      "it": "Il file dei pacchetti dichiara i workspace, cioè le cartelle di pacchetti che compongono il progetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "262",
+       "path": "src/core/server/server.ts",
+       "quote": "const pluginsSetup = await this.plugins.setup(coreSetup);"
+      },
+      {
+       "blob": "772095dc74cdc83d4476fc6d433430a5f0510e33",
+       "lines": "328",
+       "path": "src/core/server/server.ts",
+       "quote": "const pluginsStart = await this.plugins.start(this.coreStart);"
+      }
+     ],
+     "text": {
+      "en": "Plugins are set up and started after the core services, with setup before start.",
+      "it": "I plugin vengono impostati e avviati dopo i servizi di base, con il setup prima dello start."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3078a9c6dc06ef64fae77e28a18092257cd292d7",
+       "lines": "31",
+       "path": "packages/osd-optimizer/src/common/theme_tags.ts",
+       "quote": "import { themeTags as THEME_TAGS } from '@osd/ui-shared-deps';"
+      },
+      {
+       "blob": "3078a9c6dc06ef64fae77e28a18092257cd292d7",
+       "lines": "46",
+       "path": "packages/osd-optimizer/src/common/theme_tags.ts",
+       "quote": "export function parseThemeTags(input?: any): ThemeTags {"
+      },
+      {
+       "blob": "3078a9c6dc06ef64fae77e28a18092257cd292d7",
+       "lines": "56",
+       "path": "packages/osd-optimizer/src/common/theme_tags.ts",
+       "quote": "input = input.split(',').map((tag) => tag.trim());"
+      }
+     ],
+     "text": {
+      "en": "The `theme_tags` file imports tags from the shared package and exposes `parseThemeTags`, which splits a comma-separated string into tags.",
+      "it": "Il file `theme_tags` importa i tag dal pacchetto condiviso e offre `parseThemeTags`, che divide una stringa separata da virgole."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eddc2085822664f65135a3b708343f0cbab85e25",
+       "lines": "137",
+       "path": "docs/theme.md",
+       "quote": "Update `DEFAULT_THEME_VERSION` in"
+      },
+      {
+       "blob": "3b69c4949941f5f39f2f80978b37f37f4dd67d4e",
+       "lines": "41",
+       "path": "src/core/server/ui_settings/ui_settings_config.ts",
+       "quote": "export const DEFAULT_THEME_VERSION = 'v8';"
+      }
+     ],
+     "text": {
+      "en": "The guide says to change `DEFAULT_THEME_VERSION` to choose the default theme version.",
+      "it": "La guida indica di cambiare `DEFAULT_THEME_VERSION` per scegliere la versione di tema predefinita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eddc2085822664f65135a3b708343f0cbab85e25",
+       "lines": "21",
+       "path": "docs/theme.md",
+       "quote": "These tags must correspond to entrypoint SCSS files"
+      },
+      {
+       "blob": "eddc2085822664f65135a3b708343f0cbab85e25",
+       "lines": "21",
+       "path": "docs/theme.md",
+       "quote": "will compile a separate stylesheet for each unique mode and theme combination"
+      }
+     ],
+     "text": {
+      "en": "Theme tags must match entry SCSS files, and the optimizer builds one CSS file per combination of mode and theme.",
+      "it": "I tag di tema devono corrispondere a file SCSS di ingresso, e l'ottimizzatore produce un file CSS per ciascuna combinazione di modalità e tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eddc2085822664f65135a3b708343f0cbab85e25",
+       "lines": "11",
+       "path": "docs/theme.md",
+       "quote": "In general, these should not be consumed by any other component directly."
+      }
+     ],
+     "text": {
+      "en": "The guide says that the JSON theme variables should not be used directly by other components.",
+      "it": "La guida dice che le variabili di tema in JSON non andrebbero usate direttamente da altri componenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "eddc2085822664f65135a3b708343f0cbab85e25",
+       "lines": "20",
+       "path": "docs/theme.md",
+       "quote": "corresponding to each mode (light/dark) of each OUI theme"
+      }
+     ],
+     "text": {
+      "en": "Each theme comes in a light and a dark version.",
+      "it": "Ciascun tema esiste in versione chiara e in versione scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3b69c4949941f5f39f2f80978b37f37f4dd67d4e",
+       "lines": "41",
+       "path": "src/core/server/ui_settings/ui_settings_config.ts",
+       "quote": "export const DEFAULT_THEME_VERSION = 'v8';"
+      }
+     ],
+     "text": {
+      "en": "The starting theme is the version named v8 in the code.",
+      "it": "Il tema di partenza è la versione chiamata v8 nel codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3b69c4949941f5f39f2f80978b37f37f4dd67d4e",
+       "lines": "61",
+       "path": "src/core/server/ui_settings/ui_settings_config.ts",
+       "quote": "'theme:darkMode': schema.maybe(schema.boolean({ defaultValue: false })),"
+      },
+      {
+       "blob": "3b69c4949941f5f39f2f80978b37f37f4dd67d4e",
+       "lines": "62",
+       "path": "src/core/server/ui_settings/ui_settings_config.ts",
+       "quote": "'theme:version': schema.maybe("
+      }
+     ],
+     "text": {
+      "en": "The configuration file can set dark mode and the theme version.",
+      "it": "Nel file di configurazione si possono impostare la modalità scura e la versione del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eddc2085822664f65135a3b708343f0cbab85e25",
+       "lines": "28",
+       "path": "docs/theme.md",
+       "quote": "Most of the graphics/images are only dark/light mode-specific, not theme-specific:"
+      }
+     ],
+     "text": {
+      "en": "Images and logos change between light and dark, not between themes.",
+      "it": "Le immagini e i loghi cambiano tra chiaro e scuro, non tra un tema e l'altro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "4",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "Specifies the address to which the OpenSearch Dashboards server will bind."
+      },
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "5",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "The default is 'localhost', which usually means remote machines will not be able to connect."
+      },
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "7",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "# server.host: \"localhost\""
+      }
+     ],
+     "text": {
+      "en": "The server reads its listening address from the `server.host` key, whose default value is localhost.",
+      "it": "Il server legge l'indirizzo di ascolto dalla chiave `server.host`, il cui valore di default è localhost."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "28",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "# OpenSearch Dashboards uses an index in OpenSearch to store saved searches, visualizations and"
+      },
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "30",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "# opensearchDashboards.index: \".opensearch_dashboards\""
+      }
+     ],
+     "text": {
+      "en": "Saved searches, visualizations and dashboards go to the index named by `opensearchDashboards.index`.",
+      "it": "Le ricerche, le visualizzazioni e le dashboard salvate vanno nell'indice indicato da `opensearchDashboards.index`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "277",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "Set the value of this setting to false to suppress search usage telemetry"
+      },
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "279",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "# data.search.usageTelemetry.enabled: false"
+      }
+     ],
+     "text": {
+      "en": "Search usage telemetry can be turned off by setting `data.search.usageTelemetry.enabled` to false.",
+      "it": "La telemetria d'uso delle ricerche si disattiva impostando `data.search.usageTelemetry.enabled` a false."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a9821ad69023145154bb58d9e81441093275701f",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "OpenSearch Dashboards is an open-source data visualization tool designed to work with OpenSearch."
+      }
+     ],
+     "text": {
+      "en": "OpenSearch Dashboards is a web application that shows data stored in OpenSearch through charts and summary pages.",
+      "it": "OpenSearch Dashboards è un'applicazione web che mostra i dati salvati in OpenSearch tramite grafici e pagine di riepilogo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb075e2712f5c0074f2cf57514cfc609c73e8536",
+       "lines": "3",
+       "path": "package.json",
+       "quote": "\"description\": \"OpenSearch Dashboards is a browser based analytics"
+      }
+     ],
+     "text": {
+      "en": "The package description presents the app as a browser-based panel for analysis and search.",
+      "it": "Il file di descrizione del pacchetto presenta l'app come un pannello web per analisi e ricerca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "2",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "# server.port: 5601"
+      }
+     ],
+     "text": {
+      "en": "Settings are written in a configuration file; for example, the server port is listed as 5601.",
+      "it": "Le impostazioni si scrivono in un file di configurazione: per esempio la porta del server è indicata come 5601."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f763a62d4aab60025edf17a3058639485edfcd2",
+       "lines": "25",
+       "path": "config/opensearch_dashboards.yml",
+       "quote": "The URLs of the OpenSearch instances to use for all your queries."
+      }
+     ],
+     "text": {
+      "en": "To read data it needs an OpenSearch cluster, which the app sends its requests to.",
+      "it": "Per leggere i dati serve un cluster OpenSearch, al quale l'app invia le richieste."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.10.0"
+}

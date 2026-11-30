@@ -1,0 +1,597 @@
+{
+ "checked": {
+  "commit": "7d831acbfb967bdbbb17c9e579abdda380644148",
+  "content_sha256": "126652bdcf58594be1a047f3ad106b5253c681cef7cfd455180eb23cfbefcf0e"
+ },
+ "commit": "7d831acbfb967bdbbb17c9e579abdda380644148",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is the client program of SoftEther VPN: it connects the computer to a private network server and keeps the list of accounts used to connect. On Windows it uses dedicated windows, for example for the password.",
+    "it": "È il programma client di SoftEther VPN: collega il computer a un server di rete privata e tiene la lista degli account con cui connettersi. Su Windows usa finestre dedicate, per esempio per la password."
+   },
+   "cites": [
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "105",
+     "path": "src/Cedar/Client.c",
+     "quote": "// Client Manager"
+    },
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "10968",
+     "path": "src/Cedar/Client.c",
+     "quote": "CtConnect(client, &c);"
+    },
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "9294",
+     "path": "src/Cedar/Client.c",
+     "quote": "c->AccountList = NewList(CiCompareAccount);"
+    },
+    {
+     "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+     "lines": "612",
+     "path": "src/Cedar/Client.h",
+     "quote": "void Win32CnPasswordDlg(SOCK *s, PACK *p);"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The settings are kept in the file @vpn_client.config, named without a folder, so the path is relative. The feature that keeps the internet connection active has keepalive.softether.org as its default host, but it is turned off by default.",
+    "it": "Le impostazioni stanno nel file @vpn_client.config, indicato con un nome senza cartella, quindi con un percorso relativo. Il collegamento che tiene attiva la connessione verso internet ha come host predefinito keepalive.softether.org, ma è spento di default."
+   },
+   "cites": [
+    {
+     "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+     "lines": "119",
+     "path": "src/Cedar/Client.h",
+     "quote": "\"@vpn_client.config\""
+    },
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "9995",
+     "path": "src/Cedar/Client.c",
+     "quote": "NewCfgRw(&root, CLIENT_CONFIG_FILE_NAME);"
+    },
+    {
+     "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+     "lines": "120",
+     "path": "src/Cedar/Client.h",
+     "quote": "\"keepalive.softether.org\""
+    },
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "9325",
+     "path": "src/Cedar/Client.c",
+     "quote": "Don't use the connection maintenance function by default in the Client"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Windows computer from Windows 98 onward, as the startup message in the code says. On macOS you also need the virtual network driver, otherwise the program shows a warning and closes. You also need a SoftEther VPN server, with address and account, to connect to.",
+    "it": "Serve un computer Windows dalla versione 98 in su, come indica il messaggio di avvio del codice. Su macOS serve anche il driver di rete virtuale, altrimenti il programma mostra un avviso e si chiude. Serve poi un server SoftEther VPN, con indirizzo e account, a cui connettersi."
+   },
+   "cites": [
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "11060",
+     "path": "src/Cedar/Client.c",
+     "quote": "requires Windows 98, Windows Me, Windows 2000, Windows XP, Windows Server 2003 or Greater"
+    },
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "9920",
+     "path": "src/Cedar/Client.c",
+     "quote": "tun/tap driver not found."
+    },
+    {
+     "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+     "lines": "9552",
+     "path": "src/Cedar/Client.c",
+     "quote": "CfgGetStr(f, \"Hostname\", o->Hostname, sizeof(o->Hostname));"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "softether-vpn-client",
+ "model": "claude-haiku-5-5",
+ "release": "v4.41-9787-rtm",
+ "repo": "https://github.com/SoftEtherVPN/SoftEtherVPN_Stable",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "473",
+       "path": "src/Cedar/Client.h",
+       "quote": "LIST *AccountList;"
+      },
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "477",
+       "path": "src/Cedar/Client.h",
+       "quote": "CLIENT_CONFIG Config;"
+      },
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "479",
+       "path": "src/Cedar/Client.h",
+       "quote": "SOCK *RpcListener;"
+      }
+     ],
+     "text": {
+      "en": "The CLIENT structure in Client.h holds `AccountList`, `Config` and `RpcListener`.",
+      "it": "La struttura CLIENT in Client.h contiene `AccountList`, `Config` e `RpcListener`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9599",
+       "path": "src/Cedar/Client.c",
+       "quote": "ACCOUNT *CiLoadClientAccount(FOLDER *f)"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9538",
+       "path": "src/Cedar/Client.c",
+       "quote": "CLIENT_OPTION *CiLoadClientOption(FOLDER *f)"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9663",
+       "path": "src/Cedar/Client.c",
+       "quote": "void CiLoadAccountDatabase(CLIENT *c, FOLDER *f)"
+      }
+     ],
+     "text": {
+      "en": "`CiLoadClientAccount` reads one account, `CiLoadClientOption` its options and `CiLoadAccountDatabase` walks the database entries.",
+      "it": "`CiLoadClientAccount` legge un account, `CiLoadClientOption` le sue opzioni e `CiLoadAccountDatabase` scorre le voci del database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9280",
+       "path": "src/Cedar/Client.c",
+       "quote": "void CiInitConfiguration(CLIENT *c)"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9307",
+       "path": "src/Cedar/Client.c",
+       "quote": "// Do the initial setup because the configuration file does not exist"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9325",
+       "path": "src/Cedar/Client.c",
+       "quote": "c->Config.UseKeepConnect = false;"
+      }
+     ],
+     "text": {
+      "en": "`CiInitConfiguration` sets `UseKeepConnect` to false when the configuration file is missing.",
+      "it": "`CiInitConfiguration` imposta `UseKeepConnect` a false quando il file di configurazione manca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10077",
+       "path": "src/Cedar/Client.c",
+       "quote": "void CiWriteClientOption(FOLDER *f, CLIENT_OPTION *o)"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10087",
+       "path": "src/Cedar/Client.c",
+       "quote": "CfgAddStr(f, \"Hostname\", o->Hostname);"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10088",
+       "path": "src/Cedar/Client.c",
+       "quote": "CfgAddInt(f, \"Port\", o->Port);"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10094",
+       "path": "src/Cedar/Client.c",
+       "quote": "b = EncryptPassword(o->ProxyPassword);"
+      }
+     ],
+     "text": {
+      "en": "`CiWriteClientOption` writes the account `Hostname` and `Port` and encrypts the proxy password with `EncryptPassword`.",
+      "it": "`CiWriteClientOption` scrive `Hostname` e `Port` dell'account e cifra la password del proxy con `EncryptPassword`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "105",
+       "path": "src/Cedar/Client.c",
+       "quote": "// Client Manager"
+      },
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "103",
+       "path": "src/Cedar/Client.h",
+       "quote": "// Header of Client.c"
+      }
+     ],
+     "text": {
+      "en": "The client code is in the Cedar folder, where the file Client.c acts as the client manager.",
+      "it": "Il codice del client sta nella cartella Cedar, dove il file Client.c fa da gestore del client."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "119",
+       "path": "src/Cedar/Client.h",
+       "quote": "\"@vpn_client.config\""
+      }
+     ],
+     "text": {
+      "en": "The settings file is named @vpn_client.config.",
+      "it": "Il file con le impostazioni si chiama @vpn_client.config."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "612",
+       "path": "src/Cedar/Client.h",
+       "quote": "void Win32CnPasswordDlg(SOCK *s, PACK *p);"
+      },
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "605",
+       "path": "src/Cedar/Client.h",
+       "quote": "void Win32CnStatusPrinter(SOCK *s, PACK *p);"
+      }
+     ],
+     "text": {
+      "en": "On Windows the program has dedicated windows, for example one to ask for the password and one for the status.",
+      "it": "Su Windows il programma ha finestre dedicate, per esempio quella per chiedere la password e quella per lo stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "11047",
+       "path": "src/Cedar/Client.c",
+       "quote": "void CiCheckOs()"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "11060",
+       "path": "src/Cedar/Client.c",
+       "quote": "requires Windows 98, Windows Me, Windows 2000, Windows XP, Windows Server 2003 or Greater"
+      }
+     ],
+     "text": {
+      "en": "At startup the program checks the Windows version and, if it is not supported, shows a warning and closes.",
+      "it": "All'avvio il programma controlla la versione di Windows e, se non è supportata, mostra un avviso e si chiude."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4d238bc1ffbf12e0bae6af9f75655f294f379ff2",
+       "lines": "6",
+       "path": "src/bin/hamcore/wwwroot/admin/default/theme.css",
+       "quote": ".theme-dropdown .dropdown-menu {"
+      },
+      {
+       "blob": "4d238bc1ffbf12e0bae6af9f75655f294f379ff2",
+       "lines": "16",
+       "path": "src/bin/hamcore/wwwroot/admin/default/theme.css",
+       "quote": ".theme-showcase .navbar .container"
+      },
+      {
+       "blob": "4d238bc1ffbf12e0bae6af9f75655f294f379ff2",
+       "lines": "9",
+       "path": "src/bin/hamcore/wwwroot/admin/default/theme.css",
+       "quote": "margin-bottom: 20px;"
+      }
+     ],
+     "text": {
+      "en": "`theme.css` defines the `theme-dropdown` and `theme-showcase` classes with position and margin rules.",
+      "it": "`theme.css` definisce le classi `theme-dropdown` e `theme-showcase` con regole di posizione e di margine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cd115aac7dec20bd5984fc6403533c206da26d5b",
+       "lines": "2",
+       "path": "src/bin/hamcore/webui/webui.css",
+       "quote": "background:white;"
+      }
+     ],
+     "text": {
+      "en": "`webui.css` contains a single rule, which sets `background` to white.",
+      "it": "`webui.css` contiene una sola regola, che imposta `background` su white."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "feaf56c826c314ec53c2773efb41b1bce14cf526",
+       "lines": "7",
+       "path": "src/bin/hamcore/wwwroot/admin/default/package.json",
+       "quote": "\"build\": \"node_modules/.bin/webpack -d\""
+      }
+     ],
+     "text": {
+      "en": "The `package.json` manifest in the `default` folder declares the `build` script for compiling the JavaScript code.",
+      "it": "Il manifest `package.json` nella cartella `default` dichiara lo script `build` per la compilazione del codice JavaScript."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4d238bc1ffbf12e0bae6af9f75655f294f379ff2",
+       "lines": "2",
+       "path": "src/bin/hamcore/wwwroot/admin/default/theme.css",
+       "quote": "padding-top: 70px;"
+      }
+     ],
+     "text": {
+      "en": "The theme.css style sheet is in the wwwroot folder, inside the web part of the program.",
+      "it": "Il foglio theme.css sta nella cartella wwwroot, dentro la parte web del programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cd115aac7dec20bd5984fc6403533c206da26d5b",
+       "lines": "2",
+       "path": "src/bin/hamcore/webui/webui.css",
+       "quote": "background:white;"
+      }
+     ],
+     "text": {
+      "en": "The webui.css style sheet sets the page background to white.",
+      "it": "Il foglio webui.css imposta lo sfondo bianco della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d238bc1ffbf12e0bae6af9f75655f294f379ff2",
+       "lines": "2",
+       "path": "src/bin/hamcore/wwwroot/admin/default/theme.css",
+       "quote": "padding-top: 70px;"
+      }
+     ],
+     "text": {
+      "en": "The theme.css style sheet puts 70 pixels of space at the top of the page body.",
+      "it": "Il foglio theme.css mette 70 pixel di spazio in alto al corpo della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d238bc1ffbf12e0bae6af9f75655f294f379ff2",
+       "lines": "6",
+       "path": "src/bin/hamcore/wwwroot/admin/default/theme.css",
+       "quote": ".theme-dropdown .dropdown-menu {"
+      }
+     ],
+     "text": {
+      "en": "The theme.css style sheet contains rules for a dropdown menu.",
+      "it": "Il foglio theme.css contiene regole per un menu a tendina."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10593",
+       "path": "src/Cedar/Client.c",
+       "quote": "CLIENT *CiNewClient()"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10663",
+       "path": "src/Cedar/Client.c",
+       "quote": "CiInitConfiguration(c);"
+      }
+     ],
+     "text": {
+      "en": "`CiNewClient` creates the client and calls `CiInitConfiguration` to read the settings.",
+      "it": "`CiNewClient` crea il client e chiama `CiInitConfiguration` per leggere le impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10914",
+       "path": "src/Cedar/Client.c",
+       "quote": "void CtStartClient()"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10935",
+       "path": "src/Cedar/Client.c",
+       "quote": "CiInitKeep(client);"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10938",
+       "path": "src/Cedar/Client.c",
+       "quote": "CiStartRpcServer(client);"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10968",
+       "path": "src/Cedar/Client.c",
+       "quote": "CtConnect(client, &c);"
+      }
+     ],
+     "text": {
+      "en": "`CtStartClient` starts `CiInitKeep` and `CiStartRpcServer`, then calls `CtConnect` for the startup accounts.",
+      "it": "`CtStartClient` avvia `CiInitKeep` e `CiStartRpcServer`, poi chiama `CtConnect` per gli account di avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "3306",
+       "path": "src/Cedar/Client.c",
+       "quote": "UINT CcDeleteVLan(REMOTE_CLIENT *r, RPC_CLIENT_CREATE_VLAN *d)"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "3319",
+       "path": "src/Cedar/Client.c",
+       "quote": "ret = RpcCall(r->Rpc, \"DeleteVLan\", p);"
+      }
+     ],
+     "text": {
+      "en": "`CcDeleteVLan` in Client.c sends the `DeleteVLan` method through `RpcCall`.",
+      "it": "`CcDeleteVLan` in Client.c invia il metodo `DeleteVLan` tramite `RpcCall`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "2335",
+       "path": "src/Cedar/Client.c",
+       "quote": "else if (StrCmpi(name, \"CreateVLan\") == 0)"
+      }
+     ],
+     "text": {
+      "en": "In the RPC call handler in Client.c the method name is compared with `StrCmpi`, for example for `CreateVLan`.",
+      "it": "Nel gestore delle chiamate RPC in Client.c il nome del metodo viene confrontato con `StrCmpi`, per esempio per `CreateVLan`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9294",
+       "path": "src/Cedar/Client.c",
+       "quote": "c->AccountList = NewList(CiCompareAccount);"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9552",
+       "path": "src/Cedar/Client.c",
+       "quote": "CfgGetStr(f, \"Hostname\", o->Hostname, sizeof(o->Hostname));"
+      }
+     ],
+     "text": {
+      "en": "The program keeps a list of connection accounts, and for each account it reads the server address and the options.",
+      "it": "Il programma tiene un elenco di account di connessione, e per ciascun account legge l'indirizzo del server e le opzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10943",
+       "path": "src/Cedar/Client.c",
+       "quote": "// Start the startup connection"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "10968",
+       "path": "src/Cedar/Client.c",
+       "quote": "CtConnect(client, &c);"
+      }
+     ],
+     "text": {
+      "en": "At startup the program starts the connection for the accounts set for automatic start.",
+      "it": "All'avvio il programma avvia la connessione per gli account impostati per l'avvio automatico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9348",
+       "path": "src/Cedar/Client.c",
+       "quote": "// Write to the configuration file"
+      },
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9995",
+       "path": "src/Cedar/Client.c",
+       "quote": "NewCfgRw(&root, CLIENT_CONFIG_FILE_NAME);"
+      }
+     ],
+     "text": {
+      "en": "Settings are read from a configuration file and saved again when the program closes.",
+      "it": "Le impostazioni si leggono da un file di configurazione e si salvano di nuovo quando il programma si chiude."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3234ed45debc3b39495c8089de07661e409bbd4",
+       "lines": "9325",
+       "path": "src/Cedar/Client.c",
+       "quote": "Don't use the connection maintenance function by default in the Client"
+      },
+      {
+       "blob": "6790a91a1a889baf8887c667076f7346f14d8ee0",
+       "lines": "120",
+       "path": "src/Cedar/Client.h",
+       "quote": "\"keepalive.softether.org\""
+      }
+     ],
+     "text": {
+      "en": "The feature that keeps the internet connection active is turned off by default.",
+      "it": "Il collegamento che tiene attiva la connessione verso internet è spento di default."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.41-9787-rtm"
+}

@@ -1,0 +1,541 @@
+{
+ "checked": {
+  "commit": "1efa247161219536392f1a48bc85e15f80488a92",
+  "content_sha256": "a0f04974b6e6c929215b32ab7fd8ffc3b02792422d9cceddcebb86e07e797a17"
+ },
+ "commit": "1efa247161219536392f1a48bc85e15f80488a92",
+ "faq": [
+  {
+   "answer": {
+    "en": "Corteza is a server for building apps that manage data: modules made of records, automatic workflows and permissions for the people who use the app. The web apps enabled by default are administration, composition, workflows, reports and privacy.",
+    "it": "Corteza è un server per costruire app che gestiscono dati: moduli fatti di record, flussi di lavoro automatici e permessi per chi usa l'app. Le app web attive di default sono amministrazione, composizione, flussi, report e privacy."
+   },
+   "cites": [
+    {
+     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+     "lines": "206",
+     "path": "server/.env.example",
+     "quote": "HTTP_WEBAPP_LIST=admin,compose,workflow,reporter,privacy"
+    },
+    {
+     "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+     "lines": "60",
+     "path": "server/compose/record.cue",
+     "quote": "created_by: schema.AttributeUserRef & {"
+    },
+    {
+     "blob": "e21aa6d96fcc5314a0a52b0acc1f743eacc19356",
+     "lines": "122",
+     "path": "server/automation/workflow.cue",
+     "quote": "Execute workflow"
+    },
+    {
+     "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+     "lines": "101",
+     "path": "server/compose/record.cue",
+     "quote": "\"undelete\": {}"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Records are kept in the database named by the DB_DSN variable. Uploaded files go to the folder set by STORAGE_PATH, by default a folder called store. If you set the error-reporting variable, error data can be sent to an outside service. Emails go through an SMTP server that you configure or that a provider runs.",
+    "it": "I record stanno nel database indicato dalla variabile DB_DSN. I file caricati vanno nella cartella indicata da STORAGE_PATH, di default una cartella chiamata store. Se imposti la variabile della segnalazione errori, i dati di errore possono andare a un servizio esterno. Le email passano da un server SMTP che configuri tu o che sia di un fornitore."
+   },
+   "cites": [
+    {
+     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+     "lines": "26",
+     "path": "server/.env.example",
+     "quote": "Connection pool and retry settings can be added to the query string of the DSN"
+    },
+    {
+     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+     "lines": "1037",
+     "path": "server/.env.example",
+     "quote": "Location where uploaded files are stored."
+    },
+    {
+     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+     "lines": "1127",
+     "path": "server/.env.example",
+     "quote": "Set to enable Sentry client."
+    },
+    {
+     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+     "lines": "332",
+     "path": "server/.env.example",
+     "quote": "Configure your local SMTP server or use one of the available providers."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Linux environment with the server program and a database. To use the web apps you need a browser, and HTTP_WEBAPP_ENABLED must be turned on, since it is off in the example container. Corredor, a separate service, can be turned on or off.",
+    "it": "Serve un ambiente Linux con il programma del server e un database. Per usare le app web serve un browser, e bisogna attivare HTTP_WEBAPP_ENABLED, che nel contenitore di esempio è disattivato. Corredor, un servizio separato, si può attivare o disattivare."
+   },
+   "cites": [
+    {
+     "blob": "11d0e6c1dee3ab49ac8cd94106a81ca249095eda",
+     "lines": "2",
+     "path": "server/Dockerfile",
+     "quote": "FROM ubuntu:22.04"
+    },
+    {
+     "blob": "11d0e6c1dee3ab49ac8cd94106a81ca249095eda",
+     "lines": "38",
+     "path": "server/Dockerfile",
+     "quote": "ENV HTTP_WEBAPP_ENABLED \"false\""
+    },
+    {
+     "blob": "e9d473372e5a1f3b211ffd0bc2a2b1d5dc0ae4c0",
+     "lines": "3",
+     "path": "server/app/store.go",
+     "quote": "Registers all supported store backends"
+    },
+    {
+     "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+     "lines": "723",
+     "path": "server/.env.example",
+     "quote": "Enable/disable Corredor integration"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "corteza",
+ "model": "claude-haiku-5-5",
+ "release": "2026.9.0",
+ "repo": "https://github.com/cortezaproject/corteza",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "24",
+       "path": "server/app/servers.go",
+       "quote": "func (app *CortezaApp) mountHttpRoutes(r chi.Router) {"
+      },
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "87",
+       "path": "server/app/servers.go",
+       "quote": "systemRest.MountRoutes())"
+      },
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "89",
+       "path": "server/app/servers.go",
+       "quote": "composeRest.MountRoutes())"
+      }
+     ],
+     "text": {
+      "en": "`mountHttpRoutes` adds the REST routes of the system and compose areas to the router.",
+      "it": "`mountHttpRoutes` aggiunge al router le route REST delle aree sistema e composizione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "150",
+       "path": "server/app/servers.go",
+       "quote": "r.Use(scim.Guard(app.Opt.SCIM))"
+      },
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "122",
+       "path": "server/app/servers.go",
+       "quote": "SCIM secret empty (SCIM_SECRET), SCIM is disabled"
+      }
+     ],
+     "text": {
+      "en": "`scim.Guard` protects the SCIM routes, and without a secret the SCIM service stays disabled.",
+      "it": "`scim.Guard` protegge le route SCIM, e senza segreto il servizio SCIM resta disattivato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d95251c6c9b6cebcc6a965e9f2b050a4673007c",
+       "lines": "72",
+       "path": "server/auth/auth.go",
+       "quote": "sesManager := request.NewSessionManager(s, opt, log)"
+      },
+      {
+       "blob": "2d95251c6c9b6cebcc6a965e9f2b050a4673007c",
+       "lines": "74",
+       "path": "server/auth/auth.go",
+       "quote": "oauth2Server := oauth2.NewServer(oa2m)"
+      }
+     ],
+     "text": {
+      "en": "`NewSessionManager` creates the session manager and `NewServer` creates the OAuth2 server.",
+      "it": "`NewSessionManager` crea il gestore delle sessioni e `NewServer` il server OAuth2."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "11d0e6c1dee3ab49ac8cd94106a81ca249095eda",
+       "lines": "45",
+       "path": "server/Dockerfile",
+       "quote": "CMD [\"serve-api\"]"
+      }
+     ],
+     "text": {
+      "en": "The server program is started with the serve-api command.",
+      "it": "Il programma del server si avvia con il comando serve-api."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "87",
+       "path": "server/app/servers.go",
+       "quote": "systemRest.MountRoutes())"
+      },
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "88",
+       "path": "server/app/servers.go",
+       "quote": "automationRest.MountRoutes())"
+      },
+      {
+       "blob": "9daf8aa807a53ad60e14bfa1b3342b64a4ea616b",
+       "lines": "89",
+       "path": "server/app/servers.go",
+       "quote": "composeRest.MountRoutes())"
+      }
+     ],
+     "text": {
+      "en": "The system, automation and compose areas have their own web addresses.",
+      "it": "Le aree sistema, automazione e composizione hanno indirizzi web propri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "82",
+       "path": "server/app/boot_levels.go",
+       "quote": "You're using SQLite as a storage backend"
+      },
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "83",
+       "path": "server/app/boot_levels.go",
+       "quote": "Should be used only for testing"
+      },
+      {
+       "blob": "e9d473372e5a1f3b211ffd0bc2a2b1d5dc0ae4c0",
+       "lines": "8",
+       "path": "server/app/store.go",
+       "quote": "store/adapters/rdbms/drivers/sqlite"
+      }
+     ],
+     "text": {
+      "en": "The server can keep data in a database; the local-file type is meant for testing.",
+      "it": "Il server può tenere i dati in un database; il tipo a file locale è pensato per le prove."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "80d24a90855b565a31eedd23552de823603b27e1",
+       "lines": "69",
+       "path": "client/web/admin/src/themes/corteza-base/poppins.scss",
+       "quote": "font-family: 'Poppins-ExtraLight';"
+      },
+      {
+       "blob": "80d24a90855b565a31eedd23552de823603b27e1",
+       "lines": "53",
+       "path": "client/web/admin/src/themes/corteza-base/poppins.scss",
+       "quote": "font-family: 'Poppins-Black';"
+      }
+     ],
+     "text": {
+      "en": "`poppins.scss` defines a `font-family` for variants such as ExtraLight and Black.",
+      "it": "`poppins.scss` definisce una `font-family` per le varianti come ExtraLight e Black."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "103df6df8edb24b37afb3d91605ef279dd121dd7",
+       "lines": "1",
+       "path": "client/web/admin/src/themes/corteza-base/index.scss",
+       "quote": "@import \"./rtl.scss\";"
+      },
+      {
+       "blob": "103df6df8edb24b37afb3d91605ef279dd121dd7",
+       "lines": "2",
+       "path": "client/web/admin/src/themes/corteza-base/index.scss",
+       "quote": "@import \"custom\";"
+      },
+      {
+       "blob": "103df6df8edb24b37afb3d91605ef279dd121dd7",
+       "lines": "3",
+       "path": "client/web/admin/src/themes/corteza-base/index.scss",
+       "quote": "@import \"./poppins.scss\";"
+      }
+     ],
+     "text": {
+      "en": "`index.scss` imports `rtl.scss`, `custom` and `poppins.scss`.",
+      "it": "`index.scss` importa `rtl.scss`, `custom` e `poppins.scss`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba9a19ad9974e513b7efcd4a58c2d0641ec8a02f",
+       "lines": "50",
+       "path": "client/web/admin/package.json",
+       "quote": "\"bootstrap-vue\": \"2.23.1\","
+      },
+      {
+       "blob": "ba9a19ad9974e513b7efcd4a58c2d0641ec8a02f",
+       "lines": "61",
+       "path": "client/web/admin/package.json",
+       "quote": "\"vue\": \"2.7.16\","
+      }
+     ],
+     "text": {
+      "en": "`bootstrap-vue` 2.23.1 and `vue` 2.7.16 are the interface libraries of the admin app.",
+      "it": "`bootstrap-vue` 2.23.1 e `vue` 2.7.16 sono le librerie di interfaccia dell'app admin."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "80d24a90855b565a31eedd23552de823603b27e1",
+       "lines": "141",
+       "path": "client/web/admin/src/themes/corteza-base/poppins.scss",
+       "quote": "font-family: 'Poppins-Thin';"
+      },
+      {
+       "blob": "80d24a90855b565a31eedd23552de823603b27e1",
+       "lines": "53",
+       "path": "client/web/admin/src/themes/corteza-base/poppins.scss",
+       "quote": "font-family: 'Poppins-Black';"
+      }
+     ],
+     "text": {
+      "en": "Text uses a font bundled with the theme, available in several weights, from thin to black.",
+      "it": "I testi usano un font incluso nel tema, disponibile in più spessori, dal sottile al nero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+       "lines": "1413",
+       "path": "server/.env.example",
+       "quote": "AVATAR_INITIALS_BACKGROUND_COLOR=#F3F3F3"
+      },
+      {
+       "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+       "lines": "1419",
+       "path": "server/.env.example",
+       "quote": "AVATAR_INITIALS_COLOR=#0B344E"
+      }
+     ],
+     "text": {
+      "en": "Avatar initials use a light grey background and dark blue text by default.",
+      "it": "Le iniziali degli avatar usano di default un grigio chiaro di sfondo e un blu scuro per il testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e5ca7be8784d3d602157e52aef6cdecd1718a02b",
+       "lines": "2",
+       "path": "client/web/admin/src/themes/corteza-base/custom.scss",
+       "quote": ".custom-resource-list-height {"
+      },
+      {
+       "blob": "e5ca7be8784d3d602157e52aef6cdecd1718a02b",
+       "lines": "3",
+       "path": "client/web/admin/src/themes/corteza-base/custom.scss",
+       "quote": "height: calc(100vh - 120px);"
+      }
+     ],
+     "text": {
+      "en": "Resource lists get a height calculated from the browser window, minus a fixed space.",
+      "it": "Le liste di risorse hanno un'altezza calcolata sulla finestra del browser, meno uno spazio fisso."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "63",
+       "path": "server/app/boot_levels.go",
+       "quote": "func (app *CortezaApp) Setup() (err error) {"
+      },
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "199",
+       "path": "server/app/boot_levels.go",
+       "quote": "func (app *CortezaApp) InitStore(ctx context.Context) (err error) {"
+      }
+     ],
+     "text": {
+      "en": "The `CortezaApp` type has methods such as `Setup` and `InitStore` that prepare the configuration and the store.",
+      "it": "Il tipo `CortezaApp` ha metodi come `Setup` e `InitStore` che preparano configurazione e store."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "54",
+       "path": "server/app/boot_levels.go",
+       "quote": "bootLevelWaiting = iota"
+      },
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "616",
+       "path": "server/app/boot_levels.go",
+       "quote": "app.lvl = bootLevelActivated"
+      }
+     ],
+     "text": {
+      "en": "The constants `bootLevelWaiting` and `bootLevelActivated` show how far the startup has progressed.",
+      "it": "Le costanti `bootLevelWaiting` e `bootLevelActivated` indicano a che punto è arrivato l'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "484",
+       "path": "server/app/boot_levels.go",
+       "quote": "Activate start all internal services and watchers"
+      },
+      {
+       "blob": "8c6b4f0a6592a51e9a55b87e30851c6618feacfc",
+       "lines": "485",
+       "path": "server/app/boot_levels.go",
+       "quote": "func (app *CortezaApp) Activate(ctx context.Context) (err error) {"
+      }
+     ],
+     "text": {
+      "en": "`Activate` starts the internal services and the watchers that keep listening.",
+      "it": "`Activate` avvia i servizi interni e i watcher che restano in ascolto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6fa4499c7dfc4e2c5cf1894b3635038895dda18c",
+       "lines": "206",
+       "path": "server/.env.example",
+       "quote": "HTTP_WEBAPP_LIST=admin,compose,workflow,reporter,privacy"
+      }
+     ],
+     "text": {
+      "en": "The server offers several web apps: administration, composition, workflows, reports and privacy.",
+      "it": "Il server mette a disposizione più app web: amministrazione, composizione, flussi di lavoro, report e privacy."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+       "lines": "54",
+       "path": "server/compose/record.cue",
+       "quote": "created_at: schema.SortableTimestampNowField"
+      },
+      {
+       "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+       "lines": "60",
+       "path": "server/compose/record.cue",
+       "quote": "created_by: schema.AttributeUserRef & {"
+      },
+      {
+       "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+       "lines": "63",
+       "path": "server/compose/record.cue",
+       "quote": "updated_by: schema.AttributeUserRef & {"
+      }
+     ],
+     "text": {
+      "en": "Data lives in modules made of records, and a record notes when it was created and who created or changed it.",
+      "it": "I dati stanno in moduli fatti di record, e il record registra quando è stato creato e chi lo ha creato o modificato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e21aa6d96fcc5314a0a52b0acc1f743eacc19356",
+       "lines": "122",
+       "path": "server/automation/workflow.cue",
+       "quote": "Execute workflow"
+      },
+      {
+       "blob": "e21aa6d96fcc5314a0a52b0acc1f743eacc19356",
+       "lines": "123",
+       "path": "server/automation/workflow.cue",
+       "quote": "Manage workflow triggers"
+      }
+     ],
+     "text": {
+      "en": "A workflow can be executed, and managing its triggers has its own permissions.",
+      "it": "Un flusso di lavoro si può eseguire, e la gestione dei suoi trigger ha permessi propri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+       "lines": "101",
+       "path": "server/compose/record.cue",
+       "quote": "\"undelete\": {}"
+      },
+      {
+       "blob": "129630d77ca343fddf3e74235e70539d5be1fdef",
+       "lines": "102",
+       "path": "server/compose/record.cue",
+       "quote": "\"owner.manage\": {}"
+      }
+     ],
+     "text": {
+      "en": "Permissions on records decide what can be done, for example restoring a deleted record or changing its owner.",
+      "it": "I permessi sui record decidono cosa si può fare, per esempio ripristinare un record eliminato o cambiarne il proprietario."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2026.9.0"
+}

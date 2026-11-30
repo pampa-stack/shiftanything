@@ -1,0 +1,539 @@
+{
+ "checked": {
+  "commit": "c6160d8e3101c017a45df9d40504ece3da047f43",
+  "content_sha256": "17fd7358b2fe70e4b03e6a50a3816ac261bd5fa444038fa88b2fc91e1acc136a"
+ },
+ "commit": "c6160d8e3101c017a45df9d40504ece3da047f43",
+ "faq": [
+  {
+   "answer": {
+    "en": "Malcolm is used to analyze network traffic and to find suspicious sessions, for security work or for investigating an incident. You load capture files, logs and alerts, then explore them with dashboards and a session search.",
+    "it": "Malcolm serve ad analizzare il traffico di rete e a trovare le sessioni sospette, per la sicurezza o per indagare su un incidente. Carichi file di cattura, log e avvisi, e poi li esplori con cruscotti e con una ricerca di sessioni."
+   },
+   "cites": [
+    {
+     "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "Malcolm is a powerful network traffic analysis tool suite"
+    },
+    {
+     "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "Malcolm accepts network traffic data in the form of full packet capture (PCAP) files"
+    },
+    {
+     "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "a powerful tool for finding and identifying the network sessions"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are plain text files in the project's config folder, with the env extension. Search data is kept in a host folder linked to the search engine, and backups in a dedicated folder. The script that fetches geographic databases from an external service needs a license key or an alternate address, otherwise it stops with an error.",
+    "it": "Le impostazioni sono file di testo nella cartella config del progetto, con estensione env. I dati di ricerca finiscono in una cartella dell'host collegata al motore, e i backup in una cartella dedicata. Lo script che scarica i database geografici da un servizio esterno richiede una chiave di licenza o un indirizzo alternativo, altrimenti si ferma con un errore."
+   },
+   "cites": [
+    {
+     "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+     "lines": "205",
+     "path": "docker-compose.yml",
+     "quote": "- ./config/logstash-secret.env"
+    },
+    {
+     "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+     "lines": "57",
+     "path": "docker-compose.yml",
+     "quote": "target: /usr/share/opensearch/data"
+    },
+    {
+     "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+     "lines": "61",
+     "path": "docker-compose.yml",
+     "quote": "source: ./opensearch-backup"
+    },
+    {
+     "blob": "3a7ee90f62e66d93dc8e5c9401edaa94cb5bf46d",
+     "lines": "42",
+     "path": "arkime/scripts/maxmind-mmdb-download.sh",
+     "quote": "No GeoIP DB license key or alternate download location specified"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a machine that can run a container engine and start the project's images. The system uses a search engine for its data and a cache set in its settings. Capturing live traffic also needs network privileges on the host.",
+    "it": "Serve una macchina che esegua un motore di contenitori e avvii le immagini del progetto. Il sistema usa un motore di ricerca per i dati e una cache configurata nelle impostazioni. Per catturare il traffico dal vivo servono anche privilegi di rete sul sistema."
+   },
+   "cites": [
+    {
+     "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+     "lines": "5",
+     "path": "docker-compose.yml",
+     "quote": "image: ghcr.io/idaholab/malcolm/opensearch:26.10.0"
+    },
+    {
+     "blob": "e1cf2e7e14a5b746712347cc29c869029adccf7e",
+     "lines": "9",
+     "path": "config/process.env.example",
+     "quote": "MALCOLM_CONTAINER_RUNTIME=docker"
+    },
+    {
+     "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+     "lines": "50",
+     "path": "api/project/config.py",
+     "quote": "VALKEY_CACHE_HOST = os.getenv('VALKEY_CACHE_HOST', 'valkey')"
+    },
+    {
+     "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+     "lines": "434",
+     "path": "docker-compose.yml",
+     "quote": "# NET_ADMIN and NET_RAW - to turn on promiscuous mode and capture raw packets"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "malcolm",
+ "model": "claude-haiku-5-5",
+ "release": "v26.10.0",
+ "repo": "https://github.com/cisagov/Malcolm",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "57",
+       "path": "docker-compose.yml",
+       "quote": "target: /usr/share/opensearch/data"
+      },
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "61",
+       "path": "docker-compose.yml",
+       "quote": "source: ./opensearch-backup"
+      }
+     ],
+     "text": {
+      "en": "The `opensearch` service binds a host folder to the engine data path, and a second folder to backups.",
+      "it": "Il servizio `opensearch` collega una cartella dell'host al percorso dati del motore e una seconda cartella ai backup."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+       "lines": "55",
+       "path": "api/project/config.py",
+       "quote": "RESULT_SET_LIMIT = int(os.getenv('RESULT_SET_LIMIT', '500'))"
+      }
+     ],
+     "text": {
+      "en": "The `config.py` module defines `RESULT_SET_LIMIT` by reading the environment variable with a default of 500.",
+      "it": "Il modulo `config.py` definisce `RESULT_SET_LIMIT` leggendo la variabile d'ambiente con valore predefinito 500."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+       "lines": "7",
+       "path": "api/project/config.py",
+       "quote": "class Config(object):"
+      },
+      {
+       "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+       "lines": "50",
+       "path": "api/project/config.py",
+       "quote": "VALKEY_CACHE_HOST = os.getenv('VALKEY_CACHE_HOST', 'valkey')"
+      }
+     ],
+     "text": {
+      "en": "The `Config` class exposes host names such as `VALKEY_CACHE_HOST`, with the default value `valkey`.",
+      "it": "La classe `Config` espone nomi di host come `VALKEY_CACHE_HOST`, con il valore predefinito `valkey`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Malcolm operates as a cluster of software containers"
+      }
+     ],
+     "text": {
+      "en": "The system is a set of separate programs, each with a task, working together.",
+      "it": "Il sistema è un insieme di programmi separati, ciascuno con un compito, che lavorano insieme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "205",
+       "path": "docker-compose.yml",
+       "quote": "- ./config/logstash-secret.env"
+      },
+      {
+       "blob": "e1cf2e7e14a5b746712347cc29c869029adccf7e",
+       "lines": "9",
+       "path": "config/process.env.example",
+       "quote": "MALCOLM_CONTAINER_RUNTIME=docker"
+      }
+     ],
+     "text": {
+      "en": "Settings live in plain text files with the env extension, and each service reads the ones it needs.",
+      "it": "Le impostazioni stanno in file di testo con estensione env, e ciascun servizio legge quelli che gli servono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e1cf2e7e14a5b746712347cc29c869029adccf7e",
+       "lines": "9",
+       "path": "config/process.env.example",
+       "quote": "MALCOLM_CONTAINER_RUNTIME=docker"
+      }
+     ],
+     "text": {
+      "en": "The example settings file picks the container engine with a single variable.",
+      "it": "Il file di esempio sceglie il motore dei contenitori con una sola variabile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+       "lines": "55",
+       "path": "api/project/config.py",
+       "quote": "RESULT_SET_LIMIT = int(os.getenv('RESULT_SET_LIMIT', '500'))"
+      }
+     ],
+     "text": {
+      "en": "The results limit is read from a variable and is 500 when it is not set.",
+      "it": "Il limite dei risultati è letto da una variabile e, se non impostata, vale 500."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "5",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "--malcolm-primary: #0d6efd;"
+      },
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "9",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "--malcolm-surface: #f8f9fa;"
+      },
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "10",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "--malcolm-border: #dee2e6;"
+      }
+     ],
+     "text": {
+      "en": "The CSS variables `--malcolm-primary`, `--malcolm-surface` and `--malcolm-border` are declared in the :root rule of the `malcolm.css` file.",
+      "it": "Le variabili CSS `--malcolm-primary`, `--malcolm-surface` e `--malcolm-border` sono dichiarate nella regola :root del file `malcolm.css`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "24",
+       "path": "htadmin/src/malcolm.css",
+       "quote": ".malcolm-navigation {"
+      },
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "27",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "border-bottom: 1px solid var(--malcolm-border);"
+      }
+     ],
+     "text": {
+      "en": "The `.malcolm-navigation` rule uses `var(--malcolm-border)` for its bottom border.",
+      "it": "La regola `.malcolm-navigation` usa `var(--malcolm-border)` per il bordo inferiore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5a8f8dd083b78dbc61d5448d340cf524e003f6ae",
+       "lines": "37",
+       "path": "nginx/landingpage/css/styles.css",
+       "quote": "--bs-primary: #0d6efd;"
+      },
+      {
+       "blob": "5a8f8dd083b78dbc61d5448d340cf524e003f6ae",
+       "lines": "70",
+       "path": "nginx/landingpage/css/styles.css",
+       "quote": "--bs-border-radius: 0.375rem;"
+      },
+      {
+       "blob": "5a8f8dd083b78dbc61d5448d340cf524e003f6ae",
+       "lines": "60",
+       "path": "nginx/landingpage/css/styles.css",
+       "quote": "--bs-body-font-family: Lato, -apple-system"
+      }
+     ],
+     "text": {
+      "en": "On the welcome page, the `styles.css` file defines `--bs-primary`, the border radius and the base font.",
+      "it": "Nella pagina di benvenuto, il file `styles.css` definisce `--bs-primary`, il raggio dei bordi e il font di base."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "22",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "a { color: var(--malcolm-primary); }"
+      },
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "8",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "--malcolm-page: #fff;"
+      }
+     ],
+     "text": {
+      "en": "The admin pages use blue for links and a white background.",
+      "it": "Le pagine di amministrazione usano il blu per i collegamenti e uno sfondo bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "2",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "Align local account administration with Malcolm's Bootstrap-based landing UI"
+      }
+     ],
+     "text": {
+      "en": "Local account management is meant to look like the welcome page.",
+      "it": "La gestione degli account locali è pensata per somigliare alla pagina di benvenuto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "24",
+       "path": "htadmin/src/malcolm.css",
+       "quote": ".malcolm-navigation {"
+      },
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "27",
+       "path": "htadmin/src/malcolm.css",
+       "quote": "border-bottom: 1px solid var(--malcolm-border);"
+      },
+      {
+       "blob": "f1f6424d6ce79d30b73feceba41670e48555333f",
+       "lines": "54",
+       "path": "htadmin/src/malcolm.css",
+       "quote": ".malcolm-brand-logo { width: 44px; height: 44px; object-fit: contain; }"
+      }
+     ],
+     "text": {
+      "en": "The navigation bar has a thin bottom border, and the logo in the bar is 44 pixels wide.",
+      "it": "La barra di navigazione ha un bordo inferiore sottile, e il logo nella barra è largo 44 pixel."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "5",
+       "path": "docker-compose.yml",
+       "quote": "image: ghcr.io/idaholab/malcolm/opensearch:26.10.0"
+      },
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "127",
+       "path": "docker-compose.yml",
+       "quote": "image: ghcr.io/idaholab/malcolm/dashboards:26.10.0"
+      }
+     ],
+     "text": {
+      "en": "The `docker-compose.yml` file defines the services, such as `opensearch`, `dashboards` and logstash, each with its own image.",
+      "it": "Il file `docker-compose.yml` definisce i servizi, come `opensearch`, `dashboards` e logstash, ciascuno con la sua immagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+       "lines": "7",
+       "path": "api/project/config.py",
+       "quote": "class Config(object):"
+      },
+      {
+       "blob": "0d4c670a9ff0e691ae8f23216bb36f03b6699cdd",
+       "lines": "33",
+       "path": "api/project/config.py",
+       "quote": "MALCOLM_API_PREFIX = os.getenv('MALCOLM_API_PREFIX', 'mapi')"
+      }
+     ],
+     "text": {
+      "en": "The `config.py` module creates the `Config` class with values read from environment variables and default values.",
+      "it": "Il modulo `config.py` crea la classe `Config` con valori letti dalle variabili d'ambiente e valori predefiniti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53b86e943833dddc1b653f16ea4050ad348bd16b",
+       "lines": "2",
+       "path": "config/auth-common.env.example",
+       "quote": "NGINX_AUTH_MODE=basic"
+      }
+     ],
+     "text": {
+      "en": "The `NGINX_AUTH_MODE` key selects the login method, and the example file sets it to `basic`.",
+      "it": "La chiave `NGINX_AUTH_MODE` sceglie il metodo di accesso, e nel file di esempio è impostata su `basic`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "416",
+       "path": "docker-compose.yml",
+       "quote": "arkime-live:"
+      },
+      {
+       "blob": "400516a37b27034e302be6a1b66922b053e2749f",
+       "lines": "434",
+       "path": "docker-compose.yml",
+       "quote": "# NET_ADMIN and NET_RAW - to turn on promiscuous mode and capture raw packets"
+      }
+     ],
+     "text": {
+      "en": "The `arkime-live` service receives the `NET_ADMIN` and `NET_RAW` capabilities for promiscuous mode and packet capture.",
+      "it": "Il servizio `arkime-live` riceve le capacità `NET_ADMIN` e `NET_RAW` per la modalità promiscua e la cattura dei pacchetti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "Malcolm accepts network traffic data in the form of full packet capture (PCAP) files"
+      },
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Malcolm is a powerful network traffic analysis tool suite"
+      }
+     ],
+     "text": {
+      "en": "Malcolm analyzes network traffic: it accepts packet capture files, logs and alerts, and makes them available to browse.",
+      "it": "Malcolm analizza il traffico di rete: accetta file di cattura dei pacchetti, log e avvisi, e li rende consultabili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "These artifacts can be uploaded via a simple browser-based interface"
+      },
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "passively captured live and forwarded to Malcolm using lightweight forwarders"
+      }
+     ],
+     "text": {
+      "en": "Besides files uploaded from the browser, it can capture live traffic through small forwarding programs that send it on to Malcolm.",
+      "it": "Oltre ai file caricati dal browser, può catturare il traffico dal vivo con piccoli programmi che lo inoltrano a Malcolm."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "a powerful tool for finding and identifying the network sessions"
+      },
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "OpenSearch Dashboards, a flexible data visualization plugin"
+      }
+     ],
+     "text": {
+      "en": "Two interfaces show the results: one with dashboards and charts, the other for searching network sessions.",
+      "it": "Due interfacce mostrano i risultati: una con cruscotti e grafici, l'altra per cercare le sessioni di rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Malcolm operates as a cluster of software containers"
+      },
+      {
+       "blob": "d6d04c23f2274cefa51043395763e3a8fea87a78",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "All communications with Malcolm, both from the user interface and from remote log forwarders"
+      }
+     ],
+     "text": {
+      "en": "The system is made of separate software containers, and communications with the app are encrypted.",
+      "it": "Il sistema è fatto di contenitori software separati, e le comunicazioni con l'app sono cifrate."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v26.10.0"
+}

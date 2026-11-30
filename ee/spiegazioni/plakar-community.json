@@ -1,0 +1,565 @@
+{
+ "checked": {
+  "commit": "4ded890fd4fb48f539ea95bf52911942b9269cb1",
+  "content_sha256": "55f2c4925d295e081234eb73046e6ddc78c427de4dbd5a9efbd1ab9a8887cdc2"
+ },
+ "commit": "4ded890fd4fb48f539ea95bf52911942b9269cb1",
+ "faq": [
+  {
+   "answer": {
+    "en": "Plakar makes safety copies of files and folders, so they can be brought back when needed. One command can save several folders together as one copy.",
+    "it": "Plakar serve a fare copie di sicurezza di file e cartelle, e a recuperarle quando servono. Con un unico comando si possono salvare più cartelle insieme in un'unica copia."
+   },
+   "cites": [
+    {
+     "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
+     "lines": "62",
+     "path": "README.md",
+     "quote": "plakar provides an intuitive, powerful, and scalable backup solution."
+    },
+    {
+     "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
+     "lines": "43",
+     "path": "README.md",
+     "quote": "Back up multiple directories in a single snapshot"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in the configuration folder, which on Linux is the .config folder inside the home directory. The default repository, where the copies go, is the .plakar folder in the home directory. At startup the program checks a releases feed for security updates, on by default, and this can be turned off. It can also download package recipes from web addresses.",
+    "it": "Le impostazioni stanno nella cartella di configurazione, che su Linux è la cartella .config dentro la home. Il deposito predefinito, dove vanno le copie, è la cartella .plakar nella home. All'avvio il programma controlla un feed di rilasci per gli aggiornamenti di sicurezza, attivo di default, che si può disattivare. Può anche scaricare ricette di pacchetti da indirizzi web."
+   },
+   "cites": [
+    {
+     "blob": "00b40b864a77dc62f7017d5e958635f575769ae1",
+     "lines": "305",
+     "path": "utils/utils.go",
+     "quote": "configDir = filepath.Join(homeDir, \".config\", appName)"
+    },
+    {
+     "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+     "lines": "366",
+     "path": "main.go",
+     "quote": "repositoryPath = \"fs:\" + filepath.Join(userDefault.HomeDir, \".plakar\")"
+    },
+    {
+     "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+     "lines": "539",
+     "path": "main.go",
+     "quote": "By default, plakar checks for security updates on the releases feed once every 24h."
+    },
+    {
+     "blob": "5f92272a0073d4e1f6171fa5c4a69442a1c332f9",
+     "lines": "17",
+     "path": "subcommands/pkg/fetch.go",
+     "quote": "res, err := http.Get(name)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need the plakar program on a computer, used from a terminal or from the web interface in a browser. The code has a cache folder path specific to Windows and a background process, cached, that rebuilds the repository state. Remote storage needs network access and CA certificates on the system.",
+    "it": "Serve il programma plakar su un computer, usato da terminale o dal browser con la web UI. Il codice prevede una cartella cache specifica per Windows e un processo di fondo, cached, che ricostruisce lo stato del deposito. Per gli archivi remoti servono la rete e i certificati CA di sistema."
+   },
+   "cites": [
+    {
+     "blob": "00b40b864a77dc62f7017d5e958635f575769ae1",
+     "lines": "268",
+     "path": "utils/utils.go",
+     "quote": "cacheDir = os.Getenv(\"LocalAppData\")"
+    },
+    {
+     "blob": "48618e2fe1a17bba179160d45eae0bde092e9ccf",
+     "lines": "49",
+     "path": "cached/cached.go",
+     "quote": "client, err := newClient(ctx, filepath.Join(ctx.CacheDir, \"cached.sock\"), false)"
+    },
+    {
+     "blob": "531193107c7e9686abf41aa100d1b96eff4d9bdc",
+     "lines": "26",
+     "path": "Dockerfile",
+     "quote": "CA certificates for HTTPS connections to remote repositories"
+    },
+    {
+     "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
+     "lines": "54",
+     "path": "README.md",
+     "quote": "affecting all third-party integrations (SFTP, S3, etc.) during list"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "plakar-community",
+ "model": "claude-haiku-5-5",
+ "release": "v1.1.8",
+ "repo": "https://github.com/PlakarKorp/plakar",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "180",
+       "path": "main.go",
+       "quote": "ctx := appcontext.NewAppContext()"
+      },
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "241",
+       "path": "main.go",
+       "quote": "ctx.SetCache(caching.NewManager(pebble.Constructor(opt_cachedir)))"
+      }
+     ],
+     "text": {
+      "en": "`main.go` creates an `AppContext` with `NewAppContext` and gives it an on-disk cache in the cache folder.",
+      "it": "`main.go` crea un `AppContext` con `NewAppContext` e gli assegna una cache su disco nella cartella cache."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "48618e2fe1a17bba179160d45eae0bde092e9ccf",
+       "lines": "49",
+       "path": "cached/cached.go",
+       "quote": "client, err := newClient(ctx, filepath.Join(ctx.CacheDir, \"cached.sock\"), false)"
+      },
+      {
+       "blob": "48618e2fe1a17bba179160d45eae0bde092e9ccf",
+       "lines": "138",
+       "path": "cached/cached.go",
+       "quote": "plakar := exec.Command(me, \"-cachedir\", ctx.CacheDir, \"cached\")"
+      }
+     ],
+     "text": {
+      "en": "`newClient` opens the `cached.sock` socket in the cache folder and starts the `cached` process if the connection fails.",
+      "it": "`newClient` apre il socket `cached.sock` nella cartella cache e avvia il processo `cached` se la connessione fallisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4dbe512b801a36e7e84f9b82e2102319019157c0",
+       "lines": "136",
+       "path": "utils/config.go",
+       "quote": "func (cl *configHandler) load(filename string, dst any) error {"
+      },
+      {
+       "blob": "4dbe512b801a36e7e84f9b82e2102319019157c0",
+       "lines": "172",
+       "path": "utils/config.go",
+       "quote": "// fallback to the previous format"
+      }
+     ],
+     "text": {
+      "en": "The `load` method of `configHandler` reads the YAML files and, if the version does not match, tries the previous format.",
+      "it": "Il metodo `load` di `configHandler` legge i file YAML e, se la versione non torna, prova il formato precedente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "42",
+       "path": "main.go",
+       "quote": "_ \"github.com/PlakarKorp/plakar/subcommands/backup\""
+      },
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "63",
+       "path": "main.go",
+       "quote": "_ \"github.com/PlakarKorp/plakar/subcommands/restore\""
+      }
+     ],
+     "text": {
+      "en": "The program is split into separate commands, such as backup and restore, each in its own folder.",
+      "it": "Il programma è diviso in comandi separati, come backup e restore, ciascuno nella sua cartella."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4dbe512b801a36e7e84f9b82e2102319019157c0",
+       "lines": "51",
+       "path": "utils/config.go",
+       "quote": "err := cl.load(\"sources.yml\", &sources)"
+      },
+      {
+       "blob": "4dbe512b801a36e7e84f9b82e2102319019157c0",
+       "lines": "59",
+       "path": "utils/config.go",
+       "quote": "err = cl.load(\"destinations.yml\", &destinations)"
+      }
+     ],
+     "text": {
+      "en": "Settings for sources, destinations and stores are kept in YAML files in the configuration folder.",
+      "it": "Le impostazioni di sorgenti, destinazioni e depositi stanno in file YAML nella cartella di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db8f710363672fbb51b08f14e339479a3ebd2cae",
+       "lines": "75",
+       "path": "ui/v2/ui.go",
+       "quote": "port = uint16(rand.Uint32() % 0xffff)"
+      },
+      {
+       "blob": "db8f710363672fbb51b08f14e339479a3ebd2cae",
+       "lines": "80",
+       "path": "ui/v2/ui.go",
+       "quote": "addr = fmt.Sprintf(\"localhost:%d\", port)"
+      }
+     ],
+     "text": {
+      "en": "The web interface starts as a local server; if no address is given, the port is picked at random.",
+      "it": "L'interfaccia web parte come server locale; se non è indicato un indirizzo, la porta è scelta a caso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "184",
+       "path": "main.go",
+       "quote": "if opt_silent || opt_stdio || opt_quiet || opt_trace != \"\" || !isTerminal() {"
+      },
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "189",
+       "path": "main.go",
+       "quote": "renderer = tui.New(ctx)"
+      }
+     ],
+     "text": {
+      "en": "When the terminal is interactive the text interface is used; otherwise the plain output is used.",
+      "it": "Se il terminale è interattivo viene usata l'interfaccia a testo; altrimenti si usa l'output semplice."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": "--xy-node-background-color-default:#fff"
+      },
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": "--xy-node-background-color-default:#1e1e1e"
+      },
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": ".react-flow.dark{--xy-edge-stroke-default:#3e3e3e"
+      }
+     ],
+     "text": {
+      "en": "The `components-DLioOiRN` file sets `--xy-node-background-color-default` for the light theme and, inside the `dark` class, for the dark theme.",
+      "it": "Il file `components-DLioOiRN` imposta `--xy-node-background-color-default` per il tema chiaro e, dentro la classe `dark`, per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": "--xy-node-border-radius-default:3px"
+      }
+     ],
+     "text": {
+      "en": "Nodes take their corner radius from a variable, `--xy-node-border-radius-default`, set to 3 pixels.",
+      "it": "I nodi prendono il raggio degli angoli da una variabile, `--xy-node-border-radius-default`, impostata a 3 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "17",
+       "path": "ui/tui/view.go",
+       "quote": "Foreground(lipgloss.Color(\"2\")) // green"
+      },
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "18",
+       "path": "ui/tui/view.go",
+       "quote": "Foreground(lipgloss.Color(\"1\")) // red"
+      }
+     ],
+     "text": {
+      "en": "The `view.go` file of the text interface uses numbered ANSI colors for green and red.",
+      "it": "Il file `view.go` dell'interfaccia a testo usa colori ANSI numerati per il verde e per il rosso."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": "--xy-node-background-color-default:#fff"
+      },
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": "--xy-node-background-color-default:#1e1e1e"
+      },
+      {
+       "blob": "bb05bccf20fbf4ac0c7217ee3becd597d6de93e4",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/components-DLioOiRN.css",
+       "quote": ".react-flow.dark{--xy-edge-stroke-default:#3e3e3e"
+      }
+     ],
+     "text": {
+      "en": "For graph nodes in the web interface, the background is white in the light theme and dark grey in the dark theme.",
+      "it": "Nei nodi dei grafi della web UI lo sfondo è bianco nel tema chiaro e grigio scuro nel tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "17",
+       "path": "ui/tui/view.go",
+       "quote": "Foreground(lipgloss.Color(\"2\")) // green"
+      },
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "18",
+       "path": "ui/tui/view.go",
+       "quote": "Foreground(lipgloss.Color(\"1\")) // red"
+      }
+     ],
+     "text": {
+      "en": "In the text interface there are few colors: green for a positive result, red for errors.",
+      "it": "Nell'interfaccia a testo i colori sono pochi: verde per l'esito positivo, rosso per gli errori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "40",
+       "path": "ui/tui/view.go",
+       "quote": "progress.WithColorProfile(termenv.Ascii),"
+      },
+      {
+       "blob": "24241f10a975d6a0c470541454b1951199501abf",
+       "lines": "44",
+       "path": "ui/tui/view.go",
+       "quote": "p.Full = '*' // #"
+      }
+     ],
+     "text": {
+      "en": "The progress bar in the terminal is made of plain characters, with no colors.",
+      "it": "La barra di avanzamento nel terminale è fatta di caratteri semplici, senza colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3fb2e86e45dbc4328fe84f074f29254198a3f9bd",
+       "lines": "1",
+       "path": "ui/v2/frontend/assets/index-B10j4pp3.css",
+       "quote": "tailwindcss v4.3.3 | MIT License"
+      }
+     ],
+     "text": {
+      "en": "The web interface style sheet uses a utility-class CSS framework, version 4.3.3.",
+      "it": "Il foglio di stile della web UI usa un framework a classi di utilità, nella versione 4.3.3."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "238cec445f60aa818e0b5ce86a74786cfd314277",
+       "lines": "17",
+       "path": "task/task.go",
+       "quote": "func RunCommand(ctx *appcontext.AppContext"
+      },
+      {
+       "blob": "238cec445f60aa818e0b5ce86a74786cfd314277",
+       "lines": "57",
+       "path": "task/task.go",
+       "quote": "status, err, snapshotID, warning = cmd.DoBackup(ctx, repo)"
+      },
+      {
+       "blob": "238cec445f60aa818e0b5ce86a74786cfd314277",
+       "lines": "59",
+       "path": "task/task.go",
+       "quote": "report.WithSnapshotID(snapshotID)"
+      }
+     ],
+     "text": {
+      "en": "`RunCommand` in `task.go` runs the backup through `DoBackup` and records the snapshot ID in the report.",
+      "it": "`RunCommand` in `task.go` esegue il backup tramite `DoBackup` e registra l'ID dello snapshot nel report."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "399",
+       "path": "main.go",
+       "quote": "if cmd.GetFlags()&subcommands.BeforeRepositoryOpen != 0 {"
+      },
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "409",
+       "path": "main.go",
+       "quote": "store, serializedConfig, err = storage.Open(ctx.GetInner(), storeConfig)"
+      }
+     ],
+     "text": {
+      "en": "In `main.go` the `BeforeRepositoryOpen` flag skips opening the repository; the general branch calls `storage.Open`.",
+      "it": "In `main.go` il flag `BeforeRepositoryOpen` salta l'apertura del deposito; nel ramo generale viene chiamato `storage.Open`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "474",
+       "path": "main.go",
+       "quote": "_, err = cached.RebuildStateFromStore(ctx, repo.Configuration().RepositoryID, storeConfig, false)"
+      },
+      {
+       "blob": "48618e2fe1a17bba179160d45eae0bde092e9ccf",
+       "lines": "49",
+       "path": "cached/cached.go",
+       "quote": "client, err := newClient(ctx, filepath.Join(ctx.CacheDir, \"cached.sock\"), false)"
+      }
+     ],
+     "text": {
+      "en": "For commands that use the repository, `main.go` calls `RebuildStateFromStore` from the `cached` package before running the task.",
+      "it": "Per i comandi che usano il deposito, `main.go` chiama `RebuildStateFromStore` del pacchetto `cached` prima di eseguire il task."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "379",
+       "path": "main.go",
+       "quote": "cmd, _, args := subcommands.Lookup(args)"
+      },
+      {
+       "blob": "c65b0ff5ca1137f91fdafc9cb937d3d294d12864",
+       "lines": "54",
+       "path": "subcommands/subcommands.go",
+       "quote": "func Register(factory CmdFactory, flags CommandFlags, args ...string) {"
+      }
+     ],
+     "text": {
+      "en": "`Lookup` in `subcommands` finds the command from the command line; commands are registered with `Register`.",
+      "it": "`Lookup` in `subcommands` cerca il comando dalla riga di comando; i comandi sono registrati con `Register`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
+       "lines": "62",
+       "path": "README.md",
+       "quote": "plakar provides an intuitive, powerful, and scalable backup solution."
+      },
+      {
+       "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
+       "lines": "64",
+       "path": "README.md",
+       "quote": "Plakar goes beyond file-level backups. It captures application data with its full context."
+      }
+     ],
+     "text": {
+      "en": "Plakar makes safety copies of files and folders, so they can be brought back when needed.",
+      "it": "Plakar serve a fare copie di sicurezza di file e cartelle, e a recuperarle quando servono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5159c2e6f557e68327c1665e25af3285d60d6f57",
+       "lines": "43",
+       "path": "README.md",
+       "quote": "Back up multiple directories in a single snapshot"
+      }
+     ],
+     "text": {
+      "en": "One command can save several folders together as one copy.",
+      "it": "Con un unico comando si possono salvare più cartelle insieme in un'unica copia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00b40b864a77dc62f7017d5e958635f575769ae1",
+       "lines": "412",
+       "path": "utils/utils.go",
+       "quote": "refusing to open a plaintext repository without explicit consent"
+      }
+     ],
+     "text": {
+      "en": "If the storage is not encrypted, the program will not open it without explicit consent.",
+      "it": "Se il deposito non è cifrato, il programma non lo apre senza un consenso esplicito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "625",
+       "path": "main.go",
+       "quote": "secret, err := utils.GetPassphrase(\"repository\")"
+      },
+      {
+       "blob": "933b4fc1ce33773912744c70e9046e5d111d3fad",
+       "lines": "635",
+       "path": "main.go",
+       "quote": "if encryption.VerifyCanary(config.Encryption, key) {"
+      }
+     ],
+     "text": {
+      "en": "If the storage is encrypted, the program asks for the passphrase, up to three tries.",
+      "it": "Se il deposito è cifrato, il programma chiede la passphrase, fino a tre tentativi."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.1.8"
+}

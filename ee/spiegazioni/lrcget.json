@@ -1,0 +1,591 @@
+{
+ "checked": {
+  "commit": "6e79ef68ec0a524d71e8330e9f37daa86baa6524",
+  "content_sha256": "b1254b45812e9fd47056ce5b525f5d5d6a484ace3a98469eca30a87d92a2b3b0"
+ },
+ "commit": "6e79ef68ec0a524d71e8330e9f37daa86baa6524",
+ "faq": [
+  {
+   "answer": {
+    "en": "LRCGET is a tool that downloads synced lyrics in bulk for a music collection stored on your computer.",
+    "it": "LRCGET è un'utilità per scaricare in blocco i testi sincronizzati in formato LRC per la tua libreria musicale offline."
+   },
+   "cites": [
+    {
+     "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+     "lines": "3",
+     "path": "README.md",
+     "quote": "Utility for mass-downloading LRC synced lyrics"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The program keeps its local database in the file db.sqlite3, inside the app data folder the system creates for the app with identifier net.lrclib.lrcget. Downloaded lyrics are also saved as files next to the songs. The app sends requests to the LRCLIB service at the address set in its configuration, and the window allows connections to any address.",
+    "it": "Il database locale del programma è il file db.sqlite3, dentro la cartella dati che il sistema assegna all'app con identificatore net.lrclib.lrcget. I testi scaricati vengono salvati anche come file accanto ai brani. L'app invia richieste al servizio LRCLIB, all'indirizzo impostato nella configurazione, e la finestra consente connessioni verso qualsiasi indirizzo."
+   },
+   "cites": [
+    {
+     "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+     "lines": "25",
+     "path": "src-tauri/src/db.rs",
+     "quote": "let sqlite_path = app_dir.join(\"db.sqlite3\");"
+    },
+    {
+     "blob": "df527f5e1292605dd904e023083474db073c63d4",
+     "lines": "301",
+     "path": "src-tauri/src/main.rs",
+     "quote": "lrclib_instance: &str,"
+    },
+    {
+     "blob": "22afaee752dd13ad5a1d3891ae818a8dd509d1d7",
+     "lines": "86",
+     "path": "src-tauri/tauri.conf.json",
+     "quote": "asset: *; style-src 'unsafe-inline'"
+    },
+    {
+     "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "save them to the same directory as your music files"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a desktop computer running Windows, macOS or Linux. On Windows the WebView2 component is required. The app needs a connection to the LRCLIB service, set in its configuration.",
+    "it": "Serve un computer desktop con Windows, macOS o Linux. Su Windows serve il componente WebView2. Serve una connessione al servizio LRCLIB, impostato nella configurazione."
+   },
+   "cites": [
+    {
+     "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+     "lines": "94",
+     "path": "README.md",
+     "quote": "LRCGET depends on WebView2"
+    },
+    {
+     "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "Mac Apple Silicon"
+    },
+    {
+     "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Flatpak build (recommended, for most Linux distros)"
+    },
+    {
+     "blob": "df527f5e1292605dd904e023083474db073c63d4",
+     "lines": "301",
+     "path": "src-tauri/src/main.rs",
+     "quote": "lrclib_instance: &str,"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "lrcget",
+ "model": "claude-haiku-5-5",
+ "release": "2.2.2",
+ "repo": "https://github.com/tranxuanthang/lrcget",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "1742",
+       "path": "src-tauri/src/main.rs",
+       "quote": "invoke_handler(tauri::generate_handler!["
+      }
+     ],
+     "text": {
+      "en": "The `main` module registers its commands through `generate_handler` inside `invoke_handler`.",
+      "it": "Il modulo `main` registra i comandi con `generate_handler` dentro `invoke_handler`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "1729",
+       "path": "src-tauri/src/main.rs",
+       "quote": ".manage(AppState {"
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "286",
+       "path": "src-tauri/src/main.rs",
+       "quote": "async fn get_config(app_state: State<'_, AppState>)"
+      }
+     ],
+     "text": {
+      "en": "`AppState` is registered with `manage` and commands receive it as `State`.",
+      "it": "`AppState` è registrato con `manage` e i comandi lo ricevono come `State`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "19",
+       "path": "src-tauri/src/db.rs",
+       "quote": "pub fn initialize_database(app_handle: &AppHandle)"
+      },
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "31",
+       "path": "src-tauri/src/db.rs",
+       "quote": "db.pragma_update(None, \"journal_mode\", \"WAL\")?;"
+      },
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "41",
+       "path": "src-tauri/src/db.rs",
+       "quote": "match migrations.to_latest(&mut db) {"
+      }
+     ],
+     "text": {
+      "en": "`initialize_database` sets WAL and then applies the migrations with `to_latest`.",
+      "it": "`initialize_database` imposta WAL e poi applica le migrazioni con `to_latest`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "832",
+       "path": "src-tauri/src/main.rs",
+       "quote": "fn embedding_allowed(app_handle: &AppHandle) -> bool {"
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "831",
+       "path": "src-tauri/src/main.rs",
+       "quote": "// Recheck immediately before each embedded write, including after a network download."
+      }
+     ],
+     "text": {
+      "en": "`embedding_allowed` reads the config again before an embedded write to the track.",
+      "it": "`embedding_allowed` rilegge la configurazione prima di una scrittura incorporata nel brano."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "167aa036014f0de69cdca8129f2b649f7977145b",
+       "lines": "20",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "tauri = { version"
+      },
+      {
+       "blob": "3f15c41fd98cc8380ed2c25668fada3fea7658c5",
+       "lines": "32",
+       "path": "package.json",
+       "quote": "\"vue\": \"^3.4\""
+      }
+     ],
+     "text": {
+      "en": "The program has a Rust part that handles data and music and a web part that shows the screens.",
+      "it": "Il programma è diviso in una parte Rust che gestisce dati e musica e in una parte web che mostra le schermate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "9",
+       "path": "src-tauri/src/main.rs",
+       "quote": "pub mod lrclib;"
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "14",
+       "path": "src-tauri/src/main.rs",
+       "quote": "pub mod scanner;"
+      }
+     ],
+     "text": {
+      "en": "The code is split into separate modules, for example for LRCLIB and for scanning the library.",
+      "it": "Il codice è organizzato in moduli separati, ad esempio per LRCLIB e per la scansione della libreria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "25",
+       "path": "src-tauri/src/db.rs",
+       "quote": "let sqlite_path = app_dir.join(\"db.sqlite3\");"
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "295",
+       "path": "src-tauri/src/main.rs",
+       "quote": "async fn set_config("
+      }
+     ],
+     "text": {
+      "en": "Settings and the local database are kept in a single file in the app's data folder.",
+      "it": "Le impostazioni e il database locale stanno in un file di database nella cartella dati dell'app."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "199dc026a4bf105aa4115378ad20d6e4ca7eb019",
+       "lines": "9",
+       "path": "tailwind.config.cjs",
+       "quote": "100: '#ffd9e2',"
+      },
+      {
+       "blob": "199dc026a4bf105aa4115378ad20d6e4ca7eb019",
+       "lines": "23",
+       "path": "tailwind.config.cjs",
+       "quote": "1500: '#a82c6c',"
+      }
+     ],
+     "text": {
+      "en": "In the Tailwind file the hoa group runs from 0 to 1500 as color keys.",
+      "it": "Nel file di Tailwind il gruppo hoa va da 0 a 1500 come chiavi di colore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "55",
+       "path": "src/style.css",
+       "quote": ".button-primary {"
+      },
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "56",
+       "path": "src/style.css",
+       "quote": "@apply bg-hoa-1100 hover:bg-hoa-1200 text-white"
+      }
+     ],
+     "text": {
+      "en": "The `button-primary` class sets `bg-hoa-1100` as background and white text.",
+      "it": "La classe `button-primary` assegna `bg-hoa-1100` allo sfondo e il testo bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "10",
+       "path": "src/style.css",
+       "quote": "--slider-rail: #ffd9e2;"
+      },
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "14",
+       "path": "src/style.css",
+       "quote": "--slider-rail: #404040;"
+      }
+     ],
+     "text": {
+      "en": "The --slider-rail variable has one value in light mode and another in dark mode.",
+      "it": "La variabile --slider-rail ha un valore nel tema chiaro e un altro nel tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "69",
+       "path": "src/style.css",
+       "quote": ".button-disabled {"
+      },
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "70",
+       "path": "src/style.css",
+       "quote": "@apply box-border border-2 border-neutral-200"
+      }
+     ],
+     "text": {
+      "en": "The `button-disabled` class uses faint border, background and text with a not-allowed cursor.",
+      "it": "La classe `button-disabled` usa bordo, sfondo e testo tenui e il cursore non consentito."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "55",
+       "path": "src/style.css",
+       "quote": ".button-primary {"
+      },
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "56",
+       "path": "src/style.css",
+       "quote": "@apply bg-hoa-1100 hover:bg-hoa-1200 text-white"
+      }
+     ],
+     "text": {
+      "en": "Primary buttons use a bright pink background with white text.",
+      "it": "I pulsanti di azione usano un rosa acceso con testo bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "199dc026a4bf105aa4115378ad20d6e4ca7eb019",
+       "lines": "28",
+       "path": "tailwind.config.cjs",
+       "quote": "darkMode: 'class',"
+      },
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "6",
+       "path": "src/style.css",
+       "quote": "@apply bg-white dark:bg-neutral-950 cursor-default;"
+      }
+     ],
+     "text": {
+      "en": "There is a light and a dark mode, switched by a class.",
+      "it": "C'è una modalità chiara e una scura, attivate da una classe."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "199dc026a4bf105aa4115378ad20d6e4ca7eb019",
+       "lines": "9",
+       "path": "tailwind.config.cjs",
+       "quote": "100: '#ffd9e2',"
+      },
+      {
+       "blob": "199dc026a4bf105aa4115378ad20d6e4ca7eb019",
+       "lines": "23",
+       "path": "tailwind.config.cjs",
+       "quote": "1500: '#a82c6c',"
+      }
+     ],
+     "text": {
+      "en": "The base colors form a scale of sixteen shades of pink, from the lightest to the darkest.",
+      "it": "I colori di base sono una scala di sedici tonalità di rosa, dalle più chiare alle più scure."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "60",
+       "path": "src/style.css",
+       "quote": "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
+      },
+      {
+       "blob": "a33c3c5b290c108bdc5e97ef4372888266683d53",
+       "lines": "61",
+       "path": "src/style.css",
+       "quote": "dark:bg-neutral-800 dark:text-neutral-200"
+      }
+     ],
+     "text": {
+      "en": "Secondary buttons have a light grey background and dark text, with a dark theme version.",
+      "it": "I pulsanti secondari hanno sfondo grigio chiaro e testo scuro, con una versione per il tema scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "724",
+       "path": "src-tauri/src/main.rs",
+       "quote": "async fn download_lyrics("
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "736",
+       "path": "src-tauri/src/main.rs",
+       "quote": "let lrclib_response = lrclib::get::request_raw("
+      }
+     ],
+     "text": {
+      "en": "The `download_lyrics` command calls `lrclib::get::request_raw` to fetch the lyrics of a track.",
+      "it": "Il comando `download_lyrics` chiama `lrclib::get::request_raw` per ottenere il testo del brano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42c4a6209af059f0fe60013d0d3f3714b04fb951",
+       "lines": "29",
+       "path": "src-tauri/src/state.rs",
+       "quote": "pub struct AppState {"
+      },
+      {
+       "blob": "42c4a6209af059f0fe60013d0d3f3714b04fb951",
+       "lines": "30",
+       "path": "src-tauri/src/state.rs",
+       "quote": "pub db: std::sync::Mutex<Option<Connection>>,"
+      },
+      {
+       "blob": "42c4a6209af059f0fe60013d0d3f3714b04fb951",
+       "lines": "31",
+       "path": "src-tauri/src/state.rs",
+       "quote": "pub player: std::sync::Mutex<Option<Player>>,"
+      }
+     ],
+     "text": {
+      "en": "The `AppState` struct keeps the database connection and the player behind two mutexes.",
+      "it": "La struct `AppState` tiene la connessione al database e il player dietro due mutex."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "19",
+       "path": "src-tauri/src/db.rs",
+       "quote": "pub fn initialize_database(app_handle: &AppHandle)"
+      },
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "25",
+       "path": "src-tauri/src/db.rs",
+       "quote": "let sqlite_path = app_dir.join(\"db.sqlite3\");"
+      },
+      {
+       "blob": "ad1cf0afd846f2fc515574d0a8f9642b3c23c139",
+       "lines": "31",
+       "path": "src-tauri/src/db.rs",
+       "quote": "db.pragma_update(None, \"journal_mode\", \"WAL\")?;"
+      }
+     ],
+     "text": {
+      "en": "`initialize_database` opens the `db.sqlite3` file and switches it to WAL journal mode.",
+      "it": "`initialize_database` apre il file `db.sqlite3` e lo mette in modalità WAL."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "295",
+       "path": "src-tauri/src/main.rs",
+       "quote": "async fn set_config("
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "301",
+       "path": "src-tauri/src/main.rs",
+       "quote": "lrclib_instance: &str,"
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "307",
+       "path": "src-tauri/src/main.rs",
+       "quote": "db::set_config("
+      }
+     ],
+     "text": {
+      "en": "The `set_config` command takes an `lrclib_instance` parameter and stores the configuration.",
+      "it": "Il comando `set_config` riceve il parametro `lrclib_instance` e salva la configurazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "LRCGET will scan every files in your chosen directory"
+      }
+     ],
+     "text": {
+      "en": "LRCGET looks through the music folders you pick and tries to find lyrics for the tracks in them.",
+      "it": "LRCGET cerca nelle cartelle musicali che scegli i brani e prova a trovarne i testi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "LRCGET is the official client of"
+      }
+     ],
+     "text": {
+      "en": "The lyrics come from the LRCLIB service, and LRCGET is its official client.",
+      "it": "I testi arrivano dal servizio LRCLIB, di cui LRCGET è il client ufficiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "save them to the same directory as your music files"
+      },
+      {
+       "blob": "6c8ab02c046938f578ac6dafd5a4c5210a0fa8f8",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "download lyrics to a LRC files having the same name"
+      }
+     ],
+     "text": {
+      "en": "Downloaded lyrics are saved in the same folder as the songs, using the same base name.",
+      "it": "I testi scaricati vengono salvati nella stessa cartella dei brani, con lo stesso nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "724",
+       "path": "src-tauri/src/main.rs",
+       "quote": "async fn download_lyrics("
+      },
+      {
+       "blob": "df527f5e1292605dd904e023083474db073c63d4",
+       "lines": "736",
+       "path": "src-tauri/src/main.rs",
+       "quote": "let lrclib_response = lrclib::get::request_raw("
+      }
+     ],
+     "text": {
+      "en": "The command that downloads the lyrics of one track asks LRCLIB for the matching text.",
+      "it": "Il comando per scaricare i testi di un brano chiede a LRCLIB il testo corrispondente."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2.2.2"
+}

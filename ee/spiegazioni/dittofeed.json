@@ -1,0 +1,623 @@
+{
+ "checked": {
+  "commit": "fe2b311643f63cad4c9851a87359d1ed0b152070",
+  "content_sha256": "0644431c631d5835a9d5cea019c62a60a342881d6a2d10de61833bd7a0c7a8dd"
+ },
+ "commit": "fe2b311643f63cad4c9851a87359d1ed0b152070",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is meant for sending messages to a product's users, for example by email or text message, relying on connected outside services.",
+    "it": "Serve a mandare messaggi agli utenti di un prodotto, per esempio via email o con messaggi di testo, appoggiandosi a servizi esterni collegati."
+   },
+   "cites": [
+    {
+     "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
+     "lines": "55",
+     "path": "packages/api/package.json",
+     "quote": "\"twilio\": \"^4.22.0\","
+    },
+    {
+     "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
+     "lines": "31",
+     "path": "packages/api/package.json",
+     "quote": "\"@sendgrid/mail\": \"^7.7.0\","
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Data is kept in Docker volumes defined in the docker-compose file: one for PostgreSQL and one for ClickHouse. Settings come as environment variables in the same file. The code has a telemetry setting: it is off in development, while outside development it is on by default. Email and text message sending use third-party services you connect.",
+    "it": "I dati stanno in volumi Docker definiti nel file docker-compose: uno per PostgreSQL e uno per ClickHouse. Le impostazioni arrivano come variabili d'ambiente nello stesso file. Il codice ha un'impostazione per la telemetria: è disattivata in sviluppo, mentre fuori dallo sviluppo è attiva di default. Per l'invio di email e messaggi di testo si collegano servizi di terzi."
+   },
+   "cites": [
+    {
+     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "159",
+     "path": "docker-compose.yaml",
+     "quote": "postgres:/var/lib/postgresql/data"
+    },
+    {
+     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "290",
+     "path": "docker-compose.yaml",
+     "quote": "clickhouse_lib:/var/lib/clickhouse"
+    },
+    {
+     "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+     "lines": "647",
+     "path": "packages/backend-lib/src/config.ts",
+     "quote": "rawConfig.dittofeedTelemetryDisabled === \"true\" ||"
+    },
+    {
+     "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
+     "lines": "55",
+     "path": "packages/api/package.json",
+     "quote": "\"twilio\": \"^4.22.0\","
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer or server with Docker and Docker Compose, because the docker-compose file starts the API service, the worker, the web page, PostgreSQL, ClickHouse and Temporal. The worker needs Temporal to receive the jobs it runs.",
+    "it": "Serve un computer o un server con Docker e Docker Compose, perché il file docker-compose avvia il servizio API, il worker, la pagina web, PostgreSQL, ClickHouse e Temporal. Il worker ha bisogno di Temporal per ricevere i lavori da eseguire."
+   },
+   "cites": [
+    {
+     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "150",
+     "path": "docker-compose.yaml",
+     "quote": "image: \"postgres:15\""
+    },
+    {
+     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "124",
+     "path": "docker-compose.yaml",
+     "quote": "image: temporalio/auto-setup:1.18.5"
+    },
+    {
+     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "281",
+     "path": "docker-compose.yaml",
+     "quote": "image: clickhouse/clickhouse-server:24.12.6.70-alpine"
+    },
+    {
+     "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+     "lines": "57",
+     "path": "docker-compose.yaml",
+     "quote": "dockerfile: ./packages/worker/Dockerfile"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "dittofeed",
+ "model": "claude-haiku-5-5",
+ "release": "v0.23.0",
+ "repo": "https://github.com/dittofeed/dittofeed",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "723",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "export default function config(): Config {"
+      },
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "724",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "if (!CONFIG) {"
+      },
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "725",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "CONFIG = loadConfig({"
+      }
+     ],
+     "text": {
+      "en": "The `config` function loads the configuration on the first call and keeps it in `CONFIG`.",
+      "it": "La funzione `config` carica la configurazione alla prima chiamata e la conserva in `CONFIG`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b98a54ab880b73c8ed601e2562c08b7776f8d243",
+       "lines": "1",
+       "path": "packages/backend-lib/drizzle.config.ts",
+       "quote": "import { defineConfig } from \"drizzle-kit\";"
+      },
+      {
+       "blob": "b98a54ab880b73c8ed601e2562c08b7776f8d243",
+       "lines": "7",
+       "path": "packages/backend-lib/drizzle.config.ts",
+       "quote": "schema: \"./src/db/schema.ts\","
+      },
+      {
+       "blob": "b98a54ab880b73c8ed601e2562c08b7776f8d243",
+       "lines": "8",
+       "path": "packages/backend-lib/drizzle.config.ts",
+       "quote": "dialect: \"postgresql\","
+      }
+     ],
+     "text": {
+      "en": "The database schema is declared for `drizzle-kit` through `defineConfig`, with the postgresql dialect.",
+      "it": "Lo schema del database è indicato in `drizzle-kit` tramite `defineConfig`, con dialetto postgresql."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "351",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "function parseDatabaseUrl("
+      },
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "373",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "const databaseUser = url.username;"
+      },
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "376",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "const databaseHost = url.hostname;"
+      }
+     ],
+     "text": {
+      "en": "`parseDatabaseUrl` reads the user, password, host and port from the connection string.",
+      "it": "`parseDatabaseUrl` legge utente, password, host e porta dalla stringa di connessione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b478c11461e99a74ae2fe7d713422cfa8326dbe0",
+       "lines": "27",
+       "path": "packages/worker/src/buildWorker.ts",
+       "quote": "NativeConnection.connect({"
+      },
+      {
+       "blob": "b478c11461e99a74ae2fe7d713422cfa8326dbe0",
+       "lines": "28",
+       "path": "packages/worker/src/buildWorker.ts",
+       "quote": "address: backendConfig().temporalAddress,"
+      }
+     ],
+     "text": {
+      "en": "`NativeConnection` connects to Temporal using `temporalAddress` from the configuration.",
+      "it": "`NativeConnection` si collega a Temporal usando `temporalAddress` dalla configurazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
+       "lines": "2",
+       "path": "packages/api/package.json",
+       "quote": "\"name\": \"api\","
+      },
+      {
+       "blob": "99e8430b2efd87b2e968885051f9090f6046f0eb",
+       "lines": "2",
+       "path": "packages/worker/package.json",
+       "quote": "\"name\": \"worker\","
+      },
+      {
+       "blob": "3e6ed9e3c1c1d15817a62c6e5302c56d9fd577a9",
+       "lines": "2",
+       "path": "packages/backend-lib/package.json",
+       "quote": "\"name\": \"backend-lib\","
+      },
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "21",
+       "path": "docker-compose.yaml",
+       "quote": "dockerfile: ./packages/dashboard/Dockerfile"
+      }
+     ],
+     "text": {
+      "en": "The code is split into separate folders: one for the service that receives requests, one for background work, one for the web page and one for shared code.",
+      "it": "Il codice è diviso in cartelle separate: una per il servizio che riceve le richieste, una per il lavoro in background, una per la pagina web e una per il codice comune."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "150",
+       "path": "docker-compose.yaml",
+       "quote": "image: \"postgres:15\""
+      },
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "154",
+       "path": "docker-compose.yaml",
+       "quote": "POSTGRES_DB: dittofeed"
+      }
+     ],
+     "text": {
+      "en": "The data lives in a database that starts together with the other services.",
+      "it": "I dati stanno in un database, che viene avviato insieme agli altri servizi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "399",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "const databaseHost = rawConfig.databaseHost ?? \"localhost\";"
+      },
+      {
+       "blob": "ce1ce2f0047ccbbea2db18a5c3829737eaa64f9b",
+       "lines": "400",
+       "path": "packages/backend-lib/src/config.ts",
+       "quote": "const databasePort = rawConfig.databasePort ?? \"5432\";"
+      }
+     ],
+     "text": {
+      "en": "If a setting is not written, the code uses a default value, for example the standard database port.",
+      "it": "Se un'impostazione non viene scritta, il codice usa un valore di default, per esempio la porta standard del database."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "12",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "const Palette = (mode) => {"
+      },
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "13",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "const colors = presetPalettes;"
+      },
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "35",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "return createTheme({"
+      }
+     ],
+     "text": {
+      "en": "`Palette` builds the theme with `createTheme`, starting from `presetPalettes`.",
+      "it": "`Palette` costruisce il tema con `createTheme` partendo da `presetPalettes`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "33",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "const paletteColor = ThemeOption(colors);"
+      },
+      {
+       "blob": "d6d7b1fe3f8409bc66db141e84b1c449b1d89c73",
+       "lines": "4",
+       "path": "packages/dashboard/src/themeCustomization/theme/index.js",
+       "quote": "const { blue, red, gold, cyan, green, grey } = colors;"
+      },
+      {
+       "blob": "d6d7b1fe3f8409bc66db141e84b1c449b1d89c73",
+       "lines": "3",
+       "path": "packages/dashboard/src/themeCustomization/theme/index.js",
+       "quote": "const Theme = (colors) => {"
+      }
+     ],
+     "text": {
+      "en": "`ThemeOption` takes the `blue` and `red` scales and derives the theme entries from them.",
+      "it": "`ThemeOption` riceve le scale `blue` e `red` e ne ricava le voci del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1088f7745199bf7524c148a793d7425dce08b38",
+       "lines": "6",
+       "path": "packages/dashboard/src/themeCustomization/shadows.ts",
+       "quote": "const CustomShadows = (theme: Theme) => ({"
+      },
+      {
+       "blob": "a1088f7745199bf7524c148a793d7425dce08b38",
+       "lines": "11",
+       "path": "packages/dashboard/src/themeCustomization/shadows.ts",
+       "quote": "inset 0px 2px 1px -1px rgb(0 0 0 / 20%)"
+      }
+     ],
+     "text": {
+      "en": "`CustomShadows` defines the theme shadows, including an `inset` variant.",
+      "it": "`CustomShadows` definisce le ombre del tema, tra cui una variante `inset`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "150a7815521e7fad3f8a0cb78030180826e3d457",
+       "lines": "15",
+       "path": "packages/dashboard/src/themeCustomization/index.js",
+       "quote": "export default function ThemeCustomization({ children }) {"
+      },
+      {
+       "blob": "150a7815521e7fad3f8a0cb78030180826e3d457",
+       "lines": "51",
+       "path": "packages/dashboard/src/themeCustomization/index.js",
+       "quote": "const themes = createTheme(themeOptions);"
+      },
+      {
+       "blob": "150a7815521e7fad3f8a0cb78030180826e3d457",
+       "lines": "52",
+       "path": "packages/dashboard/src/themeCustomization/index.js",
+       "quote": "themes.components = componentsOverride(themes);"
+      }
+     ],
+     "text": {
+      "en": "`ThemeCustomization` builds the theme with `createTheme` and attaches component overrides through `componentsOverride`.",
+      "it": "`ThemeCustomization` crea il tema con `createTheme` e collega gli override dei componenti con `componentsOverride`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d6d7b1fe3f8409bc66db141e84b1c449b1d89c73",
+       "lines": "4",
+       "path": "packages/dashboard/src/themeCustomization/theme/index.js",
+       "quote": "const { blue, red, gold, cyan, green, grey } = colors;"
+      },
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "13",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "const colors = presetPalettes;"
+      }
+     ],
+     "text": {
+      "en": "The theme colors come from scales of blue, red, gold, cyan, green and grey.",
+      "it": "I colori del tema derivano da scale di blu, rosso, oro, ciano, verde e grigio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "44",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "primary: paletteColor.grey[700],"
+      },
+      {
+       "blob": "d6ec6d3b90f4da77ffb7ec9b82833af37abfcc6d",
+       "lines": "54",
+       "path": "packages/dashboard/src/themeCustomization/palette.js",
+       "quote": "default: paletteColor.grey.A50,"
+      }
+     ],
+     "text": {
+      "en": "Text is very dark grey and the page background is almost white.",
+      "it": "Il testo è grigio molto scuro e lo sfondo della pagina è quasi bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7fd876022fa02ed2a392d477bb2b6281902ba0a2",
+       "lines": "13",
+       "path": "packages/dashboard/src/themeCustomization/overrides/Button.js",
+       "quote": "disableElevation: true,"
+      },
+      {
+       "blob": "7fd876022fa02ed2a392d477bb2b6281902ba0a2",
+       "lines": "17",
+       "path": "packages/dashboard/src/themeCustomization/overrides/Button.js",
+       "quote": "fontWeight: 400,"
+      }
+     ],
+     "text": {
+      "en": "Buttons have no shadow and use a normal text weight.",
+      "it": "I pulsanti non hanno ombra e usano un peso del testo normale."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7c714108b3431c74c48a928cb88249acbe68d3ef",
+       "lines": "10",
+       "path": "packages/api/scripts/startServer.ts",
+       "quote": "const otel = initApiOpenTelemetry();"
+      },
+      {
+       "blob": "7c714108b3431c74c48a928cb88249acbe68d3ef",
+       "lines": "31",
+       "path": "packages/api/scripts/startServer.ts",
+       "quote": "const app = await buildApp();"
+      },
+      {
+       "blob": "7c714108b3431c74c48a928cb88249acbe68d3ef",
+       "lines": "32",
+       "path": "packages/api/scripts/startServer.ts",
+       "quote": "await app.listen({ port, host });"
+      }
+     ],
+     "text": {
+      "en": "`startServer` initializes OpenTelemetry, then creates the app with `buildApp` and starts listening.",
+      "it": "`startServer` inizializza OpenTelemetry, poi crea l'app con `buildApp` e la mette in ascolto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1eb34cb33c8ae2e3e80b13fd38510eb0f5ca72f7",
+       "lines": "22",
+       "path": "packages/worker/scripts/startWorker.ts",
+       "quote": "const worker = await buildWorker(otel);"
+      },
+      {
+       "blob": "1eb34cb33c8ae2e3e80b13fd38510eb0f5ca72f7",
+       "lines": "25",
+       "path": "packages/worker/scripts/startWorker.ts",
+       "quote": "await worker.run();"
+      }
+     ],
+     "text": {
+      "en": "`startWorker` builds the worker with `buildWorker` and then starts it with `run`.",
+      "it": "`startWorker` costruisce il worker con `buildWorker` e poi lo avvia con `run`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b478c11461e99a74ae2fe7d713422cfa8326dbe0",
+       "lines": "23",
+       "path": "packages/worker/src/buildWorker.ts",
+       "quote": "export async function buildWorker(otel?: OpenTelemetry) {"
+      },
+      {
+       "blob": "b478c11461e99a74ae2fe7d713422cfa8326dbe0",
+       "lines": "115",
+       "path": "packages/worker/src/buildWorker.ts",
+       "quote": "const worker = await Worker.create(opts);"
+      },
+      {
+       "blob": "b478c11461e99a74ae2fe7d713422cfa8326dbe0",
+       "lines": "54",
+       "path": "packages/worker/src/buildWorker.ts",
+       "quote": "workflowsPath: require.resolve(\"backend-lib/src/temporal/workflows\"),"
+      }
+     ],
+     "text": {
+      "en": "`buildWorker` creates a Temporal `Worker` connected to the connection and to the backend workflow path.",
+      "it": "`buildWorker` crea un `Worker` Temporal collegato alla connessione e al percorso dei flussi di lavoro del backend."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13798ad2ab0005419e761e89ecfa84049b22c7e1",
+       "lines": "153",
+       "path": "packages/api/src/buildApp.ts",
+       "quote": "async function buildApp(opts?: BuildAppOpts) {"
+      },
+      {
+       "blob": "13798ad2ab0005419e761e89ecfa84049b22c7e1",
+       "lines": "134",
+       "path": "packages/api/src/buildApp.ts",
+       "quote": "server.register((f) => router(f, opts)),"
+      },
+      {
+       "blob": "13798ad2ab0005419e761e89ecfa84049b22c7e1",
+       "lines": "136",
+       "path": "packages/api/src/buildApp.ts",
+       "quote": "server.register(fastifySwaggerUI, {"
+      }
+     ],
+     "text": {
+      "en": "`buildApp` registers the routes through `router` and adds a documentation page with `fastifySwaggerUI`.",
+      "it": "`buildApp` registra le rotte con `router` e aggiunge una pagina di documentazione con `fastifySwaggerUI`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
+       "lines": "55",
+       "path": "packages/api/package.json",
+       "quote": "\"twilio\": \"^4.22.0\","
+      },
+      {
+       "blob": "68c9592b7cc03586f4628341189776650b4f4e40",
+       "lines": "31",
+       "path": "packages/api/package.json",
+       "quote": "\"@sendgrid/mail\": \"^7.7.0\","
+      }
+     ],
+     "text": {
+      "en": "Dittofeed is meant for sending messages to a product's users, for example by email or text message, using connected outside services.",
+      "it": "Dittofeed serve a mandare messaggi agli utenti di un prodotto, per esempio via email o con messaggi di testo, usando servizi esterni collegati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "39",
+       "path": "docker-compose.yaml",
+       "quote": "dockerfile: ./packages/api/Dockerfile"
+      },
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "57",
+       "path": "docker-compose.yaml",
+       "quote": "dockerfile: ./packages/worker/Dockerfile"
+      },
+      {
+       "blob": "616b91dfbe7f2c79d2d1e5d559ddc4aa68c25000",
+       "lines": "21",
+       "path": "docker-compose.yaml",
+       "quote": "dockerfile: ./packages/dashboard/Dockerfile"
+      }
+     ],
+     "text": {
+      "en": "The app is split into several parts that run separately: a service that receives requests, a worker that runs background tasks, and a web page to manage everything.",
+      "it": "L'app è divisa in più parti che girano separatamente: un servizio che riceve le richieste, un lavoratore che esegue i compiti in background e una pagina web per gestire tutto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "99e8430b2efd87b2e968885051f9090f6046f0eb",
+       "lines": "19",
+       "path": "packages/worker/package.json",
+       "quote": "\"@temporalio/worker\": \"1.11.6\","
+      },
+      {
+       "blob": "b478c11461e99a74ae2fe7d713422cfa8326dbe0",
+       "lines": "54",
+       "path": "packages/worker/src/buildWorker.ts",
+       "quote": "workflowsPath: require.resolve(\"backend-lib/src/temporal/workflows\"),"
+      }
+     ],
+     "text": {
+      "en": "The background worker receives its tasks from a workflow management system, and the code tells it where to find the workflows.",
+      "it": "Il lavoratore in background riceve i suoi compiti da un sistema di gestione dei flussi di lavoro, e il codice gli indica dove trovare i flussi."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.23.0"
+}

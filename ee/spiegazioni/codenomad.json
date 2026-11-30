@@ -1,0 +1,549 @@
+{
+ "checked": {
+  "commit": "07bd7187838fa312cf8ef7286bec84649036fa43",
+  "content_sha256": "52568bd22ea620cc4f1cdda70a2e8b9fe9af17bd27218460e641f15bd9a46b91"
+ },
+ "commit": "07bd7187838fa312cf8ef7286bec84649036fa43",
+ "faq": [
+  {
+   "answer": {
+    "en": "CodeNomad lets you work on several coding projects with OpenCode from one window, on your computer or in a browser. Closing it does not stop the shared OpenCode service.",
+    "it": "CodeNomad serve a lavorare su più progetti di programmazione con OpenCode da un'unica finestra, sul computer o nel browser. Chiuderla non ferma il servizio OpenCode condiviso."
+   },
+   "cites": [
+    {
+     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+     "lines": "3",
+     "path": "packages/server/README.md",
+     "quote": "connects the desktop and browser UI to your projects"
+    },
+    {
+     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+     "lines": "3",
+     "path": "packages/server/README.md",
+     "quote": "closing CodeNomad leaves the shared OpenCode service running"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your projects, chats, preferences, secrets and logs stay on the computer where CodeNomad and OpenCode run. At startup, CodeNomad checks for and downloads an interface update from an online service, unless the CLI_UI_NO_UPDATE variable is set to true. This check is on by default. There is no telemetry or usage analytics.",
+    "it": "Progetti, conversazioni, impostazioni, credenziali e log restano sul computer dove girano CodeNomad e OpenCode. All'avvio CodeNomad controlla e scarica un aggiornamento dell'interfaccia da un servizio online, a meno che la variabile CLI_UI_NO_UPDATE sia impostata a true. Questo controllo è attivo di default. Non ci sono telemetria né statistiche d'uso."
+   },
+   "cites": [
+    {
+     "blob": "206f50d9978a3d31e6381295cdbdb79fbcc7380b",
+     "lines": "9",
+     "path": "PRIVACY.md",
+     "quote": "Projects, conversations, settings, credentials and logs stay on the machines"
+    },
+    {
+     "blob": "206f50d9978a3d31e6381295cdbdb79fbcc7380b",
+     "lines": "25",
+     "path": "PRIVACY.md",
+     "quote": "Check for and download an updated CodeNomad interface"
+    },
+    {
+     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+     "lines": "101",
+     "path": "packages/server/README.md",
+     "quote": "Disable remote UI updates (strict boolean, default off)"
+    },
+    {
+     "blob": "206f50d9978a3d31e6381295cdbdb79fbcc7380b",
+     "lines": "4",
+     "path": "PRIVACY.md",
+     "quote": "accounts, telemetry, analytics or advertising."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Git available to the program and OpenCode 2.2.3 or later. The global OpenCode service handles storage and the database. Desktop apps exist for Windows.",
+    "it": "Servono Git, disponibile per il programma, e OpenCode 2.2.3 o successivo. Il servizio globale di OpenCode gestisce archiviazione e database. Le app desktop esistono per Windows."
+   },
+   "cites": [
+    {
+     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+     "lines": "23",
+     "path": "packages/server/README.md",
+     "quote": "for repository identity, Git operations and worktree management"
+    },
+    {
+     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+     "lines": "24",
+     "path": "packages/server/README.md",
+     "quote": "install `opencode` **2.2.3 or later** (minimum version; **2.2.7** is recommended)"
+    },
+    {
+     "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+     "lines": "25",
+     "path": "packages/server/README.md",
+     "quote": "The global daemon owns its platform-default storage, database, and service registration"
+    },
+    {
+     "blob": "18f81c8b8c2318f79d4651b6841f56ac34dab523",
+     "lines": "12",
+     "path": "dev-docs/SETTINGS.md",
+     "quote": "Windows uses in-process toast events"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "codenomad",
+ "model": "claude-haiku-5-5",
+ "release": "v1.2.0",
+ "repo": "https://github.com/NeuralNomadsAI/CodeNomad",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "162",
+       "path": "dev-docs/architecture.md",
+       "quote": "`ServerEvents` owns one backend's EventSource"
+      },
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "162",
+       "path": "dev-docs/architecture.md",
+       "quote": "Each backend has its own SSE manager"
+      }
+     ],
+     "text": {
+      "en": "A `ServerEvents` object owns one EventSource connection per backend, with its own staleness watchdog and retry timer.",
+      "it": "Un oggetto `ServerEvents` possiede una sola connessione EventSource per backend, con il proprio watchdog e il proprio timer di riconnessione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "108",
+       "path": "dev-docs/architecture.md",
+       "quote": "`backendOf(instanceId)` returns the registered owner of the instance key's backend"
+      },
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "108",
+       "path": "dev-docs/architecture.md",
+       "quote": "throws for an unregistered one"
+      }
+     ],
+     "text": {
+      "en": "The function `backendOf(instanceId)` returns the registered owner of an instance's backend and throws if it is not registered.",
+      "it": "La funzione `backendOf(instanceId)` restituisce il proprietario registrato del backend di un'istanza e genera un errore se non è registrato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "176",
+       "path": "dev-docs/architecture.md",
+       "quote": "`workspaceIdentity(folder, backendId)` matches saved tabs to live workspaces"
+      },
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "176",
+       "path": "dev-docs/architecture.md",
+       "quote": "A project is one folder of one backend"
+      }
+     ],
+     "text": {
+      "en": "The function `workspaceIdentity(folder, backendId)` pairs saved tabs with the workspaces that are currently active.",
+      "it": "La funzione `workspaceIdentity(folder, backendId)` mette in corrispondenza le schede salvate con gli spazi di lavoro attivi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "176",
+       "path": "dev-docs/architecture.md",
+       "quote": "`${backendId}~${workspaceId}` for another one"
+      }
+     ],
+     "text": {
+      "en": "For a backend other than the local one, the instance key joins the backend id and the workspace id with a tilde.",
+      "it": "Per un backend diverso da quello locale, la chiave di istanza unisce l'identificatore del backend e quello dello spazio di lavoro con una tilde."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "5",
+       "path": "dev-docs/architecture.md",
+       "quote": "CodeNomad is a SolidJS UI and Fastify server hosted by Electron or Tauri."
+      },
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "3",
+       "path": "packages/server/README.md",
+       "quote": "OpenCode owns the sessions, messages, and agent execution"
+      }
+     ],
+     "text": {
+      "en": "The code splits into three parts: the interface, the server acting as go-between, and the OpenCode service that holds sessions and messages.",
+      "it": "Il codice si divide in tre parti: l'interfaccia, il server che fa da intermediario e il servizio OpenCode che tiene sessioni e messaggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "84",
+       "path": "dev-docs/architecture.md",
+       "quote": "The Fastify proxy exposes an explicit method/path allowlist"
+      }
+     ],
+     "text": {
+      "en": "Requests to OpenCode go through the CodeNomad server, which accepts a fixed list of methods and paths.",
+      "it": "Le richieste verso OpenCode passano dal server di CodeNomad, che accetta un elenco preciso di metodi e di percorsi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "20",
+       "path": "dev-docs/architecture.md",
+       "quote": "OpenCode owns the daemon's standard state and database"
+      },
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "25",
+       "path": "packages/server/README.md",
+       "quote": "The global daemon owns its platform-default storage, database, and service registration"
+      }
+     ],
+     "text": {
+      "en": "The database and the service's standard state are managed by OpenCode, not by CodeNomad.",
+      "it": "Il database e lo stato standard del servizio sono gestiti da OpenCode, non da CodeNomad."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "498",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "export function applyColorScheme("
+      },
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "507",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "target.dataset.colorScheme = scheme.id"
+      }
+     ],
+     "text": {
+      "en": "The function `applyColorScheme` writes the theme id into the root element's dataset and sets the colors as CSS properties.",
+      "it": "La funzione `applyColorScheme` scrive l'identificatore del tema nel dataset dell'elemento radice e imposta i colori come proprietà CSS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "347",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "const APPLIED_PROPERTIES = ["
+      },
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "506",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "for (const property of APPLIED_PROPERTIES) target.style.removeProperty(property)"
+      }
+     ],
+     "text": {
+      "en": "Before applying a theme, applyColorScheme removes the properties listed in `APPLIED_PROPERTIES`.",
+      "it": "Prima di applicare un tema, applyColorScheme rimuove le proprietà elencate in `APPLIED_PROPERTIES`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "417",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "function derivedProperties("
+      },
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "444",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "\"--accent-primary\": colors.accentPrimary,"
+      }
+     ],
+     "text": {
+      "en": "The function `derivedProperties` computes the CSS tokens from the base colors, for example `--accent-primary` from `accentPrimary`.",
+      "it": "La funzione `derivedProperties` calcola i token CSS dai colori base, per esempio `--accent-primary` a partire da `accentPrimary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "500",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "systemDark?: boolean; highContrast?: boolean }"
+      },
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "518",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "const colors = options.highContrast ? highContrastColors(sourceColors, dark) : sourceColors"
+      }
+     ],
+     "text": {
+      "en": "With high contrast on, the base colors go through `highContrastColors` before the tokens are generated.",
+      "it": "Con il contrasto alto attivo, i colori base passano da `highContrastColors` prima di generare i token."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "109",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "export const BUILT_IN_COLOR_SCHEMES: readonly ColorSchemeDefinition[] = ["
+      },
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "236",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "editable: true,"
+      },
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "502",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "const dark = scheme.appearance"
+      }
+     ],
+     "text": {
+      "en": "The app has several built-in color themes, some light and some dark, plus one theme you can customize.",
+      "it": "L'app ha più temi di colore predefiniti, alcuni chiari e alcuni scuri, più un tema personalizzabile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "12",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "export type ColorSchemeAppearance = \"system\" | \"light\" | \"dark\""
+      }
+     ],
+     "text": {
+      "en": "A theme can be light, dark, or follow the system setting.",
+      "it": "Il tema può essere chiaro, scuro oppure seguire quello del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "917166b81af91fbf4de52452e8e4644c41ef6e30",
+       "lines": "336",
+       "path": "packages/ui/src/lib/theme-scheme.ts",
+       "quote": "textPairs.every(([foreground, background]) => contrastRatio(foreground, background) >= 4.5) &&"
+      }
+     ],
+     "text": {
+      "en": "The color check makes sure the text has a minimum contrast against the backgrounds.",
+      "it": "La verifica dei colori controlla che il testo abbia un contrasto minimo sugli sfondi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c17e9bf812def90ecf5c1fa8d2fb6ebff0e3f53f",
+       "lines": "11",
+       "path": "packages/ui/src/styles/components/buttons.css",
+       "quote": "background-color: var(--button-primary-bg);"
+      },
+      {
+       "blob": "c17e9bf812def90ecf5c1fa8d2fb6ebff0e3f53f",
+       "lines": "30",
+       "path": "packages/ui/src/styles/components/buttons.css",
+       "quote": "background-color: var(--surface-secondary);"
+      }
+     ],
+     "text": {
+      "en": "Buttons come in standard styles, primary and secondary, that take their colors from the theme.",
+      "it": "I pulsanti hanno stili di base, primario e secondario, che prendono i colori dal tema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "24",
+       "path": "dev-docs/architecture.md",
+       "quote": "Validate the directory with `client.location.get`"
+      },
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "25",
+       "path": "dev-docs/architecture.md",
+       "quote": "Store the returned `LocationRef` and publish the logical workspace"
+      }
+     ],
+     "text": {
+      "en": "A chosen folder is first checked with `client.location.get`, then stored as a `LocationRef` and published as a workspace.",
+      "it": "Una cartella scelta viene prima verificata con `client.location.get`, poi salvata come `LocationRef` e pubblicata come spazio di lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "18",
+       "path": "dev-docs/architecture.md",
+       "quote": "It connects to one externally owned global daemon and never stops it on backend shutdown"
+      }
+     ],
+     "text": {
+      "en": "The server connects to one global service managed from outside and does not stop it when it shuts down.",
+      "it": "Il server si collega a un unico servizio globale gestito dall'esterno e non lo ferma quando si spegne."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "82",
+       "path": "dev-docs/architecture.md",
+       "quote": "Never base an access decision on the raw request target"
+      },
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "82",
+       "path": "dev-docs/architecture.md",
+       "quote": "Authentication and Remote Control admission judge"
+      }
+     ],
+     "text": {
+      "en": "Access decisions look at the path the router actually matches, through `routedPath()`, not at the raw request target.",
+      "it": "Le decisioni di accesso guardano il percorso che il router riconosce davvero, tramite `routedPath()`, non la richiesta grezza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "100",
+       "path": "dev-docs/architecture.md",
+       "quote": "The server holds one `client.event.subscribe()` stream"
+      },
+      {
+       "blob": "568354476a18c6be646dae5107520f3a63d6c674",
+       "lines": "100",
+       "path": "dev-docs/architecture.md",
+       "quote": "`/api/events` multiplexes them with workspace events for the browser"
+      }
+     ],
+     "text": {
+      "en": "The server receives OpenCode events on a single stream from `client.event.subscribe()` and forwards them to browsers together with project events.",
+      "it": "Il server riceve gli eventi del servizio OpenCode su un unico flusso e li inoltra ai browser insieme agli eventi dei progetti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "16",
+       "path": "packages/server/README.md",
+       "quote": "Work across project tabs and sessions over the same OpenCode service"
+      }
+     ],
+     "text": {
+      "en": "CodeNomad is an interface for working on several projects together with OpenCode: each project has its own tab, with its own conversations and sessions.",
+      "it": "CodeNomad è un'interfaccia per lavorare su più progetti insieme a OpenCode: ciascuno ha la sua scheda, con le sue conversazioni e le sue sessioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "3",
+       "path": "packages/server/README.md",
+       "quote": "closing CodeNomad leaves the shared OpenCode service running"
+      },
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "3",
+       "path": "packages/server/README.md",
+       "quote": "OpenCode owns the sessions, messages, and agent execution"
+      }
+     ],
+     "text": {
+      "en": "Closing CodeNomad keeps the shared OpenCode service running, and that service stays in charge of sessions and messages.",
+      "it": "Chiudere CodeNomad lascia in funzione il servizio OpenCode condiviso, che resta il proprietario delle sessioni e dei messaggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "9",
+       "path": "packages/server/README.md",
+       "quote": "Host CodeNomad on a powerful workstation and access it from your lightweight laptop"
+      }
+     ],
+     "text": {
+      "en": "You can use CodeNomad from another device: the app runs on your work computer and you open it on your laptop.",
+      "it": "Puoi usare CodeNomad da un altro dispositivo: l'app gira sul computer di lavoro e tu la apri dal portatile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a616805be476a5034275ad23e8b3ff4e312bb7bf",
+       "lines": "3",
+       "path": "packages/server/README.md",
+       "quote": "connects the desktop and browser UI to your projects"
+      }
+     ],
+     "text": {
+      "en": "CodeNomad runs as a desktop app or in a web browser, with the same interface.",
+      "it": "CodeNomad funziona come app desktop oppure nel browser, con la stessa interfaccia."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.2.0"
+}

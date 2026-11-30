@@ -64,7 +64,13 @@
     "ccfos/nightingale": "Prodotto di alerting generico con agente AI in piu.",
     "budtmo/docker-android": "Emulatore Android in Docker: non nasce come strumento per l'AI.",
     "guohuiyuan/go-music-dl": "Scaricatore di musica: non nasce come strumento per l'AI.",
-    "cypress-io/cypress": "Framework di test generico con funzioni AI in piu, come SeleniumBase gia esclusa."
+    "cypress-io/cypress": "Framework di test generico con funzioni AI in piu, come SeleniumBase gia esclusa.",
+    "Evil0ctal/Douyin_TikTok_Download_API": "Scopo principale: scaricare video senza watermark e raccogliere dati da TikTok/Douyin/Bilibili aggirando le regole delle piattaforme (esclusione editoriale #209).",
+    "gosom/google-maps-scraper": "Scopo principale: raccolta massiva di dati aziendali da Google Maps contro le regole della piattaforma (esclusione editoriale #209).",
+    "CloakHQ/CloakBrowser": "Scopo principale: aggirare i rilevamenti anti-bot con patch all'impronta a livello di sorgente (esclusione editoriale #209).",
+    "havenicec/google-qr-sms-helper": "Scopo principale: aggirare la verifica obbligatoria di Google (esclusione editoriale #209).",
+    "jo-inc/camofox-browser": "Scopo principale: aggirare Cloudflare e i rilevamenti anti-bot (esclusione editoriale #209).",
+    "h4ckf0r0day/obscura": "Scopo principale: browser anti-rilevamento per scraping (esclusione editoriale #209)."
   },
   "entries": {
     "obra/superpowers": {
@@ -3307,25 +3313,6 @@
         }
       }
     },
-    "havenicec/google-qr-sms-helper": {
-      "kind": "repo",
-      "category": "ai-hack",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "Switch Google verification from QR back to 6-digit SMS, on Chrome.",
-          "it": "Riporta la verifica Google da QR a SMS a 6 cifre, su Chrome."
-        },
-        "expert": {
-          "en": "A Chrome extension switching Google verification from mandatory QR back to 6-digit SMS, via an iPad profile and RPC fallback. Anyone reusing google-qr-sms-helper will find the MIT licence declared in the repository.",
-          "it": "Estensione Chrome che riporta la verifica Google dal QR obbligatorio agli SMS a 6 cifre, via profilo iPad e fallback RPC. Chi riusa google-qr-sms-helper trova la licenza MIT dichiarata nel repository."
-        },
-        "intermediate": {
-          "en": "Install the MV3 extension: it bypasses mandatory QR via an iPad Mini profile and RPC fallback.",
-          "it": "Installa l'estensione MV3: aggira il QR obbligatorio con profilo iPad Mini e fallback RPC."
-        }
-      }
-    },
     "janus-sh/Janus": {
       "kind": "repo",
       "category": "ai-codice",
@@ -5074,44 +5061,6 @@
         }
       }
     },
-    "h4ckf0r0day/obscura": {
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "A Rust headless browser for AI agents that scrape the web.",
-          "it": "Il browser headless per agenti AI e scraping, in Rust."
-        },
-        "expert": {
-          "en": "Obscura is a Rust headless browser serving AI agents and web scraping, with anti-detection and the CDP protocol. The repository declares the Apache-2.0 licence for obscura.",
-          "it": "Obscura è il browser headless in Rust per agenti AI e scraping web, con anti-rilevamento e protocollo CDP. Il repository dichiara per obscura la licenza Apache-2.0."
-        },
-        "intermediate": {
-          "en": "Drive Obscura over CDP, Playwright or Puppeteer: anti-detection for automations that must stay unseen.",
-          "it": "Pilota Obscura via CDP, Playwright o Puppeteer: anti-rilevamento per automazioni che devono passare inosservate."
-        }
-      }
-    },
-    "CloakHQ/CloakBrowser": {
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "A stealth Chromium passing every bot-detection test: 50+ tests passed.",
-          "it": "Chromium stealth che supera ogni test anti-bot: 50+ verifiche passate."
-        },
-        "expert": {
-          "en": "CloakBrowser is stealth Chromium with source-level fingerprint patches: it passes 50+ bot-detection tests and replaces Playwright. Respect sites' terms when using it:the CloakBrowser repository declares the MIT licence.",
-          "it": "CloakBrowser è Chromium stealth con patch all'impronta a livello di sorgente: supera oltre 50 test di rilevazione bot e si sostituisce a Playwright. Usalo nel rispetto dei termini dei siti:sul repository di CloakBrowser risulta dichiarata la licenza MIT."
-        },
-        "intermediate": {
-          "en": "Drop it in place of Playwright with no code changes: source-level fingerprint patches stand up to Cloudflare and reCAPTCHA.",
-          "it": "Usalo al posto di Playwright senza cambiare codice: le patch all'impronta sono a livello di sorgente, contro Cloudflare e reCAPTCHA."
-        }
-      }
-    },
     "ScrapeGraphAI/Scrapegraph-ai": {
       "kind": "repo",
       "category": "ai-web",
@@ -5242,25 +5191,6 @@
         "expert": {
           "it": "La licenza di skyvern è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di skyvern per automation.",
           "en": "The licence of skyvern is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing skyvern for automation."
-        }
-      }
-    },
-    "Evil0ctal/Douyin_TikTok_Download_API": {
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "Download no-watermark video from TikTok, Douyin and Bilibili.",
-          "it": "Scarica video senza watermark da TikTok, Douyin e Bilibili."
-        },
-        "expert": {
-          "en": "A self-hosted API for scraping data and downloading no-watermark video from TikTok, Douyin and Bilibili, with REST, CLI, a web console and an MCP server. The repository adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "API auto-ospitata per raccogliere dati e scaricare video senza watermark da TikTok, Douyin e Bilibili, con REST, CLI, console web e server MCP. Il repository adotta la licenza Apache-2.0, dichiarata su GitHub."
-        },
-        "intermediate": {
-          "en": "Self-host the API with Docker: data collection, downloads, offline speech-to-text and MCP calls for agents.",
-          "it": "Auto-ospita l'API con Docker: raccolta dati, download, trascrizione vocale offline e chiamate MCP per gli agenti."
         }
       }
     },
@@ -7601,25 +7531,6 @@
         }
       }
     },
-    "gosom/google-maps-scraper": {
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "Maps listings into CSV: phones, sites, ratings and reviews.",
-          "it": "Schede di Maps in CSV: telefoni, siti, voti e recensioni."
-        },
-        "expert": {
-          "en": "An open-source scraper for Google Maps business listings: numbers, sites, ratings and reviews into CSV or JSONL. MIT is the licence declared for google-maps-scraper.",
-          "it": "Lo scraper open source di Google Maps per le schede delle attività: numeri, siti, voti e recensioni in CSV o JSONL. La licenza MIT è quella dichiarata per google-maps-scraper."
-        },
-        "intermediate": {
-          "en": "Run the Go scraper locally (CLI, web or REST), or plug the agent into its built-in MCP server.",
-          "it": "Esegui lo scraper in Go in locale (CLI, web o REST) o collegaci l'agente via MCP integrato."
-        }
-      }
-    },
     "vastsa/PI-Desktop": {
       "kind": "repo",
       "category": "ai-codice",
@@ -8339,25 +8250,6 @@
         "expert": {
           "it": "Guardando nanobrowser da vicino: progetto open source per automazioni, con un taglio pratico su chrome extension e ai tools. La licenza dichiarata di nanobrowser è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
           "en": "Looking at nanobrowser up close: open source project for automations, with a practical focus on chrome extension and ai tools. The declared licence of nanobrowser is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
-        }
-      }
-    },
-    "jo-inc/camofox-browser": {
-      "kind": "repo",
-      "category": "ai-automazioni",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "it": "Chi segue anti bot trova in camofox-browser un progetto open source pronto all’uso.",
-          "en": "For anti bot there is camofox-browser, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, camofox-browser si esplora e si prova dal suo repository GitHub per anti bot. Per capire camofox-browser, prova un caso piccolo di anti bot e guarda cosa tocca davvero.",
-          "en": "In practice, camofox-browser can be explored and tried from its GitHub repository for anti bot. To understand camofox-browser, try a small anti bot case and watch what it actually touches."
-        },
-        "expert": {
-          "it": "Guardando camofox-browser da vicino: progetto open source per automazioni, con un taglio pratico su anti bot e antidetect browser. La licenza dichiarata di camofox-browser è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at camofox-browser up close: open source project for automations, with a practical focus on anti bot and antidetect browser. The declared licence of camofox-browser is MIT: check maintenance, limits and permissions before adopting it for real work."
         }
       }
     },
@@ -9142,7 +9034,7 @@
     }
   },
   "quote": {
-    "ai-automazioni": 25,
+    "ai-automazioni": 24,
     "ai-cloud": 18,
     "ai-codice": 70,
     "ai-dati": 21,
@@ -9150,12 +9042,12 @@
     "ai-doc": 21,
     "ai-framework": 55,
     "ai-guide": 29,
-    "ai-hack": 9,
+    "ai-hack": 8,
     "ai-harness": 19,
     "ai-lavoro": 20,
     "ai-memoria": 56,
     "ai-sicurezza": 24,
     "ai-skill": 30,
-    "ai-web": 43
+    "ai-web": 39
   }
 }

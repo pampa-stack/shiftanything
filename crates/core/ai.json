@@ -6321,44 +6321,6 @@
       }
     },
     {
-      "id": "ai-h4ckf0r0day--obscura",
-      "name": "obscura",
-      "author": "h4ckf0r0day",
-      "repo": "https://github.com/h4ckf0r0day/obscura",
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "lists": [
-        "search-browser-automation"
-      ],
-      "stars": {
-        "count": 38306,
-        "date": "2026-11-30",
-        "source": "https://github.com/h4ckf0r0day/obscura/stargazers"
-      },
-      "last_commit": "2026-11-29",
-      "license": {
-        "spdx": "Apache-2.0",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "A Rust headless browser for AI agents that scrape the web.",
-          "it": "Il browser headless per agenti AI e scraping, in Rust."
-        },
-        "expert": {
-          "en": "Obscura is a Rust headless browser serving AI agents and web scraping, with anti-detection and the CDP protocol. The repository declares the Apache-2.0 licence for obscura.",
-          "it": "Obscura è il browser headless in Rust per agenti AI e scraping web, con anti-rilevamento e protocollo CDP. Il repository dichiara per obscura la licenza Apache-2.0."
-        },
-        "intermediate": {
-          "en": "Drive Obscura over CDP, Playwright or Puppeteer: anti-detection for automations that must stay unseen.",
-          "it": "Pilota Obscura via CDP, Playwright o Puppeteer: anti-rilevamento per automazioni che devono passare inosservate."
-        }
-      }
-    },
-    {
       "id": "ai-khoj-ai--khoj",
       "name": "khoj",
       "author": "khoj-ai",
@@ -7100,45 +7062,6 @@
         "expert": {
           "it": "Server MCP ufficiale di GitHub. Dà all'agente accesso a repo, issue e pull request con il token che gli fornisci: usa un token con i soli permessi necessari.",
           "en": "GitHub's official MCP server. It gives the agent access to repos, issues and pull requests with the token you provide: use a token with only the permissions needed."
-        }
-      }
-    },
-    {
-      "id": "ai-cloakhq--cloakbrowser",
-      "name": "CloakBrowser",
-      "author": "CloakHQ",
-      "repo": "https://github.com/CloakHQ/CloakBrowser",
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "lists": [
-        "search-ai-agents",
-        "search-browser-automation"
-      ],
-      "stars": {
-        "count": 34702,
-        "date": "2026-11-30",
-        "source": "https://github.com/CloakHQ/CloakBrowser/stargazers"
-      },
-      "last_commit": "2026-11-29",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "A stealth Chromium passing every bot-detection test: 50+ tests passed.",
-          "it": "Chromium stealth che supera ogni test anti-bot: 50+ verifiche passate."
-        },
-        "expert": {
-          "en": "CloakBrowser is stealth Chromium with source-level fingerprint patches: it passes 50+ bot-detection tests and replaces Playwright. Respect sites' terms when using it:the CloakBrowser repository declares the MIT licence.",
-          "it": "CloakBrowser è Chromium stealth con patch all'impronta a livello di sorgente: supera oltre 50 test di rilevazione bot e si sostituisce a Playwright. Usalo nel rispetto dei termini dei siti:sul repository di CloakBrowser risulta dichiarata la licenza MIT."
-        },
-        "intermediate": {
-          "en": "Drop it in place of Playwright with no code changes: source-level fingerprint patches stand up to Cloudflare and reCAPTCHA.",
-          "it": "Usalo al posto di Playwright senza cambiare codice: le patch all'impronta sono a livello di sorgente, contro Cloudflare e reCAPTCHA."
         }
       }
     },
@@ -10456,45 +10379,6 @@
       }
     },
     {
-      "id": "ai-evil0ctal--douyin-tiktok-download-api",
-      "name": "Douyin_TikTok_Download_API",
-      "author": "Evil0ctal",
-      "repo": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "lists": [
-        "search-mcp-server",
-        "search-model-context-protocol"
-      ],
-      "stars": {
-        "count": 21640,
-        "date": "2026-11-30",
-        "source": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API/stargazers"
-      },
-      "last_commit": "2026-11-20",
-      "license": {
-        "spdx": "Apache-2.0",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Download no-watermark video from TikTok, Douyin and Bilibili.",
-          "it": "Scarica video senza watermark da TikTok, Douyin e Bilibili."
-        },
-        "expert": {
-          "en": "A self-hosted API for scraping data and downloading no-watermark video from TikTok, Douyin and Bilibili, with REST, CLI, a web console and an MCP server. The repository adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "API auto-ospitata per raccogliere dati e scaricare video senza watermark da TikTok, Douyin e Bilibili, con REST, CLI, console web e server MCP. Il repository adotta la licenza Apache-2.0, dichiarata su GitHub."
-        },
-        "intermediate": {
-          "en": "Self-host the API with Docker: data collection, downloads, offline speech-to-text and MCP calls for agents.",
-          "it": "Auto-ospita l'API con Docker: raccolta dati, download, trascrizione vocale offline e chiamate MCP per gli agenti."
-        }
-      }
-    },
-    {
       "id": "ai-swe-agent--swe-agent",
       "name": "SWE-agent",
       "author": "SWE-agent",
@@ -13144,45 +13028,6 @@
       }
     },
     {
-      "id": "ai-jo-inc--camofox-browser",
-      "name": "camofox-browser",
-      "author": "jo-inc",
-      "repo": "https://github.com/jo-inc/camofox-browser",
-      "kind": "repo",
-      "category": "ai-automazioni",
-      "level": "base",
-      "lists": [
-        "search-ai-agent",
-        "search-browser-automation"
-      ],
-      "stars": {
-        "count": 12563,
-        "date": "2026-11-30",
-        "source": "https://github.com/jo-inc/camofox-browser/stargazers"
-      },
-      "last_commit": "2026-11-10",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "it": "Chi segue anti bot trova in camofox-browser un progetto open source pronto all’uso.",
-          "en": "For anti bot there is camofox-browser, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, camofox-browser si esplora e si prova dal suo repository GitHub per anti bot. Per capire camofox-browser, prova un caso piccolo di anti bot e guarda cosa tocca davvero.",
-          "en": "In practice, camofox-browser can be explored and tried from its GitHub repository for anti bot. To understand camofox-browser, try a small anti bot case and watch what it actually touches."
-        },
-        "expert": {
-          "it": "Guardando camofox-browser da vicino: progetto open source per automazioni, con un taglio pratico su anti bot e antidetect browser. La licenza dichiarata di camofox-browser è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at camofox-browser up close: open source project for automations, with a practical focus on anti bot and antidetect browser. The declared licence of camofox-browser is MIT: check maintenance, limits and permissions before adopting it for real work."
-        }
-      }
-    },
-    {
       "id": "ai-jeffallan--claude-skills",
       "name": "claude-skills",
       "author": "Jeffallan",
@@ -15359,44 +15204,6 @@
       }
     },
     {
-      "id": "ai-gosom--google-maps-scraper",
-      "name": "google-maps-scraper",
-      "author": "gosom",
-      "repo": "https://github.com/gosom/google-maps-scraper",
-      "kind": "repo",
-      "category": "ai-web",
-      "level": "base",
-      "lists": [
-        "search-claude-skills"
-      ],
-      "stars": {
-        "count": 8523,
-        "date": "2026-11-30",
-        "source": "https://github.com/gosom/google-maps-scraper/stargazers"
-      },
-      "last_commit": "2026-11-28",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Maps listings into CSV: phones, sites, ratings and reviews.",
-          "it": "Schede di Maps in CSV: telefoni, siti, voti e recensioni."
-        },
-        "expert": {
-          "en": "An open-source scraper for Google Maps business listings: numbers, sites, ratings and reviews into CSV or JSONL. MIT is the licence declared for google-maps-scraper.",
-          "it": "Lo scraper open source di Google Maps per le schede delle attività: numeri, siti, voti e recensioni in CSV o JSONL. La licenza MIT è quella dichiarata per google-maps-scraper."
-        },
-        "intermediate": {
-          "en": "Run the Go scraper locally (CLI, web or REST), or plug the agent into its built-in MCP server.",
-          "it": "Esegui lo scraper in Go in locale (CLI, web o REST) o collegaci l'agente via MCP integrato."
-        }
-      }
-    },
-    {
       "id": "ai-automazeio--ccpm",
       "name": "ccpm",
       "author": "automazeio",
@@ -15761,44 +15568,6 @@
         "expert": {
           "it": "Guardando ha-mcp da vicino: server MCP per funzioni e hack, con un taglio pratico su hacs e home assistant. La licenza dichiarata di ha-mcp è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
           "en": "Looking at ha-mcp up close: MCP server for functions and hacks, with a practical focus on hacs and home assistant. The declared licence of ha-mcp is MIT: check maintenance, limits and permissions before adopting it for real work."
-        }
-      }
-    },
-    {
-      "id": "ai-havenicec--google-qr-sms-helper",
-      "name": "google-qr-sms-helper",
-      "author": "havenicec",
-      "repo": "https://github.com/havenicec/google-qr-sms-helper",
-      "kind": "repo",
-      "category": "ai-hack",
-      "level": "base",
-      "lists": [
-        "search-browser-automation"
-      ],
-      "stars": {
-        "count": 8097,
-        "date": "2026-11-30",
-        "source": "https://github.com/havenicec/google-qr-sms-helper/stargazers"
-      },
-      "last_commit": "2026-10-28",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Switch Google verification from QR back to 6-digit SMS, on Chrome.",
-          "it": "Riporta la verifica Google da QR a SMS a 6 cifre, su Chrome."
-        },
-        "expert": {
-          "en": "A Chrome extension switching Google verification from mandatory QR back to 6-digit SMS, via an iPad profile and RPC fallback. Anyone reusing google-qr-sms-helper will find the MIT licence declared in the repository.",
-          "it": "Estensione Chrome che riporta la verifica Google dal QR obbligatorio agli SMS a 6 cifre, via profilo iPad e fallback RPC. Chi riusa google-qr-sms-helper trova la licenza MIT dichiarata nel repository."
-        },
-        "intermediate": {
-          "en": "Install the MV3 extension: it bypasses mandatory QR via an iPad Mini profile and RPC fallback.",
-          "it": "Installa l'estensione MV3: aggira il QR obbligatorio con profilo iPad Mini e fallback RPC."
         }
       }
     },

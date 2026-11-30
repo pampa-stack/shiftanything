@@ -43,11 +43,15 @@ pub(crate) fn elevated_exit_code(error: &str) -> Option<i32> {
 #[serde(rename_all = "snake_case")]
 enum Status {
     Idle,
+    #[cfg(any(signed_updates, test))]
     Checking,
+    #[cfg(any(signed_updates, test))]
     Available,
+    #[cfg(any(signed_updates, test))]
     Downloading,
     Ready,
     RestartPending,
+    #[cfg(any(signed_updates, test))]
     Restarting,
     Error,
 }
@@ -64,15 +68,30 @@ fn check_result<T>(result: &Result<Option<T>, CheckError>) -> (&'static str, Opt
 }
 
 impl Status {
+    /// A check, a download or a restart is under way or waiting: a new request gets the state as it is.
+    /// Where updates are not signed (Windows without `windows-lifecycle`) nothing starts a check or a download, so those states do not exist
+    /// (the build would otherwise carry four states that nothing constructs, and `clippy -D warnings` refuses it).
+    fn is_busy(&self) -> bool {
+        #[cfg(any(signed_updates, test))]
+        if matches!(self, Status::Checking | Status::Downloading | Status::Restarting) {
+            return true;
+        }
+        matches!(self, Status::Ready | Status::RestartPending)
+    }
+
     /// The word `serde` writes for it, the same one the window and the agents read.
     fn code(&self) -> &'static str {
         match self {
             Status::Idle => "idle",
+            #[cfg(any(signed_updates, test))]
             Status::Checking => "checking",
+            #[cfg(any(signed_updates, test))]
             Status::Available => "available",
+            #[cfg(any(signed_updates, test))]
             Status::Downloading => "downloading",
             Status::Ready => "ready",
             Status::RestartPending => "restart_pending",
+            #[cfg(any(signed_updates, test))]
             Status::Restarting => "restarting",
             Status::Error => "error",
         }
@@ -110,6 +129,7 @@ pub(crate) struct Snapshot {
 }
 
 impl Snapshot {
+    #[cfg(any(signed_updates, test))]
     fn record_check(&mut self, outcome: &'static str, reason: Option<&'static str>, at: i64) {
         self.last_check = Some(LastCheck { outcome, reason, at });
     }
@@ -216,7 +236,7 @@ pub(crate) fn launcher_update_check(app: AppHandle) -> Result<Snapshot, String> 
 fn check(app: &AppHandle) -> Result<Snapshot, String> {
     let state = app.state::<LauncherUpdater>();
     let mut inner = state.inner.lock().map_err(|e| e.to_string())?;
-    if matches!(inner.snapshot.status, Status::Checking | Status::Downloading | Status::Ready | Status::RestartPending | Status::Restarting) {
+    if inner.snapshot.status.is_busy() {
         return Ok(inner.snapshot.clone());
     }
     inner.snapshot.available = None;
@@ -255,7 +275,7 @@ fn check(app: &AppHandle) -> Result<Snapshot, String> {
 pub(crate) fn launcher_update_install(app: AppHandle) -> Result<Snapshot, String> {
     let state = app.state::<LauncherUpdater>();
     let mut inner = state.inner.lock().map_err(|e| e.to_string())?;
-    if matches!(inner.snapshot.status, Status::Checking | Status::Downloading | Status::Ready | Status::RestartPending | Status::Restarting) {
+    if inner.snapshot.status.is_busy() {
         return Ok(inner.snapshot.clone());
     }
     #[cfg(not(signed_updates))]

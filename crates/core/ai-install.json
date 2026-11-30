@@ -1,0 +1,781 @@
+{
+ "format": 1,
+ "checked_on": "2026-11-30",
+ "source": "https://registry.modelcontextprotocol.io (registro MCP ufficiale, abbinato per URL repo)",
+ "entries": [
+  {
+   "id": "ai-obra--superpowers",
+   "skills": []
+  },
+  {
+   "id": "ai-affaan-m--ecc",
+   "skills": []
+  },
+  {
+   "id": "ai-anthropics--skills",
+   "skills": []
+  },
+  {
+   "id": "ai-significant-gravitas--autogpt"
+  },
+  {
+   "id": "ai-anthropics--claude-code"
+  },
+  {
+   "id": "ai-garrytan--gstack",
+   "skills": []
+  },
+  {
+   "id": "ai-juliusbrussee--caveman",
+   "skills": []
+  },
+  {
+   "id": "ai-tt-a1i--archify",
+   "skills": []
+  },
+  {
+   "id": "ai-modelcontextprotocol--servers",
+   "mcp": {
+    "name": "mcp-reference-servers",
+    "command": "npx",
+    "args": [
+     "-y",
+     "@modelcontextprotocol/server-memory"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-shareai-lab--learn-claude-code"
+  },
+  {
+   "id": "ai-cathrynlavery--diagram-design",
+   "skills": []
+  },
+  {
+   "id": "ai-openinterpreter--openinterpreter"
+  },
+  {
+   "id": "ai-crewaiinc--crewai"
+  },
+  {
+   "id": "ai-k-dense-ai--scientific-agent-skills",
+   "skills": []
+  },
+  {
+   "id": "ai-zylon-ai--private-gpt"
+  },
+  {
+   "id": "ai-deusdata--codebase-memory-mcp",
+   "mcp": {
+    "name": "codebase-memory-mcp",
+    "command": "/path/to/codebase-memory-mcp",
+    "args": [],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-anthropics--claude-plugins-official"
+  },
+  {
+   "id": "ai-luongnv89--claude-howto"
+  },
+  {
+   "id": "ai-microsoft--playwright-mcp",
+   "mcp": {
+    "name": "playwright-mcp",
+    "command": "npx",
+    "args": [
+     "@playwright/mcp@latest"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-dayuanjiang--next-ai-draw-io",
+   "mcp": {
+    "name": "next-ai-draw-io",
+    "command": "npx",
+    "args": [
+     "@next-ai-drawio/mcp-server@latest"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-continuedev--continue"
+  },
+  {
+   "id": "ai-openbmb--chatdev"
+  },
+  {
+   "id": "ai-github--github-mcp-server",
+   "mcp": {
+    "name": "github-mcp-server",
+    "url": "https://api.githubcopilot.com/mcp/"
+   }
+  },
+  {
+   "id": "ai-pythagora-io--gpt-pilot"
+  },
+  {
+   "id": "ai-assafelovic--gpt-researcher"
+  },
+  {
+   "id": "ai-jarrodwatts--claude-hud"
+  },
+  {
+   "id": "ai-prefecthq--fastmcp"
+  },
+  {
+   "id": "ai-nvidia--skillspector"
+  },
+  {
+   "id": "ai-everyinc--compound-engineering-plugin",
+   "skills": []
+  },
+  {
+   "id": "ai-letta-ai--letta"
+  },
+  {
+   "id": "ai-slopus--happy"
+  },
+  {
+   "id": "ai-superclaude-org--superclaude-framework",
+   "skills": []
+  },
+  {
+   "id": "ai-promtengineer--localgpt"
+  },
+  {
+   "id": "ai-swe-agent--swe-agent"
+  },
+  {
+   "id": "ai-rocketride-org--rocketride-server"
+  },
+  {
+   "id": "ai-ccusage--ccusage"
+  },
+  {
+   "id": "ai-apify--apify-mcp-server",
+   "mcp": {
+    "name": "apify-mcp-server",
+    "url": "https://mcp.apify.com"
+   }
+  },
+  {
+   "id": "ai-camel-ai--camel"
+  },
+  {
+   "id": "ai-googleapis--mcp-toolbox",
+   "mcp": {
+    "name": "mcp-toolbox-for-databases",
+    "command": "npx",
+    "args": [
+     "-y",
+     "@toolbox-sdk/server",
+     "--prebuilt=postgres",
+     "--stdio"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-agricidaniel--claude-obsidian",
+   "skills": []
+  },
+  {
+   "id": "ai-glips--figma-context-mcp",
+   "mcp": {
+    "name": "figma-context-mcp",
+    "command": "npx",
+    "args": [
+     "-y",
+     "figma-developer-mcp",
+     "--figma-api-key=YOUR-KEY",
+     "--stdio"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-backnotprop--plannotator"
+  },
+  {
+   "id": "ai-e2b-dev--e2b"
+  },
+  {
+   "id": "ai-sirmalloc--ccstatusline"
+  },
+  {
+   "id": "ai-piebald-ai--claude-code-system-prompts"
+  },
+  {
+   "id": "ai-jeffallan--claude-skills",
+   "skills": []
+  },
+  {
+   "id": "ai-lauriewired--ghidramcp",
+   "mcp": {
+    "name": "ghidramcp",
+    "command": "uvx",
+    "args": [
+     "--from",
+     "git+https://github.com/LaurieWired/GhidraMCP",
+     "ghidra-mcp",
+     "--ghidra-server",
+     "http://127.0.0.1:8080/"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-getagentseal--codeburn"
+  },
+  {
+   "id": "ai-nicobailon--visual-explainer",
+   "skills": []
+  },
+  {
+   "id": "ai-mobile-next--mobile-mcp",
+   "mcp": {
+    "name": "mobile-mcp",
+    "command": "npx",
+    "args": [
+     "-y",
+     "@mobilenext/mobile-mcp@latest"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-wonderwhy-er--desktopcommandermcp",
+   "mcp": {
+    "name": "desktopcommandermcp",
+    "command": "npx",
+    "args": [
+     "-y",
+     "@wonderwhy-er/desktop-commander@latest"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-othersideai--self-operating-computer"
+  },
+  {
+   "id": "ai-microsoft--ufo"
+  },
+  {
+   "id": "ai-anthropics--claude-code-action"
+  },
+  {
+   "id": "ai-diet103--claude-code-infrastructure-showcase"
+  },
+  {
+   "id": "ai-awslabs--mcp",
+   "mcp": {
+    "name": "aws-mcp-servers",
+    "command": "uvx",
+    "args": [
+     "awslabs.core-mcp-server@latest"
+    ],
+    "env": [
+     "FASTMCP_LOG_LEVEL"
+    ]
+   }
+  },
+  {
+   "id": "ai-frankbria--ralph-claude-code"
+  },
+  {
+   "id": "ai-revfactory--harness",
+   "skills": []
+  },
+  {
+   "id": "ai-mvschwarz--openrig",
+   "skills": []
+  },
+  {
+   "id": "ai-smtg-ai--claude-squad"
+  },
+  {
+   "id": "ai-openbmb--xagent"
+  },
+  {
+   "id": "ai-trailofbits--skills",
+   "skills": []
+  },
+  {
+   "id": "ai-automazeio--ccpm",
+   "skills": []
+  },
+  {
+   "id": "ai-firecrawl--firecrawl-mcp-server",
+   "mcp": {
+    "name": "firecrawl-mcp-server",
+    "command": "npx",
+    "args": [
+     "-y",
+     "firecrawl-mcp"
+    ],
+    "env": [
+     "FIRECRAWL_API_KEY"
+    ]
+   }
+  },
+  {
+   "id": "ai-oldcircle--geo-sleuth",
+   "skills": []
+  },
+  {
+   "id": "ai-browsermcp--mcp",
+   "mcp": {
+    "name": "browser-mcp",
+    "command": "node",
+    "args": [
+     "/path/to/browsermcp/packages/mcp/dist/index.js"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-superagent-ai--superagent"
+  },
+  {
+   "id": "ai-rullerzhou-afk--clawd-on-desk"
+  },
+  {
+   "id": "ai-sawyerhood--dev-browser",
+   "skills": []
+  },
+  {
+   "id": "ai-21st-dev--magic-mcp",
+   "mcp": {
+    "name": "magic-mcp",
+    "url": "https://21st.dev/api/mcp"
+   }
+  },
+  {
+   "id": "ai-punkpeye--awesome-mcp-clients"
+  },
+  {
+   "id": "ai-conorbronsdon--avoid-ai-writing",
+   "skills": []
+  },
+  {
+   "id": "ai-sergebulaev--linkedin-skills",
+   "skills": []
+  },
+  {
+   "id": "ai-sooperset--mcp-atlassian",
+   "mcp": {
+    "name": "mcp-atlassian",
+    "command": "uvx",
+    "args": [
+     "mcp-atlassian"
+    ],
+    "env": [
+     "JIRA_URL",
+     "JIRA_USERNAME",
+     "JIRA_API_TOKEN",
+     "CONFLUENCE_URL",
+     "CONFLUENCE_USERNAME",
+     "CONFLUENCE_API_TOKEN"
+    ]
+   }
+  },
+  {
+   "id": "ai-kuafuai--devopsgpt"
+  },
+  {
+   "id": "ai-callstack--agent-device",
+   "mcp": {
+    "name": "agent-device",
+    "command": "agent-device",
+    "args": [
+     "mcp"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-atilaahmettaner--tradingview-mcp",
+   "mcp": {
+    "name": "tradingview-mcp",
+    "command": "/Users/YOUR_USERNAME/.local/bin/uvx",
+    "args": [
+     "--from",
+     "tradingview-mcp-server",
+     "tradingview-mcp"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-exa-labs--exa-mcp-server",
+   "mcp": {
+    "name": "exa-mcp-server",
+    "url": "https://mcp.exa.ai/mcp"
+   }
+  },
+  {
+   "id": "ai-michael-denyer--pstack-claude",
+   "skills": []
+  },
+  {
+   "id": "ai-ivanmurzak--unity-mcp",
+   "mcp": {
+    "name": "unity-mcp",
+    "command": "<project>/Library/mcp-server/win-x64/gamedev-mcp-server.exe",
+    "args": [
+     "port=<port>",
+     "client-transport=stdio"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-zebbern--claude-code-guide"
+  },
+  {
+   "id": "ai-markuspfundstein--mcp-obsidian",
+   "mcp": {
+    "name": "mcp-obsidian",
+    "command": "uv",
+    "args": [
+     "--directory",
+     "<dir_to>/mcp-obsidian",
+     "run",
+     "mcp-obsidian"
+    ],
+    "env": [
+     "OBSIDIAN_API_KEY",
+     "OBSIDIAN_HOST",
+     "OBSIDIAN_PORT"
+    ]
+   }
+  },
+  {
+   "id": "ai-samuelgursky--davinci-resolve-mcp",
+   "mcp": {
+    "name": "davinci-resolve-mcp",
+    "command": "<python>",
+    "args": [
+     "<path>/src/server.py"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-codegraphcontext--codegraphcontext",
+   "mcp": {
+    "name": "codegraphcontext",
+    "command": "codegraphcontext",
+    "args": [
+     "mcp",
+     "start"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-antvis--mcp-server-chart",
+   "mcp": {
+    "name": "mcp-server-chart",
+    "command": "npx",
+    "args": [
+     "-y",
+     "@antv/mcp-server-chart"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-punkpeye--awesome-remote-mcp-servers"
+  },
+  {
+   "id": "ai-haris-musa--excel-mcp-server",
+   "mcp": {
+    "name": "excel-mcp-server",
+    "command": "uvx",
+    "args": [
+     "excel-mcp-server",
+     "stdio",
+     "--allow-dir",
+     "/path/to/workbooks"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-langroid--langroid"
+  },
+  {
+   "id": "ai-dagger--container-use"
+  },
+  {
+   "id": "ai-oneredoak--claude-code-workflows"
+  },
+  {
+   "id": "ai-wesammustafa--claude-code-quest"
+  },
+  {
+   "id": "ai-grafana--mcp-grafana",
+   "mcp": {
+    "name": "mcp-grafana",
+    "command": "uvx",
+    "args": [
+     "mcp-grafana"
+    ],
+    "env": [
+     "GRAFANA_URL",
+     "GRAFANA_SERVICE_ACCOUNT_TOKEN"
+    ]
+   }
+  },
+  {
+   "id": "ai-haleclipse--ccometixline"
+  },
+  {
+   "id": "ai-nicedreamzapp--claude-code-local"
+  },
+  {
+   "id": "ai-crystaldba--postgres-mcp",
+   "mcp": {
+    "name": "postgres-mcp",
+    "command": "docker",
+    "args": [
+     "run",
+     "-i",
+     "--rm",
+     "-e",
+     "DATABASE_URI",
+     "crystaldba/postgres-mcp",
+     "--access-mode=unrestricted"
+    ],
+    "env": [
+     "DATABASE_URI"
+    ]
+   }
+  },
+  {
+   "id": "ai-blazickjp--arxiv-mcp-server",
+   "mcp": {
+    "name": "arxiv-mcp-server",
+    "command": "uvx",
+    "args": [
+     "arxiv-mcp-server"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-punkpeye--fastmcp"
+  },
+  {
+   "id": "ai-pezzolabs--pezzo"
+  },
+  {
+   "id": "ai-alisa0808--vox-director",
+   "skills": []
+  },
+  {
+   "id": "ai-chachamaru127--claude-code-harness",
+   "skills": []
+  },
+  {
+   "id": "ai-mikeyobrien--ralph-orchestrator"
+  },
+  {
+   "id": "ai-fabio-rovai--open-ontologies",
+   "mcp": {
+    "name": "open-ontologies",
+    "command": "/path/to/open-ontologies",
+    "args": [
+     "serve"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-zinja-coder--jadx-ai-mcp",
+   "mcp": {
+    "name": "jadx-ai-mcp",
+    "command": "/<path>/<to>/uv",
+    "args": [
+     "--directory",
+     "</PATH/TO/>jadx-mcp-server/",
+     "run",
+     "jadx_mcp_server.py"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-supabase--mcp",
+   "mcp": {
+    "name": "supabase-mcp",
+    "url": "https://mcp.supabase.com/mcp"
+   }
+  },
+  {
+   "id": "ai-zcaceres--markdownify-mcp",
+   "mcp": {
+    "name": "markdownify-mcp",
+    "command": "node",
+    "args": [
+     "{ABSOLUTE PATH TO FILE HERE}/dist/index.js"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-muellerberndt--mini-agi"
+  },
+  {
+   "id": "ai-brightdata--brightdata-mcp",
+   "mcp": {
+    "name": "brightdata-mcp",
+    "command": "npx",
+    "args": [
+     "@brightdata/mcp"
+    ],
+    "env": [
+     "API_TOKEN"
+    ]
+   }
+  },
+  {
+   "id": "ai-piebald-ai--tweakcc"
+  },
+  {
+   "id": "ai-antonbabenko--terraform-skill",
+   "skills": []
+  },
+  {
+   "id": "ai-nizos--tdd-guard",
+   "skills": []
+  },
+  {
+   "id": "ai-iart-ai--motion-skills",
+   "skills": []
+  },
+  {
+   "id": "ai-letsfg--letsfg",
+   "mcp": {
+    "name": "letsfg",
+    "url": "https://letsfg.co/mcp"
+   }
+  },
+  {
+   "id": "ai-containers--kubernetes-mcp-server",
+   "mcp": {
+    "name": "kubernetes-mcp-server",
+    "command": "npx",
+    "args": [
+     "-y",
+     "kubernetes-mcp-server@latest"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-vila-lab--dive-into-claude-code"
+  },
+  {
+   "id": "ai-0-ai-ug--cate"
+  },
+  {
+   "id": "ai-joshuayoes--ios-simulator-mcp",
+   "mcp": {
+    "name": "ios-simulator-mcp",
+    "command": "pnpm",
+    "args": [
+     "dlx",
+     "ios-simulator-mcp"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-benborla--mcp-server-mysql",
+   "mcp": {
+    "name": "mcp-server-mysql",
+    "command": "npx",
+    "args": [
+     "-y",
+     "@benborla29/mcp-server-mysql"
+    ],
+    "env": [
+     "MYSQL_HOST",
+     "MYSQL_PORT",
+     "MYSQL_USER",
+     "MYSQL_PASS",
+     "MYSQL_DB"
+    ]
+   }
+  },
+  {
+   "id": "ai-maxritter--qualitylayer",
+   "skills": []
+  },
+  {
+   "id": "ai-doobidoo--mcp-memory-service",
+   "mcp": {
+    "name": "mcp-memory-service",
+    "command": "uvx",
+    "args": [
+     "--from",
+     "mcp-memory-service[sqlite]",
+     "memory",
+     "server"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-zereight--gitlab-mcp",
+   "mcp": {
+    "name": "gitlab-mcp",
+    "url": "https://mcp.example.com/mcp"
+   }
+  },
+  {
+   "id": "ai-kenryu42--cc-safety-net",
+   "skills": []
+  },
+  {
+   "id": "ai-chigwell--telegram-mcp",
+   "mcp": {
+    "name": "telegram-mcp",
+    "url": "http://127.0.0.1:8765/mcp"
+   }
+  },
+  {
+   "id": "ai-pchalasani--claude-code-tools"
+  },
+  {
+   "id": "ai-codergamester--mcp-unity",
+   "mcp": {
+    "name": "mcp-unity",
+    "command": "node",
+    "args": [
+     "ABSOLUTE/PATH/TO/mcp-unity/Server~/build/index.js"
+    ],
+    "env": []
+   }
+  },
+  {
+   "id": "ai-aas-ee--open-websearch",
+   "mcp": {
+    "name": "open-websearch",
+    "url": "http://localhost:3000/mcp"
+   }
+  },
+  {
+   "id": "ai-neolabhq--context-engineering-kit",
+   "skills": []
+  }
+ ]
+}

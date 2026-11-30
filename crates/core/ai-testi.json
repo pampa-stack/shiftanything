@@ -150,16 +150,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Chi segue agenti e piattaforme trova in AutoGPT un progetto open source pronto all’uso.",
-          "en": "For agenti e piattaforme there is AutoGPT, an open source project."
+          "it": "Una piattaforma per costruire agenti AI che lavorano da soli su più passaggi.",
+          "en": "A platform for building AI agents that work through several steps on their own."
         },
         "intermediate": {
-          "it": "Nel concreto, AutoGPT si esplora e si prova dal suo repository GitHub per agenti e piattaforme. Il primo passo con AutoGPT: un esempio di agenti e piattaforme, poi verifica risultati e permessi.",
-          "en": "In practice, AutoGPT can be explored and tried from its GitHub repository for agenti e piattaforme. First step with AutoGPT: a agenti e piattaforme example, then verify outputs and permissions."
+          "it": "Prova AutoGPT come banco di prova storico degli agenti autonomi: il progetto che ha mostrato cosa può fare un agente lasciato libero di agire.",
+          "en": "Try AutoGPT as the historic playground of autonomous agents: the project that showed what an agent left free to act can do."
         },
         "expert": {
-          "it": "Per AutoGPT nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per agenti e piattaforme, leggi i termini nel repository di AutoGPT.",
-          "en": "No licence is declared on GitHub for AutoGPT: before reusing its code for agenti e piattaforme, read the terms in the AutoGPT repository."
+          "it": "Il progetto che ha portato gli agenti AI autonomi al grande pubblico, con gli strumenti per crearli e usarli, senza una licenza chiara su GitHub (licenza non standard).",
+          "en": "The project that brought autonomous AI agents to the general public, with tools to build and run them, and with no clear licence on GitHub (non-standard licence)."
         }
       }
     },
@@ -265,16 +265,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per guide ed elenchi c’è MCP reference servers, un server MCP.",
-          "en": "For guide ed elenchi there is MCP reference servers, an MCP server."
+          "it": "I server MCP di riferimento del progetto ufficiale.",
+          "en": "The reference MCP servers from the official project."
         },
         "intermediate": {
-          "it": "In MCP reference servers trovi una selezione ragionata su guide ed elenchi e guide ed elenchi, utile per orientarti prima di scegliere. Sfoglia le voci di MCP reference servers e apri solo quelle.",
-          "en": "In MCP reference servers you will find a reasoned selection on guide ed elenchi and guide ed elenchi, useful to get your bearings before choosing. Browse the entries in MCP reference servers and."
+          "it": "Prova i server di riferimento (file system, ricerca, memoria) collegandoli all'assistente: sono esempi da cui partire, non soluzioni per la produzione.",
+          "en": "Try the reference servers (file system, search, memory) by connecting them to the assistant: they are examples to start from, not production answers."
         },
         "expert": {
-          "it": "Per MCP reference servers nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per guide ed elenchi, leggi i termini nel repository di MCP reference servers.",
-          "en": "No licence is declared on GitHub for MCP reference servers: before reusing its code for guide ed elenchi, read the terms in the MCP reference servers repository."
+          "it": "La raccolta dei server MCP di riferimento del progetto Model Context Protocol (file system, ricerca, memoria e altri), pensata come esempio e base di partenza e non per la produzione, senza una licenza standard dichiarata su GitHub.",
+          "en": "The Model Context Protocol project's collection of reference MCP servers (file system, search, memory and others), meant as an example and starting point rather than for production, with no standard licence declared on GitHub."
         }
       },
       "name": "MCP reference servers"
@@ -654,16 +654,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per programmare con l'ai c’è gpt-pilot, un progetto open source.",
-          "en": "For programmare con l'ai there is gpt-pilot, an open source project."
+          "it": "Prova a sviluppare un'intera applicazione da una tua descrizione.",
+          "en": "Tries to build a whole application from your description."
         },
         "intermediate": {
-          "it": "Nel concreto, gpt-pilot si esplora e si prova dal suo repository GitHub per programmare con l'ai. Prima di adottare gpt-pilot, mettilo alla prova su programmare con l'ai con dati sacrificabili.",
-          "en": "In practice, gpt-pilot can be explored and tried from its GitHub repository for programmare con l'ai. Before adopting gpt-pilot, put it to the test on programmare con l'ai with throwaway data."
+          "it": "Descrivi l'applicazione che vuoi a GPT Pilot: l'agente di sviluppo la costruisce passo passo, chiedendoti conferma lungo la strada.",
+          "en": "Describe the app you want to GPT Pilot: the development agent builds it step by step, asking for your confirmation along the way."
         },
         "expert": {
-          "it": "Per gpt-pilot nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per programmare con l'ai, leggi i termini nel repository di gpt-pilot.",
-          "en": "No licence is declared on GitHub for gpt-pilot: before reusing its code for programmare con l'ai, read the terms in the gpt-pilot repository."
+          "it": "Il «primo vero sviluppatore AI» di Pythagora: un agente che genera applicazioni complete dialogando con te, senza una licenza standard dichiarata su GitHub.",
+          "en": "Pythagora's «first real AI developer»: an agent that generates complete applications in dialogue with you, with no standard licence declared on GitHub."
         }
       }
     },
@@ -673,16 +673,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di programmare con l'ai, serena si presenta come un server MCP.",
-          "en": "In the programmare con l'ai field, serena presents itself as an MCP server."
+          "it": "Strumenti da editor evoluto per cercare e modificare il codice.",
+          "en": "Advanced editor tools to find and change code."
         },
         "intermediate": {
-          "it": "Nel concreto, serena si collega all’assistente come server MCP per programmare con l'ai. Il primo passo con serena: un esempio di programmare con l'ai, poi verifica risultati e permessi.",
-          "en": "In practice, serena connects to your assistant as an MCP server for programmare con l'ai. First step with serena: a programmare con l'ai example, then verify outputs and permissions."
+          "it": "Collega Serena all'agente di programmazione: la ricerca e la modifica semantica del codice funzionano come una IDE per l'agente.",
+          "en": "Connect Serena to the coding agent: semantic code search and editing work like an IDE for the agent."
         },
         "expert": {
-          "it": "Per serena nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per programmare con l'ai, leggi i termini nel repository di serena.",
-          "en": "No licence is declared on GitHub for serena: before reusing its code for programmare con l'ai, read the terms in the serena repository."
+          "it": "Il kit MCP di Oraios per la programmazione, con ricerca e modifica semantiche del codice in stile IDE per gli agenti, senza una licenza standard dichiarata su GitHub.",
+          "en": "Oraios's MCP toolkit for coding, with IDE-style semantic search and editing of code for agents, with no standard licence declared on GitHub."
         }
       }
     },
@@ -846,16 +846,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per strumenti di lavoro c’è screenpipe, un server MCP.",
-          "en": "For strumenti di lavoro there is screenpipe, an MCP server."
+          "it": "Registra in locale ciò che fai al computer e lo rende ricercabile dall'assistente.",
+          "en": "Records what you do on your computer locally and makes it searchable by the assistant."
         },
         "intermediate": {
-          "it": "Nel concreto, screenpipe si collega all’assistente come server MCP per strumenti di lavoro. Per capire screenpipe, prova un caso piccolo di strumenti di lavoro e guarda cosa tocca davvero.",
-          "en": "In practice, screenpipe connects to your assistant as an MCP server for strumenti di lavoro. To understand screenpipe, try a small strumenti di lavoro case and watch what it actually touches."
+          "it": "Lascia che ScreenPipe registri in locale il tuo lavoro al computer: trova i flussi ripetitivi e li passa all'agente che già usi, ma pesa bene privacy e permessi perché cattura schermo e audio.",
+          "en": "Let ScreenPipe record your computer work locally: it finds recurring workflows for the agent you already use, but weigh privacy and permissions since it captures screen and audio."
         },
         "expert": {
-          "it": "Per screenpipe nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per strumenti di lavoro, leggi i termini nel repository di screenpipe.",
-          "en": "No licence is declared on GitHub for screenpipe: before reusing its code for strumenti di lavoro, read the terms in the screenpipe repository."
+          "it": "ScreenPipe registra continuamente il lavoro al computer in locale per scoprire cosa vale la pena automatizzare, con interfaccia MCP verso gli agenti, ma cattura schermo e audio quindi valuta con attenzione privacy e permessi, senza una licenza standard dichiarata su GitHub.",
+          "en": "ScreenPipe continuously records computer work locally to find what is worth automating, with an MCP interface to agents, but it captures screen and audio so weigh privacy and permissions carefully, with no standard licence declared on GitHub."
         }
       }
     },
@@ -2172,16 +2172,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per guide ed elenchi c’è Claude-Code-Quest, un progetto open source.",
-          "en": "For guide ed elenchi there is Claude-Code-Quest, an open source project."
+          "it": "Un percorso in tre livelli per imparare Claude Code con esercizi.",
+          "en": "A three-level path to learn Claude Code with exercises."
         },
         "intermediate": {
-          "it": "In Claude-Code-Quest trovi una selezione ragionata su guide ed elenchi e guide ed elenchi, utile per orientarti prima di scegliere. Sfoglia le voci di Claude-Code-Quest e apri solo quelle.",
-          "en": "In Claude-Code-Quest you will find a reasoned selection on guide ed elenchi and guide ed elenchi, useful to get your bearings before choosing. Browse the entries in Claude-Code-Quest and open only."
+          "it": "Segui le lezioni pratiche in tre livelli, da principiante ad avanzato, con esercizi verificati: ogni fatto mutevole è citato alla fonte.",
+          "en": "Follow the hands-on lessons across three levels, from beginner to advanced, with checked exercises: every volatile fact is cited to its source."
         },
         "expert": {
-          "it": "Per Claude-Code-Quest nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per guide ed elenchi, leggi i termini nel repository di Claude-Code-Quest.",
-          "en": "No licence is declared on GitHub for Claude-Code-Quest: before reusing its code for guide ed elenchi, read the terms in the Claude-Code-Quest repository."
+          "it": "Guida indipendente della community a Claude Code in tre livelli, con lezioni pratiche ed esercizi verificati e ogni fatto mutevole citato alla fonte, senza una licenza standard dichiarata su GitHub.",
+          "en": "An independent community guide to Claude Code in three levels, with hands-on lessons, checked exercises and every volatile fact cited to its source, with no standard licence declared on GitHub."
         }
       }
     },
@@ -2724,16 +2724,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per guide ed elenchi c’è Dive-into-Claude-Code, un progetto open source.",
-          "en": "For guide ed elenchi there is Dive-into-Claude-Code, an open source project."
+          "it": "Uno studio su come è fatto Claude Code, per progettare agenti.",
+          "en": "A study of how Claude Code is built, for designing agents."
         },
         "intermediate": {
-          "it": "In Dive-into-Claude-Code trovi una selezione ragionata su guide ed elenchi e guide ed elenchi, utile per orientarti prima di scegliere. Sfoglia le voci di Dive-into-Claude-Code e apri solo quelle.",
-          "en": "In Dive-into-Claude-Code you will find a reasoned selection on guide ed elenchi and guide ed elenchi, useful to get your bearings before choosing. Browse the entries in Dive-into-Claude-Code and."
+          "it": "Leggi l'analisi sistematica di Claude Code del laboratorio VILA: serve a progettare i sistemi ad agenti di oggi e di domani.",
+          "en": "Read the VILA lab's systematic analysis of Claude Code: it serves to design today's and future agent systems."
         },
         "expert": {
-          "it": "Per Dive-into-Claude-Code nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per guide ed elenchi, leggi i termini nel repository di Dive-into-Claude-Code.",
-          "en": "No licence is declared on GitHub for Dive-into-Claude-Code: before reusing its code for guide ed elenchi, read the terms in the Dive-into-Claude-Code repository."
+          "it": "Analisi sistematica e discussione di Claude Code, scritta dal laboratorio universitario VILA per progettare i sistemi ad agenti presenti e futuri, senza una licenza standard dichiarata su GitHub.",
+          "en": "A methodical study of Claude Code, written by the university lab VILA to inform the design of present and future agent systems, with no standard licence declared on GitHub."
         }
       }
     },
@@ -2838,16 +2838,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su sicurezza e analisi, jshookmcp è un server MCP da provare.",
-          "en": "For anyone working on sicurezza e analisi, jshookmcp is an MCP server worth trying."
+          "it": "Un banco di lavoro per far analizzare dall'assistente codice JavaScript dei siti web.",
+          "en": "A workbench for having the assistant analyse the JavaScript of websites."
         },
         "intermediate": {
-          "it": "Nel concreto, jshookmcp si collega all’assistente come server MCP per sicurezza e analisi. Nel provare jshookmcp, parti da un caso piccolo di sicurezza e analisi e controlla permessi e risultati.",
-          "en": "In practice, jshookmcp connects to your assistant as an MCP server for sicurezza e analisi. When trying jshookmcp, start from a small sicurezza e analisi case and check permissions and outputs."
+          "it": "Usalo solo su siti e codice che hai il diritto di analizzare: 735 strumenti in un solo server MCP non perdonano leggerezze.",
+          "en": "Only point it at sites and code you have the right to analyse: 735 tools in one MCP server demand care."
         },
         "expert": {
-          "it": "La licenza di jshookmcp è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di jshookmcp per sicurezza e analisi.",
-          "en": "The licence of jshookmcp is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing jshookmcp for sicurezza e analisi."
+          "it": "Un'area di lavoro per il reverse engineering via MCP con 735 strumenti in 36 domini, pensata per gli agenti e distribuita con licenza AGPL-3.0, quindi chi la modifica e la offre come servizio in rete deve rilasciare il sorgente.",
+          "en": "A reverse-engineering workspace over MCP with 735 tools across 36 domains, built for agents and licensed AGPL-3.0, so anyone who modifies it and offers it as a network service must release the source."
         }
       }
     },
@@ -3085,16 +3085,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Con Codewhale il lavoro su cli diventa più ordinato.",
-          "en": "With Codewhale, work on cli gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Codewhale si collega all’assistente come server MCP, con un taglio pratico su cli e tui. Con Codewhale conviene iniziare da un esempio di cli e verificare ogni risultato.",
-          "en": "In practice, Codewhale connects to your assistant as an MCP server, with a practical focus on cli and tui. With Codewhale it pays to start from a cli example and verify every output."
+          "en": "A Rust-built coding agent spanning terminal, web and desktop, with MCP.",
+          "it": "Agente di codice in Rust per terminale, web e desktop, con MCP."
         },
         "expert": {
-          "it": "Guardando Codewhale da vicino: server MCP per programmare con l'ai, con un taglio pratico su cli e tui. La licenza dichiarata di Codewhale è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at Codewhale up close: MCP server for coding with ai, with a practical focus on cli and tui. The declared licence of Codewhale is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Codewhale is an open-source coding agent written in Rust, running on terminal, web and desktop: every model, multi-agent fleets, MCP and plugins, OS sandboxing and session receipts. Codewhale ships under the declared MIT licence.",
+          "it": "Codewhale è l'agente di programmazione open source in Rust per terminale, web e desktop: qualsiasi modello, flotte multi-agente, MCP e plugin, sandbox di sistema e ricevute di sessione. Codewhale è distribuito con licenza MIT dichiarata."
+        },
+        "intermediate": {
+          "en": "Start Codewhale wherever you like and let it drive multi-agent fleets isolated in the OS sandbox, with session receipts.",
+          "it": "Avvia Codewhale dove preferisci e fagli guidare flotte multi-agente isolate nel sandbox del sistema, con ricevute di sessione."
         }
       }
     },
@@ -3104,16 +3104,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da oh-my-pi se il tuo tema è bun: un progetto open source pensato per quello.",
-          "en": "Start from oh-my-pi if your topic is bun: an open source project built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, oh-my-pi si esplora e si prova dal suo repository GitHub, con un taglio pratico su bun e cli. Nel provare oh-my-pi, parti da un caso piccolo di bun e controlla permessi e risultati.",
-          "en": "In practice, oh-my-pi can be explored and tried from its GitHub repository, with a practical focus on bun and cli. When trying oh-my-pi, start from a small bun case and check permissions and outputs."
+          "en": "A coding agent with its IDE already wired in, from Stencil Labs.",
+          "it": "Agente di codice con la IDE già collegata, fatto da Stencil Labs."
         },
         "expert": {
-          "it": "Guardando oh-my-pi da vicino: progetto open source per programmare con l'ai, con un taglio pratico su bun e cli. La licenza dichiarata di oh-my-pi è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at oh-my-pi up close: open source project for coding with ai, with a practical focus on bun and cli. The declared licence of oh-my-pi is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "oh-my-pi is the coding agent with the IDE already wired in, built by Stencil Labs in TypeScript on Bun. The declared licence of oh-my-pi is MIT: read it before reusing the code.",
+          "it": "oh-my-pi è l'agente di programmazione con la IDE già cablata dentro, costruito da Stencil Labs in TypeScript su Bun. La licenza dichiarata di oh-my-pi è MIT: leggila prima di riusarne il codice."
+        },
+        "intermediate": {
+          "en": "Start the agent in the terminal: it writes TypeScript on Bun and talks to models over MCP.",
+          "it": "Avvia l'agente nel terminale: scrive TypeScript con Bun e parla con i modelli via MCP."
         }
       }
     },
@@ -3275,16 +3275,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su ai integration, unity-mcp è un server MCP da provare.",
-          "en": "For anyone working on ai integration, unity-mcp is an MCP server worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, unity-mcp si collega all’assistente come server MCP per ai integration. Con unity-mcp conviene iniziare da un esempio di ai integration e verificare ogni risultato.",
-          "en": "In practice, unity-mcp connects to your assistant as an MCP server for ai integration. With unity-mcp it pays to start from a ai integration example and verify every output."
+          "en": "An MCP bridge between AI assistants and the Unity editor.",
+          "it": "Un ponte MCP tra assistenti AI e Unity: scene, asset e script."
         },
         "expert": {
-          "it": "Guardando unity-mcp da vicino: server MCP per programmare con l'ai, con un taglio pratico su ai integration e unity. La licenza dichiarata di unity-mcp è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at unity-mcp up close: MCP server for coding with ai, with a practical focus on ai integration and unity. The declared licence of unity-mcp is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Unity MCP bridges AI assistants and the Unity editor: it gives the model tools for assets, scenes, scripts and automation. For unity-mcp, the declared licence is MIT.",
+          "it": "Unity MCP collega gli assistenti AI all'editor di Unity: dà al modello gli strumenti per asset, scene, script e automazioni. Per unity-mcp la licenza dichiarata è MIT."
+        },
+        "intermediate": {
+          "en": "Connect the MCP server to the assistant and hand it Unity: it manages assets, drives scenes and edits scripts.",
+          "it": "Collega il server MCP all'assistente e dagli Unity in mano: gestisce asset, comanda le scene e modifica gli script."
         }
       }
     },
@@ -3408,16 +3408,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su osint, Aliens_eye è un progetto open source da provare.",
-          "en": "For anyone working on osint, Aliens_eye is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Aliens_eye si esplora e si prova dal suo repository GitHub per osint. Nel provare Aliens_eye, parti da un caso piccolo di osint e controlla permessi e risultati.",
-          "en": "In practice, Aliens_eye can be explored and tried from its GitHub repository for osint. When trying Aliens_eye, start from a small osint case and check permissions and outputs."
+          "en": "An AI OSINT engine mapping 7,700+ social identities across the web.",
+          "it": "Motore OSINT con l'AI: trova oltre 7.700 identità social sul web."
         },
         "expert": {
-          "it": "Guardando Aliens_eye da vicino: progetto open source per programmare con l'ai, con un taglio pratico su osint e information gathering. La licenza dichiarata di Aliens_eye è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at Aliens_eye up close: open source project for coding with ai, with a practical focus on osint and information gathering. The declared licence of Aliens_eye is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Aliens_eye discovers and maps 7,700+ social identities with machine-learning techniques, from the CLI and through an MCP server. Use it only for legitimate investigations:anyone reusing Aliens_eye will find the MIT licence declared in the repository.",
+          "it": "Aliens_eye scopre e mappa oltre 7.700 identità social con tecniche di apprendimento automatico, da riga di comando e con server MCP. Usalo solo per indagini legittime:chi riusa Aliens_eye trova la licenza MIT dichiarata nel repository."
+        },
+        "intermediate": {
+          "en": "Run it from the CLI (even on Termux) with a username: it maps linked accounts and their ties.",
+          "it": "Lancialo da riga di comando (anche su Termux) con un nome utente: mappa gli account collegati e i loro legami."
         }
       }
     },
@@ -3427,16 +3427,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su cli, kordoc è un progetto open source da provare.",
-          "en": "For anyone working on cli, kordoc is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, kordoc si esplora e si prova dal suo repository GitHub per cli. Il primo passo con kordoc: un esempio di cli, poi verifica risultati e permessi.",
-          "en": "In practice, kordoc can be explored and tried from its GitHub repository for cli. First step with kordoc: a cli example, then verify outputs and permissions."
+          "en": "Korean documents for AI: HWP, PDF and scans become Markdown.",
+          "it": "I documenti coreani per l'AI: HWP, PDF e scansioni diventano Markdown."
         },
         "expert": {
-          "it": "Guardando kordoc da vicino: progetto open source per documenti e file, con un taglio pratico su cli e document conversion. La licenza dichiarata di kordoc è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at kordoc up close: open source project for documents and files, with a practical focus on cli and document conversion. The declared licence of kordoc is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Kordoc lets AI read and write Korean official documents: from HWP, HWPX, PDF, Office and scanned images to Markdown, and from Markdown back to HWPX acts, with form filling, old-new comparison and preserved layout, via library, CLI and MCP server. MIT is the licence declared for kordoc.",
+          "it": "Kordoc fa leggere e scrivere all'AI i documenti pubblici coreani: da HWP, HWPX, PDF, Office e immagini scansionate a Markdown, e da Markdown di nuovo ad atti HWPX, con compilazione moduli, confronto vecchio-nuovo e formato preservato, via libreria, CLI e server MCP. La licenza MIT è quella dichiarata per kordoc."
+        },
+        "intermediate": {
+          "en": "Convert HWP, HWPX, PDF, Office or scans to Markdown, and rebuild Markdown into HWPX official documents with forms kept.",
+          "it": "Converti HWP, HWPX, PDF, Office o scansioni in Markdown, e rimonta Markdown in atti HWPX con moduli e veste conservata."
         }
       }
     },
@@ -3598,16 +3598,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da agent-plugin se il tuo tema è captions: un server MCP pensato per quello.",
-          "en": "Start from agent-plugin if your topic is captions: an MCP server built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, agent-plugin si collega all’assistente come server MCP per captions. Con agent-plugin conviene iniziare da un esempio di captions e verificare ogni risultato.",
-          "en": "In practice, agent-plugin connects to your assistant as an MCP server for captions. With agent-plugin it pays to start from a captions example and verify every output."
+          "en": "Edit your own footage by chatting: cuts, captions and subtitles via agents.",
+          "it": "Monta i tuoi video chattando: tagli, didascalie e sottotitoli via agente."
         },
         "expert": {
-          "it": "Guardando agent-plugin da vicino: server MCP per design, diagrammi e media, con un taglio pratico su captions e chatgpt. La licenza dichiarata di agent-plugin è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at agent-plugin up close: MCP server for design, diagrams and media, with a practical focus on captions and chatgpt. The declared licence of agent-plugin is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "ChatCut's plugin and MCP server for editing video with agents: cuts, captions, subtitles and silence removal from your own footage. agent-plugin ships under the declared Apache-2.0 licence.",
+          "it": "Il plugin e server MCP di ChatCut per montare video con gli agenti: tagli, didascalie, sottotitoli e rimozione dei silenzi dai tuoi girati. agent-plugin è distribuito con licenza Apache-2.0 dichiarata."
+        },
+        "intermediate": {
+          "en": "Connect the plugin or MCP server to Codex, Claude Code, Cursor or Gemini CLI and request video edits in plain language.",
+          "it": "Collega il plugin o il server MCP a Codex, Claude Code, Cursor o Gemini CLI e chiedi modifiche al video in linguaggio naturale."
         }
       }
     },
@@ -3807,16 +3807,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da OmniRoute se il tuo tema è a2a: un progetto open source pensato per quello.",
-          "en": "Start from OmniRoute if your topic is a2a: an open source project built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, OmniRoute si esplora e si prova dal suo repository GitHub per a2a. Nel provare OmniRoute, parti da un caso piccolo di a2a e controlla permessi e risultati.",
-          "en": "In practice, OmniRoute can be explored and tried from its GitHub repository for a2a. When trying OmniRoute, start from a small a2a case and check permissions and outputs."
+          "en": "A free AI gateway under MIT: one endpoint reaching 375 providers and 1,400+ models.",
+          "it": "Un gateway AI gratuito: un endpoint, 375 provider e oltre 1.400 modelli."
         },
         "expert": {
-          "it": "Guardando OmniRoute da vicino: progetto open source per pacchetti di skill e metodi, con un taglio pratico su a2a e ai gateway. La licenza dichiarata di OmniRoute è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at OmniRoute up close: open source project for skill packs and workflows, with a practical focus on a2a and ai gateway. The declared licence of OmniRoute is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "OmniRoute is the free MIT AI gateway: a single endpoint to 375 providers (150+ free) and 1,400+ models across Kimi, Claude, GPT, Gemini, GLM, DeepSeek and MiniMax. It works with the most popular agents.",
+          "it": "OmniRoute è il gateway AI gratuito con licenza MIT: un solo endpoint verso 375 provider (oltre 150 gratis) e più di 1.400 modelli tra Kimi, Claude, GPT, Gemini, GLM, DeepSeek e MiniMax. Funziona con gli agenti più diffusi."
+        },
+        "intermediate": {
+          "en": "Point Claude Code, Codex, Cursor or Copilot at the single endpoint: quota-aware automatic routing across models.",
+          "it": "Punta Claude Code, Codex, Cursor o Copilot all'unico endpoint: instradamento automatico attento alle quote tra i modelli."
         }
       }
     },
@@ -3845,16 +3845,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Chi segue career trova in career-ops un pacchetto di skill pronto all’uso.",
-          "en": "Anyone following career will find in career-ops a skill pack ready to use."
-        },
-        "intermediate": {
-          "it": "Nel concreto, career-ops si attiva come skill quando il compito lo richiede per career. Per capire career-ops, prova un caso piccolo di career e guarda cosa tocca davvero.",
-          "en": "In practice, career-ops activates as a skill when the task calls for it for career. To understand career-ops, try a small career case and watch what it actually touches."
+          "en": "An AI job-search agent: it scores each job against your CV before you apply.",
+          "it": "Agente AI per cercare lavoro: valuta gli annunci sul tuo CV prima che ti candidi."
         },
         "expert": {
-          "it": "Guardando career-ops da vicino: pacchetto di skill per pacchetti di skill e metodi, con un taglio pratico su career e job search. La licenza dichiarata di career-ops è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at career-ops up close: skill pack for skill packs and workflows, with a practical focus on career and job search. The declared licence of career-ops is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Career-ops is the open-source AI job-search agent: it scans job boards, scores each posting 1-5 against your CV, tailors ATS-friendly resumes and letters, and tracks applications. The career-ops repository declares the MIT licence.",
+          "it": "Career-ops è l'agente open source per la ricerca di lavoro: scansiona gli annunci, li valuta da 1 a 5 sul tuo CV, scrive curriculum e lettere compatibili con gli ATS e tiene il registro delle candidature. Sul repository di career-ops risulta dichiarata la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Upload your CV and let it scan the job boards: a 1-5 score per job, an ATS-friendly resume and cover letter, plus interview prep.",
+          "it": "Carica il CV e lascia che scansioni le bacheche: punteggio 1-5 per annuncio, curriculum e lettera su misura ATS, preparazione ai colloqui."
         }
       }
     },
@@ -3864,16 +3864,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per agent skills c’è awesome-claude-skills, un pacchetto di skill.",
-          "en": "For agent skills there is awesome-claude-skills, a skill pack."
-        },
-        "intermediate": {
-          "it": "In awesome-claude-skills trovi una selezione ragionata su agent skills e antigravity, utile per orientarti prima di scegliere. Sfoglia le voci di awesome-claude-skills e apri solo quelle.",
-          "en": "In awesome-claude-skills you will find a reasoned selection on agent skills and antigravity, useful to get your bearings before choosing. Browse the entries in awesome-claude-skills and open only."
+          "en": "A curated list of Claude skills, resources and tools.",
+          "it": "Un elenco curato di skill, risorse e strumenti per Claude."
         },
         "expert": {
-          "it": "Per awesome-claude-skills nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per agent skills, leggi i termini nel repository di awesome-claude-skills.",
-          "en": "No licence is declared on GitHub for awesome-claude-skills: before reusing its code for agent skills, read the terms in the awesome-claude-skills repository."
+          "en": "Composio's curated roundup of skills, resources and tools that customize Claude workflows, with no licence declared on GitHub.",
+          "it": "L'elenco curato di Composio con skill, risorse e strumenti per personalizzare i flussi di lavoro di Claude, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Browse the list to customize Claude workflows: ready-made skills, resources and tools to compare.",
+          "it": "Sfoglia l'elenco per personalizzare i flussi di Claude: skill pronte, risorse e strumenti da confrontare."
         }
       }
     },
@@ -3940,16 +3940,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Con oh-my-openagent il lavoro su opencode diventa più ordinato.",
-          "en": "With oh-my-openagent, work on opencode gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, oh-my-openagent si attiva come skill quando il compito lo richiede per opencode. Per capire oh-my-openagent, prova un caso piccolo di opencode e guarda cosa tocca davvero.",
-          "en": "In practice, oh-my-openagent activates as a skill when the task calls for it for opencode. To understand oh-my-openagent, try a small opencode case and watch what it actually touches."
+          "en": "Type «mass ulw» with your prompt and master agent-graph engineering.",
+          "it": "«mass ulw» e diventi padrone dell'orchestrazione dei grafi di agenti."
         },
         "expert": {
-          "it": "Per oh-my-openagent nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per opencode, leggi i termini nel repository di oh-my-openagent.",
-          "en": "No licence is declared on GitHub for oh-my-openagent: before reusing its code for opencode, read the terms in the oh-my-openagent repository."
+          "en": "OmO is the skill whose «mass ulw» keyword puts you in charge of agent-graph orchestration in OpenCode and other IDEs, with no licence declared on GitHub.",
+          "it": "OmO è la skill che con la parola chiave «mass ulw» ti mette al comando dell'orchestrazione dei grafi di agenti in OpenCode e altri IDE, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Write the keyword «mass ulw» with your prompt in OpenCode, Cursor or Claude: the skill orchestrates agent graphs.",
+          "it": "Scrivi la parola chiave «mass ulw» insieme al prompt in OpenCode, Cursor o Claude: la skill orchestra i grafi di agenti."
         }
       }
     },
@@ -4358,16 +4358,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su chatgpt, chatbox è un progetto open source da provare.",
-          "en": "For anyone working on chatgpt, chatbox is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, chatbox si esplora e si prova dal suo repository GitHub, con un taglio pratico su chatgpt e openai. Prima di adottare chatbox, mettilo alla prova su chatgpt con dati sacrificabili.",
-          "en": "In practice, chatbox can be explored and tried from its GitHub repository, with a practical focus on chatgpt and openai. Before adopting chatbox, put it to the test on chatgpt with throwaway data."
+          "en": "A powerful AI client for every model: ChatGPT, Claude, Gemini and local Ollama.",
+          "it": "Un client AI potente per ogni modello: ChatGPT, Claude, Gemini e Ollama in locale."
         },
         "expert": {
-          "it": "La licenza di chatbox è GPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di chatbox per chatgpt.",
-          "en": "The licence of chatbox is GPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing chatbox for chatgpt."
+          "en": "Chatbox is the AI client for chatting with many models — ChatGPT, Claude, Gemini, DeepSeek and local Ollama — from a single interface, under GPL-3.0, so anyone modifying and distributing it must release the source.",
+          "it": "Chatbox è il client AI per chattare con tanti modelli — ChatGPT, Claude, Gemini, DeepSeek e Ollama in locale — da un'unica interfaccia, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Install Chatbox and add the providers you use, including local Ollama: one interface to chat with every model.",
+          "it": "Installa Chatbox e aggiungi i provider che usi, anche Ollama in locale: un'unica interfaccia per chattare con tutti i modelli."
         }
       }
     },
@@ -4567,16 +4567,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un elenco curato su tutorial: hello-agents raccoglie strumenti e risorse da confrontare.",
-          "en": "A curated list on tutorial: hello-agents collects tools and resources worth comparing."
-        },
-        "intermediate": {
-          "it": "In hello-agents trovi una selezione ragionata su tutorial e rag, utile per orientarti prima di scegliere. Sfoglia le voci di hello-agents e apri solo quelle pertinenti al tuo caso.",
-          "en": "In hello-agents you will find a reasoned selection on tutorial and rag, useful to get your bearings before choosing. Browse the entries in hello-agents and open only the ones relevant to your case."
+          "en": "Agents from zero: principles and practice in one tutorial.",
+          "it": "Agenti da zero: principi e pratica in un solo tutorial."
         },
         "expert": {
-          "it": "Per hello-agents nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per tutorial, leggi i termini nel repository di hello-agents.",
-          "en": "No licence is declared on GitHub for hello-agents: before reusing its code for tutorial, read the terms in the hello-agents repository."
+          "en": "Datawhale's tutorial on building agents from zero, from principles to hands-on practice, with no licence declared on GitHub.",
+          "it": "Il tutorial di Datawhale per costruire agenti da zero, dai principi alla pratica sul campo, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Study agent principles then build them yourself: a tutorial that moves from theory to practice.",
+          "it": "Studia i principi degli agenti e poi costruiscili tu: un tutorial che va dalla teoria alla pratica."
         }
       }
     },
@@ -4719,16 +4719,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un elenco curato su rag: happy-llm raccoglie strumenti e risorse da confrontare.",
-          "en": "A curated list on rag: happy-llm collects tools and resources worth comparing."
-        },
-        "intermediate": {
-          "it": "In happy-llm trovi una selezione ragionata su rag e rag, utile per orientarti prima di scegliere. Sfoglia le voci di happy-llm e apri solo quelle pertinenti al tuo caso.",
-          "en": "In happy-llm you will find a reasoned selection on rag and rag, useful to get your bearings before choosing. Browse the entries in happy-llm and open only the ones relevant to your case."
+          "en": "Build a large language model from zero, step by step.",
+          "it": "Costruisci un modello linguistico da zero, passo passo."
         },
         "expert": {
-          "it": "Per happy-llm nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per rag, leggi i termini nel repository di happy-llm.",
-          "en": "No licence is declared on GitHub for happy-llm: before reusing its code for rag, read the terms in the happy-llm repository."
+          "en": "Datawhale's course for building large language models from zero, from the basics up to agents and RAG, with no licence declared on GitHub.",
+          "it": "Il corso di Datawhale per costruire da zero i grandi modelli linguistici, dalle basi fino ad agenti e RAG, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Follow Datawhale's from-zero path: how large models are born, up to agents and RAG.",
+          "it": "Segui il percorso da zero di Datawhale: come nascono i grandi modelli, fino ad agenti e RAG."
         }
       }
     },
@@ -4852,16 +4852,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su chatbot, kotaemon è un progetto open source da provare.",
-          "en": "For anyone working on chatbot, kotaemon is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, kotaemon si esplora e si prova dal suo repository GitHub, con un taglio pratico su chatbot e rag. Prima di adottare kotaemon, mettilo alla prova su chatbot con dati sacrificabili.",
-          "en": "In practice, kotaemon can be explored and tried from its GitHub repository, with a practical focus on chatbot and rag. Before adopting kotaemon, put it to the test on chatbot with throwaway data."
+          "en": "Chat with your documents: an open-source RAG tool.",
+          "it": "Chiacchiera con i tuoi documenti: strumento RAG open source."
         },
         "expert": {
-          "it": "Guardando kotaemon da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su chatbot e rag. La licenza dichiarata di kotaemon è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at kotaemon up close: open source project for memory and knowledge, with a practical focus on chatbot and rag. The declared licence of kotaemon is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Kotaemon is the open-source RAG tool for chatting with your own documents: it indexes files and answers from them. The declared licence of kotaemon is Apache-2.0: read it before reusing the code.",
+          "it": "Kotaemon è lo strumento RAG open source per conversare con i propri documenti: indicizza i file e risponde attingendo a essi. La licenza dichiarata di kotaemon è Apache-2.0: leggila prima di riusarne il codice."
+        },
+        "intermediate": {
+          "en": "Load documents into kotaemon and query the knowledge base in chat: answers come from your files.",
+          "it": "Carica i documenti in kotaemon e interroga la base di conoscenza in chat: le risposte arrivano dai tuoi file."
         }
       }
     },
@@ -4871,16 +4871,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da opik se il tuo tema è langchain: un progetto open source pensato per quello.",
-          "en": "Start from opik if your topic is langchain: an open source project built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, opik si esplora e si prova dal suo repository GitHub, con un taglio pratico su langchain e openai. Il primo passo con opik: un esempio di langchain, poi verifica risultati e permessi.",
-          "en": "In practice, opik can be explored and tried from its GitHub repository, with a practical focus on langchain and openai. First step with opik: a langchain example, then verify outputs and permissions."
+          "en": "Debug, evaluate and monitor LLM apps, RAG and agentic workflows.",
+          "it": "Debug, valutazione e monitoraggio per app LLM, RAG e agenti."
         },
         "expert": {
-          "it": "Guardando opik da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su langchain e openai. La licenza dichiarata di opik è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at opik up close: open source project for memory and knowledge, with a practical focus on langchain and openai. The declared licence of opik is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Opik is Comet's open-source LLM lifecycle platform: tracing, automated evaluation and monitoring for RAG and agentic workflows. Anyone reusing opik will find the Apache-2.0 licence declared in the repository.",
+          "it": "Opik è la piattaforma open source di Comet per il ciclo di vita degli LLM: tracciamento, valutazione automatica e monitoraggio di RAG e flussi agentici. Chi riusa opik trova la licenza Apache-2.0 dichiarata nel repository."
+        },
+        "intermediate": {
+          "en": "Instrument the app with Opik: full tracing, automatic evaluations and dashboards ready for production.",
+          "it": "Strumenta l'app con Opik: tracciamento completo, valutazioni automatiche e cruscotti pronti per la produzione."
         }
       }
     },
@@ -4985,16 +4985,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Chi segue crawler trova in Scrapling un progetto open source pronto all’uso.",
-          "en": "Anyone following crawler will find in Scrapling an open source project ready to use."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Scrapling si esplora e si prova dal suo repository GitHub per crawler. Nel provare Scrapling, parti da un caso piccolo di crawler e controlla permessi e risultati.",
-          "en": "In practice, Scrapling can be explored and tried from its GitHub repository for crawler. When trying Scrapling, start from a small crawler case and check permissions and outputs."
+          "en": "A web-scraping framework scaling from one request to full crawls.",
+          "it": "Scraping web dalla singola richiesta alla scansione completa."
         },
         "expert": {
-          "it": "Guardando Scrapling da vicino: progetto open source per browser, ricerca e web, con un taglio pratico su crawler e crawling. La licenza dichiarata di Scrapling è BSD-3-Clause: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at Scrapling up close: open source project for browser, search and web, with a practical focus on crawler and crawling. The declared licence of Scrapling is BSD-3-Clause: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Scrapling is the Python web-scraping framework, from single requests to large-scale crawling, with selectors and stealth mode. The repository declares the BSD-3-Clause licence for Scrapling.",
+          "it": "Scrapling è il framework Python per lo scraping web, dalla singola richiesta alla scansione su larga scala, con selettori e modalità stealth. Il repository dichiara per Scrapling la licenza BSD-3-Clause."
+        },
+        "intermediate": {
+          "en": "Scrape pages with Scrapling in Python: selectors, stealth and Playwright for simple sites and big crawls alike.",
+          "it": "Raccogli pagine con Scrapling in Python: selettori, stealth e Playwright per siti semplici e crawler estesi."
         }
       }
     },
@@ -5042,16 +5042,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su puppeteer, chrome-devtools-mcp è un server MCP da provare.",
-          "en": "For anyone working on puppeteer, chrome-devtools-mcp is an MCP server worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, chrome-devtools-mcp si collega all’assistente come server MCP per puppeteer. Prima di adottare chrome-devtools-mcp, mettilo alla prova su puppeteer con dati sacrificabili.",
-          "en": "In practice, chrome-devtools-mcp connects to your assistant as an MCP server for puppeteer. Before adopting chrome-devtools-mcp, put it to the test on puppeteer with throwaway data."
+          "en": "Chrome DevTools for coding agents, over MCP.",
+          "it": "I DevTools di Chrome per gli agenti di programmazione, via MCP."
         },
         "expert": {
-          "it": "Guardando chrome-devtools-mcp da vicino: server MCP per browser, ricerca e web, con un taglio pratico su puppeteer e chrome devtools. La licenza dichiarata di chrome-devtools-mcp è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at chrome-devtools-mcp up close: MCP server for browser, search and web, with a practical focus on puppeteer and chrome devtools. The declared licence of chrome-devtools-mcp is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The official MCP server bringing Chrome DevTools to coding agents, built on Puppeteer: live inspection, console and debugging. Anyone reusing chrome-devtools-mcp will find the Apache-2.0 licence declared in the repository.",
+          "it": "Il server MCP ufficiale che porta i Chrome DevTools agli agenti di programmazione, costruito sopra Puppeteer: ispezione, console e debug dal vivo. Chi riusa chrome-devtools-mcp trova la licenza Apache-2.0 dichiarata nel repository."
+        },
+        "intermediate": {
+          "en": "Connect the MCP server to the agent: inspect pages, read the console and debug as you would in DevTools.",
+          "it": "Collega il server MCP all'agente: ispeziona pagine, guarda la console e debugga come faresti nei DevTools."
         }
       }
     },
@@ -5099,16 +5099,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per anti detect c’è CloakBrowser, un progetto open source.",
-          "en": "For anti detect there is CloakBrowser, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, CloakBrowser si esplora e si prova dal suo repository GitHub per anti detect. Con CloakBrowser conviene iniziare da un esempio di anti detect e verificare ogni risultato.",
-          "en": "In practice, CloakBrowser can be explored and tried from its GitHub repository for anti detect. With CloakBrowser it pays to start from a anti detect example and verify every output."
+          "en": "A stealth Chromium passing every bot-detection test: 50+ tests passed.",
+          "it": "Chromium stealth che supera ogni test anti-bot: 50+ verifiche passate."
         },
         "expert": {
-          "it": "Guardando CloakBrowser da vicino: progetto open source per browser, ricerca e web, con un taglio pratico su anti detect e bot detection. La licenza dichiarata di CloakBrowser è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at CloakBrowser up close: open source project for browser, search and web, with a practical focus on anti detect and bot detection. The declared licence of CloakBrowser is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "CloakBrowser is stealth Chromium with source-level fingerprint patches: it passes 50+ bot-detection tests and replaces Playwright. Respect sites' terms when using it:the CloakBrowser repository declares the MIT licence.",
+          "it": "CloakBrowser è Chromium stealth con patch all'impronta a livello di sorgente: supera oltre 50 test di rilevazione bot e si sostituisce a Playwright. Usalo nel rispetto dei termini dei siti:sul repository di CloakBrowser risulta dichiarata la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Drop it in place of Playwright with no code changes: source-level fingerprint patches stand up to Cloudflare and reCAPTCHA.",
+          "it": "Usalo al posto di Playwright senza cambiare codice: le patch all'impronta sono a livello di sorgente, contro Cloudflare e reCAPTCHA."
         }
       }
     },
@@ -5650,16 +5650,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Con chroma il lavoro su database diventa più ordinato.",
-          "en": "With chroma, work on database gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, chroma si esplora e si prova dal suo repository GitHub, con un taglio pratico su database e rust lang. Per capire chroma, prova un caso piccolo di database e guarda cosa tocca davvero.",
-          "en": "In practice, chroma can be explored and tried from its GitHub repository for database. To understand chroma, try a small database case and watch what it actually touches."
+          "en": "Search infrastructure for AI: the open-source vector database.",
+          "it": "L'infrastruttura di ricerca per l'AI: il database vettoriale open source."
         },
         "expert": {
-          "it": "Guardando chroma da vicino: progetto open source per dati e database, con un taglio pratico su database e rust lang. La licenza dichiarata di chroma è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at chroma up close: open source project for data and databases, with a practical focus on database and rust lang. The declared licence of chroma is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Chroma is the open-source vector database for AI, with a Rust core: it stores embeddings with metadata and retrieves by semantic similarity. Check the declared Apache-2.0 licence of chroma before production use.",
+          "it": "Chroma è il database vettoriale open source per l'AI, con nucleo in Rust: conserva embedding e metadati e ritrova per somiglianza semantica. Controlla la licenza Apache-2.0 dichiarata di chroma prima dell'uso in produzione."
+        },
+        "intermediate": {
+          "en": "Embed Chroma in your app and search it by meaning: indexing and semantic search ready to go.",
+          "it": "Incorpora Chroma nella tua app e cercaci dentro per significato: indicizzazione e ricerca semantica pronte all'uso."
         }
       }
     },
@@ -5764,16 +5764,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Chi segue mysql trova in Yearning un progetto open source pronto all’uso.",
-          "en": "Anyone following mysql will find in Yearning an open source project ready to use."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Yearning si esplora e si prova dal suo repository GitHub, con un taglio pratico su mysql e devops. Prima di adottare Yearning, mettilo alla prova su mysql con dati sacrificabili.",
-          "en": "In practice, Yearning can be explored and tried from its GitHub repository, with a practical focus on mysql and devops. Before adopting Yearning, put it to the test on mysql with throwaway data."
+          "en": "Agentic SQL review and database-change governance for MySQL, PG & co.",
+          "it": "Revisione SQL agentica e governo dei cambi DB: MySQL, PG e altri."
         },
         "expert": {
-          "it": "La licenza di Yearning è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di Yearning per mysql.",
-          "en": "The licence of Yearning is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing Yearning for mysql."
+          "en": "Yearning is the agentic SQL-review and database-change governance platform for MySQL and PostgreSQL plus TiDB, OceanBase and PolarDB, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "Yearning è la piattaforma di revisione SQL agentica e governo dei cambiamenti per MySQL, PostgreSQL, TiDB, OceanBase e PolarDB, con licenza AGPL-3.0: chi la modifica e la offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Point Yearning at your databases and have agents review every SQL change before it applies.",
+          "it": "Collega Yearning ai tuoi database e fai revisionare ogni cambio SQL agli agenti prima dell'applicazione."
         }
       }
     },
@@ -5802,16 +5802,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di ai tools, Jantt si presenta come un progetto open source.",
-          "en": "In the ai tools field, Jantt presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Jantt si esplora e si prova dal suo repository GitHub per ai tools. Nel provare Jantt, parti da un caso piccolo di ai tools e controlla permessi e risultati.",
-          "en": "In practice, Jantt can be explored and tried from its GitHub repository for ai tools. When trying Jantt, start from a small ai tools case and check permissions and outputs."
+          "en": "Interactive AI Gantt charts with no code required, free forever.",
+          "it": "Diagrammi di Gantt interattivi con l'AI, senza scrivere codice: gratis per sempre."
         },
         "expert": {
-          "it": "Guardando Jantt da vicino: progetto open source per dati e database, con un taglio pratico su ai tools e critical path. La licenza dichiarata di Jantt è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at Jantt up close: open source project for data and databases, with a practical focus on ai tools and critical path. The declared licence of Jantt is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Jantt builds interactive Gantt charts with AI and no code: a BYOK copilot with 10 providers plus Ollama, free cloud rooms, working-calendar CPM and 6 views, also over MCP. The repository declares the MIT licence for Jantt.",
+          "it": "Jantt crea Gantt interattivi con l'AI senza codice: copilota BYOK con 10 provider più Ollama, stanze cloud gratuite, CPM su calendario lavorativo e 6 viste, anche via MCP. Il repository dichiara per Jantt la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Describe the project to the copilot (10 providers or local Ollama) and get cloud rooms, a working calendar and 6 views.",
+          "it": "Descrivi il progetto al copilota (10 provider o Ollama in locale) e ottieni stanze cloud, calendario lavorativo e 6 viste."
         }
       }
     },
@@ -5878,16 +5878,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per deep learning c’è marker, un progetto open source.",
-          "en": "For deep learning there is marker, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, marker si esplora e si prova dal suo repository GitHub per deep learning. Nel provare marker, parti da un caso piccolo di deep learning e controlla permessi e risultati.",
-          "en": "In practice, marker can be explored and tried from its GitHub repository for deep learning. When trying marker, start from a small deep learning case and check permissions and outputs."
+          "en": "From PDF to Markdown and JSON, fast and accurate.",
+          "it": "Da PDF a Markdown e JSON in fretta, con alta precisione."
         },
         "expert": {
-          "it": "Guardando marker da vicino: progetto open source per documenti e file, con un taglio pratico su deep learning e document conversion. La licenza dichiarata di marker è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at marker up close: open source project for documents and files, with a practical focus on deep learning and document conversion. The declared licence of marker is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Marker converts PDF to Markdown and JSON quickly with high accuracy, including DOCX and EPUB, using deep-learning models. Apache-2.0 is the licence declared for marker.",
+          "it": "Marker converte PDF in Markdown e JSON in fretta e con alta precisione, anche DOCX ed EPUB, con modelli di deep learning. La licenza Apache-2.0 è quella dichiarata per marker."
+        },
+        "intermediate": {
+          "en": "Convert PDF, DOCX and EPUB with Marker: deep learning plus OCR for faithful text and tables.",
+          "it": "Converti PDF, DOCX ed EPUB con Marker: deep learning e OCR per testo e tabelle fedeli."
         }
       }
     },
@@ -6049,16 +6049,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su arxiv, feynman è un progetto open source da provare.",
-          "en": "For anyone working on arxiv, feynman is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, feynman si esplora e si prova dal suo repository GitHub, con un taglio pratico su arxiv e cli. Per capire feynman, prova un caso piccolo di arxiv e guarda cosa tocca davvero.",
-          "en": "In practice, feynman can be explored and tried from its GitHub repository, with a practical focus on arxiv and cli. To understand feynman, try a small arxiv case and watch what it actually touches."
+          "en": "The open-source AI research agent: literature and arXiv over CLI.",
+          "it": "L'agente di ricerca AI open source: letteratura e arXiv via CLI."
         },
         "expert": {
-          "it": "Guardando feynman da vicino: progetto open source per documenti e file, con un taglio pratico su arxiv e cli. La licenza dichiarata di feynman è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at feynman up close: open source project for documents and files, with a practical focus on arxiv and cli. The declared licence of feynman is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Feynman is the open-source AI research agent: literature reviews with arXiv search, from the command line. feynman adopts the MIT licence, as declared on GitHub.",
+          "it": "Feynman è l'agente di ricerca AI open source: revisioni della letteratura con ricerca su arXiv, da riga di comando. feynman adotta la licenza MIT, dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Run feynman from the CLI for literature reviews: it searches arXiv and synthesizes papers.",
+          "it": "Lancia feynman da riga di comando per revisioni della letteratura: cerca su arXiv e sintetizza gli articoli."
         }
       }
     },
@@ -6334,16 +6334,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su ai security: è ciò che offre pentest-ai, un server MCP.",
-          "en": "Concrete help on ai security: that is what pentest-ai offers, as an MCP server."
-        },
-        "intermediate": {
-          "it": "Nel concreto, pentest-ai si collega all’assistente come server MCP per ai security. Il primo passo con pentest-ai: un esempio di ai security, poi verifica risultati e permessi.",
-          "en": "In practice, pentest-ai connects to your assistant as an MCP server for ai security. First step with pentest-ai: a ai security example, then verify outputs and permissions."
+          "en": "An AI pentester whose every finding is proven: machine oracles re-run each exploit.",
+          "it": "Un penetration tester AI che dimostra ogni falla: gli oracoli rieseguono ogni exploit."
         },
         "expert": {
-          "it": "Guardando pentest-ai da vicino: server MCP per sicurezza e analisi, con un taglio pratico su ai security e bug bounty. La licenza dichiarata di pentest-ai è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at pentest-ai up close: MCP server for security and analysis, with a practical focus on ai security and bug bounty. The declared licence of pentest-ai is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Pentest-ai is an open-source AI pentester that never trusts its own findings: machine oracles re-run each exploit, and only verified bugs produce a replayable proof capsule. For pentest-ai, the declared licence is MIT.",
+          "it": "Pentest-ai è un penetration tester AI open source che non si fida delle proprie scoperte: oracoli automatici rieseguono ogni exploit e solo i bug verificati producono una capsula di prova rigiocabile. Per pentest-ai la licenza dichiarata è MIT."
+        },
+        "intermediate": {
+          "en": "Connect it as an MCP server and run it against a test target: every verified bug ships with a proof capsule you can replay.",
+          "it": "Collegalo come server MCP e lancialo contro un bersaglio di prova: ogni bug verificato arriva con una capsula di prova che puoi rieseguire."
         }
       }
     },
@@ -6467,16 +6467,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su rea, ARTEX è un progetto open source da provare.",
-          "en": "For anyone working on rea, ARTEX is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, ARTEX si esplora e si prova dal suo repository GitHub per rea. Nel provare ARTEX, parti da un caso piccolo di rea e controlla permessi e risultati.",
-          "en": "In practice, ARTEX can be explored and tried from its GitHub repository for rea. When trying ARTEX, start from a small rea case and check permissions and outputs."
+          "en": "Autonomous AI penetration testing, self-hosted and model-agnostic.",
+          "it": "Penetration test autonomo con l'AI, auto-ospitato e agnostico al modello."
         },
         "expert": {
-          "it": "La licenza di ARTEX è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di ARTEX per rea.",
-          "en": "The licence of ARTEX is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing ARTEX for rea."
+          "en": "ARTEX is the community-continued AI autonomous penetration-testing system (continuing Autumn-27/ARTEX), self-hosted and model-agnostic with evidence-backed findings, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "ARTEX è il sistema di penetration test autonomo con l'AI portato avanti dalla community (continuazione di Autumn-27/ARTEX), auto-ospitato e agnostico al modello con scoperte basate su prove, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Deploy it with Docker on your own systems and let the agents test autonomously: every finding arrives with evidence.",
+          "it": "Distribuiscilo con Docker sui tuoi sistemi e lascia che gli agenti testino in autonomia: ogni scoperta arriva con le prove."
         }
       }
     },
@@ -6638,16 +6638,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di nextjs, CopilotKit si presenta come un progetto open source.",
-          "en": "In the nextjs field, CopilotKit presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, CopilotKit si esplora e si prova dal suo repository GitHub per nextjs. Nel provare CopilotKit, parti da un caso piccolo di nextjs e controlla permessi e risultati.",
-          "en": "In practice, CopilotKit can be explored and tried from its GitHub repository for nextjs. When trying CopilotKit, start from a small nextjs case and check permissions and outputs."
+          "en": "The frontend stack for agents and generative UI: React, mobile, Slack.",
+          "it": "Il frontend per agenti e UI generative: React, mobile e Slack."
         },
         "expert": {
-          "it": "Guardando CopilotKit da vicino: progetto open source per programmare con l'ai, con un taglio pratico su nextjs e react. La licenza dichiarata di CopilotKit è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at CopilotKit up close: open source project for coding with ai, with a practical focus on nextjs and react. The declared licence of CopilotKit is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "CopilotKit is the frontend stack for agents and generative UI on React, Angular, mobile and Slack, from the makers of the AG-UI protocol. Check the declared MIT licence of CopilotKit before production use.",
+          "it": "CopilotKit è lo stack frontend per agenti e interfacce generative, su React, Angular, mobile e Slack, dagli autori del protocollo AG-UI. Controlla la licenza MIT dichiarata di CopilotKit prima dell'uso in produzione."
+        },
+        "intermediate": {
+          "en": "Add CopilotKit to your React, Angular or mobile app: agents get a generative UI over the AG-UI protocol.",
+          "it": "Aggiungi CopilotKit alla tua app React, Angular o mobile: gli agenti ottengono un'interfaccia generativa via protocollo AG-UI."
         }
       }
     },
@@ -6942,16 +6942,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per security and checks for AI c’è security-audit-skill, un pacchetto di skill.",
-          "en": "For security and checks for AI there is security-audit-skill, a skill pack."
-        },
-        "intermediate": {
-          "it": "Security-audit-skill lavora su security and checks for AI. Il primo passo con security-audit-skill: un esempio di security and checks for AI, poi verifica risultati e permessi.",
-          "en": "Security-audit-skill works on security and checks for AI. First step with security-audit-skill: a security and checks for AI example, then verify outputs and permissions."
+          "en": "Cloudflare's skill for multi-phase security audits, verified findings.",
+          "it": "Skill di Cloudflare per audit di sicurezza in più fasi, verificati."
         },
         "expert": {
-          "it": "Guardando security-audit-skill da vicino: pacchetto di skill per sicurezza e analisi, con un taglio pratico su security and checks for AI e security and checks for AI. La licenza dichiarata di security-audit-skill è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at security-audit-skill up close: skill pack for security and analysis, with a practical focus on security and checks for AI and security and checks for AI. The declared licence of security-audit-skill is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Cloudflare's skill for coding-agent security audits: several independent phases with verified findings in machine-readable form. For security-audit-skill, the declared licence is MIT.",
+          "it": "La skill di Cloudflare per audit di sicurezza degli agenti di programmazione: più fasi indipendenti e scoperte verificate in formato leggibile dalle macchine. Per security-audit-skill la licenza dichiarata è MIT."
+        },
+        "intermediate": {
+          "en": "Enable the skill in the coding agent: it runs the audit in independent phases and returns machine-readable findings.",
+          "it": "Attiva la skill nell'agente di programmazione: conduce l'audit in fasi indipendenti e restituisce scoperte leggibili dalle macchine."
         }
       }
     },
@@ -7417,16 +7417,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Chi segue agent workspace trova in cherry-studio un progetto open source pronto all’uso.",
-          "en": "For agent workspace there is cherry-studio, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, cherry-studio si esplora e si prova dal suo repository GitHub per agent workspace. Prima di adottare cherry-studio, mettilo alla prova su agent workspace con dati sacrificabili.",
-          "en": "In practice, cherry-studio can be explored and tried from its GitHub repository for agent workspace. Before adopting cherry-studio, put it to the test on agent workspace with throwaway data."
+          "en": "An AI workspace app for models, agents and getting things done.",
+          "it": "La tua postazione AI per modelli, agenti e produttività."
         },
         "expert": {
-          "it": "La licenza di cherry-studio è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di cherry-studio per agent workspace.",
-          "en": "The licence of cherry-studio is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing cherry-studio for agent workspace."
+          "en": "Cherry Studio is an AI workspace app covering models, agents and productivity, with an MCP client, skills and local Ollama, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "Cherry Studio è la postazione AI per modelli, agenti e produttività, con client MCP, skill e Ollama in locale, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Install Cherry Studio and add models and agents (local Ollama and skills too): a single workspace for AI work.",
+          "it": "Installa Cherry Studio e aggiungi modelli e agenti (anche Ollama in locale e skill): un'unica postazione per lavorare con l'AI."
         }
       }
     },
@@ -7455,16 +7455,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Con QwenPaw il lavoro su llm tools diventa più ordinato.",
-          "en": "With QwenPaw, work on llm tools gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, QwenPaw si esplora e si prova dal suo repository GitHub per llm tools. Il primo passo con QwenPaw: un esempio di llm tools, poi verifica risultati e permessi.",
-          "en": "In practice, QwenPaw can be explored and tried from its GitHub repository for llm tools. First step with QwenPaw: a llm tools example, then verify outputs and permissions."
+          "en": "Your personal AI assistant: quick to set up, at home or in the cloud.",
+          "it": "Il tuo assistente AI personale: si installa facile, in locale o sul cloud."
         },
         "expert": {
-          "it": "Guardando QwenPaw da vicino: progetto open source per agenti e piattaforme, con un taglio pratico su llm tools e skills. La licenza dichiarata di QwenPaw è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at QwenPaw up close: open source project for agents and platforms, with a practical focus on llm tools and skills. The declared licence of QwenPaw is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "QwenPaw is AgentScope's personal assistant: simple setup locally or in the cloud, several chat apps and extensible capabilities. QwenPaw ships under the declared Apache-2.0 licence.",
+          "it": "QwenPaw è l'assistente personale di AgentScope: installazione semplice in locale o sul cloud, più chat app e capacità estensibili. QwenPaw è distribuito con licenza Apache-2.0 dichiarata."
+        },
+        "intermediate": {
+          "en": "Install QwenPaw on your machine or in the cloud and plug in the chat apps you use: new skills extend what it can do.",
+          "it": "Installa QwenPaw sulla tua macchina o sul cloud e collegaci le chat che usi: le capacità si estendono con nuove skill."
         }
       }
     },
@@ -7493,16 +7493,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Parti da dsh-Go se il tuo tema è android: un progetto open source pensato per quello.",
-          "en": "Start from dsh-Go if your topic is android: an open source project built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, dsh-Go si esplora e si prova dal suo repository GitHub per android. Nel provare dsh-Go, parti da un caso piccolo di android e controlla permessi e risultati.",
-          "en": "In practice, dsh-Go can be explored and tried from its GitHub repository for android. When trying dsh-Go, start from a small android case and check permissions and outputs."
+          "en": "The DeepSeek harness in your pocket: on-phone native or remote PC control.",
+          "it": "L'harness DeepSeek in tasca: gira sul telefono o comanda il computer."
         },
         "expert": {
-          "it": "La licenza di dsh-Go è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di dsh-Go per android.",
-          "en": "The licence of dsh-Go is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing dsh-Go for android."
+          "en": "dsh-go pockets the DeepSeek harness through an Android app and a TUI, running natively on the phone or as a remote for your computer, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "dsh-go mette l'harness DeepSeek in tasca con app Android e interfaccia TUI, in esecuzione nativa sul telefono o come telecomando del computer, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Install the Android app or the TUI: run the DeepSeek harness natively on the phone, or remote-control your computer.",
+          "it": "Installa l'app Android o la TUI: esegui l'harness DeepSeek in locale sul telefono oppure controlla da remoto il tuo computer."
         }
       }
     },
@@ -7664,16 +7664,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su chat history: è ciò che offre ChatLab, un progetto open source.",
-          "en": "Concrete help on chat history: that is what ChatLab offers, as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, ChatLab si esplora e si prova dal suo repository GitHub per chat history. Il primo passo con ChatLab: un esempio di chat history, poi verifica risultati e permessi.",
-          "en": "In practice, ChatLab can be explored and tried from its GitHub repository for chat history. First step with ChatLab: a chat history example, then verify outputs and permissions."
+          "en": "Analyze your chat history with AI, locally first.",
+          "it": "Analizza la cronologia delle tue chat con l'AI, prima in locale."
         },
         "expert": {
-          "it": "La licenza di ChatLab è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di ChatLab per chat history.",
-          "en": "The licence of ChatLab is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing ChatLab for chat history."
+          "en": "ChatLab analyzes chat history with AI while keeping data local, through stats and visualizations, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "ChatLab analizza la cronologia chat con l'AI tenendo i dati in locale, tra statistiche e visualizzazioni, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Import your chats and have them analyzed locally: stats and visualizations without sending data around.",
+          "it": "Importa le tue chat e lasciale analizzare in locale: statistiche e visualizzazioni senza mandare i dati in giro."
         }
       }
     },
@@ -8196,16 +8196,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da n8n-mcp se il tuo tema è n8n: un server MCP pensato per quello.",
-          "en": "Start from n8n-mcp if your topic is n8n: an MCP server built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, n8n-mcp si collega all’assistente come server MCP, con un taglio pratico su n8n e workflows. Il primo passo con n8n-mcp: un esempio di n8n, poi verifica risultati e permessi.",
-          "en": "In practice, n8n-mcp connects to your assistant as an MCP server, with a practical focus on n8n and workflows. First step with n8n-mcp: a n8n example, then verify outputs and permissions."
+          "en": "Operate n8n from AI assistants: debug, edits and new workflows.",
+          "it": "Comanda n8n dagli assistenti AI: debug, modifiche e nuovi flussi."
         },
         "expert": {
-          "it": "Guardando n8n-mcp da vicino: server MCP per automazioni, con un taglio pratico su n8n e workflows. La licenza dichiarata di n8n-mcp è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at n8n-mcp up close: MCP server for automations, with a practical focus on n8n and workflows. The declared licence of n8n-mcp is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The MCP server handing n8n over to Claude, ChatGPT, Cursor and other AI assistants: debugging, editing, validation, testing and workflow building on any instance. The n8n-mcp repository declares the MIT licence.",
+          "it": "Il server MCP che fa comandare n8n a Claude, ChatGPT, Cursor e altri assistenti: debug, modifica, validazione, test e costruzione di flussi su qualsiasi istanza. Sul repository di n8n-mcp risulta dichiarata la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Connect the MCP server to Claude, ChatGPT or Cursor and have it run an n8n instance: it debugs, validates and builds workflows.",
+          "it": "Collega il server MCP a Claude, ChatGPT o Cursor e fagli gestire un'istanza n8n: corregge, valida e costruisce flussi."
         }
       }
     },
@@ -8215,16 +8215,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chatbot framework c’è coze-studio, un progetto open source.",
-          "en": "For chatbot framework there is coze-studio, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, coze-studio si esplora e si prova dal suo repository GitHub per chatbot framework. Con coze-studio conviene iniziare da un esempio di chatbot framework e verificare ogni risultato.",
-          "en": "In practice, coze-studio can be explored and tried from its GitHub repository for chatbot framework. With coze-studio it pays to start from a chatbot framework example and verify every output."
+          "en": "A visual AI-agent platform: build, debug and deploy agents with ease.",
+          "it": "Piattaforma visuale per creare, debuggare e distribuire agenti AI."
         },
         "expert": {
-          "it": "Guardando coze-studio da vicino: progetto open source per automazioni, con un taglio pratico su chatbot framework e generative ai. La licenza dichiarata di coze-studio è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at coze-studio up close: open source project for automations, with a practical focus on chatbot framework and generative ai. The declared licence of coze-studio is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Coze Studio is the platform for building agents with visual all-in-one tools that simplify creation, debugging and deployment. The declared licence of coze-studio is Apache-2.0: read it before reusing the code.",
+          "it": "Coze Studio è la piattaforma di sviluppo agenti con strumenti visuali tutto-in-uno: creazione, debug e distribuzione semplificati. La licenza dichiarata di coze-studio è Apache-2.0: leggila prima di riusarne il codice."
+        },
+        "intermediate": {
+          "en": "Draw the agent with Coze's visual tools: creation, debugging and deployment without hand-writing everything.",
+          "it": "Disegna l'agente con gli strumenti visuali di Coze: creazione, debug e deploy senza scrivere tutto a mano."
         }
       }
     },
@@ -8443,16 +8443,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per skill packs for the assistant c’è plugins, un progetto open source.",
-          "en": "For skill packs for the assistant there is plugins, an open source project."
-        },
-        "intermediate": {
-          "it": "Plugins lavora su skill packs for the assistant. Il primo passo con plugins: un esempio di skill packs for the assistant, poi verifica risultati e permessi.",
-          "en": "Plugins works on skill packs for the assistant. First step with plugins: a skill packs for the assistant example, then verify outputs and permissions."
+          "en": "The Cursor plugin specification, with the official plugins.",
+          "it": "La specifica dei plugin di Cursor, con i plugin ufficiali."
         },
         "expert": {
-          "it": "Per plugins nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per skill packs for the assistant, leggi i termini nel repository di plugins.",
-          "en": "No licence is declared on GitHub for plugins: before reusing its code for skill packs for the assistant, read the terms in the plugins repository."
+          "en": "The Cursor plugin specification with the official plugins as a reference for writing your own, with no licence declared on GitHub.",
+          "it": "La specifica dei plugin di Cursor con i plugin ufficiali come riferimento per scriverne di propri, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Read the spec and study the official plugins before writing your own for Cursor.",
+          "it": "Leggi la specifica e studia i plugin ufficiali prima di scriverne uno tuo per Cursor."
         }
       }
     },
@@ -8519,16 +8519,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Con garden-skills il lavoro su gpt image 2 diventa più ordinato.",
-          "en": "With garden-skills, work on gpt image 2 gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, garden-skills si attiva come skill quando il compito lo richiede per gpt image 2. Nel provare garden-skills, parti da un caso piccolo di gpt image 2 e controlla permessi e risultati.",
-          "en": "In practice, garden-skills activates as a skill when the task calls for it for gpt image 2. When trying garden-skills, start from a small gpt image 2 case and check permissions and outputs."
+          "en": "ConardLi's open-source skill collection: web design, RAG, images.",
+          "it": "Le skill open source di ConardLi: web design, RAG e immagini."
         },
         "expert": {
-          "it": "Guardando garden-skills da vicino: pacchetto di skill per memoria e conoscenza, con un taglio pratico su gpt image 2 e rag. La licenza dichiarata di garden-skills è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at garden-skills up close: skill pack for memory and knowledge, with a practical focus on gpt image 2 and rag. The declared licence of garden-skills is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "ConardLi's open-source skill collection: web design, RAG knowledge retrieval, image generation and more. MIT is the licence declared for garden-skills.",
+          "it": "La raccolta open source di skill di ConardLi: web design, recupero di conoscenza con RAG, generazione di immagini e altro. La licenza MIT è quella dichiarata per garden-skills."
+        },
+        "intermediate": {
+          "en": "Enable the skills you need: website design, knowledge lookup and image creation.",
+          "it": "Attiva le skill che servono: progettazione web, recupero di conoscenza e generazione di immagini."
         }
       }
     },
@@ -8595,16 +8595,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su embedding, all-in-rag è un progetto open source da provare.",
-          "en": "For anyone working on embedding, all-in-rag is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, all-in-rag si esplora e si prova dal suo repository GitHub per embedding. Per capire all-in-rag, prova un caso piccolo di embedding e guarda cosa tocca davvero.",
-          "en": "In practice, all-in-rag can be explored and tried from its GitHub repository for embedding. To understand all-in-rag, try a small embedding case and watch what it actually touches."
+          "en": "A full-stack RAG guide with hands-on practice, readable online.",
+          "it": "Guida full-stack alla RAG, con lettura online e pratica."
         },
         "expert": {
-          "it": "Per all-in-rag nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per embedding, leggi i termini nel repository di all-in-rag.",
-          "en": "No licence is declared on GitHub for all-in-rag: before reusing its code for embedding, read the terms in the all-in-rag repository."
+          "en": "Datawhale's hands-on full-stack guide to RAG technology, covering embeddings, models and vector databases, readable online, with no licence declared on GitHub.",
+          "it": "Guida pratica full-stack alla tecnologia RAG di Datawhale, tra embedding, modelli e database vettoriali, leggibile online, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Follow Datawhale's RAG guide with LangChain, LlamaIndex and Milvus: theory and code readable online.",
+          "it": "Segui la guida RAG di Datawhale con LangChain, LlamaIndex e Milvus: teoria e codice leggibili online."
         }
       }
     },
@@ -8614,16 +8614,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di markdown, note-gen si presenta come un progetto open source.",
-          "en": "In the markdown field, note-gen presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, note-gen si esplora e si prova dal suo repository GitHub, con un taglio pratico su markdown e tauri. Con note-gen conviene iniziare da un esempio di markdown e verificare ogni risultato.",
-          "en": "In practice, note-gen can be explored and tried from its GitHub repository for markdown. With note-gen it pays to start from a markdown example and verify every output."
+          "en": "Capture first, organize later: local-first Markdown notes with AI.",
+          "it": "Prima cattura, poi organizza: note Markdown locali con l'AI."
         },
         "expert": {
-          "it": "La licenza di note-gen è GPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di note-gen per markdown.",
-          "en": "The licence of note-gen is GPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing note-gen for markdown."
+          "en": "note-gen is the local-first Markdown app that uses AI to turn scattered records into clear notes, with RAG, MCP and WebDAV sync, under GPL-3.0, so anyone modifying and distributing it must release the source.",
+          "it": "note-gen è l'app Markdown locale che con l'AI trasforma registrazioni sparse in note chiare, con RAG, MCP e sincronia WebDAV, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Jot scattered records into note-gen: the AI turns them into clear notes, synced over WebDAV.",
+          "it": "Butta giù appunti sparsi in note-gen: l'AI li trasforma in note chiare, sincronizzate via WebDAV."
         }
       }
     },
@@ -8671,16 +8671,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su chatbot: è ciò che offre bisheng, un progetto open source.",
-          "en": "Concrete help on chatbot: that is what bisheng offers, as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, bisheng si esplora e si prova dal suo repository GitHub, con un taglio pratico su chatbot e rag. Con bisheng conviene iniziare da un esempio di chatbot e verificare ogni risultato.",
-          "en": "In practice, bisheng can be explored and tried from its GitHub repository, with a practical focus on chatbot and rag. With bisheng it pays to start from a chatbot example and verify every output."
+          "en": "An enterprise agent platform: AI apps, RAG and workflows.",
+          "it": "Piattaforma agenti per aziende: app AI, RAG e workflow."
         },
         "expert": {
-          "it": "Guardando bisheng da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su chatbot e rag. La licenza dichiarata di bisheng è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at bisheng up close: open source project for memory and knowledge, with a practical focus on chatbot and rag. The declared licence of bisheng is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Bisheng is the open-source enterprise agent platform: it builds, deploys and manages AI applications with agents, workflows, RAG, desktop integration and vibecoding hosting. bisheng adopts the Apache-2.0 licence, as declared on GitHub.",
+          "it": "Bisheng è la piattaforma agenti open source per le aziende: crea, distribuisce e gestisce applicazioni AI con agenti, workflow, RAG, integrazione desktop e hosting vibecoding. bisheng adotta la licenza Apache-2.0, dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Build and deploy enterprise AI apps with agents, workflows, RAG and knowledge management.",
+          "it": "Costruisci e distribuisci applicazioni AI aziendali con agenti, workflow, RAG e gestione della conoscenza."
         }
       }
     },
@@ -8709,16 +8709,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Chi segue change data capture trova in cocoindex un progetto open source pronto all’uso.",
-          "en": "For change data capture there is cocoindex, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, cocoindex si esplora e si prova dal suo repository GitHub per change data capture. Prima di adottare cocoindex, mettilo alla prova su change data capture con dati sacrificabili.",
-          "en": "In practice, cocoindex can be explored and tried from its GitHub repository for change data capture. Before adopting cocoindex, put it to the test on change data capture with throwaway data."
+          "en": "An incremental engine for long-horizon agents, in Python and Rust.",
+          "it": "Motore incrementale per agenti di lungo periodo, in Python e Rust."
         },
         "expert": {
-          "it": "Guardando cocoindex da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su change data capture e data indexing. La licenza dichiarata di cocoindex è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at cocoindex up close: open source project for memory and knowledge, with a practical focus on change data capture and data indexing. The declared licence of cocoindex is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Cocoindex is the incremental engine for long-horizon agents: change data capture, indexing and ETL in real time for RAG and semantic search, with a Rust core. The repository declares the Apache-2.0 licence for cocoindex.",
+          "it": "Cocoindex è il motore incrementale per agenti di lungo periodo: acquisizione dei cambiamenti, indicizzazione ed ETL in tempo reale per RAG e ricerca semantica, con cuore in Rust. Il repository dichiara per cocoindex la licenza Apache-2.0."
+        },
+        "intermediate": {
+          "en": "Define indexing flows in Python: cocoindex refreshes indexes and RAG in real time as data changes.",
+          "it": "Definisci i flussi di indicizzazione in Python: cocoindex aggiorna indici e RAG in tempo reale a ogni cambiamento dei dati."
         }
       }
     },
@@ -8899,16 +8899,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di ai security, AiSOC si presenta come un progetto open source.",
-          "en": "In the ai security field, AiSOC presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, AiSOC si esplora e si prova dal suo repository GitHub per ai security. Nel provare AiSOC, parti da un caso piccolo di ai security e controlla permessi e risultati.",
-          "en": "In practice, AiSOC can be explored and tried from its GitHub repository for ai security. When trying AiSOC, start from a small ai security case and check permissions and outputs."
+          "en": "An open-source AI security operations center: alerts, triage, investigations.",
+          "it": "Un centro operativo di sicurezza AI open source: allarmi, triage e indagini."
         },
         "expert": {
-          "it": "La licenza di AiSOC è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di AiSOC per ai security.",
-          "en": "The licence of AiSOC is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing AiSOC for ai security."
+          "en": "AiSOC is the open-source AI SOC: it fuses alerts, sorts them with LLM agents, investigates along MITRE ATT&CK and keeps a replayable decision log, self-hostable with an MCP server too, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "AiSOC è il SOC AI open source: fusione degli allarmi, triage con agenti LLM, indagini secondo MITRE ATT&CK e un registro decisionale rigiocabile, auto-ospitabile anche con server MCP e licenza AGPL-3.0, quindi chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Self-host AiSOC with no API keys: it fuses alerts, triages with agents and logs every step in a replayable ledger.",
+          "it": "Auto-ospita AiSOC senza chiavi API: fonde gli allarmi, fa triage con gli agenti e registra ogni passo in un ledger rigiocabile."
         }
       }
     },
@@ -8994,16 +8994,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Chi segue deepseek trova in SQLBot un progetto open source pronto all’uso.",
-          "en": "Anyone following deepseek will find in SQLBot an open source project ready to use."
-        },
-        "intermediate": {
-          "it": "Nel concreto, SQLBot si esplora e si prova dal suo repository GitHub, con un taglio pratico su deepseek e rag. Per capire SQLBot, prova un caso piccolo di deepseek e guarda cosa tocca davvero.",
-          "en": "In practice, SQLBot can be explored and tried from its GitHub repository for deepseek. To understand SQLBot, try a small deepseek case and watch what it actually touches."
+          "en": "Ask your data questions in chat: text-to-SQL via LLMs and RAG.",
+          "it": "Fai domande ai dati in chat: text-to-SQL con LLM e RAG."
         },
         "expert": {
-          "it": "Per SQLBot nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per deepseek, leggi i termini nel repository di SQLBot.",
-          "en": "No licence is declared on GitHub for SQLBot: before reusing its code for deepseek, read the terms in the SQLBot repository."
+          "en": "SQLBot is the question-answering system over data using large models and RAG to generate SQL from plain language for conversational analysis, with no licence declared on GitHub.",
+          "it": "SQLBot è il sistema di domande ai dati con grandi modelli e RAG che genera SQL dal linguaggio naturale per analisi conversazionali, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Point SQLBot at the database and query in plain language: conversational analysis with DeepSeek and RAG.",
+          "it": "Collega SQLBot al database e interroga in linguaggio naturale: analisi conversazionale con DeepSeek e RAG."
         }
       }
     },
@@ -9032,16 +9032,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su claude agent sdk: è ciò che offre ArcReel, un progetto open source.",
-          "en": "Concrete help on claude agent sdk: that is what ArcReel offers, as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, ArcReel si esplora e si prova dal suo repository GitHub per claude agent sdk. Nel provare ArcReel, parti da un caso piccolo di claude agent sdk e controlla permessi e risultati.",
-          "en": "In practice, ArcReel can be explored and tried from its GitHub repository for claude agent sdk. When trying ArcReel, start from a small claude agent sdk case and check permissions and outputs."
+          "en": "Self-hosted AI video workspace: from novels and scripts to edit drafts.",
+          "it": "Video con l'AI da auto-ospitare: da romanzi e script a bozze di montaggio."
         },
         "expert": {
-          "it": "La licenza di ArcReel è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di ArcReel per claude agent sdk.",
-          "en": "The licence of ArcReel is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing ArcReel for claude agent sdk."
+          "en": "ArcReel is the self-hosted, open-source AI video workspace turning stories into assets, storyboards and video with cross-shot consistency and cost tracking, licensed AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "ArcReel è la postazione video AI open source da auto-ospitare che trasforma storie in asset, storyboard e video con coerenza tra inquadrature e tracciamento dei costi, distribuita con licenza AGPL-3.0: chi la modifica e la offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Upload a story or script and generate characters, scenes, storyboards and video with cross-shot consistency, plus CapCut drafts.",
+          "it": "Carica storia o sceneggiatura e genera personaggi, scene, storyboard e video con coerenza tra le inquadrature, anche bozze per CapCut."
         }
       }
     },

@@ -1197,6 +1197,15 @@ impl LauncherUi {
         self.search = needle.to_string();
     }
 
+    /// Test hook: adds a card for an app the catalog does not list (the tests' example app, #172).
+    /// Does nothing if the card is already there. The launcher itself never calls it.
+    #[doc(hidden)]
+    pub fn add_entry_for_test(&mut self, app: &'static artcraft_launcher_core::CraftApp) {
+        if !self.entries.iter().any(|entry| entry.app.id == app.id) {
+            self.entries.push(AppEntry::new(app));
+        }
+    }
+
     /// The ids to show, filtered and sorted. Pinned apps stay first in the user's pin order;
     /// the active sort (and the grid's installed / not-installed split) applies only to the rest.
     pub(crate) fn visible_ids(&self) -> Vec<&'static str> {

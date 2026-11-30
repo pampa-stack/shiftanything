@@ -4399,15 +4399,16 @@ mod tests {
         let counting = Arc::new(NothingForMac::default());
         let source: Arc<dyn ReleaseSource> = counting.clone();
         let fallback = Fallback { trust_feed: false, github_every: 0 };
-        let check = |id: &str, force: bool| {
-            let queue = Mutex::new(vec![CraftApp::by_id(id).unwrap()]);
+        let check = |app: &'static CraftApp, force: bool| {
+            let queue = Mutex::new(vec![app]);
             sweep(&queue, &None, None, fallback, &source, &backend.shared, &backend.paths, (Some(mac), &BackendOptions::default()), force, NOW, None);
             counting.0.load(Ordering::SeqCst)
         };
-        assert_eq!(check("materialcraft", true), 0, "not installed and no reviewed recipe for macOS: nothing asked");
-        assert_eq!(check("openclaw", false), 1, "a reviewed recipe: the version list is read");
-        assert_eq!(check("openclaw", false), 1, "nothing found: not asked again within the hour");
-        assert_eq!(check("openclaw", true), 2, "a pressed check asks again");
+        assert_eq!(check(&artcraft_launcher_core::catalog::EXAMPLE_APP, true), 0, "not installed and no reviewed recipe for macOS: nothing asked");
+        let openclaw = CraftApp::by_id("openclaw").unwrap();
+        assert_eq!(check(openclaw, false), 1, "a reviewed recipe: the version list is read");
+        assert_eq!(check(openclaw, false), 1, "nothing found: not asked again within the hour");
+        assert_eq!(check(openclaw, true), 2, "a pressed check asks again");
     }
 
     #[test]
@@ -5117,9 +5118,15 @@ mod tests {
 
     const APP: &str = "materialcraft";
 
-    /// A MaterialCraft release with one file per platform and format, so whichever this machine
-    /// installs is there.
-    fn release(version: &str) -> Release {
+    /// The tests' example app (#172): a release nobody cycled is taken for it through the generic
+    /// rule on every system, so these tests don't move when a real app gets its receipts. Only for
+    /// the functions that take the app: `start_job`, `prepare_job` and `Command::Cancel` look the
+    /// app up in the catalog, and the tests that go through them stay on [`APP`].
+    const EXAMPLE: &CraftApp = &artcraft_launcher_core::catalog::EXAMPLE_APP;
+
+    /// A release of `id` with one file per platform and format, so whichever this machine installs
+    /// is there.
+    fn release_of(id: &str, version: &str) -> Release {
         let suffixes = ["-portable.zip", ".tar.gz", ".msi", ".dmg", ".AppImage", ".deb", ".rpm", ".flatpak"];
         let tokens = [
             "windows-x64",
@@ -5134,24 +5141,87 @@ mod tests {
         ];
         let assets = tokens
             .iter()
-            .flat_map(|t| suffixes.iter().map(move |s| format!("{APP}-{version}-{t}{s}")))
+            .flat_map(|t| suffixes.iter().map(move |s| format!("{id}-{version}-{t}{s}")))
             .map(|name| Asset { url: format!("https://example.invalid/{name}"), name, size: 3, sha256: None })
             .collect();
         Release { assets, ..Release::default() }
     }
 
+    /// A MaterialCraft release with one file per platform and format.
+    fn release(version: &str) -> Release {
+        release_of(APP, version)
+    }
+
+    /// [`release_of`] with its version known, so it is on the stable track.
+    fn stable_of(id: &str, v: &str) -> Release {
+        Release { version: artcraft_launcher_core::version::parse(v), ..release_of(id, v) }
+    }
+
+    /// A backend that knows `release_of(app.id, "0.5.0")` and keeps its files under `root`.
+    fn backend_for(app: &CraftApp, root: &std::path::Path, platform: Platform, source: Option<Arc<dyn ReleaseSource>>) -> NativeBackend {
+        let shared = shared();
+        shared.latest.lock().unwrap().insert(app.id.to_string(), release_of(app.id, "0.5.0"));
+        let shared = Arc::new(shared);
+        NativeBackend {
+            shared,
+            paths: Paths::under(root),
+            http: None,
+            source,
+            platform: Some(platform),
+            pins: Some(root.join("versions.json")),
+            spawn: Arc::new(|work| {
+                std::thread::spawn(work);
+            }),
+        }
+    }
+
+    /// What the installability answers in `events` said about `id`, and which `Latest` and
+    /// `Detected` came with them, in order.
+    fn told_of(id: &str, events: Vec<Event>) -> Vec<String> {
+        events
+            .into_iter()
+            .filter_map(|e| match e {
+                Event::Installable { app, installable } if app == id => Some(format!("installable {installable}")),
+                Event::Latest { app, .. } if app == id => Some("latest".to_string()),
+                Event::Detected { app, .. } if app == id => Some("detected".to_string()),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Reports `app` again, and returns what the UI was last told about its kept download.
+    fn ready_for(app: &CraftApp, backend: &mut NativeBackend) -> Option<bool> {
+        report_partial(app, &backend.shared, &backend.paths, backend.platform);
+        last_ready_of(app.id, backend.poll())
+    }
+
+    fn last_ready_of(id: &str, events: Vec<Event>) -> Option<bool> {
+        events.into_iter().rev().find_map(|e| match e {
+            Event::ReadyToInstall { app, ready } if app == id => Some(ready),
+            _ => None,
+        })
+    }
+
+    /// Puts `app`'s planned download on disk, as a failed install leaves it.
+    fn keep_file_for(app: &CraftApp, backend: &NativeBackend) -> std::path::PathBuf {
+        let (dest, _, size) = planned_download(app, &backend.shared, &backend.paths, backend.platform, &BackendOptions::default()).unwrap();
+        std::fs::create_dir_all(backend.paths.downloads()).unwrap();
+        std::fs::write(&dest, vec![0u8; size as usize]).unwrap();
+        dest
+    }
+
     #[cfg(windows)]
     #[test]
     fn windows_preference_selects_portable_and_existing_installs_keep_their_format() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::Windows, arch: Arch::X64 };
-        let release = release("0.5.0");
+        let release = release_of(app.id, "0.5.0");
         let portable_options = BackendOptions { kinds: vec![PackageKind::PortableZip], ..Default::default() };
         assert_eq!(planned_asset(app, &release, platform, &portable_options, None, None).unwrap().1, PackageKind::PortableZip);
         let msi = Installed {
             version: None,
             source: artcraft_launcher_core::InstallSource::Msi,
-            location: r"C:\Apps\MaterialCraft\materialcraft.exe".into(),
+            location: r"C:\Apps\ExampleCraft\examplecraft.exe".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -5161,7 +5231,7 @@ mod tests {
         let launcher = Installed {
             version: None,
             source: artcraft_launcher_core::InstallSource::Launcher,
-            location: r"D:\Craft Apps\MaterialCraft\materialcraft.exe".into(),
+            location: r"D:\Craft Apps\ExampleCraft\examplecraft.exe".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -5186,14 +5256,14 @@ mod tests {
         if process::in_sandbox() {
             return;
         }
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let options = BackendOptions {
             kinds: vec![PackageKind::Deb],
             install_locations: artcraft_launcher_core::protocol::InstallLocations { root: Some("/custom/apps".into()), ..Default::default() },
             ..Default::default()
         };
-        let mut release = release("0.5.0");
+        let mut release = release_of(app.id, "0.5.0");
         assert_eq!(planned_asset(app, &release, platform, &options, None, None).unwrap().1, PackageKind::AppImage);
         release.assets.retain(|a| !a.name.ends_with(".AppImage"));
         assert!(planned_asset(app, &release, platform, &options, None, None).is_none());
@@ -5201,7 +5271,7 @@ mod tests {
             left_alone: None,
             version: None,
             source: artcraft_launcher_core::InstallSource::Deb,
-            location: "/usr/bin/materialcraft".into(),
+            location: "/usr/bin/examplecraft".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -5231,6 +5301,8 @@ mod tests {
 
     #[test]
     fn stable_install_plan_rejects_nightly_even_if_old_settings_pinned_it() {
+        // Stays on MaterialCraft (#172): it proves the rule of an app with a separate Nightly channel,
+        // which the example app does not have.
         let app = CraftApp::by_id(APP).unwrap();
         let mut release = stable("0.6.0-nightly.20261120");
         release.prerelease = true;
@@ -5369,36 +5441,15 @@ mod tests {
         }
     }
 
-    /// A backend that knows `release("0.5.0")` and keeps its files under `root`.
+    /// A backend that knows MaterialCraft's `release("0.5.0")` and keeps its files under `root`.
     pub(super) fn backend(root: &std::path::Path, platform: Platform, source: Option<Arc<dyn ReleaseSource>>) -> NativeBackend {
-        let shared = shared();
-        shared.latest.lock().unwrap().insert(APP.to_string(), release("0.5.0"));
-        let shared = Arc::new(shared);
-        NativeBackend {
-            shared,
-            paths: Paths::under(root),
-            http: None,
-            source,
-            platform: Some(platform),
-            pins: Some(root.join("versions.json")),
-            spawn: Arc::new(|work| {
-                std::thread::spawn(work);
-            }),
-        }
+        backend_for(CraftApp::by_id(APP).unwrap(), root, platform, source)
     }
 
     /// What the installability answers in `events` said about [`APP`], and which `Latest` and
     /// `Detected` came with them, in order.
     fn told(events: Vec<Event>) -> Vec<String> {
-        events
-            .into_iter()
-            .filter_map(|e| match e {
-                Event::Installable { app, installable } if app == APP => Some(format!("installable {installable}")),
-                Event::Latest { app, .. } if app == APP => Some("latest".to_string()),
-                Event::Detected { app, .. } if app == APP => Some("detected".to_string()),
-                _ => None,
-            })
-            .collect()
+        told_of(APP, events)
     }
 
     /// A copy of [`APP`] at `version`, installed the way `source` says.
@@ -5417,7 +5468,7 @@ mod tests {
 
     /// `release(v)` with its version known, so it is on the stable track.
     fn stable(v: &str) -> Release {
-        Release { version: artcraft_launcher_core::version::parse(v), ..release(v) }
+        stable_of(APP, v)
     }
 
     /// Makes the backend's view of what this system can install `available` (as if just asked),
@@ -5433,27 +5484,27 @@ mod tests {
     /// nothing is asked of the system for it either, as at startup before detection.
     #[test]
     fn installability_is_told_with_the_release_or_copy_it_depends_on() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let mut backend = backend_for(app, dir.path(), platform, None);
         system_installs(&backend, vec![PackageKind::Dmg]);
 
-        publish_latest(app, LatestRelease::Found(stable("0.5.0")), Origin::GitHub, &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["latest"], "nothing installed: no answer");
+        publish_latest(app, LatestRelease::Found(stable_of(app.id, "0.5.0")), Origin::GitHub, &backend.shared, Some(platform));
+        assert_eq!(told_of(app.id, backend.poll()), ["latest"], "nothing installed: no answer");
 
-        publish_detected(app, Some(copy_of("0.4.0", InstallSource::Launcher, "/Applications/MaterialCraft.app")), &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable true", "detected"]);
+        publish_detected(app, Some(copy_of("0.4.0", InstallSource::Launcher, "/Applications/ExampleCraft.app")), &backend.shared, Some(platform));
+        assert_eq!(told_of(app.id, backend.poll()), ["installable true", "detected"]);
 
-        let mut windows_only = stable("0.6.0");
+        let mut windows_only = stable_of(app.id, "0.6.0");
         windows_only.assets.retain(|a| a.name.contains("windows"));
         check_app(app, Some(LatestRelease::Found(windows_only)), Origin::GitHub, app.repo, &backend.shared, &backend.paths, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable false", "latest"]);
-        check_app(app, Some(LatestRelease::Found(stable("0.6.0"))), Origin::GitHub, app.repo, &backend.shared, &backend.paths, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable true", "latest"]);
+        assert_eq!(told_of(app.id, backend.poll()), ["installable false", "latest"]);
+        check_app(app, Some(LatestRelease::Found(stable_of(app.id, "0.6.0"))), Origin::GitHub, app.repo, &backend.shared, &backend.paths, Some(platform));
+        assert_eq!(told_of(app.id, backend.poll()), ["installable true", "latest"]);
 
         publish_detected(app, None, &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["detected"], "removed: no answer");
+        assert_eq!(told_of(app.id, backend.poll()), ["detected"], "removed: no answer");
     }
 
     /// The launcher offers to replace itself only when this copy can update itself and the newer
@@ -5498,23 +5549,24 @@ mod tests {
     /// they are then.
     #[test]
     fn a_plan_report_answers_installability_with_the_current_settings() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let mut backend = backend_for(app, dir.path(), platform, None);
         system_installs(&backend, vec![PackageKind::Dmg]);
-        backend.shared.latest.lock().unwrap().insert(APP.to_string(), stable("0.6.0"));
+        backend.shared.latest.lock().unwrap().insert(app.id.to_string(), stable_of(app.id, "0.6.0"));
         backend
             .shared
             .installed
             .lock()
             .unwrap()
-            .insert(APP.to_string(), copy_of("0.4.0", InstallSource::Launcher, "/Applications/MaterialCraft.app"));
-        let installable = |events: Vec<Event>| told(events).into_iter().filter(|t| t.starts_with("installable")).collect::<Vec<_>>();
+            .insert(app.id.to_string(), copy_of("0.4.0", InstallSource::Launcher, "/Applications/ExampleCraft.app"));
+        let installable =
+            |events: Vec<Event>| told_of(app.id, events).into_iter().filter(|t| t.starts_with("installable")).collect::<Vec<_>>();
 
         report_partial(app, &backend.shared, &backend.paths, Some(platform));
         assert_eq!(installable(backend.poll()), ["installable true"]);
-        backend.shared.options.lock().unwrap().versions.insert(APP.to_string(), VersionTrack::Pinned("v0.7.0".into()));
+        backend.shared.options.lock().unwrap().versions.insert(app.id.to_string(), VersionTrack::Pinned("v0.7.0".into()));
         report_partial(app, &backend.shared, &backend.paths, Some(platform));
         assert_eq!(installable(backend.poll()), ["installable false"], "kept on another version: not what an install would take");
     }
@@ -5524,25 +5576,25 @@ mod tests {
     /// `reporting` is held.
     #[test]
     fn an_answer_under_the_reporting_lock_never_probes_the_system() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let dir = tempfile::tempdir().unwrap();
-        let backend = backend(dir.path(), platform, None);
+        let backend = backend_for(app, dir.path(), platform, None);
         let asked = Instant::now().checked_sub(SYSTEM_KINDS_FOR * 2).unwrap_or_else(Instant::now);
         *backend.shared.system.lock().unwrap() = Some((asked, install::SystemKinds { available: vec![PackageKind::Dmg], can_pacman: false }));
-        backend.shared.latest.lock().unwrap().insert(APP.to_string(), stable("0.6.0"));
+        backend.shared.latest.lock().unwrap().insert(app.id.to_string(), stable_of(app.id, "0.6.0"));
         backend
             .shared
             .installed
             .lock()
             .unwrap()
-            .insert(APP.to_string(), copy_of("0.4.0", InstallSource::Launcher, "/Applications/MaterialCraft.app"));
+            .insert(app.id.to_string(), copy_of("0.4.0", InstallSource::Launcher, "/Applications/ExampleCraft.app"));
 
         let answer = {
             let _reporting = backend.shared.reporting.lock().unwrap();
             installable_event(app, &backend.shared, Some(platform), None)
         };
-        assert_eq!(answer, Some(Event::Installable { app: APP.to_string(), installable: true }), "from the view it had");
+        assert_eq!(answer, Some(Event::Installable { app: app.id.to_string(), installable: true }), "from the view it had");
         let kept = backend.shared.system.lock().unwrap().as_ref().map(|(at, _)| *at);
         assert_eq!(kept, Some(asked), "the expired view wasn't asked again under the lock");
     }
@@ -5551,18 +5603,19 @@ mod tests {
     /// without the answer queued with it, just before it.
     #[test]
     fn a_poll_never_splits_an_answer_from_its_release_or_copy() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let dir = tempfile::tempdir().unwrap();
-        let backend = backend(dir.path(), platform, None);
+        let backend = backend_for(app, dir.path(), platform, None);
         system_installs(&backend, vec![PackageKind::Dmg]);
-        let installed = copy_of("0.4.0", InstallSource::Launcher, "/Applications/MaterialCraft.app");
+        let installed = copy_of("0.4.0", InstallSource::Launcher, "/Applications/ExampleCraft.app");
         publish_detected(app, Some(installed.clone()), &backend.shared, Some(platform));
         let shared = backend.shared.clone();
+        let id = app.id;
         let publisher = std::thread::spawn(move || {
             for i in 0..300 {
                 if i % 2 == 0 {
-                    publish_latest(app, LatestRelease::Found(stable("0.6.0")), Origin::GitHub, &shared, Some(platform));
+                    publish_latest(app, LatestRelease::Found(stable_of(app.id, "0.6.0")), Origin::GitHub, &shared, Some(platform));
                 } else {
                     publish_detected(app, Some(installed.clone()), &shared, Some(platform));
                 }
@@ -5572,15 +5625,15 @@ mod tests {
         while !publisher.is_finished() || !backend.shared.events.lock().unwrap().is_empty() {
             let events = std::mem::take(&mut *backend.shared.events.lock().unwrap());
             for (i, e) in events.iter().enumerate() {
-                if matches!(e, Event::Latest { app, .. } | Event::Detected { app, .. } if app == APP) {
+                if matches!(e, Event::Latest { app, .. } | Event::Detected { app, .. } if *app == id) {
                     seen += 1;
                     let before = i.checked_sub(1).and_then(|j| events.get(j));
-                    assert!(matches!(before, Some(Event::Installable { app, .. }) if app == APP), "a poll split a pair: {events:?}");
+                    assert!(matches!(before, Some(Event::Installable { app, .. }) if *app == id), "a poll split a pair: {events:?}");
                 }
             }
         }
         publisher.join().unwrap();
-        assert_eq!(seen, 301, "every publication was seen");
+        assert_eq!(seen, 301, "every publication was seen for {id}");
     }
 
     /// The answer uses the settings as they are when it is worked out, not as a long job found
@@ -5588,21 +5641,21 @@ mod tests {
     /// track.
     #[test]
     fn installability_follows_the_current_settings() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let mut backend = backend_for(app, dir.path(), platform, None);
         system_installs(&backend, vec![PackageKind::Dmg]);
-        backend.shared.latest.lock().unwrap().insert(APP.to_string(), stable("0.6.0"));
-        let installed = copy_of("0.4.0", InstallSource::Launcher, "/Applications/MaterialCraft.app");
+        backend.shared.latest.lock().unwrap().insert(app.id.to_string(), stable_of(app.id, "0.6.0"));
+        let installed = copy_of("0.4.0", InstallSource::Launcher, "/Applications/ExampleCraft.app");
 
         publish_detected(app, Some(installed.clone()), &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable true", "detected"]);
+        assert_eq!(told_of(app.id, backend.poll()), ["installable true", "detected"]);
 
         // Kept on another version now: 0.6.0 isn't what an install would take.
-        backend.shared.options.lock().unwrap().versions.insert(APP.to_string(), VersionTrack::Pinned("v0.7.0".into()));
+        backend.shared.options.lock().unwrap().versions.insert(app.id.to_string(), VersionTrack::Pinned("v0.7.0".into()));
         publish_detected(app, Some(installed), &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable false", "detected"]);
+        assert_eq!(told_of(app.id, backend.poll()), ["installable false", "detected"]);
     }
 
     /// A Flatpak its repository updates is updated with `flatpak update` (Linux, stable track), as
@@ -5610,23 +5663,23 @@ mod tests {
     /// that update. Kept on another version it says no, as the install refuses.
     #[test]
     fn a_repository_flatpak_is_installable_where_flatpak_update_runs() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let mut backend = backend_for(app, dir.path(), platform, None);
         // Nothing this system could download: only `flatpak update` can say yes.
         system_installs(&backend, Vec::new());
-        backend.shared.latest.lock().unwrap().insert(APP.to_string(), stable("0.5.0"));
-        let flatpark = Installed { externally_managed: true, ..copy_of("0.5.0", InstallSource::Flatpak, "ai.storyteller.materialcraft") };
+        backend.shared.latest.lock().unwrap().insert(app.id.to_string(), stable_of(app.id, "0.5.0"));
+        let flatpark = Installed { externally_managed: true, ..copy_of("0.5.0", InstallSource::Flatpak, &app.bundle_id()) };
         let options = BackendOptions::default();
         assert_eq!(repository_update(app, Some(&flatpark), &options).map(|u| u.is_ok()), Some(cfg!(target_os = "linux")));
 
         publish_detected(app, Some(flatpark.clone()), &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), [format!("installable {}", cfg!(target_os = "linux")), "detected".to_string()]);
+        assert_eq!(told_of(app.id, backend.poll()), [format!("installable {}", cfg!(target_os = "linux")), "detected".to_string()]);
 
-        backend.shared.options.lock().unwrap().versions.insert(APP.to_string(), VersionTrack::Pinned("v0.4.0".into()));
+        backend.shared.options.lock().unwrap().versions.insert(app.id.to_string(), VersionTrack::Pinned("v0.4.0".into()));
         publish_detected(app, Some(flatpark), &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable false", "detected"], "flatpak update can't follow a pinned version");
+        assert_eq!(told_of(app.id, backend.poll()), ["installable false", "detected"], "flatpak update can't follow a pinned version");
     }
 
     /// A copy installed outside the launcher (FreeBSD's `/usr/local/bin/<app>`, a system binary)
@@ -5635,14 +5688,14 @@ mod tests {
     /// launcher installed takes the same tarball.
     #[test]
     fn a_system_binary_is_not_installable_even_with_a_matching_tarball() {
-        let app = CraftApp::by_id(APP).unwrap();
+        let app = EXAMPLE;
         let platform = Platform { os: Os::FreeBsd, arch: Arch::X64 };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let mut backend = backend_for(app, dir.path(), platform, None);
         system_installs(&backend, vec![PackageKind::TarGz]);
         let options = BackendOptions::default();
-        let system = copy_of("0.4.0", InstallSource::Binary, &format!("/usr/local/bin/{APP}"));
-        let release = stable("0.6.0");
+        let system = copy_of("0.4.0", InstallSource::Binary, &format!("/usr/local/bin/{}", app.id));
+        let release = stable_of(app.id, "0.6.0");
         assert!(release.assets.iter().any(|a| a.name.ends_with("-freebsd-x86_64.tar.gz")), "the release has a matching tarball");
 
         let refused = install_plan(app, Some(release.clone()), Some(platform), &options, (Some(&system), None), Asking::Install).err();
@@ -5650,25 +5703,20 @@ mod tests {
 
         publish_detected(app, Some(system), &backend.shared, Some(platform));
         publish_latest(app, LatestRelease::Found(release), Origin::GitHub, &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable false", "detected", "installable false", "latest"]);
+        assert_eq!(told_of(app.id, backend.poll()), ["installable false", "detected", "installable false", "latest"]);
 
-        let ours = copy_of("0.4.0", InstallSource::Launcher, &format!("/usr/local/bin/{APP}"));
+        let ours = copy_of("0.4.0", InstallSource::Launcher, &format!("/usr/local/bin/{}", app.id));
         publish_detected(app, Some(ours), &backend.shared, Some(platform));
-        assert_eq!(told(backend.poll()), ["installable true", "detected"], "the launcher's own copy takes the tarball");
+        assert_eq!(told_of(app.id, backend.poll()), ["installable true", "detected"], "the launcher's own copy takes the tarball");
     }
 
-    /// Reports again, and returns what the UI was last told about a kept download.
+    /// Reports [`APP`] again, and returns what the UI was last told about its kept download.
     fn ready(backend: &mut NativeBackend) -> Option<bool> {
-        let app = CraftApp::by_id(APP).unwrap();
-        report_partial(app, &backend.shared, &backend.paths, backend.platform);
-        last_ready(backend.poll())
+        ready_for(CraftApp::by_id(APP).unwrap(), backend)
     }
 
     fn last_ready(events: Vec<Event>) -> Option<bool> {
-        events.into_iter().rev().find_map(|e| match e {
-            Event::ReadyToInstall { app, ready } if app == APP => Some(ready),
-            _ => None,
-        })
+        last_ready_of(APP, events)
     }
 
     fn wait_until(mut ready: impl FnMut() -> bool) {
@@ -5831,13 +5879,9 @@ mod tests {
         }
     }
 
-    /// Puts the planned download on disk, as a failed install leaves it.
+    /// Puts [`APP`]'s planned download on disk, as a failed install leaves it.
     fn keep_file(backend: &NativeBackend) -> std::path::PathBuf {
-        let app = CraftApp::by_id(APP).unwrap();
-        let (dest, _, size) = planned_download(app, &backend.shared, &backend.paths, backend.platform, &BackendOptions::default()).unwrap();
-        std::fs::create_dir_all(backend.paths.downloads()).unwrap();
-        std::fs::write(&dest, vec![0u8; size as usize]).unwrap();
-        dest
+        keep_file_for(CraftApp::by_id(APP).unwrap(), backend)
     }
 
     /// A report uses the settings as they are when it is worked out, not as the worker that sends
@@ -5850,14 +5894,14 @@ mod tests {
     fn a_kept_download_report_follows_the_current_settings() {
         let platform = Platform { os: Os::Windows, arch: Arch::X64 };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let app = EXAMPLE;
+        let mut backend = backend_for(app, dir.path(), platform, None);
         *backend.shared.options.lock().unwrap() = BackendOptions { kinds: vec![PackageKind::Msi], ..Default::default() };
-        let app = CraftApp::by_id(APP).unwrap();
         let options = backend.shared.options.lock().unwrap().clone();
         let (dest, _, size) = planned_download(app, &backend.shared, &backend.paths, backend.platform, &options).unwrap();
         std::fs::create_dir_all(backend.paths.downloads()).unwrap();
         std::fs::write(&dest, vec![0u8; size as usize]).unwrap();
-        assert_eq!(ready(&mut backend), Some(true), "the kept MSI is the planned file");
+        assert_eq!(ready_for(app, &mut backend), Some(true), "the kept MSI is the planned file");
 
         // A report is in progress; an older worker starts and waits behind it.
         let in_progress = backend.shared.planning.lock().unwrap();
@@ -5867,7 +5911,7 @@ mod tests {
         backend.shared.options.lock().unwrap().kinds = vec![PackageKind::PortableZip];
         drop(in_progress);
         older.join().unwrap();
-        assert_eq!(last_ready(backend.poll()), Some(false), "the older worker's report has the new settings: a portable zip is planned");
+        assert_eq!(last_ready_of(app.id, backend.poll()), Some(false), "the older worker's report has the new settings: a portable zip is planned");
     }
 
     #[test]
@@ -5876,28 +5920,32 @@ mod tests {
             return;
         };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
-        assert_eq!(backend.download_size(APP), None);
-        ready(&mut backend);
-        let (kind, size) = backend.download_size(APP).unwrap();
+        let app = EXAMPLE;
+        let id = app.id;
+        let mut backend = backend_for(app, dir.path(), platform, None);
+        assert_eq!(backend.download_size(id), None);
+        ready_for(app, &mut backend);
+        let (kind, size) = backend.download_size(id).unwrap();
         assert_eq!(size, 3);
         assert_eq!(backend.download_size("unknown"), None);
 
-        let mut latest = release("0.6.0");
+        let mut latest = release_of(id, "0.6.0");
         for asset in &mut latest.assets {
             asset.size = 0;
         }
-        backend.shared.latest.lock().unwrap().insert(APP.to_string(), latest);
+        backend.shared.latest.lock().unwrap().insert(id.to_string(), latest);
         // Reading from a frame neither discovers installers nor replans the download.
-        assert_eq!(backend.download_size(APP), Some((kind, 3)));
-        ready(&mut backend);
-        assert_eq!(backend.download_size(APP), Some((kind, 0)));
+        assert_eq!(backend.download_size(id), Some((kind, 3)));
+        ready_for(app, &mut backend);
+        assert_eq!(backend.download_size(id), Some((kind, 0)));
 
-        backend.shared.latest.lock().unwrap().insert(APP.to_string(), Release::default());
-        ready(&mut backend);
-        assert_eq!(backend.download_size(APP), None);
+        backend.shared.latest.lock().unwrap().insert(id.to_string(), Release::default());
+        ready_for(app, &mut backend);
+        assert_eq!(backend.download_size(id), None);
     }
 
+    /// Stays on MaterialCraft: `Command::Configure` replans the apps of the catalog
+    /// (`replan`), and the example app is in none (#172).
     #[cfg(windows)]
     #[test]
     fn download_size_respects_preferences_and_the_installed_package_format() {
@@ -5940,7 +5988,9 @@ mod tests {
             return;
         };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
+        let app = EXAMPLE;
+        let id = app.id;
+        let mut backend = backend_for(app, dir.path(), platform, None);
         let shared: Arc<Mutex<Option<std::sync::Weak<Shared>>>> = Arc::new(Mutex::new(None));
         let shared_for_waker = shared.clone();
         let changed = AtomicBool::new(false);
@@ -5948,20 +5998,20 @@ mod tests {
             // The installability publication is between capturing the revision and the plan.
             if !changed.swap(true, Ordering::SeqCst) {
                 let shared = shared_for_waker.lock().unwrap().as_ref().unwrap().upgrade().unwrap();
-                let mut latest = release("0.6.0");
+                let mut latest = release_of(id, "0.6.0");
                 for asset in &mut latest.assets {
                     asset.size = 300;
                 }
-                shared.store_latest(APP, &latest);
+                shared.store_latest(id, &latest);
             }
         });
         *shared.lock().unwrap() = Some(Arc::downgrade(&backend.shared));
 
-        report_partial(CraftApp::by_id(APP).unwrap(), &backend.shared, &backend.paths, Some(platform));
-        assert_eq!(backend.download_size(APP).map(|(_, size)| size), Some(300));
+        report_partial(app, &backend.shared, &backend.paths, Some(platform));
+        assert_eq!(backend.download_size(id).map(|(_, size)| size), Some(300));
         let events = backend.poll();
-        assert!(events.iter().any(|e| matches!(e, Event::Paused { app, download: None } if app == APP)));
-        assert_eq!(last_ready(events), Some(false));
+        assert!(events.iter().any(|e| matches!(e, Event::Paused { app, download: None } if app == id)));
+        assert_eq!(last_ready_of(id, events), Some(false));
     }
 
     #[test]
@@ -5970,33 +6020,29 @@ mod tests {
             return;
         };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
-        ready(&mut backend);
-        let old_plan = backend.download_size(APP);
-        let old_revision = backend.shared.download_revision(APP);
-        let mut latest = release("0.6.0");
+        let app = EXAMPLE;
+        let id = app.id;
+        let mut backend = backend_for(app, dir.path(), platform, None);
+        ready_for(app, &mut backend);
+        let old_plan = backend.download_size(id);
+        let old_revision = backend.shared.download_revision(id);
+        let mut latest = release_of(id, "0.6.0");
         for asset in &mut latest.assets {
             asset.size = 300;
         }
-        check_app(
-            CraftApp::by_id(APP).unwrap(),
-            Some(LatestRelease::Found(latest)),
-            Origin::GitHub,
-            CraftApp::by_id(APP).unwrap().repo,
-            &backend.shared,
-            &backend.paths,
-            backend.platform,
-        );
-        assert_eq!(backend.download_size(APP), None);
-        ready(&mut backend);
-        let fresh = backend.download_size(APP).unwrap();
+        check_app(app, Some(LatestRelease::Found(latest)), Origin::GitHub, app.repo, &backend.shared, &backend.paths, backend.platform);
+        assert_eq!(backend.download_size(id), None);
+        ready_for(app, &mut backend);
+        let fresh = backend.download_size(id).unwrap();
         assert_eq!(fresh.1, 300);
         backend.poll();
-        assert!(!backend.shared.report_download(APP, old_revision, old_plan, None, false));
+        assert!(!backend.shared.report_download(id, old_revision, old_plan, None, false));
         assert!(backend.poll().is_empty());
-        assert_eq!(backend.download_size(APP), Some(fresh));
+        assert_eq!(backend.download_size(id), Some(fresh));
     }
 
+    /// Stays on MaterialCraft: `Command::Cancel` looks the app up in the catalog before it throws
+    /// the kept file away, and the example app is in none (#172).
     #[test]
     fn a_kept_download_is_reported_and_can_be_thrown_away() {
         let Some(platform) = native_platform() else {
@@ -6013,6 +6059,8 @@ mod tests {
         assert_eq!(last_ready(backend.poll()), Some(false));
     }
 
+    /// Stays on MaterialCraft: `Command::Configure` replans the apps of the catalog (`replan`), and
+    /// the example app is in none (#172).
     #[test]
     fn changing_the_settings_reports_kept_downloads_again() {
         let Some(platform) = native_platform() else {
@@ -6100,24 +6148,26 @@ mod tests {
             return;
         };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
-        ready(&mut backend);
-        let plan = backend.download_size(APP);
-        let revision = backend.shared.download_revision(APP);
-        publish_detected(CraftApp::by_id(APP).unwrap(), None, &backend.shared, Some(platform));
-        assert_eq!(backend.download_size(APP), plan);
+        let app = EXAMPLE;
+        let id = app.id;
+        let mut backend = backend_for(app, dir.path(), platform, None);
+        ready_for(app, &mut backend);
+        let plan = backend.download_size(id);
+        let revision = backend.shared.download_revision(id);
+        publish_detected(app, None, &backend.shared, Some(platform));
+        assert_eq!(backend.download_size(id), plan);
 
-        publish_detected(CraftApp::by_id(APP).unwrap(), Some(copy("0.4.0")), &backend.shared, Some(platform));
-        assert_eq!(backend.download_size(APP), None);
-        assert!(!backend.shared.report_download(APP, revision, plan, None, false));
-        let revision = backend.shared.download_revision(APP);
-        assert!(backend.shared.report_download(APP, revision, plan, None, false));
-        publish_detected(CraftApp::by_id(APP).unwrap(), Some(copy("0.4.0")), &backend.shared, Some(platform));
-        assert_eq!(backend.download_size(APP), plan);
+        publish_detected(app, Some(copy("0.4.0")), &backend.shared, Some(platform));
+        assert_eq!(backend.download_size(id), None);
+        assert!(!backend.shared.report_download(id, revision, plan, None, false));
+        let revision = backend.shared.download_revision(id);
+        assert!(backend.shared.report_download(id, revision, plan, None, false));
+        publish_detected(app, Some(copy("0.4.0")), &backend.shared, Some(platform));
+        assert_eq!(backend.download_size(id), plan);
 
-        publish_detected(CraftApp::by_id(APP).unwrap(), Some(copy("0.5.0")), &backend.shared, Some(platform));
-        assert_eq!(backend.download_size(APP), None);
-        assert!(!backend.shared.report_download(APP, revision, plan, None, false));
+        publish_detected(app, Some(copy("0.5.0")), &backend.shared, Some(platform));
+        assert_eq!(backend.download_size(id), None);
+        assert!(!backend.shared.report_download(id, revision, plan, None, false));
     }
 
     #[test]

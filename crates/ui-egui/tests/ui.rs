@@ -379,6 +379,8 @@ fn harness_full(
     artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
     let sent = Rc::new(RefCell::new(Vec::new()));
     let sent2 = sent.clone();
+    // The tests' example app has no card in the catalog (#172): a test that detects it gets its card.
+    let example = events.iter().any(|e| matches!(e, Event::Detected { app, .. } if app == artcraft_launcher_core::catalog::EXAMPLE_APP_ID));
     let fake = Fake { events, sent: sent2, manage, pictures, asked: Vec::new(), downloads: Default::default(), clock: Rc::new(Cell::new(NOW)) };
     let mut backend: Option<Box<dyn Backend>> = Some(match platform {
         Some(platform) => Box::new(PlatformFake { inner: fake, platform }),
@@ -398,7 +400,11 @@ fn harness_full(
                 } else {
                     artcraft_launcher_ui_egui::theme::ThemeChoice::Light
                 };
-                *state = Some(manager(ui.ctx(), b, s));
+                let mut launcher = manager(ui.ctx(), b, s);
+                if example {
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP);
+                }
+                *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
                 l.logic(&ui.ctx().clone(), &mut HeaderHost(bar, discord_url));
@@ -571,10 +577,11 @@ impl Backend for VersionsFake {
     }
 }
 
-/// A MaterialCraft release with a published checksum, so the selector offers it. MaterialCraft is
-/// the app without receipts: PhotoCraft installs on macOS only a disk image with one (#123).
-fn signed_materialcraft(v: &str) -> Release {
-    let mut r = release("materialcraft", v, NOW);
+/// An ExampleCraft release with a published checksum, so the selector offers it. ExampleCraft is
+/// the tests' example app (#172): a release nobody cycled is taken for it on every system, while
+/// PhotoCraft installs on macOS only a disk image with a receipt (#123).
+fn signed_example(v: &str) -> Release {
+    let mut r = release("examplecraft", v, NOW);
     r.assets[0].sha256 = Some("0".repeat(64));
     r
 }
@@ -613,6 +620,7 @@ fn versions_harness_for(id: &str, machine: Machine, latest: Option<Release>, ans
     struct DummyHost;
     impl Host for DummyHost {}
     let Machine { platform, theme, preferred, more, launcher_kind } = machine;
+    let example = id == artcraft_launcher_core::catalog::EXAMPLE_APP_ID;
     let mut ev = events();
     ev.extend(more);
     if let Some(latest) = latest {
@@ -625,7 +633,11 @@ fn versions_harness_for(id: &str, machine: Machine, latest: Option<Release>, ans
         move |ui, state: &mut Option<LauncherUi>| {
             if let Some(backend) = backend.take() {
                 let settings = Settings { notify: false, preferred_kinds: preferred.clone(), ..Default::default() };
-                *state = Some(manager(ui.ctx(), Box::new(backend), settings));
+                let mut launcher = manager(ui.ctx(), Box::new(backend), settings);
+                if example {
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP);
+                }
+                *state = Some(launcher);
             }
             if let Some(launcher) = state {
                 launcher.logic(ui.ctx(), &mut DummyHost);
@@ -635,27 +647,29 @@ fn versions_harness_for(id: &str, machine: Machine, latest: Option<Release>, ans
         None,
     );
     h.run_steps(6);
-    if h.query_by_label(&version_actions_label(id)).is_none() {
+    if example {
+        assert!(h.query_by_label(&version_actions_label(id)).is_some(), "the example app's card is in the window: it has no page to reach through discovery");
+    } else if h.query_by_label(&version_actions_label(id)).is_none() {
         discover_management(&mut h, id);
     }
     (h, sent, queue)
 }
 
-/// The suite with MaterialCraft 0.4.1 installed, `latest` as its checked release and `answer` as
+/// The suite with ExampleCraft 0.4.1 installed, `latest` as its checked release and `answer` as
 /// its published versions, opened on its expanded version menu.
 fn version_menu(latest: Release, answer: Vec<Release>) -> VersionsHarness {
-    version_menu_for("materialcraft", Machine { more: vec![materialcraft_installed()], ..Machine::default() }, latest, answer)
+    version_menu_for("examplecraft", Machine { more: vec![example_installed()], ..Machine::default() }, latest, answer)
 }
 
-/// MaterialCraft 0.4.1, installed by the launcher on this Mac.
-fn materialcraft_installed() -> Event {
+/// ExampleCraft 0.4.1, installed by the launcher on this Mac.
+fn example_installed() -> Event {
     Event::Detected {
-        app: "materialcraft".into(),
+        app: "examplecraft".into(),
         installed: Some(Installed {
             left_alone: None,
             version: version::parse("0.4.1"),
             source: InstallSource::MacApp,
-            location: "/Applications/MaterialCraft.app".into(),
+            location: "/Applications/ExampleCraft.app".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -703,7 +717,7 @@ fn launcher_menu_on(machine: Machine, answer: Vec<Release>) -> VersionsHarness {
 #[test]
 fn closing_the_dialog_without_installing_drops_the_chosen_version() {
     // As on a real machine: the checked release is still the newest when the older one is picked.
-    let (mut h, sent, _) = version_menu(signed_materialcraft("0.5.0"), vec![signed_materialcraft("0.5.0"), signed_materialcraft("0.4.0")]);
+    let (mut h, sent, _) = version_menu(signed_example("0.5.0"), vec![signed_example("0.5.0"), signed_example("0.4.0")]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.4.0").next().unwrap().click();
     h.run_steps(4);
     assert!(h.query_all_by_label("Install version v0.4.0").count() > 0, "the dialog offers the chosen version");
@@ -713,7 +727,7 @@ fn closing_the_dialog_without_installing_drops_the_chosen_version() {
     assert!(h.query_by_label("Version").is_none(), "Close closes the dialog");
     assert!(h.query_by_label("Install version v0.4.0").is_none(), "the card goes back to its own action");
     let configured = sent.borrow().iter().rev().find_map(|c| match c {
-        Command::Configure(o) => Some(o.versions.get("materialcraft").cloned()),
+        Command::Configure(o) => Some(o.versions.get("examplecraft").cloned()),
         _ => None,
     });
     assert_eq!(configured, Some(None), "the choice from before (latest release) is restored");
@@ -723,8 +737,8 @@ fn closing_the_dialog_without_installing_drops_the_chosen_version() {
 #[test]
 fn choosing_an_app_version_turns_its_main_action_into_install() {
     // A newer release takes the "latest release" label, so v0.4.0 is a plain pin.
-    let pin = signed_materialcraft("0.4.0");
-    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_materialcraft("0.5.0"), pin]);
+    let pin = signed_example("0.4.0");
+    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_example("0.5.0"), pin]);
     assert!(h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.5.0 (latest release)").next().is_some());
     sent.borrow_mut().clear();
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.4.0").next().unwrap().click();
@@ -743,19 +757,19 @@ fn choosing_an_app_version_turns_its_main_action_into_install() {
         .expect("the dialog offers Install for the chosen version")
         .click();
     h.run_steps(4);
-    assert!(sent.borrow().iter().any(|c| matches!(c, Command::Install { app } if app == "materialcraft")));
-    assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "materialcraft")));
+    assert!(sent.borrow().iter().any(|c| matches!(c, Command::Install { app } if app == "examplecraft")));
+    assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "examplecraft")));
     assert!(h.query_by_label("Version").is_none(), "installing closes the dialog");
     assert!(h.query_by_label("Install version v0.4.0").is_some(), "installing from the dialog keeps the chosen version");
     // Once the pinned version is the installed copy, the card opens it again.
     let opens = h.query_all_by_label("Open").count();
     queue.borrow_mut().push(Event::Detected {
-        app: "materialcraft".into(),
+        app: "examplecraft".into(),
         installed: Some(Installed {
             left_alone: None,
             version: version::parse("0.4.0"),
             source: InstallSource::MacApp,
-            location: "/Applications/MaterialCraft.app".into(),
+            location: "/Applications/ExampleCraft.app".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -764,7 +778,7 @@ fn choosing_an_app_version_turns_its_main_action_into_install() {
     });
     h.run_steps(4);
     assert!(h.query_by_label("Install version v0.4.0").is_none(), "an installed pin is not offered again");
-    assert_eq!(h.query_all_by_label("Open").count(), opens + 1, "MaterialCraft shows Open");
+    assert_eq!(h.query_all_by_label("Open").count(), opens + 1, "ExampleCraft shows Open");
 }
 
 /// The date and size painted beside the version row named `label`, and their colour. `None` when
@@ -807,13 +821,13 @@ fn contrast(a: egui::Color32, b: egui::Color32) -> f32 {
 #[test]
 fn version_rows_show_the_release_date_and_download_size() {
     // A release that publishes neither a date nor its size keeps a plain row.
-    let mut undated = signed_materialcraft("0.4.0");
+    let mut undated = signed_example("0.4.0");
     undated.published_at = None;
     undated.assets[0].size = 0;
     for theme in [egui::Theme::Dark, egui::Theme::Light] {
-        let answer = vec![signed_materialcraft("0.5.0"), undated.clone(), signed_materialcraft("0.3.0")];
-        let machine = Machine { theme, more: vec![materialcraft_installed()], ..Machine::default() };
-        let (mut h, _, _) = version_menu_for("materialcraft", machine, signed_materialcraft("0.5.0"), answer);
+        let answer = vec![signed_example("0.5.0"), undated.clone(), signed_example("0.3.0")];
+        let machine = Machine { theme, more: vec![example_installed()], ..Machine::default() };
+        let (mut h, _, _) = version_menu_for("examplecraft", machine, signed_example("0.5.0"), answer);
         // The row's name stays the version; its date and the size of this Mac's download ride beside
         // it, drawn and as its description. The day itself depends on the zone the test runs in.
         let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
@@ -853,8 +867,8 @@ fn release_with(stem: &str, v: &str, assets: &[(&str, u64)]) -> Release {
 
 /// Synthetic MSI (120 MB) and portable ZIP (90 MB) for generic Windows version tests.
 /// PhotoCraft only accepts its separately tested, reviewed Windows packages.
-fn windows_materialcraft(v: &str) -> Release {
-    release_with("materialcraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
+fn windows_example(v: &str) -> Release {
+    release_with("examplecraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
 }
 
 fn photocraft_installed(source: InstallSource) -> Event {
@@ -997,9 +1011,9 @@ fn the_launcher_version_list_sizes_what_its_self_update_downloads() {
 /// copy the backend can't replace with the chosen version (installed outside the launcher, say),
 /// it is greyed out, says why on hover, and clicking it sends no install.
 fn the_version_dialog_wont_install_a_version_the_install_would_refuse() {
-    let pin = signed_materialcraft("0.4.0");
-    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_materialcraft("0.5.0"), pin]);
-    queue.borrow_mut().push(Event::Installable { app: "materialcraft".into(), installable: false });
+    let pin = signed_example("0.4.0");
+    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_example("0.5.0"), pin]);
+    queue.borrow_mut().push(Event::Installable { app: "examplecraft".into(), installable: false });
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.4.0").next().unwrap().click();
     h.run_steps(8);
     sent.borrow_mut().clear();
@@ -1026,7 +1040,7 @@ fn windows_mailcraft(v: &str) -> Release {
 /// On Windows an app with reviewed x64 MSIs (VectorCraft, GridCraft) installs only those: its
 /// version list offers a reviewed release, and not a newer release of the same app whose
 /// packages aren't reviewed, which an app without receipts would offer. The generic version
-/// tests use MaterialCraft and MailCraft for that reason.
+/// tests use ExampleCraft and MailCraft for that reason.
 #[test]
 fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
     use artcraft_launcher_core::release::release_from_sums;
@@ -1068,13 +1082,13 @@ fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
     }
 }
 
-/// Windows, with MaterialCraft as Windows Installer registered it: `v` holds only what the registry has.
-fn windows_with_msi_materialcraft(v: &str) -> Machine {
+/// Windows, with ExampleCraft as Windows Installer registered it: `v` holds only what the registry has.
+fn windows_with_msi_example(v: &str) -> Machine {
     let installed = Installed {
         left_alone: None,
         version: version::parse(v),
         source: InstallSource::Msi,
-        location: r"C:\Program Files\ArtCraft\MaterialCraft\materialcraft.exe".into(),
+        location: r"C:\Program Files\ArtCraft\ExampleCraft\examplecraft.exe".into(),
         package: Some("{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}".into()),
         externally_managed: false,
         origin: None,
@@ -1082,16 +1096,16 @@ fn windows_with_msi_materialcraft(v: &str) -> Machine {
     };
     Machine {
         platform: Platform { os: Os::Windows, arch: Arch::X64 },
-        more: vec![Event::Detected { app: "materialcraft".into(), installed: Some(installed) }],
+        more: vec![Event::Detected { app: "examplecraft".into(), installed: Some(installed) }],
         ..Default::default()
     }
 }
 
 /// A release candidate and the latest stable release in the scenario from #1617.
 fn rc_and_latest() -> (Release, Release) {
-    let mut rc = windows_materialcraft("0.24.0-rc.1");
+    let mut rc = windows_example("0.24.0-rc.1");
     rc.prerelease = true;
-    (rc, windows_materialcraft("0.23.1"))
+    (rc, windows_example("0.23.1"))
 }
 
 /// The installs `sent` asked for.
@@ -1115,25 +1129,25 @@ fn dialog_button<'h>(h: &'h Harness<'static, Option<LauncherUi>>, label: &'h str
 /// with the install beside it greyed out and saying why (#1616).
 fn a_chosen_version_that_cant_go_back_keeps_open_on_the_card() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, _) = versions_harness_for("materialcraft", windows_with_msi_materialcraft("0.24.0"), Some(rc.clone()), vec![rc, latest]);
+    let (mut h, sent, _) = versions_harness_for("examplecraft", windows_with_msi_example("0.24.0"), Some(rc.clone()), vec![rc, latest]);
     h.state_mut()
         .as_mut()
         .expect("the harness built the launcher")
         .settings
         .versions
-        .insert("materialcraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.24.0-rc.1".into()));
+        .insert("examplecraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.24.0-rc.1".into()));
     h.run_steps(8);
-    h.get_by_label("More actions for MaterialCraft").scroll_to_me();
+    h.get_by_label("More actions for ExampleCraft").scroll_to_me();
     h.run_steps(3);
     let install = h.get_by_label("Install version v0.24.0-rc.1");
     assert!(install.accesskit_node().is_disabled(), "going back would be refused");
     install.hover();
     h.run_steps(4);
-    h.get_by_label_contains("MaterialCraft 0.24.0 isn't published any more");
+    h.get_by_label_contains("ExampleCraft 0.24.0 isn't published any more");
     sent.borrow_mut().clear();
     h.get_by_label("Open 0.24.0").click();
     h.run_steps(3);
-    assert_eq!(launches_and_installs(&sent, "materialcraft"), (1, 0), "Open works: {:?}", sent.borrow());
+    assert_eq!(launches_and_installs(&sent, "examplecraft"), (1, 0), "Open works: {:?}", sent.borrow());
     sent.borrow_mut().clear();
     h.get_by_label("Install version v0.24.0-rc.1").click();
     h.run_steps(3);
@@ -1146,18 +1160,18 @@ fn a_chosen_version_that_cant_go_back_keeps_open_on_the_card() {
 /// next release is offered as an update again (#1617).
 fn going_back_to_the_latest_release_keeps_following_releases() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0-rc.1"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("examplecraft", windows_with_msi_example("0.24.0-rc.1"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     sent.borrow_mut().clear();
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
-    let picked = Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: None };
+    let picked = Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: None };
     assert_eq!(installs(&sent), [picked], "{:?}", sent.borrow());
-    assert_eq!(h.state().as_ref().unwrap().settings.versions.get("materialcraft"), None, "still following the latest release");
+    assert_eq!(h.state().as_ref().unwrap().settings.versions.get("examplecraft"), None, "still following the latest release");
     // Rolled back, and a newer release comes out: it is an update again.
-    let mut back = windows_with_msi_materialcraft("0.23.1").more;
-    back.push(Event::Latest { app: "materialcraft".into(), latest: LatestRelease::Found(windows_materialcraft("0.23.2")), from: Origin::GitHub });
+    let mut back = windows_with_msi_example("0.23.1").more;
+    back.push(Event::Latest { app: "examplecraft".into(), latest: LatestRelease::Found(windows_example("0.23.2")), from: Origin::GitHub });
     queue.borrow_mut().extend(back);
     h.run_steps(6);
     h.get_by_label_contains("Update to 0.23.2");
@@ -1168,16 +1182,16 @@ fn going_back_to_the_latest_release_keeps_following_releases() {
 /// latest release once the person agrees that a failure puts the 0.24.0 release candidate back.
 fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("examplecraft", windows_with_msi_example("0.24.0"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
     queue.borrow_mut().extend([
-        Event::GoBackFallback { app: "materialcraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
+        Event::GoBackFallback { app: "examplecraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
         Event::JobFinished {
-            app: "materialcraft".into(),
-            result: Err("MaterialCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
+            app: "examplecraft".into(),
+            result: Err("ExampleCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
         },
     ]);
     h.run_steps(6);
@@ -1186,12 +1200,12 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
     sent.borrow_mut().clear();
     h.get_by_label("Go back").click();
     h.run_steps(4);
-    let agreed = Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
+    let agreed = Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
     assert_eq!(installs(&sent), std::slice::from_ref(&agreed), "{:?}", sent.borrow());
     // The connection drops mid-download: Resume asks for the same release by name, with the same answer.
     queue.borrow_mut().extend([
-        Event::Paused { app: "materialcraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
-        Event::JobFinished { app: "materialcraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED.into()) },
+        Event::Paused { app: "examplecraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
+        Event::JobFinished { app: "examplecraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED.into()) },
     ]);
     h.run_steps(6);
     sent.borrow_mut().clear();
@@ -1204,7 +1218,7 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
         h.run_steps(3);
     }
     assert!(installs(&sent).contains(&agreed), "{:?}", sent.borrow());
-    assert!(!installs(&sent).contains(&Command::Install { app: "materialcraft".into() }), "{:?}", sent.borrow());
+    assert!(!installs(&sent).contains(&Command::Install { app: "examplecraft".into() }), "{:?}", sent.borrow());
 }
 
 #[test]
@@ -1213,28 +1227,28 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
 /// and the same fallback rather than a plain install (#1621).
 fn a_connection_caused_pause_keeps_the_agreed_version() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("examplecraft", windows_with_msi_example("0.24.0"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
     queue.borrow_mut().extend([
-        Event::GoBackFallback { app: "materialcraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
+        Event::GoBackFallback { app: "examplecraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
         Event::JobFinished {
-            app: "materialcraft".into(),
-            result: Err("MaterialCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
+            app: "examplecraft".into(),
+            result: Err("ExampleCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
         },
     ]);
     h.run_steps(6);
     sent.borrow_mut().clear();
     h.get_by_label("Go back").click();
     h.run_steps(4);
-    let agreed = Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
+    let agreed = Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
     assert_eq!(installs(&sent), std::slice::from_ref(&agreed), "{:?}", sent.borrow());
     // The connection keeps dropping: the download pauses, and the job ends as a pause that says so.
     queue.borrow_mut().extend([
-        Event::Paused { app: "materialcraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
-        Event::JobFinished { app: "materialcraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED_BY_CONNECTION.into()) },
+        Event::Paused { app: "examplecraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
+        Event::JobFinished { app: "examplecraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED_BY_CONNECTION.into()) },
     ]);
     h.run_steps(6);
     h.get_by_label_contains("the connection keeps dropping");
@@ -1248,7 +1262,7 @@ fn a_connection_caused_pause_keeps_the_agreed_version() {
         h.run_steps(3);
     }
     assert!(installs(&sent).contains(&agreed), "{:?}", sent.borrow());
-    assert!(!installs(&sent).contains(&Command::Install { app: "materialcraft".into() }), "{:?}", sent.borrow());
+    assert!(!installs(&sent).contains(&Command::Install { app: "examplecraft".into() }), "{:?}", sent.borrow());
 }
 
 #[test]
@@ -1256,19 +1270,19 @@ fn a_connection_caused_pause_keeps_the_agreed_version() {
 /// waits while the check still has an older release on screen.
 fn the_dialog_waits_for_the_latest_release_it_names() {
     let (rc, latest) = rc_and_latest();
-    let older = windows_materialcraft("0.23.0");
+    let older = windows_example("0.23.0");
     let (mut h, sent, queue) =
-        version_menu_for("materialcraft", windows_with_msi_materialcraft("0.24.0-rc.1"), older.clone(), vec![rc, latest.clone(), older]);
+        version_menu_for("examplecraft", windows_with_msi_example("0.24.0-rc.1"), older.clone(), vec![rc, latest.clone(), older]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     assert!(dialog_button(&h, "Install version v0.23.1").accesskit_node().is_disabled(), "v0.23.0 is still the checked release");
     assert!(h.query_by_label("Install version v0.23.0").is_none(), "the older checked release is never offered");
-    queue.borrow_mut().push(Event::Latest { app: "materialcraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
+    queue.borrow_mut().push(Event::Latest { app: "examplecraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
     h.run_steps(4);
     sent.borrow_mut().clear();
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
-    assert_eq!(installs(&sent), [Command::InstallChosen { app: "materialcraft".into(), tag: "v0.23.1".into(), fallback: None }]);
+    assert_eq!(installs(&sent), [Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: None }]);
 }
 
 #[test]
@@ -1277,21 +1291,21 @@ fn the_dialog_waits_for_the_latest_release_it_names() {
 fn a_system_package_cant_go_back_and_says_why() {
     let mut ev = events();
     ev.push(Event::Detected {
-        app: "materialcraft".into(),
+        app: "examplecraft".into(),
         installed: Some(Installed {
             left_alone: None,
             version: version::parse("0.4.1"),
             source: InstallSource::Deb,
-            location: "/usr/bin/materialcraft".into(),
-            package: Some("materialcraft".into()),
+            location: "/usr/bin/examplecraft".into(),
+            package: Some("examplecraft".into()),
             externally_managed: false,
             origin: None,
             installation: None,
         }),
     });
     ev.push(Event::Latest {
-        app: "materialcraft".into(),
-        latest: LatestRelease::Found(release("materialcraft", "0.4.0", NOW)),
+        app: "examplecraft".into(),
+        latest: LatestRelease::Found(release("examplecraft", "0.4.0", NOW)),
         from: Origin::GitHub,
     });
     let (mut h, sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
@@ -1300,7 +1314,7 @@ fn a_system_package_cant_go_back_and_says_why() {
         .expect("the harness built the launcher")
         .settings
         .versions
-        .insert("materialcraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.4.0".into()));
+        .insert("examplecraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.4.0".into()));
     h.run_steps(8);
     let install = h.get_by_label("Install version v0.4.0");
     assert!(install.accesskit_node().is_disabled(), "a system package can't go back");

@@ -328,7 +328,12 @@ impl CraftApp {
     }
 
     pub fn by_id(id: &str) -> Option<&'static CraftApp> {
-        crate::hosted_catalog::apps().iter().find(|a| a.id == id)
+        let found = crate::hosted_catalog::apps().iter().find(|a| a.id == id);
+        // Only in a build made for tests: the windows and jobs that look an app up by its id find the
+        // example app too, so the tests that go through them need no change in the product (#172).
+        #[cfg(any(test, feature = "test-support"))]
+        let found = found.or_else(|| (id == EXAMPLE_APP_ID).then_some(&EXAMPLE_APP));
+        found
     }
 }
 
@@ -410,6 +415,27 @@ pub const LAUNCHER: CraftApp = CraftApp {
 pub const LAUNCHER_REPO: &str = "lorenzotalamucci0-stack/shiftanything";
 /// The launcher's own asset stem.
 pub const LAUNCHER_ID: &str = "artcraft-launcher";
+
+/// The example app's id and asset stem ([`EXAMPLE_APP`]).
+#[cfg(any(test, feature = "test-support"))]
+pub const EXAMPLE_APP_ID: &str = "examplecraft";
+
+/// The app the tests use as an example (#172). An official app's shape, in no catalog and in no
+/// list of receipts, recipes or proofs: a release nobody has cycled is always taken for it through
+/// the generic rule of [`crate::platform::pick_asset`], on every system. The tests that used a real
+/// app for that broke each time the real app got its receipts (#123, #163) or its proof (#149).
+/// Not part of [`SUITE`]: `the_example_app_is_in_no_catalog_or_list` (below) keeps it out of every
+/// list, and nothing but the tests names it. Compiled only for tests (`cfg(test)`, or the
+/// `test-support` feature that the other crates' `[dev-dependencies]` turn on): no shipped binary
+/// holds it. In such a build [`CraftApp::by_id`] finds it too.
+#[cfg(any(test, feature = "test-support"))]
+pub const EXAMPLE_APP: CraftApp = app(
+    EXAMPLE_APP_ID,
+    "ExampleCraft",
+    "The app the tests use as an example",
+    [[23, 138, 156], [16, 101, 115], [99, 197, 211]],
+    "storytold/examplecraft",
+);
 
 /// A Craft App's 128 px icon (PNG), as copied from its repo into `assets/app-icons`: the UI
 /// draws it, and the Linux install puts it in the desktop menu.
@@ -640,5 +666,108 @@ mod tests {
         assert!(custom.runs_on(crate::Os::Linux));
         assert!(custom.runs_on(crate::Os::MacOs));
         assert!(custom.runs_on(crate::Os::Windows));
+    }
+
+    /// `EXAMPLE_APP` is in no catalog, no signed list, no page and no table of receipts, recipes or
+    /// proofs (#172): the lists a real app enters when it gets a cycle or a proof, which is what
+    /// broke the tests that used a real app as their example. The data files are read as text: an
+    /// entry always names its id in quotes.
+    #[test]
+    fn the_example_app_is_in_no_catalog_or_list() {
+        let id = EXAMPLE_APP.id;
+        assert!(!SUITE.iter().any(|app| app.id == id), "the public catalog");
+        assert!(!crate::curated::NATIVE_APPS.iter().any(|app| app.id == id), "the native recipes");
+        assert!(!crate::hosted_catalog::apps().iter().any(|app| app.id == id), "the runtime catalog");
+        assert!(crate::hosted_catalog::apps().iter().all(|app| app.id != id) && !crate::hosted_catalog::apps().iter().any(|app| app.repo == EXAMPLE_APP.repo), "the runtime catalog, by id and by repo");
+        assert!(crate::details::AppDetails::by_id(id).is_none(), "it has no page");
+        assert!(crate::curated::bundled().iter().all(|card| card.id != id), "the signed cards (what the MCP server, search_apps and the pages read)");
+        for (name, apps) in [
+            ("mac receipts", crate::mac_receipts::APPS),
+            ("mac exemptions", crate::mac_receipts::EXEMPT),
+            ("linux receipts", crate::linux_receipts::APPS),
+            ("linux exemptions", crate::linux_receipts::EXEMPT),
+        ] {
+            assert!(!apps.iter().any(|(app, _)| *app == id), "{name}");
+        }
+        assert!(crate::release::windows_msi_recipe(id).is_none(), "the Windows MSI recipes");
+        assert!(crate::release::mac_receipt_repo(id).is_none(), "mac disk images with a receipt");
+        assert!(crate::release::linux_receipt_repo(id).is_none(), "Linux AppImages with a receipt");
+        assert!(crate::release::qualified_mac_dmg_recipe(&[id]).is_none(), "the qualified macOS images");
+        assert!(crate::release::qualified_linux_appimage_recipe(&[id]).is_none(), "the qualified Linux AppImages");
+        assert!(crate::linux_lot::recipe(&[id]).is_none(), "the Linux lot");
+        assert!(crate::linux_lot::recipe_of(id, EXAMPLE_APP.repo).is_none(), "the Linux lot, by repo");
+        assert!(!crate::flathub::IDS.contains(&id), "the Flathub routes");
+        assert!(!SEPARATE_NIGHTLY_CHANNELS.iter().any(|(app, _)| *app == id), "the Nightly roster");
+        assert!(!crate::platform::VERIFIED_SYSTEMS.iter().any(|(app, _)| *app == id), "the verified systems (#149)");
+        let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        for (what, path) in [
+            ("the public catalog file", manifest.join("catalog.toml")),
+            ("the signed cards file", manifest.join("curated.json")),
+            ("the signed hosted catalog", manifest.join("tests/fixtures/hosted-catalog.toml")),
+            ("the verified list", manifest.join("../../apps/shiftanything-tauri-proof/verified-platforms.json")),
+            ("the catalog edition", manifest.join("../../apps/shiftanything-tauri-proof/catalog-edition.json")),
+            ("the Nightly registry", manifest.join("../native/tests/fixtures/nightly-apps.json")),
+        ] {
+            let text = std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {}: {error}", what, path.display()));
+            assert!(!text.contains(id), "{what} names {id}: {}", path.display());
+        }
+        let pages = manifest.join("../../apps/shiftanything-tauri-proof/frontend");
+        let mut checked = 0;
+        let entries = std::fs::read_dir(&pages).unwrap_or_else(|error| panic!("{}: {error}", pages.display()));
+        for entry in entries {
+            let path = entry.unwrap_or_else(|error| panic!("{}: {error}", pages.display())).path();
+            if path.extension().is_none_or(|ext| ext != "js" && ext != "html") {
+                continue;
+            }
+            checked += 1;
+            let text = std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+            assert!(!text.contains(id), "the generated pages name {id}: {}", path.display());
+        }
+        assert!(checked > 0, "no generated page was read under {}", pages.display());
+    }
+
+    /// A release nobody has cycled is taken for `EXAMPLE_APP` through the generic rule on every
+    /// system, today and after any real app gets its receipts or its proof: that is what the tests
+    /// use it for. Red the day `examplecraft` enters any table in `platform.rs` or `release.rs`.
+    #[test]
+    fn the_example_app_takes_a_made_up_package_through_the_generic_rule_on_every_system() {
+        use crate::platform::{has_package_for, pick_asset, recipe_platform_verified, reviewed_recipe_on};
+        let id = EXAMPLE_APP.id;
+        assert!(EXAMPLE_APP.installs(crate::PackageKind::Dmg) && EXAMPLE_APP.installs(crate::PackageKind::Msi) && EXAMPLE_APP.installs(crate::PackageKind::AppImage));
+        assert!(!EXAMPLE_APP.has_separate_nightly_channel());
+        let names = [
+            "examplecraft-0.5.0-macos-universal.dmg",
+            "examplecraft-0.5.0-windows-x64.msi",
+            "examplecraft-0.5.0-windows-x64-portable.zip",
+            "examplecraft-0.5.0-linux-x86_64.AppImage",
+            "examplecraft-0.5.0-linux-aarch64.AppImage",
+            "examplecraft-0.5.0-linux-riscv64.tar.gz",
+            "examplecraft-0.5.0-freebsd-x86_64.tar.gz",
+            "examplecraft-0.5.0-freebsd-aarch64.tar.gz",
+        ];
+        let assets = names.iter().map(|&name| crate::Asset { name: name.to_owned(), size: 1 << 20, url: format!("https://github.com/{}/releases/download/v0.5.0/{}", EXAMPLE_APP.repo, name), sha256: None }).collect();
+        let release = crate::Release { tag: "v0.5.0".into(), version: crate::version::parse("0.5.0"), assets, ..crate::Release::default() };
+        for (os, arch, token) in [
+            (crate::Os::MacOs, crate::Arch::Arm64, "macos-universal"),
+            (crate::Os::MacOs, crate::Arch::X64, "macos-universal"),
+            (crate::Os::Windows, crate::Arch::X64, "windows-x64"),
+            (crate::Os::Windows, crate::Arch::Arm64, "windows-x64"),
+            (crate::Os::Linux, crate::Arch::X64, "linux-x86_64"),
+            (crate::Os::Linux, crate::Arch::Arm64, "linux-aarch64"),
+            (crate::Os::Linux, crate::Arch::Riscv64, "linux-riscv64"),
+            (crate::Os::FreeBsd, crate::Arch::X64, "freebsd-x86_64"),
+            (crate::Os::FreeBsd, crate::Arch::Arm64, "freebsd-aarch64"),
+        ] {
+            let platform = crate::Platform { os, arch };
+            assert!(recipe_platform_verified(&[id], platform), "{platform:?}: the generic recipe is verified on every system");
+            assert!(!reviewed_recipe_on(&[id], platform), "{platform:?}: no reviewed recipe, so no receipt is ever asked for");
+            let (asset, _) = pick_asset(&release, &[id], platform, platform.download_kinds()).unwrap_or_else(|| panic!("{platform:?}: a made-up package is taken"));
+            assert!(asset.name.contains(token), "{platform:?}: took {}", asset.name);
+            assert!(has_package_for(&EXAMPLE_APP, &release, platform), "{platform:?}");
+        }
+        assert!(crate::platform::offered_on(id, &[id], crate::Platform { os: crate::Os::Linux, arch: crate::Arch::X64 }), "its card may offer an install");
+        assert_eq!(EXAMPLE_APP.bundle_id(), "ai.storyteller.examplecraft");
+        assert_eq!(EXAMPLE_APP.mac_bundle_name(), "ExampleCraft");
+        assert!(app_icon_png(id).is_none(), "no icon is kept for it: the launcher never shows it");
     }
 }

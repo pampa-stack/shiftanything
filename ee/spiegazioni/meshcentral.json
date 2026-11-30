@@ -1,0 +1,651 @@
+{
+ "checked": {
+  "commit": "01f2d97fd818bbc7c7bb61a0d93c580e8eb10ba4",
+  "content_sha256": "926963dcec6e0a5ac2070c1c84924ac7126b263e71ef95f232f6acb31b4ddf86"
+ },
+ "commit": "01f2d97fd818bbc7c7bb61a0d93c580e8eb10ba4",
+ "faq": [
+  {
+   "answer": {
+    "en": "It manages remote computers from a browser, with remote desktop, terminal and file access.",
+    "it": "Serve a gestire computer a distanza da un browser, con desktop remoto, terminale e accesso ai file."
+   },
+   "cites": [
+    {
+     "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+     "lines": "17",
+     "path": "package.json",
+     "quote": "Web based remote computer management server"
+    },
+    {
+     "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+     "lines": "7",
+     "path": "package.json",
+     "quote": "Remote Desktop"
+    },
+    {
+     "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+     "lines": "8",
+     "path": "package.json",
+     "quote": "Remote Terminal"
+    },
+    {
+     "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+     "lines": "9",
+     "path": "package.json",
+     "quote": "Remote File Access"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The data path is computed by getConfig and can be changed with the datapath argument; the config.json file is looked up in that folder. The code checks the required modules and, if some are missing, runs npm install against the npm registry. For WebRTC it defaults to Google and Cloudflare STUN servers, unless the lanonly option is on or a custom WebRTC configuration is set.",
+    "it": "Il percorso dei dati è calcolato da getConfig e può essere cambiato con l'argomento datapath; il file config.json si cerca in quella cartella. Il codice controlla i moduli necessari e, se ne mancano, lancia npm install verso il registro npm. Per WebRTC usa come default i server STUN di Google e Cloudflare, a meno che l'opzione lanonly sia attiva o sia impostata una configurazione WebRTC propria."
+   },
+   "cites": [
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "4333",
+     "path": "meshcentral.js",
+     "quote": "if (args.datapath) { datapath = args.datapath; }"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "4337",
+     "path": "meshcentral.js",
+     "quote": "var config = {}, configFilePath = path.join(datapath, 'config.json');"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "4438",
+     "path": "meshcentral.js",
+     "quote": "install --save-exact --no-audit --no-optional --omit=optional"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "1779",
+     "path": "meshcentral.js",
+     "quote": "stun:stun.l.google.com:19302"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Node.js version 22.21.1 or later, as stated in package.json. By default the site answers on port 443, and the server also uses port 80 (redirport) and port 4433 (mpsport).",
+    "it": "Serve Node.js nella versione 22.21.1 o successiva, come indicato in package.json. Di default il sito risponde sulla porta 443, e il server usa anche la porta 80 (redirport) e la porta 4433 (mpsport)."
+   },
+   "cites": [
+    {
+     "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+     "lines": "59",
+     "path": "package.json",
+     "quote": "\"node\": \">=22.21.1\""
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "1767",
+     "path": "meshcentral.js",
+     "quote": "if (obj.args.port == null || typeof obj.args.port != 'number') { obj.args.port = 443; }"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "1772",
+     "path": "meshcentral.js",
+     "quote": "if (obj.args.redirport == null) obj.args.redirport = 80;"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "1769",
+     "path": "meshcentral.js",
+     "quote": "if (obj.args.mpsport == null || typeof obj.args.mpsport != 'number') obj.args.mpsport = 4433;"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "meshcentral",
+ "model": "claude-haiku-5-5",
+ "release": "1.3.2",
+ "repo": "https://github.com/Ylianst/MeshCentral",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "1090",
+       "path": "meshcentral.js",
+       "quote": "require('./db.js').CreateDB(obj,"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "995",
+       "path": "meshcentral.js",
+       "quote": "obj.StartEx = async function () {"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "1561",
+       "path": "meshcentral.js",
+       "quote": "obj.StartEx1b = async function () {"
+      }
+     ],
+     "text": {
+      "en": "`StartEx` opens the database with `CreateDB`, then reaches `StartEx1b`.",
+      "it": "`StartEx` apre il database con `CreateDB`, poi arriva a `StartEx1b`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd891e936a00ce92bd9ef9c3da99be2dd6e43f92",
+       "lines": "122",
+       "path": "webserver.js",
+       "quote": "module.exports.CreateWebServer = function (parent, db, args, certificates, doneFunc) {"
+      },
+      {
+       "blob": "dd891e936a00ce92bd9ef9c3da99be2dd6e43f92",
+       "lines": "159",
+       "path": "webserver.js",
+       "quote": "obj.app = obj.express();"
+      },
+      {
+       "blob": "dd891e936a00ce92bd9ef9c3da99be2dd6e43f92",
+       "lines": "132",
+       "path": "webserver.js",
+       "quote": "obj.exphbs = require('express-handlebars');"
+      }
+     ],
+     "text": {
+      "en": "`CreateWebServer` in webserver.js creates `obj.app` and loads express-handlebars for the pages.",
+      "it": "`CreateWebServer` in webserver.js crea `obj.app` e carica express-handlebars per le pagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "773",
+       "path": "meshcentral.js",
+       "quote": "obj.getLatestServerVersion = function (callback) {"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "782",
+       "path": "meshcentral.js",
+       "quote": "view meshcentral dist-tags.latest"
+      }
+     ],
+     "text": {
+      "en": "`getLatestServerVersion` runs npm view on the meshcentral package to read `dist-tags.latest`.",
+      "it": "`getLatestServerVersion` lancia npm view sul pacchetto meshcentral per leggere `dist-tags.latest`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "696",
+       "path": "meshcentral.js",
+       "quote": "ERROR: MeshCentral failed with critical error, check mesherrors.txt. Restarting in 5 seconds..."
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "697",
+       "path": "meshcentral.js",
+       "quote": "setTimeout(function () { obj.launchChildServer(startArgs); }, 5000);"
+      }
+     ],
+     "text": {
+      "en": "After a critical error, `launchChildServer` tries to start again after 5 seconds, if automatic restart is enabled.",
+      "it": "Dopo un errore critico, `launchChildServer` riprova l'avvio dopo 5 secondi, se il riavvio automatico è attivo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "2",
+       "path": "meshcentral.js",
+       "quote": "@description MeshCentral main module"
+      },
+      {
+       "blob": "1fc8020e5bef9fbf7aae188e6d7a32d65e1bcbbf",
+       "lines": "2",
+       "path": "meshrelay.js",
+       "quote": "@description MeshCentral connection relay module"
+      }
+     ],
+     "text": {
+      "en": "meshcentral.js is the main module of the server, and meshrelay.js handles connection forwarding.",
+      "it": "meshcentral.js è il modulo principale del server, e meshrelay.js gestisce l'inoltro delle connessioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dd891e936a00ce92bd9ef9c3da99be2dd6e43f92",
+       "lines": "132",
+       "path": "webserver.js",
+       "quote": "obj.exphbs = require('express-handlebars');"
+      },
+      {
+       "blob": "dd891e936a00ce92bd9ef9c3da99be2dd6e43f92",
+       "lines": "159",
+       "path": "webserver.js",
+       "quote": "obj.app = obj.express();"
+      }
+     ],
+     "text": {
+      "en": "The web pages are built with Express and with Handlebars templates.",
+      "it": "Le pagine web sono costruite con Express e con Handlebars per i modelli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "104",
+       "path": "meshcentral.js",
+       "quote": "obj.datapath = obj.path.join(__dirname, '../meshcentral-data');"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "105",
+       "path": "meshcentral.js",
+       "quote": "obj.filespath = obj.path.join(__dirname, '../meshcentral-files');"
+      }
+     ],
+     "text": {
+      "en": "The data and file folders are set up next to the program folder.",
+      "it": "Le cartelle dei dati e dei file sono previste accanto alla cartella del programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+       "lines": "45",
+       "path": "package.json",
+       "quote": "\"express\": \"4.22.2\","
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "4368",
+       "path": "meshcentral.js",
+       "quote": "function InstallModules(modules, args, func) {"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "4438",
+       "path": "meshcentral.js",
+       "quote": "install --save-exact --no-audit --no-optional --omit=optional"
+      }
+     ],
+     "text": {
+      "en": "package.json lists dependencies with a fixed version number, for example express 4.22.2, and the code can also install other missing modules with npm install.",
+      "it": "package.json elenca le dipendenze con un numero di versione fisso, per esempio express 4.22.2, e il codice può installare anche altri moduli mancanti con npm install."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "36",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "normalizeTheme: normalizeTheme,"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "37",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "getThemeHref: getThemeHref,"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "38",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "isDarkBaseTheme: isDarkBaseTheme,"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "39",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "applyTheme: applyTheme"
+      }
+     ],
+     "text": {
+      "en": "MeshCentralTheme exposes `normalizeTheme`, `getThemeHref`, `isDarkBaseTheme` and `applyTheme`.",
+      "it": "MeshCentralTheme espone `normalizeTheme`, `getThemeHref`, `isDarkBaseTheme` e `applyTheme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "2",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "var darkBaseThemes = { cyborg: true, darkly: true, solar: true, vapor: true };"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "25",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "function isDarkBaseTheme(theme) {"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "26",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "return darkBaseThemes[normalizeTheme(theme)] === true;"
+      }
+     ],
+     "text": {
+      "en": "`darkBaseThemes` lists the themes cyborg, darkly, solar and vapor as dark, and `isDarkBaseTheme` checks that list.",
+      "it": "`darkBaseThemes` elenca come scuri i temi cyborg, darkly, solar e vapor, e `isDarkBaseTheme` lo verifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "12",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "function normalizeTheme(theme) {"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "13",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "if ((typeof theme !== \"string\") || !/^[a-z0-9_-]+$/i.test(theme)) return \"default\";"
+      }
+     ],
+     "text": {
+      "en": "`normalizeTheme` accepts names made of letters, digits, underscores and hyphens, otherwise it returns `default`.",
+      "it": "`normalizeTheme` accetta nomi formati da lettere, cifre, underscore e trattino, altrimenti restituisce `default`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "52",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "$(\".select2\").select2({"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "53",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "theme: \"bootstrap-5\","
+      }
+     ],
+     "text": {
+      "en": "Elements with the `select2` class are initialized with the `bootstrap-5` theme.",
+      "it": "Gli elementi con classe `select2` vengono inizializzati con il tema `bootstrap-5`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "17",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "Build the Bootswatch stylesheet URL for a normalized theme key."
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "21",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "return \"styles/themes/\" + safeTheme + \"/bootstrap-min.css\";"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "31",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "document.getElementById(\"theme-stylesheet\")"
+      }
+     ],
+     "text": {
+      "en": "The theme-switcher.js script loads Bootswatch themes into the page stylesheet identified by the theme-stylesheet id.",
+      "it": "Lo script theme-switcher.js carica temi Bootswatch sul foglio di stile della pagina, identificato dall'id theme-stylesheet."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "46",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "const savedTheme = localStorage.getItem(\"theme\");"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "48",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "MeshCentralTheme.applyTheme(savedTheme);"
+      }
+     ],
+     "text": {
+      "en": "When the page opens, the code reads the saved theme from the browser and applies it.",
+      "it": "All'apertura della pagina, il codice legge dal browser il tema salvato e lo applica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b65cd6d3738e5760e0e3f02760e39d5dd84914f2",
+       "lines": "40",
+       "path": "public/styles/style.css",
+       "quote": ".night #container {"
+      },
+      {
+       "blob": "b65cd6d3738e5760e0e3f02760e39d5dd84914f2",
+       "lines": "23",
+       "path": "public/styles/style.css",
+       "quote": ".night .collapseImage {"
+      }
+     ],
+     "text": {
+      "en": "The night class, defined in style.css, changes the main container and the collapsible icons. The cited lines do not show which pages apply the class.",
+      "it": "La classe night, definita in style.css, cambia il contenitore principale e le icone collassabili. Le righe citate non mostrano su quali pagine la classe viene applicata."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "995",
+       "path": "meshcentral.js",
+       "quote": "obj.StartEx = async function () {"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "1090",
+       "path": "meshcentral.js",
+       "quote": "require('./db.js').CreateDB(obj,"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "1552",
+       "path": "meshcentral.js",
+       "quote": "config = obj.config = getConfig(obj.args.vault == null);"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "1561",
+       "path": "meshcentral.js",
+       "quote": "obj.StartEx1b = async function () {"
+      }
+     ],
+     "text": {
+      "en": "`StartEx` opens the database with `CreateDB`, then reads the configuration with `getConfig` and calls `StartEx1b`.",
+      "it": "`StartEx` apre il database con `CreateDB`, poi rilegge la configurazione con `getConfig` e chiama `StartEx1b`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa5f05b888ed2b75c59a297472ce42fef9549f53",
+       "lines": "28",
+       "path": "db.js",
+       "quote": "module.exports.CreateDB = function (parent, func) {"
+      },
+      {
+       "blob": "aa5f05b888ed2b75c59a297472ce42fef9549f53",
+       "lines": "38",
+       "path": "db.js",
+       "quote": "const DB_LIST = ['None', 'NeDB', 'MongoJS', 'MongoDB', 'MariaDB', 'MySQL', 'PostgreSQL', 'AceBase', 'SQLite'];"
+      }
+     ],
+     "text": {
+      "en": "`CreateDB` in db.js builds the database, and `DB_LIST` names eight database types, from NeDB to SQLite.",
+      "it": "`CreateDB` in db.js costruisce il database, e `DB_LIST` elenca otto tipi di database, da NeDB a SQLite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5fe79fba5305fe2b42a2c808631d6dc0c71d447",
+       "lines": "38",
+       "path": "meshagent.js",
+       "quote": "module.exports.CreateMeshAgent = function (parent, db, ws, req, args, domain) {"
+      },
+      {
+       "blob": "c5fe79fba5305fe2b42a2c808631d6dc0c71d447",
+       "lines": "49",
+       "path": "meshagent.js",
+       "quote": "obj.remoteaddr = req.clientIp;"
+      }
+     ],
+     "text": {
+      "en": "`CreateMeshAgent` receives the WebSocket connection `ws` and stores the client address in `remoteaddr`.",
+      "it": "`CreateMeshAgent` riceve la connessione WebSocket `ws` e salva l'indirizzo del client in `remoteaddr`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8c492af1a6b76e1dcfe470e52dce2c20e9b0e0da",
+       "lines": "28",
+       "path": "pass.js",
+       "quote": "exports.hash = function (pwd, salt, fn, tag) {"
+      },
+      {
+       "blob": "8c492af1a6b76e1dcfe470e52dce2c20e9b0e0da",
+       "lines": "17",
+       "path": "pass.js",
+       "quote": "const iterations = 12000;"
+      },
+      {
+       "blob": "8c492af1a6b76e1dcfe470e52dce2c20e9b0e0da",
+       "lines": "31",
+       "path": "pass.js",
+       "quote": "crypto.pbkdf2(pwd, salt, iterations, len, 'sha384', function (err, hash) { fn(err, hash.toString('base64'), tag); });"
+      }
+     ],
+     "text": {
+      "en": "`exports.hash` in pass.js derives the password hash with `pbkdf2` and with `iterations` set to 12000.",
+      "it": "`exports.hash` in pass.js deriva l'hash della password con `pbkdf2` e con `iterations` pari a 12000."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
+       "lines": "17",
+       "path": "package.json",
+       "quote": "Web based remote computer management server"
+      }
+     ],
+     "text": {
+      "en": "MeshCentral is a web server for managing remote computers from a browser.",
+      "it": "MeshCentral è un server web per gestire computer a distanza da un browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5fe79fba5305fe2b42a2c808631d6dc0c71d447",
+       "lines": "37",
+       "path": "meshagent.js",
+       "quote": "Construct a MeshAgent object, called upon connection"
+      },
+      {
+       "blob": "c5fe79fba5305fe2b42a2c808631d6dc0c71d447",
+       "lines": "38",
+       "path": "meshagent.js",
+       "quote": "module.exports.CreateMeshAgent = function (parent, db, ws, req, args, domain) {"
+      }
+     ],
+     "text": {
+      "en": "When an agent connects to the server, the server creates an object that represents it.",
+      "it": "Quando un agente si collega al server, il server crea un oggetto che lo rappresenta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "190",
+       "path": "meshcentral.js",
+       "quote": "Place all settings into arguments"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "190",
+       "path": "meshcentral.js",
+       "quote": "obj.args[i] = obj.config.settings[i];"
+      }
+     ],
+     "text": {
+      "en": "The server copies the settings from the configuration file into its startup arguments, and the code says the arguments take precedence.",
+      "it": "Il server copia le impostazioni del file di configurazione negli argomenti di avvio, e il codice dice che gli argomenti hanno la precedenza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c5fe79fba5305fe2b42a2c808631d6dc0c71d447",
+       "lines": "58",
+       "path": "meshagent.js",
+       "quote": "ws._socket.setTimeout(args.agentidletimeout, function () { obj.close(1); });"
+      }
+     ],
+     "text": {
+      "en": "If an agent stays idle for too long, the server closes its connection.",
+      "it": "Se un agente resta fermo troppo a lungo, il server chiude la sua connessione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.3.2"
+}

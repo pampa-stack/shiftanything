@@ -1,0 +1,519 @@
+{
+ "checked": {
+  "commit": "1b6b6e246e51d33ee38249cebaa6e9ed08297280",
+  "content_sha256": "177c6c844b59f98acd72606d64d2ac9864b0b78d074261fd487bb7522db1c6db"
+ },
+ "commit": "1b6b6e246e51d33ee38249cebaa6e9ed08297280",
+ "faq": [
+  {
+   "answer": {
+    "en": "It translates manga pages: it finds the text, reads it, erases it from the image and writes the translation in its place.",
+    "it": "Serve a tradurre le pagine dei manga: trova il testo, lo legge, lo cancella dall'immagine e scrive la traduzione al suo posto."
+   },
+   "cites": [
+    {
+     "blob": "c4743eb1ecf1ce16822022c878ac3a2a0f70c061",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Koharu introduces a local-first workflow for manga translation"
+    },
+    {
+     "blob": "00297b9070831a210acff5c396c489594c4e0459",
+     "lines": "24",
+     "path": "crates/koharu-pipeline/README.md",
+     "quote": "any of detect, recognize, inpaint, and translate"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are kept in the config.toml file, inside the hidden .koharu folder in your home folder. Error and crash reports go to Sentry. Release builds check for updates on GitHub at startup, and model weights download from Hugging Face.",
+    "it": "Le impostazioni stanno nel file config.toml, dentro la cartella nascosta .koharu nella cartella personale. Le segnalazioni di errore e di crash vanno a Sentry. Le build di release controllano gli aggiornamenti su GitHub all'avvio, e i pesi dei modelli si scaricano da Hugging Face."
+   },
+   "cites": [
+    {
+     "blob": "ea8cb01e1284e4aecf1952679bd89d53cd223dfa",
+     "lines": "20",
+     "path": "crates/koharu-config/README.md",
+     "quote": "`~/.koharu/config.toml`, a table per component"
+    },
+    {
+     "blob": "0d653ded160bb43b1edb2c12f23c247a1fb138e2",
+     "lines": "6",
+     "path": "packages/docs/privacy.mdx",
+     "quote": "to identify errors, diagnose crashes, and improve reliability"
+    },
+    {
+     "blob": "c9cf4fb98838d329278fc95401cda4264f12e5e5",
+     "lines": "47",
+     "path": "packages/docs/installation.mdx",
+     "quote": "Release builds check a signed GitHub release feed once at startup."
+    },
+    {
+     "blob": "c9cf4fb98838d329278fc95401cda4264f12e5e5",
+     "lines": "37",
+     "path": "packages/docs/installation.mdx",
+     "quote": "model weights and fonts come from Hugging Face"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a supported graphics card with a working driver: without a supported GPU the models do not run. You do not have to install a CUDA or ROCm SDK separately.",
+    "it": "Serve una scheda grafica supportata con un driver funzionante: senza una GPU supportata i modelli non girano. Non serve installare a parte un SDK CUDA o ROCm."
+   },
+   "cites": [
+    {
+     "blob": "890305d6e0de0235fd1204ecabdbba73afbcf3e8",
+     "lines": "8",
+     "path": "packages/docs/hardware.mdx",
+     "quote": "There is no CPU-only mode: without a supported GPU, models don't run."
+    },
+    {
+     "blob": "890305d6e0de0235fd1204ecabdbba73afbcf3e8",
+     "lines": "8",
+     "path": "packages/docs/hardware.mdx",
+     "quote": "it needs a working graphics driver even to open a project"
+    },
+    {
+     "blob": "890305d6e0de0235fd1204ecabdbba73afbcf3e8",
+     "lines": "6",
+     "path": "packages/docs/hardware.mdx",
+     "quote": "you don't need a CUDA or ROCm SDK installed to run a release"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "koharu",
+ "model": "claude-haiku-5-5",
+ "release": "0.102.2",
+ "repo": "https://github.com/koharu-rs/koharu",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2667bcaba8fd44b9174f79e4ba42de0dc03cb621",
+       "lines": "7",
+       "path": "crates/koharu/README.md",
+       "quote": "its window and its commands, is `koharu-desktop`."
+      },
+      {
+       "blob": "2667bcaba8fd44b9174f79e4ba42de0dc03cb621",
+       "lines": "6",
+       "path": "crates/koharu/README.md",
+       "quote": "the process can: crash reporting, the logs, the console"
+      }
+     ],
+     "text": {
+      "en": "The `koharu-desktop` crate handles the window and the commands, while the `koharu` crate starts the process and handles reporting, logs and closing after a panic.",
+      "it": "Il crate `koharu-desktop` gestisce la finestra e i comandi, mentre il crate `koharu` avvia il processo e gestisce segnalazioni, log e chiusura dopo un panic."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b976c9fd4673ef4723dcbce0fcd33c296fb6b09c",
+       "lines": "3",
+       "path": "crates/koharu-sentry/README.md",
+       "quote": "Sentry for both halves of the app."
+      },
+      {
+       "blob": "b976c9fd4673ef4723dcbce0fcd33c296fb6b09c",
+       "lines": "6",
+       "path": "crates/koharu-sentry/README.md",
+       "quote": "the interface and the native side report as one app"
+      }
+     ],
+     "text": {
+      "en": "`koharu-sentry` joins the web interface and the Rust side into one reporting setup, so reports share the same context.",
+      "it": "`koharu-sentry` unisce interfaccia web e parte Rust in un solo sistema di segnalazione, così i report mostrano lo stesso contesto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "860f4a191ce88a95e7f342f8084a8ee5246defb5",
+       "lines": "22",
+       "path": "packages/koharu/instrumentation-client.ts",
+       "quote": "Every command runs in a span, timing its round trip"
+      },
+      {
+       "blob": "860f4a191ce88a95e7f342f8084a8ee5246defb5",
+       "lines": "24",
+       "path": "packages/koharu/instrumentation-client.ts",
+       "quote": "setRunner((command, invoke) =>"
+      }
+     ],
+     "text": {
+      "en": "The `setRunner` call wraps IPC calls in a Sentry span that times their round trip.",
+      "it": "Il comando `setRunner` avvolge le chiamate IPC in uno span di Sentry, che ne misura il tempo di andata e ritorno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "860f4a191ce88a95e7f342f8084a8ee5246defb5",
+       "lines": "13",
+       "path": "packages/koharu/instrumentation-client.ts",
+       "quote": "Sentry.replayIntegration({ maskAllText: false, maskAllInputs: false, blockAllMedia: false })"
+      }
+     ],
+     "text": {
+      "en": "The interface records replay sessions without masking text or input fields.",
+      "it": "L'interfaccia registra le sessioni di replay senza mascherare testo né campi di input."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4a012334a3628a9b82dde36e5704b5a2101e70f3",
+       "lines": "22",
+       "path": "Cargo.toml",
+       "quote": "koharu-config = { path"
+      },
+      {
+       "blob": "4a012334a3628a9b82dde36e5704b5a2101e70f3",
+       "lines": "33",
+       "path": "Cargo.toml",
+       "quote": "koharu-pipeline = { path"
+      },
+      {
+       "blob": "860f4a191ce88a95e7f342f8084a8ee5246defb5",
+       "lines": "1",
+       "path": "packages/koharu/instrumentation-client.ts",
+       "quote": "import * as Sentry from '@sentry/nextjs'"
+      }
+     ],
+     "text": {
+      "en": "The project is split into several Rust packages, each in a folder under crates, plus the interface written in TypeScript.",
+      "it": "Il progetto è diviso in più pacchetti Rust, ciascuno in una cartella dentro crates, più l'interfaccia scritta in TypeScript."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f7c9a5432269579cc3643ab2d4961c857b0f5dd",
+       "lines": "8",
+       "path": "crates/koharu/tauri.conf.json",
+       "quote": "bun run --filter @koharu/app build"
+      }
+     ],
+     "text": {
+      "en": "The desktop app is built with Tauri, and the interface build command runs through bun.",
+      "it": "L'app desktop è costruita con Tauri, e il comando di build dell'interfaccia passa da bun."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2667bcaba8fd44b9174f79e4ba42de0dc03cb621",
+       "lines": "19",
+       "path": "crates/koharu/README.md",
+       "quote": "Sentry starts first, with everything on: every error"
+      },
+      {
+       "blob": "2667bcaba8fd44b9174f79e4ba42de0dc03cb621",
+       "lines": "24",
+       "path": "crates/koharu/README.md",
+       "quote": "A failure while the app starts is the one nothing else would see"
+      }
+     ],
+     "text": {
+      "en": "At startup the program starts error reporting first, so a failure during startup is recorded as well.",
+      "it": "All'avvio il programma attiva per primo il sistema di segnalazione degli errori, così anche un errore durante l'avvio viene registrato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "67bbf823c999e6b832c626b6821810717f0f2078",
+       "lines": "58",
+       "path": "packages/ui/src/styles/globals.css",
+       "quote": "--primary: oklch(0.645 0.246 16.439); /* rose-500 */"
+      },
+      {
+       "blob": "67bbf823c999e6b832c626b6821810717f0f2078",
+       "lines": "79",
+       "path": "packages/ui/src/styles/globals.css",
+       "quote": "--sidebar-accent: oklch(0.971 0.015 12.422); /* rose-50 */"
+      }
+     ],
+     "text": {
+      "en": "The ui package defines its tokens in `globals.css` as CSS variables, with oklch colours and the rose scale for accents.",
+      "it": "Il pacchetto ui definisce i token in `globals.css` come variabili CSS, con colori in oklch e la scala rosa per gli accenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18815fc0d11c423ce262524f6217528470ce02d8",
+       "lines": "1",
+       "path": "packages/koharu/app/globals.css",
+       "quote": "@import '@koharu/ui/globals.css';"
+      },
+      {
+       "blob": "18815fc0d11c423ce262524f6217528470ce02d8",
+       "lines": "13",
+       "path": "packages/koharu/app/globals.css",
+       "quote": "--primary: #d85b6a;"
+      },
+      {
+       "blob": "67bbf823c999e6b832c626b6821810717f0f2078",
+       "lines": "58",
+       "path": "packages/ui/src/styles/globals.css",
+       "quote": "--primary: oklch(0.645 0.246 16.439); /* rose-500 */"
+      }
+     ],
+     "text": {
+      "en": "The app imports these tokens from `globals.css` and redefines the same variables with its own values in the root and dark rules.",
+      "it": "L'app importa questi token da `globals.css` e ridefinisce le stesse variabili con valori propri nelle regole radice e in quelle scure."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e3af71f486927ef654317f9f482ece8e556e027",
+       "lines": "36",
+       "path": "packages/koharu/components/controls/ColorWell.tsx",
+       "quote": "export function ColorWell(props: ColorWellProps) {"
+      },
+      {
+       "blob": "8e3af71f486927ef654317f9f482ece8e556e027",
+       "lines": "31",
+       "path": "packages/koharu/components/controls/ColorWell.tsx",
+       "quote": "allowTransparent: true"
+      }
+     ],
+     "text": {
+      "en": "The `ColorWell` component accepts a null value, meaning transparent, when `allowTransparent` is set.",
+      "it": "Il componente `ColorWell` accetta un valore nullo, che indica il trasparente, quando `allowTransparent` è attivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b6402b66df7f8687a557d851a534372b7a84cc20",
+       "lines": "1",
+       "path": "packages/koharu/lib/color.ts",
+       "quote": "import { clampRgb, formatHex, rgb } from 'culori'"
+      },
+      {
+       "blob": "b6402b66df7f8687a557d851a534372b7a84cc20",
+       "lines": "7",
+       "path": "packages/koharu/lib/color.ts",
+       "quote": "export function toRgba(color: string): Rgba {"
+      }
+     ],
+     "text": {
+      "en": "`toRgba` turns a CSS colour in any notation into straight RGBA from 0 to 1 in sRGB, using `culori`.",
+      "it": "`toRgba` converte un colore CSS in RGBA sRGB da 0 a 1 con `culori`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "18815fc0d11c423ce262524f6217528470ce02d8",
+       "lines": "13",
+       "path": "packages/koharu/app/globals.css",
+       "quote": "--primary: #d85b6a;"
+      },
+      {
+       "blob": "18815fc0d11c423ce262524f6217528470ce02d8",
+       "lines": "60",
+       "path": "packages/koharu/app/globals.css",
+       "quote": "--primary: #f07b89;"
+      }
+     ],
+     "text": {
+      "en": "The main colour is a pink in both the light theme and the dark theme.",
+      "it": "Il colore principale è un rosa, sia nel tema chiaro sia in quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "18815fc0d11c423ce262524f6217528470ce02d8",
+       "lines": "28",
+       "path": "packages/koharu/app/globals.css",
+       "quote": "--surface-titlebar: #fff6f7;"
+      },
+      {
+       "blob": "18815fc0d11c423ce262524f6217528470ce02d8",
+       "lines": "34",
+       "path": "packages/koharu/app/globals.css",
+       "quote": "--surface-canvas: #ffffff;"
+      }
+     ],
+     "text": {
+      "en": "Surfaces such as the title bar, the panel and the work area each have a colour for each theme.",
+      "it": "Le superfici, come la barra del titolo, il pannello e l'area di lavoro, hanno un colore per ciascun tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e3af71f486927ef654317f9f482ece8e556e027",
+       "lines": "141",
+       "path": "packages/koharu/components/controls/ColorWell.tsx",
+       "quote": "onChangeEnd={set}"
+      },
+      {
+       "blob": "8e3af71f486927ef654317f9f482ece8e556e027",
+       "lines": "151",
+       "path": "packages/koharu/components/controls/ColorWell.tsx",
+       "quote": "aria-label={t('colorPicker.hexCode')}"
+      },
+      {
+       "blob": "8e3af71f486927ef654317f9f482ece8e556e027",
+       "lines": "52",
+       "path": "packages/koharu/components/controls/ColorWell.tsx",
+       "quote": "const recent = useColorHistory((state) => state.colors)"
+      }
+     ],
+     "text": {
+      "en": "The colour picker has a selection area, a field for the hex code and a row of recently used colours.",
+      "it": "Il selettore colore ha un'area di scelta, un campo per il codice esadecimale e una fila di colori usati di recente."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "00297b9070831a210acff5c396c489594c4e0459",
+       "lines": "19",
+       "path": "crates/koharu-pipeline/README.md",
+       "quote": "A request is a target, a set of stages, and optionally settings for that run"
+      }
+     ],
+     "text": {
+      "en": "The `koharu-pipeline` crate takes requests with a target, one or more stages and optional settings for that run.",
+      "it": "Il crate `koharu-pipeline` riceve richieste con un bersaglio, uno o più stadi e impostazioni facoltative valide per quella esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00297b9070831a210acff5c396c489594c4e0459",
+       "lines": "309",
+       "path": "crates/koharu-pipeline/README.md",
+       "quote": "`detector.model` | `koharu-layout-highres`"
+      }
+     ],
+     "text": {
+      "en": "In the settings table, the detector uses the `koharu-layout-highres` model by default, chosen by the `detector.model` key.",
+      "it": "Nella tabella delle impostazioni, il rilevatore usa di default il modello `koharu-layout-highres`, scelto dalla chiave `detector.model`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea8cb01e1284e4aecf1952679bd89d53cd223dfa",
+       "lines": "20",
+       "path": "crates/koharu-config/README.md",
+       "quote": "`~/.koharu/config.toml`, a table per component"
+      },
+      {
+       "blob": "ea8cb01e1284e4aecf1952679bd89d53cd223dfa",
+       "lines": "22",
+       "path": "crates/koharu-config/README.md",
+       "quote": "from the file every time, with no cache to go stale"
+      }
+     ],
+     "text": {
+      "en": "Settings live in `config.toml`, one table per component, and are read from the file with no cache.",
+      "it": "Le impostazioni sono in `config.toml`, una tabella per componente, e si leggono dal file senza cache."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c4743eb1ecf1ce16822022c878ac3a2a0f70c061",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "Koharu introduces a local-first workflow for manga translation"
+      },
+      {
+       "blob": "c4743eb1ecf1ce16822022c878ac3a2a0f70c061",
+       "lines": "24",
+       "path": "README.md",
+       "quote": "Koharu runs its vision models and LLMs"
+      }
+     ],
+     "text": {
+      "en": "Koharu translates manga pages, which are Japanese comics. The models that read the images run locally, on your computer.",
+      "it": "Koharu è un programma che traduce le pagine dei manga, cioè i fumetti giapponesi. I modelli che leggono le immagini girano in locale, sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00297b9070831a210acff5c396c489594c4e0459",
+       "lines": "24",
+       "path": "crates/koharu-pipeline/README.md",
+       "quote": "any of detect, recognize, inpaint, and translate"
+      },
+      {
+       "blob": "00297b9070831a210acff5c396c489594c4e0459",
+       "lines": "49",
+       "path": "crates/koharu-pipeline/README.md",
+       "quote": "Each stage reads a page, runs its model, and writes its results"
+      }
+     ],
+     "text": {
+      "en": "The work is split into steps: find the boxes with text, read the words, erase the original text and write the translation.",
+      "it": "Il lavoro si divide in fasi: trovare i riquadri con il testo, leggere le parole, cancellare il testo originale e scrivere la traduzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00297b9070831a210acff5c396c489594c4e0459",
+       "lines": "238",
+       "path": "crates/koharu-pipeline/README.md",
+       "quote": "Translation is one conversation per open project"
+      },
+      {
+       "blob": "00297b9070831a210acff5c396c489594c4e0459",
+       "lines": "238-239",
+       "path": "crates/koharu-pipeline/README.md",
+       "quote": "a turn per page in page order"
+      }
+     ],
+     "text": {
+      "en": "Translation uses one conversation per open project, with one page at a time in page order.",
+      "it": "La traduzione usa una conversazione per progetto aperto, con una pagina per volta nell'ordine delle pagine."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "0.102.2"
+}

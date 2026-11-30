@@ -1,0 +1,8 @@
+# The guest for Cardinal: the minimal image plus a sound server with a silent output, as a test tool. Cardinal's own start
+# file exits when it finds no audio output ("Native audio driver was unable to start"); a desktop always has one, a
+# container has none, so the cycle gives it PulseAudio with a null sink (`ARCHIVI_AUDIO=1`, see mostra.sh).
+FROM shift-archivi-min
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends pulseaudio && rm -rf /var/lib/apt/lists/*
+USER qa

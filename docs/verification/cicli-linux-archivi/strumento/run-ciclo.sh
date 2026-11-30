@@ -8,6 +8,7 @@
 #      ARCHIVI_KEEP_FILES  files of the app folder the layout keeps (`keep`): edited by the cycle, hashed before and after the update and the removal;
 #      ARCHIVI_LAUNCH_ARGS  arguments of the two opens; ARCHIVI_IMAGE  the guest image (default shift-archivi-min);
 #      ARCHIVI_IDENTITY  the file that differs between the versions (as given to prepara.sh);
+#      ARCHIVI_AUDIO=1  start a sound server with a silent output in the guest (image `shift-archivi-audio`);
 #      ARCHIVI_BROWSER  the browser an app opens its page in (the guest has one only for the web apps);
 #      ARCHIVI_PROBE_IN_GUEST=1  run install, update and remove in the guest too (an app that needs programs the host doesn't have);
 #      ARCHIVI_AFTER  a script of this folder run in the guest once the window is up (a first-start question to answer): `<script> <phase> <window id>`;
@@ -63,7 +64,7 @@ show() {
         -e BROWSER="${ARCHIVI_BROWSER:-}" -e WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 -e WEBKIT_DISABLE_COMPOSITING_MODE=1 -e WEBKIT_DISABLE_DMABUF_RENDERER=1 -e GDK_BACKEND=x11 \
         -e HOME="$home" -e XDG_CONFIG_HOME="$home/config" -e XDG_DATA_HOME="$home/data" -e XDG_CACHE_HOME="$home/cache" \
         -e XDG_STATE_HOME="$home/state" -e XDG_RUNTIME_DIR="$home/runtime" -e TMPDIR=/tmp \
-        -e PROBE="$bin" -e OUT="$proof/out" -e ARCHIVI_AFTER="${ARCHIVI_AFTER:-}" -e ARCHIVI_LAUNCH_ARGS="${ARCHIVI_LAUNCH_ARGS:-}" \
+        -e PROBE="$bin" -e OUT="$proof/out" -e ARCHIVI_AFTER="${ARCHIVI_AFTER:-}" -e ARCHIVI_AUDIO="${ARCHIVI_AUDIO:-}" -e ARCHIVI_LAUNCH_ARGS="${ARCHIVI_LAUNCH_ARGS:-}" \
         -e ARCHIVI_MIN_AREA="${ARCHIVI_MIN_AREA:-100000}" -e ARCHIVI_STABLE="${ARCHIVI_STABLE:-6}" -e ARCHIVI_SPREAD="${ARCHIVI_SPREAD:-0.005}" \
         "$image" dbus-run-session -- bash /mostra.sh "$id" "$phase" "$settle" || status=$?
     say "CONTAINER $phase exit=$status"

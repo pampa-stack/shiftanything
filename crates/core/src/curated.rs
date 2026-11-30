@@ -4023,6 +4023,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     crate::archivi_linux::TASKEXPLORER,
     crate::archivi_linux::OPENREFINE,
     crate::archivi_linux::TEXTGEN,
+    crate::archivi_linux::CARDINAL,
     AIONUI,
     RUFFLE,
     SIGIL,

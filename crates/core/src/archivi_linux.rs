@@ -147,6 +147,28 @@ pub const TEXTGEN: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Cardinal.
+pub const CARDINAL: crate::CraftApp = crate::CraftApp {
+    id: "cardinal",
+    name: "Cardinal",
+    tagline: "Patch a virtual modular synthesizer, including in the standalone application",
+    repo: "DISTRHO/Cardinal",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 133, 190],
+    ink_light: [30, 80, 130],
+    ink_dark: [150, 200, 240],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "DISTRHO",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://cardinal.kx.studio/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 // ARCHIVE-IDENTITIES-END
 
 /// What the archive ships in `user_data/` and in each of its folders: the user adds models, characters, presets, LoRAs,
@@ -330,6 +352,34 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "textgen-portable-4.9-linux-cpu.tar.gz",
                 size: 322_350_266,
                 sha256: "b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa",
+            },
+        ],
+    },
+    // Cardinal's archive has no wrapper folder: the plugin bundles (CLAP, LV2, VST2, VST3) sit next to the standalone
+    // `CardinalNative` and `CardinalJACK`, 57,000 entries and 3.17 GB once unpacked, no links. The app folder is all of
+    // it (`flat`), and the program the launcher starts is `CardinalNative`. Patches and settings are written outside.
+    ArchiveRecipe {
+        id: "cardinal",
+        repo: "DISTRHO/Cardinal",
+        layout: ArchiveLayout { entry: "CardinalNative", keep: &[], user_folders: &[], libraries: &NO_LIBRARIES, plain_path_only: false },
+        icon: None,
+        categories: "AudioVideo;Audio;Midi;",
+        wm_class: Some("DISTRHO-Cardinal"),
+        programs: &[],
+        limits: Limits { entries: 58_000, bytes: 3_300_000_000 },
+        flat: true,
+        receipts: &[
+            Receipt {
+                tag: "26.01",
+                name: "Cardinal-linux-x86_64-26.01.tar.gz",
+                size: 1_112_002_961,
+                sha256: "7348ca456f416e95550c2d6d378400632ae41c89342b6c5dedea83f0b4b7f439",
+            },
+            Receipt {
+                tag: "26.02",
+                name: "Cardinal-linux-x86_64-26.02.tar.gz",
+                size: 1_113_893_699,
+                sha256: "657df0beeec04184de7359cbd3e173a36eeab78077e1e26da81405632f98ec25",
             },
         ],
     },
@@ -547,6 +597,16 @@ mod tests {
         let linux: Vec<&str> = manifest["linux"]["x64"].as_array().unwrap().iter().filter_map(|id| id.as_str()).collect();
         for recipe in RECIPES {
             assert!(linux.contains(&recipe.id), "{} has a recipe and a cycle but is not in the Linux manifest", recipe.id);
+        }
+    }
+
+    #[test]
+    fn cardinal_tags_read_as_year_and_month_and_order_by_date() {
+        let version = |tag: &str| release_tag_version("DISTRHO/Cardinal", tag);
+        assert!(version("26.01") < version("26.02") && version("26.02") < version("27.01"));
+        assert!(version("26.01").is_some());
+        for tag in ["26.2", "v26.02", "26.02.1", "2026.02", "26.0a", "26", ""] {
+            assert_eq!(version(tag), None, "{tag}");
         }
     }
 

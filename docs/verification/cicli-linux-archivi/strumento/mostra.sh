@@ -16,6 +16,17 @@ mkdir -p "$out"
 Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp -ac > "$out/$phase-xvfb.log" 2>&1 &
 for ((n=0;n<50;n++)); do xdotool getdisplaygeometry >/dev/null 2>&1 && break; sleep .2; done
 xfwm4 --compositor=off > "$out/$phase-wm.log" 2>&1 &
+# ARCHIVI_AUDIO=1: a sound server with a silent output, for an app that exits when the machine has no audio output.
+if [[ ${ARCHIVI_AUDIO:-} == 1 ]]; then
+    # The server keeps its socket and state in the guest's own /tmp (empty at every opening): in the profile's runtime
+    # folder the socket path is longer than the 108 characters a unix socket allows, and the first opening's leftovers stay.
+    export PULSE_RUNTIME_PATH=/tmp/pulse-run PULSE_STATE_PATH=/tmp/pulse-state
+    mkdir -p -m700 "$PULSE_RUNTIME_PATH" "$PULSE_STATE_PATH"
+    pulseaudio --start --exit-idle-time=-1 > "$out/$phase-audio.log" 2>&1 || true
+    # The server can take longer than a second to answer on a busy machine: wait for it, up to 60 s.
+    for ((n=0;n<60;n++)); do pactl info > /dev/null 2>&1 && break; sleep 1; done
+    pactl load-module module-null-sink sink_name=silent >> "$out/$phase-audio.log" 2>&1 || true
+fi
 sleep 1
 "$probe" "$id" "$phase" || { echo "FAIL probe $phase"; exit 40; }
 

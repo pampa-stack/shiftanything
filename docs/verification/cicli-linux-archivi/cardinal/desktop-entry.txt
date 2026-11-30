@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cardinal
+Comment=Patch a virtual modular synthesizer, including in the standalone application
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/cardinal/profile/data/shiftanything/apps/cardinal/CardinalNative" %F
+Terminal=false
+Categories=AudioVideo;Audio;Midi;
+StartupWMClass=ai.storyteller.cardinal
+X-ArtCraft-Launcher=true

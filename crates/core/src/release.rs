@@ -934,9 +934,22 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
         zen_release_version(tag)
     } else if repo == crate::curated::GODOT_RELEASES_REPO {
         godot_stable_version(tag)
+    } else if repo == crate::archivi_linux::CARDINAL.repo {
+        cardinal_version(tag)
     } else {
         version::parse(tag)
     }
+}
+
+/// Cardinal's tags are the year and the month, `26.02`: the month has a leading zero, which semver refuses.
+/// The version is `26.2.0`; only a tag that is two digits, a dot and two digits counts.
+fn cardinal_version(tag: &str) -> Option<Version> {
+    let (year, month) = tag.split_once('.')?;
+    let two_digits = |part: &str| part.len() == 2 && part.bytes().all(|b| b.is_ascii_digit());
+    if !two_digits(year) || !two_digits(month) {
+        return None;
+    }
+    Some(Version::new(year.parse().ok()?, month.parse().ok()?, 0))
 }
 
 /// PDF4QT tags its releases with a fourth number that is always 0 (`v1.7.1.0`).

@@ -1,0 +1,16 @@
+.
+./.archivi-ciclo-proof
+./Documents
+./Documents/Cardinal
+./Documents/Cardinal/SurgeXTRack
+./Documents/Cardinal/SurgeXTRack/default-skin.json
+./data
+./data/applications
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/cardinal.end.log
+./data/shiftanything/logs/apps/cardinal.log
+./synthetic.txt

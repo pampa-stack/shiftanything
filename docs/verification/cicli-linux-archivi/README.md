@@ -15,6 +15,7 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 | Task Explorer | v2.0.1 → v2.1.0 | 33.871.448 → 33.317.086 | `68b20f34395f…` → `56da2dc1a360…` | La finestra principale con i grafici e l'albero dei processi del guest ([prima](taskexplorer/previous.png), [dopo](taskexplorer/current.png)); la versione sta nel titolo della finestra, non nell'immagine ([prima](taskexplorer/previous-window.txt), [dopo](taskexplorer/current-window.txt): «TaskExplorer v2.0.1», «TaskExplorer v2.1»). |
 | OpenRefine | 3.10.0 → 3.10.1 | 148.771.610 → 148.777.227 | `bb6eb316f21f…` → `806e38e41592…` | La pagina di OpenRefine nel browser del guest (Epiphany): «Version 3.10.0 [TRUNK]» e poi «Version 3.10-SNAPSHOT [TRUNK]», l'etichetta che l'app dà alla 3.10.1 ([prima](openrefine/previous.png), [dopo](openrefine/current.png)). |
 | textgen | v4.8 → v4.9 | 321.536.231 → 322.350.266 | `668a571315bc…` → `b38b2e09c9d7…` | L'interfaccia di chat nella finestra «TextGen» da 1200×800 ([prima](textgen/previous.png), [dopo](textgen/current.png)); la versione non è scritta nell'immagine: sta nell'SHA-256 di `app/server.py` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni ([prima](textgen/entry-old.sha256), [dopo](textgen/entry-new.sha256)). |
+| Cardinal | 26.01 → 26.02 | 1.112.002.961 → 1.113.893.699 | `7348ca456f41…` → `657df0beeec0…` | Il rack modulare con la patch di partenza; in alto a destra «Cardinal Standalone 26.01» e poi «Cardinal Standalone 26.02» ([prima](cardinal/previous.png), [dopo](cardinal/current.png)). |
 
 ### Filee
 
@@ -82,6 +83,22 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
   La rimozione toglie il programma e lascia `user_data/`, perché sono dati dell'utente.
 - **Aperture.** Senza argomenti, nel guest senza rete. Le catture sono prese quando 3 immagini di fila, a 4 secondi l'una dall'altra, sono uguali: la prima prova, presa troppo presto, mostrava solo «Loading…».
 - **Dimensioni.** 321 MB l'archivio; limiti di scompattamento della ricetta: 26.000 voci e 1.150.000.000 byte.
+
+### Cardinal
+
+- **Che cos'è qui.** Un sintetizzatore modulare. L'archivio non ha una cartella in cima: ha i pacchetti plugin (CLAP, LV2, VST2, VST3), il programma `CardinalNative` e `CardinalJACK`, 57.220 voci e 3,17 GB scompattati, senza collegamenti.
+  La ricetta li installa tutti (`flat`) e fa partire `CardinalNative`, che è un eseguibile autoestraente: al primo avvio si scompatta in `/tmp/Cardinal` e parte da lì (processo `/tmp/Cardinal/Cardinal`).
+  Il launcher lascia nella cartella dell'app anche i plugin, che l'utente può indicare al suo programma musicale: sono 3,07 GB che `CardinalNative` da solo non usa. L'app è GPL-3.0: per la regola 23 di AGENTS.md non ne abbiamo letto il sorgente.
+- **Il tag.** `26.02` ha lo zero davanti al mese e semver lo rifiuta: il launcher lo legge come anno e mese (`26.2.0`), solo se sono due cifre, un punto e due cifre (test `cardinal_tags_read_as_year_and_month_and_order_by_date`). Nei log e nel manifest la versione è `26.1.0` e `26.2.0`.
+- **Audio.** Senza una scheda audio `CardinalNative` esce subito («Native audio driver was unable to start»). Un computer vero ce l'ha, un container no: il guest di questa prova (`Dockerfile.audio`, `ARCHIVI_AUDIO=1`) avvia PulseAudio con un'uscita muta
+  nel suo `/tmp`. È uno strumento di prova; il launcher non lo controlla e non può dire all'utente che manca l'audio.
+- **Dove tiene i dati.** Fuori dalla cartella: `~/Documents/Cardinal` (qui solo `SurgeXTRack/default-skin.json`, scritto dal primo avvio) e le patch che l'utente salva ([scritture.txt](cardinal/scritture.txt), [cosa resta](cardinal/left-after-remove.txt)).
+  Niente `keep` né `user_folders`: dentro la cartella l'app non scrive nulla. `config/pulse/cookie` nel profilo è del server audio di prova.
+- **Versione.** Dalla scritta in alto a destra della finestra e dall'SHA-256 di `CardinalNative` installato, uguale a quello dell'archivio scaricato a parte e diverso tra le due versioni.
+  La finestra ha classe `DISTRHO-Cardinal` ([prima](cardinal/previous-window.txt), [dopo](cardinal/current-window.txt)); la voce di menu la usa come `StartupWMClass`.
+- **Cattura.** Il contatore dei fotogrammi in alto cambia a ogni immagine, quindi due catture non sono mai uguali: la cattura è la prima non vuota dopo 20 secondi dall'apertura (`ARCHIVI_STABLE=0`).
+- **Aggiornamento con l'app aperta.** Non provato: il processo gira da `/tmp/Cardinal/Cardinal`, non dalla cartella dell'app, e il controllo «app in esecuzione» non lo collegherebbe a questa cartella.
+- **Tempi.** Installazione 2,5-3,5 minuti, aggiornamento 3-4,5 minuti (6 giri), sulla macchina di prova (carico medio circa 10).
 
 ## Come sono stati fatti i cicli
 

@@ -3,12 +3,25 @@
 Cicli veri di `NativeBackend` (installa la versione precedente, apri, aggiorna, apri, rimuovi)
 su Ubuntu 24.04 x64 in un guest usa e getta QEMU/KVM sull'AX42, per app del catalogo con id
 da `m` a `z` e un pacchetto Linux ufficiale (DEB o AppImage) con ricevuta in
-[linux_lot.rs](/home/ubuntu/orca/workspaces/shiftanything/verifiche-linux-ax42/crates/core/src/linux_lot.rs).
+[linux_lot.rs](../../../crates/core/src/linux_lot.rs).
 Metodo e strumento riusati dal lotto del 29 novembre
-([strumento](/home/ubuntu/orca/workspaces/shiftanything/verifiche-linux-ax42/docs/verification/cicli-linux-lotto-ax42/strumento)):
+([strumento](../cicli-linux-lotto-ax42/strumento)):
 hash a tre fonti (launcher = `sha256sum` su download separato = digest GitHub, dove pubblicato),
 dati sintetici con hash prima/dopo, catture della **sola finestra** (`xwd -id` sotto Xvfb)
 lette prima del commit. Nessuna immagine fatta sui Mac.
+
+Il guest è **uno solo per tutto il lotto**: le app sono state provate in sequenza nello stesso
+guest, quindi i file elencati in `left-after-remove.txt` di un'app possono essere resti di app
+provate prima nello stesso guest (dati utente che la rimozione lascia di proposito), non residui
+del suo pacchetto — che per i DEB è elencato a parte in `package-files-left.txt`.
+
+Per **Rocket.Chat** e **Sonic Visualiser** le catture prima/dopo sono identiche (stessa schermata
+iniziale nelle due versioni), e per **Zeal** e **Rocket.Chat** il log segna `NOT_STABLE` (la
+cattura tenuta è l'ultima, non una serie di catture identiche): in questi casi la versione nuova
+è provata dal controllo del pacchetto nel ciclo — `dpkg` e il rilevamento del launcher per i DEB,
+il file AppImage con nome, byte e SHA-256 per Zeal (righe `DPKG`/`FILE` nei log) — non dalla
+differenza tra le due immagini. Per **SoloMD** l'hash dei dati sintetici di partenza è in
+[solomd/user-data-before.txt](solomd/user-data-before.txt) e il ciclo lo confronta dopo ogni passo.
 
 ## Verificate (Linux x64 306 → 311, +5)
 

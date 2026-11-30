@@ -1,0 +1,445 @@
+{
+ "checked": {
+  "commit": "651eb79d021c6a5457198abe5af95635b8033560",
+  "content_sha256": "4b992db7dc8e12eb316c11a9690048d7e89714d1b7425235f52675b321dadd93"
+ },
+ "commit": "651eb79d021c6a5457198abe5af95635b8033560",
+ "design_none": {
+  "en": "The design section is empty: the interface is built with XIB files and system icons, and there are no files describing colors, tokens or themes.",
+  "it": "La sezione design è vuota: l'interfaccia è costruita con file XIB e icone di sistema, e non ci sono file che descrivano colori, token o temi."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It puts Syncthing in the Mac menu bar: it shows sync status, opens the Syncthing web interface in your browser, and can start when you log in to the Mac.",
+    "it": "Mette Syncthing nella barra dei menu del Mac: mostra lo stato della sincronizzazione, apre l'interfaccia web di Syncthing nel browser e può partire quando accedi al Mac."
+   },
+   "cites": [
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "Tray icon syncthing status indicator."
+    },
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "Optionally starts on login, so you don't need to set up Syncthing as a service."
+    },
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "15",
+     "path": "README.md",
+     "quote": "from the tray in your system preferred browser."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Syncthing's configuration is in the file config.xml, inside the Application Support folder under Syncthing in the user's Library on macOS. The log is syncthing.log in the same Syncthing folder. App settings are stored in the user's preferences. The cited files show an update check with an interval of 86400 seconds.",
+    "it": "La configurazione di Syncthing è nel file config.xml, nella cartella Application Support di Syncthing dentro la Libreria dell'utente su macOS. Il registro è nel file syncthing.log, nella stessa cartella Syncthing. Le impostazioni dell'app sono salvate tra le preferenze dell'utente. Nei file citati è previsto un controllo di aggiornamenti con intervallo di 86400 secondi."
+   },
+   "cites": [
+    {
+     "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+     "lines": "168",
+     "path": "syncthing/XGSyncthing.m",
+     "quote": "NSURL* configUrl = [supURL URLByAppendingPathComponent:@\"Syncthing/config.xml\"];"
+    },
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Log file written to"
+    },
+    {
+     "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+     "lines": "78",
+     "path": "syncthing/STApplication.m",
+     "quote": "NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];"
+    },
+    {
+     "blob": "9c3fefd9e094a663675b627379aaf4d7d8352697",
+     "lines": "53",
+     "path": "syncthing/Info.plist.tmpl",
+     "quote": "SUScheduledCheckInterval"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 12 or later. The app already includes the Syncthing engine, so you do not need to install it separately, but no other copy of Syncthing should be running.",
+    "it": "Serve un Mac con macOS 12 o successivo. L'app include già il motore Syncthing, quindi non serve installarlo a parte, ma non deve essere in esecuzione un'altra copia di Syncthing."
+   },
+   "cites": [
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "It needs at least macOS 12."
+    },
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "It bundles its own Syncthing instance and wraps Syncthing background process"
+    },
+    {
+     "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+     "lines": "29",
+     "path": "README.md",
+     "quote": "Please make sure you have no other"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "syncthing-macos",
+ "model": "claude-haiku-5-5",
+ "release": "v2.1.6-1",
+ "repo": "https://github.com/syncthing/syncthing-macos",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "6",
+       "path": "syncthing/STApplication.m",
+       "quote": "@interface STAppDelegate ()"
+      },
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "41",
+       "path": "syncthing/STApplication.m",
+       "quote": "_process = [[DaemonProcess alloc] initWithPath:_executable arguments: _arguments delegate:self];"
+      }
+     ],
+     "text": {
+      "en": "`STAppDelegate` creates `DaemonProcess`, passing the path, the arguments and the delegate.",
+      "it": "`STAppDelegate` crea `DaemonProcess` passando percorso, argomenti e delegato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "75",
+       "path": "syncthing/STApplication.m",
+       "quote": "- (void)applicationLoadConfiguration {"
+      },
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "78",
+       "path": "syncthing/STApplication.m",
+       "quote": "NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];"
+      },
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "80",
+       "path": "syncthing/STApplication.m",
+       "quote": "_executable = self.arguments = [defaults stringForKey:@\"Executable\"];"
+      },
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "112",
+       "path": "syncthing/STApplication.m",
+       "quote": "BOOL success = [_syncthing loadConfigurationFromXML];"
+      }
+     ],
+     "text": {
+      "en": "`applicationLoadConfiguration` reads `Executable` and other settings from `NSUserDefaults`, and uses `loadConfigurationFromXML` when address and key are missing.",
+      "it": "`applicationLoadConfiguration` legge `Executable` e le altre impostazioni da `NSUserDefaults`, e quando indirizzo e chiave mancano usa `loadConfigurationFromXML`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e3f871acf79215586c6d005d7efc70921d432cf",
+       "lines": "109",
+       "path": "syncthing/STStatusMonitor.m",
+       "quote": "_updateTimer = [NSTimer scheduledTimerWithTimeInterval:5 target:self selector:@selector(updateStatusFromTimer) userInfo:nil repeats:YES];"
+      },
+      {
+       "blob": "2e3f871acf79215586c6d005d7efc70921d432cf",
+       "lines": "74",
+       "path": "syncthing/STStatusMonitor.m",
+       "quote": "if (![_syncthing ping]) {"
+      }
+     ],
+     "text": {
+      "en": "`STStatusMonitor` starts an `NSTimer` with a 5 second interval that calls `updateStatusFromTimer`, which uses `ping` to check the engine.",
+      "it": "`STStatusMonitor` avvia un `NSTimer` a 5 secondi che chiama `updateStatusFromTimer`, il quale usa `ping` per controllare il motore."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+       "lines": "42",
+       "path": "README.md",
+       "quote": "is coded in a mix of Objective-C and Swift"
+      }
+     ],
+     "text": {
+      "en": "The code is written partly in Objective-C and partly in Swift.",
+      "it": "Il codice è scritto in parte in Objective-C e in parte in Swift."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "168",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "NSURL* configUrl = [supURL URLByAppendingPathComponent:@\"Syncthing/config.xml\"];"
+      },
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "170",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "_configParser = [[NSXMLParser alloc] initWithContentsOfURL:configUrl];"
+      }
+     ],
+     "text": {
+      "en": "Syncthing's configuration is read from the config.xml file, in the Application Support folder.",
+      "it": "La configurazione di Syncthing viene letta dal file config.xml, nella cartella Application Support."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "12",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "let MaxKeepLogLines = 200"
+      },
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "184",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "self.log.removeFirst(self.log.count - MaxKeepLogLines)"
+      }
+     ],
+     "text": {
+      "en": "The engine log keeps the last 200 lines in memory and drops the older ones.",
+      "it": "Il registro del motore tiene in memoria le ultime 200 righe e scarta le più vecchie."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "5",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "#define EVENT_TIMEOUT 60.0"
+      },
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "38",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "cachePolicy:NSURLRequestUseProtocolCachePolicy timeoutInterval:10.0];"
+      }
+     ],
+     "text": {
+      "en": "Normal requests wait at most 10 seconds, while the event polling waits up to 60.",
+      "it": "Le richieste normali aspettano al massimo 10 secondi, il polling degli eventi fino a 60."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "112",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "let p = Process()"
+      },
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "120",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "p.terminationHandler = { p in self.queue.async { self.didTerminate(p) } }"
+      }
+     ],
+     "text": {
+      "en": "`DaemonProcess` creates a `Process` and, when it ends, calls `didTerminate` to decide on a restart.",
+      "it": "`DaemonProcess` crea un `Process` e, quando termina, chiama `didTerminate` per decidere il riavvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e3f871acf79215586c6d005d7efc70921d432cf",
+       "lines": "31",
+       "path": "syncthing/STStatusMonitor.m",
+       "quote": "- (void) longPoll {"
+      },
+      {
+       "blob": "2e3f871acf79215586c6d005d7efc70921d432cf",
+       "lines": "33",
+       "path": "syncthing/STStatusMonitor.m",
+       "quote": "id result = [self.syncthing getEventsSince:self.lastSeenId];"
+      },
+      {
+       "blob": "2e3f871acf79215586c6d005d7efc70921d432cf",
+       "lines": "40",
+       "path": "syncthing/STStatusMonitor.m",
+       "quote": "[self performSelectorOnMainThread:@selector(dataReceived:) withObject:result waitUntilDone:YES];"
+      }
+     ],
+     "text": {
+      "en": "`longPoll` calls `getEventsSince` and sends the events to `dataReceived` on the interface thread.",
+      "it": "`longPoll` chiama `getEventsSince` e manda gli eventi a `dataReceived` nel thread dell'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "41",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "[theRequest setValue:_apiKey forHTTPHeaderField:@\"X-API-Key\"];"
+      },
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "38",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "cachePolicy:NSURLRequestUseProtocolCachePolicy timeoutInterval:10.0];"
+      }
+     ],
+     "text": {
+      "en": "`XGSyncthing` sends requests to the Syncthing API and sets the `X-API-Key` header.",
+      "it": "`XGSyncthing` invia richieste alla API di Syncthing e imposta l'intestazione `X-API-Key`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fccdd8f55192104b8b4c3224fbd254908f042365",
+       "lines": "20",
+       "path": "syncthing/LocalhostTLSDelegate.m",
+       "quote": "[challenge.protectionSpace.host isEqualToString:@\"localhost\"] ||"
+      },
+      {
+       "blob": "fccdd8f55192104b8b4c3224fbd254908f042365",
+       "lines": "23",
+       "path": "syncthing/LocalhostTLSDelegate.m",
+       "quote": "We're looking at localhost. Accept any certificate."
+      }
+     ],
+     "text": {
+      "en": "`LocalhostTLSDelegate` accepts any certificate when the host is localhost, 127.0.0.1 or ::1.",
+      "it": "`LocalhostTLSDelegate` accetta qualsiasi certificato quando l'host è localhost, 127.0.0.1 o ::1."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "It bundles its own Syncthing instance and wraps Syncthing background process"
+      },
+      {
+       "blob": "607882337c60748c5abd3c23b9d9adcee78b3296",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "Tray icon syncthing status indicator."
+      }
+     ],
+     "text": {
+      "en": "The app is a menu bar icon that wraps the Syncthing engine, which runs in the background.",
+      "it": "L'app è un'icona nella barra dei menu del Mac che avvolge il motore Syncthing, il quale gira in background."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "11",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "let RestartInterval = 10.0 // seconds"
+      },
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "156",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "delay = RestartInterval"
+      }
+     ],
+     "text": {
+      "en": "If the engine stops with an error, the app restarts it after 10 seconds, without the user having to do anything.",
+      "it": "Se il motore si chiude con un errore, l'app lo riavvia dopo 10 secondi, senza che l'utente debba fare nulla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a160289585517be3266a0eb2f73f77b17ad83444",
+       "lines": "110",
+       "path": "syncthing/STApplication.m",
+       "quote": "// If no values are set, read from XML and store in defaults"
+      },
+      {
+       "blob": "fd89d3f5e15da05691dbbf676e5d2a535bb61bdf",
+       "lines": "170",
+       "path": "syncthing/XGSyncthing.m",
+       "quote": "_configParser = [[NSXMLParser alloc] initWithContentsOfURL:configUrl];"
+      }
+     ],
+     "text": {
+      "en": "If the address and the access key are missing, the app takes them from the Syncthing configuration on the Mac.",
+      "it": "Se indirizzo e chiave di accesso mancano, l'app li prende dalla configurazione di Syncthing sul Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "45",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "environment[\"all_proxy\"] = proxyURL"
+      },
+      {
+       "blob": "d440e58b03c16213831f9e4a603ce51d62e45e11",
+       "lines": "48",
+       "path": "syncthing/DaemonProcess.swift",
+       "quote": "let bypassHosts = \"127.0.0.1,localhost\""
+      }
+     ],
+     "text": {
+      "en": "If you turn on a proxy in the preferences, the engine uses it, except for the computer's own local addresses.",
+      "it": "Se nelle preferenze attivi un proxy, il motore lo usa, tranne che per gli indirizzi locali del computer."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.1.6-1"
+}

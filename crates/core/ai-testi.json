@@ -3377,16 +3377,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su agent payments: è ciò che offre vapi-network, un server MCP.",
-          "en": "Concrete help on agent payments: that is what vapi-network offers, as an MCP server."
-        },
-        "intermediate": {
-          "it": "Nel concreto, vapi-network si collega all’assistente come server MCP per agent payments. Nel provare vapi-network, parti da un caso piccolo di agent payments e controlla permessi e risultati.",
-          "en": "In practice, vapi-network connects to your assistant as an MCP server for agent payments. When trying vapi-network, start from a small agent payments case and check permissions and outputs."
+          "en": "Let buyers control API payments in USDC on Base via x402.",
+          "it": "Pagamenti API x402 in USDC su Base, controllati dal cliente."
         },
         "expert": {
-          "it": "Guardando vapi-network da vicino: server MCP per strumenti di lavoro, con un taglio pratico su agent payments e base. La licenza dichiarata di vapi-network è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at vapi-network up close: MCP server for work tools, with a practical focus on agent payments and base. The declared licence of vapi-network is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The client giving buyers control of API payments in USDC on Base through x402. vapi-network adopts the Apache-2.0 licence, as declared on GitHub.",
+          "it": "Il client per pagamenti API x402 in USDC su Base, controllato dal compratore. vapi-network adotta la licenza Apache-2.0, dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Pay APIs and agents in USDC from CLI or MCP: agentic payments on Base.",
+          "it": "Paga API e agenti in USDC da CLI o MCP: pagamenti agentici su Base."
         }
       }
     },
@@ -4099,16 +4099,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di gpt, vllm si presenta come un progetto open source.",
-          "en": "In the gpt field, vllm presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, vllm si esplora e si prova dal suo repository GitHub, con un taglio pratico su gpt e pytorch. Per capire vllm, prova un caso piccolo di gpt e guarda cosa tocca davvero.",
-          "en": "In practice, vllm can be explored and tried from its GitHub repository, with a practical focus on gpt and pytorch. To understand vllm, try a small gpt case and watch what it actually touches."
+          "en": "Fast, memory-efficient LLM serving: the vLLM engine.",
+          "it": "Serving LLM veloce e parco di memoria: il motore vLLM."
         },
         "expert": {
-          "it": "Guardando vllm da vicino: progetto open source per agenti e piattaforme, con un taglio pratico su gpt e pytorch. La licenza dichiarata di vllm è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at vllm up close: open source project for agents and platforms, with a practical focus on gpt and pytorch. The declared licence of vllm is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "vLLM is the efficient inference and serving engine for language models. vllm ships under the declared Apache-2.0 licence.",
+          "it": "vLLM è il motore di inferenza e serving efficiente per i modelli linguistici. vllm è distribuito con licenza Apache-2.0 dichiarata."
+        },
+        "intermediate": {
+          "en": "Serve Llama and transformers on CUDA and AMD with PyTorch: high throughput, low waste.",
+          "it": "Servi Llama e transformer su CUDA e AMD con PyTorch: throughput alto, sprechi bassi."
         }
       }
     },
@@ -4536,16 +4536,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Chi segue ai security tool trova in pentagi un progetto open source pronto all’uso.",
-          "en": "For ai security tool there is pentagi, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, pentagi si esplora e si prova dal suo repository GitHub per ai security tool. Prima di adottare pentagi, mettilo alla prova su ai security tool con dati sacrificabili.",
-          "en": "In practice, pentagi can be explored and tried from its GitHub repository for ai security tool. Before adopting pentagi, put it to the test on ai security tool with throwaway data."
+          "en": "Autonomous AI agents for complex penetration tests.",
+          "it": "Agenti AI autonomi per penetration test complessi."
         },
         "expert": {
-          "it": "Guardando pentagi da vicino: progetto open source per agenti e piattaforme, con un taglio pratico su ai security tool e autonomous agents. La licenza dichiarata di pentagi è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at pentagi up close: open source project for agents and platforms, with a practical focus on ai security tool and autonomous agents. The declared licence of pentagi is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "pentagi is a system of self-directed AI agents for hard penetration tests. The pentagi repository declares the MIT licence.",
+          "it": "pentagi è il sistema di agenti AI autonomi per penetration test complessi. Sul repository di pentagi risulta dichiarata la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Launch the multi-agent system in Go and React: automated security tests with GraphQL.",
+          "it": "Lancia il sistema multi-agente in Go e React: test di sicurezza automatici con GraphQL."
         }
       }
     },
@@ -4669,16 +4669,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per agentic ai c’è PageIndex, un progetto open source.",
-          "en": "For agentic ai there is PageIndex, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, PageIndex si esplora e si prova dal suo repository GitHub per agentic ai. Per capire PageIndex, prova un caso piccolo di agentic ai e guarda cosa tocca davvero.",
-          "en": "In practice, PageIndex can be explored and tried from its GitHub repository for agentic ai. To understand PageIndex, try a small agentic ai case and watch what it actually touches."
+          "en": "A document index for reasoning RAG, with no vectors.",
+          "it": "Indice di documenti per RAG ragionativa, senza vettori."
         },
         "expert": {
-          "it": "Guardando PageIndex da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su agentic ai e context engineering. La licenza dichiarata di PageIndex è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at PageIndex up close: open source project for memory and knowledge, with a practical focus on agentic ai and context engineering. The declared licence of PageIndex is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "PageIndex indexes documents for reasoning-first RAG with no vectors. MIT is the licence declared for pageindex.",
+          "it": "PageIndex è l'indice documentale per RAG basata sul ragionamento, senza vettori. La licenza MIT è quella dichiarata per pageindex."
+        },
+        "intermediate": {
+          "en": "Index documents for reasoning agents: engineered context instead of embeddings.",
+          "it": "Indicizza documenti per agenti che ragionano: contesto ingegnerizzato invece di embedding."
         }
       }
     },
@@ -5410,16 +5410,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di browser, terminal-browser si presenta come un pacchetto di skill.",
-          "en": "In the browser field, terminal-browser presents itself as a skill pack."
-        },
-        "intermediate": {
-          "it": "Nel concreto, terminal-browser si attiva come skill quando il compito lo richiede per browser. Prima di adottare terminal-browser, mettilo alla prova su browser con dati sacrificabili.",
-          "en": "In practice, terminal-browser activates as a skill when the task calls for it for browser. Before adopting terminal-browser, put it to the test on browser with throwaway data."
+          "en": "A real browser inside the terminal, in Rust for agents.",
+          "it": "Un vero browser dentro il terminale, in Rust per gli agenti."
         },
         "expert": {
-          "it": "Guardando terminal-browser da vicino: pacchetto di skill per browser, ricerca e web, con un taglio pratico su browser e cli. La licenza dichiarata di terminal-browser è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at terminal-browser up close: skill pack for browser, search and web, with a practical focus on browser and cli. The declared licence of terminal-browser is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "terminal-browser is a real browser inside the terminal for agents. For terminal-browser, the declared licence is MIT.",
+          "it": "terminal-browser è un browser vero dentro il terminale per gli agenti. Per terminal-browser la licenza dichiarata è MIT."
+        },
+        "intermediate": {
+          "en": "Browse from the CLI with Claude or Codex: the web in the terminal, in flow.",
+          "it": "Naviga da CLI con Claude o Codex: il web nel terminale senza uscire dal flusso."
         }
       }
     },
@@ -5467,16 +5467,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su aigc: è ciò che offre daily_stock_analysis, un progetto open source.",
-          "en": "For aigc there is daily_stock_analysis, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, daily_stock_analysis si esplora e si prova dal suo repository GitHub per aigc. Prima di adottare daily_stock_analysis, mettilo alla prova su aigc con dati sacrificabili.",
-          "en": "In practice, daily_stock_analysis can be explored and tried from its GitHub repository for aigc. Before adopting daily_stock_analysis, put it to the test on aigc with throwaway data."
+          "en": "Multi-market stock analysis with LLMs, free and scheduled.",
+          "it": "Analisi azionaria multi-mercato con LLM, gratis e schedulata."
         },
         "expert": {
-          "it": "Guardando daily_stock_analysis da vicino: progetto open source per dati e database, con un taglio pratico su aigc e quant. La licenza dichiarata di daily_stock_analysis è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at daily_stock_analysis up close: open source project for data and databases, with a practical focus on aigc and quant. The declared licence of daily_stock_analysis is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "An LLM-powered stock analysis system across markets, with data, news and dashboards. Anyone reusing daily_stock_analysis will find the MIT licence declared in the repository.",
+          "it": "Sistema LLM di analisi azionaria su più mercati con dati, news e dashboard. Chi riusa daily_stock_analysis trova la licenza MIT dichiarata nel repository."
+        },
+        "intermediate": {
+          "en": "Get news, dashboards and alerts from many sources: it runs alone at zero cost.",
+          "it": "Ricevi notizie, dashboard e notifiche da più fonti: gira da solo a costo zero."
         }
       }
     },
@@ -5695,16 +5695,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Con unstract il lavoro su data engineering diventa più ordinato.",
-          "en": "With unstract, work on data engineering gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, unstract si collega all’assistente come server MCP per data engineering. Il primo passo con unstract: un esempio di data engineering, poi verifica risultati e permessi.",
-          "en": "In practice, unstract connects to your assistant as an MCP server for data engineering. First step with unstract: a data engineering example, then verify outputs and permissions."
+          "en": "Unstructured data extraction with LLMs: APIs and ETL, ready.",
+          "it": "Estrai dati non strutturati con LLM: API ed ETL pronte."
         },
         "expert": {
-          "it": "La licenza di unstract è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di unstract per data engineering.",
-          "en": "The licence of unstract is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing unstract for data engineering."
+          "en": "Unstract is the LLM-driven extraction of unstructured data for APIs and ETL, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "Unstract estrae dati non strutturati con gli LLM per API ed ETL, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Ship document extraction with OCR and JSON over APIs: ETL pipelines for agents.",
+          "it": "Distribuisci estrazione documenti con OCR e JSON via API: pipeline ETL per agenti."
         }
       }
     },
@@ -5885,16 +5885,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di generative ai, repomix si presenta come un progetto open source.",
-          "en": "In the generative ai field, repomix presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, repomix si esplora e si prova dal suo repository GitHub per generative ai. Per capire repomix, prova un caso piccolo di generative ai e guarda cosa tocca davvero.",
-          "en": "In practice, repomix can be explored and tried from its GitHub repository for generative ai. To understand repomix, try a small generative ai case and watch what it actually touches."
+          "en": "Pack the whole repo into one AI-friendly file.",
+          "it": "Impacchetta il repo in un file che l'AI legge volentieri."
         },
         "expert": {
-          "it": "Guardando repomix da vicino: progetto open source per documenti e file, con un taglio pratico su generative ai e chatgpt. La licenza dichiarata di repomix è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at repomix up close: open source project for documents and files, with a practical focus on generative ai and chatgpt. The declared licence of repomix is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Repomix packs entire repositories into single AI-friendly files. The repomix repository declares the MIT licence.",
+          "it": "Repomix impacchetta l'intero repository in un solo file adatto all'AI. Sul repository di repomix risulta dichiarata la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Feed the codebase to Claude, ChatGPT or DeepSeek in one tidy file.",
+          "it": "Dai la codebase in pasto a Claude, ChatGPT o DeepSeek in un solo file ordinato."
         }
       }
     },
@@ -5980,16 +5980,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di document editor, MROffice si presenta come un progetto open source.",
-          "en": "In the document editor field, MROffice presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, MROffice si esplora e si prova dal suo repository GitHub per document editor. Prima di adottare MROffice, mettilo alla prova su document editor con dati sacrificabili.",
-          "en": "In practice, MROffice can be explored and tried from its GitHub repository for document editor. Before adopting MROffice, put it to the test on document editor with throwaway data."
+          "en": "The open office suite closest to Microsoft's, in the browser.",
+          "it": "La suite Office open più vicina a Microsoft, nel browser."
         },
         "expert": {
-          "it": "La licenza di MROffice è AGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di MROffice per document editor.",
-          "en": "The licence of MROffice is AGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing MROffice for document editor."
+          "en": "MROffice is the open-source AI office suite closest to Microsoft Office, with a copilot in every editor, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
+          "it": "MROffice sono gli editor open della suite AI più vicina a Microsoft Office, con copilota ovunque, con licenza AGPL-3.0: chi li modifica e li offre in rete deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Edit real Word, Excel and PowerPoint files in the browser, with a copilot in each editor.",
+          "it": "Modifica veri file Word, Excel e PowerPoint nel browser, col copilota in ogni editor."
         }
       }
     },
@@ -6094,16 +6094,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di xiaohongshu mcp, xiaohongshu-mcp si presenta come un server MCP.",
-          "en": "In the xiaohongshu mcp field, xiaohongshu-mcp presents itself as an MCP server."
-        },
-        "intermediate": {
-          "it": "Nel concreto, xiaohongshu-mcp si collega all’assistente come server MCP per xiaohongshu mcp. Prima di adottare xiaohongshu-mcp, mettilo alla prova su xiaohongshu mcp con dati sacrificabili.",
-          "en": "In practice, xiaohongshu-mcp connects to your assistant as an MCP server for xiaohongshu mcp. Before adopting xiaohongshu-mcp, put it to the test on xiaohongshu mcp with throwaway data."
+          "en": "Xiaohongshu for agents: a dedicated platform MCP.",
+          "it": "Xiaohongshu per gli agenti: MCP dedicato alla piattaforma."
         },
         "expert": {
-          "it": "Guardando xiaohongshu-mcp da vicino: server MCP per strumenti di lavoro, con un taglio pratico su xiaohongshu mcp e xiaohongshu mcp. La licenza dichiarata di xiaohongshu-mcp è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at xiaohongshu-mcp up close: MCP server for work tools, with a practical focus on xiaohongshu mcp and xiaohongshu mcp. The declared licence of xiaohongshu-mcp is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The MCP server for using Xiaohongshu with AI agents. The declared licence of xiaohongshu-mcp is Apache-2.0: read it before reusing the code.",
+          "it": "Il server MCP per usare Xiaohongshu con gli agenti AI. La licenza dichiarata di xiaohongshu-mcp è Apache-2.0: leggila prima di riusarne il codice."
+        },
+        "intermediate": {
+          "en": "Connect the MCP server and work with Xiaohongshu from AI agents.",
+          "it": "Collega il server MCP e lavora con Xiaohongshu dagli agenti AI."
         }
       }
     },
@@ -6151,16 +6151,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un elenco curato su deepseek: Awesome-MCP-ZH raccoglie strumenti e risorse da confrontare.",
-          "en": "A curated list on deepseek: Awesome-MCP-ZH collects tools and resources worth comparing."
-        },
-        "intermediate": {
-          "it": "In Awesome-MCP-ZH trovi una selezione ragionata su deepseek e mcp clients, utile per orientarti prima di scegliere. Sfoglia le voci di Awesome-MCP-ZH e apri solo quelle pertinenti al tuo caso.",
-          "en": "In Awesome-MCP-ZH you will find a reasoned selection on deepseek and mcp clients, useful to get your bearings before choosing. Browse the entries in Awesome-MCP-ZH and open only the ones relevant."
+          "en": "The best of MCP in Chinese: guides, servers, clients.",
+          "it": "Il meglio di MCP in cinese: guide, server e client."
         },
         "expert": {
-          "it": "Awesome-mcp-zh è un elenco curato nell’ambito di guide ed elenchi, dedicato soprattutto a deepseek e mcp clients: serve a scoprire e confrontare strumenti, non a installare un programma unico.",
-          "en": "Awesome-mcp-zh is a curated list in the guides and directories space, focused mostly on deepseek and mcp clients: it helps you discover and compare tools rather than install a single program."
+          "en": "The Chinese roundup of MCP resources: guides, servers and clients. MIT is the licence declared for awesome-mcp-zh.",
+          "it": "La selezione cinese di risorse MCP: guide, server e client. La licenza MIT è quella dichiarata per awesome-mcp-zh."
+        },
+        "intermediate": {
+          "en": "Learn MCP in Chinese for Claude and DeepSeek: hosts, tools and servers explained.",
+          "it": "Studia MCP in cinese per Claude e DeepSeek: host, tool e server spiegati."
         }
       }
     },
@@ -6170,16 +6170,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chinese c’è mattpocock-skills-zh-CN, un pacchetto di skill.",
-          "en": "Concrete help on chinese: that is what mattpocock-skills-zh-CN offers, as a skill pack."
-        },
-        "intermediate": {
-          "it": "Mattpocock-skills-zh-cn lavora su chinese. Con mattpocock-skills-zh-CN conviene iniziare da un esempio di chinese e verificare ogni risultato.",
-          "en": "In practice, mattpocock-skills-zh-CN activates as a skill when the task calls for it for chinese. With mattpocock-skills-zh-CN it pays to start from a chinese example and verify every output."
+          "en": "Matt Pocock's skills in Simplified Chinese, human-reviewed.",
+          "it": "Le skill di Matt Pocock in cinese semplificato, riviste a mano."
         },
         "expert": {
-          "it": "Guardando mattpocock-skills-zh-CN da vicino: pacchetto di skill per strumenti di lavoro, con un taglio pratico su chinese e developer skills. La licenza dichiarata di mattpocock-skills-zh-CN è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at mattpocock-skills-zh-CN up close: skill pack for work tools, with a practical focus on chinese and developer skills. The declared licence of mattpocock-skills-zh-CN is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The Chinese localization of Matt Pocock's skills, human-reviewed and kept in sync. The repository declares the MIT licence for mattpocock-skills-zh-cn.",
+          "it": "La localizzazione cinese delle skill di Matt Pocock, rivista da umani e sincronizzata. Il repository dichiara per mattpocock-skills-zh-cn la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Use the translated skills with Claude, Codex or DSH: every update reviewed and synced.",
+          "it": "Usa le skill tradotte con Claude, Codex o DSH: ogni aggiornamento è rivisto e sincronizzato."
         }
       }
     },
@@ -6398,16 +6398,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Parti da autoclip se il tuo tema è ai video editor: un server MCP pensato per quello.",
-          "en": "For ai video editor there is autoclip, an MCP server."
-        },
-        "intermediate": {
-          "it": "Nel concreto, autoclip si collega all’assistente come server MCP per ai video editor. Nel provare autoclip, parti da un caso piccolo di ai video editor e controlla permessi e risultati.",
-          "en": "In practice, autoclip connects to your assistant as an MCP server for ai video editor. When trying autoclip, start from a small ai video editor case and check permissions and outputs."
+          "en": "From link to finished shorts: cut podcasts locally, no subs.",
+          "it": "Da link a short pronti: taglia podcast e corsi in locale."
         },
         "expert": {
-          "it": "Guardando autoclip da vicino: server MCP per cloud e infrastruttura, con un taglio pratico su ai video editor e content repurposing. La licenza dichiarata di autoclip è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at autoclip up close: MCP server for cloud and infrastructure, with a practical focus on ai video editor and content repurposing. The declared licence of autoclip is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "autoclip is the open-source OpusClip alternative for local-first clipping over MCP. autoclip ships under the declared MIT licence.",
+          "it": "autoclip è l'alternativa open a OpusClip per tagliare short in locale via MCP. autoclip è distribuito con licenza MIT dichiarata."
+        },
+        "intermediate": {
+          "en": "Turn long videos into shorts for TikTok and Reels: subtitles, covers, captions.",
+          "it": "Trasforma lunghi in short per TikTok e Reels: sottotitoli, cover e testi di lancio."
         }
       }
     },
@@ -6569,16 +6569,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per ai slides c’è frontend-slides, un pacchetto di skill.",
-          "en": "For ai slides there is frontend-slides, a skill pack."
-        },
-        "intermediate": {
-          "it": "Nel concreto, frontend-slides si attiva come skill quando il compito lo richiede per ai slides. Per capire frontend-slides, prova un caso piccolo di ai slides e guarda cosa tocca davvero.",
-          "en": "In practice, frontend-slides activates as a skill when the task calls for it for ai slides. To understand frontend-slides, try a small ai slides case and watch what it actually touches."
+          "en": "Beautiful web slides from the agent's frontend skills.",
+          "it": "Slide bellissime sul web con le skill frontend dell'agente."
         },
         "expert": {
-          "it": "Guardando frontend-slides da vicino: pacchetto di skill per design, diagrammi e media, con un taglio pratico su ai slides e anthropic. La licenza dichiarata di frontend-slides è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at frontend-slides up close: skill pack for design, diagrams and media, with a practical focus on ai slides and anthropic. The declared licence of frontend-slides is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The skill crafting beautiful web slides with agents' frontend skills. Check the declared MIT licence of frontend-slides before production use.",
+          "it": "La skill che crea belle slide web con le capacità frontend degli agenti. Controlla la licenza MIT dichiarata di frontend-slides prima dell'uso in produzione."
+        },
+        "intermediate": {
+          "en": "Generate HTML slides with Claude: generative UI and vibe coding for decks.",
+          "it": "Genera slide HTML con Claude: UI generativa e vibe coding per presentazioni."
         }
       }
     },
@@ -7215,16 +7215,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per claude ai c’è awesome-claude-code-subagents, un progetto open source.",
-          "en": "For claude ai there is awesome-claude-code-subagents, an open source project."
-        },
-        "intermediate": {
-          "it": "In awesome-claude-code-subagents trovi una selezione ragionata su claude ai e claude subagents, utile per orientarti prima di scegliere. Sfoglia le voci di awesome-claude-code-subagents e apri.",
-          "en": "In awesome-claude-code-subagents you will find a reasoned selection on claude ai and claude subagents, useful to get your bearings before choosing. Browse the entries in."
+          "en": "100+ specialized subagents for Claude Code, for every task.",
+          "it": "Oltre 100 sotto-agenti specializzati per Claude Code."
         },
         "expert": {
-          "it": "Awesome-claude-code-subagents è un elenco curato nell’ambito di guide ed elenchi, dedicato soprattutto a claude ai e claude subagents: serve a scoprire e confrontare strumenti, non a installare un programma unico.",
-          "en": "Awesome-claude-code-subagents is a curated list in the guides and directories space, focused mostly on claude ai and claude subagents: it helps you discover and compare tools rather than install a single program."
+          "en": "Over 100 specialized Claude Code subagents for every kind of development, collected in one place. Anyone reusing awesome-claude-code-subagents will find the MIT licence declared in the repository.",
+          "it": "La raccolta di oltre 100 sotto-agenti specializzati per Claude Code, per ogni sviluppo. Chi riusa awesome-claude-code-subagents trova la licenza MIT dichiarata nel repository."
+        },
+        "intermediate": {
+          "en": "Pick subagents for the dev case at hand: a ready-to-use VoltAgent collection.",
+          "it": "Scegli i sotto-agenti per il tuo caso di sviluppo: collezione VoltAgent pronta all'uso."
         }
       }
     },
@@ -7253,16 +7253,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per awesome list c’è awesome-codex-subagents, un pacchetto di skill.",
-          "en": "For awesome list there is awesome-codex-subagents, a skill pack."
-        },
-        "intermediate": {
-          "it": "In awesome-codex-subagents trovi una selezione ragionata su awesome list e chatgpt, utile per orientarti prima di scegliere. Sfoglia le voci di awesome-codex-subagents e apri solo quelle.",
-          "en": "In awesome-codex-subagents you will find a reasoned selection on awesome list and chatgpt, useful to get your bearings before choosing. Browse the entries in awesome-codex-subagents and open only."
+          "en": "130+ specialized subagents for Codex, ready to use.",
+          "it": "Oltre 130 sotto-agenti specializzati per Codex."
         },
         "expert": {
-          "it": "Awesome-codex-subagents è un elenco curato nell’ambito di guide ed elenchi, dedicato soprattutto a awesome list e chatgpt: serve a scoprire e confrontare strumenti, non a installare un programma unico.",
-          "en": "Awesome-codex-subagents is a curated list in the guides and directories space, focused mostly on awesome list and chatgpt: it helps you discover and compare tools rather than install a single program."
+          "en": "The collection of 130+ specialized Codex subagents for development work. The declared licence of awesome-codex-subagents is MIT: read it before reusing the code.",
+          "it": "La raccolta di oltre 130 sotto-agenti specializzati per Codex. La licenza dichiarata di awesome-codex-subagents è MIT: leggila prima di riusarne il codice."
+        },
+        "intermediate": {
+          "en": "Pick Codex subagents for the case at hand: skills and tools in one list.",
+          "it": "Scegli i sotto-agenti Codex per il tuo caso: skill e strumenti in un elenco solo."
         }
       }
     },
@@ -7348,16 +7348,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Parti da CowAgent se il tuo tema è openai: un server MCP pensato per quello.",
-          "en": "Start from CowAgent if your topic is openai: an MCP server built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, CowAgent si collega all’assistente come server MCP, con un taglio pratico su openai e deepseek. Per capire CowAgent, prova un caso piccolo di openai e guarda cosa tocca davvero.",
-          "en": "In practice, CowAgent connects to your assistant as an MCP server, with a practical focus on openai and deepseek. To understand CowAgent, try a small openai case and watch what it actually touches."
+          "en": "An open personal assistant: plans, tools, self-evolution.",
+          "it": "Assistente personale open che pianifica, usa tool e evolve."
         },
         "expert": {
-          "it": "Guardando CowAgent da vicino: server MCP per harness e metodi, con un taglio pratico su openai e deepseek. La licenza dichiarata di CowAgent è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at CowAgent up close: MCP server for harnesses and methods, with a practical focus on openai and deepseek. The declared licence of CowAgent is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "CowAgent is the open-source personal assistant and harness: it plans, runs tools and evolves. The repository declares the MIT licence for cowagent.",
+          "it": "CowAgent è l'assistente personale open con harness: pianifica, usa tool e skill e evolve. Il repository dichiara per cowagent la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Install in one line and let it plan with memory: multi-agent, multi-model.",
+          "it": "Installa con una riga e lascia che pianifichi con memoria: multi-agente e multi-modello."
         }
       }
     },
@@ -7386,16 +7386,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Con agent-skills il lavoro su agent harnesses and working methods diventa più ordinato.",
-          "en": "With agent-skills, work on agent harnesses and working methods gets better organised."
-        },
-        "intermediate": {
-          "it": "Agent-skills lavora su agent harnesses and working methods. Il primo passo con agent-skills: un esempio di agent harnesses and working methods, poi verifica risultati e permessi.",
-          "en": "Agent-skills works on agent harnesses and working methods. First step with agent-skills: a agent harnesses and working methods example, then verify outputs and permissions."
+          "en": "Vercel's official agent skills, collected in one place.",
+          "it": "La raccolta ufficiale di skill agentche di Vercel."
         },
         "expert": {
-          "it": "Per agent-skills nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per agent harnesses and working methods, leggi i termini nel repository di agent-skills.",
-          "en": "No licence is declared on GitHub for agent-skills: before reusing its code for agent harnesses and working methods, read the terms in the agent-skills repository."
+          "en": "Vercel's official agent-skill collection, with no licence declared on GitHub.",
+          "it": "La raccolta ufficiale di skill per agenti di Vercel, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Enable Vercel's official skills in your coding agents.",
+          "it": "Attiva le skill ufficiali di Vercel nei tuoi agenti di programmazione."
         }
       }
     },
@@ -7424,16 +7424,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su harness, learn-harness-engineering è un progetto open source da provare.",
-          "en": "For harness there is learn-harness-engineering, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, learn-harness-engineering si esplora e si prova dal suo repository GitHub per harness. Per capire learn-harness-engineering, prova un caso piccolo di harness e guarda cosa tocca davvero.",
-          "en": "Learn-harness-engineering works on harness. To understand learn-harness-engineering, try a small harness case and watch what it actually touches."
+          "en": "Learn harness engineering, from zero to one.",
+          "it": "Impara l'harness engineering da zero a uno."
         },
         "expert": {
-          "it": "Guardando learn-harness-engineering da vicino: progetto open source per harness e metodi, con un taglio pratico su harness e harness engineering. La licenza dichiarata di learn-harness-engineering è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at learn-harness-engineering up close: open source project for harnesses and methods, with a practical focus on harness and harness engineering. The declared licence of learn-harness-engineering is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The tutorial for learning harness engineering from zero to one. learn-harness-engineering adopts the MIT licence, as declared on GitHub.",
+          "it": "Il tutorial per imparare l'harness engineering da zero. learn-harness-engineering adotta la licenza MIT, dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Follow the beginner tutorial: frameworks and plugins for building agent harnesses.",
+          "it": "Segui il tutorial per principianti: framework e plugin per costruire harness di agenti."
         }
       }
     },
@@ -7519,16 +7519,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per pi desktop c’è PI-Desktop, un progetto open source.",
-          "en": "For pi desktop there is PI-Desktop, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, PI-Desktop si esplora e si prova dal suo repository GitHub per pi desktop. Con PI-Desktop conviene iniziare da un esempio di pi desktop e verificare ogni risultato.",
-          "en": "In practice, PI-Desktop can be explored and tried from its GitHub repository for pi desktop. With PI-Desktop it pays to start from a pi desktop example and verify every output."
+          "en": "A local-first desktop coding agent: Electron, Rust, plugins.",
+          "it": "Agente di codice desktop, locale: Electron, Rust e plugin."
         },
         "expert": {
-          "it": "La licenza di PI-Desktop è LGPL-3.0: chi lo modifica e lo offre come servizio in rete deve rilasciare il sorgente delle modifiche, e questo pesa nella scelta di PI-Desktop per pi desktop.",
-          "en": "The licence of PI-Desktop is LGPL-3.0: anyone who modifies it and offers it as a network service must release the changed source, and that matters when choosing PI-Desktop for pi desktop."
+          "en": "PI-Desktop is the local-first desktop coding agent with an Electron and Rust core, pi harness and plugins, under LGPL-3.0, so anyone modifying and distributing it must release the source.",
+          "it": "PI-Desktop è l'agente di programmazione desktop locale con core in Electron e Rust, harness pi e plugin, con licenza LGPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+        },
+        "intermediate": {
+          "en": "Code locally with the pi harness: installable plugins and a translated UI.",
+          "it": "Programma in locale con l'harness pi: plugin installabili e interfaccia tradotta."
         }
       }
     },
@@ -7538,16 +7538,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Chi segue chatgpt trova in codex-with-chatgpt un server MCP pronto all’uso.",
-          "en": "Anyone following chatgpt will find in codex-with-chatgpt an MCP server ready to use."
-        },
-        "intermediate": {
-          "it": "Nel concreto, codex-with-chatgpt si collega all’assistente come server MCP per chatgpt. Con codex-with-chatgpt conviene iniziare da un esempio di chatgpt e verificare ogni risultato.",
-          "en": "In practice, codex-with-chatgpt connects to your assistant as an MCP server for chatgpt. With codex-with-chatgpt it pays to start from a chatgpt example and verify every output."
+          "en": "ChatGPT thinks, Codex works: planning brain, Codex harness.",
+          "it": "ChatGPT pensa, Codex lavora: pianificazione e harness insieme."
         },
         "expert": {
-          "it": "Guardando codex-with-chatgpt da vicino: server MCP per harness e metodi, con un taglio pratico su chatgpt e codex. La licenza dichiarata di codex-with-chatgpt è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at codex-with-chatgpt up close: MCP server for harnesses and methods, with a practical focus on chatgpt and codex. The declared licence of codex-with-chatgpt is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "ChatGPT plans while Codex executes inside its harness, over MCP. codex-with-chatgpt ships under the declared MIT licence.",
+          "it": "ChatGPT pianifica e Codex esegue nel suo harness, via MCP. codex-with-chatgpt è distribuito con licenza MIT dichiarata."
+        },
+        "intermediate": {
+          "en": "Use ChatGPT as the planning brain over OAuth while the Codex harness works.",
+          "it": "Usa ChatGPT come cervello via OAuth e lascia il lavoro all'harness Codex MCP."
         }
       }
     },
@@ -7728,16 +7728,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da xiaozhi-esp32-server se il tuo tema è dify: un server MCP pensato per quello.",
-          "en": "For dify there is xiaozhi-esp32-server, an MCP server."
-        },
-        "intermediate": {
-          "it": "Nel concreto, xiaozhi-esp32-server si collega all’assistente come server MCP per dify. Il primo passo con xiaozhi-esp32-server: un esempio di dify, poi verifica risultati e permessi.",
-          "en": "In practice, xiaozhi-esp32-server connects to your assistant as an MCP server for dify. First step with xiaozhi-esp32-server: a dify example, then verify outputs and permissions."
+          "en": "The backend for controlling xiaozhi ESP32 devices.",
+          "it": "Il backend per controllare dispositivi xiaozhi ESP32."
         },
         "expert": {
-          "it": "Guardando xiaozhi-esp32-server da vicino: server MCP per funzioni e hack, con un taglio pratico su dify e esp32. La licenza dichiarata di xiaozhi-esp32-server è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at xiaozhi-esp32-server up close: MCP server for functions and hacks, with a practical focus on dify and esp32. The declared licence of xiaozhi-esp32-server is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "The backend service for xiaozhi devices on ESP32. Anyone reusing xiaozhi-esp32-server will find the MIT licence declared in the repository.",
+          "it": "Il servizio backend per i dispositivi xiaozhi su ESP32. Chi riusa xiaozhi-esp32-server trova la licenza MIT dichiarata nel repository."
+        },
+        "intermediate": {
+          "en": "Stand up the ESP32 control server fast with Dify and MCP for xiaozhi.",
+          "it": "Monta in fretta il server di controllo ESP32 con Dify e MCP per xiaozhi."
         }
       }
     },
@@ -7918,16 +7918,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di agentic coding, oh-my-claudecode si presenta come un progetto open source.",
-          "en": "In the agentic coding field, oh-my-claudecode presents itself as an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, oh-my-claudecode si esplora e si prova dal suo repository GitHub per agentic coding. Il primo passo con oh-my-claudecode: un esempio di agentic coding, poi verifica risultati e permessi.",
-          "en": "In practice, oh-my-claudecode can be explored and tried from its GitHub repository for agentic coding. First step with oh-my-claudecode: a agentic coding example, then verify outputs and permissions."
+          "en": "Teams-first multi-agent orchestration inside Claude Code.",
+          "it": "Orchestrazione multi-agente per team, dentro Claude Code."
         },
         "expert": {
-          "it": "Guardando oh-my-claudecode da vicino: progetto open source per automazioni, con un taglio pratico su agentic coding e oh my opencode. La licenza dichiarata di oh-my-claudecode è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at oh-my-claudecode up close: open source project for automations, with a practical focus on agentic coding and oh my opencode. The declared licence of oh-my-claudecode is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "oh-my-claudecode orchestrates multiple agents for teams inside Claude Code. oh-my-claudecode adopts the MIT licence, as declared on GitHub.",
+          "it": "oh-my-claudecode orchestra più agenti per team dentro Claude Code. oh-my-claudecode adotta la licenza MIT, dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Run agents in parallel with OpenCode and Claude: team automation and vibe coding.",
+          "it": "Esegui agenti in parallelo con OpenCode e Claude: automazione e vibe coding di squadra."
         }
       }
     },
@@ -8032,16 +8032,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su accessibility: è ciò che offre agent-desktop, un server MCP.",
-          "en": "Concrete help on accessibility: that is what agent-desktop offers, as an MCP server."
-        },
-        "intermediate": {
-          "it": "Nel concreto, agent-desktop si collega all’assistente come server MCP per accessibility. Prima di adottare agent-desktop, mettilo alla prova su accessibility con dati sacrificabili.",
-          "en": "In practice, agent-desktop connects to your assistant as an MCP server for accessibility. Before adopting agent-desktop, put it to the test on accessibility with throwaway data."
+          "en": "Computer-use CLI for agents, on macOS in Rust.",
+          "it": "Computer-use da CLI per agenti, su macOS e Rust."
         },
         "expert": {
-          "it": "Guardando agent-desktop da vicino: server MCP per automazioni, con un taglio pratico su accessibility e accessibility api. La licenza dichiarata di agent-desktop è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at agent-desktop up close: MCP server for automations, with a practical focus on accessibility and accessibility api. The declared licence of agent-desktop is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Vercel Labs' agent-desktop brings computer use to agents from the command line. Check the declared Apache-2.0 licence of agent-desktop before production use.",
+          "it": "agent-desktop di Vercel Labs porta il computer-use agli agenti da riga di comando. Controlla la licenza Apache-2.0 dichiarata di agent-desktop prima dell'uso in produzione."
+        },
+        "intermediate": {
+          "en": "Automate the desktop over accessibility APIs: an MCP CLI for agents on macOS.",
+          "it": "Automatizza il desktop via accessibilità: CLI MCP per agenti su macOS."
         }
       }
     },
@@ -8184,16 +8184,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Con waoowaoo il lavoro su film production diventa più ordinato.",
-          "en": "With waoowaoo, work on film production gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, waoowaoo si esplora e si prova dal suo repository GitHub per film production. Nel provare waoowaoo, parti da un caso piccolo di film production e controlla permessi e risultati.",
-          "en": "In practice, waoowaoo can be explored and tried from its GitHub repository for film production. When trying waoowaoo, start from a small film production case and check permissions and outputs."
+          "en": "An AI platform for controllable film, from shorts to live action.",
+          "it": "Piattaforma AI per cinema controllabile, dagli short ai live."
         },
         "expert": {
-          "it": "Per waoowaoo nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per film production, leggi i termini nel repository di waoowaoo.",
-          "en": "No licence is declared on GitHub for waoowaoo: before reusing its code for film production, read the terms in the waoowaoo repository."
+          "en": "The agentic platform for controllable film production, from shorts to live action, with no licence declared on GitHub.",
+          "it": "La piattaforma agentica per produzione cinematografica controllabile, dagli short ai live-action, senza una licenza dichiarata su GitHub."
+        },
+        "intermediate": {
+          "en": "Produce video with agents and Hollywood-style storyboards: short dramas, visual flows.",
+          "it": "Produci video con agenti e storyboard hollywoodiani: short drama e workflow visuali."
         }
       }
     },
@@ -8241,16 +8241,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su accessibility, Mika è un progetto open source da provare.",
-          "en": "For anyone working on accessibility, Mika is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Mika si esplora e si prova dal suo repository GitHub per accessibility. Per capire Mika, prova un caso piccolo di accessibility e guarda cosa tocca davvero.",
-          "en": "In practice, Mika can be explored and tried from its GitHub repository for accessibility. To understand Mika, try a small accessibility case and watch what it actually touches."
+          "en": "An AI agent living on the Android device: apps and web, done for you.",
+          "it": "Agente AI sul dispositivo Android: app e web per te."
         },
         "expert": {
-          "it": "Guardando Mika da vicino: progetto open source per automazioni, con un taglio pratico su accessibility e android. La licenza dichiarata di Mika è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at Mika up close: open source project for automations, with a practical focus on accessibility and android. The declared licence of Mika is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Mika is the on-device AI agent for Android, driving apps and the web for you. Check the declared Apache-2.0 licence of mika before production use.",
+          "it": "Mika è l'agente AI su dispositivo per Android che usa app e web al posto tuo. Controlla la licenza Apache-2.0 dichiarata di mika prima dell'uso in produzione."
+        },
+        "intermediate": {
+          "en": "Let Mika drive apps and the web on Android over accessibility, in native Kotlin.",
+          "it": "Lascia che Mika usi app e web su Android via accessibilità, in Kotlin nativo."
         }
       }
     },
@@ -8507,16 +8507,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Con claude-context il lavoro su agentic rag diventa più ordinato.",
-          "en": "With claude-context, work on agentic rag gets better organised."
-        },
-        "intermediate": {
-          "it": "Nel concreto, claude-context si collega all’assistente come server MCP per agentic rag. Con claude-context conviene iniziare da un esempio di agentic rag e verificare ogni risultato.",
-          "en": "In practice, claude-context connects to your assistant as an MCP server for agentic rag. With claude-context it pays to start from a agentic rag example and verify every output."
+          "en": "The whole codebase as context for any coding agent.",
+          "it": "Tutta la codebase come contesto per ogni agente di codice."
         },
         "expert": {
-          "it": "Guardando claude-context da vicino: server MCP per memoria e conoscenza, con un taglio pratico su agentic rag e ai coding. La licenza dichiarata di claude-context è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at claude-context up close: MCP server for memory and knowledge, with a practical focus on agentic rag and ai coding. The declared licence of claude-context is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "claude-context searches code over MCP to give agents context. The declared licence of claude-context is MIT: read it before reusing the code.",
+          "it": "claude-context cerca nel codice via MCP per dare contesto agli agenti. La licenza dichiarata di claude-context è MIT: leggila prima di riusarne il codice."
+        },
+        "intermediate": {
+          "en": "Search code with embeddings over MCP: Claude Code and Cursor read the whole repo.",
+          "it": "Cerca nel codice con embedding via MCP: Claude Code e Cursor leggono tutto il repo."
         }
       }
     },
@@ -8678,16 +8678,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da xberg se il tuo tema è text extraction: un pacchetto di skill pensato per quello.",
-          "en": "Start from xberg if your topic is text extraction: a skill pack built for exactly that."
-        },
-        "intermediate": {
-          "it": "Nel concreto, xberg si attiva come skill quando il compito lo richiede per text extraction. Con xberg conviene iniziare da un esempio di text extraction e verificare ogni risultato.",
-          "en": "In practice, xberg activates as a skill when the task calls for it for text extraction. With xberg it pays to start from a text extraction example and verify every output."
+          "en": "Documents in every language: text, tables, metadata, 100+ formats.",
+          "it": "Documenti in ogni lingua: testo, tabelle e metadati da 100+ formati."
         },
         "expert": {
-          "it": "Guardando xberg da vicino: pacchetto di skill per memoria e conoscenza, con un taglio pratico su text extraction e document intelligence. La licenza dichiarata di xberg è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at xberg up close: skill pack for memory and knowledge, with a practical focus on text extraction and document intelligence. The declared licence of xberg is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "xberg is a fast, precise engine for document intelligence in every language. For xberg, the declared licence is MIT.",
+          "it": "xberg è il motore di document intelligence veloce e preciso per ogni lingua. Per xberg la licenza dichiarata è MIT."
+        },
+        "intermediate": {
+          "en": "Extract with OCR, transcription and Tesseract in Python and Go: ready-made RAG.",
+          "it": "Estrai con OCR, trascrizione e Tesseract in Python e Go: RAG pronta all'uso."
         }
       }
     },
@@ -8735,16 +8735,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per awesome list c’è awesome-LLM-resources, un progetto open source.",
-          "en": "For awesome list there is awesome-LLM-resources, an open source project."
-        },
-        "intermediate": {
-          "it": "In awesome-LLM-resources trovi una selezione ragionata su awesome list e book, utile per orientarti prima di scegliere. Sfoglia le voci di awesome-LLM-resources e apri solo quelle pertinenti al.",
-          "en": "In awesome-LLM-resources you will find a reasoned selection on awesome list and book, useful to get your bearings before choosing. Browse the entries in awesome-LLM-resources and open only the."
+          "en": "A top roundup of LLM resources: courses, books, models.",
+          "it": "La migliore raccolta di risorse LLM, in più lingue."
         },
         "expert": {
-          "it": "Awesome-llm-resources è un elenco curato nell’ambito di memoria e conoscenza, dedicato soprattutto a awesome list e book: serve a scoprire e confrontare strumenti, non a installare un programma unico.",
-          "en": "Awesome-llm-resources is a curated list in the memory and knowledge space, focused mostly on awesome list and book: it helps you discover and compare tools rather than install a single program."
+          "en": "A hand-picked roundup of standout LLM resources, spanning multimodal and agents. Apache-2.0 is the licence declared for awesome-llm-resources.",
+          "it": "La sintesi delle migliori risorse sui modelli linguistici, tra multimodale e agenti. La licenza Apache-2.0 è quella dichiarata per awesome-llm-resources."
+        },
+        "intermediate": {
+          "en": "Study agents, RAG, MCP and training across books, courses and web UIs.",
+          "it": "Studia agenti, RAG, MCP e training tra libri, corsi e interfacce web."
         }
       }
     },
@@ -8792,16 +8792,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Parti da deep-searcher se il tuo tema è rag: un progetto open source pensato per quello.",
-          "en": "For rag there is deep-searcher, an open source project."
-        },
-        "intermediate": {
-          "it": "Nel concreto, deep-searcher si esplora e si prova dal suo repository GitHub per rag. Nel provare deep-searcher, parti da un caso piccolo di rag e controlla permessi e risultati.",
-          "en": "In practice, deep-searcher can be explored and tried from its GitHub repository for rag. When trying deep-searcher, start from a small rag case and check permissions and outputs."
+          "en": "Open deep research on private data, written in Python.",
+          "it": "Deep research open sui tuoi dati privati, in Python."
         },
         "expert": {
-          "it": "Guardando deep-searcher da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su rag e vector database. La licenza dichiarata di deep-searcher è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at deep-searcher up close: open source project for memory and knowledge, with a practical focus on rag and vector database. The declared licence of deep-searcher is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "deep-searcher is the open deep-research alternative for private data. The deep-searcher repository declares the Apache-2.0 licence.",
+          "it": "deep-searcher è l'alternativa open di deep research su dati privati. Sul repository di deep-searcher risulta dichiarata la licenza Apache-2.0."
+        },
+        "intermediate": {
+          "en": "Reason and search with DeepSeek and Milvus over your vectors: private agentic RAG.",
+          "it": "Ragiona e cerca con DeepSeek e Milvus sui vettori tuoi: RAG agentica privata."
         }
       }
     },
@@ -8830,16 +8830,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Chi segue docker trova in Yuxi un progetto open source pronto all’uso.",
-          "en": "Anyone following docker will find in Yuxi an open source project ready to use."
-        },
-        "intermediate": {
-          "it": "Nel concreto, Yuxi si esplora e si prova dal suo repository GitHub, con un taglio pratico su docker e kbqa. Prima di adottare Yuxi, mettilo alla prova su docker con dati sacrificabili.",
-          "en": "In practice, Yuxi can be explored and tried from its GitHub repository, with a practical focus on docker and kbqa. Before adopting Yuxi, put it to the test on docker with throwaway data."
+          "en": "Self-hosted knowledge agents: RAG, graphs, multi-agent flows.",
+          "it": "Agenti di conoscenza auto-ospitati: RAG, grafi e multi-agente."
         },
         "expert": {
-          "it": "Guardando Yuxi da vicino: progetto open source per memoria e conoscenza, con un taglio pratico su docker e kbqa. La licenza dichiarata di Yuxi è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at Yuxi up close: open source project for memory and knowledge, with a practical focus on docker and kbqa. The declared licence of Yuxi is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Yuxi is the self-hosted, multi-tenant knowledge-agent platform. The repository declares the MIT licence for yuxi.",
+          "it": "Yuxi è la piattaforma di agenti di conoscenza auto-ospitata e multi-tenant. Il repository dichiara per yuxi la licenza MIT."
+        },
+        "intermediate": {
+          "en": "Deploy with Docker and Neo4j: unified RAG, sandboxes and multi-tenant permissions.",
+          "it": "Distribuisci con Docker e Neo4j: RAG unificata, sandbox e permessi multi-tenant."
         }
       }
     },
@@ -8887,16 +8887,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su vespa, vespa è un progetto open source da provare.",
-          "en": "For anyone working on vespa, vespa is an open source project worth trying."
-        },
-        "intermediate": {
-          "it": "Nel concreto, vespa si esplora e si prova dal suo repository GitHub per vespa. Nel provare vespa, parti da un caso piccolo di vespa e controlla permessi e risultati.",
-          "en": "In practice, vespa can be explored and tried from its GitHub repository for vespa. When trying vespa, start from a small vespa case and check permissions and outputs."
+          "en": "The AI search platform: serving and recommendations.",
+          "it": "La piattaforma di ricerca AI: serving e raccomandazioni."
         },
         "expert": {
-          "it": "Guardando vespa da vicino: progetto open source per cloud e infrastruttura, con un taglio pratico su vespa e search engine. La licenza dichiarata di vespa è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at vespa up close: open source project for cloud and infrastructure, with a practical focus on vespa and search engine. The declared licence of vespa is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "en": "Vespa is the AI search platform for big data and recommendations. For vespa, the declared licence is Apache-2.0.",
+          "it": "Vespa è la piattaforma di ricerca AI per big data e raccomandazioni. Per vespa la licenza dichiarata è Apache-2.0."
+        },
+        "intermediate": {
+          "en": "Search big data with Vespa in Java: vectors, RAG and machine learning.",
+          "it": "Cerca su big data con Vespa in Java: vettori, RAG e machine learning."
         }
       }
     },

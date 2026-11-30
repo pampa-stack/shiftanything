@@ -35,6 +35,7 @@ fn main() -> Result<(), String> {
             location: placed.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })

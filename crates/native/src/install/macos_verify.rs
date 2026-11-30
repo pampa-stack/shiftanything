@@ -417,6 +417,7 @@ mod tests {
             location: staged.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };
@@ -478,6 +479,7 @@ mod tests {
             location: staged.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };
@@ -536,6 +538,7 @@ mod tests {
             location: staged.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };

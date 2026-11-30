@@ -28,7 +28,7 @@ const MAX_TRAILING_BYTES: u64 = 1024 * 1024;
 const MAX_CARRY_DEPTH: usize = 128;
 
 /// What an archive may unpack to, and whether it has a folder around its files.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug)]
 pub struct Options {
     /// Most entries the archive may hold.
     pub entries: usize,
@@ -36,11 +36,14 @@ pub struct Options {
     pub bytes: u64,
     /// The files sit at the top of the archive, with no folder around them.
     pub flat: bool,
+    /// Asked with the installed folder right before it is replaced: whether the app is running by then (a download
+    /// of 1 GB takes minutes, long enough for the person to start it). `None` for an app nobody can start meanwhile.
+    pub busy: Option<fn(&Path) -> bool>,
 }
 
 impl Options {
     /// What the reviewed Umi-OCR archive needs.
-    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false };
+    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None };
 }
 
 /// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
@@ -148,6 +151,9 @@ pub fn install_with(app: &CraftApp, file: &Path, layout: &ArchiveLayout, paths: 
     let staged = apps.join(format!(".{}.new", app.id));
     let result = stage(file, &staged, layout, options).and_then(|top| {
         let dest = apps.join(app.id);
+        if options.busy.is_some_and(|busy| busy(&dest)) {
+            return Err(format!("{} is running. Quit it, then try again.", app.name));
+        }
         carry_user_data(&dest, &top, layout)?;
         swap_into_place(&top, &dest)?;
         Ok(dest.join(layout.entry))
@@ -158,6 +164,10 @@ pub fn install_with(app: &CraftApp, file: &Path, layout: &ArchiveLayout, paths: 
 
 fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -> Result<PathBuf, String> {
     let _ = std::fs::remove_dir_all(staged);
+    // Whatever an earlier try left there would be merged into the new copy (an archive with no folder around it unpacks into it).
+    if staged.exists() {
+        return Err(format!("couldn't clear {}, left by an earlier try", staged.display()));
+    }
     std::fs::create_dir_all(staged).map_err(|e| format!("couldn't create {} ({e})", staged.display()))?;
     unpack(file, staged, options)?;
     let top = if options.flat {
@@ -1177,6 +1187,26 @@ mod tests {
         assert!(!paths.apps().join(".umi-ocr.new").exists());
     }
 
+    fn always_busy(_: &Path) -> bool {
+        true
+    }
+
+    #[test]
+    fn an_update_is_refused_when_the_app_is_running_by_the_time_it_would_replace_the_folder() {
+        let (root, paths) = setup();
+        install(&app(), &gzip(root.path(), "one.tar.gz", &tar_bytes(&demo("1", "default"))), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let before = std::fs::read(&entry).unwrap();
+        let two = gzip(root.path(), "two.tar.gz", &tar_bytes(&demo("2", "default")));
+        let error = install_with(&app(), &two, &LAYOUT, &paths, Options { busy: Some(always_busy), ..Options::DEFAULT }).unwrap_err();
+        assert!(error.contains("is running"), "{error}");
+        assert_eq!(std::fs::read(&entry).unwrap(), before, "the installed copy is as it was");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        // Nobody running it: the same update goes through.
+        install(&app(), &two, &LAYOUT, &paths).unwrap();
+        assert_ne!(std::fs::read(&entry).unwrap(), before);
+    }
+
     #[test]
     fn the_limits_of_a_recipe_bound_the_unpacking() {
         let (root, paths) = setup();
@@ -1186,6 +1216,6 @@ mod tests {
         assert!(install_with(&app(), &file, &LAYOUT, &paths, tight_entries).unwrap_err().contains("too many entries"));
         let tight_bytes = Options { bytes: 3, ..Options::DEFAULT };
         assert!(install_with(&app(), &file, &LAYOUT, &paths, tight_bytes).unwrap_err().contains("larger than the reviewed limit"));
-        install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 6, bytes: 100, flat: false }).unwrap();
+        install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 6, bytes: 100, ..Options::DEFAULT }).unwrap();
     }
 }

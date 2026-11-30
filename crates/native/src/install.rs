@@ -4625,15 +4625,32 @@ mod tests {
     fn an_app_folder_counts_as_running_when_a_process_runs_from_it_whatever_its_command_line_says() {
         let app = CraftApp::by_id("filee").unwrap();
         let dir = tempfile::tempdir().unwrap();
-        let entry = dir.path().join("Filee");
+        let folder = dir.path().join("filee");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("Filee");
         std::fs::write(&entry, b"").unwrap();
         assert!(!is_app_running(app, &entry));
         // What the app's script ends in (a `java` or a `python`) has neither the entry nor the folder in its command line.
-        let mut child = std::process::Command::new("sleep").arg("30").current_dir(dir.path()).spawn().unwrap();
+        let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
         assert!(is_app_running(app, &entry), "a process whose working folder is the app folder is the app");
         child.kill().unwrap();
         child.wait().unwrap();
         assert!(!is_app_running(app, &entry));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_appimage_of_the_same_app_does_not_make_its_shared_folder_count_as_running() {
+        // A copy installed as an AppImage sits in a folder shared with other apps: a process running from that folder is
+        // not this app, and must not stop its update or removal.
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let entry = dir.path().join("Filee-x86_64.AppImage");
+        std::fs::write(&entry, b"").unwrap();
+        let mut other = std::process::Command::new("sleep").arg("30").current_dir(dir.path()).spawn().unwrap();
+        assert!(!is_app_running(app, &entry));
+        other.kill().unwrap();
+        other.wait().unwrap();
     }
 
     #[test]

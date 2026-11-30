@@ -47,14 +47,21 @@ fn missing_programs<'a>(recipe: &'a ArchiveRecipe, dirs: &[PathBuf]) -> Vec<&'a 
 
 /// Unpacks `file` into `<apps>/<app>` and returns the entry the app starts from (see `archive_tree::install`).
 pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Paths) -> Result<PathBuf, String> {
-    let options = Options { entries: recipe.limits.entries, bytes: recipe.limits.bytes, flat: recipe.flat };
+    let options = Options { entries: recipe.limits.entries, bytes: recipe.limits.bytes, flat: recipe.flat, busy: Some(folder_in_use) };
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
 
-/// The folder of an installed app of this module, from the entry it starts from; `None` for any other app.
+/// The folder of an installed app of this module, from the entry it starts from; `None` for any other app, and for
+/// a copy of the same app that isn't this module's (an AppImage, whose file is not the recipe's start file and sits
+/// in a folder shared with other apps).
 pub fn app_folder(app: &CraftApp, entry: &Path) -> Option<PathBuf> {
-    artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo)?;
-    entry.parent().map(Path::to_path_buf)
+    let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo)?;
+    let start = Path::new(recipe.layout.entry);
+    if !entry.ends_with(start) {
+        return None;
+    }
+    let folder = entry.ancestors().nth(start.components().count())?;
+    (folder.file_name()? == app.id).then(|| folder.to_path_buf())
 }
 
 /// Whether a process of this machine runs from `folder`: its program is inside it, or its working

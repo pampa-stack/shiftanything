@@ -1,0 +1,3 @@
+DIGESTS sha256sum=receipt=launcher=github bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+OFFICIAL 3.10.0 https://github.com/OpenRefine/OpenRefine/releases/download/3.10.0/openrefine-linux-3.10.0.tar.gz bytes=148771610 sha256=bb6eb316f21f40af90d37731f492d9bbfbfae6f1cd512382e6c51b4e53400173
+PASS openrefine install-refused 40 ms: OpenRefine needs programs that aren't installed: java. On Ubuntu or Debian install them with: sudo apt install default-jre

@@ -1,0 +1,6 @@
+title=DISTRHO: Cardinal
+WM_CLASS(STRING) = "DISTRHO-Cardinal", "DISTRHO-Cardinal"
+WM_NAME(STRING) = "DISTRHO: Cardinal"
+_NET_WM_PID(CARDINAL) = 48
+  Width: 1228
+  Height: 666

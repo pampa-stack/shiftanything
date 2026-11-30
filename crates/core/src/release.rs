@@ -829,6 +829,7 @@ pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool)
 /// SHA-256 ([`crate::pending::reviewed_archive_digest`]), whatever GitHub said. GitHub publishes
 /// no digest for these files; a release saved before the receipt existed gets it here too.
 pub fn add_reviewed_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
+    crate::archivi_linux::add_digests(repo, tag, assets);
     for asset in assets.iter_mut() {
         if let Some(digest) = crate::pending::reviewed_archive_digest(repo, tag, &asset.name) {
             asset.sha256 = Some(digest.to_string());
@@ -935,9 +936,22 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
         zen_release_version(tag)
     } else if repo == crate::curated::GODOT_RELEASES_REPO {
         godot_stable_version(tag)
+    } else if repo == crate::archivi_linux::CARDINAL.repo {
+        cardinal_version(tag)
     } else {
         version::parse(tag)
     }
+}
+
+/// Cardinal's tags are the year and the month, `26.02`: the month has a leading zero, which semver refuses.
+/// The version is `26.2.0`; only a tag that is two digits, a dot and two digits counts.
+fn cardinal_version(tag: &str) -> Option<Version> {
+    let (year, month) = tag.split_once('.')?;
+    let two_digits = |part: &str| part.len() == 2 && part.bytes().all(|b| b.is_ascii_digit());
+    if !two_digits(year) || !two_digits(month) {
+        return None;
+    }
+    Some(Version::new(year.parse().ok()?, month.parse().ok()?, 0))
 }
 
 /// PDF4QT tags its releases with a fourth number that is always 0 (`v1.7.1.0`).
@@ -3556,6 +3570,20 @@ pub(crate) fn truncate(s: &str, max: usize) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The year-and-month reading is for Cardinal's tags only: every other repository reads a tag as it did before
+    /// (`v1.2.3`, `2024.10.1`, `0.5`, a pre-release), and a leading zero in the month is still no version there.
+    #[test]
+    fn only_cardinals_tags_are_read_as_year_and_month() {
+        for repo in ["someone/else", "oobabooga/textgen", "xushengfeng/eSearch"] {
+            for tag in ["v1.2.3", "2024.10.1", "0.5", "1.0.0-beta.1", "v26.2", "26.2.0"] {
+                assert_eq!(release_tag_version(repo, tag), version::parse(tag), "{repo} {tag}");
+            }
+            assert_eq!(release_tag_version(repo, "26.02"), None, "{repo} keeps refusing a leading zero");
+        }
+        assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.02"), Some(Version::new(26, 2, 0)));
+        assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
+    }
 
     /// #105: the stand-in for a release without a package here is the newest older stable release
     /// that has one, never a newer one or a beta, and it names the release it stands in for.

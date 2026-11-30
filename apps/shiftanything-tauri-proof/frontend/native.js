@@ -693,14 +693,17 @@
       note.className = 'sr-only';
       note.textContent = aiNotice;
       document.querySelector('.sections')?.append(note);
-      for (const tab of document.querySelectorAll('[data-section-tab="ai"]')) {
+      for (const tab of document.querySelectorAll('[data-section-tab="ai"], [data-section-soon="ai"]')) {
         tab.setAttribute('aria-disabled', 'true');
         tab.setAttribute('aria-describedby', 'section-ai-note');
         tab.title = aiNotice;
-        const off = document.createElement('em');
-        off.className = 'soon-tag';
-        off.textContent = it ? 'Non disponibile' : 'Unavailable';
-        tab.append(off);
+        // A tab that is already «coming soon» keeps its own tag: the reason is the description, not a second label.
+        if (!tab.querySelector('.soon-tag')) {
+          const off = document.createElement('em');
+          off.className = 'soon-tag';
+          off.textContent = it ? 'Non disponibile' : 'Unavailable';
+          tab.append(off);
+        }
       }
     }
 

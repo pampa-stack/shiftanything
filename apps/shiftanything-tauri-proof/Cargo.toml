@@ -28,6 +28,8 @@ http-body-util = "0.1"
 hyper = { version = "1", features = ["server", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 keyring = "4.2"
+# «Scegli cartella» of the AI install window (#211): the same picker and features as the egui shell.
+rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal", "wayland"] }
 subtle = "2.6"
 tokio = { version = "1", features = ["rt", "net", "sync", "macros", "time"] }
 

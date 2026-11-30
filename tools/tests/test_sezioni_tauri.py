@@ -1,4 +1,6 @@
-"""Le pagine Tauri con le sezioni App · AI · Explain · Creator | Prompticraft (#115): id, tasti Installa, voci spente, pagine e catalog.js aggiornati."""
+"""Le pagine Tauri con le sezioni App · AI · Explain · Creator | Prompticraft (#115): id, tasti Installa, voci spente, pagine e catalog.js aggiornati.
+Il tasto Installa di una voce AI è attivo solo con un'installazione verificata (#211, `ai-install.json`); la sezione AI nella barra resta «In arrivo»
+finché Pampa non la accende."""
 
 import json
 import re
@@ -11,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dipendenze_prove import richiede_node  # noqa: E402
+import ai_pagine
 import ai_scheda
 import etichette_tauri
 import sezioni_tauri
@@ -20,6 +23,7 @@ FRONT = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
 APPS = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
 AI = json.loads((ROOT / "crates/core/ai.json").read_text(encoding="utf-8"))
 PROGRAMMI = json.loads((ROOT / "crates/core/ai-programmi.json").read_text(encoding="utf-8"))
+INSTALLABILI = {voce["id"] for voce in json.loads((ROOT / "crates/core/ai-install.json").read_text(encoding="utf-8"))["entries"]}
 PAGES = {name: (FRONT / f"{name}.html").read_text(encoding="utf-8") for name in ("index", "it", "en")}
 AI_IDS = [voce["id"] for voce in AI["entries"]]
 APP_IDS = [app["id"] for app in APPS]
@@ -43,17 +47,26 @@ class Pagine(unittest.TestCase):
             self.assertEqual([i for i in card if i not in set(AI_IDS)], APP_IDS, nome)
             self.assertEqual(sorted(i for i in card if i in set(AI_IDS)), sorted(AI_IDS), nome)
 
-    def test_nessun_tasto_installa_ai_e_attivo_e_nessuno_porta_un_comando_nativo(self):
+    def test_il_tasto_installa_ai_e_attivo_solo_con_installazione_verificata_e_mai_nativo(self):
+        _kind = {voce["id"]: voce["kind"] for voce in AI["entries"]}
         for nome in ("it", "en"):
             pagina = PAGES[nome]
             parola = "in arrivo" if nome == "it" else "coming soon"
+            attivo = "Installa" if nome == "it" else "Install"
             for identificativo in AI_IDS:
                 bottoni = re.findall(r'<button[^>]*data-ai-install="' + re.escape(identificativo) + r'"[^>]*>[^<]*</button>', pagina)
                 self.assertTrue(bottoni, identificativo)
                 for bottone in bottoni:
-                    self.assertIn(" disabled", bottone)
-                    self.assertIn(parola, bottone.lower())
+                    self.assertNotIn("data-native-app", bottone)
+                    if identificativo in INSTALLABILI:
+                        self.assertNotIn(" disabled", bottone, identificativo)
+                        self.assertIn(f'data-ai-kind="{_kind[identificativo]}"', bottone)
+                        self.assertIn(f">{attivo}</button>", bottone)
+                    else:
+                        self.assertIn(" disabled", bottone)
+                        self.assertIn(parola, bottone.lower())
                 self.assertNotIn(f'data-native-app="{identificativo}"', pagina)
+            self.assertEqual(len(re.findall(r'data-ai-kind="', pagina)), 3 * len(INSTALLABILI), nome)
 
     def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_quattro_sono_spente(self):
         for nome in ("it", "en"):
@@ -65,7 +78,6 @@ class Pagine(unittest.TestCase):
             nomi = [re.sub(r"<[^>]+>", "", testo) for _, testo in voci]
             atteso = [s[1][nome] for s in sezioni_tauri.SEZIONI]
             self.assertEqual([n.replace("In arrivo", "").replace("Coming soon", "") for n in nomi], atteso, nome)
-            self.assertEqual([n for n in atteso if n in ("Explain", "Creator", "Prompticraft")], ["Explain", "Creator", "Prompticraft"])
             self.assertLess(barra[2].index('role="separator"'), barra[2].index("Prompticraft"))
             self.assertGreater(barra[2].index('role="separator"'), barra[2].index("Creator"))
             for attributi, testo in voci:
@@ -75,10 +87,20 @@ class Pagine(unittest.TestCase):
                 if not acceso:
                     self.assertIn("aria-describedby=\"section-soon-note\"", attributi)
                     self.assertRegex(testo, "In arrivo|Coming soon")
+            # AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211).
             self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 1, nome)
             self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 4, nome)
+            self.assertIn('data-section-soon="ai"', pagina)
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator", "prompticraft"])
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app"])
+
+    def test_il_modulo_della_finestra_dove_installare_carica_dopo_native(self):
+        for nome, pagina in PAGES.items():
+            self.assertIn('<script defer src="native.js"></script><!--s:aiinstall--><script defer src="ai-install.js"></script><!--/s:aiinstall-->', pagina, nome)
+
+    @richiede_node
+    def test_ai_install_js_ha_una_sintassi_valida(self):
+        self.assertEqual(subprocess.run(["node", "--check", str(FRONT / "ai-install.js")], capture_output=True).returncode, 0)
 
     def test_le_schede_della_sezione_ai_che_non_ci_sono_ancora_sono_spente_e_lo_dicono(self):
         for nome in ("it", "en"):
@@ -160,6 +182,23 @@ class Adattatore(unittest.TestCase):
             for livello in voce["text"].values():
                 for valore in livello.values():
                     self.assertNotRegex(valore, r"https?://|<|>")
+
+    def test_il_generatore_sceglie_il_tasto_in_base_alla_verifica(self):
+        verificata = next(v for v in AI["entries"] if v["id"] in INSTALLABILI)
+        senza = next(v for v in AI["entries"] if v["id"] not in INSTALLABILI)
+        for lingua, attivo, parola in (("it", "Installa", "in arrivo"), ("en", "Install", "coming soon")):
+            app = ai_scheda.come_app(verificata, lingua, PROGRAMMI)
+            bottone = ai_pagine.pulsante_installa(lingua, app, verificata["kind"])
+            self.assertNotIn(" disabled", bottone)
+            self.assertIn(f'data-ai-kind="{verificata["kind"]}"', bottone)
+            self.assertIn(f'data-ai-name="{escape(app["name"])}"', bottone)
+            self.assertIn(f">{attivo}</button>", bottone)
+            self.assertNotIn("data-native-app", bottone)
+            app = ai_scheda.come_app(senza, lingua, PROGRAMMI)
+            bottone = ai_pagine.pulsante_in_arrivo(lingua, app)
+            self.assertIn(" disabled", bottone)
+            self.assertIn(parola, bottone.lower())
+            self.assertNotIn("data-native-app", bottone)
 
 
 if __name__ == "__main__":

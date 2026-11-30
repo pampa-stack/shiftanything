@@ -1,0 +1,635 @@
+{
+ "checked": {
+  "commit": "825604fdadbe7ed94b8e61f615d7917c743e9083",
+  "content_sha256": "0c7189b2d3a4e0c5ff9e51a2716af63b738c3f063568730db0e889f01b671b12"
+ },
+ "commit": "825604fdadbe7ed94b8e61f615d7917c743e9083",
+ "faq": [
+  {
+   "answer": {
+    "en": "Headlamp is a graphical interface that makes it easier to manage Kubernetes clusters: it shows resources and lets you change them when your permissions allow it.",
+    "it": "Headlamp è un'interfaccia grafica che rende più semplice gestire i cluster Kubernetes: mostra le risorse e ti permette di modificarle quando i tuoi permessi lo consentono."
+   },
+   "cites": [
+    {
+     "blob": "b7b9e1ad68e19ec4940b79f1ab674acaf1ee872f",
+     "lines": "10",
+     "path": "docs/faq.md",
+     "quote": "Headlamp is a graphical user interface specifically tailored to simplify the management of Kubernetes clusters."
+    },
+    {
+     "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+     "lines": "213",
+     "path": "docs/development/architecture.md",
+     "quote": "The interface should adjust based on what the user is allowed to do."
+    }
+   ],
+   "question": {
+    "en": "What is Headlamp for?",
+    "it": "A cosa serve Headlamp?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Desktop app settings are stored in a settings.json file in the system user data folder. The access token can be kept in the browser localStorage, not on the Headlamp server. The desktop app can browse and install plugins from the Artifact Hub catalog. A setting turns the app's update check on or off.",
+    "it": "Le impostazioni dell'app desktop stanno in un file settings.json nella cartella dei dati utente del sistema. Il token di accesso può stare nel localStorage del browser, non nel server Headlamp. L'app desktop può sfogliare e installare plugin dal catalogo Artifact Hub. Un'impostazione attiva o disattiva il controllo degli aggiornamenti dell'app."
+   },
+   "cites": [
+    {
+     "blob": "b7b9e1ad68e19ec4940b79f1ab674acaf1ee872f",
+     "lines": "38",
+     "path": "docs/faq.md",
+     "quote": "Headlamp may store the token in the browser"
+    },
+    {
+     "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+     "lines": "21",
+     "path": "app/electron/settings.ts",
+     "quote": "export const SETTINGS_PATH = path.join("
+    },
+    {
+     "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+     "lines": "101",
+     "path": "docs/development/architecture.md",
+     "quote": "The Headlamp Desktop App can browse and install Headlamp Plugins indexed on Artifact Hub."
+    },
+    {
+     "blob": "66a92d3f5565af5be052c8a8769e7086e44319c7",
+     "lines": "20",
+     "path": "app/electron/shouldCheckForAppUpdates.ts",
+     "quote": "Resolves whether application update checks are enabled."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need access to at least one Kubernetes cluster, through a kubeconfig file or a token. What you can do depends on the RBAC permissions of your user.",
+    "it": "Ti serve l'accesso ad almeno un cluster Kubernetes, tramite un file kubeconfig o un token. Cosa puoi fare dipende dai permessi RBAC del tuo utente."
+   },
+   "cites": [
+    {
+     "blob": "e7376d828da4a24257f245771f7dcc3e055c2f9c",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "**Make sure** you have a kubeconfig file set up with your favorite clusters and"
+    },
+    {
+     "blob": "b7b9e1ad68e19ec4940b79f1ab674acaf1ee872f",
+     "lines": "38",
+     "path": "docs/faq.md",
+     "quote": "it instead relies on RBAC to connect to the Kubernetes API server."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use Headlamp?",
+    "it": "Cosa serve per usare Headlamp?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "headlamp",
+ "model": "claude-haiku-5-5",
+ "release": "0.46.0",
+ "repo": "https://github.com/kubernetes-sigs/headlamp",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "16cc4af266bfecae53117bcd87479b68d676f8cd",
+       "lines": "141",
+       "path": "backend/cmd/headlamp.go",
+       "quote": "const ContextCacheTTL = 5 * time.Minute // minutes"
+      }
+     ],
+     "text": {
+      "en": "The `headlamp.go` file defines duration constants, such as `ContextCacheTTL`, which is 5 minutes.",
+      "it": "Il file `headlamp.go` definisce costanti di durata, come `ContextCacheTTL`, che vale 5 minuti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16cc4af266bfecae53117bcd87479b68d676f8cd",
+       "lines": "111",
+       "path": "backend/cmd/headlamp.go",
+       "quote": "func (c *HeadlampConfig) proxyURLAllowed(proxyURL string) (bool, error) {"
+      },
+      {
+       "blob": "16cc4af266bfecae53117bcd87479b68d676f8cd",
+       "lines": "128",
+       "path": "backend/cmd/headlamp.go",
+       "quote": "for _, g := range compiledProxyURLs {"
+      },
+      {
+       "blob": "16cc4af266bfecae53117bcd87479b68d676f8cd",
+       "lines": "129",
+       "path": "backend/cmd/headlamp.go",
+       "quote": "if g.Match(proxyURL) {"
+      }
+     ],
+     "text": {
+      "en": "`proxyURLAllowed` checks the URL against the compiled patterns using `g.Match`.",
+      "it": "`proxyURLAllowed` confronta l'URL con i pattern compilati usando `g.Match`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1bf9e7f67d89e80f942580d5e649530a1e115419",
+       "lines": "17",
+       "path": "frontend/src/components/App/themeSlice.ts",
+       "quote": "import { createSlice, PayloadAction } from '@reduxjs/toolkit';"
+      },
+      {
+       "blob": "1bf9e7f67d89e80f942580d5e649530a1e115419",
+       "lines": "46",
+       "path": "frontend/src/components/App/themeSlice.ts",
+       "quote": "const themeSlice = createSlice({"
+      },
+      {
+       "blob": "1bf9e7f67d89e80f942580d5e649530a1e115419",
+       "lines": "59",
+       "path": "frontend/src/components/App/themeSlice.ts",
+       "quote": "setTheme(state, action: PayloadAction<string>) {"
+      }
+     ],
+     "text": {
+      "en": "`themeSlice` is created with `createSlice` from Redux Toolkit and defines the `setTheme` action.",
+      "it": "`themeSlice` è creato con `createSlice` di Redux Toolkit e definisce l'azione `setTheme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "152",
+       "path": "docs/development/architecture.md",
+       "quote": "Entry point is [frontend/src/index.tsx]"
+      }
+     ],
+     "text": {
+      "en": "The frontend entry point is `frontend/src/index.tsx`.",
+      "it": "Il punto d'ingresso del frontend è `frontend/src/index.tsx`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "120",
+       "path": "docs/development/architecture.md",
+       "quote": "A React-based UI that interacts with the backend to manage clusters."
+      },
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "121",
+       "path": "docs/development/architecture.md",
+       "quote": "A Go-based server that communicates with the Kubernetes API and the frontend."
+      },
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "122",
+       "path": "docs/development/architecture.md",
+       "quote": "A native Electron-based application for running Headlamp as a desktop app."
+      }
+     ],
+     "text": {
+      "en": "The project is split into three main parts: the interface (frontend), the server (backend), and the desktop version (app).",
+      "it": "Il progetto è diviso in tre parti principali: l'interfaccia (frontend), il server (backend) e la versione desktop (app)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "56",
+       "path": "docs/development/architecture.md",
+       "quote": "Kubernetes API is the source of truth for cluster state."
+      }
+     ],
+     "text": {
+      "en": "The cluster stays the source of truth: the interface shows the state that Kubernetes returns.",
+      "it": "Il cluster resta la fonte dei dati: l'interfaccia mostra lo stato che Kubernetes restituisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "160",
+       "path": "docs/development/architecture.md",
+       "quote": "**State Management**: Uses Redux for managing application state."
+      },
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "161",
+       "path": "docs/development/architecture.md",
+       "quote": "**Routing**: Utilizes React Router for navigation within the app."
+      }
+     ],
+     "text": {
+      "en": "The frontend uses Redux for app state and React Router to move between pages.",
+      "it": "Il frontend usa Redux per lo stato dell'app e React Router per spostarsi tra le pagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "194",
+       "path": "docs/development/architecture.md",
+       "quote": "folder contains some example plugins."
+      }
+     ],
+     "text": {
+      "en": "The example plugins are in the plugins/examples folder.",
+      "it": "I plugin di esempio stanno nella cartella plugins/examples."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "199",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "export function createMuiTheme(currentTheme: AppTheme) {"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "200",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "const commonRules = {"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "337",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "fontFamily: currentTheme.fontFamily?.join(', ')"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "347",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "borderRadius: Number(currentTheme.radius) ?? 4,"
+      }
+     ],
+     "text": {
+      "en": "`createMuiTheme` turns an `AppTheme` into a Material UI theme, with palette, shape and typography.",
+      "it": "`createMuiTheme` trasforma un `AppTheme` in un tema Material UI, con palette, forme e tipografia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "147",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "sidebar: HeadlampSidebar;"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "148",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "navbar: HeadlampNavbar;"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "101",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "selectedBackground: string;"
+      }
+     ],
+     "text": {
+      "en": "`sidebar` and `navbar` are palette sections, with colors such as `selectedBackground`.",
+      "it": "`sidebar` e `navbar` sono sezioni della palette, con colori come `selectedBackground`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "199",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "export function createMuiTheme(currentTheme: AppTheme) {"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "417",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "if (currentTheme.base === 'dark') {"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "443",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "fillColor: '#929191',"
+      }
+     ],
+     "text": {
+      "en": "If the theme has `base` set to `dark`, `createMuiTheme` also adds dark values for charts.",
+      "it": "Se il tema ha `base` uguale a `dark`, `createMuiTheme` aggiunge valori scuri anche per i grafici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1bf9e7f67d89e80f942580d5e649530a1e115419",
+       "lines": "63",
+       "path": "frontend/src/components/App/themeSlice.ts",
+       "quote": "addCustomAppTheme(state, action: PayloadAction<AppTheme>) {"
+      },
+      {
+       "blob": "1bf9e7f67d89e80f942580d5e649530a1e115419",
+       "lines": "64",
+       "path": "frontend/src/components/App/themeSlice.ts",
+       "quote": "state.appThemes = state.appThemes.filter(it => it.name !== action.payload.name);"
+      },
+      {
+       "blob": "1bf9e7f67d89e80f942580d5e649530a1e115419",
+       "lines": "65",
+       "path": "frontend/src/components/App/themeSlice.ts",
+       "quote": "state.appThemes.push(action.payload);"
+      }
+     ],
+     "text": {
+      "en": "The `addCustomAppTheme` action removes any theme with the same name and then adds the new one.",
+      "it": "L'azione `addCustomAppTheme` toglie un tema con lo stesso nome e poi aggiunge quello nuovo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "265ac7447a2ab11223c434ce63462948607b8612",
+       "lines": "160",
+       "path": "frontend/src/components/App/defaultAppThemes.ts",
+       "quote": "const defaultAppThemes = ["
+      },
+      {
+       "blob": "265ac7447a2ab11223c434ce63462948607b8612",
+       "lines": "163",
+       "path": "frontend/src/components/App/defaultAppThemes.ts",
+       "quote": "headlampClassicLightTheme,"
+      },
+      {
+       "blob": "265ac7447a2ab11223c434ce63462948607b8612",
+       "lines": "164",
+       "path": "frontend/src/components/App/defaultAppThemes.ts",
+       "quote": "lightsOutTheme,"
+      },
+      {
+       "blob": "265ac7447a2ab11223c434ce63462948607b8612",
+       "lines": "165",
+       "path": "frontend/src/components/App/defaultAppThemes.ts",
+       "quote": "monochromeLightTheme,"
+      }
+     ],
+     "text": {
+      "en": "Headlamp ships with five built-in themes.",
+      "it": "Headlamp ha cinque temi predefiniti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "265ac7447a2ab11223c434ce63462948607b8612",
+       "lines": "40",
+       "path": "frontend/src/components/App/defaultAppThemes.ts",
+       "quote": "export const darkTheme: AppTheme = {"
+      },
+      {
+       "blob": "265ac7447a2ab11223c434ce63462948607b8612",
+       "lines": "50",
+       "path": "frontend/src/components/App/defaultAppThemes.ts",
+       "quote": "default: '#292827',"
+      }
+     ],
+     "text": {
+      "en": "The Dark theme has a very dark background color, #292827.",
+      "it": "Il tema Dark ha un colore di fondo molto scuro, #292827."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "640",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "if (themePreference) {"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "649",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "664",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "return lightTheme.name;"
+      }
+     ],
+     "text": {
+      "en": "If you have not picked a theme, the app follows the system setting, light or dark.",
+      "it": "Se non hai scelto un tema, l'app segue il sistema: chiaro o scuro, secondo le impostazioni del computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "632",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "If force theme is set, it overrides everything"
+      },
+      {
+       "blob": "029caa717cae8b3e9bc3dda6c001ade7ce082736",
+       "lines": "633",
+       "path": "frontend/src/lib/themes.ts",
+       "quote": "if (backendConfig?.forceTheme) {"
+      }
+     ],
+     "text": {
+      "en": "The server can force a theme, and in that case the user's choice is ignored.",
+      "it": "Il server può imporre un tema, e in quel caso la scelta dell'utente viene ignorata."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "16cc4af266bfecae53117bcd87479b68d676f8cd",
+       "lines": "96",
+       "path": "backend/cmd/headlamp.go",
+       "quote": "func compileProxyURLPatterns(patterns []string) ([]glob.Glob, error) {"
+      },
+      {
+       "blob": "16cc4af266bfecae53117bcd87479b68d676f8cd",
+       "lines": "111",
+       "path": "backend/cmd/headlamp.go",
+       "quote": "func (c *HeadlampConfig) proxyURLAllowed(proxyURL string) (bool, error) {"
+      }
+     ],
+     "text": {
+      "en": "The backend checks proxy URLs against glob patterns: `compileProxyURLPatterns` prepares them and `proxyURLAllowed` verifies the URL.",
+      "it": "Il backend confronta gli URL di proxy con pattern glob: `compileProxyURLPatterns` li prepara e `proxyURLAllowed` verifica l'URL."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+       "lines": "35",
+       "path": "app/electron/settings.ts",
+       "quote": "export function loadSettings(settingsPath: string): Record<string, any> {"
+      },
+      {
+       "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+       "lines": "38",
+       "path": "app/electron/settings.ts",
+       "quote": "return JSON.parse(data);"
+      },
+      {
+       "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+       "lines": "48",
+       "path": "app/electron/settings.ts",
+       "quote": "export function saveSettings(settingsPath: string, settings: Record<string, any>) {"
+      },
+      {
+       "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+       "lines": "49",
+       "path": "app/electron/settings.ts",
+       "quote": "fs.writeFileSync(settingsPath, JSON.stringify(settings), 'utf-8');"
+      }
+     ],
+     "text": {
+      "en": "Desktop settings are read from a JSON file with `loadSettings` and written with `saveSettings`.",
+      "it": "Le impostazioni desktop si leggono da un file JSON con `loadSettings` e si scrivono con `saveSettings`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+       "lines": "22",
+       "path": "app/electron/settings.ts",
+       "quote": "const DEVELOPMENT_PLUGINS_SETTING = 'developmentPlugins';"
+      },
+      {
+       "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
+       "lines": "59",
+       "path": "app/electron/settings.ts",
+       "quote": "return asSettingsObject(loadSettings(settingsPath))[DEVELOPMENT_PLUGINS_SETTING] === true;"
+      }
+     ],
+     "text": {
+      "en": "Loading development plugins is active when `developmentPlugins` is true in the settings.",
+      "it": "Il caricamento di plugin di sviluppo è attivo quando `developmentPlugins` vale true nelle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "45bc590b4e3e5c5dccfccf1b02e88fac9c246bbc",
+       "lines": "8",
+       "path": "docs/development/telemetry.md",
+       "quote": "Both tracing and metrics are **disabled by default**."
+      },
+      {
+       "blob": "45bc590b4e3e5c5dccfccf1b02e88fac9c246bbc",
+       "lines": "39",
+       "path": "docs/development/telemetry.md",
+       "quote": "Telemetry can be configured with CLI flags or environment variables."
+      }
+     ],
+     "text": {
+      "en": "Metrics and traces are disabled by default; they are configured with command line options or environment variables.",
+      "it": "Metriche e tracce sono disattivate di default; si configurano con opzioni da riga di comando o variabili d'ambiente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "11",
+       "path": "docs/development/architecture.md",
+       "quote": "It can connect to one or multiple Kubernetes clusters and can be deployed as a web app in-cluster or as a desktop app."
+      }
+     ],
+     "text": {
+      "en": "Headlamp is a graphical interface for viewing and managing resources in one or more Kubernetes clusters. For example, with two clusters you can connect to both from the same interface.",
+      "it": "Headlamp è un'interfaccia grafica per vedere e gestire le risorse di uno o più cluster Kubernetes. Ad esempio, con due cluster puoi collegarti a entrambi dalla stessa interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7b9e1ad68e19ec4940b79f1ab674acaf1ee872f",
+       "lines": "38",
+       "path": "docs/faq.md",
+       "quote": "it instead relies on RBAC to connect to the Kubernetes API server."
+      }
+     ],
+     "text": {
+      "en": "Headlamp has no special access of its own: it relies on the permissions of your user, managed with RBAC.",
+      "it": "Headlamp non ha un accesso speciale: usa i permessi del tuo utente, gestiti con RBAC."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "55",
+       "path": "docs/development/architecture.md",
+       "quote": "Backend acts as a proxy and service layer."
+      },
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "66",
+       "path": "docs/development/architecture.md",
+       "quote": "That server then opens many WebSockets to different Kubernetes API servers."
+      }
+     ],
+     "text": {
+      "en": "The browser talks to an intermediate server, which in turn opens connections to Kubernetes.",
+      "it": "Il browser parla con un server intermedio, che a sua volta apre le connessioni verso Kubernetes."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
+       "lines": "207",
+       "path": "docs/development/architecture.md",
+       "quote": "Headlamp supports plugins, so users can customize how it looks and works."
+      }
+     ],
+     "text": {
+      "en": "You can extend the app with plugins that can change its look and behavior.",
+      "it": "Puoi estendere l'app con plugin, che possono cambiare aspetto e comportamento."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.46.0"
+}

@@ -1,0 +1,535 @@
+{
+ "checked": {
+  "commit": "74050d0ebf40a13febb3b1a1d9273072a9a9a9a0",
+  "content_sha256": "00c94fbe838d6ccf24476dbf85e88c3ae9afc2cccbb8a349d18b6476cffeed02"
+ },
+ "commit": "74050d0ebf40a13febb3b1a1d9273072a9a9a9a0",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to manage and secure a company's devices from one place, remotely.",
+    "it": "Serve a gestire e proteggere da un unico posto i dispositivi di un'azienda, a distanza."
+   },
+   "cites": [
+    {
+     "blob": "d20a16c7b65f31229fc64e75f4b0892930b2719c",
+     "lines": "10",
+     "path": "README.md",
+     "quote": "Fleet gives you a single system to secure and maintain all your computing devices over the air."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Main data is kept in a MySQL database; settings come from a configuration file or from environment variables. Usage statistics can go to fleetdm.com, depending on the license and the setting, and so can a request to explain an SQL query.",
+    "it": "I dati principali stanno in un database MySQL; le impostazioni arrivano da un file di configurazione oppure dalle variabili d'ambiente. Verso fleetdm.com possono uscire le statistiche d'uso, a seconda della licenza e dell'impostazione, e una richiesta per spiegare una query SQL."
+   },
+   "cites": [
+    {
+     "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+     "lines": "3213",
+     "path": "server/config/config.go",
+     "quote": "No config file set, only use configs from env"
+    },
+    {
+     "blob": "2a996a717a09e2627177368fe93ac3490ea78d2a",
+     "lines": "14",
+     "path": "docs/Get started/FAQ.md",
+     "quote": "That's done using a MySQL database"
+    },
+    {
+     "blob": "ee5e2249db25b75958c8c1ffa60aeeb28a523ff0",
+     "lines": "2120",
+     "path": "cmd/fleet/cron.go",
+     "quote": "return trySendStatistics(ctx, ds, fleet.StatisticsFrequency, \"https://fleetdm.com/api/v1/webhooks/receive-usage-analytics\", config, logger)"
+    },
+    {
+     "blob": "0319d97f3373acebc6c0d2f30953148d78f67b19",
+     "lines": "684",
+     "path": "server/service/global_policies.go",
+     "quote": "getHumanInterpretationFromOsquerySqlUrl, \"application/json\", bytes.NewBuffer(reqBody),"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a MySQL 8 database and Redis in the tested versions, 6.2 or 7; then the Fleet server starts.",
+    "it": "Serve un database MySQL 8 e Redis nelle versioni testate, 6.2 o 7; poi si avvia il server Fleet."
+   },
+   "cites": [
+    {
+     "blob": "2a996a717a09e2627177368fe93ac3490ea78d2a",
+     "lines": "61",
+     "path": "docs/Get started/FAQ.md",
+     "quote": "Fleet is tested with MySQL 8.0.44, 8.4.8, and 9.5.0"
+    },
+    {
+     "blob": "2a996a717a09e2627177368fe93ac3490ea78d2a",
+     "lines": "66",
+     "path": "docs/Get started/FAQ.md",
+     "quote": "Fleet is actively tested with Redis 6.2 and 7"
+    },
+    {
+     "blob": "e93180cbc89766aeb49f6c063711d26ede9dde68",
+     "lines": "35",
+     "path": "cmd/fleet/main.go",
+     "quote": "rootCmd.AddCommand(createServeCmd(configManager))"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "fleetdm",
+ "model": "claude-haiku-5-5",
+ "release": "fleet-v4.96.0",
+ "repo": "https://github.com/fleetdm/fleet",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e93180cbc89766aeb49f6c063711d26ede9dde68",
+       "lines": "33",
+       "path": "cmd/fleet/main.go",
+       "quote": "rootCmd.AddCommand(createVulnProcessingCmd(configManager))"
+      },
+      {
+       "blob": "e93180cbc89766aeb49f6c063711d26ede9dde68",
+       "lines": "35",
+       "path": "cmd/fleet/main.go",
+       "quote": "rootCmd.AddCommand(createServeCmd(configManager))"
+      }
+     ],
+     "text": {
+      "en": "In `main.go` the root command registers `createServeCmd` and `createVulnProcessingCmd` as subcommands.",
+      "it": "In `main.go` il comando radice registra `createServeCmd` e `createVulnProcessingCmd` come sottocomandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+       "lines": "3210",
+       "path": "server/config/config.go",
+       "quote": "configFile := man.command.PersistentFlags().Lookup(\"config\").Value.String()"
+      },
+      {
+       "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+       "lines": "3219",
+       "path": "server/config/config.go",
+       "quote": "err := man.viper.ReadInConfig()"
+      }
+     ],
+     "text": {
+      "en": "`ReadInConfig` reads the file given by the `config` flag through `viper`.",
+      "it": "`ReadInConfig` legge il file indicato dal flag `config` tramite `viper`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+       "lines": "1801",
+       "path": "server/config/config.go",
+       "quote": "addMysqlConfig := func(prefix, defaultAddr, usageSuffix string) {"
+      },
+      {
+       "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+       "lines": "1824",
+       "path": "server/config/config.go",
+       "quote": "man.addConfigInt(prefix+\".max_open_conns\", 50, \"MySQL maximum open connection handles\"+usageSuffix)"
+      }
+     ],
+     "text": {
+      "en": "`addMysqlConfig` defines the MySQL settings, for example `max_open_conns` with a value of 50.",
+      "it": "`addMysqlConfig` definisce i parametri MySQL, ad esempio `max_open_conns` con valore 50."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b01ea7627b2bb12646445297cfe1e2b15faa6956",
+       "lines": "95",
+       "path": "cmd/fleet/redis.go",
+       "quote": "func initRedis("
+      },
+      {
+       "blob": "b01ea7627b2bb12646445297cfe1e2b15faa6956",
+       "lines": "112",
+       "path": "cmd/fleet/redis.go",
+       "quote": "if err := validateRedisConfig(cfg.Redis); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "`initRedis` validates the configuration with `validateRedisConfig` before connecting to Redis.",
+      "it": "`initRedis` valida la configurazione con `validateRedisConfig` prima di connettersi a Redis."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e93180cbc89766aeb49f6c063711d26ede9dde68",
+       "lines": "35",
+       "path": "cmd/fleet/main.go",
+       "quote": "rootCmd.AddCommand(createServeCmd(configManager))"
+      },
+      {
+       "blob": "e0bebb51234b04e1da5bb9a0312234b32242cfb7",
+       "lines": "150",
+       "path": "cmd/fleet/serve.go",
+       "quote": "Short: \"Launch the Fleet server\","
+      }
+     ],
+     "text": {
+      "en": "The program is a single command with several subcommands; one of them starts the Fleet server.",
+      "it": "Il programma è un unico comando con più sottocomandi; uno di questi avvia il server Fleet."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+       "lines": "3208",
+       "path": "server/config/config.go",
+       "quote": "man.viper.SetConfigType(\"yaml\")"
+      },
+      {
+       "blob": "a59eb5544a06de7aab32145a32cb8bcda4638f77",
+       "lines": "3213",
+       "path": "server/config/config.go",
+       "quote": "No config file set, only use configs from env"
+      }
+     ],
+     "text": {
+      "en": "Settings can come from a YAML configuration file or from environment variables.",
+      "it": "Le impostazioni possono arrivare da un file di configurazione in formato YAML oppure dalle variabili d'ambiente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2a996a717a09e2627177368fe93ac3490ea78d2a",
+       "lines": "14",
+       "path": "docs/Get started/FAQ.md",
+       "quote": "That's done using a MySQL database"
+      }
+     ],
+     "text": {
+      "en": "Fleet's main data is stored in a MySQL database.",
+      "it": "I dati principali di Fleet sono salvati in un database MySQL."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "11618e583ad5ce672f5d9493d924450bb9484e58",
+       "lines": "3",
+       "path": "frontend/styles/var/colors.scss",
+       "quote": "Light mode values live on :root; dark mode overrides live on body.dark-mode."
+      },
+      {
+       "blob": "11618e583ad5ce672f5d9493d924450bb9484e58",
+       "lines": "114",
+       "path": "frontend/styles/var/colors.scss",
+       "quote": "body.dark-mode {"
+      }
+     ],
+     "text": {
+      "en": "CSS custom properties sit under `:root` for the light theme and under `body.dark-mode` for the dark theme.",
+      "it": "Le variabili CSS stanno sotto `:root` per il tema chiaro e sotto `body.dark-mode` per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f12c96df9c027177abd4725d08be01c968424ef",
+       "lines": "47",
+       "path": "frontend/utilities/theme.ts",
+       "quote": "export const setThemeMode = (mode: ThemeMode): void => {"
+      },
+      {
+       "blob": "5f12c96df9c027177abd4725d08be01c968424ef",
+       "lines": "52",
+       "path": "frontend/utilities/theme.ts",
+       "quote": "localStorage.setItem(THEME_KEY, mode);"
+      }
+     ],
+     "text": {
+      "en": "`setThemeMode` stores the non-system choice in `localStorage` under the `THEME_KEY` key.",
+      "it": "`setThemeMode` salva in `localStorage` la scelta diversa da quella di sistema, con la chiave `THEME_KEY`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f439ba4b974eed097fea73a6c90b44800806ac9c",
+       "lines": "3",
+       "path": "frontend/styles/var/_global.scss",
+       "quote": "$border-radius: 4px;"
+      },
+      {
+       "blob": "2b6d8e4d125543e0ce524c669b31f2ab7c015278",
+       "lines": "4",
+       "path": "frontend/styles/var/breakpoints.scss",
+       "quote": "$break-md: 990px;"
+      }
+     ],
+     "text": {
+      "en": "Measurements are SCSS variables such as `$border-radius` and `$break-md`, the latter at 990 pixels.",
+      "it": "Le misure sono variabili SCSS come `$border-radius` e `$break-md`, quest'ultima a 990 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd835736974319c4634c2a6186731fd9c0332f31",
+       "lines": "7",
+       "path": "frontend/components/Chip/_styles.scss",
+       "quote": "border-radius: $border-radius;"
+      },
+      {
+       "blob": "fd835736974319c4634c2a6186731fd9c0332f31",
+       "lines": "8",
+       "path": "frontend/components/Chip/_styles.scss",
+       "quote": "border: 1px solid $ui-fleet-black-10;"
+      }
+     ],
+     "text": {
+      "en": "The chip component uses `$ui-fleet-black-10` for its border and `$border-radius` for its corners.",
+      "it": "Il componente chip usa `$ui-fleet-black-10` per il bordo e `$border-radius` per gli angoli."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "11618e583ad5ce672f5d9493d924450bb9484e58",
+       "lines": "3",
+       "path": "frontend/styles/var/colors.scss",
+       "quote": "Light mode values live on :root; dark mode overrides live on body.dark-mode."
+      },
+      {
+       "blob": "11618e583ad5ce672f5d9493d924450bb9484e58",
+       "lines": "114",
+       "path": "frontend/styles/var/colors.scss",
+       "quote": "body.dark-mode {"
+      }
+     ],
+     "text": {
+      "en": "The app's colors are defined in one place and change automatically when dark mode is on.",
+      "it": "I colori dell'app sono definiti in un punto solo e cambiano in automatico quando si passa al tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f12c96df9c027177abd4725d08be01c968424ef",
+       "lines": "1",
+       "path": "frontend/utilities/theme.ts",
+       "quote": "const THEME_KEY = \"fleet-theme\";"
+      },
+      {
+       "blob": "5f12c96df9c027177abd4725d08be01c968424ef",
+       "lines": "52",
+       "path": "frontend/utilities/theme.ts",
+       "quote": "localStorage.setItem(THEME_KEY, mode);"
+      }
+     ],
+     "text": {
+      "en": "You can pick the system theme, light or dark; light and dark choices are remembered in the browser.",
+      "it": "Puoi scegliere il tema di sistema, chiaro o scuro; chiaro e scuro vengono ricordati nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f439ba4b974eed097fea73a6c90b44800806ac9c",
+       "lines": "3",
+       "path": "frontend/styles/var/_global.scss",
+       "quote": "$border-radius: 4px;"
+      },
+      {
+       "blob": "f439ba4b974eed097fea73a6c90b44800806ac9c",
+       "lines": "5",
+       "path": "frontend/styles/var/_global.scss",
+       "quote": "$border-radius-large: 8px;"
+      }
+     ],
+     "text": {
+      "en": "Rounded corners use fixed sizes: 4 pixels by default and 8 pixels for larger elements.",
+      "it": "Gli angoli arrotondati hanno misure fisse: 4 pixel di base e 8 pixel per gli elementi più grandi."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c63319876991120aee6d1d82ef4fdb91f80e46ff",
+       "lines": "154",
+       "path": "server/service/osquery.go",
+       "quote": "func (svc *Service) EnrollOsquery(ctx context.Context, enrollSecret, hostIdentifier string"
+      }
+     ],
+     "text": {
+      "en": "`EnrollOsquery` takes an `enrollSecret` and a `hostIdentifier`, the enrollment secret and the host identifier.",
+      "it": "`EnrollOsquery` riceve un `enrollSecret` e un `hostIdentifier`, cioè il codice di iscrizione e l'identificativo del computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7cf72ab7082b593a5cfa8df4b435e25b71ca0223",
+       "lines": "2464",
+       "path": "server/fleet/app.go",
+       "quote": "func (l *LicenseInfo) IsPremium() bool {"
+      },
+      {
+       "blob": "7cf72ab7082b593a5cfa8df4b435e25b71ca0223",
+       "lines": "2465",
+       "path": "server/fleet/app.go",
+       "quote": "return l.Tier == TierPremium || l.Tier == tierBasicDeprecated || l.Tier == TierTrial"
+      }
+     ],
+     "text": {
+      "en": "`IsPremium` in `app.go` treats the `TierPremium`, `tierBasicDeprecated` and `TierTrial` tiers as premium.",
+      "it": "`IsPremium` in `app.go` considera premium il tier `TierPremium`, `tierBasicDeprecated` e `TierTrial`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0af56e7b843dc9c69154cf6292ff7026d65850e7",
+       "lines": "42",
+       "path": "server/service/campaigns.go",
+       "quote": "func (svc *Service) NewDistributedQueryCampaign(ctx context.Context, queryString string, queryID *uint, targets fleet.HostTargets)"
+      }
+     ],
+     "text": {
+      "en": "`NewDistributedQueryCampaign` takes a `queryString` and `targets`, and returns a distributed query campaign.",
+      "it": "`NewDistributedQueryCampaign` accetta una `queryString` e dei `targets`, e restituisce una campagna di query distribuita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee5e2249db25b75958c8c1ffa60aeeb28a523ff0",
+       "lines": "2135",
+       "path": "cmd/fleet/cron.go",
+       "quote": "if !ac.ServerSettings.EnableAnalytics && license.IsAllowDisableTelemetry(ctx) {"
+      },
+      {
+       "blob": "ee5e2249db25b75958c8c1ffa60aeeb28a523ff0",
+       "lines": "2128",
+       "path": "cmd/fleet/cron.go",
+       "quote": "func trySendStatistics(ctx context.Context, ds fleet.Datastore, frequency time.Duration, url string"
+      }
+     ],
+     "text": {
+      "en": "`trySendStatistics` checks `EnableAnalytics` and `IsAllowDisableTelemetry` before sending usage statistics to fleetdm.com.",
+      "it": "`trySendStatistics` controlla `EnableAnalytics` e `IsAllowDisableTelemetry` prima di inviare le statistiche d'uso a fleetdm.com."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d20a16c7b65f31229fc64e75f4b0892930b2719c",
+       "lines": "10",
+       "path": "README.md",
+       "quote": "Fleet gives you a single system to secure and maintain all your computing devices over the air."
+      }
+     ],
+     "text": {
+      "en": "Fleet is one system that lets a company protect and manage all its computers from a distance.",
+      "it": "Fleet è un sistema unico con cui un'azienda protegge e gestisce a distanza tutti i suoi computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c63319876991120aee6d1d82ef4fdb91f80e46ff",
+       "lines": "154",
+       "path": "server/service/osquery.go",
+       "quote": "func (svc *Service) EnrollOsquery(ctx context.Context, enrollSecret, hostIdentifier string"
+      },
+      {
+       "blob": "c63319876991120aee6d1d82ef4fdb91f80e46ff",
+       "lines": "151",
+       "path": "server/service/osquery.go",
+       "quote": "return contract.EnrollOsqueryAgentResponse{NodeKey: nodeKey}, nil"
+      }
+     ],
+     "text": {
+      "en": "To connect a computer to Fleet you need a secret enrollment code; in return the computer gets an access key.",
+      "it": "Per collegare un computer a Fleet serve un codice segreto di iscrizione; in cambio il computer riceve una chiave di accesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7cf72ab7082b593a5cfa8df4b435e25b71ca0223",
+       "lines": "2423",
+       "path": "server/fleet/app.go",
+       "quote": "// TierPremium is Fleet Premium aka the paid license."
+      },
+      {
+       "blob": "7cf72ab7082b593a5cfa8df4b435e25b71ca0223",
+       "lines": "2425",
+       "path": "server/fleet/app.go",
+       "quote": "// TierFree is Fleet Free aka the free license."
+      }
+     ],
+     "text": {
+      "en": "Fleet comes in a free version, Fleet Free, and a paid Premium version; the code tells them apart.",
+      "it": "Fleet ha una versione gratuita, Fleet Free, e una versione Premium a pagamento; il codice le distingue."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee5e2249db25b75958c8c1ffa60aeeb28a523ff0",
+       "lines": "2120",
+       "path": "cmd/fleet/cron.go",
+       "quote": "return trySendStatistics(ctx, ds, fleet.StatisticsFrequency, \"https://fleetdm.com/api/v1/webhooks/receive-usage-analytics\", config, logger)"
+      },
+      {
+       "blob": "ee5e2249db25b75958c8c1ffa60aeeb28a523ff0",
+       "lines": "2135",
+       "path": "cmd/fleet/cron.go",
+       "quote": "if !ac.ServerSettings.EnableAnalytics && license.IsAllowDisableTelemetry(ctx) {"
+      }
+     ],
+     "text": {
+      "en": "Fleet can send usage statistics to fleetdm.com, except when the setting is off and the license allows turning it off.",
+      "it": "Fleet può inviare statistiche d'uso a fleetdm.com, tranne quando l'impostazione è disattivata e la licenza permette di disattivarla."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "fleet-v4.96.0"
+}

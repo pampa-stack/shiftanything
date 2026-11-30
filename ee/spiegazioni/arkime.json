@@ -1,0 +1,481 @@
+{
+ "checked": {
+  "commit": "612a04cc65cb66e187176445ce59c25316c6fa63",
+  "content_sha256": "03024445b6fc338d63fffcf1a7f0bbe3390022d8efd5abb832a52c599e9cc8bb"
+ },
+ "commit": "612a04cc65cb66e187176445ce59c25316c6fa63",
+ "faq": [
+  {
+   "answer": {
+    "en": "It saves network traffic in standard files, sends the metadata to a search database, and lets you review it in a web interface.",
+    "it": "Serve a salvare il traffico di rete in file standard, con i metadati inviati a un database di ricerca, e a consultarlo da un'interfaccia web."
+   },
+   "cites": [
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "Arkime stores and exports all packets in standard PCAP format"
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "35",
+     "path": "README.md",
+     "quote": "sends metadata (SPI data) to OpenSearch/Elasticsearch."
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "An intuitive and simple web interface is provided for PCAP browsing"
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Captured packets stay on the sensors, meaning the capture machines. Metadata goes to the OpenSearch or Elasticsearch database. Settings are usually in the file /opt/arkime/etc/config.ini.",
+    "it": "I pacchetti catturati restano sui sensori, cioè sulle macchine di cattura. I metadati vanno al database OpenSearch o Elasticsearch. Le impostazioni stanno di solito nel file /opt/arkime/etc/config.ini."
+   },
+   "cites": [
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "83",
+     "path": "README.md",
+     "quote": "All PCAPs are stored on the sensors"
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "35",
+     "path": "README.md",
+     "quote": "sends metadata (SPI data) to OpenSearch/Elasticsearch."
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "75",
+     "path": "README.md",
+     "quote": "Most of the system configuration is located in the"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a machine that sees the network traffic to examine, an OpenSearch or Elasticsearch database, and a browser to open the interface. Building from source needs Node 22.",
+    "it": "Serve una macchina che veda il traffico di rete da esaminare, un database OpenSearch o Elasticsearch e un browser per aprire l'interfaccia. Per compilare dai sorgenti serve Node 22."
+   },
+   "cites": [
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "35",
+     "path": "README.md",
+     "quote": "A threaded C application that monitors network traffic"
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "The search database technology powering Arkime"
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "79",
+     "path": "README.md",
+     "quote": "Once Arkime is running, point your browser to"
+    },
+    {
+     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+     "lines": "66",
+     "path": "README.md",
+     "quote": "currently main supports Node version 22.x"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "arkime",
+ "model": "claude-haiku-5-5",
+ "release": "v6.9.2",
+ "repo": "https://github.com/arkime/arkime",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "633a08ac8233d7070e0265c356e2c1f0b2b34ccf",
+       "lines": "55",
+       "path": "viewer/viewer.js",
+       "quote": "const Notifier = require('../common/notifier');"
+      },
+      {
+       "blob": "633a08ac8233d7070e0265c356e2c1f0b2b34ccf",
+       "lines": "32",
+       "path": "viewer/viewer.js",
+       "quote": "const ArkimeConfig = require('../common/arkimeConfig');"
+      }
+     ],
+     "text": {
+      "en": "The file `viewer.js` imports shared components from the common folder, such as `Notifier` and `ArkimeConfig`.",
+      "it": "Il file `viewer.js` importa componenti condivisi dalla cartella common, come `Notifier` e `ArkimeConfig`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a5d3aeecca70fa9c310d83e5116aacad8104ad38",
+       "lines": "46",
+       "path": "common/arkimeCache.js",
+       "quote": "static createCache (options) {"
+      },
+      {
+       "blob": "a5d3aeecca70fa9c310d83e5116aacad8104ad38",
+       "lines": "47",
+       "path": "common/arkimeCache.js",
+       "quote": "switch (options.type) {"
+      },
+      {
+       "blob": "a5d3aeecca70fa9c310d83e5116aacad8104ad38",
+       "lines": "52",
+       "path": "common/arkimeCache.js",
+       "quote": "case 'memcached':"
+      }
+     ],
+     "text": {
+      "en": "The `createCache` method in `arkimeCache.js` picks the cache class from `options.type`, for example memcached.",
+      "it": "Il metodo `createCache` in `arkimeCache.js` sceglie la classe di cache in base a `options.type`, per esempio memcached."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b4cb9a98eba101be6673d46ae821ab21a65f8f4e",
+       "lines": "25",
+       "path": "common/notifier.js",
+       "quote": "static initialize (options) {"
+      },
+      {
+       "blob": "b4cb9a98eba101be6673d46ae821ab21a65f8f4e",
+       "lines": "50",
+       "path": "common/notifier.js",
+       "quote": "const files = fs.globSync(path.join(__dirname, 'notifier.*.js'));"
+      },
+      {
+       "blob": "b4cb9a98eba101be6673d46ae821ab21a65f8f4e",
+       "lines": "53",
+       "path": "common/notifier.js",
+       "quote": "notifier.init(api);"
+      }
+     ],
+     "text": {
+      "en": "The `initialize` method in `notifier.js` finds the `notifier.*.js` files and calls `init` on each.",
+      "it": "Il metodo `initialize` in `notifier.js` cerca i file `notifier.*.js` e chiama `init` su ciascuno."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "35",
+       "path": "README.md",
+       "quote": "A threaded C application that monitors network traffic"
+      },
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "36",
+       "path": "README.md",
+       "quote": "application that runs per capture machine"
+      }
+     ],
+     "text": {
+      "en": "Arkime has two parts: the capture, written in C, and the viewer, a Node application that runs on the capture machines.",
+      "it": "Arkime è fatto di due parti: la cattura, scritta in C, e il visualizzatore, un'applicazione Node che gira sulle macchine di cattura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "Most of the system configuration is located in the"
+      }
+     ],
+     "text": {
+      "en": "Most settings are kept in a configuration file, usually /opt/arkime/etc/config.ini.",
+      "it": "La maggior parte delle impostazioni sta in un file di configurazione, di solito /opt/arkime/etc/config.ini."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "351d52bf51f3c58fc2f53703f0f936c65c866727",
+       "lines": "19",
+       "path": "capture/DESIGN.md",
+       "quote": "Sessions are hashed across packet threads and all packets for a session are processed by the thread the session is assigned to."
+      }
+     ],
+     "text": {
+      "en": "Capture splits the work across several threads: each session is assigned to one thread, and its packets go to that thread.",
+      "it": "La cattura divide il lavoro su più thread: le sessioni vengono assegnate a un thread e i pacchetti di ciascuna vanno a quel thread."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6aee90c24f54885c9a2ea104990ab704c9b90b80",
+       "lines": "1",
+       "path": "viewer/vueapp/src/themes/arkime-dark.css",
+       "quote": "body.arkime-dark-theme {"
+      },
+      {
+       "blob": "6aee90c24f54885c9a2ea104990ab704c9b90b80",
+       "lines": "3",
+       "path": "viewer/vueapp/src/themes/arkime-dark.css",
+       "quote": "--color-background: #303030;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme is defined under the `body.arkime-dark-theme` selector, which sets `--color-background` to #303030.",
+      "it": "Il tema scuro è definito sotto il selettore `body.arkime-dark-theme`, che imposta `--color-background` a #303030."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0cecdc33d83f5982a4a4af383747c9d479c76a4d",
+       "lines": "244",
+       "path": "common/common.css",
+       "quote": "body.dark .card {"
+      },
+      {
+       "blob": "0cecdc33d83f5982a4a4af383747c9d479c76a4d",
+       "lines": "249",
+       "path": "common/common.css",
+       "quote": "body.dark .card .card-header,"
+      }
+     ],
+     "text": {
+      "en": "In the `common.css` file, cards in the dark theme use the `body.dark .card` selector.",
+      "it": "Nel file `common.css` le card del tema scuro usano il selettore `body.dark .card`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f57ec98106a15873aa09bf1a2ec5103ae9651aed",
+       "lines": "17",
+       "path": "viewer/vueapp/src/themes/arkime-light.css",
+       "quote": "--color-primary: #303030;"
+      },
+      {
+       "blob": "6aee90c24f54885c9a2ea104990ab704c9b90b80",
+       "lines": "18",
+       "path": "viewer/vueapp/src/themes/arkime-dark.css",
+       "quote": "--color-primary: #ADADAD;"
+      }
+     ],
+     "text": {
+      "en": "Light and dark themes use the same variable names, such as `--color-primary`, with different values.",
+      "it": "Tema chiaro e tema scuro usano gli stessi nomi di variabile, come `--color-primary`, con valori diversi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6aee90c24f54885c9a2ea104990ab704c9b90b80",
+       "lines": "1",
+       "path": "viewer/vueapp/src/themes/arkime-dark.css",
+       "quote": "body.arkime-dark-theme {"
+      },
+      {
+       "blob": "f57ec98106a15873aa09bf1a2ec5103ae9651aed",
+       "lines": "3",
+       "path": "viewer/vueapp/src/themes/arkime-light.css",
+       "quote": "--color-background: #FFFFFF;"
+      }
+     ],
+     "text": {
+      "en": "The app has a dark theme and a light theme, with colors defined in separate style files.",
+      "it": "L'app ha un tema scuro e un tema chiaro, con i colori definiti in file di stile separati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6aee90c24f54885c9a2ea104990ab704c9b90b80",
+       "lines": "18",
+       "path": "viewer/vueapp/src/themes/arkime-dark.css",
+       "quote": "--color-primary: #ADADAD;"
+      },
+      {
+       "blob": "f57ec98106a15873aa09bf1a2ec5103ae9651aed",
+       "lines": "17",
+       "path": "viewer/vueapp/src/themes/arkime-light.css",
+       "quote": "--color-primary: #303030;"
+      }
+     ],
+     "text": {
+      "en": "Colors are stored as variables with names such as primary, and their values change with the theme.",
+      "it": "I colori sono variabili con nomi come principale, e i valori cambiano a seconda del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0cecdc33d83f5982a4a4af383747c9d479c76a4d",
+       "lines": "2",
+       "path": "common/common.css",
+       "quote": "Common CSS for all web apps (viewer, wise, parliament)"
+      }
+     ],
+     "text": {
+      "en": "A shared style file is used by the project's web apps, such as the viewer.",
+      "it": "Un file di stile comune è usato dalle app web del progetto, come il visualizzatore."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "351d52bf51f3c58fc2f53703f0f936c65c866727",
+       "lines": "19",
+       "path": "capture/DESIGN.md",
+       "quote": "Sessions are hashed across packet threads"
+      }
+     ],
+     "text": {
+      "en": "The `DESIGN` file describes the capture threads: sessions are spread across packet threads by hash.",
+      "it": "Il file `DESIGN` descrive i thread di cattura: le sessioni vengono distribuite tra i thread di pacchetto tramite hash."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "351d52bf51f3c58fc2f53703f0f936c65c866727",
+       "lines": "21",
+       "path": "capture/DESIGN.md",
+       "quote": "Use arkime_session_add_cmd to schedule a session task from a different thread."
+      },
+      {
+       "blob": "351d52bf51f3c58fc2f53703f0f936c65c866727",
+       "lines": "11",
+       "path": "capture/DESIGN.md",
+       "quote": "Since sessions aren't locked, any session actions need to be added to the packet threads."
+      }
+     ],
+     "text": {
+      "en": "Session operations must be scheduled with `arkime_session_add_cmd`, because sessions have no locks.",
+      "it": "Le operazioni su una sessione vanno pianificate con `arkime_session_add_cmd`, perché le sessioni non hanno lock."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "633a08ac8233d7070e0265c356e2c1f0b2b34ccf",
+       "lines": "36",
+       "path": "viewer/viewer.js",
+       "quote": "const app = express();"
+      },
+      {
+       "blob": "633a08ac8233d7070e0265c356e2c1f0b2b34ccf",
+       "lines": "79",
+       "path": "viewer/viewer.js",
+       "quote": "app.use(MCPServer.parseErrorMiddleware());"
+      }
+     ],
+     "text": {
+      "en": "The file `viewer.js` creates the `express` app and applies `MCPServer.parseErrorMiddleware` to it.",
+      "it": "Il file `viewer.js` crea l'app `express` e vi applica `MCPServer.parseErrorMiddleware`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "Arkime stores and exports all packets in standard PCAP format"
+      },
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "allowing you to also use your favorite"
+      }
+     ],
+     "text": {
+      "en": "Traffic is saved in standard files, so other analysis tools can also be used on it.",
+      "it": "Il traffico viene salvato in file in formato standard, quindi si possono usare anche altri strumenti per analizzarlo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "35",
+       "path": "README.md",
+       "quote": "sends metadata (SPI data) to OpenSearch/Elasticsearch."
+      }
+     ],
+     "text": {
+      "en": "The capture part sends communication metadata to a search database.",
+      "it": "La cattura invia i metadati delle comunicazioni a un database di ricerca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "An intuitive and simple web interface is provided for PCAP browsing"
+      }
+     ],
+     "text": {
+      "en": "A web interface lets you browse, search and export the saved traffic.",
+      "it": "Un'interfaccia web permette di sfogliare, cercare ed esportare il traffico salvato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "46",
+       "path": "README.md",
+       "quote": "The Sessions page provides a comprehensive overview"
+      }
+     ],
+     "text": {
+      "en": "The Sessions page lists single communications and lets you open them to see metadata and packet details.",
+      "it": "La pagina Sessions elenca le singole comunicazioni e permette di aprirle per vedere metadati e dettagli dei pacchetti."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v6.9.2"
+}

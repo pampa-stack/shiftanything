@@ -9140,5 +9140,22 @@
         }
       }
     }
+  },
+  "quote": {
+    "ai-automazioni": 25,
+    "ai-cloud": 18,
+    "ai-codice": 70,
+    "ai-dati": 21,
+    "ai-design": 31,
+    "ai-doc": 21,
+    "ai-framework": 55,
+    "ai-guide": 29,
+    "ai-hack": 9,
+    "ai-harness": 19,
+    "ai-lavoro": 20,
+    "ai-memoria": 56,
+    "ai-sicurezza": 24,
+    "ai-skill": 30,
+    "ai-web": 43
   }
 }

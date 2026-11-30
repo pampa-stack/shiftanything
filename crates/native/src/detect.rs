@@ -38,8 +38,8 @@ impl Snapshot {
         }
     }
 
-    /// A system as the tests describe it: installed packages and what apt answers.
-    #[cfg(test)]
+    /// A system as the tests describe it: installed packages and what apt answers (only the Linux tests use it).
+    #[cfg(all(test, target_os = "linux"))]
     pub(crate) fn from_parts(packages: Vec<crate::packages::Package>, apt: crate::packages::AptView) -> Self {
         Self { packages, apt }
     }

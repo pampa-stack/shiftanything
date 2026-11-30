@@ -1259,8 +1259,8 @@ mod tests {
 
     /// The 15 official Craft apps are offered on Mac Intel, Linux arm64 and FreeBSD through packages named by the
     /// launcher's own convention, and the verified list has no entry there. Taking those systems away from users who may
-    /// run them today is a product decision, not a fix (#149). The tests that need an app with no receipts use
-    /// `catalog::EXAMPLE_APP` (#172), so taking a system away from MaterialCraft or MailCraft moves only the tests that
+    /// run them today is a product decision, not a fix (#149). The tests that only need an app with no receipts
+    /// use `catalog::EXAMPLE_APP` (#172), so taking a system away from MaterialCraft or MailCraft moves only the tests that
     /// name them.
     /// The list only shrinks: a name that no longer offers an unproven system fails `the_written_exceptions_are_still_needed`.
     const SUITE_OFFERED_WITHOUT_LIST: [&str; 17] = [

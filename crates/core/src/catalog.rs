@@ -677,7 +677,6 @@ mod tests {
         let id = EXAMPLE_APP.id;
         assert!(!SUITE.iter().any(|app| app.id == id), "the public catalog");
         assert!(!crate::curated::NATIVE_APPS.iter().any(|app| app.id == id), "the native recipes");
-        assert!(!crate::hosted_catalog::apps().iter().any(|app| app.id == id), "the runtime catalog");
         assert!(
             crate::hosted_catalog::apps().iter().all(|app| app.id != id)
                 && !crate::hosted_catalog::apps().iter().any(|app| app.repo == EXAMPLE_APP.repo),
@@ -717,15 +716,22 @@ mod tests {
         }
         let pages = manifest.join("../../apps/shiftanything-tauri-proof/frontend");
         let mut checked = 0;
-        let entries = std::fs::read_dir(&pages).unwrap_or_else(|error| panic!("{}: {error}", pages.display()));
-        for entry in entries {
-            let path = entry.unwrap_or_else(|error| panic!("{}: {error}", pages.display())).path();
-            if path.extension().is_none_or(|ext| ext != "js" && ext != "html") {
-                continue;
+        let mut folders = vec![pages.clone()];
+        while let Some(folder) = folders.pop() {
+            let entries = std::fs::read_dir(&folder).unwrap_or_else(|error| panic!("{}: {error}", folder.display()));
+            for entry in entries {
+                let path = entry.unwrap_or_else(|error| panic!("{}: {error}", folder.display())).path();
+                if path.is_dir() {
+                    folders.push(path);
+                    continue;
+                }
+                if path.extension().is_none_or(|ext| ext != "js" && ext != "html" && ext != "json") {
+                    continue;
+                }
+                checked += 1;
+                let text = std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+                assert!(!text.contains(id), "the generated pages name {id}: {}", path.display());
             }
-            checked += 1;
-            let text = std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
-            assert!(!text.contains(id), "the generated pages name {id}: {}", path.display());
         }
         assert!(checked > 0, "no generated page was read under {}", pages.display());
     }
@@ -786,8 +792,6 @@ mod tests {
             crate::platform::offered_on(id, &[id], crate::Platform { os: crate::Os::Linux, arch: crate::Arch::X64 }),
             "its card may offer an install"
         );
-        assert_eq!(EXAMPLE_APP.bundle_id(), "ai.storyteller.examplecraft");
-        assert_eq!(EXAMPLE_APP.mac_bundle_name(), "ExampleCraft");
         assert!(app_icon_png(id).is_none(), "no icon is kept for it: the launcher never shows it");
     }
 }

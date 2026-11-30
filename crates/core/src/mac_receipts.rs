@@ -60,7 +60,7 @@ pub const EXEMPT: &[(&str, &str)] = &[
     ),
     (
         "materialcraft",
-        "Not on the verified macOS list and no cycle was run for it, as on Linux (linux_receipts::EXEMPT). The tests that need an app with no receipts use the example app (catalog::EXAMPLE_APP), not this one (#172).",
+        "Not on the verified macOS list and no cycle was run for it, as on Linux (linux_receipts::EXEMPT). The tests that only need an app with no receipts use the example app (catalog::EXAMPLE_APP); the few that go through the catalog's own list (discovery, `Command::Configure`) still name this one (#172).",
     ),
     (
         "soundcraft",

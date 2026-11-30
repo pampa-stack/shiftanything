@@ -66,15 +66,6 @@
    "id": "ai-zylon-ai--private-gpt"
   },
   {
-   "id": "ai-deusdata--codebase-memory-mcp",
-   "mcp": {
-    "name": "codebase-memory-mcp",
-    "command": "/path/to/codebase-memory-mcp",
-    "args": [],
-    "env": []
-   }
-  },
-  {
    "id": "ai-anthropics--claude-plugins-official"
   },
   {
@@ -329,17 +320,6 @@
    "skills": []
   },
   {
-   "id": "ai-browsermcp--mcp",
-   "mcp": {
-    "name": "browser-mcp",
-    "command": "node",
-    "args": [
-     "/path/to/browsermcp/packages/mcp/dist/index.js"
-    ],
-    "env": []
-   }
-  },
-  {
    "id": "ai-superagent-ai--superagent"
   },
   {
@@ -400,19 +380,6 @@
    }
   },
   {
-   "id": "ai-atilaahmettaner--tradingview-mcp",
-   "mcp": {
-    "name": "tradingview-mcp",
-    "command": "/Users/YOUR_USERNAME/.local/bin/uvx",
-    "args": [
-     "--from",
-     "tradingview-mcp-server",
-     "tradingview-mcp"
-    ],
-    "env": []
-   }
-  },
-  {
    "id": "ai-exa-labs--exa-mcp-server",
    "mcp": {
     "name": "exa-mcp-server",
@@ -424,48 +391,7 @@
    "skills": []
   },
   {
-   "id": "ai-ivanmurzak--unity-mcp",
-   "mcp": {
-    "name": "unity-mcp",
-    "command": "<project>/Library/mcp-server/win-x64/gamedev-mcp-server.exe",
-    "args": [
-     "port=<port>",
-     "client-transport=stdio"
-    ],
-    "env": []
-   }
-  },
-  {
    "id": "ai-zebbern--claude-code-guide"
-  },
-  {
-   "id": "ai-markuspfundstein--mcp-obsidian",
-   "mcp": {
-    "name": "mcp-obsidian",
-    "command": "uv",
-    "args": [
-     "--directory",
-     "<dir_to>/mcp-obsidian",
-     "run",
-     "mcp-obsidian"
-    ],
-    "env": [
-     "OBSIDIAN_API_KEY",
-     "OBSIDIAN_HOST",
-     "OBSIDIAN_PORT"
-    ]
-   }
-  },
-  {
-   "id": "ai-samuelgursky--davinci-resolve-mcp",
-   "mcp": {
-    "name": "davinci-resolve-mcp",
-    "command": "<python>",
-    "args": [
-     "<path>/src/server.py"
-    ],
-    "env": []
-   }
   },
   {
    "id": "ai-codegraphcontext--codegraphcontext",
@@ -493,20 +419,6 @@
   },
   {
    "id": "ai-punkpeye--awesome-remote-mcp-servers"
-  },
-  {
-   "id": "ai-haris-musa--excel-mcp-server",
-   "mcp": {
-    "name": "excel-mcp-server",
-    "command": "uvx",
-    "args": [
-     "excel-mcp-server",
-     "stdio",
-     "--allow-dir",
-     "/path/to/workbooks"
-    ],
-    "env": []
-   }
   },
   {
    "id": "ai-langroid--langroid"
@@ -586,31 +498,6 @@
   },
   {
    "id": "ai-mikeyobrien--ralph-orchestrator"
-  },
-  {
-   "id": "ai-fabio-rovai--open-ontologies",
-   "mcp": {
-    "name": "open-ontologies",
-    "command": "/path/to/open-ontologies",
-    "args": [
-     "serve"
-    ],
-    "env": []
-   }
-  },
-  {
-   "id": "ai-zinja-coder--jadx-ai-mcp",
-   "mcp": {
-    "name": "jadx-ai-mcp",
-    "command": "/<path>/<to>/uv",
-    "args": [
-     "--directory",
-     "</PATH/TO/>jadx-mcp-server/",
-     "run",
-     "jadx_mcp_server.py"
-    ],
-    "env": []
-   }
   },
   {
    "id": "ai-supabase--mcp",

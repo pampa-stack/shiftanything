@@ -130,6 +130,8 @@ def costruisci():
             continue
         srv = registro.get(norm(e["repo"]))
         spec = (spec_mcp(srv, e) if srv else None) or spec_readme(e)
+        if spec and any(("/path/to" in v or "YOUR_USERNAME" in v or v.startswith("<") or "/<" in v) for v in [spec.get("command") or "", *(spec.get("args") or [])]):
+            spec = None  # comando segnaposto: la voce resta «in arrivo», mai installabile con un clic
         if spec:
             entries.append({"id": e["id"], "mcp": spec})
         else:

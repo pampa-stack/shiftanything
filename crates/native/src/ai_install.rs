@@ -65,14 +65,42 @@ pub fn backup(config: &Path) -> Result<bool, String> {
     Ok(true)
 }
 
-/// Undo the last write to `config` by restoring its backup.
+fn written_hash_path(config: &Path) -> PathBuf {
+    let name = config.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    config.with_file_name(format!("{name}.bak-211.sha"))
+}
+
+fn file_hash(path: &Path) -> Option<String> {
+    use sha2::Digest;
+    let bytes = std::fs::read(path).ok()?;
+    Some(format!("{:x}", sha2::Sha256::digest(&bytes)))
+}
+
+/// Record the hash of the file as this module just wrote it, so [`undo`] can refuse to
+/// overwrite changes made by anyone else after our write.
+fn note_written(config: &Path) -> Result<(), String> {
+    let Some(hash) = file_hash(config) else { return Ok(()) };
+    std::fs::write(written_hash_path(config), hash).map_err(|e| format!("couldn't record {} ({e})", config.display()))
+}
+
+/// Undo the last write to `config` by restoring its backup. Refused when the file changed
+/// since our write (another program may have written it), so undo never erases newer data.
 pub fn undo(config: &Path) -> Result<(), String> {
     let bak = backup_path(config);
     if !bak.is_file() {
         return Err(format!("no backup to restore for {}", config.display()));
     }
+    let sidecar = written_hash_path(config);
+    if sidecar.is_file() {
+        let expected = std::fs::read_to_string(&sidecar).unwrap_or_default();
+        if file_hash(config).as_deref() != Some(expected.trim()) {
+            return Err(format!("{} changed since the install; undo is refused so newer changes are kept", config.display()));
+        }
+    }
     let bytes = std::fs::read(&bak).map_err(|e| format!("couldn't read {} ({e})", bak.display()))?;
-    crate::paths::write_atomic(config, &bytes)
+    crate::paths::write_atomic(config, &bytes)?;
+    let _ = std::fs::remove_file(sidecar);
+    Ok(())
 }
 
 fn read_json_config(path: &Path) -> Result<Option<Map<String, Value>>, String> {
@@ -112,6 +140,16 @@ pub fn mcp_state(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &McpS
     Ok(detect_json(&Value::Object(root), tool, spec))
 }
 
+/// Refuse placeholder commands from catalog data (e.g. `/path/to/…`, `<python>`): writing one
+/// would install a server that can never start.
+fn check_no_placeholder(spec: &McpSpec) -> Result<(), String> {
+    let bad = |s: &str| s.contains("/path/to") || s.contains("YOUR_USERNAME") || s.starts_with('<') || s.contains("/<");
+    if spec.command.as_deref().is_some_and(bad) || spec.args.iter().any(|a| bad(a)) {
+        return Err(format!("the verified command for `{}` still contains a placeholder; it is not installed", spec.name));
+    }
+    Ok(())
+}
+
 /// Refuse literal secret values unless the user explicitly consented to writing them.
 fn check_secrets(spec: &McpSpec, values: &BTreeMap<String, String>, allow_secrets: bool) -> Result<(), String> {
     if allow_secrets {
@@ -136,6 +174,7 @@ pub fn install_mcp(
     values: &BTreeMap<String, String>,
     allow_secrets: bool,
 ) -> Result<Detection, String> {
+    check_no_placeholder(spec)?;
     check_secrets(spec, values, allow_secrets)?;
     match mcp_state(roots, tool, scope, spec)? {
         Detection::Installed => return Ok(Detection::Installed),
@@ -151,6 +190,7 @@ pub fn install_mcp(
         let next = insert_toml_table(&text, spec);
         toml::from_str::<toml::Value>(&next).map_err(|e| format!("internal: rendered TOML does not parse ({e})"))?;
         crate::paths::write_atomic(&path, next.as_bytes())?;
+        note_written(&path)?;
         return Ok(Detection::Installed);
     }
     let mut root = read_json_config(&path)?.unwrap_or_default();
@@ -175,6 +215,7 @@ pub fn install_mcp(
     backup(&path)?;
     let text = serde_json::to_string_pretty(&Value::Object(root)).map_err(|e| e.to_string())?;
     crate::paths::write_atomic(&path, text.as_bytes())?;
+    note_written(&path)?;
     Ok(Detection::Installed)
 }
 
@@ -193,6 +234,7 @@ pub fn remove_mcp(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &Mcp
         let text = read_toml_config(&path)?.unwrap_or_default();
         backup(&path)?;
         crate::paths::write_atomic(&path, remove_toml_table(&text, &spec.name).as_bytes())?;
+        note_written(&path)?;
         return Ok(Detection::NotInstalled);
     }
     let mut root = read_json_config(&path)?.unwrap_or_default();
@@ -202,6 +244,7 @@ pub fn remove_mcp(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &Mcp
     backup(&path)?;
     let text = serde_json::to_string_pretty(&Value::Object(root)).map_err(|e| e.to_string())?;
     crate::paths::write_atomic(&path, text.as_bytes())?;
+    note_written(&path)?;
     Ok(Detection::NotInstalled)
 }
 
@@ -216,13 +259,15 @@ fn insert_toml_table(text: &str, spec: &McpSpec) -> String {
 /// Remove the `[mcp_servers.<name>]` table (and its sub-tables) from Codex TOML text.
 fn remove_toml_table(text: &str, name: &str) -> String {
     let header = format!("[mcp_servers.{name}]");
+    let quoted = format!("[mcp_servers.\"{name}\"]");
     let prefix = format!("[mcp_servers.{name}.");
+    let quoted_prefix = format!("[mcp_servers.\"{name}\".");
     let mut out = String::new();
     let mut skipping = false;
     for line in text.lines() {
         let trimmed = line.trim();
         if trimmed.starts_with('[') {
-            skipping = trimmed == header || trimmed.starts_with(&prefix);
+            skipping = trimmed == header || trimmed == quoted || trimmed.starts_with(&prefix) || trimmed.starts_with(&quoted_prefix);
         }
         if !skipping {
             out.push_str(line);
@@ -236,6 +281,9 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
     std::fs::create_dir_all(to).map_err(|e| format!("couldn't create {} ({e})", to.display()))?;
     for entry in std::fs::read_dir(from).map_err(|e| format!("couldn't read {} ({e})", from.display()))? {
         let entry = entry.map_err(|e| e.to_string())?;
+        if entry.file_type().map_err(|e| e.to_string())?.is_symlink() {
+            continue;
+        }
         let (src, dst) = (entry.path(), to.join(entry.file_name()));
         if src.is_dir() {
             if entry.file_name() != ".git" {
@@ -271,8 +319,21 @@ pub fn skill_folders(repo_dir: &Path, named: &[String]) -> Result<Vec<PathBuf>, 
     }
     for entry in std::fs::read_dir(repo_dir).map_err(|e| format!("couldn't read {} ({e})", repo_dir.display()))? {
         let path = entry.map_err(|e| e.to_string())?.path();
-        if path.is_dir() && path.join("SKILL.md").is_file() {
+        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".git") {
+            continue;
+        }
+        if path.join("SKILL.md").is_file() {
             found.push(path);
+            continue;
+        }
+        // Many skill repos nest the folders one level deeper (e.g. `skills/<name>/SKILL.md`).
+        if let Ok(inner) = std::fs::read_dir(&path) {
+            for child in inner.flatten() {
+                let child_path = child.path();
+                if child_path.is_dir() && child_path.join("SKILL.md").is_file() {
+                    found.push(child_path);
+                }
+            }
         }
     }
     if found.is_empty() {
@@ -348,7 +409,8 @@ pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String>
             std::fs::create_dir_all(parent).map_err(|e| format!("couldn't create {} ({e})", parent.display()))?;
         }
         let output = std::process::Command::new("git")
-            .args(["clone", "--depth", "1", repo])
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .args(["clone", "--depth", "1", "--", repo])
             .arg(dest)
             .output()
             .map_err(|e| format!("couldn't start git ({e})"))?;

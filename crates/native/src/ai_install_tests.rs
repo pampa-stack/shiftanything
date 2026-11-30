@@ -173,3 +173,32 @@ fn repo_folder_name_is_the_repos_own_name() {
     assert_eq!(repo_folder_name("https://github.com/x/.."), None);
     assert_eq!(repo_folder_name(""), None);
 }
+
+#[test]
+fn nested_skill_folders_are_found_and_placeholder_commands_refused() {
+    let dir = tempfile::tempdir().unwrap();
+    let repo = dir.path().join("repo");
+    let nested = repo.join("skills").join("deep-research");
+    std::fs::create_dir_all(&nested).unwrap();
+    std::fs::write(nested.join("SKILL.md"), "---\nname: deep-research\n---\n").unwrap();
+    let folders = skill_folders(&repo, &[]).unwrap();
+    assert_eq!(folders, vec![nested]);
+
+    let r = roots(dir.path());
+    let mut s = spec();
+    s.command = Some("/path/to/server".into());
+    assert!(install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &s, &BTreeMap::new(), false).unwrap_err().contains("placeholder"));
+}
+
+#[test]
+fn undo_refuses_when_the_file_changed_after_our_write() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = roots(dir.path());
+    let path = r.config_path(AiTool::ClaudeCode, InstallScope::Global).unwrap();
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    std::fs::write(&path, "{}").unwrap();
+    install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &spec(), &BTreeMap::new(), false).unwrap();
+    std::fs::write(&path, "{\"mcpServers\": {\"other\": {\"command\": \"x\"}}}").unwrap();
+    assert!(undo(&path).unwrap_err().contains("changed since"));
+    assert!(std::fs::read_to_string(&path).unwrap().contains("other"));
+}

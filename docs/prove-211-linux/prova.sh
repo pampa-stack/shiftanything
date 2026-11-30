@@ -47,6 +47,6 @@ HOME="$FAKE" claude mcp list </dev/null
 
 echo '== Repo: clone marcato nella cartella scelta'
 "$BIN" install "$FAKE" ai-openinterpreter--openinterpreter project "$PROVA/progetto" ""
-ls "$PROVA/progetto/openinterpreter/.shiftanything-ai.json"
+ls "$PROVA/progetto/openinterpreter/.shiftanything-install.json"
 
 echo 'PROVA COMPLETATA: riceve in target/ai-211-prova'

@@ -284,3 +284,11 @@ fn toml_dotted_keys_under_other_tables_are_kept() {
     assert!(out.contains("[profiles.x]") && out.contains("mcp_servers.markitdown.command"), "{out}");
     assert!(!out.contains("[mcp_servers.markitdown]"), "{out}");
 }
+
+#[test]
+fn clone_repo_refuses_scp_like_and_other_hosts() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = dir.path().join("x");
+    assert!(clone_repo("github.com:x/y", &dest, "ai-x--y").is_err());
+    assert!(clone_repo("https://github.com.evil.example/x/y", &dest, "ai-x--y").is_err());
+}

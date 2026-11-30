@@ -465,12 +465,11 @@ pub fn remove_skill(skills_dir: &Path, name: &str, entry_id: &str) -> Result<Det
 /// Clone `repo` into `dest` (which must not exist yet, or be ours after an interrupted try)
 /// and mark it. Removal is [`remove_clone`].
 pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String> {
-    // Only GitHub over HTTPS may be cloned from the network; a plain local path stays
-    // possible for mirrors and tests, every other scheme or host is refused.
-    if repo.contains("://") && !repo.starts_with("https://github.com/") {
-        return Err(format!("only https://github.com repositories can be cloned, not {repo}"));
-    }
-    if repo.starts_with("git@") {
+    // Only https://github.com/ may be cloned. Local paths exist only in test builds,
+    // for offline fixtures; a shipped build refuses every other form, `host:path` too.
+    let local_fixture = cfg!(test) && !repo.contains("://") && !repo.starts_with("git@");
+    let github = repo.strip_prefix("https://").and_then(|rest| rest.split('/').next()).is_some_and(|host| host == "github.com");
+    if !github && !local_fixture {
         return Err(format!("only https://github.com repositories can be cloned, not {repo}"));
     }
     if dest.exists() && marker_entry(dest).as_deref() != Some(entry_id) {

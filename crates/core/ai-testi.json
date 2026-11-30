@@ -111,16 +111,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per pacchetti di skill e metodi c’è Anthropic Agent Skills, un pacchetto di skill.",
-          "en": "For pacchetti di skill e metodi there is Anthropic Agent Skills, a skill pack."
+          "it": "Gli esempi ufficiali di Anthropic per creare skill.",
+          "en": "Anthropic's official examples for building skills."
         },
         "intermediate": {
-          "it": "Anthropic agent skills lavora su pacchetti di skill e metodi. Con Anthropic Agent Skills conviene iniziare da un esempio di pacchetti di skill e metodi e verificare ogni risultato.",
-          "en": "Anthropic agent skills works on pacchetti di skill e metodi. With Anthropic Agent Skills it pays to start from a pacchetti di skill e metodi example and verify every output."
+          "it": "Sfoglia le skill di esempio e copia la struttura (SKILL.md, metadati e file di supporto) come base per le tue: è il formato di riferimento di Anthropic.",
+          "en": "Browse the example skills and copy their layout (SKILL.md, metadata and support files) as the starting point for yours: this is Anthropic's reference format."
         },
         "expert": {
-          "it": "Per Anthropic Agent Skills nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per pacchetti di skill e metodi, leggi i termini nel repository di Anthropic Agent Skills.",
-          "en": "No licence is declared on GitHub for Anthropic Agent Skills: before reusing its code for pacchetti di skill e metodi, read the terms in the Anthropic Agent Skills repository."
+          "it": "Le skill di esempio di Anthropic con il formato di riferimento (cartella con SKILL.md, metadati e file di supporto), utili come modello per scriverne di proprie, senza una licenza dichiarata su GitHub: leggi le condizioni prima di riusare i file.",
+          "en": "Anthropic's example skills with the reference format (a folder with SKILL.md, metadata and support files), useful as a model for writing your own, with no licence declared on GitHub, so read the terms before reusing the files."
         }
       },
       "name": "Anthropic Agent Skills"
@@ -169,16 +169,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per programmare con l'ai c’è Claude Code, un progetto open source.",
-          "en": "For programmare con l'ai there is Claude Code, an open source project."
+          "it": "L'assistente di programmazione di Anthropic: vive nel terminale e lavora sul tuo codice.",
+          "en": "Anthropic's coding assistant: it lives in your terminal and works on your code."
         },
         "intermediate": {
-          "it": "Nel concreto, Claude Code si esplora e si prova dal suo repository GitHub per programmare con l'ai. Con Claude Code conviene iniziare da un esempio di programmare con l'ai e verificare ogni risultato.",
-          "en": "In practice, Claude Code can be explored and tried from its GitHub repository for programmare con l'ai. With Claude Code it pays to start from a programmare con l'ai example and verify every output."
+          "it": "Installa Claude Code nel terminale e aprilo sulla tua base di codice: esegue compiti di routine, spiega il codice complesso e gestisce i flussi git con il linguaggio naturale.",
+          "en": "Install Claude Code in the terminal and open it on your codebase: it runs routine tasks, explains complex code and handles git workflows through natural language."
         },
         "expert": {
-          "it": "Per Claude Code nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per programmare con l'ai, leggi i termini nel repository di Claude Code.",
-          "en": "No licence is declared on GitHub for Claude Code: before reusing its code for programmare con l'ai, read the terms in the Claude Code repository."
+          "it": "Il repository pubblico di Claude Code, lo strumento agentico di Anthropic che programma nel terminale leggendo la base di codice, con supporto a server MCP, skill e plugin, e senza una licenza dichiarata su GitHub: vale la licenza d'uso di Anthropic.",
+          "en": "The public repository of Claude Code, Anthropic's agentic coding tool that works in the terminal and reads your codebase, with support for MCP servers, skills and plugins, and with no licence declared on GitHub, so Anthropic's terms of use apply."
         }
       },
       "name": "Claude Code"
@@ -208,16 +208,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per pacchetti di skill e metodi c’è caveman, un pacchetto di skill.",
-          "en": "For pacchetti di skill e metodi there is caveman, a skill pack."
+          "it": "Fa parlare l'assistente con molte meno parole.",
+          "en": "Makes the assistant speak with far fewer words."
         },
         "intermediate": {
-          "it": "Caveman lavora su pacchetti di skill e metodi. Nel provare caveman, parti da un caso piccolo di pacchetti di skill e metodi e controlla permessi e risultati.",
-          "en": "Caveman works on pacchetti di skill e metodi. When trying caveman, start from a small pacchetti di skill e metodi case and check permissions and outputs."
+          "it": "Skill più proxy locale: risposte corte e meno token consumati, utile quando il contesto costa o quando leggi molte uscite di seguito.",
+          "en": "A skill plus a local proxy: short answers and fewer tokens used, handy when context costs or when you read many outputs in a row."
         },
         "expert": {
-          "it": "Guardando caveman da vicino: pacchetto di skill per pacchetti di skill e metodi, con un taglio pratico su pacchetti di skill e metodi e pacchetti di skill e metodi. La licenza dichiarata di caveman è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at caveman up close: skill pack for skill packs and workflows, with a practical focus on pacchetti di skill e metodi and pacchetti di skill e metodi. The declared licence of caveman is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "it": "Coppia skill/proxy per agenti di programmazione che comprime risposte e uscite degli strumenti (dal motto del progetto, «why use many token when few…»): meno token consumati e contesto più libero, con ogni originale recuperabile. Il rovescio è la perdita di sfumature: meglio su compiti meccanici che su decisioni.",
+          "en": "A skill/proxy pair for coding agents that compresses replies and tool output (quoting the project's motto, «why use many token when few…»): fewer tokens spent and freer context, with every original recoverable. The downside is lost nuance: better on mechanical tasks than on decisions."
         }
       }
     },
@@ -942,16 +942,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di dati e database, WrenAI si presenta come un server MCP.",
-          "en": "In the dati e database field, WrenAI presents itself as an MCP server."
+          "it": "Permette di fare domande ai tuoi dati in linguaggio naturale e ottenere tabelle e grafici.",
+          "en": "Lets you ask your data questions in plain language and get tables and charts."
         },
         "intermediate": {
-          "it": "Nel concreto, WrenAI si collega all’assistente come server MCP per dati e database. Prima di adottare WrenAI, mettilo alla prova su dati e database con dati sacrificabili.",
-          "en": "In practice, WrenAI connects to your assistant as an MCP server for dati e database. Before adopting WrenAI, put it to the test on dati e database with throwaway data."
+          "it": "Collega WrenAI al tuo database e poni domande in linguaggio naturale: lo strato di contesto le traduce in SQL, grafici e dashboard.",
+          "en": "Connect WrenAI to your database and ask questions in plain language: the context layer turns them into SQL, charts and dashboards."
         },
         "expert": {
-          "it": "Per WrenAI nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per dati e database, leggi i termini nel repository di WrenAI.",
-          "en": "No licence is declared on GitHub for WrenAI: before reusing its code for dati e database, read the terms in the WrenAI repository."
+          "it": "La «GenBI» open source di Canner per agenti AI: uno strato di contesto aperto che trasforma domande in linguaggio naturale in dashboard, grafici e SQL fidati su oltre 20 sorgenti come BigQuery, DuckDB e PostgreSQL, senza una licenza standard dichiarata su GitHub.",
+          "en": "Canner's open-source GenBI for AI agents: an open context layer turning questions asked in plain language into dashboards, charts and SQL you can trust, across 20+ sources such as BigQuery, DuckDB and PostgreSQL, with no standard licence declared on GitHub."
         }
       },
       "name": "WrenAI"
@@ -1790,16 +1790,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per programmare con l'ai c’è DevOpsGPT, un progetto open source.",
-          "en": "For programmare con l'ai there is DevOpsGPT, an open source project."
+          "it": "Un sistema di agenti che unisce modelli AI e strumenti di sviluppo per scrivere software.",
+          "en": "A multi-agent system that joins AI models and development tools to write software."
         },
         "intermediate": {
-          "it": "Nel concreto, DevOpsGPT si esplora e si prova dal suo repository GitHub per programmare con l'ai. Prima di adottare DevOpsGPT, mettilo alla prova su programmare con l'ai con dati sacrificabili.",
-          "en": "In practice, DevOpsGPT can be explored and tried from its GitHub repository for programmare con l'ai. Before adopting DevOpsGPT, put it to the test on programmare con l'ai with throwaway data."
+          "it": "Descrivi il requisito in linguaggio naturale a DevOpsGPT: il sistema multi-agente lo trasforma in software funzionante con i tuoi strumenti DevOps.",
+          "en": "Describe the requirement in plain language to DevOpsGPT: the multi-agent system turns it into working software using your DevOps tools."
         },
         "expert": {
-          "it": "Per DevOpsGPT nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per programmare con l'ai, leggi i termini nel repository di DevOpsGPT.",
-          "en": "No licence is declared on GitHub for DevOpsGPT: before reusing its code for programmare con l'ai, read the terms in the DevOpsGPT repository."
+          "it": "Un sistema multi-agente che unisce modelli linguistici e strumenti DevOps per trasformare requisiti in linguaggio naturale in software funzionante, in qualsiasi linguaggio e partendo dal codice esistente, senza una licenza standard dichiarata su GitHub.",
+          "en": "A multi-agent system combining language models with DevOps tools to turn natural-language requirements into working software, in any development language and extending existing code, with no standard licence declared on GitHub."
         }
       }
     },
@@ -1809,16 +1809,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di browser, ricerca e web, wigolo si presenta come un server MCP.",
-          "en": "In the browser, ricerca e web field, wigolo presents itself as an MCP server."
+          "it": "Ricerca e lettura del web in locale per l'assistente.",
+          "en": "Local web search and fetching for the assistant."
         },
         "intermediate": {
-          "it": "Nel concreto, wigolo si collega all’assistente come server MCP per browser, ricerca e web. Nel provare wigolo, parti da un caso piccolo di browser, ricerca e web e controlla permessi e risultati.",
-          "en": "In practice, wigolo connects to your assistant as an MCP server for browser, ricerca e web. When trying wigolo, start from a small browser, ricerca e web case and check permissions and outputs."
+          "it": "Collega wigolo come server MCP all'agente di programmazione: ricerche, recuperi e scansioni web girano in locale, senza chiavi né cloud.",
+          "en": "Connect wigolo as an MCP server to the coding agent: web search, fetch and crawl run locally, with no API keys and no cloud."
         },
         "expert": {
-          "it": "Per wigolo nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per browser, ricerca e web, leggi i termini nel repository di wigolo.",
-          "en": "No licence is declared on GitHub for wigolo: before reusing its code for browser, ricerca e web, read the terms in the wigolo repository."
+          "it": "Il web pronto all'uso per l'agente di programmazione: ricerca, recupero, scansione e ricerca approfondita in locale via MCP, senza chiavi API e senza cloud, in beta pubblica e senza una licenza standard dichiarata su GitHub.",
+          "en": "The go-to web for AI coding agents: local-first search, fetch, crawl and research over MCP, with no API keys, no cloud and $0 per query, in public beta and with no standard licence declared on GitHub."
         }
       }
     },
@@ -2229,16 +2229,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per programmare con l'ai c’è CCometixLine, un progetto open source.",
-          "en": "For programmare con l'ai there is CCometixLine, an open source project."
+          "it": "Una barra di stato per Claude Code, scritta in Rust.",
+          "en": "A status line for Claude Code, written in Rust."
         },
         "intermediate": {
-          "it": "Ccometixline lavora su programmare con l'ai. Il primo passo con CCometixLine: un esempio di programmare con l'ai, poi verifica risultati e permessi.",
-          "en": "Ccometixline works on programmare con l'ai. First step with CCometixLine: a programmare con l'ai example, then verify outputs and permissions."
+          "it": "Installa lo strumento in Rust e abilita la barra di stato in Claude Code: vedrai nel terminale cosa sta facendo l'agente.",
+          "en": "Install the Rust tool and enable the status line in Claude Code: the terminal will show what the agent is doing."
         },
         "expert": {
-          "it": "Per CCometixLine nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per programmare con l'ai, leggi i termini nel repository di CCometixLine.",
-          "en": "No licence is declared on GitHub for CCometixLine: before reusing its code for programmare con l'ai, read the terms in the CCometixLine repository."
+          "it": "Uno strumento in Rust che disegna la barra di stato di Claude Code nel terminale, senza una licenza dichiarata su GitHub.",
+          "en": "A status-line tool for Claude Code written in Rust, with no licence declared on GitHub."
         }
       }
     },
@@ -2286,16 +2286,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su agenti e piattaforme, metorial è un server MCP da provare.",
-          "en": "For anyone working on agenti e piattaforme, metorial is an MCP server worth trying."
+          "it": "Collega qualsiasi modello AI a più di 1.200 servizi tramite MCP, riga di comando o API.",
+          "en": "Connects any AI model to over 1,200 integrations through MCP, CLI or API."
         },
         "intermediate": {
-          "it": "Nel concreto, metorial si collega all’assistente come server MCP per agenti e piattaforme. Con metorial conviene iniziare da un esempio di agenti e piattaforme e verificare ogni risultato.",
-          "en": "In practice, metorial connects to your assistant as an MCP server for agenti e piattaforme. With metorial it pays to start from a agenti e piattaforme example and verify every output."
+          "it": "Collega il modello alle integrazioni che servono via MCP, CLI o API: oltre 1.200 servizi pronti, eseguiti isolati in container.",
+          "en": "Hook the model up to the integrations you need over MCP, CLI or API: 1,200+ ready services, each run isolated in a container."
         },
         "expert": {
-          "it": "Per metorial nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per agenti e piattaforme, leggi i termini nel repository di metorial.",
-          "en": "No licence is declared on GitHub for metorial: before reusing its code for agenti e piattaforme, read the terms in the metorial repository."
+          "it": "Collega qualsiasi modello AI a oltre 1.200 integrazioni via MCP, CLI e API, con esecuzione isolata in container, senza una licenza standard dichiarata su GitHub.",
+          "en": "It connects any AI model to 1,200+ integrations over MCP, CLI and API, running them isolated in containers, with no standard licence declared on GitHub."
         }
       }
     },
@@ -2419,16 +2419,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per memoria e conoscenza c’è aoci-code, un server MCP.",
-          "en": "For memoria e conoscenza there is aoci-code, an MCP server."
+          "it": "Una mappa del codice e dei database che si aggiorna con Git, per aiutare gli assistenti.",
+          "en": "A map of your code and database that updates with Git, to help assistants."
         },
         "intermediate": {
-          "it": "Nel concreto, aoci-code si collega all’assistente come server MCP per memoria e conoscenza. Il primo passo con aoci-code: un esempio di memoria e conoscenza, poi verifica risultati e permessi.",
-          "en": "In practice, aoci-code connects to your assistant as an MCP server for memoria e conoscenza. First step with aoci-code: a memoria e conoscenza example, then verify outputs and permissions."
+          "it": "Collega il server MCP al tuo assistente di programmazione e indicizzaci sopra il repository: l'agente leggerà la mappa del codice prima di modificarlo.",
+          "en": "Connect the MCP server to your coding assistant and index the repository with it: the agent will read the code map before changing anything."
         },
         "expert": {
-          "it": "Per aoci-code nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per memoria e conoscenza, leggi i termini nel repository di aoci-code.",
-          "en": "No licence is declared on GitHub for aoci-code: before reusing its code for memoria e conoscenza, read the terms in the aoci-code repository."
+          "it": "Una mappa persistente e versionata con Git dell'intero codice e dello schema del database, che gli agenti di programmazione leggono via server MCP e CLI in Go prima di toccare qualsiasi cosa, senza una licenza standard dichiarata su GitHub.",
+          "en": "A Git-versioned, persistent index of all the code and the database schema, which coding agents consult over a local-first MCP server and Go CLI before changing anything, with no standard licence declared on GitHub."
         }
       }
     },
@@ -2591,16 +2591,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Con terraform-skill il lavoro su cloud e infrastruttura diventa più ordinato.",
-          "en": "With terraform-skill, work on cloud e infrastruttura gets better organised."
+          "it": "Una skill per scrivere Terraform e OpenTofu ben fatti con l'assistente.",
+          "en": "A skill for writing well-made Terraform and OpenTofu with the assistant."
         },
         "intermediate": {
-          "it": "Terraform-skill lavora su cloud e infrastruttura. Per capire terraform-skill, prova un caso piccolo di cloud e infrastruttura e guarda cosa tocca davvero.",
-          "en": "Terraform-skill works on cloud e infrastruttura. To understand terraform-skill, try a small cloud e infrastruttura case and watch what it actually touches."
+          "it": "Attiva la skill nell'agente e chiedile di revisionare i tuoi moduli Terraform o OpenTofu: copre test, CI/CD e schemi di produzione.",
+          "en": "Enable the skill in your agent and ask it to review your Terraform or OpenTofu modules: it covers testing, CI/CD and production patterns."
         },
         "expert": {
-          "it": "Per terraform-skill nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per cloud e infrastruttura, leggi i termini nel repository di terraform-skill.",
-          "en": "No licence is declared on GitHub for terraform-skill: before reusing its code for cloud e infrastruttura, read the terms in the terraform-skill repository."
+          "it": "Una skill per agenti che codifica le pratiche di Anton Babenko su Terraform e OpenTofu (test, moduli, CI/CD e schemi di produzione), senza una licenza standard dichiarata su GitHub.",
+          "en": "An agent skill encoding Anton Babenko's Terraform and OpenTofu practices (tests, modules, CI/CD and production setups), with no standard licence declared on GitHub."
         }
       }
     },
@@ -2686,16 +2686,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su strumenti di lavoro, LetsFG è un server MCP da provare.",
-          "en": "For anyone working on strumenti di lavoro, LetsFG is an MCP server worth trying."
+          "it": "Permette all'assistente di cercare voli e hotel migliori da prenotare.",
+          "en": "Lets the assistant search for the best flights and hotels to book."
         },
         "intermediate": {
-          "it": "Nel concreto, LetsFG si collega all’assistente come server MCP per strumenti di lavoro. Per capire LetsFG, prova un caso piccolo di strumenti di lavoro e guarda cosa tocca davvero.",
-          "en": "In practice, LetsFG connects to your assistant as an MCP server for strumenti di lavoro. To understand LetsFG, try a small strumenti di lavoro case and watch what it actually touches."
+          "it": "Collega LetsFG all'assistente e chiedi voli o hotel in chat: confronta ogni compagnia e i costi reali prima di prenotare per te.",
+          "en": "Connect LetsFG to the assistant and ask for flights or hotels in chat: it compares every airline and real trip costs before booking for you."
         },
         "expert": {
-          "it": "Per LetsFG nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per strumenti di lavoro, leggi i termini nel repository di LetsFG.",
-          "en": "No licence is declared on GitHub for LetsFG: before reusing its code for strumenti di lavoro, read the terms in the LetsFG repository."
+          "it": "Un agente di viaggio via MCP che prenota voli e hotel da Claude, ChatGPT o altri assistenti confrontando tutte le compagnie e i costi reali, spesso con gli stessi hotel a prezzi inferiori del 20%, ma prima di pagare ricontrolla sempre prezzi e condizioni sul sito di prenotazione, senza una licenza standard dichiarata su GitHub.",
+          "en": "A travel-booking MCP server that books flights and hotels from Claude, ChatGPT or other agents by comparing every airline and real trip costs, often finding the same hotels 20% cheaper, but always recheck prices and terms on the booking site before paying, with no standard licence declared on GitHub."
         }
       }
     },
@@ -2800,16 +2800,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per programmare con l'ai c’è qualitylayer, un pacchetto di skill.",
-          "en": "Concrete help on programmare con l'ai: that is what qualitylayer offers, as a skill pack."
+          "it": "Pianifica, sviluppa e verifica il software con i tuoi assistenti.",
+          "en": "Plan, build and verify software with your assistants."
         },
         "intermediate": {
-          "it": "Qualitylayer lavora su programmare con l'ai. Nel provare qualitylayer, parti da un caso piccolo di programmare con l'ai e controlla permessi e risultati.",
-          "en": "Qualitylayer works on programmare con l'ai. When trying qualitylayer, start from a small programmare con l'ai case and check permissions and outputs."
+          "it": "Pianifica con le specifiche, poi lascia che gli agenti implementino e verifichino: funziona da app, browser, terminale o IDE.",
+          "en": "Plan from the spec, then let the agents implement and verify: it works from an app, a browser, a terminal or an IDE."
         },
         "expert": {
-          "it": "Per qualitylayer nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per programmare con l'ai, leggi i termini nel repository di qualitylayer.",
-          "en": "No licence is declared on GitHub for qualitylayer: before reusing its code for programmare con l'ai, read the terms in the qualitylayer repository."
+          "it": "Sviluppo guidato da specifiche con gli agenti di programmazione — pianificare, implementare e verificare — da app, browser, terminale, IDE o app agente, senza una licenza standard dichiarata su GitHub.",
+          "en": "Spec-driven development with coding agents — plan, implement and verify — usable from an app, a browser, a terminal, an IDE or an agent app, with no standard licence declared on GitHub."
         }
       }
     },
@@ -3902,16 +3902,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su agent skills: è ciò che offre humanizer, un pacchetto di skill.",
-          "en": "Concrete help on agent skills: that is what humanizer offers, as a skill pack."
+          "it": "Una skill che toglie dai testi i segni della scrittura generata dall'AI.",
+          "en": "An agent skill that strips the tell-tale marks of machine-written prose."
         },
         "intermediate": {
-          "it": "Nel concreto, humanizer si attiva come skill quando il compito lo richiede per agent skills. Il primo passo con humanizer: un esempio di agent skills, poi verifica risultati e permessi.",
-          "en": "In practice, humanizer activates as a skill when the task calls for it for agent skills. First step with humanizer: a agent skills example, then verify outputs and permissions."
+          "it": "Passa un testo alla skill per renderlo più naturale: rileggi comunque, perché il tono va adattato alla tua voce.",
+          "en": "Pass a text to the skill to make it more natural: still re-read, because tone must fit your own voice."
         },
         "expert": {
-          "it": "Guardando humanizer da vicino: pacchetto di skill per pacchetti di skill e metodi, con un taglio pratico su agent skills e ai writing. La licenza dichiarata di humanizer è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at humanizer up close: skill pack for skill packs and workflows, with a practical focus on agent skills and ai writing. The declared licence of humanizer is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "humanizer è una skill per agenti che rimuove i segni tipici della scrittura generata dall'AI: strutture ripetitive, lessico prevedibile e ritmo uniforme. Il valore è un testo più naturale, ma va sempre riletto: nessuno strumento sostituisce la voce di chi scrive.",
+          "en": "humanizer is an agent skill that removes typical signs of AI-generated writing: repetitive structures, predictable vocabulary and uniform rhythm. The value is more natural text, but always re-read: no tool replaces the writer's own voice."
         }
       }
     },
@@ -4130,16 +4130,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Nel campo di agentic, deer-flow si presenta come un progetto open source.",
-          "en": "In the agentic field, deer-flow presents itself as an open source project."
+          "it": "Un harness per agenti a lungo orizzonte che ricercano, scrivono codice e creano.",
+          "en": "A long-horizon agent harness that researches, codes and creates."
         },
         "intermediate": {
-          "it": "Nel concreto, deer-flow si esplora e si prova dal suo repository GitHub per agentic. Il primo passo con deer-flow: un esempio di agentic, poi verifica risultati e permessi.",
-          "en": "In practice, deer-flow can be explored and tried from its GitHub repository for agentic. First step with deer-flow: a agentic example, then verify outputs and permissions."
+          "it": "Usalo per compiti che durano da minuti a ore: sandbox, memoria, sotto-agenti e strumenti coordinati, con ricerca profonda.",
+          "en": "Use it for tasks lasting minutes to hours: sandboxes, memory, subagents and coordinated tools, with deep research."
         },
         "expert": {
-          "it": "Guardando deer-flow da vicino: progetto open source per agenti e piattaforme, con un taglio pratico su agentic e agentic framework. La licenza dichiarata di deer-flow è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at deer-flow up close: open source project for agents and platforms, with a practical focus on agentic and agentic framework. The declared licence of deer-flow is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "deer-flow di ByteDance è un harness open source per SuperAgent a lungo orizzonte che ricercano, scrivono codice e creano. Coordina sandbox, memorie, strumenti, skill, sotto-agenti e un message gateway: il valore è gestire compiti complessi che richiedono da minuti a ore.",
+          "en": "ByteDance's deer-flow is an open-source harness for long-horizon SuperAgents that research, code and create. It coordinates sandboxes, memories, tools, skills, subagents and a message gateway: the value is handling complex tasks taking minutes to hours."
         }
       }
     },
@@ -4966,16 +4966,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su ai tools: è ciò che offre browser-use, un progetto open source.",
-          "en": "Concrete help on ai tools: that is what browser-use offers, as an open source project."
+          "it": "Infrastruttura open source per agenti che usano il browser.",
+          "en": "Open-source infrastructure for agents that use the browser."
         },
         "intermediate": {
-          "it": "Nel concreto, browser-use si esplora e si prova dal suo repository GitHub per ai tools. Prima di adottare browser-use, mettilo alla prova su ai tools con dati sacrificabili.",
-          "en": "In practice, browser-use can be explored and tried from its GitHub repository for ai tools. Before adopting browser-use, put it to the test on ai tools with throwaway data."
+          "it": "Definisci un compito in Python e lascia che l'agente navighi e agisca sulle pagine: prova su siti di test prima di automazioni reali.",
+          "en": "Define a task in Python and let the agent browse and act on pages: try test sites before real automations."
         },
         "expert": {
-          "it": "Guardando browser-use da vicino: progetto open source per browser, ricerca e web, con un taglio pratico su ai tools e browser automation. La licenza dichiarata di browser-use è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at browser-use up close: open source project for browser, search and web, with a practical focus on ai tools and browser automation. The declared licence of browser-use is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "browser-use è un'infrastruttura open source in Python per agenti che controllano il browser, basata su Playwright. L'agente vede la pagina e decide le azioni: utile per automazioni web complesse, con la cautela di limitare i siti e rivedere ciò che fa.",
+          "en": "browser-use is open-source Python infrastructure for agents that control the browser, based on Playwright. The agent sees the page and decides actions: useful for complex web automations, with the caution of limiting sites and reviewing what it does."
         }
       }
     },
@@ -5194,16 +5194,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su playwright: è ciò che offre stagehand, un progetto open source.",
-          "en": "Concrete help on playwright: that is what stagehand offers, as an open source project."
+          "it": "Un SDK per estrarre dati e interagire con qualsiasi sito web.",
+          "en": "A toolkit for pulling data from, and acting on, any web page."
         },
         "intermediate": {
-          "it": "Nel concreto, stagehand si esplora e si prova dal suo repository GitHub per playwright. Il primo passo con stagehand: un esempio di playwright, poi verifica risultati e permessi.",
-          "en": "In practice, stagehand can be explored and tried from its GitHub repository for playwright. First step with stagehand: a playwright example, then verify outputs and permissions."
+          "it": "Usa le funzioni act/extract/observe dal tuo codice o da un agente: combina Playwright e AI per automazioni web affidabili.",
+          "en": "Use act/extract/observe from your code or an agent: it combines Playwright and AI for reliable web automations."
         },
         "expert": {
-          "it": "Guardando stagehand da vicino: progetto open source per browser, ricerca e web, con un taglio pratico su playwright e browser agent. La licenza dichiarata di stagehand è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at stagehand up close: open source project for browser, search and web, with a practical focus on playwright and browser agent. The declared licence of stagehand is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "stagehand di Browserbase è un SDK per estrarre dati e interagire con qualsiasi sito, integrabile con Claude Code, Codex, Eve e Mastra. Unisce Playwright e AI: il valore è un'automazione web che si adatta alle pagine, con controlli per mantenerla affidabile.",
+          "en": "Browserbase's stagehand is a toolkit for pulling data from and acting on any website, usable from Claude Code, Codex, Eve and Mastra. It blends Playwright with AI: the point is web automation that adapts to pages, with controls to keep it reliable."
         }
       }
     },
@@ -5289,16 +5289,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per browser automation c’è web-ui, un progetto open source.",
-          "en": "For browser automation there is web-ui, an open source project."
+          "it": "Un'interfaccia web per far girare un agente AI nel browser.",
+          "en": "A web interface to run an AI agent in the browser."
         },
         "intermediate": {
-          "it": "Nel concreto, web-ui si esplora e si prova dal suo repository GitHub per browser automation. Il primo passo con web-ui: un esempio di browser automation, poi verifica risultati e permessi.",
-          "en": "In practice, web-ui can be explored and tried from its GitHub repository for browser automation. First step with web-ui: a browser automation example, then verify outputs and permissions."
+          "it": "Avviala e controlla l'agente da una pagina web, anche con browser cloud: comoda per provare browser-use senza scrivere codice.",
+          "en": "Start it and control the agent from a web page, also with cloud browsers: handy to try browser-use without writing code."
         },
         "expert": {
-          "it": "Guardando web-ui da vicino: progetto open source per browser, ricerca e web, con un taglio pratico su browser automation e browser use box. La licenza dichiarata di web-ui è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at web-ui up close: open source project for browser, search and web, with a practical focus on browser automation and browser use box. The declared licence of web-ui is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "web-ui è un'interfaccia web per eseguire agenti AI nel browser, costruita su browser-use e con supporto a browser cloud. Il valore è la prova visiva: si lancia e si osserva un agente dal browser, senza dover scrivere codice Python.",
+          "en": "web-ui is a web interface to run AI agents in the browser, built on browser-use and with cloud-browser support. The value is visual testing: you launch and watch an agent from the browser, without writing Python code."
         }
       }
     },
@@ -5859,16 +5859,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per agent memory c’è ai-agent-book, un progetto open source.",
-          "en": "For agent memory there is ai-agent-book, an open source project."
+          "it": "Un libro open source sugli agenti AI: principi di design e pratica ingegneristica.",
+          "en": "An open-source book on AI agents: design principles and engineering practice."
         },
         "intermediate": {
-          "it": "In ai-agent-book trovi una selezione ragionata su agent memory e book, utile per orientarti prima di scegliere. Sfoglia le voci di ai-agent-book e apri solo quelle pertinenti al tuo caso.",
-          "en": "In ai-agent-book you will find a reasoned selection on agent memory and book, useful to get your bearings before choosing. Browse the entries in ai-agent-book and open only the ones relevant to."
+          "it": "Leggi il testo (in cinese) con il PDF e il codice per capitolo: utile per capire design e memoria degli agenti, non è un tool.",
+          "en": "Read the text (in Chinese) with the PDF and per-chapter code: useful to understand agent design and memory, not a tool."
         },
         "expert": {
-          "it": "Ai-agent-book è un elenco curato nell’ambito di guide ed elenchi, dedicato soprattutto a agent memory e book: serve a scoprire e confrontare strumenti, non a installare un programma unico.",
-          "en": "Ai-agent-book is a curated list in the guides and directories space, focused mostly on agent memory and book: it helps you discover and compare tools rather than install a single program."
+          "it": "ai-agent-book è il repository open source del libro di Li Bojie sugli agenti AI, con testo completo, PDF compilato e codice per capitolo. Copre design, memoria e context engineering: il valore è didattico, per chi vuole basi solide prima di costruire agenti.",
+          "en": "ai-agent-book is the open-source repository of Li Bojie's book on AI agents, with full text, compiled PDF and per-chapter code. It covers design, memory and context engineering: the value is educational, for solid foundations before building agents."
         }
       }
     },
@@ -6353,16 +6353,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Per work tools connected to AI c’è brave-search-mcp-server, un server MCP.",
-          "en": "For work tools connected to AI there is brave-search-mcp-server, an MCP server."
+          "it": "Un server MCP che dà all'assistente la ricerca web di Brave.",
+          "en": "An MCP server that gives the assistant Brave web search."
         },
         "intermediate": {
-          "it": "Brave-search-mcp-server lavora su work tools connected to AI. Il primo passo con brave-search-mcp-server: un esempio di work tools connected to AI, poi verifica risultati e permessi.",
-          "en": "Brave-search-mcp-server works on work tools connected to AI. First step with brave-search-mcp-server: a work tools connected to AI example, then verify outputs and permissions."
+          "it": "Configura la chiave API di Brave Search e collegalo via MCP: l'agente può cercare sul web e citare le fonti.",
+          "en": "Set the Brave Search API key and connect it over MCP: the agent can search the web and cite sources."
         },
         "expert": {
-          "it": "Guardando brave-search-mcp-server da vicino: server MCP per strumenti di lavoro, con un taglio pratico su work tools connected to AI e work tools connected to AI. La licenza dichiarata di brave-search-mcp-server è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at brave-search-mcp-server up close: MCP server for work tools, with a practical focus on work tools connected to AI and work tools connected to AI. The declared licence of brave-search-mcp-server is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "brave-search-mcp-server espone la ricerca web di Brave a un assistente via MCP, con risultati e fonti. Il valore è dare all'agente accesso al web aggiornato senza scraping: serve una chiave API e si paga a consumo oltre la soglia gratuita.",
+          "en": "brave-search-mcp-server exposes Brave web search to an assistant over MCP, with results and sources. The value is giving the agent up-to-date web access without scraping: it needs an API key and is pay-per-use beyond the free tier."
         }
       }
     },
@@ -6410,16 +6410,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Parti da litellm se il tuo tema è anthropic: un progetto open source pensato per quello.",
-          "en": "For anthropic there is litellm, an open source project."
+          "it": "Un gateway che chiama oltre 100 LLM con un'unica API in formato OpenAI.",
+          "en": "A gateway that calls 100+ LLMs through one OpenAI-format API."
         },
         "intermediate": {
-          "it": "Nel concreto, litellm si esplora e si prova dal suo repository GitHub per anthropic. Il primo passo con litellm: un esempio di anthropic, poi verifica risultati e permessi.",
-          "en": "In practice, litellm can be explored and tried from its GitHub repository for anthropic. First step with litellm: a anthropic example, then verify outputs and permissions."
+          "it": "Punta il client a litellm e cambia modello senza cambiare codice: utile come proxy, ma senza licenza dichiarata valuta l'uso aziendale.",
+          "en": "Point the client at litellm and switch models without changing code: useful as a proxy, but with no declared licence weigh business use."
         },
         "expert": {
-          "it": "Per litellm nessuna licenza risulta dichiarata su GitHub: prima di riusarne il codice per anthropic, leggi i termini nel repository di litellm.",
-          "en": "No licence is declared on GitHub for litellm: before reusing its code for anthropic, read the terms in the litellm repository."
+          "it": "litellm unifica la chiamata a oltre 100 LLM in formato OpenAI, ma senza licenza dichiarata su GitHub ogni uso commerciale va chiarito con gli autori.",
+          "en": "litellm unifies calls to 100+ LLMs in OpenAI format, but with no licence declared on GitHub any commercial use must be clarified with the authors."
         }
       }
     },
@@ -6543,16 +6543,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Un aiuto concreto su llmops: è ciò che offre OpenLLM, un progetto open source.",
-          "en": "Concrete help on llmops: that is what OpenLLM offers, as an open source project."
+          "it": "Serve modelli linguistici open come API compatibili OpenAI.",
+          "en": "Serve open language models as OpenAI-compatible APIs."
         },
         "intermediate": {
-          "it": "Nel concreto, OpenLLM si esplora e si prova dal suo repository GitHub per llmops. Il primo passo con OpenLLM: un esempio di llmops, poi verifica risultati e permessi.",
-          "en": "In practice, OpenLLM can be explored and tried from its GitHub repository for llmops. First step with OpenLLM: a llmops example, then verify outputs and permissions."
+          "it": "Scegli un modello e avvialo come endpoint: l'app lo chiama come se fosse OpenAI, utile per self-hosting e confronto tra modelli.",
+          "en": "Pick a model and start it as an endpoint: the app calls it as if it were OpenAI, useful for self-hosting and comparing models."
         },
         "expert": {
-          "it": "Guardando OpenLLM da vicino: progetto open source per cloud e infrastruttura, con un taglio pratico su llmops e model inference. La licenza dichiarata di OpenLLM è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at OpenLLM up close: open source project for cloud and infrastructure, with a practical focus on llmops and model inference. The declared licence of OpenLLM is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "it": "OpenLLM di BentoML esegue modelli linguistici open come endpoint API compatibili OpenAI, con deployment e scaling. Il valore è servire qualsiasi modello dietro un'interfaccia standard: utile per self-hosting, confronto e integrazione senza cambiare il codice client.",
+          "en": "BentoML's OpenLLM runs open language models as OpenAI-compatible API endpoints, with deployment and scaling. The value is serving any model behind a standard interface: useful for self-hosting, comparison and integration without changing client code."
         }
       }
     },
@@ -6904,16 +6904,16 @@
       "level": "base",
       "text": {
         "beginner": {
-          "it": "Nel campo di codegen, figwright si presenta come un server MCP.",
-          "en": "In the codegen field, figwright presents itself as an MCP server."
+          "it": "Un server MCP che trasforma design Figma in codice e rimanda il codice al canvas.",
+          "en": "A Figma MCP server that turns designs into code and pushes code back to the canvas."
         },
         "intermediate": {
-          "it": "Nel concreto, figwright si collega all’assistente come server MCP per codegen. Con figwright conviene iniziare da un esempio di codegen e verificare ogni risultato.",
-          "en": "In practice, figwright connects to your assistant as an MCP server for codegen. With figwright it pays to start from a codegen example and verify every output."
+          "it": "Collegalo al tuo client MCP e lavora in due direzioni: dal design al codice per framework e dal codice al canvas Figma.",
+          "en": "Connect it to your MCP client and work both ways: from design to framework-aware code and from code back to the Figma canvas."
         },
         "expert": {
-          "it": "Guardando figwright da vicino: server MCP per design, diagrammi e media, con un taglio pratico su codegen e design to code. La licenza dichiarata di figwright è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at figwright up close: MCP server for design, diagrams and media, with a practical focus on codegen and design to code. The declared licence of figwright is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "figwright è un server MCP gratuito per Figma che lavora in due direzioni: trasforma i design in codice consapevole del framework e riporta il codice sul canvas. Funziona con Claude Code, Cursor, Codex e qualsiasi client MCP: utile per tenere design e implementazione allineati.",
+          "en": "figwright is a free Figma MCP server working in two directions: it turns designs into framework-aware code and brings code back onto the canvas. It runs from Claude Code, Cursor, Codex or any other MCP client: useful to keep design and implementation aligned."
         }
       }
     },
@@ -7683,16 +7683,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per chi lavora su harness e metodi, pstack è un pacchetto di skill da provare.",
-          "en": "For anyone working on harness e metodi, pstack is a skill pack worth trying."
+          "it": "Skill e principi per un'ingegneria assistita dall'AI rigorosa.",
+          "en": "A set of skills and principles for disciplined engineering with AI."
         },
         "intermediate": {
-          "it": "Nel concreto, pstack si attiva come skill quando il compito lo richiede per harness e metodi. Prima di adottare pstack, mettilo alla prova su harness e metodi con dati sacrificabili.",
-          "en": "In practice, pstack activates as a skill when the task calls for it for harness e metodi. Before adopting pstack, put it to the test on harness e metodi with throwaway data."
+          "it": "Usa pstack con Claude, Codex o pi per dare all'agente un metodo di lavoro rigoroso: rivedi i risultati contro i principi.",
+          "en": "Use pstack with Claude, Codex or pi to give the agent a rigorous working method: review results against the principles."
         },
         "expert": {
-          "it": "Guardando pstack da vicino: pacchetto di skill per harness e metodi, con un taglio pratico su harness e metodi e harness e metodi. La licenza dichiarata di pstack è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at pstack up close: skill pack for harnesses and methods, with a practical focus on harness e metodi and harness e metodi. The declared licence of pstack is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "pstack raccoglie skill e principi per un'ingegneria assistita dall'AI rigorosa, usabili con Claude, Codex e pi. Il valore è il metodo: invece di lasciare l'agente libero, gli si danno regole di verifica e qualità per un lavoro affidabile.",
+          "en": "pstack collects skills and principles for disciplined engineering with AI, usable from Claude, Codex and pi. The value is method: instead of leaving the agent free, it gets verification and quality rules for reliable work."
         }
       }
     },
@@ -7702,16 +7702,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Per agent harnesses and working methods c’è SwiftUI-Agent-Skill, un pacchetto di skill.",
-          "en": "For agent harnesses and working methods there is SwiftUI-Agent-Skill, a skill pack."
+          "it": "Una skill che insegna all'agente a scrivere SwiftUI con le buone pratiche.",
+          "en": "A skill that teaches the agent to write SwiftUI following best practices."
         },
         "intermediate": {
-          "it": "Swiftui-agent-skill lavora su agent harnesses and working methods. Con SwiftUI-Agent-Skill conviene iniziare da un esempio di agent harnesses and working methods e verificare ogni risultato.",
-          "en": "Swiftui-agent-skill works on agent harnesses and working methods. With SwiftUI-Agent-Skill it pays to start from a agent harnesses and working methods example and verify every output."
+          "it": "Aggiungila al tuo agente e usala quando lavori su interfacce SwiftUI: codifica convenzioni e pattern collaudati.",
+          "en": "Add it to your agent and use it when working on SwiftUI interfaces: it encodes proven conventions and patterns."
         },
         "expert": {
-          "it": "Guardando SwiftUI-Agent-Skill da vicino: pacchetto di skill per harness e metodi, con un taglio pratico su agent harnesses and working methods e agent harnesses and working methods. La licenza dichiarata di SwiftUI-Agent-Skill è MIT: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at SwiftUI-Agent-Skill up close: skill pack for harnesses and methods, with a practical focus on agent harnesses and working methods and agent harnesses and working methods. The declared licence of SwiftUI-Agent-Skill is MIT: check maintenance, limits and permissions before adopting it for real work."
+          "it": "SwiftUI-Agent-Skill di Antoine van der Lee è una skill per agenti di codice che raccoglie buone pratiche SwiftUI: struttura delle viste, stato e convenzioni. Il valore è codice SwiftUI più coerente, generato seguendo regole esperte invece di tentativi.",
+          "en": "Antoine van der Lee's SwiftUI-Agent-Skill is a skill for coding agents that gathers SwiftUI best practices: view structure, state and conventions. The value is more consistent SwiftUI code, generated following expert rules instead of guesswork."
         }
       }
     },
@@ -9089,16 +9089,16 @@
       "level": "avanz",
       "text": {
         "beginner": {
-          "it": "Con ghidra-mcp il lavoro su binary analysis diventa più ordinato.",
-          "en": "With ghidra-mcp, work on binary analysis gets better organised."
+          "it": "Un server MCP che dà all'AI oltre 200 strumenti per il reverse engineering con Ghidra.",
+          "en": "An MCP server giving AI 200+ tools for reverse engineering with Ghidra."
         },
         "intermediate": {
-          "it": "Nel concreto, ghidra-mcp si collega all’assistente come server MCP per binary analysis. Nel provare ghidra-mcp, parti da un caso piccolo di binary analysis e controlla permessi e risultati.",
-          "en": "In practice, ghidra-mcp connects to your assistant as an MCP server for binary analysis. When trying ghidra-mcp, start from a small binary analysis case and check permissions and outputs."
+          "it": "Avvialo come plugin GUI o server headless (anche Docker) e lascia che l'agente analizzi binari: utile per static analysis assistita.",
+          "en": "Run it as a GUI plugin or headless server (also Docker) and let the agent analyse binaries: useful for assisted static analysis."
         },
         "expert": {
-          "it": "Guardando ghidra-mcp da vicino: server MCP per cloud e infrastruttura, con un taglio pratico su binary analysis e ghidra. La licenza dichiarata di ghidra-mcp è Apache-2.0: valuta manutenzione, limiti e permessi prima di adottarlo su lavori veri.",
-          "en": "Looking at ghidra-mcp up close: MCP server for cloud and infrastructure, with a practical focus on binary analysis and ghidra. The declared licence of ghidra-mcp is Apache-2.0: check maintenance, limits and permissions before adopting it for real work."
+          "it": "ghidra-mcp espone oltre 200 strumenti di Ghidra a un agente via MCP per il reverse engineering: plugin GUI e server headless, caricamento lazy, operazioni batch e integrazione Ghidra Server. Il valore è l'analisi binaria assistita dall'AI, con deployment anche Docker.",
+          "en": "ghidra-mcp exposes 200+ Ghidra tools to an agent over MCP for reverse engineering: GUI plugin and headless server, lazy loading, batch operations and Ghidra Server integration. The value is AI-assisted binary analysis, with Docker deployment too."
         }
       }
     },

@@ -1,0 +1,433 @@
+{
+ "checked": {
+  "commit": "d81c6d1d17658d75c55419b9d58ccbbe50d87f3b",
+  "content_sha256": "b7a67560628d56fe9d6cd8d7011637f619bb0cf3188829f6ddc5fdafd8f69214"
+ },
+ "commit": "d81c6d1d17658d75c55419b9d58ccbbe50d87f3b",
+ "design_none": {
+  "en": "The windows are XIB files that use the macOS system colors. The code I read does not define its own tokens or themes, so this section stays empty.",
+  "it": "Le finestre sono file XIB che usano i colori di sistema di macOS. Il codice letto non definisce token o temi propri, quindi questa sezione resta vuota."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "Dozer hides icons in the macOS menu bar so it looks tidier. Icons you want hidden go to the left of its two icons.",
+    "it": "Dozer serve a nascondere le icone della barra dei menu di macOS, così la barra resta più ordinata. Le icone da nascondere vanno messe a sinistra delle sue due icone."
+   },
+   "cites": [
+    {
+     "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+     "lines": "4",
+     "path": "README.md",
+     "quote": "Hide status bar icons to give your Mac a cleaner look."
+    },
+    {
+     "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+     "lines": "39",
+     "path": "README.md",
+     "quote": "Move the icons you want to hide on the left of both Dozer icons."
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are declared as keys of the Defaults library. The app also uses external services: update checks use Sparkle with a feed address set in the Info file, and Crashlytics is started through Fabric for crash reports.",
+    "it": "Le impostazioni sono dichiarate come chiavi della libreria Defaults. Il programma però usa anche servizi esterni: il controllo aggiornamenti usa Sparkle con un indirizzo di feed indicato nel file Info, e viene avviato Crashlytics tramite Fabric per le segnalazioni di crash."
+   },
+   "cites": [
+    {
+     "blob": "7fb485d7bf0a8332186de65d57db74dfe9b6c711",
+     "lines": "9",
+     "path": "Dozer/Constants.swift",
+     "quote": "extension Defaults.Keys {"
+    },
+    {
+     "blob": "a06a4f3c6637d1111fa5b6305bc629cee6f581c8",
+     "lines": "47",
+     "path": "Dozer/Other/Info.plist",
+     "quote": "<key>SUFeedURL</key>"
+    },
+    {
+     "blob": "5c98e86b36d608098e3203f9428cae38820df497",
+     "lines": "18",
+     "path": "Dozer/AppDelegate.swift",
+     "quote": "Fabric.with([Crashlytics.self])"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS; the project sets 10.13 as the minimum. You can install it with Homebrew or by dragging the app into the Applications folder. To move the icons, hold the command key while dragging them.",
+    "it": "Serve un Mac con macOS: il progetto indica come minimo la versione 10.13. Si installa con Homebrew oppure trascinando l'app nella cartella Applicazioni. Per spostare le icone si tiene premuto il tasto comando mentre le si trascina."
+   },
+   "cites": [
+    {
+     "blob": "1e2b85f6d8e2f2d854b1704971970670122f6d41",
+     "lines": "7",
+     "path": "project.yml",
+     "quote": "deploymentTarget: 10.13"
+    },
+    {
+     "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+     "lines": "29",
+     "path": "README.md",
+     "quote": "brew cask install dozer"
+    },
+    {
+     "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "open and drag the app to the Applications folder."
+    },
+    {
+     "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "hold command (`⌘`) then drag to move the status bar icons."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "dozer",
+ "model": "claude-haiku-5-5",
+ "release": "v4.0.0",
+ "repo": "https://github.com/Mortennn/Dozer",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5c98e86b36d608098e3203f9428cae38820df497",
+       "lines": "21",
+       "path": "Dozer/AppDelegate.swift",
+       "quote": "MASShortcutBinder.shared()?.bindShortcut"
+      },
+      {
+       "blob": "5c98e86b36d608098e3203f9428cae38820df497",
+       "lines": "26",
+       "path": "Dozer/AppDelegate.swift",
+       "quote": "_ = DozerIcons.shared"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` binds the shortcut through `MASShortcutBinder` and initializes `DozerIcons` at launch.",
+      "it": "`AppDelegate` lega la scorciatoia con `MASShortcutBinder` e inizializza `DozerIcons` all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "8",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "class NormalStatusIcon: HelperstatusIcon {"
+      },
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "14",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "override func statusIconClicked(_: AnyObject?) {"
+      }
+     ],
+     "text": {
+      "en": "`NormalStatusIcon` extends `HelperstatusIcon` and handles clicks in `statusIconClicked`.",
+      "it": "`NormalStatusIcon` estende `HelperstatusIcon` e gestisce i clic in `statusIconClicked`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c98e86b36d608098e3203f9428cae38820df497",
+       "lines": "40",
+       "path": "Dozer/AppDelegate.swift",
+       "quote": "lazy var preferencesWindowController = PreferencesWindowController("
+      },
+      {
+       "blob": "5c98e86b36d608098e3203f9428cae38820df497",
+       "lines": "41",
+       "path": "Dozer/AppDelegate.swift",
+       "quote": "preferencePanes: preferences,"
+      }
+     ],
+     "text": {
+      "en": "`PreferencesWindowController` receives the `preferencePanes` list from `AppDelegate`.",
+      "it": "`PreferencesWindowController` riceve la lista `preferencePanes` da `AppDelegate`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "223",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "private func isUserInteractingWithStatusBar"
+      },
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "225",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "guard let windowInfoList = CGWindowListCopyWindowInfo(windowListType, kCGNullWindowID)"
+      },
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "296",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "guard level == 25 && height == 22 else {"
+      }
+     ],
+     "text": {
+      "en": "`isUserInteractingWithStatusBar` reads the visible windows with `CGWindowListCopyWindowInfo` and treats a window with level 25 and height 22 as a status icon.",
+      "it": "`isUserInteractingWithStatusBar` legge le finestre visibili con `CGWindowListCopyWindowInfo` e considera icona di stato una finestra di livello 25 e altezza 22."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1e2b85f6d8e2f2d854b1704971970670122f6d41",
+       "lines": "11",
+       "path": "project.yml",
+       "quote": "platform: macOS"
+      },
+      {
+       "blob": "1e2b85f6d8e2f2d854b1704971970670122f6d41",
+       "lines": "44",
+       "path": "project.yml",
+       "quote": "carthage: LaunchAtLogin"
+      },
+      {
+       "blob": "5c98e86b36d608098e3203f9428cae38820df497",
+       "lines": "14",
+       "path": "Dozer/AppDelegate.swift",
+       "quote": "final class AppDelegate: NSObject, NSApplicationDelegate {"
+      }
+     ],
+     "text": {
+      "en": "Dozer is a macOS app written in Swift, with external libraries listed in the project file.",
+      "it": "Dozer è un'app per macOS scritta in Swift, con librerie esterne elencate nel file del progetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9fc03c3cd4266b3eed26f15ab7dcc5186712a285",
+       "lines": "7",
+       "path": "Dozer/Other/main.swift",
+       "quote": "let appDelegate = AppDelegate()"
+      },
+      {
+       "blob": "9fc03c3cd4266b3eed26f15ab7dcc5186712a285",
+       "lines": "9",
+       "path": "Dozer/Other/main.swift",
+       "quote": "_ = NSApplicationMain(CommandLine.argc, CommandLine.unsafeArgv)"
+      }
+     ],
+     "text": {
+      "en": "The program starts from an entry point that creates the app delegate and starts the application.",
+      "it": "Il programma parte da un punto di ingresso che crea il delegato dell'app e avvia l'applicazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0637a68b561f2b8e74f4ba281d88e8e7c3d73767",
+       "lines": "18",
+       "path": "Dozer/ViewControllers/GeneralVC.swift",
+       "quote": "return \"General\""
+      },
+      {
+       "blob": "5efbc464b125ec24d754f0dfb4186b91c1434dc6",
+       "lines": "8",
+       "path": "Dozer/XIB/General.xib",
+       "quote": "customClass=\"General\" customModule=\"Dozer\""
+      }
+     ],
+     "text": {
+      "en": "The General screen is a XIB file loaded by name.",
+      "it": "La schermata Generale è un file XIB caricato per nome."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "9",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "static var shared = DozerIcons()"
+      },
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "10",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "private var dozerIcons: [HelperstatusIcon] = []"
+      }
+     ],
+     "text": {
+      "en": "`DozerIcons` is a shared object that keeps the `dozerIcons` list of `HelperstatusIcon`.",
+      "it": "`DozerIcons` è un oggetto condiviso (`shared`) che tiene l'elenco `dozerIcons` di `HelperstatusIcon`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "14",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "override func statusIconClicked(_: AnyObject?) {"
+      },
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "19",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "if currentEvent.modifierFlags.contains(.option) &&"
+      },
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "27",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "switch currentEvent.type {"
+      }
+     ],
+     "text": {
+      "en": "`statusIconClicked` reads the event type and the Option key to choose the action.",
+      "it": "`statusIconClicked` legge il tipo di evento e il tasto Option per scegliere l'azione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6581656d29d744cc7c7a8abfd537bb7b1982fe72",
+       "lines": "42",
+       "path": "Dozer/StatusIconClasses/HelperStatusIcon.swift",
+       "quote": "statusIcon.length = StatusIconLength.hide"
+      },
+      {
+       "blob": "6581656d29d744cc7c7a8abfd537bb7b1982fe72",
+       "lines": "10",
+       "path": "Dozer/StatusIconClasses/HelperStatusIcon.swift",
+       "quote": "static let hide: CGFloat = 10_000"
+      }
+     ],
+     "text": {
+      "en": "Hiding an icon sets its length to `StatusIconLength.hide`, which is 10_000.",
+      "it": "Nascondere un'icona imposta la sua lunghezza a `StatusIconLength.hide`, cioè 10_000."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "162",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "Timer.scheduledTimer(withTimeInterval: defaults[.hideAfterDelay], repeats: false)"
+      }
+     ],
+     "text": {
+      "en": "The delay uses `Timer.scheduledTimer` with the `hideAfterDelay` key.",
+      "it": "Il ritardo usa `Timer.scheduledTimer` con la chiave `hideAfterDelay`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+       "lines": "39",
+       "path": "README.md",
+       "quote": "Move the icons you want to hide on the left of both Dozer icons."
+      }
+     ],
+     "text": {
+      "en": "Icons you want hidden go to the left of the two Dozer icons.",
+      "it": "Le icone da nascondere vanno messe a sinistra delle due icone di Dozer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "29",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "DozerIcons.shared.toggle()"
+      },
+      {
+       "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+       "lines": "40",
+       "path": "README.md",
+       "quote": "Left-click one of the Dozer icons to hide/show the status bar icons."
+      }
+     ],
+     "text": {
+      "en": "A left click on a Dozer icon shows or hides the other icons.",
+      "it": "Un clic con il tasto sinistro su un'icona di Dozer mostra o nasconde le altre icone."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12467b04ce16a2a24f00642868d998485c1f189a",
+       "lines": "31",
+       "path": "Dozer/StatusIconClasses/NormalStatusIcon.swift",
+       "quote": "appDelegate.preferencesWindowController.show(preferencePane: .general)"
+      },
+      {
+       "blob": "1ca9f4686ccf5e1d454eb37ba7e0f08ddf52d282",
+       "lines": "41",
+       "path": "README.md",
+       "quote": "Right-click one of the Dozer icons to open the settings."
+      }
+     ],
+     "text": {
+      "en": "A right click opens the general settings.",
+      "it": "Un clic con il tasto destro apre le impostazioni generali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f357c9cba82036005ec0cc5af2956572470249a",
+       "lines": "162",
+       "path": "Dozer/DozerIcons.swift",
+       "quote": "Timer.scheduledTimer(withTimeInterval: defaults[.hideAfterDelay], repeats: false)"
+      },
+      {
+       "blob": "5efbc464b125ec24d754f0dfb4186b91c1434dc6",
+       "lines": "47",
+       "path": "Dozer/XIB/General.xib",
+       "quote": "The delay resets when you interact with the status bar."
+      }
+     ],
+     "text": {
+      "en": "When the option is on, the icons hide by themselves after a delay, and the delay restarts when the bar is used.",
+      "it": "Se l'opzione è attiva, le icone si nascondono da sole dopo un ritardo, e il ritardo riparte quando si usa la barra."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.0.0"
+}

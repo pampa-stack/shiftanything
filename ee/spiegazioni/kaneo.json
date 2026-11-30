@@ -1,0 +1,623 @@
+{
+ "checked": {
+  "commit": "9424083b60ad08b39d31f105ffb8264e048fe4b9",
+  "content_sha256": "8af30fe053881c8b9ef350d5b11e8f536242015e1e47dbc1cb0cb9ff203d3b7b"
+ },
+ "commit": "9424083b60ad08b39d31f105ffb8264e048fe4b9",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps organize projects: tasks sit in columns and can be given to a person or get a due date.",
+    "it": "Serve a organizzare progetti: le attività stanno in colonne e si possono assegnare a una persona o avere una scadenza."
+   },
+   "cites": [
+    {
+     "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+     "lines": "145",
+     "path": "apps/api/src/task/index.ts",
+     "quote": "Get a project's board: its columns, each with the tasks in it"
+    },
+    {
+     "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+     "lines": "591",
+     "path": "apps/api/src/task/index.ts",
+     "quote": "Assign a task to a workspace member, or send null to unassign it."
+    },
+    {
+     "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+     "lines": "622",
+     "path": "apps/api/src/task/index.ts",
+     "quote": "Set or clear a task's due date."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Tasks and projects are stored in the PostgreSQL database, kept in a Docker volume. Attachments go to S3 storage used by the server, through the AWS client included in the code. If Sentry is configured, the server sends error reports to Sentry; in the browser the site can also send session recordings (replays) to Sentry.",
+    "it": "Le attività e i progetti stanno nel database PostgreSQL, salvato in un volume Docker. Gli allegati vanno nello spazio S3 usato dal server, tramite il client AWS incluso nel codice. Se Sentry è configurato, il server invia le segnalazioni di errore a Sentry; nel browser il sito può inviare anche registrazioni delle sessioni (replay) a Sentry."
+   },
+   "cites": [
+    {
+     "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+     "lines": "10",
+     "path": "compose.yml",
+     "quote": "postgres_data:/var/lib/postgresql/data"
+    },
+    {
+     "blob": "8591d5c7c5b811cd6b5748cd897f660e968601b5",
+     "lines": "11",
+     "path": "apps/api/src/storage/s3.ts",
+     "quote": "} from \"@aws-sdk/client-s3\";"
+    },
+    {
+     "blob": "fa871ab3a2f4530f34b20d914b11aaf3a77baa8c",
+     "lines": "17",
+     "path": "apps/api/src/instrument.ts",
+     "quote": "if (process.env.SENTRY_DSN) {"
+    },
+    {
+     "blob": "08b28ffa8a1b0ac59e814bc0ff11315870380c4b",
+     "lines": "45",
+     "path": "apps/web/src/instrument.ts",
+     "quote": "Sentry.replayIntegration(),"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Docker with Compose: the file starts the PostgreSQL database and then the Kaneo container, which starts once the database reports healthy.",
+    "it": "Serve Docker con Compose: il file avvia il database PostgreSQL e poi il contenitore di Kaneo, che parte quando il database risulta in salute."
+   },
+   "cites": [
+    {
+     "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+     "lines": "3",
+     "path": "compose.yml",
+     "quote": "image: postgres:16-alpine"
+    },
+    {
+     "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+     "lines": "26",
+     "path": "compose.yml",
+     "quote": "condition: service_healthy"
+    },
+    {
+     "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+     "lines": "19",
+     "path": "compose.yml",
+     "quote": "image: ghcr.io/usekaneo/kaneo:latest"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "kaneo",
+ "model": "claude-haiku-5-5",
+ "release": "v2.50.0",
+ "repo": "https://github.com/usekaneo/kaneo",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "11",
+       "path": "apps/api/src/index.ts",
+       "quote": "import { OpenAPIHono } from \"@hono/zod-openapi\";"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "276",
+       "path": "apps/api/src/index.ts",
+       "quote": "const api = new OpenAPIHono"
+      }
+     ],
+     "text": {
+      "en": "The API creates its router with `OpenAPIHono` from `@hono/zod-openapi`.",
+      "it": "L'API crea il suo router con `OpenAPIHono` di `@hono/zod-openapi`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "15",
+       "path": "apps/api/src/index.ts",
+       "quote": "import { migrate } from \"drizzle-orm/node-postgres/migrator\";"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1039",
+       "path": "apps/api/src/index.ts",
+       "quote": "migrationsFolder: `${currentDir}/../drizzle`,"
+      }
+     ],
+     "text": {
+      "en": "The database layer uses Drizzle and reads its migrations from the `drizzle` folder next to the compiled code.",
+      "it": "Il livello database usa Drizzle e legge le migrazioni dalla cartella `drizzle` accanto al codice compilato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1022",
+       "path": "apps/api/src/index.ts",
+       "quote": "export async function runStartupTasks() {"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1059",
+       "path": "apps/api/src/index.ts",
+       "quote": "export async function startServer("
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1107",
+       "path": "apps/api/src/index.ts",
+       "quote": "process.on(\"SIGTERM\", () => {"
+      }
+     ],
+     "text": {
+      "en": "The `runStartupTasks` and `startServer` functions coordinate startup, and the SIGTERM signal starts a graceful shutdown.",
+      "it": "Le funzioni `runStartupTasks` e `startServer` coordinano l'avvio, e il segnale SIGTERM avvia la chiusura ordinata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7d5139ee06336f5d88ab85e2edf3e0c4f3aa3300",
+       "lines": "4",
+       "path": "apps/web/src/main.tsx",
+       "quote": "import { createRouter, RouterProvider } from \"@tanstack/react-router\";"
+      },
+      {
+       "blob": "7d5139ee06336f5d88ab85e2edf3e0c4f3aa3300",
+       "lines": "21",
+       "path": "apps/web/src/main.tsx",
+       "quote": "import { routeTree } from \"./routeTree.gen\";"
+      }
+     ],
+     "text": {
+      "en": "The web app creates its router with `createRouter` from TanStack and imports the route tree from `routeTree.gen`.",
+      "it": "Il web crea il router con `createRouter` di TanStack e importa l'albero delle rotte da `routeTree.gen`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ebea65b0ee5783c52d2cf0b6e22e283653a2a84f",
+       "lines": "1",
+       "path": "Dockerfile.kaneo",
+       "quote": "FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS api-builder"
+      },
+      {
+       "blob": "ebea65b0ee5783c52d2cf0b6e22e283653a2a84f",
+       "lines": "71",
+       "path": "Dockerfile.kaneo",
+       "quote": "FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS web-builder"
+      }
+     ],
+     "text": {
+      "en": "Kaneo has two main parts: a server that handles the data and a website opened in the browser.",
+      "it": "Kaneo ha due parti principali: un server che gestisce i dati e un sito che si apre nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1027",
+       "path": "apps/api/src/index.ts",
+       "quote": "await waitForDatabase({"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1038",
+       "path": "apps/api/src/index.ts",
+       "quote": "await migrate(getDatabase(), {"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "1064",
+       "path": "apps/api/src/index.ts",
+       "quote": "await runStartupTasks();"
+      }
+     ],
+     "text": {
+      "en": "At startup, Kaneo waits for the database, updates its tables, and then starts the server.",
+      "it": "All'avvio, Kaneo aspetta il database, aggiorna le sue tabelle e poi fa partire il server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+       "lines": "3",
+       "path": "compose.yml",
+       "quote": "image: postgres:16-alpine"
+      },
+      {
+       "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+       "lines": "19",
+       "path": "compose.yml",
+       "quote": "image: ghcr.io/usekaneo/kaneo:latest"
+      },
+      {
+       "blob": "3f6a277bba0658729542a3d3a2fffe51eb4bf1da",
+       "lines": "10",
+       "path": "compose.yml",
+       "quote": "postgres_data:/var/lib/postgresql/data"
+      }
+     ],
+     "text": {
+      "en": "The database is PostgreSQL, started together with the app through Docker Compose.",
+      "it": "Il database è PostgreSQL, avviato insieme all'app con Docker Compose."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ebea65b0ee5783c52d2cf0b6e22e283653a2a84f",
+       "lines": "121",
+       "path": "Dockerfile.kaneo",
+       "quote": "/app/apps/web/dist /usr/share/nginx/html"
+      },
+      {
+       "blob": "ebea65b0ee5783c52d2cf0b6e22e283653a2a84f",
+       "lines": "122",
+       "path": "Dockerfile.kaneo",
+       "quote": "COPY apps/web/nginx.main.conf /etc/nginx/nginx.conf"
+      }
+     ],
+     "text": {
+      "en": "The website is shown in the browser through nginx, which serves the files built from the web part.",
+      "it": "Il sito si vede nel browser grazie a nginx, che serve i file costruiti dalla parte web."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "1",
+       "path": "apps/web/src/index.css",
+       "quote": "@import \"tailwindcss\";"
+      },
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "2",
+       "path": "apps/web/src/index.css",
+       "quote": "@import \"@fontsource-variable/geist\";"
+      }
+     ],
+     "text": {
+      "en": "In `index.css`, Tailwind and the Geist font packages are imported at the top of the file.",
+      "it": "In `index.css` Tailwind e i pacchetti dei font Geist vengono importati in cima al file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "117",
+       "path": "apps/web/src/index.css",
+       "quote": "@theme inline {"
+      },
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "146",
+       "path": "apps/web/src/index.css",
+       "quote": "--color-primary: var(--primary);"
+      }
+     ],
+     "text": {
+      "en": "The `@theme inline` block links CSS variables to color classes, such as `--color-primary`.",
+      "it": "Il blocco `@theme inline` collega le variabili CSS a classi di colore, come `--color-primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "260",
+       "path": "apps/web/src/index.css",
+       "quote": "--primary: var(--color-neutral-800);"
+      },
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "360",
+       "path": "apps/web/src/index.css",
+       "quote": "--primary: var(--color-neutral-100);"
+      }
+     ],
+     "text": {
+      "en": "The same variables appear in the file with different values for the light and dark themes.",
+      "it": "Nel file le stesse variabili compaiono con valori diversi per il tema chiaro e per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87cabe8848a9c7ac2ce34044b4dba787a8341f3b",
+       "lines": "7",
+       "path": "apps/mobile/src/theme/tokens.ts",
+       "quote": "export type Palette = {"
+      },
+      {
+       "blob": "87cabe8848a9c7ac2ce34044b4dba787a8341f3b",
+       "lines": "57",
+       "path": "apps/mobile/src/theme/tokens.ts",
+       "quote": "export const light: Palette = {"
+      },
+      {
+       "blob": "87cabe8848a9c7ac2ce34044b4dba787a8341f3b",
+       "lines": "104",
+       "path": "apps/mobile/src/theme/tokens.ts",
+       "quote": "export const dark: Palette = {"
+      }
+     ],
+     "text": {
+      "en": "The tokens.ts file in the mobile app defines the `Palette` type and two palettes, `light` and `dark`.",
+      "it": "Il file tokens.ts dell'app mobile definisce il tipo `Palette` e due palette, `light` e `dark`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "246",
+       "path": "apps/web/src/index.css",
+       "quote": "--background: var(--color-white);"
+      },
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "260",
+       "path": "apps/web/src/index.css",
+       "quote": "--primary: var(--color-neutral-800);"
+      },
+      {
+       "blob": "f96e9bccdf143bd04e230e6a405c31b41069705d",
+       "lines": "9",
+       "path": "apps/web/components.json",
+       "quote": "\"baseColor\": \"zinc\","
+      }
+     ],
+     "text": {
+      "en": "Kaneo's web interface uses neutral, almost grey colors on a white background.",
+      "it": "L'interfaccia web di Kaneo usa colori neutri, quasi grigi, su fondo bianco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "14",
+       "path": "apps/web/src/index.css",
+       "quote": "@custom-variant dark (&:is(.dark *));"
+      },
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "352",
+       "path": "apps/web/src/index.css",
+       "quote": "--foreground: var(--color-neutral-100);"
+      }
+     ],
+     "text": {
+      "en": "There is also a dark theme, switched on by a dark class on the page.",
+      "it": "Esiste anche un tema scuro, attivato da una classe dark sulla pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "2",
+       "path": "apps/web/src/index.css",
+       "quote": "@import \"@fontsource-variable/geist\";"
+      },
+      {
+       "blob": "1402955064bc3ac11914571028583ca4d0b4fd11",
+       "lines": "228",
+       "path": "apps/web/src/index.css",
+       "quote": "\"Geist Variable\","
+      }
+     ],
+     "text": {
+      "en": "Interface text uses the Geist font, loaded as a package.",
+      "it": "Il testo dell'interfaccia usa il font Geist, caricato come pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87cabe8848a9c7ac2ce34044b4dba787a8341f3b",
+       "lines": "2",
+       "path": "apps/mobile/src/theme/tokens.ts",
+       "quote": "Design tokens taken from the Kaneo web app's own theme"
+      },
+      {
+       "blob": "87cabe8848a9c7ac2ce34044b4dba787a8341f3b",
+       "lines": "57",
+       "path": "apps/mobile/src/theme/tokens.ts",
+       "quote": "export const light: Palette = {"
+      }
+     ],
+     "text": {
+      "en": "The phone app uses a color file taken from the web theme.",
+      "it": "L'app per il telefono usa un file di colori ripreso dal tema web."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "194",
+       "path": "apps/api/src/index.ts",
+       "quote": "export function createApp() {"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "979",
+       "path": "apps/api/src/index.ts",
+       "quote": "app.route(\"/api\", api);"
+      }
+     ],
+     "text": {
+      "en": "The `createApp` function in index.ts builds the Hono app and mounts the routes under /api.",
+      "it": "La funzione `createApp` in index.ts costruisce l'app Hono e monta le rotte sotto /api."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "784",
+       "path": "apps/api/src/index.ts",
+       "quote": "api.use(\"*\", async (c, next) => {"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "787",
+       "path": "apps/api/src/index.ts",
+       "quote": "path.startsWith(\"/api/mcp\") ||"
+      },
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "796",
+       "path": "apps/api/src/index.ts",
+       "quote": "await authenticateApiRequest(c);"
+      }
+     ],
+     "text": {
+      "en": "A global middleware on `api` calls `authenticateApiRequest` and skips some paths, such as the MCP ones.",
+      "it": "Un middleware globale su `api` chiama `authenticateApiRequest` e salta alcuni percorsi, come quelli MCP."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+       "lines": "39",
+       "path": "apps/api/src/task/index.ts",
+       "quote": "import createTask from \"./controllers/create-task\";"
+      },
+      {
+       "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+       "lines": "958",
+       "path": "apps/api/src/task/index.ts",
+       "quote": "const task = await createTask({"
+      }
+     ],
+     "text": {
+      "en": "The task creation route passes the request data to the `createTask` controller in the task module.",
+      "it": "La rotta di creazione attività passa i dati al controller `createTask` del modulo task."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "941",
+       "path": "apps/api/src/index.ts",
+       "quote": "await assertProjectAccess(userId, projectId);"
+      }
+     ],
+     "text": {
+      "en": "The project WebSocket calls `assertProjectAccess` before the connection is completed.",
+      "it": "Il WebSocket di un progetto chiama `assertProjectAccess` prima di completare la connessione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+       "lines": "145",
+       "path": "apps/api/src/task/index.ts",
+       "quote": "Get a project's board: its columns, each with the tasks in it"
+      }
+     ],
+     "text": {
+      "en": "Kaneo is used to manage projects where tasks sit in columns, like on a board.",
+      "it": "Kaneo serve a gestire progetti in cui le attività stanno in colonne, come su una lavagna."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22c0b1b0319ae1809e85f7e14261c9d5a93e9b84",
+       "lines": "652",
+       "path": "apps/api/src/task/index.ts",
+       "quote": "When a repeating task moves into a final column, the next task is created in the project's first open column"
+      }
+     ],
+     "text": {
+      "en": "A task set to repeat creates the next one by itself when it reaches a final column.",
+      "it": "Un'attività impostata a ripetersi crea da sola la successiva quando arriva in una colonna finale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "370c2bdf007a74d8f9f31c5f98856231fd849f1d",
+       "lines": "519",
+       "path": "apps/api/src/index.ts",
+       "quote": "Readable without signing in only when it belongs to a public project"
+      }
+     ],
+     "text": {
+      "en": "Anyone can download an attachment without logging in, but only if its project is public.",
+      "it": "Un allegato si può scaricare senza accedere a Kaneo, ma solo se il progetto è pubblico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc82430f5044082e86a25d607d9ee9edaa9b3145",
+       "lines": "256",
+       "path": "apps/api/src/notification/index.ts",
+       "quote": "}>(\"task.created\", async (data) => {"
+      },
+      {
+       "blob": "dc82430f5044082e86a25d607d9ee9edaa9b3145",
+       "lines": "257",
+       "path": "apps/api/src/notification/index.ts",
+       "quote": "if (data.userId && data.userId !== data.currentUserId) {"
+      }
+     ],
+     "text": {
+      "en": "When someone creates a task meant for another person, that person gets a notification.",
+      "it": "Quando qualcuno crea un'attività destinata a un'altra persona, quella persona riceve una notifica."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.50.0"
+}

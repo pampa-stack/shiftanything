@@ -1,0 +1,683 @@
+{
+ "checked": {
+  "commit": "f9e7a3756cc60eb6b22664825be5dbbf3e48d652",
+  "content_sha256": "5190ee8746c1c5460c8ec610851cd61d88916914bab1de126cac0c522fd37ea6"
+ },
+ "commit": "f9e7a3756cc60eb6b22664825be5dbbf3e48d652",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you watch WWDC sessions on a Mac, with videos, transcripts and bookmarks. It is an unofficial project.",
+    "it": "Serve a guardare su Mac le sessioni della WWDC con i video, le trascrizioni e i segnalibri. È un progetto non ufficiale."
+   },
+   "cites": [
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "1",
+     "path": "README.md",
+     "quote": "The unofficial WWDC app for macOS"
+    },
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "You can also read transcripts of sessions"
+    },
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "41",
+     "path": "README.md",
+     "quote": "With bookmarks, you can create a reference point within a video"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The local database is the file ConfCore.realm in the app's support folder, on the Mac. Downloaded videos are saved by default in ~/Library/Application Support/WWDC. The data comes from a remote service: the README says ConfCore, the data layer, deals with Apple's WWDC API. Update checks use a feed on GitHub.",
+    "it": "Il database locale è il file ConfCore.realm nella cartella di supporto dell'app, sul Mac. I video scaricati sono salvati di default in ~/Library/Application Support/WWDC. I dati arrivano da un servizio remoto: il README dice che ConfCore, la parte che gestisce i dati, si occupa dell'«Apple's WWDC API». Il controllo aggiornamenti usa un feed su GitHub."
+   },
+   "cites": [
+    {
+     "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+     "lines": "58",
+     "path": "WWDC/Boot.swift",
+     "quote": "let filePath = supportPath + \"/ConfCore.realm\""
+    },
+    {
+     "blob": "6ce932cc87bcb03ffe735d580563c262106d9b46",
+     "lines": "26",
+     "path": "WWDC/Preferences.swift",
+     "quote": "NSString.path(withComponents: [NSHomeDirectory(), \"Library\", \"Application Support\", \"WWDC\"])"
+    },
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "75",
+     "path": "README.md",
+     "quote": "deals with Apple's WWDC API"
+    },
+    {
+     "blob": "965c4c04330f1eac3440ddda88cb757a7f84eb0a",
+     "lines": "88",
+     "path": "WWDC/Info.plist",
+     "quote": "Releases/appcast_v5.xml"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "To use it, just download the latest release from the releases page, as the README says. To build it yourself you need Xcode 14 or later and the setup script, which asks for your Apple Developer team ID. The system requirement for the app itself is not stated in the lines read.",
+    "it": "Per usarla basta scaricare l'ultima versione dalla pagina delle release, come dice il README. Per compilarla da sé servono Xcode 14 o successivo e lo script di preparazione, che chiede il Team ID sviluppatore Apple. Il requisito di sistema dell'app non è indicato nelle righe lette."
+   },
+   "cites": [
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "If you just want to download the latest release"
+    },
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "81",
+     "path": "README.md",
+     "quote": "Building requires Xcode 14 or later"
+    },
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "83",
+     "path": "README.md",
+     "quote": "Clone this branch and before opening the project"
+    },
+    {
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "83",
+     "path": "README.md",
+     "quote": "The script will ask for your Apple Developer team ID"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "wwdc",
+ "model": "claude-haiku-5-5",
+ "release": "7.5",
+ "repo": "https://github.com/insidegui/WWDC",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f80be35377352a255d39d811a9a6551214e660a6",
+       "lines": "14",
+       "path": "Packages/ConfCore/Package.swift",
+       "quote": "targets: [\"ConfCore\"])"
+      },
+      {
+       "blob": "f80be35377352a255d39d811a9a6551214e660a6",
+       "lines": "28",
+       "path": "Packages/ConfCore/Package.swift",
+       "quote": "\"CloudKitCodable\","
+      },
+      {
+       "blob": "f80be35377352a255d39d811a9a6551214e660a6",
+       "lines": "29",
+       "path": "Packages/ConfCore/Package.swift",
+       "quote": ".product(name: \"RealmSwift\", package: \"realm-swift\"),"
+      },
+      {
+       "blob": "f80be35377352a255d39d811a9a6551214e660a6",
+       "lines": "30",
+       "path": "Packages/ConfCore/Package.swift",
+       "quote": ".product(name: \"Siesta\", package: \"siesta\"),"
+      }
+     ],
+     "text": {
+      "en": "`ConfCore` declares dependencies on `RealmSwift`, `Siesta` and `CloudKitCodable` in its package manifest.",
+      "it": "`ConfCore` dichiara dipendenze da `RealmSwift`, `Siesta` e `CloudKitCodable` nel suo file Package."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "14",
+       "path": "WWDC/Boot.swift",
+       "quote": "final class Boot: Logging {"
+      },
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "102",
+       "path": "WWDC/Boot.swift",
+       "quote": "transcriptLanguage: Preferences.shared.transcriptLanguageCode"
+      },
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "99",
+       "path": "WWDC/Boot.swift",
+       "quote": "let syncEngine = SyncEngine("
+      }
+     ],
+     "text": {
+      "en": "`Boot` passes `transcriptLanguageCode` from `Preferences` to `SyncEngine` at startup.",
+      "it": "`Boot` passa `transcriptLanguageCode` da `Preferences` a `SyncEngine` all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f152b594249ac76e84b3f25093363f38c95df42c",
+       "lines": "11",
+       "path": "WWDC/Constants.swift",
+       "quote": "struct Constants {"
+      },
+      {
+       "blob": "f152b594249ac76e84b3f25093363f38c95df42c",
+       "lines": "42",
+       "path": "WWDC/Constants.swift",
+       "quote": "How many seconds between each live session check"
+      },
+      {
+       "blob": "f152b594249ac76e84b3f25093363f38c95df42c",
+       "lines": "43",
+       "path": "WWDC/Constants.swift",
+       "quote": "static let liveSessionCheckInterval: TimeInterval = 60.0"
+      },
+      {
+       "blob": "f152b594249ac76e84b3f25093363f38c95df42c",
+       "lines": "40",
+       "path": "WWDC/Constants.swift",
+       "quote": "static let watchedVideoRelativePosition: Double = 0.97"
+      }
+     ],
+     "text": {
+      "en": "`Constants` collects thresholds such as `liveSessionCheckInterval` (60 seconds) and `watchedVideoRelativePosition` (97 percent).",
+      "it": "`Constants` raccoglie soglie come `liveSessionCheckInterval` (60 secondi) e `watchedVideoRelativePosition` (97 per cento)."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6ce932cc87bcb03ffe735d580563c262106d9b46",
+       "lines": "22",
+       "path": "WWDC/Preferences.swift",
+       "quote": "static let shared: Preferences = Preferences()"
+      },
+      {
+       "blob": "6ce932cc87bcb03ffe735d580563c262106d9b46",
+       "lines": "24",
+       "path": "WWDC/Preferences.swift",
+       "quote": "private let defaults = UserDefaults.standard"
+      },
+      {
+       "blob": "6ce932cc87bcb03ffe735d580563c262106d9b46",
+       "lines": "37",
+       "path": "WWDC/Preferences.swift",
+       "quote": "var localVideoStorageURL: URL {"
+      },
+      {
+       "blob": "6ce932cc87bcb03ffe735d580563c262106d9b46",
+       "lines": "36",
+       "path": "WWDC/Preferences.swift",
+       "quote": "The URL for the folder where downloaded videos will be saved"
+      }
+     ],
+     "text": {
+      "en": "`Preferences` stores its settings in `UserDefaults` and uses `localVideoStorageURL` for the folder of downloaded videos.",
+      "it": "`Preferences` salva le impostazioni in `UserDefaults` e usa `localVideoStorageURL` per la cartella dei video scaricati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "is the core of the app that deals with"
+      },
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "76",
+       "path": "README.md",
+       "quote": "contains shared color, font definitions and other useful extensions"
+      },
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "77",
+       "path": "README.md",
+       "quote": "contains the UI components for the video player"
+      }
+     ],
+     "text": {
+      "en": "The project is split into parts: the WWDC app, the PlayerUI video player, shared colors and fonts in ConfUIFoundation, and the data layer in ConfCore.",
+      "it": "Il progetto è diviso in parti: l'app WWDC, il lettore video PlayerUI, i colori e i font condivisi in ConfUIFoundation e i dati in ConfCore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42ad3ca36259eaa0e10c5748b2ca6507da905ef5",
+       "lines": "158",
+       "path": "Packages/ConfCore/ConfCore/AppleAPIClient.swift",
+       "quote": "public func fetchContent(completion: @escaping"
+      },
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "58",
+       "path": "WWDC/Boot.swift",
+       "quote": "let filePath = supportPath + \"/ConfCore.realm\""
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "71",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "let liveInstances = storage.realm.objects(SessionInstance.self)"
+      }
+     ],
+     "text": {
+      "en": "The network client asks a remote service for data, and the app has a local database file, ConfCore.realm, from which the Explore tab reads live sessions.",
+      "it": "Il client di rete chiede dati a un servizio remoto, e l'app ha un file di database locale, ConfCore.realm, da cui la scheda Explore legge le sessioni in diretta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "61a29bf1e825bef01ef624d1bd5ff39d14d7b964",
+       "lines": "18",
+       "path": "WWDC/WWDCRelease_iCloud.entitlements",
+       "quote": "com.apple.developer.icloud-services"
+      },
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "85",
+       "path": "README.md",
+       "quote": "all CloudKit-related functionality will be disabled"
+      }
+     ],
+     "text": {
+      "en": "The entitlements file for the iCloud build declares the app's iCloud services; in builds made from source, iCloud-related features are disabled.",
+      "it": "Il file di permessi della build con iCloud dichiara i servizi iCloud dell'app; nelle build fatte da sé le funzioni legate a iCloud sono disabilitate."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "25",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "private static let fallbackAccentColor = NSColor(named"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "21",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "private static var isAccentColorGraphite: Bool { NSColorGetUserAccentColor() == kGraphiteAccentColor }"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "23",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "Color used as a fallback when the system accent color is graphite,"
+      }
+     ],
+     "text": {
+      "en": "`fallbackAccentColor` is the fallback color used when `isAccentColorGraphite` is true.",
+      "it": "`fallbackAccentColor` è il colore di riserva usato quando `isAccentColorGraphite` risulta vero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f3432211d71af92c1d7f4660461d2fa6f657b910",
+       "lines": "13",
+       "path": "ConfUIFoundation/Source/Util/NSColor+Hex.swift",
+       "quote": "class func fromHexString(hexString: String)"
+      },
+      {
+       "blob": "f3432211d71af92c1d7f4660461d2fa6f657b910",
+       "lines": "14",
+       "path": "ConfUIFoundation/Source/Util/NSColor+Hex.swift",
+       "quote": "return NSColor(hexString: hexString) ?? NSColor.black"
+      },
+      {
+       "blob": "f3432211d71af92c1d7f4660461d2fa6f657b910",
+       "lines": "19",
+       "path": "ConfUIFoundation/Source/Util/NSColor+Hex.swift",
+       "quote": "guard hexString.hasPrefix"
+      },
+      {
+       "blob": "f3432211d71af92c1d7f4660461d2fa6f657b910",
+       "lines": "36",
+       "path": "ConfUIFoundation/Source/Util/NSColor+Hex.swift",
+       "quote": "self.init(hex6: UInt32(hexValue))"
+      }
+     ],
+     "text": {
+      "en": "`fromHexString` checks that the string starts with a hash sign, converts hex values into a color, and returns black when the string is invalid.",
+      "it": "`fromHexString` controlla che la stringa inizi con il cancelletto, converte i valori esadecimali in colore e restituisce il nero se la stringa non è valida."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "53",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "static let contentBackground = NSColor(named: \"contentBackgroundColor\", bundle: .confUIFoundation)!"
+      }
+     ],
+     "text": {
+      "en": "`contentBackground` is an NSColor loaded by name from the ConfUIFoundation bundle.",
+      "it": "`contentBackground` è un NSColor caricato per nome dal bundle ConfUIFoundation."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "15",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "static let primaryText = NSColor(calibratedWhite: 0.9, alpha: 1.0)"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "51",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "static let darkWindowBackground = NSColor.black"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "53",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "static let contentBackground = NSColor(named: \"contentBackgroundColor\", bundle: .confUIFoundation)!"
+      },
+      {
+       "blob": "169958cb98b189e4f4625a54c7a47189e432c3ad",
+       "lines": "5",
+       "path": "ConfUIFoundation/Resources/ConfUIFoundation.xcassets/Colors/contentBackgroundColor.colorset/Contents.json",
+       "quote": "\"color-space\" : \"display-p3\","
+      }
+     ],
+     "text": {
+      "en": "Many main colors are defined in code in a dedicated file; some, such as contentBackgroundColor, come from the Xcode asset catalog instead.",
+      "it": "Molti colori principali sono definiti in codice, in un file dedicato; alcuni, come contentBackgroundColor, arrivano invece dal catalogo degli asset di Xcode."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "23",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "Color used as a fallback when the system accent color is graphite,"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "21",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "private static var isAccentColorGraphite: Bool { NSColorGetUserAccentColor() == kGraphiteAccentColor }"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "30",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "return .controlAccentColor"
+      }
+     ],
+     "text": {
+      "en": "The accent color is the system one, but if the system uses graphite the app switches to a fallback color.",
+      "it": "Il colore d'accento è quello di sistema, ma se il sistema usa il grafite l'app passa a un colore di riserva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "15",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "static let primaryText = NSColor(calibratedWhite: 0.9, alpha: 1.0)"
+      },
+      {
+       "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
+       "lines": "17",
+       "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
+       "quote": "static let secondaryText = NSColor(calibratedWhite: 0.75, alpha: 1.0)"
+      }
+     ],
+     "text": {
+      "en": "The primary text is a very light gray, and the secondary text is a little darker.",
+      "it": "Il testo principale è un grigio molto chiaro, quello secondario un po' più scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "17",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "final class AppCoordinator: Logging, Signposting {"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "26",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var storage: Storage"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "27",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var syncEngine: SyncEngine"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "37",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var videosController: SessionsSplitViewController"
+      }
+     ],
+     "text": {
+      "en": "`AppCoordinator` holds `storage` and `syncEngine` and has the controllers of the three tabs.",
+      "it": "`AppCoordinator` tiene `storage` e `syncEngine` e ha i controller delle tre schede."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "70",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var exploreTabLiveSession: some Publisher"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "71",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "let liveInstances = storage.realm.objects(SessionInstance.self)"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "72",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "AND isCurrentlyLive == true"
+      }
+     ],
+     "text": {
+      "en": "`exploreTabLiveSession` queries Realm for `SessionInstance` items that are special events currently live.",
+      "it": "`exploreTabLiveSession` interroga Realm per trovare le istanze `SessionInstance` di eventi speciali in diretta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "14",
+       "path": "WWDC/Boot.swift",
+       "quote": "final class Boot: Logging {"
+      },
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "58",
+       "path": "WWDC/Boot.swift",
+       "quote": "let filePath = supportPath + \"/ConfCore.realm\""
+      },
+      {
+       "blob": "f01c5a0aff8e9e1f2c824f01eddf7a92ab4d3f9d",
+       "lines": "94",
+       "path": "WWDC/Boot.swift",
+       "quote": "Realm.asyncOpen(configuration: realmConfig)"
+      }
+     ],
+     "text": {
+      "en": "`Boot` points to the `ConfCore.realm` file in the support folder and opens it with `asyncOpen`.",
+      "it": "`Boot` indica il file `ConfCore.realm` nella cartella di supporto e lo apre con `asyncOpen`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42ad3ca36259eaa0e10c5748b2ca6507da905ef5",
+       "lines": "14",
+       "path": "Packages/ConfCore/ConfCore/AppleAPIClient.swift",
+       "quote": "public final class AppleAPIClient: Logging, Signposting {"
+      },
+      {
+       "blob": "42ad3ca36259eaa0e10c5748b2ca6507da905ef5",
+       "lines": "10",
+       "path": "Packages/ConfCore/ConfCore/AppleAPIClient.swift",
+       "quote": "import Siesta"
+      },
+      {
+       "blob": "42ad3ca36259eaa0e10c5748b2ca6507da905ef5",
+       "lines": "169",
+       "path": "Packages/ConfCore/ConfCore/AppleAPIClient.swift",
+       "quote": "public func fetchNewsItems(completion: @escaping"
+      },
+      {
+       "blob": "42ad3ca36259eaa0e10c5748b2ca6507da905ef5",
+       "lines": "191",
+       "path": "Packages/ConfCore/ConfCore/AppleAPIClient.swift",
+       "quote": "public func fetchConfig(completion: @escaping"
+      }
+     ],
+     "text": {
+      "en": "`AppleAPIClient` is a public class built on `Siesta` that makes network requests for news and configuration.",
+      "it": "`AppleAPIClient` è una classe pubblica basata su `Siesta` che fa richieste di rete per notizie e configurazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "1",
+       "path": "README.md",
+       "quote": "The unofficial WWDC app for macOS"
+      },
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "You can also read transcripts of sessions"
+      }
+     ],
+     "text": {
+      "en": "It is an unofficial Mac program that lets you watch WWDC sessions with their videos and transcripts.",
+      "it": "È un programma per Mac non ufficiale che ti fa guardare le sessioni della WWDC con i video e le trascrizioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "35",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var exploreController: ExploreViewController"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "36",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var scheduleController: ScheduleContainerViewController"
+      },
+      {
+       "blob": "9acc3c2ff4e4755bce6858c9e0432ea1ba50c33d",
+       "lines": "37",
+       "path": "WWDC/AppCoordinator.swift",
+       "quote": "var videosController: SessionsSplitViewController"
+      }
+     ],
+     "text": {
+      "en": "The main screen has three tabs: Explore, Schedule and Videos.",
+      "it": "Le schede principali sono tre: Explore, Schedule e Videos."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "47",
+       "path": "README.md",
+       "quote": "Enable the iCloud sync feature in preferences"
+      },
+      {
+       "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+       "lines": "47",
+       "path": "README.md",
+       "quote": "your favorites, bookmarks and progress in sessions will be synced across your Macs"
+      }
+     ],
+     "text": {
+      "en": "If you turn on iCloud sync, favorites, bookmarks and progress are synced across your Macs.",
+      "it": "Se attivi la sincronizzazione iCloud, preferiti, segnalibri e progressi vengono sincronizzati tra i tuoi Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f152b594249ac76e84b3f25093363f38c95df42c",
+       "lines": "39",
+       "path": "WWDC/Constants.swift",
+       "quote": "The relative position within the video the user must be before it is considered fully watched"
+      },
+      {
+       "blob": "f152b594249ac76e84b3f25093363f38c95df42c",
+       "lines": "40",
+       "path": "WWDC/Constants.swift",
+       "quote": "static let watchedVideoRelativePosition: Double = 0.97"
+      }
+     ],
+     "text": {
+      "en": "A video counts as watched once you reach 97 percent of its length.",
+      "it": "Un video risulta visto quando hai raggiunto il 97 per cento della sua durata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "7.5"
+}

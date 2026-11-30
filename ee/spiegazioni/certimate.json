@@ -1,0 +1,623 @@
+{
+ "checked": {
+  "commit": "e23f66928d82c9b1a623e31fcfcd631fca5d7aec",
+  "content_sha256": "c2ac6e193e646f739ee58d10e3f86dfbd03b74e7ee8747e3d4672d3c41120a1e"
+ },
+ "commit": "e23f66928d82c9b1a623e31fcfcd631fca5d7aec",
+ "faq": [
+  {
+   "answer": {
+    "en": "It requests, installs and renews security certificates for your sites automatically, through a web page you use.",
+    "it": "Serve a richiedere, installare e rinnovare certificati di sicurezza per i siti in modo automatico, con una pagina web da usare."
+   },
+   "cites": [
+    {
+     "blob": "084f818abaa0b8363b77c37aff2c7c4d8d4864a5",
+     "lines": "38",
+     "path": "README.md",
+     "quote": "automates the full-cycle of issuance, deployment, renewal, and monitoring visually"
+    },
+    {
+     "blob": "b28c04ef1a3036807b1f3e156ffd43a8747bdd85",
+     "lines": "43",
+     "path": "internal/certmgmt/client_deploy.go",
+     "quote": "if _, err := provider.Deploy(ctx, request.CertificatePEM, request.PrivateKeyPEM); err != nil {"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "App data is saved in the folder linked to pb_data, on your server. The app also contacts outside services: the organizations that issue certificates, GitHub or Gitee to look for new versions, and notification channels once you set them up.",
+    "it": "I dati dell'app sono salvati nella cartella collegata a pb_data, sul tuo server. Però l'app contatta anche servizi esterni: le organizzazioni che rilasciano i certificati, GitHub o Gitee per cercare nuove versioni, e i canali di notifica quando li configuri."
+   },
+   "cites": [
+    {
+     "blob": "2c112e2b2a4d6cf1f8ba1fe6825fdde974f98b67",
+     "lines": "11",
+     "path": "docker/docker-compose.yml",
+     "quote": "- ./data:/app/pb_data"
+    },
+    {
+     "blob": "59069decbd061696ddb0d7e9f1a2a03f985a1631",
+     "lines": "12",
+     "path": "internal/certacme/ca.go",
+     "quote": "\"https://acme-v02.api.letsencrypt.org/directory\","
+    },
+    {
+     "blob": "c5573b506f9cc7c3b062f97ba615da05f1315b57",
+     "lines": "63",
+     "path": "ui/src/hooks/useVersionChecker.ts",
+     "quote": "releases = await fetch(\"https://api.github.com/repos/certimate-go/certimate/releases\").then((res) => {"
+    },
+    {
+     "blob": "46af2fe997cccb45e23e036b75a3b9edd4b86fc8",
+     "lines": "43",
+     "path": "internal/notify/client_notifier.go",
+     "quote": "if _, err := provider.Notify(ctx, request.Subject, request.Message); err != nil {"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer or server to run the program, for example with Docker and the compose file, then a browser to open the page on port 8090.",
+    "it": "Un computer o un server dove far girare il programma, per esempio con Docker e il file compose, poi un browser per aprire la pagina sulla porta 8090."
+   },
+   "cites": [
+    {
+     "blob": "2c112e2b2a4d6cf1f8ba1fe6825fdde974f98b67",
+     "lines": "4",
+     "path": "docker/docker-compose.yml",
+     "quote": "image: certimate/certimate:latest"
+    },
+    {
+     "blob": "d705817a537cb76ba4dff0a9079de40849824b41",
+     "lines": "24",
+     "path": "Dockerfile",
+     "quote": "ENTRYPOINT [\"./certimate\", \"serve\", \"--http\", \"0.0.0.0:8090\"]"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "certimate",
+ "model": "claude-haiku-5-5",
+ "release": "v0.4.38",
+ "repo": "https://github.com/certimate-go/certimate",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f021b8f7cd0d996b70996972ba43296473764997",
+       "lines": "28",
+       "path": "main.go",
+       "quote": "pb := app.GetApp().(*pocketbase.PocketBase)"
+      },
+      {
+       "blob": "f021b8f7cd0d996b70996972ba43296473764997",
+       "lines": "59",
+       "path": "main.go",
+       "quote": "GET(\"/{path...}\", apis.Static(ui.DistDirFS, false))."
+      }
+     ],
+     "text": {
+      "en": "`main.go` gets the app as a `PocketBase` instance and binds a handler that serves the UI through `apis.Static`.",
+      "it": "`main.go` ottiene l'app come `PocketBase` e registra un handler che serve la UI con `apis.Static`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "32c1b6d5f87ecf35206a3f528897268c5e5e57b1",
+       "lines": "84",
+       "path": "internal/certacme/client_obtain.go",
+       "quote": "certifiers.ACMEDns01Registries.Get(domain.ACMEDns01ProviderType(request.Provider))"
+      },
+      {
+       "blob": "32c1b6d5f87ecf35206a3f528897268c5e5e57b1",
+       "lines": "129",
+       "path": "internal/certacme/client_obtain.go",
+       "quote": "c.client.Challenge.SetHTTP01Provider(provider,"
+      },
+      {
+       "blob": "32c1b6d5f87ecf35206a3f528897268c5e5e57b1",
+       "lines": "135",
+       "path": "internal/certacme/client_obtain.go",
+       "quote": "return nil, fmt.Errorf(\"unsupported challenge type: '%s'\", request.ChallengeType)"
+      }
+     ],
+     "text": {
+      "en": "ObtainCertificate in `certacme` picks the provider registry by challenge type, dns-01 or http-01, and returns an error for other types.",
+      "it": "ObtainCertificate in `certacme` sceglie il registro del provider in base al tipo di sfida, dns-01 o http-01, e restituisce un errore per gli altri tipi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b28c04ef1a3036807b1f3e156ffd43a8747bdd85",
+       "lines": "29",
+       "path": "internal/certmgmt/client_deploy.go",
+       "quote": "providerFactory, err := deployers.Registries.Get(request.Provider)"
+      },
+      {
+       "blob": "b28c04ef1a3036807b1f3e156ffd43a8747bdd85",
+       "lines": "43",
+       "path": "internal/certmgmt/client_deploy.go",
+       "quote": "if _, err := provider.Deploy(ctx, request.CertificatePEM, request.PrivateKeyPEM); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "DeployCertificate in `certmgmt` takes the deployer from `deployers.Registries` and passes it the certificate and private key in PEM format.",
+      "it": "DeployCertificate in `certmgmt` prende il deployer da `deployers.Registries` e gli passa certificato e chiave privata in formato PEM."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "46af2fe997cccb45e23e036b75a3b9edd4b86fc8",
+       "lines": "24",
+       "path": "internal/notify/client_notifier.go",
+       "quote": "func (c *Client) SendNotification(ctx context.Context, request *SendNotificationRequest) (*SendNotificationResponse, error) {"
+      },
+      {
+       "blob": "46af2fe997cccb45e23e036b75a3b9edd4b86fc8",
+       "lines": "43",
+       "path": "internal/notify/client_notifier.go",
+       "quote": "if _, err := provider.Notify(ctx, request.Subject, request.Message); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "`SendNotification` in `notify` calls `Notify` on the provider, passing the subject and message.",
+      "it": "`SendNotification` in `notify` chiama `Notify` del provider, passando oggetto e messaggio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f021b8f7cd0d996b70996972ba43296473764997",
+       "lines": "59",
+       "path": "main.go",
+       "quote": "GET(\"/{path...}\", apis.Static(ui.DistDirFS, false))."
+      },
+      {
+       "blob": "d705817a537cb76ba4dff0a9079de40849824b41",
+       "lines": "15",
+       "path": "Dockerfile",
+       "quote": "COPY --from=webui-builder /app/ui/dist /app/ui/dist"
+      }
+     ],
+     "text": {
+      "en": "Certimate is a single program: the server and the web page are built and packed together into one file.",
+      "it": "Certimate è un programma unico: il server e la pagina web vengono compilati e messi insieme nello stesso file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d705817a537cb76ba4dff0a9079de40849824b41",
+       "lines": "24",
+       "path": "Dockerfile",
+       "quote": "ENTRYPOINT [\"./certimate\", \"serve\", \"--http\", \"0.0.0.0:8090\"]"
+      },
+      {
+       "blob": "f021b8f7cd0d996b70996972ba43296473764997",
+       "lines": "43",
+       "path": "main.go",
+       "quote": "isServeCmd := slices.Contains(os.Args[1:], \"serve\")"
+      }
+     ],
+     "text": {
+      "en": "The serve command starts the server, which listens on port 8090.",
+      "it": "Il comando serve avvia il server, che ascolta sulla porta 8090."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9febd96e4e53ead8da02bcc967aed129e24f0a38",
+       "lines": "25",
+       "path": "internal/scheduler/scheduler.go",
+       "quote": "if err := initCertificateScheduler(certificateSvc); err != nil {"
+      },
+      {
+       "blob": "924bad21ef0dc86350a6ed00da824fde735564ae",
+       "lines": "35",
+       "path": "internal/certificate/service.go",
+       "quote": "app.GetScheduler().MustAdd(\"cleanupCertificateExpired\", \"0 0 * * *\", func() {"
+      }
+     ],
+     "text": {
+      "en": "The program sets up automatic tasks: the workflow tasks and the cleanup of expired certificates.",
+      "it": "Il programma prepara compiti automatici: quelli dei workflow e la pulizia dei certificati scaduti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2c112e2b2a4d6cf1f8ba1fe6825fdde974f98b67",
+       "lines": "11",
+       "path": "docker/docker-compose.yml",
+       "quote": "- ./data:/app/pb_data"
+      }
+     ],
+     "text": {
+      "en": "App data is saved in the pb_data folder, which with Docker Compose maps to the data folder next to the file.",
+      "it": "I dati dell'app vengono salvati nella cartella pb_data, che con Docker Compose corrisponde alla cartella data accanto al file."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e0a5027f71bbe776a988ed70ea3245b103093520",
+       "lines": "9",
+       "path": "ui/src/global.css",
+       "quote": "@custom-variant dark (&:where(.dark, .dark *));"
+      },
+      {
+       "blob": "e0a5027f71bbe776a988ed70ea3245b103093520",
+       "lines": "16",
+       "path": "ui/src/global.css",
+       "quote": "--color-primary: var(---twColorPrimary);"
+      }
+     ],
+     "text": {
+      "en": "`global.css` defines the Tailwind `dark` variant for elements under the `.dark` class and maps `--color-primary` to `---twColorPrimary`.",
+      "it": "`global.css` definisce la variante `dark` di Tailwind, valida per gli elementi sotto la classe `.dark`, e collega `--color-primary` a `---twColorPrimary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e0a5027f71bbe776a988ed70ea3245b103093520",
+       "lines": "25",
+       "path": "ui/src/global.css",
+       "quote": "---twColorBackground: #ffffff;"
+      },
+      {
+       "blob": "e0a5027f71bbe776a988ed70ea3245b103093520",
+       "lines": "35",
+       "path": "ui/src/global.css",
+       "quote": "---twColorBackground: #17191c;"
+      }
+     ],
+     "text": {
+      "en": "In the .dark block, the `---twColorBackground` values differ from the defaults in the :root block.",
+      "it": "Nel blocco .dark i valori di `---twColorBackground` sono diversi da quelli di default nel blocco :root."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9c7e4474a9caf29d4abe76d65e42eb6167f26a30",
+       "lines": "3",
+       "path": "ui/src/components/AppTheme.tsx",
+       "quote": "import { Dropdown, type DropdownProps, Typography } from \"antd\";"
+      },
+      {
+       "blob": "9c7e4474a9caf29d4abe76d65e42eb6167f26a30",
+       "lines": "46",
+       "path": "ui/src/components/AppTheme.tsx",
+       "quote": "<Dropdown menu={{ items }} trigger={trigger}>"
+      }
+     ],
+     "text": {
+      "en": "AppThemeDropdown in `AppTheme.tsx` wraps the antd `Dropdown` and feeds it the theme list from useAppThemeMenuItems.",
+      "it": "AppThemeDropdown in `AppTheme.tsx` avvolge il `Dropdown` di antd e gli passa la lista dei temi ricavata da useAppThemeMenuItems."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6df8c8602351f2c2c772a2b5c782f3731a007ac4",
+       "lines": "1",
+       "path": "ui/src/hooks/useBrowserTheme.ts",
+       "quote": "import { useTheme } from \"ahooks\";"
+      },
+      {
+       "blob": "6df8c8602351f2c2c772a2b5c782f3731a007ac4",
+       "lines": "4",
+       "path": "ui/src/hooks/useBrowserTheme.ts",
+       "quote": "if (!localStorage.getItem(LOCAL_STORAGE_KEY)) {"
+      },
+      {
+       "blob": "6df8c8602351f2c2c772a2b5c782f3731a007ac4",
+       "lines": "15",
+       "path": "ui/src/hooks/useBrowserTheme.ts",
+       "quote": "return useTheme({ localStorageKey: LOCAL_STORAGE_KEY });"
+      }
+     ],
+     "text": {
+      "en": "`useBrowserTheme` uses `useTheme` from `ahooks` and stores the choice in `localStorage` under the key `LOCAL_STORAGE_KEY`.",
+      "it": "`useBrowserTheme` usa `useTheme` di `ahooks` e salva la scelta in `localStorage` con la chiave `LOCAL_STORAGE_KEY`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9c7e4474a9caf29d4abe76d65e42eb6167f26a30",
+       "lines": "16",
+       "path": "ui/src/components/AppTheme.tsx",
+       "quote": "[\"light\", \"common.theme.light\", <IconSun size=\"1em\" />],"
+      },
+      {
+       "blob": "9c7e4474a9caf29d4abe76d65e42eb6167f26a30",
+       "lines": "18",
+       "path": "ui/src/components/AppTheme.tsx",
+       "quote": "[\"system\", \"common.theme.system\", <IconSunMoon size=\"1em\" />],"
+      }
+     ],
+     "text": {
+      "en": "You can pick the light theme, the dark theme or the one from your operating system.",
+      "it": "Puoi scegliere il tema chiaro, quello scuro o quello del sistema operativo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9c7e4474a9caf29d4abe76d65e42eb6167f26a30",
+       "lines": "26",
+       "path": "ui/src/components/AppTheme.tsx",
+       "quote": "if (key !== themeMode) {"
+      },
+      {
+       "blob": "9c7e4474a9caf29d4abe76d65e42eb6167f26a30",
+       "lines": "28",
+       "path": "ui/src/components/AppTheme.tsx",
+       "quote": "window.location.reload();"
+      }
+     ],
+     "text": {
+      "en": "When you change the theme, the page reloads on its own.",
+      "it": "Quando cambi tema, la pagina si ricarica da sola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6df8c8602351f2c2c772a2b5c782f3731a007ac4",
+       "lines": "4",
+       "path": "ui/src/hooks/useBrowserTheme.ts",
+       "quote": "if (!localStorage.getItem(LOCAL_STORAGE_KEY)) {"
+      },
+      {
+       "blob": "6df8c8602351f2c2c772a2b5c782f3731a007ac4",
+       "lines": "5",
+       "path": "ui/src/hooks/useBrowserTheme.ts",
+       "quote": "localStorage.setItem(LOCAL_STORAGE_KEY, \"dark\");"
+      }
+     ],
+     "text": {
+      "en": "If no choice has been saved yet, the dark theme is set as the default.",
+      "it": "Se non c'è ancora una scelta salvata, il tema scuro viene impostato come predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e0a5027f71bbe776a988ed70ea3245b103093520",
+       "lines": "27",
+       "path": "ui/src/global.css",
+       "quote": "---twColorPrimary: #f97316;"
+      },
+      {
+       "blob": "e0a5027f71bbe776a988ed70ea3245b103093520",
+       "lines": "37",
+       "path": "ui/src/global.css",
+       "quote": "---twColorPrimary: #ea580c;"
+      }
+     ],
+     "text": {
+      "en": "The interface colors are defined in a style sheet, with different values for the light and dark themes.",
+      "it": "I colori dell'interfaccia sono definiti in un foglio di stile, con valori diversi per il tema chiaro e per quello scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9febd96e4e53ead8da02bcc967aed129e24f0a38",
+       "lines": "18",
+       "path": "internal/scheduler/scheduler.go",
+       "quote": "workflowSvc := workflow.NewWorkflowService(workflowRepo, workflowRunRepo)"
+      },
+      {
+       "blob": "9febd96e4e53ead8da02bcc967aed129e24f0a38",
+       "lines": "21",
+       "path": "internal/scheduler/scheduler.go",
+       "quote": "if err := initWorkflowScheduler(workflowSvc); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "Setup in `scheduler` creates the workflow and certificate services and registers their scheduled jobs.",
+      "it": "Setup in `scheduler` crea i servizi di workflow e di certificato e registra i loro job pianificati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "96",
+       "path": "internal/workflow/service.go",
+       "quote": "workflow.GraphContent.Clone(),"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "104",
+       "path": "internal/workflow/service.go",
+       "quote": "if err := s.dispatcher.Start(ctx, workflowRun.Id); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "StartRun saves a new run with a copy of the graph, then passes it to `Start` on the `dispatcher`.",
+      "it": "StartRun salva una nuova esecuzione con una copia del grafo, poi la passa a `Start` del `dispatcher`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "49",
+       "path": "internal/workflow/service.go",
+       "quote": "workflows, err := s.workflowRepo.ListEnabledScheduled(ctx)"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "56",
+       "path": "internal/workflow/service.go",
+       "quote": "if err := registerWorkflowJob(s, workflow.Id, workflow.TriggerCron); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "InitSchedule takes the enabled workflows with a scheduled trigger and registers a job for each one with `registerWorkflowJob`.",
+      "it": "InitSchedule prende i workflow abilitati con trigger pianificato e registra un job per ciascuno con `registerWorkflowJob`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "38",
+       "path": "internal/workflow/service.go",
+       "quote": "app.GetScheduler().MustAdd(\"cleanupWorkflowHistoryRuns\", \"0 0 * * *\", func() {"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "139",
+       "path": "internal/workflow/service.go",
+       "quote": "if globalSettingsForPersistence.WorkflowRunsRetentionMaxDays != 0 {"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "142",
+       "path": "internal/workflow/service.go",
+       "quote": "dbx.NewExp(fmt.Sprintf(\"status!='%s'\", domain.WorkflowRunStatusTypeProcessing)),"
+      }
+     ],
+     "text": {
+      "en": "cleanupHistoryRuns deletes runs that are not in progress and are older than the days set in `WorkflowRunsRetentionMaxDays` when it is not zero, and it is scheduled at midnight.",
+      "it": "cleanupHistoryRuns elimina le esecuzioni non in corso più vecchie dei giorni indicati in `WorkflowRunsRetentionMaxDays`, se il valore è diverso da zero, ed è pianificato a mezzanotte."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "084f818abaa0b8363b77c37aff2c7c4d8d4864a5",
+       "lines": "38",
+       "path": "README.md",
+       "quote": "automates the full-cycle of issuance, deployment, renewal, and monitoring visually"
+      },
+      {
+       "blob": "b28c04ef1a3036807b1f3e156ffd43a8747bdd85",
+       "lines": "43",
+       "path": "internal/certmgmt/client_deploy.go",
+       "quote": "if _, err := provider.Deploy(ctx, request.CertificatePEM, request.PrivateKeyPEM); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "Certimate is a program that manages website security certificates: it requests them, installs them and renews them, through a visual interface.",
+      "it": "Certimate è un programma che gestisce i certificati di sicurezza dei siti web: li richiede, li installa e li rinnova, con una interfaccia visiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "77",
+       "path": "internal/workflow/service.go",
+       "quote": "func (s *WorkflowService) StartRun(ctx context.Context, req *dtos.WorkflowStartRunReq) (*dtos.WorkflowStartRunResp, error) {"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "96",
+       "path": "internal/workflow/service.go",
+       "quote": "workflow.GraphContent.Clone(),"
+      }
+     ],
+     "text": {
+      "en": "A workflow is a set of linked steps, for example: request the certificate, then copy it to the service that uses it. When it starts, the app saves a copy of the workflow as a run.",
+      "it": "Un workflow è un insieme di passi collegati, per esempio: chiedi il certificato, poi copialo sul servizio che lo usa. Quando parte, l'app salva una copia del workflow come esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "38",
+       "path": "internal/workflow/service.go",
+       "quote": "app.GetScheduler().MustAdd(\"cleanupWorkflowHistoryRuns\", \"0 0 * * *\", func() {"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "139",
+       "path": "internal/workflow/service.go",
+       "quote": "if globalSettingsForPersistence.WorkflowRunsRetentionMaxDays != 0 {"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "141",
+       "path": "internal/workflow/service.go",
+       "quote": "dbx.NewExp(fmt.Sprintf(\"status!='%s'\", domain.WorkflowRunStatusTypePending)),"
+      },
+      {
+       "blob": "16ea7e6293b8163d3328a4bba52d436c9e78788f",
+       "lines": "142",
+       "path": "internal/workflow/service.go",
+       "quote": "dbx.NewExp(fmt.Sprintf(\"status!='%s'\", domain.WorkflowRunStatusTypeProcessing)),"
+      }
+     ],
+     "text": {
+      "en": "Each night at midnight the app checks the workflow history and, if you have set a number of days other than zero, deletes old runs that are not in progress.",
+      "it": "Ogni notte a mezzanotte l'app controlla lo storico dei workflow e, se hai impostato un numero di giorni diverso da zero, elimina le esecuzioni vecchie che non sono in corso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "59069decbd061696ddb0d7e9f1a2a03f985a1631",
+       "lines": "12",
+       "path": "internal/certacme/ca.go",
+       "quote": "\"https://acme-v02.api.letsencrypt.org/directory\","
+      },
+      {
+       "blob": "32c1b6d5f87ecf35206a3f528897268c5e5e57b1",
+       "lines": "160",
+       "path": "internal/certacme/client_obtain.go",
+       "quote": "resp, err := c.client.Certificate.Obtain(ctx, req)"
+      }
+     ],
+     "text": {
+      "en": "To request a certificate the program connects to an organization that issues certificates, for example Let's Encrypt, using an automatic protocol.",
+      "it": "Per richiedere un certificato il programma si collega a un'organizzazione che rilascia certificati, per esempio Let's Encrypt, usando un protocollo automatico."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.4.38"
+}

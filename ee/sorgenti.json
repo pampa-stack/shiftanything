@@ -1,0 +1,10 @@
+{
+  "invoke-community": {
+    "tag": "ultima-stabile",
+    "motivo": "La versione della scheda (v1.8.5) è quella del programma di avvio invoke-ai/launcher: nel repo del codice non esiste. Si spiega il codice di InvokeAI alla sua ultima release stabile."
+  },
+  "plausible-ce": {
+    "repo": "https://github.com/plausible/analytics",
+    "motivo": "Il repo della scheda è quello di deploy (docker compose, nessun tag); il codice e il tag della versione stanno in plausible/analytics."
+  }
+}

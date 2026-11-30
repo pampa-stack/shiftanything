@@ -1,0 +1,545 @@
+{
+ "checked": {
+  "commit": "e896c4a370338a4d3add0bb7d4ffc20a0330323e",
+  "content_sha256": "a971e16b72a21c7262fe90b1e4a5bd70cbfff418509e0c3773166bfa3e81a593"
+ },
+ "commit": "e896c4a370338a4d3add0bb7d4ffc20a0330323e",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets your applications skip building their own login, since sign-in goes through one central server.",
+    "it": "Serve a far sì che le tue applicazioni non gestiscano il login da sole: l'accesso passa da un unico server centrale."
+   },
+   "cites": [
+    {
+     "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "Casdoor is a single sign-on (SSO) and authentication server with a web console."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In the sample docker-compose setup the data is kept in a MySQL database, stored in a folder on the machine that runs the service.",
+    "it": "Nel file docker-compose di esempio i dati finiscono in un database MySQL, conservato in una cartella del computer che ospita il servizio."
+   },
+   "cites": [
+    {
+     "blob": "bb6265c7c90c2fd6660ec7632f2ce7d6f3dd11e3",
+     "lines": "23",
+     "path": "docker-compose.yml",
+     "quote": "image: mysql:8.0"
+    },
+    {
+     "blob": "bb6265c7c90c2fd6660ec7632f2ce7d6f3dd11e3",
+     "lines": "29",
+     "path": "docker-compose.yml",
+     "quote": "- /usr/local/docker/mysql:/var/lib/mysql"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Docker. One command starts a trial with sample data, and the public demos use the same trial credentials.",
+    "it": "Serve Docker. Con un comando si avvia una prova con dati di esempio, e le demo pubbliche usano le stesse credenziali di prova."
+   },
+   "cites": [
+    {
+     "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+     "lines": "81",
+     "path": "README.md",
+     "quote": "No database and no config file needed. This runs Casdoor on SQLite with sample data:"
+    },
+    {
+     "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+     "lines": "104",
+     "path": "README.md",
+     "quote": "Both accept the same `built-in` / `admin` / `123` credentials."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "casdoor",
+ "model": "claude-haiku-5-5",
+ "release": "v4.32.0",
+ "repo": "https://github.com/casdoor/casdoor",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "29",
+       "path": "main.go",
+       "quote": "github.com/casdoor/casdoor/object"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "32",
+       "path": "main.go",
+       "quote": "github.com/casdoor/casdoor/routers"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "169",
+       "path": "main.go",
+       "quote": "go ldap.StartLdapServer()"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "170",
+       "path": "main.go",
+       "quote": "go radius.StartRadiusServer()"
+      }
+     ],
+     "text": {
+      "en": "`main.go` imports the `routers` and `object` packages and launches `StartLdapServer` and `StartRadiusServer` as goroutines.",
+      "it": "`main.go` importa i pacchetti `routers` e `object` e avvia `StartLdapServer` e `StartRadiusServer` come goroutine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "67",
+       "path": "main.go",
+       "quote": "routers.InitAPI()"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "72",
+       "path": "main.go",
+       "quote": "object.InitDb()"
+      }
+     ],
+     "text": {
+      "en": "runServer in `main.go` calls `InitAPI` first and `InitDb` after it.",
+      "it": "runServer in `main.go` chiama `InitAPI` e poi `InitDb`, in quest'ordine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "130",
+       "path": "main.go",
+       "quote": "web.InsertFilter(\"*\", web.BeforeRouter, routers.CorsFilter)"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "132",
+       "path": "main.go",
+       "quote": "web.InsertFilter(\"*\", web.BeforeRouter, routers.ApiFilter)"
+      }
+     ],
+     "text": {
+      "en": "`main.go` registers filters such as `ApiFilter` and `CorsFilter` through `InsertFilter`, before the router runs.",
+      "it": "`main.go` registra filtri come `ApiFilter` e `CorsFilter` con `InsertFilter`, prima che agisca il router."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0687f96fe08633df7d95f6727a8e4e4deb9e1cdc",
+       "lines": "58",
+       "path": "object/token_jwt.go",
+       "quote": "type Claims struct {"
+      },
+      {
+       "blob": "0687f96fe08633df7d95f6727a8e4e4deb9e1cdc",
+       "lines": "69",
+       "path": "object/token_jwt.go",
+       "quote": "Cnf *DPoPConfirmation"
+      }
+     ],
+     "text": {
+      "en": "`Claims` in `token_jwt.go` embeds User and adds fields such as `Cnf` for DPoP key binding.",
+      "it": "`Claims` in `token_jwt.go` incorpora User e aggiunge campi come `Cnf` per il legame DPoP."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ad69c1232fdeec69a8414f119d98ebea22b75531",
+       "lines": "1",
+       "path": "Dockerfile",
+       "quote": "FROM --platform=$BUILDPLATFORM node:24.22.3 AS FRONT"
+      },
+      {
+       "blob": "ad69c1232fdeec69a8414f119d98ebea22b75531",
+       "lines": "12",
+       "path": "Dockerfile",
+       "quote": "FROM --platform=$BUILDPLATFORM golang:1.26.10 AS BACK"
+      },
+      {
+       "blob": "1d12ae9dc76920b828fc24e288dee9864217bcf7",
+       "lines": "61",
+       "path": "web/package.json",
+       "quote": "\"react\": \"19.3.0\","
+      }
+     ],
+     "text": {
+      "en": "The program has two parts: the server engine, written in Go, and the management page in the browser, built with React.",
+      "it": "Il programma è fatto di due parti: il motore del server, scritto in Go, e la pagina di gestione nel browser, scritta in React."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "70",
+       "path": "main.go",
+       "quote": "object.CreateTables()"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "93",
+       "path": "main.go",
+       "quote": "object.InitCleanupTokens()"
+      }
+     ],
+     "text": {
+      "en": "At startup the program creates the database tables and then starts background jobs, such as token cleanup.",
+      "it": "All'avvio il programma prepara le tabelle del database e poi avvia lavori periodici, come la pulizia dei token."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bb6265c7c90c2fd6660ec7632f2ce7d6f3dd11e3",
+       "lines": "8",
+       "path": "docker-compose.yml",
+       "quote": "entrypoint: /bin/sh -c './server --createDatabase=true'"
+      },
+      {
+       "blob": "bb6265c7c90c2fd6660ec7632f2ce7d6f3dd11e3",
+       "lines": "23",
+       "path": "docker-compose.yml",
+       "quote": "image: mysql:8.0"
+      }
+     ],
+     "text": {
+      "en": "The docker-compose file starts the program together with a MySQL 8 database.",
+      "it": "Il file docker-compose avvia insieme il programma e un database MySQL 8."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1014f1fcb433d738c72dc08c747a2ee9484b84d2",
+       "lines": "7",
+       "path": "web/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "1014f1fcb433d738c72dc08c747a2ee9484b84d2",
+       "lines": "12",
+       "path": "web/src/components/ui/button.tsx",
+       "quote": "default: \"bg-primary text-primary-foreground shadow hover:bg-primary/90\""
+      }
+     ],
+     "text": {
+      "en": "Button in `button.tsx` is built with `cva` and offers variants such as `default`, destructive and ghost.",
+      "it": "Button in `button.tsx` è costruito con `cva` e ha varianti come `default`, destructive e ghost."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bce1e61bb148a8026cae720822d9ed5a61f9609d",
+       "lines": "10",
+       "path": "web/src/components/common/ThemeEditor.tsx",
+       "quote": "export interface ThemeData {"
+      },
+      {
+       "blob": "bce1e61bb148a8026cae720822d9ed5a61f9609d",
+       "lines": "28",
+       "path": "web/src/components/common/ThemeEditor.tsx",
+       "quote": "const THEMES_INFO"
+      },
+      {
+       "blob": "bce1e61bb148a8026cae720822d9ed5a61f9609d",
+       "lines": "31",
+       "path": "web/src/components/common/ThemeEditor.tsx",
+       "quote": "lark: {colorPrimary: GREEN_COLOR, borderRadius: 4}"
+      }
+     ],
+     "text": {
+      "en": "`ThemeData` in `ThemeEditor.tsx` stores `colorPrimary` and `borderRadius`, and `THEMES_INFO` sets their values per preset, for example `lark`.",
+      "it": "`ThemeData` in `ThemeEditor.tsx` contiene `colorPrimary` e `borderRadius`, e `THEMES_INFO` imposta i valori di ogni preset, per esempio `lark`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "145477b35c2cfdf9781627c79b1410a82970f675",
+       "lines": "14",
+       "path": "web/src/components/common/ThemeToggle.tsx",
+       "quote": "const {theme, resolvedTheme, setTheme} = useTheme();"
+      },
+      {
+       "blob": "145477b35c2cfdf9781627c79b1410a82970f675",
+       "lines": "20",
+       "path": "web/src/components/common/ThemeToggle.tsx",
+       "quote": "resolvedTheme === \"dark\""
+      }
+     ],
+     "text": {
+      "en": "`ThemeToggle` in `ThemeToggle.tsx` reads `resolvedTheme` from the `useTheme` hook to pick the moon or sun icon.",
+      "it": "`ThemeToggle` in `ThemeToggle.tsx` legge `resolvedTheme` dal hook `useTheme` per scegliere l'icona della luna o del sole."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1d12ae9dc76920b828fc24e288dee9864217bcf7",
+       "lines": "88",
+       "path": "web/package.json",
+       "quote": "\"tailwindcss\": \"^3.4.17\","
+      }
+     ],
+     "text": {
+      "en": "Styling relies on `tailwindcss` version 3, listed as a development dependency in `package.json`.",
+      "it": "Lo stile usa `tailwindcss` in versione 3, dichiarato come dipendenza di sviluppo in `package.json`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1d12ae9dc76920b828fc24e288dee9864217bcf7",
+       "lines": "26",
+       "path": "web/package.json",
+       "quote": "\"@radix-ui/react-dialog\": \"^1.1.4\","
+      },
+      {
+       "blob": "1d12ae9dc76920b828fc24e288dee9864217bcf7",
+       "lines": "27",
+       "path": "web/package.json",
+       "quote": "\"@radix-ui/react-dropdown-menu\": \"^2.1.4\","
+      },
+      {
+       "blob": "1014f1fcb433d738c72dc08c747a2ee9484b84d2",
+       "lines": "7",
+       "path": "web/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      }
+     ],
+     "text": {
+      "en": "The interface uses ready-made standard components for buttons, dialog windows and dropdown menus.",
+      "it": "L'interfaccia usa componenti standard già pronti per pulsanti, finestre di dialogo e menu a tendina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "145477b35c2cfdf9781627c79b1410a82970f675",
+       "lines": "26",
+       "path": "web/src/components/common/ThemeToggle.tsx",
+       "quote": "{i18next.t(\"theme:Light\")}"
+      },
+      {
+       "blob": "145477b35c2cfdf9781627c79b1410a82970f675",
+       "lines": "30",
+       "path": "web/src/components/common/ThemeToggle.tsx",
+       "quote": "{i18next.t(\"theme:Dark\")}"
+      },
+      {
+       "blob": "145477b35c2cfdf9781627c79b1410a82970f675",
+       "lines": "34",
+       "path": "web/src/components/common/ThemeToggle.tsx",
+       "quote": "{i18next.t(\"theme:System\")}"
+      }
+     ],
+     "text": {
+      "en": "The theme is picked from a menu with three entries: light, dark and system.",
+      "it": "Il tema si sceglie da un menu con tre voci: chiaro, scuro e di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bce1e61bb148a8026cae720822d9ed5a61f9609d",
+       "lines": "43",
+       "path": "web/src/components/common/ThemeEditor.tsx",
+       "quote": "Editor for the `themeData` an organization or application can override."
+      },
+      {
+       "blob": "bce1e61bb148a8026cae720822d9ed5a61f9609d",
+       "lines": "12",
+       "path": "web/src/components/common/ThemeEditor.tsx",
+       "quote": "colorPrimary?: string;"
+      },
+      {
+       "blob": "bce1e61bb148a8026cae720822d9ed5a61f9609d",
+       "lines": "13",
+       "path": "web/src/components/common/ThemeEditor.tsx",
+       "quote": "borderRadius?: number;"
+      }
+     ],
+     "text": {
+      "en": "Administrators can change the primary colour and corner radius for an organization or an application.",
+      "it": "Chi amministra può cambiare il colore principale e l'arrotondamento degli angoli per un'organizzazione o un'applicazione."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b11d4a2ea6077a44b0341a751e03d96ecb4b6c3a",
+       "lines": "29",
+       "path": "object/token_oauth.go",
+       "quote": "func GetOAuthToken(grantType string, clientId string"
+      },
+      {
+       "blob": "b11d4a2ea6077a44b0341a751e03d96ecb4b6c3a",
+       "lines": "52",
+       "path": "object/token_oauth.go",
+       "quote": "application, err = GetApplicationByClientId(clientId)"
+      },
+      {
+       "blob": "b11d4a2ea6077a44b0341a751e03d96ecb4b6c3a",
+       "lines": "78",
+       "path": "object/token_oauth.go",
+       "quote": "if !IsGrantTypeValid(grantType, application.GrantTypes) {"
+      }
+     ],
+     "text": {
+      "en": "`GetOAuthToken` in `token_oauth.go` looks up the application by `clientId`, then checks the requested grant against its allowed `GrantTypes`.",
+      "it": "`GetOAuthToken` in `token_oauth.go` cerca l'applicazione tramite il `clientId` e poi verifica che il tipo di concessione sia tra i `GrantTypes` ammessi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0687f96fe08633df7d95f6727a8e4e4deb9e1cdc",
+       "lines": "84",
+       "path": "object/token_jwt.go",
+       "quote": "UnmarshalJSON accepts JWT-Custom tokens"
+      },
+      {
+       "blob": "0687f96fe08633df7d95f6727a8e4e4deb9e1cdc",
+       "lines": "100",
+       "path": "object/token_jwt.go",
+       "quote": "for _, name := range []string{\"roles\", \"permissions\"} {"
+      }
+     ],
+     "text": {
+      "en": "`UnmarshalJSON` in `token_jwt.go` accepts custom `roles` and `permissions` claims given as plain name lists and turns each entry into an object with a `name` field.",
+      "it": "`UnmarshalJSON` in `token_jwt.go` accetta claim personalizzati `roles` e `permissions` come liste di nomi e li converte in oggetti con un campo `name`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "46",
+       "path": "main.go",
+       "quote": "func runServer() {"
+      },
+      {
+       "blob": "b0c64bddc18e9d8086d4d79305c5bc8102f84c32",
+       "lines": "76",
+       "path": "main.go",
+       "quote": "if object.ShouldExportData() {"
+      }
+     ],
+     "text": {
+      "en": "`runServer` in `main.go` dumps the data to a file and returns early, before starting the server, when `ShouldExportData` is true.",
+      "it": "`runServer` in `main.go` esporta i dati e termina senza avviare il server quando `ShouldExportData` restituisce vero."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Casdoor is a single sign-on (SSO) and authentication server with a web console."
+      }
+     ],
+     "text": {
+      "en": "Casdoor is a central sign-in server with a web console, and other applications hand their login over to it.",
+      "it": "Casdoor è un server centrale di accesso con una console web: le altre applicazioni gli affidano il login."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "and connects to Google Workspace, Microsoft Entra ID (Azure AD), GitHub and many other identity providers."
+      }
+     ],
+     "text": {
+      "en": "It can also connect to outside sign-in services such as Google Workspace or GitHub, so users can use accounts they already have.",
+      "it": "Può collegarsi anche a servizi esterni di accesso, come Google Workspace o GitHub, così gli utenti usano l'account che già hanno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+       "lines": "81",
+       "path": "README.md",
+       "quote": "This runs Casdoor on SQLite with sample data:"
+      },
+      {
+       "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+       "lines": "81",
+       "path": "README.md",
+       "quote": "No database and no config file needed. This runs Casdoor on SQLite with sample data:"
+      }
+     ],
+     "text": {
+      "en": "To try it you do not need to install a database or write a config file: one Docker command starts it with sample data.",
+      "it": "Per provarlo non serve installare un database né creare un file di configurazione: basta un comando Docker e si parte con dati di esempio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e3ccd78b8d0d8fb861b7d6c093c33605fb43bfe",
+       "lines": "62",
+       "path": "README.md",
+       "quote": "Users, tokens, organizations and providers at a glance."
+      }
+     ],
+     "text": {
+      "en": "The admin panel gives an overview of users, tokens, organizations and sign-in providers in one place.",
+      "it": "La console di amministrazione mostra in una sola vista utenti, token, organizzazioni e fornitori di accesso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.32.0"
+}

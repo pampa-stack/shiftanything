@@ -136,7 +136,16 @@ mod tests {
     }
 
     fn installed(source: InstallSource) -> Installed {
-        Installed { version: None, source, location: String::new(), package: None, externally_managed: false, origin: None, installation: None }
+        Installed {
+            left_alone: None,
+            version: None,
+            source,
+            location: String::new(),
+            package: None,
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        }
     }
 
     #[test]

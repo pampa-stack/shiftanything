@@ -1,0 +1,10 @@
+PASS readany install 2931 ms "ReadAny installed: 1.3.5"
+PASS readany open-old 5015 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=1024000 non_blank=0 identical_in_a_row=0
+GUI open-old window=4194307 title=ReadAny
+PASS readany update 3091 ms "ReadAny updated to 1.3.6"
+PASS readany open-new 5015 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=1024000 non_blank=0 identical_in_a_row=0
+GUI open-new window=4194307 title=ReadAny
+PASS readany remove 3009 ms "ReadAny was removed"
+2026-11-30T20:32:02+00:00	PASS NATIVE CYCLE readany; DATA KEPT

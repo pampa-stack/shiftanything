@@ -1,0 +1,653 @@
+{
+ "checked": {
+  "commit": "d7ce0a736ccba833f7ffa4ca2d4eea78bec30dea",
+  "content_sha256": "071f7a00a0a1fcb88fc7053d2c7eea2a85ce2655fdad7db938adde539d10e931"
+ },
+ "commit": "d7ce0a736ccba833f7ffa4ca2d4eea78bec30dea",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you plan, organize and publish posts to social networks from a server you run, with a calendar and linked accounts.",
+    "it": "Serve a pianificare, organizzare e pubblicare post sui social network da un server che gestisci tu, con un calendario e account collegati."
+   },
+   "cites": [
+    {
+     "blob": "78de120dd52b6b808bb76ae0f74985439657aa57",
+     "lines": "3",
+     "path": "composer.json",
+     "quote": "Self-hosted social media management software."
+    },
+    {
+     "blob": "bc79440d871fab1589b2cc75d55c89f045af75eb",
+     "lines": "73",
+     "path": "routes/web.php",
+     "quote": "Route::get('calendar/{date?}/{type?}', [CalendarController::class, 'index'])"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are kept in the mixpost_settings database table. Uploaded files go to the disk named by MIXPOST_DISK, which defaults to public. When you publish, content is sent to the social networks you linked. The app has a route that downloads external media files.",
+    "it": "Le impostazioni stanno nella tabella mixpost_settings del database. I file caricati vanno nel disco indicato da MIXPOST_DISK, che di default è public. Quando pubblichi, i contenuti vengono inviati ai social network collegati. Una route permette di scaricare file multimediali esterni."
+   },
+   "cites": [
+    {
+     "blob": "df4fe739fa7c9a8b13824c7588118a934eff4161",
+     "lines": "10",
+     "path": "src/Models/Setting.php",
+     "quote": "public $table = 'mixpost_settings';"
+    },
+    {
+     "blob": "98d71ff3b9efd4820c4b172a8223d98764965a9e",
+     "lines": "23",
+     "path": "config/mixpost.php",
+     "quote": "'disk' => env('MIXPOST_DISK', 'public'),"
+    },
+    {
+     "blob": "a3419fedfa21107583f190da34aefce6a263579a",
+     "lines": "30",
+     "path": "src/Actions/AccountPublishPost.php",
+     "quote": "$response = $this->connectProvider($account)->publishPost("
+    },
+    {
+     "blob": "bc79440d871fab1589b2cc75d55c89f045af75eb",
+     "lines": "84",
+     "path": "routes/web.php",
+     "quote": "Route::post('download', MediaDownloadExternalController::class)->name('download');"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with PHP 8.2 or later and the Laravel framework in version 10.47, 11 or 12, plus a database and a web browser for the interface. Scheduled publishing needs the server to run the scheduled commands once a minute, and linking a social network needs its keys, such as client id and client secret.",
+    "it": "Serve un server con PHP 8.2 o successivo e il framework Laravel nelle versioni 10.47, 11 o 12, un database e un browser per l'interfaccia. Per pubblicare in orario serve che il server esegua i comandi programmati una volta al minuto, e per collegare un social network servono le sue chiavi, come client id e client secret."
+   },
+   "cites": [
+    {
+     "blob": "78de120dd52b6b808bb76ae0f74985439657aa57",
+     "lines": "23",
+     "path": "composer.json",
+     "quote": "\"php\": \"^8.2\""
+    },
+    {
+     "blob": "78de120dd52b6b808bb76ae0f74985439657aa57",
+     "lines": "26",
+     "path": "composer.json",
+     "quote": "\"illuminate/contracts\": \"^10.47|^11.0|^12.0\","
+    },
+    {
+     "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
+     "lines": "11",
+     "path": "src/Schedule.php",
+     "quote": "$schedule->command('mixpost:run-scheduled-posts')->everyMinute();"
+    },
+    {
+     "blob": "3f912b8f860e1857d66a0cea81a6ab7d67e92786",
+     "lines": "34",
+     "path": "src/Services/FacebookService.php",
+     "quote": "'client_secret' => ['required'],"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "mixpost-lite",
+ "model": "claude-haiku-5-5",
+ "release": "2.6.0",
+ "repo": "https://github.com/inovector/mixpost",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "94d080efa80bbc17596835050982dd115e6a98dd",
+       "lines": "45",
+       "path": "src/MixpostServiceProvider.php",
+       "quote": "PublishAssetsCommand::class,"
+      },
+      {
+       "blob": "94d080efa80bbc17596835050982dd115e6a98dd",
+       "lines": "109",
+       "path": "src/MixpostServiceProvider.php",
+       "quote": "Event::listen(AccountAdded::class, HandleAccountImports::class);"
+      },
+      {
+       "blob": "94d080efa80bbc17596835050982dd115e6a98dd",
+       "lines": "115",
+       "path": "src/MixpostServiceProvider.php",
+       "quote": "app()->bind(ExceptionHandler::class, MixpostExceptionHandler::class);"
+      }
+     ],
+     "text": {
+      "en": "`MixpostServiceProvider` registers the package commands, event listeners and the exception handler.",
+      "it": "`MixpostServiceProvider` registra i comandi, gli ascoltatori degli eventi e il gestore delle eccezioni del pacchetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
+       "lines": "9",
+       "path": "src/Schedule.php",
+       "quote": "public static function register(LaravelSchedule $schedule): void"
+      },
+      {
+       "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
+       "lines": "11",
+       "path": "src/Schedule.php",
+       "quote": "$schedule->command('mixpost:run-scheduled-posts')->everyMinute();"
+      },
+      {
+       "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
+       "lines": "15",
+       "path": "src/Schedule.php",
+       "quote": "$schedule->command('mixpost:delete-old-data')->daily();"
+      }
+     ],
+     "text": {
+      "en": "`Schedule` registers `mixpost:run-scheduled-posts` to run once a minute, plus other commands at longer intervals.",
+      "it": "`Schedule` registra `mixpost:run-scheduled-posts` da eseguire una volta al minuto e altri comandi a intervalli più lunghi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a78f2049a27f0c6be4aeeb8aaa7a6da673cf1ef",
+       "lines": "38",
+       "path": "src/Models/Account.php",
+       "quote": "'access_token' => EncryptArrayObject::class,"
+      },
+      {
+       "blob": "c5768c5576b78654ec37d410bd8f10526ec348ac",
+       "lines": "14",
+       "path": "src/Casts/EncryptArrayObject.php",
+       "quote": "return new ArrayObject(json_decode(Crypt::decryptString($attributes[$key]), true));"
+      },
+      {
+       "blob": "c5768c5576b78654ec37d410bd8f10526ec348ac",
+       "lines": "23",
+       "path": "src/Casts/EncryptArrayObject.php",
+       "quote": "return [$key => Crypt::encryptString(json_encode($value))];"
+      }
+     ],
+     "text": {
+      "en": "`Account` stores the token through `EncryptArrayObject`, which encrypts it on write and decrypts it on read.",
+      "it": "`Account` salva il token tramite `EncryptArrayObject`, che lo cifra in scrittura e lo decifra in lettura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3419fedfa21107583f190da34aefce6a263579a",
+       "lines": "18",
+       "path": "src/Actions/AccountPublishPost.php",
+       "quote": "$parser = new PostContentParser($account, $post);"
+      },
+      {
+       "blob": "a3419fedfa21107583f190da34aefce6a263579a",
+       "lines": "30",
+       "path": "src/Actions/AccountPublishPost.php",
+       "quote": "$response = $this->connectProvider($account)->publishPost("
+      }
+     ],
+     "text": {
+      "en": "`AccountPublishPost` prepares the content with `PostContentParser` and calls `publishPost` on the provider linked to the account.",
+      "it": "`AccountPublishPost` prepara il contenuto con `PostContentParser` e chiama `publishPost` sul provider collegato all'account."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "78de120dd52b6b808bb76ae0f74985439657aa57",
+       "lines": "23",
+       "path": "composer.json",
+       "quote": "\"php\": \"^8.2\""
+      },
+      {
+       "blob": "48d9f8b118db024d8bf2c716b429a27ce6d5e1e2",
+       "lines": "21",
+       "path": "package.json",
+       "quote": "\"vue\": \"^3.5.13\""
+      }
+     ],
+     "text": {
+      "en": "The app has a server part that runs PHP and a screen part that runs in the browser.",
+      "it": "L'app ha una parte server che gira su PHP e una parte di schermate che gira nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b56aa78989f351b67965f53e09dd60d4d6cdd04",
+       "lines": "23",
+       "path": "database/migrations/create_mixpost_tables.php",
+       "quote": "Schema::create('mixpost_accounts', function (Blueprint $table) {"
+      },
+      {
+       "blob": "5b56aa78989f351b67965f53e09dd60d4d6cdd04",
+       "lines": "39",
+       "path": "database/migrations/create_mixpost_tables.php",
+       "quote": "Schema::create('mixpost_posts', function (Blueprint $table) {"
+      }
+     ],
+     "text": {
+      "en": "Posts and accounts are stored in database tables created by a migration.",
+      "it": "Post e account sono salvati in tabelle del database create da una migrazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "94d080efa80bbc17596835050982dd115e6a98dd",
+       "lines": "42",
+       "path": "src/MixpostServiceProvider.php",
+       "quote": "'create_mixpost_tables',"
+      },
+      {
+       "blob": "94d080efa80bbc17596835050982dd115e6a98dd",
+       "lines": "70",
+       "path": "src/MixpostServiceProvider.php",
+       "quote": "->publishMigrations()"
+      }
+     ],
+     "text": {
+      "en": "The install step publishes the migration that creates the tables.",
+      "it": "L'installazione pubblica la migrazione che crea le tabelle."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c268373d5518113052c641a059ba18f7b294595e",
+       "lines": "23",
+       "path": "src/Actions/PublishPost.php",
+       "quote": "Bus::batch($jobs)"
+      },
+      {
+       "blob": "c268373d5518113052c641a059ba18f7b294595e",
+       "lines": "35",
+       "path": "src/Actions/PublishPost.php",
+       "quote": "->dispatch();"
+      }
+     ],
+     "text": {
+      "en": "Publishing is put in a queue and run as background jobs.",
+      "it": "La pubblicazione dei post viene messa in coda e svolta come job in background."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "16",
+       "path": "resources/css/app.css",
+       "quote": "--color-stone-50: #ffffff;"
+      },
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "77",
+       "path": "resources/css/app.css",
+       "quote": "--spacing-xs: 0.5rem;"
+      }
+     ],
+     "text": {
+      "en": "Color and spacing values are declared inside the @theme block of app.css.",
+      "it": "I valori di colore e di spaziatura sono dichiarati nel blocco @theme del file app.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "71",
+       "path": "resources/css/app.css",
+       "quote": "--color-facebook: #1877f2;"
+      },
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "72",
+       "path": "resources/css/app.css",
+       "quote": "--color-twitter: #000000;"
+      },
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "73",
+       "path": "resources/css/app.css",
+       "quote": "--color-mastodon: #6364ff;"
+      }
+     ],
+     "text": {
+      "en": "Social network colors are tokens such as `--color-facebook`, `--color-twitter` and `--color-mastodon`.",
+      "it": "I colori dei social network sono token come `--color-facebook`, `--color-twitter` e `--color-mastodon`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa8160b6e78364e9cc0c582eda84aa9865e43699",
+       "lines": "3",
+       "path": "resources/js/Composables/useProviderClassesColor.js",
+       "quote": "const useProviderClassesColor = (provider) => {"
+      },
+      {
+       "blob": "aa8160b6e78364e9cc0c582eda84aa9865e43699",
+       "lines": "18",
+       "path": "resources/js/Composables/useProviderClassesColor.js",
+       "quote": "'facebook_page': 'border-facebook'"
+      },
+      {
+       "blob": "aa8160b6e78364e9cc0c582eda84aa9865e43699",
+       "lines": "20",
+       "path": "resources/js/Composables/useProviderClassesColor.js",
+       "quote": "'mastodon': 'border-mastodon'"
+      }
+     ],
+     "text": {
+      "en": "`useProviderClassesColor` takes a provider name and returns computed class names for text, border and background.",
+      "it": "`useProviderClassesColor` riceve il nome del provider e restituisce classi computed per testo, bordo e sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba5784b95ad0b13af39c005645e5a66ca273df1e",
+       "lines": "28",
+       "path": "resources/js/Constants/ColorPallet.js",
+       "quote": "export const COLOR_PALLET_LIST = () => {"
+      },
+      {
+       "blob": "ba5784b95ad0b13af39c005645e5a66ca273df1e",
+       "lines": "32",
+       "path": "resources/js/Constants/ColorPallet.js",
+       "quote": "array.push(COLOR_PALLET[color]);"
+      }
+     ],
+     "text": {
+      "en": "`COLOR_PALLET_LIST` loops over `COLOR_PALLET` and returns the hex values as an array.",
+      "it": "`COLOR_PALLET_LIST` scorre `COLOR_PALLET` e restituisce i valori esadecimali in un array."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "13",
+       "path": "resources/css/app.css",
+       "quote": "Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',"
+      },
+      {
+       "blob": "63aec20bb849fda8a591560c238dd2a4af694d89",
+       "lines": "71",
+       "path": "resources/css/app.css",
+       "quote": "--color-facebook: #1877f2;"
+      }
+     ],
+     "text": {
+      "en": "Colors and fonts are set as theme values in the app stylesheet.",
+      "it": "Colori e font sono impostati come valori di tema nel foglio di stile dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa8160b6e78364e9cc0c582eda84aa9865e43699",
+       "lines": "10",
+       "path": "resources/js/Composables/useProviderClassesColor.js",
+       "quote": "'mastodon': 'text-mastodon'"
+      },
+      {
+       "blob": "aa8160b6e78364e9cc0c582eda84aa9865e43699",
+       "lines": "29",
+       "path": "resources/js/Composables/useProviderClassesColor.js",
+       "quote": "'facebook_group': 'bg-facebook'"
+      }
+     ],
+     "text": {
+      "en": "Social networks get their own text and background colors.",
+      "it": "Ai social network vengono assegnati colori propri per testo e sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba5784b95ad0b13af39c005645e5a66ca273df1e",
+       "lines": "1",
+       "path": "resources/js/Constants/ColorPallet.js",
+       "quote": "export const COLOR_PALLET = {"
+      },
+      {
+       "blob": "ba5784b95ad0b13af39c005645e5a66ca273df1e",
+       "lines": "25",
+       "path": "resources/js/Constants/ColorPallet.js",
+       "quote": "'rose-400': '#fb7185'"
+      }
+     ],
+     "text": {
+      "en": "The app keeps a fixed list of named preset colors, such as rose.",
+      "it": "L'app tiene una lista fissa di colori predefiniti con nome, come il rosa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ade19271acec48b751f0a808235e92802bd5f826",
+       "lines": "37",
+       "path": "resources/css/custom.css",
+       "quote": "@utility row-px {"
+      },
+      {
+       "blob": "ade19271acec48b751f0a808235e92802bd5f826",
+       "lines": "61",
+       "path": "resources/css/custom.css",
+       "quote": "@utility m-container {"
+      }
+     ],
+     "text": {
+      "en": "Shared utility classes fix the page width and the side spacing.",
+      "it": "Alcune classi di utilità condivise fissano la larghezza delle pagine e gli spazi laterali."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c268373d5518113052c641a059ba18f7b294595e",
+       "lines": "20",
+       "path": "src/Actions/PublishPost.php",
+       "quote": "return new AccountPublishPostJob($account, $post);"
+      },
+      {
+       "blob": "c268373d5518113052c641a059ba18f7b294595e",
+       "lines": "23",
+       "path": "src/Actions/PublishPost.php",
+       "quote": "Bus::batch($jobs)"
+      },
+      {
+       "blob": "c268373d5518113052c641a059ba18f7b294595e",
+       "lines": "34",
+       "path": "src/Actions/PublishPost.php",
+       "quote": "->onQueue('publish-post')"
+      }
+     ],
+     "text": {
+      "en": "`PublishPost` creates one `AccountPublishPostJob` per account and dispatches them as a batch on the `publish-post` queue.",
+      "it": "`PublishPost` crea un job `AccountPublishPostJob` per account e li invia come batch sulla coda `publish-post`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8014bf838daa6be6ff343ce69f4762b0e7d48caf",
+       "lines": "43",
+       "path": "src/Jobs/AccountPublishPostJob.php",
+       "quote": "if (! $this->account->isServiceActive()) {"
+      },
+      {
+       "blob": "8014bf838daa6be6ff343ce69f4762b0e7d48caf",
+       "lines": "49",
+       "path": "src/Jobs/AccountPublishPostJob.php",
+       "quote": "if ($this->account->isUnauthorized()) {"
+      },
+      {
+       "blob": "8014bf838daa6be6ff343ce69f4762b0e7d48caf",
+       "lines": "33",
+       "path": "src/Jobs/AccountPublishPostJob.php",
+       "quote": "public function handle(AccountPublishPost $accountPublishPost): void"
+      }
+     ],
+     "text": {
+      "en": "`AccountPublishPostJob` checks that the service is active and that the account is not marked unauthorized before publishing.",
+      "it": "`AccountPublishPostJob` controlla che il servizio sia attivo e che l'account non risulti non autorizzato prima di pubblicare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e877542b4d0d5c71c03f6424ca2a3aa64c0e6f70",
+       "lines": "49",
+       "path": "src/Settings.php",
+       "quote": "return $this->getFromCache($name, function () use ($name) {"
+      },
+      {
+       "blob": "e877542b4d0d5c71c03f6424ca2a3aa64c0e6f70",
+       "lines": "50",
+       "path": "src/Settings.php",
+       "quote": "$dbRecord = Setting::where('name', $name)->first();"
+      },
+      {
+       "blob": "df4fe739fa7c9a8b13824c7588118a934eff4161",
+       "lines": "10",
+       "path": "src/Models/Setting.php",
+       "quote": "public $table = 'mixpost_settings';"
+      }
+     ],
+     "text": {
+      "en": "`Settings` reads the cache first and, when the value is missing there, reads the settings table in the database.",
+      "it": "`Settings` legge prima la cache e, se il valore manca, la tabella delle impostazioni nel database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d13afc181f535830f0cd2e097f607e67e89dd2ab",
+       "lines": "24",
+       "path": "src/Commands/RunScheduledPosts.php",
+       "quote": "->where('status', PostStatus::SCHEDULED->value)"
+      },
+      {
+       "blob": "d13afc181f535830f0cd2e097f607e67e89dd2ab",
+       "lines": "25",
+       "path": "src/Commands/RunScheduledPosts.php",
+       "quote": "->where('schedule_status', PostScheduleStatus::PENDING->value)"
+      },
+      {
+       "blob": "d13afc181f535830f0cd2e097f607e67e89dd2ab",
+       "lines": "28",
+       "path": "src/Commands/RunScheduledPosts.php",
+       "quote": "(new PublishPost)($post);"
+      }
+     ],
+     "text": {
+      "en": "`RunScheduledPosts` looks for scheduled posts that are pending and hands them to `PublishPost`.",
+      "it": "`RunScheduledPosts` cerca i post programmati in attesa e li passa a `PublishPost`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "78de120dd52b6b808bb76ae0f74985439657aa57",
+       "lines": "3",
+       "path": "composer.json",
+       "quote": "Self-hosted social media management software."
+      }
+     ],
+     "text": {
+      "en": "Mixpost Lite is a program you install on your own server to plan and publish posts on social networks.",
+      "it": "Mixpost Lite è un programma che installi sul tuo server per pianificare e pubblicare post sui social network."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2928d325235a2f1d622d473d9dbe5c95c12e5ae9",
+       "lines": "11",
+       "path": "src/Schedule.php",
+       "quote": "$schedule->command('mixpost:run-scheduled-posts')->everyMinute();"
+      },
+      {
+       "blob": "d13afc181f535830f0cd2e097f607e67e89dd2ab",
+       "lines": "26",
+       "path": "src/Commands/RunScheduledPosts.php",
+       "quote": "->where('scheduled_at', '<=', Carbon::now()->utc())"
+      }
+     ],
+     "text": {
+      "en": "Posts with a set date and time are picked up once a minute and sent to the linked accounts.",
+      "it": "I post con data e ora impostate vengono ripresi una volta al minuto e inviati agli account collegati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d13afc181f535830f0cd2e097f607e67e89dd2ab",
+       "lines": "24",
+       "path": "src/Commands/RunScheduledPosts.php",
+       "quote": "->where('status', PostStatus::SCHEDULED->value)"
+      },
+      {
+       "blob": "d13afc181f535830f0cd2e097f607e67e89dd2ab",
+       "lines": "25",
+       "path": "src/Commands/RunScheduledPosts.php",
+       "quote": "->where('schedule_status', PostScheduleStatus::PENDING->value)"
+      }
+     ],
+     "text": {
+      "en": "A post stays waiting until its publication time arrives.",
+      "it": "Un post resta in attesa finché non arriva la sua ora di pubblicazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3419fedfa21107583f190da34aefce6a263579a",
+       "lines": "37",
+       "path": "src/Actions/AccountPublishPost.php",
+       "quote": "$post->insertErrors($account, $response->context());"
+      }
+     ],
+     "text": {
+      "en": "If a social network returns an error, it is recorded with the post for that account.",
+      "it": "Se un social network restituisce un errore, l'errore viene registrato insieme al post per quell'account."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2.6.0"
+}

@@ -1,0 +1,517 @@
+{
+ "checked": {
+  "commit": "a52bbdccbe15342f44e0de1906bf71a621e7a68f",
+  "content_sha256": "ed255f099b165d138bc04d2be06658587c8548da22c3edf55f70996f1671a1d8"
+ },
+ "commit": "a52bbdccbe15342f44e0de1906bf71a621e7a68f",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for recording, editing and mixing audio on a computer, with a workflow that follows what audio engineers already know.",
+    "it": "Serve a registrare, modificare e mixare audio sul computer. Ha una finestra per organizzare le tracce e una per il mix, con un flusso simile a quello dei programmi da studio."
+   },
+   "cites": [
+    {
+     "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+     "lines": "71",
+     "path": "README.md",
+     "quote": "SoundCraft follows the workflow audio engineers already know:"
+    },
+    {
+     "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "Recording, editing and mixing audio; an open-source, modern digital audio workstation (DAW), built in pure Rust."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings, autosaves, presets and logs are kept in a per-user folder that depends on the operating system. On macOS it is the Application Support folder inside the user library, under SoundCraft. On Windows it is the APPDATA folder of the user, under SoundCraft. On Linux it is the user configuration folder, in a soundcraft subfolder. The program has a check for updates at startup, declared in its configuration file with a condition tied to Windows.",
+    "it": "Impostazioni, salvataggi automatici, preset e registri stanno in una cartella dell'utente che dipende dal sistema. Su macOS è nella cartella Application Support della libreria utente, sotto SoundCraft. Su Windows è nella cartella APPDATA dell'utente, sotto SoundCraft. Su Linux è nella cartella di configurazione dell'utente, in una sottocartella soundcraft. Il programma prevede un controllo degli aggiornamenti all'avvio, dichiarato nel file di configurazione con una condizione legata a Windows."
+   },
+   "cites": [
+    {
+     "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+     "lines": "184",
+     "path": "README.md",
+     "quote": "settings directory, beside `ui.json`, `Autosave/` and `Presets/` (Linux `~/.config/soundcraft/logs/`,"
+    },
+    {
+     "blob": "b1a1c4fb0403c246d1a97c0634cd989e38e98870",
+     "lines": "50",
+     "path": "apps/soundcraft/src/config.rs",
+     "quote": "Library/Application Support/SoundCraft"
+    },
+    {
+     "blob": "b1a1c4fb0403c246d1a97c0634cd989e38e98870",
+     "lines": "51",
+     "path": "apps/soundcraft/src/config.rs",
+     "quote": "Platform::Windows => env(\"APPDATA\").map(|a| PathBuf::from(a).join(\"SoundCraft\")),"
+    },
+    {
+     "blob": "7d56d51a201433b397382aaf27baeecc5c42a63c",
+     "lines": "58",
+     "path": "Cargo.toml",
+     "quote": "craft-update: app-specific pretend versions apply to startup and manual checks."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running macOS, Windows, Linux or FreeBSD, or a modern browser for the web version. On Windows the app uses DirectX 12 by default. Audio goes through the system's default output and input device, with no choice of interface.",
+    "it": "Serve un computer con macOS, Windows, Linux o FreeBSD, oppure un browser moderno per la versione web. Su Windows l'app usa DirectX 12 per impostazione predefinita. L'audio passa per il dispositivo di uscita e di ingresso predefinito del sistema, senza scelta di interfaccia."
+   },
+   "cites": [
+    {
+     "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "A complete digital audio workstation that runs natively on macOS, Windows, Linux and FreeBSD, and"
+    },
+    {
+     "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+     "lines": "91",
+     "path": "README.md",
+     "quote": "and a WebAssembly build that runs in the browser."
+    },
+    {
+     "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+     "lines": "288",
+     "path": "README.md",
+     "quote": "the desktop app initializes only DirectX 12 by default."
+    },
+    {
+     "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+     "lines": "59",
+     "path": "docs/architecture.md",
+     "quote": "Device I/O today is the system's *default* output and *default* input device, opened as two"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "soundcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.20.1",
+ "repo": "https://github.com/storytold/soundcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "33",
+       "path": "docs/architecture.md",
+       "quote": "`soundcraft_model::Session` is plain data (serde): tracks with playlists of clips,"
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "34",
+       "path": "docs/architecture.md",
+       "quote": "tempo and meter maps, memory locations, groups,"
+      }
+     ],
+     "text": {
+      "en": "`soundcraft_model::Session` is plain serde-serialisable data holding tracks, playlists, mixer state and tempo maps.",
+      "it": "`soundcraft_model::Session` è dato puro, serializzabile con serde, con tracce, playlist, mixer e mappe di tempo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "36",
+       "path": "docs/architecture.md",
+       "quote": "`SourcePool` of `Arc`s that is not serialised; cloning a session is cheap."
+      }
+     ],
+     "text": {
+      "en": "Decoded audio lives in a `SourcePool`, which is not saved with the session; cloning a session is cheap.",
+      "it": "I file audio decodificati stanno in un `SourcePool`, che non viene salvato con la sessione; clonare una sessione costa poco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad91aa00de6c1992cefb464bca19db8d6b132b98",
+       "lines": "26",
+       "path": "apps/soundcraft/src/main.rs",
+       "quote": "use soundcraft_engine::Engine;"
+      },
+      {
+       "blob": "ad91aa00de6c1992cefb464bca19db8d6b132b98",
+       "lines": "27",
+       "path": "apps/soundcraft/src/main.rs",
+       "quote": "use soundcraft_ui_egui::{Services, SoundApp, UiState, dialogs};"
+      }
+     ],
+     "text": {
+      "en": "The main.rs file imports `Engine` from the engine crate and `SoundApp` from the interface crate.",
+      "it": "Il file main.rs importa `Engine` dal crate del motore e `SoundApp` dal crate dell'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "70",
+       "path": "docs/architecture.md",
+       "quote": "there can ask `on_audio_thread()` before doing anything that blocks;"
+      }
+     ],
+     "text": {
+      "en": "Code on the audio thread can call `on_audio_thread()` before any blocking operation.",
+      "it": "Il codice sul thread audio può chiedere `on_audio_thread()` prima di operazioni bloccanti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "5",
+       "path": "docs/architecture.md",
+       "quote": "SoundCraft is a Cargo workspace of small crates with enforced layering"
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "6",
+       "path": "docs/architecture.md",
+       "quote": "Nothing below the UI knows about egui, so the interface can be replaced."
+      }
+     ],
+     "text": {
+      "en": "The program is made of many small code packages, organised in layers; the graphical part can be replaced.",
+      "it": "Il programma è composto da tanti piccoli pacchetti di codice, organizzati in strati; la parte grafica può essere sostituita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "37",
+       "path": "docs/architecture.md",
+       "quote": "`.scraft` JSON plus an `Audio Files/` folder."
+      }
+     ],
+     "text": {
+      "en": "A saved session is a file with the .scraft extension, made of data, plus a folder for audio files.",
+      "it": "Una sessione salvata è un file con estensione .scraft, fatto di dati, più una cartella per i file audio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "63",
+       "path": "docs/architecture.md",
+       "quote": "and recordings are captured in memory until stop."
+      }
+     ],
+     "text": {
+      "en": "Recorded audio stays in memory until you stop.",
+      "it": "L'audio registrato resta in memoria fino allo stop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "66",
+       "path": "docs/architecture.md",
+       "quote": "Hosted plugins (`clap-host`, `vst3-host`, `au-host`) are scanned, created and"
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "67",
+       "path": "docs/architecture.md",
+       "quote": "destroyed off the audio thread; only `process` runs on it."
+      }
+     ],
+     "text": {
+      "en": "External plugins are looked up, created and shut down away from the audio thread; their processing step is the part that runs there.",
+      "it": "I plugin esterni vengono cercati, creati e chiusi lontano dal flusso audio; sul flusso gira la fase di elaborazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "105",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "122",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub accent: Color32,"
+      }
+     ],
+     "text": {
+      "en": "`Tokens` gathers the interface colours, such as backgrounds, text and accent, in one struct.",
+      "it": "`Tokens` raccoglie in una struttura i colori dell'interfaccia, come sfondi, testo e accento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "216",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const DARK: Tokens = Tokens {"
+      },
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "301",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const LIGHT: Tokens = Tokens {"
+      },
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "386",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn current() -> Tokens {"
+      }
+     ],
+     "text": {
+      "en": "`DARK` and `LIGHT` are the two colour sets, and `current` picks which one to use.",
+      "it": "`DARK` e `LIGHT` sono i due set di colori, e `current` sceglie quale usare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "232",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: Color32::from_rgb(64, 132, 196),"
+      },
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "317",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: Color32::from_rgb(62, 116, 180),"
+      }
+     ],
+     "text": {
+      "en": "The `accent` colour is RGB 64, 132, 196 in the dark theme and RGB 62, 116, 180 in the light one.",
+      "it": "Il colore `accent` è RGB 64, 132, 196 nel tema scuro e RGB 62, 116, 180 in quello chiaro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "69",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Dark by default; System and Light are opt-in."
+      }
+     ],
+     "text": {
+      "en": "Dark is the default; Light and System have to be turned on by the user.",
+      "it": "Il tema scuro è quello predefinito; il chiaro e quello di sistema vanno attivati a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "1",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Colours were chosen by eye to give a dark, studio-style look; they are ours."
+      }
+     ],
+     "text": {
+      "en": "The colours were picked by eye for a dark studio look, and they belong to the app.",
+      "it": "I colori sono stati scelti a occhio per un aspetto scuro da studio, e sono propri dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1b4541aa45309ad26c69fb8461e0ccda9a38de48",
+       "lines": "80",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub const ALL: [Self; 3] = [Self::Dark, Self::Light, Self::System];"
+      }
+     ],
+     "text": {
+      "en": "There are three theme modes: dark, light and system.",
+      "it": "Le modalità di tema sono tre: scuro, chiaro e sistema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "41",
+       "path": "docs/architecture.md",
+       "quote": "Every user action is a `CommandSpec` (id, label, menu path, shortcut, params doc, enabled, run)"
+      }
+     ],
+     "text": {
+      "en": "A user action is a `CommandSpec`, with an id, label, menu path, shortcut and the function to run.",
+      "it": "Un'azione dell'utente è un `CommandSpec`, con id, etichetta, percorso nel menu, scorciatoia e funzione da eseguire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "42",
+       "path": "docs/architecture.md",
+       "quote": "`Engine::execute(id, params)` runs it, catches any escaped"
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "43",
+       "path": "docs/architecture.md",
+       "quote": "pushes an undo snapshot (the previous"
+      }
+     ],
+     "text": {
+      "en": "`Engine::execute` runs a command, catches errors that escape, and saves the previous state for undo when the document has changed.",
+      "it": "`Engine::execute` esegue un comando, intercetta gli errori sfuggiti e, se il documento è cambiato, salva lo stato precedente per l'annullamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "51",
+       "path": "docs/architecture.md",
+       "quote": "`soundcraft_mix::MixEngine::render(session, pos, frames, out)` renders one block: clips (gain,"
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "53",
+       "path": "docs/architecture.md",
+       "quote": "automation) → post-fader sends → pan → busses → aux inputs → master faders."
+      }
+     ],
+     "text": {
+      "en": "`MixEngine::render` computes one audio block passing through clips, trim, inserts, sends, faders, busses and master faders.",
+      "it": "`MixEngine::render` calcola un blocco audio passando per clip, trim, inserti, mandate, fader, bus e fader master."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "59",
+       "path": "docs/architecture.md",
+       "quote": "Device I/O today is the system's *default* output and *default* input device, opened as two"
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "61",
+       "path": "docs/architecture.md",
+       "quote": "There is no device or buffer-size selection, no ASIO, and no MIDI device layer yet"
+      }
+     ],
+     "text": {
+      "en": "The engine uses the system's default output and input devices, with no buffer-size or device selection.",
+      "it": "Il motore usa il dispositivo di uscita e di ingresso predefiniti del sistema, senza scelta del buffer né di altri dispositivi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "Recording, editing and mixing audio; an open-source, modern digital audio workstation (DAW), built in pure Rust."
+      }
+     ],
+     "text": {
+      "en": "SoundCraft is an open-source program for recording, editing and mixing audio on a computer.",
+      "it": "SoundCraft è un programma per registrare, modificare e mixare audio sul computer, open source."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+       "lines": "71",
+       "path": "README.md",
+       "quote": "an **Edit window** for arranging and"
+      },
+      {
+       "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+       "lines": "72",
+       "path": "README.md",
+       "quote": "a **Mix window** for balancing"
+      }
+     ],
+     "text": {
+      "en": "It has an Edit window for arranging and editing tracks, and a Mix window for balancing the sound.",
+      "it": "Ha una finestra Edit per organizzare e modificare le tracce, e una finestra Mix per bilanciare il suono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+       "lines": "155",
+       "path": "README.md",
+       "quote": "cargo run --release -p soundcraft -- --demo"
+      }
+     ],
+     "text": {
+      "en": "To try the app without a file, start it with the demo option, which opens a sample song.",
+      "it": "Per provare l'app senza file si avvia con l'opzione demo, che apre una canzone di esempio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d052ea3b4c14810f445d7ae7ec6796ce32caccd9",
+       "lines": "118",
+       "path": "README.md",
+       "quote": "follows your fingers and pinch-to-zoom around the pointer; undo for everything."
+      },
+      {
+       "blob": "a9fac430aab679df2594627b36c4d2e7e7216421",
+       "lines": "44",
+       "path": "docs/architecture.md",
+       "quote": "Continuous gestures use `execute_merged` so a fader drag is one undo step."
+      }
+     ],
+     "text": {
+      "en": "All changes can be undone, and dragging a fader counts as one undo step.",
+      "it": "Tutte le modifiche si possono annullare, e un trascinamento del fader conta come un unico passo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.20.1"
+}

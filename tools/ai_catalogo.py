@@ -153,6 +153,32 @@ def frase_normale(testo):
     return re.sub(r"\s+", " ", testo.lower()).strip()
 
 
+LICENZE_SPDX = {
+    "mit", "apache-2.0", "gpl-2.0", "gpl-3.0", "agpl-3.0", "lgpl-2.1", "lgpl-3.0",
+    "bsd-3-clause", "bsd-2-clause", "cc-by-sa-4.0", "cc-by-4.0", "cc0-1.0",
+    "mpl-2.0", "epl-2.0", "epl-1.0", "unlicense", "isc", "zlib", "artistic-2.0",
+}
+
+PAROLE_MINIME_OSSATURA = 4
+
+
+def ossatura(frase, nome):
+    """La frase senza nome della voce e senza parole-dato (licenze, numeri): due stampi con dati diversi collassano qui."""
+    testo = frase.lower()
+    basso = (nome or "").lower()
+    if basso:
+        testo = testo.replace(basso, " ").replace(basso.replace("-", " ").replace("_", " "), " ")
+    tenute = []
+    for parola in testo.split():
+        pulita = parola.strip(".,;:!?()[]«»\"'’`")
+        if not pulita or pulita in LICENZE_SPDX or pulita[0].isdigit():
+            continue
+        tenute.append(pulita)
+    if len(tenute) < PAROLE_MINIME_OSSATURA:
+        return ""
+    return " ".join(tenute)
+
+
 def compatibili(tipo, programmi):
     """Programmi la cui documentazione ufficiale dice che supportano questo tipo di voce."""
     funzione = {"mcp": "mcp", "skill": "skill"}.get(tipo)
@@ -271,6 +297,18 @@ def controlla(ai, programmi, categorie, app_curate):
     for (livello, lingua, chiave), ids in ripetute.items():
         if len(ids) > 3:
             no("E_FRASE_DOPPIA", f"{livello}/{lingua}: «{chiave[:50]}» ripetuta su {len(ids)} voci (al massimo 3)")
+    # Stessa ossatura (senza nome e parole-dato) su più di 3 voci: lo stampo con i dati cambiati.
+    ossature = {}
+    for voce in voci:
+        for livello in ("beginner", "intermediate", "expert"):
+            for lingua in ("it", "en"):
+                for frase in frasi(voce["text"][livello][lingua]):
+                    chiave = ossatura(frase, voce.get("name", ""))
+                    if chiave:
+                        ossature.setdefault((livello, lingua, chiave), set()).add(voce["id"])
+    for (livello, lingua, chiave), ids in ossature.items():
+        if len(ids) > 3:
+            no("E_OSSATURA", f"{livello}/{lingua}: ossatura «{chiave[:60]}» su {len(ids)} voci (al massimo 3)")
     return len(voci)
 
 

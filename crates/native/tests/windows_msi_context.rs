@@ -31,6 +31,7 @@ fn uncertain_msi_updates_do_not_download_or_start_an_installer() {
             location: root.path().join("not-running-context-regression.exe").display().to_string(),
             package: code.map(str::to_owned),
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };

@@ -5262,6 +5262,7 @@ mod tests {
             location: r"C:\Apps\ExampleCraft\examplecraft.exe".into(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };
@@ -5272,6 +5273,7 @@ mod tests {
             location: r"D:\Craft Apps\ExampleCraft\examplecraft.exe".into(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };
@@ -6013,6 +6015,7 @@ mod tests {
                 location: r"C:\Apps\MaterialCraft\materialcraft.exe".into(),
                 package: None,
                 externally_managed: false,
+                left_alone: None,
                 origin: None,
                 installation: None,
             },

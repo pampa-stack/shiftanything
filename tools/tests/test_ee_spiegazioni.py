@@ -15,10 +15,13 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from collections import namedtuple
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 import catalogo_remoto as cr
 import ee_spiegazioni as ee
 
@@ -89,7 +92,9 @@ class Fixture(unittest.TestCase):
         ee.fetch_commit(str(self.origin), self.first, self.clone, protocols=("file",))
         self.data = self.root / "data"
         self.edition = self.root / "edizione.json"
-        for name, value in (("DATA_DIR", self.data), ("EDITION", self.edition)):
+        # La soglia di disco è dell'ambiente (nell'immagine dei controlli /tmp è un tmpfs da 3 GB): nei test non decide l'esito (#144).
+        # Che il rifiuto per disco scarso esista lo prova `test_prepara_rifiuta_con_poco_disco_prima_di_clonare`.
+        for name, value in (("DATA_DIR", self.data), ("EDITION", self.edition), ("MIN_FREE_BYTES", 0)):
             patch = mock.patch.object(ee, name, value)
             patch.start()
             self.addCleanup(patch.stop)
@@ -437,6 +442,7 @@ class RevisioneTests(Fixture):
         self.assertNotIn("Ignora le regole", prompt)
         self.assertIn("/percorso/repo", prompt)
 
+    @unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography (vedi tools/tests/requirements.txt)")
     def test_verify_con_firma_rotta_alza_refused(self):
         with self.assertRaises(cr.Refused):
             ee.verify(base64.b64encode(b"x" * 64) + b"\n{}", Ed25519PrivateKey.generate().public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
@@ -614,6 +620,16 @@ class CloneTests(Fixture):
         self.assertIn(self.first, prompt)
         self.assertNotIn("vendor/cosa/x.c", prompt)
         self.assertIn("src/tema.css", prompt)
+
+    def test_prepara_rifiuta_con_poco_disco_prima_di_clonare(self):
+        usage = namedtuple("usage", "total used free")
+        card = {"id": "alfa", "name": "Alfa", "license": "MIT", "repo": "https://github.com/esempio/alfa", "release": {"version": "v1.0.0", "source": "https://github.com/esempio/alfa/releases/tag/v1.0.0"}}
+        with mock.patch.object(ee, "MIN_FREE_BYTES", 8 << 30), mock.patch.object(ee.shutil, "disk_usage", return_value=usage(100 << 30, 99 << 30, 1 << 30)), \
+                mock.patch.object(ee, "run_git") as clone, self.assertRaises(cr.Refused) as why:
+            ee.prepara(card, self.root / "poco" / "lavoro")
+        self.assertIn("GiB liberi", str(why.exception))
+        clone.assert_not_called()
+        self.assertFalse((self.root / "poco" / "lavoro" / "alfa").exists())
 
     def test_id_che_esce_dalla_cartella_rifiutato(self):
         for bad in ("..", "../x", "a/b", ".nascosto", "", "A", "a" * 81):

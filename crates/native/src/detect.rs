@@ -777,6 +777,7 @@ pub mod windows {
             location,
             package: Some(m.product_code),
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })

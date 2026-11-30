@@ -98,6 +98,119 @@ def carica():
     return app, ai, programmi
 
 
+EE_SPIEGAZIONI = ROOT / "ee" / "spiegazioni"
+EXPLAIN_TESTI = {
+    "cerca": {"it": "Cerca un'app da spiegare…", "en": "Search an app to explain…"},
+    "livello": {"it": "Livello", "en": "Level"},
+    "base": {"it": "Base · non tecnico", "en": "Basic · non-technical"},
+    "avanzato": {"it": "Avanzato · tecnico", "en": "Advanced · technical"},
+    "pronte": {"it": "Dal catalogo · spiegazione pronta", "en": "From the catalog · ready"},
+    "non_spiegate": {"it": "Non ancora spiegate · le prepariamo noi", "en": "Not yet explained · we prepare them for you"},
+    "quando": {
+        "it": "La spiegazione arriva con la prossima edizione del catalogo: la prepariamo noi dal codice della release, controlliamo ogni frase sulle righe citate e la firmiamo prima di mostrarla.",
+        "en": "The explanation arrives with the next catalog edition: we prepare it from the release code, check every sentence against the cited lines and sign it before showing it.",
+    },
+    "nessuna": {"it": "Nessuna voce corrisponde ai filtri.", "en": "No entries match your filters."},
+    "torna": {"it": "Torna all'elenco", "en": "Back to the list"},
+    "fonte": {"it": "Fonte", "en": "Source"},
+    "licenza": {"it": "Licenza", "en": "License"},
+    "domande": {"it": "Domande frequenti", "en": "Frequently asked questions"},
+    "logica": {"it": "Logica", "en": "Logic"},
+    "codice": {"it": "Codice", "en": "Code"},
+    "design": {"it": "Design system", "en": "Design system"},
+    "craft_titolo": {"it": "Vuoi spiegare un repo qualsiasi? Installa ExplainCraft", "en": "Want to explain any repo? Install ExplainCraft"},
+    "craft_testo": {
+        "it": "ExplainCraft spiega un repo qualsiasi sul tuo computer. Non è un prodotto ArtCraft.",
+        "en": "ExplainCraft explains any repo on your computer. It is not an ArtCraft product.",
+    },
+    "vai": {"it": "Vai a ExplainCraft", "en": "Go to ExplainCraft"},
+}
+
+
+def et(chiave, lingua):
+    return EXPLAIN_TESTI[chiave][lingua]
+
+
+def carica_spiegazioni(app):
+    per_id = {voce["id"]: voce for voce in app}
+    spiegate = []
+    for percorso in sorted(EE_SPIEGAZIONI.glob("*.json")):
+        voce = json.loads(percorso.read_text(encoding="utf-8"))
+        assert voce["id"] in per_id, f"spiegazione senza scheda nel catalogo: {voce['id']}"
+        spiegate.append(voce)
+    spiegate.sort(key=lambda v: per_id[v["id"]]["name"].lower())
+    non_spiegate = sorted(
+        (voce for voce in app if voce["id"] not in {v["id"] for v in spiegate}),
+        key=lambda v: v["name"].lower(),
+    )
+    return spiegate, non_spiegate
+
+
+def payload_explain(lingua, app):
+    per_id = {voce["id"]: voce for voce in app}
+    spiegate, non_spiegate = carica_spiegazioni(app)
+    dati = []
+    for voce in spiegate:
+        assert set(voce.get("sections", {})) == {"logic", "code", "design"}, f"spiegazione {voce['id']}: sezioni diverse da logic, code, design"
+        for nome, sezione in voce["sections"].items():
+            assert set(sezione) == {"base", "advanced"}, f"spiegazione {voce['id']}: livelli di {nome} diversi da base, advanced"
+        scheda = per_id[voce["id"]]
+        sezioni = {}
+        for nome in ("logic", "code", "design"):
+            sezioni[nome] = {
+                livello: [
+                    {"t": a["text"][lingua], "c": [f"{c['path']}:{c['lines']}" if "path" in c else c.get("url", "") for c in a["cites"]]}
+                    for a in voce["sections"][nome][livello]
+                ]
+                for livello in ("base", "advanced")
+            }
+        dati.append(
+            {
+                "id": voce["id"],
+                "name": scheda["name"],
+                "license": scheda.get("license") or "",
+                "repo": voce["repo"],
+                "release": voce["release"],
+                "generated_at": voce["generated_at"],
+                "design_none": (voce.get("design_none") or {}).get(lingua),
+                "sections": sezioni,
+                "faq": [
+                    {"q": f["question"][lingua], "a": f["answer"][lingua]} for f in voce.get("faq", [])
+                ],
+            }
+        )
+    return {"explained": dati, "pending": [{"id": v["id"], "name": v["name"]} for v in non_spiegate]}
+
+
+def pannello_explain(lingua, app):
+    payload = json.dumps(payload_explain(lingua, app), ensure_ascii=False).replace("</", "<\\/")
+    html = (
+        '<section class="explain-panel" data-explain-panel hidden aria-labelledby="explain-panel-title">'
+        '<div class="explain-head"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
+        f'<div><h1 id="explain-panel-title">Explain</h1><p class="explain-count" data-explain-count aria-live="polite"></p></div></div>'
+        '<div class="explain-controls">'
+        f'<label class="explain-search">{escape(et("cerca", lingua))}<input type="search" data-explain-search placeholder="{escape(et("cerca", lingua))}"></label>'
+        f'<div class="explain"><span id="explain-level-label" class="explain-label">{escape(et("livello", lingua))}</span>'
+        '<div class="seg" role="group" aria-labelledby="explain-level-label">'
+        f'<button type="button" class="on" data-explain-level="base" aria-pressed="true">{escape(et("base", lingua))}</button>'
+        f'<button type="button" data-explain-level="advanced" aria-pressed="false">{escape(et("avanzato", lingua))}</button>'
+        "</div></div></div>"
+        f'<div data-explain-list-wrap><h2>{escape(et("pronte", lingua))}</h2><div class="explain-grid" data-explain-grid></div>'
+        f'<p data-explain-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
+        '<article data-explain-detail hidden></article>'
+        f'<div class="explain-pending"><h2>{escape(et("non_spiegate", lingua))}</h2>'
+        f'<p class="explain-when">{escape(et("quando", lingua))}</p><ul data-explain-pending></ul>'
+        f'<p data-explain-pending-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
+        '<div class="explain-craft"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
+        f'<div><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
+        f'<button type="button" class="btn accent" disabled aria-describedby="explain-craft-note">{escape(et("vai", lingua))}'
+        f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        f'<span id="explain-craft-note" class="sr-only">{escape(t("in_arrivo_nota_sezione", lingua))}</span></div>'
+        f'<script type="application/json" data-explain-data>{payload}</script></section>'
+    )
+    return pezzo("explainpanel", html)
+
+
 def pezzo(nome, html):
     return f"<!--s:{nome}-->{html}<!--/s:{nome}-->"
 
@@ -307,6 +420,12 @@ def apply(pagina, lingua, app, ai, programmi):
     # il tasto della scheda di una voce AI: «View app» (inglese di Doop) non è una app
     if lingua == "en":
         pagina = re.sub(r'(<button[^>]*data-app-detail="ai-[^"]*"[^>]*>)View app(</button>)', r"\1View details\2", pagina)
+    # 5. la sezione Explain (#213): pannello con i dati ee/spiegazioni, spenta finché la barra la segna «In arrivo»
+    marcatore = '<main class="catalog-detail"'
+    assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
+    pagina = pagina.replace(marcatore, pannello_explain(lingua, app) + marcatore, 1)
+    assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
+    pagina = pagina.replace("</body>", pezzo("explainscript", '<script src="explain.js"></script>') + "</body>", 1)
     return pagina
 
 

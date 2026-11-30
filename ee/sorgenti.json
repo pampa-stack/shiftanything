@@ -6,5 +6,10 @@
   "plausible-ce": {
     "repo": "https://github.com/plausible/analytics",
     "motivo": "Il repo della scheda è quello di deploy (docker compose, nessun tag); il codice e il tag della versione stanno in plausible/analytics."
+  },
+  "outline-vpn": {
+    "tag": "client_macos/v1.23.0-rc.1",
+    "versione": "1.23.0",
+    "motivo": "La versione della scheda (1.23.0) è quella del Mac App Store: in OutlineFoundation/outline-apps non esiste un tag con quel nome, e dopo client_macos/v1.19.5 il client pubblica solo tag rc (letti con gh api il 30 nov 2026). Si spiega il codice del tag rc di macOS, client_macos/v1.23.0-rc.1 (l'unico rc macOS di 1.23.0, commit 40b2a230); non è un tag stabile."
   }
 }

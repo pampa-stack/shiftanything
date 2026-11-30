@@ -130,8 +130,13 @@ pub fn write_atomic(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> 
     };
     let dir = effective.parent().ok_or("no parent folder")?;
     std::fs::create_dir_all(dir).map_err(|e| format!("couldn't create {} ({e})", dir.display()))?;
+    // Keep the replaced file's permissions: the temporary file starts at 0600.
+    let previous = std::fs::metadata(effective).ok().map(|m| m.permissions());
     let mut tmp = tempfile::NamedTempFile::new_in(dir).map_err(|e| format!("couldn't create a temporary file in {} ({e})", dir.display()))?;
     tmp.write_all(bytes).map_err(|e| format!("couldn't write {} ({e})", tmp.path().display()))?;
+    if let Some(permissions) = previous {
+        std::fs::set_permissions(tmp.path(), permissions).map_err(|e| format!("couldn't keep the permissions of {} ({e})", effective.display()))?;
+    }
     tmp.persist(effective).map_err(|e| format!("couldn't replace {} ({e})", effective.display()))?;
     Ok(())
 }

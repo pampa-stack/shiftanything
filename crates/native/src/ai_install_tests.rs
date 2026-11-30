@@ -292,3 +292,15 @@ fn clone_repo_refuses_scp_like_and_other_hosts() {
     assert!(clone_repo("github.com:x/y", &dest, "ai-x--y").is_err());
     assert!(clone_repo("https://github.com.evil.example/x/y", &dest, "ai-x--y").is_err());
 }
+
+#[cfg(unix)]
+#[test]
+fn write_atomic_keeps_the_files_permissions() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("config.json");
+    std::fs::write(&path, "{}").unwrap();
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o640)).unwrap();
+    crate::paths::write_atomic(&path, b"{ }").unwrap();
+    assert_eq!(std::fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o640);
+}

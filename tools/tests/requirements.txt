@@ -1,7 +1,9 @@
 # Pacchetti Python che i test di tools/tests chiedono all'ambiente (#144). Sono dei test, non del prodotto.
-# Si installano con:  python3 -m pip install -r tools/tests/requirements.txt
+# Si installano in un venv (Ubuntu 24.04 e Homebrew rifiutano pip nel Python di sistema, PEP 668):
+#   python3 -m venv .venv-test && .venv-test/bin/pip install -r tools/tests/requirements.txt   (poi si lancia .venv-test/bin/python)
+# Sulle VPS Ubuntu si può anche:  apt install python3-jsonschema python3-cryptography  (versioni di apt, non fissate)
 # L'immagine dei controlli PR (deploy/controlli-pr/Dockerfile) ha gli stessi pacchetti: `cryptography` alla stessa versione di qui
 # (lo controlla test_ambiente_prove.py), `jsonschema` da apt (python3-jsonschema).
 # Licenze, tutte nella lista di standards/licences.md: cryptography Apache-2.0 OR BSD-3-Clause, jsonschema MIT.
 cryptography==50.0.2
-jsonschema>=4.10,<5
+jsonschema==4.10.3  # la stessa di python3-jsonschema nell'immagine (Ubuntu 24.04): stesso comportamento del validatore ovunque

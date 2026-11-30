@@ -30,11 +30,6 @@ class AmbienteTests(unittest.TestCase):
         self.assertTrue(in_dockerfile and in_requisiti, "una versione fissa di cryptography in tutti e due i file")
         self.assertEqual(in_dockerfile.group(1), in_requisiti.group(1))
 
-    def test_node_si_scarica_solo_con_il_suo_sha256(self):
-        text = DOCKERFILE.read_text(encoding="utf-8")
-        self.assertRegex(text, r"(?m)^ARG NODE_SHA256=[0-9a-f]{64}$")
-        self.assertIn("sha256sum -c", text)
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,7 @@ come quella del Pro e di VPS1 (un `core.hooksPath` globale con un `pre-push` che
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,9 +30,16 @@ push = git("push", "-q", str(work / "remoto.git"), "main", cwd=work / "copia", c
 print("hooksPath=" + git("config", "--get", "core.hooksPath", check=False).stdout.strip())
 print("aggiunti=" + ",".join(added))
 print("push=" + str(push.returncode))
+print("autore=" + git("log", "-1", "--format=%an", cwd=work / "copia").stdout.strip())
 """
 
 
+def git_version() -> tuple[int, int]:
+    found = re.search(r"(\d+)\.(\d+)", subprocess.run(["git", "--version"], capture_output=True, text=True, check=False).stdout)
+    return (int(found.group(1)), int(found.group(2))) if found else (0, 0)
+
+
+@unittest.skipIf(git_version() < (2, 32), "serve git 2.32 o più: prima GIT_CONFIG_GLOBAL non esiste e ~/.gitconfig risponde sempre")
 class IsolaGitTests(unittest.TestCase):
     def test_la_configurazione_dell_utente_non_risponde_nei_repo_di_prova(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -52,7 +60,7 @@ class IsolaGitTests(unittest.TestCase):
             (root / "globale").write_text(config)
             work = root / "lavoro"
             work.mkdir()
-            for nome, extra in (("HOME e XDG", {}), ("GIT_CONFIG_GLOBAL", {"GIT_CONFIG_GLOBAL": str(root / "globale")}), ("GIT_DIR ereditato", {"GIT_DIR": str(root / "altrove")})):
+            for nome, extra in (("HOME e XDG", {}), ("GIT_CONFIG_GLOBAL", {"GIT_CONFIG_GLOBAL": str(root / "globale")}), ("variabili di un hook ereditate", {"GIT_DIR": str(root / "altrove"), "GIT_WORK_TREE": str(root / "altrove"), "GIT_INDEX_FILE": str(root / "indice"), "GIT_AUTHOR_NAME": "Altro", "GIT_COMMITTER_EMAIL": "altro@example.org"})):
                 with self.subTest(nome):
                     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
                     env.update({"HOME": str(home), "XDG_CONFIG_HOME": str(xdg), **extra})
@@ -62,6 +70,7 @@ class IsolaGitTests(unittest.TestCase):
                     self.assertEqual(seen["hooksPath"], "", "il hooksPath dell'utente risponde")
                     self.assertEqual(seen["aggiunti"], "a.txt", "l'ignora globale dell'utente nasconde un file")
                     self.assertEqual(seen["push"], "0", "il pre-push dell'utente ha fermato il push")
+                    self.assertEqual(seen["autore"], "prova", "l'identità dell'ambiente ha vinto su quella del test")
                     for cartella in ("remoto.git", "copia"):
                         shutil.rmtree(work / cartella)
 

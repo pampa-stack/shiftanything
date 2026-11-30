@@ -41,3 +41,7 @@ Timer e unità systemd dei controlli PR. Aggiungere Chromium all'immagine (8 tes
 ## Regole del repo che contano
 
 AGENTS.md punto 31: nessun test tolto o indebolito, `skipIf` solo per un programma assente, sempre col motivo. Punto 26: nuove dipendenze solo con licenza ammessa (`cryptography` Apache-2.0 OR BSD-3-Clause, `jsonschema` MIT, Node.js MIT: tutte e tre nella lista). Punto 33: nella PR si dice cosa è girato e cosa no.
+
+## Esito del caso 6 (`german`)
+
+`cargo test -p artcraft-launcher-ui-egui --test german` su VPS2 (30 nov 2026): `german_switches_persists_and_keeps_install_actions` fallisce a `crates/ui-egui/tests/german.rs:262` con `a row below MaterialCraft's` (`.expect` su una riga che non c'è sotto quella di MaterialCraft). Non dipende dalla macchina: il test cerca la riga seguente a MaterialCraft nel catalogo vero, ed è lo stesso difetto del #172 (i test usano app vere come esempio). Causa: di dati/codice, non d'ambiente. Non si tocca qui.

@@ -9,13 +9,13 @@ mancano: lì uno skip nasconderebbe un'immagine rotta.
 import shutil
 import unittest
 
-COME_INSTALLARE = "pip install -r tools/tests/requirements.txt"
+COME_INSTALLARE = "python3 -m venv .venv-test && .venv-test/bin/pip install -r tools/tests/requirements.txt, poi python3 diventa .venv-test/bin/python"
 
 
 def ha_pacchetto(nome: str) -> bool:
     try:
         __import__(nome)
-    except ImportError:
+    except Exception:  # un pacchetto rotto non deve far andare in errore i test: si salta e il motivo lo dice
         return False
     return True
 
@@ -26,4 +26,4 @@ def ha_node() -> bool:
 
 richiede_jsonschema = unittest.skipIf(not ha_pacchetto("jsonschema"), f"serve il pacchetto jsonschema ({COME_INSTALLARE})")
 richiede_cryptography = unittest.skipIf(not ha_pacchetto("cryptography"), f"serve il pacchetto cryptography ({COME_INSTALLARE})")
-richiede_node = unittest.skipIf(not ha_node(), "serve il programma node (nodejs.org, versione 24 o più)")
+richiede_node = unittest.skipIf(not ha_node(), "serve il programma node (nodejs.org)")

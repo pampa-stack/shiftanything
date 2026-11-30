@@ -123,7 +123,7 @@ class Pagine(unittest.TestCase):
         self.assertEqual(sezioni_tauri.main(["--check"]), 0)
         self.assertEqual(etichette_tauri.main(["--check"]), 0)
 
-    def test_catalog_js_e_valido_e_ha_la_logica_di_sezione(self):
+    def test_catalog_js_ha_la_logica_di_sezione(self):
         script = (FRONT / "catalog.js").read_text(encoding="utf-8")
         self.assertIn(sezioni_tauri.MARCA_JS, script)
         self.assertIn("(data.section || 'app') === section", script)

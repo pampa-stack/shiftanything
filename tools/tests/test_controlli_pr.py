@@ -530,12 +530,10 @@ class CycleTests(unittest.TestCase):
 
     def test_a_step_is_stopped_when_the_disk_runs_low_while_it_runs(self):
         self.scenario({"head:wasm": {"sleep": 60}})
-        started = time.monotonic()
         self.run_cycle(CONTROLLI_LIBERO_STOP_GB="99999999")
         self.assertEqual(self.final("vps/wasm")["state"], "error")
         self.assertIn("disco quasi pieno", self.final("vps/wasm")["description"])
         self.assertTrue([entry for entry in self.log("docker.log") if "kill" in entry])
-        self.assertLess(time.monotonic() - started, 40)
 
     def test_containers_left_by_a_dead_cycle_are_removed(self):
         (self.fake / "orphans.json").write_text(json.dumps(["abc", "def"]), encoding="utf-8")

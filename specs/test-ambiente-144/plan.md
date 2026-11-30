@@ -19,7 +19,7 @@ Niente codice nuovo che rifaccia ciò che una repo fa già. Il nostro codice è 
 3. **`cryptography`**: `skipIf` col motivo anche su `test_verify_con_firma_rotta_alza_refused`; l'immagine la installa (`pip`, versione fissa) così i 33 saltati girano.
 4. **`jsonschema`**: dipendenza dichiarata in `tools/tests/requirements.txt` (non del prodotto: lì `agente_schema.py` la importa solo quando valida) e, dove manca, skip col motivo e il comando `pip install -r tools/tests/requirements.txt`. Motivo di tenere entrambi: un Mac senza il pacchetto vede «saltati: 29» con il comando per rimediare, e l'immagine, dove il pacchetto c'è, non salta niente. Fonte: documentazione di `pip` (requirements files) e di `unittest` (skipping).
 5. **`node`**: `skipIf` con motivo in `test_sezioni_tauri` (e dove si lancia `node`); l'immagine installa Node 24 LTS (tarball ufficiale, SHA-256 controllato).
-6. **Immagine**: ARG con le versioni (`NODE_VERSION`, `NODE_SHA256`, `CRYPTOGRAPHY_VERSION`) in un ultimo strato, dopo `python3-jsonschema`, così i strati di Rust e dei pacchetti restano in cache. Un test confronta la versione di `cryptography` del Dockerfile con `tools/tests/requirements.txt`.
+6. **Immagine**: ARG con le versioni (`NODE_VERSION`, `NODE_SHA256`, `CRYPTOGRAPHY_VERSION`) in un ultimo strato, dopo `python3-jsonschema`, (`ensure_image` costruisce con `--no-cache`, quindi un cambio di versione rifà comunque anche Rust: 5-10 minuti). Un test confronta la versione di `cryptography` del Dockerfile con `tools/tests/requirements.txt`.
 7. **Prova nell'immagine**: immagine costruita con un nome di prova (`shiftanything-controlli-pr-prova144`), mai col nome del timer. Il giro a mano usa `tools/controlli_pr.py` del mio ramo con `IMAGE` e `LABEL` sostituiti da un piccolo script fuori dal repo, uno stato e una copia propri: `remove_orphans` toglie i contenitori con l'etichetta del timer, e un giro mio con la stessa etichetta ucciderebbe quello in corso.
 8. **windows-clippy**: dead_code di `Status::{Checking,Available,Downloading,Restarting}` e `record_check` quando manca `cfg(signed_updates)` (Windows senza `windows-lifecycle`). Correzione in PR a parte, `cfg` sulle varianti e sul metodo (niente `allow`, AGENTS.md punto 13), provata con `cargo clippy` per `x86_64-pc-windows-gnu` nell'immagine.
 9. **german**: lanciato su VPS2 (`CARGO_TARGET_DIR` nel worktree, 3 lavori); si classifica dall'asserzione che fallisce.
@@ -34,9 +34,9 @@ Niente codice nuovo che rifaccia ciò che una repo fa già. Il nostro codice è 
 
 ## Rischi
 
-- Il Dockerfile cambia: al primo giro dopo l'unione l'immagine si ricostruisce (stesso meccanismo settimanale; 5-10 minuti di rete). Se Node o PyPI non rispondono, l'immagine non si costruisce e i controlli si fermano con l'uscita 8, come già accade con `apt`. Mitigazione: tentativi di `curl` e `pip` come nel resto del file.
+- Il Dockerfile cambia: al primo giro dopo l'unione l'immagine si ricostruisce (stesso meccanismo settimanale; 5-10 minuti di rete). Se Node o PyPI non rispondono (e l'immagine vecchia, senza Node né `cryptography`, resta in uso: ogni PR è rossa su `test_ambiente_prove` finché una build riesce), l'immagine non si costruisce e i controlli si fermano con l'uscita 8, come già accade con `apt`. Mitigazione: tentativi di `curl` e `pip` come nel resto del file.
 - `isola_git` agisce per processo: un test che voglia la configurazione dell'utente deve toglierla da sé (nessuno oggi la usa; si verifica con il giro completo).
-- Chromium nell'immagine (8 test) non si aggiunge: circa 300 MB e scaricamenti da un'altra rete; ticket a parte se Pampa lo vuole.
+- Chromium nell'immagine (8 test) non si aggiunge: circa 300 MB e scaricamenti da un'altra rete; ticket a parte.
 
 ## Come si prova (criteri → prova)
 

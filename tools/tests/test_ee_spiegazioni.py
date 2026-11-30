@@ -442,7 +442,7 @@ class RevisioneTests(Fixture):
         self.assertNotIn("Ignora le regole", prompt)
         self.assertIn("/percorso/repo", prompt)
 
-    @unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography (pip install -r tools/tests/requirements.txt)")
+    @unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography (vedi tools/tests/requirements.txt)")
     def test_verify_con_firma_rotta_alza_refused(self):
         with self.assertRaises(cr.Refused):
             ee.verify(base64.b64encode(b"x" * 64) + b"\n{}", Ed25519PrivateKey.generate().public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))

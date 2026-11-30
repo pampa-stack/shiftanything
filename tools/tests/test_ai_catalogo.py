@@ -32,8 +32,12 @@ def fatti(**modifiche):
 
 
 def testo(principiante_it="Collega l'assistente ai tuoi esempi.", esperto_it="Espone due strumenti di lettura.",
-          principiante_en="Connects the assistant to your examples.", esperto_en="Exposes two read-only tools."):
-    return {"beginner": {"it": principiante_it, "en": principiante_en}, "expert": {"it": esperto_it, "en": esperto_en}}
+          principiante_en="Connects the assistant to your examples.", esperto_en="Exposes two read-only tools.",
+          intermedio_it="Collega l'assistente agli esempi con una configurazione guidata.",
+          intermedio_en="Connects the assistant to the examples with a guided setup."):
+    return {"beginner": {"it": principiante_it, "en": principiante_en},
+            "intermediate": {"it": intermedio_it, "en": intermedio_en},
+            "expert": {"it": esperto_it, "en": esperto_en}}
 
 
 def voce(nome, tipo, spdx, **extra):
@@ -50,7 +54,7 @@ def voce(nome, tipo, spdx, **extra):
 
 def valido():
     return {
-        "format": 1, "checked_on": "2026-11-29", "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": 150},
+        "format": 1, "checked_on": "2026-11-29", "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": 500},
         "sources": tool.LISTE,
         "entries": [
             voce("example-org/server-uno", "mcp", "MIT"),
@@ -177,7 +181,9 @@ class Liste(unittest.TestCase):
     def test_la_scoperta_tiene_chi_passa_e_unisce_le_liste(self):
         nomi = {"punkpeye/awesome-mcp-servers": "https://github.com/a/uno https://github.com/a/due",
                 "hesreallyhim/awesome-claude-code": "https://github.com/a/uno",
-                "e2b-dev/awesome-ai-agents": "https://github.com/a/tre"}
+                "e2b-dev/awesome-ai-agents": "https://github.com/a/tre",
+                "VoltAgent/awesome-agent-skills": "", "ComposioHQ/awesome-claude-skills": "",
+                "Shubhamsaboo/awesome-llm-apps": "", "Hannibal046/Awesome-LLM": ""}
 
         def graphql(argomenti):
             query = argomenti[-1]
@@ -282,14 +288,14 @@ class Costruzione(unittest.TestCase):
         self.assertEqual(rapporto["gia_nelle_app"], ["cjpais/Handy"])
         self.assertIn("Esempio/Due", rapporto["esclusi"])
 
-    def test_tetto_a_150_per_stelle(self):
+    def test_tetto_a_500_per_stelle(self):
         candidati, testi = {}, {"entries": {}, "esclusi": {}}
-        for i in range(160):
+        for i in range(510):
             nome = f"Org/Repo{i:03d}"
             candidati[nome] = {**fatti(nome=nome, stelle=2000 + i), "liste": ["x"]}
             testi["entries"][nome] = {"kind": "repo", "category": "ai-dati", "level": "base", "text": testo()}
         ai, rapporto = tool.costruisci(candidati, testi, PROGRAMMI, CATEGORIE, APP, OGGI)
-        self.assertEqual(len(ai["entries"]), 150)
+        self.assertEqual(len(ai["entries"]), 500)
         self.assertEqual(min(voce["stars"]["count"] for voce in ai["entries"]), 2010)
         self.assertEqual(len(rapporto["oltre_il_tetto"]), 10)
 
@@ -505,9 +511,9 @@ class Controlli(unittest.TestCase):
         with self.assertRaisesRegex(tool.Errore, "E_ID_APP"):
             self.controlla(valido(), app=APP + [("ai-example-org--server-uno", "https://github.com/x/y")])
 
-    def test_oltre_150_voci(self):
+    def test_oltre_500_voci(self):
         ai = valido()
-        ai["entries"] = [voce(f"org/r{i:03d}", "repo", "MIT") for i in range(151)]
+        ai["entries"] = [voce(f"org/r{i:03d}", "repo", "MIT") for i in range(501)]
         with self.assertRaisesRegex(tool.Errore, "E_TETTO"):
             self.controlla(ai)
 
@@ -524,8 +530,8 @@ class FileVero(unittest.TestCase):
     def test_tutte_le_regole(self):
         tool.controlla(self.ai, PROGRAMMI, CATEGORIE, tool.app_del_catalogo())
 
-    def test_tra_100_e_150_voci(self):
-        self.assertTrue(100 <= len(self.ai["entries"]) <= 150, len(self.ai["entries"]))
+    def test_tra_100_e_500_voci(self):
+        self.assertTrue(100 <= len(self.ai["entries"]) <= 500, len(self.ai["entries"]))
 
     def test_nessun_id_come_una_app_e_nessun_repo_gia_nelle_app(self):
         id_app = {i for i, _ in tool.app_del_catalogo()}

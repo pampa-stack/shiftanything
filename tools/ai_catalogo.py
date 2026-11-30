@@ -33,15 +33,18 @@ PROGRAMMI = CORE / "ai-programmi.json"
 CATEGORIE = CORE / "ai-categorie.json"
 CURATED = CORE / "curated.json"
 
-LISTE = ["punkpeye/awesome-mcp-servers", "hesreallyhim/awesome-claude-code", "e2b-dev/awesome-ai-agents"]
+LISTE = ["punkpeye/awesome-mcp-servers", "hesreallyhim/awesome-claude-code", "e2b-dev/awesome-ai-agents",
+         "VoltAgent/awesome-agent-skills", "ComposioHQ/awesome-claude-skills", "Shubhamsaboo/awesome-llm-apps",
+         "Hannibal046/Awesome-LLM"]
 MIN_STELLE = 1000  # «oltre»: 1.000 esatte non bastano
 MESI = 6
-TETTO = 150
+TETTO = 500
 LOTTO = 60
 MAX_ELENCO = 8 * 1024 * 1024
 TIPI = ("repo", "mcp", "skill")
 LIVELLI = ("base", "avanz")
 MAX_PRINCIPIANTE = 90  # la card mostra 2 righe di testo (circa 45 caratteri l'una): oltre si taglia con «…»
+MAX_INTERMEDIO = 200  # #207: il livello intermedio sta tra la card e il testo esperto
 MAX_ESPERTO = 420
 RISERVATI = {
     "sponsors", "topics", "orgs", "marketplace", "features", "apps", "settings", "login", "about", "pricing",
@@ -210,7 +213,7 @@ def controlla(ai, programmi, categorie, app_curate):
         if bool(voce.get("copyleft")) != e_copyleft(spdx):
             no("E_COPYLEFT", f"{etichetta}: copyleft non segnalato giusto per {spdx!r}")
         testi = voce.get("text", {})
-        for livello, massimo in (("beginner", MAX_PRINCIPIANTE), ("expert", MAX_ESPERTO)):
+        for livello, massimo in (("beginner", MAX_PRINCIPIANTE), ("intermediate", MAX_INTERMEDIO), ("expert", MAX_ESPERTO)):
             for lingua in ("it", "en"):
                 valore = testi.get(livello, {}).get(lingua)
                 if not isinstance(valore, str) or not valore.strip() or len(valore) > massimo:
@@ -277,7 +280,7 @@ def costruisci(candidati, testi, programmi, categorie, app_curate, oggi):
     copiati = []
     for voce in voci:
         fonti = candidati_fonti(candidati, voce["repo"])
-        for livello in ("beginner", "expert"):
+        for livello in ("beginner", "intermediate", "expert"):
             for lingua in ("it", "en"):
                 if testo_copiato(voce["text"][livello][lingua], fonti):
                     copiati.append(f"{voce['id']} ({livello}/{lingua})")

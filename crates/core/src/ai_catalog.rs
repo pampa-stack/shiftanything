@@ -13,9 +13,11 @@ use std::{collections::BTreeSet, sync::OnceLock};
 /// «Over»: exactly 1,000 stars is not enough.
 pub const MIN_STARS_EXCLUSIVE: u64 = 1000;
 pub const MAX_AGE_MONTHS: i32 = 6;
-pub const CAP: usize = 150;
+pub const CAP: usize = 500;
 /// A card shows two lines of text (about 45 characters each): longer is cut with an ellipsis.
 pub const MAX_BEGINNER: usize = 90;
+/// #207: the intermediate level sits between the card text and the expert text.
+pub const MAX_INTERMEDIATE: usize = 200;
 pub const MAX_EXPERT: usize = 420;
 const KINDS: [&str; 3] = ["repo", "mcp", "skill"];
 const LEVELS: [&str; 2] = ["base", "avanz"];
@@ -69,6 +71,7 @@ pub struct Compatible {
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Texts {
     pub beginner: Text,
+    pub intermediate: Text,
     pub expert: Text,
 }
 #[derive(Debug, Deserialize, Serialize)]
@@ -286,7 +289,11 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
         if entry.copyleft != spdx.is_some_and(is_copyleft) {
             return no("E_COPYLEFT", format!("{id}: copyleft non segnalato giusto per {spdx:?}"));
         }
-        for (level, text, max) in [("beginner", &entry.text.beginner, MAX_BEGINNER), ("expert", &entry.text.expert, MAX_EXPERT)] {
+        for (level, text, max) in [
+            ("beginner", &entry.text.beginner, MAX_BEGINNER),
+            ("intermediate", &entry.text.intermediate, MAX_INTERMEDIATE),
+            ("expert", &entry.text.expert, MAX_EXPERT),
+        ] {
             for (language, value) in [("it", &text.it), ("en", &text.en)] {
                 if value.trim().is_empty() || value.chars().count() > max {
                     return no("E_TESTO", format!("{id}: testo {level}/{language} mancante, vuoto o oltre {max} caratteri"));
@@ -359,7 +366,7 @@ mod tests {
     }
 
     #[test]
-    fn the_real_file_follows_every_rule_and_has_between_100_and_150_entries() {
+    fn the_real_file_follows_every_rule_and_stays_within_the_cap() {
         let catalog = catalog().expect("ai.json");
         assert!((100..=CAP).contains(&catalog.entries.len()), "{} entries", catalog.entries.len());
     }
@@ -435,7 +442,11 @@ mod tests {
                     .iter()
                     .map(|c| Compatible { program: c.program.clone(), feature: c.feature.clone(), source: c.source.clone() })
                     .collect(),
-                text: Texts { beginner: Text { it: "a".into(), en: "a".into() }, expert: Text { it: "a".into(), en: "a".into() } },
+                text: Texts {
+                    beginner: Text { it: "a".into(), en: "a".into() },
+                    intermediate: Text { it: "a".into(), en: "a".into() },
+                    expert: Text { it: "a".into(), en: "a".into() },
+                },
             });
         }
         let error = check(&many, programs().unwrap(), categories().unwrap(), &[]).unwrap_err();

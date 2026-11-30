@@ -14,6 +14,8 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 sys.path.insert(0, str(ROOT / "tools" / "tests"))
 
 import controlli_catture_pr as runner  # noqa: E402

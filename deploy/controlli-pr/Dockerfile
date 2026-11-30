@@ -34,3 +34,26 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-jsonschema python3-pydantic gnupg procps \
  && rm -rf /var/lib/apt/lists/*
+
+# Programmi e pacchetti che i test di tools/tests chiedono all'ambiente (#144), a versione fissa: senza, quei test saltano e il passo
+# `test-python` risulterebbe verde senza averli fatti girare (46 saltati il 30 nov 2026, 33 per cryptography). Ultimo strato; ma `ensure_image` costruisce con `--no-cache`: cambiare
+# una versione rifà comunque tutto. Le versioni stanno in tools/tests/requirements.txt (cryptography, controllata da
+# tools/tests/test_ambiente_prove.py); Node è la LTS 24 (https://nodejs.org/en/about/previous-releases), con l'SHA-256 di
+# https://nodejs.org/dist/v<la versione dell'ARG>/SHASUMS256.txt scritto qui sotto: il file scaricato si controlla contro questa riga, non contro un'altra
+# letta dalla rete. Per aggiornarli si cambiano le tre righe ARG insieme.
+ARG NODE_VERSION=24.22.3
+ARG NODE_SHA256=4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb
+ARG CRYPTOGRAPHY_VERSION=50.0.2
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends xz-utils \
+ && rm -rf /var/lib/apt/lists/* \
+ && curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 300 -o /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
+ && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
+ && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner \
+ && rm /tmp/node.tar.xz \
+ && node --version
+# Un venv con i pacchetti di apt visibili (jsonschema, pydantic) e cryptography fissato (PEP 668: niente pip nel Python di sistema).
+RUN python3 -m venv --system-site-packages /opt/test-venv \
+ && /opt/test-venv/bin/python -m pip install --no-cache-dir --retries 5 --timeout 30 "cryptography==${CRYPTOGRAPHY_VERSION}" \
+ && chmod -R a+rX /opt/test-venv
+ENV PATH=/opt/test-venv/bin:$PATH

@@ -3,9 +3,13 @@
 import fcntl
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMAND = ROOT / "deploy" / "controlli-pr.sh"

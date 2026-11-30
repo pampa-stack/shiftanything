@@ -182,10 +182,11 @@ nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda
 
 - **Livelli: tre ovunque.** Principiante, Intermedio ed Esperto, con gli stessi nomi, nel selettore
   delle spiegazioni della sezione AI, nel livello di ogni voce (etichetta e filtro) e nello Starter kit.
-  I dati della sezione AI che oggi hanno due livelli vanno portati a tre (#115, #118).
-- **Classifica AI e voci AI per gli agenti** vanno avanti come nella sezione App (#134, #133).
-- **SH*FTER: la percentuale resta com'è** (regola (d) della PR #131): si calcola anche con una sola
-  funzione provata, con «Da verificare: n» accanto. Nessuna soglia minima (#85).
+  Le tavole 03 su Doop mostrano solo Principiante ed Esperto: la variante Intermedio è da disegnare.
+- **Classifica AI** (#134) e **voci AI nell'elenco firmato e in `search_apps`** (#133) vanno avanti
+  come nella sezione App.
+- **SH*FTER: la percentuale resta com'è**, anche con una sola funzione provata: la regola non
+  cambia (#85).
 
 ## Stati vuoti ed errori
 
@@ -253,7 +254,7 @@ Calcolo WCAG fatto sui valori dei token:
 ## Testi IT / EN da tradurre
 
 Testi nuovi principali; le schede e i testi già presenti in `it.html` / `en.html` restano. Le
-spiegazioni delle voci (principiante ed esperto) e quelle di Explain si scrivono in tutte e due le lingue
+spiegazioni delle voci (principiante, intermedio ed esperto) e quelle di Explain si scrivono in tutte e due le lingue
 nel catalogo.
 
 | Italiano | English |
@@ -263,7 +264,7 @@ nel catalogo.
 | Installati · n | Installed · n |
 | Starter kit | Starter kits |
 | Cerca repo, MCP o skill… | Search repos, MCP servers or skills… |
-| Spiegazioni: Principiante · Esperto | Explanations: Beginner · Expert |
+| Spiegazioni: Principiante · Intermedio · Esperto | Explanations: Beginner · Intermediate · Expert |
 | Tutto · Repo · MCP · Skill | All · Repos · MCP · Skills |
 | Categoria · Autore · Stelle · Livello · Programma supportato | Category · Author · Stars · Level · Supported app |
 | Oltre 1.000 stelle | Over 1,000 stars |

@@ -1,6 +1,6 @@
 # La sezione AI del catalogo (#114, #115)
 
-La sezione AI elenca 471 repo, server MCP e skill per l'AI, con le stesse schede della sezione App (stessi componenti, altri dati).
+La sezione AI elenca 461 repo, server MCP e skill per l'AI, con le stesse schede della sezione App (stessi componenti, altri dati).
 Questa è la **parte dati** del passo 1 (#115): catalogo, programmi, testi, script con i filtri, sentinella e il test che ogni voce
 genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a schermo, tasto Installa «in arrivo») seguono
 `specs/sezioni-nuove/DESIGN.md` e arrivano con la seconda PR; nessuna pagina cambia in questa.
@@ -9,7 +9,7 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
 
 | File | Cosa è | Chi lo scrive |
 |---|---|---|
-| `crates/core/ai.json` | Le 471 voci, lette dal modulo `crates/core/src/ai_catalog.rs` e incorporate nell'app | `tools/ai_catalogo.py costruisci` (mai a mano) |
+| `crates/core/ai.json` | Le 461 voci, lette dal modulo `crates/core/src/ai_catalog.rs` e incorporate nell'app | `tools/ai_catalogo.py costruisci` (mai a mano) |
 | `crates/core/ai-testi.json` | Per ogni voce: tipo, categoria, livello e i testi (principiante, intermedio ed esperto, IT ed EN); le quote per categoria e le voci escluse con il motivo | noi, a mano |
 | `crates/core/ai-programmi.json` | I programmi e la pagina ufficiale che dice che supportano MCP o skill | noi, a mano, con la data di verifica |
 | `crates/core/ai-categorie.json` | Le 15 categorie «per funzione o abilità» | noi |
@@ -19,8 +19,11 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
 
 - **Filtro**: oltre 1.000 stelle (1.000 esatte no), ultimo commit del ramo principale negli ultimi 6 mesi, né archiviato né
   fork. È la stessa funzione (`passa_filtro`) per `scopri`, `aggiorna` e `check`.
-- **Tetto**: 500 voci; la selezione è per quote per categoria (`quote` in `ai-testi.json`, somma 471 il 30 nov 2026), così
+- **Tetto**: 500 voci; la selezione è per quote per categoria (`quote` in `ai-testi.json`, somma 461 il 30 nov 2026), così
   `costruisci` riproduce la stessa scelta. Il filtro, letto alla fonte il 30 nov 2026, dava 942 repo sopra soglia.
+- **Fuori per regola editoriale**: le repo il cui scopo principale è aggirare le regole di una piattaforma (download senza
+  watermark, raccolta massiva di dati, anti-bot, CAPTCHA solver, bypass di verifiche) o copiare il lavoro altrui (clonare
+  siti, design o video) restano fuori con il motivo in `ai-testi.json` (`esclusi`), anche se passano il filtro.
 - **Fonti per scoprire**: le 7 liste awesome in `crates/core/ai.json` (`sources`), la ricerca GitHub per topic e i nomi
   espliciti dei ticket. Se ne estraggono solo i link `github.com/proprietario/repo`; il testo delle liste è un dato e non
   entra nelle schede. Il README di punkpeye è di 1,8 MB: l'API «raw» lo taglia a 512.000 byte, lo script lo legge dal blob git.

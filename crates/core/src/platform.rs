@@ -472,6 +472,30 @@ fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kin
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    pick_asset_inner(release, stems, platform, kinds, false)
+}
+
+/// [`pick_asset`] for a copy that is already installed (#204): the offer gate
+/// ([`recipe_platform_verified`]) does not apply, so an installed app keeps its updates on a
+/// system where it is no longer offered to new installs. The package rules still apply: only a
+/// package that matches the platform's tokens (for example a universal macOS build on Intel) is
+/// picked, and nothing is picked where no compatible package exists.
+pub fn pick_asset_for_update<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+) -> Option<(&'a Asset, PackageKind)> {
+    pick_asset_inner(release, stems, platform, kinds, true)
+}
+
+fn pick_asset_inner<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+    for_update: bool,
+) -> Option<(&'a Asset, PackageKind)> {
     use crate::curated::{
         ACTIVITYWATCH, AUDACITY, CRYPTOMATOR, DRAWIO, ENTE_AUTH, HANDBRAKE, IINA, JOPLIN, KEEPASSXC, KOPIA, LOCALSEND, MEETILY, NEOVIDE, OBS_STUDIO,
         PINTA, RIZZO_PII, SHOTCUT, STATS, TERMIX, TRANSMISSION, WHISPERING, ZED,
@@ -479,7 +503,7 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
 
     use crate::curated::NEXTCLOUD_DESKTOP;
 
-    if !recipe_platform_verified(stems, platform) {
+    if !for_update && !recipe_platform_verified(stems, platform) {
         return None;
     }
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
@@ -865,7 +889,7 @@ const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 22] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 37] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -888,6 +912,23 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 22] = [
     ("codenomad", &[VERIFIED_ON_LINUX]),
     ("chainner", &[VERIFIED_ON_LINUX]),
     ("rescuezilla", &[VERIFIED_ON_LINUX]),
+    // The 15 official Craft apps (#204): offered only where the verified list proves them
+    // (Windows x64, Mac arm64, Linux x64), not on Mac Intel, Linux arm64 or FreeBSD.
+    ("photocraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("vectorcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("filmcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("lightcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("pdfcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("effectcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("anicraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("designcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("figcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("soundcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("wordcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("deckcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("cadcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("gridcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("texturecraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
 ];
 
 fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
@@ -1295,31 +1336,13 @@ mod tests {
         Platform { os: Os::FreeBsd, arch: Arch::Arm64 },
     ];
 
-    /// The 15 official Craft apps are offered on Mac Intel, Linux arm64 and FreeBSD through packages named by the
-    /// launcher's own convention, and the verified list has no entry there. Taking those systems away from users who may
-    /// run them today is a product decision, not a fix (#149). The tests that only need an app with no receipts
-    /// use `catalog::EXAMPLE_APP` (#172), so taking a system away from MaterialCraft or MailCraft moves only the tests that
-    /// name them.
+    /// The 15 official Craft apps left this list in #204: they are offered only where the verified list
+    /// proves them (see `VERIFIED_SYSTEMS`). MaterialCraft and MailCraft stay here for now: the example app
+    /// (#172, PR #199) freed the tests that only needed any app, but the tests that go through the catalog's
+    /// own list (discovery, `Command::Configure`, the version window) still name them on Windows, where
+    /// neither is on the verified list. Moving those tests is what takes them out of this list.
     /// The list only shrinks: a name that no longer offers an unproven system fails `the_written_exceptions_are_still_needed`.
-    const SUITE_OFFERED_WITHOUT_LIST: [&str; 17] = [
-        "photocraft",
-        "vectorcraft",
-        "filmcraft",
-        "lightcraft",
-        "pdfcraft",
-        "effectcraft",
-        "anicraft",
-        "designcraft",
-        "figcraft",
-        "soundcraft",
-        "wordcraft",
-        "deckcraft",
-        "cadcraft",
-        "gridcraft",
-        "texturecraft",
-        "materialcraft",
-        "mailcraft",
-    ];
+    const SUITE_OFFERED_WITHOUT_LIST: [&str; 2] = ["materialcraft", "mailcraft"];
 
     #[test]
     fn no_card_offers_a_system_without_a_recipe_and_a_proof() {
@@ -1358,6 +1381,76 @@ mod tests {
             for platform in EVERY_SYSTEM {
                 assert_eq!(recipe_platform_verified(&stems, platform), proven(&list, app, platform), "{id} on {platform:?}");
             }
+        }
+    }
+
+    /// The 15 official Craft apps (#204), in the order `VERIFIED_SYSTEMS` names them.
+    const OFFICIAL_CRAFT_APPS: [&str; 15] = [
+        "photocraft",
+        "vectorcraft",
+        "filmcraft",
+        "lightcraft",
+        "pdfcraft",
+        "effectcraft",
+        "anicraft",
+        "designcraft",
+        "figcraft",
+        "soundcraft",
+        "wordcraft",
+        "deckcraft",
+        "cadcraft",
+        "gridcraft",
+        "texturecraft",
+    ];
+
+    #[test]
+    fn the_official_craft_apps_are_offered_only_where_the_list_proves_them() {
+        let list = verified_list();
+        for id in OFFICIAL_CRAFT_APPS {
+            assert!(!SUITE_OFFERED_WITHOUT_LIST.contains(&id), "{id} is still a written exception");
+            let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog"));
+            let stems: Vec<&str> = app.stems().collect();
+            for platform in EVERY_SYSTEM {
+                assert_eq!(recipe_platform_verified(&stems, platform), proven(&list, app, platform), "{id} on {platform:?}");
+                assert_eq!(offered_on(id, &stems, platform), proven(&list, app, platform), "{id} offered on {platform:?}");
+            }
+            // Named systems of the ticket: nothing on Mac Intel, Linux arm64 or FreeBSD; the proven three stay.
+            for platform in [
+                Platform { os: Os::MacOs, arch: Arch::X64 },
+                Platform { os: Os::Linux, arch: Arch::Arm64 },
+                Platform { os: Os::FreeBsd, arch: Arch::X64 },
+                Platform { os: Os::FreeBsd, arch: Arch::Arm64 },
+            ] {
+                assert!(!offered_on(id, &stems, platform), "{id} offered on {platform:?} without a proof");
+            }
+            for platform in [
+                Platform { os: Os::Windows, arch: Arch::X64 },
+                Platform { os: Os::MacOs, arch: Arch::Arm64 },
+                Platform { os: Os::Linux, arch: Arch::X64 },
+            ] {
+                assert!(offered_on(id, &stems, platform), "{id} no longer offered on {platform:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn an_installed_official_app_keeps_its_update_where_it_is_no_longer_offered() {
+        // PhotoCraft's cycled universal image (mac_receipts) is the package an Intel copy updates with.
+        let receipt = crate::mac_receipts::RECEIPTS.iter().find(|r| r.repo == "storytold/photocraft").expect("a PhotoCraft receipt");
+        let release = Release {
+            version: crate::version::parse(receipt.tag.trim_start_matches('v')),
+            tag: receipt.tag.to_string(),
+            assets: vec![crate::mac_receipts::asset_of(receipt)],
+            ..Release::default()
+        };
+        let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
+        assert!(pick_asset(&release, &["photocraft"], intel, &[PackageKind::Dmg]).is_none(), "no new install on Mac Intel");
+        let (asset, kind) = pick_asset_for_update(&release, &["photocraft"], intel, &[PackageKind::Dmg]).expect("an installed copy still updates");
+        assert_eq!(asset.name, receipt.name);
+        assert_eq!(kind, PackageKind::Dmg);
+        // Where no compatible package exists, an update picks nothing either.
+        for platform in [Platform { os: Os::Linux, arch: Arch::Arm64 }, Platform { os: Os::FreeBsd, arch: Arch::X64 }] {
+            assert!(pick_asset_for_update(&release, &["photocraft"], platform, platform.download_kinds()).is_none(), "{platform:?}");
         }
     }
 
@@ -2310,22 +2403,24 @@ mod tests {
 
     #[test]
     fn freebsd_picks_the_tarball_for_the_processor() {
-        // SoundCraft v0.10.0's GitHub metadata, trimmed to its FreeBSD tarballs.
-        let r = crate::release::parse_github_release(include_str!("../tests/fixtures/soundcraft-release.json"), "storytold/soundcraft").unwrap();
+        // SoundCraft v0.10.0's GitHub metadata, trimmed to its FreeBSD tarballs, renamed to the
+        // example app (#172): SoundCraft itself is no longer offered on FreeBSD (#204).
+        let json = include_str!("../tests/fixtures/soundcraft-release.json").replace("soundcraft", EXAMPLE);
+        let r = crate::release::parse_github_release(&json, &format!("storytold/{EXAMPLE}")).unwrap();
         let pick = |arch| {
             let platform = Platform { os: Os::FreeBsd, arch };
-            pick_asset(&r, &["soundcraft"], platform, platform.default_kinds()).map(|(a, k)| (a.name.as_str(), k))
+            pick_asset(&r, &[EXAMPLE], platform, platform.default_kinds()).map(|(a, k)| (a.name.as_str(), k))
         };
-        assert_eq!(pick(Arch::X64), Some(("soundcraft-0.10.0-freebsd-x86_64.tar.gz", PackageKind::TarGz)));
-        assert_eq!(pick(Arch::Arm64), Some(("soundcraft-0.10.0-freebsd-aarch64.tar.gz", PackageKind::TarGz)));
+        assert_eq!(pick(Arch::X64), Some(("examplecraft-0.10.0-freebsd-x86_64.tar.gz", PackageKind::TarGz)));
+        assert_eq!(pick(Arch::Arm64), Some(("examplecraft-0.10.0-freebsd-aarch64.tar.gz", PackageKind::TarGz)));
         for arch in [Arch::X86, Arch::Riscv64] {
             assert_eq!(pick(arch), None);
         }
         // An x86_64 machine never takes the ARM tarball, nor an ARM machine the x86_64 one.
-        let only_arm = release(&["soundcraft-0.10.0-freebsd-aarch64.tar.gz"]);
-        assert_eq!(pick_asset(&only_arm, &["soundcraft"], Platform { os: Os::FreeBsd, arch: Arch::X64 }, &[PackageKind::TarGz]), None);
-        let only_x64 = release(&["soundcraft-0.10.0-freebsd-x86_64.tar.gz"]);
-        assert_eq!(pick_asset(&only_x64, &["soundcraft"], Platform { os: Os::FreeBsd, arch: Arch::Arm64 }, &[PackageKind::TarGz]), None);
+        let only_arm = release(&["examplecraft-0.10.0-freebsd-aarch64.tar.gz"]);
+        assert_eq!(pick_asset(&only_arm, &[EXAMPLE], Platform { os: Os::FreeBsd, arch: Arch::X64 }, &[PackageKind::TarGz]), None);
+        let only_x64 = release(&["examplecraft-0.10.0-freebsd-x86_64.tar.gz"]);
+        assert_eq!(pick_asset(&only_x64, &[EXAMPLE], Platform { os: Os::FreeBsd, arch: Arch::Arm64 }, &[PackageKind::TarGz]), None);
     }
 
     #[test]
@@ -2403,18 +2498,17 @@ mod tests {
 
     #[test]
     fn picks_the_native_build_first_and_falls_back_to_emulation() {
-        let r = release(PHOTO);
-        let pick = |os, arch, kinds: &[PackageKind]| pick_asset(&r, &["photocraft"], Platform { os, arch }, kinds).map(|(a, _)| a.name.clone());
-        // PhotoCraft installs only a reviewed image on macOS (#123); the example app, which never
-        // has one, takes the universal build of the same list.
+        // The generic rule, on the example app (#172): PhotoCraft itself is offered only where
+        // the verified list proves it (#204) and installs only a reviewed image on macOS (#123).
         let names: Vec<String> = PHOTO.iter().map(|name| name.replace("photocraft", EXAMPLE)).collect();
-        let mac = release(&names.iter().map(String::as_str).collect::<Vec<_>>());
-        let mac_pick = pick_asset(&mac, &[EXAMPLE], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]);
+        let r = release(&names.iter().map(String::as_str).collect::<Vec<_>>());
+        let pick = |os, arch, kinds: &[PackageKind]| pick_asset(&r, &[EXAMPLE], Platform { os, arch }, kinds).map(|(a, _)| a.name.clone());
+        let mac_pick = pick_asset(&r, &[EXAMPLE], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]);
         assert_eq!(mac_pick.map(|(a, _)| a.name.as_str()), Some("examplecraft-0.5.0-macos-universal.dmg"));
-        assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::AppImage]).as_deref(), Some("photocraft-0.5.0-linux-aarch64.AppImage"));
+        assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::AppImage]).as_deref(), Some("examplecraft-0.5.0-linux-aarch64.AppImage"));
         assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::TarGz]), None);
-        assert_eq!(pick(Os::Linux, Arch::Riscv64, &[PackageKind::TarGz]).as_deref(), Some("photocraft-0.5.0-linux-riscv64.tar.gz"));
-        assert_eq!(pick(Os::FreeBsd, Arch::X64, &[PackageKind::TarGz]).as_deref(), Some("photocraft-0.5.0-freebsd-x86_64.tar.gz"));
+        assert_eq!(pick(Os::Linux, Arch::Riscv64, &[PackageKind::TarGz]).as_deref(), Some("examplecraft-0.5.0-linux-riscv64.tar.gz"));
+        assert_eq!(pick(Os::FreeBsd, Arch::X64, &[PackageKind::TarGz]).as_deref(), Some("examplecraft-0.5.0-freebsd-x86_64.tar.gz"));
         let windows = release(&["generic-0.5.0-windows-x64.msi", "generic-0.5.0-windows-x86.msi", "generic-0.5.0-windows-x64-portable.zip"]);
         let pick_windows = |arch, kinds: &[PackageKind]| {
             pick_asset(&windows, &["generic"], Platform { os: Os::Windows, arch }, kinds).map(|(asset, _)| asset.name.as_str())
@@ -2428,18 +2522,18 @@ mod tests {
 
         let p_riscv = Platform { os: Os::Linux, arch: Arch::Riscv64 };
         assert_eq!(
-            pick_asset(&r, &["photocraft"], p_riscv, p_riscv.default_kinds()).map(|(a, _)| a.name.clone()).as_deref(),
-            Some("photocraft-0.5.0-linux-riscv64.tar.gz")
+            pick_asset(&r, &[EXAMPLE], p_riscv, p_riscv.default_kinds()).map(|(a, _)| a.name.clone()).as_deref(),
+            Some("examplecraft-0.5.0-linux-riscv64.tar.gz")
         );
         assert_eq!(
-            pick_asset(&r, &["photocraft"], p_riscv, p_riscv.download_kinds()).map(|(a, _)| a.name.clone()).as_deref(),
-            Some("photocraft-0.5.0-linux-riscv64.tar.gz")
+            pick_asset(&r, &[EXAMPLE], p_riscv, p_riscv.download_kinds()).map(|(a, _)| a.name.clone()).as_deref(),
+            Some("examplecraft-0.5.0-linux-riscv64.tar.gz")
         );
         let r_riscv_deb =
-            release(&["photocraft-0.5.0-linux-riscv64.tar.gz", "photocraft-0.5.0-linux-riscv64.deb", "photocraft-0.5.0-linux-riscv64.rpm"]);
+            release(&["examplecraft-0.5.0-linux-riscv64.tar.gz", "examplecraft-0.5.0-linux-riscv64.deb", "examplecraft-0.5.0-linux-riscv64.rpm"]);
         assert_eq!(
-            pick_asset(&r_riscv_deb, &["photocraft"], p_riscv, p_riscv.download_kinds()).map(|(a, _)| a.name.clone()).as_deref(),
-            Some("photocraft-0.5.0-linux-riscv64.deb")
+            pick_asset(&r_riscv_deb, &[EXAMPLE], p_riscv, p_riscv.download_kinds()).map(|(a, _)| a.name.clone()).as_deref(),
+            Some("examplecraft-0.5.0-linux-riscv64.deb")
         );
     }
 

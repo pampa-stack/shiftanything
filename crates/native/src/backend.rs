@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use artcraft_launcher_core::catalog::{LAUNCHER, LAUNCHER_ID};
 use artcraft_launcher_core::feed::{Feed, FeedAnswer};
-use artcraft_launcher_core::platform::{Arch, Os, Platform, pick_asset};
+use artcraft_launcher_core::platform::{Arch, Os, Platform, pick_asset, pick_asset_for_update};
 use artcraft_launcher_core::protocol::{
     Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, Origin, PAUSED_BY_CONNECTION,
     PERMISSION_DECLINED, PausedDownload, Source, VersionTrack, is_paused,
@@ -2402,7 +2402,12 @@ fn planned_asset_on(
             None => install::choose_kinds(app, existing, record, &options.kinds),
         }
     };
-    pick_asset(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
+    // A copy that is already installed keeps its updates where the app is no longer offered (#204).
+    if existing.is_some() {
+        pick_asset_for_update(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
+    } else {
+        pick_asset(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
+    }
 }
 
 /// Tells the UI whether installing `app` would go ahead now ([`Event::Installable`]): the same
@@ -5547,6 +5552,28 @@ mod tests {
 
         publish_detected(app, None, &backend.shared, Some(platform));
         assert_eq!(told_of(app.id, backend.poll()), ["detected"], "removed: no answer");
+    }
+
+    /// #204: PhotoCraft is no longer offered on Mac Intel, but a copy already installed there
+    /// keeps its update (the cycled universal image), and removal needs no package at all.
+    #[test]
+    fn an_installed_official_app_keeps_its_update_where_it_is_not_offered() {
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let platform = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let dir = tempfile::tempdir().unwrap();
+        let mut backend = backend_for(app, dir.path(), platform, None);
+        system_installs(&backend, vec![PackageKind::Dmg]);
+        let receipt = artcraft_launcher_core::mac_receipts::RECEIPTS.iter().find(|r| r.repo == "storytold/photocraft").unwrap();
+        let latest = Release {
+            version: artcraft_launcher_core::version::parse(receipt.tag.trim_start_matches('v')),
+            tag: receipt.tag.to_string(),
+            assets: vec![artcraft_launcher_core::mac_receipts::asset_of(receipt)],
+            ..Release::default()
+        };
+        publish_latest(app, LatestRelease::Found(latest), Origin::GitHub, &backend.shared, Some(platform));
+        assert_eq!(told_of(app.id, backend.poll()), ["latest"], "not installed: no update answer, and no new offer");
+        publish_detected(app, Some(copy_of("0.23.0", InstallSource::Launcher, "/Applications/PhotoCraft.app")), &backend.shared, Some(platform));
+        assert_eq!(told_of(app.id, backend.poll()), ["installable true", "detected"], "installed: the update still goes ahead");
     }
 
     /// The launcher offers to replace itself only when this copy can update itself and the newer

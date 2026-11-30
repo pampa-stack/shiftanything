@@ -1,6 +1,7 @@
 //! Local desktop launcher with approved native lifecycle operations.
 #![cfg_attr(all(target_os = "windows", not(debug_assertions)), windows_subsystem = "windows")]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+mod ai_install;
 mod app_restart;
 mod catalog_links;
 mod catalog_list;
@@ -279,6 +280,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .invoke_handler(tauri::generate_handler![
             catalog_snapshot,
             ai_snapshot,
+            ai_install::ai_install_states,
+            ai_install::ai_install_overview,
+            ai_install::ai_install,
+            ai_install::ai_remove,
+            ai_install::ai_undo,
+            ai_install::ai_choose_folder,
+            ai_install::ai_open_folder,
             media::fetch_catalog_media,
             discovery_data,
             github_stats::project_stats,

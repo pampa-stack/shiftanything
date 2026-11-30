@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "f9e7a3756cc60eb6b22664825be5dbbf3e48d652",
-  "content_sha256": "50a5b1117d17e7cba18430ead76aff84f8b223fdf38b03f4b243402672edaae3"
+  "content_sha256": "5190ee8746c1c5460c8ec610851cd61d88916914bab1de126cac0c522fd37ea6"
  },
  "commit": "f9e7a3756cc60eb6b22664825be5dbbf3e48d652",
  "faq": [
@@ -37,8 +37,8 @@
   },
   {
    "answer": {
-    "en": "The local database sits in the app's support folder, in the file ConfCore.realm on your Mac. If you turn on iCloud sync in the version that includes it, favorites, bookmarks and progress are synced across your Macs. The app asks a remote service for news and other data through AppleAPIClient, and automatic update checks use a feed on GitHub. In the files I reviewed I found no usage statistics or telemetry, but I did not read the whole repository.",
-    "it": "Il database locale sta nella cartella di supporto dell'app, nel file ConfCore.realm sul tuo Mac. Se attivi la sincronizzazione iCloud nella versione che la include, preferiti, segnalibri e progressi vengono sincronizzati tra i tuoi Mac. L'app chiede notizie e altri dati a un servizio remoto tramite AppleAPIClient, e il controllo automatico degli aggiornamenti usa un feed su GitHub. Nei file che ho esaminato non ho trovato invii di statistiche d'uso o telemetria, ma non ho letto tutto il repository."
+    "en": "The local database is the file ConfCore.realm in the app's support folder, on the Mac. Downloaded videos are saved by default in ~/Library/Application Support/WWDC. The data comes from a remote service: the README says ConfCore, the data layer, deals with Apple's WWDC API. Update checks use a feed on GitHub.",
+    "it": "Il database locale è il file ConfCore.realm nella cartella di supporto dell'app, sul Mac. I video scaricati sono salvati di default in ~/Library/Application Support/WWDC. I dati arrivano da un servizio remoto: il README dice che ConfCore, la parte che gestisce i dati, si occupa dell'«Apple's WWDC API». Il controllo aggiornamenti usa un feed su GitHub."
    },
    "cites": [
     {
@@ -48,16 +48,16 @@
      "quote": "let filePath = supportPath + \"/ConfCore.realm\""
     },
     {
-     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
-     "lines": "47",
-     "path": "README.md",
-     "quote": "Enable the iCloud sync feature in preferences"
+     "blob": "6ce932cc87bcb03ffe735d580563c262106d9b46",
+     "lines": "26",
+     "path": "WWDC/Preferences.swift",
+     "quote": "NSString.path(withComponents: [NSHomeDirectory(), \"Library\", \"Application Support\", \"WWDC\"])"
     },
     {
-     "blob": "42ad3ca36259eaa0e10c5748b2ca6507da905ef5",
-     "lines": "169",
-     "path": "Packages/ConfCore/ConfCore/AppleAPIClient.swift",
-     "quote": "public func fetchNewsItems(completion: @escaping"
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "75",
+     "path": "README.md",
+     "quote": "deals with Apple's WWDC API"
     },
     {
      "blob": "965c4c04330f1eac3440ddda88cb757a7f84eb0a",
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "To use it, just download the latest release from the releases page, as the README says. To build it yourself you need Xcode 14 or later and the setup script. The ConfCore package targets macOS 12 or later.",
-    "it": "Per usarla basta scaricare l'ultima versione dalla pagina delle release, come dice il README. Se invece vuoi compilarla da sola servono Xcode 14 o successivo e lo script di preparazione del progetto. Il pacchetto ConfCore richiede macOS 12 o successivo."
+    "en": "To use it, just download the latest release from the releases page, as the README says. To build it yourself you need Xcode 14 or later and the setup script, which asks for your Apple Developer team ID. The system requirement for the app itself is not stated in the lines read.",
+    "it": "Per usarla basta scaricare l'ultima versione dalla pagina delle release, come dice il README. Per compilarla da sé servono Xcode 14 o successivo e lo script di preparazione, che chiede il Team ID sviluppatore Apple. Il requisito di sistema dell'app non è indicato nelle righe lette."
    },
    "cites": [
     {
@@ -96,10 +96,10 @@
      "quote": "Clone this branch and before opening the project"
     },
     {
-     "blob": "f80be35377352a255d39d811a9a6551214e660a6",
-     "lines": "8",
-     "path": "Packages/ConfCore/Package.swift",
-     "quote": ".macOS(.v12)"
+     "blob": "6226b74d9dfca03bc22f9926d9abccfb27e662ce",
+     "lines": "83",
+     "path": "README.md",
+     "quote": "The script will ask for your Apple Developer team ID"
     }
    ],
    "question": {
@@ -288,8 +288,8 @@
       }
      ],
      "text": {
-      "en": "A network client asks a remote service for data, saves it in a local database and reads it to fill the tabs.",
-      "it": "Il client di rete chiede dati a un servizio remoto, li salva in un database locale e li legge per riempire le schede."
+      "en": "The network client asks a remote service for data, and the app has a local database file, ConfCore.realm, from which the Explore tab reads live sessions.",
+      "it": "Il client di rete chiede dati a un servizio remoto, e l'app ha un file di database locale, ConfCore.realm, da cui la scheda Explore legge le sessioni in diretta."
      }
     },
     {
@@ -352,6 +352,12 @@
       },
       {
        "blob": "f3432211d71af92c1d7f4660461d2fa6f657b910",
+       "lines": "14",
+       "path": "ConfUIFoundation/Source/Util/NSColor+Hex.swift",
+       "quote": "return NSColor(hexString: hexString) ?? NSColor.black"
+      },
+      {
+       "blob": "f3432211d71af92c1d7f4660461d2fa6f657b910",
        "lines": "19",
        "path": "ConfUIFoundation/Source/Util/NSColor+Hex.swift",
        "quote": "guard hexString.hasPrefix"
@@ -364,8 +370,8 @@
       }
      ],
      "text": {
-      "en": "`fromHexString` accepts a string that starts with a hash sign and converts it into an NSColor.",
-      "it": "`fromHexString` accetta una stringa che inizia con il cancelletto e la converte in un NSColor."
+      "en": "`fromHexString` checks that the string starts with a hash sign, converts hex values into a color, and returns black when the string is invalid.",
+      "it": "`fromHexString` controlla che la stringa inizi con il cancelletto, converte i valori esadecimali in colore e restituisce il nero se la stringa non è valida."
      }
     },
     {
@@ -400,14 +406,20 @@
       },
       {
        "blob": "9cd9fda4e3bb7c5f85cb57c92722310843211b00",
-       "lines": "33",
+       "lines": "53",
        "path": "ConfUIFoundation/Source/Definitions/Colors.swift",
-       "quote": "static var primary: NSColor { .wwdcAccentColor }"
+       "quote": "static let contentBackground = NSColor(named: \"contentBackgroundColor\", bundle: .confUIFoundation)!"
+      },
+      {
+       "blob": "169958cb98b189e4f4625a54c7a47189e432c3ad",
+       "lines": "5",
+       "path": "ConfUIFoundation/Resources/ConfUIFoundation.xcassets/Colors/contentBackgroundColor.colorset/Contents.json",
+       "quote": "\"color-space\" : \"display-p3\","
       }
      ],
      "text": {
-      "en": "The app's main colors are defined in code, in a dedicated file that groups text, background and accent colors.",
-      "it": "I colori principali dell'app sono definiti in codice, in un file dedicato che raccoglie testo, sfondo e accento."
+      "en": "Many main colors are defined in code in a dedicated file; some, such as contentBackgroundColor, come from the Xcode asset catalog instead.",
+      "it": "Molti colori principali sono definiti in codice, in un file dedicato; alcuni, come contentBackgroundColor, arrivano invece dal catalogo degli asset di Xcode."
      }
     },
     {

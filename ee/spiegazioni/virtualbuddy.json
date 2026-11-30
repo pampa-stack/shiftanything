@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "729a4773ac14cc1b7292c614d27474bbf0cb011a",
-  "content_sha256": "2f8eaed965ae369a7bd057df9d4aa2ed7798663e94412a94c22d350a2bb20fa5"
+  "content_sha256": "0e83b7dbd796a4be4396c25f3d6f4e93d1e4d851f878e317c2b4ce3751f9b1cf"
  },
  "commit": "729a4773ac14cc1b7292c614d27474bbf0cb011a",
  "faq": [
@@ -31,16 +31,10 @@
   },
   {
    "answer": {
-    "en": "Virtual machines are kept in a library folder that by default sits in your user's application support folder. Some communications do leave the Mac, though: the app checks for updates against a feed address, and macOS versions are downloaded from Apple's servers.",
-    "it": "Le macchine virtuali stanno in una cartella di libreria che, di default, si trova nella cartella di supporto delle applicazioni del tuo utente. Però alcune comunicazioni escono verso servizi esterni: l'app controlla gli aggiornamenti verso un indirizzo di feed, e le versioni di macOS vengono scaricate dai server di Apple."
+    "en": "Virtual machines are kept in a library folder that by default sits in your user's application support folder. The macOS versions in the list are provided by VirtualBuddy, and their restore images come from Apple's servers. Automatic update checks are included in builds that enable Sparkle updates.",
+    "it": "Le macchine virtuali stanno in una cartella di libreria che, di default, si trova nella cartella di supporto delle applicazioni del tuo utente. Le versioni di macOS nell'elenco sono fornite da VirtualBuddy e le immagini di installazione vengono dai server di Apple. Il controllo automatico degli aggiornamenti è incluso nelle build che abilitano Sparkle, il sistema di aggiornamento usato dall'app."
    },
    "cites": [
-    {
-     "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
-     "lines": "194",
-     "path": "VirtualCore/Source/Settings/VBSettings.swift",
-     "quote": "static let defaultVirtualBuddyLibraryURL: URL = {"
-    },
     {
      "blob": "5b31a27cc31da44d3838f0a865c6cd69086cc023",
      "lines": "197",
@@ -48,16 +42,22 @@
      "quote": "for: .applicationSupportDirectory,"
     },
     {
-     "blob": "819da9b0be2afe5b84fd1874f9f52fdff5043845",
-     "lines": "100",
-     "path": "VirtualBuddy/Bootstrap/SoftwareUpdateController.swift",
-     "quote": "settings.updateChannel.appCastURL.absoluteString"
+     "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "list of macOS versions provided by VirtualBuddy"
     },
     {
      "blob": "a253f21666189d8cad18582b857e1c57b47aca24",
      "lines": "43",
      "path": "README.md",
      "quote": "Select from a collection of restore images available on"
+    },
+    {
+     "blob": "e8976422d31a3d3f9f351bbd5432645f043868d3",
+     "lines": "1",
+     "path": "VirtualBuddy/Config/Features.xcconfig",
+     "quote": "ENABLE_SPARKLE = Enables building with Sparkle for automatic updates"
     }
    ],
    "question": {
@@ -96,7 +96,7 @@
    }
   }
  ],
- "generated_at": "2026-11-29",
+ "generated_at": "2026-11-30",
  "id": "virtualbuddy",
  "model": "claude-haiku-5-5",
  "release": "2.2.1",
@@ -328,8 +328,8 @@
       }
      ],
      "text": {
-      "en": "The status bar panel border colorset uses 0.686 in light mode and 0.251 in dark mode.",
-      "it": "Il colorset del bordo della barra di stato ha valore 0.686 in chiaro e 0.251 in scuro."
+      "en": "The status item panel border is a gray with equal red, green and blue values: 0.686 in light mode and 0.251 in dark mode.",
+      "it": "Il bordo del pannello dell'elemento di stato (status item) è un grigio con rosso, verde e blu uguali: 0.686 in chiaro e 0.251 in scuro."
      }
     },
     {
@@ -442,8 +442,8 @@
       }
      ],
      "text": {
-      "en": "Some elements change their opacity or blend mode depending on whether the system uses light or dark mode.",
-      "it": "Alcuni elementi cambiano opacità o modo di fusione a seconda che il sistema sia in tema chiaro o scuro."
+      "en": "Some elements change opacity or blend mode based on the color scheme the view receives from its environment.",
+      "it": "Alcuni elementi cambiano opacità o modo di fusione in base al colore scelto dall'ambiente della vista, cioè il valore colorScheme che la vista riceve."
      }
     },
     {
@@ -634,8 +634,8 @@
       }
      ],
      "text": {
-      "en": "An administrator can set rules that switch off some features, such as folder sharing.",
-      "it": "Un amministratore può impostare regole che disattivano alcune funzioni, come la condivisione delle cartelle."
+      "en": "An administrator can set rules that switch off folder sharing, for example.",
+      "it": "Un amministratore può impostare regole che disattivano, per esempio, la condivisione delle cartelle."
      }
     }
    ]

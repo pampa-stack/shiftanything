@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "bf18c22fd995c2dfd29ed6242f4e84f29d5148f2",
-  "content_sha256": "5a66b718b53092cf91eebf431046e18de00be1780c97815d1b389f6788c0939a"
+  "content_sha256": "2209b61ce394b995af0ee460070b00e618d67b9e0420076247ae4cbcda4cb4c2"
  },
  "commit": "bf18c22fd995c2dfd29ed6242f4e84f29d5148f2",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "The list is read from the system on your Mac while you use the app, and settings are saved in the macOS preferences. There is also an external link: the app is set up to read update information from the project website.",
-    "it": "L'elenco viene letto dal sistema sul tuo Mac mentre usi l'app, e le impostazioni sono salvate nelle preferenze di macOS. C'è anche un collegamento esterno: l'app è configurata per leggere le informazioni sugli aggiornamenti dal sito del progetto."
+    "en": "The list is read from the system on your Mac while you use the app. There is also an external link: the app is set up to read update information from the project website. There is also an option, dnsLookup, that is off by default: if you turn it on, lsof resolves addresses and ports through DNS.",
+    "it": "L'elenco viene letto dal sistema sul tuo Mac mentre usi l'app. C'è anche un collegamento esterno: l'app è configurata per leggere le informazioni sugli aggiornamenti dal sito del progetto. C'è poi un'opzione, dnsLookup, spenta di default: se la attivi, lsof risolve indirizzi e porte tramite DNS."
    },
    "cites": [
     {
@@ -42,16 +42,22 @@
      "quote": "[lsof setLaunchPath:LSOF_PATH];"
     },
     {
-     "blob": "9142a5e4520fa7f27fc5a5315b0124221f2a2ba4",
-     "lines": "47",
-     "path": "source/Common.h",
-     "quote": "[NSUserDefaults standardUserDefaults]"
-    },
-    {
      "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
      "lines": "40",
      "path": "resources/Info.plist",
      "quote": "sveinbjorn.org/files/appcasts/SlothAppcast.xml"
+    },
+    {
+     "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+     "lines": "414",
+     "path": "source/LsofTask.m",
+     "quote": "[DEFAULTS boolForKey:@\"dnsLookup\"] == NO) {"
+    },
+    {
+     "blob": "8eb83ce3fe966b22b2b8778c3ba32a939e68b77d",
+     "lines": "29",
+     "path": "resources/Defaults.plist",
+     "quote": "<key>dnsLookup</key>"
     }
    ],
    "question": {
@@ -61,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a Mac with macOS 11 or later. To scan with root privileges there is an authentication step inside the app.",
-    "it": "Serve un Mac con macOS 11 o successivo. Per analizzare anche con privilegi di root c'è un'autenticazione dentro l'app."
+    "en": "You need a Mac with macOS 11 or later, but the app bundle declares 11.5 as the minimum version, so macOS 11.5 or newer is the safe choice. To scan with root privileges there is an authentication step inside the app.",
+    "it": "Serve un Mac con macOS 11 o successivo, ma il bundle dichiara 11.5 come versione minima, quindi conviene usare almeno macOS 11.5. Per analizzare anche con privilegi di root c'è un'autenticazione dentro l'app."
    },
    "cites": [
     {
@@ -70,6 +76,12 @@
      "lines": "43",
      "path": "README.md",
      "quote": "macOS 11 or later, Developer ID signed and notarized"
+    },
+    {
+     "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+     "lines": "30",
+     "path": "resources/Info.plist",
+     "quote": "<string>11.5</string>"
     },
     {
      "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
@@ -84,7 +96,7 @@
    }
   }
  ],
- "generated_at": "2026-11-29",
+ "generated_at": "2026-11-30",
  "id": "sloth",
  "model": "claude-haiku-5-5",
  "release": "3.6",
@@ -154,8 +166,8 @@
       }
      ],
      "text": {
-      "en": "`Common.h` defines macros such as `DEFAULTS` and `LSOF_PATH` to shorten calls.",
-      "it": "`Common.h` definisce macro come `DEFAULTS` e `LSOF_PATH` per abbreviare le chiamate."
+      "en": "`Common.h` defines `DEFAULTS` as a shortcut to the preferences and `LSOF_PATH` as the fixed path of the lsof command.",
+      "it": "`Common.h` definisce `DEFAULTS` come scorciatoia per le preferenze e `LSOF_PATH` come percorso fisso del comando lsof."
      }
     },
     {
@@ -313,6 +325,12 @@
        "quote": "NSMainNibFile"
       },
       {
+       "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+       "lines": "34",
+       "path": "resources/Info.plist",
+       "quote": "<string>MainMenu</string>"
+      },
+      {
        "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
        "lines": "48",
        "path": "source/SlothController.m",
@@ -326,8 +344,8 @@
       }
      ],
      "text": {
-      "en": "`NSMainNibFile` in Info.plist names MainMenu as the interface file, and `SlothController` declares `IBOutlet` links to the window and the list.",
-      "it": "`NSMainNibFile` in Info.plist indica MainMenu come file di interfaccia, e `SlothController` dichiara i collegamenti `IBOutlet` verso la finestra e la lista."
+      "en": "`NSMainNibFile` in Info.plist names `MainMenu` as the interface file, and `SlothController` declares `IBOutlet` links to the window and the list.",
+      "it": "`NSMainNibFile` in Info.plist indica `MainMenu` come file di interfaccia, e `SlothController` dichiara i collegamenti `IBOutlet` verso la finestra e la lista."
      }
     },
     {
@@ -382,14 +400,20 @@
       },
       {
        "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
-       "lines": "56",
+       "lines": "80",
        "path": "source/Util/IconUtils.m",
-       "quote": "get the best of both worlds: The old icons when running on an older"
+       "quote": "@{ @\"name\": @\"Pipe\", @\"template\": @YES }"
+      },
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "83",
+       "path": "source/Util/IconUtils.m",
+       "quote": "@{ @\"name\": @\"Socket\", @\"template\": @YES }"
       }
      ],
      "text": {
-      "en": "Icons for files, folders and connections come from the system, and the code picks the right ones for the macOS version.",
-      "it": "Le icone di file, cartelle e connessioni arrivano dal sistema, e il codice sceglie quelle giuste per la versione di macOS."
+      "en": "Many icons come from the system, while others are images from the app: pipes and sockets, for example, are loaded by name.",
+      "it": "Molte icone arrivano dal sistema, altre sono immagini dell'app: pipe e socket, per esempio, vengono caricate per nome."
      }
     },
     {

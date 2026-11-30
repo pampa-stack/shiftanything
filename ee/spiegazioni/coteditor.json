@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "ffa336f08dc7627c32059f23a3868b52ec696851",
-  "content_sha256": "6b7ffd42e6ae368f48cc86f2548da1ecd4df7254f82bfd0d33f67de2b879fb60"
+  "content_sha256": "598d5f3c3c562d6a7326338a6e859a5f390dbbf8c5c741013542ba3c84b82785"
  },
  "commit": "ffa336f08dc7627c32059f23a3868b52ec696851",
  "faq": [
@@ -25,27 +25,33 @@
   },
   {
    "answer": {
-    "en": "Settings, such as themes, are stored in folders inside Application Support on your Mac. The update code uses the Sparkle library and is set to read the list of available versions from the coteditor.com site, so something does leave the app toward an external service. The cited lines show no other data sending.",
-    "it": "Le impostazioni, come i temi, sono salvate in cartelle dentro Application Support sul tuo Mac. Il codice di aggiornamento usa la libreria Sparkle ed è configurato per leggere le versioni disponibili dal sito coteditor.com, quindi qui qualcosa esce verso un servizio esterno. Le righe citate non mostrano altri invii di dati."
+    "en": "Themes and syntaxes are files inside a CotEditor folder in Application Support, on your Mac. Preferences, including the chosen theme, live in the macOS preferences. With Sparkle, present in builds outside the Mac App Store, the app reads the update address on the coteditor.com site, so something does leave the app toward an external service. The cited lines show no other data sending.",
+    "it": "Temi e sintassi sono file dentro una cartella CotEditor in Application Support, sul tuo Mac. Le preferenze, incluso il tema scelto, stanno nelle preferenze di macOS. Con Sparkle, presente nelle build fuori dal Mac App Store, l'app legge l'indirizzo degli aggiornamenti sul sito coteditor.com, quindi qui qualcosa esce verso un servizio esterno. Le righe citate non mostrano altri invii di dati."
    },
    "cites": [
     {
      "blob": "7a3dd9ce4a6eb44cc94439d9d2c1270497251816",
-     "lines": "70",
+     "lines": "73",
      "path": "CotEditor/Sources/Setting Managers/SettingFileManaging.swift",
-     "quote": "static func applicationSupportDirectory(component subDirectory: String) -> URL {"
+     "quote": ".appending(component: \"CotEditor\", directoryHint: .isDirectory)"
     },
     {
-     "blob": "ec30323c59ae1ce0a5730e0357cca7a5b12f9a33",
-     "lines": "29",
-     "path": "CotEditor/Sources/Application/UpdaterManager.swift",
-     "quote": "import Sparkle"
+     "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+     "lines": "85",
+     "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+     "quote": "let settingName = UserDefaults.standard[.theme]"
     },
     {
      "blob": "ec30323c59ae1ce0a5730e0357cca7a5b12f9a33",
      "lines": "44",
      "path": "CotEditor/Sources/Application/UpdaterManager.swift",
-     "quote": "private nonisolated static let feedURLString"
+     "quote": "private nonisolated static let feedURLString = \"https://coteditor.com/appcast.xml\""
+    },
+    {
+     "blob": "ec30323c59ae1ce0a5730e0357cca7a5b12f9a33",
+     "lines": "104",
+     "path": "CotEditor/Sources/Application/UpdaterManager.swift",
+     "quote": "provided only in the non-AppStore version"
     }
    ],
    "question": {
@@ -200,14 +206,20 @@
      "cites": [
       {
        "blob": "7a3dd9ce4a6eb44cc94439d9d2c1270497251816",
-       "lines": "70",
+       "lines": "73",
        "path": "CotEditor/Sources/Setting Managers/SettingFileManaging.swift",
-       "quote": "static func applicationSupportDirectory(component subDirectory: String) -> URL {"
+       "quote": ".appending(component: \"CotEditor\", directoryHint: .isDirectory)"
+      },
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "85",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "let settingName = UserDefaults.standard[.theme]"
       }
      ],
      "text": {
-      "en": "User settings are managed in a folder inside Application Support.",
-      "it": "Le impostazioni dell'utente vengono gestite in una cartella dentro Application Support."
+      "en": "Theme and syntax files are kept in a folder inside Application Support, while preferences are stored in macOS preferences.",
+      "it": "I file di temi e sintassi stanno in una cartella dentro Application Support, mentre le preferenze stanno nelle preferenze di macOS."
      }
     }
    ]
@@ -279,11 +291,17 @@
        "lines": "30",
        "path": "CotEditor/Sources/Utilities/AppKit/NSColor+NamedColors.swift",
        "quote": "static let textHighlighterColor: NSColor = .accent.withAlphaComponent(0.4)"
+      },
+      {
+       "blob": "1e1a5424d69f3836bea581a34971da9bf52582fc",
+       "lines": "9",
+       "path": "CotEditor/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"green\" : \"166\","
       }
      ],
      "text": {
-      "en": "Text highlighting uses the system accent color at 40 percent opacity.",
-      "it": "L'evidenziazione del testo usa il colore di accento di sistema con opacità del 40 per cento."
+      "en": "Text highlighting uses the app's AccentColor, a green, at 40 percent opacity.",
+      "it": "L'evidenziazione del testo usa il colore AccentColor dell'app, che è un verde, con opacità del 40 per cento."
      }
     },
     {
@@ -293,11 +311,17 @@
        "lines": "83",
        "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
        "quote": "func userDefaultSettingName(inDarkMode: Bool) -> String {"
+      },
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "87",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "if UserDefaults.standard[.pinsThemeAppearance] {"
       }
      ],
      "text": {
-      "en": "The app can pick the default theme based on the system dark mode.",
-      "it": "L'app può scegliere il tema predefinito in base alla modalità scura del sistema."
+      "en": "The default theme depends on the system dark mode, unless the user pins the theme appearance.",
+      "it": "Il tema predefinito dipende dalla modalità scura del sistema, a meno che l'utente non fissi l'aspetto del tema."
      }
     }
    ]
@@ -311,11 +335,17 @@
        "lines": "83",
        "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
        "quote": "func userDefaultSettingName(inDarkMode: Bool) -> String {"
+      },
+      {
+       "blob": "ab6abcb6105ccee990a35d211bb188cf39ce2ddd",
+       "lines": "87",
+       "path": "CotEditor/Sources/Setting Managers/ThemeManager.swift",
+       "quote": "if UserDefaults.standard[.pinsThemeAppearance] {"
       }
      ],
      "text": {
-      "en": "`ThemeManager` has the method `userDefaultSettingName`, which takes the `inDarkMode` parameter.",
-      "it": "`ThemeManager` ha il metodo `userDefaultSettingName`, che riceve il parametro `inDarkMode`."
+      "en": "`ThemeManager` has the method `userDefaultSettingName`, which takes `inDarkMode`; if `pinsThemeAppearance` is on, it returns the chosen theme right away.",
+      "it": "`ThemeManager` ha il metodo `userDefaultSettingName`, che riceve `inDarkMode`; se `pinsThemeAppearance` è attivo restituisce subito il tema scelto."
      }
     },
     {
@@ -383,6 +413,12 @@
        "lines": "29",
        "path": "CotEditor/Sources/Models/Theme.swift",
        "quote": "struct Theme: Equatable, Sendable {"
+      },
+      {
+       "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",
+       "lines": "60",
+       "path": "CotEditor/Sources/Models/Theme.swift",
+       "quote": "var background: Style"
       },
       {
        "blob": "5192ed776953671033713fa6fd72fb7cf736ba97",

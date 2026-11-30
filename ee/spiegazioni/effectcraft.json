@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "f5ce0dc56803a47ea9e483f400ab1c24426caa50",
-  "content_sha256": "7e72e363f5898100a9a4070dc6efba7f8b35a49217e2a02c7643e92714890cc8"
+  "content_sha256": "629127478cb295bc2f10e360b09156e55e83a7eedcdb35d4c9475a4d92235c73"
  },
  "commit": "f5ce0dc56803a47ea9e483f400ab1c24426caa50",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Projects are .ecproj files, readable versioned JSON. The code also runs a new-version check at startup, which may send data to an external service; the address does not appear in the cited lines. The control channel, when enabled, listens on localhost.",
-    "it": "I progetti sono file .ecproj, un JSON leggibile con versione. Il codice mostra anche un controllo di nuova versione all'avvio, che può inviare dati verso un servizio esterno; l'indirizzo non compare nelle righe citate. Il canale di controllo, quando attivato, ascolta su localhost."
+    "en": "Projects are .ecproj files, readable text with a version number. The program keeps session logs in the settings folder, for the last two sessions. The new-version check at startup may send data to an external service; the address does not appear in the cited lines. The optional MobileSAM model for Roto Brush is downloaded from the internet.",
+    "it": "I progetti sono file .ecproj, testo leggibile con un numero di versione. Il programma tiene i log della sessione nella cartella delle impostazioni, per le ultime due sessioni. Il controllo di nuova versione all'avvio può inviare dati a un servizio esterno; l'indirizzo non compare nelle righe citate. Il modello opzionale MobileSAM per Roto Brush si scarica da internet."
    },
    "cites": [
     {
@@ -42,16 +42,22 @@
      "quote": "Projects are saved as `.ecproj`, readable versioned JSON."
     },
     {
+     "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+     "lines": "240",
+     "path": "README.md",
+     "quote": "Roto Brush can use MobileSAM (an optional 40 MB download in"
+    },
+    {
+     "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
+     "lines": "236",
+     "path": "apps/effectcraft/src/main.rs",
+     "quote": "The session log lives in the settings folder"
+    },
+    {
      "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
      "lines": "131",
      "path": "apps/effectcraft/src/main.rs",
      "quote": "Whether the app looks for a newer release when it starts."
-    },
-    {
-     "blob": "a008a7b7ac82c84a903c9da4a5a0797a34e10cd7",
-     "lines": "10",
-     "path": "apps/effectcraft/src/main.rs",
-     "quote": "starts a localhost JSON-lines control server;"
     }
    ],
    "question": {
@@ -84,7 +90,7 @@
    }
   }
  ],
- "generated_at": "2026-11-29",
+ "generated_at": "2026-11-30",
  "id": "effectcraft",
  "model": "claude-haiku-5-5",
  "release": "v0.25.1",
@@ -167,6 +173,12 @@
        "lines": "3",
        "path": "crates/engine/Cargo.toml",
        "quote": "The EffectCraft engine: session, undo history, editor state and the command registry every frontend"
+      },
+      {
+       "blob": "c30e33b501d104ed5cba3219874c17a0b175d07d",
+       "lines": "2",
+       "path": "crates/color/Cargo.toml",
+       "quote": "name = \"effectcraft-color\""
       },
       {
        "blob": "db11fea116f495a3cfd712801994c5bff90a65cc",
@@ -376,20 +388,14 @@
      "cites": [
       {
        "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
-       "lines": "6",
+       "lines": "5",
        "path": "crates/ui-egui/src/lib.rs",
-       "quote": "frontend-only commands) so every gesture is also available to agents."
-      },
-      {
-       "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
-       "lines": "54",
-       "path": "crates/ui-egui/src/lib.rs",
-       "quote": "use effectcraft_engine::Session;"
+       "quote": "Everything goes through `effectcraft_engine::Session::execute` (or `menus::invoke` for"
       }
      ],
      "text": {
-      "en": "The egui frontend sends gestures to the engine through `Session`; commands reserved for the interface follow a different path.",
-      "it": "Il frontend egui invia i gesti al motore tramite `Session`; i comandi riservati all'interfaccia seguono un percorso diverso."
+      "en": "The egui interface sends gestures to the engine through `Session`; interface-only commands go through `menus::invoke`.",
+      "it": "L'interfaccia egui invia i gesti al motore tramite `Session`; i comandi riservati all'interfaccia passano da `menus::invoke`."
      }
     },
     {
@@ -402,26 +408,26 @@
       },
       {
        "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
-       "lines": "16",
-       "path": "crates/engine/Cargo.toml",
-       "quote": "effectcraft-color = { workspace = true }"
-      },
-      {
-       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
-       "lines": "18",
-       "path": "crates/engine/Cargo.toml",
-       "quote": "effectcraft-project = { workspace = true }"
-      },
-      {
-       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
        "lines": "23",
        "path": "crates/engine/Cargo.toml",
        "quote": "effectcraft-render = { workspace = true }"
+      },
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "27",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "effectcraft-lottie = { workspace = true }"
+      },
+      {
+       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
+       "lines": "29",
+       "path": "crates/engine/Cargo.toml",
+       "quote": "effectcraft-psd = { workspace = true }"
       }
      ],
      "text": {
-      "en": "The `effectcraft-engine` crate lists `effectcraft-project`, `effectcraft-color` and `effectcraft-render` among its dependencies, plus effectcraft-lottie and effectcraft-psd.",
-      "it": "Il crate `effectcraft-engine` dichiara tra le sue dipendenze `effectcraft-project`, `effectcraft-color` e `effectcraft-render`, oltre a effectcraft-lottie e effectcraft-psd."
+      "en": "The `effectcraft-engine` crate lists `effectcraft-render`, `effectcraft-lottie` and `effectcraft-psd` among its dependencies.",
+      "it": "Il crate `effectcraft-engine` dichiara tra le sue dipendenze `effectcraft-render`, `effectcraft-lottie` e `effectcraft-psd`."
      }
     },
     {
@@ -515,21 +521,27 @@
     {
      "cites": [
       {
-       "blob": "cd85c858dd0141aa47567c0144d336ee92d82095",
-       "lines": "3",
-       "path": "crates/engine/Cargo.toml",
-       "quote": "The EffectCraft engine: session, undo history, editor state and the command registry every frontend"
+       "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+       "lines": "88",
+       "path": "README.md",
+       "quote": "Engine commands are available through the CLI, JSON control channel and MCP;"
+      },
+      {
+       "blob": "ec18dde2129efd073b241f8aac00f5bf8b3faba2",
+       "lines": "89",
+       "path": "README.md",
+       "quote": "UI-only commands use the frontend dispatcher and can be invoked through the control channel"
       },
       {
        "blob": "1d39857df98aa28324e5bf83ad694f548b795e88",
-       "lines": "6",
+       "lines": "5",
        "path": "crates/ui-egui/src/lib.rs",
-       "quote": "frontend-only commands) so every gesture is also available to agents."
+       "quote": "Everything goes through `effectcraft_engine::Session::execute` (or `menus::invoke` for"
       }
      ],
      "text": {
-      "en": "Menu actions, command-line calls and agent tools all go through the same internal engine.",
-      "it": "Comandi dal menu, dalla riga di comando e dagli strumenti per agenti passano dallo stesso motore interno."
+      "en": "Engine commands are also used by the command line and by agents. Commands reserved for the interface follow a different route and, for an agent, need the control channel or an attached MCP bridge.",
+      "it": "I comandi del motore sono usati anche dalla riga di comando e dagli agenti. I comandi riservati all'interfaccia seguono un altro percorso e, per un agente, richiedono il canale di controllo o un bridge MCP collegato."
      }
     }
    ]

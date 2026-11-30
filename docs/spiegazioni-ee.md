@@ -65,6 +65,16 @@ python3 tools/ee_spiegazioni.py lotto --ids opencode,ollama --modello glm-5.1 --
 - `--paralleli N` (da 1 a 8, predefinito 1) lavora su N app insieme: ognuna ha la sua cartella `ee/lavoro/<id>` e scrive solo il suo `ee/spiegazioni/<id>.json`; `ee/edizione.json` non si tocca. Un id ripetuto nell'elenco si fa una volta sola e un errore imprevisto di una app (non solo un rifiuto del controllo) la segna `FALLITA` senza fermare le altre. Con Ctrl-C le app non ancora partite non partono, ma quelle in corso finiscono la chiamata al modello. Il controllo dei 8 GiB liberi lo fa ogni app per conto suo prima di clonare: con più app insieme tieni lo spazio per tutti i cloni (circa 4 GiB per app nel caso peggiore: almeno 15 GiB con 3 app, di più se c'è un repo grande come infisical).
 - **Sentinella**: `rifare` confronta la release di ogni voce con quella della scheda. Release diversa = **da rifare**. Con `--rete` vede anche un tag spostato su un altro commit e, per le voci in modo `docs`, una pagina citata il cui testo è cambiato (sha256 diverso). Una pagina che non si riesce a scaricare finisce in `non_verificabili`, mai in «da rifare». Schede senza release o sparite sono elencate a parte.
 
+### Quale repo e quale tag (#150)
+
+Si spiega il codice: il tag si cerca solo nel **repo del codice**, mai in quello del programma di avvio o dei pacchetti (`resolve_source` in `tools/ee_spiegazioni.py`).
+
+1. **Repo del codice** = `repo` della scheda, salvo una riga in `ee/sorgenti.json` (`{"repo": ...}`, con il `motivo` scritto). Oggi: `plausible-ce` (la scheda porta il repo di deploy, il codice sta in `plausible/analytics`).
+2. **Tag**, in quest'ordine: il nome della fonte della release o la versione (anche con «v»); un tag del repo del codice che finisce con la versione dopo `-`, `_` o `/` (`surge-xt`: `1.3.4` → `release_xt_1.3.4`; più di un tag che combacia = rifiuto); solo se la riga di `ee/sorgenti.json` dice `"tag": "ultima-stabile"`, l'ultimo tag `vN.N.N` senza suffisso (`invoke-community`: la versione della scheda, v1.8.5, è quella del programma di avvio `invoke-ai/launcher`; si spiega `invoke-ai/InvokeAI` alla sua ultima release stabile, oggi v6.14.4). Senza la riga niente ripiego: una versione che non esiste nel repo del codice fa rifiutare la scheda.
+3. La voce porta `release` = versione della scheda, `repo`, `tag` e `commit` = quelli del repo del codice. In testa al prompt, se la regola è `ultima-stabile`, una nota dice che la versione della scheda è quella del programma di avvio.
+4. **Limite**: per una riga `ultima-stabile`, `rifare` non vede una release nuova del codice se la scheda non cambia: la voce si rifà quando cambia la release della scheda.
+5. Il codice GPL, LGPL e AGPL non si legge (`AGENTS.md` punto 23): `surge-xt` (GPL-3.0) e `plausible-ce` (AGPL-3.0) restano in modo `docs`.
+
 ### Come si sceglie quali app
 
 Per stelle GitHub (il campo `stars.count` della scheda, con data e fonte) in ordine decrescente, tra le schede con repo su github.com, release e licenza permissiva (MIT, Apache-2.0, BSD, ISC, MPL-2.0, Unlicense, 0BSD), e un clone depth 1 con l'albero sotto 3 GiB (controllato dopo il fetch). I download delle release non contano Docker, brew, apt e Flathub e non sono nel catalogo: per questo non si usano.

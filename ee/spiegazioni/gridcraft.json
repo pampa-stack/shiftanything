@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "fc9fd456b70041e7beced6d295085b83349c3ea3",
-  "content_sha256": "6267ccdef32de64dd8343e50dc05bc7190f6fb783328b6b0161706a96096c9b1"
+  "content_sha256": "b5bb1a7b2158d3673ff4f682c4b38d160007c984d89edb3b04f0d0c9e32997da"
  },
  "commit": "fc9fd456b70041e7beced6d295085b83349c3ea3",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "The desktop app keeps its logs in a folder next to its settings, for example ~/.config/gridcraft/logs on Linux. The README says there is no telemetry. The code does show an update check at startup and on request, which may contact an external service; which service it is has not been verified in this analysis.",
-    "it": "I log dell'app desktop stanno in una cartella accanto alle impostazioni, per esempio ~/.config/gridcraft/logs su Linux. Il README dichiara che non c'è telemetria. Il codice però mostra un controllo di aggiornamenti all'avvio e a richiesta, che può contattare un servizio esterno; quale servizio sia non è verificato in questa analisi."
+    "en": "The desktop app keeps its logs in a folder next to its settings, for example ~/.config/gridcraft/logs on Linux. The README says there is no telemetry. The craft-update component checks for updates at startup and on request, so it talks to an external service.",
+    "it": "I log dell'app desktop stanno in una cartella accanto alle impostazioni, per esempio ~/.config/gridcraft/logs su Linux. Il README dichiara che non c'è telemetria. Il componente craft-update controlla gli aggiornamenti all'avvio e a richiesta, quindi comunica con un servizio esterno."
    },
    "cites": [
     {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a computer with macOS, Windows, Linux or BSD, or a browser for the web version. To build it from the source code you need Rust 1.95 or newer.",
-    "it": "Serve un computer con macOS, Windows, Linux o BSD, oppure un browser per la versione web. Per compilarla dal codice sorgente serve Rust 1.95 o più recente."
+    "en": "You need a computer with macOS, Windows, Linux or FreeBSD, or a browser for the web version. To build it from the source code you need Rust 1.95 or newer.",
+    "it": "Serve un computer con macOS, Windows, Linux o FreeBSD, oppure un browser per la versione web. Per compilarla dal codice sorgente serve Rust 1.95 o più recente."
    },
    "cites": [
     {
@@ -254,8 +254,8 @@
       }
      ],
      "text": {
-      "en": "When a cell changes, the program marks its dependent cells for recalculation and then evaluates them in topological order.",
-      "it": "Quando una cella cambia, il programma segna da ricalcolare le celle che ne dipendono e poi le valuta in ordine topologico."
+      "en": "When a cell changes, the program marks the cells that depend on it and recalculates them one after the other, following the links between cells.",
+      "it": "Quando una cella cambia, il programma segna da ricalcolare le celle che ne dipendono e le ricalcola una dopo l'altra, seguendo le dipendenze tra le celle."
      }
     },
     {

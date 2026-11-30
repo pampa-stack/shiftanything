@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
-  "content_sha256": "3e41d0e968a5099f8f90a0b5eed3c9b4ee0d0166d8c3ff8f7f203f6fbe1a2f40"
+  "content_sha256": "46cb52d42165b30b3a9578e5654f6da3a66ca83f608b0408994d70c586735c90"
  },
  "commit": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
  "faq": [
@@ -37,21 +37,21 @@
   },
   {
    "answer": {
-    "en": "Settings, logs, autosaves and workspace data are kept in the user profile folder; on Linux, for example, under ~/.config/cadcraft. The control channel token is kept in a private user folder. The manifest declares an update component (craft-update), but the cited lines do not say which servers it contacts.",
-    "it": "Impostazioni, registri, salvataggi automatici e spazi di lavoro stanno nella cartella del profilo utente; su Linux, per esempio, in una cartella sotto ~/.config/cadcraft. Il token del canale di controllo sta in una cartella privata dell'utente. Il manifest dichiara un componente di aggiornamento (craft-update), ma le righe citate non dicono quali server contatta."
+    "en": "In the Windows portable version, with portable.txt beside cadcraft.exe, settings, logs, autosaves and workspace data are kept in the CADCraftData folder beside the program. On Linux and BSD the logs are kept in ~/.config/cadcraft/logs. The control channel token is kept in a private user folder. The update component craft-update relaunches the program after a self-update.",
+    "it": "Nella versione portatile per Windows, con il file portable.txt accanto a cadcraft.exe, impostazioni, registri, salvataggi automatici e spazi di lavoro stanno nella cartella CADCraftData accanto al programma. Su Linux e BSD i registri stanno in ~/.config/cadcraft/logs. Il token del canale di controllo sta in una cartella privata dell'utente. Il componente di aggiornamento craft-update riavvia il programma dopo un aggiornamento automatico."
    },
    "cites": [
     {
      "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
-     "lines": "196",
+     "lines": "195",
      "path": "README.md",
-     "quote": "settings, logs, autosaves, workspace data,"
+     "quote": "The Windows portable ZIP includes `portable.txt` beside `cadcraft.exe`."
     },
     {
      "blob": "82af0d3d7f4003595d61c394255800f7f07a0bec",
-     "lines": "223",
+     "lines": "224",
      "path": "README.md",
-     "quote": "to `logs/cadcraft.log` in the"
+     "quote": "Linux and the BSDs `~/.config/cadcraft/logs/`, or"
     },
     {
      "blob": "43c1e7832c3057e2ad0c0d1740592313410445e0",
@@ -60,10 +60,10 @@
      "quote": "On Unix the runtime dir (`XDG_RUNTIME_DIR`, already `0700` and per-user) is preferred"
     },
     {
-     "blob": "cd1d1541243282a600426660597cecac086dcd6c",
-     "lines": "44",
-     "path": "apps/cadcraft/Cargo.toml",
-     "quote": "craft-update = { workspace = true }"
+     "blob": "c090937c719b762f37216579ad758137514910d6",
+     "lines": "477",
+     "path": "apps/cadcraft/src/main.rs",
+     "quote": "let Some(done) = craft_update::self_update::finish(&cadcraft_ui_egui::UPDATE_APP, &arguments)"
     }
    ],
    "question": {
@@ -317,11 +317,23 @@
        "lines": "22",
        "path": "apps/cadcraft/src/desktop_theme.rs",
        "quote": "pub struct DesktopTheme {"
+      },
+      {
+       "blob": "78ecca19ea566d16c80a33c9925dc292b7c3b30b",
+       "lines": "33",
+       "path": "apps/cadcraft/src/desktop_theme.rs",
+       "quote": "if !ASKS_THE_DESKTOP {"
+      },
+      {
+       "blob": "78ecca19ea566d16c80a33c9925dc292b7c3b30b",
+       "lines": "74",
+       "path": "apps/cadcraft/src/desktop_theme.rs",
+       "quote": "Where winit has no answer and the portal does."
       }
      ],
      "text": {
-      "en": "`DesktopTheme` holds the desktop theme: a thread queries the D-Bus portal at four-second intervals.",
-      "it": "`DesktopTheme` tiene il tema del desktop: un thread interroga il portale D-Bus a intervalli di quattro secondi."
+      "en": "On Linux and BSD, `DesktopTheme` holds the desktop theme: a thread queries the D-Bus portal at four-second intervals.",
+      "it": "`DesktopTheme` tiene il tema del desktop su Linux e BSD: un thread interroga il portale D-Bus a intervalli di quattro secondi."
      }
     },
     {
@@ -379,11 +391,17 @@
        "lines": "4",
        "path": "apps/cadcraft/src/desktop_theme.rs",
        "quote": "This asks the desktop itself:"
+      },
+      {
+       "blob": "78ecca19ea566d16c80a33c9925dc292b7c3b30b",
+       "lines": "74",
+       "path": "apps/cadcraft/src/desktop_theme.rs",
+       "quote": "Where winit has no answer and the portal does."
       }
      ],
      "text": {
-      "en": "The theme can follow the operating system, or stay light or dark. On Linux the program asks the desktop for the theme.",
-      "it": "Il tema può seguire quello del sistema operativo, oppure restare chiaro o scuro. Su Linux il programma chiede il tema al desktop."
+      "en": "The theme can follow the operating system, or stay light or dark. On Linux and BSD the program asks the desktop for the theme.",
+      "it": "Il tema può seguire quello del sistema operativo, oppure restare chiaro o scuro. Su Linux e BSD il programma chiede il tema al desktop."
      }
     },
     {
@@ -482,14 +500,20 @@
       },
       {
        "blob": "43c1e7832c3057e2ad0c0d1740592313410445e0",
+       "lines": "3",
+       "path": "crates/mcp/src/control_token.rs",
+       "quote": "The control server listens on `127.0.0.1`"
+      },
+      {
+       "blob": "43c1e7832c3057e2ad0c0d1740592313410445e0",
        "lines": "6",
        "path": "crates/mcp/src/control_token.rs",
        "quote": "writes it to a file only the desktop user can read."
       }
      ],
      "text": {
-      "en": "The local control channel uses a per-session token, written to a file that only the desktop user can read, so another account cannot use it.",
-      "it": "Il controllo via rete locale usa un token per sessione, scritto in un file che solo l'utente del desktop può leggere, così un altro account non può usarlo."
+      "en": "The control channel listens only on the same computer and uses a per-session token, written to a file that only the desktop user can read, so another account cannot use it.",
+      "it": "Il canale di controllo ascolta solo sullo stesso computer e usa un token per sessione, scritto in un file che solo l'utente del desktop può leggere, così un altro account non può usarlo."
      }
     }
    ],

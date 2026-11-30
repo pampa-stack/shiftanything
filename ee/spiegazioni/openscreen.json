@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "eb36b98b205b0b28e69935570f72267fd05b689c",
-  "content_sha256": "420d107980bc310ff69953e600540583fadae07ccc386a6d9024183b1e5c1bba"
+  "content_sha256": "750631b348093f78af1b532590d63b6b7816874e09ab3b77e95949d0e5f596e1"
  },
  "commit": "eb36b98b205b0b28e69935570f72267fd05b689c",
  "faq": [
@@ -43,33 +43,33 @@
   },
   {
    "answer": {
-    "en": "Recording settings are kept in recording-settings.json in the app data folder. Data leaves the computer for update checks to GitHub, for anonymous usage counts with no identifiers sent to PostHog, and the transcription model is downloaded on first use.",
-    "it": "Le impostazioni di registrazione stanno in recording-settings.json, nella cartella dati dell'app. Verso l'esterno escono il controllo degli aggiornamenti su GitHub, un conteggio d'uso anonimo inviato a PostHog senza identificativi e il download del modello di trascrizione al primo uso."
+    "en": "An anonymous usage count is on by default and does not run if the enabled flag is false or if the DO_NOT_TRACK variable is set. If you configure an AI provider listed in provider-registry.ts, the chat sends requests to that provider's services. The transcription model is downloaded on first use and cached in the app's userData folder.",
+    "it": "Un conteggio d'uso anonimo è attivo di default e non parte se la preferenza enabled è falsa o se è impostata la variabile DO_NOT_TRACK. Se configuri un fornitore di intelligenza artificiale elencato in provider-registry.ts, la chat invia richieste ai servizi di quel fornitore. Il modello di trascrizione viene scaricato al primo uso e salvato nella cartella dati dell'app (userData)."
    },
    "cites": [
     {
-     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
-     "lines": "40",
-     "path": "electron-builder.json5",
-     "quote": "\"provider\": \"github\","
-    },
-    {
-     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
-     "lines": "129",
-     "path": "electron-builder.json5",
-     "quote": "the STT model (ggml-small-q8_0.bin) is downloaded into the"
+     "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
+     "lines": "70",
+     "path": "electron/usage-ping.ts",
+     "quote": "enabled: true,"
     },
     {
      "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
-     "lines": "4",
+     "lines": "169",
      "path": "electron/usage-ping.ts",
-     "quote": "No identifier leaves the machine: no install ID, no hardware hash, no cookie. PostHog"
+     "quote": "if (!state.enabled || channel === \"dev\" || doNotTrack(env) || isSet(env.CI)) return null;"
     },
     {
-     "blob": "81d334260c25fae0abbba4c6addea7a2d0a5af11",
-     "lines": "80",
-     "path": "electron/app-settings.ts",
-     "quote": "path.join(userData, \"recording-settings.json\")"
+     "blob": "458334c266bab69143019db646ab83e51130ad53",
+     "lines": "26",
+     "path": "electron/ai-edition/provider-registry.ts",
+     "quote": "Wire protocol the chat/completion call uses."
+    },
+    {
+     "blob": "12c369cc706eea70dc1e228f161fa7eb95559e92",
+     "lines": "130",
+     "path": "electron-builder.json5",
+     "quote": "// userData cache on first use by electron/stt/modelManager.ts, so no model"
     }
    ],
    "question": {
@@ -79,8 +79,8 @@
   },
   {
    "answer": {
-    "en": "You need a desktop computer: macOS 13 or later, Windows (version 1903 or later for the Store package), or Linux with a Vulkan driver. The system must grant the app permission to record the screen.",
-    "it": "Serve un computer desktop: macOS 13 o successivo, Windows (per il pacchetto Store almeno la versione 1903 di Windows 10) oppure Linux con un driver Vulkan. Il sistema deve dare all'app il permesso di registrare lo schermo."
+    "en": "You need a desktop computer: macOS 13 or later, Windows (version 1903 or later for the Store package), or Linux. The system must grant the app permission to record the screen. On Linux, without a Vulkan driver, the preview is unavailable.",
+    "it": "Serve un computer desktop: macOS 13 o successivo, Windows (per il pacchetto Store almeno la versione 1903 di Windows 10) oppure Linux. Il sistema deve dare all'app il permesso di registrare lo schermo. Su Linux, senza driver Vulkan, l'anteprima non è disponibile."
    },
    "cites": [
     {
@@ -423,11 +423,23 @@
        "lines": "35",
        "path": "design/components/forms/Button.jsx",
        "quote": "background: 'var(--surface-1)',"
+      },
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "18",
+       "path": "src/styles/design-tokens.css",
+       "quote": "--surface-1: #f1f5f9;"
+      },
+      {
+       "blob": "5efa10250e724e92f4dd393ba3de32a606727ec6",
+       "lines": "191",
+       "path": "src/styles/design-tokens.css",
+       "quote": "--surface-1: #191d26;"
       }
      ],
      "text": {
-      "en": "The primary button uses the mint accent, while the secondary button has a light surface background and a border.",
-      "it": "Il pulsante principale usa il verde d'accento, mentre quello secondario ha uno sfondo di superficie chiara e un bordo."
+      "en": "The primary button uses the mint accent. The secondary button has a light surface background in the light theme, while in the dark theme the background is darker, #191d26.",
+      "it": "Il pulsante principale usa il verde d'accento. Il pulsante secondario ha uno sfondo di superficie chiara nel tema chiaro, mentre nel tema scuro lo sfondo è più scuro, #191d26."
      }
     }
    ]
@@ -510,26 +522,32 @@
      "cites": [
       {
        "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
-       "lines": "84",
+       "lines": "588",
        "path": "electron/usage-ping.ts",
-       "quote": "export function doNotTrack(env"
+       "quote": "version: facts.version,"
       },
       {
        "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
-       "lines": "85",
+       "lines": "589",
        "path": "electron/usage-ping.ts",
-       "quote": "return isSet(env.DO_NOT_TRACK);"
+       "quote": "os: facts.os,"
       },
       {
        "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
-       "lines": "80",
+       "lines": "595",
        "path": "electron/usage-ping.ts",
-       "quote": "const isSet = (value: string | undefined) =>"
+       "quote": "install_week: installWeek,"
+      },
+      {
+       "blob": "740c94b0e447226ce65cffc2ef513d267cce7601",
+       "lines": "596",
+       "path": "electron/usage-ping.ts",
+       "quote": "mcp_tools: sentTools }"
       }
      ],
      "text": {
-      "en": "`doNotTrack` returns true when DO_NOT_TRACK is set to something other than empty, 0 or false.",
-      "it": "`doNotTrack` restituisce vero quando la variabile DO_NOT_TRACK è impostata su un valore diverso da vuoto, 0 o false."
+      "en": "The usage count sends the version, the operating system, the install week and, when present, the MCP tool names with their call counts.",
+      "it": "Il conteggio d'uso invia versione, sistema, settimana di installazione e, quando presenti, i nomi degli strumenti MCP con il numero di chiamate."
      }
     }
    ],

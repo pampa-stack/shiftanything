@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "dfbac8d3d9c967003e74b4ffc5610f7d45e8f666",
-  "content_sha256": "1284b084b823f329b6a925c5051d378349d9a3a343ff5338817ccce6ffc910bd"
+  "content_sha256": "ca91ac87e7ebcda42eafbc058c0f6038022c5962596e00bc8bd05487f933469c"
  },
  "commit": "dfbac8d3d9c967003e74b4ffc5610f7d45e8f666",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "App files, such as user.qss, are kept in the data folder the system picks through AppDataLocation. If the program crashes and you confirm the upload, the crash report is uploaded over the network to an external service, together with the operating system name and version and the description you write.",
-    "it": "I file dell'app, come user.qss, stanno nella cartella dati scelta dal sistema tramite AppDataLocation. Se il programma si chiude male e confermi l'invio, il rapporto di crash viene caricato in rete verso un servizio esterno, insieme al nome e alla versione del sistema operativo e alla descrizione che scrivi."
+    "en": "App files are kept in the data folder the system picks through AppDataLocation. The version check sends a request to a Mumble server; if usage statistics are turned off, the request carries a nousage flag. If the program crashes and you confirm the upload, the crash report includes a partial copy of memory and is sent over the network to an external service.",
+    "it": "I file dell'app stanno nella cartella dati scelta dal sistema tramite AppDataLocation. Il controllo versione invia una richiesta a un server di Mumble; se le statistiche d'uso sono disattivate, la richiesta porta un indicatore nousage. Se il programma si chiude male e confermi l'invio, il rapporto di crash include una copia parziale della memoria e viene inviato in rete a un servizio esterno."
    },
    "cites": [
     {
@@ -42,22 +42,22 @@
      "quote": "qdBasePath.setPath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));"
     },
     {
-     "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
-     "lines": "131",
-     "path": "src/mumble/Themes.cpp",
-     "quote": "return Global::get().qdBasePath.absolutePath()"
+     "blob": "5747943e524ec5b516a9e6c267c5da0e483b1326",
+     "lines": "52",
+     "path": "src/mumble/VersionCheck.cpp",
+     "quote": "if (!Global::get().s.bUsage)"
+    },
+    {
+     "blob": "5747943e524ec5b516a9e6c267c5da0e483b1326",
+     "lines": "53",
+     "path": "src/mumble/VersionCheck.cpp",
+     "quote": "QString::fromLatin1(\"nousage\")"
     },
     {
      "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
-     "lines": "200",
+     "lines": "230",
      "path": "src/mumble/CrashReporter.cpp",
-     "quote": "if (exec() == QDialog::Accepted) {"
-    },
-    {
-     "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
-     "lines": "211",
-     "path": "src/mumble/CrashReporter.cpp",
-     "quote": ".arg(boundary, OSInfo::getOS(), OSInfo::getOSVersion());"
+     "quote": "+ qbaDumpContents + end.toUtf8();"
     }
    ],
    "question": {
@@ -176,20 +176,20 @@
      "cites": [
       {
        "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
-       "lines": "7",
-       "path": "src/mumble/Themes.cpp",
-       "quote": "#include \"MainWindow.h\""
-      },
-      {
-       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
        "lines": "102",
        "path": "src/mumble/Themes.cpp",
        "quote": "if (Global::get().mw) {"
+      },
+      {
+       "blob": "4fedcbc463130047d6967f5c4ece6fdeb9e20e6b",
+       "lines": "103",
+       "path": "src/mumble/Themes.cpp",
+       "quote": "Global::get().mw->qteLog->document()->setDefaultStyleSheet"
       }
      ],
      "text": {
-      "en": "The theme code works together with the main window of the program.",
-      "it": "Il codice dei temi lavora insieme alla finestra principale del programma."
+      "en": "After applying the theme, the theme code sets the same stylesheet on the main window's log, if that window exists.",
+      "it": "Dopo aver applicato il tema, il codice dei temi imposta lo stesso foglio di stile sul registro della finestra principale, se questa esiste."
      }
     },
     {
@@ -208,8 +208,8 @@
       }
      ],
      "text": {
-      "en": "At startup the theme is applied before the main window opens.",
-      "it": "All'avvio il tema viene applicato prima che la finestra principale si apra."
+      "en": "A theme can only be applied before the main window is opened.",
+      "it": "Il tema si può applicare solo prima che la finestra principale sia aperta."
      }
     },
     {
@@ -482,8 +482,8 @@
       }
      ],
      "text": {
-      "en": "The `AudioInput` file includes the `opus.h` header of the Opus library.",
-      "it": "Il file `AudioInput` include l'intestazione `opus.h` della libreria Opus."
+      "en": "The `AudioInput` file imports the `opus.h` header of the Opus library.",
+      "it": "Il file `AudioInput` importa l'intestazione `opus.h` della libreria Opus."
      }
     },
     {
@@ -496,20 +496,26 @@
       },
       {
        "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
-       "lines": "200",
+       "lines": "118",
        "path": "src/mumble/CrashReporter.cpp",
-       "quote": "if (exec() == QDialog::Accepted) {"
+       "quote": "#if defined(Q_OS_WIN)"
       },
       {
        "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
-       "lines": "201",
+       "lines": "125",
        "path": "src/mumble/CrashReporter.cpp",
-       "quote": "Uploading crash report"
+       "quote": "#elif defined(Q_OS_MAC)"
+      },
+      {
+       "blob": "08fd5bad52f7251200b4af39d85b778b52e7b333",
+       "lines": "195",
+       "path": "src/mumble/CrashReporter.cpp",
+       "quote": "if (qbaDumpContents.isEmpty()) {"
       }
      ],
      "text": {
-      "en": "CrashReporter::run reads `mumble.dmp` from the data folder and starts the upload with a `QProgressDialog` after acceptance.",
-      "it": "CrashReporter::run legge `mumble.dmp` dalla cartella dati e avvia l'invio con un `QProgressDialog` dopo l'accettazione."
+      "en": "CrashReporter::run reads `mumble.dmp` from the data folder; the dump is filled in the Windows and macOS branches, so on Linux it is empty and no report is sent.",
+      "it": "CrashReporter::run legge `mumble.dmp` dalla cartella dati; il dump viene riempito nei rami Windows e macOS, quindi su Linux è vuoto e il rapporto non parte."
      }
     }
    ],
@@ -558,8 +564,8 @@
       }
      ],
      "text": {
-      "en": "If the program closes unexpectedly, it may ask whether to send an error report, which goes out when you confirm.",
-      "it": "Se il programma si chiude in modo anomalo, può chiederti se inviare una segnalazione di errore, che parte solo se confermi."
+      "en": "If the program closes unexpectedly, it may ask whether to send an error report: it sends it if you confirm.",
+      "it": "Se il programma si chiude in modo anomalo, può chiederti se inviare una segnalazione di errore: la invia se confermi."
      }
     },
     {

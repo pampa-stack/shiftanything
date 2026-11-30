@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "065cc1404ba43019b22a2577d529134c3e01931b",
-  "content_sha256": "e28a8a4e0e5fcdd6ab137c6754ad8eee417d8b1d7f6680e70e55cd26903a9355"
+  "content_sha256": "0ef2daf103f59d8625bdb38478c5c16c1687fb1c4e37ef29974b2316c411e3dd"
  },
  "commit": "065cc1404ba43019b22a2577d529134c3e01931b",
  "faq": [
@@ -31,33 +31,33 @@
   },
   {
    "answer": {
-    "en": "Projects go into folders chosen in the settings, for example Documents or Desktop. The cache sits in the standard system cache folder. Layout settings sit in the profile folder, while configuration files are in stuff/config. A crash report is written to a folder on the computer, and the GitHub bug report page opens when the user clicks the button. Updates and usage statistics were not verified in this analysis.",
-    "it": "I progetti vanno nelle cartelle scelte nelle impostazioni, per esempio Documenti o Desktop. La cache sta nella cartella standard del sistema. Le impostazioni dei layout stanno nella cartella del profilo, mentre i file di configurazione stanno in stuff/config. Il rapporto di crash viene scritto in una cartella del computer, e la pagina GitHub delle segnalazioni si apre solo quando l'utente clicca il pulsante. Aggiornamenti e statistiche d'uso non sono stati verificati in questa analisi."
+    "en": "Projects go into folders chosen in the settings, for example Documents. When the program opens, it can check whether a newer version exists, if this option is enabled in the preferences. If the user clicks the button in the crash window, the GitHub bug report page opens.",
+    "it": "I progetti vanno nelle cartelle scelte nelle impostazioni, per esempio Documenti. All'apertura il programma può controllare se esiste una versione più recente, se questa opzione è attiva nelle preferenze. Se si clicca il pulsante della finestra di crash, si apre la pagina delle segnalazioni su GitHub."
    },
    "cites": [
     {
-     "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
-     "lines": "548",
-     "path": "toonz/sources/toonz/crashhandler.cpp",
-     "quote": "TFilePath fpCrsh = ToonzFolder::getCrashReportFolder() + fileName;"
+     "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
+     "lines": "58",
+     "path": "toonz/sources/toonzlib/toonzfolders.cpp",
+     "quote": "if (documents) {"
     },
     {
-     "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
-     "lines": "490",
-     "path": "toonz/sources/toonz/crashhandler.cpp",
-     "quote": "void CrashHandler::openWebpage() {"
+     "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+     "lines": "785",
+     "path": "toonz/sources/toonz/main.cpp",
+     "quote": "if (Preferences::instance()->isLatestVersionCheckEnabled())"
+    },
+    {
+     "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+     "lines": "786",
+     "path": "toonz/sources/toonz/main.cpp",
+     "quote": "w.checkForUpdates();"
     },
     {
      "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
      "lines": "458",
      "path": "toonz/sources/toonz/crashhandler.cpp",
      "quote": "connect(webBtn, SIGNAL(clicked()), this, SLOT(openWebpage()));"
-    },
-    {
-     "blob": "537081be93ad9b90fef04c39dd8efa0b179db3fe",
-     "lines": "31",
-     "path": "toonz/sources/toonzlib/toonzfolders.cpp",
-     "quote": "return getProfileFolder()"
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need to install the program from the installer published on the official site. The program draws with OpenGL, the computer's 3D graphics interface, so a compatible graphics card is needed. On Windows the program requests desktop OpenGL. Full requirements are on the official site.",
-    "it": "Serve installare il programma dal pacchetto di installazione pubblicato sul sito ufficiale. Il programma disegna con OpenGL, la grafica 3D del computer, quindi serve una scheda grafica compatibile. Su Windows il programma chiede OpenGL desktop. I requisiti completi sono sul sito ufficiale."
+    "en": "You need to install the program from the package published on the official site. The program creates an OpenGL drawing context with alpha and stencil buffers, so a graphics card with OpenGL support is needed.",
+    "it": "Serve installare il programma dal pacchetto pubblicato sul sito ufficiale. Il programma crea un contesto di disegno OpenGL con canale alfa e stencil, quindi serve una scheda grafica con supporto OpenGL."
    },
    "cites": [
     {
@@ -78,12 +78,6 @@
      "quote": "Please download and install OpenToonz from the latest installer at"
     },
     {
-     "blob": "c3d9bbde0e2db55d9f4d8dec6d755305603d1138",
-     "lines": "21",
-     "path": "README.md",
-     "quote": "Please refer to the OpenToonz site at"
-    },
-    {
      "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
      "lines": "403",
      "path": "toonz/sources/toonz/crashhandler.cpp",
@@ -91,9 +85,15 @@
     },
     {
      "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
-     "lines": "369",
+     "lines": "487",
      "path": "toonz/sources/toonz/main.cpp",
-     "quote": "a.setAttribute(Qt::AA_UseDesktopOpenGL, true);"
+     "quote": "fmt.setAlpha(true);"
+    },
+    {
+     "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+     "lines": "488",
+     "path": "toonz/sources/toonz/main.cpp",
+     "quote": "fmt.setStencil(true);"
     }
    ],
    "question": {
@@ -232,34 +232,34 @@
       }
      ],
      "text": {
-      "en": "The code is written in a programming language and split into several parts: the main program, plugins and third-party libraries.",
-      "it": "Il codice è scritto in un linguaggio di programmazione ed è diviso in più parti: il programma principale, i plugin e le librerie di terze parti."
+      "en": "The code is written in C++ (the C++17 standard) and split into several parts: the main program, plugins and third-party libraries.",
+      "it": "Il codice è scritto in C++ (standard C++17) ed è diviso in più parti: il programma principale, i plugin e le librerie di terze parti."
      }
     },
     {
      "cites": [
       {
        "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
-       "lines": "249",
+       "lines": "327",
        "path": "toonz/sources/toonz/main.cpp",
-       "quote": "int main(int argc, char *argv[]) {"
+       "quote": "QApplication a(argc, argv);"
+      },
+      {
+       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
+       "lines": "507",
+       "path": "toonz/sources/toonz/main.cpp",
+       "quote": "initToonzEnv(argumentPathValues);"
       },
       {
        "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
        "lines": "176",
        "path": "toonz/sources/toonz/main.cpp",
        "quote": "TFilePath stuffDir = TEnv::getStuffDir();"
-      },
-      {
-       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
-       "lines": "327",
-       "path": "toonz/sources/toonz/main.cpp",
-       "quote": "QApplication a(argc, argv);"
       }
      ],
      "text": {
-      "en": "At launch the program reads its system folders and then creates the object that runs the graphical part.",
-      "it": "All'avvio il programma legge le cartelle di sistema e poi crea l'oggetto che gestisce la parte grafica."
+      "en": "At launch the program first creates the graphical application, then reads the system folders inside the initToonzEnv function.",
+      "it": "All'avvio il programma crea prima l'applicazione grafica e poi legge le cartelle di sistema, dentro la funzione initToonzEnv."
      }
     },
     {
@@ -483,7 +483,7 @@
      ],
      "text": {
       "en": "All themes use the same base layout and change mainly the colors, which keeps them consistent.",
-      "it": "Tutti i temi usano lo stesso schema di base, cambiando solo i colori, così restano coerenti tra loro."
+      "it": "Tutti i temi usano lo stesso schema di base, cambiando soprattutto i colori, così restano coerenti tra loro."
      }
     }
    ]
@@ -519,21 +519,33 @@
     {
      "cites": [
       {
-       "blob": "a0131cc99628b75cd6db710e699d4c3aedc8660a",
-       "lines": "261",
-       "path": "toonz/sources/toonz/main.cpp",
-       "quote": "CrashHandler::install();"
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "503",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "void CrashHandler::install() {"
       },
       {
        "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
        "lines": "516",
        "path": "toonz/sources/toonz/crashhandler.cpp",
        "quote": "signal(SIGSEGV, signalHandler);"
+      },
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "515",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "signal(SIGINT, signalHandler);"
+      },
+      {
+       "blob": "1c34236d3346a1a2d94ebf8fe0337f8df35812e3",
+       "lines": "517",
+       "path": "toonz/sources/toonz/crashhandler.cpp",
+       "quote": "signal(SIGTERM, signalHandler);"
       }
      ],
      "text": {
-      "en": "`CrashHandler::install` registers `signalHandler` as the handler for crash signals such as SIGSEGV.",
-      "it": "`CrashHandler::install` registra `signalHandler` come gestore dei segnali di crash come SIGSEGV."
+      "en": "Outside Windows, `CrashHandler::install` registers `signalHandler` for the SIGSEGV, SIGINT and SIGTERM signals.",
+      "it": "Fuori da Windows, `CrashHandler::install` registra `signalHandler` per i segnali SIGSEGV, SIGINT e SIGTERM."
      }
     },
     {

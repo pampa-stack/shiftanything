@@ -1,0 +1,609 @@
+{
+ "checked": {
+  "commit": "1a4e3ad61b2ae696cdb33790a7282b5a30a5e63d",
+  "content_sha256": "a6e6804a303e8357ee356e8093bca242f777aa27641c104122b10ffead4f1c0f"
+ },
+ "commit": "1a4e3ad61b2ae696cdb33790a7282b5a30a5e63d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for personal notes, product documentation or a team wiki, written as plain text files.",
+    "it": "Serve a tenere note personali, documentazione di un prodotto o il wiki di un team, scritti come file di testo."
+   },
+   "cites": [
+    {
+     "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "SilverBullet is a knowledge base that scales from keeping just a few personal notes"
+    },
+    {
+     "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "builds all this on top of a folder with _markdown_ files"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Pages are files in the data folder, which in Docker is the folder attached to the container. This device's theme preference is saved separately. The server can check for new versions at silverbullet.md, and the check can be turned off. Building the Docker image downloads system packages with apk.",
+    "it": "Le pagine sono file nella cartella dati, che in Docker è la cartella collegata al contenitore. La preferenza di tema di questo dispositivo è salvata a parte. Il server può controllare le versioni nuove presso silverbullet.md, e il controllo si può spegnere. Durante la costruzione dell'immagine Docker vengono scaricati pacchetti di sistema con apk."
+   },
+   "cites": [
+    {
+     "blob": "e1f9ebe932da6707ec8e5ea9f8e82eaeecaf0305",
+     "lines": "1",
+     "path": "client/dashboard/update_notice.ts",
+     "quote": "what silverbullet.md answered, empty when the check is off"
+    },
+    {
+     "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+     "lines": "12",
+     "path": "Dockerfile",
+     "quote": "RUN apk add --no-cache git curl bash tini openssh-client"
+    },
+    {
+     "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+     "lines": "14",
+     "path": "Dockerfile",
+     "quote": "SB_FOLDER is deliberately unset: the entrypoint resolves it to /data, or the legacy /space."
+    },
+    {
+     "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+     "lines": "20",
+     "path": "client/space_theme.ts",
+     "quote": "Where this device's theme override is stored."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Docker, or the server executable built from the code, which needs Rust and Node.js. With Docker, Rust and Node.js do not need to be installed.",
+    "it": "Serve Docker, oppure il file eseguibile del server compilato dal codice, che richiede Rust e Node.js. Con Docker non serve installare Rust né Node.js."
+   },
+   "cites": [
+    {
+     "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+     "lines": "103",
+     "path": "README.md",
+     "quote": "Note, you do not need Node.js nor Rust locally installed for this to work:"
+    },
+    {
+     "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+     "lines": "58",
+     "path": "README.md",
+     "quote": "This will produce"
+    },
+    {
+     "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+     "lines": "38",
+     "path": "README.md",
+     "quote": "Used to build the server"
+    },
+    {
+     "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "Used to build the frontend (client) and plugs"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "silverbullet",
+ "model": "claude-haiku-5-5",
+ "release": "3.0.1",
+ "repo": "https://github.com/silverbulletmd/silverbullet",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "317cf442796ffd97d7a801ea2586a95c99626ab8",
+       "lines": "19",
+       "path": "bin/silverbullet/Cargo.toml",
+       "quote": "silverbullet-server-common = { path = \"../../server-common\" }"
+      },
+      {
+       "blob": "317cf442796ffd97d7a801ea2586a95c99626ab8",
+       "lines": "20",
+       "path": "bin/silverbullet/Cargo.toml",
+       "quote": "silverbullet-server = { path = \"../../server\" }"
+      }
+     ],
+     "text": {
+      "en": "The binary depends on several Rust crates, including `silverbullet-server-common` and `silverbullet-server`.",
+      "it": "Il binario dipende da più crate Rust, tra cui `silverbullet-server-common` e `silverbullet-server`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "317cf442796ffd97d7a801ea2586a95c99626ab8",
+       "lines": "37",
+       "path": "bin/silverbullet/Cargo.toml",
+       "quote": "default = [\"runtime-chrome\"]"
+      },
+      {
+       "blob": "317cf442796ffd97d7a801ea2586a95c99626ab8",
+       "lines": "38",
+       "path": "bin/silverbullet/Cargo.toml",
+       "quote": "The headless-Chrome runtime behind the Runtime API"
+      }
+     ],
+     "text": {
+      "en": "The `runtime-chrome` feature is on by default and links the headless Chrome runtime.",
+      "it": "La feature `runtime-chrome` è attiva di default e collega il runtime basato su Chrome senza interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+       "lines": "14",
+       "path": "Dockerfile",
+       "quote": "SB_FOLDER is deliberately unset: the entrypoint resolves it to /data, or the legacy /space."
+      },
+      {
+       "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+       "lines": "27",
+       "path": "Dockerfile",
+       "quote": "ADD ./docker-entrypoint.sh /docker-entrypoint.sh"
+      }
+     ],
+     "text": {
+      "en": "In the Dockerfile `SB_FOLDER` is not set: the `docker-entrypoint.sh` script resolves it.",
+      "it": "Nel Dockerfile `SB_FOLDER` non è impostata: lo script `docker-entrypoint.sh` la risolve."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "99217202e978b0decb496d66b7f3cbb7ffb102c6",
+       "lines": "35",
+       "path": "docker-entrypoint.sh",
+       "quote": "exec /silverbullet \"$SB_FOLDER\" \"$@\""
+      },
+      {
+       "blob": "99217202e978b0decb496d66b7f3cbb7ffb102c6",
+       "lines": "19",
+       "path": "docker-entrypoint.sh",
+       "quote": "export SB_FOLDER"
+      }
+     ],
+     "text": {
+      "en": "The `docker-entrypoint.sh` script runs the silverbullet binary with `SB_FOLDER` as the first argument.",
+      "it": "Lo script `docker-entrypoint.sh` avvia il binario silverbullet passando `SB_FOLDER` come primo argomento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+       "lines": "15",
+       "path": "README.md",
+       "quote": "SilverBullet's frontend"
+      },
+      {
+       "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "It serves the pre-built client bundle, the file/space HTTP API, authentication"
+      }
+     ],
+     "text": {
+      "en": "The program is split into several parts: the browser side and the server that delivers it.",
+      "it": "Il programma è diviso in più parti: la parte che gira nel browser e il server che la consegna."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+       "lines": "29",
+       "path": "Dockerfile",
+       "quote": "COPY silverbullet-${TARGETARCH} /silverbullet"
+      },
+      {
+       "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+       "lines": "32",
+       "path": "Dockerfile",
+       "quote": "Extra args are passed to the server."
+      }
+     ],
+     "text": {
+      "en": "The server is packaged in a Docker image that starts it with the data folder.",
+      "it": "Il server viene messo in un'immagine Docker che lo avvia con la cartella dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "99217202e978b0decb496d66b7f3cbb7ffb102c6",
+       "lines": "2",
+       "path": "docker-entrypoint.sh",
+       "quote": "# /space is the legacy mount point: still honored, but /data wins when both are mounted."
+      },
+      {
+       "blob": "27bb1e701ef3d8de5a4bd69bad8b0680b904d34f",
+       "lines": "14",
+       "path": "Dockerfile",
+       "quote": "SB_FOLDER is deliberately unset: the entrypoint resolves it to /data, or the legacy /space."
+      }
+     ],
+     "text": {
+      "en": "The start script picks the data folder: the one mounted in the container, or the old space folder.",
+      "it": "Lo script di avvio sceglie la cartella dati: quella montata nel contenitore, oppure la vecchia cartella space."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "227",
+       "path": "client/space_theme.ts",
+       "quote": "export class SpaceTheme {"
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "223",
+       "path": "client/space_theme.ts",
+       "quote": "Resolves the active theme (device override, space setting, OS fallback)"
+      }
+     ],
+     "text": {
+      "en": "`SpaceTheme` resolves the active theme and keeps it applied, starting from the device override, the space setting and the system fallback.",
+      "it": "`SpaceTheme` risolve il tema attivo e lo tiene applicato, partendo da device override, impostazione dello spazio e fallback di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "134",
+       "path": "client/space_theme.ts",
+       "quote": "export function applyThemeMessage("
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "146",
+       "path": "client/space_theme.ts",
+       "quote": "const container = doc.getElementById(\"sb-theme\");"
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "147",
+       "path": "client/space_theme.ts",
+       "quote": "if (container) container.innerHTML = theme.css;"
+      }
+     ],
+     "text": {
+      "en": "`applyThemeMessage` writes the theme CSS into the sb-theme container of the document.",
+      "it": "`applyThemeMessage` scrive il CSS del tema nel contenitore sb-theme del documento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "278",
+       "path": "client/space_theme.ts",
+       "quote": "async apply(): Promise<ThemeInfo> {"
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "326",
+       "path": "client/space_theme.ts",
+       "quote": "localStorage.setItem("
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "328",
+       "path": "client/space_theme.ts",
+       "quote": "JSON.stringify(this.resolved)"
+      }
+     ],
+     "text": {
+      "en": "`apply` saves the resolved theme in localStorage.",
+      "it": "`apply` salva il tema risolto in localStorage."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "11402eef2b0584eb662745a8dfea76c491e78b16",
+       "lines": "68",
+       "path": "client/styles/theme_variables.ts",
+       "quote": "export function bundledThemeVariables(): Set<string> {"
+      },
+      {
+       "blob": "11402eef2b0584eb662745a8dfea76c491e78b16",
+       "lines": "67",
+       "path": "client/styles/theme_variables.ts",
+       "quote": "The theme variables the bundled stylesheets declare: theme.scss."
+      }
+     ],
+     "text": {
+      "en": "`bundledThemeVariables` collects the variables declared in theme.scss.",
+      "it": "`bundledThemeVariables` ricava le variabili dichiarate in theme.scss."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "223",
+       "path": "client/space_theme.ts",
+       "quote": "Resolves the active theme (device override, space setting, OS fallback)"
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "298",
+       "path": "client/space_theme.ts",
+       "quote": "device: safeMode ? undefined : await this.deviceOverride(),"
+      }
+     ],
+     "text": {
+      "en": "The app theme is chosen from the device setting, the space setting, and the system light or dark preference.",
+      "it": "Il tema dell'app si sceglie tra quello del dispositivo, quello dello spazio e la preferenza scura o chiara del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "20",
+       "path": "client/space_theme.ts",
+       "quote": "Where this device's theme override is stored."
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "353",
+       "path": "client/space_theme.ts",
+       "quote": "Sets (or, for undefined, clears) this device's theme override and applies it right away."
+      }
+     ],
+     "text": {
+      "en": "A device can have its own theme, saved separately and applied right away.",
+      "it": "Un dispositivo può avere un tema proprio, salvato a parte e applicato subito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "189",
+       "path": "client/space_theme.ts",
+       "quote": "Applies the last run's theme before config exists, so the first paint"
+      },
+      {
+       "blob": "c3f082934920c2c1f5311c2daf26e6a2767638ad",
+       "lines": "326",
+       "path": "client/space_theme.ts",
+       "quote": "localStorage.setItem("
+      }
+     ],
+     "text": {
+      "en": "On reopening, the last theme used shows right away, even before the configuration is ready.",
+      "it": "Alla riapertura compare subito l'ultimo tema usato, anche prima che la configurazione sia pronta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "73060709fda58f2cfbc87ebc78e46711e2a31150",
+       "lines": "624",
+       "path": "client/styles/colors.scss",
+       "quote": "color: var(--editor-wiki-link-page-missing-color);"
+      },
+      {
+       "blob": "11402eef2b0584eb662745a8dfea76c491e78b16",
+       "lines": "20",
+       "path": "client/styles/theme_variables.ts",
+       "quote": "Layout, computed and plug-local variables that are not theme variables."
+      }
+     ],
+     "text": {
+      "en": "The colors of individual elements are theme variables, for example the color of links to pages that do not exist.",
+      "it": "I colori dei singoli elementi sono variabili del tema, per esempio quello dei link a pagine che non esistono."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "74",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "fn main() -> std::process::ExitCode {"
+      },
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "90",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "let cli = Cli::parse();"
+      },
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "131",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "None => server::run(cli.hostname, cli.port, cli.folder, cli.single).await,"
+      },
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "128",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "runtime.block_on(async {"
+      }
+     ],
+     "text": {
+      "en": "`main` reads its options with `Cli::parse` and starts `server::run` inside a Tokio runtime.",
+      "it": "`main` legge le opzioni con `Cli::parse` e avvia `server::run` dentro un runtime Tokio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "61",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "Serve one folder as a public, read-only site without accounts"
+      },
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "61",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "writes nothing to disk"
+      }
+     ],
+     "text": {
+      "en": "The subcommand that publishes a folder serves it read-only, without accounts, and writes nothing to disk.",
+      "it": "Il sottocomando che pubblica una cartella la serve come sito di sola lettura, senza account, e non scrive su disco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e1f9ebe932da6707ec8e5ea9f8e82eaeecaf0305",
+       "lines": "21",
+       "path": "client/dashboard/update_notice.ts",
+       "quote": "export function updateNotice("
+      },
+      {
+       "blob": "e1f9ebe932da6707ec8e5ea9f8e82eaeecaf0305",
+       "lines": "25",
+       "path": "client/dashboard/update_notice.ts",
+       "quote": "if (answer.security.length > 0) {"
+      },
+      {
+       "blob": "e1f9ebe932da6707ec8e5ea9f8e82eaeecaf0305",
+       "lines": "28",
+       "path": "client/dashboard/update_notice.ts",
+       "quote": "if (answer.update && answer.update.version !== dismissedVersion) {"
+      }
+     ],
+     "text": {
+      "en": "`updateNotice` returns security advisories first and an update otherwise, unless that version was hidden.",
+      "it": "`updateNotice` restituisce prima gli avvisi di sicurezza e poi l'aggiornamento, se la versione non è stata nascosta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "39",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "Upgrade to the latest stable release"
+      },
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "170",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "match upgrade::upgrade(&UPGRADE_SPEC, url_prefix) {"
+      }
+     ],
+     "text": {
+      "en": "The upgrade command calls the update function with the stable or edge channel prefix.",
+      "it": "Il comando upgrade chiama la funzione di aggiornamento con il prefisso del canale stabile o edge."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "builds all this on top of a folder with _markdown_ files"
+      },
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "26",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "The data folder to serve (env: SB_FOLDER)"
+      }
+     ],
+     "text": {
+      "en": "SilverBullet keeps your pages as plain text files in a folder you choose.",
+      "it": "SilverBullet tiene le tue pagine come semplici file di testo in una cartella che scegli tu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "SilverBullet is a knowledge base that scales from keeping just a few personal notes"
+      }
+     ],
+     "text": {
+      "en": "It can hold personal notes, product documentation or a team wiki.",
+      "it": "Può servire per appunti personali, per la documentazione di un prodotto o per il wiki di un team."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "479c7d0dc42110e49ebd80e9e312305f72831216",
+       "lines": "2",
+       "path": "bin/silverbullet/src/main.rs",
+       "quote": "against a folder space over HTTP"
+      },
+      {
+       "blob": "06985b758a2fa4fd66ccf26c2767778a90d46db4",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "It serves the pre-built client bundle, the file/space HTTP API, authentication"
+      }
+     ],
+     "text": {
+      "en": "The program is a server: once it runs, its interface opens in the browser.",
+      "it": "Il programma è un server: una volta avviato, la sua interfaccia si apre nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e1f9ebe932da6707ec8e5ea9f8e82eaeecaf0305",
+       "lines": "1",
+       "path": "client/dashboard/update_notice.ts",
+       "quote": "what silverbullet.md answered, empty when the check is off"
+      }
+     ],
+     "text": {
+      "en": "The check for new versions can be turned off, and then the answer stays empty.",
+      "it": "Il controllo delle nuove versioni può essere spento; quando è spento, la risposta resta vuota."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.0.1"
+}

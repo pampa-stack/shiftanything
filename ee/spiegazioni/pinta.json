@@ -1,0 +1,605 @@
+{
+ "checked": {
+  "commit": "b3df1e579f6b3dd23193d2f6877deced20d8063b",
+  "content_sha256": "5c170dfe6b764dcd43c30d12e8df62c2dd8ca2901ef236e1c071ba8a6fc9f665"
+ },
+ "commit": "b3df1e579f6b3dd23193d2f6877deced20d8063b",
+ "faq": [
+  {
+   "answer": {
+    "en": "Pinta is for drawing and editing images, with tools such as the eraser.",
+    "it": "Pinta serve a disegnare e modificare immagini, con strumenti come la gomma."
+   },
+   "cites": [
+    {
+     "blob": "00acc2f4a0f2d98d10634435be4b0e67f161b152",
+     "lines": "2",
+     "path": "readme.md",
+     "quote": "Simple Gtk# Paint Program"
+    },
+    {
+     "blob": "3d33213e3bdc53b4418112b7a56a46355aab80ba",
+     "lines": "34",
+     "path": "Pinta.Tools/Tools/EraserTool.cs",
+     "quote": "public sealed class EraserTool : BaseBrushTool"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are kept in a file called settings.xml, inside a Pinta folder in the operating system's application data folder. The saved palette is kept there too, in a file called palette.txt. The code also shows one link to an outside service: the add-in manager reads its list from unencrypted http web addresses.",
+    "it": "Le impostazioni stanno in un file chiamato settings.xml, dentro una cartella Pinta nella cartella dei dati dell'applicazione del sistema operativo. Anche la tavolozza salvata sta lì, in un file palette.txt. Il codice mostra anche un collegamento verso l'esterno: il gestore dei componenti aggiuntivi legge l'elenco da indirizzi web http non cifrati."
+   },
+   "cites": [
+    {
+     "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+     "lines": "116",
+     "path": "Pinta.Core/Managers/SettingsManager.cs",
+     "quote": "var appdata_folder = Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create);"
+    },
+    {
+     "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+     "lines": "64",
+     "path": "Pinta.Core/Managers/SettingsManager.cs",
+     "quote": "private const string SETTINGS_FILE = \"settings.xml\";"
+    },
+    {
+     "blob": "eaee30af42cd2475e9266938993af2db5da87043",
+     "lines": "54",
+     "path": "Pinta.Core/Managers/PaletteManager.cs",
+     "quote": "private const string PALETTE_FILE = \"palette.txt\";"
+    },
+    {
+     "blob": "5414f36a624456e6322b5ebb499eaa1f080dfbca",
+     "lines": "95",
+     "path": "Pinta/AddinSetupService.cs",
+     "quote": "return \"http://pintaproject.github.io/Pinta-Community-Addins/repository/All/main.mrep\";"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Linux, Windows or macOS. To build it from the source code you need .NET 8, the GTK libraries and libadwaita; on Linux the documentation lists GTK 4.18 and libadwaita 1.7 as minimum versions.",
+    "it": "Serve un computer con Linux, Windows o macOS. Per compilarla dal codice servono .NET 8, le librerie GTK e libadwaita; su Linux la documentazione indica come versioni minime GTK 4.18 e libadwaita 1.7."
+   },
+   "cites": [
+    {
+     "blob": "00acc2f4a0f2d98d10634435be4b0e67f161b152",
+     "lines": "12",
+     "path": "readme.md",
+     "quote": "with support for Linux, Windows, and macOS."
+    },
+    {
+     "blob": "00acc2f4a0f2d98d10634435be4b0e67f161b152",
+     "lines": "45",
+     "path": "readme.md",
+     "quote": "Ensure that .NET 8 is installed via the Visual Studio installer."
+    },
+    {
+     "blob": "00acc2f4a0f2d98d10634435be4b0e67f161b152",
+     "lines": "70",
+     "path": "readme.md",
+     "quote": "Minimum library versions: `gtk` >= 4.18 and `libadwaita` >= 1.7"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "pinta",
+ "model": "claude-haiku-5-5",
+ "release": "3.1.2",
+ "repo": "https://github.com/PintaProject/Pinta",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
+       "lines": "76",
+       "path": "Pinta/Main.cs",
+       "quote": "root_command.SetAction (parseResult => {"
+      },
+      {
+       "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
+       "lines": "87",
+       "path": "Pinta/Main.cs",
+       "quote": "private static void OpenMainWindow (int threads, IEnumerable<string> files, bool debug, string locale_dir)"
+      },
+      {
+       "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
+       "lines": "89",
+       "path": "Pinta/Main.cs",
+       "quote": "GLib.UnhandledException.SetHandler (OnUnhandledException);"
+      }
+     ],
+     "text": {
+      "en": "`Main` builds the root command, and when it runs it calls `OpenMainWindow`, which sets `OnUnhandledException` as the handler for unhandled exceptions.",
+      "it": "`Main` crea il comando radice e, quando viene eseguito, chiama `OpenMainWindow`, che imposta `OnUnhandledException` come gestore delle eccezioni non gestite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "64",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "private const string SETTINGS_FILE = \"settings.xml\";"
+      },
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "76",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "var settings_file = Path.Combine (GetUserSettingsDirectory (), SETTINGS_FILE);"
+      },
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "78",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "if (!File.Exists (settings_file))"
+      }
+     ],
+     "text": {
+      "en": "`SettingsManager` reads `SETTINGS_FILE` in its constructor when the file exists.",
+      "it": "`SettingsManager` legge `SETTINGS_FILE` nel costruttore, se il file esiste."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "114",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "public string GetUserSettingsDirectory ()"
+      },
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "116",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "var appdata_folder = Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create);"
+      },
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "117",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "var settings_directory = Path.Combine (appdata_folder, \"Pinta\");"
+      }
+     ],
+     "text": {
+      "en": "`GetUserSettingsDirectory` calls `Environment.GetFolderPath` for the ApplicationData folder and adds a Pinta folder to it.",
+      "it": "`GetUserSettingsDirectory` chiama `Environment.GetFolderPath` con la cartella ApplicationData e aggiunge la cartella Pinta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5414f36a624456e6322b5ebb499eaa1f080dfbca",
+       "lines": "82",
+       "path": "Pinta/AddinSetupService.cs",
+       "quote": "private static string GetPlatformRepositoryUrl ()"
+      },
+      {
+       "blob": "5414f36a624456e6322b5ebb499eaa1f080dfbca",
+       "lines": "95",
+       "path": "Pinta/AddinSetupService.cs",
+       "quote": "return \"http://pintaproject.github.io/Pinta-Community-Addins/repository/All/main.mrep\";"
+      }
+     ],
+     "text": {
+      "en": "`AddinSetupService` builds two add-in repository addresses: one per operating system and one shared.",
+      "it": "`AddinSetupService` costruisce due indirizzi di repository per i componenti aggiuntivi: uno per sistema e uno comune."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "50c4ba45c4d3c9b866f5de5cf2f428a30b5f2915",
+       "lines": "39",
+       "path": "Pinta/Main.cs",
+       "quote": "public static int Main (string[] args)"
+      }
+     ],
+     "text": {
+      "en": "The program starts at the entry point of the Pinta project, where the Main function is.",
+      "it": "Il programma parte dal punto di ingresso del progetto Pinta, dove c'è la funzione Main."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "62",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "public sealed class SettingsManager : ISettingsService"
+      },
+      {
+       "blob": "eaee30af42cd2475e9266938993af2db5da87043",
+       "lines": "48",
+       "path": "Pinta.Core/Managers/PaletteManager.cs",
+       "quote": "public sealed class PaletteManager : IPaletteService"
+      }
+     ],
+     "text": {
+      "en": "General functions are grouped into managers, such as the settings manager and the color palette manager.",
+      "it": "Le funzioni generali sono raccolte in gestori, come quello delle impostazioni e quello dei colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85323811dde360fdbf21b64097e2d1f4c192ee92",
+       "lines": "114",
+       "path": "Pinta.Core/Managers/ImageConverterManager.cs",
+       "quote": "public void RegisterFormat (FormatDescriptor fd)"
+      },
+      {
+       "blob": "85323811dde360fdbf21b64097e2d1f4c192ee92",
+       "lines": "116",
+       "path": "Pinta.Core/Managers/ImageConverterManager.cs",
+       "quote": "formats.Add (fd);"
+      }
+     ],
+     "text": {
+      "en": "Image formats are registered by adding them to a list.",
+      "it": "I formati di immagine si registrano aggiungendoli a un elenco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "76",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "var settings_file = Path.Combine (GetUserSettingsDirectory (), SETTINGS_FILE);"
+      },
+      {
+       "blob": "b6c727f4c73b527bccc1c4b9cf0e40ad64008448",
+       "lines": "78",
+       "path": "Pinta.Core/Managers/SettingsManager.cs",
+       "quote": "if (!File.Exists (settings_file))"
+      }
+     ],
+     "text": {
+      "en": "At startup, if the settings file exists, the program reads it.",
+      "it": "All'avvio, se il file delle impostazioni esiste, il programma lo legge."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b9cc3100e8818bf7f4a5f9e25e3c0b9ab5d05195",
+       "lines": "20",
+       "path": "Pinta.Core/Classes/Color/ColorBgra.cs",
+       "quote": "public readonly partial struct ColorBgra"
+      },
+      {
+       "blob": "04df30f05d4b6ab746ff09909e9dd69ef28d0fc0",
+       "lines": "3",
+       "path": "Pinta.Core/Classes/Color/ColorBgra.Core.cs",
+       "quote": "partial struct ColorBgra"
+      }
+     ],
+     "text": {
+      "en": "`ColorBgra` is declared as a readonly partial struct across several files.",
+      "it": "`ColorBgra` è dichiarata come struct readonly partial in più file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "68485b244f34c8967b678dcd6a14f11211bf638b",
+       "lines": "11",
+       "path": "Pinta.Core/Extensions/PaletteHelper.cs",
+       "quote": "public static Palette CreateDefault ()"
+      },
+      {
+       "blob": "68485b244f34c8967b678dcd6a14f11211bf638b",
+       "lines": "13",
+       "path": "Pinta.Core/Extensions/PaletteHelper.cs",
+       "quote": "return new (EnumerateDefaultColors ());"
+      }
+     ],
+     "text": {
+      "en": "`PaletteHelper` has `CreateDefault`, which builds a `Palette` from `EnumerateDefaultColors`.",
+      "it": "`PaletteHelper` ha `CreateDefault`, che costruisce una `Palette` con `EnumerateDefaultColors`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0721905a30a9d1fa166d1014cf9136bd136c37fd",
+       "lines": "34",
+       "path": "Pinta/Actions/View/ColorSchemeChangedAction.cs",
+       "quote": "Adw.StyleManager.GetDefault ().SetColorScheme (scheme);"
+      },
+      {
+       "blob": "0721905a30a9d1fa166d1014cf9136bd136c37fd",
+       "lines": "30",
+       "path": "Pinta/Actions/View/ColorSchemeChangedAction.cs",
+       "quote": "2 => Adw.ColorScheme.ForceDark,"
+      }
+     ],
+     "text": {
+      "en": "`ColorSchemeChangedAction` calls `Adw.StyleManager` to set the color scheme.",
+      "it": "`ColorSchemeChangedAction` chiama `Adw.StyleManager` per impostare lo schema di colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eaee30af42cd2475e9266938993af2db5da87043",
+       "lines": "190",
+       "path": "Pinta.Core/Managers/PaletteManager.cs",
+       "quote": "recently_used.AddRange (Enumerable.Repeat (new Color (.9, .9, .9), more_colors));"
+      },
+      {
+       "blob": "eaee30af42cd2475e9266938993af2db5da87043",
+       "lines": "53",
+       "path": "Pinta.Core/Managers/PaletteManager.cs",
+       "quote": "private const int MAX_RECENT_COLORS = 10;"
+      }
+     ],
+     "text": {
+      "en": "`PaletteManager` fills the recent colors list with a light gray when saved colors are missing.",
+      "it": "`PaletteManager` riempie l'elenco dei colori recenti con un grigio chiaro se mancano colori salvati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0721905a30a9d1fa166d1014cf9136bd136c37fd",
+       "lines": "29",
+       "path": "Pinta/Actions/View/ColorSchemeChangedAction.cs",
+       "quote": "1 => Adw.ColorScheme.ForceLight,"
+      },
+      {
+       "blob": "0721905a30a9d1fa166d1014cf9136bd136c37fd",
+       "lines": "30",
+       "path": "Pinta/Actions/View/ColorSchemeChangedAction.cs",
+       "quote": "2 => Adw.ColorScheme.ForceDark,"
+      }
+     ],
+     "text": {
+      "en": "The code maps the theme to three choices: light, dark or default.",
+      "it": "Il codice associa il tema a tre scelte: chiaro, scuro o predefinito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eaee30af42cd2475e9266938993af2db5da87043",
+       "lines": "53",
+       "path": "Pinta.Core/Managers/PaletteManager.cs",
+       "quote": "private const int MAX_RECENT_COLORS = 10;"
+      }
+     ],
+     "text": {
+      "en": "At most ten recently used colors are kept.",
+      "it": "I colori usati di recente sono al massimo dieci."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "68485b244f34c8967b678dcd6a14f11211bf638b",
+       "lines": "62",
+       "path": "Pinta.Core/Extensions/PaletteHelper.cs",
+       "quote": "yield return new (255 / 255f, 255 / 255f, 255 / 255f);"
+      },
+      {
+       "blob": "68485b244f34c8967b678dcd6a14f11211bf638b",
+       "lines": "63",
+       "path": "Pinta.Core/Extensions/PaletteHelper.cs",
+       "quote": "yield return new (0 / 255f, 0 / 255f, 0 / 255f);"
+      }
+     ],
+     "text": {
+      "en": "The starting palette contains basic colors, including white and black.",
+      "it": "La tavolozza iniziale contiene colori di base, tra cui bianco e nero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3876b6515e5a4079d21a1e72315d4c7db9e6d8e1",
+       "lines": "11",
+       "path": "Pinta.Resources/Resources/style.css",
+       "quote": "box-shadow: 0px 0px 2px 2px #7F7F7F;"
+      },
+      {
+       "blob": "6faf5e572745c7f087e51c636b02f0d350be6e8d",
+       "lines": "5",
+       "path": "Pinta.Resources/Styles.cs",
+       "quote": "public const string Canvas = \"canvas\";"
+      }
+     ],
+     "text": {
+      "en": "The canvas border is a thin gray shadow.",
+      "it": "Il contorno della tela è un'ombra grigia sottile."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "66",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "public void PushNewItem (BaseHistoryItem newItem)"
+      },
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "68",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "Remove all old redos starting from the end of the list"
+      },
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "78",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "history.Add (newItem);"
+      }
+     ],
+     "text": {
+      "en": "`PushNewItem` removes entries in the Redo state before adding the new entry to the `history` list.",
+      "it": "`PushNewItem` toglie le voci in stato Redo prima di aggiungere la nuova voce alla lista `history`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "92",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "public void Undo ()"
+      },
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "95",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "throw new InvalidOperationException (\"Undo stack is empty\");"
+      }
+     ],
+     "text": {
+      "en": "`Undo` throws an exception when there is nothing to undo.",
+      "it": "`Undo` lancia un'eccezione se non c'è nulla da annullare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e51b8ed0f3c000e68e09966ddcf8fd5a4bf0780",
+       "lines": "9",
+       "path": "Pinta.Core/Classes/DocumentLayers.cs",
+       "quote": "public sealed class DocumentLayers"
+      },
+      {
+       "blob": "8e51b8ed0f3c000e68e09966ddcf8fd5a4bf0780",
+       "lines": "13",
+       "path": "Pinta.Core/Classes/DocumentLayers.cs",
+       "quote": "private readonly List<UserLayer> user_layers = [];"
+      }
+     ],
+     "text": {
+      "en": "`DocumentLayers` keeps the `user_layers` list of user layers.",
+      "it": "`DocumentLayers` tiene la lista `user_layers` dei livelli utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e51b8ed0f3c000e68e09966ddcf8fd5a4bf0780",
+       "lines": "39",
+       "path": "Pinta.Core/Classes/DocumentLayers.cs",
+       "quote": "public UserLayer CurrentUserLayer => user_layers[CurrentUserLayerIndex];"
+      },
+      {
+       "blob": "8e51b8ed0f3c000e68e09966ddcf8fd5a4bf0780",
+       "lines": "44",
+       "path": "Pinta.Core/Classes/DocumentLayers.cs",
+       "quote": "public int CurrentUserLayerIndex { get; private set; } = -1;"
+      }
+     ],
+     "text": {
+      "en": "`CurrentUserLayer` returns the layer from `user_layers` at the index `CurrentUserLayerIndex`.",
+      "it": "`CurrentUserLayer` prende il livello di `user_layers` scelto dall'indice `CurrentUserLayerIndex`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "00acc2f4a0f2d98d10634435be4b0e67f161b152",
+       "lines": "12",
+       "path": "readme.md",
+       "quote": "with support for Linux, Windows, and macOS."
+      }
+     ],
+     "text": {
+      "en": "Pinta is a drawing and image editing program, available on Linux, Windows and macOS.",
+      "it": "Pinta è un programma di disegno e modifica di immagini, disponibile su Linux, Windows e macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d33213e3bdc53b4418112b7a56a46355aab80ba",
+       "lines": "34",
+       "path": "Pinta.Tools/Tools/EraserTool.cs",
+       "quote": "public sealed class EraserTool : BaseBrushTool"
+      }
+     ],
+     "text": {
+      "en": "Tools are separate classes: the eraser, for example, has a class of its own.",
+      "it": "Gli strumenti sono classi separate: la gomma, per esempio, ha una classe tutta sua."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e16bec3f2c0170c16e6558b7454f93fe6ab15844",
+       "lines": "106",
+       "path": "Pinta.Core/Managers/ToolManager.cs",
+       "quote": "public BaseTool? CurrentTool { get; private set; }"
+      },
+      {
+       "blob": "e16bec3f2c0170c16e6558b7454f93fe6ab15844",
+       "lines": "108",
+       "path": "Pinta.Core/Managers/ToolManager.cs",
+       "quote": "public BaseTool? PreviousTool { get; private set; }"
+      }
+     ],
+     "text": {
+      "en": "The program keeps the active tool and the one used before in memory.",
+      "it": "Il programma tiene in memoria lo strumento attivo e quello usato prima."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "68",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "Remove all old redos starting from the end of the list"
+      },
+      {
+       "blob": "402babbf50493d01f6e8e36ad42b43aadd73ed03",
+       "lines": "78",
+       "path": "Pinta.Core/Classes/DocumentHistory.cs",
+       "quote": "history.Add (newItem);"
+      }
+     ],
+     "text": {
+      "en": "When you make a new change, the entries undone earlier are removed from the history.",
+      "it": "Quando fai una nuova modifica, le voci annullate in precedenza vengono tolte dalla cronologia."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.1.2"
+}

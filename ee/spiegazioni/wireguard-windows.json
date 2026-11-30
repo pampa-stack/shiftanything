@@ -1,0 +1,443 @@
+{
+ "checked": {
+  "commit": "f0605c3e3dcc5ff801e19158fd6255378b99e17c",
+  "content_sha256": "9ee4f93d2ba70df36f3d815b77b65b161597d952e7ae6aafcb1247510dcef37a"
+ },
+ "commit": "f0605c3e3dcc5ff801e19158fd6255378b99e17c",
+ "design_none": {
+  "en": "This is a Windows desktop program with no design system of colors and tokens to describe, so this section is empty.",
+  "it": "L'app è un programma desktop per Windows, senza un design system di colori e token da descrivere, quindi questa sezione è vuota."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you use WireGuard on Windows: it starts network tunnels from the configuration files you provide.",
+    "it": "Serve a usare WireGuard su Windows: avvia tunnel di rete a partire dai file di configurazione che fornisci."
+   },
+   "cites": [
+    {
+     "blob": "3f9203cf2ee5aade2090db11e3f166ff9730eb2d",
+     "lines": "3",
+     "path": "README.md",
+     "quote": "This is a fully-featured WireGuard client for Windows"
+    },
+    {
+     "blob": "2faccfa50c961fda6f7f5a51c8d2b5a339d24355",
+     "lines": "111",
+     "path": "tunnel/service.go",
+     "quote": "config, err = conf.LoadFromPath(service.Path)"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Configurations are kept in the Configurations folder, inside the Data folder of WireGuard under Program Files. They are encrypted with Windows protection. The program checks for updates against the manufacturer's download server.",
+    "it": "Le configurazioni stanno nella cartella Configurations, dentro la cartella Data di WireGuard in Program Files. Sono cifrate con la protezione di Windows. Il programma controlla gli aggiornamenti verso il server di download del produttore."
+   },
+   "cites": [
+    {
+     "blob": "076df7787d237cf39c1993720acb04310b580427",
+     "lines": "79",
+     "path": "conf/path_windows.go",
+     "quote": "data := filepath.Join(root, \"Data\")"
+    },
+    {
+     "blob": "076df7787d237cf39c1993720acb04310b580427",
+     "lines": "31",
+     "path": "conf/path_windows.go",
+     "quote": "c := filepath.Join(root, \"Configurations\")"
+    },
+    {
+     "blob": "be4cdd57192c65a9c312e744b1ea18e227ce83ee",
+     "lines": "27",
+     "path": "conf/dpapi/dpapi_windows.go",
+     "quote": "err := windows.CryptProtectData(bytesToBlob(data),"
+    },
+    {
+     "blob": "e9d1adb49ed1d362e90ef44b7850899c527a5e78",
+     "lines": "10",
+     "path": "updater/constants.go",
+     "quote": "\"download.wireguard.com\""
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Windows computer and the native build for its architecture, since the program will not run under emulation. You need an account in the built-in Windows Administrators group, or one that can be elevated. You need its two Windows services (management and tunnel) and the wireguard.dll driver library.",
+    "it": "Serve un computer Windows e la versione del programma nativa per la sua architettura: il programma non parte sotto emulazione. Serve un account del gruppo amministratori integrato di Windows, o uno che possa ottenere privilegi elevati. Servono i due servizi Windows (gestione e tunnel) e la libreria wireguard.dll del driver di rete."
+   },
+   "cites": [
+    {
+     "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+     "lines": "118",
+     "path": "main.go",
+     "quote": "You must use the native version of WireGuard on this computer."
+    },
+    {
+     "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+     "lines": "131",
+     "path": "main.go",
+     "quote": "WireGuard may only be used by users who are a member of the Builtin %s group."
+    },
+    {
+     "blob": "3d24d3e3c7fcfbebe5a5326d0ca480924b9b90e4",
+     "lines": "34",
+     "path": "driver/driver_windows.go",
+     "quote": "newLazyDLL(\"wireguard.dll\", setupLogger)"
+    },
+    {
+     "blob": "0bd8940c9502b81b0a1fe81b566cab490810cde6",
+     "lines": "26",
+     "path": "manager/service.go",
+     "quote": "type managerService struct{}"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "wireguard-windows",
+ "model": "claude-haiku-5-5",
+ "release": "v1.1.1",
+ "repo": "https://github.com/WireGuard/wireguard-windows",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2faccfa50c961fda6f7f5a51c8d2b5a339d24355",
+       "lines": "27",
+       "path": "tunnel/service.go",
+       "quote": "type tunnelService struct {"
+      },
+      {
+       "blob": "2faccfa50c961fda6f7f5a51c8d2b5a339d24355",
+       "lines": "111",
+       "path": "tunnel/service.go",
+       "quote": "config, err = conf.LoadFromPath(service.Path)"
+      }
+     ],
+     "text": {
+      "en": "`tunnelService` loads its configuration with `LoadFromPath` when the service starts.",
+      "it": "`tunnelService` carica la configurazione con `LoadFromPath` quando il servizio parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "076df7787d237cf39c1993720acb04310b580427",
+       "lines": "47",
+       "path": "conf/path_windows.go",
+       "quote": "func RootDirectory(create bool) (string, error) {"
+      },
+      {
+       "blob": "076df7787d237cf39c1993720acb04310b580427",
+       "lines": "51",
+       "path": "conf/path_windows.go",
+       "quote": "root, err := windows.KnownFolderPath(windows.FOLDERID_ProgramFiles, windows.KF_FLAG_DEFAULT)"
+      },
+      {
+       "blob": "076df7787d237cf39c1993720acb04310b580427",
+       "lines": "55",
+       "path": "conf/path_windows.go",
+       "quote": "root = filepath.Join(root, \"WireGuard\")"
+      }
+     ],
+     "text": {
+      "en": "`RootDirectory` builds the path from `FOLDERID_ProgramFiles` and adds the `WireGuard` folder.",
+      "it": "`RootDirectory` costruisce il percorso partendo da `FOLDERID_ProgramFiles` e aggiunge la cartella `WireGuard`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3d24d3e3c7fcfbebe5a5326d0ca480924b9b90e4",
+       "lines": "34",
+       "path": "driver/driver_windows.go",
+       "quote": "newLazyDLL(\"wireguard.dll\", setupLogger)"
+      },
+      {
+       "blob": "3d24d3e3c7fcfbebe5a5326d0ca480924b9b90e4",
+       "lines": "35",
+       "path": "driver/driver_windows.go",
+       "quote": "modwireguard.NewProc(\"WireGuardCreateAdapter\")"
+      }
+     ],
+     "text": {
+      "en": "`newLazyDLL` loads `wireguard.dll` and gets the procedure pointer for `WireGuardCreateAdapter`.",
+      "it": "`newLazyDLL` carica `wireguard.dll` e ottiene il puntatore alla procedura `WireGuardCreateAdapter`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0bd8940c9502b81b0a1fe81b566cab490810cde6",
+       "lines": "26",
+       "path": "manager/service.go",
+       "quote": "type managerService struct{}"
+      },
+      {
+       "blob": "2faccfa50c961fda6f7f5a51c8d2b5a339d24355",
+       "lines": "27",
+       "path": "tunnel/service.go",
+       "quote": "type tunnelService struct {"
+      },
+      {
+       "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+       "lines": "277",
+       "path": "main.go",
+       "quote": "manager.InitializeIPCClient(readPipe, writePipe, eventPipe)"
+      }
+     ],
+     "text": {
+      "en": "The program is split into several parts: a management service, a service for each tunnel and a graphical window.",
+      "it": "Il programma è diviso in più parti: un servizio di gestione, un servizio per ciascun tunnel e una finestra grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+       "lines": "171",
+       "path": "main.go",
+       "quote": "if len(os.Args) <= 1 {"
+      },
+      {
+       "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+       "lines": "182",
+       "path": "main.go",
+       "quote": "switch os.Args[1] {"
+      }
+     ],
+     "text": {
+      "en": "At startup the program reads the first command line argument and chooses the mode to run.",
+      "it": "All'avvio il programma legge il primo argomento della riga di comando e sceglie la modalità da eseguire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec04dd4ab49cd0cc0fdfc8ce9484a56bd3625667",
+       "lines": "75",
+       "path": "conf/store.go",
+       "quote": "bytes, err = dpapi.Decrypt(bytes, name)"
+      },
+      {
+       "blob": "be4cdd57192c65a9c312e744b1ea18e227ce83ee",
+       "lines": "44",
+       "path": "conf/dpapi/dpapi_windows.go",
+       "quote": "err = windows.CryptUnprotectData(bytesToBlob(data),"
+      }
+     ],
+     "text": {
+      "en": "Encrypted configurations are decrypted by Windows when a tunnel loads them.",
+      "it": "Le configurazioni cifrate vengono decifrate dal sistema Windows quando un tunnel le carica."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f5067fc9c4309ec23b917827e38aea9659f22064",
+       "lines": "164",
+       "path": "updater/downloader.go",
+       "quote": "if !hmac.Equal(hasher.Sum(nil), update.hash[:]) {"
+      },
+      {
+       "blob": "f5067fc9c4309ec23b917827e38aea9659f22064",
+       "lines": "170",
+       "path": "updater/downloader.go",
+       "quote": "err = runMsi(file, userToken)"
+      }
+     ],
+     "text": {
+      "en": "DownloadVerifyAndExecute downloads the update, compares the digest with blake2b, then starts `runMsi`.",
+      "it": "DownloadVerifyAndExecute scarica l'aggiornamento, confronta il digest con blake2b e poi avvia `runMsi`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0bd8940c9502b81b0a1fe81b566cab490810cde6",
+       "lines": "269",
+       "path": "manager/service.go",
+       "quote": "go checkForUpdates()"
+      },
+      {
+       "blob": "49ddf169767ac7d9ba066f40fd0b112b14eeca68",
+       "lines": "35",
+       "path": "manager/updatestate.go",
+       "quote": "func checkForUpdates() {"
+      },
+      {
+       "blob": "49ddf169767ac7d9ba066f40fd0b112b14eeca68",
+       "lines": "47",
+       "path": "manager/updatestate.go",
+       "quote": "update, err := updater.CheckForUpdate()"
+      }
+     ],
+     "text": {
+      "en": "`checkForUpdates` is started with `go` by the managerService and polls `updater` in a loop.",
+      "it": "`checkForUpdates` viene lanciato con `go` dal servizio managerService e interroga `updater` in un ciclo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0bd8940c9502b81b0a1fe81b566cab490810cde6",
+       "lines": "26",
+       "path": "manager/service.go",
+       "quote": "type managerService struct{}"
+      },
+      {
+       "blob": "0bd8940c9502b81b0a1fe81b566cab490810cde6",
+       "lines": "279",
+       "path": "manager/service.go",
+       "quote": "if session.State != windows.WTSActive && session.State != windows.WTSDisconnected {"
+      },
+      {
+       "blob": "0bd8940c9502b81b0a1fe81b566cab490810cde6",
+       "lines": "286",
+       "path": "manager/service.go",
+       "quote": "goStartProcess(session.SessionID)"
+      }
+     ],
+     "text": {
+      "en": "`managerService` starts a UI process for active or disconnected sessions, through `goStartProcess`.",
+      "it": "`managerService` avvia un processo interfaccia per le sessioni attive o disconnesse, tramite `goStartProcess`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec04dd4ab49cd0cc0fdfc8ce9484a56bd3625667",
+       "lines": "104",
+       "path": "conf/store.go",
+       "quote": "func (config *Config) Save(overwrite bool) error {"
+      },
+      {
+       "blob": "ec04dd4ab49cd0cc0fdfc8ce9484a56bd3625667",
+       "lines": "114",
+       "path": "conf/store.go",
+       "quote": "bytes, err = dpapi.Encrypt(bytes, config.Name)"
+      },
+      {
+       "blob": "ec04dd4ab49cd0cc0fdfc8ce9484a56bd3625667",
+       "lines": "118",
+       "path": "conf/store.go",
+       "quote": "return writeLockedDownFile(filename, overwrite, bytes)"
+      }
+     ],
+     "text": {
+      "en": "`Save` encrypts the configuration with `dpapi.Encrypt` and writes it with `writeLockedDownFile`.",
+      "it": "`Save` cifra la configurazione con `dpapi.Encrypt` e la scrive con `writeLockedDownFile`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3f9203cf2ee5aade2090db11e3f166ff9730eb2d",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "This is a fully-featured WireGuard client for Windows"
+      },
+      {
+       "blob": "3f9203cf2ee5aade2090db11e3f166ff9730eb2d",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "It is the only official and recommended way of using WireGuard on Windows."
+      }
+     ],
+     "text": {
+      "en": "WireGuard for Windows is a complete program for using WireGuard on a Windows computer, presented by the project as the official and recommended choice.",
+      "it": "WireGuard for Windows è un programma completo per usare WireGuard sul computer Windows, presentato dal progetto come modo ufficiale e consigliato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2faccfa50c961fda6f7f5a51c8d2b5a339d24355",
+       "lines": "27",
+       "path": "tunnel/service.go",
+       "quote": "type tunnelService struct {"
+      },
+      {
+       "blob": "2faccfa50c961fda6f7f5a51c8d2b5a339d24355",
+       "lines": "111",
+       "path": "tunnel/service.go",
+       "quote": "config, err = conf.LoadFromPath(service.Path)"
+      }
+     ],
+     "text": {
+      "en": "When a tunnel starts, the program reads the configuration file it was given.",
+      "it": "Quando parte un tunnel, il programma legge il file di configurazione indicato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+       "lines": "172",
+       "path": "main.go",
+       "quote": "if ui.RaiseUI() {"
+      },
+      {
+       "blob": "dafa17b39fe7c73ec342abfa419cb37b98d7f8c1",
+       "lines": "176",
+       "path": "main.go",
+       "quote": "err := execElevatedManagerServiceInstaller()"
+      }
+     ],
+     "text": {
+      "en": "With no options, the program first tries to show the window that is already open; if that does not happen, it moves on to installing the management service.",
+      "it": "Senza opzioni, il programma prova a mostrare la finestra già aperta; se questo non riesce, passa all'installazione del servizio di gestione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "49ddf169767ac7d9ba066f40fd0b112b14eeca68",
+       "lines": "36",
+       "path": "manager/updatestate.go",
+       "quote": "if !version.IsRunningOfficialVersion() {"
+      },
+      {
+       "blob": "49ddf169767ac7d9ba066f40fd0b112b14eeca68",
+       "lines": "37",
+       "path": "manager/updatestate.go",
+       "quote": "Build is not official, so updates are disabled"
+      }
+     ],
+     "text": {
+      "en": "The program checks for updates, but on unofficial builds that check is turned off.",
+      "it": "Il programma controlla gli aggiornamenti, ma sulle build non ufficiali questo controllo viene disattivato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.1.1"
+}

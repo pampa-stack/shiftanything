@@ -1,0 +1,547 @@
+{
+ "checked": {
+  "commit": "bc194b6fe4897427a73066390b286e11205fd10f",
+  "content_sha256": "044c8b1728af68e9f25efc1d9953e4cd2c542e37da37415efa23738dd2273d62"
+ },
+ "commit": "bc194b6fe4897427a73066390b286e11205fd10f",
+ "faq": [
+  {
+   "answer": {
+    "en": "OpenUtau is a free and open-source editor for making songs and covers. Pre-rendering computes the voice ahead of playback.",
+    "it": "OpenUtau è un editor gratuito e open source per creare canzoni e cover. Il pre-rendering calcola la voce in anticipo rispetto alla riproduzione."
+   },
+   "cites": [
+    {
+     "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+     "lines": "4",
+     "path": "README.md",
+     "quote": "OpenUtau is a free, open-source editor made for the UTAU community."
+    },
+    {
+     "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+     "lines": "47",
+     "path": "README.md",
+     "quote": "Easily create songs and covers using the feature-rich MIDI editor."
+    },
+    {
+     "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+     "lines": "75",
+     "path": "README.md",
+     "quote": "Pre-rendering allows OpenUtau to render vocals before playback"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings and app files are kept in a data folder. When the program is not installed on Windows, that folder is the program folder. When it is installed on Windows, it is the user's personal folder, that is the Documents folder. Among the outside connections there is an automatic updater: it queries the list of releases on GitHub and can download the update.",
+    "it": "Le impostazioni e i file dell'app stanno in una cartella dei dati. Quando il programma non è installato, su Windows, quella cartella è la cartella del programma. Se è installato su Windows, è la cartella personale dell'utente, cioè la cartella Documenti. Tra le uscite verso l'esterno c'è l'aggiornatore automatico: interroga l'elenco delle release su GitHub e può scaricare l'aggiornamento."
+   },
+   "cites": [
+    {
+     "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
+     "lines": "55",
+     "path": "OpenUtau.Core/Util/PathManager.cs",
+     "quote": "DataPath = appDir;"
+    },
+    {
+     "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
+     "lines": "57",
+     "path": "OpenUtau.Core/Util/PathManager.cs",
+     "quote": "string dataHome = Environment.GetFolderPath(Environment.SpecialFolder.Personal);"
+    },
+    {
+     "blob": "5db11db9c0e26ce88368db8553cfbcef3fbd9530",
+     "lines": "128",
+     "path": "OpenUtau/ViewModels/UpdaterViewModel.cs",
+     "quote": "SelectRelease() {"
+    },
+    {
+     "blob": "5db11db9c0e26ce88368db8553cfbcef3fbd9530",
+     "lines": "235",
+     "path": "OpenUtau/ViewModels/UpdaterViewModel.cs",
+     "quote": "await sparkle.InitAndBeginDownload(updateInfo.Updates.First());"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running Windows (32 or 64 bit), macOS or Linux. You do not need to change your system language to use it.",
+    "it": "Serve un computer con Windows a 32 o 64 bit, oppure macOS, oppure Linux. Non serve cambiare la lingua di sistema per usarla."
+   },
+   "cites": [
+    {
+     "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+     "lines": "80",
+     "path": "README.md",
+     "quote": "Runs on Windows (32/64 bit), macOS, and Linux."
+    },
+    {
+     "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+     "lines": "73",
+     "path": "README.md",
+     "quote": "there is no need to change your system locale"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "openutau",
+ "model": "claude-haiku-5-5",
+ "release": "0.1.576",
+ "repo": "https://github.com/openutau/OpenUtau",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
+       "lines": "20",
+       "path": "OpenUtau.Core/Util/PathManager.cs",
+       "quote": "DataPath = Path.Combine(userHome, \"Library\", \"OpenUtau\");"
+      },
+      {
+       "blob": "cbde316cc24ee6be5b8c62dc5395afa370bea79e",
+       "lines": "32",
+       "path": "OpenUtau.Core/Util/PathManager.cs",
+       "quote": "string dataHome = Environment.GetEnvironmentVariable(\"XDG_DATA_HOME\");"
+      }
+     ],
+     "text": {
+      "en": "`PathManager` picks the data folder based on the system: on macOS it uses Library in the home folder, on Linux it uses `XDG_DATA_HOME`.",
+      "it": "`PathManager` sceglie la cartella dei dati in base al sistema: su macOS usa Library nella home, su Linux usa `XDG_DATA_HOME`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be6efb1ed711c4e38ded3811c65e1c7f6943c430",
+       "lines": "23",
+       "path": "OpenUtau.Core/Util/Preferences.cs",
+       "quote": "File.WriteAllText(PathManager.Inst.PrefsFilePath,"
+      },
+      {
+       "blob": "be6efb1ed711c4e38ded3811c65e1c7f6943c430",
+       "lines": "24",
+       "path": "OpenUtau.Core/Util/Preferences.cs",
+       "quote": "Json.Serialize(Default, Json.WriteIndentedOptions),"
+      }
+     ],
+     "text": {
+      "en": "`Preferences` writes the file with `Json.Serialize` to the path `PathManager.Inst.PrefsFilePath`.",
+      "it": "`Preferences` scrive il file con `Json.Serialize` nel percorso `PathManager.Inst.PrefsFilePath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d756d86c162996b0f574727f869ae35ed2e31e27",
+       "lines": "138",
+       "path": "OpenUtau/App.axaml.cs",
+       "quote": "public static void SetTheme() {"
+      },
+      {
+       "blob": "d756d86c162996b0f574727f869ae35ed2e31e27",
+       "lines": "145",
+       "path": "OpenUtau/App.axaml.cs",
+       "quote": "switch (Core.Util.Preferences.Default.ThemeName) {"
+      }
+     ],
+     "text": {
+      "en": "`SetTheme` applies the light, dark or custom theme based on the value of `ThemeName`.",
+      "it": "`SetTheme` applica il tema chiaro, scuro o personalizzato in base al valore di `ThemeName`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "85",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "public static void LoadTheme() {"
+      },
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "112",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "if (resDict.TryGetResource(\"AccentBrush1\", themeVariant, out outVar)) {"
+      }
+     ],
+     "text": {
+      "en": "`ThemeManager` reads the theme resources with `LoadTheme` and stores them in static fields such as `AccentBrush1`.",
+      "it": "`ThemeManager` legge le risorse del tema con `LoadTheme` e le salva in campi statici come `AccentBrush1`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "68aac7d0bcaed7496ac57f60d9561a057c2c6413",
+       "lines": "12",
+       "path": "OpenUtau.Core/Render/RenderEngine.cs",
+       "quote": "namespace OpenUtau.Core.Render {"
+      },
+      {
+       "blob": "d756d86c162996b0f574727f869ae35ed2e31e27",
+       "lines": "19",
+       "path": "OpenUtau/App.axaml.cs",
+       "quote": "public class App : Application {"
+      }
+     ],
+     "text": {
+      "en": "The calculation engine and the program window are kept in separate parts of the code.",
+      "it": "Il motore di calcolo e la finestra del programma stanno in parti separate del codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be6efb1ed711c4e38ded3811c65e1c7f6943c430",
+       "lines": "24",
+       "path": "OpenUtau.Core/Util/Preferences.cs",
+       "quote": "Json.Serialize(Default, Json.WriteIndentedOptions),"
+      }
+     ],
+     "text": {
+      "en": "Settings are saved to a text file with indentation, spread over several lines.",
+      "it": "Le impostazioni vengono salvate in un file di testo con rientri, su più righe."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d756d86c162996b0f574727f869ae35ed2e31e27",
+       "lines": "145",
+       "path": "OpenUtau/App.axaml.cs",
+       "quote": "switch (Core.Util.Preferences.Default.ThemeName) {"
+      },
+      {
+       "blob": "be6efb1ed711c4e38ded3811c65e1c7f6943c430",
+       "lines": "176",
+       "path": "OpenUtau.Core/Util/Preferences.cs",
+       "quote": "public string ThemeName = \"Light\";"
+      }
+     ],
+     "text": {
+      "en": "The program reads the chosen theme from the settings and applies it.",
+      "it": "Il programma legge il tema scelto dalle impostazioni e lo applica."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b454c4c7fff92b659ca5184a5698ed5461cacf87",
+       "lines": "154",
+       "path": "OpenUtau/Colors/Brushes.axaml",
+       "quote": "<SolidColorBrush x:Key=\"SelectedTrackAccentBrush\""
+      },
+      {
+       "blob": "b454c4c7fff92b659ca5184a5698ed5461cacf87",
+       "lines": "155",
+       "path": "OpenUtau/Colors/Brushes.axaml",
+       "quote": "Color=\"#4EA6EA\" />"
+      },
+      {
+       "blob": "b454c4c7fff92b659ca5184a5698ed5461cacf87",
+       "lines": "129",
+       "path": "OpenUtau/Colors/Brushes.axaml",
+       "quote": "Color=\"{DynamicResource AccentColor1}\" Offset=\"0.0\""
+      }
+     ],
+     "text": {
+      "en": "The brushes in Brushes.axaml are `SolidColorBrush` and gradients; many read colours through `DynamicResource`, while the SelectedTrack brushes have fixed hex values.",
+      "it": "I pennelli in Brushes.axaml sono `SolidColorBrush` e gradienti; molti leggono i colori con `DynamicResource`, mentre i pennelli SelectedTrack hanno valori esadecimali fissi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "677afc0db2fa0f4a725c3ccd232576ea98db7e5e",
+       "lines": "4",
+       "path": "OpenUtau/Colors/DarkTheme.axaml",
+       "quote": "x:Key=\"IsDarkMode\""
+      },
+      {
+       "blob": "0f19e5b82acea4877bd164686d1c4e6cbbb0d548",
+       "lines": "4",
+       "path": "OpenUtau/Colors/LightTheme.axaml",
+       "quote": "x:Key=\"IsDarkMode\""
+      }
+     ],
+     "text": {
+      "en": "The files DarkTheme.axaml and LightTheme.axaml set `IsDarkMode` to true and to false respectively.",
+      "it": "I file DarkTheme.axaml e LightTheme.axaml impostano `IsDarkMode` rispettivamente a true e a false."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "59",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "TrackColors = new"
+      },
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "67",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "new TrackColor(\"Blue\", \"#4EA6EA\", \"#1E88E5\", \"#90CAF9\", \"#C8E5FC\"),"
+      }
+     ],
+     "text": {
+      "en": "`TrackColors` is a static list of `TrackColor` items, each with a name and four hex colours.",
+      "it": "`TrackColors` è una lista statica di `TrackColor`, ciascuno con un nome e quattro colori esadecimali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "163",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "public static void ChangePianorollColor(string color) {"
+      },
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "171",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "resDict[\"SelectedTrackAccentBrush\"] = tcolor.AccentColor;"
+      }
+     ],
+     "text": {
+      "en": "`ChangePianorollColor` writes the `SelectedTrackAccentBrush` brushes for the chosen track colour into the resources.",
+      "it": "`ChangePianorollColor` scrive nelle risorse i pennelli `SelectedTrackAccentBrush` del colore di traccia scelto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "677afc0db2fa0f4a725c3ccd232576ea98db7e5e",
+       "lines": "6",
+       "path": "OpenUtau/Colors/DarkTheme.axaml",
+       "quote": "x:Key=\"BackgroundColor\""
+      },
+      {
+       "blob": "0f19e5b82acea4877bd164686d1c4e6cbbb0d548",
+       "lines": "6",
+       "path": "OpenUtau/Colors/LightTheme.axaml",
+       "quote": "x:Key=\"BackgroundColor\""
+      }
+     ],
+     "text": {
+      "en": "The program has a light theme and a dark theme, with different background colours.",
+      "it": "Il programma ha un tema chiaro e uno scuro, con colori di sfondo diversi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "59",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "TrackColors = new"
+      },
+      {
+       "blob": "9ea45d458c63490d5f3aa4283484a27377aac816",
+       "lines": "67",
+       "path": "OpenUtau/ThemeManager.cs",
+       "quote": "new TrackColor(\"Blue\", \"#4EA6EA\", \"#1E88E5\", \"#90CAF9\", \"#C8E5FC\"),"
+      }
+     ],
+     "text": {
+      "en": "The track colour list contains eighteen choices to pick from.",
+      "it": "La lista dei colori di traccia contiene diciotto voci tra cui scegliere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "677afc0db2fa0f4a725c3ccd232576ea98db7e5e",
+       "lines": "27",
+       "path": "OpenUtau/Colors/DarkTheme.axaml",
+       "quote": "x:Key=\"AccentColor1\""
+      },
+      {
+       "blob": "0f19e5b82acea4877bd164686d1c4e6cbbb0d548",
+       "lines": "27",
+       "path": "OpenUtau/Colors/LightTheme.axaml",
+       "quote": "x:Key=\"AccentColor1\""
+      }
+     ],
+     "text": {
+      "en": "The blue accent colour is the same in the light and the dark theme.",
+      "it": "Il colore di accento blu è uguale nel tema chiaro e in quello scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6e1fe44a32635e86c78464388548ed7475f12d92",
+       "lines": "33",
+       "path": "OpenUtau.Core/SingerManager.cs",
+       "quote": "var found = ClassicSingerLoader.FindAllSingers()"
+      },
+      {
+       "blob": "6e1fe44a32635e86c78464388548ed7475f12d92",
+       "lines": "41",
+       "path": "OpenUtau.Core/SingerManager.cs",
+       "quote": "SingerGroups = singers"
+      }
+     ],
+     "text": {
+      "en": "`SingerManager` searches for installed singers and splits them into `SingerGroups`, starting from `ClassicSingerLoader`.",
+      "it": "`SingerManager` cerca i cantanti installati e li divide in `SingerGroups` partendo da `ClassicSingerLoader`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6e1fe44a32635e86c78464388548ed7475f12d92",
+       "lines": "28",
+       "path": "OpenUtau.Core/SingerManager.cs",
+       "quote": "public void SearchAllSingers() {"
+      },
+      {
+       "blob": "6e1fe44a32635e86c78464388548ed7475f12d92",
+       "lines": "30",
+       "path": "OpenUtau.Core/SingerManager.cs",
+       "quote": "Directory.CreateDirectory(PathManager.Inst.SingersPath);"
+      },
+      {
+       "blob": "6e1fe44a32635e86c78464388548ed7475f12d92",
+       "lines": "36",
+       "path": "OpenUtau.Core/SingerManager.cs",
+       "quote": "Singers with the same id are equal (see USinger.Equals), so this keeps the first."
+      }
+     ],
+     "text": {
+      "en": "`SearchAllSingers` creates the singers folder if it is missing and keeps the first singer when two share the same id.",
+      "it": "`SearchAllSingers` crea la cartella dei cantanti se manca e tiene il primo cantante quando due hanno lo stesso id."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "68aac7d0bcaed7496ac57f60d9561a057c2c6413",
+       "lines": "13",
+       "path": "OpenUtau.Core/Render/RenderEngine.cs",
+       "quote": "public class Progress {"
+      },
+      {
+       "blob": "68aac7d0bcaed7496ac57f60d9561a057c2c6413",
+       "lines": "17",
+       "path": "OpenUtau.Core/Render/RenderEngine.cs",
+       "quote": "Coalesced dispatch: at most one UI post is in flight; pings that"
+      }
+     ],
+     "text": {
+      "en": "`Progress` merges render progress updates: if more arrive while one is being sent, it holds them and sends the latest.",
+      "it": "`Progress` riunisce gli avanzamenti del rendering: se ne arrivano altri mentre uno è in invio, li tiene in attesa e invia l'ultimo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "de092f529ce0c2fc833ac9a17725ebefb4d7bfe1",
+       "lines": "54",
+       "path": "OpenUtau.Core/Voicevox/VoicevoxClient.cs",
+       "quote": "public string host = \"127.0.0.1:50021\";"
+      },
+      {
+       "blob": "de092f529ce0c2fc833ac9a17725ebefb4d7bfe1",
+       "lines": "12",
+       "path": "OpenUtau.Core/Voicevox/VoicevoxClient.cs",
+       "quote": "using (var client = new HttpClient()) {"
+      }
+     ],
+     "text": {
+      "en": "`VoicevoxClient` sends HTTP requests to a fixed address on the same machine, on port 50021.",
+      "it": "`VoicevoxClient` invia richieste HTTP a un indirizzo fisso sulla stessa macchina, sulla porta 50021."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+       "lines": "4",
+       "path": "README.md",
+       "quote": "OpenUtau is a free, open-source editor made for the UTAU community."
+      }
+     ],
+     "text": {
+      "en": "OpenUtau is a free and open-source editor.",
+      "it": "OpenUtau è un editor gratuito e open source."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+       "lines": "47",
+       "path": "README.md",
+       "quote": "Easily create songs and covers using the feature-rich MIDI editor."
+      }
+     ],
+     "text": {
+      "en": "The program lets you create songs and covers with a feature-rich note editor.",
+      "it": "Il programma permette di creare canzoni e cover con un editor delle note ricco di funzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+       "lines": "75",
+       "path": "README.md",
+       "quote": "Pre-rendering allows OpenUtau to render vocals before playback"
+      }
+     ],
+     "text": {
+      "en": "Before playback the program can compute the voice in advance, so the preview is ready.",
+      "it": "Prima della riproduzione il programma può calcolare la voce in anticipo, così l'anteprima è pronta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0792794068cc68e350a244a244bfad8c437fc3bd",
+       "lines": "77",
+       "path": "README.md",
+       "quote": "Easy-to-use plugin system."
+      }
+     ],
+     "text": {
+      "en": "There is a plugin system for adding features to the app.",
+      "it": "Esiste un sistema di plugin per aggiungere funzioni all'app."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "0.1.576"
+}

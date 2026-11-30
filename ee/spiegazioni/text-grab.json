@@ -1,0 +1,529 @@
+{
+ "checked": {
+  "commit": "f0345015dcabf572453568addfcecc64abfc1c16",
+  "content_sha256": "5d40cc12c682a3a3ef12615bafc22b2df20bba583c55e053c80f099a72652a5b"
+ },
+ "commit": "f0345015dcabf572453568addfcecc64abfc1c16",
+ "faq": [
+  {
+   "answer": {
+    "en": "It copies text you cannot select, such as text in images, videos or PDFs, to the clipboard or to an editor.",
+    "it": "Serve a copiare il testo che non puoi selezionare, come quello in immagini, video o PDF, e a portarlo negli appunti o in un editor."
+   },
+   "cites": [
+    {
+     "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+     "lines": "88",
+     "path": "README.md",
+     "quote": "Use Full-Screen Mode when you want to select any region"
+    },
+    {
+     "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+     "lines": "88",
+     "path": "README.md",
+     "quote": "copy the recognized text straight to your clipboard"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in the app's local data or next to the executable, depending on how the app is installed. The code shows one connection to the internet: downloading language files, started from the language settings page.",
+    "it": "Le impostazioni stanno nei dati locali dell'app oppure accanto all'eseguibile, a seconda di come è installata l'app. Il codice mostra un'uscita verso internet: il download di file di lingua, avviato dalla pagina delle impostazioni lingua."
+   },
+   "cites": [
+    {
+     "blob": "ff5f641b7201d6bec429c552b93da131db1c69d6",
+     "lines": "554",
+     "path": "Text-Grab/Services/SettingsService.cs",
+     "quote": "return Path.Combine(ApplicationData.Current.LocalFolder.Path, ManagedJsonSettingsFolderName);"
+    },
+    {
+     "blob": "28329f160cb1d949fc07b30dd79e3b822da3fbb9",
+     "lines": "110",
+     "path": "Text-Grab.Core.Windows/Utilities/FileUtilities.cs",
+     "quote": "return GetFolderPathUnpackaged(\"\", FileStorageKind.WithHistory);"
+    },
+    {
+     "blob": "b53ac6bf7355818a0eed52281664d8bdf3615f8d",
+     "lines": "28",
+     "path": "Text-Grab.Core/Utilities/TesseractGitHubFileDownloader.cs",
+     "quote": "HttpResponseMessage response = await _client.GetAsync(fileUrl);"
+    },
+    {
+     "blob": "21a4e34b406fe28e51aba4f40ca70d8c6c91a480",
+     "lines": "163",
+     "path": "Text-Grab/Pages/LanguageSettings.xaml.cs",
+     "quote": "await fileDownloader.DownloadFileAsync(pickedLanguageFile, tempFilePath);"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Windows 10 or later, because recognition uses the Windows OCR features. Windows AI features need a Copilot+ PC with Windows 11, installed from the Store.",
+    "it": "Serve Windows 10 o successivo, perché il riconoscimento usa le funzioni OCR di Windows. Le funzioni Windows AI richiedono un PC Copilot+ con Windows 11 installato dallo Store."
+   },
+   "cites": [
+    {
+     "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "required for all features using the Windows OCR API"
+    },
+    {
+     "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "Windows 10 or later"
+    },
+    {
+     "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+     "lines": "35",
+     "path": "README.md",
+     "quote": "Windows 11 on a Copilot+ PC (Microsoft Store install)"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "text-grab",
+ "model": "claude-haiku-5-5",
+ "release": "v4.16.0",
+ "repo": "https://github.com/TheJoeFin/Text-Grab",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ff5f641b7201d6bec429c552b93da131db1c69d6",
+       "lines": "57",
+       "path": "Text-Grab/Services/SettingsService.cs",
+       "quote": "AppUtilities.IsPackaged() && AutomationProfile.Current is null ? ApplicationData.Current.LocalSettings : null)"
+      },
+      {
+       "blob": "ff5f641b7201d6bec429c552b93da131db1c69d6",
+       "lines": "32",
+       "path": "Text-Grab/Services/SettingsService.cs",
+       "quote": "private readonly ApplicationDataContainer? _localSettings;"
+      }
+     ],
+     "text": {
+      "en": "`SettingsService` uses `ApplicationDataContainer` behind a condition that checks `AutomationProfile` and `AppUtilities`.",
+      "it": "`SettingsService` usa `ApplicationDataContainer` tramite una condizione su `AutomationProfile` e su `AppUtilities`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ff5f641b7201d6bec429c552b93da131db1c69d6",
+       "lines": "548",
+       "path": "Text-Grab/Services/SettingsService.cs",
+       "quote": "private static string GetManagedJsonSettingsFolderPath()"
+      },
+      {
+       "blob": "ff5f641b7201d6bec429c552b93da131db1c69d6",
+       "lines": "554",
+       "path": "Text-Grab/Services/SettingsService.cs",
+       "quote": "return Path.Combine(ApplicationData.Current.LocalFolder.Path, ManagedJsonSettingsFolderName);"
+      }
+     ],
+     "text": {
+      "en": "`GetManagedJsonSettingsFolderPath` builds the folder path for the JSON files inside the app's local data.",
+      "it": "`GetManagedJsonSettingsFolderPath` costruisce il percorso della cartella dei file JSON dentro i dati locali dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "28329f160cb1d949fc07b30dd79e3b822da3fbb9",
+       "lines": "110",
+       "path": "Text-Grab.Core.Windows/Utilities/FileUtilities.cs",
+       "quote": "return GetFolderPathUnpackaged(\"\", FileStorageKind.WithHistory);"
+      },
+      {
+       "blob": "28329f160cb1d949fc07b30dd79e3b822da3fbb9",
+       "lines": "250",
+       "path": "Text-Grab.Core.Windows/Utilities/FileUtilities.cs",
+       "quote": "FileStorageKind.WithHistory => profile.HistoryDirectory,"
+      }
+     ],
+     "text": {
+      "en": "`GetFolderPathUnpackaged` picks the history folder through `FileStorageKind`, and in automation mode it uses the profile.",
+      "it": "`GetFolderPathUnpackaged` sceglie la cartella della cronologia tramite `FileStorageKind` e, in modalità automazione, usa il profilo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3553ba037bd84e66d65f733457acf251d93d0dd6",
+       "lines": "20",
+       "path": "Text-Grab/Utilities/AutomationDiagnostics.cs",
+       "quote": "Directory.CreateDirectory(profile.DiagnosticsDirectory);"
+      },
+      {
+       "blob": "3553ba037bd84e66d65f733457acf251d93d0dd6",
+       "lines": "28",
+       "path": "Text-Grab/Utilities/AutomationDiagnostics.cs",
+       "quote": "internal static void RecordUnhandledException(string source, Exception exception)"
+      }
+     ],
+     "text": {
+      "en": "`AutomationDiagnostics` creates the diagnostics folder and logs unhandled exceptions through `RecordUnhandledException`.",
+      "it": "`AutomationDiagnostics` crea la cartella diagnostica e registra le eccezioni non gestite con `RecordUnhandledException`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "40eb259632800df6fec26e56834cb498805f6aa0",
+       "lines": "5",
+       "path": "Text-Grab/Text-Grab.csproj",
+       "quote": "<TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>"
+      }
+     ],
+     "text": {
+      "en": "The Text-Grab project is set up to target .NET 10 on Windows.",
+      "it": "Il progetto Text-Grab è configurato per .NET 10 su Windows."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ff5f641b7201d6bec429c552b93da131db1c69d6",
+       "lines": "32",
+       "path": "Text-Grab/Services/SettingsService.cs",
+       "quote": "private readonly ApplicationDataContainer? _localSettings;"
+      }
+     ],
+     "text": {
+      "en": "Settings can pass through a local data container provided by Windows.",
+      "it": "Le impostazioni possono passare da un contenitore dati locale di Windows."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f54a131ebd92b45b8efb02d822aa7d41043ed052",
+       "lines": "26",
+       "path": "Text-Grab.Core.Windows/Utilities/TesseractHelper.cs",
+       "quote": "public static class TesseractHelper"
+      }
+     ],
+     "text": {
+      "en": "TesseractHelper is a static class in the Text-Grab.Core.Windows library.",
+      "it": "TesseractHelper è una classe statica della libreria Text-Grab.Core.Windows."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f97068751d804efffba59c840967f6a0dd86dfa1",
+       "lines": "10",
+       "path": "Text-Grab/Utilities/SystemThemeUtility.cs",
+       "quote": "public static bool IsLightTheme()"
+      },
+      {
+       "blob": "f97068751d804efffba59c840967f6a0dd86dfa1",
+       "lines": "18",
+       "path": "Text-Grab/Utilities/SystemThemeUtility.cs",
+       "quote": "Object? o = key.GetValue(\"SystemUsesLightTheme\");"
+      }
+     ],
+     "text": {
+      "en": "`IsLightTheme` reads the `SystemUsesLightTheme` value from the Windows registry.",
+      "it": "`IsLightTheme` legge il valore `SystemUsesLightTheme` dal registro di Windows."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0a4eb21ea5ad359aade9548b8054f42f1c16fa67",
+       "lines": "14",
+       "path": "Text-Grab/Utilities/ColorHelper.cs",
+       "quote": "return new SolidColorBrush(MediaColorFromDrawingColor(drawingColor));"
+      }
+     ],
+     "text": {
+      "en": "`ColorHelper` builds a brush from the colour converted by `MediaColorFromDrawingColor`.",
+      "it": "`ColorHelper` costruisce un pennello sul colore convertito da `MediaColorFromDrawingColor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3cdf84c58840e26207eb3d50c460659a94c5cb5",
+       "lines": "10",
+       "path": "Text-Grab/Themes/Generic.xaml",
+       "quote": "Setter Property=\"BorderBrush\" Value=\"{DynamicResource Teal}\""
+      },
+      {
+       "blob": "06916bbbb650d7760fc101ea310e363535404acc",
+       "lines": "5",
+       "path": "Text-Grab/Styles/Colors.xaml",
+       "quote": "x:Key=\"Teal\" Color=\"#308E98\""
+      }
+     ],
+     "text": {
+      "en": "`Teal` is a dynamic resource that the control template reads through DynamicResource.",
+      "it": "`Teal` è una risorsa dinamica che il modello dei controlli legge tramite DynamicResource."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06916bbbb650d7760fc101ea310e363535404acc",
+       "lines": "2",
+       "path": "Text-Grab/Styles/Colors.xaml",
+       "quote": "x:Key=\"DarkBackground\" Color=\"{DynamicResource ApplicationBackgroundColor}\""
+      }
+     ],
+     "text": {
+      "en": "`DarkBackground` takes its colour from `ApplicationBackgroundColor` as a dynamic resource.",
+      "it": "`DarkBackground` prende il colore da `ApplicationBackgroundColor` come risorsa dinamica."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a530b76079bfd6a8ff28bf403d8a416a7c00bbbe",
+       "lines": "146",
+       "path": "Text-Grab/App.xaml.cs",
+       "quote": "if (SystemThemeUtility.IsLightTheme())"
+      },
+      {
+       "blob": "0115785fa9063fd7805438c9b990d2acc93adbd4",
+       "lines": "273",
+       "path": "Text-Grab/Pages/GeneralSettings.xaml.cs",
+       "quote": "DefaultSettings.AppTheme = AppTheme.Dark.ToString();"
+      }
+     ],
+     "text": {
+      "en": "The app follows Windows' dark or light theme, or the theme chosen in the general settings.",
+      "it": "L'app segue il tema scuro o chiaro di Windows, oppure il tema scelto nelle impostazioni generali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "06916bbbb650d7760fc101ea310e363535404acc",
+       "lines": "5",
+       "path": "Text-Grab/Styles/Colors.xaml",
+       "quote": "x:Key=\"Teal\" Color=\"#308E98\""
+      },
+      {
+       "blob": "a3cdf84c58840e26207eb3d50c460659a94c5cb5",
+       "lines": "10",
+       "path": "Text-Grab/Themes/Generic.xaml",
+       "quote": "Setter Property=\"BorderBrush\" Value=\"{DynamicResource Teal}\""
+      }
+     ],
+     "text": {
+      "en": "The Teal colour, a blue-green, is used for the borders of controls.",
+      "it": "Il colore Teal, un verde acqua, viene usato per i bordi dei controlli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3cdf84c58840e26207eb3d50c460659a94c5cb5",
+       "lines": "86",
+       "path": "Text-Grab/Themes/Generic.xaml",
+       "quote": "Value=\"{DynamicResource ControlFillColorDefaultBrush}\""
+      }
+     ],
+     "text": {
+      "en": "Control backgrounds take a standard Windows fill colour.",
+      "it": "Lo sfondo dei controlli prende un colore di riempimento standard di Windows."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "58ebf887e6273969d717d091130192c7a7901614",
+       "lines": "247",
+       "path": "Text-Grab/Utilities/OcrSourceUtilities.cs",
+       "quote": "OcrEngine ocrEngine = OcrEngine.TryCreateFromLanguage(globalLang.OriginalLanguage);"
+      },
+      {
+       "blob": "58ebf887e6273969d717d091130192c7a7901614",
+       "lines": "249",
+       "path": "Text-Grab/Utilities/OcrSourceUtilities.cs",
+       "quote": "ocrEngine ??= OcrEngine.TryCreateFromLanguage("
+      }
+     ],
+     "text": {
+      "en": "`OcrSourceUtilities` builds an `OcrEngine` with `TryCreateFromLanguage` and falls back to the input language when the result is null.",
+      "it": "`OcrSourceUtilities` costruisce un `OcrEngine` con `TryCreateFromLanguage` e, se il risultato è vuoto, ripiega sulla lingua di input."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "58ebf887e6273969d717d091130192c7a7901614",
+       "lines": "251",
+       "path": "Text-Grab/Utilities/OcrSourceUtilities.cs",
+       "quote": "return new WinRtOcrLinesWords(await ocrEngine.RecognizeAsync(scaledBitmap));"
+      }
+     ],
+     "text": {
+      "en": "`RecognizeAsync` is called with `scaledBitmap`, and the output is wrapped in `WinRtOcrLinesWords`.",
+      "it": "`RecognizeAsync` riceve `scaledBitmap` e il risultato viene avvolto in `WinRtOcrLinesWords`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f54a131ebd92b45b8efb02d822aa7d41043ed052",
+       "lines": "109",
+       "path": "Text-Grab.Core.Windows/Utilities/TesseractHelper.cs",
+       "quote": "bmp.Save(TesseractHelper.TempImagePath(), ImageFormat.Png);"
+      },
+      {
+       "blob": "f54a131ebd92b45b8efb02d822aa7d41043ed052",
+       "lines": "117",
+       "path": "Text-Grab.Core.Windows/Utilities/TesseractHelper.cs",
+       "quote": "RawOutput = await TesseractHelper.GetTextFromImagePathAsync(TempImagePath(), language.RawTag)"
+      }
+     ],
+     "text": {
+      "en": "`TesseractHelper` saves the image as a temporary PNG and calls `GetTextFromImagePathAsync`.",
+      "it": "`TesseractHelper` salva l'immagine in un PNG temporaneo e chiama `GetTextFromImagePathAsync`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b53ac6bf7355818a0eed52281664d8bdf3615f8d",
+       "lines": "19",
+       "path": "Text-Grab.Core/Utilities/TesseractGitHubFileDownloader.cs",
+       "quote": "public async Task DownloadFileAsync(string filenameToDownload, string localDestination)"
+      },
+      {
+       "blob": "b53ac6bf7355818a0eed52281664d8bdf3615f8d",
+       "lines": "14",
+       "path": "Text-Grab.Core/Utilities/TesseractGitHubFileDownloader.cs",
+       "quote": "_client = new HttpClient();"
+      },
+      {
+       "blob": "21a4e34b406fe28e51aba4f40ca70d8c6c91a480",
+       "lines": "163",
+       "path": "Text-Grab/Pages/LanguageSettings.xaml.cs",
+       "quote": "await fileDownloader.DownloadFileAsync(pickedLanguageFile, tempFilePath);"
+      }
+     ],
+     "text": {
+      "en": "`DownloadFileAsync` uses an `HttpClient` to fetch a language file from a web address, started from the language settings page.",
+      "it": "`DownloadFileAsync` usa un `HttpClient` per scaricare un file di lingua da un indirizzo web, avviato dalla pagina delle impostazioni lingua."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+       "lines": "88",
+       "path": "README.md",
+       "quote": "Use Full-Screen Mode when you want to select any region"
+      },
+      {
+       "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+       "lines": "88",
+       "path": "README.md",
+       "quote": "copy the recognized text straight to your clipboard"
+      }
+     ],
+     "text": {
+      "en": "In full-screen mode you pick an area of the screen and the recognized text goes to the clipboard.",
+      "it": "Con la modalità a schermo intero scegli una zona dello schermo e il testo viene copiato negli appunti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+       "lines": "26",
+       "path": "README.md",
+       "quote": "All OCR runs entirely on your device"
+      },
+      {
+       "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+       "lines": "26",
+       "path": "README.md",
+       "quote": "no internet connection, no cloud service"
+      }
+     ],
+     "text": {
+      "en": "Text recognition runs on the device, with no internet link and no cloud service involved.",
+      "it": "Il riconoscimento del testo avviene sul dispositivo, senza connessione internet né servizi cloud."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "58ebf887e6273969d717d091130192c7a7901614",
+       "lines": "247",
+       "path": "Text-Grab/Utilities/OcrSourceUtilities.cs",
+       "quote": "OcrEngine ocrEngine = OcrEngine.TryCreateFromLanguage(globalLang.OriginalLanguage);"
+      },
+      {
+       "blob": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
+       "lines": "34",
+       "path": "README.md",
+       "quote": "required for all features using the Windows OCR API"
+      }
+     ],
+     "text": {
+      "en": "To read text, the app uses the OCR engine built into Windows.",
+      "it": "Per leggere il testo l'app usa il motore OCR integrato in Windows."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f54a131ebd92b45b8efb02d822aa7d41043ed052",
+       "lines": "26",
+       "path": "Text-Grab.Core.Windows/Utilities/TesseractHelper.cs",
+       "quote": "public static class TesseractHelper"
+      },
+      {
+       "blob": "f54a131ebd92b45b8efb02d822aa7d41043ed052",
+       "lines": "117",
+       "path": "Text-Grab.Core.Windows/Utilities/TesseractHelper.cs",
+       "quote": "RawOutput = await TesseractHelper.GetTextFromImagePathAsync(TempImagePath(), language.RawTag)"
+      }
+     ],
+     "text": {
+      "en": "The app can also use Tesseract, an external OCR engine that the program searches for on the computer.",
+      "it": "L'app può usare anche Tesseract, un motore OCR esterno che il programma cerca sul computer."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.16.0"
+}

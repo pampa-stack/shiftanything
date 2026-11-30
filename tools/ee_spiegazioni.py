@@ -177,10 +177,19 @@ def latest_stable_tag(tags):
 
 def resolve_source(card, protocols=("https",)):
     """Repo, tag e commit da spiegare. Il tag si cerca solo nel repo del codice: prima i nomi della scheda, poi un tag che finisce con la versione,
-    e, solo se la riga di `ee/sorgenti.json` lo dice, soltanto l'ultima release stabile (la versione della scheda è quella del programma di avvio)."""
+    e, solo se la riga di `ee/sorgenti.json` lo dice, soltanto l'ultima release stabile (la versione della scheda è quella del programma di avvio)
+    o un tag scritto a mano (il progetto non pubblica tag con il nome della versione, #167)."""
     url = code_repo(card)
     last = None
-    if source_row(card).get("tag") == "ultima-stabile":
+    row = source_row(card)
+    if row.get("tag") not in (None, "ultima-stabile"):
+        # Un tag fisso vale per una sola versione della scheda: se la scheda va avanti, la riga si rifà a mano, mai si spiega codice vecchio in silenzio.
+        if not isinstance(row["tag"], str):
+            raise Refused(f"{card.get('id')}: il tag di ee/sorgenti.json non è un testo")
+        if row.get("versione") != (card.get("release") or {}).get("version"):
+            raise Refused(f"{card.get('id')}: la riga di ee/sorgenti.json è per la versione {row.get('versione')!r}, la scheda è alla {(card.get('release') or {}).get('version')!r}: aggiorna il tag")
+        return {"repo": url, "tag": row["tag"], "commit": resolve_commit(url, row["tag"], protocols=protocols), "rule": "fisso"}
+    if row.get("tag") == "ultima-stabile":
         # La versione della scheda non è del codice: un tag con lo stesso nome nel repo del codice sarebbe un'altra cosa.
         tag = latest_stable_tag(list_tags(url, protocols=protocols))
         if tag is None:
@@ -201,6 +210,8 @@ def tag_note(meta, card):
     """Una riga in testa al prompt quando il tag non porta il nome della versione della scheda."""
     if meta.get("tag_rule") == "ultima-stabile":
         return f"Nota: la versione `{meta['release']}` della scheda è quella del programma di avvio; il codice è alla sua ultima release stabile, tag `{meta['tag']}`. Spiega il codice di quel tag.\n\n"
+    if meta.get("tag_rule") == "fisso":
+        return f"Nota: la versione `{meta['release']}` della scheda è quella pubblicata dagli store; il progetto non pubblica tag stabili, quindi il codice è al tag `{meta['tag']}`, una candidata di rilascio (rc) di quella versione. Spiega il codice di quel tag.\n\n"
     return ""
 
 

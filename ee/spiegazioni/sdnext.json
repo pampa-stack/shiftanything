@@ -1,0 +1,579 @@
+{
+ "checked": {
+  "commit": "27c0557f63a0720be56ab3435da41a4041dfe08f",
+  "content_sha256": "47148ab076f04a9d4fca21ee74c30d73057aed72c4d4e8cacfaca0b001bb7cf8"
+ },
+ "commit": "27c0557f63a0720be56ab3435da41a4041dfe08f",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to create images and videos from text or from other images, using generation models that the app can download or that you add yourself.",
+    "it": "Serve a creare immagini e video a partire da testo o da altre immagini, con modelli di generazione che l'app può scaricare o che aggiungi tu."
+   },
+   "cites": [
+    {
+     "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+     "lines": "43",
+     "path": "README.md",
+     "quote": "Create **images** or **videos** from text or images"
+    },
+    {
+     "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+     "lines": "46",
+     "path": "README.md",
+     "quote": "auto-download from the reference list"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The settings are in the file named by config_path, which is built from the data folder. The installer checks the repository branches on GitHub. Dependencies are installed with pip, and the repository is updated with git pull.",
+    "it": "Le impostazioni si trovano nel file indicato da config_path, costruito a partire dalla cartella dati. L'installatore controlla su GitHub i rami del repository. Le dipendenze vengono installate con pip e il repository viene aggiornato con git pull."
+   },
+   "cites": [
+    {
+     "blob": "ce2ff038875e503d800f8c680523e82158d4b096",
+     "lines": "18",
+     "path": "modules/paths.py",
+     "quote": "config_path = cli.config if os.path.isabs(cli.config) else os.path.join(cli.data_dir, cli.config)"
+    },
+    {
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "1724",
+     "path": "installer.py",
+     "quote": "branches = requests.get(f'{api_base}/branches', timeout=5).json()"
+    },
+    {
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "1412",
+     "path": "installer.py",
+     "quote": "pip('install -r requirements.txt')"
+    },
+    {
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "484",
+     "path": "installer.py",
+     "quote": "git(f'pull origin {b} {arg}', folder)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with an NVIDIA, AMD or Intel graphics card, with Apple Silicon, or with the processor (CPU). The built-in installer downloads the dependencies it needs.",
+    "it": "Serve un computer con una scheda grafica NVIDIA, AMD o Intel, con Apple Silicon o con il processore. L'installatore integrato scarica le dipendenze necessarie."
+   },
+   "cites": [
+    {
+     "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+     "lines": "6",
+     "path": "README.md",
+     "quote": "Run it on a variety of NVIDIA, AMD, Intel, Apple Silicon, or CPU setups."
+    },
+    {
+     "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+     "lines": "49",
+     "path": "README.md",
+     "quote": "The built-in installer manages dependencies and updates"
+    },
+    {
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "1412",
+     "path": "installer.py",
+     "quote": "pip('install -r requirements.txt')"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "sdnext",
+ "model": "claude-haiku-5-5",
+ "release": "2026-10-19",
+ "repo": "https://github.com/vladmandic/sdnext",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "33",
+       "path": "modules/theme.py",
+       "quote": "def list_builtin_themes():"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "36",
+       "path": "modules/theme.py",
+       "quote": "exclude = ['base.css', 'sdnext.css', 'style.css', 'timesheet.css', 'swagger.css']"
+      }
+     ],
+     "text": {
+      "en": "The `list_builtin_themes` function uses `exclude` to skip base.css, sdnext.css and a few other files.",
+      "it": "La funzione `list_builtin_themes` esclude da `exclude` i file base.css e sdnext.css, insieme ad altri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "70",
+       "path": "modules/theme.py",
+       "quote": "def list_themes():"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "80",
+       "path": "modules/theme.py",
+       "quote": "elif opts.theme_type.lower() == 'modern':"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "83",
+       "path": "modules/theme.py",
+       "quote": "folder = os.path.join('extensions-builtin', 'sdnext-modernui', 'themes')"
+      }
+     ],
+     "text": {
+      "en": "With the modern type, the `list_themes` function reads themes from the themes folder of the modernui extension.",
+      "it": "Con il tipo modern, la funzione `list_themes` legge i temi dalla cartella themes dell'estensione modernui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "41",
+       "path": "modules/theme.py",
+       "quote": "def refresh_themes(no_update=False):"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "50",
+       "path": "modules/theme.py",
+       "quote": "if not no_update:"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "53",
+       "path": "modules/theme.py",
+       "quote": "r = req('https"
+      }
+     ],
+     "text": {
+      "en": "The `refresh_themes` function requests the theme list from an external https address, unless `no_update` is true.",
+      "it": "La funzione `refresh_themes` chiede l'elenco dei temi a un indirizzo https esterno, salvo che `no_update` sia vero."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "502",
+       "path": "webui.py",
+       "quote": "def webui(restart=False, _exit=False, profiler=None):"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "430",
+       "path": "webui.py",
+       "quote": "app, local_url, share_url = shared.demo.launch("
+      }
+     ],
+     "text": {
+      "en": "The webui.py file is the starting point: it prepares the interface and then starts the web server.",
+      "it": "Il file webui.py è il punto di avvio: prepara l'interfaccia e poi avvia il server web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "70",
+       "path": "webui.py",
+       "quote": "\"title\": \"SD.Next\","
+      }
+     ],
+     "text": {
+      "en": "The server declares the title SD.Next.",
+      "it": "Il server dichiara il titolo SD.Next."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "35",
+       "path": "modules/theme.py",
+       "quote": "folder = os.path.join(script_path, \"ui\", \"css\")"
+      }
+     ],
+     "text": {
+      "en": "The graphic themes are CSS files stored in the ui/css folder.",
+      "it": "I temi grafici sono file CSS che stanno nella cartella ui/css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "21",
+       "path": "modules/theme.py",
+       "quote": "dct: dict = readfile('config.json', as_type='dict')"
+      }
+     ],
+     "text": {
+      "en": "The interface settings are read from the config.json file.",
+      "it": "Le impostazioni dell'interfaccia sono lette dal file config.json."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "469115388a85e96cd1e1c5dc57580d004f224018",
+       "lines": "12",
+       "path": "ui/css/black-teal.css",
+       "quote": "--primary-500: #489292;"
+      },
+      {
+       "blob": "469115388a85e96cd1e1c5dc57580d004f224018",
+       "lines": "29",
+       "path": "ui/css/black-teal.css",
+       "quote": "--highlight-color: var(--primary-200);"
+      }
+     ],
+     "text": {
+      "en": "The `--primary-500` and `--highlight-color` variables are defined in the black-teal theme.",
+      "it": "Le variabili `--primary-500` e `--highlight-color` sono definite nel tema black-teal."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "213d297b3ca6a9c499705bfe25c2c93a17cd176a",
+       "lines": "19",
+       "path": "ui/css/base.css",
+       "quote": "background: var(--input-background-fill); color: var(--body-text-color);"
+      },
+      {
+       "blob": "213d297b3ca6a9c499705bfe25c2c93a17cd176a",
+       "lines": "21",
+       "path": "ui/css/base.css",
+       "quote": ".tooltip-show { opacity: 0.9; }"
+      }
+     ],
+     "text": {
+      "en": "The base.css file uses `--input-background-fill` and `--body-text-color` to color the tooltip class.",
+      "it": "Il file base.css usa `--input-background-fill` e `--body-text-color` per colorare i suggerimenti della classe tooltip."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "33",
+       "path": "modules/theme.py",
+       "quote": "def list_builtin_themes():"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "36",
+       "path": "modules/theme.py",
+       "quote": "exclude = ['base.css', 'sdnext.css', 'style.css', 'timesheet.css', 'swagger.css']"
+      }
+     ],
+     "text": {
+      "en": "The `list_builtin_themes` function uses `exclude` to keep base.css out of the standard theme list.",
+      "it": "La funzione `list_builtin_themes` usa `exclude` per tenere fuori base.css dall'elenco dei temi standard."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "24",
+       "path": "modules/theme.py",
+       "quote": "opts.theme_type = 'Modern'"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "77",
+       "path": "modules/theme.py",
+       "quote": "elif opts.theme_type.lower() == 'standard':"
+      }
+     ],
+     "text": {
+      "en": "The `theme_type` variable distinguishes the Modern and standard types.",
+      "it": "La variabile `theme_type` distingue i tipi Modern e standard."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "469115388a85e96cd1e1c5dc57580d004f224018",
+       "lines": "12",
+       "path": "ui/css/black-teal.css",
+       "quote": "--primary-500: #489292;"
+      },
+      {
+       "blob": "469115388a85e96cd1e1c5dc57580d004f224018",
+       "lines": "33",
+       "path": "ui/css/black-teal.css",
+       "quote": "--background-color: var(--neutral-950);"
+      }
+     ],
+     "text": {
+      "en": "The black-teal theme defines two color scales, one called primary and one called neutral.",
+      "it": "Il tema black-teal definisce due scale di colore, una chiamata primary e una chiamata neutral."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "469115388a85e96cd1e1c5dc57580d004f224018",
+       "lines": "4",
+       "path": "ui/css/black-teal.css",
+       "quote": "--font: 'NotoSans';"
+      }
+     ],
+     "text": {
+      "en": "The main font of the theme is NotoSans.",
+      "it": "Il font principale del tema è NotoSans."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "469115388a85e96cd1e1c5dc57580d004f224018",
+       "lines": "33",
+       "path": "ui/css/black-teal.css",
+       "quote": "--background-color: var(--neutral-950);"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "24",
+       "path": "modules/theme.py",
+       "quote": "opts.theme_type = 'Modern'"
+      }
+     ],
+     "text": {
+      "en": "In the black-teal theme the background uses the neutral color number 950; this applies to that theme, not to the default look, which is of type Modern.",
+      "it": "Nel tema black-teal lo sfondo usa il colore neutral numero 950; questo vale per quel tema, non per l'aspetto predefinito, che è di tipo Modern."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "213d297b3ca6a9c499705bfe25c2c93a17cd176a",
+       "lines": "19",
+       "path": "ui/css/base.css",
+       "quote": "background: var(--input-background-fill); color: var(--body-text-color);"
+      },
+      {
+       "blob": "213d297b3ca6a9c499705bfe25c2c93a17cd176a",
+       "lines": "17",
+       "path": "ui/css/base.css",
+       "quote": "/* tooltips and statuses */"
+      }
+     ],
+     "text": {
+      "en": "Common elements such as tooltips take their colors from the theme through variables.",
+      "it": "Elementi comuni come i suggerimenti prendono i colori dal tema tramite variabili."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "502",
+       "path": "webui.py",
+       "quote": "def webui(restart=False, _exit=False, profiler=None):"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "508",
+       "path": "webui.py",
+       "quote": "app = start_ui()"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "511",
+       "path": "webui.py",
+       "quote": "    load_model()"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "512",
+       "path": "webui.py",
+       "quote": "modules.scheduler.start_worker(shared.cmd_opts.test)"
+      }
+     ],
+     "text": {
+      "en": "The `webui` function in `webui.py` starts `start_ui`, then calls `load_model` and `start_worker`.",
+      "it": "La funzione `webui` in `webui.py` avvia `start_ui`, poi chiama `load_model` e `start_worker`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "21",
+       "path": "modules/theme.py",
+       "quote": "dct: dict = readfile('config.json', as_type='dict')"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "10",
+       "path": "modules/theme.py",
+       "quote": "from modules.json_helpers import readfile, writefile"
+      }
+     ],
+     "text": {
+      "en": "The `theme` module reads `config.json` with `readfile` when it is loaded.",
+      "it": "Il modulo `theme` legge `config.json` con `readfile` quando viene caricato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce2ff038875e503d800f8c680523e82158d4b096",
+       "lines": "18",
+       "path": "modules/paths.py",
+       "quote": "config_path = cli.config if os.path.isabs(cli.config) else os.path.join(cli.data_dir, cli.config)"
+      }
+     ],
+     "text": {
+      "en": "The `config_path` value is built from `cli.data_dir`.",
+      "it": "Il percorso `config_path` è costruito a partire da `cli.data_dir`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "457",
+       "path": "webui.py",
+       "quote": "if shared.cmd_opts.listen:"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "466",
+       "path": "webui.py",
+       "quote": "public_ip = get_remote_ip()"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "283",
+       "path": "webui.py",
+       "quote": "response = requests.get('https"
+      }
+     ],
+     "text": {
+      "en": "The `get_remote_ip` function asks an external service for a public address when `listen` is enabled.",
+      "it": "La funzione `get_remote_ip` chiede un indirizzo pubblico a un servizio esterno quando `listen` è attivo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+       "lines": "43",
+       "path": "README.md",
+       "quote": "Create **images** or **videos** from text or images"
+      },
+      {
+       "blob": "44bce48e2f367654d26774a47382015c1e929929",
+       "lines": "554",
+       "path": "webui.py",
+       "quote": "webbrowser.open(local_url, new=2, autoraise=True)"
+      }
+     ],
+     "text": {
+      "en": "SD.Next is an interface that opens in the browser and is used to create images and videos from text or from other images.",
+      "it": "SD.Next è un'interfaccia che si apre nel browser e serve a creare immagini e video a partire da testo o da altre immagini."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+       "lines": "44",
+       "path": "README.md",
+       "quote": "Use LoRA, ControlNet, IP-Adapters, and Prompt enhancement"
+      }
+     ],
+     "text": {
+      "en": "You can steer the generation with extra add-on components that work alongside the main model.",
+      "it": "Puoi guidare la generazione con componenti aggiuntivi che si affiancano al modello principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+       "lines": "46",
+       "path": "README.md",
+       "quote": "auto-download from the reference list"
+      },
+      {
+       "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
+       "lines": "46",
+       "path": "README.md",
+       "quote": "added models are detected automatically"
+      }
+     ],
+     "text": {
+      "en": "Generation models can be downloaded from a reference list or added by hand, and the models you add are recognized automatically.",
+      "it": "I modelli di generazione possono essere scaricati da una lista di riferimento oppure aggiunti a mano, e quelli aggiunti vengono riconosciuti da soli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "23",
+       "path": "modules/theme.py",
+       "quote": "if 'theme_type' not in opts.__dict__:"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "24",
+       "path": "modules/theme.py",
+       "quote": "opts.theme_type = 'Modern'"
+      }
+     ],
+     "text": {
+      "en": "If the theme type is missing from the settings, the app uses the Modern type.",
+      "it": "Se nelle impostazioni manca il tipo di tema, l'app usa il tipo Modern."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2026-10-19"
+}

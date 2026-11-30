@@ -714,6 +714,30 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         self.write_sources({"alfa": {"tag": "ultima-stabile", "motivo": "la scheda segue il programma di avvio"}})
         self.assertEqual(self.resolve(card)["tag"], "v6.14.4")
 
+    def test_un_tag_fisso_vale_per_la_versione_scritta_e_si_rifiuta_se_la_scheda_va_avanti(self):
+        # outline-vpn: la versione della scheda (1.23.0, store) non è un tag del codice; il codice ha solo tag rc per sistema
+        git(self.local[self.CODICE], "tag", "client_macos/v6.14.4-rc.1")
+        card = self.card(self.CODICE, "6.14.4", "https://apps.apple.com/us/app/x/id1")
+        riga = {"tag": "client_macos/v6.14.4-rc.1", "versione": "6.14.4", "motivo": "solo tag rc per sistema, nessun tag col nome della versione"}
+        self.write_sources({"alfa": riga})
+        found = self.resolve(card)
+        self.assertEqual((found["tag"], found["rule"]), ("client_macos/v6.14.4-rc.1", "fisso"))
+        self.assertEqual(found["commit"], git(self.local[self.CODICE], "rev-parse", "client_macos/v6.14.4-rc.1"))
+        avanti = self.card(self.CODICE, "6.15.0", "https://apps.apple.com/us/app/x/id1")
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(avanti)
+        self.assertIn("aggiorna il tag", str(why.exception))
+        self.write_sources({"alfa": {**riga, "tag": "client_macos/v9.9.9-rc.1"}})
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(card)
+        self.assertIn("non esiste", str(why.exception))
+        self.write_sources({"alfa": {k: v for k, v in riga.items() if k != "versione"}})
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+        self.write_sources({"alfa": {**riga, "tag": 5}})
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+
     def test_una_versione_corta_non_cerca_il_suffisso(self):
         git(self.local[self.CODICE], "tag", "cli-5.3")
         card = self.card(self.CODICE, "5.3", self.PACCHETTI + "/releases/tag/5.3")
@@ -732,6 +756,9 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         self.assertIn("v6.14.4", ee.tag_note(meta, card))
         self.assertIn("programma di avvio", ee.tag_note(meta, card))
         self.assertEqual(ee.tag_note({**meta, "tag_rule": "nome"}, card), "")
+        fisso = ee.tag_note({"release": "1.23.0", "tag": "client_macos/v1.23.0-rc.1", "tag_rule": "fisso"}, card)
+        self.assertIn("client_macos/v1.23.0-rc.1", fisso)
+        self.assertIn("rc", fisso)
 
     def test_un_repo_non_github_nella_scheda_e_da_rifare_non_un_errore(self):
         card = {"id": "beta", "repo": "https://gitlab.com/a/b", "release": {"version": "v1", "source": "x"}}
@@ -769,12 +796,15 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         self.assertTrue({"invoke-community", "plausible-ce"} <= set(real))
         for id_, row in real.items():
             self.assertIn(id_, schede)
-            self.assertLessEqual(set(row), {"repo", "tag", "motivo"})
+            self.assertLessEqual(set(row), {"repo", "tag", "versione", "motivo"})
             self.assertGreater(len(row["motivo"]), 20)
             if "repo" in row:
                 ee.repo_parts(row["repo"])
-            if "tag" in row:
-                self.assertEqual(row["tag"], "ultima-stabile")
+            if "tag" in row and row["tag"] != "ultima-stabile":
+                self.assertRegex(row["tag"], ee.TAG_RULE.pattern)
+                self.assertEqual(row.get("versione"), schede[id_]["release"]["version"])  # il tag fisso vale per la versione che la scheda ha oggi
+            else:
+                self.assertNotIn("versione", row)
         self.assertEqual(real["plausible-ce"]["repo"], "https://github.com/plausible/analytics")
         self.assertNotIn("repo", real["invoke-community"])  # il codice di InvokeAI è già il repo della scheda
 

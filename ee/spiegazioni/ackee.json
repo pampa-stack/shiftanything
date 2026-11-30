@@ -1,0 +1,683 @@
+{
+ "checked": {
+  "commit": "700437008481bdee1cffee62bb89ec906899cff0",
+  "content_sha256": "8e66adaedb8934b4b7d0de814509d9794eab71659f89cee81aada2717a325021"
+ },
+ "commit": "700437008481bdee1cffee62bb89ec906899cff0",
+ "faq": [
+  {
+   "answer": {
+    "en": "Ackee counts visits to your websites and shows simple statistics, keeping the tracked data anonymous.",
+    "it": "Ackee conta le visite ai tuoi siti web e mostra statistiche semplici, mantenendo anonimi i dati tracciati."
+   },
+   "cites": [
+    {
+     "blob": "fb604c47aa21c0b0950673b6be648dbae7533f92",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "Ackee runs on your own server, analyzes the traffic of your websites"
+    },
+    {
+     "blob": "fb604c47aa21c0b0950673b6be648dbae7533f92",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Ackee keeps tracked data anonymized to avoid that users are identifiable"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Data sits in the MongoDB database named by the ACKEE_MONGODB or MONGODB_URI variables, which holds visits, domains and events. Settings are read from environment variables.",
+    "it": "I dati stanno nel database MongoDB indicato dalle variabili ACKEE_MONGODB o MONGODB_URI, che contiene visite, domini ed eventi. Le impostazioni vengono lette dalle variabili d'ambiente."
+   },
+   "cites": [
+    {
+     "blob": "0850912c51ca4e82a6bfe104341432c7a756c974",
+     "lines": "12",
+     "path": "src/utils/config.js",
+     "quote": "dbUrl: process.env.ACKEE_MONGODB || process.env.MONGODB_URI,"
+    },
+    {
+     "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+     "lines": "104",
+     "path": "src/models/record.js",
+     "quote": "export default mongoose.model('Record', schema)"
+    },
+    {
+     "blob": "5b26791410dda624b2bce4641e82f8384e0bedd7",
+     "lines": "28",
+     "path": "src/models/domain.js",
+     "quote": "export default mongoose.model('Domain', schema)"
+    },
+    {
+     "blob": "ce257ae24f35fbbbfe973618a1cc88e0d867034c",
+     "lines": "43",
+     "path": "src/models/event.js",
+     "quote": "export default mongoose.model('Event', schema)"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with Node.js 24 or newer, or Docker, plus a MongoDB database. The Docker image uses a lightweight Linux base.",
+    "it": "Serve un server con Node.js 24 o più recente, oppure Docker, più un database MongoDB. L'immagine Docker usa una base Linux leggera."
+   },
+   "cites": [
+    {
+     "blob": "bcc233eec349f43371701673a73e9f5cbcc7844e",
+     "lines": "3",
+     "path": "Dockerfile",
+     "quote": "FROM node:24-alpine AS build"
+    },
+    {
+     "blob": "02f3956d98d2b47ebddb30a42085646c686d2eb4",
+     "lines": "15",
+     "path": "docker-compose.yml",
+     "quote": "image: mongo"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "ackee",
+ "model": "claude-haiku-5-5",
+ "release": "v3.7.1",
+ "repo": "https://github.com/electerious/Ackee",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "18",
+       "path": "src/utils/create-context.js",
+       "quote": "const createContext = async (ip, headers) => {"
+      },
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "21",
+       "path": "src/utils/create-context.js",
+       "quote": "isAuthenticated: await isAuthenticated(headers['authorization'], config.ttl)"
+      },
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "22",
+       "path": "src/utils/create-context.js",
+       "quote": "isIgnored: isSet(headers['cookie'])"
+      },
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "24",
+       "path": "src/utils/create-context.js",
+       "quote": "userAgent: headers['user-agent'],"
+      }
+     ],
+     "text": {
+      "en": "The `createContext` function prepares, for each request, an object with fields including `ip`, `userAgent`, `isIgnored` and `isAuthenticated`.",
+      "it": "La funzione `createContext` prepara, per ciascuna richiesta, un oggetto con campi tra cui `ip`, `userAgent`, `isIgnored` e `isAuthenticated`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3fa3e3ffb4a7d3014a30f989fc6e0969040db3cc",
+       "lines": "131",
+       "path": "src/server.js",
+       "quote": "expressMiddleware(apolloServer, {"
+      },
+      {
+       "blob": "3fa3e3ffb4a7d3014a30f989fc6e0969040db3cc",
+       "lines": "132",
+       "path": "src/server.js",
+       "quote": "context: createExpressContext,"
+      },
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "14",
+       "path": "src/utils/create-context.js",
+       "quote": "export const createExpressContext = ({ req }) => {"
+      }
+     ],
+     "text": {
+      "en": "The `expressMiddleware` function attaches the GraphQL server to Express and uses `createExpressContext` to prepare the data of each request.",
+      "it": "Il middleware `expressMiddleware` collega il server GraphQL a Express e usa `createExpressContext` per preparare i dati di ciascuna richiesta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+       "lines": "104",
+       "path": "src/models/record.js",
+       "quote": "export default mongoose.model('Record', schema)"
+      },
+      {
+       "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+       "lines": "23",
+       "path": "src/models/record.js",
+       "quote": "siteLocation: {"
+      },
+      {
+       "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+       "lines": "26",
+       "path": "src/models/record.js",
+       "quote": "validate: isUrl,"
+      },
+      {
+       "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+       "lines": "41",
+       "path": "src/models/record.js",
+       "quote": "screenWidth: {"
+      }
+     ],
+     "text": {
+      "en": "The `Record` model describes the fields of a visit. `screenWidth` has a numeric range, while `siteLocation` is required and must be a URL.",
+      "it": "Il modello `Record` descrive i campi di una visita. `screenWidth` ha un intervallo numerico, mentre `siteLocation` è obbligatorio e deve essere un URL."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "af5fd7fe3c9aabd41945ff54d6d6b8923e955592",
+       "lines": "4",
+       "path": "src/utils/connect.js",
+       "quote": "mongoose.connect(dbUrl, {"
+      },
+      {
+       "blob": "af5fd7fe3c9aabd41945ff54d6d6b8923e955592",
+       "lines": "5",
+       "path": "src/utils/connect.js",
+       "quote": "connectTimeoutMS: 60000,"
+      }
+     ],
+     "text": {
+      "en": "`connect` passes `dbUrl` to `mongoose.connect` and sets `connectTimeoutMS` to 60000 milliseconds.",
+      "it": "`connect` passa `dbUrl` a `mongoose.connect` e imposta `connectTimeoutMS` a 60000 millisecondi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3fa3e3ffb4a7d3014a30f989fc6e0969040db3cc",
+       "lines": "89",
+       "path": "src/server.js",
+       "quote": "app.get('/', async (request, response) => {"
+      },
+      {
+       "blob": "cd8d5fa9825ddedfe3cfbc8d1e8aa1d4d03b84c2",
+       "lines": "78",
+       "path": "src/ui/scripts/index.js",
+       "quote": "const root = createRoot(container)"
+      }
+     ],
+     "text": {
+      "en": "The project has two parts: a server that receives visits and answers requests, and a statistics page that runs in the browser.",
+      "it": "Il progetto ha due parti: un server che riceve le visite e risponde alle richieste, e una pagina con le statistiche che gira nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0850912c51ca4e82a6bfe104341432c7a756c974",
+       "lines": "12",
+       "path": "src/utils/config.js",
+       "quote": "dbUrl: process.env.ACKEE_MONGODB || process.env.MONGODB_URI,"
+      },
+      {
+       "blob": "af5fd7fe3c9aabd41945ff54d6d6b8923e955592",
+       "lines": "4",
+       "path": "src/utils/connect.js",
+       "quote": "mongoose.connect(dbUrl, {"
+      },
+      {
+       "blob": "1491420b057265b1df56adee1f38be50523bad62",
+       "lines": "17",
+       "path": "src/index.js",
+       "quote": "connect(config.dbUrl)"
+      }
+     ],
+     "text": {
+      "en": "Visit data goes to MongoDB, a separate database whose address is read from the settings.",
+      "it": "I dati delle visite finiscono in MongoDB, un database separato il cui indirizzo viene letto dalle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d54efa4e3c556a5df2faf57cf35b5b4fdaaf8682",
+       "lines": "13",
+       "path": "build.js",
+       "quote": "build(`dist/index.html`, index)"
+      },
+      {
+       "blob": "0c7f2c78a84e764ca1d28d4534a90cab70edb3d7",
+       "lines": "33",
+       "path": "package.json",
+       "quote": "\"start\": \"npm run build && npm run server\","
+      }
+     ],
+     "text": {
+      "en": "Before starting, the program writes the page files into the dist folder.",
+      "it": "Prima dell'avvio il programma scrive i file della pagina nella cartella dist."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3fa3e3ffb4a7d3014a30f989fc6e0969040db3cc",
+       "lines": "114",
+       "path": "src/server.js",
+       "quote": "app.get('/tracker.js', async (request, response) => {"
+      },
+      {
+       "blob": "37a60c0c33dff948c997575e34e0706bd385c2d2",
+       "lines": "41",
+       "path": "src/ui/index.js",
+       "quote": "const filePath = require.resolve('ackee-tracker')"
+      }
+     ],
+     "text": {
+      "en": "The tracking script that websites load is served by the server and taken from the ackee-tracker package.",
+      "it": "Lo script di tracciamento, che i siti caricano, viene servito dal server e preso dal pacchetto ackee-tracker."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "21",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--gradient: linear-gradient(135deg, var(--primary), var(--secondary));"
+      },
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "32",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--positive: var(--primary);"
+      }
+     ],
+     "text": {
+      "en": "`--positive` points to `--primary`, and `--gradient` combines `--primary` with `--secondary`.",
+      "it": "`--positive` punta a `--primary`, e `--gradient` combina `--primary` con `--secondary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "24",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--black: rgba(40, 45, 45, 1);"
+      },
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "35",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--black-transparent: rgba(40, 45, 45, 0);"
+      }
+     ],
+     "text": {
+      "en": "`--black-transparent` has the same colour as `--black`, but with zero opacity.",
+      "it": "`--black-transparent` ha lo stesso colore di `--black`, ma con trasparenza totale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12bc337e2d70a505f63c04d750d4e1b938741e06",
+       "lines": "3",
+       "path": "src/ui/styles/color.css",
+       "quote": "color: var(--primary);"
+      }
+     ],
+     "text": {
+      "en": "The color.css file defines helper classes under .color that colour text with the colour tokens, such as `--primary`.",
+      "it": "Il file color.css definisce classi di aiuto sotto .color che colorano il testo con i token di colore, come `--primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c502cf35cc218892b1c7d898ac4f6286fede8c9d",
+       "lines": "2",
+       "path": "src/ui/styles/main.css",
+       "quote": "display: grid;"
+      },
+      {
+       "blob": "c502cf35cc218892b1c7d898ac4f6286fede8c9d",
+       "lines": "6",
+       "path": "src/ui/styles/main.css",
+       "quote": "grid-template-columns: 100%;"
+      }
+     ],
+     "text": {
+      "en": "main.css sets a grid layout (`display: grid`) with `grid-template-columns` fixed at 100 per cent.",
+      "it": "main.css imposta un layout a griglia (`display: grid`) con `grid-template-columns` fissato al 100 per cento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "18",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--primary: rgba(115, 250, 200, 1);"
+      },
+      {
+       "blob": "1e6af8a5651ad21690baf44798f627686cbd941b",
+       "lines": "2",
+       "path": "src/ui/styles/index.css",
+       "quote": "@import './tokens.css';"
+      }
+     ],
+     "text": {
+      "en": "The interface colours are defined in one variables file called tokens.css.",
+      "it": "I colori dell'interfaccia sono definiti in un file di variabili chiamato tokens.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "24",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--black: rgba(40, 45, 45, 1);"
+      },
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "26",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--card: rgba(51, 56, 56, 1);"
+      },
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "18",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--primary: rgba(115, 250, 200, 1);"
+      }
+     ],
+     "text": {
+      "en": "The background uses dark grey tones, and one of the colours is a mint green named primary.",
+      "it": "Lo sfondo usa toni di grigio scuro, e tra i colori c'è un verde acqua chiamato primary."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e6af8a5651ad21690baf44798f627686cbd941b",
+       "lines": "18",
+       "path": "src/ui/styles/index.css",
+       "quote": "@import './card.css';"
+      },
+      {
+       "blob": "1e6af8a5651ad21690baf44798f627686cbd941b",
+       "lines": "32",
+       "path": "src/ui/styles/index.css",
+       "quote": "@import './modal.css';"
+      },
+      {
+       "blob": "1e6af8a5651ad21690baf44798f627686cbd941b",
+       "lines": "39",
+       "path": "src/ui/styles/index.css",
+       "quote": "@import './badge.css';"
+      },
+      {
+       "blob": "1e6af8a5651ad21690baf44798f627686cbd941b",
+       "lines": "38",
+       "path": "src/ui/styles/index.css",
+       "quote": "@import './tooltip.css';"
+      }
+     ],
+     "text": {
+      "en": "Cards, modal windows, badges and tooltips each have a separate style file.",
+      "it": "Schede, finestre modali, badge e suggerimenti hanno ciascuno un file di stile separato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e6af8a5651ad21690baf44798f627686cbd941b",
+       "lines": "45",
+       "path": "src/ui/styles/index.css",
+       "quote": "@import './reduced-motion.css';"
+      },
+      {
+       "blob": "5773725d6cc0ff66aa44755f04e638a43f925edc",
+       "lines": "10",
+       "path": "src/ui/styles/tokens.css",
+       "quote": "--motion-duration-ui: 250ms;"
+      }
+     ],
+     "text": {
+      "en": "There is a dedicated reduced-motion file, and durations are written as variables, for example 250 milliseconds for the interface.",
+      "it": "C'è un file dedicato alle animazioni ridotte, e le durate sono scritte come variabili, ad esempio 250 millisecondi per l'interfaccia."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "48",
+       "path": "src/resolvers/records.js",
+       "quote": "createRecord: async (parent, { domainId, input }, { ip, userAgent, isIgnored }) => {"
+      },
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "62",
+       "path": "src/resolvers/records.js",
+       "quote": "const clientId = identifier(ip, userAgent, domainId)"
+      },
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "72",
+       "path": "src/resolvers/records.js",
+       "quote": "entry = await records.add(data)"
+      }
+     ],
+     "text": {
+      "en": "The `createRecord` mutation takes `ip` and `userAgent` from the context, computes `clientId` with `identifier` and saves the visit with `records.add`.",
+      "it": "La mutation `createRecord` riceve `ip` e `userAgent` dal contesto, calcola `clientId` con `identifier` e salva la visita con `records.add`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0f7f6cba204870894d864e4dd75253827ffb6a3f",
+       "lines": "74",
+       "path": "src/database/records.js",
+       "quote": "export const anonymize = (clientId, ignoreId) => {"
+      },
+      {
+       "blob": "0f7f6cba204870894d864e4dd75253827ffb6a3f",
+       "lines": "82",
+       "path": "src/database/records.js",
+       "quote": "$ne: ignoreId,"
+      },
+      {
+       "blob": "0f7f6cba204870894d864e4dd75253827ffb6a3f",
+       "lines": "88",
+       "path": "src/database/records.js",
+       "quote": "clientId: null,"
+      },
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "83",
+       "path": "src/resolvers/records.js",
+       "quote": "await records.anonymize(clientId, entry.id)"
+      }
+     ],
+     "text": {
+      "en": "`records.anonymize` sets the technical fields of other visits with the same `clientId` to null, leaving out the `ignoreId` visit.",
+      "it": "`records.anonymize` azzera a null i campi tecnici delle altre visite con lo stesso `clientId`, escludendo la visita `ignoreId`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "860e6ee370d7542263d266b83d21b746e384fa94",
+       "lines": "1",
+       "path": "src/utils/ignore-cookie.js",
+       "quote": "const COOKIE_NAME = 'ackee_ignore'"
+      },
+      {
+       "blob": "860e6ee370d7542263d266b83d21b746e384fa94",
+       "lines": "3",
+       "path": "src/utils/ignore-cookie.js",
+       "quote": "export const isSet = (cookie = '') =>"
+      },
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "22",
+       "path": "src/utils/create-context.js",
+       "quote": "isIgnored: isSet(headers['cookie'])"
+      }
+     ],
+     "text": {
+      "en": "The `isSet` function reads the `ackee_ignore` cookie: when it equals 1, the context gets `isIgnored` set to true.",
+      "it": "La funzione `isSet` legge il cookie `ackee_ignore`: se vale 1, il contesto riceve `isIgnored` impostato a vero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "debc60de280b9646665c32202ab675593b02d7c7",
+       "lines": "2",
+       "path": "src/middlewares/require-auth.js",
+       "quote": "if (isAuthenticated !== true) {"
+      },
+      {
+       "blob": "debc60de280b9646665c32202ab675593b02d7c7",
+       "lines": "3",
+       "path": "src/middlewares/require-auth.js",
+       "quote": "throw isAuthenticated"
+      },
+      {
+       "blob": "1ae8d4682e77df0fadb3ae00707346edeb056dcb",
+       "lines": "21",
+       "path": "src/utils/create-context.js",
+       "quote": "isAuthenticated: await isAuthenticated(headers['authorization'], config.ttl)"
+      }
+     ],
+     "text": {
+      "en": "The access check reads `isAuthenticated` from the context and, if it is not true, throws the error it received.",
+      "it": "Il controllo di accesso legge `isAuthenticated` dal contesto e, se non è vero, lancia l'errore ricevuto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fb604c47aa21c0b0950673b6be648dbae7533f92",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "Ackee runs on your own server, analyzes the traffic of your websites"
+      }
+     ],
+     "text": {
+      "en": "Ackee is a tool you install on your own server: it records visits to your sites and shows figures that are easy to read.",
+      "it": "Ackee è uno strumento che installi sul tuo server: registra le visite ai tuoi siti e mostra dati semplici da leggere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a1a4c14c0069500bad11a5b5021bd0fcefe1993",
+       "lines": "5",
+       "path": "src/utils/salt.js",
+       "quote": "let salt = generate()"
+      },
+      {
+       "blob": "1a1a4c14c0069500bad11a5b5021bd0fcefe1993",
+       "lines": "7",
+       "path": "src/utils/salt.js",
+       "quote": "// Generate a new salt every day"
+      },
+      {
+       "blob": "1a1a4c14c0069500bad11a5b5021bd0fcefe1993",
+       "lines": "9",
+       "path": "src/utils/salt.js",
+       "quote": "rule.hour = 0"
+      },
+      {
+       "blob": "e5b4959e5de6277fd48f8657494fa57a95daeef3",
+       "lines": "6",
+       "path": "src/utils/identifier.js",
+       "quote": "return crypto.createHash('sha256').update(`${salt()}${ip}${userAgent}${domainId}`).digest('hex')"
+      }
+     ],
+     "text": {
+      "en": "For each visit the app computes an anonymous code from visitor data and a secret value, generated at startup and regenerated every day and on each restart.",
+      "it": "Per ciascuna visita l'app calcola un codice anonimo a partire da dati del visitatore e da un valore segreto, generato all'avvio e rigenerato ogni giorno e a ogni riavvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "81",
+       "path": "src/resolvers/records.js",
+       "quote": "// Anonymize old entries with the same clientId to prevent that the browsing history"
+      },
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "83",
+       "path": "src/resolvers/records.js",
+       "quote": "await records.anonymize(clientId, entry.id)"
+      }
+     ],
+     "text": {
+      "en": "When the same visitor comes back, earlier visits are made anonymous, so the browsing path cannot be rebuilt.",
+      "it": "Quando lo stesso visitatore torna, le visite precedenti vengono rese anonime, così il percorso di navigazione non si può ricostruire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "860e6ee370d7542263d266b83d21b746e384fa94",
+       "lines": "1",
+       "path": "src/utils/ignore-cookie.js",
+       "quote": "const COOKIE_NAME = 'ackee_ignore'"
+      },
+      {
+       "blob": "08467a9c3bbe746b581c3ec3680ff53b6b92fad2",
+       "lines": "54",
+       "path": "src/resolvers/records.js",
+       "quote": "Sentinel UUID returned for ignored (own) visits so the tracker"
+      }
+     ],
+     "text": {
+      "en": "If the browser has the exclusion cookie, the visit is not saved, but the tracker still gets a confirmation.",
+      "it": "Se il browser ha il cookie di esclusione, la visita non viene salvata, ma il tracciatore riceve comunque una conferma."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.7.1"
+}

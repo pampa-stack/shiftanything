@@ -1,0 +1,523 @@
+{
+ "checked": {
+  "commit": "ec823c3f750ce9b5103e623f3ad9918d02b8ddde",
+  "content_sha256": "ff16c7e0f6895b8d8004d7074b4722bbbe79d98312f52fa1a3dcc7d8a6b5b56d"
+ },
+ "commit": "ec823c3f750ce9b5103e623f3ad9918d02b8ddde",
+ "faq": [
+  {
+   "answer": {
+    "en": "SwarmUI is a web interface for generating images and videos with artificial intelligence models, with tools meant for people who want to use them in depth.",
+    "it": "SwarmUI è un'interfaccia web per generare immagini e video con modelli di intelligenza artificiale, con strumenti pensati per chi vuole usarli a fondo."
+   },
+   "cites": [
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "A Modular AI Image Generation Web-User-Interface"
+    },
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "Supports AI image models"
+    },
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "making powertools easily accessible"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The settings are in a .fds file in the data folder, unless another path is given. The update check is on by default and uses git fetch to read version tags. The program tries to update the generation backend and its extra nodes automatically with git pull.",
+    "it": "Le impostazioni stanno in un file .fds nella cartella dati, a meno che si indichi un altro percorso. Il controllo aggiornamenti è attivo di default e usa git fetch per leggere i tag di versione. Il programma prova ad aggiornare automaticamente il backend di generazione e i nodi aggiuntivi con git pull."
+   },
+   "cites": [
+    {
+     "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+     "lines": "134",
+     "path": "src/Core/Program.cs",
+     "quote": "SettingsFilePath = GetCommandLineFlag(\"settings_file\", $\"{DataDir}/Settings.fds\");"
+    },
+    {
+     "blob": "08559d3fb25976dbaf118daecc25aa6dd887660f",
+     "lines": "74",
+     "path": "src/Core/Settings.cs",
+     "quote": "public bool CheckForUpdates = true;"
+    },
+    {
+     "blob": "08559d3fb25976dbaf118daecc25aa6dd887660f",
+     "lines": "73",
+     "path": "src/Core/Settings.cs",
+     "quote": "to get the list of git version tags"
+    },
+    {
+     "blob": "1cb0c1464a9e02c1ddadb35f27e6bb889e5a792e",
+     "lines": "19",
+     "path": "docs/Privacy.md",
+     "quote": "try to auto-update ComfyUI and custom nodes, this will perform a `git pull` to"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The README gives instructions for Windows, Linux and Mac. On Windows 10 you may need to install git and the .NET 8 SDK by hand. On Linux you need git and python3. On Mac you need a computer with an M-series Apple silicon processor. In any case, the Python you use should be a version other than 3.13.",
+    "it": "Il README indica istruzioni per Windows, Linux e Mac. Su Windows 10 può servire installare a mano git e il .NET 8 SDK. Su Linux servono git e python3. Su Mac serve un computer con processore Apple silicon della serie M. In ogni caso il Python da usare è una versione diversa dalla 3.13."
+   },
+   "cites": [
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "117",
+     "path": "README.md",
+     "quote": "M-Series Apple silicon processors"
+    },
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "58",
+     "path": "README.md",
+     "quote": "you may need to manually install"
+    },
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "81",
+     "path": "README.md",
+     "quote": "Install `git` and `python3`"
+    },
+    {
+     "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+     "lines": "84",
+     "path": "README.md",
+     "quote": "Do not use 3.13."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "swarmui",
+ "model": "claude-haiku-5-5",
+ "release": "0.9.8-Beta",
+ "repo": "https://github.com/mcmonkeyprojects/SwarmUI",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "11cc1ae3c27bfb6d19f29a67e87631b1c0e14adb",
+       "lines": "16",
+       "path": "src/Backends/BackendHandler.cs",
+       "quote": "Central manager for available backends."
+      },
+      {
+       "blob": "11cc1ae3c27bfb6d19f29a67e87631b1c0e14adb",
+       "lines": "17",
+       "path": "src/Backends/BackendHandler.cs",
+       "quote": "public class BackendHandler"
+      },
+      {
+       "blob": "11cc1ae3c27bfb6d19f29a67e87631b1c0e14adb",
+       "lines": "19",
+       "path": "src/Backends/BackendHandler.cs",
+       "quote": "public ConcurrentDictionary<int, BackendData> AllBackends = new();"
+      }
+     ],
+     "text": {
+      "en": "`BackendHandler` keeps the available backends in `AllBackends`, a concurrent dictionary.",
+      "it": "`BackendHandler` tiene in `AllBackends` un dizionario concorrente dei backend disponibili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91fef6121f7d1970d1310fa92e60de1e8801eca6",
+       "lines": "20",
+       "path": "src/Text2Image/T2IEngine.cs",
+       "quote": "public static Action<PreGenerationEventParams> PreGenerateEvent;"
+      },
+      {
+       "blob": "91fef6121f7d1970d1310fa92e60de1e8801eca6",
+       "lines": "17",
+       "path": "src/Text2Image/T2IEngine.cs",
+       "quote": "Extension event, fired before images will be generated"
+      }
+     ],
+     "text": {
+      "en": "`T2IEngine` exposes the `PreGenerateEvent` event, which fires before generation.",
+      "it": "`T2IEngine` espone l'evento `PreGenerateEvent`, che scatta prima della generazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aded1fda211489c2b214fcb3146d0c336a16a609",
+       "lines": "82",
+       "path": "src/Core/Installation.cs",
+       "quote": "BackendComfyWindows(bool install_amd)"
+      },
+      {
+       "blob": "aded1fda211489c2b214fcb3146d0c336a16a609",
+       "lines": "105",
+       "path": "src/Core/Installation.cs",
+       "quote": "Downloaded! Extracting..."
+      }
+     ],
+     "text": {
+      "en": "`BackendComfyWindows` prepares the backend on Windows: it downloads the archive, then extracts it.",
+      "it": "`BackendComfyWindows` prepara il backend su Windows: scarica l'archivio, poi lo estrae."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "21",
+       "path": "src/Core/WebServer.cs",
+       "quote": "Core handler for the web-server"
+      },
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "45",
+       "path": "src/Core/WebServer.cs",
+       "quote": "public static string PageURL"
+      }
+     ],
+     "text": {
+      "en": "The web server is the component that handles the pages and has an address where the interface opens in the browser.",
+      "it": "Il server web è il componente che gestisce le pagine e ha un indirizzo da cui si apre l'interfaccia nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "87",
+       "path": "src/Core/Program.cs",
+       "quote": "public static string DataDir = \"Data\";"
+      },
+      {
+       "blob": "11cc1ae3c27bfb6d19f29a67e87631b1c0e14adb",
+       "lines": "47",
+       "path": "src/Backends/BackendHandler.cs",
+       "quote": "public string SaveFilePath = \"Data/Backends.fds\";"
+      }
+     ],
+     "text": {
+      "en": "The settings are in a file in the data folder, and the list of backends is in another file in the same folder.",
+      "it": "Le impostazioni stanno in un file nella cartella dati, e la lista dei backend in un altro file della stessa cartella."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91fef6121f7d1970d1310fa92e60de1e8801eca6",
+       "lines": "15",
+       "path": "src/Text2Image/T2IEngine.cs",
+       "quote": "public static class T2IEngine"
+      },
+      {
+       "blob": "91fef6121f7d1970d1310fa92e60de1e8801eca6",
+       "lines": "17",
+       "path": "src/Text2Image/T2IEngine.cs",
+       "quote": "Extension event, fired before images will be generated"
+      }
+     ],
+     "text": {
+      "en": "The generation engine exposes events that fire before images are created.",
+      "it": "Il motore della generazione espone eventi che partono prima di creare le immagini."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "89",
+       "path": "src/Core/WebServer.cs",
+       "quote": "public Dictionary<string, ThemeData> RegisteredThemes = [];"
+      },
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "96",
+       "path": "src/Core/WebServer.cs",
+       "quote": "public record class ThemeData(string ID, string Name, string[] CSSPaths, bool IsDark) { }"
+      }
+     ],
+     "text": {
+      "en": "`RegisteredThemes` is a dictionary of `ThemeData` keyed by ID.",
+      "it": "`RegisteredThemes` è un dizionario di `ThemeData` indicizzato per ID."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "99",
+       "path": "src/Core/WebServer.cs",
+       "quote": "public void RegisterTheme(ThemeData theme)"
+      },
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "101",
+       "path": "src/Core/WebServer.cs",
+       "quote": "RegisteredThemes.Add(theme.ID, theme);"
+      }
+     ],
+     "text": {
+      "en": "`RegisterTheme` adds the theme to the dictionary using its ID.",
+      "it": "`RegisterTheme` inserisce il tema nel dizionario usando il suo ID."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "729b840d04248b093a520c656355c24f003f5316",
+       "lines": "16",
+       "path": "src/wwwroot/css/themes/modern_dark.css",
+       "quote": "--background-panel: #202020;"
+      },
+      {
+       "blob": "729b840d04248b093a520c656355c24f003f5316",
+       "lines": "19",
+       "path": "src/wwwroot/css/themes/modern_dark.css",
+       "quote": "--border-color: #4C4C4C;"
+      }
+     ],
+     "text": {
+      "en": "The CSS variables of the dark theme define the background, panel and border.",
+      "it": "Le variabili CSS del tema scuro definiscono sfondo, pannello e bordo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "88",
+       "path": "src/Core/WebServer.cs",
+       "quote": "Set of registered Theme IDs."
+      },
+      {
+       "blob": "76c2a34c776fe71eb0799dc4b192651fb30547b6",
+       "lines": "95",
+       "path": "src/Core/WebServer.cs",
+       "quote": "True if the theme is dark, false if light."
+      }
+     ],
+     "text": {
+      "en": "A theme declares whether it is dark or light.",
+      "it": "Un tema dichiara se è scuro o chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "729b840d04248b093a520c656355c24f003f5316",
+       "lines": "10",
+       "path": "src/wwwroot/css/themes/modern_dark.css",
+       "quote": "--background: #161616;"
+      },
+      {
+       "blob": "729b840d04248b093a520c656355c24f003f5316",
+       "lines": "13",
+       "path": "src/wwwroot/css/themes/modern_dark.css",
+       "quote": "--emphasis: #7855e1;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme modern_dark uses a very dark gray background and a violet as its highlight color.",
+      "it": "Il tema scuro modern_dark usa uno sfondo grigio molto scuro e un viola come colore di evidenza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "729b840d04248b093a520c656355c24f003f5316",
+       "lines": "11",
+       "path": "src/wwwroot/css/themes/modern_dark.css",
+       "quote": "--text: #E4E4E4;"
+      }
+     ],
+     "text": {
+      "en": "Text uses a light gray that is close to white.",
+      "it": "Il testo usa un grigio chiaro, quasi bianco."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "108",
+       "path": "src/Core/Program.cs",
+       "quote": "public static void Main(string[] args)"
+      },
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "132",
+       "path": "src/Core/Program.cs",
+       "quote": "Loading settings file..."
+      }
+     ],
+     "text": {
+      "en": "`Main` in `Program` loads the settings file at startup.",
+      "it": "`Main` in `Program` carica il file delle impostazioni all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "185",
+       "path": "src/Core/Program.cs",
+       "quote": "if (ServerSettings.Maintenance.CheckForUpdates)"
+      },
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "189",
+       "path": "src/Core/Program.cs",
+       "quote": "await Utilities.RunGitProcess(\"fetch\");"
+      }
+     ],
+     "text": {
+      "en": "With `CheckForUpdates` enabled, the program runs git fetch through `RunGitProcess`.",
+      "it": "Con `CheckForUpdates` attivo, il programma esegue git fetch tramite `RunGitProcess`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f71abc63f16d2a8c7be6a7dc23845e198e52a83e",
+       "lines": "16",
+       "path": "src/Utils/WebhookManager.cs",
+       "quote": "public static class WebhookManager"
+      },
+      {
+       "blob": "f71abc63f16d2a8c7be6a7dc23845e198e52a83e",
+       "lines": "25",
+       "path": "src/Utils/WebhookManager.cs",
+       "quote": "public static HttpClient Client = NetworkBackendUtils.MakeHttpClient();"
+      },
+      {
+       "blob": "f71abc63f16d2a8c7be6a7dc23845e198e52a83e",
+       "lines": "56",
+       "path": "src/Utils/WebhookManager.cs",
+       "quote": "await SendWebhook(\"Queue Start\", HookSettings.QueueStartWebhook, HookSettings.QueueStartWebhookData);"
+      }
+     ],
+     "text": {
+      "en": "The `WebhookManager` class sends a webhook using `HttpClient` when the generation queue starts.",
+      "it": "La classe `WebhookManager` invia un webhook con `HttpClient` quando parte la coda di generazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "51",
+       "path": "src/Core/Program.cs",
+       "quote": "public static bool LockSettings = false;"
+      },
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "50",
+       "path": "src/Core/Program.cs",
+       "quote": "If enabled, settings will be locked to prevent user editing."
+      }
+     ],
+     "text": {
+      "en": "`LockSettings` stops users from editing the settings when it is enabled.",
+      "it": "`LockSettings` impedisce agli utenti di modificare le impostazioni quando è attivo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "A Modular AI Image Generation Web-User-Interface"
+      },
+      {
+       "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "Supports AI image models"
+      }
+     ],
+     "text": {
+      "en": "SwarmUI is a web interface for generating images and videos with artificial intelligence models.",
+      "it": "SwarmUI è un'interfaccia web per generare immagini e video con modelli di intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "making it easy to generate anything with a variety of powerful features"
+      },
+      {
+       "blob": "dfef61a1186789ff7e518408d68abf08d204154b",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "Advanced users may favor the Comfy Workflow tab"
+      }
+     ],
+     "text": {
+      "en": "One tab is designed to make generation easy, and another shows the full working graph for more experienced users.",
+      "it": "C'è una scheda pensata per rendere facile la generazione, e una scheda che mostra il grafo di lavoro completo per chi è più esperto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "185",
+       "path": "src/Core/Program.cs",
+       "quote": "if (ServerSettings.Maintenance.CheckForUpdates)"
+      },
+      {
+       "blob": "8861fd3bac240e9df6d5f408772947e561eb5a0c",
+       "lines": "197",
+       "path": "src/Core/Program.cs",
+       "quote": "A new version of SwarmUI is available"
+      }
+     ],
+     "text": {
+      "en": "If the update check option is turned on, at startup the program looks for a newer version and reports it in the logs.",
+      "it": "Se l'opzione di controllo degli aggiornamenti è attiva, all'avvio il programma cerca una versione più recente e la segnala nei log."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "0.9.8-Beta"
+}

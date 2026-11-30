@@ -405,6 +405,14 @@ fn umi_ocr_archive<'a>(release: &'a Release, kinds: &[PackageKind]) -> Option<(&
     release.assets.iter().find(|asset| crate::pending::umi_ocr_asset(release, asset)).map(|asset| (asset, PackageKind::TarXz))
 }
 
+/// The archive routes of Umi-OCR (`.tar.xz`) and of the reviewed `.tar.gz` app folders: `None` for an app that has neither.
+fn archive_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if stems.contains(&crate::curated::UMI_OCR.id) {
+        return Some(umi_ocr_archive(release, kinds));
+    }
+    archive_folder(release, stems, platform, kinds)
+}
+
 /// A publisher's `.tar.gz` app folder ([`crate::archivi_linux`]): `None` when `stems` has no such recipe on
 /// `platform` (only Linux x86_64 has them), else the file of `release` that has a receipt, if any.
 fn archive_folder<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
@@ -477,10 +485,7 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
         return picked;
     }
-    if stems.contains(&crate::curated::UMI_OCR.id) {
-        return umi_ocr_archive(release, kinds);
-    }
-    if let Some(picked) = archive_folder(release, stems, platform, kinds) {
+    if let Some(picked) = archive_package(release, stems, platform, kinds) {
         return picked;
     }
     if platform.os == Os::Linux && stems.contains(&crate::curated::NAPS2.id) {

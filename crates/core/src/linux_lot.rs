@@ -57,7 +57,7 @@ pub const RECIPES: &[LotRecipe] = &[
         package: "rescuezilla",
         executable: "/usr/sbin/rescuezilla",
     },
-    LotRecipe { id: "mattermost", repo: "mattermost/desktop", kind: PackageKind::Deb, package: "mattermost-desktop", executable: "/opt/Mattermost/com.Mattermost.Desktop" },
+    LotRecipe { id: "mattermost", repo: "mattermost/desktop", kind: PackageKind::Deb, package: "mattermost-desktop", executable: "/opt/Mattermost/mattermost-desktop" },
     LotRecipe { id: "rocketchat", repo: "RocketChat/Rocket.Chat.Electron", kind: PackageKind::Deb, package: "rocketchat", executable: "/opt/Rocket.Chat/rocketchat-desktop" },
     LotRecipe { id: "opendeck", repo: "nekename/OpenDeck", kind: PackageKind::Deb, package: "opendeck", executable: "opendeck" },
     LotRecipe { id: "solomd", repo: "zhitongblog/solomd", kind: PackageKind::Deb, package: "solo-md", executable: "SoloMD" },

@@ -1,0 +1,45 @@
+# Lotto Linux x64 M–Z (AX42, 30 novembre 2026)
+
+Cicli veri di `NativeBackend` (installa la versione precedente, apri, aggiorna, apri, rimuovi)
+su Ubuntu 24.04 x64 in un guest usa e getta QEMU/KVM sull'AX42, per app del catalogo con id
+da `m` a `z` e un pacchetto Linux ufficiale (DEB o AppImage) con ricevuta in
+[linux_lot.rs](/home/ubuntu/orca/workspaces/shiftanything/verifiche-linux-ax42/crates/core/src/linux_lot.rs).
+Metodo e strumento riusati dal lotto del 29 novembre
+([strumento](/home/ubuntu/orca/workspaces/shiftanything/verifiche-linux-ax42/docs/verification/cicli-linux-lotto-ax42/strumento)):
+hash a tre fonti (launcher = `sha256sum` su download separato = digest GitHub, dove pubblicato),
+dati sintetici con hash prima/dopo, catture della **sola finestra** (`xwd -id` sotto Xvfb)
+lette prima del commit. Nessuna immagine fatta sui Mac.
+
+## Verificate (Linux x64 306 → 311, +5 a oggi)
+
+- **SoloMD** (DEB `solo-md` 5.4.6 → 5.4.7): [Prima](solomd/previous.png) · [Dopo](solomd/current.png) · [Log](solomd/lifecycle.log) · [Hash](solomd/hashes.tsv)
+- **Sonic Visualiser** (DEB `sonic-visualiser` 5.2 → 5.2.1; GitHub non pubblica digest, hash da `sha256sum`): [Prima](sonic-visualiser/previous.png) · [Dopo](sonic-visualiser/current.png) · [Log](sonic-visualiser/lifecycle.log) · [Hash](sonic-visualiser/hashes.tsv)
+- **OpenDeck** (DEB `opendeck` 2.14.2 → 2.14.3): [Prima](opendeck/previous.png) · [Dopo](opendeck/current.png) · [Log](opendeck/lifecycle.log) · [Hash](opendeck/hashes.tsv)
+- **Zeal** (AppImage 0.9.1 → 0.9.2): [Prima](zeal/previous.png) · [Dopo](zeal/current.png) · [Log](zeal/lifecycle.log) · [Hash](zeal/hashes.tsv)
+
+## Non verificate
+
+| App | Motivo |
+|---|---|
+| Mouzi (0.2.0 → 0.2.1) | La 0.2.0 apre «Mouzi Settings»; la 0.2.1 parte solo nella barra di sistema (icona tray 16×16, nessuna finestra mappata): niente cattura della versione nuova. [Diagnosi](mouzi-non-verificata/diagnosi.txt) |
+| ReadAny (1.3.5 → 1.3.6) | Il ciclo installa/aggiorna/rimuove passa, ma la finestra (1280×800, titolo «ReadAny») non renderizza contenuto sotto Xvfb, anche con rete aperta all'apertura (`non_blank=0` in entrambi i tentativi): nessuna cattura leggibile, quindi niente voce tra le verificate. [Diagnosi](readany-non-verificata/diagnosi.txt) |
+
+## Fuori dal lotto dopo il controllo release (poche chiamate API, mai polling)
+
+Meetily (ancora un solo pacchetto Linux stabile, 0.5.0), Nimbalyst (una sola release stabile,
+le altre sono pre-release), Subtitle Edit (solo beta), Portmaster e TigerVNC (nessun asset Linux
+nelle release), Ollama (`.tar.zst`) e Magpie (binario nudo): formati che il launcher non installa.
+Le app che passano solo il controllo automatico (#208) non contano come verificate.
+
+## Riproduzione
+
+1. Guest Ubuntu 24.04 x64 (immagine cloud Noble con firma Canonical) con
+   `xvfb xauth xdotool x11-utils x11-apps xfwm4 python3-pil dbus-x11 polkitd pkexec iptables libfuse2t64 curl`,
+   utente `qa`, hostname `shift-launcher-qa`, regola polkit solo nel guest che consente `pkexec` a `qa`.
+2. Sull'host: download dei due pacchetti con `curl`, `sha256sum`, JSON delle due release e file
+   `<id>-old/new.json` + `<id>-old/new.sha256` in `~/proof` del guest.
+3. Copiare `strumento/linux-cycle.rs` in `crates/native/src/bin/linux-cycle.rs`,
+   `cargo build --locked -p artcraft-launcher-native --bin linux-cycle`, portare l'eseguibile nel guest
+   con `ciclo-guest.sh`, `mostra.sh`, `xwd2png.py`.
+4. `bash ciclo-guest.sh <id> <pacchetto debian o -> <attesa> <regex del titolo>`; le prove si copiano
+   qui e `aggiungi_verificata.py <id>` mette l'app in `verified-platforms.json` nello stesso commit.

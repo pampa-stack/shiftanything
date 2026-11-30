@@ -31,6 +31,63 @@ pub(crate) fn strip_version(e: &AppEntry, status: &AppStatus, behind: Option<&st
     }
 }
 
+/// Why the launcher doesn't update or remove an installed system package, for the card and the app's
+/// page (#161): a short line, and the whole explanation for the hover text and the page. `None` for
+/// every copy the launcher manages. The text says what is known and nothing more: "from your system's
+/// software sources" only when apt offers exactly that version, else that the origin can't be told.
+pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    let why = e.installed.as_ref()?.left_alone.as_ref()?;
+    let app = e.app.name;
+    Some(match why {
+        LeftAlone::FromSources { origin } => (
+            tl!("From your system's software sources").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
+                ),
+                &[("app", app), ("origin", origin)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+                ),
+                &[("app", app)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+                ),
+                &[("app", app)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+                ),
+                &[("app", app)],
+            ),
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => (
+            tl!("Origin can't be told").to_string(),
+            fmt(
+                tl!(
+                    "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+                ),
+                &[("app", app)],
+            ),
+        ),
+    })
+}
+
 /// "Last updated: Oct 7, 2026": the day of the app's latest release on this computer's calendar,
 /// written like every other date in the launcher.
 pub(crate) fn last_updated(e: &AppEntry) -> Option<String> {
@@ -58,6 +115,7 @@ mod tests {
     fn entry(installed: &str, latest: &str) -> AppEntry {
         let mut e = AppEntry::new(CraftApp::by_id("photocraft").unwrap());
         e.installed = Some(Installed {
+            left_alone: None,
             version: version::parse(installed),
             source: InstallSource::Msi,
             location: String::new(),
@@ -68,6 +126,27 @@ mod tests {
         });
         e.latest = Some(LatestRelease::Found(Release { tag: format!("v{latest}"), version: version::parse(latest), ..Default::default() }));
         e
+    }
+
+    /// #161: the note names the app and where the package comes from only when apt says so, and an
+    /// unknown origin never claims "software sources".
+    #[test]
+    fn a_system_package_left_alone_says_why_and_a_managed_copy_says_nothing() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let mut e = entry("0.5.0", "0.6.0");
+        assert_eq!(left_alone_note(&e), None);
+        let set = |e: &mut AppEntry, why| e.installed.as_mut().unwrap().left_alone = Some(why);
+        set(&mut e, LeftAlone::FromSources { origin: "noble/universe · archive.ubuntu.com".into() });
+        let (short, full) = left_alone_note(&e).expect("a source's package is explained");
+        assert!(full.contains("PhotoCraft") && full.contains("noble/universe · archive.ubuntu.com") && full.contains("software sources"), "{full}");
+        assert_ne!(short, "");
+        for why in [UnknownOrigin::NoIndex, UnknownOrigin::OtherVersion, UnknownOrigin::SameNumber, UnknownOrigin::NoAnswer] {
+            set(&mut e, LeftAlone::UnknownOrigin(why));
+            let (unknown_short, unknown) = left_alone_note(&e).unwrap();
+            assert!(unknown.contains("PhotoCraft") && unknown.contains("leaves it alone"), "{why:?}: {unknown}");
+            assert!(!unknown.contains("installed from your system's software sources"), "{why:?}: a guess shown as a fact");
+            assert_ne!(unknown_short, short, "{why:?}");
+        }
     }
 
     #[test]

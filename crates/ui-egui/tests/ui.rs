@@ -252,6 +252,7 @@ fn events() -> Vec<Event> {
     let installed = [("photocraft", "0.23.0"), ("lightcraft", "0.4.0"), ("wordcraft", "0.19.1"), ("effectcraft", "0.25.1")];
     for app in &SUITE {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
@@ -280,6 +281,7 @@ fn gallery_events() -> Vec<Event> {
         {
             let app = artcraft_launcher_core::CraftApp::by_id(app).unwrap();
             *installed = Some(Installed {
+                left_alone: None,
                 version: version::parse("0.4.0"),
                 source: InstallSource::MacApp,
                 location: format!("/fixture/Applications/{}.app", app.name),
@@ -650,6 +652,7 @@ fn materialcraft_installed() -> Event {
     Event::Detected {
         app: "materialcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.1"),
             source: InstallSource::MacApp,
             location: "/Applications/MaterialCraft.app".into(),
@@ -749,6 +752,7 @@ fn choosing_an_app_version_turns_its_main_action_into_install() {
     queue.borrow_mut().push(Event::Detected {
         app: "materialcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.0"),
             source: InstallSource::MacApp,
             location: "/Applications/MaterialCraft.app".into(),
@@ -860,6 +864,7 @@ fn photocraft_installed(source: InstallSource) -> Event {
 fn version_app_installed(id: &str, source: InstallSource) -> Event {
     let app = artcraft_launcher_core::CraftApp::by_id(id).unwrap();
     let installed = Installed {
+        left_alone: None,
         version: version::parse("0.4.1"),
         source,
         location: format!("C:/Users/me/{}", app.name),
@@ -1033,6 +1038,7 @@ fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
         assert!(!reviewed.assets.is_empty(), "{id} {reviewed_tag} has reviewed receipts");
         let made_up = release_with(id, "0.99.0", &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)]);
         let installed = Installed {
+            left_alone: None,
             version: version::parse(installed_tag),
             source: InstallSource::Msi,
             location: format!(r"C:\Program Files\ArtCraft\{name}\{id}.exe"),
@@ -1065,6 +1071,7 @@ fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
 /// Windows, with MaterialCraft as Windows Installer registered it: `v` holds only what the registry has.
 fn windows_with_msi_materialcraft(v: &str) -> Machine {
     let installed = Installed {
+        left_alone: None,
         version: version::parse(v),
         source: InstallSource::Msi,
         location: r"C:\Program Files\ArtCraft\MaterialCraft\materialcraft.exe".into(),
@@ -1272,6 +1279,7 @@ fn a_system_package_cant_go_back_and_says_why() {
     ev.push(Event::Detected {
         app: "materialcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.1"),
             source: InstallSource::Deb,
             location: "/usr/bin/materialcraft".into(),
@@ -1944,6 +1952,7 @@ fn a_repository_copy_gets_no_out_of_reach_note() {
     ev.push(Event::Detected {
         app: "lightcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.3.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.lightcraft".into(),
@@ -1997,6 +2006,7 @@ fn a_repository_flatpak_keeps_reinstall() {
     ev.push(Event::Detected {
         app: "lightcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.lightcraft".into(),
@@ -3434,6 +3444,7 @@ fn a_freebsd_system_binary_is_not_offered_an_update_it_would_refuse() {
         ..release("photocraft", "0.5.0", NOW - 86_400)
     };
     let system = Installed {
+        left_alone: None,
         version: version::parse("0.4.1"),
         source: InstallSource::Binary,
         location: "/usr/local/bin/photocraft".into(),
@@ -4646,6 +4657,7 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
                     Event::Detected {
                         app: "materialcraft".into(),
                         installed: Some(Installed {
+                            left_alone: None,
                             version: version::parse("0.4.0"),
                             source: InstallSource::MacApp,
                             location: "/fixture/MaterialCraft.app".into(),
@@ -5451,6 +5463,7 @@ fn work_kits_only_submit_new_native_apps_after_one_confirmation() {
     queue.borrow_mut().push(Event::Detected {
         app: "vectorcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.7.0"),
             source: InstallSource::MacApp,
             location: "/fixture/VectorCraft.app".into(),

@@ -1,0 +1,605 @@
+{
+ "checked": {
+  "commit": "e184b284886929b9401e2442629a57650d3231f4",
+  "content_sha256": "6e3aeb654b1d215e3e008df9d7bb1b20603bdb992b72c24cd1e403b211616a52"
+ },
+ "commit": "e184b284886929b9401e2442629a57650d3231f4",
+ "faq": [
+  {
+   "answer": {
+    "en": "It turns a video on your Mac into an animated GIF, with settings such as size, speed and quality.",
+    "it": "Serve a trasformare un video del Mac in una GIF animata, con impostazioni come dimensioni, velocità e qualità."
+   },
+   "cites": [
+    {
+     "blob": "45148a62c998265c962f3fbb509e3f56767d5ad9",
+     "lines": "12",
+     "path": "readme.md",
+     "quote": "This is a macOS app for the"
+    },
+    {
+     "blob": "45148a62c998265c962f3fbb509e3f56767d5ad9",
+     "lines": "18",
+     "path": "readme.md",
+     "quote": "Gifski has a bunch of settings like changing dimensions"
+    },
+    {
+     "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+     "lines": "51",
+     "path": "Gifski/GIFGenerator.swift",
+     "quote": "Converts a movie to GIF."
+    }
+   ],
+   "question": {
+    "en": "What is Gifski for?",
+    "it": "A cosa serve Gifski?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The conversion happens on your Mac: the program reads the video and keeps the GIF in memory until it is ready. However, the app sends crash reports to an external service, Sentry, as stated in the configuration file.",
+    "it": "La conversione avviene nel tuo Mac: il programma legge il video e tiene la GIF in memoria finché non è pronta. Però l'app invia report di crash a un servizio esterno, Sentry, come indicato nel file di configurazione."
+   },
+   "cites": [
+    {
+     "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+     "lines": "298",
+     "path": "Gifski/GIFGenerator.swift",
+     "quote": "let reader = try AVAssetReader(asset: asset)"
+    },
+    {
+     "blob": "d8f1eb084ab1300fac310c946208de6fb83eb8f5",
+     "lines": "82",
+     "path": "Gifski/Gifski.swift",
+     "quote": "data.append(bufferPointer, count: bufferLength)"
+    },
+    {
+     "blob": "02213547aa38aea681ae9e69e7fd1644bf343ade",
+     "lines": "10",
+     "path": "Gifski/InternetAccessPolicy.json",
+     "quote": "Gifski sends crash reports to this server."
+    },
+    {
+     "blob": "aa00163819f1c9a731e01f3a75a6ec2071fa6b1c",
+     "lines": "90",
+     "path": "Gifski/App.swift",
+     "quote": "SSApp.initSentry("
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 26 or later, as the README says, and videos in a format that macOS supports.",
+    "it": "Serve un Mac con macOS 26 o successivo, come indica il README, e video in un formato che macOS supporta."
+   },
+   "cites": [
+    {
+     "blob": "45148a62c998265c962f3fbb509e3f56767d5ad9",
+     "lines": "24",
+     "path": "readme.md",
+     "quote": "Requires macOS 26 or later."
+    },
+    {
+     "blob": "45148a62c998265c962f3fbb509e3f56767d5ad9",
+     "lines": "16",
+     "path": "readme.md",
+     "quote": "Gifski supports all the video formats that macOS supports"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "gifski",
+ "model": "claude-haiku-5-5",
+ "release": "v3.0.6",
+ "repo": "https://github.com/sindresorhus/Gifski",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "aa00163819f1c9a731e01f3a75a6ec2071fa6b1c",
+       "lines": "14",
+       "path": "Gifski/App.swift",
+       "quote": "MainScreen()"
+      },
+      {
+       "blob": "aa00163819f1c9a731e01f3a75a6ec2071fa6b1c",
+       "lines": "85",
+       "path": "Gifski/App.swift",
+       "quote": "private func setUpConfig() {"
+      },
+      {
+       "blob": "aa00163819f1c9a731e01f3a75a6ec2071fa6b1c",
+       "lines": "90",
+       "path": "Gifski/App.swift",
+       "quote": "SSApp.initSentry("
+      }
+     ],
+     "text": {
+      "en": "`App.swift` creates the window with `MainScreen` and, in `setUpConfig`, calls `SSApp.initSentry`.",
+      "it": "`App.swift` crea la finestra con `MainScreen` e, in `setUpConfig`, chiama `SSApp.initSentry`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "47",
+       "path": "Gifski/AppState.swift",
+       "quote": "final class AppState {"
+      },
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "66",
+       "path": "Gifski/AppState.swift",
+       "quote": "var navigationPath = [Route]()"
+      }
+     ],
+     "text": {
+      "en": "`AppState` holds the `navigationPath` list, which contains values of type `Route`.",
+      "it": "`AppState` ha la lista `navigationPath`, che contiene valori di tipo `Route`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "160",
+       "path": "Gifski/AppState.swift",
+       "quote": "func start(_ url: URL) {"
+      },
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "172",
+       "path": "Gifski/AppState.swift",
+       "quote": "private func startOpeningVideo(_ url: URL) {"
+      },
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "203",
+       "path": "Gifski/AppState.swift",
+       "quote": "let (asset, metadata) = try await VideoValidator.validate(url)"
+      }
+     ],
+     "text": {
+      "en": "The `start` method launches `startOpeningVideo`, which calls `VideoValidator.validate` before setting navigationPath.",
+      "it": "Il metodo `start` avvia `startOpeningVideo`, che chiama `VideoValidator.validate` prima di impostare navigationPath."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "22",
+       "path": "Gifski/Constants.swift",
+       "quote": "enum Route: Hashable {"
+      },
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "23",
+       "path": "Gifski/Constants.swift",
+       "quote": "case edit(URL, AVAsset, AVAsset.VideoMetadata)"
+      },
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "24",
+       "path": "Gifski/Constants.swift",
+       "quote": "case conversion(GIFGenerator.Conversion)"
+      },
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "25",
+       "path": "Gifski/Constants.swift",
+       "quote": "case completed(Data, URL, sourceURL: URL)"
+      }
+     ],
+     "text": {
+      "en": "`Route` defines `edit`, `conversion` and `completed`, each with its own parameters.",
+      "it": "`Route` definisce `edit`, `conversion` e `completed`, ciascuno con parametri propri."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "3",
+       "path": "Gifski/StartScreen.swift",
+       "quote": "struct StartScreen: View {"
+      },
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "23",
+       "path": "Gifski/Constants.swift",
+       "quote": "case edit(URL, AVAsset, AVAsset.VideoMetadata)"
+      },
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "24",
+       "path": "Gifski/Constants.swift",
+       "quote": "case conversion(GIFGenerator.Conversion)"
+      },
+      {
+       "blob": "aaad95a2e16a663a38d99a03b87e8602a5b51e9c",
+       "lines": "25",
+       "path": "Gifski/Constants.swift",
+       "quote": "case completed(Data, URL, sourceURL: URL)"
+      }
+     ],
+     "text": {
+      "en": "The program has four screens: the starting one, the editing one, the conversion one and the result one.",
+      "it": "Il programma ha quattro schermate: quella iniziale, quella di modifica, quella di conversione e quella del risultato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aa00163819f1c9a731e01f3a75a6ec2071fa6b1c",
+       "lines": "54",
+       "path": "Gifski/App.swift",
+       "quote": "CommandGroup(replacing: .help) {"
+      },
+      {
+       "blob": "aa00163819f1c9a731e01f3a75a6ec2071fa6b1c",
+       "lines": "75",
+       "path": "Gifski/App.swift",
+       "quote": "appState.copyDiagnosticLogs()"
+      },
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "91",
+       "path": "Gifski/AppState.swift",
+       "quote": "NSPasteboard.general.with {"
+      }
+     ],
+     "text": {
+      "en": "The Help group has a Copy Logs command, which puts the import messages on the clipboard.",
+      "it": "Nel gruppo Aiuto c'è il comando Copia log, che mette negli appunti i messaggi di importazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d8f1eb084ab1300fac310c946208de6fb83eb8f5",
+       "lines": "82",
+       "path": "Gifski/Gifski.swift",
+       "quote": "data.append(bufferPointer, count: bufferLength)"
+      },
+      {
+       "blob": "d8f1eb084ab1300fac310c946208de6fb83eb8f5",
+       "lines": "135",
+       "path": "Gifski/Gifski.swift",
+       "quote": "func finish() throws -> Data {"
+      }
+     ],
+     "text": {
+      "en": "The GIF engine collects data while it works and returns it when it finishes.",
+      "it": "Il motore della GIF accumula i dati mentre lavora e li restituisce quando finisce."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9a7e2af86c8844daca7bce8c20ff0e5cbb9d21ae",
+       "lines": "10",
+       "path": "Gifski/Components/CheckerboardView.swift",
+       "quote": "static let firstColorDark = Color(white: 0.46)"
+      },
+      {
+       "blob": "9a7e2af86c8844daca7bce8c20ff0e5cbb9d21ae",
+       "lines": "14",
+       "path": "Gifski/Components/CheckerboardView.swift",
+       "quote": "static let firstColor = Color(light: firstColorLight, dark: firstColorDark)"
+      }
+     ],
+     "text": {
+      "en": "CheckerboardViewConstants defines `firstColorLight`, `firstColorDark`, secondColorLight and secondColorDark, and combines them with `Color`.",
+      "it": "CheckerboardViewConstants definisce `firstColorLight`, `firstColorDark`, secondColorLight e secondColorDark, e li combina con `Color`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9a7e2af86c8844daca7bce8c20ff0e5cbb9d21ae",
+       "lines": "4",
+       "path": "Gifski/Components/CheckerboardView.swift",
+       "quote": "static let gridSize = 8"
+      },
+      {
+       "blob": "9a7e2af86c8844daca7bce8c20ff0e5cbb9d21ae",
+       "lines": "24",
+       "path": "Gifski/Components/CheckerboardView.swift",
+       "quote": "Canvas(opaque: true) { context, size in"
+      }
+     ],
+     "text": {
+      "en": "`CheckerboardView` draws with `Canvas` a grid of squares sized by `gridSize`, with a value of 8.",
+      "it": "`CheckerboardView` disegna con `Canvas` una griglia di quadrati di dimensione `gridSize`, con valore 8."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "32",
+       "path": "Gifski/StartScreen.swift",
+       "quote": ".glassEffect(.clear, in: .rect(cornerRadius: 56))"
+      },
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "19",
+       "path": "Gifski/StartScreen.swift",
+       "quote": ".buttonStyle(.glass)"
+      }
+     ],
+     "text": {
+      "en": "`StartScreen` applies `glassEffect` with `clear` and a radius of 56, while `buttonStyle` uses `glass`.",
+      "it": "`StartScreen` applica `glassEffect` con `clear` e raggio 56, mentre `buttonStyle` usa `glass`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9a7e2af86c8844daca7bce8c20ff0e5cbb9d21ae",
+       "lines": "10",
+       "path": "Gifski/Components/CheckerboardView.swift",
+       "quote": "static let firstColorDark = Color(white: 0.46)"
+      },
+      {
+       "blob": "9a7e2af86c8844daca7bce8c20ff0e5cbb9d21ae",
+       "lines": "14",
+       "path": "Gifski/Components/CheckerboardView.swift",
+       "quote": "static let firstColor = Color(light: firstColorLight, dark: firstColorDark)"
+      }
+     ],
+     "text": {
+      "en": "The checkerboard background uses different colors in light and dark mode.",
+      "it": "Lo sfondo a scacchi usa colori diversi in modalità chiara e scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "35",
+       "path": "Gifski/StartScreen.swift",
+       "quote": "Image(.background)"
+      },
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "38",
+       "path": "Gifski/StartScreen.swift",
+       "quote": ".opacity(0.3)"
+      }
+     ],
+     "text": {
+      "en": "The background of the starting screen is an image made fainter.",
+      "it": "Lo sfondo della schermata iniziale è un'immagine resa più tenue."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "32",
+       "path": "Gifski/StartScreen.swift",
+       "quote": ".glassEffect(.clear, in: .rect(cornerRadius: 56))"
+      },
+      {
+       "blob": "606f7d340fba80b661f337c92d5c02cff0efb160",
+       "lines": "19",
+       "path": "Gifski/StartScreen.swift",
+       "quote": ".buttonStyle(.glass)"
+      }
+     ],
+     "text": {
+      "en": "The central panel and the Open button use a translucent glass effect.",
+      "it": "Il riquadro centrale e il pulsante Apri usano un effetto vetro traslucido."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "6",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "actor GIFGenerator {"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "298",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "let reader = try AVAssetReader(asset: asset)"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "458",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "private func addFrame("
+      },
+      {
+       "blob": "d8f1eb084ab1300fac310c946208de6fb83eb8f5",
+       "lines": "4",
+       "path": "Gifski/Gifski.swift",
+       "quote": "final class Gifski {"
+      }
+     ],
+     "text": {
+      "en": "`GIFGenerator` is an actor that reads the video with `AVAssetReader` and sends the frames to `Gifski` through `addFrame`.",
+      "it": "`GIFGenerator` è un actor che legge il video con `AVAssetReader` e invia i fotogrammi a `Gifski` tramite `addFrame`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d8f1eb084ab1300fac310c946208de6fb83eb8f5",
+       "lines": "20",
+       "path": "Gifski/Gifski.swift",
+       "quote": "private var wrapper: GifskiWrapper?"
+      },
+      {
+       "blob": "a975b0bd883568e0527b94d489a53a867eda0f23",
+       "lines": "25",
+       "path": "Gifski/GifskiWrapper.swift",
+       "quote": "guard let pointer = gifski_new(&settings) else {"
+      }
+     ],
+     "text": {
+      "en": "`Gifski` wraps `GifskiWrapper`, which calls `gifski_new` to create the encoder.",
+      "it": "`Gifski` avvolge `GifskiWrapper`, che chiama `gifski_new` per creare l'encoder."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a975b0bd883568e0527b94d489a53a867eda0f23",
+       "lines": "132",
+       "path": "Gifski/GifskiWrapper.swift",
+       "quote": "return gifski_add_frame_rgba_stride("
+      },
+      {
+       "blob": "d8f1eb084ab1300fac310c946208de6fb83eb8f5",
+       "lines": "82",
+       "path": "Gifski/Gifski.swift",
+       "quote": "data.append(bufferPointer, count: bufferLength)"
+      }
+     ],
+     "text": {
+      "en": "`GifskiWrapper` passes RGBA pixels with `gifski_add_frame_rgba_stride`, while the write callback appends bytes to `data`.",
+      "it": "`GifskiWrapper` passa i pixel RGBA con `gifski_add_frame_rgba_stride`, mentre il callback di scrittura accumula i byte in `data`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "97",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "if isEstimation {"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "102",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "let sampleCount = 25"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "119",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "sizeMultiplierForEstimation = frameTimes.isEmpty ? 1.0 : Double(originalCount) / Double(frameTimes.count)"
+      }
+     ],
+     "text": {
+      "en": "With `isEstimation` active and more than 25 frames, the code keeps 25 in the middle and updates `sizeMultiplierForEstimation` to correct the estimate.",
+      "it": "Con `isEstimation` attivo e più di 25 fotogrammi, il codice ne tiene 25 al centro e aggiorna `sizeMultiplierForEstimation` per correggere la stima."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "45148a62c998265c962f3fbb509e3f56767d5ad9",
+       "lines": "12",
+       "path": "readme.md",
+       "quote": "This is a macOS app for the"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "51",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "Converts a movie to GIF."
+      }
+     ],
+     "text": {
+      "en": "Gifski turns a video into an animated GIF, a picture that moves on its own.",
+      "it": "Gifski trasforma un video in una GIF animata, cioè in un'immagine che si muove da sola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "203",
+       "path": "Gifski/AppState.swift",
+       "quote": "let (asset, metadata) = try await VideoValidator.validate(url)"
+      },
+      {
+       "blob": "8f761bcc8b60a6b1daf5ed5f29d2e6702d9f6b59",
+       "lines": "208",
+       "path": "Gifski/AppState.swift",
+       "quote": "navigationPath = [.edit(url, asset, metadata)]"
+      }
+     ],
+     "text": {
+      "en": "Before showing the editing screen, the app checks the video you chose.",
+      "it": "Prima di mostrare la schermata di modifica, l'app controlla il video che hai scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "301",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "Read frames sequentially through a video composition so AVFoundation applies scale, crop, and orientation"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "298",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "let reader = try AVAssetReader(asset: asset)"
+      }
+     ],
+     "text": {
+      "en": "During the conversion the program reads the frames of the video one after another.",
+      "it": "Durante la conversione il programma legge i fotogrammi del video uno dopo l'altro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "100",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "if originalCount > 25 {"
+      },
+      {
+       "blob": "b8ac3e8fb5f11a071268274e4714135fdb97926b",
+       "lines": "101",
+       "path": "Gifski/GIFGenerator.swift",
+       "quote": "Take 25 consecutive middle frames."
+      }
+     ],
+     "text": {
+      "en": "To estimate the file size, when there are more than 25 frames the program uses 25 taken from the middle of the video.",
+      "it": "Per stimare la dimensione del file, con più di 25 fotogrammi il programma ne usa 25 presi al centro del video."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.0.6"
+}

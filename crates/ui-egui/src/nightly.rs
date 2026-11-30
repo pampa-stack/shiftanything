@@ -735,6 +735,7 @@ mod tests {
         let mut state = NightlyState::new(Some(Box::new(Recorder(sent.clone()))), None);
         let mut settings = Settings { nightly_enabled: true, ..Default::default() };
         state.entries[0].installed = Some(artcraft_launcher_core::Installed {
+            left_alone: None,
             version: None,
             source: artcraft_launcher_core::InstallSource::Launcher,
             location: "/nightly/photo".into(),
@@ -898,6 +899,7 @@ mod discovery_tests {
     fn switching_off_keeps_retained_copy_management_without_granting_consent() {
         let mut state = NightlyState::new(None, None);
         let copy = artcraft_launcher_core::Installed {
+            left_alone: None,
             version: None,
             source: artcraft_launcher_core::InstallSource::Launcher,
             location: "/nightly/photo".into(),
@@ -971,6 +973,7 @@ mod build_date_tests {
         let mut entry = entry();
         let installed = "0.23.1-nightly.20261119.1.1.gace4bfc68195";
         entry.installed = Some(artcraft_launcher_core::Installed {
+            left_alone: None,
             version: artcraft_launcher_core::version::parse(installed),
             source: artcraft_launcher_core::InstallSource::Launcher,
             location: "/apps/PhotoCraft Nightly".into(),
@@ -1638,6 +1641,7 @@ mod polish_tests {
                     photo.latest = card.latest.clone();
                     photo.installable = card.installable;
                     photo.installed = card.installed.map(|version| artcraft_launcher_core::Installed {
+                        left_alone: None,
                         version: version.and_then(artcraft_launcher_core::version::parse),
                         source: artcraft_launcher_core::InstallSource::Launcher,
                         location: "/apps/PhotoCraft Nightly".into(),
@@ -1857,6 +1861,7 @@ mod trust_gate_tests {
 
     fn installed_copy() -> artcraft_launcher_core::Installed {
         artcraft_launcher_core::Installed {
+            left_alone: None,
             version: None,
             source: artcraft_launcher_core::InstallSource::Launcher,
             location: "/nightly/photo".into(),

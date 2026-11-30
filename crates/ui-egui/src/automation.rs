@@ -164,22 +164,27 @@ impl LauncherUi {
             apps: self
                 .entries
                 .iter()
-                .map(|entry| InventoryEntry {
-                    id: entry.app.id.to_string(),
-                    detected: entry.detected,
-                    installed: entry.installed.is_some(),
-                    compatible: self.platform.is_some_and(|platform| entry.app.runs_on(platform.os)) && entry.has_download(self.platform),
-                    installable: self.caps.manage_apps && entry.installs_here(self.platform),
-                    update_available: entry.status(self.platform, self.caps.manage_apps) == artcraft_launcher_core::AppStatus::UpdateAvailable,
-                    installed_version: entry
-                        .installed
-                        .as_ref()
-                        .and_then(|installed| installed.version.as_ref().map(artcraft_launcher_core::version::label)),
-                    latest_version: entry.release().and_then(|release| release.version.as_ref().map(artcraft_launcher_core::version::label)),
-                    newer_without_package: entry.release().and_then(|release| release.newer_without_package.as_deref().map(str::to_string)),
-                    job: entry.job.map(|phase| format!("{phase:?}")),
-                    can_open: None,
-                    can_remove: None,
+                .map(|entry| {
+                    let mut inventory = InventoryEntry {
+                        id: entry.app.id.to_string(),
+                        detected: entry.detected,
+                        installed: entry.installed.is_some(),
+                        compatible: self.platform.is_some_and(|platform| entry.app.runs_on(platform.os)) && entry.has_download(self.platform),
+                        installable: self.caps.manage_apps && entry.installs_here(self.platform),
+                        update_available: entry.status(self.platform, self.caps.manage_apps) == artcraft_launcher_core::AppStatus::UpdateAvailable,
+                        installed_version: entry
+                            .installed
+                            .as_ref()
+                            .and_then(|installed| installed.version.as_ref().map(artcraft_launcher_core::version::label)),
+                        latest_version: entry.release().and_then(|release| release.version.as_ref().map(artcraft_launcher_core::version::label)),
+                        newer_without_package: entry.release().and_then(|release| release.newer_without_package.as_deref().map(str::to_string)),
+                        job: entry.job.map(|phase| format!("{phase:?}")),
+                        can_open: None,
+                        left_alone: None,
+                        can_remove: None,
+                    };
+                    inventory.note_left_alone(entry.installed.as_ref());
+                    inventory
                 })
                 .collect(),
             results: self.automation_results.clone(),

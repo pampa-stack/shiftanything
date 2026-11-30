@@ -68,6 +68,7 @@ fn events() -> Vec<Event> {
         // MaterialCraft has the update: on macOS PhotoCraft installs only a disk image with a
         // receipt (#123).
         let installed = matches!(app.id, "materialcraft" | "lightcraft").then(|| Installed {
+            left_alone: None,
             version: version::parse(if app.id == "materialcraft" { "0.4.1" } else { "0.5.0" }),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),

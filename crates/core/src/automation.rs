@@ -38,6 +38,17 @@ impl Request {
         Ok(())
     }
 }
+impl InventoryEntry {
+    /// Says that the installed system package is one the launcher leaves alone (#161) and that it can't be
+    /// removed through the launcher. Every inventory built from detected copies calls this.
+    pub fn note_left_alone(&mut self, installed: Option<&crate::Installed>) {
+        if let Some(why) = installed.and_then(|copy| copy.left_alone.as_ref()) {
+            self.left_alone = Some(why.code().to_string());
+            self.can_remove = Some(false);
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 pub struct InventoryEntry {
     pub id: String,
@@ -56,6 +67,10 @@ pub struct InventoryEntry {
     /// launcher takes on this system (#105).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub newer_without_package: Option<String>,
+    /// Why the launcher leaves the installed system package alone (#161): `system_sources` (a software
+    /// source offers that version) or `origin_unknown`. Such a copy is never updated, replaced or removed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub left_alone: Option<String>,
     pub job: Option<String>,
 }
 impl Request {
@@ -152,6 +167,36 @@ mod tests {
             assert!(remove.validate_state(&snapshot).is_ok());
         }
     }
+    /// #161: an agent can open a system package the launcher leaves alone, but not install over it,
+    /// update or remove it; the inventory built from the detected copy says why.
+    #[test]
+    fn a_system_package_left_alone_can_be_opened_but_not_updated_or_removed() {
+        let copy = crate::Installed {
+            version: crate::version::parse("2.0.1"),
+            source: crate::InstallSource::Deb,
+            location: "/usr/bin/handy".into(),
+            package: Some("handy".into()),
+            externally_managed: true,
+            origin: None,
+            installation: None,
+            left_alone: Some(crate::LeftAlone::FromSources { origin: "noble/universe · archive.ubuntu.com".into() }),
+        };
+        let mut entry =
+            InventoryEntry { id: "handy".into(), detected: true, installed: true, compatible: true, installable: false, ..Default::default() };
+        entry.note_left_alone(Some(&copy));
+        assert_eq!(entry.left_alone.as_deref(), Some("system_sources"));
+        let snapshot = Snapshot { apps: vec![entry.clone()], ..Default::default() };
+        assert!(request(Operation::Open).validate_state(&snapshot).is_ok());
+        for operation in [Operation::Install, Operation::Update, Operation::UpdateAll, Operation::Remove] {
+            let label = format!("{operation:?}");
+            assert!(request(operation).validate_state(&snapshot).is_err(), "{label}");
+        }
+        // A copy the launcher manages leaves the entry as it was: it can be removed.
+        let mut managed = InventoryEntry { id: "handy".into(), detected: true, installed: true, ..Default::default() };
+        managed.note_left_alone(Some(&crate::Installed { left_alone: None, externally_managed: false, ..copy }));
+        assert_eq!((managed.left_alone, managed.can_remove), (None, None));
+    }
+
     #[test]
     fn operations_require_the_expected_native_state() {
         let mut state = inventory();

@@ -48,7 +48,7 @@ pub const APPS: &[(&str, &str)] = &[
 pub const EXEMPT: &[(&str, &str)] = &[
     (
         "solidcraft",
-        "Not cycled: when 0.51.2 first opened on the Mac the cycles ran on, a system window (CoreServicesUIAgent) came on screen; the cycle stopped there without touching it (macos/solidcraft/stopped.log), and the Mac is a person's own.",
+        "Package cycle of 27 November (v0.49.1 -> v0.50.0, docs/verification/pro-371-macos-artcraft.md) without opening it, so no receipt; when 0.51.2 first opened on the Mac the cycles ran on, a system window (CoreServicesUIAgent) came on screen and the cycle stopped there without touching it (PR #163, macos/solidcraft/stopped.log). A receipt enters only with a cycle that opens it, on a Mac where that is possible.",
     ),
     (
         "filmcraft",

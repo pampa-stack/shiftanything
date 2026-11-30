@@ -2932,8 +2932,9 @@ fn is_known_release_copy(app: &CraftApp, installed: &Installed, releases: &[Rele
 /// is a release the catalog knows for the app (see [`is_known_release_copy`]), becomes the launcher's:
 /// its record is written and the copy is detected again. Someone who installed it with the launcher
 /// before the record existed keeps getting updates; anything else stays left alone, with its reason.
-/// The published list is GitHub's saved one while it is under an hour old, else asked for, and a
-/// search that found nothing isn't repeated for an hour unless the check was pressed.
+/// The published list is the saved one, else GitHub's (a published release never changes, so a saved list
+/// is as good as a fresh one for a version it has), and a search that found nothing isn't repeated for an
+/// hour unless the check was pressed.
 fn adopt_known_copy(
     app: &CraftApp,
     platform: Option<Platform>,
@@ -2958,8 +2959,10 @@ fn adopt_known_copy(
         return;
     }
     let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
-    let releases = source.versions(&query).ok().or_else(|| source.saved_versions(&query));
-    let known = releases.is_some_and(|releases| is_known_release_copy(app, &installed, &releases, platform));
+    // A published release never changes: the saved list is asked first, and GitHub (and its budget) only
+    // when the saved one doesn't know the version.
+    let known_in = |releases: Option<Vec<Release>>| releases.is_some_and(|releases| is_known_release_copy(app, &installed, &releases, platform));
+    let known = known_in(source.saved_versions(&query)) || known_in(source.versions(&query).ok());
     if !known {
         shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner).insert(key, now);
         return;

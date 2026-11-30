@@ -15,11 +15,16 @@ use artcraft_launcher_core::status::{Latest, status};
 use artcraft_launcher_core::{CraftApp, Installed};
 use artcraft_launcher_native::{NativeBackend, manifest::Manifest, paths};
 
-fn poll<T>(backend: &mut NativeBackend, limit: Duration, mut read: impl FnMut(Event) -> Option<T>) -> Result<T, String> {
+/// Waits for an event `read` accepts. The events it skips are kept in `stash`, so a later question
+/// (was `Installable` sent?) can still find them.
+fn poll<T>(backend: &mut NativeBackend, stash: &mut Vec<Event>, limit: Duration, mut read: impl FnMut(Event) -> Option<T>) -> Result<T, String> {
     let end = Instant::now() + limit;
     while Instant::now() < end {
-        if let Some(value) = backend.poll().into_iter().find_map(&mut read) {
-            return Ok(value);
+        for event in backend.poll() {
+            match read(event.clone()) {
+                Some(value) => return Ok(value),
+                None => stash.push(event),
+            }
         }
         std::thread::sleep(Duration::from_millis(40));
     }
@@ -56,6 +61,7 @@ fn main() -> Result<(), String> {
     let package = args.get(3).map_or(app.id, String::as_str);
     let paths = paths::Paths::new()?;
     let mut backend = NativeBackend::new(|| {});
+    let mut stash: Vec<Event> = Vec::new();
 
     if phase == "status" || phase == "install" {
         let body = std::fs::read_to_string(home.join("proof").join(format!("{}-new.json", app.id))).map_err(|err| err.to_string())?;
@@ -63,16 +69,8 @@ fn main() -> Result<(), String> {
         let cache = serde_json::json!({"entries": {app.repo: {"release": release, "etag": null, "prereleases": false, "fetched_at": artcraft_launcher_native::now()}}});
         paths::write_atomic(&paths.release_cache(), &serde_json::to_vec(&cache).map_err(|err| err.to_string())?)?;
     }
-    if phase == "check" {
-        backend.send(Command::CheckForUpdates { force: true });
-        poll(&mut backend, Duration::from_secs(120), |event| match event {
-            Event::Latest { app: id, latest, .. } if id == app.id => Some(latest),
-            _ => None,
-        })?;
-    } else {
-        backend.send(Command::Detect);
-    }
-    let mut installed = poll(&mut backend, Duration::from_secs(90), |event| match event {
+    backend.send(Command::Detect);
+    let mut installed = poll(&mut backend, &mut stash, Duration::from_secs(90), |event| match event {
         Event::Detected { app: id, installed } if id == app.id => Some(installed),
         _ => None,
     })?;
@@ -80,40 +78,62 @@ fn main() -> Result<(), String> {
     println!("DPKG before {phase}: {}", dpkg_state(package));
     match phase {
         "detect" => {}
-        "check" => {
-            // The check may have adopted the copy: ask again what is detected now.
-            backend.send(Command::Detect);
-            installed = poll(&mut backend, Duration::from_secs(90), |event| match event {
-                Event::Detected { app: id, installed } if id == app.id => Some(installed),
+        "versions" => {
+            // What the versions panel does: the published list of the app is asked for once and saved.
+            backend.send(Command::ListVersions { app: app.id.into() });
+            let list = poll(&mut backend, &mut stash, Duration::from_secs(120), |event| match event {
+                Event::Versions { app: id, result } if id == app.id => Some(result),
                 _ => None,
             })?;
-            println!("DETECTED after {phase}: {}", describe(&installed));
-            println!("RECORD {:?}", Manifest::load(&paths.manifest()).system_packages.get(app.id));
+            println!("VERSIONS {:?}", list.map(|releases| releases.iter().map(|r| r.tag.clone()).collect::<Vec<_>>()));
         }
-        "status" | "install" => {
-            let installable = poll(&mut backend, Duration::from_secs(60), |event| match event {
-                Event::Installable { app: id, installable } if id == app.id => Some(installable),
-                _ => None,
-            })
-            .ok();
-            backend.send(Command::CheckForUpdates { force: false });
-            let latest = poll(&mut backend, Duration::from_secs(60), |event| match event {
+        "check" => {
+            // A check covers every app of the catalog, four at a time: this app's answer can come late. The
+            // check may adopt the copy (a record is written and the copy detected again), so every `Detected`
+            // the backend sends for it afterwards is printed, in order.
+            backend.send(Command::CheckForUpdates { force: true });
+            poll(&mut backend, &mut stash, Duration::from_secs(1500), |event| match event {
                 Event::Latest { app: id, latest, .. } if id == app.id => Some(latest),
                 _ => None,
             })?;
+            std::thread::sleep(Duration::from_secs(5));
+            stash.extend(backend.poll());
+            for event in &stash {
+                if let Event::Detected { app: id, installed } = event
+                    && id == app.id
+                {
+                    println!("DETECTED during check: {}", describe(installed));
+                }
+            }
+            println!("RECORD {:?}", Manifest::load(&paths.manifest()).system_packages.get(app.id));
+        }
+        "status" | "install" => {
+            let sent = |events: &[Event]| {
+                events.iter().rev().find_map(|event| match event {
+                    Event::Installable { app: id, installable } if id == app.id => Some(*installable),
+                    _ => None,
+                })
+            };
+            let mut installable = sent(&stash);
+            backend.send(Command::CheckForUpdates { force: false });
+            let latest = poll(&mut backend, &mut stash, Duration::from_secs(60), |event| match event {
+                Event::Latest { app: id, latest, .. } if id == app.id => Some(latest),
+                _ => None,
+            })?;
+            installable = sent(&stash).or(installable);
             let LatestRelease::Found(release) = latest else { return Err("no release in the cache".into()) };
             let shown = status(installed.as_ref(), Latest::Found { version: release.version.as_ref(), has_asset: installable.unwrap_or(false) });
             println!("STATUS release={} installable={installable:?} window-offers={shown:?}", release.version_label());
             if phase == "install" {
                 let start = Instant::now();
                 backend.send(Command::InstallExpected { apps: vec![app.id.into()], installed: installed.is_some() });
-                let result = poll(&mut backend, Duration::from_secs(600), |event| match event {
+                let result = poll(&mut backend, &mut stash, Duration::from_secs(600), |event| match event {
                     Event::JobFinished { app: id, result } if id == app.id => Some(result),
                     _ => None,
                 })?;
                 println!("JOB install {} ms: {result:?}", start.elapsed().as_millis());
                 backend.send(Command::Detect);
-                installed = poll(&mut backend, Duration::from_secs(90), |event| match event {
+                installed = poll(&mut backend, &mut stash, Duration::from_secs(90), |event| match event {
                     Event::Detected { app: id, installed } if id == app.id => Some(installed),
                     _ => None,
                 })?;
@@ -124,7 +144,7 @@ fn main() -> Result<(), String> {
         "remove" => {
             let start = Instant::now();
             backend.send(Command::Uninstall { app: app.id.into() });
-            let result = poll(&mut backend, Duration::from_secs(600), |event| match event {
+            let result = poll(&mut backend, &mut stash, Duration::from_secs(600), |event| match event {
                 Event::JobFinished { app: id, result } if id == app.id => Some(result),
                 _ => None,
             })?;

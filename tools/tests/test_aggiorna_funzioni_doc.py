@@ -13,8 +13,8 @@ AS_OF = "2026-11-30"
 
 
 def app(app_id="demo", repo="https://github.com/example/demo", evidence=None):
-    return {"id": app_id, "name": "DemoApp", "repo": repo,
-            "agent": [{"kind": "api", "source": "https://example.org/docs"}],
+    return {"id": app_id, "name": "DemoApp", "repo": repo, "website": "https://example.org/docs",
+            "agent": [{"kind": "api", "source": "https://example.org/api/agent"}],
             "functions": {"compare": [{"profile": "paid", "evidence": evidence or {}}]}}
 
 
@@ -65,7 +65,7 @@ class TestAggiornaFunzioniDoc(unittest.TestCase):
 
     def test_scomparsa_segnalata_mai_cancellata(self):
         scheda = app(evidence={"export-photos-pdf": {"state": "supported", "source": "https://example.org/docs"},
-                               "old-feature": {"state": "supported", "source": "https://example.org/old"}})
+                               "old-feature": {"state": "supported", "source": "https://example.org/docs"}})
         pages = {"https://example.org/docs": (FIX / "pagina.md").read_text(),
                  "https://raw.githubusercontent.com/example/demo/HEAD/README.md": "# DemoApp\n"}
         receipt = self.run_one(scheda, pages)["receipts"][0]
@@ -97,8 +97,21 @@ class TestAggiornaFunzioniDoc(unittest.TestCase):
     def test_context7_risposta_lista_non_interrompe(self):
         self.assertEqual(af.context7_pages(app(), lambda url: [])[1], "context7_bad_reply")
 
+    def test_righe_download_pacchetti_e_menu_scarta(self):
+        testo = ("## Download\n- AppImage (ARM64)Any distro on 64-bit ARM.photocraft-0.23.1-linux-aarch64.AppImage\n"
+                 "- Debian package (x8664) photcraft.deb\n- Every Crafting App\n"
+                 "- This is a very long glued title without spaces aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa token\n"
+                 "- " + "word " * 25 + "\n")
+        self.assertEqual(af.extract_functions(testo), {})
+
+    def test_preferisce_elenco_sotto_features(self):
+        testo = ("## Menu\n- Export photos to PDF\n## Features\n- Organize photos in albums\n- Share albums with a link\n")
+        found = af.extract_functions(testo)
+        self.assertIn("organize-photos-albums", found)
+        self.assertNotIn("export-photos-pdf", found)
+
     def test_link_markdown_non_corrompe_il_nome(self):
-        found = af.extract_functions("- [Export photos to PDF](https://example.org/x)\n")
+        found = af.extract_functions("## Features\n- [Export photos to PDF](https://example.org/x)\n")
         self.assertIn("export-photos-pdf", found)
 
 if __name__ == "__main__":

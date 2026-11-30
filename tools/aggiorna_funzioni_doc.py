@@ -29,8 +29,15 @@ MAX_BYTES = 3 * 1024 * 1024
 GITHUB_REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/?")
 # Parole da sviluppo/build: un titolo con queste parole non e' una funzione utente.
 DEV_WORDS = re.compile(
-    r"\b(install|build|compile|test|debug|deploy(ment)?\s+from|docker|npm|pip|cargo|"
-    r"developer|contribut|architecture|internals?|api\s+reference|sdk|example|setup\s+the)\b", re.I)
+    r"\b(install\w*|build\w*|compil\w*|test\w*|debug\w*|docker|npm|pip|cargo|"
+    r"developer\w*|contribut\w*|architecture|internals?|api|sdk|examples?|"
+    r"nightly|runtime|error handling|timestamps?)\b", re.I)
+BAD_SECTION = re.compile(
+    r"\b(download|install|api|build|table of contents|links?|development|contribut|"
+    r"license|licensing|nightly|quick ?start|get(ting)? started|requirements|deploy|"
+    r"integrations?|community|libraries|showcase|models?|coding|assistant|chat with)\b", re.I)
+PRESS = re.compile(r"(^\W*[“\"]|\s-\s?(ZDNET|TechRadar|PCMag|The Verge)\b)", re.I)
+HTTP_METHOD = re.compile(r"^(GET|POST|PUT|DELETE|PATCH)\s+/", re.I)
 STOP = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "your", "you"}
 
 
@@ -55,14 +62,26 @@ def fetch_json(url):
     return json.loads(fetch_text(url))
 
 
-class TextOnly(HTMLParser):
-    """Testo visibile e titoli da una pagina HTML (niente script/stili/menu)."""
+FEATURE_HEADING = re.compile(
+    r"\b(features?|functionalit|capabilit|what .+ does|cosa fa|funzionalit|key .+|highlights?)\b", re.I)
+GENERIC = re.compile(
+    r"^(every .+|home|about|download|install|documentation|docs|guide|overview|"
+    r"getting started|introduction|contents?|menu|navigation|community|support|blog|news)$", re.I)
+DOWNLOADY = re.compile(
+    r"(\.(appimage|dmg|pkg|deb|rpm|zip|tar|gz|xz|exe|msi|flatpak|snap)\b|"
+    r"\b(x86[-_ ]?64|aarch64|arm64|amd64|64-bit|32-bit)\b|"
+    r"\b(download|package|distro|installer|portable|checksum|sha256|mirror)\b|"
+    r"\d+\.\d+\.\d+)", re.I)
 
-    SKIP = {"script", "style", "nav", "footer", "header"}
+
+class TextOnly(HTMLParser):
+    """Testo visibile con sezione corrente: [(titolo_sezione, voce_elenco)]."""
+
+    SKIP = {"script", "style", "nav", "footer", "header", "table"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.depth, self.headings, self.items, self.buf = 0, [], [], []
+        self.depth, self.section, self.items, self.buf = 0, "", [], []
 
     def handle_starttag(self, tag, attrs):
         if tag in self.SKIP:
@@ -77,9 +96,9 @@ class TextOnly(HTMLParser):
             return
         text = " ".join("".join(self.buf).split())
         if tag in ("h2", "h3") and text:
-            self.headings.append(text)
+            self.section = text
         elif tag == "li" and text:
-            self.items.append(text)
+            self.items.append((self.section, text))
 
     def handle_data(self, data):
         if not self.depth:
@@ -87,14 +106,18 @@ class TextOnly(HTMLParser):
 
 
 def page_candidates(text):
-    """Titoli e voci di elenco di una pagina (Markdown o HTML) -> nomi funzione grezzi."""
+    """[(sezione, voce)] da Markdown o HTML: la sezione decide se la voce e' una funzione."""
     if "<html" in text[:500].lower() or "<body" in text[:500].lower():
         parser = TextOnly()
         parser.feed(text)
-        return parser.headings, parser.items
-    headings = [m.group(1).strip() for m in re.finditer(r"^#{2,3}\s+(.+)$", text, re.M)]
-    items = [m.group(1).strip() for m in re.finditer(r"^\s*[-*]\s+(.+)$", text, re.M)]
-    return headings, items
+        return parser.items
+    items, section = [], ""
+    for line in text.splitlines():
+        if m := re.match(r"^#{2,3}\s+(.+)$", line):
+            section = m.group(1).strip()
+        elif m := re.match(r"^\s*[-*]\s+(.+)$", line):
+            items.append((section, m.group(1).strip()))
+    return items
 
 
 def slug(name):
@@ -103,22 +126,50 @@ def slug(name):
 
 
 def is_user_function(name):
-    if not (3 <= len(name) <= 90) or DEV_WORDS.search(name):
+    if not (3 <= len(name) <= 80) or DEV_WORDS.search(name) or DOWNLOADY.search(name):
+        return False
+    if GENERIC.match(name) or PRESS.search(name) or HTTP_METHOD.match(name):
+        return False
+    # Testo incollato senza spazi (tabelle HTML schiacciate): una parola lunghissima lo tradisce.
+    if any(len(w) > 28 for w in name.split()):
+        return False
+    # Notizie, promo e frasi spezzate non sono funzioni: date, anni, minuscola iniziale, pronomi.
+    if re.search(r"\b(19|20)\d\d\b", name) or name[:1].islower():
+        return False
+    if re.match(r"(You|We|This|It|There)\b", name) or re.search(r"\bfree (nodes?|for)\b", name, re.I):
+        return False
+    # Integrazioni e descrizioni con trattino, esempi di markup, tutorial e supporto.
+    if " - " in name or "==" in name or "@" in name or re.search(
+            r"\b(tutorials?|support request|configuration options|code of conduct|known issues|"
+            r"highlights?|channel|reference|many others)\b", name, re.I):
+        return False
+    # Nomi di persona nei crediti: due parole, entrambe maiuscole, nessun verbo.
+    words = name.split()
+    if len(words) == 2 and all(w[:1].isupper() for w in words):
         return False
     return bool(re.search(r"[a-z]", name, re.I))
 
 
-def extract_functions(text):
+def extract_functions(text, solo_features=False):
     """Funzioni utente candidate da UNA pagina ufficiale: {slug: nome}.
 
-    Solo voci di elenco con almeno due parole: i titoli sono sezioni, non
-    funzioni, e le voci a una parola sono navigazione, non funzioni.
+    Preferisce gli elenchi sotto titoli tipo Features: se la pagina ne ha,
+    il resto (menu, download, navigazione) non entra. Altrimenti valgono
+    solo le voci che passano i filtri anti-rumore.
     """
+    pairs = page_candidates(text)
+    # Sezioni Features se ci sono; altrimenti tutto tranne le sezioni che
+    # non parlano all'utente (download, API, build, indici, licenze).
+    featured = [(s, v) for s, v in pairs if FEATURE_HEADING.search(s or "")]
+    if solo_features:
+        pool = featured
+    else:
+        pool = featured if featured else [(s, v) for s, v in pairs if not BAD_SECTION.search(s or "")]
     found = {}
-    _headings, items = page_candidates(text)
-    for raw in items:
+    for _section, raw in pool:
         name = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", raw)
         name = re.sub(r"[*_`]", "", name).strip(" .:;-")
+        name = re.sub(r"^\d+\.\s*", "", name)
         if len(name.split()) >= 2 and is_user_function(name) and (key := slug(name)):
             found.setdefault(key, name)
     return found
@@ -141,17 +192,23 @@ def matches(fid, candidates):
 
 
 def official_urls(app):
-    """Pagine ufficiali in scheda: fonti agente, sito, README del repo. Mai Context7/DeepWiki."""
+    """Pagine ufficiali per le funzioni: sito, README e fonti gia' in scheda.
+
+    Le fonti `agent` sono documentazione per agenti/API e repo di terzi:
+    non sono la voce dell'utente e restano fuori.
+    """
     urls = []
-    for entry in app.get("agent") or []:
-        if entry.get("source"):
-            urls.append(entry["source"])
     if app.get("website"):
         urls.append(app["website"])
     repo = GITHUB_REPO.fullmatch((app.get("repo") or "").rstrip("/"))
     if repo:
         urls.append(f"https://raw.githubusercontent.com/{repo.group(1)}/HEAD/README.md")
-    return list(dict.fromkeys(urls))
+    for profile in (app.get("functions") or {}).get("compare") or []:
+        for ev in (profile.get("evidence") or {}).values():
+            if ev.get("source"):
+                urls.append(ev["source"])
+    clean = [u for u in dict.fromkeys(urls) if "/api/" not in u and "?" not in u]
+    return clean
 
 
 def context7_pages(app, fetch_json_fn=fetch_json):
@@ -239,14 +296,24 @@ def run(catalog, selected, as_of, fetch_text_fn=fetch_text, fetch_json_fn=fetch_
             skipped.append({"id": app["id"], "reason": "no_official_source"})
             continue
         found, fallite = {}, []
+        texts = {}
         for url in urls:
             try:
-                text = fetch_text_fn(url)
+                texts[url] = fetch_text_fn(url)
             except (OSError, ValueError):
                 fallite.append(url)
-                continue
-            for fid, name in extract_functions(text).items():
+        # Prima le sezioni Features di ogni pagina; se un'app non ne ha, solo
+        # gli elenchi della sua pagina ufficiale principale (sito o README).
+        for url, text in texts.items():
+            for fid, name in extract_functions(text, solo_features=True).items():
                 found.setdefault(fid, (name, url))
+        if not found:
+            # Ripiego rigoroso su tutte le pagine: solo voci corte da elenco
+            # funzioni (<=7 parole, niente istruzioni passo-passo).
+            for url, text in texts.items():
+                for fid, name in extract_functions(text).items():
+                    if len(name.split()) <= 7 and not re.search(r"\b(click|press|select|type|enter)\w*\b", name, re.I):
+                        found.setdefault(fid, (name, url))
         if not found:
             skipped.append({"id": app["id"],
                             "reason": "page_fetch_failed" if fallite else "no_functions_extracted"})

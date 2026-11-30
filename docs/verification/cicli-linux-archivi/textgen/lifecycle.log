@@ -1,0 +1,46 @@
+2026-11-29T23:19:34+00:00	HOST Linux x86_64 disk-avail-bytes=55624941568 image=shift-archivi-min
+DIGESTS sha256sum=receipt=launcher=github 668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388
+OFFICIAL v4.8 https://github.com/oobabooga/textgen/releases/download/v4.8/textgen-portable-4.8-linux-cpu.tar.gz bytes=321536231 sha256=668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/textgen/profile/data/shiftanything/apps/textgen version=4.8.0 archive=textgen-portable-4.8-linux-cpu.tar.gz bytes=321536231 sha256=668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388 identity-file-sha256=5523f1f620b620368f1b109318ee5943c9255949160ca24c3f7888dd38c195e1
+PASS textgen install 32172 ms textgen installed: 4.8.0
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 23:20 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 23:20 ..
+-rw------- 1 ubuntu ubuntu  545 Nov 29 23:20 ai.storyteller.textgen.desktop
+[Desktop Entry]
+Type=Application
+Name=textgen
+Comment=Chat and analyze images with local models, with controls for the engine and the model settings
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/textgen/profile/data/shiftanything/apps/textgen/textgen" %F
+Icon=/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/textgen/profile/data/shiftanything/apps/textgen/app/css/icon.png
+Terminal=false
+Categories=Utility;
+StartupWMClass=ai.storyteller.textgen
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS sha256sum=receipt=launcher=github 668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388
+OFFICIAL v4.8 https://github.com/oobabooga/textgen/releases/download/v4.8/textgen-portable-4.8-linux-cpu.tar.gz bytes=321536231 sha256=668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388
+PASS textgen open-old 5023 ms Launch request accepted
+CAPTURE open-old attempts=24 area=960000 non_blank=1 identical_in_a_row=3
+GUI open-old window=4194307 title=TextGen
+2026-11-29T23:22:58+00:00	CONTAINER open-old exit=0
+DIGESTS sha256sum=receipt=launcher=github b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa
+OFFICIAL v4.9 https://github.com/oobabooga/textgen/releases/download/v4.9/textgen-portable-4.9-linux-cpu.tar.gz bytes=322350266 sha256=b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa
+DIGESTS sha256sum=receipt=launcher=github 668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388
+OFFICIAL v4.8 https://github.com/oobabooga/textgen/releases/download/v4.8/textgen-portable-4.8-linux-cpu.tar.gz bytes=321536231 sha256=668a571315bc9c5d5383b6b57e4cb760fd19063ac0c8394a39f0bef817976388
+FOLDER /mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/textgen/profile/data/shiftanything/apps/textgen version=4.9.0 archive=textgen-portable-4.9-linux-cpu.tar.gz bytes=322350266 sha256=b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa identity-file-sha256=3d281e877b3c903310d1bedb013b7dbcc2b5ba97ede152a3a02a63c339c18de8
+PASS textgen update 49199 ms textgen updated to 4.9.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS sha256sum=receipt=launcher=github b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa
+OFFICIAL v4.9 https://github.com/oobabooga/textgen/releases/download/v4.9/textgen-portable-4.9-linux-cpu.tar.gz bytes=322350266 sha256=b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa
+PASS textgen open-new 5017 ms Launch request accepted
+CAPTURE open-new attempts=41 area=960000 non_blank=1 identical_in_a_row=3
+GUI open-new window=4194307 title=TextGen
+2026-11-29T23:28:09+00:00	CONTAINER open-new exit=0
+DIGESTS sha256sum=receipt=launcher=github b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa
+OFFICIAL v4.9 https://github.com/oobabooga/textgen/releases/download/v4.9/textgen-portable-4.9-linux-cpu.tar.gz bytes=322350266 sha256=b38b2e09c9d7fd4b314aaaf881c92e55d4d6187f1a8324f986fc8b739b48efaa
+PASS textgen remove 1123 ms textgen was removed
+2026-11-29T23:28:11+00:00	PASS NATIVE APP FOLDER CYCLE textgen; DATA KEPT
+2026-11-29T23:28:11+00:00	profile removed

@@ -1,0 +1,418 @@
+## inside the app folder, newer than the install
+./app/modules/__pycache__/LoRA.cpython-313.pyc
+./app/modules/__pycache__/callbacks.cpython-313.pyc
+./app/modules/__pycache__/chat.cpython-313.pyc
+./app/modules/__pycache__/evaluate.cpython-313.pyc
+./app/modules/__pycache__/extensions.cpython-313.pyc
+./app/modules/__pycache__/html_generator.cpython-313.pyc
+./app/modules/__pycache__/image_models.cpython-313.pyc
+./app/modules/__pycache__/image_utils.cpython-313.pyc
+./app/modules/__pycache__/loaders.cpython-313.pyc
+./app/modules/__pycache__/logging_colors.cpython-313.pyc
+./app/modules/__pycache__/logits.cpython-313.pyc
+./app/modules/__pycache__/metadata_gguf.cpython-313.pyc
+./app/modules/__pycache__/models.cpython-313.pyc
+./app/modules/__pycache__/models_settings.cpython-313.pyc
+./app/modules/__pycache__/paths.cpython-313.pyc
+./app/modules/__pycache__/presets.cpython-313.pyc
+./app/modules/__pycache__/prompts.cpython-313.pyc
+./app/modules/__pycache__/reasoning.cpython-313.pyc
+./app/modules/__pycache__/sane_markdown_lists.cpython-313.pyc
+./app/modules/__pycache__/shared.cpython-313.pyc
+./app/modules/__pycache__/text_generation.cpython-313.pyc
+./app/modules/__pycache__/tool_parsing.cpython-313.pyc
+./app/modules/__pycache__/tool_use.cpython-313.pyc
+./app/modules/__pycache__/training.cpython-313.pyc
+./app/modules/__pycache__/ui.cpython-313.pyc
+./app/modules/__pycache__/ui_chat.cpython-313.pyc
+./app/modules/__pycache__/ui_default.cpython-313.pyc
+./app/modules/__pycache__/ui_file_saving.cpython-313.pyc
+./app/modules/__pycache__/ui_image_generation.cpython-313.pyc
+./app/modules/__pycache__/ui_model_menu.cpython-313.pyc
+./app/modules/__pycache__/ui_notebook.cpython-313.pyc
+./app/modules/__pycache__/ui_parameters.cpython-313.pyc
+./app/modules/__pycache__/ui_session.cpython-313.pyc
+./app/modules/__pycache__/utils.cpython-313.pyc
+./app/modules/__pycache__/web_search.cpython-313.pyc
+./app/modules/api/__pycache__/__init__.cpython-313.pyc
+./app/modules/api/__pycache__/anthropic.cpython-313.pyc
+./app/modules/api/__pycache__/completions.cpython-313.pyc
+./app/modules/api/__pycache__/errors.cpython-313.pyc
+./app/modules/api/__pycache__/logits.cpython-313.pyc
+./app/modules/api/__pycache__/models.cpython-313.pyc
+./app/modules/api/__pycache__/script.cpython-313.pyc
+./app/modules/api/__pycache__/tokens.cpython-313.pyc
+./app/modules/api/__pycache__/typing.cpython-313.pyc
+./app/modules/api/__pycache__/utils.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/_strptime.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/contextvars.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/difflib.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/pprint.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/secrets.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/wave.cpython-313.pyc
+./app/portable_env/lib/python3.13/__pycache__/webbrowser.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/base_events.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/base_futures.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/base_subprocess.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/base_tasks.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/constants.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/coroutines.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/events.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/exceptions.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/format_helpers.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/futures.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/locks.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/log.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/mixins.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/protocols.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/queues.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/runners.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/selector_events.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/sslproto.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/staggered.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/streams.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/subprocess.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/taskgroups.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/tasks.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/threads.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/timeouts.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/transports.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/trsock.cpython-313.pyc
+./app/portable_env/lib/python3.13/asyncio/__pycache__/unix_events.cpython-313.pyc
+./app/portable_env/lib/python3.13/concurrent/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/concurrent/futures/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/concurrent/futures/__pycache__/_base.cpython-313.pyc
+./app/portable_env/lib/python3.13/concurrent/futures/__pycache__/thread.cpython-313.pyc
+./app/portable_env/lib/python3.13/ctypes/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/ctypes/__pycache__/_endian.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/big5.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/big5hkscs.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp037.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1006.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1026.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1125.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1140.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1250.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1251.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1252.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1253.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1254.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1255.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1256.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1257.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp1258.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp273.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp424.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp500.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp720.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp737.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp775.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp850.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp852.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp855.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp856.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp857.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp858.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp860.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp861.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp862.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp863.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp864.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp865.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp866.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp869.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp874.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp875.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp932.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp949.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/cp950.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/euc_jis_2004.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/euc_jisx0213.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/euc_jp.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/euc_kr.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/gb18030.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/gb2312.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/gbk.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/hp_roman8.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/hz.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_jp.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_jp_1.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_jp_2.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_jp_2004.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_jp_3.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_jp_ext.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso2022_kr.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_10.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_11.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_13.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_14.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_15.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_16.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_2.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_3.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_4.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_5.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_6.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_7.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_8.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/iso8859_9.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/johab.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/koi8_r.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/koi8_t.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/koi8_u.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/kz1048.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/latin_1.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/mac_cyrillic.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/mac_greek.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/mac_iceland.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/mac_latin2.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/mac_roman.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/mac_turkish.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/ptcp154.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/shift_jis.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/shift_jis_2004.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/shift_jisx0213.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/tis_620.cpython-313.pyc
+./app/portable_env/lib/python3.13/encodings/__pycache__/unicode_escape.cpython-313.pyc
+./app/portable_env/lib/python3.13/multiprocessing/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/multiprocessing/__pycache__/connection.cpython-313.pyc
+./app/portable_env/lib/python3.13/multiprocessing/__pycache__/context.cpython-313.pyc
+./app/portable_env/lib/python3.13/multiprocessing/__pycache__/process.cpython-313.pyc
+./app/portable_env/lib/python3.13/multiprocessing/__pycache__/reduction.cpython-313.pyc
+./app/portable_env/lib/python3.13/multiprocessing/__pycache__/util.cpython-313.pyc
+./app/portable_env/lib/python3.13/sqlite3/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/sqlite3/__pycache__/dbapi2.cpython-313.pyc
+./app/portable_env/lib/python3.13/xml/etree/__pycache__/ElementPath.cpython-313.pyc
+./app/portable_env/lib/python3.13/xml/etree/__pycache__/ElementTree.cpython-313.pyc
+./app/portable_env/lib/python3.13/xml/etree/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/zoneinfo/__pycache__/__init__.cpython-313.pyc
+./app/portable_env/lib/python3.13/zoneinfo/__pycache__/_common.cpython-313.pyc
+./app/portable_env/lib/python3.13/zoneinfo/__pycache__/_tzpath.cpython-313.pyc
+./user_data/logs/instruct/20261129-23-22-04.json
+./user_data/logs/notebook/2026-11-29_23h20m11s.txt
+./user_data/settings.yaml
+## in the profile, outside the app folder and the launcher's own data
+./config/TextGen/Cache/Cache_Data/05a21cb5750e5eca_0
+./config/TextGen/Cache/Cache_Data/064fa6004888a591_0
+./config/TextGen/Cache/Cache_Data/0b18bf938a840b2f_0
+./config/TextGen/Cache/Cache_Data/0ba50c1cc7b50d9e_0
+./config/TextGen/Cache/Cache_Data/0c45621af4441795_0
+./config/TextGen/Cache/Cache_Data/0cd748d649c6c584_0
+./config/TextGen/Cache/Cache_Data/0d0690bcc8cf4ad4_0
+./config/TextGen/Cache/Cache_Data/0d083e073e842952_0
+./config/TextGen/Cache/Cache_Data/0de80ab3d860f069_0
+./config/TextGen/Cache/Cache_Data/15d460abe27af62b_0
+./config/TextGen/Cache/Cache_Data/17803edd682d0139_0
+./config/TextGen/Cache/Cache_Data/182ede838035d114_0
+./config/TextGen/Cache/Cache_Data/1a1f7d53061cf1d7_0
+./config/TextGen/Cache/Cache_Data/1c19a339a052f98a_0
+./config/TextGen/Cache/Cache_Data/1c6d24a8c649b49f_0
+./config/TextGen/Cache/Cache_Data/1c88b5bd50410143_0
+./config/TextGen/Cache/Cache_Data/1db39155b2b5346a_0
+./config/TextGen/Cache/Cache_Data/1f7b0719bedbe62b_0
+./config/TextGen/Cache/Cache_Data/2038dc4b18f141d2_0
+./config/TextGen/Cache/Cache_Data/20dc728cd1d4bdf1_0
+./config/TextGen/Cache/Cache_Data/2218e527ce9968f8_0
+./config/TextGen/Cache/Cache_Data/23b79958d0de941f_0
+./config/TextGen/Cache/Cache_Data/265f70e3739d612d_0
+./config/TextGen/Cache/Cache_Data/29b90501a022c8a0_0
+./config/TextGen/Cache/Cache_Data/2b75ef425ec1387b_0
+./config/TextGen/Cache/Cache_Data/2cd7e25e751088b9_0
+./config/TextGen/Cache/Cache_Data/30277cebfa4fb8e6_0
+./config/TextGen/Cache/Cache_Data/306bb99802255fd7_0
+./config/TextGen/Cache/Cache_Data/31a6d69a97ddba36_0
+./config/TextGen/Cache/Cache_Data/32310264eefa2b9d_0
+./config/TextGen/Cache/Cache_Data/330611f2c3648c9f_0
+./config/TextGen/Cache/Cache_Data/3b25c24b1859f36b_0
+./config/TextGen/Cache/Cache_Data/3ee3773b9f4470f3_0
+./config/TextGen/Cache/Cache_Data/454ddf31d3015d8c_0
+./config/TextGen/Cache/Cache_Data/46123e29af4e9b0b_0
+./config/TextGen/Cache/Cache_Data/47e2cc633e2621e8_0
+./config/TextGen/Cache/Cache_Data/4ac02e7684256181_0
+./config/TextGen/Cache/Cache_Data/4c0b89b845e59c96_0
+./config/TextGen/Cache/Cache_Data/4cdfd97c93139879_0
+./config/TextGen/Cache/Cache_Data/4e6234828b7d113c_0
+./config/TextGen/Cache/Cache_Data/4e6cf00c503c98e9_0
+./config/TextGen/Cache/Cache_Data/4f055101cd39335f_0
+./config/TextGen/Cache/Cache_Data/5061d2334aed1d6a_0
+./config/TextGen/Cache/Cache_Data/52d322538fab1fd7_0
+./config/TextGen/Cache/Cache_Data/5338a2b61e58038e_0
+./config/TextGen/Cache/Cache_Data/535a8d421c98ee8b_0
+./config/TextGen/Cache/Cache_Data/559c42b718c12941_0
+./config/TextGen/Cache/Cache_Data/56c6503f6eb6ec94_0
+./config/TextGen/Cache/Cache_Data/57a0fd275e4a8e21_0
+./config/TextGen/Cache/Cache_Data/5887a27f7bce7c96_0
+./config/TextGen/Cache/Cache_Data/58fd4400aadaf679_0
+./config/TextGen/Cache/Cache_Data/5dc118c15d7f9829_0
+./config/TextGen/Cache/Cache_Data/612be34d6dd6a7e7_0
+./config/TextGen/Cache/Cache_Data/62382752f734f85d_0
+./config/TextGen/Cache/Cache_Data/687e940c631f4564_0
+./config/TextGen/Cache/Cache_Data/697bff3b92d13963_0
+./config/TextGen/Cache/Cache_Data/69eff84094d0c184_0
+./config/TextGen/Cache/Cache_Data/6c54c7d5e41c1258_0
+./config/TextGen/Cache/Cache_Data/6c965c4d48f561f0_0
+./config/TextGen/Cache/Cache_Data/6d293292a295dcdd_0
+./config/TextGen/Cache/Cache_Data/6e157bb101987678_0
+./config/TextGen/Cache/Cache_Data/6f3dfbcd04dd06b6_0
+./config/TextGen/Cache/Cache_Data/6f79f24b4fb8eb2e_0
+./config/TextGen/Cache/Cache_Data/746d22de7356458f_0
+./config/TextGen/Cache/Cache_Data/78efc796ab89df72_0
+./config/TextGen/Cache/Cache_Data/800fb11d2b574ba2_0
+./config/TextGen/Cache/Cache_Data/85d7bdf4b5d2c400_0
+./config/TextGen/Cache/Cache_Data/8bca49f7d71a8ff6_0
+./config/TextGen/Cache/Cache_Data/8c96ca496a7de28c_0
+./config/TextGen/Cache/Cache_Data/8ed52bc1f84b2bf0_0
+./config/TextGen/Cache/Cache_Data/8ffbc39e01262dca_0
+./config/TextGen/Cache/Cache_Data/909cb1a85596ce4b_0
+./config/TextGen/Cache/Cache_Data/911145b7ef81ab6f_0
+./config/TextGen/Cache/Cache_Data/950426efc3a4b613_0
+./config/TextGen/Cache/Cache_Data/974abc59da0e3c45_0
+./config/TextGen/Cache/Cache_Data/9bbc822cc95a998d_0
+./config/TextGen/Cache/Cache_Data/9f37622d5ef59108_0
+./config/TextGen/Cache/Cache_Data/a4e6648f2416002e_0
+./config/TextGen/Cache/Cache_Data/a69cbdf7034ebfe8_0
+./config/TextGen/Cache/Cache_Data/a6cb03b2a6095840_0
+./config/TextGen/Cache/Cache_Data/a7ec364442cbee65_0
+./config/TextGen/Cache/Cache_Data/a9d4f99eabfabfe7_0
+./config/TextGen/Cache/Cache_Data/aae98d3fca1661a9_0
+./config/TextGen/Cache/Cache_Data/b0151deec498beee_0
+./config/TextGen/Cache/Cache_Data/b84cf425febe6c0e_0
+./config/TextGen/Cache/Cache_Data/b9d6906390b9aaa9_0
+./config/TextGen/Cache/Cache_Data/ba5c30fbb10c6249_0
+./config/TextGen/Cache/Cache_Data/bb246c98f0ed3a33_0
+./config/TextGen/Cache/Cache_Data/bb739b144c47fdcc_0
+./config/TextGen/Cache/Cache_Data/bc661ea126a43abf_0
+./config/TextGen/Cache/Cache_Data/c0d73d3295314385_0
+./config/TextGen/Cache/Cache_Data/c2553ba17b97d41c_0
+./config/TextGen/Cache/Cache_Data/c4b4b540336fc352_0
+./config/TextGen/Cache/Cache_Data/c747d12b981f808a_0
+./config/TextGen/Cache/Cache_Data/c86421906fed43e7_0
+./config/TextGen/Cache/Cache_Data/ccb753f732792bc3_0
+./config/TextGen/Cache/Cache_Data/d727093bd101d063_0
+./config/TextGen/Cache/Cache_Data/dc546aa430136c9c_0
+./config/TextGen/Cache/Cache_Data/e2c3de1eaa53a7c3_0
+./config/TextGen/Cache/Cache_Data/e4fae0aa66b8bc65_0
+./config/TextGen/Cache/Cache_Data/e6565bfd9330d653_0
+./config/TextGen/Cache/Cache_Data/e65be48650029566_0
+./config/TextGen/Cache/Cache_Data/e7149d353feb51ef_0
+./config/TextGen/Cache/Cache_Data/e9d306fbbe06f9de_0
+./config/TextGen/Cache/Cache_Data/e9dbef24fba10793_0
+./config/TextGen/Cache/Cache_Data/edd7f4a3d208c577_0
+./config/TextGen/Cache/Cache_Data/eea3692ea9b2fb9f_0
+./config/TextGen/Cache/Cache_Data/eec0acd321f0bf11_0
+./config/TextGen/Cache/Cache_Data/f1b8afd84a7d9ed2_0
+./config/TextGen/Cache/Cache_Data/f5fb5ba3af625efd_0
+./config/TextGen/Cache/Cache_Data/f6fcd41e340b5bd5_0
+./config/TextGen/Cache/Cache_Data/f7434c07407495e5_0
+./config/TextGen/Cache/Cache_Data/f9286cbf0c95ebec_0
+./config/TextGen/Cache/Cache_Data/fa3fce061ead23b0_0
+./config/TextGen/Cache/Cache_Data/fc7ed1d18425df35_0
+./config/TextGen/Cache/Cache_Data/fdc92f68bd298942_0
+./config/TextGen/Cache/Cache_Data/index
+./config/TextGen/Cache/Cache_Data/index-dir/the-real-index
+./config/TextGen/Cache/No_Vary_Search/journal.baj
+./config/TextGen/Cache/No_Vary_Search/snapshot.baf
+./config/TextGen/Code Cache/js/00f53f08d9513c13_0
+./config/TextGen/Code Cache/js/03b2f2a9ad18b25d_0
+./config/TextGen/Code Cache/js/052146e7e6bd72fb_0
+./config/TextGen/Code Cache/js/084c58e0df143323_0
+./config/TextGen/Code Cache/js/19768f2f922c9789_0
+./config/TextGen/Code Cache/js/1b6b6f074f55d48e_0
+./config/TextGen/Code Cache/js/1f8ee14791e3b6df_0
+./config/TextGen/Code Cache/js/23026f08620ad005_0
+./config/TextGen/Code Cache/js/2a1966d139ea6efd_0
+./config/TextGen/Code Cache/js/3670e80117bf2aca_0
+./config/TextGen/Code Cache/js/3e200293b5c5df40_0
+./config/TextGen/Code Cache/js/4029325f75419622_0
+./config/TextGen/Code Cache/js/4108227c9cfc000d_0
+./config/TextGen/Code Cache/js/4272b82eb5511127_0
+./config/TextGen/Code Cache/js/441d6ef15bb40691_0
+./config/TextGen/Code Cache/js/45268ec845e64d1e_0
+./config/TextGen/Code Cache/js/47330d72cc1b9f23_0
+./config/TextGen/Code Cache/js/521ea6759badc981_0
+./config/TextGen/Code Cache/js/5e81e2d096f0375b_0
+./config/TextGen/Code Cache/js/5f31427f432a19cc_0
+./config/TextGen/Code Cache/js/6057e5b2eef967b6_0
+./config/TextGen/Code Cache/js/69221b3ce0fe3f4e_0
+./config/TextGen/Code Cache/js/69d4931f20274ee6_0
+./config/TextGen/Code Cache/js/6c7f3c260be0a4e1_0
+./config/TextGen/Code Cache/js/6dca94a06c8fa50d_0
+./config/TextGen/Code Cache/js/788cde2023ec0f6b_0
+./config/TextGen/Code Cache/js/7a936185a62ace6d_0
+./config/TextGen/Code Cache/js/7c93c33ed8b593c7_0
+./config/TextGen/Code Cache/js/7ce1b3481f7ccc3a_0
+./config/TextGen/Code Cache/js/809c09455aa85d8d_0
+./config/TextGen/Code Cache/js/8d1ae90fb6996631_0
+./config/TextGen/Code Cache/js/98778b61913b92b4_0
+./config/TextGen/Code Cache/js/99d72ae02513a654_0
+./config/TextGen/Code Cache/js/a3fae329f9e9479a_0
+./config/TextGen/Code Cache/js/a8a30ea80740ec64_0
+./config/TextGen/Code Cache/js/b0134798b109c6ef_0
+./config/TextGen/Code Cache/js/b15f40c40f37bd11_0
+./config/TextGen/Code Cache/js/b8b5ec016c8f7655_0
+./config/TextGen/Code Cache/js/bf75591e6afc89df_0
+./config/TextGen/Code Cache/js/c0e31516acd27daf_0
+./config/TextGen/Code Cache/js/c21d599e4a53124a_0
+./config/TextGen/Code Cache/js/c365041e871461bf_0
+./config/TextGen/Code Cache/js/c42458cbdbd51bda_0
+./config/TextGen/Code Cache/js/c9f0c370cf5f454e_0
+./config/TextGen/Code Cache/js/ca8d418d812fd5a9_0
+./config/TextGen/Code Cache/js/cf1afd953d1a358f_0
+./config/TextGen/Code Cache/js/d7e4ce6f40ff0bcf_0
+./config/TextGen/Code Cache/js/d8eafe8b3d9dd508_0
+./config/TextGen/Code Cache/js/db1504c1168a2eb3_0
+./config/TextGen/Code Cache/js/db68db302ce44b16_0
+./config/TextGen/Code Cache/js/dbf6e3ab69052752_0
+./config/TextGen/Code Cache/js/e2475a89836dae82_0
+./config/TextGen/Code Cache/js/eb45af3b31b14cd4_0
+./config/TextGen/Code Cache/js/f01f27a847d53543_0
+./config/TextGen/Code Cache/js/f2f51db74f292770_0
+./config/TextGen/Code Cache/js/f60b9329831f7d1e_0
+./config/TextGen/Code Cache/js/fa970e5c805ef091_0
+./config/TextGen/Code Cache/js/index
+./config/TextGen/Code Cache/js/index-dir/the-real-index
+./config/TextGen/Code Cache/wasm/index
+./config/TextGen/Code Cache/wasm/index-dir/the-real-index
+./config/TextGen/Cookies
+./config/TextGen/Cookies-journal
+./config/TextGen/Crashpad/client_id
+./config/TextGen/DIPS
+./config/TextGen/DIPS-wal
+./config/TextGen/DawnGraphiteCache/data_0
+./config/TextGen/DawnGraphiteCache/data_1
+./config/TextGen/DawnGraphiteCache/data_2
+./config/TextGen/DawnGraphiteCache/data_3
+./config/TextGen/DawnGraphiteCache/index
+./config/TextGen/DawnWebGPUCache/data_0
+./config/TextGen/DawnWebGPUCache/data_1
+./config/TextGen/DawnWebGPUCache/data_2
+./config/TextGen/DawnWebGPUCache/data_3
+./config/TextGen/DawnWebGPUCache/index
+./config/TextGen/GPUCache/data_0
+./config/TextGen/GPUCache/data_1
+./config/TextGen/GPUCache/data_2
+./config/TextGen/GPUCache/data_3
+./config/TextGen/GPUCache/index
+./config/TextGen/Local State
+./config/TextGen/Local Storage/leveldb/000003.log
+./config/TextGen/Local Storage/leveldb/CURRENT
+./config/TextGen/Local Storage/leveldb/LOCK
+./config/TextGen/Local Storage/leveldb/LOG
+./config/TextGen/Local Storage/leveldb/MANIFEST-000001
+./config/TextGen/Network Persistent State
+./config/TextGen/Preferences
+./config/TextGen/Session Storage/000003.log
+./config/TextGen/Session Storage/CURRENT
+./config/TextGen/Session Storage/LOCK
+./config/TextGen/Session Storage/LOG
+./config/TextGen/Session Storage/MANIFEST-000001
+./config/TextGen/Shared Dictionary/cache/index
+./config/TextGen/Shared Dictionary/cache/index-dir/the-real-index
+./config/TextGen/Shared Dictionary/db
+./config/TextGen/Shared Dictionary/db-journal
+./config/TextGen/SharedStorage
+./config/TextGen/SharedStorage-journal
+./config/TextGen/Trust Tokens
+./config/TextGen/Trust Tokens-journal
+./runtime/dconf/user

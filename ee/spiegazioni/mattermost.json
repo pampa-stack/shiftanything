@@ -1,0 +1,539 @@
+{
+ "checked": {
+  "commit": "8bc5c9cad01007142b1a851f59a18508aec0e4e9",
+  "content_sha256": "9e6c2e95f1da74ebda547f13accea46199dacb1fdb629b83f7101698fb34e3c9"
+ },
+ "commit": "8bc5c9cad01007142b1a851f59a18508aec0e4e9",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you use one or more Mattermost servers as a desktop program, with notifications, unread counters and direct links.",
+    "it": "Serve a usare uno o più server Mattermost come programma del computer, con notifiche, contatori di messaggi non letti e collegamenti diretti."
+   },
+   "cites": [
+    {
+     "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+     "lines": "18",
+     "path": "README.md",
+     "quote": "* Deep Linking to open Mattermost links directly in the app"
+    },
+    {
+     "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "* Server dropdown for access to multiple servers"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are saved in the user data folder that the system assigns to the program. The update check runs at startup if it is enabled in the configuration. Errors may be sent to an external error reporting service when the app runs in production and the configuration allows it. Diagnostics contact a Mattermost address to check the connection.",
+    "it": "Le impostazioni vengono salvate nella cartella dati utente dell'app, che il sistema assegna al programma. Il controllo aggiornamenti parte all'avvio se è attivo nella configurazione. Gli errori possono essere inviati a un servizio esterno di segnalazione errori, quando l'app è in produzione e la configurazione lo consente. La diagnostica contatta un indirizzo di Mattermost per verificare la connessione."
+   },
+   "cites": [
+    {
+     "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+     "lines": "34",
+     "path": "README.md",
+     "quote": "Configuration will be saved into Electron's userData directory:"
+    },
+    {
+     "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+     "lines": "433",
+     "path": "src/main/app/initialize.ts",
+     "quote": "} else if (Config.canUpgrade && Config.autoCheckForUpdates) {"
+    },
+    {
+     "blob": "45e4cdf06ee42b61f0f222dcd77f88d0ad172b74",
+     "lines": "95",
+     "path": "src/main/sentryHandler.ts",
+     "quote": "return process.env.NODE_ENV === 'production' && Config.enableSentry;"
+    },
+    {
+     "blob": "4acf5254b22b7a4f73bc3fecff14935adb7d18a9",
+     "lines": "45",
+     "path": "src/common/constants.ts",
+     "quote": "We use this URL inside the Diagnostics to check if the computer has internet connectivity"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer with Windows, macOS or Linux, and the address of a Mattermost server already running, entered at first launch. This project is the desktop program; the Mattermost server is a separate installation the app connects to.",
+    "it": "Un computer con Windows, macOS o Linux e l'indirizzo di un server Mattermost già attivo, da inserire al primo avvio. Questo progetto è il programma del computer; il server Mattermost è un'installazione separata a cui l'app si collega."
+   },
+   "cites": [
+    {
+     "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+     "lines": "3",
+     "path": "README.md",
+     "quote": "it runs on Windows, Mac, and Linux."
+    },
+    {
+     "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+     "lines": "29",
+     "path": "README.md",
+     "quote": "On the first launch, please enter a name and URL for your Mattermost server."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "mattermost",
+ "model": "claude-haiku-5-5",
+ "release": "v6.4.0",
+ "repo": "https://github.com/mattermost/desktop",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "45e4cdf06ee42b61f0f222dcd77f88d0ad172b74",
+       "lines": "95",
+       "path": "src/main/sentryHandler.ts",
+       "quote": "return process.env.NODE_ENV === 'production' && Config.enableSentry;"
+      }
+     ],
+     "text": {
+      "en": "sentryHandler enables error reporting when process.env.NODE_ENV is production and the configuration allows it.",
+      "it": "`sentryHandler` attiva la segnalazione errori quando `process.env.NODE_ENV` vale production e la configurazione lo consente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "64de828dbb0c4fc3bb3272fbe9ee3fdc577460ff",
+       "lines": "26",
+       "path": "src/main/themeManager.ts",
+       "quote": "export class ThemeManager {"
+      },
+      {
+       "blob": "64de828dbb0c4fc3bb3272fbe9ee3fdc577460ff",
+       "lines": "122",
+       "path": "src/main/themeManager.ts",
+       "quote": "const themeSource = isLightColor(server.theme.centerChannelBg || '#fff') ? 'light' : 'dark';"
+      },
+      {
+       "blob": "64de828dbb0c4fc3bb3272fbe9ee3fdc577460ff",
+       "lines": "124",
+       "path": "src/main/themeManager.ts",
+       "quote": "nativeTheme.themeSource = themeSource;"
+      }
+     ],
+     "text": {
+      "en": "ThemeManager sets nativeTheme to light or dark based on the background color of the server theme, using isLightColor.",
+      "it": "`ThemeManager` imposta `nativeTheme` su chiaro o scuro in base al colore di sfondo del tema del server, tramite `isLightColor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c459bb4bac05a9d362494b46eecb43e0fa8e5878",
+       "lines": "25",
+       "path": "src/main/performanceMonitor.ts",
+       "quote": "export class PerformanceMonitor {"
+      },
+      {
+       "blob": "c459bb4bac05a9d362494b46eecb43e0fa8e5878",
+       "lines": "10",
+       "path": "src/main/performanceMonitor.ts",
+       "quote": "const METRIC_SEND_INTERVAL = 60000;"
+      },
+      {
+       "blob": "c459bb4bac05a9d362494b46eecb43e0fa8e5878",
+       "lines": "174",
+       "path": "src/main/performanceMonitor.ts",
+       "quote": "view.webContents.send(METRICS_SEND, serverMetricsMap);"
+      }
+     ],
+     "text": {
+      "en": "PerformanceMonitor sends metrics to the app views every minute, using METRIC_SEND_INTERVAL set to 60000.",
+      "it": "`PerformanceMonitor` invia le metriche alle viste dell'app a intervalli di un minuto, con `METRIC_SEND_INTERVAL` pari a 60000."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b964dc68ed1f217ff0623a2e5be22bc52f698ef",
+       "lines": "147",
+       "path": "src/main/updateNotifier.ts",
+       "quote": "const response = await net.fetch(url);"
+      },
+      {
+       "blob": "7b964dc68ed1f217ff0623a2e5be22bc52f698ef",
+       "lines": "162",
+       "path": "src/main/updateNotifier.ts",
+       "quote": "if (semver.gt(remoteVersion, currentVersion)) {"
+      }
+     ],
+     "text": {
+      "en": "updateNotifier reads the remote version with net.fetch and compares it with semver.",
+      "it": "`updateNotifier` legge la versione remota con `net.fetch` e la confronta con `semver`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fab3941d5c07b98efcb3c998073d3020d4893b97",
+       "lines": "37",
+       "path": "package.json",
+       "quote": "\"build:main\": \"webpack-cli --config webpack.config.main.js\","
+      },
+      {
+       "blob": "fab3941d5c07b98efcb3c998073d3020d4893b97",
+       "lines": "38",
+       "path": "package.json",
+       "quote": "\"build:preload\": \"webpack-cli --config webpack.config.preload.js\","
+      },
+      {
+       "blob": "fab3941d5c07b98efcb3c998073d3020d4893b97",
+       "lines": "39",
+       "path": "package.json",
+       "quote": "\"build:renderer\": \"webpack-cli --config webpack.config.renderer.js\","
+      }
+     ],
+     "text": {
+      "en": "The code is built in three parts: main, preload and renderer.",
+      "it": "Il codice si compila in tre parti: main, preload e renderer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fab3941d5c07b98efcb3c998073d3020d4893b97",
+       "lines": "157",
+       "path": "package.json",
+       "quote": "\"typescript\": \"5.3.3\","
+      }
+     ],
+     "text": {
+      "en": "The project uses TypeScript, version 5.3.3.",
+      "it": "Il progetto usa TypeScript nella versione 5.3.3."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a476a6e03c34151289a3677b63d34f07530d75e0",
+       "lines": "19",
+       "path": "src/main/secureStorage.ts",
+       "quote": "const SECURE_SECRETS_FILE = 'secrets.encrypted';"
+      },
+      {
+       "blob": "a476a6e03c34151289a3677b63d34f07530d75e0",
+       "lines": "46",
+       "path": "src/main/secureStorage.ts",
+       "quote": "this.secretsPath = path.join(this.storageDir, SECURE_SECRETS_FILE);"
+      },
+      {
+       "blob": "22c93909060d68bde92926ed2c94bef7d39d0a5c",
+       "lines": "39",
+       "path": "src/main/constants.ts",
+       "quote": "secureStoragePath = userDataPath;"
+      }
+     ],
+     "text": {
+      "en": "Server secrets are saved in a file inside the app data folder.",
+      "it": "I segreti dei server sono salvati in un file dentro la cartella dati dell'app."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "60",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--sidebar-bg: #1e325c;"
+      },
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "113",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--sidebar-bg: #202228;"
+      }
+     ],
+     "text": {
+      "en": "--sidebar-bg is #1e325c in the root block and #202228 in the darkMode block.",
+      "it": "`--sidebar-bg` vale `#1e325c` nel blocco root e `#202228` nel blocco darkMode."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "14",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--elevation-2: 0 4px 6px 0 rgba(0, 0, 0, 0.12);"
+      },
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "23",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--radius-m: 8px;"
+      }
+     ],
+     "text": {
+      "en": "--elevation-2 and --radius-m define shadows and corner radii as CSS variables.",
+      "it": "`--elevation-2` e `--radius-m` definiscono ombre e raggi come variabili CSS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "78",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--button-bg: #1c58d9;"
+      },
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "131",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--button-bg: #4a7ce8;"
+      }
+     ],
+     "text": {
+      "en": "--button-bg changes from #1c58d9 in the light theme to #4a7ce8 in the dark theme.",
+      "it": "`--button-bg` passa da `#1c58d9` nel tema chiaro a `#4a7ce8` nel tema scuro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "33",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "/* Denim - used for light mode */"
+      },
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "86",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "/* Onyx - used for dark mode*/"
+      }
+     ],
+     "text": {
+      "en": "The app colors are defined in a variables file, with a light theme and a dark theme.",
+      "it": "I colori dell'app sono definiti in un file di variabili, con un tema chiaro e un tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "74",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--center-channel-bg: #ffffff;"
+      },
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "75",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--center-channel-color: #3f4350;"
+      }
+     ],
+     "text": {
+      "en": "In the light theme the center area background is white and the text is dark grey.",
+      "it": "Nel tema chiaro lo sfondo dell'area centrale è bianco e il testo è grigio scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cb5af45906ed34cbbef46f2c08695c82c25f57b6",
+       "lines": "127",
+       "path": "src/renderer/css/base/_css_variables.scss",
+       "quote": "--center-channel-bg: #191b1f;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme changes the center area background to a very dark grey.",
+      "it": "Il tema scuro cambia lo sfondo dell'area centrale in un grigio molto scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "120",
+       "path": "src/main/app/initialize.ts",
+       "quote": "await initializeConfig();"
+      },
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "126",
+       "path": "src/main/app/initialize.ts",
+       "quote": "app.whenReady(),"
+      },
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "136",
+       "path": "src/main/app/initialize.ts",
+       "quote": "await initializeAfterAppReady();"
+      },
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "176",
+       "path": "src/main/app/initialize.ts",
+       "quote": "Config.init(configPath, app.name);"
+      }
+     ],
+     "text": {
+      "en": "The initialize function loads the configuration first with Config.init, then waits for the app to be ready and starts the next phase.",
+      "it": "La funzione `initialize` carica prima la configurazione con `Config.init`, poi attende che l'app sia pronta e avvia la fase successiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "319",
+       "path": "src/main/app/initialize.ts",
+       "quote": "MainWindow.show();"
+      },
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "331",
+       "path": "src/main/app/initialize.ts",
+       "quote": "ServerManager.init();"
+      }
+     ],
+     "text": {
+      "en": "After the app window is shown, ServerManager is initialized with the list of servers.",
+      "it": "Dopo che la finestra dell'app viene mostrata, `ServerManager` viene inizializzato con l'elenco dei server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b53815f685fcf77ad87a0bc31e815691062c0aa4",
+       "lines": "386",
+       "path": "src/common/config/index.ts",
+       "quote": "default < local < build < registry (GPO) < mdm (CFPrefs)."
+      },
+      {
+       "blob": "b53815f685fcf77ad87a0bc31e815691062c0aa4",
+       "lines": "389",
+       "path": "src/common/config/index.ts",
+       "quote": "private regenerateCombinedConfigData = () => {"
+      }
+     ],
+     "text": {
+      "en": "The method regenerateCombinedConfigData merges defaults, local file, build settings and policies, in increasing priority order.",
+      "it": "Il metodo `regenerateCombinedConfigData` unisce valori predefiniti, file locale, build e policy, in ordine di priorità crescente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22c93909060d68bde92926ed2c94bef7d39d0a5c",
+       "lines": "29",
+       "path": "src/main/constants.ts",
+       "quote": "configPath = `${userDataPath}/config.json`;"
+      }
+     ],
+     "text": {
+      "en": "The settings file path is stored in configPath, inside the app userData folder.",
+      "it": "Il percorso del file delle impostazioni è salvato in `configPath`, dentro la cartella userData dell'app."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+       "lines": "14",
+       "path": "README.md",
+       "quote": "* Server dropdown for access to multiple servers"
+      }
+     ],
+     "text": {
+      "en": "Mattermost Desktop shows your Mattermost servers in a computer window and lets you switch between them from a dropdown menu.",
+      "it": "Mattermost Desktop mostra i tuoi server Mattermost in una finestra del computer e permette di passare da un server all'altro con un menu a tendina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "On the first launch, please enter a name and URL for your Mattermost server."
+      }
+     ],
+     "text": {
+      "en": "On the first start the app asks for a name and the address of the Mattermost server to use.",
+      "it": "Al primo avvio l'app chiede il nome e l'indirizzo del server Mattermost da usare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "* Desktop Notifications"
+      },
+      {
+       "blob": "186545fbe19c236df959c7acf31471b95a2b2b4e",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "* Badges for unread channels and mentions"
+      }
+     ],
+     "text": {
+      "en": "System notifications and counters for unread messages and mentions are part of the app features.",
+      "it": "Notifiche del sistema e contatori di messaggi non letti e menzioni fanno parte delle funzioni dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b067e312becfcdd2f1ac73c9f7041a67ef37d8f0",
+       "lines": "433",
+       "path": "src/main/app/initialize.ts",
+       "quote": "} else if (Config.canUpgrade && Config.autoCheckForUpdates) {"
+      },
+      {
+       "blob": "7b964dc68ed1f217ff0623a2e5be22bc52f698ef",
+       "lines": "162",
+       "path": "src/main/updateNotifier.ts",
+       "quote": "if (semver.gt(remoteVersion, currentVersion)) {"
+      }
+     ],
+     "text": {
+      "en": "If update checks are turned on in the configuration, the app checks at startup whether a newer version exists.",
+      "it": "Se il controllo aggiornamenti è attivo nella configurazione, all'avvio l'app verifica se esiste una versione più recente."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v6.4.0"
+}

@@ -1,0 +1,4 @@
+## inside the app folder, newer than the install
+## in the profile, outside the app folder and the launcher's own data
+./Documents/Cardinal/SurgeXTRack/default-skin.json
+./config/pulse/cookie

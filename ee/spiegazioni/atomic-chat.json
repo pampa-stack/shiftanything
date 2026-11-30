@@ -1,0 +1,535 @@
+{
+ "checked": {
+  "commit": "d55c7fa214718954a17d3cb4b4a6e9d939cac78b",
+  "content_sha256": "35f237e038367dcca0d4dedf623e8a4d3feef9b334896dabad275c326cc74cf1"
+ },
+ "commit": "d55c7fa214718954a17d3cb4b4a6e9d939cac78b",
+ "faq": [
+  {
+   "answer": {
+    "en": "On desktop, Atomic Chat runs AI models on your own computer and lets you chat with them. A local server, listening on your own computer, also lets other programs use the same models.",
+    "it": "Nel desktop, Atomic Chat fa girare modelli di intelligenza artificiale sul tuo computer e permette di chattare con essi. Un server locale, in ascolto sul tuo computer, permette anche ad altri programmi di usare gli stessi modelli."
+   },
+   "cites": [
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "Local AI app and inference engine for agents."
+    },
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "72",
+     "path": "README.md",
+     "quote": "Bound to `127.0.0.1` by default; set `host: 0.0.0.0` to expose it on your LAN"
+    },
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "94",
+     "path": "README.md",
+     "quote": "Bring your own key, switch model per chat, mix local and cloud freely"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Document indexes are kept in the app data folder, which moves and resets with it. On desktop, error reports are tied to the productAnalytic consent. The agent's web searches first call an external service that needs no key. The desktop includes an update plugin.",
+    "it": "Gli indici dei documenti stanno nella cartella dati dell'app, che si sposta e si azzera con essa. Nel desktop, le segnalazioni di errore sono legate al consenso productAnalytic. Le ricerche web dell'agente chiamano prima un servizio esterno senza chiave. Il desktop include un plugin di aggiornamento."
+   },
+   "cites": [
+    {
+     "blob": "9196bfcdd1373545ba13ab9423f1be8626e39f0b",
+     "lines": "81",
+     "path": "src-tauri/src/lib.rs",
+     "quote": "Document indexes belong to the data folder"
+    },
+    {
+     "blob": "159a966f0aad24f503822990d4007f55536b72e6",
+     "lines": "14",
+     "path": "docs/decisions/2026-06-09-add-zero-pii-sentry-crash-error-tracking-to-both-the-react.md",
+     "quote": "the existing `productAnalytic` consent (Sentry SaaS, two projects;"
+    },
+    {
+     "blob": "bbeeaa53af7be22dd60f604ccbe851293af4652e",
+     "lines": "11",
+     "path": "docs/decisions/2026-07-24-use-hosted-exa-as-the-agent-s-primary-web-backend.md",
+     "quote": "Call the keyless hosted Exa MCP endpoint first for"
+    },
+    {
+     "blob": "1a041fc87edd7a4ef41daa299dab1a2fab6a5622",
+     "lines": "207",
+     "path": "src-tauri/Cargo.toml",
+     "quote": "tauri-plugin-updater = \"2\""
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On desktop you need a computer running Windows, macOS or Linux. Engines run on CPU or on accelerators such as Metal, CUDA, Vulkan or ROCm, depending on the engine. The core manages the engines, while some engines (named in the README) are started inside a container that the app prepares.",
+    "it": "Nel desktop serve un computer con Windows, macOS o Linux. I motori girano su CPU o su acceleratori come Metal, CUDA, Vulkan o ROCm, a seconda del motore. Il core gestisce i motori, mentre alcuni (indicati nel README) partono dentro un container preparato dall'app."
+   },
+   "cites": [
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "127",
+     "path": "README.md",
+     "quote": "macOS, Windows x64, Linux x64 — CPU, Metal, CUDA, Vulkan, ROCm"
+    },
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "Download for Windows"
+    },
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "138",
+     "path": "README.md",
+     "quote": "TensorRT-LLM, vLLM and SGLang run in a container that Atomic Chat sets up and manages itself"
+    },
+    {
+     "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+     "lines": "159",
+     "path": "README.md",
+     "quote": "The engines are driven by"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "atomic-chat",
+ "model": "claude-haiku-5-5",
+ "release": "v2.5.2",
+ "repo": "https://github.com/AtomicBot-ai/Atomic-Chat",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9196bfcdd1373545ba13ab9423f1be8626e39f0b",
+       "lines": "115",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "app_builder.invoke_handler(tauri::generate_handler!["
+      },
+      {
+       "blob": "9196bfcdd1373545ba13ab9423f1be8626e39f0b",
+       "lines": "140",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "core::app::commands::get_jan_data_folder_path,"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the commands the web interface can call are registered with `generate_handler` in `lib.rs`, including `get_jan_data_folder_path`.",
+      "it": "Nel desktop, i comandi richiamabili dall'interfaccia web sono registrati con `generate_handler` in `lib.rs`, tra cui `get_jan_data_folder_path`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9196bfcdd1373545ba13ab9423f1be8626e39f0b",
+       "lines": "81",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "Document indexes belong to the data folder"
+      },
+      {
+       "blob": "9196bfcdd1373545ba13ab9423f1be8626e39f0b",
+       "lines": "83",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "get_jan_data_folder_path(app.clone()).join(\"db\")"
+      }
+     ],
+     "text": {
+      "en": "On desktop, document indexes are kept in the data folder, in the `db` subfolder, and are reset with it.",
+      "it": "Nel desktop, gli indici dei documenti stanno nella cartella dati, nella sottocartella `db`, e vengono azzerati insieme a essa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a041fc87edd7a4ef41daa299dab1a2fab6a5622",
+       "lines": "217",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "sentry = { version = \"0.34\", features = [\"log\"] }"
+      },
+      {
+       "blob": "159a966f0aad24f503822990d4007f55536b72e6",
+       "lines": "25",
+       "path": "docs/decisions/2026-06-09-add-zero-pii-sentry-crash-error-tracking-to-both-the-react.md",
+       "quote": "(no DSN baked in ⇒ Sentry is a no-op, so local dev stays"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the `sentry` crate does nothing when no DSN is compiled in.",
+      "it": "Nel desktop, la dipendenza `sentry` non fa nulla se nella compilazione non è presente un DSN."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9b337eb516b48face4917de035bf7439afc6369a",
+       "lines": "40",
+       "path": "src-tauri/src/main.rs",
+       "quote": "log panics to app.log before chaining to the previous hook"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the panic handler writes the message to the `app.log` file and then passes the panic to the previous handler.",
+      "it": "Nel desktop, il gestore dei panic scrive il messaggio nel file `app.log` e poi passa il panic al gestore precedente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "faf79e94969362d78273db267eb536fc1f13e484",
+       "lines": "55",
+       "path": "package.json",
+       "quote": "yarn workspace @janhq/web-app build"
+      },
+      {
+       "blob": "faf79e94969362d78273db267eb536fc1f13e484",
+       "lines": "54",
+       "path": "package.json",
+       "quote": "cd core && yarn build && yarn pack"
+      }
+     ],
+     "text": {
+      "en": "In the repository, the web part and the core part have separate build scripts.",
+      "it": "Nel repository, la parte web e la parte core hanno script di build separati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a041fc87edd7a4ef41daa299dab1a2fab6a5622",
+       "lines": "20",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "path = \"src/main.rs\""
+      },
+      {
+       "blob": "1a041fc87edd7a4ef41daa299dab1a2fab6a5622",
+       "lines": "15",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "name = \"app_lib\""
+      }
+     ],
+     "text": {
+      "en": "The desktop has a starting point, main.rs, and a Rust library named app_lib.",
+      "it": "Il desktop ha un punto di partenza, main.rs, e una libreria Rust con il nome app_lib."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bbeeaa53af7be22dd60f604ccbe851293af4652e",
+       "lines": "11",
+       "path": "docs/decisions/2026-07-24-use-hosted-exa-as-the-agent-s-primary-web-backend.md",
+       "quote": "Call the keyless hosted Exa MCP endpoint first for"
+      },
+      {
+       "blob": "bbeeaa53af7be22dd60f604ccbe851293af4652e",
+       "lines": "14",
+       "path": "docs/decisions/2026-07-24-use-hosted-exa-as-the-agent-s-primary-web-backend.md",
+       "quote": "as automatic fail-open fallbacks for"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the agent's web searches first call an external service that needs no key, and then local fallback routes if it fails.",
+      "it": "Nel desktop, le ricerche web dell'agente chiamano prima un servizio esterno senza chiave, e poi percorsi locali di riserva se il servizio non funziona."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "7",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "3",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "import { cva, type VariantProps } from 'class-variance-authority'"
+      },
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "18",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "Secondary actions use the same quiet outlined surface everywhere."
+      }
+     ],
+     "text": {
+      "en": "In the web interface, `buttonVariants` is created with `cva` and defines several style variants, including the secondary one.",
+      "it": "Nell'interfaccia web, `buttonVariants` è creato con `cva` e definisce più varianti di stile, tra cui quella secondary."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "28",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "rounded-full border border-transparent bg-[#b8e5da] text-[#183d34]"
+      },
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "13",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "bg-primary rounded-full text-primary-foreground hover:bg-primary/90"
+      }
+     ],
+     "text": {
+      "en": "In the web interface, the import variant hard-codes hex colors in its classes, such as `bg-[#b8e5da]`, instead of theme variables.",
+      "it": "Nell'interfaccia web, la variante import usa valori esadecimali fissi nel codice, come `bg-[#b8e5da]`, invece di variabili di tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "13",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "bg-primary rounded-full text-primary-foreground hover:bg-primary/90"
+      },
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "5",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "import { cn } from '@/lib/utils'"
+      }
+     ],
+     "text": {
+      "en": "In the web interface, other variants use classes such as `bg-primary`, and the `cn` function is imported into the button file.",
+      "it": "Nell'interfaccia web, le altre varianti usano classi come `bg-primary`, e la funzione `cn` viene importata nel file del pulsante."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fcffa75fedaaa530ec8f0d7d2f97d352a2c93280",
+       "lines": "4",
+       "path": "docs/tailwind.config.ts",
+       "quote": "darkMode: 'selector',"
+      }
+     ],
+     "text": {
+      "en": "In the documentation site, not in the app, the `darkMode` value is set to selector.",
+      "it": "Nel sito di documentazione, non nell'app, il valore `darkMode` è impostato su selector."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "18",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "Secondary actions use the same quiet outlined surface everywhere."
+      },
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "7",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      }
+     ],
+     "text": {
+      "en": "In the web interface, buttons come in several looks, with a quiet style for secondary actions.",
+      "it": "Nell'interfaccia web, i pulsanti hanno più varianti visive, con uno stile discreto per le azioni secondarie."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f178dd5faa2716a2d4185af6b0811ef187f3b75c",
+       "lines": "28",
+       "path": "web-app/src/components/ui/button.tsx",
+       "quote": "rounded-full border border-transparent bg-[#b8e5da] text-[#183d34]"
+      }
+     ],
+     "text": {
+      "en": "In the web interface, the import button has a light turquoise background and very dark green text.",
+      "it": "Nell'interfaccia web, il pulsante import ha uno sfondo turchese chiaro e un testo verde molto scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fcffa75fedaaa530ec8f0d7d2f97d352a2c93280",
+       "lines": "4",
+       "path": "docs/tailwind.config.ts",
+       "quote": "darkMode: 'selector',"
+      }
+     ],
+     "text": {
+      "en": "The documentation site, not the app, sets dark mode through a selector in its configuration file.",
+      "it": "Il sito di documentazione, non l'app, imposta la modalità scura tramite un selettore nel suo file di configurazione."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "159",
+       "path": "README.md",
+       "quote": "The engines are driven by"
+      },
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "159",
+       "path": "README.md",
+       "quote": "routes requests between local engines and cloud providers"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the engines are driven by the `atomic-chat-core` core, which routes requests between local engines and cloud providers.",
+      "it": "Nel desktop, i motori sono guidati dal core `atomic-chat-core`, che instrada le richieste tra motori locali e provider cloud."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a041fc87edd7a4ef41daa299dab1a2fab6a5622",
+       "lines": "15",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "name = \"app_lib\""
+      },
+      {
+       "blob": "9196bfcdd1373545ba13ab9423f1be8626e39f0b",
+       "lines": "140",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "core::app::commands::get_jan_data_folder_path,"
+      }
+     ],
+     "text": {
+      "en": "The desktop side is a Rust library named `app_lib`, which contains the `core` module.",
+      "it": "Il desktop è una libreria Rust chiamata `app_lib`, che contiene il modulo `core`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9b337eb516b48face4917de035bf7439afc6369a",
+       "lines": "38",
+       "path": "src-tauri/src/main.rs",
+       "quote": "let _sentry_guard = app_lib::core::telemetry::init();"
+      },
+      {
+       "blob": "9b337eb516b48face4917de035bf7439afc6369a",
+       "lines": "33",
+       "path": "src-tauri/src/main.rs",
+       "quote": "bring up Sentry as early as possible so the panic hook is armed"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the entry point main.rs starts the `telemetry` module early, so the panic handler is ready.",
+      "it": "Nel desktop, il punto di ingresso main.rs avvia il modulo `telemetry` presto, così il gestore dei panic è pronto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "72",
+       "path": "README.md",
+       "quote": "Bound to `127.0.0.1` by default; set `host: 0.0.0.0` to expose it on your LAN"
+      }
+     ],
+     "text": {
+      "en": "On desktop, the local API server is bound to `127.0.0.1`, and setting `host` exposes it on the local network.",
+      "it": "Nel desktop, il server API locale è legato a `127.0.0.1`, e impostando `host` si può esporlo sulla rete locale."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "Local AI app and inference engine for agents."
+      },
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "Download for Windows"
+      }
+     ],
+     "text": {
+      "en": "On desktop, Atomic Chat is an app that runs AI models on your own computer.",
+      "it": "Nel desktop, Atomic Chat è un'app che fa girare modelli di intelligenza artificiale sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "113",
+       "path": "README.md",
+       "quote": "Your conversations and keys stay on your machine"
+      }
+     ],
+     "text": {
+      "en": "On desktop, your conversations and your keys stay on your computer.",
+      "it": "Nel desktop le conversazioni e le chiavi restano sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "72",
+       "path": "README.md",
+       "quote": "Bound to `127.0.0.1` by default; set `host: 0.0.0.0` to expose it on your LAN"
+      }
+     ],
+     "text": {
+      "en": "On desktop, by default the local server listens on your own computer, not on the network.",
+      "it": "Nel desktop, per impostazione predefinita il server locale ascolta sul tuo computer, non sulla rete."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7051252803bc8b5a2cc41a42b2511aa115941a76",
+       "lines": "94",
+       "path": "README.md",
+       "quote": "Bring your own key, switch model per chat, mix local and cloud freely"
+      }
+     ],
+     "text": {
+      "en": "On desktop you can also use online-service models with your own key, picking the model chat by chat, and mix them with local ones.",
+      "it": "Nel desktop puoi anche usare modelli di servizi online con la tua chiave, scegliendo il modello chat per chat, e mescolarli con quelli locali."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.5.2"
+}

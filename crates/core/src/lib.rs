@@ -8,6 +8,7 @@
 
 pub mod agent_control;
 pub mod ai_catalog;
+pub mod archivi_linux;
 pub mod args;
 pub mod catalog;
 pub mod details;

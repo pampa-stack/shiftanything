@@ -76,6 +76,9 @@ pub enum PackageKind {
     /// Linux xz-compressed tarball holding one self-contained app folder. No recipe selects it
     /// yet: see [`crate::pending`].
     TarXz,
+    /// Linux gzip-compressed tarball holding one self-contained app folder, with a reviewed layout
+    /// and a receipt per version: see [`crate::archivi_linux`]. Not the `bin/<app>` tarball (`TarGz`).
+    TarGzFolder,
 }
 
 impl PackageKind {
@@ -95,6 +98,7 @@ impl PackageKind {
             Self::Flatpak => "Flatpak bundle",
             Self::TarGz => "Tarball (.tar.gz)",
             Self::TarXz => "Tarball (.tar.xz)",
+            Self::TarGzFolder => "App folder (.tar.gz)",
         }
     }
 
@@ -110,7 +114,7 @@ impl PackageKind {
             Self::Rpm => ".rpm",
             Self::ArchPkg => ".pkg.tar.zst",
             Self::Flatpak => ".flatpak",
-            Self::MacTarGz | Self::TarGz => ".tar.gz",
+            Self::MacTarGz | Self::TarGz | Self::TarGzFolder => ".tar.gz",
             Self::TarXz => ".tar.xz",
             Self::MacTarXz => ".txz",
         }
@@ -401,6 +405,33 @@ fn umi_ocr_archive<'a>(release: &'a Release, kinds: &[PackageKind]) -> Option<(&
     release.assets.iter().find(|asset| crate::pending::umi_ocr_asset(release, asset)).map(|asset| (asset, PackageKind::TarXz))
 }
 
+/// The archive routes of Umi-OCR (`.tar.xz`) and of the reviewed `.tar.gz` app folders: `None` for an app that has neither.
+fn archive_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if stems.contains(&crate::curated::UMI_OCR.id) {
+        return Some(umi_ocr_archive(release, kinds));
+    }
+    archive_folder(release, stems, platform, kinds)
+}
+
+/// A publisher's `.tar.gz` app folder ([`crate::archivi_linux`]): `None` when `stems` has no such recipe on
+/// `platform` (only Linux x86_64 has them), else the file of `release` that has a receipt, if any.
+fn archive_folder<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if platform != (Platform { os: Os::Linux, arch: Arch::X64 }) {
+        return None;
+    }
+    let recipe = crate::archivi_linux::recipe(stems)?;
+    if !kinds.contains(&crate::archivi_linux::KIND) {
+        return Some(None);
+    }
+    Some(
+        release
+            .assets
+            .iter()
+            .find(|asset| crate::archivi_linux::asset_matches(recipe, release, asset))
+            .map(|asset| (asset, crate::archivi_linux::KIND)),
+    )
+}
+
 /// For an app that installs on `platform` only a package with a receipt for its version (Windows
 /// MSIs, GridCraft's macOS image: docs/install-sources.md), that package of `release`, if any.
 /// `None` when the app goes by another recipe on `platform`.
@@ -454,8 +485,8 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
         return picked;
     }
-    if stems.contains(&crate::curated::UMI_OCR.id) {
-        return umi_ocr_archive(release, kinds);
+    if let Some(picked) = archive_package(release, stems, platform, kinds) {
+        return picked;
     }
     if platform.os == Os::Linux && stems.contains(&crate::curated::NAPS2.id) {
         if !kinds.contains(&PackageKind::Flatpak) {
@@ -789,6 +820,9 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
 /// exactly qualified package): an app the launcher was proven to install there. The check looks
 /// for an older release with a package only for these and for copies already installed (#105).
 pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
+    if platform == (Platform { os: Os::Linux, arch: Arch::X64 }) && crate::archivi_linux::recipe(stems).is_some() {
+        return true;
+    }
     match platform.os {
         Os::MacOs => {
             crate::release::qualified_mac_dmg_recipe(stems).is_some()
@@ -813,7 +847,7 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
 pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
     let stems: Vec<&str> = app.stems().collect();
     let mut kinds: Vec<PackageKind> =
-        platform.download_kinds().iter().chain(&[PackageKind::TarXz]).copied().filter(|kind| app.installs(*kind)).collect();
+        platform.download_kinds().iter().chain(&[PackageKind::TarXz, PackageKind::TarGzFolder]).copied().filter(|kind| app.installs(*kind)).collect();
     if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
         kinds.retain(|kind| *kind == PackageKind::AppImage);
     }
@@ -869,6 +903,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
+    if crate::archivi_linux::recipe(stems).is_some() {
+        return platform == linux_x64;
+    }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return platform == linux_x64;
     }

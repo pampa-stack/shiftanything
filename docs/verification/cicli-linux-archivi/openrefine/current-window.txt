@@ -1,0 +1,6 @@
+title=OpenRefine
+WM_CLASS(STRING) = "epiphany", "epiphany"
+WM_NAME(STRING) = "OpenRefine"
+_NET_WM_PID(CARDINAL) = 211
+  Width: 1024
+  Height: 768

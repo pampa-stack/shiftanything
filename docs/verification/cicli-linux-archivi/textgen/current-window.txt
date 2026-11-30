@@ -1,0 +1,6 @@
+title=TextGen
+WM_CLASS(STRING) = "textgen", "TextGen"
+WM_NAME(UTF8_STRING) = "TextGen"
+_NET_WM_PID(CARDINAL) = 35
+  Width: 1200
+  Height: 800

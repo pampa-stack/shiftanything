@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="ExplainCraft">
-  <rect x="4" y="3" width="40" height="38" rx="8" fill="#141619" stroke="#5F6672" stroke-width="2"/>
-  <rect x="4" y="35" width="40" height="6" rx="3" fill="#0A0B0D"/>
-  <text x="24" y="31" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-size="24" font-weight="700" fill="#78BAFF">E</text>
+<!-- Provenienza: icona ExplainCraft «Tasto E», variante C approvata da Pampa il 30 novembre 2026. Tela Doop «Sezioni nuove», frame NpGupemmuS. File nostro, stessa licenza del codice. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="114" fill="#0089FF"/>
+<g transform="rotate(-8 256 260)">
+<rect x="92" y="140" width="328" height="264" rx="48" fill="#E9FF74" stroke="#08090A" stroke-width="18"/>
+<rect x="124" y="156" width="264" height="184" rx="32" fill="#E9FF74" stroke="#08090A" stroke-width="14"/>
+<rect x="206" y="184" width="36" height="128" fill="#08090A"/>
+<rect x="206" y="184" width="104" height="32" fill="#08090A"/>
+<rect x="206" y="232" width="88" height="30" fill="#08090A"/>
+<rect x="206" y="280" width="104" height="32" fill="#08090A"/>
+</g>
+<path d="M196 448 Q258 462 330 438" fill="none" stroke="#EDEDEF" stroke-width="14" stroke-linecap="round"/>
+<path d="M228 478 Q264 484 300 472" fill="none" stroke="#EDEDEF" stroke-width="10" stroke-linecap="round"/>
 </svg>

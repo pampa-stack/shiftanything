@@ -77,8 +77,11 @@ class Explain(unittest.TestCase):
             self.assertIn('<script src="explain.js"></script>', pagina)
             self.assertIn('data-explain-panel hidden', pagina)
         icona = (FRONT / "brand" / "explain-e.svg").read_text(encoding="utf-8")
-        self.assertIn(">E</text>", icona)
-        self.assertIn('viewBox="0 0 48 48"', icona)
+        self.assertIn('viewBox="0 0 512 512"', icona)
+        self.assertIn('fill="#0089FF"', icona)
+        self.assertIn('fill="#E9FF74"', icona)
+        self.assertIn("frame NpGupemmuS", icona)
+        self.assertIn("30 novembre 2026", icona)
         script = (FRONT / "explain.js").read_text(encoding="utf-8")
         for marcatore in ("data-explain-grid", "data-explain-pending", "data-explain-level", "data-explain-search"):
             self.assertIn(marcatore, script)

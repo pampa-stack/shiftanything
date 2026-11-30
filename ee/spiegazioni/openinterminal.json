@@ -1,27 +1,39 @@
 {
  "checked": {
   "commit": "9351fcc5803aba73b4e47313cf2516f6bff95650",
-  "content_sha256": "f4ae461f509f1d006da63dc4c554465294be22c260aaed66a88d237d4cf4bfc1"
+  "content_sha256": "2b4c50638fc38cd1432126a32c1f43a0945bc9ed0fa95d6505d688762c8e4fe9"
  },
  "commit": "9351fcc5803aba73b4e47313cf2516f6bff95650",
  "faq": [
   {
    "answer": {
-    "en": "It opens the selected folder or file from Finder directly in a terminal or an editor, from the right-click menu.",
-    "it": "Serve ad aprire la cartella o il file selezionato nel Finder direttamente in un terminale o in un editor, dal menu del tasto destro."
+    "en": "It opens the selected folder or file from Finder directly in a terminal or an editor. You can use it from the right-click menu, the Finder toolbar, the menu bar, or with keyboard shortcuts.",
+    "it": "Serve ad aprire la cartella o il file selezionato nel Finder direttamente in un terminale o in un editor. Si usa dal menu del tasto destro, dalla barra strumenti del Finder, dalla barra dei menu o con scorciatoie da tastiera."
    },
    "cites": [
-    {
-     "blob": "65bb897b797c2dab8423f669f1667a64f0a9db30",
-     "lines": "10",
-     "path": "README.md",
-     "quote": "Open items (e.g., folders or files) in Terminal or Editor."
-    },
     {
      "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
      "lines": "50",
      "path": "OpenInTerminalFinderExtension/FinderSync.swift",
      "quote": "case .contextualMenuForContainer,"
+    },
+    {
+     "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+     "lines": "67",
+     "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+     "quote": "case .toolbarItemMenu:"
+    },
+    {
+     "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+     "lines": "18",
+     "path": "OpenInTerminal/AppDelegate.swift",
+     "quote": "let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)"
+    },
+    {
+     "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+     "lines": "275",
+     "path": "OpenInTerminal/AppDelegate.swift",
+     "quote": "func bindShortcuts() {"
     }
    ],
    "question": {
@@ -31,21 +43,33 @@
   },
   {
    "answer": {
-    "en": "Settings are stored with UserDefaults, in the app's group suite on the Mac. The log goes to the Logs folder of the user's library.",
-    "it": "Le impostazioni sono salvate con UserDefaults, nella suite di gruppo dell'app sul Mac. Il log va nella cartella Logs della libreria dell'utente."
+    "en": "Settings are stored with UserDefaults: the Lite versions use the standard preferences, the others the app's group suite. The log goes to the Logs folder of the user's library and also records the paths that are opened.",
+    "it": "Le impostazioni sono salvate con UserDefaults: le versioni Lite usano le preferenze standard, le altre la suite di gruppo dell'app. Il log va nella cartella Logs della libreria dell'utente e registra anche i percorsi aperti."
    },
    "cites": [
     {
      "blob": "cf1c973226bca9b13d3b802cf763bb9a5a6e2d98",
-     "lines": "12",
+     "lines": "18",
      "path": "OpenInTerminalCore/Defaults.swift",
-     "quote": "let GroupDefaults = UserDefaults(suiteName: Constants.Id.Group)"
+     "quote": "return UserDefaults.standard"
+    },
+    {
+     "blob": "cf1c973226bca9b13d3b802cf763bb9a5a6e2d98",
+     "lines": "20",
+     "path": "OpenInTerminalCore/Defaults.swift",
+     "quote": "return GroupDefaults ?? UserDefaults.standard"
     },
     {
      "blob": "3ce9de9a787a8ef20d36900c46ab71a18de60569",
      "lines": "140",
      "path": "OpenInTerminalCore/Log.swift",
      "quote": "path = \"\\(url.path)/Logs\""
+    },
+    {
+     "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+     "lines": "55",
+     "path": "OpenInTerminalCore/App.swift",
+     "quote": "logw(\"open \" + arguments.joined(separator: \" \"))"
     }
    ],
    "question": {
@@ -325,10 +349,22 @@
     {
      "cites": [
       {
-       "blob": "0579c8174bc7ebdb040c52d70bfd132ed035d9d3",
-       "lines": "4",
-       "path": "OpenInTerminal/Icons.xcassets/context_menu_icon_color_terminal.imageset/Contents.json",
-       "quote": "\"filename\" : \"context_menu_icon_color_terminal.png\","
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "229",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "let optionValue = Defaults[.customMenuIconOption] ?? \"no\""
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "375",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "customMenuIconOption = .no"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "259",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "case .original:"
       },
       {
        "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
@@ -338,8 +374,8 @@
       }
      ],
      "text": {
-      "en": "The app has colored icons for menu entries, such as the terminal icon.",
-      "it": "L'app ha icone a colori per le voci del menu, come l'icona del terminale."
+      "en": "Menu icons are off by default. With the original option, the app uses its own icon when it finds one, otherwise the colored terminal icon.",
+      "it": "Di default le icone del menu sono spente. Con l'opzione originale, l'app usa l'icona propria quando la trova, altrimenti l'icona a colori del terminale."
      }
     },
     {
@@ -501,6 +537,18 @@
     {
      "cites": [
       {
+       "blob": "ba087b1cacba4f224a22032d4fd3066d17e1e3b8",
+       "lines": "28",
+       "path": "OpenInTerminalCore/FinderManager.swift",
+       "quote": "if let firstItem = (selectionItems as! Array<AnyObject>).first {"
+      },
+      {
+       "blob": "ba087b1cacba4f224a22032d4fd3066d17e1e3b8",
+       "lines": "38",
+       "path": "OpenInTerminalCore/FinderManager.swift",
+       "quote": "target = (firstWindow as! FinderFinderWindow).target?.get() as! FinderItem"
+      },
+      {
        "blob": "183a81eee687ce7e8909fc935651658439121f7c",
        "lines": "66",
        "path": "OpenInTerminalCore/App.swift",
@@ -514,8 +562,8 @@
       }
      ],
      "text": {
-      "en": "If no file or folder is selected, the app uses the Desktop as its starting point.",
-      "it": "Se non c'è un file o una cartella selezionati, l'app usa il Desktop come punto di partenza."
+      "en": "If a file or folder is selected, the app uses it; otherwise it uses the first open Finder window; if there is none either, it uses the Desktop.",
+      "it": "Se è selezionato un file o una cartella, l'app usa quello; altrimenti usa la prima finestra del Finder aperta; se non c'è nemmeno quella, usa il Desktop."
      }
     },
     {

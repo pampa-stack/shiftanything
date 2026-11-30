@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "612a04cc65cb66e187176445ce59c25316c6fa63",
-  "content_sha256": "03024445b6fc338d63fffcf1a7f0bbe3390022d8efd5abb832a52c599e9cc8bb"
+  "content_sha256": "f07e2ebf2e4142f33d64e20e94fa0da0ec8d11736d143fe9a51d5712ca0abc52"
  },
  "commit": "612a04cc65cb66e187176445ce59c25316c6fa63",
  "faq": [
@@ -37,27 +37,33 @@
   },
   {
    "answer": {
-    "en": "Captured packets stay on the sensors, meaning the capture machines. Metadata goes to the OpenSearch or Elasticsearch database. Settings are usually in the file /opt/arkime/etc/config.ini.",
-    "it": "I pacchetti catturati restano sui sensori, cioè sulle macchine di cattura. I metadati vanno al database OpenSearch o Elasticsearch. Le impostazioni stanno di solito nel file /opt/arkime/etc/config.ini."
+    "en": "Captured packets are written as PCAP files to the local disk of the capture machines, and metadata goes to the OpenSearch or Elasticsearch database. During installation the script asks whether to download the GEO files, which need a MaxMind account. If accepted, it downloads an IPv4 address list from iana.org and the manuf file from wireshark.org.",
+    "it": "I pacchetti catturati vengono scritti come file PCAP sul disco locale delle macchine di cattura, e i metadati vanno al database OpenSearch o Elasticsearch. Durante l'installazione lo script chiede se scaricare i file GEO, che richiedono un account MaxMind. Se si accetta, lo script scarica da internet un elenco di indirizzi IPv4 da iana.org e il file manuf da wireshark.org."
    },
    "cites": [
     {
      "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
-     "lines": "83",
-     "path": "README.md",
-     "quote": "All PCAPs are stored on the sensors"
-    },
-    {
-     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
      "lines": "35",
      "path": "README.md",
-     "quote": "sends metadata (SPI data) to OpenSearch/Elasticsearch."
+     "quote": "writes PCAP formatted files to local disk, parses the captured packets, and sends metadata (SPI data) to OpenSearch/Elasticsearch."
     },
     {
-     "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
-     "lines": "75",
-     "path": "README.md",
-     "quote": "Most of the system configuration is located in the"
+     "blob": "1c06a5b7c494c2d41a8869e820caa993e2530ce6",
+     "lines": "242",
+     "path": "release/Configure",
+     "quote": "Download GEO files? You'll need a MaxMind account"
+    },
+    {
+     "blob": "a10a04defdade24dfeb51702516beb8aa06851ca",
+     "lines": "15",
+     "path": "release/arkime_update_geo.sh",
+     "quote": "curl -sSfL -k --max-time ${TIMEOUT} -o"
+    },
+    {
+     "blob": "a10a04defdade24dfeb51702516beb8aa06851ca",
+     "lines": "23",
+     "path": "release/arkime_update_geo.sh",
+     "quote": "curl -sSfL --max-time ${TIMEOUT} -o"
     }
    ],
    "question": {
@@ -188,6 +194,12 @@
      "cites": [
       {
        "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "34",
+       "path": "README.md",
+       "quote": "The Arkime system is comprised of 3 main components:"
+      },
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
        "lines": "35",
        "path": "README.md",
        "quote": "A threaded C application that monitors network traffic"
@@ -197,11 +209,17 @@
        "lines": "36",
        "path": "README.md",
        "quote": "application that runs per capture machine"
+      },
+      {
+       "blob": "e2225e1e68ebaf94af3ee0bc5227ff40c25fadcf",
+       "lines": "37",
+       "path": "README.md",
+       "quote": "The search database technology powering Arkime"
       }
      ],
      "text": {
-      "en": "Arkime has two parts: the capture, written in C, and the viewer, a Node application that runs on the capture machines.",
-      "it": "Arkime è fatto di due parti: la cattura, scritta in C, e il visualizzatore, un'applicazione Node che gira sulle macchine di cattura."
+      "en": "Arkime is made of three main components: the capture, written in C; the viewer, a Node application that runs on the capture machines; and the OpenSearch or Elasticsearch database.",
+      "it": "Arkime è composto da tre componenti principali: la cattura, scritta in C; il visualizzatore, un'applicazione Node che gira sulle macchine di cattura; e il database OpenSearch o Elasticsearch."
      }
     },
     {
@@ -214,8 +232,8 @@
       }
      ],
      "text": {
-      "en": "Most settings are kept in a configuration file, usually /opt/arkime/etc/config.ini.",
-      "it": "La maggior parte delle impostazioni sta in un file di configurazione, di solito /opt/arkime/etc/config.ini."
+      "en": "Most settings are kept in a configuration file called config.ini, in the installation folder.",
+      "it": "La maggior parte delle impostazioni sta in un file di configurazione chiamato config.ini, nella cartella di installazione."
      }
     },
     {
@@ -314,8 +332,8 @@
       }
      ],
      "text": {
-      "en": "The app has a dark theme and a light theme, with colors defined in separate style files.",
-      "it": "L'app ha un tema scuro e un tema chiaro, con i colori definiti in file di stile separati."
+      "en": "Among the themes there are a dark theme and a light theme, defined in separate style files.",
+      "it": "Tra i temi ci sono un tema scuro e un tema chiaro, definiti in file di stile separati."
      }
     },
     {

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "01f2d97fd818bbc7c7bb61a0d93c580e8eb10ba4",
-  "content_sha256": "06fcfa1b5dc1f1d8c674526fc8cc046d327d21a341311971c2807a7b8f941086"
+  "content_sha256": "926963dcec6e0a5ac2070c1c84924ac7126b263e71ef95f232f6acb31b4ddf86"
  },
  "commit": "01f2d97fd818bbc7c7bb61a0d93c580e8eb10ba4",
  "faq": [
@@ -43,27 +43,27 @@
   },
   {
    "answer": {
-    "en": "By default, data is kept in the meshcentral-data folder, next to the program folder, and configuration files such as config.json also default to that folder. The version-check code runs npm to read the latest meshcentral package version. For WebRTC it defaults to Google and Cloudflare STUN servers, unless the lanonly option is on or a custom WebRTC configuration is set.",
-    "it": "Per default i dati stanno nella cartella meshcentral-data, accanto alla cartella del programma, e anche i file di configurazione come config.json hanno quella cartella come predefinita. Il codice per il controllo della versione lancia npm per leggere l'ultima versione del pacchetto meshcentral. Per WebRTC usa come default i server STUN di Google e Cloudflare, a meno che l'opzione lanonly sia attiva o sia impostata una configurazione WebRTC propria."
+    "en": "The data path is computed by getConfig and can be changed with the datapath argument; the config.json file is looked up in that folder. The code checks the required modules and, if some are missing, runs npm install against the npm registry. For WebRTC it defaults to Google and Cloudflare STUN servers, unless the lanonly option is on or a custom WebRTC configuration is set.",
+    "it": "Il percorso dei dati è calcolato da getConfig e può essere cambiato con l'argomento datapath; il file config.json si cerca in quella cartella. Il codice controlla i moduli necessari e, se ne mancano, lancia npm install verso il registro npm. Per WebRTC usa come default i server STUN di Google e Cloudflare, a meno che l'opzione lanonly sia attiva o sia impostata una configurazione WebRTC propria."
    },
    "cites": [
     {
      "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
-     "lines": "104",
+     "lines": "4333",
      "path": "meshcentral.js",
-     "quote": "obj.datapath = obj.path.join(__dirname, '../meshcentral-data');"
+     "quote": "if (args.datapath) { datapath = args.datapath; }"
     },
     {
      "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
-     "lines": "928",
+     "lines": "4337",
      "path": "meshcentral.js",
-     "quote": "obj.args.vaultpushconfigfiles = obj.datapath;"
+     "quote": "var config = {}, configFilePath = path.join(datapath, 'config.json');"
     },
     {
      "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
-     "lines": "782",
+     "lines": "4438",
      "path": "meshcentral.js",
-     "quote": "view meshcentral dist-tags.latest"
+     "quote": "install --save-exact --no-audit --no-optional --omit=optional"
     },
     {
      "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
@@ -79,8 +79,8 @@
   },
   {
    "answer": {
-    "en": "You need Node.js version 22.21.1 or later, as stated in package.json, and a network port: by default the site answers on port 443.",
-    "it": "Serve Node.js nella versione 22.21.1 o successiva, come indicato in package.json, e una porta di rete: di default il sito risponde sulla porta 443."
+    "en": "You need Node.js version 22.21.1 or later, as stated in package.json. By default the site answers on port 443, and the server also uses port 80 (redirport) and port 4433 (mpsport).",
+    "it": "Serve Node.js nella versione 22.21.1 o successiva, come indicato in package.json. Di default il sito risponde sulla porta 443, e il server usa anche la porta 80 (redirport) e la porta 4433 (mpsport)."
    },
    "cites": [
     {
@@ -94,6 +94,18 @@
      "lines": "1767",
      "path": "meshcentral.js",
      "quote": "if (obj.args.port == null || typeof obj.args.port != 'number') { obj.args.port = 443; }"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "1772",
+     "path": "meshcentral.js",
+     "quote": "if (obj.args.redirport == null) obj.args.redirport = 80;"
+    },
+    {
+     "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+     "lines": "1769",
+     "path": "meshcentral.js",
+     "quote": "if (obj.args.mpsport == null || typeof obj.args.mpsport != 'number') obj.args.mpsport = 4433;"
     }
    ],
    "question": {
@@ -273,15 +285,21 @@
        "quote": "\"express\": \"4.22.2\","
       },
       {
-       "blob": "fe60ac8c3391b63209545d7f4476cfafa44f0ae9",
-       "lines": "55",
-       "path": "package.json",
-       "quote": "\"ws\": \"8.21.1\","
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "4368",
+       "path": "meshcentral.js",
+       "quote": "function InstallModules(modules, args, func) {"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "4438",
+       "path": "meshcentral.js",
+       "quote": "install --save-exact --no-audit --no-optional --omit=optional"
       }
      ],
      "text": {
-      "en": "The dependencies are listed with a fixed version number in package.json, for example express 4.22.2.",
-      "it": "Le dipendenze sono indicate con un numero di versione fisso nel file package.json, per esempio express 4.22.2."
+      "en": "package.json lists dependencies with a fixed version number, for example express 4.22.2, and the code can also install other missing modules with npm install.",
+      "it": "package.json elenca le dipendenze con un numero di versione fisso, per esempio express 4.22.2, e il codice può installare anche altri moduli mancanti con npm install."
      }
     }
    ]
@@ -290,12 +308,6 @@
    "advanced": [
     {
      "cites": [
-      {
-       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
-       "lines": "1",
-       "path": "public/scripts/themes/theme-switcher.js",
-       "quote": "var MeshCentralTheme = (function () {"
-      },
       {
        "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
        "lines": "36",
@@ -310,14 +322,20 @@
       },
       {
        "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "38",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "isDarkBaseTheme: isDarkBaseTheme,"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
        "lines": "39",
        "path": "public/scripts/themes/theme-switcher.js",
        "quote": "applyTheme: applyTheme"
       }
      ],
      "text": {
-      "en": "`MeshCentralTheme` is an immediately invoked function that exposes `normalizeTheme`, `getThemeHref` and `applyTheme`.",
-      "it": "`MeshCentralTheme` è una funzione immediata che espone `normalizeTheme`, `getThemeHref` e `applyTheme`."
+      "en": "MeshCentralTheme exposes `normalizeTheme`, `getThemeHref`, `isDarkBaseTheme` and `applyTheme`.",
+      "it": "MeshCentralTheme espone `normalizeTheme`, `getThemeHref`, `isDarkBaseTheme` e `applyTheme`."
      }
     },
     {
@@ -401,11 +419,17 @@
        "lines": "21",
        "path": "public/scripts/themes/theme-switcher.js",
        "quote": "return \"styles/themes/\" + safeTheme + \"/bootstrap-min.css\";"
+      },
+      {
+       "blob": "072aa7955eaf123eb494a1afd901c44faf1d5a13",
+       "lines": "31",
+       "path": "public/scripts/themes/theme-switcher.js",
+       "quote": "document.getElementById(\"theme-stylesheet\")"
       }
      ],
      "text": {
-      "en": "The site uses Bootstrap and Bootswatch themes, with one stylesheet path per theme.",
-      "it": "Il sito usa Bootstrap e temi Bootswatch, con un percorso di foglio di stile per tema."
+      "en": "The theme-switcher.js script loads Bootswatch themes into the page stylesheet identified by the theme-stylesheet id.",
+      "it": "Lo script theme-switcher.js carica temi Bootswatch sul foglio di stile della pagina, identificato dall'id theme-stylesheet."
      }
     },
     {
@@ -444,8 +468,8 @@
       }
      ],
      "text": {
-      "en": "With the night class, the main container and the collapsible icons change appearance.",
-      "it": "Con la classe night, il contenitore principale e le icone collassabili cambiano aspetto."
+      "en": "The night class, defined in style.css, changes the main container and the collapsible icons. The cited lines do not show which pages apply the class.",
+      "it": "La classe night, definita in style.css, cambia il contenitore principale e le icone collassabili. Le righe citate non mostrano su quali pagine la classe viene applicata."
      }
     }
    ]
@@ -462,6 +486,12 @@
       },
       {
        "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
+       "lines": "1090",
+       "path": "meshcentral.js",
+       "quote": "require('./db.js').CreateDB(obj,"
+      },
+      {
+       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
        "lines": "1552",
        "path": "meshcentral.js",
        "quote": "config = obj.config = getConfig(obj.args.vault == null);"
@@ -471,17 +501,11 @@
        "lines": "1561",
        "path": "meshcentral.js",
        "quote": "obj.StartEx1b = async function () {"
-      },
-      {
-       "blob": "f2c2e01b9a27623480a0628ab7a37b86fa410361",
-       "lines": "1565",
-       "path": "meshcentral.js",
-       "quote": "obj.certificateOperations = require('./certoperations.js').CertificateOperations(obj);"
       }
      ],
      "text": {
-      "en": "`StartEx` reads the configuration and then calls `StartEx1b`, which creates `certificateOperations`.",
-      "it": "`StartEx` legge la configurazione e poi chiama `StartEx1b`, che crea `certificateOperations`."
+      "en": "`StartEx` opens the database with `CreateDB`, then reads the configuration with `getConfig` and calls `StartEx1b`.",
+      "it": "`StartEx` apre il database con `CreateDB`, poi rilegge la configurazione con `getConfig` e chiama `StartEx1b`."
      }
     },
     {
@@ -494,14 +518,14 @@
       },
       {
        "blob": "aa5f05b888ed2b75c59a297472ce42fef9549f53",
-       "lines": "37",
+       "lines": "38",
        "path": "db.js",
-       "quote": "const DB_NEDB = 1, DB_MONGOJS = 2, DB_MONGODB = 3"
+       "quote": "const DB_LIST = ['None', 'NeDB', 'MongoJS', 'MongoDB', 'MariaDB', 'MySQL', 'PostgreSQL', 'AceBase', 'SQLite'];"
       }
      ],
      "text": {
-      "en": "`CreateDB` in db.js is the function that builds the database, and the constants `DB_NEDB` and `DB_MONGODB` name its types.",
-      "it": "`CreateDB` in db.js è la funzione che costruisce il database, e le costanti `DB_NEDB` e `DB_MONGODB` ne indicano i tipi."
+      "en": "`CreateDB` in db.js builds the database, and `DB_LIST` names eight database types, from NeDB to SQLite.",
+      "it": "`CreateDB` in db.js costruisce il database, e `DB_LIST` elenca otto tipi di database, da NeDB a SQLite."
      }
     },
     {

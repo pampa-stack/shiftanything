@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "27c0557f63a0720be56ab3435da41a4041dfe08f",
-  "content_sha256": "db4cbad557f4472406a1d8a42b4552e7d8f59ffcc7c74dddc12626c92aa0ccc3"
+  "content_sha256": "47148ab076f04a9d4fca21ee74c30d73057aed72c4d4e8cacfaca0b001bb7cf8"
  },
  "commit": "27c0557f63a0720be56ab3435da41a4041dfe08f",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "The settings are in the file named by config_path, which is built from the data folder. The app can request the theme list from an external https address. If the server is open to the network, it also asks an external service for your public address.",
-    "it": "Le impostazioni si trovano nel file indicato da config_path, costruito a partire dalla cartella dati. L'app può chiedere l'elenco dei temi a un indirizzo https esterno. Se il server è aperto alla rete, chiede anche il tuo indirizzo pubblico a un servizio esterno."
+    "en": "The settings are in the file named by config_path, which is built from the data folder. The installer checks the repository branches on GitHub. Dependencies are installed with pip, and the repository is updated with git pull.",
+    "it": "Le impostazioni si trovano nel file indicato da config_path, costruito a partire dalla cartella dati. L'installatore controlla su GitHub i rami del repository. Le dipendenze vengono installate con pip e il repository viene aggiornato con git pull."
    },
    "cites": [
     {
@@ -42,22 +42,22 @@
      "quote": "config_path = cli.config if os.path.isabs(cli.config) else os.path.join(cli.data_dir, cli.config)"
     },
     {
-     "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
-     "lines": "53",
-     "path": "modules/theme.py",
-     "quote": "r = req('https"
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "1724",
+     "path": "installer.py",
+     "quote": "branches = requests.get(f'{api_base}/branches', timeout=5).json()"
     },
     {
-     "blob": "44bce48e2f367654d26774a47382015c1e929929",
-     "lines": "457",
-     "path": "webui.py",
-     "quote": "if shared.cmd_opts.listen:"
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "1412",
+     "path": "installer.py",
+     "quote": "pip('install -r requirements.txt')"
     },
     {
-     "blob": "44bce48e2f367654d26774a47382015c1e929929",
-     "lines": "283",
-     "path": "webui.py",
-     "quote": "response = requests.get('https"
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "484",
+     "path": "installer.py",
+     "quote": "git(f'pull origin {b} {arg}', folder)"
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a computer with Python and an NVIDIA, AMD or Intel graphics card, an Apple Silicon machine, or the processor (CPU). The built-in installer manages the dependencies.",
-    "it": "Serve un computer con Python e con una scheda grafica NVIDIA, AMD o Intel, oppure con Apple Silicon o con il processore. L'installatore integrato gestisce le dipendenze."
+    "en": "You need a computer with an NVIDIA, AMD or Intel graphics card, with Apple Silicon, or with the processor (CPU). The built-in installer downloads the dependencies it needs.",
+    "it": "Serve un computer con una scheda grafica NVIDIA, AMD o Intel, con Apple Silicon o con il processore. L'installatore integrato scarica le dipendenze necessarie."
    },
    "cites": [
     {
@@ -78,16 +78,16 @@
      "quote": "Run it on a variety of NVIDIA, AMD, Intel, Apple Silicon, or CPU setups."
     },
     {
-     "blob": "606ad3987298dea6e012e791740c3d4bc036b685",
-     "lines": "1",
-     "path": "requirements.txt",
-     "quote": "# required for `python"
-    },
-    {
      "blob": "72a6a60acd66789c78618d64e760b2ee71d0c11a",
      "lines": "49",
      "path": "README.md",
      "quote": "The built-in installer manages dependencies and updates"
+    },
+    {
+     "blob": "3d6b403df1cb90f6dd9815b32b470ac1b6e1bac9",
+     "lines": "1412",
+     "path": "installer.py",
+     "quote": "pip('install -r requirements.txt')"
     }
    ],
    "question": {
@@ -367,11 +367,17 @@
        "lines": "33",
        "path": "ui/css/black-teal.css",
        "quote": "--background-color: var(--neutral-950);"
+      },
+      {
+       "blob": "7f6043f23fb5ddb9708a13c5cdd5b59baae5f0a5",
+       "lines": "24",
+       "path": "modules/theme.py",
+       "quote": "opts.theme_type = 'Modern'"
       }
      ],
      "text": {
-      "en": "The interface background uses the neutral color number 950.",
-      "it": "Lo sfondo dell'interfaccia usa il colore neutral numero 950."
+      "en": "In the black-teal theme the background uses the neutral color number 950; this applies to that theme, not to the default look, which is of type Modern.",
+      "it": "Nel tema black-teal lo sfondo usa il colore neutral numero 950; questo vale per quel tema, non per l'aspetto predefinito, che è di tipo Modern."
      }
     },
     {
@@ -426,8 +432,8 @@
       }
      ],
      "text": {
-      "en": "The `webui` function in `webui.py` starts `start_ui`, then calls `load_model`, and finally `start_worker`.",
-      "it": "La funzione `webui` in `webui.py` avvia `start_ui`, poi chiama `load_model` e infine `start_worker`."
+      "en": "The `webui` function in `webui.py` starts `start_ui`, then calls `load_model` and `start_worker`.",
+      "it": "La funzione `webui` in `webui.py` avvia `start_ui`, poi chiama `load_model` e `start_worker`."
      }
     },
     {

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "825604fdadbe7ed94b8e61f615d7917c743e9083",
-  "content_sha256": "0c7189b2d3a4e0c5ff9e51a2716af63b738c3f063568730db0e889f01b671b12"
+  "content_sha256": "b69abf158042e7446d1abb0b5f22f0f9674cd2080dfad5ee05900c792e9e64d9"
  },
  "commit": "825604fdadbe7ed94b8e61f615d7917c743e9083",
  "faq": [
@@ -31,16 +31,10 @@
   },
   {
    "answer": {
-    "en": "Desktop app settings are stored in a settings.json file in the system user data folder. The access token can be kept in the browser localStorage, not on the Headlamp server. The desktop app can browse and install plugins from the Artifact Hub catalog. A setting turns the app's update check on or off.",
-    "it": "Le impostazioni dell'app desktop stanno in un file settings.json nella cartella dei dati utente del sistema. Il token di accesso può stare nel localStorage del browser, non nel server Headlamp. L'app desktop può sfogliare e installare plugin dal catalogo Artifact Hub. Un'impostazione attiva o disattiva il controllo degli aggiornamenti dell'app."
+    "en": "Desktop app settings are stored in a settings.json file in the system user data folder. Plugins installed by the user go to the user plugins folder of the desktop app. By default the app checks for updates: a setting or an environment variable can turn the check off, and the check queries the list of releases published on GitHub.",
+    "it": "Le impostazioni dell'app desktop stanno in un file settings.json nella cartella dei dati utente del sistema. I plugin installati dall'utente finiscono nella cartella dei plugin utente dell'app desktop. Per impostazione predefinita l'app controlla gli aggiornamenti: un'impostazione o una variabile d'ambiente può disattivare il controllo, che interroga l'elenco delle release pubblicate su GitHub."
    },
    "cites": [
-    {
-     "blob": "b7b9e1ad68e19ec4940b79f1ab674acaf1ee872f",
-     "lines": "38",
-     "path": "docs/faq.md",
-     "quote": "Headlamp may store the token in the browser"
-    },
     {
      "blob": "8792caf7f0593c3efd4256c4dd5409437d4da88c",
      "lines": "21",
@@ -48,16 +42,22 @@
      "quote": "export const SETTINGS_PATH = path.join("
     },
     {
-     "blob": "dc889341e993ea0ce65c1b9bb263e50f50858f71",
-     "lines": "101",
-     "path": "docs/development/architecture.md",
-     "quote": "The Headlamp Desktop App can browse and install Headlamp Plugins indexed on Artifact Hub."
+     "blob": "3ac31a7d2b05fe7114432e86d1b4fc5c8ac85c91",
+     "lines": "684",
+     "path": "app/electron/main.ts",
+     "quote": "// List from user-installed plugins (user-plugins)"
     },
     {
      "blob": "66a92d3f5565af5be052c8a8769e7086e44319c7",
-     "lines": "20",
+     "lines": "48",
      "path": "app/electron/shouldCheckForAppUpdates.ts",
-     "quote": "Resolves whether application update checks are enabled."
+     "quote": "return environment.HEADLAMP_CHECK_FOR_UPDATES !== 'false';"
+    },
+    {
+     "blob": "3f0c6b85c6ecf3c3e2248e015fc2782225ffef77",
+     "lines": "71",
+     "path": "frontend/src/components/common/ReleaseNotes/ReleaseNotes.tsx",
+     "quote": "const githubReleaseURL = "
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need access to at least one Kubernetes cluster, through a kubeconfig file or a token. What you can do depends on the RBAC permissions of your user.",
-    "it": "Ti serve l'accesso ad almeno un cluster Kubernetes, tramite un file kubeconfig o un token. Cosa puoi fare dipende dai permessi RBAC del tuo utente."
+    "en": "You need access to at least one Kubernetes cluster. In the desktop app the kubeconfig is looked up in the default location or in the one you specify, and the kubeconfig folder is passed to the backend. What you can do depends on the RBAC permissions of your user.",
+    "it": "Ti serve l'accesso ad almeno un cluster Kubernetes. Nell'app desktop il kubeconfig viene cercato nel percorso predefinito oppure in quello che indichi, e la cartella dei kubeconfig viene passata al backend. Cosa puoi fare dipende dai permessi RBAC del tuo utente."
    },
    "cites": [
     {
@@ -76,6 +76,18 @@
      "lines": "61",
      "path": "README.md",
      "quote": "**Make sure** you have a kubeconfig file set up with your favorite clusters and"
+    },
+    {
+     "blob": "3ac31a7d2b05fe7114432e86d1b4fc5c8ac85c91",
+     "lines": "198",
+     "path": "app/electron/main.ts",
+     "quote": "'Path to the kube config file (uses the default kube config location if not specified)',"
+    },
+    {
+     "blob": "3ac31a7d2b05fe7114432e86d1b4fc5c8ac85c91",
+     "lines": "926",
+     "path": "app/electron/main.ts",
+     "quote": "'--kubeconfig-dir',"
     },
     {
      "blob": "b7b9e1ad68e19ec4940b79f1ab674acaf1ee872f",
@@ -174,8 +186,8 @@
       }
      ],
      "text": {
-      "en": "The frontend entry point is `frontend/src/index.tsx`.",
-      "it": "Il punto d'ingresso del frontend è `frontend/src/index.tsx`."
+      "en": "The frontend entry point is the index.tsx file.",
+      "it": "Il punto d'ingresso del frontend è il file index.tsx."
      }
     }
    ],
@@ -250,8 +262,8 @@
       }
      ],
      "text": {
-      "en": "The example plugins are in the plugins/examples folder.",
-      "it": "I plugin di esempio stanno nella cartella plugins/examples."
+      "en": "The example plugins are kept in a dedicated folder of the repository.",
+      "it": "I plugin di esempio sono raccolti in una cartella dedicata del repository."
      }
     }
    ]

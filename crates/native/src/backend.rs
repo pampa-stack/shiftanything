@@ -5120,8 +5120,9 @@ mod tests {
 
     /// The tests' example app (#172): a release nobody cycled is taken for it through the generic
     /// rule on every system, so these tests don't move when a real app gets its receipts. Only for
-    /// the functions that take the app: `start_job`, `prepare_job` and `Command::Cancel` look the
-    /// app up in the catalog, and the tests that go through them stay on [`APP`].
+    /// the functions that take the app, and for `Command::Cancel` and `start_job`, which look it up by id
+    /// (`by_id` finds it in a build for tests). `Command::Configure` replans the apps *of the catalog*,
+    /// which does not list it: the tests that go through that stay on [`APP`].
     const EXAMPLE: &CraftApp = &artcraft_launcher_core::catalog::EXAMPLE_APP;
 
     /// A release of `id` with one file per platform and format, so whichever this machine installs
@@ -5446,12 +5447,6 @@ mod tests {
         backend_for(CraftApp::by_id(APP).unwrap(), root, platform, source)
     }
 
-    /// What the installability answers in `events` said about [`APP`], and which `Latest` and
-    /// `Detected` came with them, in order.
-    fn told(events: Vec<Event>) -> Vec<String> {
-        told_of(APP, events)
-    }
-
     /// A copy of [`APP`] at `version`, installed the way `source` says.
     fn copy_of(version: &str, source: InstallSource, location: &str) -> Installed {
         Installed {
@@ -5500,7 +5495,15 @@ mod tests {
         windows_only.assets.retain(|a| a.name.contains("windows"));
         check_app(app, Some(LatestRelease::Found(windows_only)), Origin::GitHub, app.repo, &backend.shared, &backend.paths, Some(platform));
         assert_eq!(told_of(app.id, backend.poll()), ["installable false", "latest"]);
-        check_app(app, Some(LatestRelease::Found(stable_of(app.id, "0.6.0"))), Origin::GitHub, app.repo, &backend.shared, &backend.paths, Some(platform));
+        check_app(
+            app,
+            Some(LatestRelease::Found(stable_of(app.id, "0.6.0"))),
+            Origin::GitHub,
+            app.repo,
+            &backend.shared,
+            &backend.paths,
+            Some(platform),
+        );
         assert_eq!(told_of(app.id, backend.poll()), ["installable true", "latest"]);
 
         publish_detected(app, None, &backend.shared, Some(platform));
@@ -5561,8 +5564,7 @@ mod tests {
             .lock()
             .unwrap()
             .insert(app.id.to_string(), copy_of("0.4.0", InstallSource::Launcher, "/Applications/ExampleCraft.app"));
-        let installable =
-            |events: Vec<Event>| told_of(app.id, events).into_iter().filter(|t| t.starts_with("installable")).collect::<Vec<_>>();
+        let installable = |events: Vec<Event>| told_of(app.id, events).into_iter().filter(|t| t.starts_with("installable")).collect::<Vec<_>>();
 
         report_partial(app, &backend.shared, &backend.paths, Some(platform));
         assert_eq!(installable(backend.poll()), ["installable true"]);
@@ -6041,22 +6043,21 @@ mod tests {
         assert_eq!(backend.download_size(id), Some(fresh));
     }
 
-    /// Stays on MaterialCraft: `Command::Cancel` looks the app up in the catalog before it throws
-    /// the kept file away, and the example app is in none (#172).
     #[test]
     fn a_kept_download_is_reported_and_can_be_thrown_away() {
         let Some(platform) = native_platform() else {
             return;
         };
         let dir = tempfile::tempdir().unwrap();
-        let mut backend = backend(dir.path(), platform, None);
-        assert_eq!(ready(&mut backend), Some(false));
-        let dest = keep_file(&backend);
-        assert_eq!(ready(&mut backend), Some(true));
+        let mut backend = backend_for(EXAMPLE, dir.path(), platform, None);
+        assert_eq!(ready_for(EXAMPLE, &mut backend), Some(false));
+        let dest = keep_file_for(EXAMPLE, &backend);
+        assert_eq!(ready_for(EXAMPLE, &mut backend), Some(true));
 
-        backend.send(Command::Cancel { app: APP.to_string() });
+        // `Command::Cancel` looks the app up by id: in a build for tests `by_id` finds the example app.
+        backend.send(Command::Cancel { app: EXAMPLE.id.to_string() });
         assert!(!dest.exists());
-        assert_eq!(last_ready(backend.poll()), Some(false));
+        assert_eq!(last_ready_of(EXAMPLE.id, backend.poll()), Some(false));
     }
 
     /// Stays on MaterialCraft: `Command::Configure` replans the apps of the catalog (`replan`), and

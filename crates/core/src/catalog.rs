@@ -678,7 +678,11 @@ mod tests {
         assert!(!SUITE.iter().any(|app| app.id == id), "the public catalog");
         assert!(!crate::curated::NATIVE_APPS.iter().any(|app| app.id == id), "the native recipes");
         assert!(!crate::hosted_catalog::apps().iter().any(|app| app.id == id), "the runtime catalog");
-        assert!(crate::hosted_catalog::apps().iter().all(|app| app.id != id) && !crate::hosted_catalog::apps().iter().any(|app| app.repo == EXAMPLE_APP.repo), "the runtime catalog, by id and by repo");
+        assert!(
+            crate::hosted_catalog::apps().iter().all(|app| app.id != id)
+                && !crate::hosted_catalog::apps().iter().any(|app| app.repo == EXAMPLE_APP.repo),
+            "the runtime catalog, by id and by repo"
+        );
         assert!(crate::details::AppDetails::by_id(id).is_none(), "it has no page");
         assert!(crate::curated::bundled().iter().all(|card| card.id != id), "the signed cards (what the MCP server, search_apps and the pages read)");
         for (name, apps) in [
@@ -733,7 +737,11 @@ mod tests {
     fn the_example_app_takes_a_made_up_package_through_the_generic_rule_on_every_system() {
         use crate::platform::{has_package_for, pick_asset, recipe_platform_verified, reviewed_recipe_on};
         let id = EXAMPLE_APP.id;
-        assert!(EXAMPLE_APP.installs(crate::PackageKind::Dmg) && EXAMPLE_APP.installs(crate::PackageKind::Msi) && EXAMPLE_APP.installs(crate::PackageKind::AppImage));
+        assert!(
+            EXAMPLE_APP.installs(crate::PackageKind::Dmg)
+                && EXAMPLE_APP.installs(crate::PackageKind::Msi)
+                && EXAMPLE_APP.installs(crate::PackageKind::AppImage)
+        );
         assert!(!EXAMPLE_APP.has_separate_nightly_channel());
         let names = [
             "examplecraft-0.5.0-macos-universal.dmg",
@@ -745,7 +753,15 @@ mod tests {
             "examplecraft-0.5.0-freebsd-x86_64.tar.gz",
             "examplecraft-0.5.0-freebsd-aarch64.tar.gz",
         ];
-        let assets = names.iter().map(|&name| crate::Asset { name: name.to_owned(), size: 1 << 20, url: format!("https://github.com/{}/releases/download/v0.5.0/{}", EXAMPLE_APP.repo, name), sha256: None }).collect();
+        let assets = names
+            .iter()
+            .map(|&name| crate::Asset {
+                name: name.to_owned(),
+                size: 1 << 20,
+                url: format!("https://github.com/{}/releases/download/v0.5.0/{}", EXAMPLE_APP.repo, name),
+                sha256: None,
+            })
+            .collect();
         let release = crate::Release { tag: "v0.5.0".into(), version: crate::version::parse("0.5.0"), assets, ..crate::Release::default() };
         for (os, arch, token) in [
             (crate::Os::MacOs, crate::Arch::Arm64, "macos-universal"),
@@ -761,11 +777,15 @@ mod tests {
             let platform = crate::Platform { os, arch };
             assert!(recipe_platform_verified(&[id], platform), "{platform:?}: the generic recipe is verified on every system");
             assert!(!reviewed_recipe_on(&[id], platform), "{platform:?}: no reviewed recipe, so no receipt is ever asked for");
-            let (asset, _) = pick_asset(&release, &[id], platform, platform.download_kinds()).unwrap_or_else(|| panic!("{platform:?}: a made-up package is taken"));
+            let (asset, _) = pick_asset(&release, &[id], platform, platform.download_kinds())
+                .unwrap_or_else(|| panic!("{platform:?}: a made-up package is taken"));
             assert!(asset.name.contains(token), "{platform:?}: took {}", asset.name);
             assert!(has_package_for(&EXAMPLE_APP, &release, platform), "{platform:?}");
         }
-        assert!(crate::platform::offered_on(id, &[id], crate::Platform { os: crate::Os::Linux, arch: crate::Arch::X64 }), "its card may offer an install");
+        assert!(
+            crate::platform::offered_on(id, &[id], crate::Platform { os: crate::Os::Linux, arch: crate::Arch::X64 }),
+            "its card may offer an install"
+        );
         assert_eq!(EXAMPLE_APP.bundle_id(), "ai.storyteller.examplecraft");
         assert_eq!(EXAMPLE_APP.mac_bundle_name(), "ExampleCraft");
         assert!(app_icon_png(id).is_none(), "no icon is kept for it: the launcher never shows it");

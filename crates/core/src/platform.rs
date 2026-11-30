@@ -2443,11 +2443,7 @@ mod tests {
             "examplecraft-0.5.0-linux-aarch64.tar.gz",
         ]);
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
-            assert_eq!(
-                pick_asset(&arm_only_release, &[EXAMPLE], p_x64, &[kind]),
-                None,
-                "x86_64 must never match an aarch64 asset for {kind:?}"
-            );
+            assert_eq!(pick_asset(&arm_only_release, &[EXAMPLE], p_x64, &[kind]), None, "x86_64 must never match an aarch64 asset for {kind:?}");
         }
     }
 }

@@ -42,6 +42,12 @@ impl Backend for Fake {
     }
 }
 
+/// Where the example app's card goes (#172): right after LightCraft's, as the app these scenarios
+/// used to update sat among the others, so cards are above and below it.
+fn example_place() -> usize {
+    SUITE.iter().position(|app| app.id == "lightcraft").expect("LightCraft is in the suite") + 1
+}
+
 struct NoHost;
 impl Host for NoHost {}
 
@@ -139,8 +145,9 @@ fn harness_language(
                 let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), s);
                 // This suite exercises installed-app controls; discovery has its own catalog tests.
                 launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
-                // The tests' example app (#172) has no card in the catalog.
-                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP);
+                // The tests' example app (#172) has no card in the catalog: it takes the place in the list that
+                // the app these scenarios used to update had, below LightCraft with cards above and below it.
+                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, example_place());
                 *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
@@ -222,7 +229,7 @@ fn simplified_chinese_switches_persists_and_keeps_install_actions() {
     assert_eq!(restored.language, "zh-CN");
     h.get_by_label("完成").click();
     h.run_steps(3);
-    h.get_by_label("程序化材质设计");
+    h.get_by_label("动态图形与视觉特效");
     h.get_by_label_contains("上次检查：3 分钟前 · 来源：ArtCraft API");
     h.get_by_label("更新至 0.5.0");
     // Product names stay in English.

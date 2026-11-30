@@ -402,7 +402,7 @@ fn harness_full(
                 };
                 let mut launcher = manager(ui.ctx(), b, s);
                 if example {
-                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP);
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, usize::MAX);
                 }
                 *state = Some(launcher);
             }
@@ -635,7 +635,7 @@ fn versions_harness_for(id: &str, machine: Machine, latest: Option<Release>, ans
                 let settings = Settings { notify: false, preferred_kinds: preferred.clone(), ..Default::default() };
                 let mut launcher = manager(ui.ctx(), Box::new(backend), settings);
                 if example {
-                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP);
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, usize::MAX);
                 }
                 *state = Some(launcher);
             }
@@ -648,7 +648,10 @@ fn versions_harness_for(id: &str, machine: Machine, latest: Option<Release>, ans
     );
     h.run_steps(6);
     if example {
-        assert!(h.query_by_label(&version_actions_label(id)).is_some(), "the example app's card is in the window: it has no page to reach through discovery");
+        assert!(
+            h.query_by_label(&version_actions_label(id)).is_some(),
+            "the example app's card is in the window: it has no page to reach through discovery"
+        );
     } else if h.query_by_label(&version_actions_label(id)).is_none() {
         discover_management(&mut h, id);
     }
@@ -1303,11 +1306,7 @@ fn a_system_package_cant_go_back_and_says_why() {
             installation: None,
         }),
     });
-    ev.push(Event::Latest {
-        app: "examplecraft".into(),
-        latest: LatestRelease::Found(release("examplecraft", "0.4.0", NOW)),
-        from: Origin::GitHub,
-    });
+    ev.push(Event::Latest { app: "examplecraft".into(), latest: LatestRelease::Found(release("examplecraft", "0.4.0", NOW)), from: Origin::GitHub });
     let (mut h, sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     h.state_mut()
         .as_mut()

@@ -42,6 +42,12 @@ impl Backend for Fake {
     }
 }
 
+/// Where the example app's card goes (#172): right after LightCraft's, as the app these scenarios
+/// used to update sat among the others, so cards are above and below it.
+fn example_place() -> usize {
+    SUITE.iter().position(|app| app.id == "lightcraft").expect("LightCraft is in the suite") + 1
+}
+
 struct NoHost;
 impl Host for NoHost {}
 
@@ -139,8 +145,9 @@ fn harness_language(
                 let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), s);
                 // These scenarios exercise management; discovery has separate catalog coverage.
                 launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
-                // The tests' example app (#172) has no card in the catalog.
-                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP);
+                // The tests' example app (#172) has no card in the catalog: it takes the place in the list that
+                // the app these scenarios used to update had, below LightCraft with cards above and below it.
+                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, example_place());
                 *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
@@ -196,7 +203,7 @@ fn georgian_switches_persists_and_keeps_install_actions() {
     // doesn't depend on where the button was last drawn.
     h.get_by_label("მზადაა").click_accesskit();
     h.run_steps(3);
-    h.get_by_label("პროცედურული მასალების დიზაინი");
+    h.get_by_label("მოძრავი გრაფიკა და ეფექტები");
     h.get_by_label_contains("შემოწმდა 3 წუთის წინ · წყარო: ArtCraft API");
     h.get_by_label("განახლება ვერსიამდე 0.5.0");
     // Product names stay in English.

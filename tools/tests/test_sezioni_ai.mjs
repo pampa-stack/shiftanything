@@ -126,6 +126,9 @@ test.after(async () => {
 
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
+// 0.23: la sezione AI è «In arrivo» (non era nella 0.22, accensione in attesa di approvazione): le prove che la attraversano si riprendono da sole quando la voce torna attiva.
+const aiSoon = readFileSync(join(front, 'it.html'), 'utf8').includes('data-section-soon="ai"');
+const skipAi = !chrome ? skip : (aiSoon && 'sezione AI in arrivo nella 0.23: prova ripresa quando la sezione si accende');
 const collator = language => new Intl.Collator(language, {sensitivity: 'base', numeric: true});
 
 for (const language of ['it', 'en']) {
@@ -134,16 +137,16 @@ for (const language of ['it', 'en']) {
     favorites.clear();
     const page = await openPage(language);
     try {
-      // barra: ordine di DESIGN, App attiva, Explain, Creator e Prompticraft spente e focalizzabili con il motivo
+      // barra: ordine di DESIGN, App attiva, AI, Explain, Creator e Prompticraft spente e focalizzabili con il motivo
       const bar = await page.run(`(() => { const nav = document.querySelector('nav.sections'); return {label: nav.getAttribute('aria-label'),
         items: [...nav.querySelectorAll('.section-tab')].map(b => ({text: b.firstChild.textContent, soon: b.querySelector('.soon-tag')?.textContent ?? null, current: b.getAttribute('aria-current'), disabled: b.getAttribute('aria-disabled'), described: b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby')).textContent.length > 0})),
         separatorBefore: nav.querySelector('[role=separator]').nextElementSibling.textContent.startsWith('Prompticraft')}; })()`);
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
       assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
       assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, 'true', 'true', 'true']);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, null, w.soon, w.soon, w.soon]);
-      assert.ok(bar.items.slice(2).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, 'true', 'true', 'true', 'true']);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, w.soon, w.soon, w.soon, w.soon]);
+      assert.ok(bar.items.slice(1).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
       // una voce spenta non cambia sezione e resta focalizzabile
       await page.run(click('[data-section-soon="creator"]'));
@@ -173,7 +176,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: la sezione AI: schede, Installa, Spiegazioni`, {skip, timeout: 900000}, async () => {
+  test(`${language}: la sezione AI: schede, Installa, Spiegazioni`, {skip: skipAi, timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -253,7 +256,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: la sezione AI: i filtri`, {skip, timeout: 900000}, async () => {
+  test(`${language}: la sezione AI: i filtri`, {skip: skipAi, timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -327,7 +330,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: la sezione AI: ricerca, ordinamenti, Preferiti`, {skip, timeout: 900000}, async () => {
+  test(`${language}: la sezione AI: ricerca, ordinamenti, Preferiti`, {skip: skipAi, timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -383,7 +386,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: contrasto, anello di fuoco, finestra stretta`, {skip, timeout: 900000}, async () => {
+  test(`${language}: contrasto, anello di fuoco, finestra stretta`, {skip: skipAi, timeout: 900000}, async () => {
     const page = await openPage(language);
     try {
       await page.run(contrastScript);
@@ -435,7 +438,7 @@ for (const language of ['it', 'en']) {
   });
 }
 
-test('un ai.json rotto non lascia una sezione vuota: la voce AI si spegne e il motivo resta scritto', {skip, timeout: 900000}, async () => {
+test('un ai.json rotto non lascia una sezione vuota: la voce AI si spegne e il motivo resta scritto', {skip: skipAi, timeout: 900000}, async () => {
   aiError = 'E_STELLE: ai-x--y: 1000 stelle, ne servono oltre 1000';
   try {
     const page = await openPage('en');

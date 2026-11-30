@@ -7,7 +7,7 @@ Misurato il 29 novembre 2026 (rifatto dopo l’unione con il ramo base d3785a14:
 | Sistema | Accettano una versione mai provata | Entrano con questa PR | Restano fuori |
 |---|---|---|---|
 | Linux x64, AppImage | 38 (18 + 20) | 18 con ricevuta e ciclo (solo per l'AppImage: i loro `.deb`, `.rpm`, Flatpak e tarball restano sulla regola generica) | 20 (+ MaterialCraft, vedi sotto) |
-| macOS arm64 | 51 (15 + 36) | 11 con ricevuta e ciclo sul MacBook Pro (il DMG; vale anche su Mac Intel, senza ciclo) | 40: 4 Craft non provate sul Pro (sotto) e 36 di terzi |
+| macOS arm64 | 51 (15 + 36) | 11 con ricevuta e ciclo sul MacBook Pro (il DMG; vale anche su Mac Intel, senza ciclo) | 40: 4 Craft senza ciclo con apertura sul Pro (sotto) e 36 di terzi |
 
 Non misurabili (l'ultima release vera non ha un pacchetto per il sistema, quindi non c'è nulla da aumentare): su Linux 14 app (tra cui Ghost Downloader, che ha un cancello senza ricevute, `ghost_downloader_linux_asset`: accetta ogni versione con nome, URL e digest giusti; resta fuori come le altre del gruppo).
 
@@ -36,7 +36,7 @@ Ognuna ha un cancello suo in `pick_asset`, diverso dalla regola generica; nessun
 I cicli Mac si sono fatti il 29 novembre 2026 sul MacBook Pro, a solo testo ([README](README.md#macos), log in [macos/](macos/)). Un'app entra in `mac_receipt_repo` nel cambio che porta il suo log Mac e le sue ricevute, come GridCraft in #104; metterla prima bloccherebbe la sua installazione su Mac.
 
 - **11 con ricevute e ciclo** (`crates/core/src/mac_receipts.rs`): AniCraft, CADCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, PDFCraft, PhotoCraft, TextureCraft, VectorCraft, WordCraft. DMG di partenza e di arrivo con nome, dimensione, digest di GitHub e stato: [mac-cicli.tsv](mac-cicli.tsv).
-- **4 Craft sulla regola generica, non provate sul Pro**, in `mac_receipts::EXEMPT` col motivo: SoundCraft e FilmCraft (l'Info.plist chiede il microfono), LightCraft (chiede di controllare altre app), SolidCraft (alla prima apertura una finestra di sistema, CoreServicesUIAgent; il ciclo si è fermato senza toccarla). Per loro serve un Mac dove un permesso o una finestra di sistema non disturbano nessuno.
+- **4 Craft sulla regola generica, senza ciclo con apertura sul Pro**, in `mac_receipts::EXEMPT` col motivo: SoundCraft e FilmCraft (l'Info.plist chiede il microfono), LightCraft (chiede di controllare altre app), SolidCraft (alla prima apertura una finestra di sistema, CoreServicesUIAgent; il ciclo si è fermato senza toccarla). Per loro serve un Mac dove un permesso o una finestra di sistema non disturbano nessuno.
 - **SolidCraft ha due misure diverse** (#171). La lista delle verificate su macOS arm64 (`verified-platforms.json`) misura il ciclo dei pacchetti del 27 novembre, v0.49.1 → v0.50.0 ([docs/verification/pro-371-macos-artcraft.md](../pro-371-macos-artcraft.md): installazione, aggiornamento, rimozione, SHA-256, firma Developer ID e Gatekeeper), fatto senza aprire l'app (l'avvio è «da verificare»). Le ricevute di #123 misurano il ciclo con l'apertura, e su questo Mac all'apertura è comparsa una finestra di sistema (PR #163). Per questo SolidCraft sta in `EXEMPT` con quel motivo e non con «Not cycled». La ricevuta entra solo con un ciclo con apertura su un Mac dove si può fare.
 - **Già coperte da ricevute Mac**: GridCraft (#104) e Craft Anything (`qualified_mac_dmg_recipe`).
 - **MaterialCraft** ha un DMG `materialcraft-<versione>-macos-universal.dmg` e non è nelle verificate su Mac: è l'app d'esempio senza ricevute dei test (anche in `EXEMPT`).

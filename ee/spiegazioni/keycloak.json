@@ -1,0 +1,297 @@
+{
+ "checked": {
+  "commit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+  "content_sha256": "adff664d2d42c8e6bbc6816c3c66afa2b1aaa7e5e6e6a8a5c3a19d53785b8c8a"
+ },
+ "commit": "e514445f9dcdabc5bdcf67cab56c1e49655de067",
+ "generated_at": "2026-11-29",
+ "id": "keycloak",
+ "model": "claude-haiku-5-5",
+ "release": "26.8.2",
+ "repo": "https://github.com/keycloak/keycloak",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3fd7c6edbc7d5e9c38a9bf6975d0b118e5648939",
+       "lines": "40",
+       "path": "core/src/main/java/org/keycloak/representations/AccessToken.java",
+       "quote": "public class AccessToken extends IDToken {"
+      }
+     ],
+     "text": {
+      "en": "The `AccessToken` class extends `IDToken` and inherits its fields.",
+      "it": "La classe `AccessToken` estende `IDToken`, quindi eredita i suoi campi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9cb4b792eac52df7525e69849405ca3d59610a0",
+       "lines": "48",
+       "path": "core/src/main/java/org/keycloak/TokenVerifier.java",
+       "quote": "public class TokenVerifier<T extends JsonWebToken> {"
+      },
+      {
+       "blob": "a9cb4b792eac52df7525e69849405ca3d59610a0",
+       "lines": "86",
+       "path": "core/src/main/java/org/keycloak/TokenVerifier.java",
+       "quote": "public static final Predicate<JsonWebToken> IS_ACTIVE = new Predicate<JsonWebToken>() {"
+      }
+     ],
+     "text": {
+      "en": "The generic `TokenVerifier` class applies predicates such as `IS_ACTIVE` as checks.",
+      "it": "La classe generica `TokenVerifier` applica predicati come `IS_ACTIVE` come controlli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9cb4b792eac52df7525e69849405ca3d59610a0",
+       "lines": "86-90",
+       "path": "core/src/main/java/org/keycloak/TokenVerifier.java",
+       "quote": "throw new TokenNotActiveException(t, \"Token is not active\");"
+      }
+     ],
+     "text": {
+      "en": "`IS_ACTIVE` throws `TokenNotActiveException` when the token is not active.",
+      "it": "`IS_ACTIVE` lancia `TokenNotActiveException` quando il token non è attivo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3fd7c6edbc7d5e9c38a9bf6975d0b118e5648939",
+       "lines": "43",
+       "path": "core/src/main/java/org/keycloak/representations/AccessToken.java",
+       "quote": "public static final String REALM_ACCESS = \"realm_access\";"
+      }
+     ],
+     "text": {
+      "en": "The access token is described by a dedicated Java class that holds its main information.",
+      "it": "Il token di accesso è descritto da una classe Java dedicata, con le sue informazioni principali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ecfd4430da572b4e623d305e50a780899b29b42",
+       "lines": "51",
+       "path": "docs/guides/ui-customization/themes.adoc",
+       "quote": "bundled with default themes in the JAR file"
+      },
+      {
+       "blob": "1ecfd4430da572b4e623d305e50a780899b29b42",
+       "lines": "53",
+       "path": "docs/guides/ui-customization/themes.adoc",
+       "quote": "To simplify upgrading, do not edit the bundled themes directly."
+      }
+     ],
+     "text": {
+      "en": "The default themes come inside a JAR file in the server and should not be edited directly.",
+      "it": "I temi predefiniti sono inclusi in un file JAR del server e non vanno modificati direttamente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9cb4b792eac52df7525e69849405ca3d59610a0",
+       "lines": "83",
+       "path": "core/src/main/java/org/keycloak/TokenVerifier.java",
+       "quote": "Check for token being neither expired nor used before it gets valid."
+      }
+     ],
+     "text": {
+      "en": "A check confirms that the token is neither expired nor not yet valid.",
+      "it": "Un controllo di validità verifica che il token non sia scaduto né ancora non valido."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7f595d388ae5cd1b37bfe2babcd90d22d4388114",
+       "lines": "19",
+       "path": "docs/guides/ui-customization/quick-theme.adoc",
+       "quote": "bin/kc.[sh|bat] start --features=quick-theme"
+      }
+     ],
+     "text": {
+      "en": "Quick Theme is experimental and is enabled with the `quick-theme` flag when the server starts.",
+      "it": "Il Quick Theme è sperimentale e si attiva con il flag `quick-theme` all'avvio del server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b77932555ac283e7d21bc1f88f74b380b94d2940",
+       "lines": "14",
+       "path": "docs/guides/ui-customization/themes-react.adoc",
+       "quote": "`@keycloak/keycloak-admin-ui`: This is the base theme for the Admin Console."
+      }
+     ],
+     "text": {
+      "en": "The npm package `@keycloak/keycloak-admin-ui` is the base theme of the admin console.",
+      "it": "Il pacchetto npm `@keycloak/keycloak-admin-ui` è il tema base della console di amministrazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ecfd4430da572b4e623d305e50a780899b29b42",
+       "lines": "39",
+       "path": "docs/guides/ui-customization/themes.adoc",
+       "quote": "Change the welcome theme by using the `spi-theme--welcome-theme` option."
+      }
+     ],
+     "text": {
+      "en": "The welcome page theme is chosen with the `spi-theme--welcome-theme` option.",
+      "it": "Il tema della pagina di benvenuto si sceglie con l'opzione `spi-theme--welcome-theme`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2a780b653a801a2f4062cde4d40dc79aac226fb9",
+       "lines": "4",
+       "path": "docs/documentation/server_admin/topics/realms/themes.adoc",
+       "quote": "For a given realm, you can change the appearance of any UI in {project_name} by using themes."
+      }
+     ],
+     "text": {
+      "en": "Each separate space of users and apps, called a realm, can have its own look through themes.",
+      "it": "Ogni spazio separato di utenti e app, chiamato realm, può avere un aspetto suo grazie ai temi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f595d388ae5cd1b37bfe2babcd90d22d4388114",
+       "lines": "10",
+       "path": "docs/guides/ui-customization/quick-theme.adoc",
+       "quote": "is an experimental feature which allows you to quickly and easily create themes with new logos and colors."
+      }
+     ],
+     "text": {
+      "en": "Quick Theme, still experimental, lets you create a theme with a new logo and new colors.",
+      "it": "Il Quick Theme, ancora sperimentale, permette di creare un tema con nuovo logo e nuovi colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7f595d388ae5cd1b37bfe2babcd90d22d4388114",
+       "lines": "27",
+       "path": "docs/guides/ui-customization/quick-theme.adoc",
+       "quote": "PatternFly global CSS variables"
+      }
+     ],
+     "text": {
+      "en": "The colors you choose match the global settings of the PatternFly graphic library.",
+      "it": "I colori scelti corrispondono alle impostazioni globali della libreria grafica PatternFly."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a9cb4b792eac52df7525e69849405ca3d59610a0",
+       "lines": "86-90",
+       "path": "core/src/main/java/org/keycloak/TokenVerifier.java",
+       "quote": "public static final Predicate<JsonWebToken> IS_ACTIVE = new Predicate<JsonWebToken>() {"
+      }
+     ],
+     "text": {
+      "en": "In `TokenVerifier`, the `IS_ACTIVE` predicate rejects tokens that are expired or not yet valid.",
+      "it": "In `TokenVerifier` il predicato `IS_ACTIVE` rifiuta i token non ancora validi o scaduti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c16c80aaf4f07f22c3c0c8154c80c9ffa53aa57",
+       "lines": "47",
+       "path": "docs/documentation/server_admin/topics/clients/oidc/con-token-role-mappings.adoc",
+       "quote": "By default, the realm roles are added to the `realm_access` claim."
+      }
+     ],
+     "text": {
+      "en": "By default, realm roles go into the `realm_access` claim of the access token.",
+      "it": "Il ruolo di realm finisce nel claim `realm_access` del token di accesso, per impostazione predefinita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c16c80aaf4f07f22c3c0c8154c80c9ffa53aa57",
+       "lines": "56",
+       "path": "docs/documentation/server_admin/topics/clients/oidc/con-token-role-mappings.adoc",
+       "quote": "The client roles are added to the `resource_access` token claim by default."
+      }
+     ],
+     "text": {
+      "en": "Client roles are added to the `resource_access` claim by default.",
+      "it": "I ruoli dei client finiscono nel claim `resource_access` per impostazione predefinita."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7fb6e8054e969370aec2e0518be50d2cf06c3947",
+       "lines": "14",
+       "path": "README.md",
+       "quote": "No need to deal with storing users or authenticating users."
+      }
+     ],
+     "text": {
+      "en": "Keycloak adds sign-in to your applications, so you do not have to store user accounts yourself.",
+      "it": "Keycloak aggiunge il login alle tue applicazioni, così non devi tenere tu gli account degli utenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7fb6e8054e969370aec2e0518be50d2cf06c3947",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "Keycloak provides user federation, strong authentication, user management, fine-grained authorization, and more."
+      }
+     ],
+     "text": {
+      "en": "Besides sign-in, Keycloak manages users, secure access and fine-grained permissions.",
+      "it": "Oltre al login, Keycloak gestisce gli utenti, un accesso sicuro e permessi di dettaglio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c16c80aaf4f07f22c3c0c8154c80c9ffa53aa57",
+       "lines": "4-5",
+       "path": "docs/documentation/server_admin/topics/clients/oidc/con-token-role-mappings.adoc",
+       "quote": "When a user authenticates, there are some roles that are added to the access"
+      }
+     ],
+     "text": {
+      "en": "When a user signs in, Keycloak puts the roles they received into the token, a digital ticket the app reads.",
+      "it": "Quando un utente accede, Keycloak mette nel token, cioè un biglietto digitale, i ruoli che ha ricevuto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "26.8.2"
+}

@@ -1,0 +1,100 @@
+DMG photocraft-0.23.0-macos-universal.dmg bytes=274134041 sha256=8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d
+PASS GITHUB DIGEST v0.23.0 photocraft-0.23.0-macos-universal.dmg
+DMG photocraft-0.23.1-macos-universal.dmg bytes=274188048 sha256=606a52917188c65dc71709781180a0e3244e0f3b7f40b2f5b80170e87364420d
+PASS GITHUB DIGEST v0.23.1 photocraft-0.23.1-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.23.0 Dmg https://github.com/storytold/photocraft/releases/download/v0.23.0/photocraft-0.23.0-macos-universal.dmg 274134041 8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d
+PASS OFFICIAL v0.23.1 Dmg https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-macos-universal.dmg 274188048 606a52917188c65dc71709781180a0e3244e0f3b7f40b2f5b80170e87364420d
+NATIVE ORIGIN photocraft GitHub
+PASS OFFICIAL v0.23.0 Dmg https://github.com/storytold/photocraft/releases/download/v0.23.0/photocraft-0.23.0-macos-universal.dmg 274134041 8ca761f3e9af4d932cc6efdd6ecbfa22128153ba30cce955547ca6256e61516d
+BUNDLE <worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app
+PASS NATIVE photocraft install: PhotoCraft installed: 0.23.0; package_bytes=274134041; elapsed=42.416s
+Identifier=ai.storyteller.photocraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.23.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+SYSTEM FOLDER EXISTED BEFORE <user cache>/ai.storyteller.photocraft
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE photocraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app
+PROCESSES 73565 <worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app/Contents/MacOS/PhotoCraft;
+VERSION WHILE OPEN 0.23.0
+WINDOWS [0] id:8822 "PhotoCraft" (1440x900 @ 36,41) screen:0
+TEXT PhotoCraft (pid 73565, ai.storyteller.photocraft)
+TEXT   Window: id:8822 "PhotoCraft" (1440x900 @ 36,41)
+TEXT   Visible elements: 15  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.photocraft (pid 73565)
+TEXT Window: "PhotoCraft", App: PhotoCraft.
+TEXT 
+TEXT 0 standard window PhotoCraft
+TEXT 	1 pop up button Area di lavoro, Value: Essenziali
+TEXT 	2 toggle button (settable) Cerca comandi  (⌘F), Value: 0
+TEXT 	3 toggle button (settable) Modalità aspetto: Scuro, Value: 0
+TEXT 	4 button Nuovo file
+TEXT 	5 button Apri…
+TEXT 	6 button Home
+TEXT 	7 button Impara
+TEXT 	8 container https://getartcraft.com/apps/photocraft
+TEXT 	9 container https://discord.gg/artcraft
+TEXT 	10 container https://github.com/storytold/photocraft
+TEXT 	11 container Apri…
+TEXT 	12 close button
+TEXT 	13 full screen button, Secondary Actions: zoom the window
+TEXT 	14 minimize button
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN photocraft ArtCraftApi
+OFFERED v0.23.1 newer_without_package=None
+PASS OFFICIAL v0.23.1 Dmg https://github.com/storytold/photocraft/releases/download/v0.23.1/photocraft-0.23.1-macos-universal.dmg 274188048 606a52917188c65dc71709781180a0e3244e0f3b7f40b2f5b80170e87364420d
+BUNDLE <worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app
+PASS NATIVE photocraft update: PhotoCraft updated to 0.23.1; package_bytes=274188048; elapsed=91.311s
+Identifier=ai.storyteller.photocraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.23.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE photocraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app
+PROCESSES 79366 <worktree>/.proof123mac/profile-photocraft.PI5gxKvo/Applications/PhotoCraft.app/Contents/MacOS/PhotoCraft;
+VERSION WHILE OPEN 0.23.1
+WINDOWS [0] id:8836 "PhotoCraft" (1440x900 @ 36,41) screen:0
+TEXT PhotoCraft (pid 79366, ai.storyteller.photocraft)
+TEXT   Window: id:8836 "PhotoCraft" (1440x900 @ 36,41)
+TEXT   Visible elements: 15  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.photocraft (pid 79366)
+TEXT Window: "PhotoCraft", App: PhotoCraft.
+TEXT 
+TEXT 0 standard window PhotoCraft
+TEXT 	1 pop up button Area di lavoro, Value: Essenziali
+TEXT 	2 toggle button (settable) Cerca comandi  (⌘F), Value: 0
+TEXT 	3 toggle button (settable) Modalità aspetto: Scuro, Value: 0
+TEXT 	4 button Nuovo file
+TEXT 	5 button Apri…
+TEXT 	6 button Home
+TEXT 	7 button Impara
+TEXT 	8 container https://getartcraft.com/apps/photocraft
+TEXT 	9 container https://discord.gg/artcraft
+TEXT 	10 container https://github.com/storytold/photocraft
+TEXT 	11 container Apri…
+TEXT 	12 close button
+TEXT 	13 full screen button, Secondary Actions: zoom the window
+TEXT 	14 minimize button
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE photocraft remove: PhotoCraft was removed; package_bytes=0; elapsed=0.110s
+SYSTEM FOLDER KEPT (it existed before) <user cache>/ai.storyteller.photocraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE photocraft, private Trash and synthetic data preserved

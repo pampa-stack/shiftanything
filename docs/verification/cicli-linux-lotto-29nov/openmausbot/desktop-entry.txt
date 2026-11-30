@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenMausBot
+Comment=Chat with a team of AI assistants
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/openmausbot/profile/Applications/OpenMausBot-0.1.186-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=com.openmausbot.app
+X-ArtCraft-Launcher=true

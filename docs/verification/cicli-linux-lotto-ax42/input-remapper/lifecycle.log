@@ -1,0 +1,101 @@
+2026-11-29T21:34:20+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=55165620224
+DIGESTS launcher=sha256sum=github f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+OFFICIAL 2.2.0 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.0/input-remapper-2.2.0.deb bytes=486522 sha256=f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED input-remapper refuse-install 1105 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+OFFICIAL 2.2.0 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.0/input-remapper-2.2.0.deb bytes=486522 sha256=f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+DETECTED before install: None None
+Use 'apt autoremove' to remove them.
+Suggested packages:
+9 upgraded, 151 newly installed, 0 to remove and 65 not upgraded.
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+unlink: cannot unlink '/etc/systemd/system/input-remapper.service': No such file or directory
+unlink: cannot unlink '/etc/systemd/system/default.target.wants/input-remapper-daemon.service': No such file or directory
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart cron.service fwupd.service multipathd.service polkit.service rsyslog.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-timesyncd.service systemd-udevd.service udisks2.service
+ systemctl restart ModemManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+User sessions running outdated binaries:
+ qa @ session #415: chainner[41738,41741]
+ qa @ session #417: chainner[42347,42352,43666,43674], python3.11[42460,43705]
+ qa @ session #582: chainner[53985,53989,56154,56167], python3.11[54068,56198]
+ qa @ session #811: sshd[70172]
+ qa @ user manager service: at-spi-bus-laun[41525], python3.11[41768], systemd[38858]
+DETECTED after install: Some(Version { major: 2, minor: 2, patch: 0 }) Deb "/usr/bin/input-remapper-gtk"
+DPKG input-remapper 2.2.0 input-remapper-2.2.0.deb bytes=486522 sha256=f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+PASS input-remapper install 68691 ms "Input Remapper installed: 2.2.0"
+DIGESTS launcher=sha256sum=github f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+OFFICIAL 2.2.0 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.0/input-remapper-2.2.0.deb bytes=486522 sha256=f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+DETECTED before open-old: Some("2.2.0") Some((Deb, "/usr/bin/input-remapper-gtk"))
+PASS input-remapper open-old 5050 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=707000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194311 title=Input Remapper
+DIGESTS launcher=sha256sum=github 6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+OFFICIAL 2.2.1 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.1/input-remapper-2.2.1.deb bytes=222972 sha256=6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+DIGESTS launcher=sha256sum=github f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+OFFICIAL 2.2.0 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.0/input-remapper-2.2.0.deb bytes=486522 sha256=f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+DETECTED before refuse-update: Some("2.2.0") Some((Deb, "/usr/bin/input-remapper-gtk"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED input-remapper refuse-update 789 ms still Some("2.2.0"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+OFFICIAL 2.2.1 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.1/input-remapper-2.2.1.deb bytes=222972 sha256=6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+DIGESTS launcher=sha256sum=github f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+OFFICIAL 2.2.0 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.0/input-remapper-2.2.0.deb bytes=486522 sha256=f880fe7d3593f53e6433fef39a5b36e9aca17d9efee1ba6f9ff28b27cba50df2
+DETECTED before update: Some("2.2.0") Some((Deb, "/usr/bin/input-remapper-gtk"))
+Use 'apt autoremove' to remove them.
+1 upgraded, 1 newly installed, 0 to remove and 65 not upgraded.
+dpkg: warning: unable to delete old directory '/usr/local/lib': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/local': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/logging/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/ipc/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/injection/mapping_handlers/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/injection/macros/tasks/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/injection/macros/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/injection/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/gui/messages/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/gui/components/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/gui/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/configs/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/bin/__pycache__': Directory not empty
+dpkg: warning: unable to delete old directory '/usr/lib/python3/dist-packages/inputremapper/__pycache__': Directory not empty
+unlink: cannot unlink '/etc/systemd/system/input-remapper.service': No such file or directory
+unlink: cannot unlink '/etc/systemd/system/default.target.wants/input-remapper-daemon.service': No such file or directory
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+User sessions running outdated binaries:
+ qa @ session #415: chainner[41738,41741]
+ qa @ session #417: chainner[42347,42352,43666,43674], python3.11[42460,43705]
+ qa @ session #582: chainner[53985,53989,56154,56167], python3.11[54068,56198]
+ qa @ session #811: sshd[70172]
+ qa @ user manager service: at-spi-bus-laun[41525], python3.11[41768], systemd[38858]
+DETECTED after update: Some(Version { major: 2, minor: 2, patch: 1 }) Deb "/usr/bin/input-remapper-gtk"
+DPKG input-remapper 2.2.1 input-remapper-2.2.1.deb bytes=222972 sha256=6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+PASS input-remapper update 8784 ms "Input Remapper updated to 2.2.1"
+DIGESTS launcher=sha256sum=github 6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+OFFICIAL 2.2.1 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.1/input-remapper-2.2.1.deb bytes=222972 sha256=6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+DETECTED before open-new: Some("2.2.1") Some((Deb, "/usr/bin/input-remapper-gtk"))
+PASS input-remapper open-new 5049 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=707000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194311 title=Input Remapper
+DIGESTS launcher=sha256sum=github 6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+OFFICIAL 2.2.1 Deb https://github.com/sezanzeb/input-remapper/releases/download/2.2.1/input-remapper-2.2.1.deb bytes=222972 sha256=6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2
+DETECTED before remove: Some("2.2.1") Some((Deb, "/usr/bin/input-remapper-gtk"))
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 1 to remove and 65 not upgraded.
+Removing input-remapper (2.2.1) ...
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/logging' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/ipc' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/injection/mapping_handlers' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/injection/macros/tasks' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/gui/messages' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/gui/components' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/configs' not empty so not removed
+dpkg: warning: while removing input-remapper, directory '/usr/lib/python3/dist-packages/inputremapper/bin' not empty so not removed
+PASS input-remapper remove 4433 ms "Input Remapper was removed"
+find: ‘/home/qa/.dbus’: Permission denied

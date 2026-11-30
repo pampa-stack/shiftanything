@@ -69,17 +69,21 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     let versions = [
-        ("photocraft", "0.5.0"),
+        // MaterialCraft and LightCraft wait for updates: on macOS PhotoCraft and EffectCraft install
+        // only a disk image with a receipt (#123), and LightCraft stays on the generic rule on Mac
+        // until it has receipts (#123). SoundCraft, on the same generic rule, is the app with a
+        // download only (a release, nothing installed); CADCraft is the one with no release.
+        ("materialcraft", "0.5.0"),
         ("vectorcraft", "0.7.0"),
         ("filmcraft", "0.4.0"),
-        ("lightcraft", "0.4.0"),
+        ("effectcraft", "0.4.0"),
         ("pdfcraft", "0.4.0"),
-        ("effectcraft", "0.6.0"),
+        ("lightcraft", "0.6.0"),
         ("designcraft", "0.4.0"),
         ("wordcraft", "0.3.0"),
         ("deckcraft", "0.3.0"),
         ("gridcraft", "0.3.0"),
-        ("cadcraft", "0.3.0"),
+        ("soundcraft", "0.3.0"),
     ];
     for (i, (id, v)) in versions.iter().enumerate() {
         ev.push(Event::Latest {
@@ -88,10 +92,11 @@ fn events() -> Vec<Event> {
             from: Origin::ArtCraftApi,
         });
     }
-    ev.push(Event::Latest { app: "soundcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
-    let installed = [("photocraft", "0.4.1"), ("lightcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("effectcraft", "0.5.0")];
+    ev.push(Event::Latest { app: "cadcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
+    let installed = [("materialcraft", "0.4.1"), ("effectcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("lightcraft", "0.5.0")];
     for app in &SUITE {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
@@ -187,7 +192,7 @@ fn japanese_switches_persists_and_keeps_install_actions() {
     assert_eq!(restored.language, "ja");
     h.get_by_label("完了").click();
     h.run_steps(3);
-    h.get_by_label("画像編集");
+    h.get_by_label("プロシージャルマテリアルの作成");
     h.get_by_label_contains("最終確認: 3 分前 · 取得元: ArtCraft API");
     h.get_by_label("0.5.0 に更新");
     // Product names stay in English.
@@ -205,7 +210,7 @@ fn japanese_switches_persists_and_keeps_install_actions() {
             _ => vec![],
         })
         .collect();
-    assert_eq!(installs, ["photocraft", "effectcraft"]);
+    assert_eq!(installs, ["lightcraft", "materialcraft"]);
 
     let (mut table, _) = harness_language(ViewMode::Table, egui::Theme::Light, true, &restored.language);
     table.run_steps(6);

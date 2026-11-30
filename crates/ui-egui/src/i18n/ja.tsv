@@ -652,7 +652,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Comparison data unavailable	比較データを利用できません
 	Complete requirements first, then documented coverage and name.	必須要件の充足を優先し、次に文書化された対応範囲、名前の順に並べます。
 	Confirmed	確認済み
-	Coverage counts confirmed features only. Partial and unverified remain separate.	対応範囲には、確認済みの機能だけを数えます。一部対応と未検証は別に扱います。
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	対応範囲は、状態が文書化されている機能のうち、確認済みのものを数えます。見つからなかった機能は「要確認」として表示され、対応範囲を下げません。
+	To verify: {n}	要確認: {n}
 	Documented coverage	文書化された対応範囲
 	Evidence checked	確認した根拠
 	Features to compare	比較する機能
@@ -715,3 +716,10 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Favorites	お気に入り
 	Add to favorites	お気に入りに追加
 	Remove from favorites	お気に入りから削除
+	From your system's software sources	システムのソフトウェアソースから
+	Origin can't be told	入手元を特定できません
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} はシステムのソフトウェアソース（{origin}）からインストールされています。ArtCraft Launcher は apt に任せます。更新や削除は apt で行ってください。
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} はシステムパッケージとしてインストールされていますが、ここでは apt にパッケージリストがありません（apt update が実行されていません）。そのため ArtCraft Launcher は入手元を特定できず、手を加えません。apt update を実行してから、もう一度確認してください。
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにもこのバージョンがないシステムパッケージとしてインストールされています（ソースには別のバージョンがあります）。ArtCraft Launcher はソース由来か手動インストールかを特定できないため、手を加えません。更新や削除は apt で行ってください。
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} はシステムパッケージとしてインストールされていますが、apt が入手元を返さなかったため、ArtCraft Launcher は手を加えません。もう一度試すか、apt で更新または削除してください。
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにも正確なバージョンがないシステムパッケージとしてインストールされていますが、あるソースに同じバージョン番号で別のリビジョンがあります。ArtCraft Launcher はどちらか特定できないため、手を加えません。更新や削除は apt で行ってください。

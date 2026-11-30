@@ -1,10 +1,10 @@
-# Design: sezioni nuove di Sh*ftAnything (App · AI · EE · Creator · Prompticraft)
+# Design: sezioni nuove di Sh*ftAnything (App · AI · Explain · Creator · Prompticraft)
 
 Fase 2b della pipeline per [#119](https://github.com/pampa-stack/shiftanything/issues/119), con
 [#114](https://github.com/pampa-stack/shiftanything/issues/114) (sezione AI),
 [#118](https://github.com/pampa-stack/shiftanything/issues/118) (Starter kit) e
-[#120](https://github.com/pampa-stack/shiftanything/issues/120) (EE). Pampa ha guardato la tela
-il 29 novembre 2026 e ha deciso due cose: la barra va in ordine **App · AI · EE · Creator | Prompticraft**
+[#120](https://github.com/pampa-stack/shiftanything/issues/120) (Explain). Pampa ha guardato la tela
+il 29 novembre 2026 e ha deciso due cose: la barra va in ordine **App · AI · Explain · Creator | Prompticraft**
 e il nome della prima app di Prompticraft è **ExplainCraft** (prima di renderlo pubblico va finito il
 controllo del marchio, vedi [Nome ExplainCraft](#nome-explaincraft)).
 
@@ -27,7 +27,7 @@ Ogni schermata ha due frame: desktop a 1440 px (colonna di sinistra) e finestra 
 | 04 | AI: finestra «dove installare» | `CIx58kGSuB` (in un progetto) | `FOZHSAb3us` (globale) |
 | 05 | App: finestra di installazione, 3 casi | `pxYWImZukM` | `eCV95BZM57` |
 | 06 | AI: Starter kit | `a-b7ctI9_f` (livello 1, con stato d'errore) | `q9lAemEwq0` (livello 2) |
-| 07 | EE: spiegazione di Handy | `ARw57P0JBv` (base) | `QdePO2CWeg` (avanzato) |
+| 07 | Explain: spiegazione di Handy | `ARw57P0JBv` (base) | `QdePO2CWeg` (avanzato) |
 | 08 | Prompticraft con ExplainCraft | `0ibwk-ELcL` | `kA74gbLXpQ` |
 | 09 | Creator, segnaposto | `HRRE5uDiAV` | `mF9y-gzd00` |
 
@@ -40,13 +40,13 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
   dai file di design su VPS2 (`/mnt/dati/lavori/doop-design/`, versione in `media-provenance.json`).
 - **Struttura uguale in ogni sezione:** barra delle sezioni (46 px), barra degli strumenti con le
   schede della sezione, colonna di sinistra da 214 px, contenuto, barra di stato (26 px).
-- **Stesso catalogo unico e stessa sentinella notturna** per App, AI ed EE (#114, #120).
+- **Stesso catalogo unico e stessa sentinella notturna** per App, AI ed Explain (#114, #120).
 - **Ogni azione che installa passa da una finestra di conferma.** Non parte niente con un solo clic
   sulla scheda.
 
 ## Barra delle sezioni (01)
 
-- Voci in ordine: **App · AI · EE · Creator | Prompticraft**. Prima le sezioni che funzionano;
+- Voci in ordine: **App · AI · Explain · Creator | Prompticraft**. Prima le sezioni che funzionano;
   Creator, ancora vuota, viene dopo perché una voce spenta non deve aprire la barra; Prompticraft
   sta dopo una riga verticale perché sono le app di Promptica e non un catalogo di terzi.
 - Creator ha l'etichetta «In arrivo» accanto al nome.
@@ -88,7 +88,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
   «Alternativa a» diventa «Funziona con» (i programmi supportati); «Dimensione download» diventa
   «Si installa» (nel progetto o globale) oppure «Installato» con il posto e la versione. Il tasto
   principale ha gli stessi stati delle App: Installa, Installato · Gestisci (verde), Aggiorna a x.y (giallo).
-- **Testo per principianti o da esperti:** un selettore «Spiegazioni: Principiante | Esperto» in alto
+- **Testo per principianti o da esperti:** un selettore «Spiegazioni: Principiante | Intermedio | Esperto» in alto
   a destra cambia il testo di tutte le schede insieme. Il livello della voce («Principiante»,
   «Intermedio», «Esperto») è un'altra cosa: è l'etichetta sulla scheda e uno dei filtri.
 - **I 5 filtri** (in più c'è il segmento Tutto · Repo · MCP · Skill, come Tutte · Base · Avanzate nelle App):
@@ -123,7 +123,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - Scheda «Starter kit» della sezione AI. La colonna di sinistra elenca i **percorsi per obiettivo**:
   Inizia con Claude Code, Automatizza la tua azienda, Agenti che lavorano da soli, Siti e pagine web,
   Documenti e ricerca, Codice più sicuro. A 900 px la colonna diventa il menu «Percorso per obiettivo».
-- Ogni percorso ha **3 livelli** (Principiante, Intermedio, Avanzato) e **da 3 a 5 voci in ordine**.
+- Ogni percorso ha **3 livelli** (Principiante, Intermedio, Esperto) e **da 3 a 5 voci in ordine**.
   Ogni voce mostra numero, icona, nome, tipo, perché serve e stato: «Da installare» oppure
   «✓ Già installato» (verde, con la spunta).
 - **«Installa tutto il livello · n»** installa solo le voci mancanti, una alla volta, e usa la
@@ -136,7 +136,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - Testi nostri (#118). Riusa: `.kits-panel`, `.kit-tabs`, `.seg`. Il componente nuovo è la riga del
   passo (motivo: oggi i kit sono una tabella di confronto, non una sequenza numerata).
 
-## EE · Explain Everything (07)
+## Explain (07)
 
 - Schede: Spiega · Preferiti · Cronologia. **Ricerca per nome** di un'app, di un repo o di un link
   GitHub. I risultati sono divisi in «Dal catalogo · spiegazione pronta» e «Fuori dal catalogo · da
@@ -167,7 +167,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - **Attribuzione sempre visibile:** nella scheda, nella colonna di destra e nella finestra
   «Informazioni» dell'app, con il link al repo originale e la licenza.
 - **«Installa con un clic»** fa tre cose: scarica l'app firmata (stesso controllo SHA256 del catalogo),
-  prepara il motore (Ollama se c'è, altrimenti chiede la chiave dell'utente) e la collega a EE.
+  prepara il motore (Ollama se c'è, altrimenti chiede la chiave dell'utente) e la collega a Explain.
 - Il posto accanto resta vuoto, con la scritta «Prossima app di Promptica»: niente app inventate.
 - **Community:** Discord e Reddit sono tasti spenti, tratteggiati, con scritto «In arrivo» e senza
   indirizzo.
@@ -177,6 +177,16 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 Segnaposto: lo scheletro della sezione (colonna, tre schede vuote) sbiadito sotto un riquadro con
 «In arrivo», una frase su cosa sarà, «Avvisami quando apre» (l'avviso arriva negli annunci dell'app,
 nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda finta.
+
+## Decisioni di Pampa del 30 novembre 2026
+
+- **Livelli: tre ovunque.** Principiante, Intermedio ed Esperto, con gli stessi nomi, nel selettore
+  delle spiegazioni della sezione AI, nel livello di ogni voce (etichetta e filtro) e nello Starter kit.
+  Le tavole 03 su Doop mostrano solo Principiante ed Esperto: la variante Intermedio è da disegnare.
+- **Classifica AI** (#134) e **voci AI nell'elenco firmato e in `search_apps`** (#133) vanno avanti
+  come nella sezione App.
+- **SH*FTER: la percentuale resta com'è**, anche con una sola funzione provata: la regola non
+  cambia (#85).
 
 ## Stati vuoti ed errori
 
@@ -188,8 +198,8 @@ nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda
 | Finestra «dove installare» | Nessun programma trovato | Caselle tutte spente e un messaggio «Installa prima uno di questi programmi»; il tasto Installa è spento con il motivo |
 | Finestra «dove installare» | Cartella non scrivibile | Messaggio rosso sotto il percorso; il tasto Installa resta spento |
 | Starter kit | Errore a metà | Riquadro rosso con `role="alert"` (06) |
-| EE | Repo fuori dal catalogo, ExplainCraft non installato | Rimando a ExplainCraft (07) |
-| EE | Spiegazione non ancora pronta per la release nuova | Si mostra quella della release prima, con la data, e l'etichetta «In aggiornamento» |
+| Explain | Repo fuori dal catalogo, ExplainCraft non installato | Rimando a ExplainCraft (07) |
+| Explain | Spiegazione non ancora pronta per la release nuova | Si mostra quella della release prima, con la data, e l'etichetta «In aggiornamento» |
 | Creator | Sezione non aperta | Segnaposto (09) |
 
 ## Finestra stretta (900 px)
@@ -201,7 +211,7 @@ nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda
 - **Finestre di conferma:** larghe al massimo 600 px, con 16 px di margine. Le App mettono i tre casi
   su due colonne.
 - **Starter kit:** il menu dei percorsi al posto della colonna; i tre livelli in fila sotto.
-- **EE:** la ricerca va nella barra degli strumenti; Codice e Design system affiancati sotto la Logica.
+- **Explain:** la ricerca va nella barra degli strumenti; Codice e Design system affiancati sotto la Logica.
 - **Prompticraft:** la scheda a sinistra, l'attribuzione a destra, la community in una riga sotto.
 
 ## Accessibilità
@@ -244,17 +254,17 @@ Calcolo WCAG fatto sui valori dei token:
 ## Testi IT / EN da tradurre
 
 Testi nuovi principali; le schede e i testi già presenti in `it.html` / `en.html` restano. Le
-spiegazioni delle voci (principiante ed esperto) e quelle di EE si scrivono in tutte e due le lingue
+spiegazioni delle voci (principiante, intermedio ed esperto) e quelle di Explain si scrivono in tutte e due le lingue
 nel catalogo.
 
 | Italiano | English |
 |---|---|
-| App · AI · EE · Creator · Prompticraft | App · AI · EE · Creator · Prompticraft |
+| App · AI · Explain · Creator · Prompticraft | App · AI · Explain · Creator · Prompticraft |
 | In arrivo | Coming soon |
 | Installati · n | Installed · n |
 | Starter kit | Starter kits |
 | Cerca repo, MCP o skill… | Search repos, MCP servers or skills… |
-| Spiegazioni: Principiante · Esperto | Explanations: Beginner · Expert |
+| Spiegazioni: Principiante · Intermedio · Esperto | Explanations: Beginner · Intermediate · Expert |
 | Tutto · Repo · MCP · Skill | All · Repos · MCP · Skills |
 | Categoria · Autore · Stelle · Livello · Programma supportato | Category · Author · Stars · Level · Supported app |
 | Oltre 1.000 stelle | Over 1,000 stars |
@@ -270,7 +280,7 @@ nel catalogo.
 | Per chi installarla · Solo per me · Per tutti gli utenti | Who to install it for · Just for me · For all users |
 | Questo pacchetto installa sempre per tutti gli utenti | This package always installs for all users |
 | Percorsi per obiettivo | Paths by goal |
-| Principiante · Intermedio · Avanzato | Beginner · Intermediate · Advanced |
+| Principiante · Intermedio · Esperto | Beginner · Intermediate · Expert |
 | Installa tutto il livello · n | Install the whole level · n |
 | Fermato al passo n · Riprova dal passo n | Stopped at step n · Retry from step n |
 | Spiega · Cronologia | Explain · History |
@@ -306,11 +316,9 @@ Controllo del 29 novembre 2026 secondo `standards/naming.md` di storytold/craft-
 | USPTO, EUIPO/TMview, WIPO Global Brand Database | **Non eseguiti.** Le API rifiutano gli script, e il browser senza finestra restituisce 0 risultati anche per «minecraft», quindi quel risultato non vale |
 | Somiglianza con le «Craft» di ArtCraft | Rischio da valutare: il suffisso «-Craft» è quello della Craft App Suite di ArtCraft. `docs/brand/LICENSE-brand.txt` protegge il nome ArtCraft e vieta di far pensare che ArtCraft sostenga altri prodotti |
 
-**Decisione:** ExplainCraft va bene come nome di lavoro, dentro l'app e nei documenti. Prima di
-pubblicarlo servono le tre ricerche nei registri, fatte a mano da un browser vero, e una frase
-nella scheda che dica che ExplainCraft non è un prodotto ArtCraft. Per la regola 5 («se non è chiaro,
-no») finché quelle ricerche mancano il nome non esce. Lo stesso controllo vale per «Prompticraft».
-Esito registrato anche in `docs/feature-names.md`.
+**Decisione:** ExplainCraft va bene come nome. Aggiornamento del 29 novembre 2026: la regia ha controllato ExplainCraft e Prompticraft su TMview e sono liberi. La sezione
+che spiega app e repo si chiama **Explain** (scelta di Pampa): il nome lungo con cui era stata pensata è un marchio registrato di un terzo (EUIPO 018948686, Promethean Limited,
+classi 9 e 42) e non va scritto in nessun testo visibile. Resta nella scheda dell'app una frase che dica che ExplainCraft non è un prodotto ArtCraft. Esito in `docs/feature-names.md`.
 
 ## Token e componenti nuovi della tela
 
@@ -386,5 +394,5 @@ sopra. Gli altri 7 esistono già e cambiano poco o niente.
 ## Fuori da questo documento
 
 Il codice, le traduzioni complete e il catalogo AI si fanno nei passi di #114 (1 catalogo e schede,
-2 installa / aggiorna / elimina con la finestra, 3 installati, 4 Starter kit), in #120 per EE e in
+2 installa / aggiorna / elimina con la finestra, 3 installati, 4 Starter kit), in #120 per Explain e in
 un ticket da aprire per Prompticraft ed ExplainCraft.

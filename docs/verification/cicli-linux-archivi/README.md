@@ -100,6 +100,12 @@ vero del motore nativo (`NativeBackend`): installa la versione precedente, apri,
 - **Aggiornamento con l'app aperta.** Non provato: il processo gira da `/tmp/Cardinal/Cardinal`, non dalla cartella dell'app, e il controllo «app in esecuzione» non lo collegherebbe a questa cartella.
 - **Tempi.** Installazione 2,5-3,5 minuti, aggiornamento 3-4,5 minuti (6 giri), sulla macchina di prova (carico medio circa 10).
 
+## Non verificate
+
+- **eSearch** (15.8.0, `.tar.gz` con cartella `eSearch-15.8.0-linux-x64/`, 372 MB, programma `e-search`): nel guest, con `--no-sandbox`, parte (7 processi dopo 45 secondi) ma non mostra nessuna finestra: l'app resta
+  nella barra di sistema e aspetta la scorciatoia della cattura schermo. Una finestra di 1279×799 esiste per il server grafico ma non è visibile (l'unica visibile è quella del gestore di finestre, cattura vuota).
+  Senza finestra non c'è niente da catturare e leggere: non verificata, nessuna ricetta. L'app è GPL-3.0: non ne abbiamo letto il sorgente. Provata solo la 15.8.0.
+
 ## Come sono stati fatti i cicli
 
 Ambiente: contenitore Docker Ubuntu 24.04 ([Dockerfile.min](ambiente/Dockerfile.min)) con Xvfb, xfwm4 e **solo pacchetti dello stock desktop**

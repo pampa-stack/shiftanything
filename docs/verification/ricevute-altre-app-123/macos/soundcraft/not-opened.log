@@ -1,0 +1,22 @@
+DMG soundcraft-0.20.1-macos-universal.dmg bytes=31443399 sha256=eb1dd392d7c3867b569aa9e08c016427096800016ff33f8f4e0192e43d9e6c0b
+PASS GITHUB DIGEST v0.20.1 soundcraft-0.20.1-macos-universal.dmg
+DMG soundcraft-0.21.0-macos-universal.dmg bytes=46520375 sha256=68699f641ca74ff05217257b116444a672d4a9d44759788eb71d68554bbce752
+PASS GITHUB DIGEST v0.21.0 soundcraft-0.21.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.20.1 Dmg https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-macos-universal.dmg 31443399 eb1dd392d7c3867b569aa9e08c016427096800016ff33f8f4e0192e43d9e6c0b
+PASS OFFICIAL v0.21.0 Dmg https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-macos-universal.dmg 46520375 68699f641ca74ff05217257b116444a672d4a9d44759788eb71d68554bbce752
+NATIVE ORIGIN soundcraft GitHub
+PASS OFFICIAL v0.20.1 Dmg https://github.com/storytold/soundcraft/releases/download/v0.20.1/soundcraft-0.20.1-macos-universal.dmg 31443399 eb1dd392d7c3867b569aa9e08c016427096800016ff33f8f4e0192e43d9e6c0b
+BUNDLE <worktree>/.proof123mac/profile-soundcraft.rH53Arqp/Applications/SoundCraft.app
+PASS NATIVE soundcraft install: SoundCraft installed: 0.20.1; package_bytes=31443399; elapsed=6.875s
+Identifier=ai.storyteller.soundcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-soundcraft.rH53Arqp/Applications/SoundCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.20.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: NSMicrophoneUsageDescription 
+BUNDLE helpers: none
+NOT OPENED ON THIS MAC install: its Info.plist asks for a protected resource

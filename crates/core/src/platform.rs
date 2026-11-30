@@ -445,6 +445,22 @@ fn receipted_package<'a>(
     Some(kinds.contains(&kind).then(|| release.assets.iter().find(|asset| receipted(repo, release, asset)).map(|asset| (asset, kind))).flatten())
 }
 
+/// For an app of the AX42 lot (`crate::linux_lot`) on Linux x86_64, its package with a receipt in `release`: a
+/// third-party Debian package or AppImage, only that file (docs/install-sources.md). `None` when the app or the
+/// platform is not the lot's, so every other system goes by the rule it had.
+fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if platform != (Platform { os: Os::Linux, arch: Arch::X64 }) {
+        return None;
+    }
+    let recipe = crate::linux_lot::recipe(stems)?;
+    Some(
+        kinds
+            .contains(&recipe.kind)
+            .then(|| release.assets.iter().find(|asset| crate::linux_lot::asset_matches(recipe, release, asset)).map(|asset| (asset, recipe.kind)))
+            .flatten(),
+    )
+}
+
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
 /// platform's tokens in order (native before emulated).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -457,6 +473,9 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
 
     if !recipe_platform_verified(stems, platform) {
         return None;
+    }
+    if let Some(picked) = lot_package(release, stems, platform, kinds) {
+        return picked;
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return umi_ocr_archive(release, kinds);
@@ -474,6 +493,7 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         return picked;
     }
     if platform.os == Os::Linux
+        && (platform.arch == Arch::X64 || !crate::release::linux_lot_appimage(stems))
         && let Some(app) = crate::release::qualified_linux_appimage_recipe(stems)
             .or_else(|| [crate::curated::GHOST_DOWNLOADER, crate::curated::HANDY].iter().find(|app| stems.contains(&app.id)))
     {
@@ -712,6 +732,16 @@ pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, 
         .iter()
         .filter_map(|asset| parse_asset_name(&asset.name, stems).map(|name| (asset, name)))
         .filter(|(asset, name)| {
+            // Linux x64 AppImages of the apps whose cycle has a receipt (#123). Only this format: the
+            // distro packages, Flatpak and tarballs of the same release go by the generic rule below.
+            // The receipt is looked up by every stem the app's files may carry (its former ids too).
+            if platform.os == Os::Linux
+                && platform.arch == Arch::X64
+                && name.kind == PackageKind::AppImage
+                && let Some(repo) = stems.iter().find_map(|id| crate::release::linux_receipt_repo(id))
+            {
+                return crate::release::reviewed_linux_receipt_asset(repo, release, asset);
+            }
             if name.kind == PackageKind::MacZip {
                 return crate::release::godot_mac_asset(release, asset);
             }
@@ -795,19 +825,68 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
                 || stems.iter().any(|id| crate::release::mac_receipt_repo(id).is_some())
         }
         Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
-        Os::Linux => crate::release::qualified_linux_appimage_recipe(stems).is_some(),
+        Os::Linux => {
+            crate::release::qualified_linux_appimage_recipe(stems).is_some()
+                || (platform.arch == Arch::X64 && crate::linux_lot::recipe(stems).is_some())
+                || (platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()))
+        }
         Os::FreeBsd => false,
     }
 }
 
 /// Whether `release` has a package the launcher takes for `app` on `platform`, in any format the
 /// app installs there. When the newest release has none, the check offers the newest one that
-/// has (#105).
+/// has (#105). For an app whose Linux x64 AppImage goes by receipts (#123) only that AppImage
+/// counts: its distro packages are published too, but they are not what the receipt covers, so
+/// a release whose AppImage has no receipt is "without a package" and the check falls back.
 pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
     let stems: Vec<&str> = app.stems().collect();
-    let kinds: Vec<PackageKind> =
+    let mut kinds: Vec<PackageKind> =
         platform.download_kinds().iter().chain(&[PackageKind::TarXz, PackageKind::TarGzFolder]).copied().filter(|kind| app.installs(*kind)).collect();
+    if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
+        kinds.retain(|kind| *kind == PackageKind::AppImage);
+    }
     pick_asset(release, &stems, platform, &kinds).is_some()
+}
+
+/// Whether the card may offer an install on `platform`: a verified GitHub recipe or a Flathub route.
+pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
+    recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)
+}
+
+const VERIFIED_ON_WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
+const VERIFIED_ON_MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
+
+/// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
+/// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 22] = [
+    ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("drawpile", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("flameshot", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("nomacs", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("qalculate", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("pdfarranger", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("jasp", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("screentogif", &[VERIFIED_ON_WINDOWS]),
+    ("locally-uncensored", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("aiderdesk", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("openclaw", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("localai", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("openmausbot", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("codenomad", &[VERIFIED_ON_LINUX]),
+    ("chainner", &[VERIFIED_ON_LINUX]),
+    ("rescuezilla", &[VERIFIED_ON_LINUX]),
+];
+
+fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
+    VERIFIED_SYSTEMS.iter().find(|(id, _)| stems.contains(id)).map(|(_, systems)| *systems)
 }
 
 /// Recipe validation is separate from the publisher's list of supported platforms.
@@ -819,12 +898,16 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
-    // A reviewed `.tar.gz` app folder is verified on Linux x86_64; every other system keeps the rules below.
-    if platform == linux_x64 && crate::archivi_linux::recipe(stems).is_some() {
-        return true;
+    // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
+    if crate::archivi_linux::recipe(stems).is_some() {
+        return platform == linux_x64;
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return platform == linux_x64;
+    }
+    // A package with a receipt is verified on Linux x86_64; every other system keeps the rules below.
+    if platform == linux_x64 && crate::linux_lot::recipe(stems).is_some() {
+        return true;
     }
     if platform.os == Os::MacOs && [crate::curated::RUFFLE.id, crate::curated::SIGIL.id].iter().any(|id| stems.contains(id)) {
         return platform == mac_arm64;
@@ -834,11 +917,49 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
     // the route they had before, Flathub on Linux and none on macOS.
-    if [crate::curated::KSNIP.id, crate::curated::FRESCOBALDI.id, crate::curated::PDF4QT.id, crate::curated::SONIC_VISUALISER.id]
-        .iter()
-        .any(|id| stems.contains(id))
+    if [
+        crate::curated::KSNIP.id,
+        crate::curated::FRESCOBALDI.id,
+        crate::curated::PDF4QT.id,
+        crate::curated::SONIC_VISUALISER.id,
+        crate::curated::MUMBLE.id,
+        crate::curated::LOGSEQ.id,
+        crate::curated::MATTERMOST.id,
+        crate::curated::ROCKET_CHAT.id,
+        crate::curated::ZEAL.id,
+        crate::curated::YUBICO_AUTHENTICATOR.id,
+        crate::curated::BLINKO.id,
+        crate::curated::LAP.id,
+        crate::curated::LRCGET.id,
+        crate::curated::SOLOMD.id,
+        crate::curated::OPENDECK.id,
+        crate::curated::BEEKEEPER_STUDIO.id,
+        crate::curated::CLYPRA.id,
+        crate::curated::WASABI_WALLET.id,
+        crate::curated::DASHBEAM.id,
+        crate::curated::CAPPTIVO.id,
+        crate::curated::GAME_SAVE_MANAGER.id,
+        crate::curated::LINUX_COMMAND_LIBRARY.id,
+        crate::curated::MOUZI.id,
+        crate::curated::HULA.id,
+        crate::curated::MARKERON.id,
+        crate::curated::MIMI.id,
+        crate::curated::READANY.id,
+        crate::curated::OPEN_DRONELOG.id,
+        crate::curated::KOHARU.id,
+        crate::curated::UELI.id,
+        crate::curated::KENSAKU.id,
+        crate::curated::GMPUBLISHER.id,
+        crate::curated::FRPC_DESKTOP.id,
+    ]
+    .iter()
+    .any(|id| stems.contains(id))
     {
         return false;
+    }
+    // Apps whose recipe covers some systems only are offered exactly where the catalog verified them (#149).
+    if let Some(systems) = verified_systems(stems) {
+        return systems.contains(&platform);
     }
     if ["drawio", "audacity", "nextcloud-desktop", "cryptomator", "joplin", "notepadnext", "rapidraw", "rustdesk", "activitywatch"]
         .iter()
@@ -847,7 +968,15 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform == linux_x64;
     }
-    if crate::release::qualified_linux_appimage_recipe(stems).is_some() {
+    // bolt.diy and OpenHands got their identity with the 29 November lot, for Linux x64 only.
+    if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].iter().any(|id| stems.contains(id)) {
+        return platform == linux_x64;
+    }
+    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
+    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
+        return true;
+    }
+    if crate::release::qualified_linux_appimage_recipe(stems).is_some() && !crate::release::linux_lot_appimage(stems) {
         return platform == linux_x64
             || (platform == mac_arm64
                 && ([crate::curated::DYAD.id, NEOVIDE.id, crate::curated::OPENSCREEN.id, crate::curated::TERMIX.id]
@@ -874,6 +1003,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         return platform == mac_arm64 || platform == linux_x64;
     }
     if crate::release::qualified_mac_dmg_recipe(stems).is_some() {
+        // A lot AppImage app that also has a reviewed Mac DMG keeps its old rule off macOS.
+        if crate::release::linux_lot_appimage(stems) && platform.os != Os::MacOs {
+            return true;
+        }
         return platform == mac_arm64;
     }
     if ["nextcloud-desktop", "notepadnext", "rapidraw", "rustdesk"].iter().any(|id| stems.contains(id)) {
@@ -952,6 +1085,84 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_lot_appimage_app_with_a_mac_dmg_is_verified_on_apple_silicon_and_nowhere_it_was_not_proven() {
+        let lu = [crate::curated::LOCALLY_UNCENSORED.id];
+        assert!(recipe_platform_verified(&lu, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&lu, Platform { os: Os::MacOs, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(!recipe_platform_verified(&lu, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&lu, Platform { os: Os::FreeBsd, arch: Arch::X64 }));
+    }
+
+    /// Handy and draw.io on macOS (#164): a disk image is taken only when its name and digest are a receipt's
+    /// (`reviewed_assets`); a release with the right name and any other digest, or none, is not.
+    #[test]
+    fn handy_and_drawio_take_a_mac_disk_image_only_with_its_receipt() {
+        use crate::curated::{DRAWIO, HANDY};
+
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let fake = |repo: &str, tag: &str, name: &str, sha256: Option<&str>| {
+            let mut release = crate::release::release_from_sums(repo, tag, &[]);
+            release.assets = vec![crate::release::Asset {
+                name: name.to_string(),
+                url: format!("{}{tag}/{name}", crate::release::download_prefix(repo)),
+                size: 1_000_000,
+                sha256: sha256.map(str::to_string),
+            }];
+            release
+        };
+        let picked = |app: &crate::CraftApp, release: &Release| {
+            let stems: Vec<&str> = app.stems().collect();
+            pick_asset(release, &stems, mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.name.clone())
+        };
+        let random = "c".repeat(64);
+        // The names the generic rule reads, and the publishers' real ones, on a release nobody reviewed.
+        for (app, tag, version, names) in [
+            (HANDY, "v9.8.7", "9.8.7", ["handy-9.8.7-macos-universal.dmg", "handy-9.8.7-macos-arm64.dmg", "Handy_9.8.7_aarch64.dmg"]),
+            (DRAWIO, "v9.8.7", "9.8.7", ["draw.io-9.8.7-macos-arm64.dmg", "draw.io-9.8.7-macos-universal.dmg", "draw.io-arm64-9.8.7.dmg"]),
+        ] {
+            assert_eq!(release_version(&fake(app.repo, tag, names[0], None)), Some(version.to_string()));
+            for name in names {
+                for digest in [Some(random.as_str()), None] {
+                    let release = fake(app.repo, tag, name, digest);
+                    assert_eq!(picked(&app, &release), None, "{} takes {name} with digest {digest:?} and no receipt", app.id);
+                }
+            }
+        }
+        // A receipt's release is still taken, with its own asset; one changed digit or byte of size is not.
+        for (app, tag) in [(HANDY, "v0.10.2"), (DRAWIO, "v32.7.4")] {
+            let release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let name = picked(&app, &release).unwrap_or_else(|| panic!("{} lost its receipt's disk image", app.id));
+            // Only Apple Silicon takes it, and a newer release without a receipt falls back to this one (#105).
+            let intel = Platform { arch: Arch::X64, ..mac };
+            let stems: Vec<&str> = app.stems().collect();
+            assert!(pick_asset(&release, &stems, intel, &[PackageKind::Dmg]).is_none(), "{} on an Intel Mac", app.id);
+            assert!(reviewed_recipe_on(&stems, mac), "{} is not on the macOS list the fallback reads", app.id);
+            let receipt = release.assets.iter().find(|asset| asset.name == name).unwrap();
+            let mut wrong_digest = release.clone();
+            wrong_digest.assets.iter_mut().find(|asset| asset.name == name).unwrap().sha256 = Some(random.clone());
+            assert_eq!(picked(&app, &wrong_digest), None, "{}: the receipt's name with another digest", app.id);
+            let mut wrong_size = release.clone();
+            wrong_size.assets.iter_mut().find(|asset| asset.name == name).unwrap().size = receipt.size + 1;
+            assert_eq!(picked(&app, &wrong_size), None, "{}: the receipt's name with another size", app.id);
+            let mut fork = release.clone();
+            fork.assets.iter_mut().find(|asset| asset.name == name).unwrap().url =
+                format!("https://github.com/someone/{}/releases/download/{tag}/{name}", app.id);
+            assert_eq!(picked(&app, &fork), None, "{}: the receipt's file from another repository", app.id);
+            let mut prerelease = release.clone();
+            prerelease.prerelease = true;
+            assert_eq!(picked(&app, &prerelease), None, "{}: a pre-release with the receipt's file", app.id);
+            let mut moved = release.clone();
+            moved.version = Some(crate::version::Version::new(9, 9, 9));
+            assert_eq!(picked(&app, &moved), None, "{}: the receipt's file under another version", app.id);
+        }
+    }
+
+    fn release_version(release: &Release) -> Option<String> {
+        release.version.as_ref().map(ToString::to_string)
+    }
+
+    #[test]
     fn openscreen_and_neovide_route_only_reviewed_appimages_on_linux_x64() {
         use crate::curated::{NEOVIDE, OPENSCREEN};
 
@@ -990,12 +1201,185 @@ mod tests {
 
     #[test]
     fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
-        for id in ["ksnip", "frescobaldi", "pdf4qt", "sonic-visualiser"] {
+        for id in [
+            "ksnip",
+            "frescobaldi",
+            "pdf4qt",
+            "sonic-visualiser",
+            "mumble",
+            "logseq",
+            "mattermost",
+            "rocketchat",
+            "zeal",
+            "yubico-authenticator",
+            "blinko",
+            "lap",
+            "lrcget",
+            "solomd",
+            "opendeck",
+            "beekeeper-studio",
+            "clypra",
+            "wasabi-wallet",
+            "dashbeam",
+            "capptivo",
+            "game-save-manager",
+            "linux-command-library",
+            "mouzi",
+            "hula",
+            "markeron",
+            "mimi",
+            "readany",
+            "open-dronelog",
+            "koharu",
+            "ueli",
+            "kensaku",
+            "gmpublisher",
+            "frpc-desktop",
+        ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
                     assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn jasp_is_offered_only_where_the_catalog_verified_it() {
+        // The relation: the GitHub recipe gate says yes exactly on the systems whose verified list names JASP.
+        let list: serde_json::Value = serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap();
+        let verified = |os: &str, arch: &str| list[os][arch].as_array().is_some_and(|ids| ids.iter().any(|id| id == "jasp"));
+        for (os, name) in [(Os::Windows, "windows"), (Os::MacOs, "macos"), (Os::Linux, "linux"), (Os::FreeBsd, "freebsd")] {
+            for (arch, arch_name) in [(Arch::X64, "x64"), (Arch::Arm64, "arm64")] {
+                let platform = Platform { os, arch };
+                assert_eq!(recipe_platform_verified(&["jasp"], platform), verified(name, arch_name), "jasp on {platform:?}");
+            }
+        }
+    }
+
+    /// What the launcher proved, per system: the verified list names the app, or its Flathub route covers the system.
+    fn proven(list: &serde_json::Value, app: &crate::CraftApp, platform: Platform) -> bool {
+        let (os, arch) = (
+            match platform.os {
+                Os::Windows => "windows",
+                Os::MacOs => "macos",
+                Os::Linux => "linux",
+                Os::FreeBsd => "freebsd",
+            },
+            if platform.arch == Arch::X64 { "x64" } else { "arm64" },
+        );
+        list[os][arch].as_array().is_some_and(|ids| app.stems().any(|stem| ids.iter().any(|id| id == stem)))
+            || crate::flathub::supported(app.id, platform)
+    }
+
+    fn verified_list() -> serde_json::Value {
+        serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap()
+    }
+
+    const EVERY_SYSTEM: [Platform; 8] = [
+        Platform { os: Os::Windows, arch: Arch::X64 },
+        Platform { os: Os::Windows, arch: Arch::Arm64 },
+        Platform { os: Os::MacOs, arch: Arch::X64 },
+        Platform { os: Os::MacOs, arch: Arch::Arm64 },
+        Platform { os: Os::Linux, arch: Arch::X64 },
+        Platform { os: Os::Linux, arch: Arch::Arm64 },
+        Platform { os: Os::FreeBsd, arch: Arch::X64 },
+        Platform { os: Os::FreeBsd, arch: Arch::Arm64 },
+    ];
+
+    /// The 15 official Craft apps are offered on Mac Intel, Linux arm64 and FreeBSD through packages named by the
+    /// launcher's own convention, and the verified list has no entry there. Taking those systems away from users who may
+    /// run them today is a product decision, not a fix (#149). MaterialCraft and MailCraft are the example apps that the
+    /// engine and window tests use for releases nobody cycled (`linux_receipts::EXEMPT`, `tests/ui.rs`): taking a system
+    /// away from them breaks those tests, so they need an app of their own first.
+    /// The list only shrinks: a name that no longer offers an unproven system fails `the_written_exceptions_are_still_needed`.
+    const SUITE_OFFERED_WITHOUT_LIST: [&str; 17] = [
+        "photocraft",
+        "vectorcraft",
+        "filmcraft",
+        "lightcraft",
+        "pdfcraft",
+        "effectcraft",
+        "anicraft",
+        "designcraft",
+        "figcraft",
+        "soundcraft",
+        "wordcraft",
+        "deckcraft",
+        "cadcraft",
+        "gridcraft",
+        "texturecraft",
+        "materialcraft",
+        "mailcraft",
+    ];
+
+    #[test]
+    fn no_card_offers_a_system_without_a_recipe_and_a_proof() {
+        let list = verified_list();
+        let mut offered_without_proof = vec![];
+        for app in crate::curated::NATIVE_APPS.iter().filter(|app| !SUITE_OFFERED_WITHOUT_LIST.contains(&app.id)) {
+            let stems: Vec<&str> = app.stems().collect();
+            for platform in EVERY_SYSTEM {
+                if recipe_platform_verified(&stems, platform) && !proven(&list, app, platform) {
+                    offered_without_proof.push(format!("{} on {:?} {:?}", app.id, platform.os, platform.arch));
+                }
+            }
+        }
+        assert!(offered_without_proof.is_empty(), "offered without a recipe and a proof: {offered_without_proof:#?}");
+    }
+
+    #[test]
+    fn the_written_exceptions_are_still_needed() {
+        let list = verified_list();
+        for id in SUITE_OFFERED_WITHOUT_LIST {
+            let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog any more"));
+            let stems: Vec<&str> = app.stems().collect();
+            assert!(
+                EVERY_SYSTEM.iter().any(|platform| recipe_platform_verified(&stems, *platform) && !proven(&list, app, *platform)),
+                "{id} no longer offers an unproven system: take it out of the exceptions"
+            );
+        }
+    }
+
+    #[test]
+    fn apps_with_a_recipe_on_some_systems_are_offered_exactly_where_the_catalog_verified_them() {
+        let list = verified_list();
+        for (id, _) in VERIFIED_SYSTEMS {
+            let app = crate::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap_or_else(|| panic!("{id} is not in the catalog"));
+            let stems: Vec<&str> = app.stems().collect();
+            for platform in EVERY_SYSTEM {
+                assert_eq!(recipe_platform_verified(&stems, platform), proven(&list, app, platform), "{id} on {platform:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn every_card_the_list_names_on_linux_x64_with_a_flathub_route_can_be_offered_there() {
+        // The list, not `offered_on`, says where the Flathub route was verified: the button must follow it.
+        let list = verified_list();
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mut checked = 0;
+        for app in crate::curated::NATIVE_APPS.iter().filter(|app| crate::flathub::RECIPES.iter().any(|(id, _)| *id == app.id)) {
+            let stems: Vec<&str> = app.stems().collect();
+            let listed = list["linux"]["x64"].as_array().is_some_and(|ids| ids.iter().any(|id| id == app.id));
+            if listed {
+                checked += 1;
+                assert!(offered_on(app.id, &stems, linux), "{}: verified on Linux x64 through Flathub, the button would stay disabled", app.id);
+            }
+        }
+        assert!(checked > 0);
+    }
+
+    #[test]
+    fn a_flathub_route_makes_the_card_offerable_where_the_github_recipe_is_not() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        for id in ["ksnip", "frescobaldi", "pdf4qt", "mumble", "logseq"] {
+            assert!(!recipe_platform_verified(&[id], linux), "{id}: the GitHub recipe is Windows only");
+            assert!(offered_on(id, &[id], linux), "{id} has a Flathub route on Linux x64");
+            for other in EVERY_SYSTEM.into_iter().filter(|platform| *platform != linux && !(platform.os == Os::Windows && platform.arch == Arch::X64))
+            {
+                assert!(!offered_on(id, &[id], other), "{id} on {other:?}");
             }
         }
     }
@@ -1064,6 +1448,36 @@ mod tests {
             ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
             ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
             ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
+            ("mumble", &[("v1.5.634", "mumble_client-1.5.634.x64.msi"), ("v1.5.735", "mumble_client-1.5.735.x64.msi")]),
+            ("headlamp", &[("v0.45.0", "Headlamp-0.45.0-win-x64.msi"), ("v0.46.0", "Headlamp-0.46.0-win-x64.msi")]),
+            ("logseq", &[("0.10.14", "Logseq-win-x64-0.10.14.msi"), ("0.10.15", "Logseq-win-x64-0.10.15.msi")]),
+            ("mattermost", &[("v6.3.2", "mattermost-desktop-6.3.2-win-x64.msi"), ("v6.4.0", "mattermost-desktop-6.4.0-win-x64.msi")]),
+            ("rocketchat", &[("4.19.3", "rocketchat-4.19.3-win-x64.msi"), ("4.19.4", "rocketchat-4.19.4-win-x64.msi")]),
+            ("zeal", &[("v0.9.1", "zeal-0.9.1-windows-x64.msi"), ("v0.9.2", "zeal-0.9.2-windows-x64.msi")]),
+            ("yubico-authenticator", &[("7.5.0", "yubico-authenticator-7.5.0-win-x64.msi"), ("7.5.1", "yubico-authenticator-7.5.1-win-x64.msi")]),
+            ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
+            ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
+            ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
+            ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi")]),
+            ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
+            ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
+            ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
+            ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
+            ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
+            ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
+            ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
+            ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
+            ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
+            ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
+            ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
+            ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
+            ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
+            ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
+            ("koharu", &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi")]),
+            ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
+            ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
+            ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
+            ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {
@@ -1234,7 +1648,7 @@ mod tests {
     }
 
     /// #104: on macOS GridCraft takes only a disk image with a receipt, even when the release's
-    /// `SHA256SUMS.txt` vouches for a newer one; Linux keeps the checksum manifest.
+    /// `SHA256SUMS.txt` vouches for a newer one. Since #123 its Linux x64 AppImage goes by receipts too.
     #[test]
     fn gridcraft_on_macos_installs_only_a_version_with_a_receipt() {
         use crate::release::{Asset, release_from_sums};
@@ -1260,7 +1674,9 @@ mod tests {
         let mut untested = release_from_sums(app.repo, "v0.21.0", &[]);
         untested.assets = vec![newer("gridcraft-0.21.0-macos-universal.dmg"), newer("gridcraft-0.21.0-linux-x86_64.AppImage")];
         assert!(!has_package_for(app, &untested, mac), "no receipt, no Mac package");
-        assert!(has_package_for(app, &untested, linux), "Linux still goes by the checksum manifest");
+        // The AppImage goes by a receipt on Linux too since #123: the 0.20.0 cycle has one, 0.21.0 has not.
+        assert!(!has_package_for(app, &untested, linux), "no receipt, no Linux AppImage");
+        assert!(has_package_for(app, &receipted, linux), "the cycled 0.20.0 AppImage is taken");
     }
 
     #[test]
@@ -1835,13 +2251,15 @@ mod tests {
 
     #[test]
     fn macos_prefers_the_published_universal_build() {
-        // PhotoCraft v0.9.0's GitHub metadata, trimmed to its desktop DMG.
-        let mut r = crate::release::parse_github_release(include_str!("../tests/fixtures/photocraft-release.json"), "storytold/photocraft").unwrap();
+        // PhotoCraft v0.9.0's GitHub metadata, trimmed to its desktop DMG, under the name of an app
+        // without macOS receipts: PhotoCraft itself installs only a reviewed image there (#123).
+        let json = include_str!("../tests/fixtures/photocraft-release.json").replace("photocraft", "materialcraft");
+        let mut r = crate::release::parse_github_release(&json, "storytold/materialcraft").unwrap();
         // Split builds must not outrank the published universal DMG, even when listed first.
-        r.assets.splice(0..0, release(&["photocraft-0.9.0-macos-arm64.dmg", "photocraft-0.9.0-macos-x86_64.dmg"]).assets);
+        r.assets.splice(0..0, release(&["materialcraft-0.9.0-macos-arm64.dmg", "materialcraft-0.9.0-macos-x86_64.dmg"]).assets);
         for arch in [Arch::X64, Arch::Arm64] {
-            let (asset, kind) = pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).unwrap();
-            assert_eq!(asset.name, "photocraft-0.9.0-macos-universal.dmg");
+            let (asset, kind) = pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).unwrap();
+            assert_eq!(asset.name, "materialcraft-0.9.0-macos-universal.dmg");
             assert_eq!(kind, PackageKind::Dmg);
         }
     }
@@ -1852,15 +2270,14 @@ mod tests {
             crate::release::parse_github_release(include_str!("../tests/fixtures/texturecraft-release.json"), "storytold/texturecraft").unwrap();
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         assert!(pick_asset(&release, &["texturecraft"], windows, &[PackageKind::Msi]).is_none());
-        for (os, kind, expected) in [
-            (Os::MacOs, PackageKind::Dmg, "texturecraft-0.1.0-macos-universal.dmg"),
-            (Os::Linux, PackageKind::Flatpak, "texturecraft-0.1.0-linux-x86_64.flatpak"),
-        ] {
-            let platform = Platform { os, arch: Arch::X64 };
-            let (asset, selected) = pick_asset(&release, &["texturecraft"], platform, &[kind]).unwrap();
-            assert_eq!(asset.name, expected);
-            assert_eq!(selected, kind);
-        }
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let (asset, selected) = pick_asset(&release, &["texturecraft"], linux, &[PackageKind::Flatpak]).unwrap();
+        assert_eq!(asset.name, "texturecraft-0.1.0-linux-x86_64.flatpak");
+        assert_eq!(selected, PackageKind::Flatpak);
+        // On macOS TextureCraft installs only a disk image with a receipt (#123): 0.1.0 was never
+        // cycled there, so its published image is not taken.
+        let mac = Platform { os: Os::MacOs, arch: Arch::X64 };
+        assert!(pick_asset(&release, &["texturecraft"], mac, &[PackageKind::Dmg]).is_none());
     }
 
     /// ArtCraft Studio's release fixture resolves the right asset across macOS, Windows, and Linux.
@@ -1906,20 +2323,20 @@ mod tests {
 
     #[test]
     fn macos_split_builds_match_the_processor() {
-        let r = release(&["photocraft-0.5.0-macos-arm64.dmg", "photocraft-0.5.0-macos-x86_64.dmg"]);
-        let pick = |arch| pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str());
-        assert_eq!(pick(Arch::X64), Some("photocraft-0.5.0-macos-x86_64.dmg"));
-        assert_eq!(pick(Arch::Arm64), Some("photocraft-0.5.0-macos-arm64.dmg"));
+        let r = release(&["materialcraft-0.5.0-macos-arm64.dmg", "materialcraft-0.5.0-macos-x86_64.dmg"]);
+        let pick = |arch| pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str());
+        assert_eq!(pick(Arch::X64), Some("materialcraft-0.5.0-macos-x86_64.dmg"));
+        assert_eq!(pick(Arch::Arm64), Some("materialcraft-0.5.0-macos-arm64.dmg"));
     }
 
     #[test]
     fn intel_macos_never_selects_an_arm_only_build() {
         for token in ["macos-aarch64", "macos-arm64"] {
-            let name = format!("photocraft-0.5.0-{token}.dmg");
+            let name = format!("materialcraft-0.5.0-{token}.dmg");
             let r = release(&[&name]);
-            assert_eq!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]), None);
+            assert_eq!(pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]), None);
             assert_eq!(
-                pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str()),
+                pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]).map(|(a, _)| a.name.as_str()),
                 Some(name.as_str())
             );
         }
@@ -1927,11 +2344,11 @@ mod tests {
 
     #[test]
     fn apple_silicon_rejects_an_intel_only_release() {
-        let r = release(&["photocraft-0.5.0-macos-x86_64.dmg"]);
+        let r = release(&["materialcraft-0.5.0-macos-x86_64.dmg"]);
         for arch in [Arch::Arm64, Arch::X86, Arch::Riscv64] {
-            assert_eq!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]), None);
+            assert_eq!(pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]), None);
         }
-        assert!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]).is_some());
+        assert!(pick_asset(&r, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::X64 }, &[PackageKind::Dmg]).is_some());
     }
 
     #[test]
@@ -1981,7 +2398,12 @@ mod tests {
     fn picks_the_native_build_first_and_falls_back_to_emulation() {
         let r = release(PHOTO);
         let pick = |os, arch, kinds: &[PackageKind]| pick_asset(&r, &["photocraft"], Platform { os, arch }, kinds).map(|(a, _)| a.name.clone());
-        assert_eq!(pick(Os::MacOs, Arch::Arm64, &[PackageKind::Dmg]).as_deref(), Some("photocraft-0.5.0-macos-universal.dmg"));
+        // PhotoCraft installs only a reviewed image on macOS (#123); an app without receipts there
+        // takes the universal build of the same list.
+        let names: Vec<String> = PHOTO.iter().map(|name| name.replace("photocraft", "materialcraft")).collect();
+        let mac = release(&names.iter().map(String::as_str).collect::<Vec<_>>());
+        let mac_pick = pick_asset(&mac, &["materialcraft"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &[PackageKind::Dmg]);
+        assert_eq!(mac_pick.map(|(a, _)| a.name.as_str()), Some("materialcraft-0.5.0-macos-universal.dmg"));
         assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::AppImage]).as_deref(), Some("photocraft-0.5.0-linux-aarch64.AppImage"));
         assert_eq!(pick(Os::Linux, Arch::Arm64, &[PackageKind::TarGz]), None);
         assert_eq!(pick(Os::Linux, Arch::Riscv64, &[PackageKind::TarGz]).as_deref(), Some("photocraft-0.5.0-linux-riscv64.tar.gz"));
@@ -2017,42 +2439,46 @@ mod tests {
     #[test]
     fn strictly_matches_architecture_for_all_linux_package_formats() {
         let multi_arch_release = release(&[
-            "photocraft-0.5.0-linux-aarch64.AppImage",
-            "photocraft-0.5.0-linux-x86_64.AppImage",
-            "photocraft-0.5.0-linux-aarch64.deb",
-            "photocraft-0.5.0-linux-x86_64.deb",
-            "photocraft-0.5.0-linux-aarch64.rpm",
-            "photocraft-0.5.0-linux-x86_64.rpm",
-            "photocraft-0.5.0-linux-aarch64.pkg.tar.zst",
-            "photocraft-0.5.0-linux-x86_64.pkg.tar.zst",
-            "photocraft-0.5.0-linux-aarch64.flatpak",
-            "photocraft-0.5.0-linux-x86_64.flatpak",
-            "photocraft-0.5.0-linux-aarch64.tar.gz",
-            "photocraft-0.5.0-linux-x86_64.tar.gz",
+            "examplecraft-0.5.0-linux-aarch64.AppImage",
+            "examplecraft-0.5.0-linux-x86_64.AppImage",
+            "examplecraft-0.5.0-linux-aarch64.deb",
+            "examplecraft-0.5.0-linux-x86_64.deb",
+            "examplecraft-0.5.0-linux-aarch64.rpm",
+            "examplecraft-0.5.0-linux-x86_64.rpm",
+            "examplecraft-0.5.0-linux-aarch64.pkg.tar.zst",
+            "examplecraft-0.5.0-linux-x86_64.pkg.tar.zst",
+            "examplecraft-0.5.0-linux-aarch64.flatpak",
+            "examplecraft-0.5.0-linux-x86_64.flatpak",
+            "examplecraft-0.5.0-linux-aarch64.tar.gz",
+            "examplecraft-0.5.0-linux-x86_64.tar.gz",
         ]);
 
         let p_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
         let p_arm64 = Platform { os: Os::Linux, arch: Arch::Arm64 };
 
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
-            let pick_x64 = pick_asset(&multi_arch_release, &["photocraft"], p_x64, &[kind]).map(|(a, _)| a.name.clone());
+            let pick_x64 = pick_asset(&multi_arch_release, &["examplecraft"], p_x64, &[kind]).map(|(a, _)| a.name.clone());
             assert!(pick_x64.as_deref().unwrap().contains("linux-x86_64"), "Expected x86_64 asset for {kind:?}, got {pick_x64:?}");
 
-            let pick_arm64 = pick_asset(&multi_arch_release, &["photocraft"], p_arm64, &[kind]).map(|(a, _)| a.name.clone());
+            let pick_arm64 = pick_asset(&multi_arch_release, &["examplecraft"], p_arm64, &[kind]).map(|(a, _)| a.name.clone());
             assert!(pick_arm64.as_deref().unwrap().contains("linux-aarch64"), "Expected aarch64 asset for {kind:?}, got {pick_arm64:?}");
         }
 
         // On x86_64 Linux, an aarch64-only asset must NEVER match or fall back
         let arm_only_release = release(&[
-            "photocraft-0.5.0-linux-aarch64.AppImage",
-            "photocraft-0.5.0-linux-aarch64.deb",
-            "photocraft-0.5.0-linux-aarch64.rpm",
-            "photocraft-0.5.0-linux-aarch64.pkg.tar.zst",
-            "photocraft-0.5.0-linux-aarch64.flatpak",
-            "photocraft-0.5.0-linux-aarch64.tar.gz",
+            "examplecraft-0.5.0-linux-aarch64.AppImage",
+            "examplecraft-0.5.0-linux-aarch64.deb",
+            "examplecraft-0.5.0-linux-aarch64.rpm",
+            "examplecraft-0.5.0-linux-aarch64.pkg.tar.zst",
+            "examplecraft-0.5.0-linux-aarch64.flatpak",
+            "examplecraft-0.5.0-linux-aarch64.tar.gz",
         ]);
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
-            assert_eq!(pick_asset(&arm_only_release, &["photocraft"], p_x64, &[kind]), None, "x86_64 must never match an aarch64 asset for {kind:?}");
+            assert_eq!(
+                pick_asset(&arm_only_release, &["examplecraft"], p_x64, &[kind]),
+                None,
+                "x86_64 must never match an aarch64 asset for {kind:?}"
+            );
         }
     }
 }

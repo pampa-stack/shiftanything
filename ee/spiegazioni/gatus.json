@@ -1,0 +1,637 @@
+{
+ "checked": {
+  "commit": "d255d0cd4d69ce818574cfdb3a7e82407e6559d7",
+  "content_sha256": "a60a40271b92d05863f4a4bb76cd6d11a3272b16823d1f74cc272a3339853855"
+ },
+ "commit": "d255d0cd4d69ce818574cfdb3a7e82407e6559d7",
+ "faq": [
+  {
+   "answer": {
+    "en": "It checks whether websites and services respond, and sends an alert when they stop working.",
+    "it": "Serve a controllare se siti e servizi rispondono, e a mandare un avviso quando smettono di funzionare."
+   },
+   "cites": [
+    {
+     "blob": "97fb9cf19a947a95e3b92ce773998c955d222db3",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "Gatus is a developer-oriented health dashboard"
+    },
+    {
+     "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+     "lines": "49",
+     "path": "watchdog/endpoint.go",
+     "quote": "result := ep.EvaluateHealth()"
+    }
+   ],
+   "question": {
+    "en": "What is Gatus for?",
+    "it": "A cosa serve Gatus?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It depends on the storage setting: if you leave it out, Gatus uses memory; with SQLite or PostgreSQL the data goes to the database you specify.",
+    "it": "Dipende dalla configurazione dello storage: se non la imposti, Gatus usa la memoria; con SQLite o PostgreSQL i dati vanno nel database indicato."
+   },
+   "cites": [
+    {
+     "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+     "lines": "430",
+     "path": "config/config.go",
+     "quote": "config.Storage = &storage.Config{"
+    },
+    {
+     "blob": "693faa627e4c49e11bd5af2bdf88e23202a07a80",
+     "lines": "140",
+     "path": "storage/store/store.go",
+     "quote": "case storage.TypeSQLite, storage.TypePostgres:"
+    },
+    {
+     "blob": "4c25350c6382ed3fa91a1ad520f831a6ee02802a",
+     "lines": "9",
+     "path": "storage/type.go",
+     "quote": "TypePostgres Type = \"postgres\" // Postgres store"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A configuration file listing at least one service to check. The Docker image already includes a sample file.",
+    "it": "Un file di configurazione con almeno un servizio da controllare. Nell'immagine Docker c'è già un file di esempio."
+   },
+   "cites": [
+    {
+     "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+     "lines": "50",
+     "path": "config/config.go",
+     "quote": "configuration should contain at least one endpoint or suite"
+    },
+    {
+     "blob": "76b80012be40f6644017c1a54c8aacf3b37134f9",
+     "lines": "16",
+     "path": "Dockerfile",
+     "quote": "COPY --from=builder /app/config.yaml ./config/config.yaml"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "gatus",
+ "model": "claude-haiku-5-5",
+ "release": "5.38.0",
+ "repo": "https://github.com/TwiN/gatus",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c172cc5a70caf65ea10a5f97a8cff8514118788a",
+       "lines": "20",
+       "path": "watchdog/watchdog.go",
+       "quote": "monitoringSemaphore *semaphore.Weighted"
+      },
+      {
+       "blob": "c172cc5a70caf65ea10a5f97a8cff8514118788a",
+       "lines": "35",
+       "path": "watchdog/watchdog.go",
+       "quote": "monitoringSemaphore = semaphore.NewWeighted(int64(cfg.Concurrency))"
+      },
+      {
+       "blob": "c172cc5a70caf65ea10a5f97a8cff8514118788a",
+       "lines": "27",
+       "path": "watchdog/watchdog.go",
+       "quote": "func Monitor(cfg *config.Config) {"
+      }
+     ],
+     "text": {
+      "en": "`Monitor` creates `monitoringSemaphore` with `NewWeighted`, which caps how many endpoints run in parallel.",
+      "it": "`Monitor` crea `monitoringSemaphore` con `NewWeighted`, che limita quanti endpoint girano in parallelo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+       "lines": "199",
+       "path": "config/config.go",
+       "quote": "func LoadConfiguration(configPath string) (*Config, error) {"
+      },
+      {
+       "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+       "lines": "204",
+       "path": "config/config.go",
+       "quote": "range []string{configPath, DefaultConfigurationFilePath, DefaultFallbackConfigurationFilePath}"
+      },
+      {
+       "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+       "lines": "251",
+       "path": "config/config.go",
+       "quote": "config, err := parseAndValidateConfigBytes(configBytes)"
+      }
+     ],
+     "text": {
+      "en": "`LoadConfiguration` tries the given path first, then the two default paths, and passes the bytes to `parseAndValidateConfigBytes`.",
+      "it": "`LoadConfiguration` prova prima il percorso dato, poi i due percorsi predefiniti, e passa i byte a `parseAndValidateConfigBytes`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "693faa627e4c49e11bd5af2bdf88e23202a07a80",
+       "lines": "120",
+       "path": "storage/store/store.go",
+       "quote": "func Initialize(cfg *storage.Config) error {"
+      },
+      {
+       "blob": "693faa627e4c49e11bd5af2bdf88e23202a07a80",
+       "lines": "140",
+       "path": "storage/store/store.go",
+       "quote": "case storage.TypeSQLite, storage.TypePostgres:"
+      },
+      {
+       "blob": "693faa627e4c49e11bd5af2bdf88e23202a07a80",
+       "lines": "141",
+       "path": "storage/store/store.go",
+       "quote": "sql.NewStore(string(cfg.Type)"
+      },
+      {
+       "blob": "693faa627e4c49e11bd5af2bdf88e23202a07a80",
+       "lines": "148",
+       "path": "storage/store/store.go",
+       "quote": "memory.NewStore(cfg.MaximumNumberOfResults"
+      }
+     ],
+     "text": {
+      "en": "`Initialize` picks the implementation: `sql.NewStore` for SQLite or PostgreSQL, otherwise `memory.NewStore`.",
+      "it": "`Initialize` sceglie l'implementazione: `sql.NewStore` per SQLite o PostgreSQL, altrimenti `memory.NewStore`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "47",
+       "path": "api/api.go",
+       "quote": "func (a *API) createRouter(cfg *config.Config) *fiber.App {"
+      },
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "121",
+       "path": "api/api.go",
+       "quote": "// ORDER IS IMPORTANT: all routes applied AFTER the security middleware will require authn"
+      },
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "127",
+       "path": "api/api.go",
+       "quote": "cfg.Security.ApplySecurityMiddleware(protectedAPIRouter)"
+      }
+     ],
+     "text": {
+      "en": "In `createRouter`, routes registered before `ApplySecurityMiddleware` stay public, while those after it require authentication.",
+      "it": "In `createRouter` le rotte registrate prima di `ApplySecurityMiddleware` restano pubbliche, quelle dopo richiedono autenticazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "13788fd10d083192cf9e1288ed7f892897f718a0",
+       "lines": "94",
+       "path": "main.go",
+       "quote": "return config.LoadConfiguration(configPath)"
+      },
+      {
+       "blob": "76b80012be40f6644017c1a54c8aacf3b37134f9",
+       "lines": "2",
+       "path": "Dockerfile",
+       "quote": "FROM golang:alpine AS builder"
+      }
+     ],
+     "text": {
+      "en": "The program is written in Go and starts from main.go, which loads the configuration and then starts the rest.",
+      "it": "Il programma è scritto in Go e parte da main.go, che carica la configurazione e poi avvia il resto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c172cc5a70caf65ea10a5f97a8cff8514118788a",
+       "lines": "27",
+       "path": "watchdog/watchdog.go",
+       "quote": "func Monitor(cfg *config.Config) {"
+      },
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "29",
+       "path": "api/api.go",
+       "quote": "func New(cfg *config.Config) *API {"
+      },
+      {
+       "blob": "693faa627e4c49e11bd5af2bdf88e23202a07a80",
+       "lines": "17",
+       "path": "storage/store/store.go",
+       "quote": "// Store is the interface that each store should implement"
+      },
+      {
+       "blob": "7a627df0ecf88c7fb8a837fb7b66a151cd2f763a",
+       "lines": "22",
+       "path": "alerting/alert/alert.go",
+       "quote": "// Alert is endpoint.Endpoint's alert configuration"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders, each with one job: checks, API, storage and alerts.",
+      "it": "Il codice è diviso in cartelle, ognuna con un compito: controlli, API, storage, avvisi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c6239b10c03abed7f01145a4c37adece001632f7",
+       "lines": "7",
+       "path": "web/app/package.json",
+       "quote": "vue-cli-service build --modern --mode production"
+      },
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "109",
+       "path": "api/api.go",
+       "quote": "staticFileSystem, err := fs.Sub(static.FileSystem, static.RootPath)"
+      }
+     ],
+     "text": {
+      "en": "The interface is a Vue app compiled beforehand and served by the program itself.",
+      "it": "L'interfaccia è un'app Vue compilata in anticipo e servita dal programma stesso."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dd15e9e07a74cb9ffab195c67febe8795beac4b7",
+       "lines": "13",
+       "path": "web/app/src/index.css",
+       "quote": "--primary: 222.2 47.4% 11.2%;"
+      },
+      {
+       "blob": "2e15e2da6786bb1a548c4305b730c7216efc7f42",
+       "lines": "20",
+       "path": "web/app/tailwind.config.js",
+       "quote": "DEFAULT: 'hsl(var(--primary))',"
+      }
+     ],
+     "text": {
+      "en": "Colors are CSS variables in `index.css`, such as `--primary`, and `tailwind.config.js` maps them to component colors.",
+      "it": "I colori sono variabili CSS in `index.css`, come `--primary`, e `tailwind.config.js` le collega ai colori dei componenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1346e6ddb487482fab98bf5fbe37cdc4a795323d",
+       "lines": "29",
+       "path": "web/app/src/components/ui/button/Button.vue",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "1346e6ddb487482fab98bf5fbe37cdc4a795323d",
+       "lines": "35",
+       "path": "web/app/src/components/ui/button/Button.vue",
+       "quote": "destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',"
+      },
+      {
+       "blob": "1346e6ddb487482fab98bf5fbe37cdc4a795323d",
+       "lines": "38",
+       "path": "web/app/src/components/ui/button/Button.vue",
+       "quote": "ghost: 'hover:bg-accent hover:text-accent-foreground',"
+      }
+     ],
+     "text": {
+      "en": "`Button` defines its variants with `cva`: default, `destructive`, outline, secondary, `ghost`, link.",
+      "it": "`Button` definisce le varianti con `cva`: default, `destructive`, outline, secondary, `ghost`, link."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d7835170ff6a820d5f772bea852162de26bcb044",
+       "lines": "27",
+       "path": "web/app/src/components/ui/badge/Badge.vue",
+       "quote": "success: 'border-transparent bg-green-500 text-white',"
+      },
+      {
+       "blob": "d7835170ff6a820d5f772bea852162de26bcb044",
+       "lines": "28",
+       "path": "web/app/src/components/ui/badge/Badge.vue",
+       "quote": "warning: 'border-transparent bg-yellow-500 text-white',"
+      }
+     ],
+     "text": {
+      "en": "`Badge` uses fixed Tailwind colors for `success` and `warning`, not the theme variables.",
+      "it": "`Badge` usa colori fissi di Tailwind per `success` e `warning`, non le variabili del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e15e2da6786bb1a548c4305b730c7216efc7f42",
+       "lines": "6",
+       "path": "web/app/tailwind.config.js",
+       "quote": "darkMode: 'class', // or 'media' or 'class'"
+      },
+      {
+       "blob": "dd15e9e07a74cb9ffab195c67febe8795beac4b7",
+       "lines": "30",
+       "path": "web/app/src/index.css",
+       "quote": "--background: 222.2 84% 4.9%;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme is enabled through `darkMode` in `tailwind.config.js` and uses different color values in `index.css`.",
+      "it": "Il tema scuro è attivato con `darkMode` in `tailwind.config.js` e usa valori di colore diversi in `index.css`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "dd15e9e07a74cb9ffab195c67febe8795beac4b7",
+       "lines": "7",
+       "path": "web/app/src/index.css",
+       "quote": "--background: 0 0% 100%;"
+      },
+      {
+       "blob": "dd15e9e07a74cb9ffab195c67febe8795beac4b7",
+       "lines": "30",
+       "path": "web/app/src/index.css",
+       "quote": "--background: 222.2 84% 4.9%;"
+      }
+     ],
+     "text": {
+      "en": "The interface colors live in a single style file, with a light version and a dark version.",
+      "it": "I colori dell'interfaccia stanno in un unico file di stile, con una versione chiara e una scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1346e6ddb487482fab98bf5fbe37cdc4a795323d",
+       "lines": "29",
+       "path": "web/app/src/components/ui/button/Button.vue",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "7d4b66e5fad19ed8466fd7acb4defe8667a23171",
+       "lines": "2",
+       "path": "web/app/src/components/ui/card/Card.vue",
+       "quote": "'rounded-lg border bg-card text-card-foreground shadow-sm'"
+      },
+      {
+       "blob": "d7835170ff6a820d5f772bea852162de26bcb044",
+       "lines": "18",
+       "path": "web/app/src/components/ui/badge/Badge.vue",
+       "quote": "const badgeVariants = cva("
+      },
+      {
+       "blob": "c430f477fe6887d6e9fbfdc904a0d52f598e2ea7",
+       "lines": "4",
+       "path": "web/app/src/components/ui/input/Input.vue",
+       "quote": "flex h-10 w-full rounded-md border border-input bg-background"
+      }
+     ],
+     "text": {
+      "en": "Buttons, cards, badges and text fields share one visual language: borders, theme colors and rounded corners.",
+      "it": "Pulsanti, schede, badge e campi di testo usano lo stesso linguaggio visivo: bordi, colori del tema e angoli arrotondati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e15e2da6786bb1a548c4305b730c7216efc7f42",
+       "lines": "10",
+       "path": "web/app/tailwind.config.js",
+       "quote": "'sans': ['Inter', 'system-ui', '-apple-system'"
+      }
+     ],
+     "text": {
+      "en": "The main font is Inter, with system font fallbacks if Inter is not available.",
+      "it": "Il font principale è Inter, con alternative di sistema se Inter non è disponibile."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "13788fd10d083192cf9e1288ed7f892897f718a0",
+       "lines": "34",
+       "path": "main.go",
+       "quote": "initializeStorage(cfg)"
+      },
+      {
+       "blob": "13788fd10d083192cf9e1288ed7f892897f718a0",
+       "lines": "51",
+       "path": "main.go",
+       "quote": "func start(cfg *config.Config) {"
+      },
+      {
+       "blob": "13788fd10d083192cf9e1288ed7f892897f718a0",
+       "lines": "54",
+       "path": "main.go",
+       "quote": "watchdog.Monitor(cfg)"
+      }
+     ],
+     "text": {
+      "en": "`main` calls `initializeStorage` before `start`, and `start` launches the monitoring through `Monitor`.",
+      "it": "`main` chiama `initializeStorage` prima di `start`, e `start` avvia il monitoraggio con `Monitor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c172cc5a70caf65ea10a5f97a8cff8514118788a",
+       "lines": "39",
+       "path": "watchdog/watchdog.go",
+       "quote": "if endpoint.IsEnabled() {"
+      },
+      {
+       "blob": "c172cc5a70caf65ea10a5f97a8cff8514118788a",
+       "lines": "42",
+       "path": "watchdog/watchdog.go",
+       "quote": "go monitorEndpoint(endpoint, cfg, extraLabels, ctx)"
+      },
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "16",
+       "path": "watchdog/endpoint.go",
+       "quote": "// Run it immediately on start"
+      },
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "26",
+       "path": "watchdog/endpoint.go",
+       "quote": "case <-ticker.C:"
+      }
+     ],
+     "text": {
+      "en": "In Monitor each enabled endpoint starts in a goroutine running `monitorEndpoint`, which checks right away and then repeats at every interval.",
+      "it": "In Monitor ogni endpoint abilitato parte in una goroutine con `monitorEndpoint`, che esegue subito un controllo e poi lo ripete a ogni intervallo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "37",
+       "path": "watchdog/endpoint.go",
+       "quote": "if err := monitoringSemaphore.Acquire(ctx, 1); err != nil {"
+      },
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "49",
+       "path": "watchdog/endpoint.go",
+       "quote": "result := ep.EvaluateHealth()"
+      },
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "53",
+       "path": "watchdog/endpoint.go",
+       "quote": "UpdateEndpointStatus(ep, result)"
+      }
+     ],
+     "text": {
+      "en": "executeEndpoint takes a slot in the `monitoringSemaphore`, then calls `EvaluateHealth` and stores the result via `UpdateEndpointStatus`.",
+      "it": "executeEndpoint prende un posto nel semaforo `monitoringSemaphore`, poi chiama `EvaluateHealth` e salva il risultato con `UpdateEndpointStatus`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7a627df0ecf88c7fb8a837fb7b66a151cd2f763a",
+       "lines": "76",
+       "path": "alerting/alert/alert.go",
+       "quote": "func (alert *Alert) ValidateAndSetDefaults() error {"
+      },
+      {
+       "blob": "7a627df0ecf88c7fb8a837fb7b66a151cd2f763a",
+       "lines": "77",
+       "path": "alerting/alert/alert.go",
+       "quote": "if alert.FailureThreshold <= 0 {"
+      },
+      {
+       "blob": "7a627df0ecf88c7fb8a837fb7b66a151cd2f763a",
+       "lines": "78",
+       "path": "alerting/alert/alert.go",
+       "quote": "alert.FailureThreshold = 3"
+      }
+     ],
+     "text": {
+      "en": "`ValidateAndSetDefaults` on `Alert` sets `FailureThreshold` to 3 when the value is zero or negative.",
+      "it": "`ValidateAndSetDefaults` di `Alert` imposta `FailureThreshold` a 3 quando il valore è zero o negativo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "19",
+       "path": "watchdog/endpoint.go",
+       "quote": "ticker := time.NewTicker(ep.Interval)"
+      },
+      {
+       "blob": "9c89bafae5378f7c90f2c35a5359419a35d37778",
+       "lines": "76",
+       "path": "watchdog/endpoint.go",
+       "quote": "store.Get().InsertEndpointResult(ep, result)"
+      }
+     ],
+     "text": {
+      "en": "Gatus checks each service at regular intervals and saves the outcome of every check.",
+      "it": "Gatus controlla ogni servizio a intervalli regolari e salva l'esito di ogni controllo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+       "lines": "633",
+       "path": "config/config.go",
+       "quote": "alert.TypeSlack,"
+      },
+      {
+       "blob": "7a627df0ecf88c7fb8a837fb7b66a151cd2f763a",
+       "lines": "35",
+       "path": "alerting/alert/alert.go",
+       "quote": "// FailureThreshold is the number of failures in a row needed before triggering the alert"
+      }
+     ],
+     "text": {
+      "en": "If a service fails several times in a row, Gatus can send an alert, for example to Slack.",
+      "it": "Se un servizio fallisce più volte di seguito, Gatus può inviare un avviso, per esempio su Slack."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+       "lines": "38",
+       "path": "config/config.go",
+       "quote": "DefaultConfigurationFilePath = \"config/config.yaml\""
+      },
+      {
+       "blob": "b73c51a9c70aba0e2b1550964c0245bfca41e0d4",
+       "lines": "50",
+       "path": "config/config.go",
+       "quote": "configuration should contain at least one endpoint or suite"
+      }
+     ],
+     "text": {
+      "en": "The configuration is a text file, usually config/config.yaml, and it must list at least one service to check.",
+      "it": "La configurazione è un file di testo, di solito config/config.yaml, che deve contenere almeno un servizio da controllare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "91",
+       "path": "api/api.go",
+       "quote": "app.Get(\"/\", SinglePageApplication(cfg.UI))"
+      },
+      {
+       "blob": "ebab376ac01026486cfa0e60a5e91b46d4a819c2",
+       "lines": "109",
+       "path": "api/api.go",
+       "quote": "staticFileSystem, err := fs.Sub(static.FileSystem, static.RootPath)"
+      }
+     ],
+     "text": {
+      "en": "The status of the services is shown on a web page that Gatus serves itself.",
+      "it": "Lo stato dei servizi si vede in una pagina web che Gatus serve direttamente."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.38.0"
+}

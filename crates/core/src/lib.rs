@@ -16,6 +16,9 @@ pub mod distro;
 pub mod feed;
 pub mod flathub;
 pub mod hosted_catalog;
+pub mod linux_lot;
+pub mod linux_receipts;
+pub mod mac_receipts;
 pub mod mcp_config;
 pub mod nightly;
 pub mod notices;
@@ -33,7 +36,7 @@ pub mod version;
 pub use catalog::{CraftApp, SUITE};
 pub use platform::{Arch, Os, PackageKind, Platform};
 pub use release::{Asset, Release};
-pub use status::{AppStatus, InstallSource, Installed, Latest};
+pub use status::{AppStatus, InstallSource, Installed, Latest, LeftAlone, UnknownOrigin};
 
 pub mod curated;
 
@@ -47,3 +50,5 @@ pub mod classifica;
 
 #[cfg(test)]
 mod funzioni;
+
+pub mod explain;

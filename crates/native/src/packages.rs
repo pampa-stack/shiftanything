@@ -125,6 +125,123 @@ pub fn parse_flatpak_info(text: &str) -> Option<String> {
     text.lines().find_map(|l| l.trim().strip_prefix("Version:").map(|v| v.trim().to_string())).filter(|v| !v.is_empty())
 }
 
+/// One line of `apt-cache madison`: a version of a package that a configured apt source offers.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Offer {
+    pub name: String,
+    pub version: String,
+    /// The source as apt prints it: `http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages`.
+    pub source: String,
+}
+
+/// `apt-cache madison <package>...`: `name | version | source` per offered version, padded with spaces
+/// (apt-cache(8): "displays available versions of a package in a tabular format"). The version carries
+/// its epoch exactly as `dpkg-query` prints it. A name no source offers has no line, and apt-cache still exits 0.
+pub fn parse_madison(text: &str) -> Vec<Offer> {
+    text.lines()
+        .filter_map(|line| {
+            let mut fields = line.splitn(3, '|').map(str::trim);
+            let (name, version, source) = (fields.next()?, fields.next()?, fields.next()?);
+            (!name.is_empty() && !version.is_empty() && !source.is_empty()).then(|| Offer {
+                name: name.into(),
+                version: version.into(),
+                source: source.into(),
+            })
+        })
+        .collect()
+}
+
+/// What apt says about the packages the launcher asked it about, from one `apt-cache madison` call
+/// that also names [`APT_CANARY`].
+#[derive(Clone, Debug, Default)]
+pub struct AptView {
+    /// Whether `apt-cache` answered at all (it is missing, locked or timed out otherwise).
+    pub answered: bool,
+    /// The names asked about, so a caller can tell "nothing offered" from "never asked".
+    pub asked: Vec<String>,
+    pub offers: Vec<Offer>,
+}
+
+/// A package every dpkg system has installed and every distribution archive offers. If apt lists no
+/// version of it, the lists are missing or hold only a third party's packages, and "no source offers
+/// this package" says nothing about where a package came from.
+pub const APT_CANARY: &str = "dpkg";
+
+impl AptView {
+    pub fn from_output(asked: &[String], output: Option<&str>) -> Self {
+        Self { answered: output.is_some(), asked: asked.to_vec(), offers: output.map(parse_madison).unwrap_or_default() }
+    }
+
+    pub fn has_asked(&self, name: &str) -> bool {
+        self.asked.iter().any(|asked| asked == name)
+    }
+
+    fn offered(&self, name: &str) -> impl Iterator<Item = &Offer> + '_ {
+        let name = name.to_string();
+        self.offers.iter().filter(move |offer| offer.name == name)
+    }
+}
+
+/// What the launcher has recorded of the system package it installed itself.
+pub struct OwnedCopy<'a> {
+    pub package: &'a str,
+    /// The version exactly as dpkg reported it after the install (epoch and revision included).
+    pub version: &'a str,
+}
+
+/// Whether the launcher takes charge of an installed Debian package: `None` when it does, else why not.
+///
+/// In this order: (1) its own record of the install wins, even if an archive offers the same version;
+/// (2) an archive offers the installed version: it is a source's package; (3) apt can't be trusted to
+/// say "no source has this" (no answer, or the canary package isn't listed): origin unknown; (4) apt's lists
+/// are good and no source has any version of the name: not from a source, taken as before; (5) the sources
+/// list other versions but not the installed one: unknown (an older system package, a repository that lists
+/// only its latest, a file put in by hand).
+pub fn decide_origin(name: &str, version: &str, apt: &AptView, owned: Option<OwnedCopy<'_>>) -> Option<artcraft_launcher_core::LeftAlone> {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    if owned.is_some_and(|copy| copy.package == name && copy.version == version) {
+        return None;
+    }
+    if let Some(offer) = apt.offered(name).find(|offer| offer.version == version) {
+        return Some(LeftAlone::FromSources { origin: describe_source(&offer.source) });
+    }
+    if !apt.answered {
+        return Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer));
+    }
+    if apt.offered(APT_CANARY).next().is_none() {
+        return Some(LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex));
+    }
+    let installed_number = artcraft_launcher_core::version::parse_package(version);
+    let mut offers = apt.offered(name).peekable();
+    offers.peek()?;
+    // A source that lists the same version number with another revision makes it the system's own package, superseded.
+    let same_number =
+        installed_number.is_some() && offers.any(|offer| artcraft_launcher_core::version::parse_package(&offer.version) == installed_number);
+    Some(LeftAlone::UnknownOrigin(if same_number { UnknownOrigin::SameNumber } else { UnknownOrigin::OtherVersion }))
+}
+
+/// The first non-empty line of `dpkg-query -W -f '${Version}\n'`, without its line end: the version
+/// exactly as dpkg prints it, which is what the launcher's record and apt's lists are compared with.
+pub fn first_version(text: &str) -> Option<String> {
+    text.lines().map(str::trim).find(|line| !line.is_empty()).map(str::to_string)
+}
+
+/// `http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages` → `noble/universe · archive.ubuntu.com`; a local or
+/// CD source (`file:/srv/repo ./ Packages`, no suite) is just where it is.
+fn describe_source(source: &str) -> String {
+    // A CD's label has spaces: `cdrom:[Ubuntu 24.04 LTS]/ noble/main amd64 Packages`.
+    let (url, rest) = match source.strip_prefix("cdrom:[").and_then(|rest| rest.split_once("]/")) {
+        Some((_label, rest)) => ("cdrom", rest),
+        None => source.split_once(char::is_whitespace).map_or((source, ""), |(url, rest)| (url, rest)),
+    };
+    let suite = rest.split_whitespace().next();
+    let place = url.split_once("://").map_or(url, |(_, rest)| rest.split('/').next().unwrap_or_default());
+    match suite.filter(|suite| !suite.starts_with('.') && *suite != "/") {
+        Some(suite) => format!("{suite} · {place}"),
+        None => place.to_string(),
+    }
+}
+
 /// The package names a Craft App may be installed under with `manager`. On Arch the AUR carries
 /// each app three ways: built from source (`photocraft`), the release binary (`photocraft-bin`)
 /// and the latest commit (`photocraft-git`). Debian and RPM packages may use either the short stem
@@ -138,7 +255,18 @@ pub fn candidate_names(app: &CraftApp, manager: InstallSource) -> Vec<String> {
         InstallSource::Pacman => {
             app.stems().flat_map(|s| [s.to_string(), format!("{s}-bin"), format!("{s}-git")]).chain(std::iter::once(app.bundle_id())).collect()
         }
-        InstallSource::Deb | InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).collect(),
+        // A third-party package keeps the name its publisher gave it (`clash-verge` for `clash-verge-rev`).
+        InstallSource::Deb => app
+            .stems()
+            .map(str::to_string)
+            .chain(std::iter::once(app.bundle_id()))
+            .chain(
+                artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
+                    .filter(|recipe| !recipe.package.is_empty())
+                    .map(|recipe| recipe.package.to_string()),
+            )
+            .collect(),
+        InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).collect(),
         _ => app.stems().map(str::to_string).collect(),
     }
 }
@@ -239,6 +367,131 @@ mod tests {
             installation: None,
         });
         assert_eq!(find(sc, &installed, &[InstallSource::Flatpak]).map(|p| (p.name.as_str(), p.user)), Some(("io.tangencylabs.solidcraft", true)));
+    }
+
+    /// A third-party Debian package keeps its own name, which detection must look for, and only for the
+    /// reviewed repository: an app with the same id from elsewhere does not claim the package.
+    #[test]
+    fn a_reviewed_debian_package_is_found_under_its_own_name() {
+        use artcraft_launcher_core::PackageKind;
+        use artcraft_launcher_core::linux_lot::RECIPES;
+
+        for recipe in RECIPES.iter().filter(|recipe| recipe.kind == PackageKind::Deb) {
+            let app = CraftApp::by_id(recipe.id).unwrap();
+            assert!(candidate_names(app, InstallSource::Deb).contains(&recipe.package.to_string()), "{}", recipe.id);
+            assert_eq!(candidate_names(app, InstallSource::Rpm).contains(&recipe.package.to_string()), recipe.package == recipe.id, "{}", recipe.id);
+            let installed = vec![Package {
+                manager: InstallSource::Deb,
+                name: recipe.package.into(),
+                version: "1.2.3-1".into(),
+                user: false,
+                origin: None,
+                installation: None,
+            }];
+            let found = find(app, &installed, &[InstallSource::Deb]).unwrap();
+            assert_eq!(version_of(found).unwrap().to_string(), "1.2.3");
+            // A package named like the app's id (`rescuezilla`) is a candidate for any app of that id; one with its own name
+            // (`clash-verge`) only for the reviewed repository.
+            let impostor = CraftApp { repo: "elsewhere/repository", ..*app };
+            assert_eq!(
+                candidate_names(&impostor, InstallSource::Deb).contains(&recipe.package.to_string()),
+                recipe.package == recipe.id,
+                "{}",
+                recipe.id
+            );
+        }
+    }
+
+    /// `apt-cache madison dpkg input-remapper bash` on Ubuntu 24.04 (the padding is apt's).
+    const MADISON: &str = "      dpkg | 1.22.6ubuntu6.5 | http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n\
+        dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        input-remapper |    2.0.1-1 | http://mirror.hetzner.com/ubuntu/packages noble/universe amd64 Packages\n\
+        input-remapper |    2.0.1-1 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n\
+        bash | 5.2.21-2ubuntu4 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n";
+
+    fn apt(asked: &[&str], output: Option<&str>) -> AptView {
+        AptView::from_output(&asked.iter().map(ToString::to_string).collect::<Vec<_>>(), output)
+    }
+
+    #[test]
+    fn madison_lines_are_read_with_their_epoch_and_without_apts_padding() {
+        let offers =
+            parse_madison("  tool | 1:2.0.34-1ubuntu2 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\nnot a table line\n a | | x\n");
+        assert_eq!(offers.len(), 1);
+        assert_eq!((offers[0].name.as_str(), offers[0].version.as_str()), ("tool", "1:2.0.34-1ubuntu2"));
+        assert_eq!(parse_madison(MADISON).iter().filter(|offer| offer.name == "input-remapper").count(), 2);
+        assert!(parse_madison("").is_empty(), "a name no source offers prints nothing");
+    }
+
+    /// #161: Ubuntu 24.04's own `input-remapper` 2.0.1-1 is a source's package, whatever the launcher's release is.
+    #[test]
+    fn a_version_a_source_offers_is_the_systems_and_is_left_alone() {
+        use artcraft_launcher_core::LeftAlone;
+        let view = apt(&["input-remapper"], Some(MADISON));
+        let why = decide_origin("input-remapper", "2.0.1-1", &view, None).expect("left alone");
+        assert_eq!(why, LeftAlone::FromSources { origin: "noble/universe · mirror.hetzner.com".into() });
+        assert_eq!(why.code(), "system_sources");
+    }
+
+    /// The launcher's own record is read before apt: a copy it installed stays its own even when an archive offers
+    /// that very version, and a record of another version or package says nothing.
+    #[test]
+    fn the_launchers_record_comes_before_what_apt_offers() {
+        let view = apt(&["input-remapper"], Some(MADISON));
+        let record = |package, version| Some(OwnedCopy { package, version });
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &view, record("input-remapper", "2.0.1-1")), None);
+        assert!(decide_origin("input-remapper", "2.0.1-1", &view, record("input-remapper", "2.2.1")).is_some(), "another version");
+        assert!(decide_origin("input-remapper", "2.0.1-1", &view, record("other-package", "2.0.1-1")).is_some(), "another package");
+    }
+
+    /// An apt without lists can't say "no source has this": every answer but "not ours" must stay unknown.
+    #[test]
+    fn without_apt_lists_the_origin_is_unknown_and_never_the_systems() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let unknown = |why| Some(LeftAlone::UnknownOrigin(why));
+        // `apt update` never ran: madison prints nothing, and exits 0.
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &apt(&["input-remapper"], Some("")), None), unknown(UnknownOrigin::NoIndex));
+        // Only a third party's list is left: it doesn't have `dpkg`, so the sources' silence about the name proves nothing.
+        let third_party = "  vendor-tool | 1.0 | https://repo.example.com/apt stable/main amd64 Packages\n";
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &apt(&["input-remapper"], Some(third_party)), None), unknown(UnknownOrigin::NoIndex));
+        // apt-cache missing, locked or timed out.
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &apt(&["input-remapper"], None), None), unknown(UnknownOrigin::NoAnswer));
+        // The launcher's own record still decides without any answer from apt.
+        let record = Some(OwnedCopy { package: "input-remapper", version: "2.2.1" });
+        assert_eq!(decide_origin("input-remapper", "2.2.1", &apt(&["input-remapper"], None), record), None);
+    }
+
+    #[test]
+    fn with_good_lists_a_package_no_source_knows_is_taken_and_one_with_other_versions_is_not() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let view = apt(&["clash-verge", "input-remapper"], Some(MADISON));
+        // `clash-verge` is in no archive (a third party's own name): taken, as before.
+        assert_eq!(decide_origin("clash-verge", "2.0.3", &view, None), None);
+        // 2.2.1 isn't offered, the sources list 2.0.1-1: an older package, a repository's latest only, or a file by hand.
+        assert_eq!(decide_origin("input-remapper", "2.2.1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion)));
+    }
+
+    /// The system's own package, superseded by an update that is in the lists, has the same version number
+    /// with another revision: it must never be mistaken for a package the launcher delivered.
+    #[test]
+    fn a_source_listing_the_same_version_number_with_another_revision_is_the_systems_and_never_adopted() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let lists = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+            input-remapper | 2.0.1-1ubuntu0.1 | http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n";
+        let view = apt(&["input-remapper"], Some(lists));
+        assert_eq!(decide_origin("input-remapper", "2.0.1-1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber)));
+        // Another number is the other case.
+        assert_eq!(decide_origin("input-remapper", "2.2.1", &view, None), Some(LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion)));
+    }
+
+    #[test]
+    fn dpkgs_version_line_loses_its_line_end_and_sources_are_described_where_they_are() {
+        assert_eq!(first_version("2.0.1-1\n").as_deref(), Some("2.0.1-1"));
+        assert_eq!(first_version("\n  1:2.0.34-1ubuntu2 \r\n").as_deref(), Some("1:2.0.34-1ubuntu2"));
+        assert_eq!(first_version(""), None);
+        assert_eq!(describe_source("http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages"), "noble/universe · archive.ubuntu.com");
+        assert_eq!(describe_source("file:/srv/repo ./ Packages"), "file:/srv/repo");
+        assert_eq!(describe_source("cdrom:[Ubuntu 24.04 LTS]/ noble/main amd64 Packages"), "noble/main · cdrom");
     }
 
     #[test]

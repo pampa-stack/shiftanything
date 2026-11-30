@@ -1,0 +1,313 @@
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/exec/mod.rs\"",
+      "text": "L'app gestisce modi di esecuzione come --exec e --exec-batch."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "134ecf25a9f263dbb00442513e034870e2525ed8",
+          "lines": "266-266",
+          "path": "src/exec/mod.rs",
+          "quote": "fn generate(&self, input: &Path, path_separator: Option<&str>) -> io::Result<Command> {"
+        }
+      ],
+      "text": {
+        "en": "The app generates and executes commands based on user input and arguments.",
+        "it": "L'app genera e esegue comandi basati su input e argomenti forniti dall'utente."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "6a662c936066e8faf7cb6a21240658b29e63a358",
+          "lines": "257-257",
+          "path": "src/filesystem.rs",
+          "quote": "strip_verbatim_prefix(Path::new(r\"\\\\?\\UNC\\server\\share\\\")),"
+        }
+      ],
+      "text": {
+        "en": "The app removes verbatim prefixes from file paths.",
+        "it": "L'app elimina prefissi verbatim in percorsi di file."
+      }
+    }
+  ],
+  "none": null,
+  "question": "logic.base",
+  "seconds": 176.503985116
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "file \"tests.rs\" is not in the source",
+      "text": "La funzione `te.assert_output` in `tests.rs` verifica l'output con diversi modi di esecuzione."
+    },
+    {
+      "reason": "the copied line is not in \"src/exec/mod.rs\"",
+      "text": "La funzione `tokens_with_basename_no_extension` in `src/exec/mod.rs` gestisce i token con nome di base senza estensione."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "6a662c936066e8faf7cb6a21240658b29e63a358",
+          "lines": "97-97",
+          "path": "src/filesystem.rs",
+          "quote": "pub fn is_existing_directory(path: &Path) -> bool {"
+        }
+      ],
+      "text": {
+        "en": "The function `is_existing_directory` in `src/filesystem.rs` checks if a path is a directory.",
+        "it": "La funzione `is_existing_directory` in `src/filesystem.rs` controlla se un percorso è un directory."
+      }
+    }
+  ],
+  "none": null,
+  "question": "logic.advanced",
+  "seconds": 112.890966346
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "Il programma ha test per verificare la correttezza delle funzionalità."
+    },
+    {
+      "reason": "the copied line is not in \"src/exec/mod.rs\"",
+      "text": "Il programma esegue comandi con un'area per la gestione dei risultati."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "d2e8bc86d3758f5330a03d77a1206d1ab77e2aa5",
+          "lines": "25-25",
+          "path": "CONTRIBUTING.md",
+          "quote": "5. AI should not be used to generate comments when communicating with maintainers. We expect communication with the maintainers,"
+        }
+      ],
+      "text": {
+        "en": "The program includes an area for managing contribution requests and tests.",
+        "it": "Il programma include un'area per la gestione delle richieste di contribuzione e test."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "58a1169a974291faa2da543bedd30e540035d40d",
+          "lines": "50-50",
+          "path": "src/config.rs",
+          "quote": "pub max_depth: Option<usize>,"
+        }
+      ],
+      "text": {
+        "en": "The program has configuration parameters to regulate the behavior.",
+        "it": "Il programma ha parametri di configurazione per regolare il comportamento."
+      }
+    }
+  ],
+  "none": null,
+  "question": "code.base",
+  "seconds": 164.932091839
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "file \"tests.rs\" is not in the source",
+      "text": "La funzione `test_strip_cwd_prefix` in `tests.rs` verifica come i prefissi come `--strip-cwd-prefix` influenzano la sele"
+    },
+    {
+      "reason": "file \"filetypes.rs\" is not in the source",
+      "text": "La classe `FileTypes` in `filetypes.rs` determina se un'entità è vuota o ha file/directory basandosi su tipi specifici."
+    },
+    {
+      "reason": "file \"dir_entry.rs\" is not in the source",
+      "text": "La funzione `file_type` in `dir_entry.rs` restituisce il tipo di un'entità, incluso il tipo di file o symlink, basandosi"
+    },
+    {
+      "reason": "file \"tests.rs\" is not in the source",
+      "text": "La funzione `strip_cwd_prefix` è utilizzata per gestire i percorsi con prefisso di directory."
+    },
+    {
+      "reason": "file \"filetypes.rs\" is not in the source",
+      "text": "La funzione `from_types` è utilizzata per creare istanze di `FileTypes` basate su tipi specifici."
+    },
+    {
+      "reason": "file \"dir_entry.rs\" is not in the source",
+      "text": "La funzione `file_type` è utilizzata per determinare il tipo di un'entità di file."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "code.advanced",
+  "seconds": 183.721831683
+}
+{
+  "attempts": 1,
+  "discarded": [],
+  "kept": [],
+  "none": "<the repository does not provide information about the app's design system>",
+  "question": "design.base",
+  "seconds": 111.899545706
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The code defines a `Token` enum with variants for placeholders and text."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The code includes a `FormatTemplate` enum with variants for tokens and text."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The code has a test suite for formatting templates with placeholders."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The `Token` enum in `src/fmt/mod.rs` defines color/theme tokens for command templates."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The `FormatTemplate` enum in `src/fmt/mod.rs` includes `Tokens` variant with `Basename`, `Parent`, `NoExt`, and `Basenam"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Test cases in `tests/tests.rs` use `Token::Basename`, `Token::Parent`, and `Token::NoExt` in command template parsing."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "design.advanced",
+  "seconds": 114.642861799
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "no meaningful word of the sentence is in the cited line or its path",
+      "text": "L'app è un tool per la ricerca di file con opzioni di profondità e filtro."
+    },
+    {
+      "reason": "the copied line is not in \"src/exec/mod.rs\"",
+      "text": "L'app può formattare risultati con template personalizzati."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "58a1169a974291faa2da543bedd30e540035d40d",
+          "lines": "85-85",
+          "path": "src/config.rs",
+          "quote": "pub extensions: Option<RegexSet>,"
+        }
+      ],
+      "text": {
+        "en": "The app includes options to filter files by type and extension.",
+        "it": "L'app include opzioni per filtrare file per tipo e estensione."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.1",
+  "seconds": 86.747409057
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/filesystem.rs\"",
+      "text": "Il programma richiede di gestire percorsi come UNC e pipe, come indicato nel file `src/filesystem.rs`"
+    },
+    {
+      "reason": "the copied line is not in \"src/fmt/mod.rs\"",
+      "text": "Il programma utilizza template per espandere percorsi con basename e parent, come indicato nel file `src/fmt/mod.rs`"
+    },
+    {
+      "reason": "the copied line is not in \"src/filesystem.rs\"",
+      "text": "Il programma include test per la gestione di percorsi verbatim, come indicato nel file `src/filesystem.rs`"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The repository requires updating the CHANGELOG.md file when changing behavior in fd."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The repository includes a test for handling basename no extension in CommandSet::new."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The repository includes a test for stripping verbatim prefixes in Path::new."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "faq.2",
+  "seconds": 163.694295343
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app reads configuration settings from src/config.rs, including show_filesystem_errors."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app configures search parameters like max_depth and exclude_patterns in src/config.rs."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app handles file paths and excludes patterns in src/cli.rs."
+    },
+    {
+      "reason": "file \"src/tests.rs\" is not in the source",
+      "text": "Il programma utilizza percorsi di ricerca per cercare file."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "58a1169a974291faa2da543bedd30e540035d40d",
+          "lines": "114-114",
+          "path": "src/config.rs",
+          "quote": "pub show_filesystem_errors: bool,"
+        }
+      ],
+      "text": {
+        "en": "The program has an option to show filesystem errors.",
+        "it": "Il programma ha un'opzione per mostrare errori filesystem."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "79eb70459eafe158ec82831ebe34d7c7b8b45193",
+          "lines": "147-147",
+          "path": "src/fmt/mod.rs",
+          "quote": "fn replace_separator<'a>(path: &'a OsStr, path_separator: Option<&str>) -> Cow<'a, OsStr> {"
+        }
+      ],
+      "text": {
+        "en": "The program handles path separators to process paths.",
+        "it": "Il programma gestisce separatori di percorso per elaborare percorsi."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.3",
+  "seconds": 210.568398612
+}

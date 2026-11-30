@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.2.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\mouzi-v0.2.0.json
+OFFICIAL https://github.com/hsr88/mouzi/releases/download/v0.2.0/Mouzi_0.2.0_x64_en-US.msi bytes=6836224 sha256=47d7a7a43b1cfdc0a97f8338a1433c22096afa9dd26f0ea809b7c3dd47ff4283
+PINNED v0.2.0 from GitHub
+AFTER version=0.2.0 source=Msi location=C:\Program Files\Mouzi\mouzi.exe package={5A5553D1-1B9D-4B42-A562-20D977076BE9}
+VERIFIED Mouzi_0.2.0_x64_en-US.msi v0.2.0 bytes=6836224 sha256=47d7a7a43b1cfdc0a97f8338a1433c22096afa9dd26f0ea809b7c3dd47ff4283
+PASS install 14.3s: Mouzi installed: 0.2.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\mouzi.txt
+### launch
+BEFORE version=0.2.0 source=Msi location=C:\Program Files\Mouzi\mouzi.exe package={5A5553D1-1B9D-4B42-A562-20D977076BE9}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name     Id MainWindowTitle FileVersion Path                            
+----     -- --------------- ----------- ----                            
+mouzi 14688 Mouzi Settings  0.2.0       C:\Program Files\Mouzi\mouzi.exe
+
+
+
+### window
+WINDOW 33 26 935 708 Mouzi Settings
+### close
+
+Name     Id MainWindowTitle FileVersion Path                            
+----     -- --------------- ----------- ----                            
+mouzi 14688 Mouzi Settings  0.2.0       C:\Program Files\Mouzi\mouzi.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v0.2.1
+BEFORE version=0.2.0 source=Msi location=C:\Program Files\Mouzi\mouzi.exe package={5A5553D1-1B9D-4B42-A562-20D977076BE9}
+RELEASE_JSON C:\sq\wax\releases\mouzi-v0.2.1.json
+OFFICIAL https://github.com/hsr88/mouzi/releases/download/v0.2.1/Mouzi_0.2.1_x64_en-US.msi bytes=6848512 sha256=9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88
+AFTER version=0.2.1 source=Msi location=C:\Program Files\Mouzi\mouzi.exe package={CAB66424-1D63-4915-A306-BA10F582F592}
+VERIFIED Mouzi_0.2.1_x64_en-US.msi v0.2.1 bytes=6848512 sha256=9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88
+PASS update 5.7s: Mouzi updated to 0.2.1
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\Mouzi\mouzi.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=0.2.1 source=Msi location=C:\Program Files\Mouzi\mouzi.exe package={CAB66424-1D63-4915-A306-BA10F582F592}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name    Id MainWindowTitle FileVersion Path                            
+----    -- --------------- ----------- ----                            
+mouzi 2404 Mouzi Settings  0.2.1       C:\Program Files\Mouzi\mouzi.exe
+
+
+
+### window
+WINDOW 163 111 1065 793 Mouzi Settings
+### close
+
+Name    Id MainWindowTitle FileVersion Path                            
+----    -- --------------- ----------- ----                            
+mouzi 2404 Mouzi Settings  0.2.1       C:\Program Files\Mouzi\mouzi.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=0.2.1 source=Msi location=C:\Program Files\Mouzi\mouzi.exe package={CAB66424-1D63-4915-A306-BA10F582F592}
+AFTER none
+PASS uninstall 3.5s: Mouzi was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\mouzi.txt
+EXE_PRESENT C:\Program Files\Mouzi\mouzi.exe = False
+FOLDER_LEFT C:\Program Files\Mouzi = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

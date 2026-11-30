@@ -1,0 +1,317 @@
+{
+ "checked": {
+  "commit": "a822741f9c697b6f6a00c557e4817bf59ae70867",
+  "content_sha256": "7a2a837fa5bc87064bb03a3ec9631edf018e5f87ab6d244997db2e83c3e292b9"
+ },
+ "commit": "a822741f9c697b6f6a00c557e4817bf59ae70867",
+ "generated_at": "2026-11-29",
+ "id": "handy",
+ "model": "claude-haiku-5-5",
+ "release": "v0.10.2",
+ "repo": "https://github.com/cjpais/Handy",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "86de671e48025432e83a2ce916d688a6859d2709",
+       "lines": "49-52",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "use managers::transcription::TranscriptionManager;"
+      }
+     ],
+     "text": {
+      "en": "The `AudioRecordingManager`, `HistoryManager`, `ModelManager` and `TranscriptionManager` managers are imported into the main module from the `managers` namespace.",
+      "it": "I gestori `AudioRecordingManager`, `HistoryManager`, `ModelManager` e `TranscriptionManager` vengono importati nel modulo principale dal namespace `managers`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86de671e48025432e83a2ce916d688a6859d2709",
+       "lines": "41",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "use tauri_specta::{collect_commands, collect_events, Builder};"
+      }
+     ],
+     "text": {
+      "en": "`collect_commands` and `collect_events` from the `tauri_specta` crate register typed commands and events for the frontend.",
+      "it": "`collect_commands` e `collect_events` del crate `tauri_specta` registrano comandi ed eventi tipizzati per il frontend."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b557fadf94fcb1a754af3cf78b425acbf230c324",
+       "lines": "18-35",
+       "path": "src-tauri/src/transcription_coordinator.rs",
+       "quote": "pub struct RecordingStateEvent {"
+      }
+     ],
+     "text": {
+      "en": "`RecordingPhase` describes the recording stages and is carried by the `RecordingStateEvent` event.",
+      "it": "`RecordingPhase` descrive le fasi della registrazione e viene trasportato dall'evento `RecordingStateEvent`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "eb088e4715083a0f1c4223156baa7fc3bd43a694",
+       "lines": "32",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "tauri = { version = \"2.11.5\", features = ["
+      },
+      {
+       "blob": "b7a43d412090e6607a9861191f6e87a1d1a6ea2d",
+       "lines": "46",
+       "path": "package.json",
+       "quote": "\"react\": \"^18.3.1\","
+      }
+     ],
+     "text": {
+      "en": "The app is built with Tauri: a Rust core and a React interface.",
+      "it": "L'app è costruita con Tauri: un nucleo in Rust e un'interfaccia in React."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4775e38e94ae99f65b9cafa8024ee06b97e161d2",
+       "lines": "14",
+       "path": "src/stores/settingsStore.ts",
+       "quote": "import { commands } from \"@/bindings\";"
+      },
+      {
+       "blob": "fb55e57e6dd3d4f3b76bc00064661245b274749f",
+       "lines": "56",
+       "path": "src/lib/utils/theme.ts",
+       "quote": "const result = await commands.getAppSettings();"
+      }
+     ],
+     "text": {
+      "en": "The interface calls the core through a shared command module, for example to read settings.",
+      "it": "L'interfaccia chiama il nucleo tramite un modulo di comandi condiviso, ad esempio per leggere le impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b557fadf94fcb1a754af3cf78b425acbf230c324",
+       "lines": "14",
+       "path": "src-tauri/src/transcription_coordinator.rs",
+       "quote": "const DEBOUNCE: Duration = Duration::from_millis(30);"
+      }
+     ],
+     "text": {
+      "en": "The coordinator defines a 30 millisecond debounce interval.",
+      "it": "Il coordinatore definisce un intervallo anti-rimbalzo di 30 millisecondi."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "34dda727b6075f71838c133dd640b85e6ad4cda6",
+       "lines": "8-13",
+       "path": "src/styles/theme.css",
+       "quote": "--light-color-background: #fbfbfb;"
+      }
+     ],
+     "text": {
+      "en": "Each themed color is a light/dark pair defined on `:root`, such as `--light-color-background`.",
+      "it": "Ogni colore tematizzato è una coppia chiaro/scuro definita in `:root`, come `--light-color-background`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb55e57e6dd3d4f3b76bc00064661245b274749f",
+       "lines": "9-33",
+       "path": "src/lib/utils/theme.ts",
+       "quote": "higher-specificity CSS selectors win over the media query."
+      }
+     ],
+     "text": {
+      "en": "`applyTheme` sets `data-theme` on the root element, so more specific CSS selectors override the media query.",
+      "it": "`applyTheme` imposta `data-theme` sull'elemento radice, così i selettori CSS più specifici prevalgono sulla media query."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "72d83f3a685eaf40fe4eb6bb0297ae6e23f1db9e",
+       "lines": "3-16",
+       "path": "src/components/ui/Button.tsx",
+       "quote": "size?: \"sm\" | \"md\" | \"lg\";"
+      }
+     ],
+     "text": {
+      "en": "`Button` offers eight style variants, including `primary`, `danger` and `ghost`.",
+      "it": "`Button` offre otto varianti di stile, tra cui `primary`, `danger` e `ghost`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "34dda727b6075f71838c133dd640b85e6ad4cda6",
+       "lines": "1",
+       "path": "src/styles/theme.css",
+       "quote": "every color the app uses comes from here"
+      }
+     ],
+     "text": {
+      "en": "Every color in the app comes from a single stylesheet.",
+      "it": "Tutti i colori dell'app arrivano da un unico file di stili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb55e57e6dd3d4f3b76bc00064661245b274749f",
+       "lines": "21",
+       "path": "src/lib/utils/theme.ts",
+       "quote": "export const THEME_OPTIONS: Theme[] = [\"system\", \"light\", \"dark\"];"
+      }
+     ],
+     "text": {
+      "en": "The user can choose a light, dark, or system theme.",
+      "it": "L'utente può scegliere tema chiaro, scuro o quello del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "72d83f3a685eaf40fe4eb6bb0297ae6e23f1db9e",
+       "lines": "4-12",
+       "path": "src/components/ui/Button.tsx",
+       "quote": "| \"danger-ghost\""
+      }
+     ],
+     "text": {
+      "en": "Buttons come with predefined styles, such as primary, secondary, or danger.",
+      "it": "I pulsanti hanno stili predefiniti, per esempio principale, secondario o di pericolo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b557fadf94fcb1a754af3cf78b425acbf230c324",
+       "lines": "66-70",
+       "path": "src-tauri/src/transcription_coordinator.rs",
+       "quote": "A press that arrived while the pipeline was still busy"
+      }
+     ],
+     "text": {
+      "en": "`PendingPress` queues a press that arrives while the pipeline is busy, so toggle-style triggers stay in sync.",
+      "it": "`PendingPress` accoda una pressione arrivata mentre la pipeline è occupata, così i trigger a toggle restano sincronizzati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b557fadf94fcb1a754af3cf78b425acbf230c324",
+       "lines": "14-15",
+       "path": "src-tauri/src/transcription_coordinator.rs",
+       "quote": "const RELEASE_GRACE: Duration = Duration::from_millis(50);"
+      }
+     ],
+     "text": {
+      "en": "`RELEASE_GRACE` sets a 50 millisecond delay before a key release is handled.",
+      "it": "`RELEASE_GRACE` fissa un ritardo di 50 millisecondi prima di gestire il rilascio di un tasto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "05640728b379e33fbf0641bf89f36c3c2625a559",
+       "lines": "32-43",
+       "path": "src-tauri/src/actions.rs",
+       "quote": "pub enum TranscriptionOutcome {"
+      }
+     ],
+     "text": {
+      "en": "`TranscriptionOutcome` has four outcomes: `Typed`, `Empty`, `Silent` and `Failed`.",
+      "it": "`TranscriptionOutcome` ha quattro esiti: `Typed`, `Empty`, `Silent` e `Failed`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "902a83f29ba223e14c2ea3f2c57c74005e3c3d7c",
+       "lines": "20",
+       "path": "README.md",
+       "quote": "hold it to record and release to stop"
+      }
+     ],
+     "text": {
+      "en": "Press a shortcut: holding it records, releasing it stops. A quick tap switches recording on or off.",
+      "it": "Premi una scorciatoia da tastiera: tenendola premuta registri, rilasciandola fermi. Un tocco breve alterna registrazione accesa e spenta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "902a83f29ba223e14c2ea3f2c57c74005e3c3d7c",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "Silence is filtered using VAD"
+      }
+     ],
+     "text": {
+      "en": "The app discards silence before transcribing, so only speech is kept.",
+      "it": "Il programma scarta il silenzio prima di trascrivere, così resta solo il parlato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "902a83f29ba223e14c2ea3f2c57c74005e3c3d7c",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "works completely offline"
+      },
+      {
+       "blob": "902a83f29ba223e14c2ea3f2c57c74005e3c3d7c",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "This happens on your own computer"
+      }
+     ],
+     "text": {
+      "en": "Everything runs on your own computer, and the app works without a connection.",
+      "it": "Tutto avviene sul proprio computer e l'app funziona anche senza connessione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "902a83f29ba223e14c2ea3f2c57c74005e3c3d7c",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "your transcribed text pasted directly"
+      }
+     ],
+     "text": {
+      "en": "The transcribed text is pasted straight into whatever app you are using.",
+      "it": "Il testo trascritto viene incollato direttamente nell'app che stai usando."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.10.2"
+}

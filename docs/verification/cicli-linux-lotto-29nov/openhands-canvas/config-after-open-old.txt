@@ -1,0 +1,3 @@
+OpenHands Agent Canvas
+shift-synthetic
+xfce4

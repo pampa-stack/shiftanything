@@ -110,6 +110,7 @@ pub(crate) fn owned_installation(app: &CraftApp, record: &Record, paths: &Paths,
     }
     let location = record.path.to_str().ok_or("The nightly program path cannot be represented without loss.")?.to_owned();
     Ok(Installed {
+        left_alone: None,
         version: artcraft_launcher_core::version::parse(&record.version),
         source: InstallSource::Launcher,
         location,

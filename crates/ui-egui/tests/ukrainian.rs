@@ -69,8 +69,11 @@ fn events() -> Vec<Event> {
     for (i, app) in SUITE.iter().enumerate() {
         let latest = LatestRelease::Found(release(app.id, "0.5.0", NOW - 40 * 86_400 - i as i64 * 600));
         ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::ArtCraftApi });
-        let installed = matches!(app.id, "photocraft" | "lightcraft").then(|| Installed {
-            version: version::parse(if app.id == "photocraft" { "0.4.1" } else { "0.5.0" }),
+        // MaterialCraft has the update: on macOS PhotoCraft installs only a disk image with a
+        // receipt (#123).
+        let installed = matches!(app.id, "materialcraft" | "lightcraft").then(|| Installed {
+            left_alone: None,
+            version: version::parse(if app.id == "materialcraft" { "0.4.1" } else { "0.5.0" }),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
             package: None,
@@ -129,7 +132,7 @@ fn ukrainian_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Мої застосунки");
-    h.get_by_label("Редагування зображень");
+    h.get_by_label("Процедурний дизайн матеріалів");
     h.get_by_label("Оновити до 0.5.0");
     h.get_by_label_contains("Перевірка контрольної суми…");
     h.get_by_label_contains("Перевірено 3 хвилини тому · джерела: ArtCraft API");

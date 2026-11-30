@@ -1,0 +1,121 @@
+DMG pdfcraft-0.21.1-macos-universal.dmg bytes=135468910 sha256=1adc9bf3d319e707e9247004db05a32a059634e3710fe79bc14f92f689ca4d4a
+PASS GITHUB DIGEST v0.21.1 pdfcraft-0.21.1-macos-universal.dmg
+DMG pdfcraft-0.22.0-macos-universal.dmg bytes=145835486 sha256=ad45ca52a793c7cda1bae1acb6757b5ee12f07bfaec22ce4344e5e5460340634
+PASS GITHUB DIGEST v0.22.0 pdfcraft-0.22.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.21.1 Dmg https://github.com/storytold/pdfcraft/releases/download/v0.21.1/pdfcraft-0.21.1-macos-universal.dmg 135468910 1adc9bf3d319e707e9247004db05a32a059634e3710fe79bc14f92f689ca4d4a
+PASS OFFICIAL v0.22.0 Dmg https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-macos-universal.dmg 145835486 ad45ca52a793c7cda1bae1acb6757b5ee12f07bfaec22ce4344e5e5460340634
+NATIVE ORIGIN pdfcraft GitHub
+PASS OFFICIAL v0.21.1 Dmg https://github.com/storytold/pdfcraft/releases/download/v0.21.1/pdfcraft-0.21.1-macos-universal.dmg 135468910 1adc9bf3d319e707e9247004db05a32a059634e3710fe79bc14f92f689ca4d4a
+BUNDLE <worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app
+PASS NATIVE pdfcraft install: PdfCraft installed: 0.21.1; package_bytes=135468910; elapsed=17.719s
+Identifier=ai.storyteller.pdfcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.21.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE pdfcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app
+PROCESSES 49039 <worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app/Contents/MacOS/PdfCraft;
+VERSION WHILE OPEN 0.21.1
+WINDOWS [0] id:8768 "PdfCraft" (1440x920 @ 36,41) screen:0
+TEXT PdfCraft (pid 49039, ai.storyteller.pdfcraft)
+TEXT   Window: id:8768 "PdfCraft" (1440x920 @ 36,41)
+TEXT   Visible elements: 75  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.pdfcraft (pid 49039)
+TEXT Window: "PdfCraft", App: PdfCraft.
+TEXT 
+TEXT Showing the first 25 of 75 elements.
+TEXT 0 standard window PdfCraft
+TEXT 	1 toggle button (settable) Home, Value: 1
+TEXT 	2 button Apri
+TEXT 	3 toggle button (settable) Preferenze, Value: 0
+TEXT 	4 toggle button (settable) Tema di visualizzazione: Usa impostazioni di sistema, Value: 0
+TEXT 	5 toggle button (settable) Scorciatoie da tastiera, Value: 0
+TEXT 	6 button Discord
+TEXT 	7 toggle button (settable) Tutti gli strumenti, Value: 1
+TEXT 	8 toggle button (settable) Modifica, Value: 0
+TEXT 	9 toggle button (settable) Converti, Value: 0
+TEXT 	10 toggle button (settable) Firma elettronica, Value: 0
+TEXT 	11 toggle button (disabled, settable) Stampa (⌘P), Value: 0
+TEXT 	12 toggle button (disabled, settable) Salva (⌘S), Value: 0
+TEXT 	13 toggle button (disabled, settable) Proprietà documento (⌘D), Value: 0
+TEXT 	14 button Trova strumenti e comandi
+TEXT 	15 container Strumenti
+TEXT 	16 toggle button (settable) Espandi tutti gli strumenti, Value: 0
+TEXT 	17 text Tutti gli strumenti
+TEXT 	18 toggle button (settable) Chiudi pannello, Value: 0
+TEXT 	19 button Esporta un PDF
+TEXT 	20 button Compila e firma
+TEXT 	21 button Modifica un PDF
+TEXT 	22 button Crea un PDF
+TEXT 	23 button Combina file
+TEXT 	24 button Organizza pagine
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN pdfcraft ArtCraftApi
+OFFERED v0.22.0 newer_without_package=None
+PASS OFFICIAL v0.22.0 Dmg https://github.com/storytold/pdfcraft/releases/download/v0.22.0/pdfcraft-0.22.0-macos-universal.dmg 145835486 ad45ca52a793c7cda1bae1acb6757b5ee12f07bfaec22ce4344e5e5460340634
+BUNDLE <worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app
+PASS NATIVE pdfcraft update: PdfCraft updated to 0.22.0; package_bytes=145835486; elapsed=18.667s
+Identifier=ai.storyteller.pdfcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.22.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE pdfcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app
+PROCESSES 49667 <worktree>/.proof123mac/profile-pdfcraft.x5uUTI7a/Applications/PdfCraft.app/Contents/MacOS/PdfCraft;
+VERSION WHILE OPEN 0.22.0
+WINDOWS [0] id:8781 "PdfCraft" (1440x920 @ 36,41) screen:0
+TEXT PdfCraft (pid 49667, ai.storyteller.pdfcraft)
+TEXT   Window: id:8781 "PdfCraft" (1440x920 @ 36,41)
+TEXT   Visible elements: 66  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.pdfcraft (pid 49667)
+TEXT Window: "PdfCraft", App: PdfCraft.
+TEXT 
+TEXT Showing the first 25 of 66 elements.
+TEXT 0 standard window PdfCraft
+TEXT 	1 toggle button (settable) Home, Value: 1
+TEXT 	2 button Apri
+TEXT 	3 toggle button (settable) Preferenze, Value: 0
+TEXT 	4 toggle button (settable) Tema di visualizzazione: Usa impostazioni di sistema, Value: 0
+TEXT 	5 toggle button (settable) Scorciatoie da tastiera, Value: 0
+TEXT 	6 button Discord
+TEXT 	7 toggle button (settable) Tutti gli strumenti, Value: 1
+TEXT 	8 toggle button (settable) Modifica, Value: 0
+TEXT 	9 toggle button (settable) Converti, Value: 0
+TEXT 	10 toggle button (settable) Firma elettronica, Value: 0
+TEXT 	11 toggle button (disabled, settable) Stampa (⌘P), Value: 0
+TEXT 	12 toggle button (disabled, settable) Salva (⌘S), Value: 0
+TEXT 	13 toggle button (disabled, settable) Proprietà documento (⌘D), Value: 0
+TEXT 	14 button Trova strumenti e comandi
+TEXT 	15 container Strumenti
+TEXT 	16 toggle button (settable) Espandi tutti gli strumenti, Value: 0
+TEXT 	17 text Tutti gli strumenti
+TEXT 	18 toggle button (settable) Chiudi pannello, Value: 0
+TEXT 	19 button Esporta un PDF
+TEXT 	20 button Compila e firma
+TEXT 	21 button Modifica un PDF
+TEXT 	22 button Crea un PDF
+TEXT 	23 button Combina file
+TEXT 	24 button Organizza pagine
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE pdfcraft remove: PdfCraft was removed; package_bytes=0; elapsed=0.107s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.pdfcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE pdfcraft, private Trash and synthetic data preserved

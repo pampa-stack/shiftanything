@@ -1,0 +1,623 @@
+{
+ "checked": {
+  "commit": "1341db4b75eb102330a6d2229af68f28da3bfb8f",
+  "content_sha256": "25b9faedaff6e4708c637e43c6f12e0b29d2a1e073d17b9e9f1166dd12942432"
+ },
+ "commit": "1341db4b75eb102330a6d2229af68f28da3bfb8f",
+ "faq": [
+  {
+   "answer": {
+    "en": "It collects information about cyber threats (who is behind them, how they act, which weaknesses they exploit) and links it into one network.",
+    "it": "Serve a raccogliere informazioni sulle minacce informatiche (chi attacca, come agisce, quali vulnerabilità sfrutta) e a collegarle tra loro in una rete unica."
+   },
+   "cites": [
+    {
+     "blob": "4df382b67f6f9b4ce02d37cea886d857e0c8ffc7",
+     "lines": "22",
+     "path": "README.md",
+     "quote": "OpenCTI turns cyber threat intelligence into a living knowledge graph"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The development file defines services such as Redis and Elasticsearch, and others, started as containers on the machine where you run it. The worker sends messages to a callback address set in its configuration. In the parts I read I see no other sends to outside services, and the worker telemetry is off in the sample configuration.",
+    "it": "Nel file di sviluppo sono previsti servizi come Redis ed Elasticsearch, e altri, avviati come contenitori sulla macchina dove lo esegui. Il lavoratore invia messaggi all'indirizzo di callback che gli viene configurato. Nelle parti lette non vedo altri invii verso servizi esterni, e nel file di esempio la telemetria del lavoratore è spenta."
+   },
+   "cites": [
+    {
+     "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+     "lines": "3",
+     "path": "opencti-platform/opencti-dev/docker-compose.yml",
+     "quote": "container_name: opencti-dev-redis"
+    },
+    {
+     "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+     "lines": "17",
+     "path": "opencti-platform/opencti-dev/docker-compose.yml",
+     "quote": "image: elasticsearch:8.19.25"
+    },
+    {
+     "blob": "fe0904646a32d1e3ab1b57c0713938a5ee704397",
+     "lines": "50",
+     "path": "opencti-worker/src/listen_handler.py",
+     "quote": "response = requests.post("
+    },
+    {
+     "blob": "caf5fe75d34ba32bee0039cdd92771a584807c02",
+     "lines": "9",
+     "path": "opencti-worker/config.yml.sample",
+     "quote": "telemetry_enabled: false"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Node.js 22.18 or newer for the main server. To run the supporting services locally you need a container tool such as Docker Compose, and the worker needs a configuration file with the platform address and a token.",
+    "it": "Serve un ambiente con Node.js 22.18 o più recente per il server principale. Per i servizi di supporto in locale serve uno strumento per contenitori come Docker Compose, e il lavoratore richiede un file di configurazione con l'indirizzo della piattaforma e un token."
+   },
+   "cites": [
+    {
+     "blob": "48dde0c86fd476f3751c6e8a52fe222d97b67fb8",
+     "lines": "51",
+     "path": "opencti-platform/opencti-graphql/package.json",
+     "quote": "\"node\": \">= 22.18.0\""
+    },
+    {
+     "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+     "lines": "4",
+     "path": "opencti-platform/opencti-dev/docker-compose.yml",
+     "quote": "image: redis:8.6.8"
+    },
+    {
+     "blob": "caf5fe75d34ba32bee0039cdd92771a584807c02",
+     "lines": "3",
+     "path": "opencti-worker/config.yml.sample",
+     "quote": "url: 'http://localhost:8080'"
+    },
+    {
+     "blob": "caf5fe75d34ba32bee0039cdd92771a584807c02",
+     "lines": "4",
+     "path": "opencti-worker/config.yml.sample",
+     "quote": "token: 'ChangeMe'"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "opencti",
+ "model": "claude-haiku-5-5",
+ "release": "7.261127.0",
+ "repo": "https://github.com/OpenCTI-Platform/opencti",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "fe0904646a32d1e3ab1b57c0713938a5ee704397",
+       "lines": "50",
+       "path": "opencti-worker/src/listen_handler.py",
+       "quote": "response = requests.post("
+      },
+      {
+       "blob": "fe0904646a32d1e3ab1b57c0713938a5ee704397",
+       "lines": "48",
+       "path": "opencti-worker/src/listen_handler.py",
+       "quote": "Round trip with JWT service every 30 minutes with issueConnectorJWT"
+      }
+     ],
+     "text": {
+      "en": "ListenHandler sends the message body with `requests` to callback_uri, using a Bearer header that carries a JWT token.",
+      "it": "ListenHandler invia il corpo del messaggio con `requests` all'indirizzo callback_uri, con un'intestazione Bearer che contiene un token JWT."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe0904646a32d1e3ab1b57c0713938a5ee704397",
+       "lines": "34",
+       "path": "opencti-worker/src/listen_handler.py",
+       "quote": "Return a cached connector JWT, refreshing it every 30 minutes."
+      },
+      {
+       "blob": "fe0904646a32d1e3ab1b57c0713938a5ee704397",
+       "lines": "42",
+       "path": "opencti-worker/src/listen_handler.py",
+       "quote": "self._connector_jwt = self.api.connector_jwt()"
+      }
+     ],
+     "text": {
+      "en": "_get_connector_jwt reuses the token for 30 minutes and then calls `connector_jwt` to get a new one.",
+      "it": "_get_connector_jwt riusa il token per 30 minuti e poi chiama `connector_jwt` per riceverne uno nuovo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d80c321f5064887518b403cf4c3692cb9c1601c0",
+       "lines": "42",
+       "path": "opencti-worker/src/push_handler.py",
+       "quote": "self.api.sync_id = self.connector_id"
+      },
+      {
+       "blob": "d80c321f5064887518b403cf4c3692cb9c1601c0",
+       "lines": "41",
+       "path": "opencti-worker/src/push_handler.py",
+       "quote": "A sync pushes to the queue named after its id, so the queue id is the sync id."
+      }
+     ],
+     "text": {
+      "en": "PushHandler assigns `connector_id` to `sync_id` on the API client, and the comment says the queue is named after that identifier.",
+      "it": "PushHandler assegna `connector_id` a `sync_id` del client API, e il commento dice che la coda prende il nome da quell'identificativo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d80c321f5064887518b403cf4c3692cb9c1601c0",
+       "lines": "54",
+       "path": "opencti-worker/src/push_handler.py",
+       "quote": "data[\"content\"] = base64.b64encode("
+      },
+      {
+       "blob": "d80c321f5064887518b403cf4c3692cb9c1601c0",
+       "lines": "67",
+       "path": "opencti-worker/src/push_handler.py",
+       "quote": "delivery_mode=2,"
+      }
+     ],
+     "text": {
+      "en": "send_bundle_to_specific_queue turns the bundle into JSON text, base64-encodes it into the `content` field and publishes it with basic_publish using `delivery_mode`.",
+      "it": "send_bundle_to_specific_queue converte il bundle in testo JSON, lo codifica in base64 nel campo `content` e lo pubblica con basic_publish in modalità `delivery_mode`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "48dde0c86fd476f3751c6e8a52fe222d97b67fb8",
+       "lines": "2",
+       "path": "opencti-platform/opencti-graphql/package.json",
+       "quote": "\"name\": \"opencti-graphql\""
+      },
+      {
+       "blob": "125289ef29ec58c5bab8620d7d510ae839121920",
+       "lines": "12",
+       "path": "opencti-platform/opencti-front/src/components/Theme.d.ts",
+       "quote": "declare module '@mui/material/Button' {"
+      },
+      {
+       "blob": "09e4e4aa1b91e33cbf120f9fb696ccb555c9d832",
+       "lines": "72",
+       "path": "opencti-worker/src/worker.py",
+       "quote": "consumers: Dict[str, MessageQueueConsumer] = field(default_factory=dict, hash=False)"
+      }
+     ],
+     "text": {
+      "en": "The project contains a main server, a web interface and a separate worker that handles messages.",
+      "it": "Il progetto contiene un server principale, un'interfaccia web e un lavoratore separato che gestisce i messaggi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "23",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "self.channel.basic_qos(prefetch_count=1)"
+      },
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "48",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "result = self.handle_message(body)"
+      }
+     ],
+     "text": {
+      "en": "The worker takes messages from a queue, passes them to the function that processes them and then confirms them.",
+      "it": "Il lavoratore prende messaggi da una coda, li passa alla funzione che li elabora e poi li conferma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "46",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "checkAuthenticationSecurity();"
+      },
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "48",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "checkDefaultCredentials();"
+      }
+     ],
+     "text": {
+      "en": "At startup, the server checks some security settings, such as authentication and default credentials.",
+      "it": "All'avvio, il server controlla alcune impostazioni di sicurezza, come l'autenticazione e le credenziali predefinite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+       "lines": "3",
+       "path": "opencti-platform/opencti-dev/docker-compose.yml",
+       "quote": "container_name: opencti-dev-redis"
+      },
+      {
+       "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+       "lines": "17",
+       "path": "opencti-platform/opencti-dev/docker-compose.yml",
+       "quote": "image: elasticsearch:8.19.25"
+      },
+      {
+       "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+       "lines": "115",
+       "path": "opencti-platform/opencti-dev/docker-compose.yml",
+       "quote": "image: rabbitmq:4.3.6-management"
+      },
+      {
+       "blob": "33f2bc96224d2e62172c1f66970f5841f4be4882",
+       "lines": "98",
+       "path": "opencti-platform/opencti-dev/docker-compose.yml",
+       "quote": "container_name: opencti-dev-minio"
+      }
+     ],
+     "text": {
+      "en": "The development file starts supporting services such as Redis, Elasticsearch, RabbitMQ and MinIO, with a separate container for each one.",
+      "it": "Il file di sviluppo avvia servizi di supporto come Redis, Elasticsearch, RabbitMQ e MinIO, ciascuno nel proprio contenitore."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8ae52c3cf8acbd71dddad5cf744480813b46dd07",
+       "lines": "19",
+       "path": "opencti-platform/opencti-front/src/components/fds-tokens.generated.ts",
+       "quote": "export const FDS_META = {"
+      },
+      {
+       "blob": "8ae52c3cf8acbd71dddad5cf744480813b46dd07",
+       "lines": "32",
+       "path": "opencti-platform/opencti-front/src/components/fds-tokens.generated.ts",
+       "quote": "const colorsDark = {"
+      },
+      {
+       "blob": "8ae52c3cf8acbd71dddad5cf744480813b46dd07",
+       "lines": "26",
+       "path": "opencti-platform/opencti-front/src/components/fds-tokens.generated.ts",
+       "quote": "Resolved color-shaped tokens, per mode."
+      }
+     ],
+     "text": {
+      "en": "`fds-tokens.generated.ts` exports `FDS_META` and holds per-mode colour maps such as `colorsDark`, with resolved values.",
+      "it": "`fds-tokens.generated.ts` esporta `FDS_META` e contiene la mappa dei colori per modalità, come `colorsDark`, con valori già risolti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a68f61152e0c12c541134ca194b5f239c279832a",
+       "lines": "15",
+       "path": "opencti-platform/opencti-front/src/components/ThemeDark.ts",
+       "quote": "export const THEME_DARK_DEFAULT_PRIMARY = FDS.colors.dark"
+      },
+      {
+       "blob": "a68f61152e0c12c541134ca194b5f239c279832a",
+       "lines": "13",
+       "path": "opencti-platform/opencti-front/src/components/ThemeDark.ts",
+       "quote": "export const THEME_DARK_DEFAULT_BACKGROUND = FDS.colors.dark"
+      }
+     ],
+     "text": {
+      "en": "`THEME_DARK_DEFAULT_PRIMARY` and `THEME_DARK_DEFAULT_BACKGROUND` read their values from the `FDS` object in dark mode.",
+      "it": "`THEME_DARK_DEFAULT_PRIMARY` e `THEME_DARK_DEFAULT_BACKGROUND` leggono i valori dall'oggetto `FDS` in modalità scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa05ab2c95d8bd5e2bf2f3d0b8f7d8b6199ac72f",
+       "lines": "39",
+       "path": "opencti-platform/opencti-front/src/components/AppThemeProvider.tsx",
+       "quote": "const themeBuilder = ("
+      },
+      {
+       "blob": "fa05ab2c95d8bd5e2bf2f3d0b8f7d8b6199ac72f",
+       "lines": "51",
+       "path": "opencti-platform/opencti-front/src/components/AppThemeProvider.tsx",
+       "quote": "if (isLightThemeName(theme?.name)) {"
+      },
+      {
+       "blob": "fa05ab2c95d8bd5e2bf2f3d0b8f7d8b6199ac72f",
+       "lines": "65",
+       "path": "opencti-platform/opencti-front/src/components/AppThemeProvider.tsx",
+       "quote": "return themeDark("
+      }
+     ],
+     "text": {
+      "en": "`themeBuilder` picks themeLight when `isLightThemeName` returns true, otherwise it uses `themeDark`.",
+      "it": "`themeBuilder` sceglie themeLight se `isLightThemeName` restituisce vero, altrimenti usa `themeDark`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "125289ef29ec58c5bab8620d7d510ae839121920",
+       "lines": "13",
+       "path": "opencti-platform/opencti-front/src/components/Theme.d.ts",
+       "quote": "interface ButtonPropsColorOverrides {"
+      },
+      {
+       "blob": "125289ef29ec58c5bab8620d7d510ae839121920",
+       "lines": "12",
+       "path": "opencti-platform/opencti-front/src/components/Theme.d.ts",
+       "quote": "declare module '@mui/material/Button' {"
+      }
+     ],
+     "text": {
+      "en": "The `Theme.d.ts` file extends the MUI `ButtonPropsColorOverrides` interface with the colour names ee, dangerZone and pagination.",
+      "it": "Il file `Theme.d.ts` estende l'interfaccia `ButtonPropsColorOverrides` di MUI con i nomi di colore ee, dangerZone e pagination."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8ae52c3cf8acbd71dddad5cf744480813b46dd07",
+       "lines": "2",
+       "path": "opencti-platform/opencti-front/src/components/fds-tokens.generated.ts",
+       "quote": "GENERATED — do not edit by hand."
+      }
+     ],
+     "text": {
+      "en": "The app's colours come from an automatically generated list that should not be edited by hand.",
+      "it": "I colori dell'app arrivano da un elenco generato automaticamente, che non va modificato a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa05ab2c95d8bd5e2bf2f3d0b8f7d8b6199ac72f",
+       "lines": "51",
+       "path": "opencti-platform/opencti-front/src/components/AppThemeProvider.tsx",
+       "quote": "if (isLightThemeName(theme?.name)) {"
+      },
+      {
+       "blob": "fa05ab2c95d8bd5e2bf2f3d0b8f7d8b6199ac72f",
+       "lines": "65",
+       "path": "opencti-platform/opencti-front/src/components/AppThemeProvider.tsx",
+       "quote": "return themeDark("
+      }
+     ],
+     "text": {
+      "en": "There are two themes, light and dark, and the platform picks the light one when the theme name is recognised as light.",
+      "it": "Ci sono due temi, uno chiaro e uno scuro, e la piattaforma sceglie quello chiaro quando il nome del tema viene riconosciuto come chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fa05ab2c95d8bd5e2bf2f3d0b8f7d8b6199ac72f",
+       "lines": "79",
+       "path": "opencti-platform/opencti-front/src/components/AppThemeProvider.tsx",
+       "quote": "name: 'Filigran Dark',"
+      }
+     ],
+     "text": {
+      "en": "The default theme is called Filigran Dark.",
+      "it": "Il tema predefinito si chiama Filigran Dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a68f61152e0c12c541134ca194b5f239c279832a",
+       "lines": "15",
+       "path": "opencti-platform/opencti-front/src/components/ThemeDark.ts",
+       "quote": "export const THEME_DARK_DEFAULT_PRIMARY = FDS.colors.dark"
+      }
+     ],
+     "text": {
+      "en": "The main colour of the dark theme comes from a default value of the visual design system, chosen for dark mode.",
+      "it": "Il colore principale del tema scuro viene da un valore predefinito del sistema grafico, scelto per la modalità scura."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "35",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "Start the liveness probe first so orchestrators can detect the process is alive"
+      },
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "46",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "checkAuthenticationSecurity();"
+      },
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "48",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "checkDefaultCredentials();"
+      },
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "54",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "checkOutboundRequests();"
+      }
+     ],
+     "text": {
+      "en": "At startup, doPlatformStart starts the liveness server first, then runs the `checkAuthenticationSecurity`, `checkDefaultCredentials` and `checkOutboundRequests` checks.",
+      "it": "All'avvio, doPlatformStart fa partire per primo il server di liveness, poi esegue i controlli `checkAuthenticationSecurity`, `checkDefaultCredentials` e `checkOutboundRequests`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "27",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "platformStartPromise = doPlatformStart();"
+      },
+      {
+       "blob": "4b7c2ba8f4698cef9213771d026f227809e0d8b8",
+       "lines": "19",
+       "path": "opencti-platform/opencti-graphql/src/boot.ts",
+       "quote": "Track the in-flight startup so a shutdown signal received while the platform is still"
+      }
+     ],
+     "text": {
+      "en": "`platformStart` stores the startup promise in `platformStartPromise`, so a shutdown received during startup can wait for startup to finish.",
+      "it": "`platformStart` salva la promessa dell'avvio in `platformStartPromise`, così uno spegnimento ricevuto durante l'avvio può attendere che l'avvio finisca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "21",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "self.pika_connection = pika.BlockingConnection(self.pika_parameters)"
+      },
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "24",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "self.thread = Thread(target=self.consume_queue, name=self.queue_name)"
+      }
+     ],
+     "text": {
+      "en": "MessageQueueConsumer opens a blocking `pika` connection in __post_init__ and starts a `Thread` that runs `consume_queue`.",
+      "it": "MessageQueueConsumer apre una connessione `pika` bloccante in __post_init__ e avvia un `Thread` che esegue `consume_queue`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "48",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "result = self.handle_message(body)"
+      },
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "60",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "cb = functools.partial(self.ack_message, delivery_tag)"
+      }
+     ],
+     "text": {
+      "en": "consume_message calls `handle_message`, and its result picks a branch of the match; the `ack` branch calls `ack_message`.",
+      "it": "consume_message chiama `handle_message`, e il risultato sceglie il ramo del match; il ramo `ack` richiama `ack_message`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4df382b67f6f9b4ce02d37cea886d857e0c8ffc7",
+       "lines": "22",
+       "path": "README.md",
+       "quote": "OpenCTI turns cyber threat intelligence into a living knowledge graph"
+      }
+     ],
+     "text": {
+      "en": "OpenCTI gathers information about cyber threats and links it together in one large network of relationships.",
+      "it": "OpenCTI raccoglie informazioni sulle minacce informatiche e le collega tra loro in una grande rete di relazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4df382b67f6f9b4ce02d37cea886d857e0c8ffc7",
+       "lines": "53",
+       "path": "README.md",
+       "quote": "Every report, feed and analyst note lands in one STIX 2.1 knowledge graph"
+      },
+      {
+       "blob": "4df382b67f6f9b4ce02d37cea886d857e0c8ffc7",
+       "lines": "53",
+       "path": "README.md",
+       "quote": "each fact linked to its source, its confidence and its first and last seen dates"
+      }
+     ],
+     "text": {
+      "en": "A report, a feed or an analyst note ends up in one network, tied to its source, its reliability level and the dates it was seen.",
+      "it": "Un rapporto, un feed o una nota di analista finisce in un'unica rete, collegato alla sua fonte, al livello di affidabilità e alle date in cui è stato visto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d80c321f5064887518b403cf4c3692cb9c1601c0",
+       "lines": "53",
+       "path": "opencti-worker/src/push_handler.py",
+       "quote": "text_bundle = json.dumps(bundle)"
+      },
+      {
+       "blob": "d80c321f5064887518b403cf4c3692cb9c1601c0",
+       "lines": "62",
+       "path": "opencti-worker/src/push_handler.py",
+       "quote": "push_channel.basic_publish("
+      }
+     ],
+     "text": {
+      "en": "Data sent by connectors is packed into bundles and then placed in a queue that the system reads from.",
+      "it": "I dati inviati dai connettori vengono impacchettati in bundle e poi messi in una coda da cui il sistema li prende."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "54",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "Unhandled exception while processing message, acking to avoid stalling the queue"
+      },
+      {
+       "blob": "7c761f7e8e467774a64a8766d694843c7bca1970",
+       "lines": "57",
+       "path": "opencti-worker/src/message_queue_consumer.py",
+       "quote": "result = \"ack\""
+      }
+     ],
+     "text": {
+      "en": "If a message causes an unexpected error, the worker confirms it anyway so the queue does not get stuck, which means that message is not retried.",
+      "it": "Se un messaggio causa un errore imprevisto, il lavoratore lo conferma lo stesso per non bloccare la coda, quindi quel messaggio non viene riprovato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "7.261127.0"
+}

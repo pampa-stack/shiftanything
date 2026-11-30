@@ -1,0 +1,41 @@
+{
+ "catture": [],
+ "immagini_dei_pacchetti": [
+  {
+   "file": "dmg-sfondo-1x.png",
+   "sha256": "99da1d9c4d2a28dd83314d155ac7c62929b8101b8e6c9670af127c92900fa19d",
+   "macchina": "linux",
+   "origine": "Pagina 1x (660x400) di packaging/macos/dmg/background.tiff, prodotto da packaging/macos/dmg/generate.py (resvg 0.50, Pillow 13) su Linux; immagine del pacchetto, non una cattura. PNG senza profilo colore."
+  },
+  {
+   "file": "dmg-sfondo-2x.png",
+   "sha256": "a6e0d5a88a61064a2b059f4071e86966a71762a86e584e8514b0153d3a77496a",
+   "macchina": "linux",
+   "origine": "Pagina 2x (1320x800) dello stesso background.tiff, prodotto da generate.py su Linux; immagine del pacchetto, non una cattura. PNG senza profilo colore."
+  },
+  {
+   "file": "nightly-launcher.png",
+   "sha256": "a01baab6954fe377df73fff28cb73b8568d515cc1fc40456f48d8f6d39e2f369",
+   "macchina": "linux",
+   "origine": "Copia di assets/nightly-icons/artcraft-launcher.png, prodotto da packaging/nightly-launcher-icon.py su Linux; immagine del pacchetto, non una cattura."
+  },
+  {
+   "file": "msi-banner.png",
+   "sha256": "9b7954c14d812115fa6b46b5a7f3d6b18052e685740b1205ec42d077b43d9926",
+   "macchina": "linux",
+   "origine": "Anteprima del banner 493x58 dell'MSI disegnata da packaging/windows/installer-art-preview.py su Linux con Pillow (stessa geometria di New-InstallerArt in package.ps1, non il file di System.Drawing); immagine del pacchetto, non una cattura."
+  },
+  {
+   "file": "msi-dialog.png",
+   "sha256": "9f0d1be0efb8d68f713d863454bc278294fbefe3d0336bbc75957479564d11dd",
+   "macchina": "linux",
+   "origine": "Anteprima del dialogo 493x312 dell'MSI, stesso script; immagine del pacchetto, non una cattura."
+  },
+  {
+   "file": "finestra-aggiornamento-marchio-128.png",
+   "sha256": "bfaa66b78b2cfe30e152d8d77035d13b947ba5e022913fefe7f7c5b7067df046",
+   "macchina": "linux",
+   "origine": "Copia di assets/app-icon/hicolor/128x128/apps/ai.storyteller.artcraft-launcher.png: l'immagine che la finestra «È uscita una versione» disegna (icons::launcher_mark). Non è una cattura della finestra."
+  }
+ ]
+}

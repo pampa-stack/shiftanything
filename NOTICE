@@ -5,9 +5,10 @@ Licensed under the MIT License or the Apache License, Version 2.0, at your optio
 
 The ArtCraft name, wordmark, logo and "A" mark (docs/brand/) are trademarks of the ArtCraft Team.
 They are NOT open source and are NOT covered by the MIT or Apache-2.0 license above. This includes
-everywhere ArtCraft Launcher shows them: the app icon (assets/app-icon/, the blue "A" mark), the
-ArtCraft logo in the window header and the "A" mark used as the tray / menu-bar icon
-(docs/brand/artcraft-mark-64.png, artcraft-mark-black-44.png).
+everywhere they appear. Since #138 and #151 no package shows the ArtCraft mark or logo: the app icon
+(assets/app-icon/), the tray icon, the DMG background, the MSI art, the update dialog and the Pre-Release
+icon of the launcher come from the Sh*ftAnything icon (assets/shiftanything/icon.png, ATTRIBUTION.md).
+The files stay in docs/brand/ as part of copies of the repository, and nothing reads them.
 Their terms are in docs/brand/LICENSE-brand.txt; forks and modified versions must remove them.
 
 Third-party material

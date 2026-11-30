@@ -1,0 +1,6 @@
+title=OpenMausBot
+WM_CLASS(STRING) = "com.openmausbot.app", "com.openmausbot.app"
+WM_NAME(UTF8_STRING) = "OpenMausBot"
+_NET_WM_PID(CARDINAL) = 37
+  Width: 440
+  Height: 300

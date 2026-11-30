@@ -1,0 +1,357 @@
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"doc/hexyl.1.md\"",
+      "text": "L'appp mostra i file con colori personalizzabili e offset, basata su codici di carattere specifici."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "L'appp controlla le dimensioni di schermo e il numero di schermi per displayare i file."
+    },
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "L'appp usa codici di carattere specifici per renderizzare i file in modo diverso in base al contesto."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app displays files with customizable color schemes and offset adjustments."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app applies color schemes based on encoding standards like CP437 or CP1047."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app allows users to specify file positions and offsets for display."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "logic.base",
+  "seconds": 242.853007367
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "La funzione `max_panels_fn` determina il numero massimo di schermi basato sulle dimensioni del terminale e sui digitati."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "I costanti `CP437` e `CP1047` definiscono tabelline di caratteri per codici di pagina."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "La funzione `print_bytes_in_include_style` elabora byte da un inclusione."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "Funzione `max_panels_fn` in `src/main.rs` calcola il numero di paneli basato sulla larghezza del terminale"
+    },
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "Costante `CP437` in `src/colors.rs` definisce i caratteri per la codifica CP437"
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "48fbc5bdde930f4fa33cea4992f3fe2ef9c6ace9",
+          "lines": "696-696",
+          "path": "src/lib.rs",
+          "quote": "let total_bytes = self.print_bytes_in_include_style(&mut buf)?;"
+        }
+      ],
+      "text": {
+        "en": "Function `print_bytes_in_include_style` in `src/lib.rs` processes the content of an include",
+        "it": "Funzione `print_bytes_in_include_style` in `src/lib.rs` processa il contenuto dell'include"
+      }
+    }
+  ],
+  "none": null,
+  "question": "logic.advanced",
+  "seconds": 194.766718646
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "Il programma usa tabelle di caratteri per diversi codici, come CP437 e CP1047."
+    },
+    {
+      "reason": "no meaningful word of the sentence is in the cited line or its path",
+      "text": "Il programma crea pacchetti Debian per l'installazione su sistemi Ubuntu."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "Il programma processa opzioni di comando per gestire l'input e l'output."
+    },
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "Il programma utilizza tavole di caratteri per rappresentare diversi codici di caratteri, come CP437 e CP1047."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "Il programma parsea i parametri di comando per gestire la visualizzazione di testi e la gestione dei file."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "285-285",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "chmod 644 \"${DPKG_DIR}/usr/share/doc/${DPKG_BASENAME}/copyright\""
+        }
+      ],
+      "text": {
+        "en": "The program creates Debian packages for installation on Ubuntu-based systems.",
+        "it": "Il programma crea pacchetti Debian per l'installazione su sistemi basati su Ubuntu."
+      }
+    }
+  ],
+  "none": null,
+  "question": "code.base",
+  "seconds": 175.056124687
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "La funzione `main` è l'entry point del programma e gestisce i flag di comando."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "La funzione `print_bytes_in_include_style` è utilizzata per formattare i byte in un'istanza specifica."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "Il file `doc/hexyl.1.md` elenca le opzioni di comando e le loro descrizioni."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "La funzione `max_panels_fn` è presente nel file `src/main.rs` alla riga 447."
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il modulo `IncludeMode` è definito nel file `src/lib.rs` alla riga 692."
+    },
+    {
+      "reason": "the copied line is not in \".github/workflows/CICD.yml\"",
+      "text": "Il file `CICD.yml` è parte del configurazione del workflow ma non è incluso nel repository principale."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "code.advanced",
+  "seconds": 175.266667441
+}
+{
+  "attempts": 1,
+  "discarded": [],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "08730ee472228f6f6499259b6177fe7a6f696be1",
+          "lines": "113-113",
+          "path": "doc/hexyl.1.md",
+          "quote": ": - **HEXYL_COLOR_ASCII_PRINTABLE**: Any non-whitespace printable ASCII character"
+        }
+      ],
+      "text": {
+        "en": "Colors are configurable via environment variables, like HEXYL_COLOR_ASCII_PRINTABLE.",
+        "it": "Le colori sono configurabili tramite variabili ambientali, come HEXYL_COLOR_ASCII_PRINTABLE."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "079a7c3797e7886fa396d23d5f844a40d80a3654",
+          "lines": "515-515",
+          "path": "src/main.rs",
+          "quote": "printer.display_offset(skip_offset + display_offset);"
+        }
+      ],
+      "text": {
+        "en": "The app displays file positions with added offsets, using colors to distinguish bytes.",
+        "it": "Il programma mostra posizioni di file con offset aggiunti, utilizzando colori per distinguere byte."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "079a7c3797e7886fa396d23d5f844a40d80a3654",
+          "lines": "32-32",
+          "path": "src/main.rs",
+          "quote": "const DEFAULT_BLOCK_SIZE: i64 = 512;"
+        }
+      ],
+      "text": {
+        "en": "Data blocks are controlled by a specified unit with --block-size.",
+        "it": "Il blocco di dati è regolato da un'unità di dimensione specificata con --block-size."
+      }
+    }
+  ],
+  "none": null,
+  "question": "design.base",
+  "seconds": 63.70880215
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il codice utilizza color scheme per il visualizzazione dei dati."
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il codice definisce un tipo `ColorScheme` per configurare i colori."
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "Il codice utilizza un'istanza di `ColorScheme` per impostare i colori del visualizzatore."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "La scatola di colori è definita in `src/main.rs` alla linea 447."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "Il tema di colore è gestito attraverso la proprietà `color_scheme` nell'oggetto `Printer` in `src/lib.rs` alla linea 274"
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "L'offset di visualizzazione è descritto nell'ambiente di variabili in `doc/hexyl.1.md` alla linea 95."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "design.advanced",
+  "seconds": 196.707090483
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Hexyl is a command-line tool for benchmarking files."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Hexyl is dual-licensed under Apache 2.0 and MIT."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Hexyl is designed for users who want to view and analyze files in a terminal."
+    },
+    {
+      "reason": "the copied line is not in \"src/lib.rs\"",
+      "text": "L'app è un visualizzatore di file che mostra i byte da diversi tipi di file."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "L'app è progettata per visualizzare i byte di file diversi, come immagini o file speciali."
+    },
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "L'app supporta colori personalizzati e varie configurazioni di visualizzazione."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "faq.1",
+  "seconds": 259.758120706
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "no meaningful word of the sentence is in the cited line or its path",
+      "text": "Il programma richiede un'installazione di un pacchetto Debian."
+    },
+    {
+      "reason": "the copied line is not in \"doc/hexyl.1.md\"",
+      "text": "Il programma è un tool da terminale."
+    },
+    {
+      "reason": "no meaningful word of the sentence is in the cited line or its path",
+      "text": "Il programma è disponibile come pacchetto Debian."
+    },
+    {
+      "reason": "the copied line is not in \"src/colors.rs\"",
+      "text": "Il software utilizza il codice pagina CP437."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "The software is licensed under Apache-2.0 or MIT.",
+        "it": "Il software è licenziato sotto Apache-2.0 o MIT."
+      }
+    },
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "202-202",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "# Let subsequent steps know where to find the compressed package"
+        }
+      ],
+      "text": {
+        "en": "The software is a Debian package.",
+        "it": "Il software è un pacchetto Debian."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.2",
+  "seconds": 351.410951694
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "Il file src/main.rs include una licenza Apache-2.0 o MIT."
+    },
+    {
+      "reason": "the copied line is not in \"src/main.rs\"",
+      "text": "Il file src/main.rs riferisce a file di codice nella repository."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b11d501679f0f1b6174252544e5f738a8c7e15dc",
+          "lines": "254-254",
+          "path": ".github/workflows/CICD.yml",
+          "quote": "License: Apache-2.0 or MIT"
+        }
+      ],
+      "text": {
+        "en": "The file CICD.yml specifies the license as Apache-2.0 or MIT.",
+        "it": "Il file CICD.yml specifica la licenza come Apache-2.0 o MIT."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.3",
+  "seconds": 65.780377978
+}

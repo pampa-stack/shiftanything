@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.35.4
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\markeron-v2.35.4.json
+OFFICIAL https://github.com/ifer47/markeron/releases/download/v2.35.4/MarkerOn_2.35.4_x64_zh-CN.msi bytes=4747264 sha256=86f9d439e87e75920ec896dffcbda7eca755c7317d11b2b44e214a01aebba45e
+PINNED v2.35.4 from GitHub
+AFTER version=2.35.4 source=Msi location=C:\Program Files\MarkerOn\markeron.exe package={DC213A90-57EC-451A-BBCB-1EF75EA1B7B8}
+VERIFIED MarkerOn_2.35.4_x64_zh-CN.msi v2.35.4 bytes=4747264 sha256=86f9d439e87e75920ec896dffcbda7eca755c7317d11b2b44e214a01aebba45e
+PASS install 17.9s: MarkerOn installed: 2.35.4
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\markeron.txt
+### launch
+BEFORE version=2.35.4 source=Msi location=C:\Program Files\MarkerOn\markeron.exe package={DC213A90-57EC-451A-BBCB-1EF75EA1B7B8}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+markeron 3340 MarkerOn        2.35.4      C:\Program Files\MarkerOn\markeron.exe
+
+
+
+### window
+WINDOW 679 558 999 788 MarkerOn
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+markeron 3340 MarkerOn        2.35.4      C:\Program Files\MarkerOn\markeron.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### update v2.35.5
+BEFORE version=2.35.4 source=Msi location=C:\Program Files\MarkerOn\markeron.exe package={DC213A90-57EC-451A-BBCB-1EF75EA1B7B8}
+RELEASE_JSON C:\sq\wax\releases\markeron-v2.35.5.json
+OFFICIAL https://github.com/ifer47/markeron/releases/download/v2.35.5/MarkerOn_2.35.5_x64_zh-CN.msi bytes=4747264 sha256=55ce1bff9404ea5551e7baefed71f877bb53a82468b6ca8dd670ee99abb56e61
+AFTER version=2.35.5 source=Msi location=C:\Program Files\MarkerOn\markeron.exe package={47AF6B74-1938-4234-AEEF-A8C8D2141559}
+VERIFIED MarkerOn_2.35.5_x64_zh-CN.msi v2.35.5 bytes=4747264 sha256=55ce1bff9404ea5551e7baefed71f877bb53a82468b6ca8dd670ee99abb56e61
+PASS update 2.7s: MarkerOn updated to 2.35.5
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\MarkerOn\markeron.exe status=UnknownError signer=MarkerOn
+### launch
+BEFORE version=2.35.5 source=Msi location=C:\Program Files\MarkerOn\markeron.exe package={47AF6B74-1938-4234-AEEF-A8C8D2141559}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+markeron 9344 MarkerOn        2.35.5      C:\Program Files\MarkerOn\markeron.exe
+
+
+
+### window
+WINDOW 679 558 999 788 MarkerOn
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+markeron 9344 MarkerOn        2.35.5      C:\Program Files\MarkerOn\markeron.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=2.35.5 source=Msi location=C:\Program Files\MarkerOn\markeron.exe package={47AF6B74-1938-4234-AEEF-A8C8D2141559}
+AFTER none
+PASS uninstall 1.9s: MarkerOn was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\markeron.txt
+EXE_PRESENT C:\Program Files\MarkerOn\markeron.exe = False
+FOLDER_LEFT C:\Program Files\MarkerOn = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

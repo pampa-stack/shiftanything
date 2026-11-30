@@ -1,0 +1,369 @@
+{
+ "checked": {
+  "commit": "5e285b7a2e435895c4ee99ad7e4b8d2af64c3239",
+  "content_sha256": "72ba212a957fdf989f447c8c9a81b50025d4f7831e83732700a0d0d04b412353"
+ },
+ "commit": "5e285b7a2e435895c4ee99ad7e4b8d2af64c3239",
+ "generated_at": "2026-11-29",
+ "id": "open-notebook",
+ "model": "claude-haiku-5-5",
+ "release": "v1.15.1",
+ "repo": "https://github.com/lfnovo/open-notebook",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "0a7c2db3efb4985ccbad7500d2b28438ec92c6c3",
+       "lines": "17-23",
+       "path": "api/main.py",
+       "quote": "from api.auth import PasswordAuthMiddleware"
+      }
+     ],
+     "text": {
+      "en": "`api/main.py` imports `CORSMiddleware` and `PasswordAuthMiddleware`, which screen requests before they reach the routers.",
+      "it": "`api/main.py` importa `CORSMiddleware` e `PasswordAuthMiddleware`, che filtrano le richieste prima che arrivino ai router."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0a7c2db3efb4985ccbad7500d2b28438ec92c6c3",
+       "lines": "85-85",
+       "path": "api/main.py",
+       "quote": "DATABASE_STARTUP_RETRY_ATTEMPTS = 12"
+      }
+     ],
+     "text": {
+      "en": "`DATABASE_STARTUP_RETRY_ATTEMPTS` sets the database startup retries to 12.",
+      "it": "`DATABASE_STARTUP_RETRY_ATTEMPTS` fissa a 12 i tentativi di riconnessione al database durante l'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db2e3259809f7c755f3547bb2c33547c9aed21e8",
+       "lines": "22-27",
+       "path": "open_notebook/graphs/chat.py",
+       "quote": "class ThreadState(TypedDict):"
+      }
+     ],
+     "text": {
+      "en": "`ThreadState` describes the state of one conversation: messages, notebook, context and chosen model.",
+      "it": "`ThreadState` descrive lo stato di una conversazione: messaggi, notebook, contesto e modello scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "94-94",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "A graph node calls `provision_langchain_model(content, model_id, default_type, **kwargs)`"
+      }
+     ],
+     "text": {
+      "en": "Graph nodes call `provision_langchain_model`, which picks and loads the model to use.",
+      "it": "I nodi dei grafi chiamano `provision_langchain_model`, che sceglie e carica il modello da usare."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "28-28",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "It talks only to the API."
+      }
+     ],
+     "text": {
+      "en": "The frontend is the part you see in the browser; it only talks to the server, never straight to the database.",
+      "it": "Il frontend è la parte che vedi nel browser: parla solo con il server, mai direttamente con il database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "30-30",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "Without it, source processing, embeddings and podcasts never run"
+      }
+     ],
+     "text": {
+      "en": "Next to the server runs a background worker: without it, processing sources and creating podcasts never starts.",
+      "it": "Accanto al server c'è un lavoratore in background: senza di lui l'elaborazione delle fonti e la creazione dei podcast non partono mai."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "31-31",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "documents, graph edges, full-text (BM25) and vector search in one database"
+      }
+     ],
+     "text": {
+      "en": "One database holds documents, links between items, and search tools for both text and similarity.",
+      "it": "Un unico database conserva documenti, collegamenti tra elementi e strumenti di ricerca, sia per testo sia per somiglianza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "34-34",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "The Docker image runs the API, worker and frontend under supervisord"
+      }
+     ],
+     "text": {
+      "en": "The ready-made package starts the server, the worker and the frontend together, kept running by a single process manager.",
+      "it": "Il pacchetto pronto all'uso avvia insieme server, lavoratore e frontend, tenuti in funzione da un unico gestore di processi."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "124bfe9bcb433577f0bb0ddceb164d5e9adec3c4",
+       "lines": "10-25",
+       "path": "frontend/src/components/providers/ThemeProvider.tsx",
+       "quote": "root.classList.add(effectiveTheme)"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` sets the `dark` or `light` class on the root element through `classList`, and adds `data-theme`.",
+      "it": "`ThemeProvider` imposta sull'elemento radice la classe `dark` o `light` tramite `classList`, e aggiunge `data-theme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5f9d6ae9ffec6e256dc92b1736267c6c5f64b3f7",
+       "lines": "16-18",
+       "path": "frontend/src/app/globals.css",
+       "quote": "Layering: raw palette + semantic raws live in :root"
+      }
+     ],
+     "text": {
+      "en": "In `globals.css` raw values sit in `:root`, `.dark` overrides them, and aliases resolve through `var()`.",
+      "it": "In `globals.css` i valori grezzi stanno in `:root` e `.dark` li sovrascrive, mentre gli alias usano `var()`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7cf5bbf13ae0282a4feb103c8ea2cb966a2c4d32",
+       "lines": "7-13",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "bg-primary text-primary-foreground hover:bg-primary-hover"
+      }
+     ],
+     "text": {
+      "en": "`buttonVariants` in `button.tsx` builds button styles with `cva`, relying on token classes such as `bg-primary`.",
+      "it": "`buttonVariants` in `button.tsx` costruisce gli stili del pulsante con `cva` e usa classi basate su token, come `bg-primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "458a85d2d381bb46b49c21b7d88240ffc562a32b",
+       "lines": "19-19",
+       "path": "docs/7-DEVELOPMENT/decisions/ADR-011-design-token-system.md",
+       "quote": "dev-only route, 404 in production"
+      }
+     ],
+     "text": {
+      "en": "The `/dev/design` page shows every token and component in both themes and is switched off in production.",
+      "it": "La pagina `/dev/design` mostra tutti i token e i componenti nei due temi, ed è disattivata in produzione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "124bfe9bcb433577f0bb0ddceb164d5e9adec3c4",
+       "lines": "27-27",
+       "path": "frontend/src/components/providers/ThemeProvider.tsx",
+       "quote": "Listen for system theme changes when using system preference"
+      }
+     ],
+     "text": {
+      "en": "When the app follows the system setting, it switches between light and dark as the computer's theme changes.",
+      "it": "Se scegli di seguire il sistema, l'app passa tra tema chiaro e scuro quando cambia anche quello del computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "458a85d2d381bb46b49c21b7d88240ffc562a32b",
+       "lines": "13-13",
+       "path": "docs/7-DEVELOPMENT/decisions/ADR-011-design-token-system.md",
+       "quote": "All visual identity lives as a layered custom-property token system"
+      }
+     ],
+     "text": {
+      "en": "All colors and the look of the app are defined in one file, which makes changing them simpler.",
+      "it": "Tutti i colori e l'aspetto dell'app sono definiti in un solo file, così cambiarli è più semplice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "458a85d2d381bb46b49c21b7d88240ffc562a32b",
+       "lines": "16-16",
+       "path": "docs/7-DEVELOPMENT/decisions/ADR-011-design-token-system.md",
+       "quote": "red destroys, and only destroys"
+      }
+     ],
+     "text": {
+      "en": "Red is reserved for actions that delete something and is not used for anything else.",
+      "it": "Il rosso è riservato alle azioni che eliminano qualcosa, e non si usa per nient'altro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "458a85d2d381bb46b49c21b7d88240ffc562a32b",
+       "lines": "17-17",
+       "path": "docs/7-DEVELOPMENT/decisions/ADR-011-design-token-system.md",
+       "quote": "overrides only the raw layers on"
+      }
+     ],
+     "text": {
+      "en": "Dark mode changes only the base colors; everything else adapts on its own.",
+      "it": "La modalità scura cambia solo i colori di base, e tutto il resto si adegua da solo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "102-102",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "The job is stored in SurrealDB and its id returned at once."
+      }
+     ],
+     "text": {
+      "en": "Routers hand work to `CommandService.submit_command_job`; the job is saved in SurrealDB and its id comes back at once.",
+      "it": "I router inviano il lavoro tramite `CommandService.submit_command_job`; il job viene salvato in SurrealDB e restituisce subito il suo id."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db2e3259809f7c755f3547bb2c33547c9aed21e8",
+       "lines": "30-46",
+       "path": "open_notebook/graphs/chat.py",
+       "quote": "def call_model_with_messages(state: ThreadState, config: RunnableConfig) -> dict:"
+      }
+     ],
+     "text": {
+      "en": "The `call_model_with_messages` node builds the system prompt with `Prompter`, gets a model via `provision_langchain_model` and calls it.",
+      "it": "Il nodo `call_model_with_messages` costruisce il prompt di sistema con `Prompter`, ottiene il modello tramite `provision_langchain_model` e lo invoca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "32-32",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "LangGraph's `SqliteSaver` keeps it in"
+      }
+     ],
+     "text": {
+      "en": "Chat history does not live in SurrealDB; `SqliteSaver` from LangGraph keeps it in a local SQLite file.",
+      "it": "La cronologia della chat non sta in SurrealDB: `SqliteSaver` di LangGraph la conserva in un file SQLite locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a67541f7798a002c736448663f71547ed3af1a15",
+       "lines": "97-97",
+       "path": "docs/7-DEVELOPMENT/architecture.md",
+       "quote": "nothing calls a provider SDK directly"
+      }
+     ],
+     "text": {
+      "en": "Esperanto models are turned into LangChain objects via `.to_langchain()`; no code calls provider SDKs directly.",
+      "it": "I modelli Esperanto vengono convertiti con `.to_langchain()`; nessun codice chiama direttamente gli SDK dei fornitori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ab72727858595dcba0a27c8e03c29855be11eec5",
+       "lines": "23-23",
+       "path": "docs/2-CORE-CONCEPTS/notebooks-sources-notes.md",
+       "quote": "is a workspace for one project or topic."
+      }
+     ],
+     "text": {
+      "en": "A notebook is a personal space for a single project or subject, holding sources, notes and chats.",
+      "it": "Un notebook è uno spazio di lavoro dedicato a un progetto o a un argomento: raccoglie fonti, note e chat."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ab72727858595dcba0a27c8e03c29855be11eec5",
+       "lines": "43-43",
+       "path": "docs/2-CORE-CONCEPTS/notebooks-sources-notes.md",
+       "quote": "Sources live in a shared library."
+      }
+     ],
+     "text": {
+      "en": "Sources sit in one shared library, so the same source can appear in several notebooks or in none.",
+      "it": "Le fonti stanno in una libreria condivisa: una stessa fonte può trovarsi in più notebook, oppure in nessuno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fd2135653fdedcdeda629e128a1b4c453da92ee2",
+       "lines": "5-5",
+       "path": "docs/2-CORE-CONCEPTS/ai-context-rag.md",
+       "quote": "sends the content you selected, as it is."
+      }
+     ],
+     "text": {
+      "en": "When you write in the notebook chat, the app sends the model exactly the content you picked, without searching anything else.",
+      "it": "Quando scrivi nella chat del notebook, l'app invia al modello proprio i contenuti che hai scelto, senza cercare altro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ab72727858595dcba0a27c8e03c29855be11eec5",
+       "lines": "53-53",
+       "path": "docs/2-CORE-CONCEPTS/notebooks-sources-notes.md",
+       "quote": "They are attached to the source"
+      }
+     ],
+     "text": {
+      "en": "Insights, the summaries a transformation produces from a source, belong to the source rather than to the notebook.",
+      "it": "Gli insight, cioè le sintesi che una trasformazione produce da una fonte, appartengono alla fonte e non al notebook."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.15.1"
+}

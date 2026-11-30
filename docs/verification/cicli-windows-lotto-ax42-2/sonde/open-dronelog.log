@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE Open.DroneLog_3.4.0_x64_en-US.msi bytes=17829888 sha256=807df3cd90faf1c7aa9a2a3b30c547c08f32463ef0d1ce36ad8444938fa775ab
+PROP UpgradeCode={FF490977-2090-57D8-8201-D4BCE4B4EAB9}
+PROP ALLUSERS=1
+PROP Manufacturer=drone-logbook
+PROP ProductCode={069BAA0A-E57D-40EB-9EFA-691EF417F6AF}
+PROP ProductName=Open DroneLog
+PROP ProductVersion=3.4.0
+MSIEXEC_INSTALL_EXIT=0
+REG {069BAA0A-E57D-40EB-9EFA-691EF417F6AF} | DisplayName=Open DroneLog | Publisher=drone-logbook | DisplayVersion=3.4.0 | InstallLocation=C:\Program Files\Open DroneLog\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Open DroneLog
+EXE open-dronelog.exe FileVersion=0.1.0 Signed=NotSigned
+LNK Open DroneLog.lnk -> C:\Program Files\Open DroneLog\open-dronelog.exe
+LNK Open DroneLog.lnk -> C:\Program Files\Open DroneLog\open-dronelog.exe
+MSIEXEC_REMOVE {069BAA0A-E57D-40EB-9EFA-691EF417F6AF} EXIT=0
+LEFT 0 uninstall records

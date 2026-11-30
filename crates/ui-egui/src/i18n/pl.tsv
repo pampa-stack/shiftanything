@@ -651,7 +651,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Comparison data unavailable	Dane porównania niedostępne
 	Complete requirements first, then documented coverage and name.	Najpierw spełnione wymagania, potem udokumentowane pokrycie i nazwa.
 	Confirmed	Potwierdzono
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Pokrycie liczy tylko potwierdzone funkcje. Częściowe i niezweryfikowane pozostają osobno.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	Pokrycie liczy potwierdzone funkcje spośród tych z udokumentowanym stanem. Funkcje, których nie znaleziono, są pokazane jako „Do sprawdzenia” i go nie obniżają.
+	To verify: {n}	Do sprawdzenia: {n}
 	Documented coverage	Udokumentowane pokrycie
 	Evidence checked	Sprawdzone dowody
 	Features to compare	Funkcje do porównania
@@ -714,3 +715,10 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Favorites	Ulubione
 	Add to favorites	Dodaj do ulubionych
 	Remove from favorites	Usuń z ulubionych
+	From your system's software sources	Ze źródeł oprogramowania systemu
+	Origin can't be told	Pochodzenie nieznane
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} jest zainstalowany ze źródeł oprogramowania Twojego systemu ({origin}). ArtCraft Launcher zostawia go apt: zaktualizuj lub usuń go tam.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie ma tu list pakietów (nie uruchomiono apt update), więc ArtCraft Launcher nie wie, skąd pochodzi, i go nie rusza. Uruchom apt update i sprawdź ponownie.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego wersji nie oferuje żadne źródło oprogramowania, choć źródła zawierają inne jego wersje. ArtCraft Launcher nie wie, czy pochodzi z nich, czy został zainstalowany ręcznie, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie powiedział, skąd pochodzi, więc ArtCraft Launcher go nie rusza. Spróbuj ponownie albo zaktualizuj lub usuń go za pomocą apt.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego dokładnej wersji nie oferuje żadne źródło oprogramowania, ale jedno ze źródeł zawiera ten sam numer wersji z inną rewizją. ArtCraft Launcher nie wie, który to pakiet, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.

@@ -19,18 +19,29 @@ use crate::manifest::Manifest;
 pub struct Snapshot {
     #[allow(dead_code)]
     packages: Vec<crate::packages::Package>,
+    /// What apt offers for the installed Debian packages the catalog knows (#161), asked once.
+    #[allow(dead_code)]
+    apt: crate::packages::AptView,
 }
 
 impl Snapshot {
     pub fn take() -> Self {
         #[cfg(target_os = "linux")]
         {
-            Self { packages: linux::packages() }
+            let packages = linux::packages();
+            let apt = linux::apt_view(&packages);
+            Self { packages, apt }
         }
         #[cfg(not(target_os = "linux"))]
         {
             Self::default()
         }
+    }
+
+    /// A system as the tests describe it: installed packages and what apt answers.
+    #[cfg(test)]
+    pub(crate) fn from_parts(packages: Vec<crate::packages::Package>, apt: crate::packages::AptView) -> Self {
+        Self { packages, apt }
     }
 }
 
@@ -45,7 +56,7 @@ pub fn detect(app: &CraftApp, manifest: &Manifest, snapshot: &Snapshot) -> Optio
     #[cfg(windows)]
     return windows::detect(app).map(|found| with_recorded_release(found, manifest.releases.get(app.id)));
     #[cfg(target_os = "linux")]
-    return linux::detect(app, snapshot);
+    return linux::detect(app, snapshot, manifest);
     #[cfg(target_os = "freebsd")]
     return freebsd::detect(app);
     #[allow(unreachable_code)]
@@ -70,7 +81,10 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
         return macos::read_bundle(app, &rec.path);
     }
     Some(Installed {
-        version: version::parse(&rec.version),
+        left_alone: None,
+        // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
+        version: version::parse(&rec.version)
+            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,
@@ -774,7 +788,7 @@ pub mod linux {
     use std::path::{Path, PathBuf};
     use std::time::Duration;
 
-    use super::{CraftApp, InstallSource, Installed, Snapshot, appimage_version, parse_cli_version, version};
+    use super::{CraftApp, InstallSource, Installed, Manifest, Snapshot, appimage_version, parse_cli_version, version};
     use crate::packages::{self, Package};
     use crate::process::capture;
 
@@ -862,7 +876,11 @@ pub mod linux {
     }
 
     /// Where a package put the app's binary: on `PATH`, else `/usr/bin/<id>`.
-    fn binary_on_path(id: &str) -> String {
+    pub(crate) fn binary_on_path(id: &str) -> String {
+        // A package that keeps its program outside `PATH` (`/usr/sbin/rescuezilla`) names the full path.
+        if Path::new(id).is_absolute() {
+            return id.to_string();
+        }
         crate::process::which(id).unwrap_or_else(|| PathBuf::from("/usr/bin").join(id)).display().to_string()
     }
 
@@ -907,6 +925,46 @@ pub mod linux {
         out
     }
 
+    /// What apt offers for the installed Debian packages in `packages` (and the canary package),
+    /// from one `apt-cache madison` call. Nothing is asked when no such package is installed.
+    pub fn apt_view(packages: &[Package]) -> packages::AptView {
+        let names: Vec<String> = packages.iter().filter(|p| p.manager == InstallSource::Deb).map(|p| p.name.clone()).collect();
+        if names.is_empty() {
+            return packages::AptView::default();
+        }
+        packages::AptView::from_output(&names, ask_madison(&names).as_deref())
+    }
+
+    pub(crate) fn ask_madison(names: &[String]) -> Option<String> {
+        let mut args = vec!["madison", packages::APT_CANARY];
+        args.extend(names.iter().map(String::as_str));
+        capture("apt-cache", &args, Duration::from_secs(10))
+    }
+
+    /// The version dpkg reports for the installed package `name`, exactly as it prints it (epoch and
+    /// revision included); `None` when the package isn't installed.
+    pub(crate) fn installed_deb_version(name: &str) -> Option<String> {
+        let out = capture("dpkg-query", &["-W", "-f", "${db:Status-Status}|${Version}\n", name], Duration::from_secs(5))?;
+        let (status, version) = out.lines().next()?.split_once('|')?;
+        (status == "installed" && !version.is_empty()).then(|| version.to_string())
+    }
+
+    /// Why the launcher leaves the installed Debian package `package` alone, if it does. A name the
+    /// snapshot didn't ask about (the owner of an app's binary) is asked about now.
+    fn left_alone(package: &Package, snapshot: &Snapshot, manifest: &Manifest, app: &CraftApp) -> Option<artcraft_launcher_core::LeftAlone> {
+        if package.manager != InstallSource::Deb {
+            return None;
+        }
+        let owned =
+            manifest.system_packages.get(app.id).map(|copy| packages::OwnedCopy { package: copy.package.as_str(), version: copy.version.as_str() });
+        if snapshot.apt.has_asked(&package.name) {
+            return packages::decide_origin(&package.name, &package.version, &snapshot.apt, owned);
+        }
+        let asked = vec![package.name.clone()];
+        let view = packages::AptView::from_output(&asked, ask_madison(&asked).as_deref());
+        packages::decide_origin(&package.name, &package.version, &view, owned)
+    }
+
     /// AppImages of `app` in any of the usual folders, newest first.
     pub fn appimages(app: &CraftApp) -> Vec<(PathBuf, Option<version::Version>)> {
         appimages_in(app, &appimage_dirs())
@@ -915,7 +973,7 @@ pub mod linux {
     /// How the app is installed, in this order: an AppImage the launcher put down, a package
     /// (deb, rpm, pacman or Flatpak), a package the launcher knows no name for but which owns the
     /// app's binary ([`owned_install`]), else a binary found on disk.
-    pub fn detect(app: &CraftApp, snapshot: &Snapshot) -> Option<Installed> {
+    pub fn detect(app: &CraftApp, snapshot: &Snapshot, manifest: &Manifest) -> Option<Installed> {
         if let Some((path, version)) = appimages(app).into_iter().next() {
             return Some(appimage_install(app, path, version, |bin, app| {
                 let (program, args) = appimage_probe_command(bin, crate::process::in_sandbox())?;
@@ -927,17 +985,24 @@ pub mod linux {
         let order = [InstallSource::Deb, InstallSource::Rpm, InstallSource::Pacman, InstallSource::Flatpak];
         if let Some(p) = packages::find(app, &snapshot.packages, &order) {
             // A Flatpak runs under the id it was found under, which may be an older one.
-            let location = if p.manager == InstallSource::Flatpak { p.name.clone() } else { binary_on_path(app.id) };
-            let externally_managed = p.manager == InstallSource::Flatpak
-                && p.origin.as_deref().is_none_or(|origin| {
-                    if packages::is_flatpark_origin(origin) {
-                        return true;
-                    }
-                    let scope = packages::flatpak_scope(p.installation.as_deref());
-                    crate::process::capture_flatpak(&["remotes", &scope, "--show-disabled", "--columns=name,url"], Duration::from_secs(10))
-                        .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
-                });
+            let location = if p.manager == InstallSource::Flatpak {
+                p.name.clone()
+            } else {
+                binary_on_path(artcraft_launcher_core::linux_lot::executable(app.id))
+            };
+            let left_alone = left_alone(p, snapshot, manifest, app);
+            let externally_managed = left_alone.is_some()
+                || p.manager == InstallSource::Flatpak
+                    && p.origin.as_deref().is_none_or(|origin| {
+                        if packages::is_flatpark_origin(origin) {
+                            return true;
+                        }
+                        let scope = packages::flatpak_scope(p.installation.as_deref());
+                        crate::process::capture_flatpak(&["remotes", &scope, "--show-disabled", "--columns=name,url"], Duration::from_secs(10))
+                            .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
+                    });
             return Some(Installed {
+                left_alone,
                 version: packages::version_of(p),
                 source: p.manager,
                 location,
@@ -949,7 +1014,7 @@ pub mod linux {
         }
         // Before any binary is run to learn a version, the package database is asked whether a
         // package owns it (see [`owned_install`]).
-        if let Some(installed) = owned_install(app) {
+        if let Some(installed) = owned_install(app, snapshot, manifest) {
             return Some(installed);
         }
         detect_system_install(app)
@@ -967,6 +1032,7 @@ pub mod linux {
     ) -> Installed {
         let version = version.or_else(|| probe(&path, app));
         Installed {
+            left_alone: None,
             version,
             source: InstallSource::AppImage,
             location: path.display().to_string(),
@@ -989,16 +1055,19 @@ pub mod linux {
     /// that happens the binary is never run to learn a version — `--version` starts apps that
     /// don't support the flag (#1298) — so the package database is asked which package owns the
     /// file, and the install is reported under that manager with the package's own version.
-    fn owned_install(app: &CraftApp) -> Option<Installed> {
+    fn owned_install(app: &CraftApp, snapshot: &Snapshot, manifest: &Manifest) -> Option<Installed> {
         let bin = find_binary(app.id)?;
         let owned =
             [owned_by_dpkg(&bin), owned_by_rpm(&bin), has_pacman_db().then(|| owned_by_pacman(&bin)).flatten()].into_iter().flatten().next()?;
+        // The owner of the binary has any name: it is asked about like a package found by name (#161).
+        let left_alone = left_alone(&owned, snapshot, manifest, app);
         Some(Installed {
+            left_alone: left_alone.clone(),
             version: packages::version_of(&owned),
             source: owned.manager,
             location: bin.display().to_string(),
             package: Some(owned.name),
-            externally_managed: false,
+            externally_managed: left_alone.is_some(),
             origin: None,
             installation: None,
         })
@@ -1009,7 +1078,7 @@ pub mod linux {
         let bin = bin.to_str()?;
         let t = Duration::from_secs(5);
         let name = packages::parse_dpkg_search(&capture("dpkg-query", &["-S", bin], t)?, bin)?;
-        let version = capture("dpkg-query", &["-W", "-f", "${Version}\n", &name], t).filter(|v| !v.trim().is_empty())?;
+        let version = packages::first_version(&capture("dpkg-query", &["-W", "-f", "${Version}\n", &name], t)?)?;
         Some(Package { manager: InstallSource::Deb, name, version, user: false, origin: None, installation: None })
     }
 
@@ -1034,6 +1103,7 @@ pub mod linux {
     fn detect_system_install(app: &CraftApp) -> Option<Installed> {
         let bin = find_binary(app.id)?;
         Some(Installed {
+            left_alone: None,
             version: binary_version(&bin, app),
             source: InstallSource::Binary,
             location: bin.display().to_string(),
@@ -1103,6 +1173,85 @@ mod linux_tests {
         let latest = version::parse("0.9.0").unwrap();
         assert_eq!(installed.version.as_ref().unwrap().to_string(), "0.7.0");
         assert_eq!(status(Some(&installed), Latest::Found { version: Some(&latest), has_asset: true }), AppStatus::UpdateAvailable);
+    }
+
+    fn debian_package(name: &str, version: &str) -> crate::packages::Package {
+        crate::packages::Package {
+            manager: InstallSource::Deb,
+            name: name.into(),
+            version: version.into(),
+            user: false,
+            origin: None,
+            installation: None,
+        }
+    }
+
+    /// `apt-cache madison dpkg flameshot` on Ubuntu 24.04.
+    const UBUNTU_MADISON: &str = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        flameshot | 12.1.0-2build2 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n";
+
+    fn ubuntu_with_input_remapper(madison: Option<&str>) -> Snapshot {
+        Snapshot::from_parts(
+            vec![debian_package("flameshot", "12.1.0-2build2")],
+            crate::packages::AptView::from_output(&["flameshot".to_string()], madison),
+        )
+    }
+
+    /// #161: Ubuntu 24.04 has `flameshot` 12.1.0-2build2. The launcher mustn't offer to replace it with the
+    /// release's 13.0.0 (`apt-get install --allow-downgrades` would), nor to remove it, and says why.
+    #[test]
+    fn the_distributions_package_with_the_apps_name_gets_no_update_and_a_reason() {
+        use artcraft_launcher_core::LeftAlone;
+        use artcraft_launcher_core::status::{AppStatus, Latest, status};
+        let app = CraftApp::by_id("flameshot").expect("flameshot is in the catalog");
+        let found = detect(app, &Manifest::default(), &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).expect("installed");
+        assert_eq!((found.source, found.version.as_ref().map(ToString::to_string).as_deref()), (InstallSource::Deb, Some("12.1.0")));
+        assert!(matches!(found.left_alone, Some(LeftAlone::FromSources { .. })), "{found:?}");
+        let newer = version::parse("13.0.0").unwrap();
+        assert_eq!(status(Some(&found), Latest::Found { version: Some(&newer), has_asset: true }), AppStatus::Installed);
+        for uninstall in [false, true] {
+            assert!(crate::install::managed_elsewhere(app, &found, uninstall).is_some_and(|why| why.contains("software sources")), "{uninstall}");
+        }
+        // The plan offers no package for it, so no update or install can start.
+        let deb = [artcraft_launcher_core::PackageKind::Deb];
+        assert!(crate::install::choose_kinds_with(app, Some(&found), None, &deb, &deb, false).is_empty());
+    }
+
+    /// The same system, after the launcher installed that package itself: its record wins over apt, so the copy
+    /// it manages is still its own and updates; a record of another version doesn't.
+    #[test]
+    fn a_copy_the_launcher_installed_stays_its_own_even_when_an_archive_offers_the_version() {
+        use artcraft_launcher_core::status::{AppStatus, Latest, status};
+        let app = CraftApp::by_id("flameshot").unwrap();
+        let mut manifest = Manifest::default();
+        manifest
+            .system_packages
+            .insert(app.id.into(), crate::manifest::OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() });
+        let found = detect(app, &manifest, &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).unwrap();
+        assert_eq!(found.left_alone, None);
+        assert!(!found.externally_managed);
+        let newer = version::parse("13.0.0").unwrap();
+        assert_eq!(status(Some(&found), Latest::Found { version: Some(&newer), has_asset: true }), AppStatus::UpdateAvailable);
+        manifest.system_packages.get_mut(app.id).unwrap().version = "12.0.0".into();
+        assert!(detect(app, &manifest, &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).unwrap().left_alone.is_some());
+    }
+
+    /// No lists, no answer: the launcher doesn't call the package its own on a guess, and says it can't tell.
+    #[test]
+    fn without_apt_lists_a_package_is_left_alone_as_unknown_not_taken() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let app = CraftApp::by_id("flameshot").unwrap();
+        for (answer, why) in [(Some(""), UnknownOrigin::NoIndex), (None, UnknownOrigin::NoAnswer)] {
+            let found = detect(app, &Manifest::default(), &ubuntu_with_input_remapper(answer)).unwrap();
+            assert_eq!(found.left_alone, Some(LeftAlone::UnknownOrigin(why)));
+            assert!(found.externally_managed);
+        }
+    }
+
+    #[test]
+    fn a_program_named_with_its_full_path_is_not_looked_up_on_path() {
+        assert_eq!(linux::binary_on_path("/usr/sbin/rescuezilla"), "/usr/sbin/rescuezilla");
+        assert!(linux::binary_on_path("surely-not-a-program-here").ends_with("/usr/bin/surely-not-a-program-here"));
     }
 
     #[test]
@@ -1200,12 +1349,48 @@ mod tests {
 
     use super::*;
 
+    /// Karing's records keep four version numbers; reading them back is what lets an update to
+    /// the next revision be recognised as an update.
+    #[test]
+    fn a_launcher_record_with_karing_four_numbers_reads_back_as_that_version() {
+        let dir = std::env::temp_dir().join(format!("karing-record-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("karing.AppImage");
+        std::fs::write(&file, b"x").unwrap();
+        let record = |version: &str| crate::manifest::Record {
+            version: version.into(),
+            kind: artcraft_launcher_core::PackageKind::AppImage,
+            path: file.clone(),
+            installed_at: 0,
+            files: Vec::new(),
+            needs_root: false,
+        };
+        let karing = artcraft_launcher_core::curated::KARING;
+        let read = |version: &str| {
+            let mut manifest = Manifest::default();
+            manifest.apps.insert(karing.id.into(), record(version));
+            from_manifest(&karing, &manifest).and_then(|found| found.version)
+        };
+        let two = read("1.2.26.2933").unwrap();
+        let three = read("1.2.26.2934").unwrap();
+        assert_eq!(artcraft_launcher_core::version::label(&two), "1.2.26.2933");
+        assert!(artcraft_launcher_core::version::is_newer(&three, &two));
+        // Only Karing's records are read this way.
+        let mut other = Manifest::default();
+        other.apps.insert("dbeaver-ce".into(), record("26.2.5.2"));
+        let dbeaver = artcraft_launcher_core::curated::DBEAVER_CE;
+        assert!(from_manifest(&dbeaver, &other).and_then(|found| found.version).is_none());
+        assert!(read("not a version").is_none());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     /// A release candidate the launcher installed through Windows Installer, which registered it
     /// as `0.24.0`, reads as the candidate again; any other copy keeps what Windows reports.
     #[test]
     fn an_installer_copy_of_a_pre_release_reads_as_the_release_the_launcher_installed() {
         const CODE: &str = "{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}";
         let msi = |v: &str, code: &str| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),
@@ -1234,6 +1419,7 @@ mod tests {
     fn a_recorded_release_describes_only_the_copy_it_matches() {
         const CODE: &str = "{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}";
         let msi = |v: &str| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),

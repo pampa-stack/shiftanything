@@ -1,0 +1,51 @@
+
+== 0. apt: what the sources offer, and the package installed
+input-remapper |    2.0.1-1 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+      dpkg | 1.22.6ubuntu6.6 | http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+      dpkg | 1.22.6ubuntu6.6 | http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+      dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+input-remapper 2.0.1-1 installed
+
+== 1. detect
+DETECTED before detect: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(FromSources { origin: "noble/universe · archive.ubuntu.com" })
+DPKG before detect: installed 2.0.1-1
+DPKG after detect: installed 2.0.1-1
+
+== 2. status with the publisher's release 2.2.1 (what the window would offer)
+DETECTED before status: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(FromSources { origin: "noble/universe · archive.ubuntu.com" })
+DPKG before status: installed 2.0.1-1
+STATUS release=2.2.1 installable=Some(false) window-offers=Installed
+DPKG after status: installed 2.0.1-1
+
+== 3. update attempt through the backend
+DETECTED before install: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(FromSources { origin: "noble/universe · archive.ubuntu.com" })
+DPKG before install: installed 2.0.1-1
+STATUS release=2.2.1 installable=Some(false) window-offers=Installed
+JOB install 160 ms: Err("Input Remapper is installed from your system's software sources (noble/universe · archive.ubuntu.com). ArtCraft Launcher leaves it to apt: update or remove it there.")
+DETECTED after install: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(FromSources { origin: "noble/universe · archive.ubuntu.com" })
+RECORD None
+DPKG after install: installed 2.0.1-1
+
+== 4. remove attempt through the backend
+DETECTED before remove: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(FromSources { origin: "noble/universe · archive.ubuntu.com" })
+DPKG before remove: installed 2.0.1-1
+JOB remove 161 ms: Err("Input Remapper is installed from your system's software sources (noble/universe · archive.ubuntu.com). ArtCraft Launcher leaves it to apt: update or remove it there.")
+DPKG after remove: installed 2.0.1-1
+
+== 5. apt lists gone (apt update never ran): origin unknown, still nothing replaced
+madison lines with the lists gone: 0
+DETECTED before detect: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(UnknownOrigin(NoIndex))
+DPKG before detect: installed 2.0.1-1
+DPKG after detect: installed 2.0.1-1
+DETECTED before install: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(UnknownOrigin(NoIndex))
+DPKG before install: installed 2.0.1-1
+STATUS release=2.2.1 installable=Some(false) window-offers=Installed
+JOB install 160 ms: Err("Input Remapper is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.")
+DETECTED after install: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(UnknownOrigin(NoIndex))
+RECORD None
+DPKG after install: installed 2.0.1-1
+
+== 6. lists back
+DETECTED before detect: source=Deb version=Some("2.0.1") package=Some("input-remapper") externally_managed=true left_alone=Some(FromSources { origin: "noble/universe · archive.ubuntu.com" })
+DPKG before detect: installed 2.0.1-1
+DPKG after detect: installed 2.0.1-1

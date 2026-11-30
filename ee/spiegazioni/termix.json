@@ -1,0 +1,505 @@
+{
+ "checked": {
+  "commit": "7fd85ccbfe52afaac0007bf5b23295aecc447496",
+  "content_sha256": "fb1d8bf012d10ce0aa9e80a290cc2c65dfdd52e2a71bc4ea124c93aac893ca63"
+ },
+ "commit": "7fd85ccbfe52afaac0007bf5b23295aecc447496",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you manage your own servers from one app, with features you turn on or off as plugins.",
+    "it": "Serve a gestire i propri server da un'unica app, con funzioni che si attivano o disattivano come plugin."
+   },
+   "cites": [
+    {
+     "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+     "lines": "31",
+     "path": "README.md",
+     "quote": "built on plugins."
+    },
+    {
+     "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+     "lines": "31",
+     "path": "README.md",
+     "quote": "turn on, off or remove."
+    }
+   ],
+   "question": {
+    "en": "What is Termix for?",
+    "it": "A cosa serve Termix?"
+   }
+  },
+  {
+   "answer": {
+    "en": "With Docker, data goes into the termix-data volume, linked to the container's data folder.",
+    "it": "Con Docker i dati vanno nel volume termix-data, collegato alla cartella dati del contenitore."
+   },
+   "cites": [
+    {
+     "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+     "lines": "9",
+     "path": "docker/docker-compose.yml",
+     "quote": "termix-data:/app/data"
+    },
+    {
+     "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+     "lines": "125",
+     "path": "docker/Dockerfile",
+     "quote": "ENV DATA_DIR=/app/data"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A server that runs the Termix Docker image, which the compose file starts on port 8080.",
+    "it": "Un server dove far girare l'immagine Docker di Termix, che il file compose avvia sulla porta 8080."
+   },
+   "cites": [
+    {
+     "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+     "lines": "3",
+     "path": "docker/docker-compose.yml",
+     "quote": "image: ghcr.io/termix-ssh/termix:latest"
+    },
+    {
+     "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+     "lines": "7",
+     "path": "docker/docker-compose.yml",
+     "quote": "- \"8080:8080\""
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "termix",
+ "model": "claude-haiku-5-5",
+ "release": "v26.11.3",
+ "repo": "https://github.com/Termix-SSH/Termix",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "1",
+       "path": "docker/Dockerfile",
+       "quote": "# Stage 1: Install dependencies"
+      },
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "26",
+       "path": "docker/Dockerfile",
+       "quote": "# Stage 2: Build frontend"
+      },
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "37",
+       "path": "docker/Dockerfile",
+       "quote": "# Stage 3: Build backend"
+      }
+     ],
+     "text": {
+      "en": "The Dockerfile is split into stages: dependencies, frontend and backend, each built separately.",
+      "it": "Il Dockerfile è diviso in stadi: dipendenze, frontend e backend, ognuno costruito a parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "125",
+       "path": "docker/Dockerfile",
+       "quote": "ENV DATA_DIR=/app/data"
+      }
+     ],
+     "text": {
+      "en": "The `DATA_DIR` variable points to the data folder, `/app/data`, inside the container.",
+      "it": "La variabile `DATA_DIR` punta alla cartella dei dati, `/app/data`, dentro il contenitore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "175",
+       "path": "docker/Dockerfile",
+       "quote": "COPY --chown=node:node drizzle ./drizzle"
+      },
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "173",
+       "path": "docker/Dockerfile",
+       "quote": "Unused by the default SQLite deployment, which"
+      },
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "174",
+       "path": "docker/Dockerfile",
+       "quote": "builds its tables at startup instead."
+      }
+     ],
+     "text": {
+      "en": "The `drizzle` schema is copied into the image for PostgreSQL and MySQL; with SQLite, tables are created at startup.",
+      "it": "Lo schema `drizzle` viene copiato nell'immagine per PostgreSQL e MySQL; con SQLite le tabelle si creano all'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "168",
+       "path": "docker/Dockerfile",
+       "quote": "# Pre-baked OPKSSH binary. The opkssh plugin uses it when its checksum"
+      },
+      {
+       "blob": "30c04d31fdc899c4f8f6b298c0de5a8e80fecbac",
+       "lines": "170",
+       "path": "docker/Dockerfile",
+       "quote": "COPY --chown=node:node --from=opkssh-downloader /opkssh /app/opkssh-bundled"
+      }
+     ],
+     "text": {
+      "en": "The `opkssh` binary ships in the image, and its plugin uses it when the checksum matches.",
+      "it": "Il binario `opkssh` è incluso nell'immagine e il plugin lo usa se il checksum combacia."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+       "lines": "9",
+       "path": "docker/docker-compose.yml",
+       "quote": "termix-data:/app/data"
+      }
+     ],
+     "text": {
+      "en": "With Docker, data is kept in a volume called termix-data, linked to the container's data folder.",
+      "it": "Con Docker i dati stanno in un volume chiamato termix-data, collegato alla cartella dati del contenitore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+       "lines": "23",
+       "path": "docker/docker-compose.yml",
+       "quote": "- no-new-privileges:true"
+      }
+     ],
+     "text": {
+      "en": "The container runs with reduced privileges and cannot gain new ones.",
+      "it": "Il contenitore usa privilegi ridotti e non può acquisirne di nuovi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+       "lines": "35",
+       "path": "docker/docker-compose.yml",
+       "quote": "Without it, collaboration rooms keep their single-instance"
+      }
+     ],
+     "text": {
+      "en": "Without Redis, collaboration rooms stay in memory on a single instance.",
+      "it": "Senza Redis, le stanze di collaborazione restano in memoria su una sola istanza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f9808b95c3777e03f8d12e900c08cd59c5a9cb4",
+       "lines": "44",
+       "path": "docker/docker-compose.yml",
+       "quote": "# Trusted reverse-proxy authentication is disabled by default. When"
+      }
+     ],
+     "text": {
+      "en": "Login through an external proxy is off by default and must be turned on by hand.",
+      "it": "L'accesso tramite proxy esterno è spento di default e va attivato a mano."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5ba785689afd93f3f34e10a33407f39ea99dee00",
+       "lines": "13",
+       "path": "src/ui/look/theme-registry.ts",
+       "quote": "export interface ThemeDef {"
+      }
+     ],
+     "text": {
+      "en": "Each theme is an object of type `ThemeDef`.",
+      "it": "Ogni tema è un oggetto di tipo `ThemeDef`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5ba785689afd93f3f34e10a33407f39ea99dee00",
+       "lines": "58",
+       "path": "src/ui/look/theme-registry.ts",
+       "quote": "Built-ins in their order, a plugin theme in a built-in's place, then the rest as declared."
+      }
+     ],
+     "text": {
+      "en": "listThemes keeps built-in themes in their order and swaps in plugin themes that share an id.",
+      "it": "listThemes mette i temi di base nel loro ordine e sostituisce quelli con lo stesso id con i temi dei plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5ba785689afd93f3f34e10a33407f39ea99dee00",
+       "lines": "76",
+       "path": "src/ui/look/theme-registry.ts",
+       "quote": "Replaces every plugin theme at once, from the plugin list."
+      }
+     ],
+     "text": {
+      "en": "setPluginThemes replaces all plugin themes at once with the list it receives.",
+      "it": "setPluginThemes sostituisce in blocco tutti i temi dei plugin con la lista ricevuta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "345b4307d67f7a77bc7f5cc0f547f8b73769e144",
+       "lines": "21",
+       "path": "src/ui/theme.css",
+       "quote": "--color-accent-brand: var(--accent-brand);"
+      },
+      {
+       "blob": "345b4307d67f7a77bc7f5cc0f547f8b73769e144",
+       "lines": "9",
+       "path": "src/ui/theme.css",
+       "quote": "@custom-variant dark (&:is(.dark *));"
+      }
+     ],
+     "text": {
+      "en": "The theme.css file links `--color-accent-brand` to the `--accent-brand` variable, and the dark variant applies under an ancestor with the dark class.",
+      "it": "Il file theme.css collega `--color-accent-brand` alla variabile `--accent-brand`, e la variante dark si attiva sotto un antenato con classe dark."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5ba785689afd93f3f34e10a33407f39ea99dee00",
+       "lines": "27",
+       "path": "src/ui/look/theme-registry.ts",
+       "quote": "The two themes core keeps as a fallback, with their tokens in index.css."
+      },
+      {
+       "blob": "5ba785689afd93f3f34e10a33407f39ea99dee00",
+       "lines": "28",
+       "path": "src/ui/look/theme-registry.ts",
+       "quote": "The rest come from theme plugins."
+      }
+     ],
+     "text": {
+      "en": "Termix has two built-in themes, light and dark; other themes come from plugins.",
+      "it": "Termix ha due temi di base, chiaro e scuro; gli altri temi arrivano dai plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c4a7ca57340a939d0bc161ee788fe1ad174b4a0",
+       "lines": "43",
+       "path": "src/ui/components/theme-provider.tsx",
+       "quote": "() => (localStorage.getItem(storageKey) as ThemeId) || defaultTheme,"
+      }
+     ],
+     "text": {
+      "en": "The chosen theme is remembered in the browser.",
+      "it": "La scelta del tema viene ricordata nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c4a7ca57340a939d0bc161ee788fe1ad174b4a0",
+       "lines": "49",
+       "path": "src/ui/components/theme-provider.tsx",
+       "quote": "A saved theme whose plugin is gone shows as System."
+      }
+     ],
+     "text": {
+      "en": "If a saved theme no longer exists, the app shows the system theme.",
+      "it": "Se un tema salvato non esiste più, l'app mostra il tema di sistema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "4",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "Core mints one for each piece of work it hands a plugin child"
+      },
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "7",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "A child never names a user"
+      },
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "6",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "core looks up who it stands"
+      },
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "30",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "export class SandboxTokenStore {"
+      }
+     ],
+     "text": {
+      "en": "Core creates a token for each job handed to a plugin child; the child never states the user, and core looks up the owner through the `SandboxTokenStore` class.",
+      "it": "Il core crea un token per ogni lavoro passato a un processo figlio di plugin; il figlio non dichiara mai l'utente e il core cerca chi c'è dietro il token nella classe `SandboxTokenStore`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "51",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "Null when it is unknown, expired,"
+      },
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "52",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "revoked, or was minted for another plugin."
+      },
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "54",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "resolve(token: string | undefined, pluginId: string): ActorGrant | null {"
+      }
+     ],
+     "text": {
+      "en": "`resolve` returns null when the token is unknown, expired, revoked or created for another plugin.",
+      "it": "`resolve` restituisce null se il token è sconosciuto, scaduto, revocato o creato per un altro plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "37",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "this.ttlMs = options.ttlMs ?? 10 * 60 * 1000;"
+      },
+      {
+       "blob": "f32e7dd16cb81ec073e48a73436d826ac12c7296",
+       "lines": "45",
+       "path": "src/backend/plugins/sandbox/tokens.ts",
+       "quote": "expiresAt: this.now() + (ttlMs ?? this.ttlMs),"
+      }
+     ],
+     "text": {
+      "en": "A token lasts 10 minutes by default, but `ttlMs` can change that for each token.",
+      "it": "La durata predefinita di un token è di 10 minuti, ma `ttlMs` può cambiarla per singolo token."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "Termix is a free, open source, self-hosted server management platform"
+      },
+      {
+       "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "built on plugins."
+      }
+     ],
+     "text": {
+      "en": "Termix is a free, open source app for managing your own servers, built around plugins.",
+      "it": "Termix è un'app gratuita e open source per gestire i propri server, costruita attorno ai plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "The core keeps your hosts"
+      },
+      {
+       "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "turn on, off or remove."
+      }
+     ],
+     "text": {
+      "en": "The core holds hosts, credentials, users, sharing and sessions; everything else is a plugin you can switch on, off or remove.",
+      "it": "Il nucleo conserva host, credenziali, utenti, condivisioni e sessioni; il resto sono plugin che puoi attivare, disattivare o rimuovere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+       "lines": "33",
+       "path": "README.md",
+       "quote": "It runs on web, desktop and mobile."
+      }
+     ],
+     "text": {
+      "en": "It can be used from a browser, as a desktop app and on mobile.",
+      "it": "Si può usare dal browser, come app desktop e su mobile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "756ac31a71406bab08c2c0a6c562c369b48a60f9",
+       "lines": "60",
+       "path": "README.md",
+       "quote": "Admins can install, update or remove plugins from the Plugins tab"
+      }
+     ],
+     "text": {
+      "en": "Administrators add, update or remove plugins from a dedicated tab.",
+      "it": "Gli amministratori installano, aggiornano o rimuovono i plugin dalla scheda dedicata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v26.11.3"
+}

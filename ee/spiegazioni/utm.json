@@ -1,0 +1,303 @@
+{
+ "checked": {
+  "commit": "3d4b8d8cb1ce93a8b1a9610695c12487685f0c15",
+  "content_sha256": "50ee3c446e061a7fe1e17cdc9229b0f864d52fd8819b8656771ab5e7c64c29bc"
+ },
+ "commit": "3d4b8d8cb1ce93a8b1a9610695c12487685f0c15",
+ "generated_at": "2026-11-29",
+ "id": "utm",
+ "model": "claude-haiku-5-5",
+ "release": "v5.0.9-2",
+ "repo": "https://github.com/utmapp/UTM",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "90",
+       "path": "Documentation/Architecture.md",
+       "quote": "provides file I/O operations for creating and saving .utm VM bundles"
+      }
+     ],
+     "text": {
+      "en": "`UTMVirtualMachine` handles reading and saving .utm bundles on disk.",
+      "it": "`UTMVirtualMachine` gestisce la lettura e il salvataggio dei bundle .utm su disco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "92-94",
+       "path": "Documentation/Architecture.md",
+       "quote": "This subclass manages QEMU+CocoaSpice backend VMs."
+      }
+     ],
+     "text": {
+      "en": "`UTMQemuVirtualMachine` is the subclass that manages QEMU and CocoaSpice based machines.",
+      "it": "`UTMQemuVirtualMachine` è la sottoclasse che gestisce le macchine basate su QEMU e CocoaSpice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "64",
+       "path": "Documentation/Architecture.md",
+       "quote": "`UTMJSONStream` marshals the data to and from `NSDictionary` objects."
+      }
+     ],
+     "text": {
+      "en": "`UTMJSONStream` converts QMP protocol data to and from `NSDictionary` objects.",
+      "it": "`UTMJSONStream` converte i dati del protocollo QMP da e verso oggetti `NSDictionary`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "104",
+       "path": "Documentation/Architecture.md",
+       "quote": "The frontend for UTM is designed mostly in SwiftUI 3.0."
+      }
+     ],
+     "text": {
+      "en": "The visible part of the app is written in SwiftUI, Apple's toolkit for building screens.",
+      "it": "La parte visibile dell'app è scritta con SwiftUI, lo strumento di Apple per costruire schermate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "36",
+       "path": "Documentation/Architecture.md",
+       "quote": "On macOS, XPC is used to launch QEMU in a new process."
+      },
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "36",
+       "path": "Documentation/Architecture.md",
+       "quote": "we run the QEMU main loop in a pthread"
+      }
+     ],
+     "text": {
+      "en": "On Mac the engine runs in a separate process; on iPhone and iPad it runs inside the app.",
+      "it": "Su Mac il motore gira in un processo separato; su iPhone e iPad gira dentro l'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "82",
+       "path": "Documentation/Architecture.md",
+       "quote": "UTM uses the SPICE front-end with QEMU"
+      }
+     ],
+     "text": {
+      "en": "To show the virtual machine on screen, UTM uses the SPICE connection.",
+      "it": "Per mostrare la macchina virtuale sullo schermo, UTM usa il collegamento SPICE."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "946a0c58280a055842c464f79687c2d876d89609",
+       "lines": "5",
+       "path": "Platform/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"color-space\" : \"srgb\","
+      }
+     ],
+     "text": {
+      "en": "The accent color is an sRGB color defined in the Assets catalog, in the AccentColor colorset.",
+      "it": "Il colore di accento è un colore sRGB definito nel catalogo Assets, nel colorset AccentColor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "946a0c58280a055842c464f79687c2d876d89609",
+       "lines": "8-10",
+       "path": "Platform/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"red\" : \"0.247\""
+      }
+     ],
+     "text": {
+      "en": "The accent color has RGB components 0.247, 0.510 and 0.922 in the AccentColor colorset file.",
+      "it": "Il colore di accento ha componenti RGB 0.247, 0.510 e 0.922 nel file del colorset AccentColor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "377948b15d9151c13a1d15c1346234558e90995b",
+       "lines": "31",
+       "path": "Platform/Shared/BigButtonStyle.swift",
+       "quote": "let pressedColor = Color(NSColor.controlAccentColor)"
+      }
+     ],
+     "text": {
+      "en": "`BigButtonStyle` uses `NSColor.controlAccentColor` as the color when the button is pressed on Mac.",
+      "it": "`BigButtonStyle` usa `NSColor.controlAccentColor` come colore quando il pulsante è premuto su Mac."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "946a0c58280a055842c464f79687c2d876d89609",
+       "lines": "8",
+       "path": "Platform/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"blue\" : \"0.922\","
+      },
+      {
+       "blob": "946a0c58280a055842c464f79687c2d876d89609",
+       "lines": "9",
+       "path": "Platform/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"green\" : \"0.510\","
+      }
+     ],
+     "text": {
+      "en": "The main color of the app is a blue, defined in a color file.",
+      "it": "Il colore principale dell'app è un blu, definito in un file dei colori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "377948b15d9151c13a1d15c1346234558e90995b",
+       "lines": "45",
+       "path": "Platform/Shared/BigButtonStyle.swift",
+       "quote": "RoundedRectangle(cornerRadius: 10.0)"
+      }
+     ],
+     "text": {
+      "en": "Large buttons have rounded corners.",
+      "it": "I pulsanti grandi hanno angoli arrotondati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "377948b15d9151c13a1d15c1346234558e90995b",
+       "lines": "30",
+       "path": "Platform/Shared/BigButtonStyle.swift",
+       "quote": "let defaultColor = Color(NSColor.controlColor)"
+      },
+      {
+       "blob": "377948b15d9151c13a1d15c1346234558e90995b",
+       "lines": "36",
+       "path": "Platform/Shared/BigButtonStyle.swift",
+       "quote": "let defaultColor = Color(UIColor.tertiarySystemFill)"
+      }
+     ],
+     "text": {
+      "en": "Buttons use Apple's standard system colors, on Mac as well as on iPhone.",
+      "it": "I pulsanti usano i colori standard di sistema di Apple, su Mac come su iPhone."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "64",
+       "path": "Documentation/Architecture.md",
+       "quote": "`UTMQemuManager` provides run-time services though the QMP protocol."
+      }
+     ],
+     "text": {
+      "en": "`UTMQemuManager` handles runtime commands over the QMP protocol after launch.",
+      "it": "`UTMQemuManager` gestisce i comandi in corso tramite il protocollo QMP dopo l'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "60",
+       "path": "Documentation/Architecture.md",
+       "quote": "`UTMQemuSystem` maps `UTMQemuConfiguration` to command line arguments used to launch QEMU."
+      }
+     ],
+     "text": {
+      "en": "`UTMQemuSystem` converts `UTMQemuConfiguration` into command-line arguments for launching QEMU.",
+      "it": "`UTMQemuSystem` traduce `UTMQemuConfiguration` in argomenti da riga di comando per avviare QEMU."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "108",
+       "path": "Documentation/Architecture.md",
+       "quote": "`UTMData` is a SwiftUI `ObservableObject` that contains the"
+      }
+     ],
+     "text": {
+      "en": "`UTMData` holds the state of the home screen and is the single place where it is managed.",
+      "it": "`UTMData` contiene lo stato della schermata principale ed è il punto unico in cui viene gestito."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "21",
+       "path": "Documentation/Architecture.md",
+       "quote": "The backbone of UTM is QEMU, which provides the emulation and virtualization engine."
+      }
+     ],
+     "text": {
+      "en": "The engine of UTM is QEMU, which emulates and virtualizes a whole computer.",
+      "it": "Il motore di UTM è QEMU, che imita e virtualizza un computer intero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7561b7966e3b07f9a404261c3bd02efa35a0c61",
+       "lines": "56",
+       "path": "Documentation/Architecture.md",
+       "quote": "VM configuration is stored in a PLIST format."
+      }
+     ],
+     "text": {
+      "en": "The settings of each virtual machine are saved in a file.",
+      "it": "Le impostazioni di ogni macchina virtuale vengono salvate in un file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "92a2928c28cd8a1882e2a58e618f8d79b2d98eb8",
+       "lines": "48-53",
+       "path": "Platform/Shared/VMCardView.swift",
+       "quote": "Label(\"Run\", systemImage: \"play.circle.fill\")"
+      }
+     ],
+     "text": {
+      "en": "When a virtual machine is stopped, a button appears to start it.",
+      "it": "Quando una macchina virtuale è ferma, compare un pulsante per avviarla."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.0.9-2"
+}

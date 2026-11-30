@@ -1,0 +1,17 @@
+2026-11-29T19:27:32+00:00	DISK AVAILABLE 21201342464
+OFFICIAL v0.2.1 https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-linux-x86_64.AppImage bytes=19024376 sha256=352456384d1e82f373d836dcbcd9f1473b1603c5c9c7b185d763218470091b31
+FILE /home/qa/shift123/profile-anicraft/Applications/anicraft-0.2.1-linux-x86_64.AppImage version=0.2.1 bytes=19024376 sha256=352456384d1e82f373d836dcbcd9f1473b1603c5c9c7b185d763218470091b31
+PASS anicraft install 1373 ms AniCraft installed: 0.2.1
+OFFICIAL v0.2.1 https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-linux-x86_64.AppImage bytes=19024376 sha256=352456384d1e82f373d836dcbcd9f1473b1603c5c9c7b185d763218470091b31
+PASS anicraft open-old 5099 ms Launch request accepted
+2026-11-29T19:28:01+00:00	GUI open-old window=4194306 AniCraft — Untitled
+OFFICIAL v0.3.0 https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.AppImage bytes=33978872 sha256=2f6ed01e0e4ffa17c5d771227836113e0323a806ee0a7d8be3530a000322c911
+OFFICIAL v0.2.1 https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-linux-x86_64.AppImage bytes=19024376 sha256=352456384d1e82f373d836dcbcd9f1473b1603c5c9c7b185d763218470091b31
+FILE /home/qa/shift123/profile-anicraft/Applications/anicraft-0.3.0-linux-x86_64.AppImage version=0.3.0 bytes=33978872 sha256=2f6ed01e0e4ffa17c5d771227836113e0323a806ee0a7d8be3530a000322c911
+PASS anicraft update 2140 ms AniCraft updated to 0.3.0
+OFFICIAL v0.3.0 https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.AppImage bytes=33978872 sha256=2f6ed01e0e4ffa17c5d771227836113e0323a806ee0a7d8be3530a000322c911
+PASS anicraft open-new 5095 ms Launch request accepted
+2026-11-29T19:28:32+00:00	GUI open-new window=4194306 AniCraft — Untitled
+OFFICIAL v0.3.0 https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.AppImage bytes=33978872 sha256=2f6ed01e0e4ffa17c5d771227836113e0323a806ee0a7d8be3530a000322c911
+PASS anicraft remove 237 ms AniCraft was removed
+2026-11-29T19:28:35+00:00	PASS NATIVE APPIMAGE CYCLE anicraft; DATA PRESERVED

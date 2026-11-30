@@ -1,0 +1,10 @@
+== /home/qa/.local/share/applications/codenomad.desktop
+[Desktop Entry]
+Type=Application
+Name=CodeNomad
+Comment=Run OpenCode sessions in parallel with Git worktrees
+Exec="/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.1.0.AppImage" %F
+Terminal=false
+Categories=Graphics;
+StartupWMClass=codenomad
+X-ArtCraft-Launcher=true

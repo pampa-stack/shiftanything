@@ -1,0 +1,13 @@
+[     0s] indexing (a no-op when the engine already has the index)
+[     0s] logic.base: attempt 1
+[    53s] logic.base: attempt 2
+[   116s] logic.advanced: attempt 1
+[   167s] code.base: attempt 1
+[   234s] code.advanced: attempt 1
+[   303s] design.base: attempt 1
+[   422s] design.advanced: attempt 1
+[   511s] design.advanced: attempt 2
+[   527s] faq.1: attempt 1
+[   583s] faq.2: attempt 1
+[   678s] faq.3: attempt 1
+[   741s] faq.3: attempt 2

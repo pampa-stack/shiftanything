@@ -5,7 +5,9 @@ cartella con licenza GPL) e un comando-modello finto.
 """
 
 import base64
+import contextlib
 import copy
+import io
 import json
 import os
 import subprocess
@@ -551,6 +553,34 @@ class CloneTests(Fixture):
         with self.assertRaises(cr.Refused):
             ee.fetch_commit(str(self.origin), "0" * 40, self.root / "x", protocols=("file",))
 
+    def test_la_dimensione_dell_albero_si_legge_senza_checkout(self):
+        names = git(self.origin, "ls-tree", "-r", "--name-only", self.first).splitlines()
+        expected = sum(int(git(self.origin, "cat-file", "-s", f"{self.first}:{name}")) for name in names)
+        bare = self.root / "solo-fetch"  # fetch senza checkout: la cartella di lavoro resta vuota
+        ee.run_git(["init", "-q", str(bare)], protocols=("file",))
+        ee.run_git(["fetch", "-q", "--depth", "1", str(self.origin), self.first], cwd=bare, protocols=("file",))
+        self.assertFalse((bare / "README.md").exists())
+        self.assertEqual(ee.tree_size_kb(bare, self.first), -(-expected // 1024))
+
+    def test_albero_oltre_il_tetto_si_rifiuta_dopo_il_fetch_e_si_cancella(self):
+        dest = self.root / "grande"
+        seen = []
+        real = ee.run_git
+
+        def spy(args, *more, **kw):
+            seen.append(args[0])
+            return real(args, *more, **kw)
+
+        with mock.patch.object(ee, "run_git", spy), self.assertRaises(cr.Refused) as why:
+            ee.fetch_commit(str(self.origin), self.first, dest, protocols=("file",), max_kb=0)
+        self.assertIn("tetto", str(why.exception))
+        self.assertIn("fetch", seen)
+        self.assertNotIn("checkout", seen)  # il rifiuto viene prima del checkout
+        self.assertFalse(dest.exists())  # niente clone lasciato sul disco
+        ok = ee.fetch_commit(str(self.origin), self.first, self.root / "normale", protocols=("file",))  # il tetto predefinito lascia passare un albero piccolo
+        self.assertEqual(ok, self.first)
+        self.assertTrue((self.root / "normale" / "README.md").exists())
+
     def test_candidati_del_tag(self):
         card = {"release": {"version": "1.2", "source": "https://github.com/a/b/releases/tag/rel%2F1.2"}}
         self.assertEqual(ee.tag_candidates(card)[0], "rel/1.2")
@@ -591,6 +621,192 @@ class CloneTests(Fixture):
                 ee.check_id(bad)
         ee.check_id("clash-verge-rev")
         ee.check_id("a.b_c-d")
+
+
+class SorgenteDelCodiceTests(unittest.TestCase):
+    """#150: il tag si cerca nel repo del codice, mai in quello del programma di avvio o dei pacchetti."""
+
+    CODICE, PACCHETTI, DEPLOY, ANALYTICS = (f"https://github.com/esempio/{n}" for n in ("codice", "pacchetti", "deploy", "analytics"))
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.root = Path(self.dir.name)
+        self.sha = {}
+        self.local = {
+            self.CODICE: self.repo("codice", ["release_xt_1.3.4", "v6.9.0", "v6.14.4", "v7.0.0-beta.3", "version_0.9", "v.2.3.1-rc1", "win-arm64-wheels-v1"]),
+            self.PACCHETTI: self.repo("pacchetti", ["1.3.4", "v1.8.5"]),
+            self.DEPLOY: self.repo("deploy", []),
+            self.ANALYTICS: self.repo("analytics", ["v3.2.1", "v3.2.2"]),
+        }
+        sources = self.root / "sorgenti.json"
+        sources.write_text("{}")
+        patch = mock.patch.object(ee, "SOURCES", sources)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.sources = sources
+
+    def repo(self, name, tags):
+        path = self.root / name
+        git(self.root, "init", "-q", name)
+        (path / "README.md").write_text(name)
+        git(path, "add", "-A")
+        git(path, "commit", "-q", "-m", "uno")
+        for tag in tags:
+            (path / "f.txt").write_text(tag)
+            git(path, "add", "-A")
+            git(path, "commit", "-q", "-m", tag)
+            git(path, "tag", tag)
+            self.sha[(name, tag)] = git(path, "rev-parse", "HEAD")
+        return str(path)
+
+    def resolve(self, card):
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            kw["protocols"] = ("file",)
+            return real([self.local.get(a, a) for a in args], *more, **kw)
+
+        with mock.patch.object(ee, "run_git", local):
+            return ee.resolve_source(card)
+
+    def card(self, repo, version, source, id_="alfa"):
+        return {"id": id_, "repo": repo, "release": {"version": version, "source": source}}
+
+    def write_sources(self, rows):
+        self.sources.write_text(json.dumps(rows))
+
+    def test_il_tag_con_lo_stesso_nome_nel_repo_del_codice_va_come_prima(self):
+        found = self.resolve(self.card(self.CODICE, "v6.14.4", self.CODICE + "/releases/tag/v6.14.4"))
+        self.assertEqual((found["repo"], found["tag"], found["commit"]), (self.CODICE, "v6.14.4", self.sha[("codice", "v6.14.4")]))
+
+    def test_il_tag_dei_pacchetti_si_traduce_nel_tag_del_codice_che_finisce_con_la_versione(self):
+        # surge-xt: la scheda dice 1.3.4 (repo dei pacchetti), nel codice il tag è release_xt_1.3.4
+        found = self.resolve(self.card(self.CODICE, "1.3.4", self.PACCHETTI + "/releases/tag/1.3.4"))
+        self.assertEqual((found["repo"], found["tag"]), (self.CODICE, "release_xt_1.3.4"))
+        self.assertEqual(found["commit"], self.sha[("codice", "release_xt_1.3.4")])
+        self.assertNotEqual(found["commit"], self.sha[("pacchetti", "1.3.4")])
+
+    def test_piu_tag_che_finiscono_con_la_versione_si_rifiutano(self):
+        (Path(self.local[self.CODICE]) / "g.txt").write_text("x")
+        git(self.local[self.CODICE], "add", "-A")
+        git(self.local[self.CODICE], "commit", "-q", "-m", "altro")
+        git(self.local[self.CODICE], "tag", "altro_1.3.4")
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(self.card(self.CODICE, "1.3.4", self.PACCHETTI + "/releases/tag/1.3.4"))
+        self.assertIn("più di un tag", str(why.exception))
+
+    def test_la_versione_del_programma_di_avvio_non_diventa_un_tag_del_codice_senza_una_riga_scritta(self):
+        # invoke-community: v1.8.5 esiste solo nel repo del programma di avvio, che qui è proprio quello da non usare
+        card = self.card(self.CODICE, "v1.8.5", self.PACCHETTI + "/releases/tag/v1.8.5")
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(card)
+        self.assertIn("nessun tag", str(why.exception))
+        self.write_sources({"alfa": {"tag": "ultima-stabile", "motivo": "la scheda segue il programma di avvio"}})
+        found = self.resolve(card)
+        self.assertEqual((found["repo"], found["tag"]), (self.CODICE, "v6.14.4"))  # non v7.0.0-beta.3, non i tag strani
+        self.assertEqual(found["commit"], self.sha[("codice", "v6.14.4")])
+
+    def test_con_la_riga_ultima_stabile_un_tag_con_lo_stesso_nome_nel_codice_non_vince(self):
+        # la versione 6.9.0 del programma di avvio esiste anche come tag del codice: sarebbe un'altra versione
+        card = self.card(self.CODICE, "v6.9.0", self.PACCHETTI + "/releases/tag/v6.9.0")
+        self.assertEqual(self.resolve(card)["tag"], "v6.9.0")  # senza riga: il nome vale
+        self.write_sources({"alfa": {"tag": "ultima-stabile", "motivo": "la scheda segue il programma di avvio"}})
+        self.assertEqual(self.resolve(card)["tag"], "v6.14.4")
+
+    def test_un_tag_fisso_vale_per_la_versione_scritta_e_si_rifiuta_se_la_scheda_va_avanti(self):
+        # outline-vpn: la versione della scheda (1.23.0, store) non è un tag del codice; il codice ha solo tag rc per sistema
+        git(self.local[self.CODICE], "tag", "client_macos/v6.14.4-rc.1")
+        card = self.card(self.CODICE, "6.14.4", "https://apps.apple.com/us/app/x/id1")
+        riga = {"tag": "client_macos/v6.14.4-rc.1", "versione": "6.14.4", "motivo": "solo tag rc per sistema, nessun tag col nome della versione"}
+        self.write_sources({"alfa": riga})
+        found = self.resolve(card)
+        self.assertEqual((found["tag"], found["rule"]), ("client_macos/v6.14.4-rc.1", "fisso"))
+        self.assertEqual(found["commit"], git(self.local[self.CODICE], "rev-parse", "client_macos/v6.14.4-rc.1"))
+        avanti = self.card(self.CODICE, "6.15.0", "https://apps.apple.com/us/app/x/id1")
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(avanti)
+        self.assertIn("aggiorna il tag", str(why.exception))
+        self.write_sources({"alfa": {**riga, "tag": "client_macos/v9.9.9-rc.1"}})
+        with self.assertRaises(cr.Refused) as why:
+            self.resolve(card)
+        self.assertIn("non esiste", str(why.exception))
+        self.write_sources({"alfa": {k: v for k, v in riga.items() if k != "versione"}})
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+        self.write_sources({"alfa": {**riga, "tag": 5}})
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+
+    def test_una_versione_corta_non_cerca_il_suffisso(self):
+        git(self.local[self.CODICE], "tag", "cli-5.3")
+        card = self.card(self.CODICE, "5.3", self.PACCHETTI + "/releases/tag/5.3")
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+
+    def test_un_tag_annotato_si_risolve_nel_commit_e_non_nell_oggetto_del_tag(self):
+        git(self.local[self.CODICE], "tag", "-a", "release_xt_2.0.0", "-m", "annotato")
+        commit = git(self.local[self.CODICE], "rev-parse", "release_xt_2.0.0^{}")
+        found = self.resolve(self.card(self.CODICE, "2.0.0", self.PACCHETTI + "/releases/tag/2.0.0"))
+        self.assertEqual((found["tag"], found["commit"]), ("release_xt_2.0.0", commit))
+
+    def test_la_nota_in_testa_al_prompt_c_e_solo_per_l_ultima_stabile(self):
+        card = self.card(self.CODICE, "v1.8.5", self.PACCHETTI + "/releases/tag/v1.8.5")
+        meta = {"release": "v1.8.5", "tag": "v6.14.4", "tag_rule": "ultima-stabile"}
+        self.assertIn("v6.14.4", ee.tag_note(meta, card))
+        self.assertIn("programma di avvio", ee.tag_note(meta, card))
+        self.assertEqual(ee.tag_note({**meta, "tag_rule": "nome"}, card), "")
+        fisso = ee.tag_note({"release": "1.23.0", "tag": "client_macos/v1.23.0-rc.1", "tag_rule": "fisso"}, card)
+        self.assertIn("client_macos/v1.23.0-rc.1", fisso)
+        self.assertIn("rc", fisso)
+
+    def test_un_repo_non_github_nella_scheda_e_da_rifare_non_un_errore(self):
+        card = {"id": "beta", "repo": "https://gitlab.com/a/b", "release": {"version": "v1", "source": "x"}}
+        entry = {"id": "beta", "repo": self.ANALYTICS, "release": "v1", "tag": "v1", "commit": "a" * 40}
+        self.assertEqual([row["id"] for row in ee.rifare([card], {"beta": entry})["da_rifare"]], ["beta"])
+
+    def test_la_riga_di_sorgenti_cambia_il_repo_del_codice(self):
+        # plausible-ce: la scheda porta il repo di deploy (nessun tag), il codice sta altrove
+        card = self.card(self.DEPLOY, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
+        with self.assertRaises(cr.Refused):
+            self.resolve(card)
+        self.write_sources({"beta": {"repo": self.ANALYTICS, "motivo": "la scheda porta il repo di deploy"}})
+        self.assertEqual(ee.code_repo(card), self.ANALYTICS)
+        found = self.resolve(card)
+        self.assertEqual((found["repo"], found["tag"], found["commit"]), (self.ANALYTICS, "v3.2.2", self.sha[("analytics", "v3.2.2")]))
+
+    def test_senza_fonte_con_tag_si_provano_versione_e_v_versione(self):
+        found = self.resolve(self.card(self.CODICE, "6.14.4", "https://flathub.org/apps/x"))
+        self.assertEqual(found["tag"], "v6.14.4")
+
+    def test_il_repo_della_voce_e_quello_del_codice_per_confronto_e_sentinella(self):
+        card = self.card(self.DEPLOY, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
+        self.write_sources({"beta": {"repo": self.ANALYTICS, "motivo": "la scheda porta il repo di deploy"}})
+        entry = {"id": "beta", "repo": self.ANALYTICS, "release": "v3.2.2", "tag": "v3.2.2", "commit": "a" * 40}
+        ee.check_card_match([entry], [card])  # non solleva
+        self.assertEqual(ee.rifare([card], {"beta": entry})["aggiornate"], ["beta"])
+        card_cambiata = self.card(self.CODICE, "v3.2.2", self.ANALYTICS + "/releases/tag/v3.2.2", "beta")
+        self.write_sources({})
+        with self.assertRaises(cr.Refused):
+            ee.check_card_match([entry], [card_cambiata])
+
+    def test_le_righe_scritte_nel_repo_sono_valide_e_riguardano_schede_vere(self):
+        real = json.loads((ee.ROOT / "ee" / "sorgenti.json").read_text(encoding="utf-8"))
+        schede = {card["id"]: card for card in json.loads(ee.CARDS.read_text(encoding="utf-8"))}
+        self.assertTrue({"invoke-community", "plausible-ce"} <= set(real))
+        for id_, row in real.items():
+            self.assertIn(id_, schede)
+            self.assertLessEqual(set(row), {"repo", "tag", "versione", "motivo"})
+            self.assertGreater(len(row["motivo"]), 20)
+            if "repo" in row:
+                ee.repo_parts(row["repo"])
+            if "tag" in row and row["tag"] != "ultima-stabile":
+                self.assertRegex(row["tag"], ee.TAG_RULE.pattern)
+                self.assertEqual(row.get("versione"), schede[id_]["release"]["version"])  # il tag fisso vale per la versione che la scheda ha oggi
+            else:
+                self.assertNotIn("versione", row)
+        self.assertEqual(real["plausible-ce"]["repo"], "https://github.com/plausible/analytics")
+        self.assertNotIn("repo", real["invoke-community"])  # il codice di InvokeAI è già il repo della scheda
 
 
 class ModelloTests(Fixture):
@@ -981,6 +1197,226 @@ class ModoDocumentazioneTests(Fixture):
         self.assertEqual(row["mode"], "docs")
 
 
+class ControllaTests(Fixture):
+    """`controlla --id`: una voce sigillata e vera passa; una con una citazione falsa no e il file non cambia."""
+
+    def run_controlla(self):
+        real = ee.fetch_commit
+
+        def local(url, commit, dest, protocols=("https",)):
+            return real(str(self.origin), commit, dest, protocols=("file",))
+
+        with mock.patch.object(ee, "fetch_commit", local), mock.patch.object(ee, "LAVORO", self.root / "lavoro"), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
+            return ee.main(["controlla", "--id", "alfa"])
+
+    def test_controlla_usa_la_cartella_di_lavoro_indicata(self):
+        entry = self.filled()
+        ee.write_entry(entry)
+        real, seen = ee.fetch_commit, []
+
+        def local(url, commit, dest, protocols=("https",)):
+            seen.append(Path(dest))
+            return real(str(self.origin), commit, dest, protocols=("file",))
+
+        mio = self.root / "mio-lavoro"
+        with mock.patch.object(ee, "fetch_commit", local), mock.patch.object(ee, "LAVORO", self.root / "lavoro-globale"), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
+            self.assertEqual(ee.main(["controlla", "--id", "alfa", "--lavoro", str(mio)]), 0)
+        self.assertEqual(len(seen), 1)
+        self.assertIn(mio, seen[0].parents)
+        self.assertFalse((self.root / "lavoro-globale").exists())
+
+    def test_se_il_clone_fallisce_non_resta_la_cartella_di_controllo(self):
+        entry = self.filled()
+        lavoro = self.root / "mio"
+
+        def fails(url, commit, dest, protocols=("https",)):
+            Path(dest).parent.mkdir(parents=True, exist_ok=True)  # come fa git init prima di fallire
+            raise cr.Refused("rete assente")
+
+        with mock.patch.object(ee, "fetch_commit", fails), self.assertRaises(cr.Refused):
+            ee.recheck_entry(entry, lavoro=lavoro)
+        self.assertFalse((lavoro / "_controllo-alfa").exists())
+
+    def test_la_cartella_di_lavoro_non_puo_essere_la_radice_ne_quella_delle_voci(self):
+        with mock.patch.object(ee, "ROOT", self.root):
+            for bad in (self.root, self.data, self.edition.parent):
+                with self.subTest(bad=str(bad)), self.assertRaises(cr.Refused):
+                    ee.inside_root(bad)
+            self.assertEqual(ee.inside_root(self.root / "lavoro"), (self.root / "lavoro").resolve())
+
+    def test_voce_sigillata_e_valida_passa(self):
+        entry = self.filled()
+        ee.write_entry(entry)
+        self.assertEqual(self.run_controlla(), 0)
+        stored = cr.read_json(self.data / "alfa.json")
+        self.assertEqual(stored["checked"]["content_sha256"], ee.content_sha256(stored))
+
+    def test_citazione_falsa_rifiutata_e_voce_invariata(self):
+        entry = self.filled()
+        entry["sections"]["logic"]["base"][0]["cites"][0]["quote"] = "fn inventata() { non_c_e(); }"
+        ee.write_entry(entry)
+        before = (self.data / "alfa.json").read_bytes()
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = self.run_controlla()
+        self.assertEqual(code, 1)
+        self.assertIn("non compare alla lettera", stderr.getvalue())  # il rifiuto viene dalla citazione, non dal sigillo
+        self.assertNotIn("manca checked", stderr.getvalue())
+        self.assertEqual((self.data / "alfa.json").read_bytes(), before)
+
+
+class ParalleliTests(Fixture):
+    """`lotto --paralleli N`: più app insieme, ognuna nella sua cartella e nel suo file, l'edizione non si tocca."""
+
+    def setUp(self):
+        super().setUp()
+        self.cards_file = self.root / "schede.json"
+        cards = [dict(self.card, id=name, name=name.title(), repo=f"https://github.com/esempio/{name}") for name in ("alfa", "beta", "gamma")]
+        self.cards_file.write_text(json.dumps(cards))
+        patch = mock.patch.object(ee, "CARDS", self.cards_file)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.edition.write_text('{"sequence": 1}\n')
+        self.sections = self.root / "sezioni.json"
+        self.sections.write_text(json.dumps(good_sections()))
+        self.tempi = self.root / "tempi"
+        self.tempi.mkdir()
+        self.script = self.root / "modello_finto.py"
+        self.script.write_text(textwrap.dedent(f'''
+            import json, re, sys, time
+            from pathlib import Path
+            prompt = sys.stdin.read()
+            nome = re.search(r"\\(id `([a-z0-9._-]+)`\\)", prompt).group(1)
+            tempi = Path({str(self.tempi)!r})
+            inizio = time.monotonic()
+            (tempi / (nome + ".inizio")).write_text(str(inizio))
+            if sys.argv[1] == "aspetta":
+                altri = [n for n in ("alfa", "beta") if n != nome]
+                limite = time.monotonic() + 40
+                while time.monotonic() < limite and not any((tempi / (n + ".inizio")).exists() for n in altri):
+                    time.sleep(0.05)
+            else:
+                time.sleep(0.4)
+            (tempi / (nome + ".fine")).write_text(str(time.monotonic()))
+            propria = Path({str(self.sections)!r}).with_name("sezioni-" + nome + ".json")
+            print(json.dumps({{"sections": json.load(open(propria if propria.exists() else {str(self.sections)!r}))}}))
+        '''))
+
+    def lancia(self, ids, paralleli, modo, extra=()):
+        real = ee.run_git
+
+        def local(args, *more, **kw):
+            args = [str(self.origin) if a.startswith("https://github.com/esempio/") else a for a in args]
+            kw["protocols"] = ("file",)
+            return real(args, *more, **kw)
+
+        lavoro = self.root / "lav"
+        lavoro.mkdir(exist_ok=True)
+        (lavoro / "altro").mkdir(exist_ok=True)
+        (lavoro / "altro" / "resta.txt").write_text("non si tocca")
+        command = f"{sys.executable} {self.script} {modo}"
+        with mock.patch.object(ee, "run_git", local), mock.patch.object(ee, "inside_root", lambda path: Path(path)):
+            code = ee.main(["lotto", "--ids", ids, "--modello", "m-finto", "--comando", command, "--lavoro", str(lavoro), "--paralleli", str(paralleli), *extra])
+        return code, lavoro
+
+    def intervallo(self, nome):
+        return float((self.tempi / (nome + ".inizio")).read_text()), float((self.tempi / (nome + ".fine")).read_text())
+
+    def test_due_app_in_parallelo_lavorano_insieme_senza_scriversi_addosso(self):
+        code, lavoro = self.lancia("alfa,beta", 2, "aspetta")
+        self.assertEqual(code, 0)
+        (a0, a1), (b0, b1) = self.intervallo("alfa"), self.intervallo("beta")
+        self.assertLess(a0, b1)
+        self.assertLess(b0, a1)  # le due app erano in corso nello stesso momento
+        for nome in ("alfa", "beta"):
+            voce = json.loads((self.data / f"{nome}.json").read_text())
+            self.assertEqual(voce["id"], nome)
+            self.assertEqual(voce["checked"]["content_sha256"], ee.content_sha256(voce))
+            self.assertFalse((lavoro / nome).exists())  # ognuna ha tolto solo la propria cartella
+        self.assertEqual((lavoro / "altro" / "resta.txt").read_text(), "non si tocca")
+        self.assertEqual(self.edition.read_text(), '{"sequence": 1}\n')
+
+    def test_tieni_conserva_la_cartella_di_lavoro_di_ogni_app(self):
+        code, lavoro = self.lancia("alfa,beta", 1, "dorme", extra=("--tieni",))
+        self.assertEqual(code, 0)
+        for nome in ("alfa", "beta"):
+            self.assertTrue((lavoro / nome / "prompt.md").exists())
+            self.assertTrue((lavoro / nome / "risposta-1.txt").exists())
+
+    def test_con_uno_solo_le_app_non_si_sovrappongono(self):
+        code, _ = self.lancia("alfa,beta", 1, "dorme")
+        self.assertEqual(code, 0)
+        (a0, a1), (b0, b1) = self.intervallo("alfa"), self.intervallo("beta")
+        self.assertTrue(a1 <= b0 or b1 <= a0)
+
+    def test_una_app_che_fallisce_non_ferma_le_altre(self):
+        broken = good_sections()
+        broken["logic"]["base"][0]["cites"][0]["path"] = "src/inventato.rs"
+        (self.root / "sezioni-alfa.json").write_text(json.dumps(broken))
+        code, lavoro = self.lancia("alfa,beta", 2, "aspetta")
+        self.assertEqual(code, 1)
+        self.assertFalse((self.data / "alfa.json").exists())
+        self.assertEqual(json.loads((self.data / "beta.json").read_text())["id"], "beta")
+        self.assertFalse((lavoro / "alfa").exists() or (lavoro / "beta").exists())
+
+    def test_un_errore_imprevisto_non_ferma_le_altre_app(self):
+        def make(card):
+            if card["id"] == "alfa":
+                raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "byte non valido")
+            return {"release": "v1", "id": card["id"]}
+
+        said = []
+        for paralleli in (1, 2):
+            said.clear()
+            cards = [{"id": name, "release": {"version": "v1"}} for name in ("alfa", "beta", "gamma")]
+            failed = ee.run_batch(cards, {}, self.root, make, paralleli=paralleli, say=said.append)
+            self.assertEqual(failed, 1)
+            self.assertEqual(sorted(line.split()[0] + " " + line.split()[1] for line in said), ["FALLITA alfa:", "OK beta", "OK gamma"])
+
+    def test_un_id_ripetuto_si_fa_una_volta_sola(self):
+        calls = []
+        card = {"id": "alfa", "release": {"version": "v1"}}
+        failed = ee.run_batch([card, card], {}, self.root, lambda c: calls.append(c["id"]) or {"release": "v1"}, paralleli=2, say=lambda line: None)
+        self.assertEqual((failed, calls), (0, ["alfa"]))
+
+    def test_numero_di_paralleli_fuori_misura_rifiutato(self):
+        for bad in (0, -1, ee.MAX_PARALLELI + 1):
+            with self.subTest(bad=bad), self.assertRaises(cr.Refused):
+                ee.run_batch([], {}, self.root, lambda card: {}, paralleli=bad)
+
+
+class HandEditedTests(Fixture):
+    """`hand_edited`: le frasi riscritte a mano si segnano nella voce, e il segno fa parte del sigillo."""
+
+    def test_un_segno_valido_passa_ed_e_nel_sigillo(self):
+        entry = self.filled(self.entry(hand_edited=["logic.advanced[1]", "design.base[1]"]))
+        self.assertEqual(entry["hand_edited"], ["logic.advanced[1]", "design.base[1]"])
+        ee.check_entry(entry, self.clone, readme=README, stored=True)
+        entry["hand_edited"] = ["logic.base[1]"]  # tolto o cambiato dopo il controllo: il sigillo non torna
+        with self.assertRaises(cr.Refused) as why:
+            ee.check_entry(entry, self.clone, readme=README, stored=True)
+        self.assertIn("controllo delle citazioni", str(why.exception))
+
+    def test_segni_sbagliati_rifiutati(self):
+        for bad in (["logic.advanced[9]"], ["faq[1]"], ["codice.base[1]"], ["logic.base[0]"], ["logic.base[1]", "logic.base[1]"], [], "logic.base[1]", [3]):
+            with self.subTest(bad=bad), self.assertRaises(cr.Refused):
+                ee.check_entry(self.entry(hand_edited=bad), self.clone, readme=README)
+
+    def test_le_domande_della_faq_si_segnano_con_faq_n(self):
+        faq = [{"question": {"it": f"Domanda {n}?", "en": f"Question {n}?"}, "answer": {"it": "Risposta breve.", "en": "Short answer."}, "cites": [{"path": "src/main.rs", "lines": "2-3", "quote": "fn passo_1() { calcola_prezzo(1); }"}]} for n in (1, 2, 3)]
+        ee.check_entry(self.entry(faq=faq, hand_edited=["faq[2]"]), self.clone, readme=README)
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(faq=faq, hand_edited=["faq[4]"]), self.clone, readme=README)
+
+    def test_oltre_dodici_segni_rifiutati(self):
+        many = [f"logic.base[{n}]" for n in range(1, 14)]
+        with self.assertRaises(cr.Refused):
+            ee.check_entry(self.entry(hand_edited=many), self.clone, readme=README)
+
+    def test_senza_il_segno_la_voce_passa_come_prima(self):
+        ee.check_entry(self.entry(), self.clone, readme=README)
+
+
 class ScegliTests(unittest.TestCase):
     def card(self, id, stars, license="MIT", repo=None, release=True):
         return {
@@ -1001,11 +1437,6 @@ class ScegliTests(unittest.TestCase):
         cards = [self.card("gpl", 900, "GPL-3.0"), self.card("agpl", 800, "AGPL-3.0"), self.card("mit", 950), self.card("ignota", 700, "NOASSERTION"), self.card("gitlab", 600, "GPL-3.0", repo="https://gitlab.com/x/g")]
         self.assertEqual([c["id"] for c in ee.scegli(cards, 10, modo="docs")], ["gpl", "agpl", "ignota"])
         self.assertEqual([c["id"] for c in ee.scegli(cards, 10, modo="code")], ["mit"])
-
-    def test_dimensione_oltre_il_tetto_salta_la_scheda(self):
-        cards = [self.card("enorme", 900), self.card("normale", 800)]
-        sizes = {"enorme": 3_000_000, "normale": 1000}
-        self.assertEqual([c["id"] for c in ee.scegli(cards, 5, size_kb=lambda c: sizes[c["id"]])], ["normale"])
 
 
 @unittest.skipIf(Ed25519PrivateKey is None, "serve il pacchetto cryptography")

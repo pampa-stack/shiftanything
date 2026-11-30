@@ -1,0 +1,1215 @@
+{
+ "gruppi": [
+  {
+   "motivo": "7 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Sette catture del 29 novembre 2026: sei su Ubuntu 24.04 (Xvfb, profilo isolato) e una su Windows 11 (profilo portatile), come dice ATTRIBUTION.md. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/chiave-api-14/linux-1-impostazioni-spenta.png": "a6f0ddb41323af1f711a1b68ffc592bb14ad94e58083aca296006e9dee789f0c",
+    "docs/verification/chiave-api-14/linux-2-approvazione-installa.png": "f7b8b12e4a093efbb0a991bbe2b85f21c6a5933569044c63c8a8382fdc6431cb",
+    "docs/verification/chiave-api-14/linux-3-approvazione-rimuovi.png": "95c914df53755ec5964ac84d6142015845daaa2a2b17808a94849051a8ccfb41",
+    "docs/verification/chiave-api-14/linux-4-chiavi-e-registro.png": "983a2895f3459996de232519b44bb781c10ab5d84979cb87dd7fdbdcb2ebde9d",
+    "docs/verification/chiave-api-14/linux-5-dopo-revoca.png": "6e9c4132fc1c466f3c2e42bde8b4f80cdc2d27a02fa45a13a6ee09c154759c64",
+    "docs/verification/chiave-api-14/linux-6-revoca-annunciata.png": "89af630e651ed5fd7c6202c482a4b75add2c274fe26d7d1cbabd838a9f974a72",
+    "docs/verification/chiave-api-14/windows-1-dopo-revoca.png": "005f9be089d453a403c7bdf4b038effa1ab5dc64f6e3b7dd54aced4d96404d8d"
+   }
+  },
+  {
+   "motivo": "20 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/funzioni-dal-catalogo-15/after-en-shifter-acrobat.png": "f16239517d6500f039b67830c9153da63eb8b1f274e3505dd910a4b0f31e9cd5",
+    "docs/verification/funzioni-dal-catalogo-15/after-en-trova-0.png": "e803ed0b728fd3af7ae1ab0907c1553f785ab17e8dbd465e3b660034a6e7ef3e",
+    "docs/verification/funzioni-dal-catalogo-15/after-en-trova-1.png": "236309d6f81a67e8ba96f3312d0c541624eea7c295cc7c2c5da720e0e1437b59",
+    "docs/verification/funzioni-dal-catalogo-15/after-en-trova-2.png": "117effac9231d1627ac0318db5a0cc6e967df73e64464ce258f60752013982fc",
+    "docs/verification/funzioni-dal-catalogo-15/after-en-trova-3.png": "6b330736bfcf65f654aaf98257385b8b54936c3023e0955dc200007cb655418f",
+    "docs/verification/funzioni-dal-catalogo-15/after-it-shifter-acrobat.png": "59e2a7a65afae180749fff8f983fc20ad08409eaf7cae994a31f95e0e413ada1",
+    "docs/verification/funzioni-dal-catalogo-15/after-it-trova-0.png": "f4fe72c63c34014003b880ba38c51b50d0ac21e051ef8791975cd4dd46ea41d4",
+    "docs/verification/funzioni-dal-catalogo-15/after-it-trova-1.png": "049754d97043524634500b61c4d8d74d90021130a97b7ee541f002d1aa928edd",
+    "docs/verification/funzioni-dal-catalogo-15/after-it-trova-2.png": "6888dd43d60eb7db52606f9bd667a445ceea72e486ce61f7b82c099f20971c5b",
+    "docs/verification/funzioni-dal-catalogo-15/after-it-trova-3.png": "9438ce9e48fdfc91713b0d944a811d0a42689c773f12813ec970252296386cc5",
+    "docs/verification/funzioni-dal-catalogo-15/before-en-shifter-acrobat.png": "f16239517d6500f039b67830c9153da63eb8b1f274e3505dd910a4b0f31e9cd5",
+    "docs/verification/funzioni-dal-catalogo-15/before-en-trova-0.png": "e803ed0b728fd3af7ae1ab0907c1553f785ab17e8dbd465e3b660034a6e7ef3e",
+    "docs/verification/funzioni-dal-catalogo-15/before-en-trova-1.png": "d71e35d3bb11b7a94138fa3c5e32d1ad8dae9789f329c16325b77db008c2de9c",
+    "docs/verification/funzioni-dal-catalogo-15/before-en-trova-2.png": "0cfb59b9bd07762dd6f422abef2b792a0e5c1878caeeebf544e8d1b6d54d5698",
+    "docs/verification/funzioni-dal-catalogo-15/before-en-trova-3.png": "d28cd6f4ddc6425d287e6803b267c595b58f43612977a14232a9285dfe3af23d",
+    "docs/verification/funzioni-dal-catalogo-15/before-it-shifter-acrobat.png": "59e2a7a65afae180749fff8f983fc20ad08409eaf7cae994a31f95e0e413ada1",
+    "docs/verification/funzioni-dal-catalogo-15/before-it-trova-0.png": "3f7778d94813e88917bcec340479deae4c2d2c1563e04b04150f0a3c70bd4529",
+    "docs/verification/funzioni-dal-catalogo-15/before-it-trova-1.png": "21e2b7fa41330916031c01ac45e755e4c5521eb5c9765adc27fbf0ff80dc993d",
+    "docs/verification/funzioni-dal-catalogo-15/before-it-trova-2.png": "ba010417ce1a82c253b5666a48150d3f6ca8ad9de4f70fc1ce782052f47d8e07",
+    "docs/verification/funzioni-dal-catalogo-15/before-it-trova-3.png": "a893fde974bf899c43eb037204534a3210fb386d233b869478aadc0e2b5b78d1"
+   }
+  },
+  {
+   "motivo": "36 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/funzioni-schede-brevi-21/catture-egui/con-correzione/shifter-autocad-en.png": "34cb1202b9a39e5a984fde279bcdba39278c8781582a7e286cacafcd2179a60a",
+    "docs/verification/funzioni-schede-brevi-21/catture-egui/con-correzione/shifter-autocad-it.png": "0a4aab9a4acb5788efb6f8e63d6113fef786bee5b305a700792911b5c7c86060",
+    "docs/verification/funzioni-schede-brevi-21/catture-egui/senza-correzione/shifter-autocad-en.png": "7edfbb9b53b7e16865cabcef78ef6ae519382baea75a2437be3342f711c76ba4",
+    "docs/verification/funzioni-schede-brevi-21/catture-egui/senza-correzione/shifter-autocad-it.png": "13131660d93b8dd63df25fe47fbcc446c461863d52d25f11c9a9ba1cb4a93a86",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-autocad-confronto.png": "6973f8b6488355880774694bca8d355746cf368854c3738d0ac7295e545389d1",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-autocad-digitato.png": "a2b54369e248cb12a367b7ebdd2bc2acbf791fb988d8e6b12e4bd8f72027da1b",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-chatgpt-confronto.png": "0312c0fd8febe4d0f6dbd7be55d163bed987d556eb378122770b5a407ec9b51f",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-chatgpt-digitato.png": "19575349e216a641fc2dd160a332a96236f26bc960fce22570662f9f9f995916",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-cursor-confronto.png": "718bf1c152cb89ce9e1c61713649760e8ce565e2c551fa72b65d1633e8482f32",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-cursor-digitato.png": "d33afe666984884cc23a0968fba17566708ae11c278a563c9fbb2f8d649b21cc",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-lm-studio-confronto.png": "af8f4f7f8890f6d8d6d888ea6910be68477c0fc706d9b59e223c3d444de8c38e",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-en-lm-studio-digitato.png": "7fe4e4299582b8ba32c5c6253d49626b8ae46a96204097594e3c12e265d09bcb",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-autocad-confronto.png": "dcb746a8e00ba0d58fdc88edc64674bef1a5c68259111508095377416773b213",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-autocad-digitato.png": "cfccc95baa4432e51b77467442809f155841dd18c7833c3b31b8cc1feadb4188",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-chatgpt-confronto.png": "500ffeca132b5db888649236fc0260b3d23b72f15af22c731765148811ed4f5c",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-chatgpt-digitato.png": "0df8b735ff2fd083892e8d5c4b75e964970be5959e4807dfe1969271147a8a5d",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-cursor-confronto.png": "4e52cbec3f62509a5ea60eac6cbd9074e4324d42e32a95de9718850a39ed1fc7",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-cursor-digitato.png": "93e6bc58d69a0e768d8e9431139a66e1282fda21b941b326af1b74924d66daba",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-lm-studio-confronto.png": "761c840c0b452dcae21b81329f7d9b8eab09f4e0f1e733880ee358a297f3f14f",
+    "docs/verification/funzioni-schede-brevi-21/catture/after-it-lm-studio-digitato.png": "4d08fd4e1f99fffcf1f688b795a9d0af25a6e79124cbbfdf0104b1cc00dd01d7",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-autocad-confronto.png": "dfad774ec1a21754a67a3d5e6b028aafbf505e2790d36ffb53366ec4557228f0",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-autocad-digitato.png": "af57ef73980cd7c895b0714260c3921eb9a60b59d233870d52a82e30faf23c95",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-chatgpt-confronto.png": "b1d11af92425ac8d0a82e0234e9a668ca9dccea9734513e6e51b9c817a8af436",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-chatgpt-digitato.png": "383c25a538a303fbfc9c6d13e1935db7c06c19a47dbbb50c57a0dfaf65b51b7e",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-cursor-confronto.png": "0b623de65955fa79a3dd3341b301986c0c78f28ba64f3da3e5ece7323fa48e37",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-cursor-digitato.png": "c545944212e35468b55b9c7e4d825407db4cdd13acdeb53e059cf0eae556f689",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-lm-studio-confronto.png": "b245e3b03d978cb68d74f6bc3903917b2cb5775d603d925773bb2be0920bded2",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-en-lm-studio-digitato.png": "ac04168f1a47ff1e72243aff15e1d15d7f098f2255f0f8404f4644c5b7086427",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-autocad-confronto.png": "4cc3350df331d844934998fa56ceddbeaa96d3667f682fe4812b0ab7a44066ab",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-autocad-digitato.png": "02bca0846be0534aed27678935f0a4fec9f8f157c1f4c48aceb0d22427909904",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-chatgpt-confronto.png": "5b68289c91218a5f120ccd0fbca9080e5b47b8b8708e5cd2954b222123b587d0",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-chatgpt-digitato.png": "22bed9d0193e88323648cffb863a6f4d15e995321b0a59bd155b38a81ecf8ee7",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-cursor-confronto.png": "f78bce57823c71eb07647bf87ba30fa4dc2c4d80a47331be7324cd7bf8b87876",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-cursor-digitato.png": "17d4548308c5780fa07745f3dbd480eb2fe6460f6057a5f4bd4ddcc93f6b0d53",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-lm-studio-confronto.png": "9366c9bb71b908b562506b3e1df3d8ec27dd9c516cd3cf182a5003d8af8ebe16",
+    "docs/verification/funzioni-schede-brevi-21/catture/before-it-lm-studio-digitato.png": "df7df5ac83851abf4e52e8a585dff77d93914eb088ae5948ab7802334f3843bc"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/messaggi-aggiornamento-e-numeri/catalogo-en.png": "9575b2789d0826bc72e80d061de9d9fcb3c2d04ea6d0851b49cf1c91ce76d48b",
+    "docs/verification/messaggi-aggiornamento-e-numeri/catalogo-it.png": "b10b1332770003747b6181125beee2cda32f8cb41530ef495adf9a85def05620",
+    "docs/verification/messaggi-aggiornamento-e-numeri/pacchetto-cambiato-en.png": "3e53c3b2477ac3311aa57d5776ba994622d7facddb70631f197e62ac00a0cfb8",
+    "docs/verification/messaggi-aggiornamento-e-numeri/pacchetto-cambiato-it.png": "296c7aa50f336db4612c197cab75388d44866671f8494a2d0068603ee5604919",
+    "docs/verification/messaggi-aggiornamento-e-numeri/trova-app-en.png": "6a34908a273ed64416edb6f1be68308f3dc5261988ece6d925844fcc0804885f",
+    "docs/verification/messaggi-aggiornamento-e-numeri/trova-app-it.png": "b6af01632f455195e7aa8fcbffcae3d9140abd42d00f38dd8ed47fbd62f15640"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/nuovo-ciclo-89/linux/gridcraft/open-new.png": "16ccdb867e142b25d1d2668bef1e75a568b9ba4dfe1358d6eb96d704564210a4",
+    "docs/verification/nuovo-ciclo-89/linux/gridcraft/open-old.png": "97bfd5a12743ed007791faa362a5b1a17c6ba3b1f443455caa1e0c9bea6f7de7",
+    "docs/verification/nuovo-ciclo-89/windows/gridcraft/open-new.png": "c91620d523a6f2d07bea349fb42592ceecd3a8a9614c90adfb201a2cff93cf3d",
+    "docs/verification/nuovo-ciclo-89/windows/gridcraft/open-old.png": "8351a0bc51207f93161b4f6510c41613fdd1faee56f6e5c6fae1b9afb277ff44"
+   }
+  },
+  {
+   "motivo": "21 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-ax42-linux/catalog-531.png": "dd82817d97d3578a4115b2c76e99885dbb948462ef10ef9a37a05173797ca474",
+    "docs/verification/pro-371-ax42-linux/cloudcompare.png": "236ab06499e24039dcd64840a75c3868ee8ff4489d2e5008113196a70d9ff8a8",
+    "docs/verification/pro-371-ax42-linux/darktable.png": "50261a740f7e4b4e2ad1d0969186320a4b8f5442e349e10492c72fcf0b12dfd1",
+    "docs/verification/pro-371-ax42-linux/dosbox-x.png": "cdaf8f05eed5a96d84a62f29e8febeea4e341b99798fb0b684d7f408dd05016f",
+    "docs/verification/pro-371-ax42-linux/element.png": "99380be8b1e54eec85b73be73108aa5b47fb97b9420221d4a13317b309723fdc",
+    "docs/verification/pro-371-ax42-linux/flatpak-progress-it.png": "5fecf10d5f5909b4f5a1b12c82f6a7d65ca0ee0e584b6785362a7fe46128ff80",
+    "docs/verification/pro-371-ax42-linux/fragments.png": "8841a26a331de18bbccc711ec35ce5c306898f21277aa4c7778f61e83dd3831e",
+    "docs/verification/pro-371-ax42-linux/freetube.png": "77ae3dcf9bacbe110a73fc5a132f5729733f89a9081790ff8c2cb7fae5b61d0f",
+    "docs/verification/pro-371-ax42-linux/gromit.png": "a4b2bd72f6317b7a696f4160c6635006fec3846fcab92dd3a40bbbb985fb3eb3",
+    "docs/verification/pro-371-ax42-linux/jellyfin-desktop.png": "2df213996bed8e96a8efa0f8fce18589e8321953405e202e8d17755743583f6e",
+    "docs/verification/pro-371-ax42-linux/jitsi-meet.png": "cfef99f9a152af6a63a79085437fea9a5d248d1e258480a9f28bf43ad7bba2c5",
+    "docs/verification/pro-371-ax42-linux/koko.png": "93d34d5f664322d934e5a7f0f5daacfe6b9dd2620829985b06314db99b06ae56",
+    "docs/verification/pro-371-ax42-linux/kooha.png": "0eed02c1b13b9df6da885adc8c516cb3ab8a2fc3f771516bb78191023a3f21b3",
+    "docs/verification/pro-371-ax42-linux/kstars.png": "e5ed7d7beb3eb0f365a01309fcd9123a413ca85499f22d377be6485ae877a622",
+    "docs/verification/pro-371-ax42-linux/lapce-approval.png": "0ace52c326f825b31407eff57ca3f422b491331b9365f2652ace35fd3b63df9f",
+    "docs/verification/pro-371-ax42-linux/lapce-open.png": "286fbb5231872a3c4fe6a5c01f8068571520bd91a91c42804b5630cb3e9a90ca",
+    "docs/verification/pro-371-ax42-linux/lapce-removed.png": "942df1398f03e670500fbee9d0fb5781466b889f46b5275028cc255f5329d919",
+    "docs/verification/pro-371-ax42-linux/musicbrainz-picard.png": "42e441a1b452e50fba5596fe4d3aa1f1a6cff705e7aedec71957f98946d4938e",
+    "docs/verification/pro-371-ax42-linux/sigil.png": "7562ed8532a0fe1abd6bdd675a93543c884e1e6f2e7b4d26deb9e071d621d86d",
+    "docs/verification/pro-371-ax42-linux/ungoogled-chromium.png": "57def9c758bdf94539740c37972264935b349701703672dab23b6725175bc0f9",
+    "docs/verification/pro-371-ax42-linux/vorta.png": "7d1afac63bd7954644421d1307906fc355a654af4b9f945b551e45742373cb6a"
+   }
+  },
+  {
+   "motivo": "5 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-beta-021-lot/openwhispr/current.png": "e49599c9f8d5608247b36aedd75cdfca585e83d26f89610b9afd38900bf0a8a6",
+    "docs/verification/pro-371-beta-021-lot/openwhispr/previous.png": "e49599c9f8d5608247b36aedd75cdfca585e83d26f89610b9afd38900bf0a8a6",
+    "docs/verification/pro-371-beta-021-lot/termix/current.png": "616973303b2aa70b71ead0e77d59b980b6aab2a12a81acbb36344bbb732a7dfd",
+    "docs/verification/pro-371-beta-021-lot/termix/previous.png": "22720cf4306eba38a30404f8b9f9250c75174f5101f11e1b77357dfdb78f9bc4",
+    "docs/verification/pro-371-beta-021-lot/umi-ocr/preflight-window.png": "fa85cc72e12c4cb25023ff2cb056639f7e3cd7d7b2a389d89c222e9f092eb99a"
+   }
+  },
+  {
+   "motivo": "11 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-checkpoint-528/linux-528-find-dictation.png": "fd7ca3c261d1e6280dc685c53db79c50e451c0a493d583971af77718d021e517",
+    "docs/verification/pro-371-checkpoint-528/linux-528-find-ocr.png": "c682feb1a8baaf281c84caa1945aaa413440e468c33be435aa28f3021b805551",
+    "docs/verification/pro-371-checkpoint-528/linux-528-wispr-results.png": "be49e1dbc2e96b5cf19e68cbdbc91bb766370be3a79bdf3f18311944fd89b16d",
+    "docs/verification/pro-371-checkpoint-528/linux-final-find-en-singular.png": "4ad4d879b95ef615510014dd295463ca549ebe725986cb0cc1d0dc0ee498f78c",
+    "docs/verification/pro-371-checkpoint-528/linux-final-find-it-dictation.png": "7d2148dda242d40f54f5344ee2123e15b078a3af369683bdf0aaf41ccbdebef7",
+    "docs/verification/pro-371-checkpoint-528/linux-final-libreoffice-consent.png": "53919a9215311d121da9026a1eaae8f629ee944efe09f71c62486226c1085f95",
+    "docs/verification/pro-371-checkpoint-528/linux-final-shifter-wispr-results.png": "4a7c4e80e4d6939f1392f07bffbd29aaf7fbb6374ee7cdbdc77e426b2d0d52f2",
+    "docs/verification/pro-371-checkpoint-528/linux-pinta-card.png": "d351ccd678b072d6aebf23b9df142f3967c611f80cd9446c591ddf3e403db99f",
+    "docs/verification/pro-371-checkpoint-528/linux-pinta-detail.png": "936e4e67b215daaa0ca392c88099e6e89e1692e1f69f203be56f978abf8609f7",
+    "docs/verification/pro-371-checkpoint-528/linux-wispr-option.png": "87426302c4959adde428ca766cfb14e08bcc69bca2fd2f23731ad5825aad2429",
+    "docs/verification/pro-371-checkpoint-528/linux-wispr-results.png": "22c6c66673524d0e23a57a536c37e01f14971f68c3fb396f80ee43cc0de1b764"
+   }
+  },
+  {
+   "motivo": "3 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-checkpoint-531/linux-catalog-it.png": "bc1f1f5313eafac6937a379e8700e5a61092b5a07700d516ebff8e728a1b76a8",
+    "docs/verification/pro-371-checkpoint-531/linux-installable-it.png": "e1a3c2d29e1e3d736fc5f861274484e8662e66d0c5399a446d0b8fcbb2812a84",
+    "docs/verification/pro-371-checkpoint-531/linux-loom-it.png": "8b2f479ea4378a906f3a1003a194179339036fd484892b63743efcae7eadeee4"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-checkpoint-533/linux-catalog-it.png": "681f8643e4be1789701c47914f26d627a116a796754b611de1c3e50eeb6a3b67",
+    "docs/verification/pro-371-checkpoint-533/linux-shifter-photoshop-it.png": "d82c9ad1a36438556359f58700fc34cff84ef6d14c554c795c702a8c5e89bcdc"
+   }
+  },
+  {
+   "motivo": "1 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-desktop-installable/linux-it.png": "efda4bcaa183bc9185a5a252d1c9caa888f0da8319798e921a66887e3bf457db"
+   }
+  },
+  {
+   "motivo": "14 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-flathub-lot10/evidence/anki/current.png": "8557386c97fbabf34b2c35c758d8ec4ad28e7be7f6a90ac682a671266a749bfb",
+    "docs/verification/pro-371-flathub-lot10/evidence/anki/previous.png": "8557386c97fbabf34b2c35c758d8ec4ad28e7be7f6a90ac682a671266a749bfb",
+    "docs/verification/pro-371-flathub-lot10/evidence/evince/current.png": "bd0a589e120e6d83ef6c72a880c2b7952c9371067d2500fbfb0b6144f0511507",
+    "docs/verification/pro-371-flathub-lot10/evidence/evince/previous.png": "bd0a589e120e6d83ef6c72a880c2b7952c9371067d2500fbfb0b6144f0511507",
+    "docs/verification/pro-371-flathub-lot10/evidence/flatseal/current.png": "ea1d14968a72a5994cd13c581aaf53df0c6a8d1793b1ef2ca47b430664e04cf4",
+    "docs/verification/pro-371-flathub-lot10/evidence/flatseal/previous.png": "a245da21bd6150bd13b9394699713e7e9e345562f3ca60431caba04802ec844b",
+    "docs/verification/pro-371-flathub-lot10/evidence/gnome-maps/current.png": "71a4f7e55645efad80826af214b1ccdb85f27ddf5dc248adadd1c1f4c2c50454",
+    "docs/verification/pro-371-flathub-lot10/evidence/gnome-maps/previous.png": "71a4f7e55645efad80826af214b1ccdb85f27ddf5dc248adadd1c1f4c2c50454",
+    "docs/verification/pro-371-flathub-lot10/evidence/leocad/current.png": "16f6e9017c82c89a72d377839bde78afd26098f39ef7aa26e4598b9ad7944f4c",
+    "docs/verification/pro-371-flathub-lot10/evidence/leocad/previous.png": "d644acd725fad44725559c9f444be2be56e6301927f8d02155884bfd9f9cdcbb",
+    "docs/verification/pro-371-flathub-lot10/evidence/logseq/current.png": "3897fa7dd62ffb0c2df9983b4c5e5b398b71b7021463d4cef862df92d4950d82",
+    "docs/verification/pro-371-flathub-lot10/evidence/logseq/previous.png": "c4515135c4f898aca41f44dedff7dd44769523fa9119b1aa3a872c5bfc5a1cde",
+    "docs/verification/pro-371-flathub-lot10/evidence/qgis/current.png": "bc225160762619a66dfa1536bfb7585d3743678e4fcb5f6701cdae0abf9b22bf",
+    "docs/verification/pro-371-flathub-lot10/evidence/qgis/previous.png": "a0e8545db0b0b6eafba5bdc3307bbccbece5b8fb59991e7ac65ced483f06ad60"
+   }
+  },
+  {
+   "motivo": "16 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-flathub-lot8/evidence/builder/current.png": "622598b4a5e7c4987528c3cb02ca62d9dbd9fd938b2d05bb9a82bde4289cf2bf",
+    "docs/verification/pro-371-flathub-lot8/evidence/builder/previous.png": "66f9a1975174c01cfa43dddb05bea1f05aa8bc961b9976954a7bb62941bbb7df",
+    "docs/verification/pro-371-flathub-lot8/evidence/digikam/current.png": "b9e991572b2006d594f5a15fe105c0eaab549a1ba5d8a34a39bc57a2a4031807",
+    "docs/verification/pro-371-flathub-lot8/evidence/digikam/previous.png": "b9e991572b2006d594f5a15fe105c0eaab549a1ba5d8a34a39bc57a2a4031807",
+    "docs/verification/pro-371-flathub-lot8/evidence/friction/current.png": "22ea6f8957871745e6f200cbfa2127efa41716c62861db73001ec6e4d15d9562",
+    "docs/verification/pro-371-flathub-lot8/evidence/friction/previous.png": "22ea6f8957871745e6f200cbfa2127efa41716c62861db73001ec6e4d15d9562",
+    "docs/verification/pro-371-flathub-lot8/evidence/icon-library/current.png": "23e8abae3a46664c7b0fc1f282aa1701c169ea5233c510cad1424800960fd42c",
+    "docs/verification/pro-371-flathub-lot8/evidence/icon-library/previous.png": "24eba33cc97b50fc2d02ce2e9cafbe7f2d1c3da3b6aa3b85cc088db2c7d8e6b6",
+    "docs/verification/pro-371-flathub-lot8/evidence/rssguard/current.png": "385bffaa5fa4fc96ec3b450822672c715971dfade818704f1777e403d5b65a38",
+    "docs/verification/pro-371-flathub-lot8/evidence/rssguard/previous.png": "7de9c70485cac2e9350350232f43465dad839592993f6ff02b2f8192b2cebeb5",
+    "docs/verification/pro-371-flathub-lot8/evidence/trilium/current.png": "c78539c85d83338cb1848c0cca4a3994f61b4d440f5eeb556d4322218164c57f",
+    "docs/verification/pro-371-flathub-lot8/evidence/trilium/previous.png": "765a89bbc1ffeb60d35d56313bb0bca047ad03d83d936c448ab8184db140d144",
+    "docs/verification/pro-371-flathub-lot8/evidence/vokoscreenng/current.png": "210de9d24787c533fe99ccbbf02075bcdb283be4b799399b9d202cd09d2656c1",
+    "docs/verification/pro-371-flathub-lot8/evidence/vokoscreenng/previous.png": "212fe2d279ea22f14b27d0651b75eea286a2b445e0765d8dd0932b28a70b5f26",
+    "docs/verification/pro-371-flathub-lot8/evidence/zettlr/current.png": "d5def76d66e27ea073d5b70e8096cdb94c4e8a8ca0a9ee93ed887cb27cf9b574",
+    "docs/verification/pro-371-flathub-lot8/evidence/zettlr/previous.png": "cba8342f76ba43720c5cc48e4bad05c3955a2ba5e2b43036880198b410bfd1d3"
+   }
+  },
+  {
+   "motivo": "8 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-flathub-lot9/evidence/firefox/current.png": "caa49dde2285ca2f441f1e4670a664ff5093fddf19aa6bd53b937545a4e74e91",
+    "docs/verification/pro-371-flathub-lot9/evidence/firefox/previous.png": "da13d3537c200502d714ec812ed7e8be3801c133ab836f1b09576cf22e9e1e43",
+    "docs/verification/pro-371-flathub-lot9/evidence/gnucash/current.png": "52ed159e6c52f28e8e32ee103dc865a7d0f00b832e05e60c7cfcaa4f2e4ba74b",
+    "docs/verification/pro-371-flathub-lot9/evidence/gnucash/previous.png": "52ed159e6c52f28e8e32ee103dc865a7d0f00b832e05e60c7cfcaa4f2e4ba74b",
+    "docs/verification/pro-371-flathub-lot9/evidence/librecad/current.png": "9a57453d12b192fd29ae1ac5ddf1f9f95ab539ab4519f1a13da54fed985de79c",
+    "docs/verification/pro-371-flathub-lot9/evidence/librecad/previous.png": "b02a9c6895db1c978f11f44ccd2755c6383e3a1d541194e0154794ed057111a9",
+    "docs/verification/pro-371-flathub-lot9/evidence/vscodium/current.png": "8d94dae654b2b3c0ab2bf79baa433a1de3bafb0b916008fdd790e13f2635e983",
+    "docs/verification/pro-371-flathub-lot9/evidence/vscodium/previous.png": "3bf202538c140210f2bce2065d5ac60cbd90d8e2e5d54592e12f53a77f0c0a93"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-flathub-retry/nomacs/current.png": "2b1a5df2017d385a55ecfd8b2910f87983ad4f5588f1bb10739c017be23d8523",
+    "docs/verification/pro-371-flathub-retry/nomacs/previous.png": "2b1a5df2017d385a55ecfd8b2910f87983ad4f5588f1bb10739c017be23d8523",
+    "docs/verification/pro-371-flathub-retry/rssguard/current.png": "7069b6ba0da4c5ac0bf9be39304147edd3a3257b6c9870702f4bfc7c62121a9f",
+    "docs/verification/pro-371-flathub-retry/rssguard/previous.png": "7069b6ba0da4c5ac0bf9be39304147edd3a3257b6c9870702f4bfc7c62121a9f",
+    "docs/verification/pro-371-flathub-retry/seamly/current.png": "733fb59c27b6a0f2a5e46261106cd047e5d6733faa075d38c0dde67eadb110b7",
+    "docs/verification/pro-371-flathub-retry/seamly/previous.png": "733fb59c27b6a0f2a5e46261106cd047e5d6733faa075d38c0dde67eadb110b7"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-flatpak-inventory/appflowy-it.png": "d5c19e9d783c2f99ab1560257a2e8808565905169ae44e10b2a98fc6b93869dd",
+    "docs/verification/pro-371-flatpak-inventory/catalog-it.png": "0f75aa0873354d8b4e236d8c407ceeefc9f44ceecc4bae93e75fc161b23ef652"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-followup/linux-anicraft-installed-it.png": "3029ba678516537ceeabaf6898966ec507e437c9c176e1c3cc1f11c803dc5038",
+    "docs/verification/pro-371-followup/linux-anicraft-removed-it.png": "a06ea6d0b3e19cd13693f46e12f9975e7e9f5b7402a3a470e8231cc387bbae11",
+    "docs/verification/pro-371-followup/linux-install-it.png": "76424dc065e4ffbc929a9011302c281137bc9b7bd054e3d7c1cd830c8b8afdaf",
+    "docs/verification/pro-371-followup/linux-updates-after-en.png": "917c67292832278cbd8b99ede211a729545bae9baec9a3b4fc7bbf71ccaa9d6e"
+   }
+  },
+  {
+   "motivo": "12 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-libopengl-60/en-localsend-no-alarm.png": "6e4c5cf17897716f3cf330e771820f6b86fe9580263870201766d81c5d3762a0",
+    "docs/verification/pro-371-libopengl-60/en-localsend-window.png": "a8d04a2ec824d8fb56a4b8589168d3180e4dbf67358ba86e4fa450c714b1a3f8",
+    "docs/verification/pro-371-libopengl-60/en-my-apps-message.png": "d511cbc48b9e02673084ad817c2596bbcf5365080bdee35ab4f3bbd3c9e776f1",
+    "docs/verification/pro-371-libopengl-60/final-it-my-apps-message.png": "92f03968aefbba38d66e9c85c739aea85b717f476d182e27e981fc89ca432545",
+    "docs/verification/pro-371-libopengl-60/final-launcher-closed-localsend-alive.png": "c2231825f48b4086bd5696a6b58a1f7d85f5afc0d9f6987b39365f56b41d4c16",
+    "docs/verification/pro-371-libopengl-60/it-after-review-two-apps.png": "1b6b30f76d4ecf232a3c08a0f5e8edaef47ad12f0327d1477b49875c0c2404b8",
+    "docs/verification/pro-371-libopengl-60/it-card-closed-at-startup.png": "ac33011b5c19061ddf9d1d0dc477533744e7bb8a45a26a591ea2fbacc3dfb385",
+    "docs/verification/pro-371-libopengl-60/it-detail-full-message.png": "1e8378db02f026d983aea9ee1ed6fe11864fe05316b1f69d820c0ca23fdda047",
+    "docs/verification/pro-371-libopengl-60/it-my-apps-message.png": "13e23c478f42f61cc48717d8086748f4116b7d34fc7cf733ebce7774f91306ff",
+    "docs/verification/pro-371-libopengl-60/it-with-libopengl0-opens.png": "daa1e1a8969ff313de3447671c3d8242b519981c8bfbe976cca96e797ee5477f",
+    "docs/verification/pro-371-libopengl-60/launcher-closed-orca-alive.png": "0b8f670d4f77ee59af3393a1f4260806b91f0a913756fa2f16ca2b7414901c49",
+    "docs/verification/pro-371-libopengl-60/launcher-closed-orca-working.png": "2afc07090bb0423eb7357e7874b4496212bd61d8ed3ed14e771cd05b555f41cb"
+   }
+  },
+  {
+   "motivo": "3 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-activitywatch/open-menu.png": "f7ad84e8ca7031f9531576c3e0fd30b2281aa49a4beffe41c0a820db65580200",
+    "docs/verification/pro-371-linux-activitywatch/open-new.png": "f7ad84e8ca7031f9531576c3e0fd30b2281aa49a4beffe41c0a820db65580200",
+    "docs/verification/pro-371-linux-activitywatch/open-old.png": "f7ad84e8ca7031f9531576c3e0fd30b2281aa49a4beffe41c0a820db65580200"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-after210/naps2/window.png": "92e44452b336f473ec50ea2f37d69e06fb678283dc9fdcc24b796420ed917700",
+    "docs/verification/pro-371-linux-after210/siyuan/appimage-current.png": "7c16539e8c0122fa9847e224edd1c65db702f8a6653683e7fbe0565bf785e527"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-appflowy/current.editor.png": "7682974f6267005a6f77a593b63c2256105b9c099efd0d55bc88e5f8ff23a6ea",
+    "docs/verification/pro-371-linux-appflowy/previous.editor.png": "75bb4322528279892afd71f482d9b52be8342277cd32058d275fbbc78df6e247"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-appimage-fifth/full-interface/cryptomator/open-menu.png": "edfd46e657f699dd64b288504a59e3a543d42ba24c595d56d49529cd4d43ef97",
+    "docs/verification/pro-371-linux-appimage-fifth/full-interface/cryptomator/open-new.png": "edfd46e657f699dd64b288504a59e3a543d42ba24c595d56d49529cd4d43ef97",
+    "docs/verification/pro-371-linux-appimage-fifth/full-interface/cryptomator/open-old.png": "b100270207507968ae727617fd4f728592df9a2c516ea3e4d345d53eaf7ec04c",
+    "docs/verification/pro-371-linux-appimage-fifth/full-interface/joplin/open-menu.png": "6df3b09b785e2b5c76e28e097a13438d0bf6d5707cce4e8050b0801c1f0f5d61",
+    "docs/verification/pro-371-linux-appimage-fifth/full-interface/joplin/open-new.png": "6df3b09b785e2b5c76e28e097a13438d0bf6d5707cce4e8050b0801c1f0f5d61",
+    "docs/verification/pro-371-linux-appimage-fifth/full-interface/joplin/open-old.png": "6df3b09b785e2b5c76e28e097a13438d0bf6d5707cce4e8050b0801c1f0f5d61"
+   }
+  },
+  {
+   "motivo": "8 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-appimage-four/craft-anything/launch-old.png": "bf07a2453d46365455e7587a167eca27a5590b8886348d838029d6e486b2fd9a",
+    "docs/verification/pro-371-linux-appimage-four/craft-anything/launch.png": "47d39b33bcd28f9eb53148c418d75967e51c48970d844b27b24b79003605385e",
+    "docs/verification/pro-371-linux-appimage-four/designcraft/launch-old.png": "0723a1e432ea2540012816fa0121ab10c765568bab3bde2d3ecada51186cc5aa",
+    "docs/verification/pro-371-linux-appimage-four/designcraft/launch.png": "55267c02548c5e1b129c0153162bd92641ebb279a6cffc0cf7d544191659a23c",
+    "docs/verification/pro-371-linux-appimage-four/mailcraft/launch-old.png": "63acd4a9882615962e83f5a34a2ad60b27e33f985b927df96e82574143f8e1f3",
+    "docs/verification/pro-371-linux-appimage-four/mailcraft/launch.png": "63acd4a9882615962e83f5a34a2ad60b27e33f985b927df96e82574143f8e1f3",
+    "docs/verification/pro-371-linux-appimage-four/solidcraft/launch-old.png": "9a0d7ebdd6c4f952aaacc4a72b7ee936406f956007008dd6d3a8da0705f3e5d2",
+    "docs/verification/pro-371-linux-appimage-four/solidcraft/launch.png": "f01abc4bfc83e6b74995b1682a48bf5cca5f86d5d3411e553feb65a60378e885"
+   }
+  },
+  {
+   "motivo": "3 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-appimage-sixth/open-menu.png": "e6b466dfd90bf1fee7b8067c224ad52471d32176b2c70d4c1aac84e91747fc50",
+    "docs/verification/pro-371-linux-appimage-sixth/open-new.png": "e6b466dfd90bf1fee7b8067c224ad52471d32176b2c70d4c1aac84e91747fc50",
+    "docs/verification/pro-371-linux-appimage-sixth/open-old.png": "d474003595e148df221cd4255cecb6edd7486b49a70e76c23a854f45b948cf92"
+   }
+  },
+  {
+   "motivo": "9 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/audacity/open-menu.png": "e59b7c47788f0bd8c51a9172bee0172df8a15bae6814ff4529b4e1dac0171f6b",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/audacity/open-new.png": "8363da874f453be1148fe75db45b7877a037afed4d9832af2eb9162eb5f88c28",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/audacity/open-old.png": "78fe7b85166e9a5ad8bc17f55d60fb5bb74442494b577a3c7e3280d3d20ed691",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/drawio/open-menu.png": "2253c1366ca3939424cbd9f2964c888860d065134024e7c251b1afc62afe8a2e",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/drawio/open-new.png": "2253c1366ca3939424cbd9f2964c888860d065134024e7c251b1afc62afe8a2e",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/drawio/open-old.png": "a67b8a1a4d885db1459ee72d9b3f97b17dc235881ad6dddea604df327ead18ba",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/nextcloud-desktop/open-menu.png": "3d276e6ac59de7d63a2dc48b1e0c1c147fddb30b3c0f5e492a7282fda3f5f707",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/nextcloud-desktop/open-new.png": "3d276e6ac59de7d63a2dc48b1e0c1c147fddb30b3c0f5e492a7282fda3f5f707",
+    "docs/verification/pro-371-linux-audacity-drawio-nextcloud/full-interface/nextcloud-desktop/open-old.png": "3d276e6ac59de7d63a2dc48b1e0c1c147fddb30b3c0f5e492a7282fda3f5f707"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-audio-capture/nuclear-deb/current.png": "1a0a6ecc226d12cceaabf31accba037349648ea881a8525856a97738a6a9da3c",
+    "docs/verification/pro-371-linux-audio-capture/nuclear-deb/previous.png": "1a0a6ecc226d12cceaabf31accba037349648ea881a8525856a97738a6a9da3c"
+   }
+  },
+  {
+   "motivo": "1 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-bruno/open-current.png": "bca80a7ee0cc709285f39af9df4e5b1d0dd9c91384924d69244d9b46d940c744"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-coding-desktops/opencode/open-new.png": "080125c40531c1657dd33a5100b6bcf9cb17e706c5a423343cb9c83ac428c2b2",
+    "docs/verification/pro-371-linux-coding-desktops/opencode/open-old.png": "dc08c5cff4cc19b7084f2008b9b0de7297987934d1f501a32a6d4b7183c37c07",
+    "docs/verification/pro-371-linux-coding-desktops/orca/open-new.png": "99963e3df12413eb9622777afaf3f9b2113fa271b8012332edaa421ef7189b86",
+    "docs/verification/pro-371-linux-coding-desktops/orca/open-old.png": "99963e3df12413eb9622777afaf3f9b2113fa271b8012332edaa421ef7189b86"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-copyq-qbittorrent/copyq.png": "d34cb424f80c419e36bbf7e0ed2c5d3f0ad829538dabfcadfef3c5c25918e8e4",
+    "docs/verification/pro-371-linux-copyq-qbittorrent/qbittorrent.png": "e98070bd038810b24b39fa1ac3236a31f99e3a6933ac11e5041f9bb06594c3f9"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-daily-tools/evidence/mixxx-dj-software/current.png": "a53669ae5326534aa949350e64452cda4fe4bb1126d1b35c6c89f95ff13d0ecd",
+    "docs/verification/pro-371-linux-daily-tools/evidence/mixxx-dj-software/mixer/current.png": "ddbfb1730e704eda295c6017de21cc8fccd18a2676d14e26421b0e1642a450b2",
+    "docs/verification/pro-371-linux-daily-tools/evidence/mixxx-dj-software/mixer/previous.png": "ddbfb1730e704eda295c6017de21cc8fccd18a2676d14e26421b0e1642a450b2",
+    "docs/verification/pro-371-linux-daily-tools/evidence/mixxx-dj-software/previous.png": "a53669ae5326534aa949350e64452cda4fe4bb1126d1b35c6c89f95ff13d0ecd"
+   }
+  },
+  {
+   "motivo": "10 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/deskreen/launch-old.png": "ac3172bef378d1012495998d9d133dfb7ba08e2d33c6eac0735ee277000f9781",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/deskreen/launch.png": "d111461481c549fdc6233d10a2d5e88991edb9494a5aa0e031d7c1aeee8adf75",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/invoke-community/launch-old.png": "e735dd9daaaf18893a8bd448ff7e99ec87695f55cc69f26c5a3c09f7a03f8ba3",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/invoke-community/launch.png": "43f82befc73876af77ee98e1031e5801e18d5fdebeaa2ceb89376bde7c37aeb3",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/openchamber/launch-old.png": "a844c1f987eb1a92e1575d37dbdab8121da70268591d080df3fd68e1469b74bf",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/openchamber/launch.png": "1f21c2a6f74ee8e6d6d53e64c3d5784e99151f3a4d25be4ade71dedc8053f69d",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/openwork-desktop/launch-old.png": "1f74112f0eb0ae8d0b2f5bbed4ad8b071e5a53dcb3317678a9881dc9740a1ae2",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/openwork-desktop/launch.png": "6ff447c418a47d9a2299774a911bd70f9924b591375f906f6b3299de637f5ab2",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/recordly/launch-old.png": "cf868ec48aa46f70e7980cec16ea99237eeb866eb5a3da5513179843459eb2fe",
+    "docs/verification/pro-371-linux-deskreen-openchamber-recordly/recordly/launch.png": "cf868ec48aa46f70e7980cec16ea99237eeb866eb5a3da5513179843459eb2fe"
+   }
+  },
+  {
+   "motivo": "13 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/apostrophe/current.png": "990c93a6305fa87a12369218de3bed8f8d017dc684ed4050923f7affe339debe",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/apostrophe/previous.png": "2c87ee82cea2c9f9ae274eb8ce1e64ecb83887cdfa562da5ab9057e087525c3b",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/firefox/current.png": "ce38bea39425f75f03de226c4a3f90b0629c33a5614f4b3ceadfc24d0c2f4fac",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/gcompris/current.png": "83c99030be9ca41302bfb09dd6ea286a7af2b0e81105b02a5de36e836047eab5",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/gcompris/previous.png": "a0c8b2340e3ee472eb7281e25e43ea312f85dbf392517ddec44a8474c35b92cd",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/gnome-clocks/current.png": "97820da50d93e39f8e40f247926505ce9a7c5e63e57a3bff9cefb83996be1301",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/gnome-clocks/previous.png": "5b6bac67179948d3b4d0176751f3bb1e728dab07559dafdf73a7fcfff8fcb7e2",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/librepcb/current.png": "b347239536514ba68c6a30d3550b8bbc42397207e043abf75863d08ac7b9d34f",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/librepcb/previous.png": "b347239536514ba68c6a30d3550b8bbc42397207e043abf75863d08ac7b9d34f",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/rapidraw/current.png": "e2d05dd1f96777dddaab0ba8ce8ec6613379f674f82a53aece6390731397e6d4",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/simple-scan/current.png": "65a25640a931238d73a9d4066446ce8c0c01e21363d8c785f8048c231ec74c9e",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/simple-scan/previous.png": "060e9932a0f471a982468ec1bca06704c6f08fe0f6eacdd815d8b0fe36c971e6",
+    "docs/verification/pro-371-linux-desktop-fifth/evidence/vscodium/current.png": "4b7d8ba82882b541d488393c3ef1bdb2673353a921d125e5b4211b2c0da81fea"
+   }
+  },
+  {
+   "motivo": "12 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/ark/current.png": "cfa37115d4e55fb5776ce7d8dff3136fbcd354c7f6228dd356e1fd3a5153d766",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/ark/previous.png": "cfa37115d4e55fb5776ce7d8dff3136fbcd354c7f6228dd356e1fd3a5153d766",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/evolution/current.png": "9e74244165cf0585d4aed28c9a97f634cdd39b2b879f64be1513eff566630d4d",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/evolution/previous.png": "4ea59f79556fc320b63b1469e7de71a056dd9e2e1aad39c5cc69bcab3eaf7dfe",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/filelight/current.png": "3bc9ec0e793d6f790ce3174a01666b8c7488267b34dce640cece66dd59824f99",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/filelight/previous.png": "3bc9ec0e793d6f790ce3174a01666b8c7488267b34dce640cece66dd59824f99",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/freac/current.png": "e5795498938ef9621deb739cbe38dba1110d4ef6cef7acc8ee09b4931830bd18",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/freac/previous.png": "e5795498938ef9621deb739cbe38dba1110d4ef6cef7acc8ee09b4931830bd18",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/glaxnimate/current.png": "55bfdd7850d53e681a359f23cbc873e0f25a9afac056f69a48479c93527a393a",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/glaxnimate/previous.png": "a749fa3399fff8eca21b3757ce8d8cfe4812ea0bc70c8ca0b14416056eeca7d8",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/kate/current.png": "ea38697e425690a28d80beaeba8ae4a02c75f171ff93ba87b2bbafb3f8a15ffc",
+    "docs/verification/pro-371-linux-desktop-fourth/evidence/kate/previous.png": "0c094f5453fa4b4ed5455f4e3c5895a15f18131de992f82745bbd82ecb508917"
+   }
+  },
+  {
+   "motivo": "14 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/db-browser-for-sqlite/current.png": "977381ab79d8dca54ec9a4b2033b019177c60c304da23bfbc5bc3d2f65d37745",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/db-browser-for-sqlite/previous.png": "d841ff3ff0de7fea0a5e992ef5e378c5f6ae159d7a33354d57475ee80db6775b",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/dolphin/current.png": "746295ac044786e455e52df6c53b699aba1286afa3e61f575c0f193235edcfe0",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/dolphin/previous.png": "8b8dd6d80175ae89fa5628d0b5b9fa6fafadcd2fc43b51231c02edb07136b482",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/kicad/current.png": "ae4e100e089b01e57a5d1fbed62ee620bc33d26623fe49b5636be9da2606ec7e",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/kicad/previous.png": "ae4e100e089b01e57a5d1fbed62ee620bc33d26623fe49b5636be9da2606ec7e",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/ruffle/current.png": "d7bfa08396deecb38545ea00049ee28afbc8e9efb98dc67294ce0595435ecb62",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/ruffle/previous.png": "d7bfa08396deecb38545ea00049ee28afbc8e9efb98dc67294ce0595435ecb62",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/showtime/current.png": "a67740690184c21636c8da100dc38833015da77d355f929d33a4ce51f4dbb342",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/showtime/previous.png": "a67740690184c21636c8da100dc38833015da77d355f929d33a4ce51f4dbb342",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/synfig-studio/current.png": "da0830a6882e000f0881a0104a6d2f9187a2760754a0fbad30b737c96197a035",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/synfig-studio/previous.png": "da0830a6882e000f0881a0104a6d2f9187a2760754a0fbad30b737c96197a035",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/tux-paint/current.png": "c4ac40e2112457b5c7048b205b1bb012b84bdefc02a5b1fa48d6e87c8fcf4681",
+    "docs/verification/pro-371-linux-desktop-seventh/evidence/tux-paint/previous.png": "bbc80530dcc0e16e1afe9d1c009dc754d0b32b4782b7b05332de7d66e0e4748f"
+   }
+  },
+  {
+   "motivo": "1 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-desktop-six/evidence/drawpile/supplemental/native-drawpile-current-visible.png": "30b5f7b2c9b427bbb4c4e9de2895f7fe165e8915d625098334fe29627a69b4f2"
+   }
+  },
+  {
+   "motivo": "16 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/fractal/current.png": "616611efd1415e8f2208a0beb95df09035d8c136566f25785f5db23e6bc2a9dc",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/fractal/previous.png": "616611efd1415e8f2208a0beb95df09035d8c136566f25785f5db23e6bc2a9dc",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/gnucash/current.png": "dd86d50d9f72bbaf7a7b8a40e890e50642725d1c43dd04b70faeb93e47b0a52f",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/gnucash/previous.png": "dcb24f88863b097888a08a0e8f016bcc585f2a23de95eb5a68363508064a4eeb",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/labplot/current.png": "0f9521eed154ed4f93240d6289ebd1428c840d0d0f2fbd86030bae078a67649e",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/labplot/previous.png": "78e0a76c87b3d02495194ba89dd00bead519cbc316e23da5370584cfebdb3514",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/qalculate/current.png": "8ae62c6d39035bbf852958ddf343edb7d81ecf55f5274f72240762028f833c76",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/qalculate/previous.png": "2725073842e8bd2b90d1950d111a8a685da644b471f76fe8cf17d3e35a23c1b6",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/remmina/current.png": "40614b17319ad798404f9df064ba5fe144bcb9ad659055e88fb146f0010a6116",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/remmina/previous.png": "40614b17319ad798404f9df064ba5fe144bcb9ad659055e88fb146f0010a6116",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/shotwell/current.png": "8cdbddc1f26d7bb4203c60fcfdb9ab780c53142950112e2bdc320366fc9cfcb2",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/shotwell/previous.png": "a0989ce6c902756c84722957f64661b231f7e19e578e782ec3b5685319a2ac36",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/subtitlecomposer/current.png": "dc82101b05cc23bfdcb18c56b47cb59f4d8fd3c885b5a95761e1d2884efd10f1",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/subtitlecomposer/previous.png": "e18e53d2572cb4b9fccb3e5d230bb75e0546f71b79bbcf58cf059e636bf69430",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/upscayl/current.png": "f977f3045ca23051894349755fd443c2d82ce5bb60e0ca6f7fd74696b6e8d457",
+    "docs/verification/pro-371-linux-desktop-sixth/evidence/upscayl/previous.png": "f977f3045ca23051894349755fd443c2d82ce5bb60e0ca6f7fd74696b6e8d457"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-dust3d/open-new.png": "938f3ec5f231754a984611c55af6557ccdbe8b5bf4de2a98b075588fc52c2c03",
+    "docs/verification/pro-371-linux-dust3d/open-old.png": "0900a48eefc3be4e24abc0895b9d9f5ea29f7e657298228065cc7635c16ec757"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-dyad-sniffnet/dyad/launch-old.png": "e9d4913421cb4bb9dbfff7d4d2bb44231eaf1a606d82ca09d851774744975c5c",
+    "docs/verification/pro-371-linux-dyad-sniffnet/dyad/launch.png": "4d84acb0590a05244cd28f7330412d1011b6746805bbe7915971ab67a371355d",
+    "docs/verification/pro-371-linux-dyad-sniffnet/sniffnet/launch-old.png": "1ad3829ff623908cb30efaa3c2d383f0de52ae8c62a7b1bb0e4686a3ca50c1f9",
+    "docs/verification/pro-371-linux-dyad-sniffnet/sniffnet/launch.png": "c831c7cfe83796de6a404470a12efa437713810cca1f70d4c5e283593b1982d5"
+   }
+  },
+  {
+   "motivo": "12 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-02-mesa.png": "dd8acbae0ffc790014bfbbb70c4b5453d45d173791b3a4fd6b2baa9c5f07d892",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-04-install-confirm.png": "1a5dc52f73d266df4cdaa6d127fa404ebb0ed394135f1cec8a268c3f331545af",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-05-install-rejected.png": "16d5af25b9e91146ac4d51f5ea6fd4671c260a7c9fe7bd26a02a1227109c0759",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-06-install-running.png": "4801cbfcb017fb69dc8809685e233570b51142d14b78938329e4b65ece5a2b35",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-07-open.png": "31769a2ac738237f32b2519f903c97b9dc0b7d56220575d60f6f8d0a27594956",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-09-remove-mcp.png": "f47dec015eea1a4574281ca73889e3c2c29e6d1f62c3958c28d6f2fb8efdbeca",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-11-finished.png": "813b317d314901e27a696df982dd8bfd06ac4e64489ccdd22ad12b6a2f5f99e6",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-update-03-manage.png": "ccd5aba969b2abe53d5703405dba13a752c1baf6ef36f86b53198c081ee13272",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-update-04-consent.png": "c0e327d823805d80a7b9dc753ba4010c1972fff86e353fbe68d810c52719f920",
+    "docs/verification/pro-371-linux-flathub/evidence/flathub-tauri-update-05-installed.png": "aae33187c22f299bce914eee9667f235203bb7f3759417c46f10aa82306a92c9",
+    "docs/verification/pro-371-linux-flathub/popular/evidence/native-obs-current.png": "a37ece5e179b08c327472e73a95ed0017b28c2002f5141ac18a82718d476775c",
+    "docs/verification/pro-371-linux-flathub/popular/evidence/native-obs-previous.png": "9def95769172b6c9afeab40b020f05e13385acbcd9de8102bea9f5afa6495b35"
+   }
+  },
+  {
+   "motivo": "1 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-handy/launch.png": "80d3f9635643eef6c63bc3eb33c8ad9aad69f02a8389f13527b9a62c7a21c2cf"
+   }
+  },
+  {
+   "motivo": "1 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-logseq-db/updated.png": "0926b107c024cdd6f8a70e43c57209a154b526ec3c470b49bcc7e6d6ca59ddea"
+   }
+  },
+  {
+   "motivo": "5 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-media-cad/freecad-1.1.4.png": "5aee51c047ff9feec849ca0ed65cdb70519d9ef3d4c149b5257b09d448c44e08",
+    "docs/verification/pro-371-linux-media-cad/linux-handbrake-consent.png": "dbdf911e7a923e7fe969c4f1ce65779efc41bb39c978b7d1e99e1924049a8950",
+    "docs/verification/pro-371-linux-media-cad/linux-handbrake-removed.png": "684267f6fde473cbe31d5001ccb5ca431848b5e7984cca4ac8e94483627d95ca",
+    "docs/verification/pro-371-linux-media-cad/linux-shifter-figma-it.png": "2cbac56094875e699868082796ce70b8778af76b0718b8889af7993498c0abb1",
+    "docs/verification/pro-371-linux-media-cad/linux-shifter-figma-picker-it.png": "0dec9f5c9a11af42616dbdbd29bc90882310cd59bd227c019ad386914f46a9b4"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-mister-download-manager/open-new.png": "30b26b3e0a11bdbac74da817f26f8ed89dd41c7355d37aa1d53bfb286f73cf39",
+    "docs/verification/pro-371-linux-mister-download-manager/open-old.png": "e85d6aa5374810e277088bf8bbe72dadb1272fb17c786872fb4c48c8b948c9c7"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-musescore-losslesscut/losslesscut/open-new.png": "5f188e9e1e9d93f062f164bf18e7fa495b76ba1b78491f0622fcfc7f17827f58",
+    "docs/verification/pro-371-linux-musescore-losslesscut/musescore/open-new.png": "cb0128875b276a0d11d0e1dbb2952088daebef2b03879df4a061bc20c25a9a27"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-neovide-openscreen/neovide/open-new.png": "605c540b4f424a2a74562ba5a8ed4edb9a7e422a5e22138cd058d08f8ae7f5ab",
+    "docs/verification/pro-371-linux-neovide-openscreen/neovide/open-old.png": "605c540b4f424a2a74562ba5a8ed4edb9a7e422a5e22138cd058d08f8ae7f5ab",
+    "docs/verification/pro-371-linux-neovide-openscreen/openscreen/open-new.png": "9806246308aa49b437b712dbf61cf056edf1df1a081fd32f07063aaa0596c8be",
+    "docs/verification/pro-371-linux-neovide-openscreen/openscreen/open-old.png": "9806246308aa49b437b712dbf61cf056edf1df1a081fd32f07063aaa0596c8be"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-orca-zettlr-office/onlyoffice/open-menu.png": "52bcab760053cbf969e44b554831f87e105fadfc8a63e8d88198fdc2f72a2022",
+    "docs/verification/pro-371-linux-orca-zettlr-office/onlyoffice/open-new.png": "52bcab760053cbf969e44b554831f87e105fadfc8a63e8d88198fdc2f72a2022",
+    "docs/verification/pro-371-linux-orca-zettlr-office/orca-slicer/open-menu.png": "208549cb961d26434652423ba7d898c99aa07481647f32b19b71d2e39d79cc61",
+    "docs/verification/pro-371-linux-orca-zettlr-office/orca-slicer/open-new.png": "03b7bdd6fa7efcd08870eaa7acf6fa22da90158d2d71f4f2974fc8f8c0950de3",
+    "docs/verification/pro-371-linux-orca-zettlr-office/zettlr/open-menu.png": "ef3f6c67487668574cd6495d5e26ffad7fc5f9da6c57ba9ce2a46361f0ace041",
+    "docs/verification/pro-371-linux-orca-zettlr-office/zettlr/open-new.png": "5356685267c5a9474ea6191648b7bdf9a24f85391d6e33a6682f6ee68fd06ff1"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-pencil-openshot/final/openshot-video-editor/open-menu.png": "d4e426609aad9d8aa1f5c440a2d32b4fa4e41cd6be2c71fc085fc4301d5d20d3",
+    "docs/verification/pro-371-linux-pencil-openshot/final/openshot-video-editor/open-new.png": "d4e426609aad9d8aa1f5c440a2d32b4fa4e41cd6be2c71fc085fc4301d5d20d3",
+    "docs/verification/pro-371-linux-pencil-openshot/final/openshot-video-editor/open-old.png": "1e60d33d9e385ac20309ec1659b773d64733bad6408bca50ed891b65a1a852ce",
+    "docs/verification/pro-371-linux-pencil-openshot/final/pencil2d/open-menu.png": "60ea85f0554a9e6bd694050e820af5883308bf67774f87ca2b1c53cb657b6329",
+    "docs/verification/pro-371-linux-pencil-openshot/final/pencil2d/open-new.png": "60ea85f0554a9e6bd694050e820af5883308bf67774f87ca2b1c53cb657b6329",
+    "docs/verification/pro-371-linux-pencil-openshot/final/pencil2d/open-old.png": "60ea85f0554a9e6bd694050e820af5883308bf67774f87ca2b1c53cb657b6329"
+   }
+  },
+  {
+   "motivo": "3 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-rapidraw/open-menu.png": "bb821b7f08d5c49415f60ffa6fdcd07678709286b5b107cee520176906b2d081",
+    "docs/verification/pro-371-linux-rapidraw/open-new.png": "0719cec04944234533d79e95815d26216ed6506b1f318ac6572d3d1cdcc35667",
+    "docs/verification/pro-371-linux-rapidraw/open-old.png": "6499054419c0dc47a8cb12e660b15414a4d622b7545fcca87c486a4e87d85933"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-rawtherapee/open-new.png": "7f4e70368d6b516a517a65b4eb0b2ca5287deacc629c77fbf7411e3aa044eee1",
+    "docs/verification/pro-371-linux-rawtherapee/open-old.png": "e4dd56eb6f31140dfc9cd6601d3a5378b4713c49ae486322e43985c8b37f119b"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-linux-strawberry/current.png": "d3deb5aaf7c13e2eaecc311f887ec5aff42174f64615af83c80c23f608b0c6b6",
+    "docs/verification/pro-371-linux-strawberry/previous.png": "d3deb5aaf7c13e2eaecc311f887ec5aff42174f64615af83c80c23f608b0c6b6"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-normcap-linux/capture.png": "404f469d6f6d98ee42961502c35e635053cce1c747c76b219b1e538ff0087b15",
+    "docs/verification/pro-371-normcap-linux/native-capture.png": "5122b01c0dfcc4aba350b1cce0c114069b36749652c069aea970bd48c542d78f"
+   }
+  },
+  {
+   "motivo": "7 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-ranked-extensions/dbeaver-ce.png": "76950e261cec8f9aefe94b4dd77a88c81392e01b719d1adec29f2cae5f67c779",
+    "docs/verification/pro-371-ranked-extensions/ente-auth.png": "ac83d70db4391cd4e8cc517d0b3485c96e189e85ccf88cb9ab9b8ef51758772a",
+    "docs/verification/pro-371-ranked-extensions/flowblade.png": "07cbce55f3a9ce1dfa5706efec93db10bedecb55bfe8a0ad69f86b084bd28ded",
+    "docs/verification/pro-371-ranked-extensions/godot-engine.png": "0a1c9e56112d447351b563e5d4a78a7197cd33b72d18a3c18e9695b24d1eff55",
+    "docs/verification/pro-371-ranked-extensions/gpt4all.png": "dfd56f19effc22ff428d4fdd131a0badb826fa7214ad652b1d1ad4a6279f6b40",
+    "docs/verification/pro-371-ranked-extensions/nicotine.png": "9451ed6c1f80b28380dec2ccb0a15b40e273a59b7504657225482c7887595a5d",
+    "docs/verification/pro-371-ranked-extensions/virt-manager.png": "3a9658368c8acf9e66b58992ef25c03352aeac15087a507778684192269b1902"
+   }
+  },
+  {
+   "motivo": "14 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-riprova-55/linux/lightcraft/open-new.png": "3e78586fecceced68c570dfb9218a981a2475027138407f9da2360641367d5e3",
+    "docs/verification/pro-371-riprova-55/linux/lightcraft/open-old.png": "590ab8b3d210363c7394ecadf577485e737ac86af8b50357249144d482ddc649",
+    "docs/verification/pro-371-riprova-55/linux/musescore/open-new.png": "8d53b6eaebed6e7002d36edc4df7f21133a4cd0d0daef222aa08d71c65f491f7",
+    "docs/verification/pro-371-riprova-55/linux/musescore/open-old.png": "42f32a75faefdf4501d7019c7f26f91c7798525cc89e91cfef398722d166436b",
+    "docs/verification/pro-371-riprova-55/linux/neovide/open-new.png": "569006fb72263e44ed471bd377928bbc16f523861ec5853eed51430ed3f85be1",
+    "docs/verification/pro-371-riprova-55/linux/neovide/open-old.png": "569006fb72263e44ed471bd377928bbc16f523861ec5853eed51430ed3f85be1",
+    "docs/verification/pro-371-riprova-55/linux/orca-slicer/open-new.png": "71f16b7a149c9709950dfa9b58e17ee7938402fff2ad96ebecd4df2879469016",
+    "docs/verification/pro-371-riprova-55/linux/orca-slicer/open-old.png": "71f16b7a149c9709950dfa9b58e17ee7938402fff2ad96ebecd4df2879469016",
+    "docs/verification/pro-371-riprova-55/linux/orca/open-new.png": "96ef898ffbe58b01d31e32dbdd853cb81cbacddbd9a8a81996033ba509e6bf24",
+    "docs/verification/pro-371-riprova-55/linux/orca/open-old.png": "f914b416780bbf977c649c292908c83a335dbfd9916cc7f8173c44e19ca62c79",
+    "docs/verification/pro-371-riprova-55/linux/rustdesk/open-new.png": "46110d82a9ce6d016dc8f1df90d79eba6ef82d7044ee61226f089b5182b80a0f",
+    "docs/verification/pro-371-riprova-55/linux/rustdesk/open-old.png": "3af75ecb72c216f1c7ad4293654f81ed5334a094c117db86c9019a85fa9320f4",
+    "docs/verification/pro-371-riprova-55/windows/open-new.png": "5b0415ec126ee39dab0bf9a4ff41245e9dfa3ead298f31607e6a77f572c48084",
+    "docs/verification/pro-371-riprova-55/windows/open-old.png": "8c5c22a356e4aee3a20f95aa7c059fdff98d465345e903523d05f772ea75a35f"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-saber-linux/current.png": "b44b0091a21ae4505ba74788c3a815d032f77063d14d802f7386e110738fc66c",
+    "docs/verification/pro-371-saber-linux/previous.png": "7f910531c0c46c70d2481cd5f1d9edc9921841a58a3890d8a6ce653028bba263"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-shifter-layout/package-linux-icons-it.png": "74dc109d2aeb894e979e31d7ba2d8cf1a30b2c52b91412314533be029ac9cdfb",
+    "docs/verification/pro-371-shifter-layout/package-linux-sources-it.png": "db6f988540545895b915489b3648860d94dbdd04a2356af04d089a5ae11952af"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-tauri-bulk-flathub/bulk-after.png": "641901780c9020798ea5b21ca6d64ce47804f53f7569fcee27d6951e708ee22d",
+    "docs/verification/pro-371-tauri-bulk-flathub/bulk-before.png": "38445b4533d5c870ef24349d1f534d3c02229f25f04875058ba59dc7adfb9567",
+    "docs/verification/pro-371-tauri-bulk-flathub/bulk-consent.png": "32ea4ba48ad90492728273b50acfe73911d6505607ba27213da4a3aa41375e51",
+    "docs/verification/pro-371-tauri-bulk-flathub/bulk-removed.png": "da0b7fcfec8d8fb06e1c0890f4178b7c681ad4bd0445be6ba14f30bbf79b1358"
+   }
+  },
+  {
+   "motivo": "8 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/01-gimp-installable.png": "3198e3fd624f745f4ce935e5350a53c9a8556a3d4b2683294ccd4d90d18687e8",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/02-install-consent.png": "9f8c062f7f1649245c5e65b08c81db675af6f6950507a60b667508a74483364b",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/03-actual-installation.png": "b9dcbe51f15faef4f4fcf8cca040687bd80793ef0fa7ace520539e115f1ea679",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/04-reject-cancellation.png": "f2fcbb9754a7d1a2b7617e90062931e2e44b954fad8b2e13e549a3650b000109",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/05-still-installing-after-refusal.png": "b9dcbe51f15faef4f4fcf8cca040687bd80793ef0fa7ace520539e115f1ea679",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/06-approve-cancellation.png": "f2fcbb9754a7d1a2b7617e90062931e2e44b954fad8b2e13e549a3650b000109",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/07-no-installation-running.png": "cb79b1f284bca86124e827be9f23582432fc0bd94457fb230fcd588f312505ed",
+    "docs/verification/pro-371-tauri-cancel-flathub/evidence/08-cancelled-in-gimp-details.png": "eed40606851f2920035480652353ffaed42d36750349876a97837ad08b261b3c"
+   }
+  },
+  {
+   "motivo": "8 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Catture della finestra Tauri su Linux (nome della cartella). Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-tauri-linux-gui/anicraft-020.png": "aafbbb1d94d70beba0887aa357218a1c0fd9b319ab1d9b70f32d344fe0d62de9",
+    "docs/verification/pro-371-tauri-linux-gui/anicraft-021.png": "e02bc04b18e76f08361d869eefd6712e9ef201652c5bf28ae32596ff8d4d4913",
+    "docs/verification/pro-371-tauri-linux-gui/install-approval.png": "22576fb327273c939b47061b81e740aedb707c61538c434e405c5586f16c2d9e",
+    "docs/verification/pro-371-tauri-linux-gui/launcher-ready.png": "f7dcac296e42956faf858023e42dcae3d61ed27f632615db2c0f298b570bf10c",
+    "docs/verification/pro-371-tauri-linux-gui/manage-before-update.png": "fa4550e87e5b26bee2f065523f9cbe73780ea0602e0ae5abe82ee2901b1c9f79",
+    "docs/verification/pro-371-tauri-linux-gui/remove-complete.png": "207aace1d11ddaa9e6debae9b2ca126e2dc37f951dc205e337b41b77538b2c18",
+    "docs/verification/pro-371-tauri-linux-gui/update-complete.png": "550296159cd358ed92fe6dbb6bf45a425d9387a74ba1c30c0dbb694eebbf27c5",
+    "docs/verification/pro-371-tauri-linux-gui/update-detected.png": "6e9e898ca93f68497507a7cfb4a235a3df1b0ff30f2757726729c6ca051b4082"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/pro-371-windows-setup/desktop/log-check.png": "899314d2b470cb588b336b5279896887d96cda5ec7887601da1fe0abde1882fa",
+    "docs/verification/pro-371-windows-setup/desktop/plain-compact-command.png": "733ba550b5c2c9123dccbba384df964f1e6ca46767476ea7222884f79d1b3888",
+    "docs/verification/pro-371-windows-setup/desktop/plain-install-start.png": "a630d695d72d0cea7a07dab56efed3cae4990c74cd1a6cd3db4bfe0bbbd202ef",
+    "docs/verification/pro-371-windows-setup/desktop/ready-install.png": "f6a564885c18e5907d218ec4ac8b07a4a16724dc87c9c9b1f47f155cc2d8c3f9",
+    "docs/verification/pro-371-windows-setup/desktop/windows-postboot-latest.png": "af24d4007fe8fc6ad6d40715f6f6c889e91ea2970868d129ce81d3ddb876f09d",
+    "docs/verification/pro-371-windows-setup/setup.png": "5f3f265e5b8d8ed1261c68d4213e8adf5bf3f63ed326e59ab216c0d6c84ca3ba"
+   }
+  },
+  {
+   "motivo": "18 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/release-022/fedora43-portatile-022.png": "4fa94b3bd873cebefbb72d5121fa27f12880724b92491d50c9353d8f4fa9ad7a",
+    "docs/verification/release-022/landing-022-desktop.png": "e6f37c6e130ca058cea264f7bae24df0a7cce875e965e4f0cc178761794bd17c",
+    "docs/verification/release-022/landing-desktop-anteprima.png": "70504864d45d3c03eda11e677d671badd5cbac4bd9b7696fdae67df996ee4574",
+    "docs/verification/release-022/linux-0210-prova-prima.png": "7c7529c6c6de34bdabe4203d980c5af7f5acf309a5c924f8136483466c3107ed",
+    "docs/verification/release-022/linux-022-dopo.png": "6b615a9dedfb9b038a50d86749c4fb6089e7b42ed8489580e65e882128e8f8d1",
+    "docs/verification/release-022/linux-live-0210-pubblicata-prima.png": "3e9c54ca3d1249d1279a1117892585c8838e2bac235ef0d869029babb754a479",
+    "docs/verification/release-022/linux-live-022-dopo.png": "e58e6261dbfe73ebe48cd782a42aa525dae94f9394eb728fa31533a68a2911fe",
+    "docs/verification/release-022/win-01-edge-avviso.png": "e062f7f1d5052fbc4f97a087134ef2b69966c852a512ae0af4ea75af3077e320",
+    "docs/verification/release-022/win-02-edge-smartscreen.png": "b10b6d68f49a24d3ca1942b565f46598a3e1afbabfbf14bd862fdf90d9f921e7",
+    "docs/verification/release-022/win-03-setup-aperto.png": "4e43b7f3b6fba01626736e65413ede9653122ff8c19659722ac937d5acd14d49",
+    "docs/verification/release-022/win-04-installazione-completata.png": "727ee21ffb45167a93dc674e545bf0e6858dbbf55ff4d8549bbd7a48d5138e46",
+    "docs/verification/release-022/win-05-launcher-022-aperto.png": "ef83126b664e76f2a2f25c5207478d0afe8f4f2889f7bdfb636f4dc41d248c4a",
+    "docs/verification/release-022/win-06-0210-prova-aggiornamento-disponibile.png": "19f87c2952187059cd5b0fba0e939d80d7cf4576fecb57a5e72747a8b4c2463a",
+    "docs/verification/release-022/win-07-aggiornamento-setup-passivo.png": "3e320f07bebc6a6bad441ef195def92eba398cf8cefc9adcd74f337e5fd77993",
+    "docs/verification/release-022/win-08-022-dopo-aggiornamento.png": "54662368c51961af323bb7371424b3d36d8a73e3e08ce7d00fef4a1b90e52d44",
+    "docs/verification/release-022/win-live-01-edge-github-avviso.png": "7b0a2ab10416855556f114b02fbb4f3fe967eb38f769838f6d1220fc868db014",
+    "docs/verification/release-022/win-live-02-edge-github-smartscreen.png": "7cc9d69c52c1ea89fe583635df9dd9b244a670ca9be155cb0c79e9f0a6795a09",
+    "docs/verification/release-022/win-live-03-022-installata-da-github.png": "b91fdf5f6cd3b92f9104f449d6e6b2e9daa3f541c78064a19e8b437f6e4e4880"
+   }
+  },
+  {
+   "motivo": "3 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/scheda-errori-82/1-prima.png": "3a322d5143ca4de8775ea60f4901a422005f4008bf74148da88c6562c4936b51",
+    "docs/verification/scheda-errori-82/2-installazione-fallita.png": "9c0ce5da5a5f24baf23a4a19dfb4c94983c99ccc2586acc7173b4801b92cbdf5",
+    "docs/verification/scheda-errori-82/3-installazione-riuscita.png": "1907537115ca6db21b8d899378b75613530ecee1a72b7a79f55ec4c04ee24321"
+   }
+  },
+  {
+   "motivo": "4 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/schede-dai-dati/1-file-buono.png": "3303e52d8b5dc82ae9ef3cb632932ff602c589d23a563ec2c4a3cfe33011f472",
+    "docs/verification/schede-dai-dati/2-scheda-nuova.png": "2b68883c4d6278e121f9ac26b1fa4edd29e08155aa4ab9c0fdb965426a4f8890",
+    "docs/verification/schede-dai-dati/3-testo-ostile.png": "b176d43f3e1c8023ef55a0baa549b32a67ec8bdd89f559876fa64782d252c95c",
+    "docs/verification/schede-dai-dati/4-firma-rotta.png": "ff2ac4073353108bc7d73ac32452ef17ddd3eca487d7a33fc9385c93909859ae"
+   }
+  },
+  {
+   "motivo": "1 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/shiftanything-linux-portable/catalog-fedora.png": "99efd928e342a8cb4d13a33d593bedeef571fd5125d656b82ea776a6fa48632b"
+   }
+  },
+  {
+   "motivo": "225 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e Windows e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/shiftanything-windows-ax42/cicli-50/anicraft/open-new.png": "743b30b4ef9fd3d927cc4343c06b00a9216bbcef9dc1ac3fa95a012d532cd8d7",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/anicraft/open-old.png": "9bf5b9d5ca92b429b3de8989d9ef8cf4c40ec6c6733a3d48ddc0df02217a2ae5",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/anki/open-new.png": "23919402d7a0c038a11cb54dd2c9171023a78abbecb22015cc45e1d747e878a9",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/anki/open-old.png": "b685c5b06d6f5508380bba0d6e73386acb91f766a70601d932b34c9ab3d7c29c",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/atomic-chat/open-new.png": "2cefdc874429d23adc3c724f63dff1eb7f12553ab7ed1738052ca4ba2d07ed36",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/atomic-chat/open-old.png": "80434208ee58ee8ae7a49a287b5f98a5610bb7b986ee994f028bed0d24702abb",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/audacity/open-new.png": "c7899ba0040e2018880194c5908eec150d248a13b2429dc906ccac07b9c1a3cf",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/audacity/open-old.png": "195a3f8c1b559a88d2591ac0c159d15fa2829da98afa54bf432c13ae7731c931",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/bruno/open-new.png": "457cd2ae9f98d381fdb9c07c42f025acf42a776a51fddbcc6dc3fb833a121b6a",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/bruno/open-old.png": "41e9e83d00ed62a4061b706677c00bd0394ef40baf15c23b0aa5d6e5be245b40",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/cadcraft/open-new.png": "c84d97266941e63a3b20096e5316cf3a1fa9272f4c6c6dbb1998e1243208367c",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/cadcraft/open-old.png": "9d59b312bb454d26bc47714dc15bd654de31d3cd5848a3f918c343ecdde6b102",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/craft-anything/open-new.png": "e037f440cc059c9e4e2cd41e589cfb69a432b26a0cf6fe27c53ea1f31084932e",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/craft-anything/open-old.png": "508aad73c2a271567006861b757998deb1ee0d43176b21b72b658e7b15160771",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/cryptomator/open-new.png": "1820e6f474ef32dfca689fe4cd03e3b63529230a078dd6e6fe6caf60f410f37f",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/cryptomator/open-old.png": "3079117280fe16404cfdc5f8c91a9312321f1e5d8c78d178c5a9ecc78ee3bcaa",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/deckcraft/open-new.png": "476e72358ad9b83909753fe19c0cd08b0b91966598839bbdaeb6c6000e9aeaa0",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/deckcraft/open-old.png": "7041558890cb0a9771cb872f9d0c5ca2b52d9c2615397be4ea209b1596fe2ca0",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/designcraft/open-new.png": "6fac5e3aa3b3cb34ab7aca3cb3c6becce67713dc3032e0b13abfde7128c4cedb",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/designcraft/open-old.png": "fea8df50ded1e8bde53b422d437cde9cf1bbae667eac720d71dd5a57b342e6f0",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/deskreen/open-new.png": "296ab05b96c1872eb360d27b0b7e748e7f811f27e3b694ef68d61d4f5b34e7bb",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/deskreen/open-old.png": "81b6609c6eeb473abef26cef4018edf7c66727144113cf12042edc9d43175a32",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/drawpile/open-new.png": "a41b0699a8e0630f5415b9c5e1b8a6646eb9e77c1f8312f6420481397a395354",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/drawpile/open-old.png": "18810906a8af9ada2076d70316e9895e53319d2fb2eeeee0bdd420f5864270fc",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/effectcraft/open-new.png": "92d8d9c2a94f0c054159ea9f0d1b0c8f50e267c601b9f31e92fc8394bb38fe53",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/effectcraft/open-old.png": "38865008a9f6e9497cdf40372528a5bfc88a494628ff54a7ae2d90432ddc7130",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/epicenter-whispering/open-new.png": "d76a3bb3a75913069c87c48e200b315274215ea73bffe52c7803bae94e75caf5",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/epicenter-whispering/open-old.png": "5018aef402fc7f75d2bfa300770185baee3c5ec1573e8a77a907ad77e9290eb1",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/figcraft/open-new.png": "85464bea3c6a0dde4d808847a2c71afa1970d64b49ef59590be0f2d9704d6833",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/figcraft/open-old.png": "b1433a9a57770ebe1ac93c02ac71a57cbee9c6b88934d8fc3dccc281d571d900",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/filmcraft/open-new.png": "94705fc533203420a894ea3fa5b88ab23ae8edaffeaacc5c616febb114bfaa20",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/filmcraft/open-old.png": "0fc3bd0f36d85974f91631cc2a3229fed35298be651475ebf95744f02b12def4",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/flameshot/open-new.png": "380c094b62768dd44e3494eae7d0e3d03ac7d9b180e32e90e2173253fd5492df",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/flameshot/open-old.png": "380c094b62768dd44e3494eae7d0e3d03ac7d9b180e32e90e2173253fd5492df",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/gridcraft/open-new.png": "4b2e55c1a9c8c609981e769fbf8f57573ff2c33337da0cea7dea092373576656",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/gridcraft/open-old.png": "6937783161b3265ae5da7b88f36cf921e9c2a13cc2b33497a53f1850c2222875",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/handy/open-new.png": "29e7e892fa76f79b9475142739c6f541d531fcd90c02da0171025b9132177d4c",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/handy/open-old.png": "73c09a04f68492d95973aa0fb902f44b0f1dc7a47a595c352b5ae2187069ee5f",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/jasp/open-new.png": "233d2293b5aa2176738b8113a73a8aaf51dffdc3152b037dc249b246a929e432",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/jasp/open-old.png": "fff82e8fccc36a943a1b4ff4b1fccfa6205651dae1227f9739d694cbcbb099a2",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/locally-uncensored/open-new.png": "b700bfc8bcf0142904ab84ef7b1eef2e5f356fdb6d0b84e787a7df15a811b46b",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/locally-uncensored/open-old.png": "4b0a8f021c4bf03a7f3598aa1ea3a7c51acc0f464bd8b6897190b572a4a365b4",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/meetily/open-new.png": "d505f2e4731e307456caf5f8cfd8693e6a5dbaaa30cf03c8ec7b05463ab3207b",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/meetily/open-old.png": "ebeac7b9b082e8f609c2b2a3dae0bf464c843647289353454deebe21324a21be",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/musescore/open-new.png": "aa66d5595edb1504fa8440e35bb52188626eafc12bca21994c56ae2bbe367651",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/musescore/open-old.png": "c1235796c30e15574bb89a1695b5d297948ecef0962fe3553e1150248453df9a",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/naps2/open-new.png": "6fb4fbba1ccc23433329fa4a88596ac54101e69a090792ff4876b25e4989ad43",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/naps2/open-old.png": "a71227af3c0883b5f1eb95180c1069d76128195d66b89d0f97c4b009e8692ef1",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/nomacs/open-new.png": "df1e8199b3dc3dd885328ef3a84b95021d7b15d1be922aa06e39a4c24aaef0bf",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/nomacs/open-old.png": "6138a4ce7f7ff0b5406bb2d6f2f79b28f3812add58ee92d58ff5098840d8da55",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/normcap/open.png": "fafb7a40cacf70355a595ec92d0214bdebb1f27542aeb54ba722df3d71ae1219",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/onionshare/open-new.png": "8da4698be6dfe54f1db10ba1c4ad974114a96b9c945096611cbf250ddaf28834",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/onionshare/open-old.png": "f8b8f4dabf7da90c72e572126c5c5d82a83472ccaa28f0b6b286f5540e7539b2",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/onlyoffice/open-new.png": "9d411a70d6e0b3acc48275ec9cfff72c98e52cf550f8f6275e4ac975f28aed57",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/onlyoffice/open-old.png": "889f14e1907242d7719f7bb8f500afa52a5e35b3dafe8fe456901bb9a743dde3",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/openpencil/open-new.png": "e5cd64b993eeb3d04b93a833a56a80436179c7358bc39c20d3e4f051a969770b",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/openpencil/open-old.png": "f7e1e99b026efe6a6dc7a83b69932984aba54b5d7c2680a7ea1edcc7db2d713c",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/pdfarranger/open-new.png": "ed7eef9dfc8bdc6756f1878f389952522b87ac8795ef8d1ec179c3870a49784c",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/pdfarranger/open-old.png": "64ad4862bebe28f2930c0daa86f416b2c7f13ac4f4ef9eaad7193d539df341aa",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/pdfcraft/open-new.png": "a13a15770457fc5aee4b9c27957d50862eff3f38cb3bc1fd44d15e3102bea330",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/pdfcraft/open-old.png": "b2fa192c3e1586d07b41b3e29826a6d88c4c533753b54b17f92d324e2b0f5b11",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/pdfsam-basic/open-new.png": "e964a7b53427e70f05af9e00c1e80f65adfde615b882909cf0ebe6b9274e53e4",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/pdfsam-basic/open-old.png": "083c6a268a4ef2da5841e35c5f80faa89f650ae0099f197e23e7d97c3d64fbb6",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/qalculate/open-new.png": "f286a4089aa77778749b74b32f7f2157cb5b45dfa12b81efca11a831ce1c60b0",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/qalculate/open-old.png": "f0c8850d1a7969de71bf1a2d395defd64183cd20443c8523e1ef6e87e9ebccfb",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/qownnotes/open-new.png": "653ce3d6defd57180f2b95d9c11c47faccc6c7bf1a3e04c347fc619aab2ecb7c",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/qownnotes/open-old.png": "f2d3a534953210e5ee4c596a86fead3b5f346033583792c5728494227d3e564a",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/rapidraw/open-new.png": "650a0abb68acfb621cd0ee8d30177d9c5c63f66855c4c2b7dfd899b648c986c3",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/rapidraw/open-old.png": "a78d5d56f5424dc0a1b673b26c7b0c758348053a451c9ee424bd7d80903003a3",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/rustdesk/open-new.png": "8bd391db1c3d8ea019bc64bcb446763143538c9e994b5c301dd971f240530de6",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/rustdesk/open-old.png": "024583d500e800eb7dff9c5975f13b6892bf860fd58fa9c1993981dd0b7d0ba5",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/screentogif/open-new.png": "0d401c4f10fa3775aa7686baf9fa5c8c943712ec0700f13af976061da45be4f7",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/screentogif/open-old.png": "c6626da247c935d994bbf328353fe021332e364ef9d5067e93610f32b442e806",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/simplex-chat/open-new.png": "c9cc350fdbf220db23a98045e85821f9ecf16602e38ec40df119ef31ce5a81b1",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/simplex-chat/open-old.png": "fbd83f98a6aaeded6022c03ea0c7ef7cebf8ae26b5163edeecb6784f056756b6",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/solidcraft/open-new.png": "d5710fff4917d46b2172d9b09daa7fbee85a3368f9bf58dea20e4a71752e3856",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/solidcraft/open-old.png": "f68a1e2bc65be29bd88aeb3b132244bc87f899650751f5c926de7317c46cc0ee",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/termix/open-new.png": "f94d087ef3c91ef0396a68dffbdb746f2264435b18e1cfa5912452cb92a5036b",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/termix/open-old.png": "3b6183fc94763789e20ebd2e33e86e8a75b8b173f69853f4bf7aecc1497986de",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/1-launcher-aperto.png": "29beaa92ba5dee76f00691d8fd65e8d93eab23eed46e3b0c95a7684f9e5cbcd1",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/2-naps2-conferma.png": "65845311362e05d09412ab814980dd802d6128c5b77f6b1409e03cbca1d59129",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/3-naps2-uac.png": "fe0a43faecc5af0721845bb0b0f878a6204a87ecf125902563a0e5674d74374a",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/4-naps2-dopo-no.png": "63aef85136af21453a308b35bcd896f2d52aff1e372adc1091b6410223c1dca4",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/5-zulip-conferma.png": "f5f748170a025f1504d383c808e2b58cc8deeaedb1e77a6dd7dadc6c891bd55d",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/6-zulip-uac.png": "6b3c81e37300daa4184ef9dc018aa5e2c6d9710739b5e99711c1b25530adedac",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/utente-standard/7-zulip-dopo-no.png": "e50bc3d16124ba5fcf9f87f89c878e55b7dfbfc5294c08ed4ae62f1b5a5ec736",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/vectorcraft/open-new.png": "02df83332feb5ae2f5b1eab5a79613aa7910c581c7bdbc8a08e3620e03c558a0",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/vectorcraft/open-old.png": "5d30d8c8d0892bb179ab2d6e06523b9f6b94b6a5e6bdbff7dadee779aef5e527",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/vscodium/open-new.png": "c71b3af221c938cf841edafa05aeb0c2c47339fb26965d3ad9bc1b4c503b22b8",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/vscodium/open-old.png": "bb34aeda07a9333757b4639a849b02df7e00ccef4d75cd50aef8890f4273ad17",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/zulip/open-new.png": "6483240397b3df1d313660fd836f413ebfaee181d49762a7b01de5d3870bb6d7",
+    "docs/verification/shiftanything-windows-ax42/cicli-50/zulip/open-old.png": "bbdebe5565125d7d26599693f46dbb1a55043970ef21f170e5c159eb00faeffc",
+    "docs/verification/shiftanything-windows-ax42/launcher/catalog.png": "0a7079d99d755518677ef558376015e09286a14d75468dcfab495e4422ad0b3e",
+    "docs/verification/shiftanything-windows-ax42/launcher/installer.png": "33abe4252e7a36a76469043af3d24c853461a1210519931484fb2703ff416773",
+    "docs/verification/shiftanything-windows-ax42/launcher/release/nsis-finish.png": "86a2ccaca73ac28baf908ba8ee04a31805beb32b2b482849269dfb2e46e3e2ab",
+    "docs/verification/shiftanything-windows-ax42/launcher/release/opengame-search.png": "2aa539af199de8e0ba2696ef9591273a667f4ae00c771acad53025cd2e33b51c",
+    "docs/verification/shiftanything-windows-ax42/launcher/release/opengame-view.png": "de386f727dd765f3135e5b9747a389a45d2dce7d7f5aa3178dad1caaa00707db",
+    "docs/verification/shiftanything-windows-ax42/launcher/release/release-catalog.png": "6ecd820fb8bea70737d005915aff63bbcaad7ed416835d3385218f06711f91a0",
+    "docs/verification/shiftanything-windows-ax42/launcher/release/release-removed.png": "24ff0991dcf6fb64a7d43286f3cc28b15e5882253673e77661c418a2e11e54d2",
+    "docs/verification/shiftanything-windows-ax42/launcher/release/release-scan.png": "7c0e59ea4b8619021eb950dd7df81933112fde40cd980be868f0c1a7abb43ee3",
+    "docs/verification/shiftanything-windows-ax42/launcher/removed.png": "c8b2d20effb6944bb1ddeeee7abf6c0451b4512613e0cb8131ac20db23d0d3d8",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/01-msi-preflight.png": "ea44fa5b01a8b51bcaa60c9c83d96c07f9c83ecec2c650225d5090fe0cca6599",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/02-libreoffice-installed.png": "cf5e4504c97ce94f47b7d04f1d83ba077f98115bad96f51e9968f8a50fd69a6c",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/03-libreoffice-writer.png": "16c303544ab8408e86dec040dd28b80dd28f3ecaaec27a2c34a1a3916def1d0f",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/04-libreoffice-updated.png": "fb924e39c22554cfc629d45171471f0e2d1cda4d2475e3a04ad0e3a2e2690f91",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/05-libreoffice-updated-writer.png": "3dec5fefa70246ac3cf8eb17cc14eff69efa6b2684730a2c0592a3f544d21b60",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/06-libreoffice-process-owner.png": "e179c1a47d1af3996506450613a5e84be1981f08155f68414e75ba7b10e11506",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/07-libreoffice-removed.png": "13831c9086f4f65f84fa01f6128839f101cbea09cc0fea4f37fa934e85ffabcf",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/08-blender-graphics-check.png": "4db79ef073a2752fdad77b44fc84229a6bf3e16b7dc57c13e93ff62f8788bf9a",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/09-blender-removed.png": "645ea0aa78d4823f539e38d2f70e6d752cb74367a419d5c3d5319ca77899f9bc",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/10-launcher-install.png": "f21f2e693f0df8677c89ec7c21f93f0995e844998f0b46bb43e4d2c3d234eedc",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/11-launcher-download.png": "9326500213cf02814604930832745e53a56480a6a8d94c42b46cf28796afe646",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/12-launcher-signed-uac.png": "4054fb7d6b092593228903c650ce2441b5088f6f847a3759cc8b3ac8e1283037",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/13-launcher-open.png": "4cf302fc7de110253941a06808fd2000b288881dfb1f1c5d8b349429038d0ddc",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/14-launcher-fresh-removed.png": "96b287bee1e74fc254cc5ba251967fae2799c79aa6d7deb408754e9e591b4de1",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/15-launcher-update-found.png": "bd1778d691aeef663cecde29f0948759aa9ac2f77c5045f3834d891eb0d669c6",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/16-launcher-update-download.png": "7802b0989cc3f9ad1bd697f4b93426ee505e921e244f7ae59292a87bc93b2ee0",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/17-launcher-updated.png": "b6f24ff4c5161525b6f0f83fd111bc09c99ff4ba76de4848d873f6598dba444d",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/18-launcher-reopened.png": "e32fc03e91332d293a4e3ffe487f15b76730977ad77bef5c3c8919b85d36009d",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/19-launcher-upgrade-registry.png": "2f61bde17a60ac751166f20b1196cee99d9b3965a5af056a15e919cafd046ba5",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/20-launcher-build-tests.png": "b87208e228c1a8be84c7ba055839afb304159654ad3eb20ea550bd0d9082e9c2",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/21-launcher-removed-after-update.png": "2e0e6d0c52ad6ee392be5b37d9f2102adf82af0661591fd07ded102d0250c1cd",
+    "docs/verification/shiftanything-windows-ax42/libreoffice-blender/22-launcher-removal-registry.png": "f78ef8090d685425e7efc389a796f3856b643eed184e6aed415ff1a7248e43a1",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/01-signatures.png": "b775dc9c95d9edb50d581988886fd09ab8ee5d00b504f14485b02bf39d2cedac",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/02-release-build.png": "485c5e8eed10fcee24dc9615ccf9ee3595ff827105b4dad3f4d0b71b2a3d0a33",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/03-install-consent.png": "21f1b5aa37fae6450edde2adfc895f02ffe3b70c2c2dcfae416765e712f84915",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/04-native-install.png": "c0a293609e83d91186942e2c9f8a62dc6cce8dbc2065c6601816ddf06d96b84f",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/05-first-library.png": "b87ebaab3ad0b717c18526b7fd1d47f35a91364dd97c76c791316b3c3bb0b107",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/06-first-removal.png": "ad6fd9ef4620d9dd19c5b082a29e717f1f10064b745575cabeb54898f0aafdfc",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/07-previous-msi.png": "b89a4f678debd0ff23994df03094d3f81d77c9556baa220cc372922b87d59351",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/08-previous-open.png": "290899363bd278c7d40718fa2d573f9cdd94394384ab52bbbf32735aef67d4e4",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/09-update-consent.png": "21d47d5068f08bc7488cb5848fcc0459aa0052dc7d9c622f9993a132d2ce878c",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/10-native-update.png": "6bc03c60335ac52ed711618698756951ceb5a2389ffb457d41926f604681349d",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/11-updated.png": "45a1a079545b38fe064724f7c29681b0c0fe025f8dee95bca08f6a2add37fcf5",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/12-reopened.png": "a0c535f67978023e05e004c6efc1cf5ef8b0850e297376c3b443c89f162adb6b",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/13-updated-msi.png": "45e79c27145bdbb7fb0e76e314e16ec1ab0f46f5dd890d2d2281e49f9dfe0963",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/14-my-apps-empty.png": "f65241958cef737e142ef3775673a1472ad68888d3e3edcd2832cc3b445ceff1",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/15-removal-probe.png": "9f572738f98b298f66f291b3ca5bd993245b6d9c3d42207982aaf7601ae93830",
+    "docs/verification/shiftanything-windows-ax42/lightcraft/16-core-test.png": "be58d88958371a3e5d478e7c4997ffca1db7ec4cc95bea0a5de2f64c9177354e",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/01-standard-profile.png": "0d5d77520379e59d29b50dfa632edace550cf6c2f43f972dbee0605fa665df8e",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/02-install-rejected.png": "943de21ff9a82a385e118095226e3dcb6205448add74175cf73d4d516074bc41",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/03-installed-0.23.1.png": "fff71fa9c06b9d8b83b1fd0b89d2509fe490e7c8e7ac76884f6aa307b33d0187",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/04-app-open.png": "d854181b959ed9af095f83107a2b1699fdf9dd2f0bfee6eca0bebb95fd9e5977",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/05-update-available.png": "2a4e34a386ef64a97cbe270abf257c00d34fb4526c326fb3afbc3ecb929d0b0d",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/06-download-progress.png": "96dac2bd1859d087ad712a65cd885e3711064a89c1f8394597bb34fa05d175e9",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/07-windows-consent.png": "9d6999c461cd2df3ace411e89b8cd9bab90626e44474bd2d00d6c159b04e4ed6",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/08-updated-0.23.1.png": "ef843ac90581d99cbb7af10dc580d4b27489a1078adc44ad8d4bdec3e4ee5a41",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/09-removed.png": "ca6dc958676fce77426580b8de86e1288e3a9976f39acf3b52380d9926ea1ae7",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/10-binary-removed-marker-preserved.png": "5999526ea0d6932a9289cb84f05788f753c6c5abb3143a64e0dd7abdff5f0ed2",
+    "docs/verification/shiftanything-windows-ax42/photocraft-standard/11-windows-native-tests-and-cleanup.png": "7b24591d36e63fb2843396e06c4ca12ef17c4a71d59447f28fb596d3d3d8b6f5",
+    "docs/verification/shiftanything-windows-ax42/photocraft/install.png": "b7945102f49c0654f2e6a03773a27cb9676b8fd248631b89f67746328594c6d7",
+    "docs/verification/shiftanything-windows-ax42/photocraft/open-updated.png": "ab29d72311a376d838c58b500c95138ef1347050d969af2c806533345872fca0",
+    "docs/verification/shiftanything-windows-ax42/photocraft/open.png": "53e8d321ed1f3ac715b22e0071343919650c9ec20d213d4d835d2e3ac462e657",
+    "docs/verification/shiftanything-windows-ax42/photocraft/remove.png": "cf56906e3b9204337e66b0b422d7fb164dc6a2382b51d3a7e8070d223b351614",
+    "docs/verification/shiftanything-windows-ax42/photocraft/signatures.png": "4fbb3cd8a8bf9ba6c7b2e60d37a4f2ae315f48631310fe9e42d2a762aaf8171f",
+    "docs/verification/shiftanything-windows-ax42/photocraft/update.png": "cc0b9658859b6161d3933cdbf05f85a66c32c437cd7dc34cd46d860537012185",
+    "docs/verification/shiftanything-windows-ax42/security-verified.png": "964dd409f53f084fcc25586a838a48810a3db49990103d66658d055ed8af8792",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/01-signatures.png": "838f0a10aa6b07ea10a84acd2774c8ebd257139f9c912bd42867b2ecf950a94f",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/02-release-build.png": "2cf33a6cc9eb1a7d42fe8e6dfe2d7770bcaacd2d81b549ae870060cb1a5c4633",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/03-install.png": "0c691242ff2a84d9dc1175f679f3f8bcd2401a3519a1c2203cf3a878b033a1d4",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/04-installing.png": "c6a9d0d28494948687808e2cf9849b3fdd3b76890d6d33fe0b6c6770e5b5fd9c",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/05-first-open.png": "6d04a25e6351bc428edefea2cb0b94c7aa0e92c1eaf7df6e3abbc59d13c6033b",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/06-first-removal.png": "228eb55771d0ec20bb48ec0b8c76710918a081a15c1d32e1c20bb123758b200c",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/07-update-available.png": "c9463b61d4f6bd03b05a9108d07b6a97bf09f81aed130de1dd2fdaa4eb63fd22",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/08-open-0.20.0.png": "2c650409a059b088a3cbea865a6138cd8d92053df28a42f464cc7743350964be",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/09-update-progress.png": "880d4ffe7bb65ef2179e23b5774f3417f6a8973d62816eefa0ef308d4040ef52",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/10-updated.png": "c2ee01e4fe55bc4028f1d6c5f1b9b5334f802941038ef88c36e626279bd25d51",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/11-reopened-0.20.1.png": "bbc3199f448cdbe7852c9c9f94ad1b3d65dd78058d3ac7aec7fc589e3c687658",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/12-updated-registry.png": "c5052cf3902253f481b16539f0187b301923f997bda65a956d0b9a68d088bd83",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/13-final-removal.png": "0a0a71058f9cae6a59fee4c768c0da423840296867ba65782fb9a868c75e42f9",
+    "docs/verification/shiftanything-windows-ax42/soundcraft/14-removal-system-check.png": "52527b373730cb0087ad2de4e60482b7fd2295198c536d82b10d703b47a44397",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/01-msi-preflight.png": "82965bff3c640ce0168425d0c7100c534772af1b7f45a0bb6fb620aeba6dded4",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/02-0.6.0-open.png": "4a169236755da46012283f8a57844b73f4f16fac084945806c704e334f611c3f",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/03-0.6.0-standard-owner.png": "8312d7073d6b9e7332a5c33a3d9ba7f6fdc5c237da9607f494c353455b2016f6",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/04-0.6.1-open.png": "86fbb4dddaae7eac7f8ef715723fb49fb8f50c95e71d0dca7c3005659166f65b",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/05-0.6.1-registered.png": "f58a69cde79788521842bac1733f6dfcc871b5b7c94fa3fe87184a32372266c6",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/06-removed.png": "193d2cb1795f8bbb16d0e4347194a3fdb5b422ef675e8f0e22a84a7279440ca8",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/07-launcher-release-receipt.png": "f4dd48d05b3fa7cf25b7d2464aabd9d1924f8ae52981b8f1302f789899e136eb",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/08-launcher-install.png": "8ee09360eefc875164842c8872a2dd221f96d1b636a52222da825871c6344a48",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/09-launcher-installing.png": "aad5b29ff8227cfd2c4a8bc1b9f9cf614538d6feb8a2909c14abebae70d26e2b",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/10-launcher-first-open.png": "2c03580d489f33261b4b24c1315d4fd950a5ae8ebf7bdbb4ac886201c2515144",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/11-launcher-first-remove.png": "88a82c6cf2654a3d3239d34ef1c4d9de96618c3675c737ed006717751bb85221",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/12-launcher-update-available.png": "ce7e6ad16ddac27d6985f6580b283c2637f6818fe7693f881262fa58207f2e52",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/13-launcher-downloading.png": "cd72f44078f3dc734bfbff86c74c701b8f82b174d4145fee2bce9a00e42b0219",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/14-launcher-updated.png": "4e328f45009787126b844a8976d864a086faf261e4d895d63a017717535fde44",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/15-launcher-reopened-editor.png": "92c9c2a7ae8e506a9fddf8dd7b33b6694628b54e5a0d64e4c288ba488336f369",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/16-launcher-final-remove.png": "6980a3ea55e7d943d0bec9fa1dfe228b7e0d53dcf4fe8f4a96dd6e4ef5a17cc3",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/17-launcher-removal-system-check.png": "389fa3b6d24ae2fe17465734c40ddeb81b6a174ad77b8e40527cdc0c41ad35fe",
+    "docs/verification/shiftanything-windows-ax42/texturecraft/18-launcher-receipt-scope-test.png": "5c280262b10f28a04cbda6b91b7b497bb804202975399c14b5d4123b09b56c9b",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/01-edge-download-warning.png": "2e021a83d7de4bbe2671ff63f7c070975f6bf1dc2919d6598e283aff7dc336b9",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/02-edge-smartscreen-keep.png": "82d61e13ad570262059c99c3da9572c9022faa9441da3bd66910a52051c71216",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/03-setup-opened.png": "54816361fdc3d4ca5ff5a401b4f5b1d693986b83ce5c0b745e34c06694207e19",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/04-install-complete.png": "b1c4580d03ed3ee1f5927327d9baad330ab2aa5c251fb7ee65e5a661a29afe32",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/05-catalog.png": "bb6e96b98d60b663853f34f7d28013d10a756f6914d9fe242a2a92b07344ed6e",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/06-update-available.png": "ecd6dc1079d28be2d6e7f81f2343d1959918b440c9fecb6beda26a1b8a74657e",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/07-update-passive-setup.png": "49f4ac3fffc2f7de01f5d76ad959aa734d4a759d300024c8e1c088d27ab2e1c5",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/08-relaunched.png": "286e8229a1838709b31ffea0baaed8024995a46d2d280d24251276858233f675",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/09-forged-version-rejected.png": "0e26e590d861d8b13397a00b6d0571c7e8a8364c5a6761ac5e91f3cce052eeb6",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/10-uninstall-keep-data.png": "31b4ac5788ee897eca2c76ca5d58b6eedc063709817e5ed4c28b3cf16b3d71eb",
+    "docs/verification/shiftanything-windows-ax42/unsigned-update/11-uninstall-complete.png": "1c7d09a24e5aa310e581f6366ccad25284767b849c7bdfd44bf01e64fae59484",
+    "docs/verification/shiftanything-windows-ax42/windows-desktop.png": "7295d507aa9396ff96129290b84ec99a3f6a418990cfc973c1f544aca50c42de",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/01-authenticode.png": "b27a7a0276e0e996dfc5cc724799edd12bae5aeb6ac4389f0806a7d4677046c0",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/02-msi-identity.png": "9d139219d53b682f6d0762bf4b44455de0b603d153da3ef9bfe99f77152b7f2d",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/03-signtool-controls.png": "b283c7e6a3bb977c35ea56a9f759a0df26b13e22a1b0c22138b606245ed400b9",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/04-standard-user.png": "ac226528f8bd9f9ca96917bbfe255a9730b5123eda2fc429aa04928e51fe534d",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/05-wordcraft-download.png": "fa243c046816fb4391f8507ad100b2c56cb9fc8696b81e971c1d535c7009a7be",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/06-wordcraft-open.png": "c24c612de0ea386c06ba8bf7f2d74bbe8a2fde20853e64c6b0b14171363ae52b",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/07-wordcraft-remove.png": "02bfcf2561b0a73ab4beaf163493b5eba7060d77cd56d5d6ee280b2ea5042a5e",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/08-wordcraft-running-block.png": "adcd45283370ca5a335f93090a688c50a8228cc8e090501adb68c28d5edafc07",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/09-wordcraft-update-download.png": "4bc3c5a807ce9473320d0c425abf8b5952885ce289d73da76ee5f20782ed1ae7",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/10-inventory-refresh-gap.png": "33ea59172234984e66709c525206f4fd7761fa3cd9d3818c280ca7812181ad94",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/11-wordcraft-updated.png": "378bce1b865551aa9a399b71f12d257439b57b4d768b936a89a09e8624455a22",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/12-wordcraft-installed-signature.png": "1f1a44c9e3500eb945505353f36062f5beb32cf2aed9c974224650476cb0ee1a",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/13-wordcraft-clean.png": "9362a09fafc7b94df79c4554afba5e403a4ae40281d357145f7fcb30c0ccbfd5",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/14-drawio-version-gap.png": "e3d6774ddf30220d698f4b74bca3052d47487b167f16a9d85206b8960f558af4",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/15-drawio-registry-version.png": "ec188a132ee89ff287e8be138cb563b9fcccee1b2c936cb38f067e97b6d93938",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/16-keepassxc-open.png": "f84e94141a6ab453714626cd42336d731cd1172a95b86a36cb7ec0632f37a0df",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/17-drawio-open.png": "bdafc1bd7b324293e48d074940a6db19e18c656a96af3e505eea2bcf7f6a4bef",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/18-external-install-records.png": "03f2d8db5bea950d9ea1d7459b56629d07eea0fe19de422f1e133b3343e5aea0",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/19-before-refresh.png": "2dc32d84f410b1da8556ae4f4d3581341ffc866b64ac475d1ff51cd6f87d5084",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/20-after-refresh.png": "5931d51ee93e5b2d81c72e714133a91b64af699b9c124099b9a4c108d8bbace6",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/21-both-updates-complete.png": "d126c068a6e30176138dda9f8d4805b66765397eaf1aed1e3b49b702a82703c2",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/22-installed-signatures.png": "a45d09f45afd9162fb618643a6e3b91dfdd7a192a7d0b3c1acdeb62c8c5195e2",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/23-both-removed.png": "2a78452092e0746dce531353310cc7cf82b6b76be64dc1f0d2485b2b587b1c0d",
+    "docs/verification/shiftanything-windows-ax42/wordcraft-keepassxc-drawio/24-removed-registry-and-data.png": "38df5831d7696d6cb543bbd7d4b9232562480e4955f561a5e50000ebfc7d5775"
+   }
+  },
+  {
+   "motivo": "6 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Disegni dell'app fatti dal test egui (il README dice «schermate della nostra app, senza materiale di terzi»). Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/tradurre-kit-e-shifter/kits-designer-fr.png": "3ec51e1483f2f1b1b7f6e7b1ad04e8892b803a443674c93c7feee094525314e6",
+    "docs/verification/tradurre-kit-e-shifter/kits-designer-ru.png": "c5cedbf597dc1e0f8a5bfa391902ad810982d43dd83ab9c4ad67c43cdad1ae16",
+    "docs/verification/tradurre-kit-e-shifter/kits-designer-zh-CN.png": "fa3e14ee83479474d16db40214394d20222840a40d973cd22b95e6375657b234",
+    "docs/verification/tradurre-kit-e-shifter/shifter-photoshop-fr.png": "c07c046d9509c82d14249afc34479df95ff5de26511b05045cca43708a169783",
+    "docs/verification/tradurre-kit-e-shifter/shifter-photoshop-ru.png": "70c8bf02d96bf23d6dbf52e4cbb7580952d2b92c9cb020b36bc07b70f00d2173",
+    "docs/verification/tradurre-kit-e-shifter/shifter-photoshop-zh-CN.png": "d0b3375e76786920244a913c74843094283ee152a47ff591550601335138d37f"
+   }
+  },
+  {
+   "motivo": "9 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Prove su VM Windows (il README parla solo di Windows). Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/uac-no-66/0-prima-rimozione-1603-muta.png": "424d5efa5b8bb26c9e70e369351cc272f7947e88617d2dc2e200793294f527a0",
+    "docs/verification/uac-no-66/1-install-conferma.png": "6a8670b5061db27789a3cdb3fcd966fab67fde4d8936ba07f2d27c7ca68a2bd6",
+    "docs/verification/uac-no-66/2-install-uac-solo-no.png": "15ba8a1eeacaafad2f2992fca257e2818660250050e8555d0807334a178be4ab",
+    "docs/verification/uac-no-66/3-install-dopo-no.png": "7d366e11279cc611799eaad499f712e1f39a3ff9c86a2a5bb8f8322512b5802b",
+    "docs/verification/uac-no-66/4-install-uac-si.png": "2c4b4e6ceb059cc293b929f8dde56db04f7e20f09c3c1a70efba496ad1ca84d6",
+    "docs/verification/uac-no-66/5-install-dopo-si.png": "be3b5408d76fa734e2a962f1fbaaf4d78ebae3ba267b72dfc08dff42feb108b7",
+    "docs/verification/uac-no-66/6-rimozione-uac.png": "65cf921d9974ba4e645608b790258cf1d66ccdef7a083db2906faf70cdad154c",
+    "docs/verification/uac-no-66/7-rimozione-dopo-no.png": "da5cffa0e79c5459fff311407c8a7484d8f78c15f66b16a641447570b092a207",
+    "docs/verification/uac-no-66/8-rimozione-dopo-si.png": "4dd39114ea6536b82e3e77447029e23c0f03d1a7511b2d637d1b226a5b9dc3d7"
+   }
+  },
+  {
+   "motivo": "2 immagini già nel ramo base prima del controllo (#108), con la misura di uno schermo ma senza segni di macOS nei metadati né i tre pallini di una finestra macOS. Il README della cartella parla di Linux e cita anche macOS: le immagini di Mac sono state tolte dalla storia, queste no. Non rilette una per una per questo ticket.",
+   "regole": [
+    "schermo"
+   ],
+   "file": {
+    "docs/verification/umi-ocr-linux-11/current.png": "cf24658530c90f97f1a5b27f9d95774e3d14eb61149e4ce871e1eae4f390a34f",
+    "docs/verification/umi-ocr-linux-11/previous.png": "842c8110f2b4e4e99057c493f8563aed0d4a68b74d5cf4c983dbd16662747851"
+   }
+  },
+  {
+   "motivo": "Icone 128×128 dei pacchetti Flathub di Zettlr e LibreCAD (grafica di terzi, non una cattura): il profilo colore è quello del programma con cui l'autore ha esportato l'icona.",
+   "regole": [
+    "macos"
+   ],
+   "terze": true,
+   "fonte": "https://flathub.org/apps/com.zettlr.Zettlr",
+   "file": {
+    "docs/verification/pro-371-flathub-lot8/evidence/zettlr/package-icon.png": "ad4dd362f3c30d9318895d8d1ea30cf78d8283d55c661fb94c00f57e9c6e41ee",
+    "docs/verification/pro-371-flathub-lot9/evidence/librecad/package-icon.png": "b2149ae3e086a2e5b1d23ed9861cd823098cc6761922b09fe192db9e26952411"
+   }
+  }
+ ]
+}

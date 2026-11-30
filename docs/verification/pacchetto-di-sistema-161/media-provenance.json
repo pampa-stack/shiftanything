@@ -1,0 +1,25 @@
+{
+  "catture": [
+    {
+      "file": "card-from-sources.png",
+      "sha256": "2ee5292dd78ee0ea7ed004504385b06bf421905cd2ef4e50354db19f13272e0e",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb senza gestore di finestre, finestra del launcher (build di debug), guest Ubuntu 24.04 usa e getta, ritaglio alla sola finestra"
+    },
+    {
+      "file": "card-origin-unknown.png",
+      "sha256": "2825d2001b1801a7a21c9e2fda0c3e44ff30ca7846ca20b720f77b8c1f62ca30",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb senza gestore di finestre, finestra del launcher (build di debug), guest Ubuntu 24.04 usa e getta, ritaglio alla sola finestra"
+    },
+    {
+      "file": "menu-uninstall-off.png",
+      "sha256": "7dada111a11179acf0074e9022c169375e6cc738b10ea2d7c469fe65462bd68a",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb senza gestore di finestre, finestra del launcher (build di debug), guest Ubuntu 24.04 usa e getta, ritaglio alla sola finestra"
+    }
+  ]
+}

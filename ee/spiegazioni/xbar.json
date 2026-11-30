@@ -1,0 +1,571 @@
+{
+ "checked": {
+  "commit": "3a8508a6191735999a963a596f226485ed0e6295",
+  "content_sha256": "5d96d34633360662fbe43cc307b3d12c8f454396121db5b9473d8a8febab618f"
+ },
+ "commit": "3a8508a6191735999a963a596f226485ed0e6295",
+ "faq": [
+  {
+   "answer": {
+    "en": "It shows in the Mac menu bar the output of small programs called plugins.",
+    "it": "Serve a mostrare nella barra dei menu del Mac il risultato di piccoli programmi chiamati plugin."
+   },
+   "cites": [
+    {
+     "blob": "fb392aa5897aabaf73a994b18b7f3e5a9e0bcb55",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "xbar (the BitBar reboot) lets you put the output from any script/program in your macOS menu bar."
+    },
+    {
+     "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+     "lines": "32",
+     "path": "pkg/plugins/plugin.go",
+     "quote": "Plugin is a single executable xbar plugin."
+    }
+   ],
+   "question": {
+    "en": "What is xbar for?",
+    "it": "A cosa serve xbar?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Plugins and their variable files live in a folder on your Mac, from which xbar reads and into which it saves.",
+    "it": "I plugin e i file delle loro variabili stanno in una cartella del tuo Mac, da cui xbar legge e in cui salva."
+   },
+   "cites": [
+    {
+     "blob": "fb392aa5897aabaf73a994b18b7f3e5a9e0bcb55",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "The plugin directory is folder on your Mac where the plugins live"
+    },
+    {
+     "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+     "lines": "188",
+     "path": "pkg/plugins/plugin.go",
+     "quote": "p.Variables, err = p.loadVariablesAsEnvVars()"
+    },
+    {
+     "blob": "485f31fb0eacf41996f43a514fd78c4f3efcee65",
+     "lines": "271",
+     "path": "app/plugins_service.go",
+     "quote": "return plugins.SaveVariableValues(pluginDirectory, installedPluginPath, values)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS Catalina 10.15 or later; then you download the latest release.",
+    "it": "Serve un Mac con macOS Catalina 10.15 o una versione più recente; poi si scarica l'ultima release."
+   },
+   "cites": [
+    {
+     "blob": "fb392aa5897aabaf73a994b18b7f3e5a9e0bcb55",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "requires macOS Catalina or newer (>= 10.15)"
+    },
+    {
+     "blob": "fb392aa5897aabaf73a994b18b7f3e5a9e0bcb55",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "Download latest xbar release"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "xbar",
+ "model": "claude-haiku-5-5",
+ "release": "v2.1.7-beta",
+ "repo": "https://github.com/matryer/xbar",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "328",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "func (p *Plugin) refresh(ctx context.Context) error {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "329",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "commandCtx, cancel := context.WithTimeout(ctx, p.Timeout)"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "356",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "p.Items, err = p.parseOutput(ctx, filepath.Base(p.Command), &stdout)"
+      }
+     ],
+     "text": {
+      "en": "`refresh` runs the command with a context that expires after `Timeout`, then passes stdout to `parseOutput`.",
+      "it": "`refresh` esegue il comando con un contesto che scade dopo `Timeout`, poi passa lo stdout a `parseOutput`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "186",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "func (p *Plugin) Run(ctx context.Context) {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "196",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "// cycle loop"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "218",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "// refresh (reexecutation) loop"
+      }
+     ],
+     "text": {
+      "en": "`Run` starts two goroutines: one handles the cycle of the entries, the other the periodic refreshes.",
+      "it": "`Run` avvia due goroutine: una gestisce il ciclo delle voci, l'altra i refresh periodici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "417f91f74d0a938de5acd247dc6019c85a8d6ad5",
+       "lines": "29",
+       "path": "pkg/plugins/refresh_interval.go",
+       "quote": "func (r RefreshInterval) Duration() time.Duration {"
+      },
+      {
+       "blob": "417f91f74d0a938de5acd247dc6019c85a8d6ad5",
+       "lines": "43",
+       "path": "pkg/plugins/refresh_interval.go",
+       "quote": "return 1 * time.Minute"
+      }
+     ],
+     "text": {
+      "en": "`Duration` turns a `RefreshInterval` into a duration and uses one minute for unrecognized units.",
+      "it": "`Duration` converte un `RefreshInterval` in una durata e usa un minuto per le unità non riconosciute."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "cbc75a2bfa8cde3174186996b429df3cc56ed2a7",
+       "lines": "9",
+       "path": "app/menu_parser.go",
+       "quote": "\"github.com/matryer/xbar/pkg/plugins\""
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "1",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "package plugins"
+      }
+     ],
+     "text": {
+      "en": "The graphical app uses a separate library for plugins, which sits in the pkg folder.",
+      "it": "L'app grafica usa una libreria separata per i plugin, che sta nella cartella pkg."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "335",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "cmd.Dir = filepath.Dir(p.Command)"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "339",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "cmd.Env = append(cmd.Env, p.Variables...)"
+      }
+     ],
+     "text": {
+      "en": "Each plugin runs as a separate process, in its own folder and with its own variables.",
+      "it": "Ogni plugin gira come processo separato, nella sua cartella e con le sue variabili."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d50e28e238b1946a58d69ae33fec096983e052c6",
+       "lines": "25",
+       "path": "pkg/plugins/installed_plugins.go",
+       "quote": "const disabledPluginExtension = \".off\""
+      },
+      {
+       "blob": "d50e28e238b1946a58d69ae33fec096983e052c6",
+       "lines": "76",
+       "path": "pkg/plugins/installed_plugins.go",
+       "quote": "enabled := !strings.HasSuffix(file.Name(), disabledPluginExtension)"
+      }
+     ],
+     "text": {
+      "en": "Plugin state is read from file names: the .off suffix marks a plugin as turned off.",
+      "it": "Lo stato dei plugin si legge dai nomi dei file: il suffisso .off indica un plugin disattivato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "10",
+       "path": "app/frontend/src/styles.css",
+       "quote": "font-family: -apple-system,BlinkMacSystemFont"
+      },
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "12",
+       "path": "app/frontend/src/styles.css",
+       "quote": "font-size: 13px;"
+      }
+     ],
+     "text": {
+      "en": "In `styles.css` the html rule sets the system font and a 13px size.",
+      "it": "In `styles.css` la regola html fissa il font di sistema e una dimensione di 13px."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21999b81ae2c64d967f489e7aa5e10dca51d6943",
+       "lines": "10",
+       "path": "app/frontend/tailwind.config.js",
+       "quote": "darkMode: 'media',"
+      },
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "15",
+       "path": "app/frontend/src/styles.css",
+       "quote": "@media (prefers-color-scheme: dark) {"
+      }
+     ],
+     "text": {
+      "en": "`darkMode` in tailwind.config.js is set to `media`, so dark mode follows the system preference.",
+      "it": "`darkMode` in tailwind.config.js è impostato su `media`, quindi la modalità scura segue la preferenza del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21999b81ae2c64d967f489e7aa5e10dca51d6943",
+       "lines": "15",
+       "path": "app/frontend/tailwind.config.js",
+       "quote": "gray: colors.trueGray,"
+      },
+      {
+       "blob": "21999b81ae2c64d967f489e7aa5e10dca51d6943",
+       "lines": "16",
+       "path": "app/frontend/tailwind.config.js",
+       "quote": "blue: colors.blue,"
+      },
+      {
+       "blob": "21999b81ae2c64d967f489e7aa5e10dca51d6943",
+       "lines": "19",
+       "path": "app/frontend/tailwind.config.js",
+       "quote": "yellow: colors.yellow,"
+      }
+     ],
+     "text": {
+      "en": "`colors` in tailwind.config.js replaces the default palette with five families: gray, blue, black, white and yellow.",
+      "it": "`colors` in tailwind.config.js sostituisce la palette predefinita con cinque famiglie: gray, blue, black, white e yellow."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "10",
+       "path": "app/frontend/src/styles.css",
+       "quote": "font-family: -apple-system,BlinkMacSystemFont"
+      },
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "12",
+       "path": "app/frontend/src/styles.css",
+       "quote": "font-size: 13px;"
+      }
+     ],
+     "text": {
+      "en": "The interface uses the Mac system font, with text at 13 pixels.",
+      "it": "L'interfaccia usa il carattere di sistema del Mac, con testi di 13 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "15",
+       "path": "app/frontend/src/styles.css",
+       "quote": "@media (prefers-color-scheme: dark) {"
+      },
+      {
+       "blob": "af7b91606f2176d1c3785851151d796974534fb9",
+       "lines": "17",
+       "path": "app/frontend/src/styles.css",
+       "quote": "background-color: rgb(24,24,28,0.5);"
+      },
+      {
+       "blob": "21999b81ae2c64d967f489e7aa5e10dca51d6943",
+       "lines": "10",
+       "path": "app/frontend/tailwind.config.js",
+       "quote": "darkMode: 'media',"
+      }
+     ],
+     "text": {
+      "en": "With the system dark theme, the app background turns dark.",
+      "it": "Con il tema scuro del sistema, lo sfondo dell'app diventa scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0a8be550076bc2e53323f7edd4e9aac9344a2573",
+       "lines": "5",
+       "path": "pkg/plugins/colors.go",
+       "quote": "var colorRegexp = regexp.MustCompile("
+      },
+      {
+       "blob": "0a8be550076bc2e53323f7edd4e9aac9344a2573",
+       "lines": "7",
+       "path": "pkg/plugins/colors.go",
+       "quote": "var namedColors = map[string]string{"
+      },
+      {
+       "blob": "cbc75a2bfa8cde3174186996b429df3cc56ed2a7",
+       "lines": "82",
+       "path": "app/menu_parser.go",
+       "quote": "menuItem.RGBA = item.Params.Color"
+      }
+     ],
+     "text": {
+      "en": "Plugin text colors can be hex codes or English color names.",
+      "it": "I colori dei testi dei plugin possono essere codici esadecimali o nomi di colore in inglese."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "33",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "type Plugin struct {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "163",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "func NewPlugin(command string) *Plugin {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "174",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "p.RefreshInterval, err = ParseFilenameInterval(filename)"
+      },
+      {
+       "blob": "417f91f74d0a938de5acd247dc6019c85a8d6ad5",
+       "lines": "113",
+       "path": "pkg/plugins/refresh_interval.go",
+       "quote": "func ParseFilenameInterval(filename string) (RefreshInterval, error) {"
+      }
+     ],
+     "text": {
+      "en": "The `Plugin` type holds the command, the items and the interval; `NewPlugin` takes the interval from the file name with `ParseFilenameInterval`.",
+      "it": "Il tipo `Plugin` raccoglie comando, voci e intervallo; `NewPlugin` ricava l'intervallo dal nome del file con `ParseFilenameInterval`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "131",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "func Dir(path string) (Plugins, error) {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "140",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "// ignore .dot files"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "151",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "if !IsPluginEnabled(filename) {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "156",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "plugins = append(plugins, NewPlugin(command))"
+      }
+     ],
+     "text": {
+      "en": "`Dir` creates a `Plugin` for each file in the folder, skipping dot files and those disabled through `IsPluginEnabled`.",
+      "it": "`Dir` crea un `Plugin` per ogni file della cartella, saltando i file con punto iniziale e quelli disabilitati tramite `IsPluginEnabled`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d50e28e238b1946a58d69ae33fec096983e052c6",
+       "lines": "54",
+       "path": "pkg/plugins/installed_plugins.go",
+       "quote": "func GetInstalledPlugins(pluginDirectory string) ([]InstalledPlugin, error) {"
+      },
+      {
+       "blob": "d50e28e238b1946a58d69ae33fec096983e052c6",
+       "lines": "55",
+       "path": "pkg/plugins/installed_plugins.go",
+       "quote": "files, err := ioutil.ReadDir(pluginDirectory)"
+      },
+      {
+       "blob": "d50e28e238b1946a58d69ae33fec096983e052c6",
+       "lines": "66",
+       "path": "pkg/plugins/installed_plugins.go",
+       "quote": "if file.IsDir() {"
+      },
+      {
+       "blob": "d50e28e238b1946a58d69ae33fec096983e052c6",
+       "lines": "93",
+       "path": "pkg/plugins/installed_plugins.go",
+       "quote": "sort.Slice(installedPlugins, func(i, j int) bool {"
+      }
+     ],
+     "text": {
+      "en": "`GetInstalledPlugins` reads the folder with `ReadDir`, skips subfolders and sorts the results by name.",
+      "it": "`GetInstalledPlugins` legge la cartella con `ReadDir`, salta le sottocartelle e ordina i risultati per nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cbc75a2bfa8cde3174186996b429df3cc56ed2a7",
+       "lines": "23",
+       "path": "app/menu_parser.go",
+       "quote": "func (m MenuParser) ParseItems(ctx context.Context, items []*plugins.Item) *menu.Menu {"
+      },
+      {
+       "blob": "cbc75a2bfa8cde3174186996b429df3cc56ed2a7",
+       "lines": "29",
+       "path": "app/menu_parser.go",
+       "quote": "if item.Params.Separator {"
+      },
+      {
+       "blob": "cbc75a2bfa8cde3174186996b429df3cc56ed2a7",
+       "lines": "30",
+       "path": "app/menu_parser.go",
+       "quote": "theMenu.Append(menu.Separator())"
+      }
+     ],
+     "text": {
+      "en": "`ParseItems` builds a menu and adds a separator when the `Separator` parameter is set.",
+      "it": "`ParseItems` costruisce un menu e aggiunge un separatore quando il parametro `Separator` è presente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "32",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "Plugin is a single executable xbar plugin."
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "356",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "p.Items, err = p.parseOutput(ctx, filepath.Base(p.Command), &stdout)"
+      }
+     ],
+     "text": {
+      "en": "xbar runs small external programs, called plugins, and uses their output to build the menu entries.",
+      "it": "xbar esegue piccoli programmi esterni, chiamati plugin, e usa il loro output per costruire le voci del menu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "417f91f74d0a938de5acd247dc6019c85a8d6ad5",
+       "lines": "14",
+       "path": "pkg/plugins/refresh_interval.go",
+       "quote": "// defaultRefreshInterval is the interval at which plugins will refresh"
+      },
+      {
+       "blob": "417f91f74d0a938de5acd247dc6019c85a8d6ad5",
+       "lines": "18",
+       "path": "pkg/plugins/refresh_interval.go",
+       "quote": "Unit: \"minutes\","
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "174",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "p.RefreshInterval, err = ParseFilenameInterval(filename)"
+      }
+     ],
+     "text": {
+      "en": "Each plugin runs again on its own, by default every minute, or at an interval written in its file name.",
+      "it": "Ogni plugin si riesegue da solo, di default ogni minuto, oppure secondo un intervallo scritto nel nome del file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "364",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "func (p *Plugin) OnErr(err error) {"
+      },
+      {
+       "blob": "7865870c41ad0ab3fa84720dfa93c7cdd4981d70",
+       "lines": "371",
+       "path": "pkg/plugins/plugin.go",
+       "quote": "p.Items.ExpandedItems = p.stringToItems(err.Error())"
+      }
+     ],
+     "text": {
+      "en": "If a plugin fails, the error message is placed among the entries of that plugin.",
+      "it": "Se un plugin fallisce, il messaggio di errore viene messo tra le voci di quel plugin."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.1.7-beta"
+}

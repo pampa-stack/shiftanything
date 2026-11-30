@@ -93,6 +93,12 @@ fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
         Os::Linux if artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some() => &[PackageKind::TarGzFolder],
+        Os::Linux
+            if platform.arch == artcraft_launcher_core::Arch::X64
+                && artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == PackageKind::Deb) =>
+        {
+            &[PackageKind::Deb]
+        }
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
         Os::Linux => return None,
         _ => platform.download_kinds(),
@@ -295,7 +301,7 @@ impl NativeState {
                                 .zip(release.version.as_ref())
                                 .is_some_and(|(old, new)| artcraft_launcher_core::version::is_update(new, old))
                     });
-                InventoryEntry {
+                let mut entry = InventoryEntry {
                     id: app.id.into(),
                     detected: self.detected.contains_key(app.id),
                     installed: installed.is_some(),
@@ -307,8 +313,11 @@ impl NativeState {
                     installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
+                    left_alone: None,
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
-                }
+                };
+                entry.note_left_alone(installed);
+                entry
             })
             .collect();
         for id in artcraft_launcher_core::flathub::IDS {
@@ -327,6 +336,7 @@ impl NativeState {
                     installed_version: state.installed_version_label,
                     latest_version: None,
                     newer_without_package: None,
+                    left_alone: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
@@ -745,6 +755,29 @@ mod tests {
         }
     }
 
+    /// The Debian packages of the AX42 lot are offered on Linux x64 only, and only the file with a receipt.
+    #[test]
+    fn the_window_offers_a_lot_debian_package_on_linux_x64_only() {
+        use artcraft_launcher_core::linux_lot::RECIPES;
+        use artcraft_launcher_core::release::parse_github_release;
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let recipe = RECIPES.iter().find(|recipe| recipe.kind == PackageKind::Deb).unwrap();
+        let app = CraftApp::by_id(recipe.id).unwrap();
+        let receipt = artcraft_launcher_core::linux_lot::receipts_of(recipe.id).next().unwrap();
+        let release_of = |name: &str| {
+            let url = format!("https://github.com/{}/releases/download/{}/{name}", recipe.repo, receipt.tag);
+            let json = serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": name, "size": receipt.size, "browser_download_url": url}]});
+            parse_github_release(&json.to_string(), recipe.repo).unwrap()
+        };
+        assert_eq!(compatible_asset(app, linux, &release_of(&receipt.name)).map(|asset| asset.name.as_str()), Some(receipt.name.as_str()));
+        // Not on another processor or system, and not a file without a receipt.
+        for platform in [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::Windows, arch: Arch::X64 }] {
+            assert!(compatible_asset(app, platform, &release_of(&receipt.name)).is_none(), "{platform:?}");
+        }
+        assert!(compatible_asset(app, linux, &release_of("other_amd64.deb")).is_none());
+    }
+
     #[test]
     fn the_window_offers_umi_ocrs_reviewed_archive_on_linux_x64_only() {
         let receipt = &artcraft_launcher_core::pending::UMI_OCR_ARCHIVES[1];
@@ -793,6 +826,7 @@ mod tests {
             installed_version: None,
             latest_version: Some("33.0.3".into()),
             newer_without_package: None,
+            left_alone: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -810,6 +844,7 @@ mod tests {
                 installed_version: Some("33.0.2".into()),
                 latest_version: None,
                 newer_without_package: None,
+                left_alone: None,
                 job: None,
             },
         );
@@ -825,11 +860,14 @@ mod tests {
         let designcraft = CraftApp::by_id("designcraft").unwrap();
         let untested = CraftApp::by_id("kopia").unwrap();
         let image = |name: &str| Release { assets: vec![Asset { name: name.into(), ..Default::default() }], ..Default::default() };
-        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_some());
+        // PhotoCraft's and DesignCraft's Linux AppImages go by receipts since #123: the reviewed releases.
+        let reviewed = |app: &CraftApp, tag: &str| artcraft_launcher_core::release::release_from_sums(app.repo, tag, &[]);
+        assert!(compatible_asset(photo, platform, &reviewed(photo, "v0.23.1")).is_some());
+        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_none(), "no receipt, no AppImage");
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.deb")).is_none());
         assert!(compatible_asset(photo, Platform { arch: Arch::Arm64, ..platform }, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
-        assert!(compatible_asset(designcraft, platform, &image("designcraft-0.21.1-linux-x86_64.AppImage")).is_some());
+        assert!(compatible_asset(designcraft, platform, &reviewed(designcraft, "v0.21.1")).is_some());
         assert!(compatible_asset(untested, platform, &image("kopia-0.23.1-linux-x86_64.AppImage")).is_none());
         for (id, tag) in [("dust3d", "1.1.6"), ("invoke-community", "v1.8.5"), ("openwork-desktop", "v0.18.73"), ("rawtherapee", "5.13")] {
             let app = CraftApp::by_id(id).unwrap();

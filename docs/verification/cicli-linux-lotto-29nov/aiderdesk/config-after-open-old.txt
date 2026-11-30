@@ -1,0 +1,3 @@
+aider-desk
+shift-synthetic
+xfce4

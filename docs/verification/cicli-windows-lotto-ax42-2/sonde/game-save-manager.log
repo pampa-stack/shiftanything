@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE RGSM_1.8.0_x64_en-US.msi bytes=12746752 sha256=55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449
+PROP UpgradeCode={62680780-22B5-5B2C-B3D7-01A3CBD77046}
+PROP ALLUSERS=1
+PROP Manufacturer=game-save-manager
+PROP ProductCode={2D5006FD-DA48-4D4F-B3EE-92F26441E54C}
+PROP ProductName=RGSM
+PROP ProductVersion=1.8.0
+MSIEXEC_INSTALL_EXIT=0
+REG {2D5006FD-DA48-4D4F-B3EE-92F26441E54C} | DisplayName=RGSM | Publisher=game-save-manager | DisplayVersion=1.8.0 | InstallLocation=C:\Program Files\RGSM\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\RGSM
+EXE rgsm.exe FileVersion=1.8.0 Signed=NotSigned
+LNK RGSM.lnk -> C:\Program Files\RGSM\rgsm.exe
+LNK RGSM.lnk -> C:\Program Files\RGSM\rgsm.exe
+MSIEXEC_REMOVE {2D5006FD-DA48-4D4F-B3EE-92F26441E54C} EXIT=0
+LEFT 0 uninstall records

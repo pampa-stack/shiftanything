@@ -13,6 +13,7 @@ non viene mai eseguito né seguito. Esce con 1 se una frase è assente o se la c
 
 import argparse
 import html
+import http.client
 import ipaddress
 import json
 import re
@@ -77,10 +78,52 @@ def normalizza(testo):
     return re.sub(r"\s+", " ", testo).strip().lower()
 
 
-def testo_visibile(contenuto):
+class _Collegamenti(HTMLParser):
+    """Collegamenti `<a href>` della pagina con il testo dell'ancora (per seguire la documentazione ufficiale, #85)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.voci = []
+        self._corrente = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._corrente = [dict(attrs).get("href") or "", []]
+
+    def handle_data(self, data):
+        if self._corrente is not None:
+            self._corrente[1].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._corrente is not None:
+            href, testo = self._corrente
+            if href:
+                self.voci.append((href, re.sub(r"\s+", " ", " ".join(testo)).strip()))
+            self._corrente = None
+
+
+def collegamenti(contenuto, base):
+    """[(url assoluto https senza frammento, testo dell'ancora)] dei collegamenti della pagina."""
+    parser = _Collegamenti()
+    parser.feed(contenuto)
+    risultato, viste = [], set()
+    for href, testo in parser.voci:
+        url = urllib.parse.urldefrag(urllib.parse.urljoin(base, href))[0]
+        if urllib.parse.urlsplit(url).scheme == "https" and url not in viste:
+            viste.add(url)
+            risultato.append((url, testo[:120]))
+    return risultato
+
+
+def testo_visibile_grezzo(contenuto):
+    """Testo visibile della pagina con le maiuscole e la punteggiatura com'erano, spazi ridotti a uno (per far leggere i passaggi al lettore)."""
     parser = _Testo()
     parser.feed(contenuto)
-    return normalizza(" ".join(parser.parts))
+    return re.sub(r"\s+", " ", html.unescape(" ".join(parser.parts))).strip()
+
+
+def testo_visibile(contenuto):
+    return normalizza(testo_visibile_grezzo(contenuto))
 
 
 def frase_presente(frase, testo):
@@ -109,6 +152,16 @@ class _SoloHttps(urllib.request.HTTPRedirectHandler):
 
 def scarica(url):
     """Testo visibile normalizzato della pagina, oppure ValueError con il motivo."""
+    return normalizza(scarica_grezzo(url))
+
+
+def scarica_grezzo(url):
+    """Testo visibile della pagina con maiuscole e punteggiatura (non normalizzato), oppure ValueError con il motivo."""
+    return scarica_con_collegamenti(url)[0]
+
+
+def scarica_con_collegamenti(url):
+    """(testo visibile non normalizzato, collegamenti della pagina) oppure ValueError con il motivo."""
     parti = urllib.parse.urlsplit(url)
     if parti.scheme != "https" or not parti.hostname:
         raise ValueError("fonte non https")
@@ -125,6 +178,8 @@ def scarica(url):
                 raise ValueError(f"HTTP {error.code}") from error
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise ValueError(f"rete: {getattr(error, 'reason', error)}") from error
+        except http.client.HTTPException as error:  # indirizzo con caratteri non validi, risposta malformata
+            raise ValueError(f"rete: {error}") from error
     raise ValueError("pagina non letta")
 
 
@@ -139,17 +194,19 @@ def _leggi(opener, richiesta):
         codifica = risposta.headers.get_content_charset() or "utf-8"
     contenuto = grezzo.decode(codifica, errors="replace")
     if "json" in tipo or "markdown" in tipo or "text/plain" in tipo:
-        return normalizza(contenuto)
-    return testo_visibile(contenuto)
+        return re.sub(r"\s+", " ", contenuto).strip(), []
+    return testo_visibile_grezzo(contenuto), collegamenti(contenuto, richiesta.full_url)
 
 
 def controlla(righe, scarica_pagina=scarica, pausa=PAUSA, dormi=time.sleep):
-    """Per ogni riga di fonti.json: `letta`, `frase-assente` o `non-leggibile`. Una richiesta per pagina."""
+    """Per ogni riga di fonti.json: `letta`, `frase-assente` o `non-leggibile`. Una richiesta per pagina.
+    Una riga con `state: unverified` («non trovata», #85) non ha frase: è `letta` se ogni pagina di `pages_read` si scarica con
+    oltre 400 caratteri di testo, altrimenti `non-leggibile`."""
     pagine = {}
     ultimo = {}
     esiti = []
-    for riga in righe:
-        url = riga["source"]
+
+    def pagina_di(url):
         if url not in pagine:
             host = urllib.parse.urlsplit(url).hostname or ""
             attesa = pausa - (time.monotonic() - ultimo.get(host, -1e9))
@@ -160,16 +217,26 @@ def controlla(righe, scarica_pagina=scarica, pausa=PAUSA, dormi=time.sleep):
             except ValueError as error:
                 pagine[url] = error
             ultimo[host] = time.monotonic()
-        pagina = pagine[url]
-        if isinstance(pagina, ValueError):
-            esito, motivo = "non-leggibile", str(pagina)
-        elif frase_presente(riga["quote"], pagina):
-            esito, motivo = "letta", ""
-        elif len(pagina) < 400:
-            esito, motivo = "non-leggibile", "pagina quasi vuota (costruita con JavaScript?)"
+        return pagine[url]
+
+    for riga in righe:
+        url = riga["source"]
+        if riga.get("state") == "unverified":
+            lette = [pagina_di(u) for u in riga.get("pages_read") or [url]]
+            guaste = [p for p in lette if isinstance(p, ValueError) or len(p) < 400]
+            esito, motivo = ("non-leggibile", "una pagina letta non si riscarica o è quasi vuota") if guaste else ("letta", "")
         else:
-            esito, motivo = "frase-assente", "pagina letta, frase non trovata"
-        esiti.append({"profile": riga["profile"], "feature": riga["feature"], "source": url, "esito": esito, "motivo": motivo})
+            pagina = pagina_di(url)
+            if isinstance(pagina, ValueError):
+                esito, motivo = "non-leggibile", str(pagina)
+            elif frase_presente(riga["quote"], pagina):
+                esito, motivo = "letta", ""
+            elif len(pagina) < 400:
+                esito, motivo = "non-leggibile", "pagina quasi vuota (costruita con JavaScript?)"
+            else:
+                esito, motivo = "frase-assente", "pagina letta, frase non trovata"
+        esiti.append({"profile": riga["profile"], "feature": riga["feature"], "source": url, "esito": esito, "motivo": motivo,
+                      **({"app_id": riga["app_id"]} if "app_id" in riga else {})})
     return esiti
 
 

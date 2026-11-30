@@ -1,0 +1,565 @@
+{
+ "checked": {
+  "commit": "c0abd9322d0a67e200434baacc662e9c7cde1389",
+  "content_sha256": "054f7d042362ffac4df5d81429d434f69ac0ad3ca7b18254bfabcf39344072c6"
+ },
+ "commit": "c0abd9322d0a67e200434baacc662e9c7cde1389",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you sign in to your apps with a passkey, without a password. Apps can hand sign-in over to Pocket ID instead of managing passwords on their own.",
+    "it": "Serve a far accedere alle proprie app con una passkey, senza password. Le app possono delegare l'accesso a Pocket ID invece di gestire da sole le password."
+   },
+   "cites": [
+    {
+     "blob": "2f4355669c2b2841af4c0b6179cf9210abb5a232",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "that lets users sign in to your applications with passkeys"
+    },
+    {
+     "blob": "2f4355669c2b2841af4c0b6179cf9210abb5a232",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "what makes Pocket ID special is that it only supports"
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The database is PostgreSQL if the connection string starts with the postgres prefix, otherwise SQLite. Pocket ID asks GitHub for the latest version, unless the version check is turned off with VERSION_CHECK_DISABLED. By default, icons for OIDC clients come from the jsDelivr CDN, an external service.",
+    "it": "Il database è PostgreSQL se la stringa di connessione inizia con il prefisso postgres, altrimenti SQLite. Pocket ID chiede a GitHub l'ultima versione disponibile, a meno che il controllo di versione sia disattivato con VERSION_CHECK_DISABLED. Di default le icone dei client OIDC arrivano dal CDN jsDelivr, un servizio esterno."
+   },
+   "cites": [
+    {
+     "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+     "lines": "299",
+     "path": "backend/internal/common/env_config.go",
+     "quote": "strings.HasPrefix(config.DbConnectionString, \"postgres://\")"
+    },
+    {
+     "blob": "838236823deba9f94492db37098c640c98959f93",
+     "lines": "38",
+     "path": "backend/internal/environment/service.go",
+     "quote": "if common.EnvConfig.VersionCheckDisabled {"
+    },
+    {
+     "blob": "838236823deba9f94492db37098c640c98959f93",
+     "lines": "19",
+     "path": "backend/internal/environment/service.go",
+     "quote": "versionCheckURL = \"https://api.github.com/repos/pocket-id/pocket-id/releases/latest\""
+    },
+    {
+     "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+     "lines": "427",
+     "path": "backend/internal/common/env_config.go",
+     "quote": "config.IconLibraryURL = DefaultIconLibraryURL"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server to run it: the README names Docker as the easiest and recommended way. You must set ENCRYPTION_KEY to at least 16 bytes. The default value of APP_URL is localhost on port 1411, and Pocket ID checks its format.",
+    "it": "Serve un server dove farla girare: il README indica Docker come modo più semplice e consigliato. Bisogna impostare ENCRYPTION_KEY con almeno 16 byte. Il valore predefinito di APP_URL è localhost sulla porta 1411, e Pocket ID ne controlla il formato."
+   },
+   "cites": [
+    {
+     "blob": "2f4355669c2b2841af4c0b6179cf9210abb5a232",
+     "lines": "24",
+     "path": "README.md",
+     "quote": "The easiest and recommended way is to use Docker."
+    },
+    {
+     "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+     "lines": "232",
+     "path": "backend/internal/common/env_config.go",
+     "quote": "ENCRYPTION_KEY must be at least 16 bytes long"
+    },
+    {
+     "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+     "lines": "398",
+     "path": "backend/internal/common/env_config.go",
+     "quote": "validateURLWithoutPath(config.AppURL, \"APP_URL\")"
+    },
+    {
+     "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+     "lines": "45",
+     "path": "backend/internal/common/env_config.go",
+     "quote": "\"http://localhost:1411\""
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "pocket-id",
+ "model": "claude-haiku-5-5",
+ "release": "v2.19.3",
+ "repo": "https://github.com/pocket-id/pocket-id",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "22bbd2e236c09b32d053ed3dffa78bc0d1f84e8f",
+       "lines": "53",
+       "path": "backend/internal/bootstrap/db_bootstrap.go",
+       "quote": "func ConnectDatabase(ctx context.Context)"
+      },
+      {
+       "blob": "22bbd2e236c09b32d053ed3dffa78bc0d1f84e8f",
+       "lines": "57",
+       "path": "backend/internal/bootstrap/db_bootstrap.go",
+       "quote": "switch common.EnvConfig.DbProvider {"
+      }
+     ],
+     "text": {
+      "en": "`ConnectDatabase` in `db_bootstrap.go` picks the dialect based on `DbProvider`.",
+      "it": "`ConnectDatabase` in `db_bootstrap.go` sceglie il dialetto in base a `DbProvider`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b3d326a2440bea9fd3cef39ce6ed59f037725a5",
+       "lines": "140",
+       "path": "backend/internal/bootstrap/router_bootstrap.go",
+       "quote": "func registerRoutes(r *gin.Engine"
+      },
+      {
+       "blob": "6b3d326a2440bea9fd3cef39ce6ed59f037725a5",
+       "lines": "164",
+       "path": "backend/internal/bootstrap/router_bootstrap.go",
+       "quote": "svc.webauthnModule.RegisterRoutes(apiRouter,"
+      }
+     ],
+     "text": {
+      "en": "`registerRoutes` in `router_bootstrap.go` passes the API router to `RegisterRoutes` of the webauthn module.",
+      "it": "`registerRoutes` in `router_bootstrap.go` passa il router API a `RegisterRoutes` del modulo webauthn."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+       "lines": "444",
+       "path": "backend/internal/common/env_config.go",
+       "quote": "return c.IconLibraryURL != IconLibraryDisabled"
+      },
+      {
+       "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+       "lines": "49",
+       "path": "backend/internal/common/env_config.go",
+       "quote": "DefaultIconLibraryURL serves the selfh.st icon collection through jsDelivr"
+      }
+     ],
+     "text": {
+      "en": "IconLibraryEnabled in `env_config.go` checks whether the icon library URL differs from the disabled value.",
+      "it": "IconLibraryEnabled in `env_config.go` controlla se l'URL della libreria icone è diverso da quello disattivato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "607201fdff2f4b5ca88b98906e50d32d21930f9f",
+       "lines": "19",
+       "path": "backend/go.mod",
+       "quote": "github.com/gin-gonic/gin v1.12.0"
+      }
+     ],
+     "text": {
+      "en": "The backend uses the Gin library to handle web requests.",
+      "it": "Il backend usa la libreria Gin per gestire le richieste web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b273ce3d3479cfd1fd717ee68ded0f3c88036bd4",
+       "lines": "53",
+       "path": "frontend/package.json",
+       "quote": "\"svelte\": \"^5.57.1\""
+      },
+      {
+       "blob": "b273ce3d3479cfd1fd717ee68ded0f3c88036bd4",
+       "lines": "44",
+       "path": "frontend/package.json",
+       "quote": "\"@sveltejs/kit\": \"^3.2.0\""
+      }
+     ],
+     "text": {
+      "en": "The interface uses Svelte and SvelteKit.",
+      "it": "L'interfaccia usa Svelte e SvelteKit."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+       "lines": "299",
+       "path": "backend/internal/common/env_config.go",
+       "quote": "strings.HasPrefix(config.DbConnectionString, \"postgres://\")"
+      },
+      {
+       "blob": "e974434d454462dcc22c68ffc771a6bc9aa62265",
+       "lines": "298",
+       "path": "backend/internal/common/env_config.go",
+       "quote": "config.DbConnectionString = defaultSqliteConnString"
+      }
+     ],
+     "text": {
+      "en": "The database type comes from the prefix of DB_CONNECTION_STRING: with the postgres prefix PostgreSQL is used, otherwise SQLite.",
+      "it": "Il tipo di database si ricava dal prefisso di DB_CONNECTION_STRING: con il prefisso postgres si usa PostgreSQL, altrimenti SQLite."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22bbd2e236c09b32d053ed3dffa78bc0d1f84e8f",
+       "lines": "45",
+       "path": "backend/internal/bootstrap/db_bootstrap.go",
+       "quote": "err = utils.MigrateDatabase(ctx, sqlDb)"
+      },
+      {
+       "blob": "22bbd2e236c09b32d053ed3dffa78bc0d1f84e8f",
+       "lines": "47",
+       "path": "backend/internal/bootstrap/db_bootstrap.go",
+       "quote": "failed to run migrations"
+      }
+     ],
+     "text": {
+      "en": "When the database is connected, the program applies the migrations.",
+      "it": "Quando il database viene collegato, il programma applica le migrazioni."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "39",
+       "path": "frontend/src/app.css",
+       "quote": "--background: oklch(1 0 0);"
+      },
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "75",
+       "path": "frontend/src/app.css",
+       "quote": "--background: oklch(0.145 0 0);"
+      }
+     ],
+     "text": {
+      "en": "`--background` and --foreground are defined in :root and redefined in .dark.",
+      "it": "`--background` e --foreground sono definite in :root e ridefinite in .dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "38",
+       "path": "frontend/src/app.css",
+       "quote": "--radius: 0.625rem;"
+      },
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "112",
+       "path": "frontend/src/app.css",
+       "quote": "--radius-sm: calc(var(--radius) - 4px);"
+      }
+     ],
+     "text": {
+      "en": "`--radius-sm` is computed from `--radius` minus 4 pixels.",
+      "it": "`--radius-sm` è calcolato a partire da `--radius` meno 4 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "082e88918daf0333fbee93912842c24a34c98611",
+       "lines": "16",
+       "path": "frontend/components.json",
+       "quote": "\"style\": \"luma\""
+      },
+      {
+       "blob": "082e88918daf0333fbee93912842c24a34c98611",
+       "lines": "5",
+       "path": "frontend/components.json",
+       "quote": "\"baseColor\": \"neutral\""
+      },
+      {
+       "blob": "082e88918daf0333fbee93912842c24a34c98611",
+       "lines": "17",
+       "path": "frontend/components.json",
+       "quote": "\"iconLibrary\": \"lucide\""
+      }
+     ],
+     "text": {
+      "en": "`components.json` declares the `luma` style, the `neutral` base color and the `lucide` icon library.",
+      "it": "`components.json` dichiara lo stile `luma`, il colore base `neutral` e la libreria icone `lucide`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "794ac8ddeabe3732b52898cae1f72cb82d97a090",
+       "lines": "3",
+       "path": "email-templates/components/theme.ts",
+       "quote": "export const colors = {"
+      },
+      {
+       "blob": "794ac8ddeabe3732b52898cae1f72cb82d97a090",
+       "lines": "11",
+       "path": "email-templates/components/theme.ts",
+       "quote": "primary: '#171717',"
+      }
+     ],
+     "text": {
+      "en": "The `colors` object in `theme.ts` lists the `primary` color as a hex value.",
+      "it": "L'oggetto `colors` in `theme.ts` riporta il colore `primary` in formato esadecimale."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "39",
+       "path": "frontend/src/app.css",
+       "quote": "--background: oklch(1 0 0);"
+      },
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "75",
+       "path": "frontend/src/app.css",
+       "quote": "--background: oklch(0.145 0 0);"
+      }
+     ],
+     "text": {
+      "en": "The app has a light theme and a dark theme, and the background color changes between them.",
+      "it": "L'app ha un tema chiaro e un tema scuro, e il colore di sfondo cambia tra i due."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "38",
+       "path": "frontend/src/app.css",
+       "quote": "--radius: 0.625rem;"
+      },
+      {
+       "blob": "ea33222726db95cc22333f0dc281820a7ba7a24e",
+       "lines": "112",
+       "path": "frontend/src/app.css",
+       "quote": "--radius-sm: calc(var(--radius) - 4px);"
+      }
+     ],
+     "text": {
+      "en": "Rounded corners start from one base size, and the smaller sizes are derived from it.",
+      "it": "Gli angoli arrotondati partono da una sola misura base, da cui derivano quelle più piccole."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "794ac8ddeabe3732b52898cae1f72cb82d97a090",
+       "lines": "1",
+       "path": "email-templates/components/theme.ts",
+       "quote": "Design tokens mirrored from the frontend's app.css"
+      },
+      {
+       "blob": "794ac8ddeabe3732b52898cae1f72cb82d97a090",
+       "lines": "2",
+       "path": "email-templates/components/theme.ts",
+       "quote": "Email clients have no CSS variable or oklch support"
+      }
+     ],
+     "text": {
+      "en": "Emails use the colors of the app's light theme, converted to values that email clients accept.",
+      "it": "Le email usano i colori del tema chiaro dell'app, convertiti in valori che i client di posta accettano."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "48ecc82206c8d735663db1c75dc5542facc07993",
+       "lines": "85",
+       "path": "backend/internal/webauthn/handler.go",
+       "quote": "options, err := h.service.BeginLogin(c.Request.Context(), dbConfig)"
+      },
+      {
+       "blob": "48ecc82206c8d735663db1c75dc5542facc07993",
+       "lines": "95",
+       "path": "backend/internal/webauthn/handler.go",
+       "quote": "func (h *handler) verifyLogin(c *gin.Context) error {"
+      }
+     ],
+     "text": {
+      "en": "The `webauthn` module defines beginLogin and `verifyLogin` as separate handlers for the two passkey login phases.",
+      "it": "Il modulo `webauthn` definisce beginLogin e `verifyLogin` come handler separati per le due fasi del login con passkey."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aef219d2f5d6a8205679fed797e1d4013e318e88",
+       "lines": "276",
+       "path": "backend/internal/webauthn/service.go",
+       "quote": "return model.User{}, model.LoginTokens{}, apperror.InvalidWebAuthnSession()"
+      }
+     ],
+     "text": {
+      "en": "VerifyLogin returns `InvalidWebAuthnSession` when the session delete finds no rows, that is, when RowsAffected is zero.",
+      "it": "VerifyLogin restituisce `InvalidWebAuthnSession` quando la cancellazione della sessione non trova righe, cioè quando RowsAffected vale zero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "797096619412057c551cf11d18c53689264d8beb",
+       "lines": "26",
+       "path": "backend/internal/oidc/token_handler.go",
+       "quote": "func (h *tokenHandler) token(c *gin.Context) {"
+      },
+      {
+       "blob": "442b628b1644cdb37bbef6366375934902111cef",
+       "lines": "37",
+       "path": "backend/internal/oidc/authorization_handler.go",
+       "quote": "func (h *authorizationHandler) authorize(c *gin.Context) {"
+      }
+     ],
+     "text": {
+      "en": "`token_handler.go` defines `tokenHandler`, and `authorization_handler.go` defines `authorizationHandler`.",
+      "it": "`token_handler.go` definisce `tokenHandler`, e `authorization_handler.go` definisce `authorizationHandler`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1115cdd497c6753d96296700417c1891972ece0c",
+       "lines": "46",
+       "path": "backend/internal/webauthn/module.go",
+       "quote": "type Module struct {"
+      },
+      {
+       "blob": "1115cdd497c6753d96296700417c1891972ece0c",
+       "lines": "47",
+       "path": "backend/internal/webauthn/module.go",
+       "quote": "service *Service"
+      },
+      {
+       "blob": "1115cdd497c6753d96296700417c1891972ece0c",
+       "lines": "48",
+       "path": "backend/internal/webauthn/module.go",
+       "quote": "handler *handler"
+      }
+     ],
+     "text": {
+      "en": "The `Module` type in `module.go` holds the `service` and `handler` fields.",
+      "it": "Il tipo `Module` in `module.go` contiene i campi `service` e `handler`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2f4355669c2b2841af4c0b6179cf9210abb5a232",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "that lets users sign in to your applications with passkeys"
+      },
+      {
+       "blob": "2f4355669c2b2841af4c0b6179cf9210abb5a232",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "what makes Pocket ID special is that it only supports"
+      }
+     ],
+     "text": {
+      "en": "Pocket ID lets other apps have people sign in with a passkey instead of a password.",
+      "it": "Pocket ID permette alle altre app di far accedere le persone con una passkey, al posto della password."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "48ecc82206c8d735663db1c75dc5542facc07993",
+       "lines": "85",
+       "path": "backend/internal/webauthn/handler.go",
+       "quote": "options, err := h.service.BeginLogin(c.Request.Context(), dbConfig)"
+      },
+      {
+       "blob": "48ecc82206c8d735663db1c75dc5542facc07993",
+       "lines": "95",
+       "path": "backend/internal/webauthn/handler.go",
+       "quote": "func (h *handler) verifyLogin(c *gin.Context) error {"
+      }
+     ],
+     "text": {
+      "en": "Signing in with a passkey takes two requests: one to prepare the sign-in and one to send the device's response.",
+      "it": "Il login con passkey passa da due richieste: una per preparare l'accesso e una per inviare la risposta del dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aef219d2f5d6a8205679fed797e1d4013e318e88",
+       "lines": "276",
+       "path": "backend/internal/webauthn/service.go",
+       "quote": "return model.User{}, model.LoginTokens{}, apperror.InvalidWebAuthnSession()"
+      }
+     ],
+     "text": {
+      "en": "If the sign-in session no longer exists, Pocket ID refuses the attempt with an error.",
+      "it": "Se la sessione di login non esiste più, Pocket ID rifiuta il tentativo con un errore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "442b628b1644cdb37bbef6366375934902111cef",
+       "lines": "37",
+       "path": "backend/internal/oidc/authorization_handler.go",
+       "quote": "func (h *authorizationHandler) authorize(c *gin.Context) {"
+      },
+      {
+       "blob": "797096619412057c551cf11d18c53689264d8beb",
+       "lines": "26",
+       "path": "backend/internal/oidc/token_handler.go",
+       "quote": "func (h *tokenHandler) token(c *gin.Context) {"
+      }
+     ],
+     "text": {
+      "en": "Connected apps get access in two steps: first an authorization request, then a token request.",
+      "it": "Le app collegate ottengono l'accesso in due tappe: prima una richiesta di autorizzazione, poi una richiesta di token."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.19.3"
+}

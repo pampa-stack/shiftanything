@@ -1,4 +1,4 @@
-"""Le spiegazioni di EE (#120): una voce per app, due livelli, ogni affermazione con file e commit.
+"""Le spiegazioni di Explain (#120): una voce per app, due livelli, ogni affermazione con file e commit.
 
 Formato, tetti e regole: docs/spiegazioni-ee.md e specs/ee-spiegazioni-120/spec.md. Stessa firma del
 catalogo remoto (`tools/catalogo_remoto.py`: riga di firma Ed25519 in base64, poi i byte firmati),
@@ -21,6 +21,7 @@ che clona, e legge i file solo dall'albero del commit (`git ls-tree`, `git cat-f
 
 import argparse
 import base64
+import contextlib
 import hashlib
 import json
 import os
@@ -42,6 +43,7 @@ ROOT = cr.ROOT
 CARDS = cr.CARDS
 DATA_DIR = ROOT / "ee" / "spiegazioni"
 EDITION = ROOT / "ee" / "edizione.json"
+SOURCES = ROOT / "ee" / "sorgenti.json"
 LAVORO = ROOT / "ee" / "lavoro"
 PUBLIC_KEY = cr.PUBLIC_KEY
 KIND = "shift-explanations-index"
@@ -60,7 +62,7 @@ MAX_TEXT = 600
 MAX_PATH = 300
 MAX_RANGE = 200
 MAX_BLOB = 1 << 20
-MAX_CLONE_KB = 1_500_000
+MAX_TREE_KB = 3 * 1024 * 1024  # tetto dell'albero di un clone depth 1, misurato dopo il fetch e prima del checkout (3 GiB)
 MIN_FREE_BYTES = 8 << 30
 QUOTE_MIN, QUOTE_MAX = 12, 160
 SECTIONS = ("logic", "code", "design")
@@ -124,6 +126,95 @@ def tag_candidates(card):
     return [version] if version.startswith("v") else [version, "v" + version]
 
 
+def source_row(card):
+    """La riga scritta a mano in `ee/sorgenti.json` per questa scheda, o `{}`: il repo del codice e la regola del tag quando non bastano quelli della scheda (#150)."""
+    try:
+        rows = json.loads(SOURCES.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as why:
+        raise Refused(f"ee/sorgenti.json illeggibile: {why}") from None
+    row = rows.get(card.get("id")) if isinstance(rows, dict) else None
+    return row if isinstance(row, dict) else {}
+
+
+def code_repo(card):
+    """Il repo da cui si legge il codice: quello della scheda, salvo una riga di `ee/sorgenti.json` (plausible-ce: la scheda porta il repo di deploy)."""
+    owner, name = repo_parts(source_row(card).get("repo") or card.get("repo"))
+    return f"https://github.com/{owner}/{name}"
+
+
+VERSION_TAG = re.compile(r"v?([0-9]+)\.([0-9]+)\.([0-9]+)")
+
+
+def list_tags(url, protocols=("https",)):
+    out = run_git(["ls-remote", "--tags", url], protocols=protocols).decode()
+    names = set()
+    for line in out.splitlines():
+        ref = line.partition("\t")[2]
+        if ref.startswith("refs/tags/"):
+            names.add(ref[len("refs/tags/"):].removesuffix("^{}"))
+    return sorted(names)
+
+
+def tag_with_version(tags, version):
+    """Il tag che finisce con la versione della scheda dopo un separatore (`release_xt_1.3.4` per `1.3.4`). Più di uno: si rifiuta, mai una scelta a caso."""
+    core = re.sub(r"^[vV](?=[0-9])", "", version)
+    if not re.match(r"[0-9]+\.[0-9]+\.[0-9]+", core):
+        return None  # una versione corta («5.3») combacerebbe con il tag di un altro componente
+    pattern = re.compile(r"(?:^|[-_/])[vV]?" + re.escape(core) + r"$")
+    found = [tag for tag in tags if pattern.search(tag)]
+    if len(found) > 1:
+        raise Refused(f"più di un tag finisce con la versione {version}: {', '.join(found[:5])}")
+    return found[0] if found else None
+
+
+def latest_stable_tag(tags):
+    """L'ultimo tag `vN.N.N` senza suffisso: niente beta, rc o tag con altri nomi."""
+    stable = [(tuple(int(n) for n in m.groups()), tag) for tag in tags if (m := VERSION_TAG.fullmatch(tag))]
+    return max(stable)[1] if stable else None
+
+
+def resolve_source(card, protocols=("https",)):
+    """Repo, tag e commit da spiegare. Il tag si cerca solo nel repo del codice: prima i nomi della scheda, poi un tag che finisce con la versione,
+    e, solo se la riga di `ee/sorgenti.json` lo dice, soltanto l'ultima release stabile (la versione della scheda è quella del programma di avvio)
+    o un tag scritto a mano (il progetto non pubblica tag con il nome della versione, #167)."""
+    url = code_repo(card)
+    last = None
+    row = source_row(card)
+    if row.get("tag") not in (None, "ultima-stabile"):
+        # Un tag fisso vale per una sola versione della scheda: se la scheda va avanti, la riga si rifà a mano, mai si spiega codice vecchio in silenzio.
+        if not isinstance(row["tag"], str):
+            raise Refused(f"{card.get('id')}: il tag di ee/sorgenti.json non è un testo")
+        if row.get("versione") != (card.get("release") or {}).get("version"):
+            raise Refused(f"{card.get('id')}: la riga di ee/sorgenti.json è per la versione {row.get('versione')!r}, la scheda è alla {(card.get('release') or {}).get('version')!r}: aggiorna il tag")
+        return {"repo": url, "tag": row["tag"], "commit": resolve_commit(url, row["tag"], protocols=protocols), "rule": "fisso"}
+    if row.get("tag") == "ultima-stabile":
+        # La versione della scheda non è del codice: un tag con lo stesso nome nel repo del codice sarebbe un'altra cosa.
+        tag = latest_stable_tag(list_tags(url, protocols=protocols))
+        if tag is None:
+            raise Refused(f"nessun tag stabile trovato per {card.get('id')} in {url}")
+        return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "ultima-stabile"}
+    for tag in tag_candidates(card):
+        try:
+            return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "nome"}
+        except Refused as why:
+            last = why
+    tag = tag_with_version(list_tags(url, protocols=protocols), card["release"]["version"])
+    if tag is None:
+        raise Refused(f"nessun tag trovato per {card.get('id')} in {url}: {last}")
+    return {"repo": url, "tag": tag, "commit": resolve_commit(url, tag, protocols=protocols), "rule": "suffisso"}
+
+
+def tag_note(meta, card):
+    """Una riga in testa al prompt quando il tag non porta il nome della versione della scheda."""
+    if meta.get("tag_rule") == "ultima-stabile":
+        return f"Nota: la versione `{meta['release']}` della scheda è quella del programma di avvio; il codice è alla sua ultima release stabile, tag `{meta['tag']}`. Spiega il codice di quel tag.\n\n"
+    if meta.get("tag_rule") == "fisso":
+        return f"Nota: la versione `{meta['release']}` della scheda è quella pubblicata dagli store; il progetto non pubblica tag stabili, quindi il codice è al tag `{meta['tag']}`, una candidata di rilascio (rc) di quella versione. Spiega il codice di quel tag.\n\n"
+    return ""
+
+
 # ───────────────────────── git (mai esegue il contenuto del repo) ─────────────────────────
 
 
@@ -165,8 +256,18 @@ def resolve_commit(url, tag, protocols=("https",)):
     return commit
 
 
-def fetch_commit(url, commit, dest, protocols=("https",)):
-    """Clone a un commit solo: `git init`, `fetch --depth 1 <commit>`, `HEAD == commit`, checkout senza symlink né hook."""
+def tree_size_kb(clone, commit):
+    """Quanto pesa l'albero del commit (somma delle dimensioni dei file, in KB, arrotondata per eccesso): si legge dall'indice git, senza checkout."""
+    total = 0
+    for line in run_git(["ls-tree", "-r", "-l", commit], cwd=clone, protocols=()).decode("utf-8", "replace").splitlines():
+        head = line.split("\t", 1)[0].split()
+        if len(head) == 4 and head[3].isdigit():
+            total += int(head[3])
+    return -(-total // 1024)
+
+
+def fetch_commit(url, commit, dest, protocols=("https",), max_kb=MAX_TREE_KB):
+    """Clone a un commit solo: `git init`, `fetch --depth 1 <commit>`, `HEAD == commit`, albero sotto `max_kb`, checkout senza symlink né hook."""
     if not SHA_RULE.fullmatch(commit):
         raise Refused("il commit non è di 40 caratteri esadecimali")
     dest = Path(dest)
@@ -178,6 +279,10 @@ def fetch_commit(url, commit, dest, protocols=("https",)):
     got = run_git(["rev-parse", "FETCH_HEAD^{commit}"], cwd=dest, protocols=protocols).decode().strip()
     if got != commit:
         raise Refused(f"il commit scaricato ({got}) non è quello atteso ({commit})")
+    size = tree_size_kb(dest, commit)
+    if size > max_kb:
+        shutil.rmtree(dest, ignore_errors=True)
+        raise Refused(f"l'albero del commit pesa {size} KB: oltre il tetto di {max_kb} KB, non si fa il checkout")
     run_git(["checkout", "-q", "--detach", commit], cwd=dest, protocols=protocols)
     return got
 
@@ -413,6 +518,8 @@ def docs_hosts(card):
     from urllib.parse import urlsplit
 
     urls = [card.get("website"), card.get("repo"), (card.get("release") or {}).get("source")]
+    with contextlib.suppress(Refused):
+        urls.append(code_repo(card))
     urls += [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
     hosts = {urlsplit(u).hostname for u in urls if isinstance(u, str) and u.startswith("https://")}
     if "github.com" in hosts:
@@ -586,13 +693,41 @@ def check_claim(claim, where, level, ctx):
     return errors
 
 
+HAND_EDITED_RULE = re.compile(r"(logic|code|design)\.(base|advanced)\[([1-9][0-9]?)\]|faq\[([1-3])\]")
+
+
+def hand_edited_errors(entry):
+    """`hand_edited`: l'elenco (facoltativo) delle affermazioni o domande che una persona ha riscritto a mano dopo la risposta del modello,
+    nella forma `logic.advanced[1]` o `faq[2]` (numeri da 1). Ognuna deve esistere nella voce."""
+    listed = entry.get("hand_edited")
+    if listed is None:
+        return []
+    if not isinstance(listed, list) or not 1 <= len(listed) <= 12 or len(set(map(str, listed))) != len(listed):
+        return ["hand_edited: serve un elenco di 1-12 voci, senza ripetizioni"]
+    errors = []
+    sections = entry.get("sections") if isinstance(entry.get("sections"), dict) else {}
+    for item in listed:
+        found = HAND_EDITED_RULE.fullmatch(item) if isinstance(item, str) else None
+        if not found:
+            errors.append(f"hand_edited: {str(item)[:40]!r} non è nella forma sezione.livello[n] o faq[n]")
+            continue
+        if found.group(4):
+            ok = isinstance(entry.get("faq"), list) and int(found.group(4)) <= len(entry["faq"])
+        else:
+            level = (sections.get(found.group(1)) or {}).get(found.group(2))
+            ok = isinstance(level, list) and int(found.group(3)) <= len(level)
+        if not ok:
+            errors.append(f"hand_edited: {item} non esiste nella voce")
+    return errors
+
+
 def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=None):
     """Tutte le regole di una voce. Con `clone` (modo code) o `fetch` (modo docs) controlla anche ogni citazione. Alza Refused con tutti gli errori."""
     errors = []
     if not isinstance(entry, dict):
         raise Refused("la voce non è un oggetto")
     required = {"id", "repo", "release", "tag", "commit", "generated_at", "model", "sections"}
-    errors += key_errors(entry, required, {"mode", "checked", "design_none", "faq"}, "voce")
+    errors += key_errors(entry, required, {"mode", "checked", "design_none", "faq", "hand_edited"}, "voce")
     if errors:
         raise Refused("; ".join(errors))
     try:
@@ -679,6 +814,7 @@ def check_entry(entry, clone=None, readme="", stored=False, fetch=None, hosts=No
                 errors += text_errors(none.get(lang), f"design_none.{lang}")
     elif none is not None:
         errors.append("design_none solo se la sezione design è vuota")
+    errors += hand_edited_errors(entry)
     if stored:
         errors += seal_errors(entry)
     if errors:
@@ -835,7 +971,7 @@ def extract_json(raw):
 def entry_from_response(raw, card, meta, model, today):
     data = extract_json(raw)
     entry = {
-        "id": card["id"], "repo": card["repo"], "release": meta.get("release") or card["release"]["version"], "tag": meta["tag"], "commit": meta["commit"],
+        "id": card["id"], "repo": meta.get("repo") or code_repo(card), "release": meta.get("release") or card["release"]["version"], "tag": meta["tag"], "commit": meta["commit"],
         "generated_at": today, "model": check_model(model), "sections": data["sections"],
     }
     if "design_none" in data:
@@ -858,6 +994,8 @@ def importa(card, raw, model, work, clone=None, readme=None, today=None):
     meta = json.loads((work / "meta.json").read_text(encoding="utf-8"))
     if meta.get("release") and meta["release"] != card["release"]["version"]:
         raise Refused(f"la scheda è passata a {card['release']['version']} dopo la preparazione ({meta['release']}): rifai `prepara`")
+    if meta.get("repo") and meta["repo"] != code_repo(card):
+        raise Refused(f"il repo del codice della scheda è cambiato dopo la preparazione ({meta['repo']}): rifai `prepara`")
     clone = Path(clone) if clone else work / "repo"
     today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     entry = entry_from_response(raw, card, meta, model, today)
@@ -943,7 +1081,7 @@ def rifare(cards, entries, resolver=None, pages=None):
             report["senza_scheda"].append(id_)
         elif not (card.get("release") or {}).get("version"):
             report["senza_release"].append(id_)
-        elif card["release"]["version"] != entry["release"] or card.get("repo") != entry["repo"]:
+        elif card["release"]["version"] != entry["release"] or card_code_repo(card) != entry["repo"]:
             report["da_rifare"].append({"id": id_, "prima": entry["release"], "dopo": card["release"]["version"], "motivo": "release nuova"})
         elif resolver is not None and resolver(entry["repo"], entry["tag"]) != entry["commit"]:
             report["da_rifare"].append({"id": id_, "prima": entry["release"], "dopo": entry["release"], "motivo": "il tag punta a un altro commit"})
@@ -980,15 +1118,15 @@ def license_permissive(license_text):
     return bool(parts) and all(part in PERMISSIVE for part in parts)
 
 
-def scegli(cards, n, size_kb=None, modo="code"):
-    """Le prime n schede per stelle con repo GitHub e release. Modo `code`: licenza permissiva e clone sotto il tetto (si legge il codice).
+def scegli(cards, n, modo="code"):
+    """Le prime n schede per stelle con repo GitHub e release. Modo `code`: licenza permissiva (si legge il codice; il tetto del clone si controlla dopo il fetch).
     Modo `docs`: licenza GPL, LGPL, AGPL o non dichiarata (si spiega solo dalla documentazione pubblica)."""
     rows = []
     for card in cards:
         stars = (card.get("stars") or {}).get("count")
         release = card.get("release") or {}
         try:
-            repo_parts(card.get("repo"))
+            code_repo(card)
         except Refused:
             continue
         if not isinstance(stars, int) or not release.get("version") or license_permissive(card.get("license")) != (modo == "code"):
@@ -999,17 +1137,8 @@ def scegli(cards, n, size_kb=None, modo="code"):
     for card in rows:
         if len(chosen) >= n:
             break
-        size = size_kb(card) if size_kb and modo == "code" else None
-        if size is not None and size > MAX_CLONE_KB:
-            continue
         chosen.append(card)
     return chosen
-
-
-def github_size_kb(card):
-    owner, name = repo_parts(card["repo"])
-    done = subprocess.run(["gh", "api", f"repos/{owner}/{name}", "--jq", ".size"], capture_output=True, text=True, timeout=60)
-    return int(done.stdout.strip()) if done.returncode == 0 and done.stdout.strip().isdigit() else None
 
 
 # ───────────────────────── prompt ─────────────────────────
@@ -1085,8 +1214,6 @@ def prepara(card, lavoro, protocols=("https",)):
     id_ = check_id(card["id"])
     if not license_permissive(card.get("license")):
         raise Refused(f"{id_}: licenza {card.get('license')!r} non permissiva: il codice non si legge (AGENTS.md punto 23), usa --modo docs")
-    owner, name = repo_parts(card["repo"])
-    url = f"https://github.com/{owner}/{name}"
     root = Path(lavoro).resolve()
     work = (root / id_).resolve()
     if work.parent != root:
@@ -1094,15 +1221,8 @@ def prepara(card, lavoro, protocols=("https",)):
     root.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(root).free < MIN_FREE_BYTES:
         raise Refused("meno di 8 GiB liberi sul disco: non si clona")
-    last = None
-    for tag in tag_candidates(card):
-        try:
-            commit = resolve_commit(url, tag, protocols=protocols)
-            break
-        except Refused as why:
-            last = why
-    else:
-        raise Refused(f"nessun tag trovato per {id_}: {last}")
+    source = resolve_source(card, protocols=protocols)
+    url, tag, commit = source["repo"], source["tag"], source["commit"]
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
@@ -1112,9 +1232,11 @@ def prepara(card, lavoro, protocols=("https",)):
         raise Refused("la licenza alla radice del repo è GPL, LGPL o AGPL: non si legge (AGENTS.md punto 23)")
     remove_excluded(work / "repo", excluded)
     strip_instruction_files(work / "repo")
-    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "commit": commit, "excluded": excluded}
+    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "tag_rule": source["rule"], "commit": commit, "excluded": excluded}
     (work / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    (work / "prompt.md").write_text(build_prompt(card, meta, list_tree(work / "repo", commit), read_readme(work / "repo", commit), str(work / "repo")), encoding="utf-8")
+    (work / "prompt.md").write_text(
+        tag_note(meta, card) + build_prompt(card, meta, list_tree(work / "repo", commit), read_readme(work / "repo", commit), str(work / "repo")), encoding="utf-8"
+    )
     return meta
 
 
@@ -1136,7 +1258,7 @@ Questa app ha una licenza che vieta di leggere il codice sorgente (GPL, LGPL o A
 ## Cosa scrivere
 Tre sezioni: `logic` (cosa fa l'app e come ragiona), `code` (come è fatta secondo la documentazione: parti, tecnologie e flussi che la documentazione dichiara), `design` (design system dichiarato dalla documentazione: colori, componenti, temi).
 Due livelli per sezione: `base` (per chi non è tecnico: frasi semplici, niente sigle, un esempio concreto) e `advanced` (tecnico: nomi di moduli, comandi, componenti tra apici inversi).
-Da 3 a 4 affermazioni per livello (massimo 8), ognuna su un fatto solo. Aggiungi anche `faq`: **esattamente 3** domande che un non tecnico farebbe davvero su questa app (a cosa serve, dove stanno i miei dati, cosa serve per usarla), ciascuna `{{"question": {{"it": "…", "en": "…"}}, "answer": {{"it": "…", "en": "…"}}, "cites": [CITAZIONE]}}`, con le stesse regole di citazione di una affermazione di livello `base`. Se la documentazione non parla di interfaccia o di design system, metti `design.base` e `design.advanced` come liste vuote e aggiungi `design_none` con `it` ed `en` che dicono perché. Se la documentazione non dice abbastanza per una sezione, scrivi meno affermazioni: meglio poche e vere.
+Da 3 a 4 affermazioni per livello (massimo 8), ognuna su un fatto solo. Aggiungi anche `faq`: **esattamente 3** domande che un non tecnico farebbe davvero su questa app (a cosa serve, dove stanno i miei dati, cosa serve per usarla), ciascuna `{{"question": {{"it": "…", "en": "…"}}, "answer": {{"it": "…", "en": "…"}}, "cites": [CITAZIONE]}}`, con le stesse regole di citazione di una affermazione di livello `base`. Se la documentazione non parla di interfaccia o di design system, metti `design.base` e `design.advanced` come liste vuote e aggiungi `design_none` con `it` ed `en` che dicono perché. Se la documentazione non dice abbastanza per una sezione (logic, code o design), scrivi meno affermazioni, da 1 a 2 per livello, in deroga al «da 3 a 4»: meglio poche e vere. Se le pagine scaricate parlano di un altro argomento rispetto a quella sezione (per esempio spiegano come si costruisce la documentazione e non come è fatta l'app), la sezione resta corta e una sola affermazione dice che le pagine scaricate non descrivono quell'argomento, citando la frase della pagina che mostra di che cosa parlano; non dedurre altro su ciò che manca e non aggiungere affermazioni di riempimento. Se la documentazione non dice nulla sul design dell'app, vale la regola di `design_none` qui sopra e prevale su questa. Non spiegare un altro argomento come se fosse quella sezione.
 
 Formato esatto:
 ```
@@ -1189,12 +1311,12 @@ def pick_doc_files(names):
 def docs_page_urls(card, commit, names):
     from urllib.parse import quote
 
-    owner, name = repo_parts(card["repo"])
+    owner, name = repo_parts(code_repo(card))
     hosts = docs_hosts(card)
     urls = [f"https://raw.githubusercontent.com/{owner}/{name}/{commit}/{quote(path)}" for path in pick_doc_files(names)]
     extra = [card.get("website")] + [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
     for url in extra:
-        if isinstance(url, str) and url not in urls and docs_url_error(url, hosts, card["repo"]) is None and "/blob/" not in url:
+        if isinstance(url, str) and url not in urls and docs_url_error(url, hosts, code_repo(card)) is None and "/blob/" not in url:
             urls.append(url)
     return urls[:MAX_DOC_PAGES]
 
@@ -1202,23 +1324,15 @@ def docs_page_urls(card, commit, names):
 def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
     """Modo docs: trova il commit del tag, scarica le pagine di documentazione ufficiali (mai il codice) e scrive il prompt."""
     id_ = check_id(card["id"])
-    owner, name = repo_parts(card["repo"])
-    url = f"https://github.com/{owner}/{name}"
     fetch = fetch or fetch_page
     tree = tree or github_tree_names
     root = Path(lavoro).resolve()
     work = (root / id_).resolve()
     if work.parent != root:
         raise Refused("la cartella di lavoro esce da quella indicata")
-    last = None
-    for tag in tag_candidates(card):
-        try:
-            commit = resolve_commit(url, tag, protocols=protocols)
-            break
-        except Refused as why:
-            last = why
-    else:
-        raise Refused(f"nessun tag trovato per {id_}: {last}")
+    source = resolve_source(card, protocols=protocols)
+    url, tag, commit = source["repo"], source["tag"], source["commit"]
+    owner, name = repo_parts(url)
     hosts = docs_hosts(card)
     pages, skipped, total = [], [], 0
     urls = docs_page_urls(card, commit, tree(owner, name, commit))
@@ -1227,7 +1341,7 @@ def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
     (work / "pagine").mkdir(parents=True)
     for address in urls:
         try:
-            raw = fetch(address, hosts, card["repo"])
+            raw = fetch(address, hosts, url)
         except Refused as why:
             skipped.append(f"{address}: {why}")
             continue
@@ -1244,10 +1358,11 @@ def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
         raise Refused(f"{id_}: nessuna pagina di documentazione utilizzabile ({'; '.join(skipped)[:300]})")
     index = "\n".join(f"{row['n']:02d}.txt = {row['url']} ({row['chars']} caratteri)" for row in pages)
     (work / "pagine" / "indice.txt").write_text(index + "\n", encoding="utf-8")
-    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "commit": commit, "excluded": [], "mode": "docs", "pages": pages, "skipped": skipped}
+    meta = {"id": id_, "repo": url, "release": card["release"]["version"], "tag": tag, "tag_rule": source["rule"], "commit": commit, "excluded": [], "mode": "docs", "pages": pages, "skipped": skipped}
     (work / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     (work / "prompt.md").write_text(
-        PROMPT_DOCS.format(name=card.get("name", id_), id=id_, release=meta["release"], tag=tag, commit=commit, pages_dir=str(work / "pagine"), index=index), encoding="utf-8"
+        tag_note(meta, card)
+        + PROMPT_DOCS.format(name=card.get("name", id_), id=id_, release=meta["release"], tag=tag, commit=commit, pages_dir=str(work / "pagine"), index=index), encoding="utf-8"
     )
     return meta
 
@@ -1290,14 +1405,22 @@ def render(edition, rows):
     return data
 
 
+def card_code_repo(card):
+    """Il repo del codice della scheda, o `None` se non è un repo GitHub ammesso: nella sentinella è «da rifare», non un errore."""
+    try:
+        return code_repo(card)
+    except Refused:
+        return None
+
+
 def check_card_match(entries, cards):
     by_id = {card["id"]: card for card in cards}
     for entry in entries:
         card = by_id.get(entry["id"])
         if card is None:
             raise Refused(f"{entry['id']}: nessuna scheda con questo id")
-        if card.get("repo") != entry["repo"]:
-            raise Refused(f"{entry['id']}: il repo della scheda è cambiato")
+        if code_repo(card) != entry["repo"]:
+            raise Refused(f"{entry['id']}: il repo del codice della scheda è cambiato")
 
 
 ROW_FIELDS = {"id", "release", "repo", "commit", "mode", "model", "generated_at", "file", "sha256", "size"}
@@ -1412,7 +1535,7 @@ def build(out_dir, today=None, recheck=False):
     return edition
 
 
-def recheck_entry(entry, clone=None, card=None):
+def recheck_entry(entry, clone=None, card=None, lavoro=None):
     """La prova vera. Modo code: rifà il clone al commit della voce e ricontrolla ogni citazione. Modo docs: riscarica le pagine."""
     if entry.get("mode", "code") == "docs":
         hosts = docs_hosts(card or find_card(entry["id"]))
@@ -1420,13 +1543,14 @@ def recheck_entry(entry, clone=None, card=None):
         return
     temp = None
     if clone is None:
-        temp = LAVORO / f"_controllo-{check_id(entry['id'])}"
+        temp = Path(lavoro or LAVORO) / f"_controllo-{check_id(entry['id'])}"
         if temp.exists():
             shutil.rmtree(temp)
         owner, name = repo_parts(entry["repo"])
-        fetch_commit(f"https://github.com/{owner}/{name}", entry["commit"], temp / "repo")
-        clone = temp / "repo"
     try:
+        if clone is None:
+            fetch_commit(f"https://github.com/{owner}/{name}", entry["commit"], temp / "repo")
+            clone = temp / "repo"
         check_entry(entry, clone, read_readme(clone, entry["commit"]), stored=True)
     finally:
         if temp is not None:
@@ -1487,6 +1611,64 @@ def verify(signed, public_pem, directory=None):
 # ───────────────────────── riga di comando ─────────────────────────
 
 
+MAX_PARALLELI = 8
+
+
+def run_batch(chosen, done, lavoro, make, ricomincia=False, paralleli=1, keep=False, say=None):
+    """Genera le app di `chosen` (fino a `paralleli` insieme) con `make(card)`; cancella il lavoro di ognuna dopo; continua se una fallisce.
+
+    Ogni app lavora solo nella sua cartella `lavoro/<id>` e scrive solo il suo `ee/spiegazioni/<id>.json`: il parallelismo non condivide niente
+    e `ee/edizione.json` non si tocca. Restituisce quante app sono fallite."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    if not isinstance(paralleli, int) or not 1 <= paralleli <= MAX_PARALLELI:
+        raise Refused(f"--paralleli va da 1 a {MAX_PARALLELI}")
+    lock = threading.Lock()
+
+    def tell(text):
+        with lock:
+            (say or (lambda line: print(line, flush=True)))(text)
+
+    todo, seen = [], set()
+    for card in chosen:
+        if card["id"] in seen:
+            tell(f"SALTATA {card['id']}: id ripetuto nell'elenco")
+            continue
+        seen.add(card["id"])
+        have = done.get(card["id"])
+        if have and have["release"] == card["release"]["version"] and not ricomincia:
+            tell(f"SALTATA {card['id']}: già spiegata alla {have['release']}")
+        else:
+            todo.append(card)
+
+    def one(card):
+        try:
+            entry = make(card)
+            tell(f"OK {card['id']} {entry['release']} ({len(json.dumps(entry))} byte)")
+            return 0
+        except Refused as why:
+            tell(f"FALLITA {card['id']}: {str(why)[:400]}")
+            return 1
+        except Exception as why:  # un errore imprevisto di una app non ferma le altre
+            tell(f"FALLITA {card['id']}: errore imprevisto ({type(why).__name__}): {str(why)[:300]}")
+            return 1
+        finally:
+            target = (Path(lavoro) / check_id(card["id"])).resolve()
+            if target.parent == Path(lavoro).resolve() and target.exists() and not keep:
+                shutil.rmtree(target, ignore_errors=True)
+
+    if paralleli == 1:
+        return sum(one(card) for card in todo)
+    with ThreadPoolExecutor(max_workers=paralleli) as pool:
+        futures = [pool.submit(one, card) for card in todo]
+        try:
+            return sum(future.result() for future in futures)
+        except KeyboardInterrupt:  # Ctrl-C: le app non ancora partite non partono
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
+
+
 def find_card(id_):
     check_id(id_)
     for card in cr.read_json(CARDS):
@@ -1499,6 +1681,8 @@ def inside_root(path):
     path = Path(path).resolve()
     if ROOT.resolve() not in path.parents and path != ROOT.resolve():
         raise Refused(f"{path} è fuori dalla cartella del progetto: i cloni stanno dentro il worktree")
+    if path in (ROOT.resolve(), DATA_DIR.resolve(), EDITION.resolve().parent):
+        raise Refused(f"{path} non può essere una cartella di lavoro: ci stanno le voci e l'edizione, non i cloni")
     return path
 
 
@@ -1507,7 +1691,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     pick = commands.add_parser("scegli")
     pick.add_argument("--n", type=int, default=20)
-    pick.add_argument("--senza-rete", action="store_true")
+    pick.add_argument("--senza-rete", action="store_true", help="senza effetto (ora `scegli` non usa più la rete: il tetto del clone si controlla dopo il fetch)")
     pick.add_argument("--modo", choices=MODES, default="code")
     for name in ("prepara", "genera", "importa", "controlla", "pulisci"):
         sub = commands.add_parser(name)
@@ -1522,7 +1706,7 @@ def main(argv=None):
             sub.add_argument("--env-modello", default="", help="nomi di variabili d'ambiente in più da passare al modello (separate da virgola)")
         if name == "importa":
             sub.add_argument("--risposta", required=True)
-    batch = commands.add_parser("lotto", help="genera una app per volta, cancella il clone dopo ognuna, continua se una fallisce")
+    batch = commands.add_parser("lotto", help="genera le app (una per volta, o fino a --paralleli insieme), cancella il clone dopo ognuna, continua se una fallisce")
     batch.add_argument("--ids", help="id separati da virgola (altrimenti le prime --n di `scegli`)")
     batch.add_argument("--n", type=int, default=20)
     batch.add_argument("--modello", required=True)
@@ -1531,6 +1715,8 @@ def main(argv=None):
     batch.add_argument("--lavoro", default=str(LAVORO))
     batch.add_argument("--modo", choices=MODES, default="code", help="code: legge il codice (licenze permissive); docs: solo documentazione pubblica (GPL, LGPL, AGPL)")
     batch.add_argument("--ricomincia", action="store_true", help="rifà anche le app già spiegate alla release attuale")
+    batch.add_argument("--tieni", action="store_true", help="non cancella `<lavoro>/<id>` dopo ogni app (per guardare cosa ha letto e risposto il modello)")
+    batch.add_argument("--paralleli", type=int, default=1, help=f"quante app insieme (da 1 a {MAX_PARALLELI}, predefinito 1): ognuna ha la sua cartella e il suo file, l'edizione non si tocca")
     tell = commands.add_parser("rifare")
     tell.add_argument("--rete", action="store_true")
     build_cmd = commands.add_parser("build")
@@ -1550,7 +1736,7 @@ def main(argv=None):
     try:
         if args.command == "scegli":
             cards = cr.read_json(CARDS)
-            for card in scegli(cards, args.n, None if args.senza_rete else github_size_kb, args.modo):
+            for card in scegli(cards, args.n, args.modo):
                 print(f"{card['id']}\t{card['stars']['count']}\t{card['license']}\t{card['release']['version']}\t{card['repo']}")
         elif args.command == "prepara":
             lavoro = inside_root(args.lavoro)
@@ -1570,32 +1756,21 @@ def main(argv=None):
             path = DATA_DIR / f"{check_id(args.id)}.json"
             entry = cr.read_json(path)
             entry.pop("checked", None)
-            recheck_entry(entry)
-            seal(entry)
+            seal(entry)  # recheck_entry pretende un sigillo coerente: il file si riscrive solo se ogni citazione passa
+            recheck_entry(entry, lavoro=lavoro)
             write_entry(entry)
             print("citazioni verificate a quel commit")
         elif args.command == "lotto":
             lavoro = inside_root(args.lavoro)
             cards = cr.read_json(CARDS)
             by_id = {card["id"]: card for card in cards}
-            chosen = [find_card(i) for i in args.ids.split(",")] if args.ids else scegli(cards, args.n, github_size_kb, args.modo)
-            done = load_entries()
-            failed = 0
-            for card in chosen:
-                have = done.get(card["id"])
-                if have and have["release"] == card["release"]["version"] and not args.ricomincia:
-                    print(f"SALTATA {card['id']}: già spiegata alla {have['release']}", flush=True)
-                    continue
-                try:
-                    entry = genera(by_id[card["id"]], args.modello, args.comando, lavoro, env_extra=[n for n in args.env_modello.split(",") if n], modo=args.modo)
-                    print(f"OK {card['id']} {entry['release']} ({len(json.dumps(entry))} byte)", flush=True)
-                except Refused as why:
-                    failed += 1
-                    print(f"FALLITA {card['id']}: {str(why)[:400]}", flush=True)
-                finally:
-                    target = (lavoro / card["id"]).resolve()
-                    if target.parent == lavoro and target.exists() and "--tieni" not in sys.argv:
-                        shutil.rmtree(target, ignore_errors=True)
+            chosen = [find_card(i) for i in args.ids.split(",")] if args.ids else scegli(cards, args.n, args.modo)
+            env_extra = [n for n in args.env_modello.split(",") if n]
+            failed = run_batch(
+                chosen, load_entries(), lavoro,
+                lambda card: genera(by_id[card["id"]], args.modello, args.comando, lavoro, env_extra=env_extra, modo=args.modo),
+                ricomincia=args.ricomincia, paralleli=args.paralleli, keep=args.tieni,
+            )
             return 1 if failed else 0
         elif args.command == "pulisci":
             lavoro = inside_root(args.lavoro)

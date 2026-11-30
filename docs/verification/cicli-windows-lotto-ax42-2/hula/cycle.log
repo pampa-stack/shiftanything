@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v3.0.8
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\hula-v3.0.8.json
+OFFICIAL https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_x64_zh-CN.msi bytes=35237888 sha256=21360570949b9813b3d3318a12810ea08a6699915ef0a079ed9829ae7b4e6729
+PINNED v3.0.8 from GitHub
+AFTER version=3.0.8 source=Msi location=C:\Program Files\HuLa\hula.exe package={399CFFD6-D342-48FB-B9C6-3789EFE3F28F}
+VERIFIED HuLa_3.0.8_x64_zh-CN.msi v3.0.8 bytes=35237888 sha256=21360570949b9813b3d3318a12810ea08a6699915ef0a079ed9829ae7b4e6729
+PASS install 23.8s: HuLa installed: 3.0.8
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\hula.txt
+### launch
+BEFORE version=3.0.8 source=Msi location=C:\Program Files\HuLa\hula.exe package={399CFFD6-D342-48FB-B9C6-3789EFE3F28F}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name   Id MainWindowTitle FileVersion Path                          
+----   -- --------------- ----------- ----                          
+hula 6960 登录              3.0.8       C:\Program Files\HuLa\hula.exe
+
+
+
+### window
+WINDOW 487 152 809 602 登录
+### close
+
+Name   Id MainWindowTitle FileVersion Path                          
+----   -- --------------- ----------- ----                          
+hula 6960 登录              3.0.8       C:\Program Files\HuLa\hula.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v3.0.9
+BEFORE version=3.0.8 source=Msi location=C:\Program Files\HuLa\hula.exe package={399CFFD6-D342-48FB-B9C6-3789EFE3F28F}
+RELEASE_JSON C:\sq\wax\releases\hula-v3.0.9.json
+OFFICIAL https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_x64_zh-CN.msi bytes=35225600 sha256=4d6d962a88b3de30991fdf21f235a479155d8df2a763f64bf446d136817c2ff5
+AFTER version=3.0.9 source=Msi location=C:\Program Files\HuLa\hula.exe package={D4979FA4-08CC-49D9-B7C0-D2EED45556A1}
+VERIFIED HuLa_3.0.9_x64_zh-CN.msi v3.0.9 bytes=35225600 sha256=4d6d962a88b3de30991fdf21f235a479155d8df2a763f64bf446d136817c2ff5
+PASS update 8.9s: HuLa updated to 3.0.9
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\HuLa\hula.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=3.0.9 source=Msi location=C:\Program Files\HuLa\hula.exe package={D4979FA4-08CC-49D9-B7C0-D2EED45556A1}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open new
+
+Name   Id MainWindowTitle FileVersion Path                          
+----   -- --------------- ----------- ----                          
+hula 6444 登录              3.0.9       C:\Program Files\HuLa\hula.exe
+
+
+
+### window
+WINDOW 487 152 809 602 登录
+### close
+
+Name   Id MainWindowTitle FileVersion Path                          
+----   -- --------------- ----------- ----                          
+hula 6444 登录              3.0.9       C:\Program Files\HuLa\hula.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=3.0.9 source=Msi location=C:\Program Files\HuLa\hula.exe package={D4979FA4-08CC-49D9-B7C0-D2EED45556A1}
+AFTER none
+PASS uninstall 4.8s: HuLa was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\hula.txt
+EXE_PRESENT C:\Program Files\HuLa\hula.exe = False
+FOLDER_LEFT C:\Program Files\HuLa = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

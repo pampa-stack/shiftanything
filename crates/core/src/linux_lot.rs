@@ -63,7 +63,7 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "solomd", repo: "zhitongblog/solomd", kind: PackageKind::Deb, package: "solo-md", executable: "SoloMD" },
     LotRecipe { id: "ueli", repo: "oliverschwendener/ueli", kind: PackageKind::Deb, package: "ueli", executable: "/opt/Ueli/ueli" },
     LotRecipe { id: "readany", repo: "codedogQBY/ReadAny", kind: PackageKind::Deb, package: "read-any", executable: "app" },
-    LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::Deb, package: "wassabee", executable: "wassabee" },
+    LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::Deb, package: "wassabee", executable: "/usr/local/bin/wassabee" },
     LotRecipe { id: "zeal", repo: "zealdocs/zeal", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "sonic-visualiser", repo: "sonic-visualiser/sonic-visualiser", kind: PackageKind::Deb, package: "sonic-visualiser", executable: "sonic-visualiser" },
     LotRecipe { id: "mouzi", repo: "hsr88/mouzi", kind: PackageKind::Deb, package: "mouzi", executable: "mouzi" },

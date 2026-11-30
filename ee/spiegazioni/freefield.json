@@ -1,0 +1,581 @@
+{
+ "checked": {
+  "commit": "12012ec475eb7667d51a314eb085e5360e1bd77c",
+  "content_sha256": "975697843659df3d68d00d1da6a25d64af70474dc6e25c10f72de77060247894"
+ },
+ "commit": "12012ec475eb7667d51a314eb085e5360e1bd77c",
+ "faq": [
+  {
+   "answer": {
+    "en": "The web interface is for making images, videos, visual effects and audio with open AI models. You pick an app, fill in its form and find the result in the history. The work runs on Modal or on your own GPU.",
+    "it": "L'interfaccia web serve a creare immagini, video, effetti visivi e audio con modelli di intelligenza artificiale aperti. Scegli un'app, compili il suo modulo e trovi il risultato nella cronologia. I calcoli girano su Modal oppure su una GPU propria."
+   },
+   "cites": [
+    {
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "9",
+     "path": "README.md",
+     "quote": "each one a ComfyUI workflow on open weights"
+    },
+    {
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "10",
+     "path": "README.md",
+     "quote": "run on Modal or on your own ComfyUI"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings live in the .env file in the project folder. Run history, with input and output files, is kept in the out folder of the project, or in the folder named by FREEFIELD_OUT. The values you enter and any uploaded files are sent to the backend named in COMFY_BASE_URL. Model files are downloaded from Hugging Face.",
+    "it": "Le impostazioni stanno nel file .env della cartella del progetto. La cronologia, con i file di input e risultati, sta nella cartella out del progetto, o in quella indicata da FREEFIELD_OUT. I valori che inserisci e i file caricati vengono inviati al backend indicato in COMFY_BASE_URL. I modelli vengono scaricati da Hugging Face."
+   },
+   "cites": [
+    {
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "240",
+     "path": "README.md",
+     "quote": "in .env (made by step 1)"
+    },
+    {
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "310",
+     "path": "README.md",
+     "quote": "kept in `out/history/<id>/` (inputs, outputs and a `meta.json` with"
+    },
+    {
+     "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+     "lines": "245",
+     "path": "server/runner.ts",
+     "quote": "(f) => this.comfy.assets.fromBytes(f.bytes"
+    },
+    {
+     "blob": "47d3c200d1c6aaaa461d586b4bebdd8f2abc3cfa",
+     "lines": "102",
+     "path": "infra/common.py",
+     "quote": "path = hf_hub_download(repo_id=m"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Node 22.6 or newer and Python 3.10 or newer. Then you need a Modal account, which runs the backend on the GPU named in FREEFIELD_GPU, or your own GPU, using the local_backend script that sets up ComfyUI and the gateway on your machine. Models under a protected licence need a Hugging Face token, set as HF_TOKEN.",
+    "it": "Servono Node 22.6 o più recente e Python 3.10 o più recente. Poi serve un account Modal, che esegue il backend sulla GPU indicata in FREEFIELD_GPU, oppure una GPU propria, con lo script local_backend che installa ComfyUI e il gateway sulla propria macchina. Per i modelli con licenza protetta serve un token di Hugging Face, in HF_TOKEN."
+   },
+   "cites": [
+    {
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "221",
+     "path": "README.md",
+     "quote": "You need Node 22.6+, Python 3.10+ and a"
+    },
+    {
+     "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+     "lines": "249",
+     "path": "README.md",
+     "quote": "on your machine: ComfyUI at the pinned commit"
+    },
+    {
+     "blob": "47d3c200d1c6aaaa461d586b4bebdd8f2abc3cfa",
+     "lines": "34",
+     "path": "infra/common.py",
+     "quote": "HF_TOKEN, for gated repos (LTX-2.5, FLUX 3 Klein)"
+    },
+    {
+     "blob": "5c4a0131090772c8da856fd4142c1da973caca60",
+     "lines": "13",
+     "path": "infra/modal_app.py",
+     "quote": "FREEFIELD_GPU=L40S modal deploy infra/modal_app.py"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "freefield",
+ "model": "claude-haiku-5-5",
+ "release": "1.0",
+ "repo": "https://github.com/neuregex/freefield",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "98",
+       "path": "server/registry.ts",
+       "quote": "function checkGraph(app: App, problems: Problem[]"
+      },
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "2",
+       "path": "server/registry.ts",
+       "quote": "and checks that each binding points at a real node and input of its workflow"
+      },
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "104",
+       "path": "server/registry.ts",
+       "quote": "if (!(field in n.inputs))"
+      }
+     ],
+     "text": {
+      "en": "`checkGraph` checks that input bindings point at nodes and fields that exist in the workflow.",
+      "it": "`checkGraph` controlla che i collegamenti degli input puntino a nodi e campi che esistono nel workflow."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "196",
+       "path": "server/runner.ts",
+       "quote": "export class Runner {"
+      },
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "240",
+       "path": "server/runner.ts",
+       "quote": "const wf = await this.comfy.workflows.fromFile(app.workflowPath);"
+      },
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "248",
+       "path": "server/runner.ts",
+       "quote": "return this.comfy.submit(wf);"
+      }
+     ],
+     "text": {
+      "en": "The `Runner` class loads the workflow file and sends it through the ComfyUI client.",
+      "it": "La classe `Runner` carica il file del workflow e lo invia tramite il client di ComfyUI."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "200",
+       "path": "server/history.ts",
+       "quote": "export class History {"
+      },
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "3",
+       "path": "server/history.ts",
+       "quote": "what ran: app, values, preset, status, timings, outputs, error"
+      },
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "482",
+       "path": "server/history.ts",
+       "quote": "private save(entry: Entry): void {"
+      }
+     ],
+     "text": {
+      "en": "`History` keeps the record of runs: app, values, preset, status, timings, outputs and errors.",
+      "it": "`History` tiene la registrazione delle esecuzioni: app, valori, preset, stato, tempi, uscite ed errori."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
+       "lines": "245",
+       "path": "server/server.ts",
+       "quote": "const server = createServer(async (req, res) => {"
+      },
+      {
+       "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
+       "lines": "249",
+       "path": "server/server.ts",
+       "quote": "if (guard.passcode) {"
+      }
+     ],
+     "text": {
+      "en": "In server.ts, `createServer` handles all HTTP requests and, when `guard.passcode` is set, asks for the passcode.",
+      "it": "In server.ts, `createServer` gestisce tutte le richieste HTTP e, se `guard.passcode` è impostato, chiede la password."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
+       "lines": "1",
+       "path": "server/server.ts",
+       "quote": "Minimal HTTP API for the web UI"
+      },
+      {
+       "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
+       "lines": "2",
+       "path": "server/server.ts",
+       "quote": "catalog (what the UI needs to draw cards and forms)"
+      },
+      {
+       "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
+       "lines": "17",
+       "path": "server/server.ts",
+       "quote": "Everything else is served from web/ when it exists"
+      }
+     ],
+     "text": {
+      "en": "The server is a small program that receives requests from the web interface and answers with the app list, the results and the files.",
+      "it": "Il server è un programma piccolo che riceve le richieste dell'interfaccia web e risponde con l'elenco delle app, i risultati e i file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "6",
+       "path": "server/history.ts",
+       "quote": "A run is recorded before it is submitted"
+      }
+     ],
+     "text": {
+      "en": "When you launch an app, its record is saved before it goes to the backend, because a cold start of the GPU can take minutes.",
+      "it": "Quando lanci un'app, la registrazione viene salvata prima dell'invio al backend, perché l'avvio a freddo della GPU può richiedere minuti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "There is no per-app code"
+      },
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "32",
+       "path": "README.md",
+       "quote": "menu and forms drawn"
+      }
+     ],
+     "text": {
+      "en": "The apps have no programs of their own: the server reads their descriptions and builds forms and menus from them.",
+      "it": "Le app non hanno un programma proprio: il server legge le loro descrizioni e costruisce moduli e menu da lì."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "9",
+       "path": "web/app.css",
+       "quote": "--bg: #09090a; --bg-2: #0f0f11; --panel: #151517;"
+      },
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "11",
+       "path": "web/app.css",
+       "quote": "--accent: #e8ff5a; --accent-ink: #11140a;"
+      }
+     ],
+     "text": {
+      "en": "Colour tokens are CSS variables such as `--accent` and `--panel`, declared on the document root.",
+      "it": "I token di colore sono variabili CSS come `--accent` e `--panel`, dichiarate nella radice del documento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "58",
+       "path": "web/app.css",
+       "quote": ".btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px;"
+      },
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "62",
+       "path": "web/app.css",
+       "quote": ".btn.lime { background: var(--accent); color: var(--accent-ink); }"
+      },
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "13",
+       "path": "web/app.css",
+       "quote": "--r-sm: 8px; --r: 12px; --r-lg: 16px; --r-xl: 22px;"
+      }
+     ],
+     "text": {
+      "en": "Buttons use the `.btn` class, with the `.btn.lime` variant in the accent colour, and corner sizes come from `--r-sm`, `--r`, `--r-lg` and `--r-xl`.",
+      "it": "I pulsanti usano la classe `.btn`, con la variante `.btn.lime` in colore d'accento, e gli angoli usano `--r-sm`, `--r`, `--r-lg` e `--r-xl`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "250",
+       "path": "web/app.css",
+       "quote": ".composer { position: fixed; z-index: 30; left: 50%; bottom: 18px;"
+      },
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "252",
+       "path": "web/app.css",
+       "quote": "backdrop-filter: blur(18px); display: grid; gap: 10px;"
+      }
+     ],
+     "text": {
+      "en": "The command bar at the bottom is the `.composer` class: fixed to the screen, with a semi-transparent background and a blur behind.",
+      "it": "La barra di comando in basso è la classe `.composer`: fissa sullo schermo, con sfondo semitrasparente e sfocatura dietro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "1",
+       "path": "web/app.css",
+       "quote": "Dark studio: near-black canvas, dark rounded cards, one lime accent"
+      }
+     ],
+     "text": {
+      "en": "The interface is a dark studio: an almost black background, dark rounded cards and a lime green as its accent colour.",
+      "it": "L'interfaccia è uno studio scuro: sfondo quasi nero, card scure arrotondate e un verde lime come colore d'accento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "9",
+       "path": "web/app.css",
+       "quote": "--bg: #09090a; --bg-2: #0f0f11; --panel: #151517;"
+      },
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "11",
+       "path": "web/app.css",
+       "quote": "--accent: #e8ff5a; --accent-ink: #11140a;"
+      }
+     ],
+     "text": {
+      "en": "The base colours are written at the top of the stylesheet as named variables.",
+      "it": "I colori base sono scritti all'inizio del foglio di stile, come variabili con un nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a581bc74eb3a2f4b7e4e15cf161e36b5d766d946",
+       "lines": "2",
+       "path": "web/app.css",
+       "quote": "Fonts are self-hosted (web/fonts, SIL OFL)"
+      }
+     ],
+     "text": {
+      "en": "The fonts are hosted together with the project rather than loaded from an outside service.",
+      "it": "I font sono ospitati insieme al progetto, non caricati da un servizio esterno."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "175",
+       "path": "server/registry.ts",
+       "quote": "export function loadRegistry(root = repoRoot())"
+      },
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "178",
+       "path": "server/registry.ts",
+       "quote": "const validate = ajv.compile(schema);"
+      },
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "185",
+       "path": "server/registry.ts",
+       "quote": "const manifestPath = join(dir, \"app.json\");"
+      }
+     ],
+     "text": {
+      "en": "An app is a folder with an app.json file: `loadRegistry` reads them all and validates them against a schema.",
+      "it": "Un'app è una cartella con un file app.json: `loadRegistry` le legge tutte e le valida con uno schema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "125",
+       "path": "server/runner.ts",
+       "quote": "export function applyInputs("
+      },
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "137",
+       "path": "server/runner.ts",
+       "quote": "if (b.template) wf.setInput(b.node, b.field, renderTemplate(b.template, values));"
+      }
+     ],
+     "text": {
+      "en": "`applyInputs` copies the form values into the workflow nodes and fills in text placeholders.",
+      "it": "`applyInputs` copia i valori del modulo nei nodi del workflow e riempie i testi con segnaposto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "90",
+       "path": "server/registry.ts",
+       "quote": "export function modelKey(app: AppManifest): string {"
+      },
+      {
+       "blob": "3f94d98032862c3759980a444e5e078a87759621",
+       "lines": "87",
+       "path": "server/registry.ts",
+       "quote": "LoRAs are left out: ComfyUI re-patches them without"
+      },
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "334",
+       "path": "README.md",
+       "quote": "only the unload-between-apps step is skipped"
+      }
+     ],
+     "text": {
+      "en": "With the gateway in front of the backend, `modelKey` summarises an app's base models, leaving LoRAs out: when that summary changes, the GPU gets emptied.",
+      "it": "Con il gateway davanti al backend, `modelKey` riassume i modelli base di un'app lasciando fuori i LoRA: se il riassunto cambia, la GPU viene svuotata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "78",
+       "path": "server/history.ts",
+       "quote": "bar is (nodes finished + the running node's step fraction) / the workflow's node count, never backwards and"
+      },
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "81",
+       "path": "server/history.ts",
+       "quote": "export class Meter {"
+      }
+     ],
+     "text": {
+      "en": "The progress bar is computed by the `Meter` class, which counts finished nodes and the step of the running node.",
+      "it": "Il progresso della barra è calcolato dalla classe `Meter`, che tiene conto dei nodi finiti e del passo del nodo in corso."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "each one a ComfyUI workflow on open weights"
+      },
+      {
+       "blob": "90e5de878bb74b6ef760343af8d1bbf1336f1f1d",
+       "lines": "2",
+       "path": "server/server.ts",
+       "quote": "catalog (what the UI needs to draw cards and forms)"
+      }
+     ],
+     "text": {
+      "en": "The web interface is for making images, videos, visual effects and audio with open AI models, starting from a menu of apps.",
+      "it": "L'interfaccia web serve a creare immagini, video, effetti visivi e audio con modelli di intelligenza artificiale aperti, partendo da un menu di app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "There is no per-app code"
+      },
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "28",
+       "path": "README.md",
+       "quote": "the web UI, the runner, the model downloads, the VRAM map and the tests are all derived from those manifests"
+      }
+     ],
+     "text": {
+      "en": "An app is a folder with a description file and a workflow: the form you see and its fields are built from that file.",
+      "it": "Un'app è una cartella con un file di descrizione e un workflow: il modulo che vedi e i suoi campi vengono costruiti da quel file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "214",
+       "path": "server/runner.ts",
+       "quote": "Ask the gateway to make room for this app."
+      },
+      {
+       "blob": "4c1bad40fc3a12721c93a5fc666827187f3c8152",
+       "lines": "215",
+       "path": "server/runner.ts",
+       "quote": "loaded last and unloads everything from VRAM when they differ"
+      },
+      {
+       "blob": "e6eac20a0165685d71f575ade9fc83241853d383",
+       "lines": "334",
+       "path": "README.md",
+       "quote": "only the unload-between-apps step is skipped"
+      }
+     ],
+     "text": {
+      "en": "With the gateway in front of the backend, if the app you launch next uses different models, the program asks for the graphics card memory to be freed.",
+      "it": "Con il gateway davanti al backend, se l'app che lanci dopo usa modelli diversi, il programma chiede di liberare la memoria della scheda grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "1",
+       "path": "server/history.ts",
+       "quote": "kept on disk so results outlive the backend's"
+      },
+      {
+       "blob": "e638651d32b4a5377feeb9dec043164eb605971b",
+       "lines": "2",
+       "path": "server/history.ts",
+       "quote": "a closed tab and a server restart"
+      }
+     ],
+     "text": {
+      "en": "Runs started from the web interface stay saved on disk, even if you close the tab or restart the server.",
+      "it": "Le esecuzioni lanciate dall'interfaccia web restano salvate su disco, anche se chiudi la scheda o riavvii il server."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.0"
+}

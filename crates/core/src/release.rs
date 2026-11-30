@@ -3225,6 +3225,20 @@ pub(crate) fn truncate(s: &str, max: usize) -> String {
 mod tests {
     use super::*;
 
+    /// The year-and-month reading is for Cardinal's tags only: every other repository reads a tag as it did before
+    /// (`v1.2.3`, `2024.10.1`, `0.5`, a pre-release), and a leading zero in the month is still no version there.
+    #[test]
+    fn only_cardinals_tags_are_read_as_year_and_month() {
+        for repo in ["someone/else", "oobabooga/textgen", "xushengfeng/eSearch"] {
+            for tag in ["v1.2.3", "2024.10.1", "0.5", "1.0.0-beta.1", "v26.2", "26.2.0"] {
+                assert_eq!(release_tag_version(repo, tag), version::parse(tag), "{repo} {tag}");
+            }
+            assert_eq!(release_tag_version(repo, "26.02"), None, "{repo} keeps refusing a leading zero");
+        }
+        assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.02"), Some(Version::new(26, 2, 0)));
+        assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
+    }
+
     /// #105: the stand-in for a release without a package here is the newest older stable release
     /// that has one, never a newer one or a beta, and it names the release it stands in for.
     #[test]

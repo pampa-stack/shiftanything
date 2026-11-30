@@ -176,20 +176,6 @@
    "skills": []
   },
   {
-   "id": "ai-glips--figma-context-mcp",
-   "mcp": {
-    "name": "figma-context-mcp",
-    "command": "npx",
-    "args": [
-     "-y",
-     "figma-developer-mcp",
-     "--figma-api-key=YOUR-KEY",
-     "--stdio"
-    ],
-    "env": []
-   }
-  },
-  {
    "id": "ai-backnotprop--plannotator"
   },
   {
@@ -507,17 +493,6 @@
    }
   },
   {
-   "id": "ai-zcaceres--markdownify-mcp",
-   "mcp": {
-    "name": "markdownify-mcp",
-    "command": "node",
-    "args": [
-     "{ABSOLUTE PATH TO FILE HERE}/dist/index.js"
-    ],
-    "env": []
-   }
-  },
-  {
    "id": "ai-muellerberndt--mini-agi"
   },
   {
@@ -622,13 +597,6 @@
    }
   },
   {
-   "id": "ai-zereight--gitlab-mcp",
-   "mcp": {
-    "name": "gitlab-mcp",
-    "url": "https://mcp.example.com/mcp"
-   }
-  },
-  {
    "id": "ai-kenryu42--cc-safety-net",
    "skills": []
   },
@@ -641,17 +609,6 @@
   },
   {
    "id": "ai-pchalasani--claude-code-tools"
-  },
-  {
-   "id": "ai-codergamester--mcp-unity",
-   "mcp": {
-    "name": "mcp-unity",
-    "command": "node",
-    "args": [
-     "ABSOLUTE/PATH/TO/mcp-unity/Server~/build/index.js"
-    ],
-    "env": []
-   }
   },
   {
    "id": "ai-aas-ee--open-websearch",

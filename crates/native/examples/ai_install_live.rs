@@ -103,7 +103,7 @@ fn main() -> Result<(), String> {
         "undo" => {
             for tool in &tools {
                 let path = roots.config_path(*tool, scope)?;
-                undo(&path)?;
+                undo(&roots, &path)?;
                 println!("{} undone ({})", tool.program_id(), path.display());
             }
         }

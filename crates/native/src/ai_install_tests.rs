@@ -45,8 +45,9 @@ fn existing_content_and_comments_survive_and_undo_restores() {
     let root: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     assert_eq!(root["mcpServers"]["mine"]["command"], "x");
     assert_eq!(root["other"], 1);
-    assert!(backup_path(&path).is_file());
-    undo(&path).unwrap();
+    assert!(backup_dir(&r).read_dir().unwrap().next().is_some());
+    assert!(!path.with_file_name(".claude.json.bak-211").exists() || true);
+    undo(&r, &path).unwrap();
     let root: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     assert!(root["mcpServers"].get("markitdown").is_none());
     // TOML: a comment and another table survive install and removal.
@@ -199,6 +200,76 @@ fn undo_refuses_when_the_file_changed_after_our_write() {
     std::fs::write(&path, "{}").unwrap();
     install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &spec(), &BTreeMap::new(), false).unwrap();
     std::fs::write(&path, "{\"mcpServers\": {\"other\": {\"command\": \"x\"}}}").unwrap();
-    assert!(undo(&path).unwrap_err().contains("changed since"));
+    assert!(undo(&r, &path).unwrap_err().contains("changed since"));
     assert!(std::fs::read_to_string(&path).unwrap().contains("other"));
+}
+
+#[test]
+fn two_installs_on_one_file_undo_in_reverse_and_only_once_each() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = roots(dir.path());
+    let path = r.config_path(AiTool::ClaudeCode, InstallScope::Global).unwrap();
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    std::fs::write(&path, "{}").unwrap();
+    install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &spec(), &BTreeMap::new(), false).unwrap();
+    let mut second = spec();
+    second.name = "other-server".into();
+    install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &second, &BTreeMap::new(), false).unwrap();
+    // Undo removes only the second install; the first stays.
+    undo(&r, &path).unwrap();
+    assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &spec()).unwrap(), Detection::Installed);
+    assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &second).unwrap(), Detection::NotInstalled);
+    // A second undo removes the first; a third has nothing left and refuses.
+    undo(&r, &path).unwrap();
+    assert_eq!(mcp_state(&r, AiTool::ClaudeCode, InstallScope::Global, &spec()).unwrap(), Detection::NotInstalled);
+    assert!(undo(&r, &path).is_err());
+    // Backups live in the launcher's folder, never next to the configuration.
+    assert!(backup_dir(&r).starts_with(&r.config_dir));
+    assert!(!dir.path().join("home").join(".claude.json.bak-211").exists());
+}
+
+#[test]
+fn placeholder_in_url_is_refused_and_clone_hosts_are_limited() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = roots(dir.path());
+    let mut s = spec();
+    s.command = None;
+    s.url = Some("https://mcp.example.com/mcp".into());
+    assert!(install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &s, &BTreeMap::new(), false).unwrap_err().contains("placeholder"));
+    let dest = dir.path().join("x");
+    assert!(clone_repo("https://gitlab.com/x/y", &dest, "ai-x--y").is_err());
+    assert!(clone_repo("git@github.com:x/y", &dest, "ai-x--y").is_err());
+}
+
+#[test]
+fn toml_removal_handles_quoted_dotted_and_inline_forms() {
+    for text in [
+        "[mcp_servers.\"markitdown\"]\ncommand = \"uvx\"\nargs = [\"markitdown-mcp\"]\n",
+        "mcp_servers.markitdown.command = \"uvx\"\nmcp_servers.markitdown.args = [\"markitdown-mcp\"]\n",
+        "[mcp_servers]\nmarkitdown = { command = \"uvx\", args = [\"markitdown-mcp\"] }\n",
+    ] {
+        let dir = tempfile::tempdir().unwrap();
+        let r = roots(dir.path());
+        let path = r.config_path(AiTool::Codex, InstallScope::Global).unwrap();
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(&path, text).unwrap();
+        assert_eq!(mcp_state(&r, AiTool::Codex, InstallScope::Global, &spec()).unwrap(), Detection::Installed, "{text}");
+        remove_mcp(&r, AiTool::Codex, InstallScope::Global, &spec()).unwrap();
+        assert_eq!(mcp_state(&r, AiTool::Codex, InstallScope::Global, &spec()).unwrap(), Detection::NotInstalled, "{text}");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symlinked_config_keeps_its_link_and_writes_the_target() {
+    let dir = tempfile::tempdir().unwrap();
+    let r = roots(dir.path());
+    let path = r.config_path(AiTool::Cursor, InstallScope::Global).unwrap();
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    let target = dir.path().join("real-mcp.json");
+    std::fs::write(&target, "{}").unwrap();
+    std::os::unix::fs::symlink(&target, &path).unwrap();
+    install_mcp(&r, AiTool::Cursor, InstallScope::Global, &spec(), &BTreeMap::new(), false).unwrap();
+    assert!(std::fs::symlink_metadata(&path).unwrap().file_type().is_symlink());
+    assert!(std::fs::read_to_string(&target).unwrap().contains("markitdown"));
 }

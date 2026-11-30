@@ -284,6 +284,19 @@ pub fn detect_toml(root: &toml::Value, spec: &McpSpec) -> Detection {
     if matches { Detection::Installed } else { Detection::NameConflict }
 }
 
+/// Placeholder fragments that must never be installed: a command, argument or URL containing
+/// one can never start. Case-insensitive; covers template paths, example hosts and markers.
+pub fn placeholder_fragment(value: &str) -> Option<&'static str> {
+    const FRAGMENTS: [&str; 10] = ["path/to", "your-", "your_", "your ", "absolute", "example.com", "<", ">", "{", "}"];
+    let lower = value.to_lowercase();
+    FRAGMENTS.into_iter().find(|f| lower.contains(f))
+}
+
+/// The first placeholder found in a spec's command, arguments or URL, if any.
+pub fn spec_placeholder(spec: &McpSpec) -> Option<&'static str> {
+    spec.command.iter().chain(spec.args.iter()).chain(spec.url.iter()).find_map(|v| placeholder_fragment(v))
+}
+
 /// A server name clients accept as a key: lowercase letters, digits, `-` and `_`.
 pub fn valid_server_name(name: &str) -> bool {
     !name.is_empty() && name.len() <= 64 && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-' || c == '_')
@@ -342,6 +355,26 @@ mod tests {
 
     fn spec() -> McpSpec {
         McpSpec { name: "markitdown".into(), command: Some("uvx".into()), args: vec!["markitdown-mcp".into()], url: None, env: vec![] }
+    }
+
+    #[test]
+    fn every_catalog_entry_passes_the_placeholder_filter() {
+        let catalog = install_catalog().unwrap();
+        assert!(!catalog.entries.is_empty());
+        for entry in &catalog.entries {
+            if let Some(mcp) = &entry.mcp {
+                assert_eq!(spec_placeholder(mcp), None, "{} still holds a placeholder", entry.id);
+            }
+        }
+        // The filter itself, case-insensitively and on the URL too.
+        let mut bad = spec();
+        bad.args = vec!["--key=YOUR-KEY".into()];
+        assert!(spec_placeholder(&bad).is_some());
+        bad.args = vec!["{ABSOLUTE PATH}/x.js".into()];
+        assert!(spec_placeholder(&bad).is_some());
+        bad.args = vec![];
+        bad.url = Some("https://mcp.example.com/mcp".into());
+        assert!(spec_placeholder(&bad).is_some());
     }
 
     #[test]

@@ -10,8 +10,8 @@
 use artcraft_launcher_core::ai_catalog;
 use artcraft_launcher_core::ai_install::{self, AiTool, Detection, InstallScope};
 use artcraft_launcher_native::ai_install::{
-    self as native, AiRoots, backup_path, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill,
-    repo_folder_name, skill_source, undo,
+    self as native, AiRoots, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
+    skill_source, undo,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -102,8 +102,9 @@ fn roots_for(isolated: bool, root: &Path, project: Option<PathBuf>) -> Result<Ai
     Ok(roots)
 }
 
-/// A chosen project folder: absolute, real, a directory. Canonicalized so a symlink cannot move
-/// the write somewhere else after the check.
+/// A chosen project folder: absolute, real, a directory, and inside the user's home, so a
+/// project-scope write can never land in a system folder. Canonicalized so a symlink cannot
+/// move the write somewhere else after the check.
 fn validate_project(project: Option<&str>) -> Result<Option<PathBuf>, String> {
     let Some(text) = project else { return Ok(None) };
     let path = PathBuf::from(text);
@@ -113,6 +114,10 @@ fn validate_project(project: Option<&str>) -> Result<Option<PathBuf>, String> {
     let real = path.canonicalize().map_err(|e| format!("the project folder cannot be read ({e})"))?;
     if !real.is_dir() {
         return Err("the project folder is not a directory".into());
+    }
+    let home = AiRoots::system(None).and_then(|r| r.home.canonicalize().ok()).ok_or("this computer has no home directory")?;
+    if !real.starts_with(&home) {
+        return Err("the project folder must be inside your home folder".into());
     }
     Ok(Some(real))
 }
@@ -479,10 +484,7 @@ pub fn ai_undo(
     }
     let roots = roots_for(isolated, &root, project_path)?;
     let path = roots.config_path(tool, scope)?;
-    if !backup_path(&path).is_file() {
-        return Err("there is no backup to restore for this configuration".into());
-    }
-    undo(&path)
+    undo(&roots, &path)
 }
 
 /// The native folder picker («Scegli cartella»). `None` when the user cancels.
@@ -511,7 +513,9 @@ mod tests {
 
     #[test]
     fn project_folders_must_be_absolute_real_directories() {
-        let dir = tempfile::tempdir().unwrap();
+        // Projects must live inside the home folder, so the fixture does too.
+        let home = AiRoots::system(None).unwrap().home;
+        let dir = tempfile::tempdir_in(&home).unwrap();
         assert_eq!(validate_project(None).unwrap(), None);
         assert!(validate_project(Some("relative/path")).is_err());
         assert!(validate_project(Some(&dir.path().join("missing").to_string_lossy())).is_err());
@@ -521,6 +525,7 @@ mod tests {
         let real = validate_project(Some(&dir.path().to_string_lossy())).unwrap().unwrap();
         assert_eq!(real, dir.path().canonicalize().unwrap());
         assert!(writable(&real));
+        assert!(validate_project(Some("/etc")).unwrap_err().contains("inside your home"));
     }
 
     #[test]

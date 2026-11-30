@@ -213,7 +213,8 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .ai-install-what .h, .ai-install-recorded .h { font-size:11px; color:var(--dim); margin-bottom:4px; }
 .ai-install-record { display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px solid var(--bd2); padding:8px 0; font-size:12px; }
 .ai-install-record > span { flex:1 1 260px; min-width:0; overflow-wrap:anywhere; color:var(--dim); }
-.ai-install-decision { display:flex; justify-content:flex-end; gap:8px; }
+.ai-install-decision { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.ai-install-dialog [data-ai-confirm] { white-space:normal; overflow:visible; text-overflow:clip; height:auto; min-height:30px; line-height:1.25; text-align:center; }
 .ai-install-dialog .btn { min-height:30px; }
 .ai-install-dialog .btn.solid:enabled { background:#fff; border-color:#fff; color:var(--bg); }
 .ai-install-dialog .btn.solid:disabled { opacity:.55; }

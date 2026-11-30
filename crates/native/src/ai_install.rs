@@ -9,7 +9,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::ai_install::{AiTool, Detection, InstallScope, MARKER_FILE, McpSpec, detect_json, detect_toml, marker};
+use artcraft_launcher_core::ai_install::{AiTool, Detection, InstallScope, MARKER_FILE, McpSpec, detect_json, detect_toml, marker, spec_placeholder};
 use serde_json::{Map, Value};
 
 /// The roots installs resolve against: the user's home and, for project scope, one project.
@@ -50,24 +50,10 @@ impl AiRoots {
     }
 }
 
-/// The backup copy of a configuration file: one rotating copy per file.
-pub fn backup_path(config: &Path) -> PathBuf {
-    let name = config.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    config.with_file_name(format!("{name}.bak-211"))
-}
-
-/// Copy `config` to its backup. `Ok(false)` when there is no file yet (nothing to lose).
-pub fn backup(config: &Path) -> Result<bool, String> {
-    if !config.is_file() {
-        return Ok(false);
-    }
-    std::fs::copy(config, backup_path(config)).map_err(|e| format!("couldn't back up {} ({e})", config.display()))?;
-    Ok(true)
-}
-
-fn written_hash_path(config: &Path) -> PathBuf {
-    let name = config.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    config.with_file_name(format!("{name}.bak-211.sha"))
+/// Where the launcher keeps configuration backups: inside its own config folder, never
+/// inside a user's project (where a `.bak` file could be committed by mistake).
+pub fn backup_dir(roots: &AiRoots) -> PathBuf {
+    roots.config_dir.join("ShiftAnything").join("ai-backups")
 }
 
 fn file_hash(path: &Path) -> Option<String> {
@@ -76,31 +62,78 @@ fn file_hash(path: &Path) -> Option<String> {
     Some(format!("{:x}", sha2::Sha256::digest(&bytes)))
 }
 
-/// Record the hash of the file as this module just wrote it, so [`undo`] can refuse to
-/// overwrite changes made by anyone else after our write.
-fn note_written(config: &Path) -> Result<(), String> {
-    let Some(hash) = file_hash(config) else { return Ok(()) };
-    std::fs::write(written_hash_path(config), hash).map_err(|e| format!("couldn't record {} ({e})", config.display()))
+fn bytes_hash(bytes: &[u8]) -> String {
+    use sha2::Digest;
+    format!("{:x}", sha2::Sha256::digest(bytes))
 }
 
-/// Undo the last write to `config` by restoring its backup. Refused when the file changed
-/// since our write (another program may have written it), so undo never erases newer data.
-pub fn undo(config: &Path) -> Result<(), String> {
-    let bak = backup_path(config);
-    if !bak.is_file() {
-        return Err(format!("no backup to restore for {}", config.display()));
+/// One recorded write: the backup taken before it and the hash of the file as written.
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+struct BackupEntry {
+    file: Option<String>,
+    after: String,
+    undone: bool,
+}
+
+fn manifest_path(roots: &AiRoots, config: &Path) -> PathBuf {
+    backup_dir(roots).join(format!("{}.json", bytes_hash(config.to_string_lossy().as_bytes())))
+}
+
+fn load_manifest(roots: &AiRoots, config: &Path) -> Vec<BackupEntry> {
+    std::fs::read(manifest_path(roots, config)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+}
+
+fn save_manifest(roots: &AiRoots, config: &Path, entries: &[BackupEntry]) -> Result<(), String> {
+    let dir = backup_dir(roots);
+    std::fs::create_dir_all(&dir).map_err(|e| format!("couldn't create {} ({e})", dir.display()))?;
+    let bytes = serde_json::to_vec_pretty(entries).map_err(|e| e.to_string())?;
+    crate::paths::write_atomic(&manifest_path(roots, config), &bytes)
+}
+
+/// Snapshot `config` into the backup folder before a write. Returns the snapshot's file
+/// name (`None` when there is no file yet: undo then removes the file we created).
+pub fn backup(roots: &AiRoots, config: &Path) -> Result<Option<String>, String> {
+    if !config.is_file() {
+        return Ok(None);
     }
-    let sidecar = written_hash_path(config);
-    if sidecar.is_file() {
-        let expected = std::fs::read_to_string(&sidecar).unwrap_or_default();
-        if file_hash(config).as_deref() != Some(expected.trim()) {
-            return Err(format!("{} changed since the install; undo is refused so newer changes are kept", config.display()));
+    let dir = backup_dir(roots);
+    std::fs::create_dir_all(&dir).map_err(|e| format!("couldn't create {} ({e})", dir.display()))?;
+    let seq = load_manifest(roots, config).len();
+    let name = config.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let key = bytes_hash(config.to_string_lossy().as_bytes());
+    let file = format!("{}-{name}-{seq}.bak", &key[..16]);
+    std::fs::copy(config, dir.join(&file)).map_err(|e| format!("couldn't back up {} ({e})", config.display()))?;
+    Ok(Some(file))
+}
+
+/// Record a finished write in the manifest, so [`undo`] can invert exactly this write.
+pub fn note_write(roots: &AiRoots, config: &Path, backup_file: Option<String>) -> Result<(), String> {
+    let mut entries = load_manifest(roots, config);
+    entries.push(BackupEntry { file: backup_file, after: file_hash(config).unwrap_or_default(), undone: false });
+    save_manifest(roots, config, &entries)
+}
+
+/// Undo the most recent not-yet-undone write to `config`. Refused when the file changed
+/// since that write, so undo never erases newer changes by the client or the user.
+pub fn undo(roots: &AiRoots, config: &Path) -> Result<(), String> {
+    let mut entries = load_manifest(roots, config);
+    let Some(index) = entries.iter().rposition(|e| !e.undone) else {
+        return Err(format!("no backup to restore for {}", config.display()));
+    };
+    if file_hash(config).as_deref() != Some(entries[index].after.as_str()) {
+        return Err(format!("{} changed since the install; undo is refused so newer changes are kept", config.display()));
+    }
+    match &entries[index].file {
+        Some(file) => {
+            let bytes = std::fs::read(backup_dir(roots).join(file)).map_err(|e| format!("couldn't read the backup ({e})"))?;
+            crate::paths::write_atomic(config, &bytes)?;
+        }
+        None => {
+            std::fs::remove_file(config).map_err(|e| format!("couldn't remove {} ({e})", config.display()))?;
         }
     }
-    let bytes = std::fs::read(&bak).map_err(|e| format!("couldn't read {} ({e})", bak.display()))?;
-    crate::paths::write_atomic(config, &bytes)?;
-    let _ = std::fs::remove_file(sidecar);
-    Ok(())
+    entries[index].undone = true;
+    save_manifest(roots, config, &entries)
 }
 
 fn read_json_config(path: &Path) -> Result<Option<Map<String, Value>>, String> {
@@ -143,8 +176,7 @@ pub fn mcp_state(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &McpS
 /// Refuse placeholder commands from catalog data (e.g. `/path/to/…`, `<python>`): writing one
 /// would install a server that can never start.
 fn check_no_placeholder(spec: &McpSpec) -> Result<(), String> {
-    let bad = |s: &str| s.contains("/path/to") || s.contains("YOUR_USERNAME") || s.starts_with('<') || s.contains("/<");
-    if spec.command.as_deref().is_some_and(bad) || spec.args.iter().any(|a| bad(a)) {
+    if spec_placeholder(spec).is_some() {
         return Err(format!("the verified command for `{}` still contains a placeholder; it is not installed", spec.name));
     }
     Ok(())
@@ -186,11 +218,11 @@ pub fn install_mcp(
     let path = roots.config_path(tool, scope)?;
     if tool.is_toml() {
         let text = read_toml_config(&path)?.unwrap_or_default();
-        backup(&path)?;
+        let bak = backup(roots, &path)?;
         let next = insert_toml_table(&text, spec);
         toml::from_str::<toml::Value>(&next).map_err(|e| format!("internal: rendered TOML does not parse ({e})"))?;
         crate::paths::write_atomic(&path, next.as_bytes())?;
-        note_written(&path)?;
+        note_write(roots, &path, bak)?;
         return Ok(Detection::Installed);
     }
     let mut root = read_json_config(&path)?.unwrap_or_default();
@@ -212,10 +244,10 @@ pub fn install_mcp(
         }
     }
     servers.insert(spec.name.clone(), entry);
-    backup(&path)?;
+    let bak = backup(roots, &path)?;
     let text = serde_json::to_string_pretty(&Value::Object(root)).map_err(|e| e.to_string())?;
     crate::paths::write_atomic(&path, text.as_bytes())?;
-    note_written(&path)?;
+    note_write(roots, &path, bak)?;
     Ok(Detection::Installed)
 }
 
@@ -232,19 +264,30 @@ pub fn remove_mcp(roots: &AiRoots, tool: AiTool, scope: InstallScope, spec: &Mcp
     }
     if tool.is_toml() {
         let text = read_toml_config(&path)?.unwrap_or_default();
-        backup(&path)?;
-        crate::paths::write_atomic(&path, remove_toml_table(&text, &spec.name).as_bytes())?;
-        note_written(&path)?;
+        let next = remove_toml_table(&text, &spec.name);
+        // Verify before writing: a form we cannot remove (a multi-line inline table, say)
+        // is reported, never written as a half-removal that still claims success.
+        let parsed: toml::Value = toml::from_str(&next).map_err(|e| format!("internal: TOML after removal does not parse ({e})"))?;
+        if detect_toml(&parsed, spec) != Detection::NotInstalled {
+            return Err(format!("the `{}` server in {} could not be removed in its written form; it is left unchanged", spec.name, path.display()));
+        }
+        let bak = backup(roots, &path)?;
+        crate::paths::write_atomic(&path, next.as_bytes())?;
+        note_write(roots, &path, bak)?;
+        // Re-read what was actually written and confirm the entry is gone.
+        if mcp_state(roots, tool, scope, spec)? != Detection::NotInstalled {
+            return Err(format!("the `{}` server is still in {} after removal", spec.name, path.display()));
+        }
         return Ok(Detection::NotInstalled);
     }
     let mut root = read_json_config(&path)?.unwrap_or_default();
     if let Some(Value::Object(servers)) = root.get_mut(tool.servers_key()) {
         servers.remove(&spec.name);
     }
-    backup(&path)?;
+    let bak = backup(roots, &path)?;
     let text = serde_json::to_string_pretty(&Value::Object(root)).map_err(|e| e.to_string())?;
     crate::paths::write_atomic(&path, text.as_bytes())?;
-    note_written(&path)?;
+    note_write(roots, &path, bak)?;
     Ok(Detection::NotInstalled)
 }
 
@@ -262,14 +305,24 @@ fn remove_toml_table(text: &str, name: &str) -> String {
     let quoted = format!("[mcp_servers.\"{name}\"]");
     let prefix = format!("[mcp_servers.{name}.");
     let quoted_prefix = format!("[mcp_servers.\"{name}\".");
+    let dotted = format!("mcp_servers.{name}.");
+    let dotted_quoted = format!("mcp_servers.\"{name}\".");
+    let inline = format!("{name} = {{");
+    let inline_quoted = format!("\"{name}\" = {{");
+    let mut in_servers = false;
     let mut out = String::new();
     let mut skipping = false;
     for line in text.lines() {
         let trimmed = line.trim();
         if trimmed.starts_with('[') {
             skipping = trimmed == header || trimmed == quoted || trimmed.starts_with(&prefix) || trimmed.starts_with(&quoted_prefix);
+            in_servers = trimmed == "[mcp_servers]";
         }
-        if !skipping {
+        // Dotted keys (`mcp_servers.<name>.command = …`) and inline tables inside
+        // `[mcp_servers]` name the same server without its own header.
+        let dotted_key = trimmed.starts_with(&dotted) || trimmed.starts_with(&dotted_quoted);
+        let inline_entry = in_servers && (trimmed.starts_with(&inline) || trimmed.starts_with(&inline_quoted));
+        if !skipping && !dotted_key && !inline_entry {
             out.push_str(line);
             out.push('\n');
         }
@@ -401,6 +454,14 @@ pub fn remove_skill(skills_dir: &Path, name: &str, entry_id: &str) -> Result<Det
 /// Clone `repo` into `dest` (which must not exist yet, or be ours after an interrupted try)
 /// and mark it. Removal is [`remove_clone`].
 pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String> {
+    // Only GitHub over HTTPS may be cloned from the network; a plain local path stays
+    // possible for mirrors and tests, every other scheme or host is refused.
+    if repo.contains("://") && !repo.starts_with("https://github.com/") {
+        return Err(format!("only https://github.com repositories can be cloned, not {repo}"));
+    }
+    if repo.starts_with("git@") {
+        return Err(format!("only https://github.com repositories can be cloned, not {repo}"));
+    }
     if dest.exists() && marker_entry(dest).as_deref() != Some(entry_id) {
         return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));
     }

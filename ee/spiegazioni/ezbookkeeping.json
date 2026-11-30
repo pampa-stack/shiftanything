@@ -1,0 +1,707 @@
+{
+ "checked": {
+  "commit": "056a1ea2e72a1586bfa11b4cb0e196c7296587de",
+  "content_sha256": "25f6393081cbae1978dece0ec7a686733084cd21de088a9d2975926db96508b8"
+ },
+ "commit": "056a1ea2e72a1586bfa11b4cb0e196c7296587de",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is meant for keeping personal finances in order: you record transactions, find them with search, and study them through charts.",
+    "it": "Serve a tenere in ordine le finanze personali: si registrano i movimenti, si ritrovano con la ricerca e si studiano con i grafici."
+   },
+   "cites": [
+    {
+     "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "self-hosted personal finance app that is easy to use"
+    },
+    {
+     "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "It helps you record daily transactions"
+    },
+    {
+     "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "analyze historical data using built-in charts"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Account data sits in a database; with SQLite it is a file called ezbookkeeping.db. Map tiles come by default from OpenStreetMap and, with server forwarding off, they do not pass through the server. Exchange rates default to those of the European Central Bank.",
+    "it": "I dati dei conti stanno in un database: con SQLite è un file chiamato ezbookkeeping.db. Le tessere della mappa vengono di base da OpenStreetMap e, con l'inoltro spento, non passano dal server. I tassi di cambio sono di base quelli della Banca Centrale Europea."
+   },
+   "cites": [
+    {
+     "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+     "lines": "61",
+     "path": "conf/ezbookkeeping.ini",
+     "quote": "db_path = data/ezbookkeeping.db"
+    },
+    {
+     "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+     "lines": "728",
+     "path": "conf/ezbookkeeping.ini",
+     "quote": "map_provider = openstreetmap"
+    },
+    {
+     "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+     "lines": "731",
+     "path": "conf/ezbookkeeping.ini",
+     "quote": "map_data_fetch_proxy = false"
+    },
+    {
+     "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+     "lines": "802",
+     "path": "conf/ezbookkeeping.ini",
+     "quote": "data_source = euro_central_bank"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a device to run the program, such as a computer or a home server, and a browser to open the interface.",
+    "it": "Serve un apparecchio su cui far girare il programma, come un computer o un server di casa, e un browser per aprire l'interfaccia."
+   },
+   "cites": [
+    {
+     "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "it runs smoothly on devices such as home servers"
+    },
+    {
+     "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "Cross-platform (Windows, macOS, Linux, FreeBSD)"
+    },
+    {
+     "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+     "lines": "87",
+     "path": "README.md",
+     "quote": "$ ./ezbookkeeping server run"
+    },
+    {
+     "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+     "lines": "136",
+     "path": "cmd/webserver.go",
+     "quote": "router.StaticFile(\"/\", filepath.Join(config.StaticRootPath, \"index.html\"))"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "ezbookkeeping",
+ "model": "claude-haiku-5-5",
+ "release": "2.2.0",
+ "repo": "https://github.com/mayswind/ezbookkeeping",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "172",
+       "path": "cmd/webserver.go",
+       "quote": "router.StaticFile(\"/desktop\", filepath.Join(config.StaticRootPath, \"desktop.html\"))"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "154",
+       "path": "cmd/webserver.go",
+       "quote": "router.StaticFile(\"/mobile\", filepath.Join(config.StaticRootPath, \"mobile.html\"))"
+      }
+     ],
+     "text": {
+      "en": "The server offers two separate interfaces: the desktop page comes from `desktop.html` and the mobile page from `mobile.html`.",
+      "it": "Il server serve due interfacce distinte: la pagina per il desktop viene dal file `desktop.html` e quella per il mobile dal file `mobile.html`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "edeb63b0f1795e2f56d60dcbbf2ef326b3d62c4a",
+       "lines": "51",
+       "path": "package.json",
+       "quote": "\"vuetify\": \"4.3.1\""
+      },
+      {
+       "blob": "edeb63b0f1795e2f56d60dcbbf2ef326b3d62c4a",
+       "lines": "32",
+       "path": "package.json",
+       "quote": "\"framework7\": \"9.3.0\","
+      }
+     ],
+     "text": {
+      "en": "The frontend depends on `vuetify` and `framework7`, two interface component libraries.",
+      "it": "Il frontend dipende da `vuetify` e da `framework7`, due librerie di componenti per l'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "21",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "type DataStoreContainer struct {"
+      },
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "42",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "Container.UserStore, err = NewDataStore(database)"
+      },
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "48",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "Container.TokenStore, err = NewDataStore(database)"
+      },
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "54",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "Container.UserDataStore, err = NewDataStore(database)"
+      }
+     ],
+     "text": {
+      "en": "The `DataStoreContainer` struct holds three stores, for users, tokens and user data, all built from the same database.",
+      "it": "La struttura `DataStoreContainer` contiene tre archivi: utenti, token e dati utente, tutti creati dallo stesso database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "618776ecc88dd18c8fce0de815b01af76970f3f1",
+       "lines": "23",
+       "path": "pkg/cron/cron_jobs.go",
+       "quote": "var CreateScheduledTransactionJob = &CronJob{"
+      },
+      {
+       "blob": "618776ecc88dd18c8fce0de815b01af76970f3f1",
+       "lines": "26",
+       "path": "pkg/cron/cron_jobs.go",
+       "quote": "Period: CronJobEvery15MinutesPeriod{"
+      },
+      {
+       "blob": "618776ecc88dd18c8fce0de815b01af76970f3f1",
+       "lines": "30",
+       "path": "pkg/cron/cron_jobs.go",
+       "quote": "return services.Transactions.CreateScheduledTransactions(c, time.Now().Unix(), c.GetInterval())"
+      }
+     ],
+     "text": {
+      "en": "The `CreateScheduledTransactionJob` job uses the `CronJobEvery15MinutesPeriod` period and calls the scheduled transaction creation in the services package.",
+      "it": "Il job `CreateScheduledTransactionJob` usa il periodo `CronJobEvery15MinutesPeriod` e richiama la creazione delle operazioni programmate nei servizi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f06742f1f88c2e09481233c4d9ed7ff2d07e1819",
+       "lines": "37",
+       "path": "ezbookkeeping.go",
+       "quote": "Commands: []*cli.Command{"
+      },
+      {
+       "blob": "f06742f1f88c2e09481233c4d9ed7ff2d07e1819",
+       "lines": "38",
+       "path": "ezbookkeeping.go",
+       "quote": "cmd.WebServer,"
+      }
+     ],
+     "text": {
+      "en": "The startup file lists the available commands, and one of them starts the web server.",
+      "it": "Il file di avvio elenca i comandi disponibili, e uno di questi avvia il server web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f06742f1f88c2e09481233c4d9ed7ff2d07e1819",
+       "lines": "13",
+       "path": "ezbookkeeping.go",
+       "quote": "\"github.com/mayswind/ezbookkeeping/pkg/core\""
+      },
+      {
+       "blob": "f06742f1f88c2e09481233c4d9ed7ff2d07e1819",
+       "lines": "65",
+       "path": "ezbookkeeping.go",
+       "quote": "func GetFullVersion() string {"
+      },
+      {
+       "blob": "edeb63b0f1795e2f56d60dcbbf2ef326b3d62c4a",
+       "lines": "46",
+       "path": "package.json",
+       "quote": "\"vue\": \"3.5.44\","
+      }
+     ],
+     "text": {
+      "en": "The program is written in Go for the server, and uses Vue for the part shown in the browser.",
+      "it": "Il programma è scritto in Go per il server e usa Vue per la parte che si vede nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+       "lines": "48",
+       "path": "conf/ezbookkeeping.ini",
+       "quote": "# Either \"mysql\", \"postgres\" or \"sqlite3\""
+      },
+      {
+       "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+       "lines": "49",
+       "path": "conf/ezbookkeeping.ini",
+       "quote": "type = sqlite3"
+      },
+      {
+       "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+       "lines": "61",
+       "path": "conf/ezbookkeeping.ini",
+       "quote": "db_path = data/ezbookkeeping.db"
+      }
+     ],
+     "text": {
+      "en": "The settings live in a configuration file, and the database type set there is SQLite, which stores data in a file.",
+      "it": "Le impostazioni stanno in un file di configurazione, e il tipo di database impostato è SQLite, che salva i dati in un file."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+       "lines": "93",
+       "path": "README.md",
+       "quote": "By default, ezBookkeeping listens on port 8080."
+      },
+      {
+       "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+       "lines": "13",
+       "path": "conf/ezbookkeeping.ini",
+       "quote": "http_port = 8080"
+      }
+     ],
+     "text": {
+      "en": "By default the server listens on port 8080, and you open it from a browser.",
+      "it": "Di base il server resta in ascolto sulla porta 8080, e lo si apre dal browser."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "45",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": ".v-theme--dark {"
+      },
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "32",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": "--ebk-surface: 255, 255, 255;"
+      },
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "52",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": "--ebk-surface: 28, 26, 24;"
+      }
+     ],
+     "text": {
+      "en": "The `--ebk-surface` variables change value inside the `v-theme--dark` selector, so the dark theme overrides them.",
+      "it": "Le variabili `--ebk-surface` cambiano valore dentro il selettore `v-theme--dark`, quindi il tema scuro le sovrascrive."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7d8a8b803104e6bef8da31f06861f83e630e1fe1",
+       "lines": "1",
+       "path": "src/core/theme.ts",
+       "quote": "export enum ThemeType {"
+      },
+      {
+       "blob": "7d8a8b803104e6bef8da31f06861f83e630e1fe1",
+       "lines": "2",
+       "path": "src/core/theme.ts",
+       "quote": "Light = 'light',"
+      }
+     ],
+     "text": {
+      "en": "The `ThemeType` enum maps a theme name to a text value, such as `light`.",
+      "it": "L'enumerazione `ThemeType` associa un nome di tema a un valore testuale, come `light`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "28",
+       "path": "src/consts/color.ts",
+       "quote": "export const ALL_ACCOUNT_COLORS: ColorValue[] = allAvailableColors;"
+      },
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "29",
+       "path": "src/consts/color.ts",
+       "quote": "export const ALL_CATEGORY_COLORS: ColorValue[] = allAvailableColors;"
+      },
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "11",
+       "path": "src/consts/color.ts",
+       "quote": "const allAvailableColors: ColorValue[] = ["
+      }
+     ],
+     "text": {
+      "en": "`ALL_ACCOUNT_COLORS` and `ALL_CATEGORY_COLORS` both reuse the same `allAvailableColors` list.",
+      "it": "`ALL_ACCOUNT_COLORS` e `ALL_CATEGORY_COLORS` riusano la stessa lista `allAvailableColors`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "17",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": "--ebk-space-1: 0.25rem;"
+      },
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "27",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": "--ebk-radius-xl: 1rem;"
+      }
+     ],
+     "text": {
+      "en": "Spacing and corner radius values are CSS variables with names such as `--ebk-space-1` and `--ebk-radius-xl`.",
+      "it": "Spaziature e raggi degli angoli sono variabili CSS con nomi come `--ebk-space-1` e `--ebk-radius-xl`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7d8a8b803104e6bef8da31f06861f83e630e1fe1",
+       "lines": "1",
+       "path": "src/core/theme.ts",
+       "quote": "export enum ThemeType {"
+      },
+      {
+       "blob": "7d8a8b803104e6bef8da31f06861f83e630e1fe1",
+       "lines": "2",
+       "path": "src/core/theme.ts",
+       "quote": "Light = 'light',"
+      },
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "45",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": ".v-theme--dark {"
+      }
+     ],
+     "text": {
+      "en": "The app has a light theme and a dark theme.",
+      "it": "L'app ha un tema chiaro e un tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "70faeeff4f248a2dce0bf668777b754e775f152e",
+       "lines": "12",
+       "path": "src/styles/desktop/_variable.scss",
+       "quote": "--ebk-primary-color: 198, 126, 72;"
+      },
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "33",
+       "path": "src/consts/color.ts",
+       "quote": "export const DEFAULT_MOBILE_ADD_TRANSACTION_BUTTON_BACKGROUND_COLOR: ColorValue = 'c67e48';"
+      }
+     ],
+     "text": {
+      "en": "The base color of the app is a brownish orange, the same as the mobile add button.",
+      "it": "Il colore di base dell'app è un arancio-marrone, lo stesso del pulsante di aggiunta su mobile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "11",
+       "path": "src/consts/color.ts",
+       "quote": "const allAvailableColors: ColorValue[] = ["
+      },
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "28",
+       "path": "src/consts/color.ts",
+       "quote": "export const ALL_ACCOUNT_COLORS: ColorValue[] = allAvailableColors;"
+      },
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "12",
+       "path": "src/consts/color.ts",
+       "quote": "'000000', // black"
+      },
+      {
+       "blob": "456f04a885ae307e2672c9c450097387e14725f7",
+       "lines": "25",
+       "path": "src/consts/color.ts",
+       "quote": "'9c27b0', // purple"
+      }
+     ],
+     "text": {
+      "en": "Accounts pick their color from a fixed list of shades, from black to purple.",
+      "it": "I conti scelgono il colore da un elenco fisso di tinte, dal nero al viola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "010246e1fd5beb6044e304df5cfba9cc04f40097",
+       "lines": "23",
+       "path": "src/styles/mobile/_variable.scss",
+       "quote": "--ebk-chevron-icon-color: rgba(0, 0, 0, 0.2);"
+      },
+      {
+       "blob": "010246e1fd5beb6044e304df5cfba9cc04f40097",
+       "lines": "34",
+       "path": "src/styles/mobile/_variable.scss",
+       "quote": "--ebk-chevron-icon-color: rgba(255, 255, 255, 0.3);"
+      }
+     ],
+     "text": {
+      "en": "On phones, the list arrows are dark in the light theme and light in the dark theme.",
+      "it": "Su telefono le frecce delle liste sono scure nel tema chiaro e chiare in quello scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "44",
+       "path": "cmd/webserver.go",
+       "quote": "func startWebServer(c *core.CliContext) error {"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "53",
+       "path": "cmd/webserver.go",
+       "quote": "if config.AutoUpdateDatabase {"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "54",
+       "path": "cmd/webserver.go",
+       "quote": "err = updateAllDatabaseTablesStructure(c)"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "531",
+       "path": "cmd/webserver.go",
+       "quote": "err = router.Run(listenAddr)"
+      }
+     ],
+     "text": {
+      "en": "The function `startWebServer` prepares the system, updates the database structure when the related option is on, then starts the server.",
+      "it": "La funzione `startWebServer` prepara il sistema, aggiorna lo schema del database se la relativa opzione è attiva, e poi avvia il server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "276",
+       "path": "cmd/webserver.go",
+       "quote": "apiRoute.Use(bindMiddleware(middlewares.RequestId(config), config))"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "277",
+       "path": "cmd/webserver.go",
+       "quote": "apiRoute.Use(bindMiddleware(middlewares.RequestLog, config))"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "326",
+       "path": "cmd/webserver.go",
+       "quote": "apiV1Route := apiRoute.Group(\"/v1\")"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "327",
+       "path": "cmd/webserver.go",
+       "quote": "apiV1Route.Use(bindMiddleware(middlewares.TokenAuthorizationByHeader(config), config))"
+      }
+     ],
+     "text": {
+      "en": "Inside the `apiV1Route` group, the token check on the request header is the first middleware of its own, after those inherited from the parent group.",
+      "it": "Nel gruppo `apiV1Route` il controllo del token nell'intestazione è il primo middleware proprio del gruppo, dopo quelli ereditati dal gruppo padre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "572",
+       "path": "cmd/webserver.go",
+       "quote": "func bindApi(fn core.ApiHandlerFunc, config *settings.Config, onlyAllowedTokenTypes ...core.TokenType) gin.HandlerFunc {"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "407",
+       "path": "cmd/webserver.go",
+       "quote": "apiV1Route.POST(\"/transactions/add.json\", bindApi(api.Transactions.TransactionCreateHandler, config))"
+      }
+     ],
+     "text": {
+      "en": "The route that adds a transaction is wired to its handler function through the `bindApi` wrapper.",
+      "it": "La rotta per aggiungere una transazione è collegata alla funzione del gestore tramite il wrapper `bindApi`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "63",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "func initializeDatabase(dbConfig *settings.DatabaseConfig) (*XOrmDatabase, error) {"
+      },
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "68",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "if _, err = os.Stat(dbConfig.DatabasePath); err != nil {"
+      },
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "69",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "file, err := os.Create(dbConfig.DatabasePath)"
+      },
+      {
+       "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
+       "lines": "79",
+       "path": "pkg/datastore/datastore_container.go",
+       "quote": "if dbConfig.DatabaseType == settings.MySqlDbType {"
+      }
+     ],
+     "text": {
+      "en": "The function `initializeDatabase` picks the database driver from the database type and, for SQLite, creates the file when it does not exist.",
+      "it": "La funzione `initializeDatabase` sceglie il driver in base al tipo di database e, per SQLite, crea il file se non esiste."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "It helps you record daily transactions"
+      },
+      {
+       "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "quickly search and filter your bills"
+      }
+     ],
+     "text": {
+      "en": "The app is meant to record everyday transactions and then find them again with fast search and filters.",
+      "it": "L'app serve a registrare le operazioni di tutti i giorni e a ritrovarle con una ricerca rapida e con i filtri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "Import CSV, Excel, OFX, QFX, QIF, IIF, Camt.052, Camt.053, MT940, GnuCash, Firefly III, Beancount and more"
+      }
+     ],
+     "text": {
+      "en": "Records can be loaded from files saved by other bookkeeping programs, for example GnuCash.",
+      "it": "Si possono caricare i movimenti da file di altri programmi di contabilità, come GnuCash."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "215c6902429bf717bd9fedd5da0079d6a50870be",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "analyze historical data using built-in charts"
+      }
+     ],
+     "text": {
+      "en": "Past records can be studied with charts that come built into the app.",
+      "it": "Si possono studiare i dati passati con grafici già inclusi nell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+       "lines": "501",
+       "path": "conf/ezbookkeeping.ini",
+       "quote": "enable_create_scheduled_transaction = true"
+      },
+      {
+       "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+       "lines": "500",
+       "path": "conf/ezbookkeeping.ini",
+       "quote": "Set to true to create scheduled transactions based on the user's templates"
+      },
+      {
+       "blob": "618776ecc88dd18c8fce0de815b01af76970f3f1",
+       "lines": "25",
+       "path": "pkg/cron/cron_jobs.go",
+       "quote": "Periodically create transaction by scheduled transaction template."
+      }
+     ],
+     "text": {
+      "en": "When this option is on, the system creates scheduled entries starting from the templates saved by the user.",
+      "it": "Con questa opzione attiva, il sistema crea le operazioni programmate partendo dai modelli salvati dall'utente."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.2.0"
+}

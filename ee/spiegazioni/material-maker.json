@@ -1,0 +1,549 @@
+{
+ "checked": {
+  "commit": "7d6daae3c74c09720afe4138ce09699ab3591ce1",
+  "content_sha256": "dc0790e9c7a3820cab869ec658eecb24e1c321ea2267f8921fc0c3a02cabe62e"
+ },
+ "commit": "7d6daae3c74c09720afe4138ce09699ab3591ce1",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to create textures and materials by connecting nodes, and to paint directly on 3D models.",
+    "it": "Serve a creare texture e materiali collegando dei nodi tra loro, e a dipingere direttamente su modelli 3D."
+   },
+   "cites": [
+    {
+     "blob": "ef032fad1519f2a32957b84ab6b33afe88a8c0b5",
+     "lines": "4",
+     "path": "material_maker/doc/intro.rst",
+     "quote": "Material Maker is a PBR procedural material editor as well as a texture painting tool based on"
+    },
+    {
+     "blob": "ef032fad1519f2a32957b84ab6b33afe88a8c0b5",
+     "lines": "14",
+     "path": "material_maker/doc/intro.rst",
+     "quote": "and paint directly on 3D models."
+    },
+    {
+     "blob": "a444cbc0b605c87956b7c28b20a64a8b65da2d9c",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "described as interconnected nodes."
+    }
+   ],
+   "question": {
+    "en": "What is it for?",
+    "it": "A cosa serve?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are saved in a configuration file called mm_config.ini. The code also shows three outgoing connections to external services: if the Steam platform is available, the program uses it; a download of a web address pasted from the clipboard; and loading a material from the program's website.",
+    "it": "Le impostazioni sono salvate in un file di configurazione chiamato mm_config.ini. Il codice mostra anche tre uscite verso servizi esterni: se la piattaforma Steam è disponibile, il programma la usa; il download di un indirizzo web incollato negli appunti; e il caricamento di un materiale dal sito web del programma."
+   },
+   "cites": [
+    {
+     "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+     "lines": "84",
+     "path": "material_maker/globals.gd",
+     "quote": "config.save(\"user://mm_config.ini\")"
+    },
+    {
+     "blob": "aab76adeb617b90cdf47182c4aa0b08ae4786679",
+     "lines": "14",
+     "path": "material_maker/steam.gd",
+     "quote": "if not Engine.has_singleton(\"Steam\"):"
+    },
+    {
+     "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+     "lines": "151",
+     "path": "material_maker/globals.gd",
+     "quote": "var error = http_request.request(data)"
+    },
+    {
+     "blob": "42e64c6369e991e812e4ae1e1b09134219e6549d",
+     "lines": "78",
+     "path": "addons/material_maker/engine/loader.gd",
+     "quote": "var error = http_request.request(MMPaths.WEBSITE_ADDRESS+\"/api/getMaterial?id=\"+node_id)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a desktop computer. The README shows how to install it on Windows and on macOS, and on macOS the program uses the Vulkan rendering driver. The browser version has many limitations and does not allow export.",
+    "it": "Serve un computer desktop. Il README indica come installarlo su Windows e su macOS, e su macOS il programma usa il driver di rendering Vulkan. La versione nel browser ha molte limitazioni e non permette l'esportazione."
+   },
+   "cites": [
+    {
+     "blob": "a444cbc0b605c87956b7c28b20a64a8b65da2d9c",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "On Windows, you can also install Material Maker using"
+    },
+    {
+     "blob": "a444cbc0b605c87956b7c28b20a64a8b65da2d9c",
+     "lines": "30",
+     "path": "README.md",
+     "quote": "on macOS, you can also install Material Maker using"
+    },
+    {
+     "blob": "9b602ebfd4c7c0143cfd5b509db1d5a0d3e715bb",
+     "lines": "158",
+     "path": "project.godot",
+     "quote": "rendering_device/driver.macos=\"vulkan\""
+    },
+    {
+     "blob": "e9ecec6791c6dc7cded9099fe8069627c3a03af0",
+     "lines": "100",
+     "path": "start.gd",
+     "quote": "This HTML5 version of Material Maker has many limitations"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "material-maker",
+ "model": "claude-haiku-5-5",
+ "release": "1.8",
+ "repo": "https://github.com/RodZill4/material-maker",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9b602ebfd4c7c0143cfd5b509db1d5a0d3e715bb",
+       "lines": "42",
+       "path": "project.godot",
+       "quote": "mm_loader=\"*res://addons/material_maker/engine/loader.gd\""
+      },
+      {
+       "blob": "9b602ebfd4c7c0143cfd5b509db1d5a0d3e715bb",
+       "lines": "43",
+       "path": "project.godot",
+       "quote": "mm_deps=\"*res://addons/material_maker/engine/dependencies.gd\""
+      },
+      {
+       "blob": "9b602ebfd4c7c0143cfd5b509db1d5a0d3e715bb",
+       "lines": "44",
+       "path": "project.godot",
+       "quote": "mm_renderer=\"*res://addons/material_maker/engine/multi_renderer.gd\""
+      }
+     ],
+     "text": {
+      "en": "The project registers the autoloads `mm_loader`, `mm_deps` and `mm_renderer`, available across the program.",
+      "it": "Il progetto registra gli autoload `mm_loader`, `mm_deps` e `mm_renderer`, disponibili in tutto il programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "139",
+       "path": "material_maker/globals.gd",
+       "quote": "func parse_paste_data(data : String):"
+      },
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "148",
+       "path": "material_maker/globals.gd",
+       "quote": "elif data.left(4) == \"http\":"
+      },
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "149",
+       "path": "material_maker/globals.gd",
+       "quote": "var http_request : HTTPRequest = HTTPRequest.new()"
+      }
+     ],
+     "text": {
+      "en": "The function `parse_paste_data` downloads the content of an address with `HTTPRequest` when the pasted text starts with http.",
+      "it": "La funzione `parse_paste_data` scarica con `HTTPRequest` il contenuto di un indirizzo quando il testo incollato inizia con http."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "42e64c6369e991e812e4ae1e1b09134219e6549d",
+       "lines": "74",
+       "path": "addons/material_maker/engine/loader.gd",
+       "quote": "func get_node_from_website(node_name : String)"
+      },
+      {
+       "blob": "42e64c6369e991e812e4ae1e1b09134219e6549d",
+       "lines": "78",
+       "path": "addons/material_maker/engine/loader.gd",
+       "quote": "var error = http_request.request(MMPaths.WEBSITE_ADDRESS+\"/api/getMaterial?id=\"+node_id)"
+      }
+     ],
+     "text": {
+      "en": "The function `get_node_from_website` sends a request to the program's website to get a material by its identifier.",
+      "it": "La funzione `get_node_from_website` invia una richiesta al sito web del programma per ottenere un materiale tramite il suo identificativo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a444cbc0b605c87956b7c28b20a64a8b65da2d9c",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "This is a tool based on"
+      },
+      {
+       "blob": "9b602ebfd4c7c0143cfd5b509db1d5a0d3e715bb",
+       "lines": "23",
+       "path": "project.godot",
+       "quote": "config/features=PackedStringArray(\"4.7\")"
+      }
+     ],
+     "text": {
+      "en": "The program is built on the Godot engine, listed as version 4.7.",
+      "it": "Il programma è costruito con il motore Godot, indicato come versione 4.7."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e9ecec6791c6dc7cded9099fe8069627c3a03af0",
+       "lines": "7",
+       "path": "start.gd",
+       "quote": "@onready var progress_bar = $VBoxContainer/ProgressBar"
+      },
+      {
+       "blob": "e9ecec6791c6dc7cded9099fe8069627c3a03af0",
+       "lines": "81",
+       "path": "start.gd",
+       "quote": "resource_path = \"res://material_maker/main_window.tscn\""
+      },
+      {
+       "blob": "e9ecec6791c6dc7cded9099fe8069627c3a03af0",
+       "lines": "93",
+       "path": "start.gd",
+       "quote": "ResourceLoader.load_threaded_request(resource_path) == OK"
+      }
+     ],
+     "text": {
+      "en": "At startup, the start script loads the program window in the background and shows a progress bar.",
+      "it": "All'avvio, lo script di avvio carica in background la finestra del programma e mostra una barra di avanzamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "9",
+       "path": "material_maker/globals.gd",
+       "quote": "const DEFAULT_CONFIG : Dictionary = {"
+      },
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "84",
+       "path": "material_maker/globals.gd",
+       "quote": "config.save(\"user://mm_config.ini\")"
+      }
+     ],
+     "text": {
+      "en": "The user settings, with default values, are saved to a configuration file.",
+      "it": "Le impostazioni dell'utente, con valori predefiniti, vengono salvate in un file di configurazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ebdc7762544d7e38c1b17a24fdfd834a21034825",
+       "lines": "4",
+       "path": "material_maker/main_window.tscn",
+       "quote": "path=\"res://material_maker/theme/default.tres\""
+      }
+     ],
+     "text": {
+      "en": "The `main_window.tscn` scene uses the Theme resource `default.tres`.",
+      "it": "La scena `main_window.tscn` usa la risorsa Theme `default.tres`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7a3187c60b0d5e767f5b801a0d1c4936ad151845",
+       "lines": "23",
+       "path": "material_maker/node_factory.gd",
+       "quote": "func set_theme_overrides(node, generator : MMGenBase = null)"
+      },
+      {
+       "blob": "7a3187c60b0d5e767f5b801a0d1c4936ad151845",
+       "lines": "42",
+       "path": "material_maker/node_factory.gd",
+       "quote": "var color = library_manager.get_section_color(section)"
+      },
+      {
+       "blob": "7a3187c60b0d5e767f5b801a0d1c4936ad151845",
+       "lines": "47",
+       "path": "material_maker/node_factory.gd",
+       "quote": "frame.bg_color = color"
+      }
+     ],
+     "text": {
+      "en": "The `set_theme_overrides` function colors each node title bar with the color of its section.",
+      "it": "La funzione `set_theme_overrides` colora la barra del titolo dei nodi con il colore della loro sezione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "68",
+       "path": "material_maker/globals.gd",
+       "quote": "custom_theme_base_color = Color(0.22, 0.243, 0.294),"
+      },
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "69",
+       "path": "material_maker/globals.gd",
+       "quote": "custom_theme_accent_color = Color(0.702, 0.631, 1.0),"
+      },
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "70",
+       "path": "material_maker/globals.gd",
+       "quote": "custom_theme_contrast = 0.8,"
+      }
+     ],
+     "text": {
+      "en": "In `globals.gd` the custom theme values are `custom_theme_base_color`, `custom_theme_accent_color` and `custom_theme_contrast`.",
+      "it": "In `globals.gd` i valori del tema personalizzato sono `custom_theme_base_color`, `custom_theme_accent_color` e `custom_theme_contrast`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "67966383ed25a51204c92d096fa8ec489519f5c0",
+       "lines": "3",
+       "path": "material_maker/theme/default.tres",
+       "quote": "path=\"res://material_maker/theme/font_rubik/Rubik-Light.ttf\""
+      },
+      {
+       "blob": "67966383ed25a51204c92d096fa8ec489519f5c0",
+       "lines": "5",
+       "path": "material_maker/theme/default.tres",
+       "quote": "path=\"res://material_maker/theme/font_rubik/Rubik-416.ttf\""
+      }
+     ],
+     "text": {
+      "en": "The program uses the Rubik font, found in two files: one called Light and one called 416.",
+      "it": "Il programma usa il font Rubik, che si trova in due file: uno chiamato Light e uno chiamato 416."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "67966383ed25a51204c92d096fa8ec489519f5c0",
+       "lines": "4",
+       "path": "material_maker/theme/default.tres",
+       "quote": "path=\"res://material_maker/theme/default_theme_icons.svg\""
+      }
+     ],
+     "text": {
+      "en": "The interface icons come from an SVG image file called default_theme_icons.svg.",
+      "it": "Le icone dell'interfaccia arrivano da un file immagine SVG chiamato default_theme_icons.svg."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "68",
+       "path": "material_maker/globals.gd",
+       "quote": "custom_theme_base_color = Color(0.22, 0.243, 0.294),"
+      },
+      {
+       "blob": "be003b12295f051adc02c79f21a0a06ecf7fedea",
+       "lines": "69",
+       "path": "material_maker/globals.gd",
+       "quote": "custom_theme_accent_color = Color(0.702, 0.631, 1.0),"
+      }
+     ],
+     "text": {
+      "en": "The program saves a base color and an accent color for the custom theme.",
+      "it": "Il programma salva un colore di base e uno di accento per il tema personalizzato."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "42e64c6369e991e812e4ae1e1b09134219e6549d",
+       "lines": "2",
+       "path": "addons/material_maker/engine/loader.gd",
+       "quote": "class_name MMLoader"
+      },
+      {
+       "blob": "42e64c6369e991e812e4ae1e1b09134219e6549d",
+       "lines": "32",
+       "path": "addons/material_maker/engine/loader.gd",
+       "quote": "if !dir.current_is_dir() and file_name.get_extension() == \"mmg\":"
+      },
+      {
+       "blob": "42e64c6369e991e812e4ae1e1b09134219e6549d",
+       "lines": "66",
+       "path": "addons/material_maker/engine/loader.gd",
+       "quote": "for path in MMPaths.get_nodes_paths():"
+      }
+     ],
+     "text": {
+      "en": "The file `loader.gd` defines the class `MMLoader`, which looks for files with the mmg extension in the node folders.",
+      "it": "Il file `loader.gd` definisce la classe `MMLoader`, che cerca i file con estensione mmg nelle cartelle dei nodi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e93d638da82dcf09908fecff948f2ca80526180",
+       "lines": "108",
+       "path": "addons/material_maker/engine/dependencies.gd",
+       "quote": "func buffer_invalidate(buffer_name):"
+      },
+      {
+       "blob": "7e93d638da82dcf09908fecff948f2ca80526180",
+       "lines": "115",
+       "path": "addons/material_maker/engine/dependencies.gd",
+       "quote": "buffer.status = Buffer.Invalidated"
+      },
+      {
+       "blob": "7e93d638da82dcf09908fecff948f2ca80526180",
+       "lines": "120",
+       "path": "addons/material_maker/engine/dependencies.gd",
+       "quote": "buffer_invalidate(d)"
+      }
+     ],
+     "text": {
+      "en": "The function `buffer_invalidate` marks a buffer for recomputation and calls the same function on the buffers that depend on it.",
+      "it": "La funzione `buffer_invalidate` segna un buffer come da ricalcolare e chiama la stessa funzione sui buffer che dipendono da lui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c6b29ec70f7043bd2b08cd6634a9587f847564c",
+       "lines": "57",
+       "path": "addons/material_maker/engine/multi_renderer.gd",
+       "quote": "func generate_shader(src_code : MMGenBase.ShaderCode)"
+      }
+     ],
+     "text": {
+      "en": "The function `generate_shader` takes a ShaderCode object and returns a string.",
+      "it": "La funzione `generate_shader` riceve un oggetto ShaderCode e restituisce una stringa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7c6b29ec70f7043bd2b08cd6634a9587f847564c",
+       "lines": "9",
+       "path": "addons/material_maker/engine/multi_renderer.gd",
+       "quote": "const total_renderers = 1"
+      },
+      {
+       "blob": "7c6b29ec70f7043bd2b08cd6634a9587f847564c",
+       "lines": "32",
+       "path": "addons/material_maker/engine/multi_renderer.gd",
+       "quote": "free_renderers.append(renderer)"
+      }
+     ],
+     "text": {
+      "en": "The number of renderers is set by the constant `total_renderers`, which is 1.",
+      "it": "Il numero di renderer è fissato dalla costante `total_renderers`, che vale 1."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ef032fad1519f2a32957b84ab6b33afe88a8c0b5",
+       "lines": "4",
+       "path": "material_maker/doc/intro.rst",
+       "quote": "Material Maker is a PBR procedural material editor as well as a texture painting tool based on"
+      },
+      {
+       "blob": "ef032fad1519f2a32957b84ab6b33afe88a8c0b5",
+       "lines": "14",
+       "path": "material_maker/doc/intro.rst",
+       "quote": "and paint directly on 3D models."
+      }
+     ],
+     "text": {
+      "en": "Material Maker helps you create textures and materials, and paint 3D models.",
+      "it": "Material Maker serve a creare texture e materiali, e a dipingere modelli 3D."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a444cbc0b605c87956b7c28b20a64a8b65da2d9c",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "described as interconnected nodes."
+      },
+      {
+       "blob": "ef032fad1519f2a32957b84ab6b33afe88a8c0b5",
+       "lines": "13",
+       "path": "material_maker/doc/intro.rst",
+       "quote": "As a texture painting tool, it provides a way to describe brushes using the same nodes,"
+      }
+     ],
+     "text": {
+      "en": "Textures and brushes are described as nodes connected to each other, forming a diagram.",
+      "it": "Le texture e i pennelli sono descritti come nodi collegati tra loro, a formare uno schema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0f0abdca993a27df3d6e8bff8543ead0140fe28a",
+       "lines": "16",
+       "path": "material_maker/doc/command_line.rst",
+       "quote": "is the target engine/platform (Blender, Godot, Unity or Unreal)"
+      }
+     ],
+     "text": {
+      "en": "The program can also export materials for other programs, such as Blender or Unity.",
+      "it": "Il programma può anche esportare i materiali per altri programmi, come Blender o Unity."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0f0abdca993a27df3d6e8bff8543ead0140fe28a",
+       "lines": "4",
+       "path": "material_maker/doc/command_line.rst",
+       "quote": "When launched with no command line argument, Material Maker will start with an empty project."
+      }
+     ],
+     "text": {
+      "en": "If you start it with no file, it opens an empty project.",
+      "it": "Se lo avvii senza file, si apre un progetto vuoto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.8"
+}

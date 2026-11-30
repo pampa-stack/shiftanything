@@ -1,0 +1,743 @@
+{
+ "checked": {
+  "commit": "a70b263a66d27f9c17b255f1eda7b4f12cc7e116",
+  "content_sha256": "4f0bf92f82e676e90917243719decd20ff93d8aa894f26c1286ff359165f394c"
+ },
+ "commit": "a70b263a66d27f9c17b255f1eda7b4f12cc7e116",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets services on a private network, such as a home or office computer, be reached through an external server the app connects to. Everything is set up from graphical screens.",
+    "it": "Serve a far arrivare a un computer di casa o di lavoro i servizi che stanno in una rete privata, collegandosi a un server esterno. Tutto si configura da schermate grafiche."
+   },
+   "cites": [
+    {
+     "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Cross-platform desktop client for FRP, visual configuration, easily achieve intranet penetration!"
+    },
+    {
+     "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+     "lines": "54",
+     "path": "README.md",
+     "quote": "run several frpc tunnels to different frps servers at the same time"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings and links are kept in an SQLite database inside the Frpc-Desktop folder, in your user configuration folder. Outward, the app checks for a new version about four seconds after startup and downloads frp releases from the mirror or from GitHub, plus the programs you choose to download.",
+    "it": "Impostazioni e collegamenti sono in un database SQLite nella cartella Frpc-Desktop, dentro la cartella di configurazione del tuo utente. Verso l'esterno l'app controlla la nuova versione circa quattro secondi dopo l'avvio e scarica le release di frp dal mirror o da GitHub, oltre ai programmi che scegli di scaricare."
+   },
+   "cites": [
+    {
+     "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+     "lines": "70",
+     "path": "src-tauri/src/lib.rs",
+     "quote": ".join(\"Frpc-Desktop\");"
+    },
+    {
+     "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+     "lines": "85",
+     "path": "src-tauri/src/db/mod.rs",
+     "quote": "let db_path = dir.join(\"frpc-desktop.sqlite3\");"
+    },
+    {
+     "blob": "21acd544c4e693d0e31793768ba30f3bc4b646bb",
+     "lines": "38",
+     "path": "src/main.ts",
+     "quote": "frpcDesktopStore.checkNewVersion(false);"
+    },
+    {
+     "blob": "d1672ad7e9d2d82a2d4611fbc81c198cb8293609",
+     "lines": "174",
+     "path": "src-tauri/src/downloader/mod.rs",
+     "quote": "// 2. Fetch online releases from Jwinks proxy or GitHub API"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Windows, macOS or Linux computer. On Windows the WebView2 component from Microsoft Edge is needed, usually already installed. You also need a server to connect to, and the frpc program, which the app can download for you.",
+    "it": "Serve un computer Windows, macOS o Linux. Su Windows serve il componente WebView2 di Microsoft Edge, di solito già presente. Serve poi un server a cui collegarsi, e il programma frpc che l'app può scaricare per te."
+   },
+   "cites": [
+    {
+     "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+     "lines": "44",
+     "path": "README.md",
+     "quote": "| macOS | `.dmg` (Apple Silicon and Intel) |"
+    },
+    {
+     "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+     "lines": "47",
+     "path": "README.md",
+     "quote": "It requires the [Microsoft Edge WebView2 Runtime]"
+    },
+    {
+     "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+     "lines": "54",
+     "path": "README.md",
+     "quote": "run several frpc tunnels to different frps servers at the same time"
+    },
+    {
+     "blob": "d1672ad7e9d2d82a2d4611fbc81c198cb8293609",
+     "lines": "338",
+     "path": "src-tauri/src/downloader/mod.rs",
+     "quote": "pub async fn download_version<F>("
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "frpc-desktop",
+ "model": "claude-haiku-5-5",
+ "release": "v2.0.3",
+ "repo": "https://github.com/luckjiawei/frpc-desktop",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "245",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "pub async fn ipc_send("
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "251",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "let result = handle_ipc_send(&app, &state, &path, args).await;"
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "255",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "async fn handle_ipc_send("
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "1025",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "\"server/saveTheme\" => {"
+      }
+     ],
+     "text": {
+      "en": "`ipc_send` is the Tauri command that receives the path and arguments, passes them to `handle_ipc_send`, and then matches on the route name.",
+      "it": "`ipc_send` è il comando Tauri che riceve il percorso e gli argomenti, li passa a `handle_ipc_send` e poi fa match sul nome della rotta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d08320448fc4b223aa39c6f29c6d244bdd27cc6c",
+       "lines": "1",
+       "path": "src/core/IpcRouter.ts",
+       "quote": "export const ipcRouters: IpcRouters = {"
+      },
+      {
+       "blob": "d08320448fc4b223aa39c6f29c6d244bdd27cc6c",
+       "lines": "86",
+       "path": "src/core/IpcRouter.ts",
+       "quote": "path: \"launch/launch\","
+      },
+      {
+       "blob": "d08320448fc4b223aa39c6f29c6d244bdd27cc6c",
+       "lines": "87",
+       "path": "src/core/IpcRouter.ts",
+       "quote": "controller: \"launchController.launch\""
+      }
+     ],
+     "text": {
+      "en": "`ipcRouters` maps route names to a path and a controller name, for example the route that starts a link.",
+      "it": "`ipcRouters` associa i nomi delle rotte a un percorso e a un controller, per esempio la rotta di avvio di un collegamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "217",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "fn spawn_log_pump<R>("
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "231",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "while let Ok(Some(line)) = lines.next_line().await {"
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "297",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "async fn write_log_line("
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "309",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "if !matches!(instances.get(tunnel_id), Some(state) if state.generation == generation) {"
+      }
+     ],
+     "text": {
+      "en": "`spawn_log_pump` reads the lines of the process and passes them to `write_log_line`, which writes to the log file if the tunnel generation is still the current one.",
+      "it": "`spawn_log_pump` legge le righe del processo e le passa a `write_log_line`, che scrive nel file di log se la generazione del tunnel è ancora quella attuale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "318",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "fn kill_process_tree(pid: u32) {"
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "329",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "libc::kill(pid as i32, libc::SIGTERM);"
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "331",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "libc::kill(pid as i32, libc::SIGKILL);"
+      }
+     ],
+     "text": {
+      "en": "`kill_process_tree` on non-Windows systems sends SIGTERM, waits a short pause, then sends SIGKILL to the same process.",
+      "it": "`kill_process_tree` su sistemi non Windows invia SIGTERM, attende una breve pausa e poi invia SIGKILL allo stesso processo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f843aae96c7e46ba4ccdd624cc9414ac9fe70ead",
+       "lines": "45",
+       "path": "package.json",
+       "quote": "\"vue\": \"3.5.31\","
+      },
+      {
+       "blob": "9abfe8f3a7cd51aaacc3968f31bdf8c09fe4b2a0",
+       "lines": "16",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "tauri = { version = \"2.12.0\", features = [\"tray-icon\", \"image-png\"] }"
+      },
+      {
+       "blob": "21acd544c4e693d0e31793768ba30f3bc4b646bb",
+       "lines": "20",
+       "path": "src/main.ts",
+       "quote": "const app = createApp(App);"
+      }
+     ],
+     "text": {
+      "en": "The window is built with tools used for websites, while the engine that starts the links is written in another programming language.",
+      "it": "La finestra è costruita con strumenti usati per i siti web, mentre il motore che avvia i collegamenti è scritto in un altro linguaggio di programmazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+       "lines": "85",
+       "path": "src-tauri/src/db/mod.rs",
+       "quote": "let db_path = dir.join(\"frpc-desktop.sqlite3\");"
+      },
+      {
+       "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+       "lines": "110",
+       "path": "src-tauri/src/db/mod.rs",
+       "quote": "if !applied_versions.contains(&1) {"
+      },
+      {
+       "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+       "lines": "83",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "let db = DbManager::init(&db_dir)?;"
+      }
+     ],
+     "text": {
+      "en": "Link data is kept in a database on the computer, which the program opens at startup and updates when structural changes are missing.",
+      "it": "I dati dei collegamenti stanno in un database sul computer, che il programma apre all'avvio e aggiorna quando mancano cambiamenti di struttura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "61ba404b80106dd1afc8396ac0264200926f2419",
+       "lines": "15",
+       "path": "src/utils/ipcUtils.ts",
+       "quote": "export const send = (router: IpcRouter, params?: any) => {"
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "245",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "pub async fn ipc_send("
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "251",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "let result = handle_ipc_send(&app, &state, &path, args).await;"
+      }
+     ],
+     "text": {
+      "en": "When you press a button, the graphical part sends a message to the engine and receives the result, which it then shows on screen.",
+      "it": "Quando premi un pulsante, la parte grafica invia un messaggio al motore e riceve il risultato, che poi mostra nella schermata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "276",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "\"server/saveConfig\" => {"
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "788",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "\"launch/launch\" => {"
+      }
+     ],
+     "text": {
+      "en": "The engine receives a request name, for example the one to start a link, and sends it to the right part.",
+      "it": "Il motore riceve il nome di una richiesta, per esempio quella per avviare un collegamento, e la smista alla parte giusta."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7ce71eeddcfe0b0a506a2f81c0f88d609fbc3aab",
+       "lines": "6",
+       "path": "src/store/theme.ts",
+       "quote": "export type ThemeMode = \"light\" | \"dark\" | \"auto\";"
+      },
+      {
+       "blob": "7ce71eeddcfe0b0a506a2f81c0f88d609fbc3aab",
+       "lines": "44",
+       "path": "src/store/theme.ts",
+       "quote": "applyMode(mode: ThemeMode) {"
+      },
+      {
+       "blob": "7ce71eeddcfe0b0a506a2f81c0f88d609fbc3aab",
+       "lines": "46",
+       "path": "src/store/theme.ts",
+       "quote": "localStorage.setItem(THEME_CACHE_KEY, this.mode);"
+      },
+      {
+       "blob": "7ce71eeddcfe0b0a506a2f81c0f88d609fbc3aab",
+       "lines": "50",
+       "path": "src/store/theme.ts",
+       "quote": "document.documentElement.classList.toggle(\"dark\", this.isDark);"
+      }
+     ],
+     "text": {
+      "en": "`ThemeMode` has the values light, dark and auto; `applyMode` stores the choice in localStorage under the THEME_CACHE_KEY key and updates the dark class on the root element.",
+      "it": "`ThemeMode` ha i valori light, dark e auto; `applyMode` salva la scelta in localStorage con la chiave THEME_CACHE_KEY e aggiorna la classe dark sull'elemento radice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22ccd3b81ce019ab0297f1adc6222d43d6b5e28e",
+       "lines": "13",
+       "path": "src/styles/index.scss",
+       "quote": "--app-page-bg: #f5f5f8;"
+      },
+      {
+       "blob": "22ccd3b81ce019ab0297f1adc6222d43d6b5e28e",
+       "lines": "28",
+       "path": "src/styles/index.scss",
+       "quote": "--app-page-bg: #121116;"
+      },
+      {
+       "blob": "20b1fb258fe520196de4731b7b7e840e92cdf594",
+       "lines": "5",
+       "path": "src/styles/layout.scss",
+       "quote": "background: var(--app-page-bg);"
+      }
+     ],
+     "text": {
+      "en": "`--app-page-bg` is #f5f5f8 in the light theme and #121116 in the dark theme, and its value is read by the page rules.",
+      "it": "`--app-page-bg` vale #f5f5f8 nel tema chiaro e #121116 nel tema scuro, e il suo valore viene letto dalle regole della pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "86405070bb12b1939ef80e24f890704a695d1dac",
+       "lines": "3",
+       "path": "src/styles/tailwind.scss",
+       "quote": "@custom-variant dark (&:where(.dark, .dark *));"
+      },
+      {
+       "blob": "86405070bb12b1939ef80e24f890704a695d1dac",
+       "lines": "7",
+       "path": "src/styles/tailwind.scss",
+       "quote": "--color-primary: var(--app-primary-text);"
+      }
+     ],
+     "text": {
+      "en": "`tailwind.scss` declares the dark variant with `custom-variant`, and `--color-primary` points to `--app-primary-text`.",
+      "it": "`tailwind.scss` dichiara la variante dark con `custom-variant`, e `--color-primary` punta a `--app-primary-text`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e1dfab45142b1949f08f3e55d75272dd53064228",
+       "lines": "10",
+       "path": "src/styles/dark.scss",
+       "quote": "@use \"element-plus/theme-chalk/src/dark/css-vars.scss\";"
+      },
+      {
+       "blob": "e1dfab45142b1949f08f3e55d75272dd53064228",
+       "lines": "6",
+       "path": "src/styles/dark.scss",
+       "quote": "\"base\": #7c5cd0"
+      },
+      {
+       "blob": "e1dfab45142b1949f08f3e55d75272dd53064228",
+       "lines": "1",
+       "path": "src/styles/dark.scss",
+       "quote": "lifted so filled controls keep"
+      }
+     ],
+     "text": {
+      "en": "`dark.scss` loads the Element Plus dark palette and raises the main purple to #7c5cd0 to keep white text readable on filled buttons.",
+      "it": "`dark.scss` carica la palette scura di Element Plus e alza il viola principale a #7c5cd0, per mantenere leggibile il testo bianco sui pulsanti pieni."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "9213996e58c42ec24afb0ae4eca4deefa96a2144",
+       "lines": "35",
+       "path": "src/layout/compoenets/LeftMenu.vue",
+       "quote": "{ mode: \"dark\", icon: \"dark-mode-outline\", label: \"layout.theme.dark\" },"
+      },
+      {
+       "blob": "7ce71eeddcfe0b0a506a2f81c0f88d609fbc3aab",
+       "lines": "6",
+       "path": "src/store/theme.ts",
+       "quote": "export type ThemeMode = \"light\" | \"dark\" | \"auto\";"
+      },
+      {
+       "blob": "7ce71eeddcfe0b0a506a2f81c0f88d609fbc3aab",
+       "lines": "54",
+       "path": "src/store/theme.ts",
+       "quote": "setTheme(this.mode === \"auto\" ? null : this.mode)"
+      }
+     ],
+     "text": {
+      "en": "The program has a light and a dark theme: you can let it follow the system or pick one with the button in the side menu.",
+      "it": "Il programma ha un tema chiaro e uno scuro: puoi lasciare che segua il sistema oppure sceglierne uno dal pulsante nel menu laterale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f770d476c9b822eb6056c851dc7ca4909cb2cb56",
+       "lines": "4",
+       "path": "src/styles/element.scss",
+       "quote": "'base': #5F3BB0,"
+      },
+      {
+       "blob": "e1dfab45142b1949f08f3e55d75272dd53064228",
+       "lines": "6",
+       "path": "src/styles/dark.scss",
+       "quote": "\"base\": #7c5cd0"
+      },
+      {
+       "blob": "e1dfab45142b1949f08f3e55d75272dd53064228",
+       "lines": "1",
+       "path": "src/styles/dark.scss",
+       "quote": "lifted so filled controls keep"
+      }
+     ],
+     "text": {
+      "en": "The main color is purple: darker on the light background and lighter on the dark one, so the white text on top stays readable.",
+      "it": "Il colore principale è un viola: più scuro sul fondo chiaro e più chiaro su quello scuro, così il testo bianco sopra resta leggibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22ccd3b81ce019ab0297f1adc6222d43d6b5e28e",
+       "lines": "13",
+       "path": "src/styles/index.scss",
+       "quote": "--app-page-bg: #f5f5f8;"
+      },
+      {
+       "blob": "22ccd3b81ce019ab0297f1adc6222d43d6b5e28e",
+       "lines": "28",
+       "path": "src/styles/index.scss",
+       "quote": "--app-page-bg: #121116;"
+      },
+      {
+       "blob": "22ccd3b81ce019ab0297f1adc6222d43d6b5e28e",
+       "lines": "17",
+       "path": "src/styles/index.scss",
+       "quote": "--app-radius: 10px;"
+      }
+     ],
+     "text": {
+      "en": "The background, panels and borders use shared variables, so they all change together when you switch from light to dark.",
+      "it": "Sfondo, riquadri e bordi usano variabili condivise, quindi cambiano tutti insieme quando passi dal chiaro allo scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20b1fb258fe520196de4731b7b7e840e92cdf594",
+       "lines": "171",
+       "path": "src/styles/layout.scss",
+       "quote": "--menu-width: 220px;"
+      },
+      {
+       "blob": "20b1fb258fe520196de4731b7b7e840e92cdf594",
+       "lines": "218",
+       "path": "src/styles/layout.scss",
+       "quote": "--menu-width: 64px;"
+      },
+      {
+       "blob": "20b1fb258fe520196de4731b7b7e840e92cdf594",
+       "lines": "267",
+       "path": "src/styles/layout.scss",
+       "quote": ".menu-active-indicator {"
+      }
+     ],
+     "text": {
+      "en": "The side menu shrinks to icons: 220 pixels when open, 64 when closed, with an indicator that slides behind the active item.",
+      "it": "Il menu laterale si restringe a icone: 220 pixel quando è aperto, 64 quando è chiuso, con un indicatore che scorre dietro la voce attiva."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "66",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "pub struct RuntimeManager {"
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "67",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "instances: Arc<Mutex<HashMap<String, InstanceState>>>,"
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "110",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "pub async fn start("
+      },
+      {
+       "blob": "cdfa0ecb499d022a696a2689de7d09f6e62585c8",
+       "lines": "148",
+       "path": "src-tauri/src/process/mod.rs",
+       "quote": "let generation = instances.get(tunnel_id).map_or(0, |s| s.generation) + 1;"
+      }
+     ],
+     "text": {
+      "en": "`RuntimeManager` keeps tunnel state in a shared map guarded by a lock, and `start` launches the process with a new generation number.",
+      "it": "`RuntimeManager` tiene lo stato dei tunnel in una mappa condivisa protetta da un lock, e `start` avvia il processo con un numero di generazione nuovo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "24",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "pub struct AppState {"
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "93",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "pub async fn launch_tunnel("
+      },
+      {
+       "blob": "dde89ac0c53692360504ced91ce71d3985215def",
+       "lines": "115",
+       "path": "src-tauri/src/commands/mod.rs",
+       "quote": "let spec = provider.prepare(&TunnelContext {"
+      }
+     ],
+     "text": {
+      "en": "`launch_tunnel` on `AppState` resolves the tunnel, builds the launch spec with `prepare` and hands the result to the runtime.",
+      "it": "`launch_tunnel` di `AppState` risolve il tunnel, prepara la specifica di avvio con `prepare` e consegna il risultato al runtime."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+       "lines": "74",
+       "path": "src-tauri/src/db/mod.rs",
+       "quote": "pub struct DbManager {"
+      },
+      {
+       "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+       "lines": "85",
+       "path": "src-tauri/src/db/mod.rs",
+       "quote": "let db_path = dir.join(\"frpc-desktop.sqlite3\");"
+      },
+      {
+       "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+       "lines": "90",
+       "path": "src-tauri/src/db/mod.rs",
+       "quote": "PRAGMA journal_mode = WAL;"
+      },
+      {
+       "blob": "365907c8f7508d6a6ff53606c83e13ff9b6c3384",
+       "lines": "110",
+       "path": "src-tauri/src/db/mod.rs",
+       "quote": "if !applied_versions.contains(&1) {"
+      }
+     ],
+     "text": {
+      "en": "`DbManager` opens the SQLite file in the db folder, enables WAL journal mode and checks which migrations were already applied.",
+      "it": "`DbManager` apre il file SQLite nella cartella db, attiva la modalità WAL e controlla quali migrazioni sono già applicate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d1672ad7e9d2d82a2d4611fbc81c198cb8293609",
+       "lines": "163",
+       "path": "src-tauri/src/downloader/mod.rs",
+       "quote": "pub async fn fetch_github_releases(&self)"
+      },
+      {
+       "blob": "d1672ad7e9d2d82a2d4611fbc81c198cb8293609",
+       "lines": "174",
+       "path": "src-tauri/src/downloader/mod.rs",
+       "quote": "// 2. Fetch online releases from Jwinks proxy or GitHub API"
+      },
+      {
+       "blob": "d1672ad7e9d2d82a2d4611fbc81c198cb8293609",
+       "lines": "181",
+       "path": "src-tauri/src/downloader/mod.rs",
+       "quote": "// 3. Fallback to embedded releases JSON"
+      }
+     ],
+     "text": {
+      "en": "`fetch_github_releases` tries the mirror proxy first, then the GitHub API, and falls back to the embedded list if both fail.",
+      "it": "`fetch_github_releases` prova prima il proxy di mirror, poi l'API di GitHub, e usa l'elenco incorporato se entrambi falliscono."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "Cross-platform desktop client for FRP, visual configuration, easily achieve intranet penetration!"
+      }
+     ],
+     "text": {
+      "en": "Frpc Desktop is a desktop program with a graphical panel for setting up network links, for example to reach a home computer from outside.",
+      "it": "Frpc Desktop è un programma per computer con un pannello grafico per impostare i collegamenti di rete, per esempio per raggiungere da fuori un computer di casa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ed63162932fa69f6bf3646ac7edb1a5429fcfa65",
+       "lines": "54",
+       "path": "README.md",
+       "quote": "run several frpc tunnels to different frps servers at the same time"
+      },
+      {
+       "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+       "lines": "26",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "(\"Show Window\", \"Start All\", \"Stop All\", \"Quit\")"
+      }
+     ],
+     "text": {
+      "en": "You can keep several links active at once, each one to a different server, and start them all from the notification area menu.",
+      "it": "Puoi tenere attivi più collegamenti insieme, ciascuno verso un server diverso, e avviarli tutti dal menu dell'area di notifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+       "lines": "55",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "api.prevent_close();"
+      },
+      {
+       "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+       "lines": "56",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "let _ = window.hide();"
+      }
+     ],
+     "text": {
+      "en": "If you close the window, the program does not shut down: the window hides and keeps running in the notification area.",
+      "it": "Se chiudi la finestra, il programma non si spegne: la finestra si nasconde e resta attivo nell'area di notifica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+       "lines": "266",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "if let tauri::RunEvent::ExitRequested { .. } | tauri::RunEvent::Exit = event {"
+      },
+      {
+       "blob": "befc63a38a573471238cc6d1acae9f824b7883cf",
+       "lines": "270",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "runtime.stop_all(&app).await;"
+      }
+     ],
+     "text": {
+      "en": "When the program closes, active links are stopped before it exits.",
+      "it": "Quando il programma si chiude, i collegamenti attivi vengono fermati prima dell'uscita."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.0.3"
+}

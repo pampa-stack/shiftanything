@@ -10,12 +10,13 @@ hash a tre fonti (launcher = `sha256sum` su download separato = digest GitHub, d
 dati sintetici con hash prima/dopo, catture della **sola finestra** (`xwd -id` sotto Xvfb)
 lette prima del commit. Nessuna immagine fatta sui Mac.
 
-## Verificate (Linux x64 306 → 311, +5 a oggi)
+## Verificate (Linux x64 306 → 311, +5)
 
 - **SoloMD** (DEB `solo-md` 5.4.6 → 5.4.7): [Prima](solomd/previous.png) · [Dopo](solomd/current.png) · [Log](solomd/lifecycle.log) · [Hash](solomd/hashes.tsv)
 - **Sonic Visualiser** (DEB `sonic-visualiser` 5.2 → 5.2.1; GitHub non pubblica digest, hash da `sha256sum`): [Prima](sonic-visualiser/previous.png) · [Dopo](sonic-visualiser/current.png) · [Log](sonic-visualiser/lifecycle.log) · [Hash](sonic-visualiser/hashes.tsv)
 - **OpenDeck** (DEB `opendeck` 2.14.2 → 2.14.3): [Prima](opendeck/previous.png) · [Dopo](opendeck/current.png) · [Log](opendeck/lifecycle.log) · [Hash](opendeck/hashes.tsv)
 - **Zeal** (AppImage 0.9.1 → 0.9.2): [Prima](zeal/previous.png) · [Dopo](zeal/current.png) · [Log](zeal/lifecycle.log) · [Hash](zeal/hashes.tsv)
+- **Rocket.Chat** (DEB `rocketchat` 4.19.3 → 4.19.4): [Prima](rocketchat/previous.png) · [Dopo](rocketchat/current.png) · [Log](rocketchat/lifecycle.log) · [Hash](rocketchat/hashes.tsv)
 
 ## Non verificate
 
@@ -23,6 +24,9 @@ lette prima del commit. Nessuna immagine fatta sui Mac.
 |---|---|
 | Mouzi (0.2.0 → 0.2.1) | La 0.2.0 apre «Mouzi Settings»; la 0.2.1 parte solo nella barra di sistema (icona tray 16×16, nessuna finestra mappata): niente cattura della versione nuova. [Diagnosi](mouzi-non-verificata/diagnosi.txt) |
 | ReadAny (1.3.5 → 1.3.6) | Il ciclo installa/aggiorna/rimuove passa, ma la finestra (1280×800, titolo «ReadAny») non renderizza contenuto sotto Xvfb, anche con rete aperta all'apertura (`non_blank=0` in entrambi i tentativi): nessuna cattura leggibile, quindi niente voce tra le verificate. [Diagnosi](readany-non-verificata/diagnosi.txt) |
+| Wasabi Wallet (2.8.4 → 2.8.5) | Come ReadAny: ciclo passato, finestra «Wasabi Wallet» mappata ma cattura vuota sotto Xvfb (`non_blank=0`): non verificata. [Diagnosi](wasabi-wallet-non-verificata/diagnosi.txt) |
+| Ueli (9.29.0 → 9.29.1) | All'avvio nessuna finestra: Ueli si apre solo con la sua scorciatoia da tastiera, che il ciclo del launcher non invia. Non verificata. [Diagnosi](ueli-non-verificata/diagnosi.txt) |
+| Mattermost (6.3.2 → 6.4.0) | La 6.4.0 rinomina il binario in `/opt/Mattermost/com.Mattermost.Desktop` e lascia `/usr/bin/mattermost-desktop` → `/etc/alternatives` → nome vecchio: dopo l'aggiornamento il programma rilevato non esiste più, l'apertura della versione nuova non può partire. Non verificata. [Diagnosi](mattermost-non-verificata/diagnosi.txt) |
 
 ## Fuori dal lotto dopo il controllo release (poche chiamate API, mai polling)
 

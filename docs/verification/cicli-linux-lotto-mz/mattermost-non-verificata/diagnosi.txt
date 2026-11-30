@@ -1,0 +1,12 @@
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.234: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.243: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.251: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.270: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.282: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.289: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:34257): xdg-desktop-portal-WARNING **: 21:45:05.295: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+PASS mattermost open-old 5017 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=1024000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Mattermost Desktop App
+Error executing command as another user: Not authorized
+Error: "/usr/bin/mattermost-desktop missing or not the detected location /usr/bin/mattermost-desktop"

@@ -88,7 +88,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
   «Alternativa a» diventa «Funziona con» (i programmi supportati); «Dimensione download» diventa
   «Si installa» (nel progetto o globale) oppure «Installato» con il posto e la versione. Il tasto
   principale ha gli stessi stati delle App: Installa, Installato · Gestisci (verde), Aggiorna a x.y (giallo).
-- **Testo per principianti o da esperti:** un selettore «Spiegazioni: Principiante | Esperto» in alto
+- **Testo per principianti o da esperti:** un selettore «Spiegazioni: Principiante | Intermedio | Esperto» in alto
   a destra cambia il testo di tutte le schede insieme. Il livello della voce («Principiante»,
   «Intermedio», «Esperto») è un'altra cosa: è l'etichetta sulla scheda e uno dei filtri.
 - **I 5 filtri** (in più c'è il segmento Tutto · Repo · MCP · Skill, come Tutte · Base · Avanzate nelle App):
@@ -123,7 +123,7 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - Scheda «Starter kit» della sezione AI. La colonna di sinistra elenca i **percorsi per obiettivo**:
   Inizia con Claude Code, Automatizza la tua azienda, Agenti che lavorano da soli, Siti e pagine web,
   Documenti e ricerca, Codice più sicuro. A 900 px la colonna diventa il menu «Percorso per obiettivo».
-- Ogni percorso ha **3 livelli** (Principiante, Intermedio, Avanzato) e **da 3 a 5 voci in ordine**.
+- Ogni percorso ha **3 livelli** (Principiante, Intermedio, Esperto) e **da 3 a 5 voci in ordine**.
   Ogni voce mostra numero, icona, nome, tipo, perché serve e stato: «Da installare» oppure
   «✓ Già installato» (verde, con la spunta).
 - **«Installa tutto il livello · n»** installa solo le voci mancanti, una alla volta, e usa la
@@ -177,6 +177,16 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 Segnaposto: lo scheletro della sezione (colonna, tre schede vuote) sbiadito sotto un riquadro con
 «In arrivo», una frase su cosa sarà, «Avvisami quando apre» (l'avviso arriva negli annunci dell'app,
 nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda finta.
+
+## Decisioni di Pampa del 30 novembre 2026
+
+- **Livelli: tre ovunque.** Principiante, Intermedio ed Esperto, con gli stessi nomi, nel selettore
+  delle spiegazioni della sezione AI, nel livello di ogni voce (etichetta e filtro) e nello Starter kit.
+  Le tavole 03 su Doop mostrano solo Principiante ed Esperto: la variante Intermedio è da disegnare.
+- **Classifica AI** (#134) e **voci AI nell'elenco firmato e in `search_apps`** (#133) vanno avanti
+  come nella sezione App.
+- **SH*FTER: la percentuale resta com'è**, anche con una sola funzione provata: la regola non
+  cambia (#85).
 
 ## Stati vuoti ed errori
 
@@ -244,7 +254,7 @@ Calcolo WCAG fatto sui valori dei token:
 ## Testi IT / EN da tradurre
 
 Testi nuovi principali; le schede e i testi già presenti in `it.html` / `en.html` restano. Le
-spiegazioni delle voci (principiante ed esperto) e quelle di Explain si scrivono in tutte e due le lingue
+spiegazioni delle voci (principiante, intermedio ed esperto) e quelle di Explain si scrivono in tutte e due le lingue
 nel catalogo.
 
 | Italiano | English |
@@ -254,7 +264,7 @@ nel catalogo.
 | Installati · n | Installed · n |
 | Starter kit | Starter kits |
 | Cerca repo, MCP o skill… | Search repos, MCP servers or skills… |
-| Spiegazioni: Principiante · Esperto | Explanations: Beginner · Expert |
+| Spiegazioni: Principiante · Intermedio · Esperto | Explanations: Beginner · Intermediate · Expert |
 | Tutto · Repo · MCP · Skill | All · Repos · MCP · Skills |
 | Categoria · Autore · Stelle · Livello · Programma supportato | Category · Author · Stars · Level · Supported app |
 | Oltre 1.000 stelle | Over 1,000 stars |
@@ -270,7 +280,7 @@ nel catalogo.
 | Per chi installarla · Solo per me · Per tutti gli utenti | Who to install it for · Just for me · For all users |
 | Questo pacchetto installa sempre per tutti gli utenti | This package always installs for all users |
 | Percorsi per obiettivo | Paths by goal |
-| Principiante · Intermedio · Avanzato | Beginner · Intermediate · Advanced |
+| Principiante · Intermedio · Esperto | Beginner · Intermediate · Expert |
 | Installa tutto il livello · n | Install the whole level · n |
 | Fermato al passo n · Riprova dal passo n | Stopped at step n · Retry from step n |
 | Spiega · Cronologia | Explain · History |

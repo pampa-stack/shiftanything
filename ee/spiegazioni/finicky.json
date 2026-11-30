@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "53414af0c1caba2a606e512848486366baa9c366",
-  "content_sha256": "34676746bc5714414ab55f939b1e2c2f18b62bae82452737264045ac16624ecb"
+  "content_sha256": "154f2ed9d8c48c3abcfbfdabe29fdcd7b98bc9fd1e2f35d0cbce22e48d825b5c"
  },
  "commit": "53414af0c1caba2a606e512848486366baa9c366",
  "faq": [
@@ -31,21 +31,15 @@
   },
   {
    "answer": {
-    "en": "Your settings live in the configuration file .finicky.js that you write. If you turn on file logging, messages go to a file on your computer. The update check sends the installed version to a server and stores the date of the last check in a cache folder for your user account.",
-    "it": "Le impostazioni stanno nel file di configurazione .finicky.js che scrivi tu. Se attivi il log su file, i messaggi finiscono in un file sul computer. Il controllo aggiornamenti manda al server la versione installata e salva la data dell'ultimo controllo in una cartella di cache per l'utente."
+    "en": "Your settings live in the configuration file .finicky.js in your home folder. If you turn on file logging, messages go to a Logs folder inside your user Library. The update check sends the installed version to an update server. If a link belongs to a link shortening service, Finicky can ask that service for the final destination with a HEAD request.",
+    "it": "Le impostazioni stanno nel file di configurazione .finicky.js, nella cartella home dell'utente. Se attivi il log su file, i messaggi vanno in una cartella Logs nella libreria dell'utente. Il controllo aggiornamenti invia la versione installata a un server. Se un link è di un servizio di accorciamento, Finicky può chiedere a quel servizio la destinazione finale con una richiesta HEAD."
    },
    "cites": [
     {
-     "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
-     "lines": "33",
-     "path": "README.md",
-     "quote": "Create a JavaScript or TypeScript configuration file"
-    },
-    {
-     "blob": "40f8072a22d25fd6fcc52a9231716df512fa9c7c",
-     "lines": "133",
-     "path": "packages/config-api/src/configSchema.ts",
-     "quote": "Log to file on disk"
+     "blob": "4773916508f85fb9e0656e22c6d3a9c957cd7bee",
+     "lines": "74",
+     "path": "apps/finicky/src/shorturl/resolver.go",
+     "quote": "req, err := http.NewRequest(\"HEAD\", originalURL, nil)"
     },
     {
      "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
@@ -54,10 +48,16 @@
      "quote": "apiUrl := fmt.Sprintf(\"%s/update-check?version=%s\", apiHost, currentVersion)"
     },
     {
-     "blob": "8a9de535c015f0ca288fecf8a00d7e24c8122318",
-     "lines": "53",
-     "path": "apps/finicky/src/version/version.go",
-     "quote": "cacheDir = filepath.Join(cacheDir, \"Finicky\")"
+     "blob": "324bc281e9cf2c445f9384fa07863999d2bdead9",
+     "lines": "77",
+     "path": "apps/finicky/src/logger/logger.go",
+     "quote": "logDir := filepath.Join(homeDir, \"Library\", \"Logs\", \"Finicky\")"
+    },
+    {
+     "blob": "0df7c27d6bc6522c198b44b9b46c3d4f50293023",
+     "lines": "70",
+     "path": "apps/finicky/src/config/configfiles.go",
+     "quote": "\"~/.finicky.js\","
     }
    ],
    "question": {
@@ -67,8 +67,8 @@
   },
   {
    "answer": {
-    "en": "You need a Mac, because Finicky is a macOS app that uses the Cocoa framework. Then you write a configuration file in JavaScript or TypeScript and set Finicky as the default browser.",
-    "it": "Serve un Mac, perché Finicky è un'app macOS che usa il framework Cocoa. Poi scrivi un file di configurazione in JavaScript o TypeScript e imposti Finicky come browser predefinito."
+    "en": "You need a Mac with macOS 12 or later, because Finicky uses the Cocoa framework. Then you write a configuration file in JavaScript or TypeScript and set Finicky as the default browser.",
+    "it": "Serve un Mac con macOS 12 o versione successiva, perché Finicky usa il framework Cocoa. Poi scrivi un file di configurazione in JavaScript o TypeScript e imposti Finicky come browser predefinito."
    },
    "cites": [
     {
@@ -78,10 +78,10 @@
      "quote": "#cgo LDFLAGS: -framework Cocoa -framework CoreServices"
     },
     {
-     "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
-     "lines": "33",
-     "path": "README.md",
-     "quote": "Create a JavaScript or TypeScript configuration file"
+     "blob": "3d7c56d4ffe338cce7bdd81fc2988128f26ec3cc",
+     "lines": "50",
+     "path": "scripts/build.sh",
+     "quote": "export CGO_LDFLAGS=\"-mmacosx-version-min=12.0\""
     },
     {
      "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
@@ -91,9 +91,9 @@
     },
     {
      "blob": "1449decd6d5fa57de9c7479e8e6cccb362cecbf4",
-     "lines": "11",
+     "lines": "33",
      "path": "README.md",
-     "quote": "Finicky is a macOS application that allows you to set up rules"
+     "quote": "Create a JavaScript or TypeScript configuration file"
     }
    ],
    "question": {
@@ -114,20 +114,26 @@
      "cites": [
       {
        "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
-       "lines": "277",
+       "lines": "260",
        "path": "apps/finicky/src/main.go",
-       "quote": "if decodedBytes, err := base64.StdEncoding.DecodeString(encodedURL); err == nil {"
+       "quote": "//export HandleURL"
       },
       {
        "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
-       "lines": "285",
+       "lines": "275",
        "path": "apps/finicky/src/main.go",
-       "quote": "urlListener <- URLInfo{"
+       "quote": "if strings.HasPrefix(urlString,"
+      },
+      {
+       "blob": "a578474bab13d70f11f88ebd8ace5255439782a0",
+       "lines": "277",
+       "path": "apps/finicky/src/main.go",
+       "quote": "if decodedBytes, err := base64.StdEncoding.DecodeString(encodedURL); err == nil {"
       }
      ],
      "text": {
-      "en": "HandleURL tries to decode the value as base64 with `base64.StdEncoding` and sends the result to `urlListener`.",
-      "it": "HandleURL prova a decodificare il valore in base64 con `base64.StdEncoding` e invia il risultato a `urlListener`."
+      "en": "If the value starts with the Finicky prefix, `HandleURL` tries to decode it as base64 with `base64.StdEncoding`; other values pass through unchanged.",
+      "it": "Se il valore inizia con il prefisso di Finicky, `HandleURL` prova a decodificarlo in base64 con `base64.StdEncoding`; gli altri valori passano senza essere modificati."
      }
     },
     {

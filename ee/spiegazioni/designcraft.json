@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "d1cedf0989c950dabd1204e6e343b40510f42feb",
-  "content_sha256": "7109f0317cd11d0686cc2133e46cc98ac46a12d88aec54f2179e7ddfcac7e37a"
+  "content_sha256": "8cdc05dadf0c088efbf6805ebe16870358d0fc3ba29d7900dbb8e1ab305d51ad"
  },
  "commit": "d1cedf0989c950dabd1204e6e343b40510f42feb",
  "faq": [
@@ -31,33 +31,33 @@
   },
   {
    "answer": {
-    "en": "Settings and recovery data sit in a settings folder, or beside the program when a special file is present. The log stays a file on the computer, which can be attached to an error report. The Windows manifest also includes a component named craft-update, an update component.",
-    "it": "Impostazioni e dati di recupero stanno in una cartella delle impostazioni, oppure accanto al programma se c'è un file speciale. Il registro resta un file sul computer, che si può allegare a una segnalazione di errore. Nel manifest per Windows c'è anche un componente chiamato craft-update, cioè un componente di aggiornamento."
+    "en": "Settings and recovery data sit in the system settings folder, or beside the program when a special file is present. The stable version checks for new versions at start-up, on all desktop platforms, meaning everything except the browser. On Windows, an update is installed by a step run from the same copy of the program.",
+    "it": "Impostazioni e dati di recupero stanno nella cartella delle impostazioni del sistema, oppure accanto al programma se c'è un file speciale. Il programma cerca nuove versioni della versione stabile all'avvio, su tutte le piattaforme desktop, cioè tranne il browser. Su Windows l'aggiornamento viene installato da un passaggio eseguito dalla stessa copia del programma."
    },
    "cites": [
     {
-     "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
-     "lines": "11",
-     "path": "apps/designcraft/src/profile.rs",
-     "quote": "The settings folder. A Launcher nightly profile replaces every data root at once"
+     "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+     "lines": "613",
+     "path": "apps/designcraft/src/main.rs",
+     "quote": "app.set_startup_update_check(true);"
+    },
+    {
+     "blob": "11f20ae9ae8bd927d330a6e1e24d9ce540ae4957",
+     "lines": "54",
+     "path": "crates/ui-egui/Cargo.toml",
+     "quote": "[target.'cfg(not(target_arch = \"wasm32\"))'.dependencies]"
+    },
+    {
+     "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+     "lines": "442",
+     "path": "apps/designcraft/src/main.rs",
+     "quote": "craft_update::self_update::finish(&designcraft_ui_egui::UPDATE_APP"
     },
     {
      "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
-     "lines": "7",
+     "lines": "6",
      "path": "apps/designcraft/src/profile.rs",
-     "quote": "recovery data are kept in [`PORTABLE_DATA_DIR`] beside it."
-    },
-    {
-     "blob": "03303a4a00cfd70430b6457b47a22eb9bc92e7fe",
-     "lines": "5",
-     "path": "apps/designcraft/src/logging.rs",
-     "quote": "so the file is what a bug report can attach:"
-    },
-    {
-     "blob": "359e00470aead5b19caaf4d228112397c8575f96",
-     "lines": "40",
-     "path": "apps/designcraft/Cargo.toml",
-     "quote": "craft-update = { workspace = true }"
+     "quote": "A file with this name next to the executable makes the install portable"
     }
    ],
    "question": {
@@ -114,14 +114,26 @@
       },
       {
        "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
-       "lines": "6",
+       "lines": "37",
        "path": "apps/designcraft/src/profile.rs",
-       "quote": "A file with this name next to the executable makes the install portable"
+       "quote": "env(\"HOME\").map(|p| PathBuf::from(p).join(\"Library/Application Support/DesignCraft\"))"
+      },
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "38",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": "env(\"APPDATA\").map(|p| PathBuf::from(p).join(\"DesignCraft\"))"
+      },
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "40",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": ".or_else(|| env(\"HOME\").map(|p| PathBuf::from(p).join(\".config\")))"
       }
      ],
      "text": {
-      "en": "The `config_dir_with` function takes the environment variables and the executable folder, then chooses the settings folder.",
-      "it": "La funzione `config_dir_with` riceve le variabili d'ambiente e la cartella dell'eseguibile, poi sceglie la cartella delle impostazioni."
+      "en": "The `config_dir_with` function chooses the settings folder: Application Support on macOS, APPDATA on Windows and .config on Linux.",
+      "it": "La funzione `config_dir_with` sceglie la cartella delle impostazioni: su macOS è Application Support, su Windows è APPDATA e su Linux è .config."
      }
     },
     {
@@ -163,6 +175,32 @@
       "en": "Control requests become `ControlRequest` values, built inside the serve function.",
       "it": "Le richieste di controllo diventano valori `ControlRequest`, costruiti nella funzione serve."
      }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "168",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "profile::config_dir().map(|b| b.join(\"ui.json\"))"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "215",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "if let Some(p) = prefs_path().map(|p| p.with_file_name(\"prefs.json\"))"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "470",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "match logger.attach_dir(&dir.join(\"logs\")) {"
+      }
+     ],
+     "text": {
+      "en": "The files `ui.json` and `prefs.json` sit in the settings folder, and the log goes into the `logs` subfolder.",
+      "it": "I file `ui.json` e `prefs.json` stanno nella cartella delle impostazioni, e il registro nella sottocartella `logs`."
+     }
     }
    ],
    "base": [
@@ -190,9 +228,15 @@
      "cites": [
       {
        "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
-       "lines": "124",
+       "lines": "151",
        "path": "apps/designcraft/src/main.rs",
-       "quote": "if let Err(e) = preserve_documents_on_exit(&mut self.app) {"
+       "quote": "return if app.session.documents().iter().any(|d| d.is_dirty()) {"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "152",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "Recovery is unavailable; unsaved documents could not be preserved on exit"
       },
       {
        "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
@@ -202,28 +246,34 @@
       }
      ],
      "text": {
-      "en": "When the app exits, the open documents are kept and the preferences are saved.",
-      "it": "All'uscita dall'app vengono conservati i documenti aperti e salvate le preferenze."
+      "en": "On exit, unsaved documents go to the recovery folder and the preferences are written. If that folder is missing and there are changes, the exit reports an error.",
+      "it": "All'uscita, i documenti non salvati vanno nella cartella di recupero, e le preferenze vengono scritte. Se la cartella manca e ci sono modifiche, l'uscita segnala un errore."
      }
     },
     {
      "cites": [
       {
        "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
-       "lines": "6",
+       "lines": "8",
        "path": "apps/designcraft/src/profile.rs",
-       "quote": "A file with this name next to the executable makes the install portable"
+       "quote": "pub(crate) const PORTABLE_MARKER: &str = \"portable.txt\";"
       },
       {
        "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
-       "lines": "7",
+       "lines": "9",
        "path": "apps/designcraft/src/profile.rs",
-       "quote": "recovery data are kept in [`PORTABLE_DATA_DIR`] beside it."
+       "quote": "pub(crate) const PORTABLE_DATA_DIR: &str = \"DesignCraftData\";"
+      },
+      {
+       "blob": "0daa7966533ba333c1d89bd6b4b4337a0764024f",
+       "lines": "46",
+       "path": "apps/designcraft/src/profile.rs",
+       "quote": "`DESIGNCRAFT_CONFIG_DIR` (empty: none at all)"
       }
      ],
      "text": {
-      "en": "If a special file sits next to the program, the settings and recovery data go into a folder beside it.",
-      "it": "Se accanto al programma c'è un file speciale, le impostazioni e i dati di recupero vanno in una cartella accanto ad esso."
+      "en": "If a portable.txt file sits beside the program, the data go into a DesignCraftData folder beside it. The DESIGNCRAFT_CONFIG_DIR variable chooses another folder.",
+      "it": "Se accanto al programma c'è un file portable.txt, i dati stanno nella cartella DesignCraftData accanto ad esso. La variabile DESIGNCRAFT_CONFIG_DIR sceglie un'altra cartella."
      }
     }
    ]
@@ -350,8 +400,8 @@
       }
      ],
      "text": {
-      "en": "All interface colours are defined in one set, rather than written inside individual controls.",
-      "it": "Tutti i colori dell'interfaccia sono definiti in un unico insieme, senza valori scritti dentro ai singoli controlli."
+      "en": "According to the code comment, all interface colours are defined in one set.",
+      "it": "Secondo il commento nel codice, tutti i colori dell'interfaccia sono definiti in un unico insieme."
      }
     },
     {
@@ -394,8 +444,8 @@
       }
      ],
      "text": {
-      "en": "On exit, `finish_once` closes the Nightly session, `preserve_documents_on_exit` keeps the open documents and `save_prefs` writes the preferences.",
-      "it": "All'uscita, `finish_once` chiude la sessione Nightly, `preserve_documents_on_exit` conserva i documenti aperti e `save_prefs` scrive le preferenze."
+      "en": "On exit, `finish_once` closes the Nightly session, `preserve_documents_on_exit` tries to save the unsaved documents into the recovery folder, and `save_prefs` writes the preferences.",
+      "it": "All'uscita, `finish_once` chiude la sessione Nightly, `preserve_documents_on_exit` tenta di salvare nella cartella di recupero i documenti non salvati e `save_prefs` scrive le preferenze."
      }
     },
     {
@@ -480,7 +530,13 @@
        "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
        "lines": "5",
        "path": "apps/designcraft/src/main.rs",
-       "quote": "starts a localhost JSON-lines control server"
+       "quote": "(or `DESIGNCRAFT_CONTROL_PORT`) starts a localhost JSON-lines control server"
+      },
+      {
+       "blob": "23688b3f6e71db517c8359958bb1e8bae107a0b4",
+       "lines": "456",
+       "path": "apps/designcraft/src/main.rs",
+       "quote": "A Nightly start never takes the Stable control channel, even from the environment."
       },
       {
        "blob": "50e2e4b6649ad771c6d580932c9e9f3718bb911b",
@@ -490,8 +546,8 @@
       }
      ],
      "text": {
-      "en": "If started with the --control option, the program can be driven by another program on the same computer.",
-      "it": "Se avviato con l'opzione --control, il programma può essere comandato da un altro programma sullo stesso computer."
+      "en": "The control channel starts with the --control option or the DESIGNCRAFT_CONTROL_PORT variable, listens on the local address of the computer, and is not active in the Nightly build.",
+      "it": "Il canale di controllo si attiva con l'opzione --control o con la variabile DESIGNCRAFT_CONTROL_PORT, ascolta sull'indirizzo locale del computer e non è attivo nella versione Nightly."
      }
     },
     {

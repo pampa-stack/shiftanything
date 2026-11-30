@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "700437008481bdee1cffee62bb89ec906899cff0",
-  "content_sha256": "a23117755f00c78c54acdc8211c3bac4351fe9ac724f9cefe1c8f2c3c671ca33"
+  "content_sha256": "8e66adaedb8934b4b7d0de814509d9794eab71659f89cee81aada2717a325021"
  },
  "commit": "700437008481bdee1cffee62bb89ec906899cff0",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Visit data sits in the MongoDB database named by ACKEE_MONGODB or MONGODB_URI. Settings are read from environment variables and the .env file. With Docker Compose the database files go into the data folder next to the compose file. The server connects to that database and serves the page and tracking script itself.",
-    "it": "I dati delle visite stanno nel database MongoDB indicato da ACKEE_MONGODB oppure da MONGODB_URI. Le impostazioni si leggono dalle variabili d'ambiente e dal file .env. Con Docker Compose il database salva i file nella cartella data accanto al file di configurazione. Il server si collega al database indicato e serve da sé la pagina e lo script di tracciamento."
+    "en": "Data sits in the MongoDB database named by the ACKEE_MONGODB or MONGODB_URI variables, which holds visits, domains and events. Settings are read from environment variables.",
+    "it": "I dati stanno nel database MongoDB indicato dalle variabili ACKEE_MONGODB o MONGODB_URI, che contiene visite, domini ed eventi. Le impostazioni vengono lette dalle variabili d'ambiente."
    },
    "cites": [
     {
@@ -42,22 +42,22 @@
      "quote": "dbUrl: process.env.ACKEE_MONGODB || process.env.MONGODB_URI,"
     },
     {
-     "blob": "02f3956d98d2b47ebddb30a42085646c686d2eb4",
-     "lines": "19",
-     "path": "docker-compose.yml",
-     "quote": "- ./data:/data/db"
+     "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+     "lines": "104",
+     "path": "src/models/record.js",
+     "quote": "export default mongoose.model('Record', schema)"
     },
     {
-     "blob": "0c7f2c78a84e764ca1d28d4534a90cab70edb3d7",
-     "lines": "32",
-     "path": "package.json",
-     "quote": "\"server\": \"node --env-file-if-exists=.env src/index.js\","
+     "blob": "5b26791410dda624b2bce4641e82f8384e0bedd7",
+     "lines": "28",
+     "path": "src/models/domain.js",
+     "quote": "export default mongoose.model('Domain', schema)"
     },
     {
-     "blob": "3fa3e3ffb4a7d3014a30f989fc6e0969040db3cc",
-     "lines": "114",
-     "path": "src/server.js",
-     "quote": "app.get('/tracker.js', async (request, response) => {"
+     "blob": "ce257ae24f35fbbbfe973618a1cc88e0d867034c",
+     "lines": "43",
+     "path": "src/models/event.js",
+     "quote": "export default mongoose.model('Event', schema)"
     }
    ],
    "question": {
@@ -126,8 +126,8 @@
       }
      ],
      "text": {
-      "en": "The `createContext` function prepares, for each request, an object holding `ip`, `userAgent`, `isIgnored` and `isAuthenticated`.",
-      "it": "La funzione `createContext` prepara, per ciascuna richiesta, un oggetto con `ip`, `userAgent`, `isIgnored` e `isAuthenticated`."
+      "en": "The `createContext` function prepares, for each request, an object with fields including `ip`, `userAgent`, `isIgnored` and `isAuthenticated`.",
+      "it": "La funzione `createContext` prepara, per ciascuna richiesta, un oggetto con campi tra cui `ip`, `userAgent`, `isIgnored` e `isAuthenticated`."
      }
     },
     {
@@ -172,14 +172,20 @@
       },
       {
        "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
+       "lines": "26",
+       "path": "src/models/record.js",
+       "quote": "validate: isUrl,"
+      },
+      {
+       "blob": "ee4dbdeb4111c7b2a5fb8de84d84858806725734",
        "lines": "41",
        "path": "src/models/record.js",
        "quote": "screenWidth: {"
       }
      ],
      "text": {
-      "en": "The `Record` model describes the visit fields, such as `siteLocation` and `screenWidth`, with length or range limits.",
-      "it": "Il modello `Record` descrive i campi di una visita, come `siteLocation` e `screenWidth`, con limiti di lunghezza o di intervallo."
+      "en": "The `Record` model describes the fields of a visit. `screenWidth` has a numeric range, while `siteLocation` is required and must be a URL.",
+      "it": "Il modello `Record` descrive i campi di una visita. `screenWidth` ha un intervallo numerico, mentre `siteLocation` è obbligatorio e deve essere un URL."
      }
     },
     {
@@ -602,9 +608,21 @@
      "cites": [
       {
        "blob": "1a1a4c14c0069500bad11a5b5021bd0fcefe1993",
+       "lines": "5",
+       "path": "src/utils/salt.js",
+       "quote": "let salt = generate()"
+      },
+      {
+       "blob": "1a1a4c14c0069500bad11a5b5021bd0fcefe1993",
        "lines": "7",
        "path": "src/utils/salt.js",
        "quote": "// Generate a new salt every day"
+      },
+      {
+       "blob": "1a1a4c14c0069500bad11a5b5021bd0fcefe1993",
+       "lines": "9",
+       "path": "src/utils/salt.js",
+       "quote": "rule.hour = 0"
       },
       {
        "blob": "e5b4959e5de6277fd48f8657494fa57a95daeef3",
@@ -614,8 +632,8 @@
       }
      ],
      "text": {
-      "en": "For each visit the app computes an anonymous code from visitor data and a secret value that is renewed once a day.",
-      "it": "Per ciascuna visita l'app calcola un codice anonimo a partire da dati del visitatore e da un valore segreto che viene rinnovato una volta al giorno."
+      "en": "For each visit the app computes an anonymous code from visitor data and a secret value, generated at startup and regenerated every day and on each restart.",
+      "it": "Per ciascuna visita l'app calcola un codice anonimo a partire da dati del visitatore e da un valore segreto, generato all'avvio e rigenerato ogni giorno e a ogni riavvio."
      }
     },
     {

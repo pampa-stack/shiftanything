@@ -1,12 +1,12 @@
 {
  "checked": {
   "commit": "93a0071b826c088f55ff177d20de1e9cc7ae3374",
-  "content_sha256": "c8bb2572bf9efd4e55a237ef02da6b3ada3dd3fe0cddd2eb8511c7441d3c0ab8"
+  "content_sha256": "79094a58b15e26e189db2da2a2a8bf80b55a59f3c0bd83ddfe488667299285a7"
  },
  "commit": "93a0071b826c088f55ff177d20de1e9cc7ae3374",
  "design_none": {
-  "en": "The design section is empty: the prepared material has no files on colors, tokens, components or themes, so no design system is described.",
-  "it": "La sezione design è vuota: nel materiale preparato non ci sono file dedicati a colori, token, componenti o temi, quindi non viene descritto un design system."
+  "en": "This app does not describe a design system of its own: there are no colour tokens, components or themes to describe.",
+  "it": "Questa app non descrive un design system proprio: non ci sono token di colore, componenti o temi da raccontare."
  },
  "faq": [
   {

@@ -1,14 +1,14 @@
 {
  "checked": {
   "commit": "4092e306ab6cfa9748875053fbb41c4c7cd5af2d",
-  "content_sha256": "1366b5ab2d5852f4f590b15ac2059e8c4e361f5a319719b1ff003344275c7f05"
+  "content_sha256": "2bfbb493d6767030bb741450e56501ef55373b79902c2caa75c2a5a2b2eaf2d2"
  },
  "commit": "4092e306ab6cfa9748875053fbb41c4c7cd5af2d",
  "faq": [
   {
    "answer": {
-    "en": "It is used to manage a firewall and a computer's network from a panel in the browser. The project describes it as an open source firewall.",
-    "it": "Serve a gestire un firewall e la rete di un computer da un pannello nel browser. Il progetto la descrive come firewall open source."
+    "en": "OPNsense is the operating system of the firewall itself: at startup it configures the kernel, the system parameters and the network interfaces. The project describes it as an open source firewall.",
+    "it": "OPNsense è il sistema operativo del firewall stesso: al suo avvio configura il kernel, i parametri di sistema e le interfacce di rete. Il progetto lo descrive come firewall open source."
    },
    "cites": [
     {
@@ -19,15 +19,15 @@
     },
     {
      "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
+     "lines": "79",
+     "path": "src/etc/rc.bootup",
+     "quote": "system_kernel_configure(true);"
+    },
+    {
+     "blob": "87ba2deb0a17bc22b6a76764a861a1edf77507fa",
      "lines": "90",
      "path": "src/etc/rc.bootup",
      "quote": "interfaces_configure(true);"
-    },
-    {
-     "blob": "4c1a05832ba01f89e16435cf8720ce780c8c6bad",
-     "lines": "20",
-     "path": "src/www/head.inc",
-     "quote": "<!doctype html>"
     }
    ],
    "question": {
@@ -37,10 +37,16 @@
   },
   {
    "answer": {
-    "en": "Settings live in a configuration file inside the system's folder. Crash reports are sent when the user chooses to send them, to an online service. The sample configuration also lists online time servers.",
-    "it": "Le impostazioni stanno in un file di configurazione nella cartella del sistema. Le segnalazioni di crash vengono inviate quando l'utente sceglie di inviarle, a un servizio online. La configurazione di esempio indica anche server dell'orario online."
+    "en": "Settings live in the config.xml file inside the conf folder of the system. Crash reports go to a dedicated online service. The update check queries the OPNsense package repositories.",
+    "it": "Le impostazioni stanno nel file config.xml, dentro la cartella conf del sistema. Le segnalazioni di crash vanno a un servizio online dedicato. Il controllo aggiornamenti interroga i repository dei pacchetti di OPNsense."
    },
    "cites": [
+    {
+     "blob": "3231c419afed98f815bf368c855a60c8c9a74641",
+     "lines": "43",
+     "path": "src/opnsense/mvc/app/config/config.php",
+     "quote": "'configDir'      => '/conf',"
+    },
     {
      "blob": "aa5cfd5af741a114066cb0509096e393f5001878",
      "lines": "320",
@@ -49,21 +55,15 @@
     },
     {
      "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
-     "lines": "117",
-     "path": "src/www/crash_reporter.php",
-     "quote": "if ($pconfig['Submit'] == 'yes') {"
-    },
-    {
-     "blob": "db1559da9357a36239c406cf3f406c681a213d8f",
      "lines": "70",
      "path": "src/www/crash_reporter.php",
      "quote": "curl_setopt($ch, CURLOPT_URL, 'https://crash.opnsense.org/');"
     },
     {
-     "blob": "fd5a84fe61012c1090281f9dea301a1747badacb",
-     "lines": "28",
-     "path": "src/etc/config.xml.sample",
-     "quote": "<timeservers>0.opnsense.pool.ntp.org 1.opnsense.pool.ntp.org"
+     "blob": "7408ee44c95addb33cc761c4e1fd75aaec363a08",
+     "lines": "112",
+     "path": "src/opnsense/scripts/firmware/check.sh",
+     "quote": "PKG_REMOTE=$(${PKG} rquery"
     }
    ],
    "question": {
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "You need a computer or virtual machine with network interfaces to assign: at startup the system reports when they are missing. The panel opens in a web browser, and the sample configuration uses an encrypted connection.",
-    "it": "Serve un computer o una macchina virtuale con interfacce di rete da assegnare: all'avvio il sistema segnala quando mancano. Il pannello si apre da un browser web e la configurazione di esempio usa una connessione cifrata."
+    "en": "You need a dedicated machine or virtual machine to install the system on, with network interfaces to assign: at startup it reports when they are missing. The panel opens in the browser, and the sample configuration uses an encrypted connection.",
+    "it": "Serve una macchina o una macchina virtuale dedicata su cui installare il sistema, con interfacce di rete da assegnare: all'avvio segnala quando mancano. Il pannello si apre dal browser e la configurazione di esempio usa una connessione cifrata."
    },
    "cites": [
     {
@@ -134,14 +134,20 @@
      "cites": [
       {
        "blob": "d92f3471e15fbf9676ed5f8fc09b0c4531f9e0c6",
+       "lines": "36",
+       "path": "src/www/index.php",
+       "quote": "include(\"head.inc\");"
+      },
+      {
+       "blob": "d92f3471e15fbf9676ed5f8fc09b0c4531f9e0c6",
        "lines": "100",
        "path": "src/www/index.php",
        "quote": "header('Location: /ui/core/dashboard');"
       }
      ],
      "text": {
-      "en": "`index.php` sends the browser to the `dashboard` page using a `Location` header.",
-      "it": "`index.php` invia il browser alla pagina `dashboard` con un'intestazione `Location`."
+      "en": "`index.php` includes `head.inc` for the setup wizard and otherwise sends to `dashboard` using `Location`.",
+      "it": "`index.php` include `head.inc` per la procedura guidata e altrimenti invia a `dashboard` con `Location`."
      }
     },
     {
@@ -224,14 +230,20 @@
      "cites": [
       {
        "blob": "d92f3471e15fbf9676ed5f8fc09b0c4531f9e0c6",
+       "lines": "36",
+       "path": "src/www/index.php",
+       "quote": "include(\"head.inc\");"
+      },
+      {
+       "blob": "d92f3471e15fbf9676ed5f8fc09b0c4531f9e0c6",
        "lines": "100",
        "path": "src/www/index.php",
        "quote": "header('Location: /ui/core/dashboard');"
       }
      ],
      "text": {
-      "en": "The start page sends the user to the dashboard.",
-      "it": "La pagina iniziale invia l'utente alla dashboard."
+      "en": "The start page shows the setup wizard when it is running or when wizard_done is missing; otherwise it sends the user to the dashboard.",
+      "it": "La pagina iniziale mostra la procedura guidata se è in corso o se manca wizard_done; altrimenti invia alla dashboard."
      }
     }
    ]
@@ -279,11 +291,17 @@
        "lines": "82",
        "path": "src/opnsense/www/js/opnsense_theme.js",
        "quote": "$nav.css('width', '415px');"
+      },
+      {
+       "blob": "e8efb62174a54895b0cfd7f6b683c76819e980e8",
+       "lines": "51",
+       "path": "src/opnsense/www/js/opnsense_theme.js",
+       "quote": "navigation.hasClass('col-sidebar-left')"
       }
      ],
      "text": {
-      "en": "`opnsense_theme.js` widens the sidebar to 415px when the mouse enters.",
-      "it": "`opnsense_theme.js` porta la barra laterale a 415px quando il mouse entra."
+      "en": "`opnsense_theme.js` sets the left sidebar width to 415px when the mouse enters, and the selector it uses targets that sidebar.",
+      "it": "`opnsense_theme.js` porta a 415px la larghezza della barra laterale a sinistra quando il mouse entra, e il selettore usato riguarda quella barra."
      }
     },
     {

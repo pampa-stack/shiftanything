@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "cd0a4483a224707f72a0fc3112359089c1446b55",
-  "content_sha256": "c18c67c9899e7d5eb733242e0cd028654b05541209322de4dc8000bcd08ffcf3"
+  "content_sha256": "2a921f4c0600e63bce3207705dee600c0b2c04af6d4477a75181291f925974a4"
  },
  "commit": "cd0a4483a224707f72a0fc3112359089c1446b55",
  "faq": [
@@ -37,15 +37,15 @@
   },
   {
    "answer": {
-    "en": "Settings are read from environment variables and from a .env.prod file when it exists. App data lives in the Docker volume of the PostgreSQL database. There are two outbound connections to external services: the app downloads a promotional message from a Google bucket, and the registry logs Docker image downloads with time, image and Docker client.",
-    "it": "Le impostazioni si leggono dalle variabili d'ambiente e dal file .env.prod, se esiste. I dati dell'app stanno nel volume Docker del database PostgreSQL. Ci sono due uscite verso servizi esterni: l'app scarica un messaggio promozionale da un bucket di Google, e il registro di DefectDojo registra i download delle immagini Docker, con data, immagine e client Docker."
+    "en": "The app's data lives in the Docker volume of the PostgreSQL database. Among the outbound connections to external services are: the image registry, which logs time, image, Docker client and IP address of downloads, and a promotional message downloaded from a Google bucket, on by default and switchable with DD_OS_MESSAGE_ENABLED.",
+    "it": "I dati dell'app stanno nel volume Docker del database PostgreSQL. Tra le uscite verso servizi esterni ci sono: il registro delle immagini Docker, che registra data, immagine, client Docker e indirizzo IP di chi scarica, e il messaggio promozionale scaricato da un bucket di Google, attivo di default e disattivabile con DD_OS_MESSAGE_ENABLED."
    },
    "cites": [
     {
-     "blob": "8593de56481aef020d0d227337c29accd8290792",
-     "lines": "383",
-     "path": "dojo/settings/settings.dist.py",
-     "quote": "if Path(root(\"dojo/settings/.env.prod\")).is_file() or \"DD_ENV_PATH\" in os.environ:"
+     "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
+     "lines": "11",
+     "path": "docker-compose.yml",
+     "quote": "client and IP address. The address is used to identify the organization or network, then"
     },
     {
      "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
@@ -60,10 +60,10 @@
      "quote": "BUCKET_URL = \"https://storage.googleapis.com/defectdojo-os-messages-prod/open_source_message.md\""
     },
     {
-     "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
-     "lines": "10",
-     "path": "docker-compose.yml",
-     "quote": "Each pull is logged: time, image, Docker"
+     "blob": "8593de56481aef020d0d227337c29accd8290792",
+     "lines": "174",
+     "path": "dojo/settings/settings.dist.py",
+     "quote": "DD_OS_MESSAGE_ENABLED=(bool, True),"
     }
    ],
    "question": {
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "You need a computer or server with Docker Compose: the project starts with the docker compose up command, and the images it builds are based on Debian or Alpine, which are Linux. The first start can take up to three minutes, and the admin credentials appear in the initializer logs. Login uses local accounts in the open source edition.",
-    "it": "Serve un computer o un server con Docker Compose: il progetto si avvia con il comando docker compose up e le immagini che costruisce sono basate su Debian o Alpine, cioè Linux. Il primo avvio può richiedere fino a tre minuti, e le credenziali dell'amministratore compaiono nei log dell'inizializzatore. L'accesso usa account locali nella versione open source."
+    "en": "You need a computer or server with Docker Compose: the project starts with the docker compose up command and downloads its images from the registry registry.defectdojo.com. The first start can take up to three minutes, and the admin credentials appear in the initializer logs. Login uses local accounts in the open source edition.",
+    "it": "Serve un computer o un server con Docker Compose: il progetto si avvia con il comando docker compose up e scarica le immagini dal registro registry.defectdojo.com. Il primo avvio può richiedere fino a tre minuti, e le credenziali dell'amministratore compaiono nei log dell'inizializzatore. L'accesso usa account locali nella versione open source."
    },
    "cites": [
     {
@@ -85,9 +85,9 @@
     },
     {
      "blob": "b72b372256717efc163c2512fb32282b8218aa5b",
-     "lines": "46",
+     "lines": "24",
      "path": "docker-compose.yml",
-     "quote": "dockerfile: \"Dockerfile.django-${DEFECT_DOJO_OS:-debian}\""
+     "quote": "image: \"${DD_IMAGE_REGISTRY:-registry.defectdojo.com}/defectdojo/defectdojo-nginx:${NGINX_VERSION:-latest}\""
     },
     {
      "blob": "91931021d703f233b849a01e2194f966171ac5ea",
@@ -126,14 +126,20 @@
       },
       {
        "blob": "8593de56481aef020d0d227337c29accd8290792",
+       "lines": "41",
+       "path": "dojo/settings/settings.dist.py",
+       "quote": "# Set casting and default values"
+      },
+      {
+       "blob": "8593de56481aef020d0d227337c29accd8290792",
        "lines": "64",
        "path": "dojo/settings/settings.dist.py",
        "quote": "DD_SESSION_COOKIE_AGE=(int, 1209600),  # 14 days"
       }
      ],
      "text": {
-      "en": "Settings go through `FileAwareEnv` from django-environ, which reads DD_ variables and uses the declared values, such as `DD_SESSION_COOKIE_AGE`.",
-      "it": "Le impostazioni passano per `FileAwareEnv` della libreria django-environ, che legge le variabili DD_ e usa i valori dichiarati nel file, come `DD_SESSION_COOKIE_AGE`."
+      "en": "Settings go through `FileAwareEnv` from django-environ, which reads DD_ variables: the values written in the file are defaults that environment variables override, such as `DD_SESSION_COOKIE_AGE`.",
+      "it": "Le impostazioni passano per `FileAwareEnv` della libreria django-environ, che legge le variabili DD_: i valori scritti nel file sono predefiniti che le variabili d'ambiente sovrascrivono, come `DD_SESSION_COOKIE_AGE`."
      }
     },
     {
@@ -530,8 +536,8 @@
       }
      ],
      "text": {
-      "en": "The `force_token_reset` command resets a user's API token and requires an acting user (superuser or global owner), through `reset_token_for_user`.",
-      "it": "Il comando `force_token_reset` azzera il token API di un utente e richiede un utente che agisce (superuser o global owner), tramite `reset_token_for_user`."
+      "en": "The `force_token_reset` command replaces a user's API token with a new one and requires an acting user (superuser or global owner), through `reset_token_for_user`.",
+      "it": "Il comando `force_token_reset` sostituisce il token API di un utente con uno nuovo e richiede un utente che agisce (superuser o global owner), tramite `reset_token_for_user`."
      }
     }
    ],
